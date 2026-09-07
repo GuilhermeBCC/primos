@@ -1790,4 +1790,30 @@ function main() {
   if (!todosOk) process.exitCode = 1;
 }
 
-main();
+/* ------------------------------- interface ------------------------------- */
+// OP-482: codigo congelado e fonte da tarefa seguinte. Sem interface, cada consumidor recopia
+// declaracoes ou neutraliza `main()` numa VM — que e como uma copia deixa de ser verbatim sem
+// ninguem medir. O que vai exportado e o nucleo herdado (para quem precisar reproduzir a
+// medicao) mais as declaracoes NOVAS desta tarefa, que sao o que a proxima da linhagem
+// reaproveita: a amostra de P25 por seed, as quatro estatisticas, a serie nula casada, a
+// leitura de extremo e o criterio de morte.
+//
+// `main()` fica sob a guarda, e nao no corpo do modulo: importar este arquivo NAO pode disparar
+// a medicao inteira nem escrever em stdout.
+module.exports = {
+  // nucleo herdado verbatim de COD-T-121 (conferido pelas secoes 1, 1b, 1c, 1d e 1e)
+  horas, mediana, vazaoAsOf, quantil7, calcularQ, ordenar, ordenarV2, medirGrade,
+  mulberry32, embaralhar, perturbar, fracao, estat, medirBlocos, medirBlocosDesloc,
+  diagnosticoPorW, carregarCadeiaCongelada, saidaNaoPerturbada, verificarGroundTruth,
+  extrairDeclaracao, extrairPorChaves, limiteIntervalo, guardiaForcado,
+  GRADE_W, GRADES, ESCADA, AMPLITUDES, AMPL_SAT, SEEDS_POR_BLOCO, BLOCOS, DESLOC_CSEED,
+  // novo em T-124
+  amostraP25, quatro, quatroPorBloco, rodarEscada, serieNula, gauss,
+  extremos, criterio, erroFracao, sdPop,
+  lerMedicaoT121, conferirVerbatim121,
+  CONJUNTOS, NSEEDS, TOTAIS_T121, F19_D1, F19_D2, P25_CZERO,
+  N1_REALIZACOES, N1_SEMENTE, N1_TETO_MS, N1_SEEDS_REDUZIDO,
+  main,
+};
+
+if (require.main === module) main();

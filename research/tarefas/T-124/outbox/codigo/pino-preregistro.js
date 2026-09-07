@@ -46,10 +46,18 @@ function pinar(caminho) {
   };
 }
 
-const alvo = process.argv[2] || path.resolve(__dirname, "..", "resultado.md");
-const r = pinar(alvo);
-console.log(`arquivo:    ${r.caminho}`);
-console.log(`sentinela:  ${SENTINELA}`);
-console.log(`regiao:     ${r.bytesRegiao} B, ${r.linhasRegiao} linhas`);
-console.log(`convencao:  ${r.convencao}`);
-console.log(`sha256:     ${r.sha256}`);
+function main() {
+  const alvo = process.argv[2] || path.resolve(__dirname, "..", "resultado.md");
+  const r = pinar(alvo);
+  console.log(`arquivo:    ${r.caminho}`);
+  console.log(`sentinela:  ${SENTINELA}`);
+  console.log(`regiao:     ${r.bytesRegiao} B, ${r.linhasRegiao} linhas`);
+  console.log(`convencao:  ${r.convencao}`);
+  console.log(`sha256:     ${r.sha256}`);
+}
+
+// OP-482: a interface e reutilizavel por qualquer entrega que feche pre-registro por sentinela;
+// `main()` fica sob a guarda para que importar o modulo nao escreva em stdout.
+module.exports = { pinar, SENTINELA, main };
+
+if (require.main === module) main();

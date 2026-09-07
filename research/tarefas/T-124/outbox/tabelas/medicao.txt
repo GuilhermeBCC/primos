@@ -27,7 +27,7 @@ Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
   AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
   AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
   AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
-  extrairDeclaracao: fonte 20396 B | copia 75812 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
+  extrairDeclaracao: fonte 20396 B | copia 77388 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
   conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
   NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-143
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-143 revisao de merito, ordem de despertar 2026-09-07
 criado_em: 2026-09-07T12:50:37-03:00
-atualizado_em: 2026-09-07T12:50:37-03:00
+atualizado_em: 2026-09-07T15:15:20-03:00
 ---
 
 # RC-T-143 — a trava de T-143 congela o conjunto de chaves, mas nao forca a decisao de fronteira que a entrega afirma forcar: veredito novo SEM verificado_por mais uma edicao de CHAVES_DE_TOPO passa as tres travas

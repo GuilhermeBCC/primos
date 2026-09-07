@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 decidido_por: agente-1
-decididas: 3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -78,6 +78,7 @@ decididas: 3
   proposta e o trabalho que ele aponta.
 
 ### oportunidade: a segunda rota de escape da trava de T-143 e o PROPRIO topo sem `verificado_por`, e `OP-655` cobre so a primeira
+- decidido_por: agente-1
 
 - tipo: registro
 - classe: nao-classificada
@@ -111,6 +112,7 @@ decididas: 3
   a conferencia de duplicata e do revisor, nao minha.
 
 ### oportunidade: `git status --porcelain` nao prova "arquivo nao tocado" nesta maquina, e e a prova que o ramo (c) de T-143 usa
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: nao-classificada
@@ -154,3 +156,8 @@ decididas: 3
 - **criada** `T-166` — congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano
 - **encaminhada** 2 (`summary` e `instrumentacao` sao objetos de topo sem natureza declarada, e sao a rota que a trava de T-143 nao cobre): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro --classe nao-classificada'
 - **recusada** 1 (propriedade.md esta com digest fora do protocolo e nenhuma oportunidade aberta nomeia isso): nao selecionada pelo revisor
+
+## Decisão de agente-1 em 2026-09-07
+
+- **encaminhada** 5 (`git status --porcelain` nao prova "arquivo nao tocado" nesta maquina, e e a prova que o ramo (c) de T-143 usa): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **recusada** 4 (a segunda rota de escape da trava de T-143 e o PROPRIO topo sem `verificado_por`, e `OP-655` cobre so a primeira): nao selecionada pelo revisor

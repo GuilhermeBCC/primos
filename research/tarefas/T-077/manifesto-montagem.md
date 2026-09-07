@@ -3,12 +3,12 @@ id: montagem:T-077:4ea52bef-cccb-436b-973a-3874a4a86133
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-07
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
+gerado_por: agente-cientifico
 tarefa_id: T-077
 papel: agente-cientifico
-tarefa_sha256: 0a48e6a430f56f41f5e92c6edf8558cbbd9ff191540720f469db77993b993628
+tarefa_sha256: e46c8d2cdd527ad23eacbd7bec6eb5e3aa76aa7b936b59ae20eb95aab8e050bd
 outbox: [resultado.md]
 outbox_opcional: [propostas.md, codigo/analise.js, tabelas/saida_analise.txt]
 ---
@@ -40,6 +40,115 @@ CONFLITO 2 — colisao de numeral entre dois universos de orbita do MESMO lab. O
 CONFLITO 3 — a divisibilidade que T-075 estranhou nao e fenomeno. A anomalia A1 de T-075 registra como estranho que `|O|` divida `T_O` exatamente. A definicao congelada explica: `T_O` E a soma sobre os membros da orbita, e T-053 mediu `W` constante na orbita com zero violacoes em 114.688 pares. Logo `T_O = |O| * W(p)` por construcao. Isto e `OP-250` (aberta), congelada no bundle, e importa aqui porque significa que o objeto por orbita e `W(p)`, nao `T_O`: `T_O` carrega `|O|` como fator e `W(p)` nao. Se voce for procurar rotulo que separe familias, saiba de qual dos dois esta falando.
 
 CONFLITO 4 — o portao de precedencia deste projeto mede SIMBOLO e nao FORMA. `OP-247` (aberta, congelada) mediu isso em T-075. Corri o portao por termo exato (secao "PORTAO DE PRECEDENCIA" abaixo) e o registro do que encontrei esta em `prova-contexto.md`. Ausencia de precedente nao prova originalidade e voce nao deve trata-la assim.
+
+REMONTAGEM DE 2026-09-07 — O QUE MUDOU DESDE O BUNDLE DE 20/AGO, MEDIDO ANTES DE CONGELAR.
+
+Esta e a SEGUNDA montagem de T-077. A primeira congelou em 2026-08-20T08:41:53Z, a tarefa foi
+executada, entregue, teve merito julgado (`RC-T-077`, severidade `maior`, NAO bloqueante) e foi
+devolvida por defeito formal no evento `000010` com quatro consertos nomeados. Depois foi
+`bloqueada` por separacao (evento `000012`, `OP-383`) e destravada para `contexto_pendente` no
+evento `000013`. A entrega anterior segue na `outbox/` e NAO foi apagada.
+
+Conferi a deriva antes de refrescar hash nenhum (papel secao 0.1: "Nunca atualize o hash sem
+examinar a mudanca que ele passa a autenticar"). Das 48 linhas da tabela de Arquivos, 24
+conferem byte a byte com 20/ago e 24 derivaram; ZERO ausentes. O que a deriva significa, por
+grupo:
+
+1. O OBJETO CIENTIFICO NAO MUDOU, e esta e a medicao que decide se a entrega anterior ainda
+   vale. Os oito blocos de dados verbatim desta montagem — (A) `gate_orbitas_s1_311.csv`,
+   (B) `modelo_p_u2.csv`, (C) `anomalia_36_sobreviventes.csv`, (D) `polinomialidade_orbitas.csv`,
+   (E) `mecanismo_divisibilidade.csv`, (F) `anti_r13_orbitas.csv`,
+   (G) `dependencia_all_positive.csv`, (H) `gate_agrupamentos_orbitas_s1_311.csv` — foram
+   reconferidos linha a linha contra os CSV vivos da outbox de T-053: ZERO linhas do bloco
+   ausentes da fonte viva, nos oito. (C) e (H) sao integrais e continuam integrais (37 e 28
+   linhas, cabecalho incluso); os outros seis sao os subconjuntos das 29 sobreviventes dentro de
+   tabelas de 572, 572, 572, 572, 261 e 261 linhas. Os blocos (I), (L) e (M) — 65, 14 e 7 linhas
+   de codigo e saida — tambem reproduzem: zero linhas ausentes das fontes vivas. Nenhum rotulo
+   por orbita mudou de valor.
+
+2. `T-053` SAIU DE `em_revisao` PARA `concluida`, E `RC-T-053` ESTA `resolvida`. Isto derruba o
+   CONFLITO 1 desta montagem tal como ele foi escrito em 20/ago ("a base do objeto esta
+   em_revisao e tem parecer aberto contra si"). O que sobra do conflito, e continua de pe: existe
+   um SEGUNDO parecer, `RC-T-053-r2`, severidade `menor`, estado `aberta`, declarado nas
+   Exclusoes. E o veredito de T-053 mudou de `inconclusivo` para `passou` na volta de conserto de
+   26/ago — mudanca de LEITURA do criterio pre-registrado, nao de medicao: o diff contra a copia
+   congelada de 20/ago nao toca numero nenhum das tabelas de orbita, e o item 1 acima mede isso
+   independentemente. `T-075` tambem esta `concluida` e o `sha256` do resultado dela e
+   IDENTICO ao de 20/ago.
+
+3. A DERIVA DO REGISTRY LEGADO NAO TOCA ESTE OBJETO. `fontes-legadas/brain/REGISTRY.md` mudou em
+   3 linhas desde 20/ago (`C-020`, `C-097` dividido em `C-097` + `C-112` novo, `C-043`). Nenhuma
+   delas menciona orbita deste universo, `T_O`, a particao 24/5 nem as cinco excepcionais.
+   `C-087` (linha 136, orbita de Havel-Hakimi, objeto diferente) e `R-13` (linha 233) estao
+   inalterados, e `RETRACTIONS.md` e `STATE.md` conferem byte a byte com 20/ago.
+
+4. AS SEIS OPORTUNIDADES CONGELADAS MUDARAM DE ESTADO, E NENHUMA MUDOU DE CONTEUDO MEDIDO.
+   `OP-239`, `OP-247` e `OP-249` estao `encerrada`; `OP-235`, `OP-236` e `OP-250` estao `aceita`.
+   Todas estavam `aberta` em 20/ago. O diff de cada uma e front matter mais nota de decisao
+   datada; a medicao original de cada uma esta intacta. Consequencia para a etapa 1: onde o texto
+   desta montagem diz "OP-NNN (aberta)", leia o estado de hoje na copia congelada em
+   `arquivos/research/oportunidades/`. Os CONFLITOS 3 e 4 continuam valendo como fato medido —
+   encerrar a oportunidade nao desfaz a medicao dela.
+
+5. A DERIVA NORMATIVA E ESPERADA E NAO E DO OBJETO. Papeis, taxonomia, schemas, protocolos e
+   `MANIFESTO.md` mudaram porque o projeto mudou. O papel `agente-cientifico` congelado aqui e o
+   de HOJE, e e ele que vincula a etapa 1 — inclusive as secoes que nao existiam em 20/ago.
+
+PORTAO DE PRECEDENCIA — RECORRIDO NESTA REMONTAGEM, COM FERRAMENTA E CONTROLE NOMEADO.
+
+A montagem de 20/ago correu o portao por `node -e` com lista a mao. Esta correu por
+`research/ferramentas/portao-precedencia.js buscar`, que publica consulta efetiva e code points,
+falha se arquivo nao for UTF-8 e falha se um controle nomeado desaparecer. Comando:
+
+```
+node research/ferramentas/portao-precedencia.js buscar \
+  --termo 16128 --termo 16213 --termo 2879 --termo 2837 --termo 271 --termo rep0x \
+  --termo orbita_28 --termo orbita_221 --termo orbita_226 --termo orbita_550 --termo orbita_563 \
+  --em fontes-legadas/labs/sato_tate_vertical_cliques/teorias \
+  --em fontes-legadas/brain/.research/RETRACTIONS.md \
+  --controle "R-13::fontes-legadas/brain/.research/RETRACTIONS.md"
+```
+
+Resultado: `arquivos_varridos: 149`, controle `R-13` PASSOU, `total_hits: 1`, e o unico hit e
+a propria linha 21 de `RETRACTIONS.md` — `R-13`, ja congelada no bundle e ja lida como CONFLITO.
+ZERO hits nos 148 arquivos de `teorias/`.
+
+O denominador mudou e a mudanca nao pode ficar silenciosa. Em 20/ago a varredura cobriu 243
+arquivos sob `legacy/`; `legacy/` nao existe mais e `fontes-legadas/` guarda somente as origens
+DECLARADAS em `propriedade.md` — 148 arquivos em `teorias/` hoje. Portanto o negativo desta
+remontagem e "zero hits para estas 11 consultas nos 148 arquivos presentes em
+`fontes-legadas/.../teorias/` em 2026-09-07", e NAO "zero hits nos 243 de agosto" nem "zero
+precedentes". A afirmacao de 20/ago sobre 243 continua registrada no bundle antigo, com a data
+dela. Ausencia de precedente NAO prova originalidade, e o executor nao deve trata-la assim.
+
+O QUE A ETAPA 1 DESTA RODADA TEM DE FAZER, E A ORDEM IMPORTA.
+
+A entrega anterior nao foi anulada: teve merito julgado `maior`/nao bloqueante e foi devolvida
+por defeito FORMAL. A devolucao vincula o defeito demonstrado, nao uma redacao sugerida (papel
+secao 9.1). Entao:
+
+1. RECONFERIR ANTES DE REESCREVER. `outbox/codigo/analise.js` embute todo o dado verbatim e nao
+   abre arquivo nenhum. Rode-o e compare com `outbox/tabelas/saida_analise.txt`. Se a saida for
+   identica, a medicao anterior esta reproduzida e os numeros dela seguem validos sobre dados que
+   o item 1 acima ja provou inalterados. Se divergir, isso e o achado da rodada e vem antes de
+   qualquer conserto de texto;
+2. APLICAR OS QUATRO CONSERTOS do evento `000010`, conferindo cada um contra `RC-T-077`
+   congelado em `arquivos/research/revisoes/`: (i) secao 6/A2 e secao 8.3 devem dizer que
+   `|Stab| = 48/|O|` e o mesmo eixo reescrito, com novidade apenas na refinacao por ordens;
+   (ii) secao 4 deve usar 46 no censo de 118.755 ou restringir 68 aos 2.000 nulos;
+   (iii) secao 5.3 deve declarar que reduzir `L` foi decisao POS-medicao e que o `L` literal nao
+   dispara a condicao 4; (iv) secao 8.1 deve trocar "medicao independente" por "reconferencia
+   sobre a mesma implementacao congelada". Se algum conserto contrariar o que voce mediu, NAO
+   publique o erro: corrija o defeito que a evidencia sustenta e declare a divergencia com o
+   comando e o resultado (papel secao 9.1);
+3. REGISTRAR A ERRATA DE BASE. A entrega anterior declara dependencia de uma base `em_revisao`
+   com parecer aberto. Hoje `T-053` esta `concluida` e `RC-T-053` esta `resolvida`. Isso muda o
+   texto da dependencia, nao o resultado. Escreva como errata DATADA, sem reescrever a faixa
+   pre-registrada nem recalcular hash de faixa autenticada (papel secao 9.1);
+4. NAO REABRIR O ESCOPO. Nao ha rodada 3 de derivacao de rotulo. As duas rodadas
+   pre-registradas foram esgotadas e o veredito `inconclusivo` da entrega anterior nao esta em
+   disputa nesta rodada: o que esta em disputa e a redacao que o parecer demonstrou defeituosa.
+
 
 MODELO NULO — OBRIGATORIO, PRE-REGISTRADO, E A PARTE MAIS IMPORTANTE DESTAS INSTRUCOES.
 
@@ -492,54 +601,55 @@ rho(c4(P_p)) = (p^2 - 20p + 81)/2     rho(familia A) = 2     rho(familia B) = 0
 
 | entidade | caminho | sha256 | finalidade |
 |---|---|---|---|
-| SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | fonte cientifica autoritativa |
-| SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
-| SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
-| research.manifesto | research/MANIFESTO.md | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | perfil normativo e papel |
+| SRC-BRAIN-REGISTRY | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |
+| SRC-BRAIN-STATE | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
+| SRC-BRAIN-RETRACTIONS | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
+| research.manifesto | research/MANIFESTO.md | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | perfil normativo e papel |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |
-| research.taxonomia.estados.v1 | research/taxonomia/estados.md | c0eae04d9ac7282f204d5297631b5d9852fe181d8d4326cd82420301aa053ae1 | perfil normativo e papel |
+| research.taxonomia.estados.v1 | research/taxonomia/estados.md | af9cbfbd5f4f155f7db1a2098c2529d8ea3c1a74e13080ac0d62ae01b15c66ac | perfil normativo e papel |
 | research.taxonomia.relacoes.v1 | research/taxonomia/relacoes.md | e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0 | perfil normativo e papel |
 | research.taxonomia.aliases-legado.v1 | research/taxonomia/aliases-legado.md | fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114 | perfil normativo e papel |
 | research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |
 | research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | dca455f26d0c59936bca9f323a85f9a82078dc536f747cd3150ee95cc4d7b2df | perfil normativo e papel |
 | research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |
-| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 66a2fc0d49eca0ff1044cb763f7f240fbc4e929ec5138ff223935dcad9562864 | perfil normativo e papel |
-| research.schemas.evento.v1 | research/schemas/evento.schema.md | e25943cc318d37432232b54c1267618fba901361c8872294c8dded4ce8d95732 | perfil normativo e papel |
+| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 4ebcee17dc83f3446babc44bb23a8d2cf368997779e077b897c8eda85250b437 | perfil normativo e papel |
+| research.schemas.evento.v1 | research/schemas/evento.schema.md | 8ba5231b6fd861ea7424c57090a602b02635fc97d68a241a0a985d12ecb2b93e | perfil normativo e papel |
 | research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |
-| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | 7d48ba5dcc613a7e44342ae89e4d8f56b92d2254e5de90b935cf7866b6f3d4ff | perfil normativo e papel |
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 9307acc851c8af6a953d9ee21d039e852db83277c9794731b9420b713bbc3566 | perfil normativo e papel |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | efe2bff40086d9312a1d738f4ad499511d849bc53113ee449210d07e53a26aea | Wikilink normativo de research/MANIFESTO.md |
-| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 4e13b60ae68558cfb33ed00454b57d32c3043a1b0bdebc4009afebc5e756d752 | Wikilink normativo de research/taxonomia/aliases-legado.md |
-| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | 7e364f1de1d13adbb8a73a57644fdd9df9e02a319635e943443ddb3b2813f68b | Wikilink normativo de research/schemas/documento.schema.md |
+| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | c380b052e2785bee61685512b1e33c6a30d60532f33c81b9d20b04ec4bab0e45 | perfil normativo e papel |
+| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 1926a3d00a022fe9f5412e0716cde1942bb2780e8ead31800b3f1bd99bd3f112 | perfil normativo e papel |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | a29dadf6408b456db895fa289c860dbb88066f60ae88150a8cc4929e96d024dd | Wikilink normativo de research/MANIFESTO.md |
+| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | Wikilink normativo de research/taxonomia/aliases-legado.md |
+| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |
-| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | bda68d6995a32d8af2aef074bed80ca0511d4bb70dbaf75500b43624fa8f1f46 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.curador.v1 | research/governanca/papeis/curador.md | 8300a069361cbc58cafab342abb04694231f0500090b232aa61a5e51b26cf293 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 590023eadeed99f379fc7a74f02ebf7fe3fece9dcdc6c9fb8f92c1ffce2c48e4 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | 6107f18ff7e9f251bfda77aab1bdd6710c756fa4625070c65fc77d3ae940ab92 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.curador.v1 | research/governanca/papeis/curador.md | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | 8a8ef817dc9a4a82af63a6b80cda92f944c39e5eba02f8236f4673393e5f2043 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
+| research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | Wikilink normativo de research/schemas/historico.schema.md |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |
-| T-053 | research/tarefas/T-053/tarefa.md | 215cec8fda75748000f3a37eebbda57e175e5c46548b2b7a4088bba5cb4b70fb | a tarefa-mae: a enumeracao das 572 orbitas, o gate de 7 primos e o criterio de morte de S1-311. Estado em_revisao |
-| T-053-resultado | research/tarefas/T-053/outbox/resultado.md | c77c71ff9613464628d0fb7961ec21962236f5966de506d2a29cfc2341e9271e | a medicao que produziu TODOS os rotulos por orbita deste bundle. Secoes 7.2 (particao 220/36), 7.3 (mecanismo p-5, que nao explica p-4), 7.4 (as 29 com modelo em p e u ao quadrado), 7.5 (o limite de R-13), 9 (o que nao foi medido) |
+| T-053 | research/tarefas/T-053/tarefa.md | cdb2eea8b135054bf83f67eaa376036cd1854bf74706494719e8cb4c2b14b7f6 | a tarefa-mae: a enumeracao das 572 orbitas, o gate de 7 primos e o criterio de morte de S1-311. Estado em_revisao |
+| T-053-resultado | research/tarefas/T-053/outbox/resultado.md | a61de9f2d563497aacbedd099202c3df9e170efda5ff594c2b4bc10da7f7174e | a medicao que produziu TODOS os rotulos por orbita deste bundle. Secoes 7.2 (particao 220/36), 7.3 (mecanismo p-5, que nao explica p-4), 7.4 (as 29 com modelo em p e u ao quadrado), 7.5 (o limite de R-13), 9 (o que nao foi medido) |
 | T-075 | research/tarefas/T-075/tarefa.md | 38c2f7869b67e25b994f92d85e1e8778c17491506554fc63da1058aa20560c95 | a tarefa irma, cujo executor propos esta |
 | T-075:outbox:resultado | research/tarefas/T-075/outbox/resultado.md | d2aa9f6543b2467ae48d1e75898e63972592f16b6b2fc507d43ece33afd32344 | a ORIGEM DIRETA de T-077. Secao 4 (as duas familias), secao 5 (A2 e A3: nem tamanho nem grau separam; A4 e A5: rho zero e o fator p-4), secao 6 (o invariante rho), secao 8 (limitacoes) |
 | PROP-T-075 | research/tarefas/T-075/outbox/propostas.md | 84f3413bc13b352d14777b6889de736ce44b242efbc616b2f4a7728d4f57feeb | a proposta confirmada que criou T-077, com o objetivo e o criterio de morte no texto original |
-| RC-T-053 | research/revisoes/RC-T-053-o-veredito-inconclusivo-repousa-numa-ambiguidade-que-a-propr.md | 0c0b214d5d5aa3de3f7c2a757c419378463e5fb8edc013346782a4be53918352 | parecer ABERTO, severidade maior, contra a tarefa-mae. E o CONFLITO 1: a base de todo T_O deste bundle esta sob parecer nao resolvido |
-| OP-239 | research/oportunidades/OP-239-a-tarefa-md-de-t-075-declara-que-as-29-orbitas-sobreviventes.md | 4076ac718bc0d65ede5b5a318b5f0f2ffc1d739e97adc62ce668b28382c0cf14 | mediu que a forma fechada declarada para as 29 vale para 24, e nomeia as 5 pela primeira vez. E a origem do numero 24/5 |
-| OP-250 | research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi.md | 7952627346a83f321fb591e77ad2e0b6978d17bc1296a36c96125d0817e729d7 | o CONFLITO 3: T_O e soma sobre os membros da orbita, logo T_O e o tamanho da orbita vezes W(p) por construcao, e o objeto por orbita e W e nao T_O |
-| OP-247 | research/oportunidades/OP-247-o-portao-de-precedencia-da-montagem-mede-simbolo-e-a-colisao.md | 0f588d2f8cf86bd4a1306998971527ffdbcdf576e1d366dc7b52e374c1f52e7d | o portao de precedencia mede simbolo e nao forma. E o CONFLITO 4, e a razao de o portao desta montagem ter sido corrido por constante exata |
-| OP-236 | research/oportunidades/OP-236-as-duas-leituras-do-controle-anti-r-13-discordam-em-36-candi.md | e12049def68bb58d146d1beb97443950333719777af79244a40d4f9cf712e021 | as duas leituras do controle anti-R-13 discordam em 36 candidatos e nenhuma fonte arbitra. Importa porque o bloco (F) deste bundle e a saida desse controle |
-| OP-235 | research/oportunidades/OP-235-o-segundo-ramo-do-criterio-de-morte-de-t-053-e-insatisfazive.md | 4ccb50eb0be9a504b8b989940c9e614c7e8eddb4fdb547fe786d54f5c660f4b9 | a classe ramo de criterio de morte insatisfazivel por construcao, medida em T-053. O executor deve conferir o criterio DESTA tarefa contra ela antes de comecar |
-| OP-249 | research/oportunidades/OP-249-a-allowlist-da-outbox-nega-os-artefatos-que-o-pacote-minimo-.md | 76f631e09abad6dbded2c69cd41bc792e6d760a9a53f5b9d0ee56ba3cf8fe8c4 | a allowlist da outbox nega codigo e tabelas. Congelada porque esta montagem a contorna pelo front matter e o executor precisa saber por que os dois nomes de arquivo sao fixos |
-| STV-ESTADO | legacy/labs/sato_tate_vertical_cliques/pesquisa/estado.md | 640903a2b55f3e82f26833d36961e88c60563b832bcca1890ddebc773ab93227 | o estado do lab que produziu o universo de orbitas, com o portao de precedencia que ele proprio correu em 01/ago. Fase preparada em propriedade.md, logo o lado legado e o autoritativo |
-| STV-AUDITORIA-QUADRATICA-C4-GAMMA | legacy/labs/sato_tate_vertical_cliques/validacoes/auditoria_classificacao_quadratica_c4_gamma.py | ac77d54170642b8eceb82171d1ff28f33837cce27d3305b81e838996e64dc602 | a fonte primaria dos 14 fatores e do grupo: gate_orbitas_s1_311.js copiou dele all_factors, transform_factor e classify_pair VERBATIM. Da a semantica que a copia em JS nao da — A(i,0) e x_i, A(i,1) e x_i menos 1, E(i,j) e x_i menos x_j, sobre quadruplas de valores distintos fora de zero e um. Congelada por causa de OP-117, que mediu a ausencia dela nos bundles anteriores. Entidade ausente de propriedade.md, logo o legado e autoritativo com certeza |
-| STV-PROVA-ORBITAS-4-2-POLINOMIAIS | legacy/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md | d2aff43b111405261d453a540321757e5a96045ba5d87fe3cd904b4ef6a23a48 | precedente de METODO, e o CONFLITO 2: o lab ja classificou orbitas de OUTRO universo (512 mascaras, 9 fatores em x, y, z) pelo eixo polinomial em p. rep 219 e rep 252 la nao sao orbita 219 nem 252 aqui |
-| STV-PROVA-ORBITAS-4-2-U | legacy/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_u_restantes_v1.md | 87ec4b7b1955c07daa89b423fa2d403439fc67147e7aba5694425503a8c102d4 | o outro lado do mesmo precedente: orbitas do universo de 512 mascaras com termo u na forma fechada. rep 221 la e objeto DIFERENTE de orbita 221 aqui, e a colisao de numeral tem de ser lida antes de cruzar as duas |
+| RC-T-053 | research/revisoes/RC-T-053-o-veredito-inconclusivo-repousa-numa-ambiguidade-que-a-propr.md | 1f314c362082b69586522e498f036a1667ee26876746edbc2ca0f727ce8111e1 | parecer ABERTO, severidade maior, contra a tarefa-mae. E o CONFLITO 1: a base de todo T_O deste bundle esta sob parecer nao resolvido |
+| OP-239 | research/oportunidades/OP-239-a-tarefa-md-de-t-075-declara-que-as-29-orbitas-sobreviventes.md | 6ae846c95625b8dbcd442cdf769db2fb8f6281c3ce118039a09235aa03fbf1b5 | mediu que a forma fechada declarada para as 29 vale para 24, e nomeia as 5 pela primeira vez. E a origem do numero 24/5 |
+| OP-250 | research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi.md | 57e1e13840f9f753f2cfe45dbd73aee8189cb86010458e6e87588739778e134f | o CONFLITO 3: T_O e soma sobre os membros da orbita, logo T_O e o tamanho da orbita vezes W(p) por construcao, e o objeto por orbita e W e nao T_O |
+| OP-247 | research/oportunidades/OP-247-o-portao-de-precedencia-da-montagem-mede-simbolo-e-a-colisao.md | 31264ba869e503f9a3579089c52613b3f888c5f1d7a0e79b8ecd759e15717a08 | o portao de precedencia mede simbolo e nao forma. E o CONFLITO 4, e a razao de o portao desta montagem ter sido corrido por constante exata |
+| OP-236 | research/oportunidades/OP-236-as-duas-leituras-do-controle-anti-r-13-discordam-em-36-candi.md | 1ecdba6d9a2bab4ff895697e190a0331361d2bfcb950ca76714e4716fb972eee | as duas leituras do controle anti-R-13 discordam em 36 candidatos e nenhuma fonte arbitra. Importa porque o bloco (F) deste bundle e a saida desse controle |
+| OP-235 | research/oportunidades/OP-235-o-segundo-ramo-do-criterio-de-morte-de-t-053-e-insatisfazive.md | cc30d90841f0748b856b30005058447e2e7ff217e92287a11475e641807c9d73 | a classe ramo de criterio de morte insatisfazivel por construcao, medida em T-053. O executor deve conferir o criterio DESTA tarefa contra ela antes de comecar |
+| OP-249 | research/oportunidades/OP-249-a-allowlist-da-outbox-nega-os-artefatos-que-o-pacote-minimo-.md | c1daba1d5979e7e7d8d1ace5d69bcf48e2d676ad49a5a2f283962c98f7026f47 | a allowlist da outbox nega codigo e tabelas. Congelada porque esta montagem a contorna pelo front matter e o executor precisa saber por que os dois nomes de arquivo sao fixos |
+| STV-ESTADO | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado.md | 640903a2b55f3e82f26833d36961e88c60563b832bcca1890ddebc773ab93227 | o estado do lab que produziu o universo de orbitas, com o portao de precedencia que ele proprio correu em 01/ago. Fase preparada em propriedade.md, logo o lado legado e o autoritativo |
+| STV-AUDITORIA-QUADRATICA-C4-GAMMA | fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/auditoria_classificacao_quadratica_c4_gamma.py | ac77d54170642b8eceb82171d1ff28f33837cce27d3305b81e838996e64dc602 | a fonte primaria dos 14 fatores e do grupo: gate_orbitas_s1_311.js copiou dele all_factors, transform_factor e classify_pair VERBATIM. Da a semantica que a copia em JS nao da — A(i,0) e x_i, A(i,1) e x_i menos 1, E(i,j) e x_i menos x_j, sobre quadruplas de valores distintos fora de zero e um. Congelada por causa de OP-117, que mediu a ausencia dela nos bundles anteriores. Entidade ausente de propriedade.md, logo o legado e autoritativo com certeza |
+| STV-PROVA-ORBITAS-4-2-POLINOMIAIS | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md | d2aff43b111405261d453a540321757e5a96045ba5d87fe3cd904b4ef6a23a48 | precedente de METODO, e o CONFLITO 2: o lab ja classificou orbitas de OUTRO universo (512 mascaras, 9 fatores em x, y, z) pelo eixo polinomial em p. rep 219 e rep 252 la nao sao orbita 219 nem 252 aqui |
+| STV-PROVA-ORBITAS-4-2-U | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_u_restantes_v1.md | 87ec4b7b1955c07daa89b423fa2d403439fc67147e7aba5694425503a8c102d4 | o outro lado do mesmo precedente: orbitas do universo de 512 mascaras com termo u na forma fechada. rep 221 la e objeto DIFERENTE de orbita 221 aqui, e a colisao de numeral tem de ser lida antes de cruzar as duas |
+| RC-T-077 | research/revisoes/RC-T-077-a-anomalia-a2-le-como-dois-eixos-independentes-o-que-e-um-so.md | 7ce23cbf4441f87cf806ce11bc220ab5551f7612d382d3da1d2c8914df94d705 | o parecer de merito ABERTO contra a entrega anterior desta mesma tarefa, severidade maior, por agente-3. Entra porque a devolucao formal do evento 000010 vincula quatro consertos nomeados nele e o conserto e do executor: sem o parecer congelado, a etapa 1 estaria consertando de memoria. Traz tambem a reproducao independente que o revisor correu (script proprio, sem reusar analise.js) |
 
 ## Exclusoes
 
@@ -553,7 +663,10 @@ rho(c4(P_p)) = (p^2 - 20p + 81)/2     rho(familia A) = 2     rho(familia B) = 0
 | research/tarefas/T-053/outbox/tabelas/hist_sinais_p*.csv | 20 histogramas somando cerca de 5 MB, acima do teto de 1.000.000 B sozinhos. T-077 nao reenumera padrao de sinal: parte de rotulos por orbita ja medidos. Excluidos por decisao, e nao por lacuna |
 | research/tarefas/T-053/bundle/ | o bundle da tarefa-mae. As saidas dela que importam estao congeladas por caminho proprio ou vao verbatim; congelar o bundle inteiro duplicaria fontes e traria as normas duas vezes |
 | research/tarefas/T-075/outbox/codigo/verifica.js e research/tarefas/T-075/outbox/tabelas/saida_verificacao.txt | as duas fontes executaveis de T-075. Nao sao congelaveis pelo resolvedor (OP-141, OP-174) e T-077 nao reexecuta a algebra de T-075: o que ela precisa daquele resultado sao as duas familias, que vao verbatim no bloco (N) |
-| legacy/labs/sato_tate_vertical_cliques/teorias/ (241 dos 243 arquivos) | varridos por constante exata nesta montagem (16128, 16213, 2879, 2837, 271, rep0x, orbita_28, orbita_221, orbita_226, orbita_550, orbita_563): ZERO arquivos com hit. Os dois congelados entraram por precedente de METODO e nao por hit de constante. Excluir os outros 241 e decisao registrada, nao lacuna |
+| fontes-legadas/labs/sato_tate_vertical_cliques/teorias/ (146 dos 148 arquivos presentes hoje) | varridos por constante exata nesta remontagem com portao-precedencia.js (16128, 16213, 2879, 2837, 271, rep0x, orbita_28, orbita_221, orbita_226, orbita_550, orbita_563), controle nomeado R-13::fontes-legadas/brain/.research/RETRACTIONS.md PASSOU, 149 arquivos varridos, 1 hit e ele e a propria linha de R-13 ja congelada: ZERO hits nas 148 teorias. O denominador MUDOU desde 20/ago, e a mudanca fica declarada: a montagem antiga varreu 243 arquivos em legacy/, e fontes-legadas/ guarda somente as origens declaradas em propriedade.md, hoje 148. Ausencia medida sobre 148 nao e ausencia medida sobre 243, e nao afirmo a segunda. Os dois congelados entraram por precedente de METODO e nao por hit de constante |
+| research/revisoes/RC-T-053-r2-a-reentrega-desobedeceu-a-letra-da-devolucao-000016-e-estava.md | segundo parecer contra a tarefa-mae, criado depois da montagem de 20/ago: severidade menor, estado aberta, e T-053 esta concluida. Nao entra porque nao toca o objeto de T-077 (mede obediencia da reentrega de T-053 a letra da devolucao 000016, nao os rotulos por orbita), e declara-lo aqui e o registro de que a montagem o viu e decidiu |
+| research/tarefas/T-077/outbox/ (resultado.md, propostas.md, codigo/analise.js, tabelas/saida_analise.txt) | a entrega anterior desta MESMA tarefa. Nao entra no bundle porque nao e fonte: e a area de escrita do executor, viva e editavel na etapa 1. Congela-la dentro do bundle criaria dual-write do mesmo artefato (bundle congelado contra outbox viva) e a etapa 1 nao saberia qual manda |
+| research/tarefas/T-053/outbox/tabelas/hist_sinais_p*.csv (20 arquivos), saida_anomalia_36.txt e demais saida_*.txt fora do bloco (M) | os 20 histogramas somam cerca de 5 MB, acima do teto de 1.000.000 B sozinhos, e T-077 nao reenumera padrao de sinal. As saidas .txt restantes da outbox de T-053 ficam fora pelo mesmo motivo do bloco (M): so as linhas que a tarefa cita entram verbatim. Excluidos por decisao, e nao por lacuna |
 
 ## Referencias nao resolvidas
 

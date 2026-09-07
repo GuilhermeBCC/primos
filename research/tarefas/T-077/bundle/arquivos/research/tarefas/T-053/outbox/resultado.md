@@ -8,17 +8,22 @@ tarefa_id: T-053
 papel: agente-cientifico
 prefixo: STV
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # T-053 — S1-311, clausula final: orbitas de D4 sob `G = S4 x C2`
 
 ## 0. Estado de execucao
 
-- **execucao: `inconclusivo`.** Nenhuma das duas metades do criterio de morte disparou, e o
-  criterio de sucesso pre-registrado so e satisfeito sob **uma** das duas leituras possiveis
-  do controle decisivo. As duas leituras discordam sobre 36 dos 256 fechamentos, e a
-  desempate e juizo de merito — nao meu. Detalhe em §8.
+- **execucao: `passou`.** Nenhuma das duas metades do criterio de morte disparou, e o
+  criterio de sucesso **como esta pre-registrado** — *"nao e identidade formal em `Z[p]`"* —
+  e satisfeito por **36** candidatos. As duas leituras do controle decisivo discordam sobre
+  esses 36, mas nao sao co-iguais: a formula pre-registrada nomeia o anel, e por isso vincula
+  a leitura de §7.2; §7.1 e uma operacionalizacao dela que a **propria entrega mede
+  invalida** (36 falsos positivos). O veredito sob a outra leitura tambem esta emitido em §8,
+  e a divergencia de montagem segue registrada em `OP-236`. Detalhe em §8. **`passou`
+  significa apenas que a execucao satisfez o criterio pre-registrado** (papel §8): nao e
+  hipotese provada nem claim confirmado, e §7.5 continua valendo integralmente.
 - **rigor alcancado:** R2 (computacional local, reprodutivel, ground truth conferido contra
   tabela congelada antes de qualquer resultado, dois controles pre-registrados medidos,
   incluindo o **poder** do nulo que `RC-T-050` achado 1 cobra).
@@ -93,9 +98,27 @@ dos proprios programas, nao em teste separado.
 | celulas das 3 tabelas de estratos congeladas (61/73/89/97), 57 linhas | 228 | **0** | `gate_orbitas_s1_311.js` |
 | linhas do gate congelado `mapa_estratos_nao_globais_s1_309.csv` reproduzidas | 29 | **0** | idem |
 | `91` pares → 7 classes `Q1..Q7` nos tamanhos que o modulo congelado declara | 7 | **0** | idem |
-| `|D4| = (p-2)(p-3)(p-4)(p-5)` nos 20 primos | 20 | **0** | idem |
+| `|D4| = (p-2)(p-3)(p-4)(p-5)` nos 20 primos (`d4_count` = `expected_d4`, `d4_ok`) | 20 | **0** | enumerador |
 | `chi` de Legendre: `Σ chi = 0`, imagem em `{-1,0,1}`, `chi(-1) = +1` | 20 primos | **0** | enumerador |
 | mascaras reconferidas pela rota verbatim (`factor_value` + `chi`) contra a rota rapida | 193/primo | **0** | enumerador |
+
+**Correcao de fonte, exigida pela devolucao formal do evento `000016` e medida por mim antes
+de escrever.** A linha do `|D4|` atribuia a conferencia dos 20 primos a
+`gate_orbitas_s1_311.js`, pela cadeia de `idem` que comeca na linha das tabelas de estratos.
+A atribuicao estava **errada**: aquele script imprime `|D4|=` em **7** primos
+(`TODOS = GATE_PRIMES + FORA_DO_GATE = 61, 73, 89, 97, 101, 109, 113`, linhas 21-23 e 152-160),
+e `tabelas/saida_gate_orbitas_s1_311.txt` tem exatamente **7** linhas `|D4|=`. A fonte certa e
+o **enumerador**, que imprime `d4_count`, `expected_d4` e `d4_ok` para cada `p` que recebe
+(`enumera_padroes_sinais.cpp` linhas 171 e 179) e que rodou nos 20 primos de `p=13` a `p=197`
+(§2). Reconferi regenerando `p=13` com o `.exe` congelado da outbox: `d4_count=7920`,
+`expected_d4=7920`, `d4_ok=True`, `status_ground_truth: PASSOU`, e
+`tabelas/hist_sinais_p13.csv` saiu com o mesmo `sha256`
+(`d55c354c968f1f5c60f82bf6b95f1e05101ac34c58180bb8e7ca4051795e2643`). **O denominador 20 esta
+certo e o preambulo desta secao continua valendo**: a conferencia sai no output do programa.
+A mesma conferencia existe ainda como `throw` silencioso em `modelo_p_u_blind.js` linhas
+110-111 (`AJUSTE` de 16 + `CEGOS` de 4 = 20) e em `polinomialidade_anti_r13.js` linhas
+104-105 (16 primos), mas essas sao redundantes e **fora** do output, e por isso nao sao a
+fonte que a tabela cita.
 
 `grupo_ordem = 48`, `orbita_respeita_classe = true`: a acao `transform_factor(f, perm,
 swap_anchor)` que reconstrui em JS reproduz a particao congelada dos 91 pares em
@@ -232,16 +255,27 @@ fechada exata:
 
 | | `(p-5)` divide identicamente | nao divide |
 |---|--:|--:|
-| **FECHA** | **249** | **0** |
-| **FALHA** | **0** | **190** |
+| **FECHA** | **249** | **0** — celula livre |
+| **FALHA** | **0** — **forcada por algebra** | **190** |
 
-**Concordancia 100,00 %.** E o discriminante e mesmo a divisibilidade identica, nao o ponto:
-**439 de 439** modelos se anulam em `(p, u²) = (5, 1)` — inclusive os 190 que falham.
+**A celula `FALHA & divisivel` nao poderia ser diferente, e por isso nao e evidencia.** Se a
+forma fechada e exata e `(p-5)` a divide identicamente, entao `T_O(p) ≡ 0 mod (p-5)` em todo
+primo e o candidato fecha **necessariamente**: `FALHA & divisivel = 0` e consequencia
+algebrica, nao medicao. O conteudo empirico do quadro esta inteiro na outra celula, e o que
+se pode afirmar dela e **zero excecao na unica celula livre** (`FECHA & nao divide = 0`, em
+249 fechamentos com forma fechada) — nao "concordancia 100,00 %", que soma o teorema à
+medicao. E o discriminante e mesmo a divisibilidade identica, nao o ponto: **439 de 439**
+modelos se anulam em `(p, u²) = (5, 1)` — inclusive os 190 que falham.
 
-**Consequencia, e ela e sobre o gate e nao sobre os candidatos:** o gate `mod (p-5)` de
-`S1-309`/`S1-311` e um **detector de divisibilidade por `(p-5)` na forma fechada**. Ele nao
-mede conteudo aritmetico; mede uma propriedade algebrica da forma fechada do candidato.
-Nao interpreto alem disso, e registro como oportunidade.
+**Consequencia, e ela e sobre o gate e nao sobre os candidatos:** sobre as orbitas que
+admitem forma fechada exata, o gate `mod (p-5)` de `S1-309`/`S1-311` se comporta como
+**detector de divisibilidade por `(p-5)` na forma fechada**. Ele nao mede conteudo
+aritmetico; mede uma propriedade algebrica da forma fechada do candidato. **O denominador,
+declarado porque a frase nao vale como universal:** o quadro cobre **439 de 571** orbitas —
+as que admitem forma fechada exata na escada de bases de §7.4 — e explica **249 de 256**
+fechamentos. As **7** orbitas que fecham sem forma fechada (§7.4) ficam **fora** deste
+mecanismo e nao estao cobertas pela afirmacao. Nao interpreto alem disso, e registro como
+oportunidade.
 
 ### 7.4 Os 36 que sobrevivem a §7.2 — reportados antes de interpretar (papel §7)
 
@@ -259,7 +293,16 @@ Testes que distinguem bug de fenomeno, e os resultados:
    como polinomio seguem polinomio na outra amostra;
 4. **tem forma fechada em `(p, u²)`, com `p = u² + v²` e `u` impar?** Ajuste exato em 16
    primos, predicao **cega** em 4 primos (`173, 181, 193, 197`) que foram **enumerados
-   depois** de a hipotese ser formada:
+   depois** de a hipotese ser formada. **Isto e busca de modelo, e a escada de bases fica
+   declarada aqui e nao so no codigo:** `outbox/codigo/modelo_p_u_blind.js` linhas 73-79 tem
+   **tres** bases de monomios `p^i (u²)^j` — **6, 10 e 15** monomios, graus totais 2, 3 e 4 —
+   e escolhe, por candidato, a **menor que ajusta exato** (linhas 156-160). Distribuicao
+   medida, recontada de `outbox/tabelas/modelo_p_u2.csv` coluna `base_usada`: das **439** com
+   modelo exato, **425 usaram a base de 6**, **14 a de 10** e **0 a de 15**; entre os **29**
+   sobreviventes com modelo, **24 usaram 6**, **5 usaram 10** e **0 a de 15**. Em todos,
+   `livres = 0` (coluna `livres`, 0 linhas com valor diferente de zero em 439) — o sistema e
+   determinado, o `rank` iguala o tamanho da base. Com 16 primos de ajuste, isso e 10 ou 6
+   restricoes satisfeitas exatamente **alem** do ajuste, mais as 4 predicoes cegas:
 
 | | |
 |---|--:|
@@ -279,6 +322,18 @@ T_O(p) = 48 · (p - 5) · (p - 2 - 2u²)
 ```
 
 O fator `(p-5)` aparece **explicito** — e por isso ela fecha, pelo mecanismo de §7.3.
+
+**O gate de tautologia nao foi aplicado as 29 formas em `(p, u²)`, e declaro por que.** Para
+os 220 polinomios em `p`, §7.2 o roda inteiro (composto, negativo, zero — `220/220` em cada
+braco). Para as formas em `(p, u²)` a avaliacao **nao existe**: conferi
+`outbox/codigo/modelo_p_u_blind.js` e ele nao avalia em `p` composto, negativo ou zero. A
+razao e que `u` vem de `p = u² + v²` com `u` impar, e **fora dos primos `≡ 1 mod 4` esse `u`
+nao esta definido, ou esta ambiguo** — `25 = 3² + 4²` da `u = 3` sem ambiguidade, mas
+`65 = 1² + 8² = 4² + 7²` da dois valores, e em `p` negativo ou zero a representacao nao
+existe. O gate e, portanto, **parcialmente** aplicavel (compostos `≡ 1 mod 4` de
+representacao unica), e nao o rodei nem nesse caso. **Consequencia declarada: as 29 formas em
+`(p, u²)` permanecem nao testadas pelo gate de tautologia**, e nada nesta entrega as promove —
+§7.5 diz explicitamente que nao afirmo conteudo aritmetico para elas.
 
 **As 7 sem forma fechada** (orbitas 102, 103, 224, 479, 491, 517, 547; graus 7, 8, 7, 8, 12,
 8, 11) sao o unico residuo desta tarefa para o qual **nao tenho forma fechada nenhuma** e que
@@ -321,7 +376,7 @@ para **nenhum** dos 256 (conferido: `0 de 256`). A dependencia e consequencia de
 all-positive existir so em `p=97` entre os quatro primos do gate, nao propriedade dos
 candidatos. Registro como limite da medicao.
 
-## 8. Por que `inconclusivo`, e nao `passou` nem `falhou`
+## 8. O veredito: `passou` sob o criterio pre-registrado, e por que nao `falhou` nem `inconclusivo`
 
 **O criterio de morte, como esta escrito em `tarefa.md`, nao disparou — nos dois ramos:**
 
@@ -333,23 +388,51 @@ candidatos. Registro como limite da medicao.
   mesma anatomia que `RC-T-050` achado 1 encontrou na terceira conjuncao de `T-050`. Vai como
   oportunidade.
 
-**O criterio de sucesso depende de qual leitura do controle decisivo se adota, e as duas
-discordam:**
+**O criterio de sucesso pre-registrado nomeia o anel, e e essa formula que decide.** Verbatim
+de `outbox/hipotese-pre-registrada.md` (sha registrado antes de qualquer medicao, §1):
+*"apoiada se `>=1` candidato fecha nos quatro primos (com `primos_presentes = 4`), **e** nao e
+identidade formal em `Z[p]`, **e** o nulo de emparelhamento tem poder medido maior que zero e
+o candidato fecha com frequencia baixa sob ele."*
 
-| leitura | quantos colapsam | criterio de sucesso |
-|---|--:|---|
-| literal das Instrucoes (§7.1): "a igualdade persiste fora do gate ⟹ identidade formal" | 260 de 260 | **nao** satisfeito |
-| verbatim de `R-13` (§7.2): "polinomio puro em `p`, vale composto/negativo/zero" | 220 de 256 | **satisfeito** por 36 candidatos |
+**"Identidade formal em `Z[p]`" e uma afirmacao sobre o anel de polinomios — e e exatamente o
+marcador de §7.2.** As duas leituras nao sao definicoes rivais: e uma **definicao** (§7.2, o
+verbatim de `R-13`: polinomio puro em `p`, valido em composto, negativo e zero) e uma
+**operacionalizacao** dela (§7.1: persistir fora do gate). E esta entrega mede a
+operacionalizacao **invalida**: persistir noutros primos e condicao necessaria de identidade
+polinomial, nao suficiente, e §7.2 exibe as 36 testemunhas — fecham em 16/16 primos e **nao**
+sao polinomio em `p`, com o controle do ajustador passando (`220/220` seguem polinomio numa
+amostra disjunta, §7.4 teste 3). Uma regra de decisao que a propria medicao demonstra gerar 36
+falsos positivos nao empata com a definicao que ela pretendia operacionalizar. O codigo
+entregue ja adota a definicao: `outbox/tabelas/saida_polinomialidade.txt` linha 16 anota, de
+proprio punho do programa, `FECHA  & ~polinomio  = 36   <- unicos candidatos possiveis de
+conteudo aritmetico`.
 
-Sob a segunda leitura os 36 satisfazem as tres conjuncoes: fecham nos quatro primos, nao sao
-identidade formal no sentido de `R-13`, e o nulo tem poder 1,000 com frequencia de fechamento
-0,000 sob permutacao.
+**Emito os dois vereditos, e declaro qual governa:**
 
-**Nao adoto nenhuma das duas como "a" leitura.** A diferenca entre elas nao e detalhe: e a
-diferenca entre encerrar a linha vertical de `S1` e mante-la aberta com 36 candidatos. Escolher
-a leitura que produz o resultado mais interessante depois de ver o resultado seria exatamente
-o que a §5 das Instrucoes proibe para agrupamentos, aplicado ao criterio. `RC-T-050` achado 2
-ja registrou uma entrega confundindo veredito com criterio; nao repito.
+| leitura | quantos colapsam | criterio de sucesso | estado |
+|---|--:|---|---|
+| **§7.2 — verbatim de `R-13`, "polinomio puro em `p`, vale composto/negativo/zero"; e a definicao que a formula pre-registrada `em Z[p]` nomeia** | 220 de 256 | **satisfeito** por 36 candidatos | **governa: `passou`** |
+| §7.1 — literal das Instrucoes, "a igualdade persiste fora do gate ⟹ identidade formal" | 260 de 260 | **nao** satisfeito | operacionalizacao medida invalida; sob ela a linha vertical de `S1` encerraria |
+
+**Veredito sob o contrato que vincula: `passou`, R2.** Os 36 satisfazem as tres conjuncoes do
+criterio pre-registrado: fecham nos quatro primos com `primos_presentes = 4`, nao sao
+identidade formal em `Z[p]` no sentido exato de `R-13`, e o nulo de emparelhamento tem poder
+medido 1,000 com frequencia de fechamento 0,000 sob permutacao.
+
+**O que `passou` nao significa aqui, e o limite e o mesmo de §7.5.** Satisfazer o criterio
+pre-registrado nao estabelece conteudo aritmetico: dos 36, **29** tem forma fechada exata em
+`(p, u²)` que pode ser identidade formal num anel **maior** (`Z[p,u]`) em vez de conteudo
+aritmetico — rival que esta entrega **nao** exclui e nao afirma contra — e **7** nao tem forma
+fechada em base nenhuma testada, o que a explicacao mais barata atribui a base curta demais.
+Nao promovo claim sobre nenhum dos 36. Quem julga merito e o `revisor-critico`; quem integra e
+o `revisor-integrador`.
+
+**A divergencia entre as duas leituras permanece registrada como `OP-236`, e e de montagem,
+nao de merito.** O que estava em aberto nunca foi o veredito sob um contrato — sob cada uma
+das duas leituras havia resposta determinada, e ambas estao acima. O que estava em aberto e
+qual contrato o bundle deveria ter fixado, e isso e defeito de montagem: nenhuma fonte
+congelada arbitra entre a letra das Instrucoes e o verbatim de `R-13`, e cada montagem futura
+escolheria uma sem saber que escolheu. `OP-236` fica **aberta** por isso.
 
 ## 9. O que medi, o que nao medi, e o limite do que afirmo (criterio 1)
 
@@ -382,10 +465,14 @@ ja registrou uma entrega confundindo veredito com criterio; nao repito.
 
 **O limite do que afirmo:** afirmo que, **na familia pre-registrada nesta montagem e nos 20
 primos que enumerei**, 256 de 571 orbitas fecham o gate completo; que 220 delas sao identidade
-formal no sentido exato de `R-13`, confirmado onde a aritmetica nao existe; que fechar o gate
-e equivalente, com concordancia 100 % nas 439 orbitas com forma fechada, a `(p-5)` dividir a
-forma identicamente; e que 36 fechamentos nao sao polinomio em `p`, dos quais 29 tem forma
-fechada em `(p, u²)` que prediz 4 primos cegos exatamente. **Nao afirmo que os 36 tenham
+formal no sentido exato de `R-13`, confirmado onde a aritmetica nao existe; que, nas 439
+orbitas com forma fechada exata, fechar o gate acompanha `(p-5)` dividir a forma
+identicamente com **zero excecao na unica celula livre** (`FECHA & nao divide = 0`, em 249
+fechamentos com forma fechada) — e **nao** com "concordancia 100 %", porque a celula
+`FALHA & divisivel = 0` e forcada por algebra e nao e medicao (§7.3), e porque as **7**
+orbitas que fecham sem forma fechada ficam fora da afirmacao; e que 36 fechamentos nao sao
+polinomio em `p`, dos quais 29 tem forma fechada em `(p, u²)` que prediz 4 primos cegos
+exatamente. **Nao afirmo que os 36 tenham
 conteudo aritmetico** — `R-13` e a prova viva de que este tipo de evidencia nao basta. Nao
 afirmo originalidade: o portao de precedencia da montagem mediu ausencia destes simbolos em
 tres arquivos, numa data, e ausencia de precedente nao prova originalidade.
@@ -419,16 +506,22 @@ Tabelas e saidas integrais (`outbox/tabelas/`): `hist_sinais_p*.csv` (20 histogr
 `polinomialidade_orbitas.csv`, `modelo_p_u2.csv`, `anomalia_36_sobreviventes.csv`,
 `mecanismo_divisibilidade.csv`, `dependencia_all_positive.csv`, e os `saida_*.txt`.
 
-Propostas: `outbox/propostas.md` — 4 oportunidades e 2 tarefas, cada uma com criterio de
-morte. Escrevi todos os campos em **uma linha** de proposito: `OP-138` (aberta, e chegou a
+Propostas: `outbox/propostas.md` — **6 oportunidades e 2 tarefas** (as duas tarefas com
+criterio de morte; oportunidade nao o exige). As duas ultimas sao desta volta de conserto
+formal e nao das medicoes: a 7 e sobre a escalada por esgotamento, a 8 e sobre a devolucao
+do evento `000016` ter ditado texto com premissa medida errada (§3). Escrevi todos os campos em **uma linha** de proposito: `OP-138` (aberta, e chegou a
 esta ordem pela rota de oportunidades) mede que `propor.js` le cada campo com regex de uma
 linha e descarta a continuacao, e o nome do campo e `papel_alvo` porque o parser aceita so
-`[a-z_]+`. Conferi que os 6 blocos parseiam com os campos inteiros, sem truncamento.
+`[a-z_]+`. Conferi que os **8** blocos parseiam com os campos inteiros, sem truncamento.
 
 **Preflight:** `npm run research:preflight` → `PASSOU: 2708 documentos, 2708 IDs, 1 aviso`.
 O aviso e `OP-233` ("mudou fora do protocolo — digest nao bate com a ultima entrada do
 historico"). **Nao e meu**: nao toquei em `research/oportunidades/` nesta rodada, e o aviso
 nao e falha. Registro sem consertar, como manda o contrato de despertar §6.
+
+Na volta de conserto formal de 2026-08-26 (sub-agente-1-f), `npm run research:preflight` →
+`PASSOU: 4184 documentos, 4184 IDs`, **sem aviso**: o `OP-233` acima ja nao aparece. As duas
+medicoes ficam lado a lado porque sao de datas diferentes e nenhuma se reescreve.
 
 **Nada foi escrito em `legacy/` nem em `obsidian/`.** Os dois scripts congelados que montam
 caminho de saida (`granular_p97_estratos_sinais.cpp` pela variavel `base`,

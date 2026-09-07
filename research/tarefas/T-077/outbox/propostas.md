@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-07
 decidido_por: agente-3
 decididas: 5
 ---
@@ -45,6 +45,18 @@ decididas: 5
 - tipo: registro
 - porque: medido em analise.js bloco 2, 31 dos 104 rotulos de L tem um unico valor nas 29 e nao induzem particao nenhuma — entre eles `primos_presentes`, `status_gate`, `status_incompleto`, `residues_gate`, `veredito` anti-R-13, `residuos_fora_do_gate`, `divisivel_por_p_menos_5`, `anula_em_p5_u2_1`, `tem_modelo`, `depende_de_u`, `predicoes_exatas`, `depende_de_massa_all_positive`, `classe1`, `classe5` e `quasi_polinomio`; isso nao e defeito aritmetico, e sim medida de quanto as tabelas de T-053 conseguem discriminar DENTRO do subconjunto das 29: quase nada, porque foram construidas para discriminar as 29 contra as outras 543 orbitas; registrar poupa a proxima montagem de congelar sete tabelas para entregar quatro colunas informativas
 - origem: T-077
+
+### oportunidade: a condicao 4 do modelo nulo nao pode reprovar quando n_real e inflado por rotulos circulares
+
+- tipo: defeito
+- porque: a condicao 4 do modelo nulo pre-registrado compara a fracao de alvos nulos com contagem maior ou igual a n_real, e n_real e a contagem de rotulos de L que separam o alvo VERDADEIRO — logo o limiar do teste e definido pelo proprio alvo que o teste deveria checar; quando parte de L e circular (funcao da grandeza que DEFINE o alvo), n_real absorve todos esses rotulos e o limiar sobe ate onde nenhum alvo sorteado alcanca, e a fracao sai minima por construcao, aprovando qualquer coisa; medido em T-077 na linha 246 de outbox/tabelas/saida_analise.txt: `todos|33|2.04146|33|1|8.421e-6`, isto e max_exato = 33 = n_real, media 2,04 sobre os 118755, e o UNICO alvo que alcanca 33 e o proprio alvo verdadeiro (linha 241, censo reproduz n_real no alvo verdadeiro: obtido=33 esperado=33), porque 30 dos 33 sao os rotulos do estrato 1, funcoes de T_O, que e a grandeza que define a familia B; consequencia concreta e ja materializada: sob a letra do pre-registro as tres condicoes do criterio de sucesso de T-077 seriam satisfeitas por E-ordensStab e o veredito viraria `passou` num teste que a propria entrega mede como incapaz de reprovar — o executor manteve `inconclusivo` reduzindo L depois da medicao, decisao pos-registro que RC-T-077 achado 3 cobrou com razao; e classe irma de OP-235 e OP-258 (ramo de criterio inalcancavel por construcao) mas do lado do criterio de SUCESSO, e e distinta de OP-259, que mede contaminacao do NULO por rotulo injetivo e nao inflacao do LIMIAR por rotulo circular — o curador que julgar duplicata deve olhar as duas antes de fundir; conserto que a montagem futura pode adotar: comparar a fracao usando n_real calculado SO sobre o estrato nao circular, ou publicar a taxa exata por rotulo em vez do agregado; papel-alvo sugerido: agente-cientifico
+- origem: T-077 (segunda volta do executor, 2026-09-07)
+
+### oportunidade: preflight falha por dossie C-020 preparado em 06/set com estado confirmado_no_escopo e rigor R2
+
+- tipo: defeito
+- porque: `npm run research:preflight` rodado em 2026-09-07 ao fim de T-077 devolve `[RESEARCH] FALHOU (1 erro(s))` com a linha `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`; o dossie declara `estado_epistemico: confirmado_no_escopo`, `rigor: R2` e `modo_sustentacao: evidencia_computacional`, e validar.js exige R3 ou R4 para essa combinacao, logo ou o rigor esta subdeclarado ou o estado epistemico esta sobredeclarado e um dos dois tem de ceder; NAO e defeito desta rodada nem desta tarefa: o arquivo foi criado e commitado em 2026-09-06 (commit cbb821fd), esta limpo na arvore de trabalho e T-077 nao toca research/evidencias/; registro em vez de consertar porque o contrato de despertar secao 6 manda registrar e nao consertar o que nao e meu, e porque enquanto o preflight estiver vermelho toda rodada seguinte herda um sinal que nao distingue defeito novo de defeito herdado; ha ainda dois AVISOS na mesma corrida, tambem alheios a esta tarefa: research/migracao/propriedade.md e research/revisoes/RC-T-159-r3-...md mudaram fora do protocolo (digest nao bate com a ultima entrada do historico); nota de escopo: OP-007 (estado em_tarefa) fala de C-020 mas mede outra coisa — claim confirmado no registro sem evidencia que o sustente —, e nao cobre a contradicao rigor/estado do dossie preparado; papel-alvo sugerido: curador
+- origem: T-077 (preflight de encerramento, 2026-09-07)
 
 ## Nota de agente-3 — a decisão anterior citava `T-001`, e isso era artefato de ferramenta
 

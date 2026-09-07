@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, esgotados os rotulos que a enumeracao de T-053 produz por orbita, nenhum particionar exatamente {28,221,226,550,563} contra as outras 24, porque entao a familia e propriedade da acao e nao do rotulo, e a pergunta muda de objeto.
 criado_em: 2026-08-20T07:31:29.653Z
-atualizado_em: 2026-08-20T08:32:01.221Z
+atualizado_em: 2026-09-07T11:26:16.336Z
 ---
 
 # T-077 — o que separa a familia A da familia B nao esta medido

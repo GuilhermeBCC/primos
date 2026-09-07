@@ -1,10 +1,10 @@
 ---
-id: bundle:6f74ca36-e461-4db6-9048-3febb3f0e324:instrucoes
+id: bundle:9fc56de2-b72f-4e27-9822-0557ab95f0d7:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:6f74ca36-e461-4db6-9048-3febb3f0e324
+gerado_por: agente-cientifico
+bundle_id: bundle:9fc56de2-b72f-4e27-9822-0557ab95f0d7
 ---
 
 # Instrucoes
@@ -32,6 +32,115 @@ CONFLITO 2 — colisao de numeral entre dois universos de orbita do MESMO lab. O
 CONFLITO 3 — a divisibilidade que T-075 estranhou nao e fenomeno. A anomalia A1 de T-075 registra como estranho que `|O|` divida `T_O` exatamente. A definicao congelada explica: `T_O` E a soma sobre os membros da orbita, e T-053 mediu `W` constante na orbita com zero violacoes em 114.688 pares. Logo `T_O = |O| * W(p)` por construcao. Isto e `OP-250` (aberta), congelada no bundle, e importa aqui porque significa que o objeto por orbita e `W(p)`, nao `T_O`: `T_O` carrega `|O|` como fator e `W(p)` nao. Se voce for procurar rotulo que separe familias, saiba de qual dos dois esta falando.
 
 CONFLITO 4 — o portao de precedencia deste projeto mede SIMBOLO e nao FORMA. `OP-247` (aberta, congelada) mediu isso em T-075. Corri o portao por termo exato (secao "PORTAO DE PRECEDENCIA" abaixo) e o registro do que encontrei esta em `prova-contexto.md`. Ausencia de precedente nao prova originalidade e voce nao deve trata-la assim.
+
+REMONTAGEM DE 2026-09-07 — O QUE MUDOU DESDE O BUNDLE DE 20/AGO, MEDIDO ANTES DE CONGELAR.
+
+Esta e a SEGUNDA montagem de T-077. A primeira congelou em 2026-08-20T08:41:53Z, a tarefa foi
+executada, entregue, teve merito julgado (`RC-T-077`, severidade `maior`, NAO bloqueante) e foi
+devolvida por defeito formal no evento `000010` com quatro consertos nomeados. Depois foi
+`bloqueada` por separacao (evento `000012`, `OP-383`) e destravada para `contexto_pendente` no
+evento `000013`. A entrega anterior segue na `outbox/` e NAO foi apagada.
+
+Conferi a deriva antes de refrescar hash nenhum (papel secao 0.1: "Nunca atualize o hash sem
+examinar a mudanca que ele passa a autenticar"). Das 48 linhas da tabela de Arquivos, 24
+conferem byte a byte com 20/ago e 24 derivaram; ZERO ausentes. O que a deriva significa, por
+grupo:
+
+1. O OBJETO CIENTIFICO NAO MUDOU, e esta e a medicao que decide se a entrega anterior ainda
+   vale. Os oito blocos de dados verbatim desta montagem — (A) `gate_orbitas_s1_311.csv`,
+   (B) `modelo_p_u2.csv`, (C) `anomalia_36_sobreviventes.csv`, (D) `polinomialidade_orbitas.csv`,
+   (E) `mecanismo_divisibilidade.csv`, (F) `anti_r13_orbitas.csv`,
+   (G) `dependencia_all_positive.csv`, (H) `gate_agrupamentos_orbitas_s1_311.csv` — foram
+   reconferidos linha a linha contra os CSV vivos da outbox de T-053: ZERO linhas do bloco
+   ausentes da fonte viva, nos oito. (C) e (H) sao integrais e continuam integrais (37 e 28
+   linhas, cabecalho incluso); os outros seis sao os subconjuntos das 29 sobreviventes dentro de
+   tabelas de 572, 572, 572, 572, 261 e 261 linhas. Os blocos (I), (L) e (M) — 65, 14 e 7 linhas
+   de codigo e saida — tambem reproduzem: zero linhas ausentes das fontes vivas. Nenhum rotulo
+   por orbita mudou de valor.
+
+2. `T-053` SAIU DE `em_revisao` PARA `concluida`, E `RC-T-053` ESTA `resolvida`. Isto derruba o
+   CONFLITO 1 desta montagem tal como ele foi escrito em 20/ago ("a base do objeto esta
+   em_revisao e tem parecer aberto contra si"). O que sobra do conflito, e continua de pe: existe
+   um SEGUNDO parecer, `RC-T-053-r2`, severidade `menor`, estado `aberta`, declarado nas
+   Exclusoes. E o veredito de T-053 mudou de `inconclusivo` para `passou` na volta de conserto de
+   26/ago — mudanca de LEITURA do criterio pre-registrado, nao de medicao: o diff contra a copia
+   congelada de 20/ago nao toca numero nenhum das tabelas de orbita, e o item 1 acima mede isso
+   independentemente. `T-075` tambem esta `concluida` e o `sha256` do resultado dela e
+   IDENTICO ao de 20/ago.
+
+3. A DERIVA DO REGISTRY LEGADO NAO TOCA ESTE OBJETO. `fontes-legadas/brain/REGISTRY.md` mudou em
+   3 linhas desde 20/ago (`C-020`, `C-097` dividido em `C-097` + `C-112` novo, `C-043`). Nenhuma
+   delas menciona orbita deste universo, `T_O`, a particao 24/5 nem as cinco excepcionais.
+   `C-087` (linha 136, orbita de Havel-Hakimi, objeto diferente) e `R-13` (linha 233) estao
+   inalterados, e `RETRACTIONS.md` e `STATE.md` conferem byte a byte com 20/ago.
+
+4. AS SEIS OPORTUNIDADES CONGELADAS MUDARAM DE ESTADO, E NENHUMA MUDOU DE CONTEUDO MEDIDO.
+   `OP-239`, `OP-247` e `OP-249` estao `encerrada`; `OP-235`, `OP-236` e `OP-250` estao `aceita`.
+   Todas estavam `aberta` em 20/ago. O diff de cada uma e front matter mais nota de decisao
+   datada; a medicao original de cada uma esta intacta. Consequencia para a etapa 1: onde o texto
+   desta montagem diz "OP-NNN (aberta)", leia o estado de hoje na copia congelada em
+   `arquivos/research/oportunidades/`. Os CONFLITOS 3 e 4 continuam valendo como fato medido —
+   encerrar a oportunidade nao desfaz a medicao dela.
+
+5. A DERIVA NORMATIVA E ESPERADA E NAO E DO OBJETO. Papeis, taxonomia, schemas, protocolos e
+   `MANIFESTO.md` mudaram porque o projeto mudou. O papel `agente-cientifico` congelado aqui e o
+   de HOJE, e e ele que vincula a etapa 1 — inclusive as secoes que nao existiam em 20/ago.
+
+PORTAO DE PRECEDENCIA — RECORRIDO NESTA REMONTAGEM, COM FERRAMENTA E CONTROLE NOMEADO.
+
+A montagem de 20/ago correu o portao por `node -e` com lista a mao. Esta correu por
+`research/ferramentas/portao-precedencia.js buscar`, que publica consulta efetiva e code points,
+falha se arquivo nao for UTF-8 e falha se um controle nomeado desaparecer. Comando:
+
+```
+node research/ferramentas/portao-precedencia.js buscar \
+  --termo 16128 --termo 16213 --termo 2879 --termo 2837 --termo 271 --termo rep0x \
+  --termo orbita_28 --termo orbita_221 --termo orbita_226 --termo orbita_550 --termo orbita_563 \
+  --em fontes-legadas/labs/sato_tate_vertical_cliques/teorias \
+  --em fontes-legadas/brain/.research/RETRACTIONS.md \
+  --controle "R-13::fontes-legadas/brain/.research/RETRACTIONS.md"
+```
+
+Resultado: `arquivos_varridos: 149`, controle `R-13` PASSOU, `total_hits: 1`, e o unico hit e
+a propria linha 21 de `RETRACTIONS.md` — `R-13`, ja congelada no bundle e ja lida como CONFLITO.
+ZERO hits nos 148 arquivos de `teorias/`.
+
+O denominador mudou e a mudanca nao pode ficar silenciosa. Em 20/ago a varredura cobriu 243
+arquivos sob `legacy/`; `legacy/` nao existe mais e `fontes-legadas/` guarda somente as origens
+DECLARADAS em `propriedade.md` — 148 arquivos em `teorias/` hoje. Portanto o negativo desta
+remontagem e "zero hits para estas 11 consultas nos 148 arquivos presentes em
+`fontes-legadas/.../teorias/` em 2026-09-07", e NAO "zero hits nos 243 de agosto" nem "zero
+precedentes". A afirmacao de 20/ago sobre 243 continua registrada no bundle antigo, com a data
+dela. Ausencia de precedente NAO prova originalidade, e o executor nao deve trata-la assim.
+
+O QUE A ETAPA 1 DESTA RODADA TEM DE FAZER, E A ORDEM IMPORTA.
+
+A entrega anterior nao foi anulada: teve merito julgado `maior`/nao bloqueante e foi devolvida
+por defeito FORMAL. A devolucao vincula o defeito demonstrado, nao uma redacao sugerida (papel
+secao 9.1). Entao:
+
+1. RECONFERIR ANTES DE REESCREVER. `outbox/codigo/analise.js` embute todo o dado verbatim e nao
+   abre arquivo nenhum. Rode-o e compare com `outbox/tabelas/saida_analise.txt`. Se a saida for
+   identica, a medicao anterior esta reproduzida e os numeros dela seguem validos sobre dados que
+   o item 1 acima ja provou inalterados. Se divergir, isso e o achado da rodada e vem antes de
+   qualquer conserto de texto;
+2. APLICAR OS QUATRO CONSERTOS do evento `000010`, conferindo cada um contra `RC-T-077`
+   congelado em `arquivos/research/revisoes/`: (i) secao 6/A2 e secao 8.3 devem dizer que
+   `|Stab| = 48/|O|` e o mesmo eixo reescrito, com novidade apenas na refinacao por ordens;
+   (ii) secao 4 deve usar 46 no censo de 118.755 ou restringir 68 aos 2.000 nulos;
+   (iii) secao 5.3 deve declarar que reduzir `L` foi decisao POS-medicao e que o `L` literal nao
+   dispara a condicao 4; (iv) secao 8.1 deve trocar "medicao independente" por "reconferencia
+   sobre a mesma implementacao congelada". Se algum conserto contrariar o que voce mediu, NAO
+   publique o erro: corrija o defeito que a evidencia sustenta e declare a divergencia com o
+   comando e o resultado (papel secao 9.1);
+3. REGISTRAR A ERRATA DE BASE. A entrega anterior declara dependencia de uma base `em_revisao`
+   com parecer aberto. Hoje `T-053` esta `concluida` e `RC-T-053` esta `resolvida`. Isso muda o
+   texto da dependencia, nao o resultado. Escreva como errata DATADA, sem reescrever a faixa
+   pre-registrada nem recalcular hash de faixa autenticada (papel secao 9.1);
+4. NAO REABRIR O ESCOPO. Nao ha rodada 3 de derivacao de rotulo. As duas rodadas
+   pre-registradas foram esgotadas e o veredito `inconclusivo` da entrega anterior nao esta em
+   disputa nesta rodada: o que esta em disputa e a redacao que o parecer demonstrou defeituosa.
+
 
 MODELO NULO — OBRIGATORIO, PRE-REGISTRADO, E A PARTE MAIS IMPORTANTE DESTAS INSTRUCOES.
 
@@ -480,4 +589,17 @@ familia B = {28, 221, 226, 550, 563}
 rho(c4(P_p)) = (p^2 - 20p + 81)/2     rho(familia A) = 2     rho(familia B) = 0
 ```
 
+## Equivalencias de caminhos legados
+
+- `legacy/brain/.research/RETRACTIONS.md` -> `fontes-legadas/brain/.research/RETRACTIONS.md` (sha256 `662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d`)
+- `legacy/brain/.research/STATE.md` -> `fontes-legadas/brain/.research/STATE.md` (sha256 `1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab`)
+- `legacy/brain/REGISTRY.md` -> `fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
+- `legacy/labs/sato_tate_vertical_cliques/pesquisa/estado.md` -> `fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado.md` (sha256 `640903a2b55f3e82f26833d36961e88c60563b832bcca1890ddebc773ab93227`)
+- `legacy/labs/sato_tate_vertical_cliques/validacoes/auditoria_classificacao_quadratica_c4_gamma.py` -> `fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/auditoria_classificacao_quadratica_c4_gamma.py` (sha256 `ac77d54170642b8eceb82171d1ff28f33837cce27d3305b81e838996e64dc602`)
+- `obsidian/brain/REGISTRY.md` -> `fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
+
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
+
+Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.
+
+Na entrega, responda por escrito: a estrutura abstrata deste resultado se aplica a outra frente? Responda sim ou nao. Se sim, registre a estrutura abstrata, as frentes candidatas, o custo real de testar e o risco de falsa analogia; transferencia gera hipotese, nao prova.

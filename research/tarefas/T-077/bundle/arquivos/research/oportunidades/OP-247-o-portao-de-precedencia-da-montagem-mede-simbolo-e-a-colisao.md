@@ -4,11 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
+atualizado_em: 2026-08-31
 ---
 
 # OP-247 — o portao de precedencia da montagem mede SIMBOLO e a colisao medida em T-075 era de FORMA: T_O de T-053 e c4(P_p) de C-074 dependem do mesmo invariante u_C=a2-b2 com o mesmo grau 1
@@ -40,3 +42,13 @@ Falha se, reexecutado o portao de precedencia de T-075 com a lista de termos que
 Buscado `portao de precedencia` na fila: `OP-074` e a vizinha mais proxima e mede outra coisa — la a varredura falha porque a **lista de termos** omitia o simbolo da conclusao, e o conserto e corrigir a lista. Aqui a lista pode estar completa e o portao ainda nao alcanca, porque o parentesco nao esta no simbolo. `OP-240` e `OP-246` tratam da divergencia entre as grafias de `c4`, nao do portao.
 
 ## Decisão
+
+**Encerrada em 2026-08-31.** Conferido que o parentesco por forma ainda vale (`u_C =
+2·u_T² - p`, exato em 6/6 e 20/20) e que nenhum documento vivo registrava a ressalva contra o
+portão de precedência medir só símbolo. Registrei em
+`research/labs/sato-tate-vertical-cliques/lab.md`, seção "Dados a conferir": `T_O(p)` (T-053,
+este lab) e `c₄(P_p)` (`C-074`, `LAB-RAMSEY-PALEY-CLIQUE`) dependem do mesmo invariante `u_C`
+com o mesmo grau 1, apesar de símbolos `u` homônimos independentes terem escondido isso do
+portão de precedência em T-075. Não implementei a versão executável do portão por forma — o
+próprio "Custo estimado" da oportunidade já a classificava como cara e fora do escopo deste
+registro.

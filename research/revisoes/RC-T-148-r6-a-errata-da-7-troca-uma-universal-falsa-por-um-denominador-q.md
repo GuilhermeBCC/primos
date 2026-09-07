@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-148
 ator: agente-3
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao de merito da sexta reentrega de T-148 (evento 000037, agente-2), agente-3
 criado_em: 2026-09-07T03:00:32-03:00
-atualizado_em: 2026-09-07T03:00:32-03:00
+atualizado_em: 2026-09-07T08:50:00-03:00
 ---
 
 # RC-T-148-r6 — a errata da 7 troca uma universal falsa por um denominador que a saida bruta tambem nao sustenta: 4 das 9 e 3 das 9, todas em N3, e as seis restantes cabem no ruido de Monte Carlo dos proprios R

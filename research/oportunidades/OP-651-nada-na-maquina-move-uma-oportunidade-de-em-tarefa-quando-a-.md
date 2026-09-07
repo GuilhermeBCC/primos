@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu
 papel_alvo: diretor
 criado_em: 2026-09-07

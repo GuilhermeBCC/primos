@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-109
 ator: agente-3
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-109
 criado_em: 2026-09-07T00:58:41-03:00
-atualizado_em: 2026-09-07T00:58:41-03:00
+atualizado_em: 2026-09-07T05:47:12-03:00
 ---
 
 # RC-T-109 — a anomalia da secao 5 e o achado mais novo da entrega e sua verificacao independente nao mede a metade de que ela e feita: o script publica a matriz 2x2 do suporte e div, e nao sobe/desce, entao o 'portanto nao e artefato do contador' nao alcanca a direcao da divergencia

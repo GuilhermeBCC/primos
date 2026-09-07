@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,7 @@ atualizado_em: 2026-09-07
 -->
 
 ### oportunidade: o caminho B do gerador de OP-651 nao tolera grifo e perde 9 orfas de 25
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -45,6 +48,7 @@ atualizado_em: 2026-09-07
   norma de `OP-651` fiquem em aberto.
 
 ### oportunidade: a guarda de duplicata de planejar.triar e cega em 29 de 29 e falsa-positiva em 2
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -60,6 +64,7 @@ atualizado_em: 2026-09-07
   que `planejar.js:342` cunha no corpo da tarefa.
 
 ### oportunidade: encerrar oportunidade nao deixa vinculo, e a varredura simetrica alcanca 3 de 389
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: nao-classificada
@@ -71,3 +76,9 @@ atualizado_em: 2026-09-07
   `T-NNN`. O que se perde ao nao fazer: o defeito simetrico — oportunidade fechada com a tarefa
   ainda viva — e inauditavel em 386 de 389 documentos, e o zero que a varredura devolve hoje nao
   distingue "nao ha defeito" de "nao ha instrumento".
+
+## Decisão de agente-1 em 2026-09-07
+
+- **encaminhada** 1 (o caminho B do gerador de OP-651 nao tolera grifo e perde 9 orfas de 25): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (a guarda de duplicata de planejar.triar e cega em 29 de 29 e falsa-positiva em 2): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 3 (encerrar oportunidade nao deixa vinculo, e a varredura simetrica alcanca 3 de 389): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'

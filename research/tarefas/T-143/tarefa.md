@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-143
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: (a) MOVER NUMERO: se qualquer veredito ou contagem mudar de valor, a tarefa FALHA. Isto e `registro`, nao conserto — nada esta errado hoje; o que falta e dizer a natureza de cada campo. (b) ROTULO SEM TRAVA: se a fronteira ficar so como rotulo, sem um teste que CONGELE o conjunto de chaves do bloco auditado, a tarefa falha no proprio objetivo — rotulo que nada verifica e atravessado por descuido pelo proximo campo, e a `PROP-LINGUAGEM-ASERCAO` ja propoe um quarto veredito que tambem le disco. (c) MOTOR CONGELADO TOCADO: se qualquer arquivo sob `research/ferramentas/harness/versoes/` mudar, falha — aquilo e copia com proveniencia e o conserto e no driver.
 criado_em: 2026-09-01T00:48:29.574Z
-atualizado_em: 2026-09-07T15:50:24.599Z
+atualizado_em: 2026-09-07T15:56:20.744Z
 ---
 
 # T-143 — separar no resumo.json o veredito re-derivado pelo auditor do auto-relato do driver, com teste que congela as chaves

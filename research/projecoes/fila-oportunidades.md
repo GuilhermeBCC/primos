@@ -92,7 +92,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-648 | `defeito` | aberta | — | T-105 / RC-T-105 achado 1 (bloqueante, agente-3) | 2026-09-07 | [[research/oportunidades/OP-648-res-t-105-secao-3-3-declara-que-os-numeros-dos-outros-nove-e]] |
 | OP-649 | `defeito` | aberta | — | Z-059 via T-148/RC-T-148-r6 | 2026-09-07 | [[research/oportunidades/OP-649-o-conserto-de-op-437-cobriu-so-a-montagem-executor-e-revisor]] |
 | OP-650 | `defeito` | aberta | — | T-105 / RC-T-105 achado 2 (maior, agente-3) | 2026-09-07 | [[research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral]] |
-| OP-651 | `defeito` | aberta | — | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
+| OP-651 | `defeito` | aberta | ok | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 
 ## Aceitas
 

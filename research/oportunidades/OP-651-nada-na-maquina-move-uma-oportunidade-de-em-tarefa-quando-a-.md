@@ -9,6 +9,12 @@ estado: aberta
 origem: T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu
 papel_alvo: diretor
 criado_em: 2026-09-07
+medido_em:
+  - research/evidencias/oportunidade-em-tarefa-sem-desfecho.js@b342cdbb9357
+  - research/ferramentas/oportunidades.js@1d69b0004e0c
+  - research/ferramentas/planejar.js@b3ee4cf2f3ab
+  - research/ferramentas/retrospectiva.js@840ed268f04c
+  - research/ferramentas/tarefas.js@2c27f29303c9
 atualizado_em: 2026-09-07
 ---
 
@@ -74,7 +80,7 @@ nao enxergava (`OP-004`, `OP-053`, `OP-054`, `OP-085`, `OP-121`), e as cinco sao
 conferindo com `grep -rn "em_tarefa" research/ferramentas/*.js`:
 
 - `research/ferramentas/tarefas.js` **ja le** o estado de oportunidade — `estadoDaOportunidade`
-  (linha 349), `bloqueiosAbertos` (367) e `oportunidadeDoUltimoBloqueio` (381) — mas **so** para
+  (linha 349), `bloqueiosAbertos` (366) e `oportunidadeDoUltimoBloqueio` (381) — mas **so** para
   a oportunidade **causadora de bloqueio**, e so para leitura. A oportunidade de **origem** nao
   e lida em transicao nenhuma, e `tarefas.js` nao escreve em `research/oportunidades/`;
 - `research/ferramentas/retrospectiva.js` tem a **unica** varredura que ja sabe reconhecer o
@@ -114,9 +120,11 @@ nomeia tres perguntas em aberto e **nao decide nenhuma** — por isso `papel_alv
 2. **Quem deveria mover.** O integrador ao concluir? Um portao na transicao terminal de
    `tarefas.js`? A varredura de `retrospectiva.js`, com o filtro `retrospectiva:` retirado? Os
    ganchos medidos acima existem; qual deles carrega o ato e escolha de escopo;
-3. **O que fazer com o passivo ja formado.** Sao 15 orfas, das quais 12 sao de agosto e 3 de
-   setembro. Retroativo obrigatorio ja mordeu este repositorio duas vezes (`OP-019`, `OP-028`,
-   citadas em `planejar.js:243-247`), entao "corrigir todas" nao e barato nem obviamente certo.
+3. **O que fazer com o passivo ja formado.** Sao 15 orfas; lendo `criado_em` de cada documento,
+   **12 sao de agosto** (de 2026-08-10 a 2026-08-16) e **3 de setembro** (`OP-564` em 09-01,
+   `OP-602` em 09-04, `OP-626` em 09-06). Retroativo obrigatorio ja mordeu este repositorio duas
+   vezes (`OP-019`, `OP-028`, citadas em `research/ferramentas/planejar.js:248`), entao "corrigir
+   todas" nao e barato nem obviamente certo.
 
 **O que encarece:** qualquer conserto que escreva estado automaticamente precisa decidir o que
 fazer com tarefa `falhou` e `cancelada`, que nao sao o mesmo caso de `concluida` — `OP-018`

@@ -1,5 +1,5 @@
 {
-  "conferido_em": "2026-09-07T16:57:21.905Z",
+  "conferido_em": "2026-09-07T17:05:54.583Z",
   "conferidor": "research/tarefas/T-167/outbox/codigo/conferir-secao0.js (agente-2, T-167, rodada 2)",
   "copia_congelada": {
     "arquivo": "research/tarefas/T-167/outbox/tabelas/pre-registro-congelado.txt",
@@ -11,10 +11,10 @@
     "recorte_comparado": "linhas 15 a 75 (a secao 0 inteira)"
   },
   "reproducao_no_resultado": {
-    "primeira_linha": 34,
-    "ultima_linha": 112,
-    "linhas_totais": 79,
-    "linhas_de_nota_acrescentada": 17,
+    "primeira_linha": 59,
+    "ultima_linha": 139,
+    "linhas_totais": 81,
+    "linhas_de_nota_acrescentada": 19,
     "linhas_comparadas": 61
   },
   "verbatim": true,

@@ -303,8 +303,8 @@ As nove recuperadas sao todas orfas, e todas por B2: `OP-003 T-012`, `OP-007 T-0
 A rodada 1 propunha um quarto caminho, `D` — *"linha da tabela `## Entradas` do `.log.md` que
 menciona `em_tarefa` e nomeia um `T-NNN`"*. **Ele estava errado, e o contraexemplo estava
 impresso na tabela desta propria entrega.** `agente-1` o achou (`RC-T-167`) e `agente-3` o
-confirmou por caminho proprio na devolucao. `outbox/tabelas/vinculo-v2-R1.json`, da rodada 1,
-publica na lista `vivas_depois`:
+confirmou por caminho proprio na devolucao. `outbox/tabelas/vinculo-v2-R1.json` (rodada 1,
+16:08:21Z), **linha 52**, dentro da lista `vivas_depois`, publica:
 
 ```
 "OP-651 -> T-159:concluida,T-167:executando"
@@ -325,7 +325,7 @@ Remedido por caminho proprio nesta rodada, com o instrumento isolado em
 | grandeza do caminho D | valor |
 |---|---:|
 | oportunidades (`em_tarefa` + `encerrada`) a que D acrescenta algum `T-NNN` que A, B e B2 nao dao | **1** |
-| dessas, quantas D **nao** tinham vinculo nenhum antes — ou seja, o credito real de D | **0** |
+| dessas, quantas **nao** tinham vinculo nenhum sem D — ou seja, o credito real de D | **0** |
 
 A unica linha e `OP-651`, `ja_tinha_vinculo_sem_D: ["T-167"]`, `extra_por_D: ["T-159"]`, com a
 linha do `.log.md` que a produziu impressa no JSON. **Saldo medido de D: zero vinculo
@@ -363,6 +363,14 @@ casado e o cabecalho da secao impressos no JSON, campo `detalhe_alem_de_B`. **Ne
 caiu fora de `## Decisão`**, e nenhuma prosa do tipo *"a tarefa derivada T-NNN"* foi capturada
 em documento nenhum. A tolerancia de grifo le carimbo, e nao prosa.
 
+**Cuidado ao comparar estes numeros de linha com os da tabela acima:** os desta varredura sao
+**relativos ao corpo** do documento (o que `parseMarkdownFile` devolve em `body`, ja sem o
+front matter), e os da tabela da secao 4 sao **relativos ao arquivo**. A diferenca e o tamanho
+do front matter de cada documento, que varia: **11 a 13 linhas**, conferido nos oito com
+`parseMarkdownFile` em 2026-09-07T17:07Z — `OP-003` L50 no corpo e L61 no arquivo (delta 11),
+`OP-007` L70 e L83 (delta 13), `OP-012` L52 e L64 (delta 12). Sao os mesmos casamentos,
+contados a partir de origens diferentes.
+
 **Divergencia de contagem com `RC-T-167`, declarada:** o parecer publica **10** casamentos alem
 de B e eu meco **9**. Nao e discordancia de fato — sao denominadores diferentes, e conferi qual
 e a diferenca. O decimo do parecer e `OP-004`, cujo corpo tem `Encaminhada para **\`T-013\`**`
@@ -384,7 +392,8 @@ redacao — a varredura defende a regra neste repositorio, nesta data, e nao ale
 
 ## 5. Peca 3 — a varredura simetrica, e por que o zero dela nao e um zero
 
-`outbox/tabelas/simetrica-R1.json`, **2026-09-07T16:09:06Z**, 554 ms:
+A tabela que vale e a da rodada 2, `outbox/tabelas/simetrica-R2.json`,
+**2026-09-07T17:04:13Z**, 624 ms, com o instrumento ja **sem** o caminho D:
 
 | grandeza | valor |
 |---|---:|
@@ -397,10 +406,11 @@ redacao — a varredura defende a regra neste repositorio, nesta data, e nao ale
 As tres alcancadas: `OP-019 -> T-034:concluida`, `OP-055 -> T-047:concluida`,
 `OP-111 -> T-057:concluida`. Nenhuma com tarefa viva.
 
-**Remedido sem o caminho D, e o resultado e identico** (`vinculo-v3-semD.json`,
-`peca_3_simetrica_com_B2`, **2026-09-07T16:54:00Z**): `encerradas_no_acervo: 389`,
-`encerradas_alcancadas: 3`, `encerradas_com_tarefa_viva: 0`, `detalhe: []`. Retirar D nao move
-esta peca — do lado das `encerrada`, D nao alcancava nada que B2 nao alcancasse.
+**A rodada 1 media isto com D dentro, e dava o mesmo.** `outbox/tabelas/simetrica-R1.json`,
+**16:09:06Z**, 554 ms, publica 389 / 3 / 0 / 368 / 365 com as mesmas tres oportunidades —
+so que o rotulo daquela tabela era *"por A, B, B2 ou D"*. Um terceiro caminho concorda:
+`vinculo-v3-semD.json`, campo `peca_3_simetrica_com_B2`, **16:54:00Z**, tambem 389 / 3 / 0.
+Retirar D nao move esta peca: do lado das `encerrada` ele nao alcancava nada que B2 nao alcance.
 
 **O numero que carrega esta peca e o alcance, e nao a contagem.** O instrumento chega a
 **3 de 389**. O `0` de defeitos simetricos vale sobre esses 3, e sobre mais nada: para as
@@ -438,6 +448,16 @@ titulo de `T-058` (a origem real e `T-045`) e `OP-591` com o de `T-149` (a orige
 dois casos que nao deveria**. Dos 18 titulos com `OP-NNN`, 15 sao a mesma citacao `OP-016` nos
 lotes de migracao.
 
+**Reexecutado na rodada 2, ja sem o caminho D** (`outbox/tabelas/guarda-duplicata-R2.json`,
+**2026-09-07T17:04:14Z**, 540 ms): `tarefas_lidas: 167`, `oportunidades_em_tarefa: 29`,
+`quantas_teriam_o_proprio_id_no_titulo_produzido: 0`, `quantas_a_guarda_barraria: 2`,
+`quantas_a_guarda_barraria_APONTANDO_A_TAREFA_CERTA: 0`, e os dois acidentes sao os mesmos dois
+(`OP-053` -> `T-058` contra origem `T-045`; `OP-591` -> `T-149` contra origem `T-148`). Esta
+peca usava o vinculo so para dizer se a guarda apontaria a tarefa **certa**, e por isso um
+caminho que inventa vinculo era o risco errado de correr: com D fora, a coluna
+`tarefa_de_origem_de_verdade` de `OP-651` volta a ser `["T-167"]` — na rodada 1 ela trazia
+tambem o `T-159` falso. Nenhum dos numeros publicados mudou.
+
 **Consequencia, e ela e ordem de operacoes e nao preferencia:** confirmado que `estado:
 em_tarefa` e hoje o unico freio efetivo contra recriacao da mesma tarefa pelo planejador. **Um
 desfecho que devolva a oportunidade orfa a `aceita` ou a `aberta` a torna candidata de novo, e
@@ -460,7 +480,7 @@ agosto** (2026-08-10 a 2026-08-16) e **4 de setembro** (`OP-564` 09-01, `OP-591`
 | `encerrada` | 25 | nenhum (estado ja existe) | zero | colide com o schema: `research/schemas/oportunidade.schema.md` linha 47 diz *"`estado: encerrada` exige apontar o artefato que a resolveu"*, e para a subfaixa em que nada resolveu nao ha artefato a apontar. Para `OP-018` (tarefa `falhou`) o rotulo afirma o que nao aconteceu |
 | `aceita` | 25 | secao 5 do protocolo (ganha aresta de volta) | zero | perde o registro de que ja teve tarefa, e **reabre o laco de recriacao**: a guarda de duplicata e cega em 29 de 29 (secao 6) |
 | `aberta` | 25 | secao 5 (aresta de volta) | zero | perde tambem a decisao do planejador; mesmo laco de recriacao |
-| estado novo (ex.: `sem_desfecho`) | 25 | secao 5 do protocolo, **e** o schema | 4 pontos: `oportunidades.js` `STATES` (linha 47), `validar.js` `OPPORTUNITY_STATES` (linha 252), a ordem de coluna do painel (`painel/quadro.js`) e o schema | e a unica opcao que muda a **lista de estados** — custo que as outras nao tem, pago em quatro arquivos e no schema, e que se propaga a toda ferramenta que enumere estado de oportunidade. Nao colide com o schema nem reabre o laco de recriacao |
+| estado novo (ex.: `sem_desfecho`) | 25 | secao 5 do protocolo, **e** o schema | 4 pontos: `oportunidades.js` `STATES` (linha 47), `validar.js` `OPPORTUNITY_STATES` (linha 252), a ordem de coluna do painel (`painel/quadro.js`) e o schema | e a unica das cinco que muda a **lista de estados**: custo pago em quatro arquivos e no schema, que se propaga a toda ferramenta que enumere estado de oportunidade, e que as outras quatro nao tem. Em troca, nao esbarra na exigencia de artefato da linha 47 do schema e nao devolve a OP a fila do planejador |
 | nao mover estado; so uma varredura que reclame | **0** | nenhum | um medidor mais o ponto onde ele e renderizado | nao resolve o rotulo errado que a triagem seguinte le; e o que `retrospectiva.js` ja faz hoje para 2 documentos |
 
 > **Como esta tabela deve ser lida.** As cinco linhas estao no mesmo formato de proposito: o que
@@ -581,6 +601,13 @@ depois.
 
 ## 9. Criterio de morte 2 — os tres refutadores foram procurados, e nenhum apareceu
 
+> **Escopo temporal desta secao, declarado.** Todas as horas citadas abaixo sao da **rodada
+> 1**, entre 16:11Z e 16:12Z. Nenhum dos tres defeitos consertados na rodada 2 toca esta secao
+> — nem `procurar-refutadores.js` nem `sonda-transicao-terminal.js` usam caminho de vinculo —,
+> entao eu **nao** as reexecutei, e nao publico hora nova onde nao houve medicao nova. A
+> unica coisa que a rodada 2 acrescenta aqui e de segunda mao: as 25 orfas que sustentam a
+> segunda evidencia de 9.1 foram remedidas as 16:54:00Z e continuam 25.
+
 ### 9.1 Refutador (a): escrita automatica do `estado` da OP de origem na transicao terminal
 
 **NAO encontrado.** Duas evidencias independentes:
@@ -668,14 +695,15 @@ fila.
 - **nao afirmo nada sobre o interior** de `metadata.js`, `papeis.js`, `lease.js`,
   `historico.js`, `evidencia.js`, `labs.js`, `artefatos-aposentados.js`, `propriedade.js` nem
   `montar-contexto.js`, todos declarados em `Exclusoes` do manifesto de montagem;
-- **na rodada 2 eu NAO reexecutei tudo.** Reexecutei `medir-orfas.js` (R3, 16:51:05Z),
-  `medir-orfas-v2.js` sem D (16:54:00Z) e os tres instrumentos novos (16:54:11Z, 16:54:45Z,
-  16:57Z). **Nao** reexecutei `medir-simetrica.js`, `procurar-refutadores.js`,
-  `sonda-transicao-terminal.js`, `medir-guarda-duplicata.js` nem o gerador de `OP-651`: para
-  esses, a hora publicada continua sendo a da rodada 1 e esta dita como tal em cada secao. O
-  que a rodada 2 alcanca de segunda mao: `medicao-R3.json` recontem as pecas 3 e 5 e devolve os
-  mesmos valores (389/3/0 e 167/18/0), e `vinculo-v3-semD.json` recontem a simetrica com B2 e
-  devolve 389/3/0;
+- **na rodada 2 eu NAO reexecutei tudo.** Reexecutei o que o conserto tocava, direta ou
+  indiretamente: `medir-orfas.js` (R3, 16:51:05Z), `medir-orfas-v2.js` sem D (16:54:00Z),
+  `medir-simetrica.js` sem D (17:04:13Z), `medir-guarda-duplicata.js` sem D (17:04:14Z) e os
+  tres instrumentos novos (16:54:11Z, 16:54:45Z, 16:57Z). **Nao** reexecutei
+  `procurar-refutadores.js`, `sonda-transicao-terminal.js` nem o gerador de `OP-651`: nenhum
+  dos tres usa caminho de vinculo, e para eles a hora publicada continua sendo a da rodada 1,
+  dita como tal na secao 9. O criterio de morte 2 nesta rodada se apoia, portanto, na medicao
+  da rodada 1 mais o argumento estrutural que `agente-1` e `agente-3` conferiram por conta
+  propria — e nao numa reexecucao minha;
 - **nao li os pareceres `RC-T-167`, `RC-T-167-r2` e `RC-T-167-r3` como fonte de numero.** Li-os
   como enunciado do defeito, e remedi cada numero por comando meu antes de publicar. Onde a
   minha contagem difere da do parecer — os 9 casamentos alem de B contra os 10 dele — a

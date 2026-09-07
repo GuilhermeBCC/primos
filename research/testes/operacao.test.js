@@ -2153,10 +2153,24 @@ test("OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver
 // Falha aqui NAO e defeito do teste: e o pedido de uma decisao. Atualizar as listas E o ato de
 // decidir de que lado a chave nova fica, e tem de vir com essa decisao escrita.
 //
-// LIMITE DECLARADO: as listas descrevem o `resumo.json` do motor CORRENTE (bloco `atual` de
-// `PROVENIENCIA.md`) para ESTE caso. Versao nova do motor que mude o relatorio compacto de
-// `cli.concise_solution_report` faz (1) falhar — isso tambem e decisao a tomar, nao ruido a
-// silenciar. (2) e (3) sao do driver e nao dependem da versao.
+// LIMITE DECLARADO 1 (versao do motor): as listas descrevem o `resumo.json` do motor CORRENTE
+// (bloco `atual` de `PROVENIENCIA.md`) para ESTE caso. Versao nova do motor que mude o relatorio
+// compacto de `cli.concise_solution_report` faz (1) falhar — isso tambem e decisao a tomar, nao
+// ruido a silenciar. (2) e (3) sao do driver e nao dependem da versao.
+//
+// LIMITE DECLARADO 2 (cobertura), acrescentado em 2026-09-07 depois de medido: sao DUAS as rotas
+// pelas quais um veredito novo escapa das tres travas, e nenhuma delas e impossibilidade —
+//   (a) escondido DENTRO de `summary` ou `instrumentacao`, que sao objetos de topo sem
+//       `verificado_por`: nao muda o conjunto de (1), nao esta em VEREDITOS para (2), e nao entra
+//       em `rotulados` para (3);
+//   (b) no PROPRIO topo, sem `verificado_por`: (1) acusa, mas UMA edicao de `CHAVES_DE_TOPO` a
+//       cala, e (2)/(3) ficam mudas por construcao — (2) so itera `Object.entries(VEREDITOS)` e
+//       (3) filtra por `"verificado_por" in v`, logo o bloco sem rotulo nao entra no conjunto
+//       comparado. Medido por execucao: injetar `r["dados"] = {"verdadeiro": True}` em `motor.py`
+//       e somar `"dados"` a `CHAVES_DE_TOPO` faz o teste PASSAR.
+// Contra (b) a garantia e a MENSAGEM de erro de (1), que manda declarar a natureza; a garantia
+// forte de "duas listas em dois lugares" vale so para o veredito que TRAZ o rotulo. Nao leia
+// estas travas como cobertura total (`T-143` reentrega, `OP-655`).
 test("T-143/OP-546: o conjunto de chaves de resumo.json esta congelado, e todo veredito declara verificado_por", (t) => {
   const { spawnSync } = require("node:child_process");
   const raiz = path.resolve(__dirname, "..", "..");

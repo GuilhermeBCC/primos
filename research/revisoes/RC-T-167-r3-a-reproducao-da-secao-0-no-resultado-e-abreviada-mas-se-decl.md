@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-167
 ator: agente-1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-167
 criado_em: 2026-09-07T13:33:47-03:00
-atualizado_em: 2026-09-07T13:33:47-03:00
+atualizado_em: 2026-09-07T14:20:04-03:00
 ---
 
 # RC-T-167-r3 — a reproducao da secao 0 no resultado e abreviada mas se declara identica a copia congelada

@@ -77,6 +77,39 @@ decididas: 3
   falso alarme e pior que trava nenhuma. `T-143` declarou este limite em vez de esconde-lo; esta
   proposta e o trabalho que ele aponta.
 
+### oportunidade: a segunda rota de escape da trava de T-143 e o PROPRIO topo sem `verificado_por`, e `OP-655` cobre so a primeira
+
+- tipo: registro
+- classe: nao-classificada
+- porque: proposta na REENTREGA de `T-143` (2026-09-07), depois da devolucao por defeito formal
+  de `sub-agente-2-m`, e medida por EXECUCAO, nao por leitura. `OP-655` (aceita nesta mesma
+  tarefa) registra a rota (a): veredito escondido DENTRO de `summary` ou `instrumentacao`,
+  porque a trava (3) nao desce a profundidade. Existe uma **segunda** rota, irma e distinta, que
+  `OP-655` nao nomeia: o veredito que entra no **primeiro nivel** de `resumo.json` **sem** o
+  campo `verificado_por`. Medicao: injetei `r["dados"] = {"verdadeiro": True}` em `motor.py`
+  logo apos a linha de `r["numeros"]` e acrescentei `"dados"` a `CHAVES_DE_TOPO` — **uma**
+  edicao de **uma** lista — e `node --test --test-name-pattern "T-143/OP-546"` devolveu
+  `pass 1, fail 0`. As tres travas ficam caladas: a (1) pela lista atualizada, a (2) porque so
+  itera `Object.entries(VEREDITOS)` (`operacao.test.js:2224`), a (3) porque filtra por
+  `"verificado_por" in v` (`:2232-2236`). Os dois arquivos foram restaurados byte a byte
+  (`motor.py` = `4041784f4030f400fc30dbbc0a5801d49d2e1bb2b8112e9684409256f204d95a`).
+  O ganho concreto: a decisao que `OP-655` pede — descer a profundidade, ou declarar por escrito
+  que aqueles objetos nunca sao vereditos — nao fecha esta rota, porque ela nao e de
+  profundidade, e de **ausencia de rotulo no primeiro nivel**. Fecha-la exige a decisao inversa:
+  ou a trava passa a exigir que TODO objeto de topo declare natureza (inclusive `summary` e
+  `instrumentacao`, hoje sem ela), ou fica registrado que a garantia contra esta rota e a
+  MENSAGEM de erro da trava (1), e nao uma impossibilidade. O que se perde ao nao fazer: quem
+  fechar `OP-655` vai acreditar que fechou o buraco, e tera fechado metade — a metade que a
+  reentrega de `T-143` acabou de medir continua aberta e sem registro proprio.
+  Escopo declarado: **nao** e desta tarefa. `instrucoes.md` de `T-143` proibe "acrescentar
+  conferencia nova — esta tarefa ARRUMA a casa, nao aumenta a casa", e esta rodada e conserto de
+  texto por devolucao formal. O que ela fez foi DECLARAR o limite, na §2.1, na §2.2, na §7 e no
+  comentario `LIMITE DECLARADO 2` do proprio teste.
+  Se ja existir oportunidade que nomeie esta rota especifica e eu tiver passado ao lado, esta
+  proposta e duplicata e deve ser recusada. Denominador honesto: nao tenho como buscar o acervo
+  de `research/oportunidades/` nesta etapa — o bundle esta congelado e a etapa 0 acabou —, entao
+  a conferencia de duplicata e do revisor, nao minha.
+
 ## Decisão de agente-1 em 2026-09-07
 
 - **criada** `T-166` — congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano

@@ -194,9 +194,41 @@ trava (1) cala; a (3) não:
       'numeros'
 ```
 
-É a (3) que responde ao ramo (b) na sua leitura mais dura: para silenciar o teste é preciso
-editar **duas** listas em dois lugares, e a segunda é o mapa que declara a natureza. Não há
-como fazer o teste passar sem escrever de que lado o campo novo fica.
+É a (3) que responde ao ramo (b) na sua leitura mais dura — **para o veredito novo que traz o
+rótulo**: contra ele, silenciar o teste exige editar **duas** listas em dois lugares, e a
+segunda é o mapa que declara a natureza.
+
+**ERRATA DE 2026-09-07 — a frase que estava aqui era falsa, e a correção é minha, não do
+crítico.** A entrega dizia *"não há como fazer o teste passar sem escrever de que lado o campo
+novo fica"*. Isso não se sustenta, e a devolução de `sub-agente-2-m` demonstrou por leitura do
+código. Reproduzi por **execução**, não por confiança no parecer, antes de editar (§9.1 do
+papel): injetei em `motor.py`, logo após a linha de `r["numeros"]`, um veredito de topo **sem**
+`verificado_por` — `r["dados"] = {"verdadeiro": True}` — e acrescentei `"dados"` a
+`CHAVES_DE_TOPO` no teste, **uma** edição de **uma** lista. Comando e saída:
+
+```
+$ node --test --test-name-pattern "T-143/OP-546" research/testes/operacao.test.js
+✔ T-143/OP-546: o conjunto de chaves de resumo.json esta congelado, e todo veredito declara
+  verificado_por (387.2817ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+```
+
+O teste **passa**. As três travas ficam caladas: a (1) porque a lista foi atualizada, a (2)
+porque só itera `Object.entries(VEREDITOS)` (`operacao.test.js:2224`), e a (3) porque monta
+`rotulados` filtrando por `"verificado_por" in v` (`:2232-2236`) — sem o rótulo, o bloco novo
+não entra no conjunto comparado. Restaurei os dois arquivos byte a byte: `motor.py` volta a
+`sha256 4041784f4030f400fc30dbbc0a5801d49d2e1bb2b8112e9684409256f204d95a` e `operacao.test.js`
+a `ec515eb5eaecfad794a02493ece1ac5aa38729d617fc39cf7d37fa842287a396`, com
+`git status --porcelain` devolvendo zero linhas sobre `research/ferramentas/harness/` no
+instante da conferência.
+
+**A afirmação correta, e é mais fraca:** a trava (3) pega o veredito novo que **traz**
+`verificado_por`; o que entra **sem** rótulo é silenciado por uma única edição de
+`CHAVES_DE_TOPO`, e contra ele a garantia é a **mensagem de erro** da trava (1) — que manda
+declarar a natureza — e não uma impossibilidade. Nenhum valor se moveu com esta errata: ela é
+de texto, e a medição de baseline continua verde (`pass 1, fail 0`) com os arquivos restaurados.
 
 O teste declara no próprio corpo que falhar ali **não é defeito do teste, é o pedido de uma
 decisão** — porque um congelamento cuja mensagem não diz isso é atualizado no automático.
@@ -207,7 +239,16 @@ A lista de 22 chaves descreve o `resumo.json` do motor **corrente** (`v001-9d1da
 `atual` de `PROVENIENCIA.md`) para **este** caso. Versão nova do motor que mude o relatório
 compacto de `cli.concise_solution_report` faz a trava (1) falhar — e isso também é decisão a
 tomar, não ruído a silenciar. As travas (2) e (3) são sobre campos que o **driver** escreve e
-não dependem da versão do motor. Está escrito no comentário do teste.
+não dependem da versão do motor.
+
+**Segundo limite, acrescentado nesta reentrega: o de COBERTURA.** As três travas não fecham o
+conjunto de rotas por onde um veredito novo entra. São **duas** as que escapam, e a §7 as
+lista: (a) escondido dentro de `summary`/`instrumentacao`; (b) no próprio topo sem
+`verificado_por`, calável por uma única edição de `CHAVES_DE_TOPO`. A errata da §2.1 traz a
+medição por execução. Os **dois** limites estão escritos no comentário do teste
+(`operacao.test.js`, blocos `LIMITE DECLARADO 1` e `LIMITE DECLARADO 2`) — o segundo foi
+acrescentado nesta reentrega, e é a única mudança que ela faz naquele arquivo: comentário, não
+asserção. O teste continua verde (`pass 1, fail 0`) depois dela.
 
 ## 3. Ramo (a) do critério de morte — nenhum valor mudou, e há instrumento
 
@@ -333,8 +374,13 @@ interpretadas:
    `instrumentacao` são objetos de topo sem `verificado_por`. Isso **não** é defeito hoje —
    nenhum dos dois é veredito. Mas é a superfície por onde um quarto veredito poderia entrar
    parecendo dado agregado. A trava (3) cobre o caso em que ele traz o rótulo; **não** cobre o
-   caso em que ele entra sem rótulo nenhum e sem mudar o topo — o que só acontece se for
-   escondido **dentro** de `summary` ou `instrumentacao`. Vai como proposta.
+   caso em que ele entra sem rótulo nenhum, e são **duas** as rotas de escape, não uma
+   (corrigido em 2026-09-07; a redação anterior dizia *"o que só acontece se for escondido
+   dentro de summary ou instrumentacao"*, e o *"só"* é falso pela medição da §2.1):
+   (a) escondido **dentro** de `summary` ou `instrumentacao`, sem mudar o topo; e (b) **no
+   próprio topo, sem `verificado_por`** — aí a trava (1) acusa, mas uma única edição de
+   `CHAVES_DE_TOPO` a cala, e nenhuma decisão de fronteira precisa ser escrita. Medido por
+   execução, não por leitura: ver a errata da §2.1. Vai como proposta.
 
 ## 8. Transferência — a estrutura abstrata se aplica a outra frente?
 
@@ -349,8 +395,11 @@ portador novo sem rótulo nenhum.*
 **Frentes candidatas, dentro do que este bundle já nomeia:**
 
 - **`PROP-LINGUAGEM-ASERCAO` §3.1/§8**, o quarto veredito. É a frente imediata e a razão de a
-  janela ser estreita: a trava já está de pé, então o custo agora é uma linha em duas listas, e
-  quem a escrever é obrigado a declarar a natureza. Custo real: minutos.
+  janela ser estreita: a trava já está de pé, então o custo de escrevê-lo **com** o rótulo é uma
+  linha em duas listas. Corrigido nesta reentrega: quem o escrever **não** é *obrigado* a
+  declarar a natureza — se o campo entrar no topo sem `verificado_por`, uma edição de
+  `CHAVES_DE_TOPO` basta e as travas (2) e (3) ficam mudas (§2.1). O que a trava garante ali é
+  que ele **é avisado**, pela mensagem de erro de (1). Custo real: minutos.
 - **`prova-contexto.md` de qualquer bundle**, cujas três tabelas separam fonte incorporada de
   fonte excluída de referência não resolvida — mesma estrutura de "procedências diferentes lado
   a lado". Custo real: alto, porque o conjunto de chaves ali não é fixo por construção.

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-167
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-167
 criado_em: 2026-09-07T13:33:47-03:00
-atualizado_em: 2026-09-07T13:33:47-03:00
+atualizado_em: 2026-09-07T14:19:40-03:00
 ---
 
 # RC-T-167-r2 — a unica cancelada do acervo e afirmacao falsa sobre o repositorio: sao 28, e o dossie de norma subdimensiona a aresta cancelada

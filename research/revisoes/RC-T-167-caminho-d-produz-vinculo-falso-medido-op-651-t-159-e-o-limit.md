@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-167
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-167
 criado_em: 2026-09-07T13:33:34-03:00
-atualizado_em: 2026-09-07T13:33:34-03:00
+atualizado_em: 2026-09-07T14:19:21-03:00
 ---
 
 # RC-T-167 — caminho D produz vinculo falso medido (OP-651 -> T-159) e o limite declarado na secao 4 contradiz a propria tabela publicada

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 650.
+Total: 651.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -94,6 +94,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-650 | `defeito` | aberta | — | T-105 / RC-T-105 achado 2 (maior, agente-3) | 2026-09-07 | [[research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral]] |
 | OP-651 | `defeito` | aberta | ok | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 | OP-652 | `defeito` | aberta | — | T-148, 7a entrega, parecer RC-T-148-r7 (agente-3) | 2026-09-07 | [[research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com]] |
+| OP-653 | `defeito` | aberta | — | T-077 (revisao critica, sub-agente-2-k) | 2026-09-07 | [[research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi]] |
 
 ## Aceitas
 
@@ -124,11 +125,11 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-246 | `defeito` | aceita | **movida** | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que]] |
 | OP-250 | `defeito` | aceita | **movida** | T-076 (montagem, agente-1) | 2026-08-20 | [[research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi]] |
 | OP-254 | `defeito` | aceita | ok | T-076 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-254-o-criterio-de-morte-da-proposta-3-de-t-076-e-insatisfazivel-]] |
-| OP-255 | `defeito` | aceita | ok | T-076 (proposta 1 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-255-o-limiar-do-criterio-de-morte-de-t-076-e-cruzado-pela-uniao-]] |
-| OP-256 | `pesquisa` | aceita | ok | T-076 (proposta 2 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-256-nenhuma-das-18-assinaturas-de-t-o-o-tem-multiplicidade-1-e-d]] |
+| OP-255 | `defeito` | aceita | **movida** | T-076 (proposta 1 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-255-o-limiar-do-criterio-de-morte-de-t-076-e-cruzado-pela-uniao-]] |
+| OP-256 | `pesquisa` | aceita | **movida** | T-076 (proposta 2 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-256-nenhuma-das-18-assinaturas-de-t-o-o-tem-multiplicidade-1-e-d]] |
 | OP-257 | `defeito` | aceita | ok | T-076 (RC-T-076 achado 1, bloqueante, por agente-3; bloqueio por agente-1) | 2026-08-20 | [[research/oportunidades/OP-257-resultado-md-358-de-t-076-afirma-o-vizinho-nunca-testou-o-qu]] |
-| OP-258 | `defeito` | aceita | ok | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao]] |
-| OP-259 | `defeito` | aceita | ok | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-259-a-condicao-4-do-modelo-nulo-agrega-sobre-l-inteiro-e-um-unic]] |
+| OP-258 | `defeito` | aceita | **movida** | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao]] |
+| OP-259 | `defeito` | aceita | **movida** | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-259-a-condicao-4-do-modelo-nulo-agrega-sobre-l-inteiro-e-um-unic]] |
 | OP-260 | `registro` | aceita | — | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-260-31-dos-104-rotulos-de-l-sao-constantes-nas-29-sobreviventes-]] |
 | OP-263 | `defeito` | aceita | **movida** | T-059 secao 6.1 (parecer RC-T-059, proposta 1 do executor) | 2026-08-20 | [[research/oportunidades/OP-263-med-c093-secao-3-e-o-preprint-da-rota-24-escrevem-coeficient]] |
 | OP-264 | `defeito` | aceita | — | T-059 secao 6.3 (parecer RC-T-059, proposta 2 do executor) | 2026-08-20 | [[research/oportunidades/OP-264-t-054-secao-6-2-declara-derivacao-independente-para-o-2ln2-d]] |

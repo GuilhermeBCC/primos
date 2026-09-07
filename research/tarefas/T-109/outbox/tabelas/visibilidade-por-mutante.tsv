@@ -1,0 +1,133 @@
+id	familia	edicao	p	pares	div	sobe	desce	suporte_dif	estouro
+W1	while	while x > 0 or y > 0	7	1982700	0	0	0	0	0
+W1	while	while x > 0 or y > 0	11	1982700	0	0	0	0	0
+W2	while	while (x > 0 and y > 0) or carry > 0	7	1982700	0	0	0	0	0
+W2	while	while (x > 0 and y > 0) or carry > 0	11	1982700	0	0	0	0	0
+W3	while	while x > 0 or y > 0 or carry > 1	7	1982700	0	0	0	0	0
+W3	while	while x > 0 or y > 0 or carry > 1	11	1982700	0	0	0	0	0
+W4	while	while x > 1 or y > 0 or carry > 0	7	1982700	0	0	0	0	0
+W4	while	while x > 1 or y > 0 or carry > 0	11	1982700	0	0	0	0	0
+W5	while	while x > 0 or (y > 0 and carry > 0)	7	1982700	0	0	0	0	0
+W5	while	while x > 0 or (y > 0 and carry > 0)	11	1982700	0	0	0	0	0
+V1	val	val = rx + ry	7	1982700	227143	0	227143	0	0
+V1	val	val = rx + ry	11	1982700	154880	0	154880	0	0
+V2	val	val = rx + carry	7	1982700	1571119	0	1571119	1571119	0
+V2	val	val = rx + carry	11	1982700	1556832	0	1556832	1556832	0
+V3	val	val = ry + carry	7	1982700	1571119	0	1571119	1571119	0
+V3	val	val = ry + carry	11	1982700	1556832	0	1556832	1556832	0
+V4	val	val = rx - ry + carry	7	1982700	1571119	0	1571119	1571119	0
+V4	val	val = rx - ry + carry	11	1982700	1556832	0	1556832	1556832	0
+V5	val	val = rx + ry - carry	7	1982700	397747	0	397747	0	0
+V5	val	val = rx + ry - carry	11	1982700	284130	0	284130	0	0
+V6	val	val = rx * ry + carry	7	1982700	575021	352361	222660	179611	0
+V6	val	val = rx * ry + carry	11	1982700	880130	809666	70464	277468	0
+V7	val	val = rx + ry + carry + 1	7	1982700	677138	677138	0	221585	0
+V7	val	val = rx + ry + carry + 1	11	1982700	462770	462770	0	161084	0
+V8	val	val = rx + ry + carry - 1	7	1982700	639649	0	639649	293736	0
+V8	val	val = rx + ry + carry - 1	11	1982700	447130	0	447130	193900	0
+V9	val	val = ry + rx + carry	7	1982700	0	0	0	0	0
+V9	val	val = ry + rx + carry	11	1982700	0	0	0	0	0
+V10	val	val = rx + ry + carry * carry	7	1982700	0	0	0	0	0
+V10	val	val = rx + ry + carry * carry	11	1982700	0	0	0	0	0
+V11	val	val = rx + ry + carry + p	7	1982700	1982700	0	0	0	1982700
+V11	val	val = rx + ry + carry + p	11	1982700	1982700	0	0	0	1982700
+T1	limiar	if val > p	7	1982700	639649	0	639649	293736	0
+T1	limiar	if val > p	11	1982700	447130	0	447130	193900	0
+T2	limiar	if val >= p - 1	7	1982700	675563	675563	0	221585	0
+T2	limiar	if val >= p - 1	11	1982700	462275	462275	0	161084	0
+T3	limiar	if val >= p + 1	7	1982700	639649	0	639649	293736	0
+T3	limiar	if val >= p + 1	11	1982700	447130	0	447130	193900	0
+T4	limiar	if val > p - 1	7	1982700	0	0	0	0	0
+T4	limiar	if val > p - 1	11	1982700	0	0	0	0	0
+T5	limiar	if val <= p	7	1982700	1667223	1478439	188784	414956	0
+T5	limiar	if val <= p	11	1982700	1755872	1320075	435797	482950	0
+T6	limiar	if val >= 2*p	7	1982700	1571119	0	1571119	1571119	0
+T6	limiar	if val >= 2*p	11	1982700	1556832	0	1556832	1556832	0
+T7	limiar	if val == p	7	1982700	1317667	0	1317667	952963	0
+T7	limiar	if val == p	11	1982700	1381132	0	1381132	1120772	0
+T8	limiar	if val >= 2*p - 1	7	1982700	1571119	0	1571119	1571119	0
+T8	limiar	if val >= 2*p - 1	11	1982700	1556832	0	1556832	1556832	0
+T9	limiar	if val > 2*p - 2	7	1982700	1571119	0	1571119	1571119	0
+T9	limiar	if val > 2*p - 2	11	1982700	1556832	0	1556832	1556832	0
+T10	limiar	if val >= p and val < 2*p - 1	7	1982700	27804	0	27804	0	0
+T10	limiar	if val >= p and val < 2*p - 1	11	1982700	6600	0	6600	0	0
+T11	limiar	if val >= p and rx > 0	7	1982700	34339	0	34339	0	0
+T11	limiar	if val >= p and rx > 0	11	1982700	14630	0	14630	0	0
+T12	limiar	if val >= p and carry == 0	7	1982700	721182	0	721182	0	0
+T12	limiar	if val >= p and carry == 0	11	1982700	658132	0	658132	0	0
+T13	limiar	if val >= p or rx == p - 1	7	1982700	79769	79769	0	38975	0
+T13	limiar	if val >= p or rx == p - 1	11	1982700	32325	32325	0	16794	0
+C1	carry	carry = 1	7	1982700	0	0	0	0	0
+C1	carry	carry = 1	11	1982700	0	0	0	0	0
+C2	carry	carry = 0	7	1982700	227143	0	227143	0	0
+C2	carry	carry = 0	11	1982700	154880	0	154880	0	0
+C3	carry	carry = val % p	7	1982700	461853	402318	59535	0	0
+C3	carry	carry = val % p	11	1982700	337350	311731	25619	0	0
+C4	carry	carry = val // p + 1	7	1982700	209475	209475	0	0	0
+C4	carry	carry = val // p + 1	11	1982700	147345	147345	0	0	0
+C5	carry	carry = val	7	1982700	1571119	0	0	0	1571119
+C5	carry	carry = val	11	1982700	1556832	0	0	0	1556832
+C6	carry	carry = p	7	1982700	1571119	0	0	0	1571119
+C6	carry	carry = p	11	1982700	1556832	0	0	0	1556832
+C7	carry	else: carry = 1	7	1982700	1982700	0	0	0	1982700
+C7	carry	else: carry = 1	11	1982700	1982700	0	0	0	1982700
+C8	carry	else: carry = val	7	1982700	1982700	0	0	0	1982700
+C8	carry	else: carry = val	11	1982700	1982700	0	0	0	1982700
+C9	carry	carry = val // p if val < 2*p-1 else 0	7	1982700	2205	0	2205	0	0
+C9	carry	carry = val // p if val < 2*p-1 else 0	11	1982700	605	0	605	0	0
+C10	carry	carry = 1 - val // p	7	1982700	227143	0	227143	0	0
+C10	carry	carry = 1 - val // p	11	1982700	154880	0	154880	0	0
+R1	rx/ry	rx = x % (p + 1)	7	1982700	1269195	783126	486069	448660	0
+R1	rx/ry	rx = x % (p + 1)	11	1982700	1111416	653751	457665	402185	0
+R2	rx/ry	ry = y % (p + 1)	7	1982700	1269195	783126	486069	448660	0
+R2	rx/ry	ry = y % (p + 1)	11	1982700	1111416	653751	457665	402185	0
+R3	rx/ry	rx = x % (p * p)	7	1982700	1768354	1768354	0	404379	0
+R3	rx/ry	rx = x % (p * p)	11	1982700	1619559	1619559	0	415061	0
+R4	rx/ry	rx = x // p	7	1982700	1542079	1418827	123252	413653	0
+R4	rx/ry	rx = x // p	11	1982700	1234800	890483	344317	436448	0
+S1	passo	x //= p + 1	7	1982700	1012956	535064	477892	375599	0
+S1	passo	x //= p + 1	11	1982700	819250	411000	408250	295203	0
+S2	passo	y //= p + 1	7	1982700	1012956	535064	477892	375599	0
+S2	passo	y //= p + 1	11	1982700	819250	411000	408250	295203	0
+S3	passo	x //= p * p	7	1982700	1000321	147140	853181	393109	0
+S3	passo	x //= p * p	11	1982700	965547	99330	866217	395883	0
+S4	passo	y //= p * p	7	1982700	1000321	147140	853181	393109	0
+S4	passo	y //= p * p	11	1982700	965547	99330	866217	395883	0
+S5	passo	x //= p - 1	7	1982700	1102484	615538	486946	386864	0
+S5	passo	x //= p - 1	11	1982700	855508	393159	462349	291647	0
+S6	passo	x, y = y // p, x // p	7	1982700	0	0	0	0	0
+S6	passo	x, y = y // p, x // p	11	1982700	0	0	0	0	0
+E1	limiar	if val >= p - 2	7	1982700	1415948	1415948	0	363281	0
+E1	limiar	if val >= p - 2	11	1982700	812870	812870	0	267294	0
+E2	limiar	if val > 0	7	1982700	1982700	1982700	0	411581	0
+E2	limiar	if val > 0	11	1982700	1982700	1982700	0	425868	0
+E3	limiar	if rx + ry >= p	7	1982700	227143	0	227143	0	0
+E3	limiar	if rx + ry >= p	11	1982700	154880	0	154880	0	0
+E4	limiar	if val < p	7	1982700	1494933	1237305	257628	420842	0
+E4	limiar	if val < p	11	1982700	1827222	1217215	610007	542360	0
+E5	val	val = rx + ry + carry * p	7	1982700	1571119	0	0	0	1571119
+E5	val	val = rx + ry + carry * p	11	1982700	1556832	0	0	0	1556832
+E6	val	val = rx + ry + 2*carry	7	1982700	216678	216678	0	0	0
+E6	val	val = rx + ry + 2*carry	11	1982700	147785	147785	0	0	0
+E7	val	val = rx + ry * carry	7	1982700	1571119	0	1571119	1571119	0
+E7	val	val = rx + ry * carry	11	1982700	1556832	0	1556832	1556832	0
+E8	val	val = rx * rx + ry + carry	7	1982700	1586666	1586666	0	357745	0
+E8	val	val = rx * rx + ry + carry	11	1982700	1399930	1399930	0	372780	0
+E9	carry	carry = val // (p + 1)	7	1982700	66465	0	66465	0	0
+E9	carry	carry = val // (p + 1)	11	1982700	28655	0	28655	0	0
+E10	carry	carry = val // (p - 1)	7	1982700	13320	13320	0	0	0
+E10	carry	carry = val // (p - 1)	11	1982700	3690	3690	0	0	0
+E11	carry	carry = val % 2	7	1982700	101143	0	101143	0	0
+E11	carry	carry = val % 2	11	1982700	72050	0	72050	0	0
+E12	carry	else: carry = val // p	7	1982700	0	0	0	0	0
+E12	carry	else: carry = val // p	11	1982700	0	0	0	0	0
+E13	while	while x > 0 and y > 0 or carry > 0	7	1982700	0	0	0	0	0
+E13	while	while x > 0 and y > 0 or carry > 0	11	1982700	0	0	0	0	0
+E14	while	while x > 0 or y > 1 or carry > 0	7	1982700	0	0	0	0	0
+E14	while	while x > 0 or y > 1 or carry > 0	11	1982700	0	0	0	0	0
+E15	rx/ry	ry = y % (p * p)	7	1982700	1768354	1768354	0	404379	0
+E15	rx/ry	ry = y % (p * p)	11	1982700	1619559	1619559	0	415061	0
+E16	rx/ry	ry = y // p	7	1982700	1542079	1418827	123252	413653	0
+E16	rx/ry	ry = y // p	11	1982700	1234800	890483	344317	436448	0
+E17	passo	y //= p - 1	7	1982700	1102484	615538	486946	386864	0
+E17	passo	y //= p - 1	11	1982700	855508	393159	462349	291647	0

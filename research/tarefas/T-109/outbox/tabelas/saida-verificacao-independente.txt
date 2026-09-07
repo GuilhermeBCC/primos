@@ -1,0 +1,83 @@
+==============================================================================
+T-109 -- reconferencia independente dos 15 da classe I + 2 controles positivos
+==============================================================================
+Python 3.14.7
+lado (A) por Legendre/soma de digitos, SEM math.comb e SEM divisao repetida
+mutantes RETRANSCRITOS a mao, NAO importados de enumeracao-mutantes.py
+faixa n de 201 a 2000, todo k, primos [7, 11], CAP = 64
+
+[1] GROUND TRUTH -- Legendre/digitos contra math.comb + divisao repetida
+    v_7 (C( 200, 100)): Legendre  0, divisao  0  CONFERE
+    v_11(C( 200, 100)): Legendre  1, divisao  1  CONFERE
+    v_7 (C( 243,   6)): Legendre  1, divisao  1  CONFERE
+    v_11(C( 243,   6)): Legendre  2, divisao  2  CONFERE
+    v_7 (C( 240,  10)): Legendre  1, divisao  1  CONFERE
+    v_11(C( 240,  10)): Legendre  1, divisao  1  CONFERE
+    v_7 (C(1000, 500)): Legendre  0, divisao  0  CONFERE
+    v_11(C(1000, 500)): Legendre  0, divisao  0  CONFERE
+    v_7 (C(2000,1000)): Legendre  2, divisao  2  CONFERE
+    v_11(C(2000,1000)): Legendre  2, divisao  2  CONFERE
+    v_7 (C(1729,  42)): Legendre  2, divisao  2  CONFERE
+    v_11(C(1729,  42)): Legendre  2, divisao  2  CONFERE
+    -> as duas rotas concordam
+
+[2] PASSADA -- 17 alvos x 2 primos
+    ... n =  400  (1.6 s)
+    ... n =  800  (8.4 s)
+    ... n = 1200  (19.9 s)
+    ... n = 1600  (37.2 s)
+    ... n = 2000  (59.9 s)
+    tempo de parede: 59.9 s
+
+[3] MATRIZ 2x2 DO SUPORTE, por alvo e por primo
+    colunas: (a=0,M=0) (a=0,M>0) (a>0,M=0) (a>0,M>0) | fora_da_diagonal | div
+    'fora_da_diagonal' = (a=0,M>0) + (a>0,M=0) = suporte_dif
+
+    id    p       a=0,M=0     a=0,M>0     a>0,M=0     a>0,M>0   fora_diag         div
+    ---------------------------------------------------------------------------------
+    V1    7        411581           0           0     1571119           0      227143
+    V1    11       425868           0           0     1556832           0      154880
+    V5    7        411581           0           0     1571119           0      397747
+    V5    11       425868           0           0     1556832           0      284130
+    E6    7        411581           0           0     1571119           0      216678
+    E6    11       425868           0           0     1556832           0      147785
+    T10   7        411581           0           0     1571119           0       27804
+    T10   11       425868           0           0     1556832           0        6600
+    T11   7        411581           0           0     1571119           0       34339
+    T11   11       425868           0           0     1556832           0       14630
+    T12   7        411581           0           0     1571119           0      721182
+    T12   11       425868           0           0     1556832           0      658132
+    E3    7        411581           0           0     1571119           0      227143
+    E3    11       425868           0           0     1556832           0      154880
+    C2    7        411581           0           0     1571119           0      227143
+    C2    11       425868           0           0     1556832           0      154880
+    C3    7        411581           0           0     1571119           0      461853
+    C3    11       425868           0           0     1556832           0      337350
+    C4    7        411581           0           0     1571119           0      209475
+    C4    11       425868           0           0     1556832           0      147345
+    C9    7        411581           0           0     1571119           0        2205
+    C9    11       425868           0           0     1556832           0         605
+    C10   7        411581           0           0     1571119           0      227143
+    C10   11       425868           0           0     1556832           0      154880
+    E9    7        411581           0           0     1571119           0       66465
+    E9    11       425868           0           0     1556832           0       28655
+    E10   7        411581           0           0     1571119           0       13320
+    E10   11       425868           0           0     1556832           0        3690
+    E11   7        411581           0           0     1571119           0      101143
+    E11   11       425868           0           0     1556832           0       72050
+    E2    7             0      411581           0     1571119      411581     1982700
+    E2    11            0      425868           0     1556832      425868     1982700
+    E4    7             0      411581        9261     1561858      420842     1494933
+    E4    11            0      425868      116492     1440340      542360     1827222
+
+[4] VEREDITO DA RECONFERENCIA
+    estouros do teto entre os 17 alvos: 0 (esperado 0, nenhum e da classe N)
+    os 15 da classe I com fora_da_diagonal == 0 nos dois primos: SIM (reconfere)
+    os 2 controles positivos com fora_da_diagonal > 0 nos dois primos: SIM (a matriz sabe sair da diagonal)
+
+    -> a cegueira dos 15 RECONFERE por rota independente, e o contador nao
+       esta preso na diagonal: os controles positivos o tiram dela. A
+       anomalia (12 dos 15 NAO sao estritamente unilaterais) e fenomeno
+       medido, e nao artefato do contador de suporte da passada principal.
+
+FIM.

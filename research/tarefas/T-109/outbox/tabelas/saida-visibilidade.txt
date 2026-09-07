@@ -1,0 +1,289 @@
+==============================================================================
+T-109 -- visibilidade dos 66 mutantes de T-083 a um comparador de suporte
+==============================================================================
+
+[0] CABECALHO -- entradas, ambiente e denominador
+    Python 3.14.7
+    plataforma: Windows-11-10.0.26200-SP0
+    executavel: C:\Python314\python.exe
+    catalogo importado de:
+        bundle/arquivos/research/tarefas/T-083/outbox/enumeracao-mutantes.py
+        sha256 (CRLF->LF) = 55a17bc41f7487e5e04b70d43eed223250bffec52aeb8aa10dcd931fbb1e1c8c
+    ancora (d) parseada de:
+        bundle/arquivos/research/tarefas/T-083/outbox/resultado.md
+        sha256 (CRLF->LF) = c2c9b5547c75f17e53c8c1f0f670aaa3eb6907331e047bc7d1f6d7bc04ccfd6b
+    mutantes no CATALOGO importado: 66
+    teto de iteracoes importado: CAP = 64
+    faixa: n de 201 a 2000, todo k de 0 a n, primos [7, 11]
+    pares por primo = sum_(n=201)^(2000) (n+1) = 1982700  [recomputado no output]
+    comparacoes = 1982700 pares x 66 mutantes x 2 primos = 261716400
+    estado da maquina no INICIO: CPU em uso 7%, memoria livre 11.33 GiB de 23.71 GiB
+
+[1] GROUND TRUTH -- lado (A) contra Legendre, via independente
+    v_7 (C( 200, 100)) =  0   Legendre =  0   CONFERE
+    v_11(C( 200, 100)) =  1   Legendre =  1   CONFERE
+    v_7 (C( 243,   6)) =  1   Legendre =  1   CONFERE
+    v_11(C( 243,   6)) =  2   Legendre =  2   CONFERE
+    v_7 (C( 240,  10)) =  1   Legendre =  1   CONFERE
+    v_11(C( 240,  10)) =  1   Legendre =  1   CONFERE
+    v_7 (C(1000, 500)) =  0   Legendre =  0   CONFERE
+    v_11(C(1000, 500)) =  0   Legendre =  0   CONFERE
+    v_7 (C(2000,1000)) =  2   Legendre =  2   CONFERE
+    v_11(C(2000,1000)) =  2   Legendre =  2   CONFERE
+    v_7 (C(2000,   1)) =  0   Legendre =  0   CONFERE
+    v_11(C(2000,   1)) =  0   Legendre =  0   CONFERE
+    v_7 (C(1729,  42)) =  2   Legendre =  2   CONFERE
+    v_11(C(1729,  42)) =  2   Legendre =  2   CONFERE
+    v_7 (C( 201,   0)) =  0   Legendre =  0   CONFERE
+    v_11(C( 201,   0)) =  0   Legendre =  0   CONFERE
+    -> 16 de 16 celulas conferem
+
+[2] PASSADA PRINCIPAL
+    ... n =  400  (10.8 s acumulados, +10.8 s desde o marco anterior)
+    ... n =  600  (29.2 s acumulados, +18.5 s desde o marco anterior)
+    ... n =  800  (56.2 s acumulados, +26.9 s desde o marco anterior)
+    ... n = 1000  (90.7 s acumulados, +34.5 s desde o marco anterior)
+    ... n = 1200  (134.5 s acumulados, +43.8 s desde o marco anterior)
+    ... n = 1400  (188.4 s acumulados, +53.9 s desde o marco anterior)
+    ... n = 1600  (255.4 s acumulados, +67.1 s desde o marco anterior)
+    ... n = 1800  (332.2 s acumulados, +76.8 s desde o marco anterior)
+    ... n = 2000  (419.6 s acumulados, +87.4 s desde o marco anterior)
+    pares efetivamente comparados, por primo:
+        p = 7   1982700 pares  (esperado 1982700 -> CONFERE)
+        p = 11  1982700 pares  (esperado 1982700 -> CONFERE)
+
+[3] PORTAO DE CALIBRACAO -- VALOR, pass/fail, ANTES do resultado principal
+    O tempo NAO e condicao deste portao; ele e reportado a parte em [8].
+
+    (a) E10 em p = 7 -- ancora INDEPENDENTE: RC-T-086-r2 recomputou estes
+        numeros por terceira via, e nao releu a entrega de T-086.
+      (a) div                                    obtido 13320            esperado 13320            PASS
+      (a) sobe                                   obtido 13320            esperado 13320            PASS
+      (a) desce                                  obtido 0                esperado 0                PASS
+      (a) suporte_dif                            obtido 0                esperado 0                PASS
+      (a) menor par div (n,k,a,M)                obtido (243, 6, 1, 2)   esperado (243, 6, 1, 2)   PASS
+
+    (b) E10 em p = 11 -- ancora INDEPENDENTE: RC-T-086-r2 recomputou estes
+        numeros por terceira via, e nao releu a entrega de T-086.
+      (b) div                                    obtido 3690             esperado 3690             PASS
+      (b) sobe                                   obtido 3690             esperado 3690             PASS
+      (b) desce                                  obtido 0                esperado 0                PASS
+      (b) suporte_dif                            obtido 0                esperado 0                PASS
+      (b) menor par div (n,k,a,M)                obtido (240, 10, 1, 2)  esperado (240, 10, 1, 2)  PASS
+
+    (c) denominador recomputado no output
+      (c) pares p=7                              obtido 1982700          esperado 1982700          PASS
+      (c) pares p=11                             obtido 1982700          esperado 1982700          PASS
+      (c) sum(n+1, n=201..2000)                  obtido 1982700          esperado 1982700          PASS
+
+    (d) os 66 div e os 66 estouro em p=7 e p=11 contra a tabela 5.1 de RES-T-083
+        FORCA DA ANCORA: execucao UNICA. RC-T-086-r2 achado 1 mede que RC-T-083
+        NAO executou enumeracao-mutantes.py, logo a tabela 5.1 e uma corrida so.
+        Reproduzi-la e conferencia contra si mesma de outra sessao, NAO segunda
+        via independente. Nao leia o placar abaixo como validacao independente.
+        placar: 264 de 264 celulas conferem
+
+    PORTAO DE CALIBRACAO: PASS em todas as celulas (a), (b), (c) e (d).
+
+[4] PORTAO PROPRIO DO CONTADOR DE SUPORTE -- grandeza NOVA (OP-447)
+    div e estouro sao grandezas ANTIGAS, publicadas por T-083. suporte_dif e
+    NOVA: nenhuma tarefa desta linha a mediu para o catalogo inteiro. Reproduzir
+    os 66 div NAO valida o contador de suporte -- existe perturbacao que troca
+    QUAIS pares divergem preservando QUANTOS, movendo suporte_dif e deixando div
+    fixo. Por isso o contador tem portao proprio, com os dois sinais.
+
+    controle NEGATIVO: E10 -- suporte_dif deve ser 0 nos dois primos
+        p = 7   suporte_dif = 0  PASS
+        p = 11  suporte_dif = 0  PASS
+
+    controle POSITIVO: E2, E4 -- nomeados ANTES de rodar. Mecanismo: ambos mudam o
+    ramo que incrementa `carries` em pares onde o original nao incrementa
+    nenhuma vez, logo levam a == 0 a M > 0 e OBRIGAM o suporte a se mover.
+    A TAXA vai reportada porque 'acusa e nao e constante' nao basta (OP-284):
+    um controle que dispara em 100% dos pares prova pouco.
+        E2   p = 7   suporte_dif =   411581 de 1982700 terminantes = 0.207586  PASS
+        E2   p = 11  suporte_dif =   425868 de 1982700 terminantes = 0.214792  PASS
+        E4   p = 7   suporte_dif =   420842 de 1982700 terminantes = 0.212257  PASS
+        E4   p = 11  suporte_dif =   542360 de 1982700 terminantes = 0.273546  PASS
+    PORTAO DO CONTADOR DE SUPORTE: PASS nos dois sinais.
+
+[5] TABELA POR MUTANTE E POR PRIMO -- as classes sao recomputaveis daqui
+
+    id    familia p        pares        div       sobe      desce  suporte_dif   estouro
+    ------------------------------------------------------------------------------------
+    W1    while   7      1982700          0          0          0            0         0
+    W1    while   11     1982700          0          0          0            0         0
+    W2    while   7      1982700          0          0          0            0         0
+    W2    while   11     1982700          0          0          0            0         0
+    W3    while   7      1982700          0          0          0            0         0
+    W3    while   11     1982700          0          0          0            0         0
+    W4    while   7      1982700          0          0          0            0         0
+    W4    while   11     1982700          0          0          0            0         0
+    W5    while   7      1982700          0          0          0            0         0
+    W5    while   11     1982700          0          0          0            0         0
+    V1    val     7      1982700     227143          0     227143            0         0
+    V1    val     11     1982700     154880          0     154880            0         0
+    V2    val     7      1982700    1571119          0    1571119      1571119         0
+    V2    val     11     1982700    1556832          0    1556832      1556832         0
+    V3    val     7      1982700    1571119          0    1571119      1571119         0
+    V3    val     11     1982700    1556832          0    1556832      1556832         0
+    V4    val     7      1982700    1571119          0    1571119      1571119         0
+    V4    val     11     1982700    1556832          0    1556832      1556832         0
+    V5    val     7      1982700     397747          0     397747            0         0
+    V5    val     11     1982700     284130          0     284130            0         0
+    V6    val     7      1982700     575021     352361     222660       179611         0
+    V6    val     11     1982700     880130     809666      70464       277468         0
+    V7    val     7      1982700     677138     677138          0       221585         0
+    V7    val     11     1982700     462770     462770          0       161084         0
+    V8    val     7      1982700     639649          0     639649       293736         0
+    V8    val     11     1982700     447130          0     447130       193900         0
+    V9    val     7      1982700          0          0          0            0         0
+    V9    val     11     1982700          0          0          0            0         0
+    V10   val     7      1982700          0          0          0            0         0
+    V10   val     11     1982700          0          0          0            0         0
+    V11   val     7      1982700    1982700          0          0            0   1982700
+    V11   val     11     1982700    1982700          0          0            0   1982700
+    T1    limiar  7      1982700     639649          0     639649       293736         0
+    T1    limiar  11     1982700     447130          0     447130       193900         0
+    T2    limiar  7      1982700     675563     675563          0       221585         0
+    T2    limiar  11     1982700     462275     462275          0       161084         0
+    T3    limiar  7      1982700     639649          0     639649       293736         0
+    T3    limiar  11     1982700     447130          0     447130       193900         0
+    T4    limiar  7      1982700          0          0          0            0         0
+    T4    limiar  11     1982700          0          0          0            0         0
+    T5    limiar  7      1982700    1667223    1478439     188784       414956         0
+    T5    limiar  11     1982700    1755872    1320075     435797       482950         0
+    T6    limiar  7      1982700    1571119          0    1571119      1571119         0
+    T6    limiar  11     1982700    1556832          0    1556832      1556832         0
+    T7    limiar  7      1982700    1317667          0    1317667       952963         0
+    T7    limiar  11     1982700    1381132          0    1381132      1120772         0
+    T8    limiar  7      1982700    1571119          0    1571119      1571119         0
+    T8    limiar  11     1982700    1556832          0    1556832      1556832         0
+    T9    limiar  7      1982700    1571119          0    1571119      1571119         0
+    T9    limiar  11     1982700    1556832          0    1556832      1556832         0
+    T10   limiar  7      1982700      27804          0      27804            0         0
+    T10   limiar  11     1982700       6600          0       6600            0         0
+    T11   limiar  7      1982700      34339          0      34339            0         0
+    T11   limiar  11     1982700      14630          0      14630            0         0
+    T12   limiar  7      1982700     721182          0     721182            0         0
+    T12   limiar  11     1982700     658132          0     658132            0         0
+    T13   limiar  7      1982700      79769      79769          0        38975         0
+    T13   limiar  11     1982700      32325      32325          0        16794         0
+    C1    carry   7      1982700          0          0          0            0         0
+    C1    carry   11     1982700          0          0          0            0         0
+    C2    carry   7      1982700     227143          0     227143            0         0
+    C2    carry   11     1982700     154880          0     154880            0         0
+    C3    carry   7      1982700     461853     402318      59535            0         0
+    C3    carry   11     1982700     337350     311731      25619            0         0
+    C4    carry   7      1982700     209475     209475          0            0         0
+    C4    carry   11     1982700     147345     147345          0            0         0
+    C5    carry   7      1982700    1571119          0          0            0   1571119
+    C5    carry   11     1982700    1556832          0          0            0   1556832
+    C6    carry   7      1982700    1571119          0          0            0   1571119
+    C6    carry   11     1982700    1556832          0          0            0   1556832
+    C7    carry   7      1982700    1982700          0          0            0   1982700
+    C7    carry   11     1982700    1982700          0          0            0   1982700
+    C8    carry   7      1982700    1982700          0          0            0   1982700
+    C8    carry   11     1982700    1982700          0          0            0   1982700
+    C9    carry   7      1982700       2205          0       2205            0         0
+    C9    carry   11     1982700        605          0        605            0         0
+    C10   carry   7      1982700     227143          0     227143            0         0
+    C10   carry   11     1982700     154880          0     154880            0         0
+    R1    rx/ry   7      1982700    1269195     783126     486069       448660         0
+    R1    rx/ry   11     1982700    1111416     653751     457665       402185         0
+    R2    rx/ry   7      1982700    1269195     783126     486069       448660         0
+    R2    rx/ry   11     1982700    1111416     653751     457665       402185         0
+    R3    rx/ry   7      1982700    1768354    1768354          0       404379         0
+    R3    rx/ry   11     1982700    1619559    1619559          0       415061         0
+    R4    rx/ry   7      1982700    1542079    1418827     123252       413653         0
+    R4    rx/ry   11     1982700    1234800     890483     344317       436448         0
+    S1    passo   7      1982700    1012956     535064     477892       375599         0
+    S1    passo   11     1982700     819250     411000     408250       295203         0
+    S2    passo   7      1982700    1012956     535064     477892       375599         0
+    S2    passo   11     1982700     819250     411000     408250       295203         0
+    S3    passo   7      1982700    1000321     147140     853181       393109         0
+    S3    passo   11     1982700     965547      99330     866217       395883         0
+    S4    passo   7      1982700    1000321     147140     853181       393109         0
+    S4    passo   11     1982700     965547      99330     866217       395883         0
+    S5    passo   7      1982700    1102484     615538     486946       386864         0
+    S5    passo   11     1982700     855508     393159     462349       291647         0
+    S6    passo   7      1982700          0          0          0            0         0
+    S6    passo   11     1982700          0          0          0            0         0
+    E1    limiar  7      1982700    1415948    1415948          0       363281         0
+    E1    limiar  11     1982700     812870     812870          0       267294         0
+    E2    limiar  7      1982700    1982700    1982700          0       411581         0
+    E2    limiar  11     1982700    1982700    1982700          0       425868         0
+    E3    limiar  7      1982700     227143          0     227143            0         0
+    E3    limiar  11     1982700     154880          0     154880            0         0
+    E4    limiar  7      1982700    1494933    1237305     257628       420842         0
+    E4    limiar  11     1982700    1827222    1217215     610007       542360         0
+    E5    val     7      1982700    1571119          0          0            0   1571119
+    E5    val     11     1982700    1556832          0          0            0   1556832
+    E6    val     7      1982700     216678     216678          0            0         0
+    E6    val     11     1982700     147785     147785          0            0         0
+    E7    val     7      1982700    1571119          0    1571119      1571119         0
+    E7    val     11     1982700    1556832          0    1556832      1556832         0
+    E8    val     7      1982700    1586666    1586666          0       357745         0
+    E8    val     11     1982700    1399930    1399930          0       372780         0
+    E9    carry   7      1982700      66465          0      66465            0         0
+    E9    carry   11     1982700      28655          0      28655            0         0
+    E10   carry   7      1982700      13320      13320          0            0         0
+    E10   carry   11     1982700       3690       3690          0            0         0
+    E11   carry   7      1982700     101143          0     101143            0         0
+    E11   carry   11     1982700      72050          0      72050            0         0
+    E12   carry   7      1982700          0          0          0            0         0
+    E12   carry   11     1982700          0          0          0            0         0
+    E13   while   7      1982700          0          0          0            0         0
+    E13   while   11     1982700          0          0          0            0         0
+    E14   while   7      1982700          0          0          0            0         0
+    E14   while   11     1982700          0          0          0            0         0
+    E15   rx/ry   7      1982700    1768354    1768354          0       404379         0
+    E15   rx/ry   11     1982700    1619559    1619559          0       415061         0
+    E16   rx/ry   7      1982700    1542079    1418827     123252       413653         0
+    E16   rx/ry   11     1982700    1234800     890483     344317       436448         0
+    E17   passo   7      1982700    1102484     615538     486946       386864         0
+    E17   passo   11     1982700     855508     393159     462349       291647         0
+
+[6] CONTAGEM POR CLASSE
+    classe N  NAO TERMINANTE (estouro > 0 em p=7 ou p=11)                6
+              V11, C5, C6, C7, C8, E5
+    classe 0  NAO ACUSA      (terminante, div == 0 nos dois primos)     13
+              W1, W2, W3, W4, W5, V9, V10, T4, C1, S6, E12, E13, E14
+    classe I  INVISIVEL      (terminante, div > 0, suporte_dif == 0 nos DOIS)  15
+              V1, V5, T10, T11, T12, C2, C3, C4, C9, C10, E3, E6, E9, E10, E11
+    classe V  VISIVEL        (terminante, div > 0, suporte_dif > 0 em algum)  32
+              V2, V3, V4, V6, V7, V8, T1, T2, T3, T5, T6, T7, T8, T9, T13, R1, R2, R3, R4, S1, S2, S3, S4, S5, E1, E2, E4, E7, E8, E15, E16, E17
+    soma = 66 (esperado 66 -> CONFERE)
+
+[7] AS DUAS LEITURAS DO CRITERIO DE MORTE, LADO A LADO, PRE-REGISTRADAS
+    |classe I|         = 15  -> V1, V5, T10, T11, T12, C2, C3, C4, C9, C10, E3, E6, E9, E10, E11
+    |classe I sem E10| = 14  -> V1, V5, T10, T11, T12, C2, C3, C4, C9, C10, E3, E6, E9, E11
+
+    Leitura A (LITERAL): o 'todo' quantifica sobre TODOS os divergentes, E10
+      inclusive. E10 diverge e nao discorda de v > 0, logo o antecedente e falso
+      e o criterio NAO dispara -- e nao podia disparar, antes de a tarefa comecar.
+      veredito sob A: NAO DISPARA (antecedente falso por E10)
+    Leitura B (CONSEQUENTE): o 'todo' quantifica sobre os divergentes EXCETO E10,
+      unica leitura sob a qual a oracao 'nesse caso E10 e caso isolado' faz
+      sentido. Dispara se e somente se a classe I tiver E10 como unico membro.
+      veredito sob B: NAO DISPARA (classe I sem E10 tem 14 membro(s))
+
+[8] CUSTO -- numero informativo, FORA do portao de calibracao
+    tempo de parede da passada principal: 419.6 s
+    segundos de CPU do processo:          415.2 s
+    razao cpu_somada / parede:            0.9895
+      (processo de thread unica; razao bem abaixo de 1 e sinal de maquina
+       disputada, nao de codigo lento -- OP-440)
+    estado da maquina no INICIO: CPU em uso 7%, memoria livre 11.33 GiB de 23.71 GiB
+    estado da maquina no FIM:    CPU em uso 13%, memoria livre 11.19 GiB de 23.71 GiB
+    TETO declarado na montagem: 2/5 de 1379,5 s = 552 s, e TETO e nao estimativa
+      central -- os tres primos descartados contem os estouros mais caros.
+    LIMITE DE PARADA (papel secao 5): acima de 1379,5 s, procurar erro de
+      implementacao antes de documentar.
+    -> dentro do limite de parada de 1379,5 s
+    tempo total do programa (inclui [1] e o parser): 423.6 s
+
+    tabela por mutante gravada em outbox/tabelas/visibilidade-por-mutante.tsv
+    sha256 (CRLF->LF) = f9c4554aa1b4db3445361e57e005dc34826927c019927c996326fa5fa7f34963
+
+FIM.

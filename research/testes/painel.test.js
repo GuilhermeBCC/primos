@@ -133,6 +133,16 @@ async function raizDeProcesso(t) {
     estado_epistemico: "retratado", rigor: "R0", originalidade: "conhecida",
     modo_sustentacao: "evidencia_computacional", atualizado_em: "2026-08-11",
   }, "# Dossie retratado"));
+  // `apoiado_parcialmente` e canonico em `validar.js:44` e so apareceu no acervo em 2026-09-07,
+  // depois de a lista de ordem ja estar escrita a mao. Esta fixture existe para que a ordem
+  // NUNCA mais dependa de alguem lembrar de editar uma lista quando um estado novo aparece.
+  escrever(raiz, "research/evidencias/e3/evidencia.md", documentoCom({
+    id: "EVD-003", tipo_documento: "evidencia.dossie", estado_documental: "em_revisao",
+    alvo: '"[[research/evidencias/e3/evidencia.md#^A-003]]"', tipo_enunciado: "estimativa",
+    estado_epistemico: "apoiado_parcialmente", rigor: "R1", originalidade: "nao_avaliada",
+    modo_sustentacao: "evidencia_computacional", atualizado_em: "2026-09-07",
+  }, "# Dossie apoiado em parte"));
+
   // Copia verbatim do legado: declara o tipo e NAO carrega campo epistemologico nenhum.
   // `validar.js:76-84` a isenta enquanto a migracao esta em `preparada`/`validada`.
   escrever(raiz, "research/linhagens/psq/PSQ-verbatim.md", documentoCom({
@@ -1078,4 +1088,24 @@ test("atividade: ledger corrompido some em SILENCIO — o ramo de defeito quase 
   // consertar e mexer em `historico.js`, que serve muito mais gente que o painel.
   assert.equal(um.length, 0, "corpo corrompido nao vira item de defeito hoje — vira silencio");
   assert.deepEqual(um, dois, "e o silencio e estavel entre geracoes, sem reler o arquivo");
+});
+
+test("quadro: a ordem epistemica vem do VALIDADOR, e estado novo entra no lugar certo sozinho", async (t) => {
+  const quadro = require("../ferramentas/painel/quadro.js");
+  const { ALLOWED } = require("../ferramentas/validar.js");
+  const raiz = await raizDeProcesso(t);
+  const dados = quadro.coletar(raiz);
+
+  const ordem = quadro.ordemEpistemica(dados.evidencias);
+  // `apoiado_parcialmente` (indice 3 no validador) ANTES de `confirmado_no_escopo` (4), que vem
+  // antes de `retratado` (8). Escrita a mao, a lista tinha so os dois ultimos e o estado novo
+  // caia no fim — depois de `retratado`, sugerindo que apoio parcial e pior que retratacao.
+  assert.deepEqual(ordem, ["apoiado_parcialmente", "confirmado_no_escopo", "retratado"]);
+
+  // A ordem e um SUBCONJUNTO do canonico, na ordem do canonico: nada de dez faixas com sete
+  // vazias empurrando para fora da tela as tres que tem numero.
+  const canonico = [...ALLOWED.estado_epistemico];
+  assert.ok(ordem.length < canonico.length, "so o que tem conteudo vira coluna");
+  assert.deepEqual(ordem, canonico.filter((e) => ordem.includes(e)), "e na ordem que o validador declara");
+  assert.ok(!ordem.includes(quadro.SEM_ESTADO), "ausencia nao e estado canonico; `colunas()` a poe no fim sozinha");
 });

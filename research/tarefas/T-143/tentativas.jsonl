@@ -2,3 +2,4 @@
 {"ator":"agente-3","estado":"reivindicada"}
 {"ator":"agente-2","estado":"resultado_entregue","recusa":true}
 {"ator":"agente-3","estado":"resultado_entregue","recusa":true}
+{"ator":"agente-3","estado":"em_conformidade","recusa":true}

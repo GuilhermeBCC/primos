@@ -55,6 +55,7 @@ const path = require("node:path");
 
 const indice = require("./indice");
 const { ESTADOS_VIVOS, NEXT, STATES, TERMINAL, listTasks } = require("../tarefas");
+const { ALLOWED } = require("../validar");
 const { listar: listarZeladoria } = require("../zeladoria");
 
 const VIVOS = [...STATES];
@@ -77,10 +78,23 @@ const ORDEM_REVISAO = ["aberta", "resolvida"];
 // quadro e o desempate da lista, e para evidencia o leitor procura o topo da escala.
 const ORDEM_RIGOR = ["R4", "R3", "R2", "R1", "R0"];
 
-// Subconjunto de `validar.js:44` que APARECE no acervo hoje, na ordem que o proprio validador
-// declara. Nao e a lista inteira de propositio: coluna com dez faixas vazias esconde as duas
-// que tem conteudo. Valor fora daqui cai no fim, como em qualquer `ORDEM_*`.
-const ORDEM_EPISTEMICO = ["confirmado_no_escopo", "retratado"];
+// DERIVADO de `ALLOWED.estado_epistemico`, e nao mais uma lista escrita a mao.
+//
+// Escrito a mao, era `["confirmado_no_escopo", "retratado"]` — os dois unicos estados que o
+// acervo tinha em 2026-09-01. Em 2026-09-07 apareceram 3 dossies `apoiado_parcialmente`, que e
+// canonico em `validar.js:44` desde sempre e nunca tinha ocorrido. A coluna nao sumiu, porque
+// `colunas()` poe valor desconhecido no fim — mas caiu DEPOIS de `retratado`, e ler a faixa da
+// esquerda para a direita passava a sugerir que apoio parcial e pior que retratacao.
+//
+// A ordem sai do validador; o FILTRO sai do dado. As duas metades tem razao propria:
+//   - ordem canonica: `apoiado_parcialmente` (indice 3) vem antes de `confirmado_no_escopo`
+//     (4), que vem antes de `retratado` (8). Estado novo entra no lugar certo sozinho.
+//   - so o que tem conteudo: servir as 10 faixas daria 7 colunas vazias, e coluna vazia
+//     empurra para fora da tela as que tem numero. Foi por isso que a lista era subconjunto.
+function ordemEpistemica(itens) {
+  const presentes = new Set(itens.map((e) => e.estado_epistemico));
+  return [...ALLOWED.estado_epistemico].filter((estado) => presentes.has(estado));
+}
 
 const SEM_ESTADO = "(sem estado)";
 
@@ -401,10 +415,10 @@ function montarQuadro(raiz) {
     },
     evidencias: {
       total: dados.evidencias.length,
-      ordem: ORDEM_EPISTEMICO,
+      ordem: ordemEpistemica(dados.evidencias),
       // `limite: 0` porque a faixa do quadro so precisa dos numeros: os 79 dossies moram na
       // aba, e cartao de evidencia no quadro competiria com as tarefas pela mesma largura.
-      colunas: colunas(dados.evidencias, "estado_epistemico", ORDEM_EPISTEMICO, { limite: 0 }),
+      colunas: colunas(dados.evidencias, "estado_epistemico", ordemEpistemica(dados.evidencias), { limite: 0 }),
       porRigor: colunas(dados.evidencias, "rigor", ORDEM_RIGOR, { limite: 0 }),
     },
     revisoes: {
@@ -510,7 +524,7 @@ module.exports = {
   AMOSTRA,
   LATERAIS,
   ordenarItens,
-  ORDEM_EPISTEMICO,
+  ordemEpistemica,
   ORDEM_LAB,
   ORDEM_OPORTUNIDADE,
   ORDEM_RIGOR,

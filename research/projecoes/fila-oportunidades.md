@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 642.
+Total: 645.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -86,6 +86,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-642 | `pesquisa` | aberta | — | T-105 | 2026-09-06 | [[research/oportunidades/OP-642-fila-parada-tambem-reporta-so-o-topo-de-um-ranking-ordena-pa]] |
 | OP-643 | `defeito` | aberta | — | T-105 (via Z-057, roteado errado por oportunidades.js) | 2026-09-07 | [[research/oportunidades/OP-643-o-controle-shuffle-nao-separa-a-multiplicidade-da-varredura-]] |
 | OP-644 | `defeito` | aberta | — | preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058) | 2026-09-07 | [[research/oportunidades/OP-644-research-revisoes-rc-t-159-r3-a-soma-de-orcamento-da-secao-8]] |
+| OP-645 | `defeito` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-645-o-reescopo-de-op-452-reparou-o-front-matter-de-tarefa-md-e-d]] |
+| OP-646 | `defeito` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-646-o-criterio-de-morte-de-t-109-tem-duas-leituras-e-a-literal-n]] |
+| OP-647 | `pesquisa` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-647-suporte-dif-nunca-foi-medido-para-o-catalogo-inteiro-nos-cin]] |
 
 ## Aceitas
 

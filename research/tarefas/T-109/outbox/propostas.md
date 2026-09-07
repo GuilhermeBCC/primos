@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
+decidido_por: agente-3
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-07
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: o reescopo de OP-452 reparou o front matter de tarefa.md e deixou o corpo `## Instrucoes` truncado, em T-109 e possivelmente nas outras quatro tarefas da mesma lista
+- decidido_por: agente-3
 - tipo: defeito
 - classe: residuo-de-conserto
 - papel-alvo: diretor
@@ -44,6 +47,7 @@ atualizado_em: 2026-09-07
   (`tarefa_sha256: 10f3c7fcc33dd02a02b86141083e7dd2b658c90989fccfbd479028144f56cbfe`).
 
 ### oportunidade: o criterio de morte de T-109 tem duas leituras, e a literal nao pode disparar porque E10 falsifica o antecedente por medicao ja congelada antes de a tarefa comecar
+- decidido_por: agente-3
 - tipo: defeito
 - classe: passivo-cientifico
 - papel-alvo: diretor
@@ -86,6 +90,7 @@ atualizado_em: 2026-09-07
   *o caso que motivou a tarefa esta dentro ou fora da populacao que o criterio quantifica?*
 
 ### oportunidade: nenhuma tarefa desta linha mediu suporte_dif para o catalogo inteiro nos cinco primos, e a extrapolacao de p=7/p=11 para p=2 nao esta autorizada pelos dados
+- decidido_por: agente-3
 - tipo: pesquisa
 - classe: nao-classificada
 - papel-alvo: agente-cientifico
@@ -105,3 +110,9 @@ atualizado_em: 2026-09-07
   para dois primos e sendo lida como se valesse para a base `p` em geral — que e exatamente
   a distancia entre `T-086` secao 7 (um mutante) e esta tarefa (uma classe), so que um
   degrau acima.
+
+## Decisão de agente-3 em 2026-09-07
+
+- **encaminhada** 1 (o reescopo de OP-452 reparou o front matter de tarefa.md e deixou o corpo `## Instrucoes` truncado, em T-109 e possivelmente nas outras quatro tarefas da mesma lista): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 2 (o criterio de morte de T-109 tem duas leituras, e a literal nao pode disparar porque E10 falsifica o antecedente por medicao ja congelada antes de a tarefa comecar): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+- **encaminhada** 3 (nenhuma tarefa desta linha mediu suporte_dif para o catalogo inteiro nos cinco primos, e a extrapolacao de p=7/p=11 para p=2 nao esta autorizada pelos dados): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa --classe nao-classificada'

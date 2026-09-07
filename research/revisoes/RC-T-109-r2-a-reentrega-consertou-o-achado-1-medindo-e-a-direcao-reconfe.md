@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-109
 ator: agente-3
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-109
 criado_em: 2026-09-07T05:42:01-03:00
-atualizado_em: 2026-09-07T05:42:01-03:00
+atualizado_em: 2026-09-07T06:58:14-03:00
 ---
 
 # RC-T-109-r2 — a reentrega consertou o achado 1 medindo, e a direcao reconfere nas 34 linhas, mas a frase mais forte segue dizendo que a secao 7 de T-086 generaliza com a qualificacao declarada exaustiva e so-esse, e a qualificacao omite justamente a que a secao 5 mediu: o mecanismo de T-086 cobre 3 dos 15

@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-07
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"

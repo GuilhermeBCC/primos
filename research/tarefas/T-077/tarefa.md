@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-077
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, esgotados os rotulos que a enumeracao de T-053 produz por orbita, nenhum particionar exatamente {28,221,226,550,563} contra as outras 24, porque entao a familia e propriedade da acao e nao do rotulo, e a pergunta muda de objeto.
 criado_em: 2026-08-20T07:31:29.653Z
-atualizado_em: 2026-09-07T19:32:06.120Z
+atualizado_em: 2026-09-07T21:06:48.292Z
 ---
 
 # T-077 — o que separa a familia A da familia B nao esta medido

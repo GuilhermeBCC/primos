@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-25
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-09-07
 "use strict";
 
 // Aferição de evidência: uma oportunidade é uma MEDIÇÃO, e medição só vale enquanto o que

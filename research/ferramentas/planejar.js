@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-09-07
 "use strict";
 
 // Converte oportunidade em tarefa. E a peca que faltava para o ciclo fechar sozinho: antes

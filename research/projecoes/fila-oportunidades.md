@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 659.
+Total: 660.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -102,6 +102,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-659 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-659-controle-de-invariancia-escrito-como-sd-0-reprova-dado-bit-a]] |
 | OP-660 | `pesquisa` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-660-fneg2-e-fneg-7-x-fneg-10-coincidem-nos-20-pontos-medidos-e-n]] |
 | OP-661 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
+| OP-662 | `defeito` | aberta | — | T-077 (parecer RC-T-077-r3, 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-]] |
 
 ## Aceitas
 
@@ -269,6 +270,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-626 | `defeito` | em_tarefa | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
 | OP-651 | `defeito` | em_tarefa | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 
+## Sem desfecho (a tarefa terminou e nada as resolveu)
+
+_vazio._
+
 ## Recusadas
 
 | ID | tipo | estado | evidência | origem | criada | documento |
@@ -406,7 +411,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-124 | `defeito` | encerrada | **movida** | T-042 | 2026-08-16 | [[research/oportunidades/OP-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat]] |
 | OP-125 | `defeito` | encerrada | — | T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle | 2026-08-16 | [[research/oportunidades/OP-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou]] |
 | OP-133 | `defeito` | encerrada | ok | T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica) | 2026-08-16 | [[research/oportunidades/OP-133-a-terceira-causa-de-r-06-fala-de-um-artefato-que-o-bundle-na]] |
-| OP-134 | `defeito` | encerrada | ok | T-044 (agente-2, revisor-critico), medido ao encaminhar as propostas do executor | 2026-08-16 | [[research/oportunidades/OP-134-criar-imprime-lembrete-e-nao-regenera-a-projecao-a-fila-que-]] |
+| OP-134 | `defeito` | encerrada | **movida** | T-044 (agente-2, revisor-critico), medido ao encaminhar as propostas do executor | 2026-08-16 | [[research/oportunidades/OP-134-criar-imprime-lembrete-e-nao-regenera-a-projecao-a-fila-que-]] |
 | OP-135 | `defeito` | encerrada | — | medido pelo arquiteto em 2026-08-16 ao criar T-057 a partir de OP-111 (papel_alvo: diretor) e receber papel: agente-cientifico | 2026-08-16 | [[research/oportunidades/OP-135-planejar-js-le-meta-papel-mas-oportunidades-js-grava-papel-a]] |
 | OP-137 | `defeito` | encerrada | **movida** | T-045 (proposta 3 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045) | 2026-08-16 | [[research/oportunidades/OP-137-as-duas-copias-do-ledger-de-retratacoes-divergem-em-texto-em]] |
 | OP-138 | `defeito` | encerrada | **movida** | T-045 (agente-5, revisor-critico), medido ao conferir a tarefa T-058 que a confirmacao acabara de criar | 2026-08-16 | [[research/oportunidades/OP-138-propor-js-le-campo-de-proposta-com-regex-de-uma-linha-e-trun]] |

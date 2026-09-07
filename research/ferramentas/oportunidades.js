@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-14
+// atualizado_em: 2026-09-07
 "use strict";
 
 const fs = require("node:fs");

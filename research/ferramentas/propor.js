@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-07
 "use strict";
 
 // O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.

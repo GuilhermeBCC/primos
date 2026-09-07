@@ -10,7 +10,7 @@ tarefa_id: T-170
 papel: agente-cientifico
 tarefa_sha256: 107926e3bc32bffbd0b0f2cfb239afd3bd46445eb9b40cb57563e75bfae6a04a
 tarefa_contrato_sha256: 1e42b26d3d6da8564adb1a2e676aec3c829a69fa1503586c8c8d36c2353ce2f8
-outbox: [outbox/resultado.md, outbox/propostas.md, outbox/codigo/regressao-sem-desfecho.js]
+outbox: [resultado.md, propostas.md]
 outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
 ---
 

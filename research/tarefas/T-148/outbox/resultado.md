@@ -4,7 +4,7 @@ tipo_documento: operacao.resultado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-04
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-07
 tarefa_id: T-148
 papel: agente-cientifico
 ator: agente-2
@@ -30,8 +30,8 @@ publicados, digito a digito. Ataquei o resultado por cinco frentes. **A tese cen
 3. **o caso `k=2` ja e claim confirmado deste projeto** (`C-090`: o `REGISTRY.md` congelado
    marca a linha 206 com `✅` e a descreve como **verificacao numerica**, **nao teorema
    novo**, **promovido a R3**), ao contrario do que a "Busca de duplicata" de `OP-591`
-   afirma. A classificacao `reproducao_resultado_conhecido` vem do dossie vivo, que **nao
-   esta neste bundle** — proveniencia declarada na §9;
+   afirma. A classificacao `reproducao_resultado_conhecido` vem do dossie vivo, **excluido do
+   bundle de proposito por nao ser autoritativo** — proveniencia declarada na §9;
 4. **os dois `sha256` que `OP-591` publica como pino dos geradores nao reproduzem** em nenhuma
    de 7 formas de bytes.
 
@@ -79,6 +79,30 @@ dossie vivo, o que a §9 agora diz.
 Nada mais mudou nesta volta: nenhum numero, nenhuma secao de medicao (§4 a §8, §10, §11), nenhum
 dos 15 `sha256` de `outbox/codigo/` e `outbox/tabelas/`, e nem `estado_execucao: inconclusivo` nem
 `rigor: R2`.
+
+**Quinta entrega — o que mudou e por que.** A quarta foi devolvida por defeito formal (evento
+`000028`, `sub-agente-2-i`) com tres defeitos, todos meus e todos dentro desta outbox. Remedi os
+tres por caminho proprio **antes** de editar, sobre
+`outbox/resultado.md@sha256:04ef747c0621c734` (989 linhas por `wc -l`, arquivo em LF), e os tres
+procedem:
+
+| # | onde | o que estava errado | correcao | como remedi |
+|---|---|---|---|---|
+| 1 | §13 (estado de execucao) | a justificativa escrita de `inconclusivo` dizia que resolver o ramo 1 seria *"escolher a regra depois de ver o resultado"* — proposicao que a §10 **do mesmo documento** ja retratava | a §13 passa a dizer o que a §10 mede: a leitura A e a **pre-registrada**, e o que sustenta `inconclusivo` e o ramo 4 nao testavel mais o disparo do ramo 1 em 3 das 15 variantes mesmo sob A | `sed -n 11p bundle/tarefa.md` devolve verbatim *"(Medido hoje: 0 e 6.)"*, e `0` para `/2` em `k=3` e a leitura A, nao a B |
+| 2 | §9 | universal falsa dentro de um bloco que se apresenta como transcricao: *"Ela e integral: nada da linha 206 foi elidido"* | trocada por *"integral no conteudo das celulas; os delimitadores externos da linha e as crases sao meus"*, com as duas delecoes e os quatro acrescimos nomeados e contados | `cat -A` sobre a linha 206 congelada mostra a barra vertical de abertura e a de fechamento depois de `30/mai`, ambas ausentes do bloco; `tr -cd` conta **2** crases na fonte contra **6** na transcricao |
+| 3 | §9 e resumo executivo, item 3 | o dossie de `C-090` era descrito so como *"nao esta neste bundle"*, formulacao que manda o leitor a uma fonte viva sem dizer que o bundle ja a classificou nao autoritativa | passa a citar `bundle/prova-contexto.md:78` e a dizer que a exclusao e **deliberada**, por o dossie estar em fase `preparada` e portanto nao ser autoritativo | `sed -n 78p bundle/prova-contexto.md` (sha256 `4916c9db36efcb9a`) traz a razao congelada, transcrita verbatim na §9 |
+
+**Nao ha divergencia a registrar nesta volta:** as tres sugestoes nao vinculantes da devolucao
+conferem com o que eu proprio medi, e adotei o conteudo delas com redacao minha.
+
+**O achado 4 de `RC-T-148-r4` continua fora do alcance, e a razao dada confere:** o *"990
+linhas"* esta no motivo do evento `000025`, que e imutavel, e nao na outbox — `wc -l` sobre
+`outbox/resultado.md` devolvia **989** antes desta edicao. Nao ha o que consertar dentro da
+outbox por esse achado.
+
+Nada mais mudou: nenhum numero, nenhuma secao de medicao (§4 a §8, §10, §11), nenhum dos 15
+`sha256` de `outbox/codigo/` e `outbox/tabelas/`, e nem `estado_execucao: inconclusivo` nem
+`rigor: R2` — os tres defeitos eram de linguagem e de proveniencia declarada, nao de medicao.
 
 ---
 
@@ -507,8 +531,17 @@ O portao (`portao-precedencia.js buscar`, 12 consultas, 5 raizes, 1.390 arquivos
 > Risco de artefato baixo (freq. nao-ajustadas). Promovido a R3 como verificacao
 > (auditoria P-012) | 30/mai
 
-**Como ler esta transcricao.** Ela e integral: nada da linha 206 foi elidido. Acentos e
-letras gregas aparecem transliterados (`Ressonancias`, `gamma/2`, `zeta(s)`), que e a
+**Como ler esta transcricao.** Ela e integral **no conteudo das celulas**; os delimitadores
+externos da linha e as crases sao meus. A versao anterior desta entrega publicava a universal
+*"nada da linha 206 foi elidido"*, que e **falsa** — defeito demonstrado na devolucao formal
+(evento `000028`) e remedido por mim antes de corrigir, contra
+`bundle/arquivos/fontes-legadas/brain/REGISTRY.md@sha256:c11f467aa6b20289`, linha 206. Sobram
+**duas** delecoes e **quatro** acrescimos: a fonte abre a linha com a barra vertical antes de
+`C-090` e a fecha com outra depois de `30/mai`, e a transcricao acima elide os dois
+delimitadores externos; e a fonte traz **2** crases na linha, contadas por `tr -cd` sobre ela,
+contra **6** nas cinco linhas do bloco acima — as quatro extras sao minhas, em `C-090` e em
+`$x^{-1/4}$`. O conteudo das celulas confere, e e sobre ele que a leitura desta secao se apoia.
+Acentos e letras gregas aparecem transliterados (`Ressonancias`, `gamma/2`, `zeta(s)`), que e a
 convencao ASCII deste documento inteiro; o campo de estado, ao contrario, e reproduzido
 como o glifo que a fonte usa (`✅`). **A fonte congelada nao escreve o token `CONFIRMED`
 nesse campo, e uma versao anterior desta entrega escrevia — era interpolacao minha, nao
@@ -516,8 +549,8 @@ transcricao.** Medido em `bundle/arquivos/fontes-legadas/brain/REGISTRY.md`:
 `grep -ic "confirmed"` devolve **0** no arquivo inteiro (35.690 bytes), e
 `sed -n '206p' | cat -A` mostra `M-bM-^\M-^E` no terceiro campo, que e a codificacao UTF-8
 de `U+2705`. O token `CONFIRMED` desta entrega vinha do campo `legado_status` do dossie
-`research/evidencias/brain/C-090/evidencia.md`, que **nao esta neste bundle** (ver o
-paragrafo seguinte), e nao do `REGISTRY.md`.
+`research/evidencias/brain/C-090/evidencia.md`, que **foi excluido do bundle de proposito** (ver
+o paragrafo seguinte), e nao do `REGISTRY.md`.
 
 O dossie `research/evidencias/brain/C-090/evidencia.md` classifica `C-090` como
 `tipo_enunciado: reproducao_resultado_conhecido`, `originalidade: conhecida`, `rigor: R3`.
@@ -528,13 +561,23 @@ deste bundle.** Medido por mim, dentro da pasta desta tarefa:
 `grep -rn "originalidade: conhecida" bundle/` devolve **vazio**;
 `grep -c originalidade outbox/tabelas/portao-precedencia.json` devolve **0**. Nenhum
 artefato congelado desta tarefa sustenta os tres campos, e o portao de precedencia nao os
-leu — ele varreu `REGISTRY.md`, nao o dossie. A frase acima e, portanto, **coordenada nao
-resolvida no bundle**, e fica marcada como tal em vez de apagada: ela nomeia o arquivo vivo
-a conferir e o que se espera achar la, que e o que permite ao proximo leitor mede-la.
+leu — ele varreu `REGISTRY.md`, nao o dossie. **A ausencia nao e lacuna do bundle: e exclusao
+deliberada, e a razao esta congelada dentro do proprio bundle.** `bundle/prova-contexto.md:78`
+declara que esse dossie *"esta em fase `preparada` em research/migracao/propriedade.md, logo NAO
+e autoritativo; o enunciado autoritativo entra pelo REGISTRY da raiz legada
+(fontes-legadas/brain/REGISTRY.md, linha 206). Incluir os dois seria dual-write."* A frase acima
+e, portanto, **coordenada nao resolvida no bundle, apoiada em fonte que o proprio bundle
+classificou nao autoritativa**, e fica marcada como tal em vez de apagada: ela nomeia o arquivo
+vivo a conferir, o que se espera achar la, e a ressalva de que conferi-lo **nao** produz
+enunciado autoritativo — quem quiser o enunciado autoritativo le a linha 206 do `REGISTRY.md`
+congelado, transcrita acima. A versao anterior publicava so *"nao esta neste bundle"*, que e a
+formulacao mais fraca e mandava o proximo leitor a essa fonte sem o avisar disso: defeito
+demonstrado na devolucao formal (evento `000028`).
 
 **Isto nao muda nenhuma conclusao desta entrega.** O que sustenta *"o caso `k=2` e
 validacao numerica de `C-090`"* e a linha 206 do `REGISTRY.md` congelado, transcrita acima
-e conferida byte a byte: ela ja diz **verificacao numerica**, **nao teorema novo** e
+e conferida celula a celula (nao byte a byte: ver o paragrafo acima): ela ja diz **verificacao
+numerica**, **nao teorema novo** e
 **promovido a R3**. Os tres campos do dossie sao corroboracao redundante, nao a premissa.
 
 **`OP-591` §"Busca de duplicata" afirma o oposto**: *"nenhum `C-ID` cobre os picos em `gamma/2`
@@ -765,11 +808,19 @@ Lista exaustiva, para que nada aqui seja lido como coberto:
 
 - **Estado: `inconclusivo`.** E deliberado, e a razao e a leitura conservadora que o papel manda
   adotar. A **reproducao** e conclusiva e exata (§4): os tres placares saem identicos. Mas o
-  **veredito contra o criterio de morte** nao e: o ramo 1 esta ambiguo por defeito do proprio
-  criterio (§10), e resolver a ambiguidade e escolher a regra **depois** de ver o resultado —
-  precisamente o que o pre-registro existe para impedir. O ramo 4 e nao testavel neste bundle.
-  Chamar isto de `passou` seria promover pela porta dos fundos: dois dos quatro ramos ficaram sem
-  resposta, e nenhum deles ficou por falta de esforco meu.
+  **veredito contra o criterio de morte** nao e. O ramo 1 admite duas leituras que discordam no
+  baseline (§10), mas **a leitura A e a pre-registrada**, e a §10 ja retrata a afirmacao
+  contraria que esta entrega publicava aqui: `bundle/tarefa.md:11` escreve *"(Medido hoje: 0 e
+  6.)"*, e `0` para `/2` em `k=3` e o que a leitura A produz — a leitura B da `1`. Fixar a
+  leitura A e portanto **ler** o pre-registro, nao escolher a regra depois de ver o resultado, e
+  a oracao que afirmava o contrario saiu daqui (defeito demonstrado na devolucao formal, evento
+  `000028`; remedi a linha 11 do `bundle/tarefa.md` por caminho proprio antes de editar). O que
+  sustenta `inconclusivo` e outra coisa, e esta medida nesta entrega: o ramo 4 e **nao testavel
+  neste bundle**, e mesmo sob a leitura A o ramo 1 **dispara em 3 das 15 variantes de estimador**
+  (§5), de modo que o `0` do baseline nao fecha o veredito sozinho.
+  Chamar isto de `passou` seria promover pela porta dos fundos: o ramo 4 ficou sem resposta por
+  nao ser testavel aqui, o ramo 1 ficou sem veredito fechado apesar de o baseline nao disparar
+  sob a leitura pre-registrada, e nenhum dos dois ficou por falta de esforco meu.
 - **Rigor: R2.** Medicao propria, com nulo quantificado em quatro modelos e ground truth
   aritmetico em tres ancoramentos. **A justificativa que a versao anterior publicava era falsa e
   esta corrigida na §13.1** — os tres placares saem de **um** programa, numa execucao, e os dois

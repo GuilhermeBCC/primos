@@ -1,14 +1,14 @@
 ---
-id: bundle:d7057485-7a2f-4291-9843-1cedf4be8cdb:prova-contexto
+id: bundle:ce1d6a86-3aa1-4cac-ba0a-75bae629d599:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:d7057485-7a2f-4291-9843-1cedf4be8cdb
+bundle_id: bundle:ce1d6a86-3aa1-4cac-ba0a-75bae629d599
 tarefa_sha256: e5f6e45349029ab2a644a2efab2f200598ca19d029ea17eea83714066650e142
 tarefa_contrato_sha256: a9ef02b8ec2e6d461f5bb53c7dce404e221c1fad3a98f37f56cc5aeac3e0a97b
 manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: 64a6c5196031ba5dcdabecc58e6a3cf7852bf71c0d264b7521135a616fe14d90
+contexto_sha256: a78fa8da8b5275b5afa1a5684171817d77ecaf431263a305c9b7290f457971a6
 ---
 
 # Prova de contexto
@@ -68,17 +68,17 @@ contexto_sha256: 64a6c5196031ba5dcdabecc58e6a3cf7852bf71c0d264b7521135a616fe14d9
 |---|---|
 | tarefa.md | 4918 |
 | papel congelado | 28999 |
-| manifesto de montagem | 70443 |
+| manifesto de montagem | 70814 |
 | instrucoes | 53108 |
 | fontes congeladas | 481419 |
-| totalBytes comparado ao teto | 638887 |
+| totalBytes comparado ao teto | 639258 |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
 | research/ferramentas/harness/motor.py | NOMEADO EM `ENTRADAS POR CAMINHO` DA TAREFA, E FICA DE FORA DE `bundle/arquivos/` POR LIMITE DA FERRAMENTA, NAO POR ESCOLHA. `montar-contexto.js` so resolve fonte sob `research/` cujo `id` de front matter (ou de cabecalho `research-meta`) case com a entidade do manifesto (`researchFrameworkSource`, :180-:190). Medido em 2026-09-07: `motor.py` NAO tem esse cabecalho, e por isso nenhum bundle consegue congela-lo por caminho hoje. O CONTEUDO NAO SE PERDE E NAO E TRUNCADO: o arquivo INTEIRO esta transcrito byte a byte em `COPIA VERBATIM 1` de `instrucoes.md`, com `sha256` dos bytes brutos publicado ao lado — mesmo padrao declarado de `T-077`. LIMITE DECLARADO: a copia prova conteudo, nao caminho; se `motor.py` mudar no disco depois desta montagem, so o digest divergente avisa, e a etapa 1 tem de conferi-lo antes de editar. ACHADO A PROPOR na etapa 1: 35 de 35 ferramentas `.js` na raiz de `research/ferramentas/` tem `research-meta` (medido por `grep -l` em 2026-09-07) e `motor.py`, que e o objeto de `T-135`, `T-138` e `T-143`, nao tem. |
-| research/testes/operacao.test.js | 374.075 B, 5.872 linhas — 37,4% do teto de 1.000.000 B sozinho. E o arquivo que a etapa 1 EDITA, e mesmo assim nao entra inteiro: com ele congelado o bundle fecharia em ~1.011.000 B, acima do teto, e o que a etapa 1 le dele sao quatro trechos. Os trechos entram byte a byte em `COPIA VERBATIM 2` de `instrucoes.md`, com a faixa de linhas nomeada: o cabecalho e os `require` (1-32), `temporaryRoot` (116-121), o teste de `OP-546` inteiro como ANCORA da insercao (2096-2137), o unico congelamento de chaves ja praticado aqui (5409-5419) e o fim do arquivo (5866-5872). Mesma exclusao, pela mesma razao de teto, que `T-159` declarou sobre este mesmo arquivo. LIMITE DECLARADO, e ele e o maior desta montagem: a entrega NAO pode afirmar nada sobre as ~5.800 linhas que ficaram fora, alem do que as tres consultas literais registradas em `instrucoes.md` devolveram. Em especial, ela nao pode afirmar que nao existe outro teste sobre `resumo.json` no arquivo — pode afirmar que as consultas registradas nao acharam nenhum. |
+| research/testes/operacao.test.js | 374.075 B, 5.872 linhas — 37,4% do teto de 1.000.000 B sozinho. E o arquivo que a etapa 1 EDITA, e mesmo assim nao entra inteiro, porque com ele o bundle NAO FECHA. Medido, nao estimado: uma primeira montagem com este arquivo congelado deu `totalBytes` **968.134 B**, mas naquela corrida a secao de instrucoes contava so 3.501 B — ela tinha sido cortada em silencio por usar cabecalhos `##`, que `section()` trata como fim de secao. Com as instrucoes inteiras (53.124 B) no lugar dos 3.501 B, o mesmo bundle daria **~1.017.800 B**, acima do teto de 1.000.000 B. O que a etapa 1 de fato le dele sao cinco trechos. Os trechos entram byte a byte em `COPIA VERBATIM 2` de `instrucoes.md`, com a faixa de linhas nomeada: o cabecalho e os `require` (1-32), `temporaryRoot` (116-121), o teste de `OP-546` inteiro como ANCORA da insercao (2096-2137), o unico congelamento de chaves ja praticado aqui (5409-5419) e o fim do arquivo (5866-5872). Mesma exclusao, pela mesma razao de teto, que `T-159` declarou sobre este mesmo arquivo. LIMITE DECLARADO, e ele e o maior desta montagem: a entrega NAO pode afirmar nada sobre as ~5.800 linhas que ficaram fora, alem do que as tres consultas literais registradas em `instrucoes.md` devolveram. Em especial, ela nao pode afirmar que nao existe outro teste sobre `resumo.json` no arquivo — pode afirmar que as consultas registradas nao acharam nenhum. |
 | research/ferramentas/harness/versoes/ | SERIE INTEIRA, EXCLUSAO EM BLOCO: os 10 arquivos sob `versoes/v001-9d1da09bef44/` (359.836 B legiveis mais 299.849 B de `__pycache__/*.pyc` binarios). E copia congelada com proveniencia, e o ramo (c) do criterio de morte FALHA a tarefa se qualquer um deles mudar — o conserto e sempre no driver. Nao entram por tres razoes somadas: estouram o teto; nao podem ser editados; e o argumento de fronteira que esta tarefa nomeia e derivavel da assinatura de `audita()` e do docstring de `instrumentacao()`, ambos dentro de `motor.py`, transcrito integralmente. LIMITE DECLARADO: a entrega nao afirma nada sobre o interior do motor congelado — em especial, as 3 ocorrencias de 'fronteira honesta' em `src/solution_graph.py` (:1238, :3356, :3487) foram medidas por CONTAGEM e nao foram lidas; o que a tarefa usa do idioma e a descricao que `OP-546` faz dele, e `OP-546` esta congelada aqui. |
 | research/ferramentas/harness/__pycache__/motor.cpython-314.pyc | artefato de build do Python, binario e regeneravel, gerado por rodar o proprio `motor.py`. Nao e fonte e nao se edita. |
 | test/run.js | existe no disco e NAO entra, e a exclusao fecha uma rota de proposito. `run.js` enumera a suite por lista explicita, e so seria necessario se o teste do item 2 fosse para um arquivo NOVO; a montagem decide que ele vai para `research/testes/operacao.test.js`, ja listado la. Conferido por leitura em 2026-09-07: a constante `ARQUIVOS` traz `research/testes/operacao.test.js` como segundo item. Fechar a rota do arquivo novo evita que a etapa 1 crie um teste que nunca roda — a mesma trava de mentira que o ramo (b) proibe. LIMITE DECLARADO: se a etapa 1 concluir que o teste PRECISA de arquivo proprio, isso e devolucao por falta de contexto (§9 do papel), nao licenca para abrir `run.js` fora do bundle. |
@@ -100,4 +100,4 @@ contexto_sha256: 64a6c5196031ba5dcdabecc58e6a3cf7852bf71c0d264b7521135a616fe14d9
 | referencia | motivo |
 |---|---|
 
-Total comparado ao teto (`totalBytes`): 638887. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 639258. Limite: 1000000.

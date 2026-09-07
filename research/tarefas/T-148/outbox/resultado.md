@@ -20,11 +20,13 @@ rigor: R2
 Reproduzi os dois geradores de `OP-591` em `N = 10^9`: os tres placares saem **identicos** aos
 publicados, digito a digito. Ataquei o resultado por cinco frentes. **A tese central sobrevive**
 — o divisor previsto vence em 20 de 20 variantes de parametro, nos dois `k` testados, e `8/8` em
-`/2` para `k=2` e `6/8` em `/3` para `k=3` tem `p < 5e-6` e `p = 1e-5` contra tres nulos de
-200.000 sorteios. **Mas quatro coisas quebraram:**
+`/2` para `k=2` e `6/8` em `/3` para `k=3` tem `p < 5e-6` e `p = 1e-5` — os dois limites saem dos
+dois nulos que rodaram **200.000** sorteios (N1 e N2), e o mesmo resultado se repete nos outros
+dois, que rodaram **50.000** (N3) e **3.000** (N4). **Mas quatro coisas quebraram:**
 
 1. **metade do controle que `OP-591` apresenta como decisivo nao tem poder nenhum** — "em `k=3`
-   os picos de `gamma/2` desaparecem" acontece por acaso em 64 % dos sorteios;
+   os picos de `gamma/2` desaparecem" acontece por acaso em **58 % a 64 %** dos sorteios,
+   conforme o nulo;
 2. **o criterio de morte 1 dispara** sob a leitura literal do seu proprio texto, e tambem sob a
    leitura do codigo em 3 de 15 variantes de estimador;
 3. **o caso `k=2` ja e claim confirmado deste projeto** (`C-090`: o `REGISTRY.md` congelado
@@ -103,6 +105,49 @@ outbox por esse achado.
 Nada mais mudou: nenhum numero, nenhuma secao de medicao (§4 a §8, §10, §11), nenhum dos 15
 `sha256` de `outbox/codigo/` e `outbox/tabelas/`, e nem `estado_execucao: inconclusivo` nem
 `rigor: R2` — os tres defeitos eram de linguagem e de proveniencia declarada, nao de medicao.
+
+**Sexta entrega — o que mudou e por que.** A quinta foi devolvida por defeito formal (evento
+`000034`, `sub-agente-2-j`) por **um** defeito com **tres** ocorrencias, todas minhas e todas
+dentro desta outbox. Remedi as tres por caminho proprio **antes** de editar, sobre
+`outbox/resultado.md@sha256:51dc4aba1af76a8a0be31ef0beb63d1dad3d7c97844ef9bbafbeda081af8a57d`
+(1.040 linhas por `wc -l`, arquivo em LF, zero bytes `CR` por `tr -cd`),
+`outbox/tabelas/nulo-do-placar.txt@sha256:251200dc1db8351e` e
+`outbox/tabelas/nulo-do-pipeline.txt@sha256:83bbdbb1a3d88a30`. **As tres procedem**, e a
+aritmetica da devolucao confere digito a digito com a minha.
+
+O defeito e um so, e nomeio-o: **publiquei sobre os quatro nulos universais e denominadores que a
+saida bruta desta mesma outbox refuta.** Ele nao vive so nos tres lugares apontados — a mesma
+falsidade estava em mais quatro pontos do documento, e conserto os sete, porque a devolucao vincula
+o **defeito demonstrado**, nao a lista de linhas.
+
+| # | onde | o que estava errado | correcao | como remedi |
+|---|---|---|---|---|
+| 1 | §7, linha do resultado | *"N1; N2, N3 e N4 concordam dentro de 0,01 nas medias"* | a tabela e declarada **de N1 e so de N1**, com as nove diferencas publicadas e a divergencia de N3 nomeada | media a media contra N1: N2 `0,001/0,002/0,003`; N4 `0,009/0,011/0,009`; N3 `0,101/0,021/0,055` — **4 das 9** fora de `0,01`, a pior por um fator de **10,1** |
+| 2 | §7, "o que isto confirma" | *"Zero ocorrencias em 200.000 sorteios, nos tres nulos"* | *"zero nos **quatro** nulos"*, com o denominador de cada um | a tabela vinte e uma linhas acima ja declarava N3 com 50.000, e `nulo-do-placar.txt:39` confirma `R = 50000` |
+| 3 | §13.1 (justificativa do rigor) | *"quatro nulos, 200.000 sorteios"* | *"quatro nulos, **453.000 sorteios somados**"*, com as quatro parcelas | `200.000 + 200.000 + 50.000 + 3.000 = 453.000`; N4 roda 3.000 por `nulo-do-pipeline.txt:5` |
+| 4 | §0, uma linha | *"contra tres nulos de 200.000 sorteios"* | os dois limites `p` sao atribuidos a N1 e N2, e N3 e N4 aparecem com os seus proprios denominadores | mesma medicao do item 3; nao apontado na devolucao, e a mesma falsidade |
+| 5 | §7 e §0 item 1, §10 e §14 | `P(placar de /2 == 0) = 0,64` publicado como valor unico, e *"quase dois tercos"* | passa a ser **`0,58` a `0,64` conforme o nulo**, com os quatro valores nomeados | `0,6396` (N1), `0,6388` (N2), `0,5772` (N3), `0,6377` (N4), em `nulo-do-placar.txt` linhas 29, 37, 45 e `nulo-do-pipeline.txt` linha 11 |
+| 6 | §10, ramo 2 | *"`p < 5e-6` contra tres nulos"* | atribuido a N1 e N2, com `P(X >= 8) = 0` tambem em N3 e N4 | idem; o limite `< 5e-6` e `1/200.000`, entao so os dois nulos de 200.000 o sustentam |
+
+**Nao ha divergencia a registrar nesta volta.** Refiz as tres medicoes da devolucao por caminho
+proprio antes de aplicar qualquer edicao, e as tres conferem: as 4 comparacoes fora de `0,01`, o
+`R = 50000` de N3 e a soma `453.000`. Adotei o conteudo das tres sugestoes nao vinculantes com
+redacao minha, e **estendi** o conserto aos quatro pontos que elas nao citavam, porque a mesma
+proposicao falsa estava neles.
+
+**O achado que sobrevive, e digo isto para nao o silenciar:** `P(placar de /2 == 0)` continua
+sendo o desfecho modal do acaso **nos quatro nulos**, incluindo o mais adversarial. O que caiu
+foi a universal que igualava os quatro, nao a leitura de que aquela metade do controle de
+`OP-591` nao informa nada.
+
+**Continuam fora do alcance, com a razao:** os dois achados `menor` de `RC-T-148-r5` sao de
+merito e a porta deles e `revisao-critica.js resolver/retirar`, que nao e ato meu; e o achado 4
+de `RC-T-148-r4` (*"990 linhas"*) vive no motivo do evento `000025`, imutavel, e nao na outbox.
+
+Nada mais mudou: **nenhum numero medido**, nenhuma tabela de medicao, nenhum dos 15 `sha256` de
+`outbox/codigo/` e `outbox/tabelas/`, e nem `estado_execucao: inconclusivo` nem `rigor: R2` — os
+quatro nulos existem e somam 453.000 sorteios; o que falhava era o denominador **publicado**, nao
+a medicao.
 
 ---
 
@@ -361,7 +406,17 @@ literal do laco do gerador, e o ground truth dela esta na §3).
 
 `outbox/tabelas/nulo-do-placar.txt` e `outbox/tabelas/nulo-do-pipeline.txt`.
 
-**Resultado (N1; N2, N3 e N4 concordam dentro de 0,01 nas medias):**
+**Resultado — a tabela abaixo e de N1, e so de N1.**
+
+*Errata desta reentrega (2026-09-07; defeito (a) da devolucao formal, evento `000034`).* A versao
+anterior anunciava aqui *"N2, N3 e N4 concordam dentro de 0,01 nas medias"*, e a saida bruta que
+esta propria outbox guarda refuta a universal. Medindo media a media contra N1, nos tres divisores
+`/2`, `/3` e `/4`: **N2** difere `0,001 / 0,002 / 0,003`; **N4** difere `0,009 / 0,011 / 0,009`;
+**N3** difere `0,101 / 0,021 / 0,055`. Sao **4 das 9** comparacoes fora do limite que estava
+declarado, e a pior — a media de `/2` em N3, `0,534` contra `0,433` de N1
+(`outbox/tabelas/nulo-do-placar.txt` linha 41 contra linha 25) — o excede por um fator de
+**10,1**. A tabela abaixo, portanto, **nao** vale como leitura dos quatro nulos; para as medias
+dos outros tres, ver a saida bruta.
 
 | divisor | media do nulo | p95 | p99 | observado | `P(X >= observado)` |
 |---|---|---|---|---|---|
@@ -377,17 +432,28 @@ pipeline sao o mesmo nulo.
 
 ### O que isto confirma
 
-- **`8/8` em `/2` no `k=2` nao e acaso.** Zero ocorrencias em 200.000 sorteios, nos tres nulos.
+- **`8/8` em `/2` no `k=2` nao e acaso.** Zero ocorrencias nos **quatro** nulos, cada um com o
+  seu denominador: **200.000** sorteios em N1 e em N2, **50.000** em N3 e **3.000** em N4.
+  *(Errata desta reentrega, 2026-09-07; defeito (b) do evento `000034`: a versao anterior lia
+  "em 200.000 sorteios, nos tres nulos", denominador que a tabela vinte e uma linhas acima ja
+  contradizia ao declarar N3 com 50.000.)*
 - **`6/8` em `/3` no `k=3` nao e acaso.** `p = 1e-5` (2 ocorrencias em 200.000), e `0` em 50.000
   no nulo de alvos embaralhados.
 
 ### O que isto DERRUBA, e e o achado desta secao
 
-- **`P(placar de /2 == 0) = 0,64.`** "Em `k=3` os picos de `gamma/2` desaparecem por completo"
-  — que `OP-591` apresenta como a parte que decide, e a que o criterio de morte 1 dedica metade
-  do texto — **e o desfecho mais provavel do acaso**. Com 13 alvos cobrindo 6,8 % da faixa e 8
-  picos, zero acertos acontece em quase dois tercos dos sorteios. **Esse numero nao informa
-  nada**, e apresenta-lo como controle discriminante e erro de leitura, nao de medicao.
+- **`P(placar de /2 == 0)` entre `0,58` e `0,64`, conforme o nulo.** "Em `k=3` os picos de
+  `gamma/2` desaparecem por completo" — que `OP-591` apresenta como a parte que decide, e a que o
+  criterio de morte 1 dedica metade do texto — **e o desfecho mais provavel do acaso nos quatro
+  nulos**: `0,6396` em N1, `0,6388` em N2, `0,5772` em N3 e `0,6377` em N4
+  (`outbox/tabelas/nulo-do-placar.txt` linhas 29, 37 e 45; `outbox/tabelas/nulo-do-pipeline.txt`
+  linha 11). Com 13 alvos cobrindo 6,8 % da faixa e 8 picos, zero acertos e o desfecho modal em
+  todos eles. **Esse numero nao informa nada**, e apresenta-lo como controle discriminante e erro
+  de leitura, nao de medicao.
+  *(Errata desta reentrega, 2026-09-07; efeito do defeito (a) do evento `000034`: a versao
+  anterior publicava `0,64` como valor unico e dizia "quase dois tercos". O achado sobrevive nos
+  quatro nulos, mas N3 — o mais adversarial, o que embaralha os alvos — da `0,5772`, e `0,58`
+  nao e quase dois tercos.)*
 - **`3/8` em `/4` no `k=4` nao passa por multiplicidade.** `p = 0,032` isolado; mas o desenho
   testa 3 divisores em 3 valores de `k` — nove comparacoes. Sob Bonferroni o limiar seria
   `0,0056`, e `0,032` nao chega la. A propria `OP-591` ja declara `k=4` como fraco; o nulo
@@ -687,7 +753,7 @@ a afirmacao sobre a ambiguidade, que era mais forte do que os fatos sustentam.
 Registro tambem, para nao esconder os dois lados que enfraquecem o proprio ramo:
 
 - a metade "`/2` com 0 acertos" **nao teria poder mesmo se fosse inequivoca**, porque
-  `P(X = 0) = 0,64` sob o nulo (§7);
+  `P(X = 0)` fica entre `0,58` e `0,64` sob os quatro nulos (§7);
 - **mesmo sob a leitura A**, que e a que salva o criterio no baseline, ele **dispara em 3 das 15
   variantes de estimador** (§5): `/2 -> 1` com janela Hamming, `/2 -> 1` com `X_MIN = 10^2`,
   `/2 -> 2` com `X_MIN = 10^5`. O `0` publicado e do baseline, nao do fenomeno.
@@ -695,7 +761,8 @@ Registro tambem, para nao esconder os dois lados que enfraquecem o proprio ramo:
 ### Ramo 2 — `k=2` com menos de 7 dos 8 picos em `gamma_n/2`
 
 **NAO dispara no baseline**, e nas duas leituras: `8/8` sob A e sob B, na tolerancia declarada.
-Sustentado por `p < 5e-6` contra tres nulos (§7).
+Sustentado por `p < 5e-6` em N1 e em N2, que rodaram 200.000 sorteios cada, com
+`P(X >= 8) = 0` tambem em N3 (50.000) e em N4 (3.000) (§7).
 
 Mas **dispara em 2 das 15 variantes de estimador** (§5): janela retangular (`5/8`) e
 `X_MIN = 10^5` (`5/8`). Nas duas, `/2` continua sendo o divisor vencedor — o que cai e a
@@ -887,7 +954,8 @@ criterio pinou `N = 10^9`, entao nao dispara; mas quantifica quanto do `6` e res
 fenomeno.
 
 **O que muda no rigor: nada, e digo por que.** `R2` pede medicao propria com nulo declarado, e
-isso a entrega tem (§6, §7: quatro nulos, 200.000 sorteios). O que a frase falsa alegava a mais,
+isso a entrega tem (§6, §7: quatro nulos, **453.000 sorteios somados** — `200.000 + 200.000 +
+50.000 + 3.000`). O que a frase falsa alegava a mais,
 reproducao independente, seria argumento para `R3`, e a entrega ja recusava `R3` por outros dois
 motivos. Removida a alegacao, `R2` continua sustentado, e agora sem apoio inexistente.
 
@@ -975,7 +1043,8 @@ controle" com uma tolerancia fixa, a taxa de acerto ao acaso e governada pela **
 de alvos vezes a largura da tolerancia, sobre a largura da faixa — e nao pela plausibilidade da
 teoria. Um placar so significa alguma coisa depois que essa cobertura e medida; e a metade do
 placar que reporta **ausencia** de acerto quase nunca significa coisa alguma, porque ausencia e o
-desfecho modal do acaso.* Aqui: `24 %` de cobertura de uniao, `P(zero acertos em /2) = 0,64`.
+desfecho modal do acaso.* Aqui: `24 %` de cobertura de uniao, e `P(zero acertos em /2)` entre
+`0,58` e `0,64` conforme o nulo.
 
 **Frentes candidatas.** A unica que posso nomear com evidencia dentro do bundle e a **regra geral
 do §4 do papel `agente-cientifico`**, que ja proibe "comparar o valor medido com uma tabela de

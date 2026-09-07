@@ -21,6 +21,111 @@ comandos publicados nesta entrega, numa máquina, sem re-execução independente
 
 **Ator:** `agente-3`. **Montagem (etapa 0):** `agente-2`, evento `000004`.
 
+## 0-bis. Reentrega de 2026-09-07 — o que a devolução formal consertou
+
+**Ator desta reentrega:** `agente-2`. **Devolução:** evento `000010`, por `sub-agente-2-m`,
+defeito formal (item 7 do papel: a conclusão excede a evidência). **Parecer de mérito:**
+`RC-T-143`, `agente-1`, severidade **maior**, não bloqueante — não reclassificado por mim.
+
+**A entrega original afirmava, na §2.1, que "não há como fazer o teste passar sem escrever de
+que lado o campo novo fica". Isso é falso, e a correção está publicada como errata datada
+dentro da própria §2.1, não por reescrita silenciosa da frase.**
+
+`§9.1` do papel manda reproduzir o defeito antes de editar. Reproduzi por **execução**, não
+por leitura do parecer nem por confiança na devolução, e a medição **confirmou** a premissa de
+`sub-agente-2-m` — **não há divergência a registrar**. O que fiz:
+
+| passo | comando / medição | resultado |
+|---|---|---|
+| baseline | `node --test --test-name-pattern "T-143/OP-546" research/testes/operacao.test.js` | `pass 1, fail 0` |
+| provocação | `r["dados"] = {"verdadeiro": True}` em `motor.py` (sem `verificado_por`) **+** `"dados"` em `CHAVES_DE_TOPO` — **uma** edição de **uma** lista | mesmo comando: `pass 1, fail 0` — **o teste passa** |
+| restauração | `sha256` de `motor.py` e `operacao.test.js` | `4041784f…` e `ec515eb5…`, idênticos aos de antes; `git status --porcelain research/ferramentas/harness/` = **0 linhas** |
+
+Logo a garantia forte de "duas listas em dois lugares" vale **só** para o veredito que **traz**
+o rótulo. Contra o que entra sem rótulo no topo, a garantia é a **mensagem de erro** da trava
+(1), não uma impossibilidade.
+
+**As quatro correções, todas de texto — nenhum valor se moveu:**
+
+1. **§2.1** — errata datada com o comando, a saída e a afirmação correta, mais fraca;
+2. **§2.2** — segundo limite declarado: o de **cobertura**, que faltava ao lado do de versão;
+3. **§7 item 2** — o *"só acontece se for escondido dentro de `summary`/`instrumentacao`"*
+   virou **duas** rotas de escape, com a segunda nomeada;
+4. **§8** — *"quem a escrever é obrigado a declarar a natureza"* virou *"é avisado"*.
+
+**Fora da outbox, um único arquivo mudou, e é o que `instrucoes.md` autoriza:**
+`research/testes/operacao.test.js`, e **só o comentário** — o bloco `LIMITE DECLARADO` virou
+`LIMITE DECLARADO 1` (versão do motor, texto preservado) mais `LIMITE DECLARADO 2` (cobertura,
+as duas rotas). **Nenhuma asserção foi tocada**, e o teste segue verde.
+
+**Os três ramos do critério de morte, remedidos nesta rodada e não copiados da entrega:**
+
+- **(a) MOVER NÚMERO — não disparou.** Regenerei `resumo.json` do zero rodando `motor.py` sobre
+  `outbox/tabelas/caso-referencia.json` com o `motor.py` restaurado, e comparei com o
+  `resumo-depois.json` congelado por `comparar-resumos.js`:
+  `valor antes = valor depois = 63449bed42556b6acb11c028a006223ff8fbc153db28b11fd60c234a9f918809`,
+  `NENHUM VALOR MUDOU: true`. Único campo divergente: `total_segundos`
+  (`0,06489130004774779` → `0,0626232999493368`), excluído explicitamente e **impresso**, nunca
+  silenciado. O par original `antes × depois` foi reproduzido também, com o mesmo digest de
+  valor dos dois lados;
+- **(c) MOTOR CONGELADO TOCADO — não disparou.** `git status --porcelain
+  research/ferramentas/harness/versoes/` devolve **0 linhas**;
+- **(b) ROTULO SEM TRAVA — não disparou, e é justamente o ponto.** A trava existe e congela as
+  chaves do bloco auditado; o que a devolução reprovou foi a **linguagem** com que a entrega
+  descreveu o alcance dela, não a existência dela.
+
+**`npm test` nesta rodada: 310 testes, 308 passam, 0 falham, 2 pulados.** A entrega original
+publicou `305/303/0/2` e a devolução mediu `306/304/0/2`; a diferença são testes de **outras**
+tarefas somados ao arquivo depois de cada corrida, não regressão — `fail` é 0 nas três
+medições. Os números originais ficam de pé onde estão, com esta errata ao lado (§9.1: faixa
+medida não se reescreve depois do resultado).
+
+**Duas propostas novas, e as duas nascem de medição desta rodada.** A **4ª**: a rota de escape
+(b) — topo sem rótulo — não tem oportunidade registrada. `OP-655`, aceita nesta tarefa, cobre **só** a rota
+(a), a da profundidade dentro de `summary`/`instrumentacao`. Quem fechar `OP-655` acreditando
+ter fechado o buraco terá fechado metade. A **5ª**: o portão do ramo (c) é derrotável pelo
+autocommit desta máquina, medido acima. As duas estão em `outbox/propostas.md`, **pendentes** —
+e decidi-las é do revisor, não minha.
+
+**`validar.js` / `npm run research:preflight` nesta rodada: FALHA por `C-020`
+(`research/evidencias/brain/C-020/evidencia.md`: *"hipotese confirmada no escopo exige R3 ou
+R4"*, `OP-636`, aberta, `papel_alvo` zelador) e avisa por `research/migracao/propriedade.md`
+(`OP-628`) e `RC-T-159-r3-*.md` (`OP-641`).** Nenhum dos três é desta rodada nem meu, e §6 do
+contrato manda consertar o que **eu** escrevi e apenas registrar o resto — foi o que fiz.
+
+**Anomalia achada ao conferir isso, reportada antes de interpretada (§7 do papel).** Esperado:
+`git status --porcelain research/testes/operacao.test.js` listando o arquivo como `M`, porque
+eu acabara de editar o comentário dele. Observado: **zero linhas**, com o arquivo no disco em
+`sha256 2493f157e68081209c499369a191acab0f22033999d5692e3ff05801ac3e63a9`, diferente do
+`ec515eb5…` de antes da edição. Por que é estranho: um arquivo comprovadamente alterado
+aparecendo limpo. **Teste que distingue bug de fenômeno**, e ele resolveu: `git log --oneline
+-5` mostra `60d44116 autocommit: 2026-09-07 14:30:07`, e `git show --stat 60d44116` traz
+`research/testes/operacao.test.js | 22 +-` junto de `outbox/propostas.md` e
+`outbox/resultado.md`. **Não é bug: é uma rotina de autocommit desta máquina que varreu o
+trabalho em curso no meio da rodada.** Não é fenômeno científico e não muda nenhum valor.
+
+**A consequência que importa, e ela alcança o ramo (c):** *"`git status --porcelain` sobre
+`research/ferramentas/harness/versoes/` devolve zero linhas"* — a prova que a entrega original
+e a devolução usaram para o ramo (c) — **não distingue "não foi tocado" de "foi tocado e
+commitado"**. Reconferi o ramo (c) por rota que o autocommit não derrota:
+`git log --oneline -5 -- research/ferramentas/harness/` traz `3cfd671d autocommit:
+2026-09-01 12:13:52` como o commit mais recente sobre a árvore inteira do harness — seis dias
+antes desta rodada. E confirmei que a provocação da §0-bis nunca entrou no histórico: para os
+8 commits mais recentes, `git show <c>:research/testes/operacao.test.js | grep -c
+'"connections_found", "dados"'` devolve **0** em todos, e
+`git show HEAD:research/ferramentas/harness/motor.py | grep -c 'r\["dados"\]'` devolve **0**.
+`motor.py` no disco segue em `4041784f…`. **Ramo (c) não disparou, agora por duas rotas
+independentes.**
+
+**Isso vai como proposta (a 5ª):** o portão do ramo (c) é silenciosamente derrotável por
+qualquer rodada que coincida com o autocommit, e nenhuma oportunidade aberta nomeia isso. A
+correção de quem tem autoridade não é minha de fazer — é minha de registrar.
+
+**Limites desta reentrega, declarados:** ela não re-julga o mérito, não reclassifica `RC-T-143`
+e não mede nada além do que a devolução apontou mais os três ramos. A conclusão da tarefa
+sobrevive **com escopo menor que o originalmente declarado**, que é exatamente o que o parecer
+`RC-T-143` já dizia.
+
 ## 0. O que esta rodada encontrou ao acordar, antes de qualquer trabalho
 
 A tarefa estava em `reivindicada` desde `2026-09-07T11:25:06.225Z` (evento `000005`,
@@ -305,7 +410,9 @@ antes da rodada. **Ramo (c) não disparou.**
 
 ## 5. Suítes e validadores
 
-**`npm test` — 305 testes, 303 passam, 0 falham, 2 pulados.**
+**`npm test` — 305 testes, 303 passam, 0 falham, 2 pulados.** *(Errata de
+2026-09-07: na reentrega a suíte mede `310/308/0/2`. O crescimento é de testes de outras
+tarefas somados ao arquivo depois desta corrida; `fail` continua 0. Ver §0-bis.)*
 
 ```
 ℹ tests 305   ℹ pass 303   ℹ fail 0   ℹ skipped 2

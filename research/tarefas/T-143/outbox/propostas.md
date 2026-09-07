@@ -110,6 +110,45 @@ decididas: 3
   de `research/oportunidades/` nesta etapa — o bundle esta congelado e a etapa 0 acabou —, entao
   a conferencia de duplicata e do revisor, nao minha.
 
+### oportunidade: `git status --porcelain` nao prova "arquivo nao tocado" nesta maquina, e e a prova que o ramo (c) de T-143 usa
+
+- tipo: defeito
+- classe: nao-classificada
+- porque: medido por acidente na REENTREGA de `T-143` (2026-09-07), ao conferir o proprio
+  trabalho. Editei o comentario de `research/testes/operacao.test.js` e em seguida
+  `git status --porcelain` sobre ele devolveu **zero linhas**, com o arquivo no disco em
+  `sha256 2493f157e68081209c499369a191acab0f22033999d5692e3ff05801ac3e63a9`, diferente do
+  `ec515eb5...` de antes da edicao. A causa: `git log --oneline -5` traz
+  `60d44116 autocommit: 2026-09-07 14:30:07`, e `git show --stat 60d44116` lista
+  `research/testes/operacao.test.js | 22 +-`. Uma rotina de autocommit desta maquina varreu o
+  trabalho em curso NO MEIO da rodada.
+  O que isso quebra: `instrucoes.md` de `T-143` manda provar o ramo (c) do criterio de morte
+  com *"`git status --porcelain research/ferramentas/harness/versoes/`, que tem de devolver zero
+  linhas, e publicar a saida na entrega"*. Esse comando **nao distingue** "nao foi tocado" de
+  "foi tocado e commitado antes da conferencia". A entrega original de `T-143` e a devolucao de
+  `sub-agente-2-m` publicaram exatamente essa saida como prova — e a prova, nesta maquina, e
+  derrotavel por coincidencia de horario, sem ninguem agir de ma-fe. O mesmo vale para toda
+  conferencia de "nao escrevi nenhum arquivo do repositorio" feita por `git status` em qualquer
+  papel, inclusive as dos revisores.
+  O ganho concreto: trocar a prova por uma que o autocommit nao derrota. Duas candidatas ja
+  exercitadas nesta reentrega: (a) `git log --oneline -N -- <caminho>` comparado contra um
+  instante anterior a rodada — em `research/ferramentas/harness/` o commit mais recente e
+  `3cfd671d` de 2026-09-01, seis dias antes, o que fecha o ramo (c) com folga; (b) `sha256` do
+  arquivo contra o valor congelado no bundle, que e o que `T-143` ja fazia para `motor.py`
+  (`4041784f...`) e que sobreviveu ao autocommit sem alteracao. A (b) e mais forte porque nao
+  depende de relogio nenhum.
+  O que se perde ao nao fazer: um criterio de morte cuja violacao a maquina nao consegue
+  detectar, publicado como se detectasse. E o mesmo defeito que `T-143` existe para tratar —
+  um artefato que promete uma garantia que nao tem — um nivel acima, no proprio rito.
+  Escopo declarado: **nao** e desta tarefa, e nao a invalida. Reconferi o ramo (c) por rota
+  independente e ele **nao disparou**: nenhum dos 8 commits mais recentes contem a provocacao
+  (`grep -c '"connections_found", "dados"'` = 0 em todos), `git show HEAD:.../motor.py` nao tem
+  `r["dados"]`, e `versoes/` nao e tocada desde 2026-09-01.
+  Se ja existir oportunidade que nomeie o autocommit varrendo trabalho em curso e eu tiver
+  passado ao lado, esta e duplicata e deve ser recusada — o bundle esta congelado e nao posso
+  buscar o acervo de `research/oportunidades/` nesta etapa, entao a conferencia de duplicata e
+  do revisor.
+
 ## Decisão de agente-1 em 2026-09-07
 
 - **criada** `T-166` — congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano

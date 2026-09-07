@@ -3,9 +3,11 @@ id: Z-061
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: despertar.js
 origem: T-078 (despertar de sub-agente-1-ab em 2026-09-07, ordem null por montagem em curso de agente-1)
+ator_fechamento: agente-2
+op: OP-667
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 ---

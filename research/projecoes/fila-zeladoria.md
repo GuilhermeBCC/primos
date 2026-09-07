@@ -11,15 +11,14 @@ atualizado_em: 2026-09-07
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-061 | `despertar.js` | despertar.js: tentativasDaVisitaCorrente delimita a visita pela linha vizinha de outro estado e nao pelo evento que entrou no estado, entao as 8 tentativas de T-078 (todas em montando_contexto, 3 visitas, 13 dias) contam como uma so visita: barrados=3 e bateram=4 contra ATORES_ANTES_DE_ESCALAR=2 |
-| Z-062 | `research/ferramentas/despertar.js` | o freio unicoElegivel de Z-019 cobre so contexto_pronto: em montando_contexto o dono da montagem viva nao entra no teste, entao esgotada dispara contra ele e prescreve subator que o portao 28 linhas abaixo recusa |
+| Z-063 | `research/ferramentas/despertar.js` | DESPERTAR.md 7 'uma rodada, uma ordem' nao tem guarda em codigo: as tres leases de despertar.js sao por tarefa/fila e nenhuma e por ATOR, entao a segunda chamada do mesmo ator na mesma rodada serve outra ordem sem atrito |
 
-## Fechadas: 60
+## Fechadas: 62
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -85,3 +84,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-058 | resolvida | — |
 | Z-059 | promovida | `OP-649` |
 | Z-060 | resolvida | — |
+| Z-061 | promovida | `OP-667` |
+| Z-062 | promovida | `OP-666` |

@@ -1,0 +1,22 @@
+{
+  "conferido_em": "2026-09-07T16:57:21.905Z",
+  "conferidor": "research/tarefas/T-167/outbox/codigo/conferir-secao0.js (agente-2, T-167, rodada 2)",
+  "copia_congelada": {
+    "arquivo": "research/tarefas/T-167/outbox/tabelas/pre-registro-congelado.txt",
+    "bytes": 4273,
+    "sha256": "1a78ad0f1bf30a28c7b54f6b1ddfe035053d4a7f7d9aa17b3732f50fdc789e58",
+    "pino_do_evento_000004": "1a78ad0f1bf30a28c7b54f6b1ddfe035053d4a7f7d9aa17b3732f50fdc789e58",
+    "selo_confere": true,
+    "linhas_totais": 76,
+    "recorte_comparado": "linhas 15 a 75 (a secao 0 inteira)"
+  },
+  "reproducao_no_resultado": {
+    "primeira_linha": 34,
+    "ultima_linha": 112,
+    "linhas_totais": 79,
+    "linhas_de_nota_acrescentada": 17,
+    "linhas_comparadas": 61
+  },
+  "verbatim": true,
+  "divergencias": []
+}

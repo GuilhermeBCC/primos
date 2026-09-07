@@ -1,0 +1,333 @@
+{
+  "medido_em": "2026-09-07T16:54:11.311Z",
+  "duracao_ms": 808,
+  "medidor": "research/tarefas/T-167/outbox/codigo/auditar-caminhos-vinculo.js (agente-2, T-167, rodada 2)",
+  "por_que_existe": "RC-T-167: o caminho D produziu vinculo falso; este auditor mede o saldo dele e defende B2 por varredura.",
+  "varredura_B2_no_acervo": {
+    "regex": "(?:[Ee]ncaminhad[ao]s? para|[Tt]arefas? derivadas?:?)\\s*[*_`\\s]{0,6}(T-\\d{3,})",
+    "documentos_lidos": 654,
+    "casamentos_totais": 59,
+    "casamentos_alem_do_caminho_B": 9,
+    "por_secao": {
+      "Decisão": 9
+    },
+    "alvo_inexistente_entre_os_alem_de_B": 0,
+    "detalhe_alem_de_B": [
+      {
+        "op": "OP-003",
+        "arquivo": "research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3.md",
+        "onde": "corpo",
+        "linha": 50,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-012",
+        "alvo": "T-012",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-007",
+        "arquivo": "research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual.md",
+        "onde": "corpo",
+        "linha": 70,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-009",
+        "alvo": "T-009",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-008",
+        "arquivo": "research/oportunidades/OP-008-c-041-cita-script-que-nao-alcanca-a-escala-que-o-claim-afirm.md",
+        "onde": "corpo",
+        "linha": 56,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-010",
+        "alvo": "T-010",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-009",
+        "arquivo": "research/oportunidades/OP-009-c-097-empacota-equivalencia-e-barreira-espectral-num-claim-s.md",
+        "onde": "corpo",
+        "linha": 50,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-011",
+        "alvo": "T-011",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-010",
+        "arquivo": "research/oportunidades/OP-010-c-043-cita-como-evidencia-um-script-que-refuta-o-proprio-cla.md",
+        "onde": "corpo",
+        "linha": 85,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-008",
+        "alvo": "T-008",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-011",
+        "arquivo": "research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado.md",
+        "onde": "corpo",
+        "linha": 74,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-014",
+        "alvo": "T-014",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-012",
+        "arquivo": "research/oportunidades/OP-012-f-08-tem-7-claims-na-espinha-e-nenhum-documento-de-fronteira.md",
+        "onde": "corpo",
+        "linha": 52,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-015",
+        "alvo": "T-015",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-015",
+        "arquivo": "research/oportunidades/OP-015-auditoria-conclui-que-ambos-os-ajustes-contradizem-o-claim-m.md",
+        "onde": "corpo",
+        "linha": 53,
+        "secao": "Decisão",
+        "texto": "Encaminhada para **`T-008",
+        "alvo": "T-008",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      },
+      {
+        "op": "OP-105",
+        "arquivo": "research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem.md",
+        "onde": "corpo",
+        "linha": 109,
+        "secao": "Decisão",
+        "texto": "Tarefa derivada: `T-052",
+        "alvo": "T-052",
+        "alvo_existe": true,
+        "alem_do_caminho_B": true
+      }
+    ]
+  },
+  "caminho_D_descartado": {
+    "regra": "linha de tabela do .log.md que contem `em_tarefa` e algum T-NNN",
+    "escopo_auditado": "oportunidades em_tarefa e encerrada",
+    "ops_em_que_D_foi_o_UNICO_vinculo": 0,
+    "ops_com_extra_por_D": 1,
+    "itens": [
+      {
+        "op": "OP-651",
+        "estado": "em_tarefa",
+        "ja_tinha_vinculo_sem_D": [
+          "T-167"
+        ],
+        "extra_por_D": [
+          "T-159"
+        ],
+        "linhas_do_log": [
+          "| 1 | 2026-09-07 | sistema | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolv"
+        ]
+      }
+    ]
+  },
+  "instrumento_sem_D": {
+    "caminhos": {
+      "A": "linha `Oportunidade de origem: ... (OP-NNN)` no corpo da tarefa (planejar.js:342)",
+      "B": "carimbo `Encaminhada para T-NNN` SEM grifo, como o gerador de OP-651 o le",
+      "B2": "o MESMO carimbo tolerando **negrito**, `crase` e a redacao 'Tarefa derivada:'",
+      "D_RETIRADO": "descartado por RC-T-167 (mencao != origem); auditado em auditar-caminhos-vinculo.js"
+    },
+    "em_tarefa": {
+      "total": 29,
+      "alcance_A_ou_B": 20,
+      "alcance_com_B2": 29,
+      "recuperadas_por_B2": 9,
+      "orfas_antes": 16,
+      "orfas_depois": 25,
+      "vivas_depois": 4,
+      "sem_vinculo_depois": 0
+    },
+    "orfas_depois": [
+      "OP-003 -> T-012:concluida",
+      "OP-004 -> T-013:concluida",
+      "OP-007 -> T-009:concluida",
+      "OP-008 -> T-010:concluida",
+      "OP-009 -> T-011:concluida",
+      "OP-010 -> T-008:concluida",
+      "OP-011 -> T-014:concluida",
+      "OP-012 -> T-015:concluida",
+      "OP-015 -> T-008:concluida",
+      "OP-018 -> T-032:falhou",
+      "OP-024 -> T-042:concluida",
+      "OP-031 -> T-043:concluida",
+      "OP-032 -> T-044:concluida",
+      "OP-053 -> T-045:concluida",
+      "OP-054 -> T-046:concluida",
+      "OP-056 -> T-048:concluida",
+      "OP-057 -> T-049:concluida",
+      "OP-085 -> T-050:concluida",
+      "OP-105 -> T-052:concluida",
+      "OP-119 -> T-054:concluida",
+      "OP-121 -> T-055:concluida",
+      "OP-564 -> T-146:concluida",
+      "OP-591 -> T-148:concluida",
+      "OP-602 -> T-151:concluida",
+      "OP-626 -> T-159:concluida"
+    ],
+    "vivas_depois": [
+      "OP-577 -> T-001:cancelada,T-158:criada",
+      "OP-581 -> T-147:criada",
+      "OP-598 -> T-150:bloqueada",
+      "OP-651 -> T-167:executando"
+    ],
+    "sem_vinculo_depois": [],
+    "recuperadas": [
+      {
+        "id": "OP-003",
+        "so_por_B2": [
+          "T-012"
+        ],
+        "tarefas": [
+          {
+            "id": "T-012",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-007",
+        "so_por_B2": [
+          "T-009"
+        ],
+        "tarefas": [
+          {
+            "id": "T-009",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-008",
+        "so_por_B2": [
+          "T-010"
+        ],
+        "tarefas": [
+          {
+            "id": "T-010",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-009",
+        "so_por_B2": [
+          "T-011"
+        ],
+        "tarefas": [
+          {
+            "id": "T-011",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-010",
+        "so_por_B2": [
+          "T-008"
+        ],
+        "tarefas": [
+          {
+            "id": "T-008",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-011",
+        "so_por_B2": [
+          "T-014"
+        ],
+        "tarefas": [
+          {
+            "id": "T-014",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-012",
+        "so_por_B2": [
+          "T-015"
+        ],
+        "tarefas": [
+          {
+            "id": "T-015",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-015",
+        "so_por_B2": [
+          "T-008"
+        ],
+        "tarefas": [
+          {
+            "id": "T-008",
+            "estado": "concluida"
+          }
+        ]
+      },
+      {
+        "id": "OP-105",
+        "so_por_B2": [
+          "T-052"
+        ],
+        "tarefas": [
+          {
+            "id": "T-052",
+            "estado": "concluida"
+          }
+        ]
+      }
+    ],
+    "criado_em_das_orfas": [
+      "OP-003 2026-08-10",
+      "OP-004 2026-08-10",
+      "OP-007 2026-08-10",
+      "OP-008 2026-08-11",
+      "OP-009 2026-08-11",
+      "OP-010 2026-08-11",
+      "OP-011 2026-08-11",
+      "OP-012 2026-08-11",
+      "OP-015 2026-08-11",
+      "OP-018 2026-08-12",
+      "OP-024 2026-08-12",
+      "OP-031 2026-08-14",
+      "OP-032 2026-08-14",
+      "OP-053 2026-08-14",
+      "OP-054 2026-08-14",
+      "OP-056 2026-08-14",
+      "OP-057 2026-08-14",
+      "OP-085 2026-08-15",
+      "OP-105 2026-08-15",
+      "OP-119 2026-08-16",
+      "OP-121 2026-08-16",
+      "OP-564 2026-09-01",
+      "OP-591 2026-09-04",
+      "OP-602 2026-09-04",
+      "OP-626 2026-09-06"
+    ],
+    "peca_3_simetrica_com_B2": {
+      "encerradas_no_acervo": 389,
+      "encerradas_alcancadas": 3,
+      "encerradas_com_tarefa_viva": 0,
+      "detalhe": []
+    }
+  }
+}

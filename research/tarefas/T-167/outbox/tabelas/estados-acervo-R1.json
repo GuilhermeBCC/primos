@@ -1,0 +1,106 @@
+{
+  "medido_em": "2026-09-07T16:54:45.275Z",
+  "duracao_ms": 972,
+  "medidor": "research/tarefas/T-167/outbox/codigo/medir-estados-acervo.js (agente-2, T-167, rodada 2)",
+  "por_que_existe": "RC-T-167-r2: a secao 7.1 afirmou 'a unica cancelada do acervo' sem ter medido o acervo.",
+  "terminal_de_tarefas_js": [
+    "cancelada",
+    "concluida",
+    "falhou"
+  ],
+  "acervo": {
+    "escopo": "todas as tarefas research/tarefas/T-* com tarefa.md",
+    "estado_lido_de": "reducao da cadeia de eventos (readEvents + reduceEvents)",
+    "tarefas_lidas": 167,
+    "por_estado": {
+      "concluida": 78,
+      "cancelada": 28,
+      "criada": 24,
+      "bloqueada": 15,
+      "falhou": 10,
+      "contexto_pendente": 6,
+      "em_conformidade": 3,
+      "contexto_pronto": 1,
+      "executando": 1,
+      "montando_contexto": 1
+    },
+    "soma_conferida": 167,
+    "terminais": 116,
+    "canceladas": [
+      "T-001",
+      "T-002",
+      "T-003",
+      "T-004",
+      "T-005",
+      "T-006",
+      "T-007",
+      "T-016",
+      "T-017",
+      "T-018",
+      "T-019",
+      "T-020",
+      "T-025",
+      "T-026",
+      "T-027",
+      "T-028",
+      "T-029",
+      "T-030",
+      "T-031",
+      "T-038",
+      "T-040",
+      "T-058",
+      "T-098",
+      "T-099",
+      "T-110",
+      "T-111",
+      "T-126",
+      "T-130"
+    ],
+    "falhou": [
+      "T-032",
+      "T-061",
+      "T-071",
+      "T-074",
+      "T-108",
+      "T-113",
+      "T-118",
+      "T-120",
+      "T-121",
+      "T-122"
+    ]
+  },
+  "projecao_para_comparar": {
+    "estado_lido_de": "front matter estado_operacional de tarefa.md",
+    "por_estado": {
+      "concluida": 78,
+      "cancelada": 28,
+      "criada": 24,
+      "bloqueada": 15,
+      "falhou": 10,
+      "contexto_pendente": 6,
+      "em_conformidade": 3,
+      "contexto_pronto": 1,
+      "executando": 1,
+      "montando_contexto": 1
+    },
+    "divergencias_projecao_x_eventos": []
+  },
+  "vinculadas_a_em_tarefa": {
+    "escopo": "tarefas alcancadas por A, B ou B2 a partir das oportunidades `estado: em_tarefa` (o escopo que a secao 7.1 mediu)",
+    "tarefas": 29,
+    "por_estado": {
+      "concluida": 23,
+      "criada": 2,
+      "bloqueada": 1,
+      "cancelada": 1,
+      "executando": 1,
+      "falhou": 1
+    },
+    "canceladas": [
+      "T-001"
+    ],
+    "falhou": [
+      "T-032"
+    ]
+  }
+}

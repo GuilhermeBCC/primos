@@ -46,7 +46,9 @@ function main() {
       ...(A.get(op.id) || new Set()),
       ...base.caminhoB(op),
       ...v2.caminhoB2(op),
-      ...v2.caminhoD(op),
+      // O caminho D saiu na rodada 2 (RC-T-167): produzia vinculo falso. Ver
+      // `auditar-caminhos-vinculo.js`. Do lado das `encerrada` ele nao alcancava nada que B2
+      // nao alcance, e o 3 de 389 desta peca nao se move sem ele.
     ]);
     const conhecidas = [...uniao].filter((t) => tarefas.has(t)).sort();
     const menciona = /\bT-\d{3,}\b/.test(String(op.corpo)) || /\bT-\d{3,}\b/.test(String(op.log));

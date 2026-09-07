@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-07
 //
 // As listas do painel: tarefas, oportunidades, labs, revisoes, zeladoria e a navegacao crua do
 // acervo. Todas sao a MESMA tabela — colunas de verdade, cabecalho que ordena, filtros no topo
@@ -363,6 +363,99 @@
     return carregar(alvo, cfg);
   }
 
+  // A BUSCA NO CORPO, servida por `/api/busca` sobre `busca-literal.js`.
+  //
+  // Vem DEPOIS da lista por nome e num pedido separado, de propositio. A varredura custa ~600 ms
+  // no acervo de hoje e a busca por nome custa 2 ms: junta-las faria o leitor esperar meio
+  // segundo para ver o que ja estava pronto. Aqui a lista por nome pinta na hora e o corpo
+  // preenche embaixo.
+  //
+  // `tokenCorpo` existe porque digitar produz uma navegacao a cada 250 ms e cada uma dispara uma
+  // varredura de 600 ms: sem ele, a resposta de um prefixo ANTIGO chegaria depois e pintaria a
+  // tela com o resultado de um termo que ja nao esta na caixa. So a ultima pintada vale.
+  var tokenCorpo = 0;
+
+  function trechoComTermo(trecho, termo) {
+    var i = String(trecho).toLowerCase().indexOf(String(termo).toLowerCase());
+    if (i === -1) return F.escapar(trecho);
+    // Escapa CADA pedaco antes de juntar. Escapar o todo depois de inserir a tag comeria a
+    // propria marcacao; inserir a tag sem escapar deixaria o conteudo do acervo virar HTML.
+    return F.escapar(trecho.slice(0, i)) + "<mark>" + F.escapar(trecho.slice(i, i + termo.length)) +
+      "</mark>" + F.escapar(trecho.slice(i + termo.length));
+  }
+
+  function linhaDoCorpo(doc, termo) {
+    var linhas = doc.linhas.map(function (l) {
+      return '<li class="corpo-linha"><span class="corpo-num">' + F.escapar(l.linha) + "</span>" +
+        '<code class="corpo-trecho">' + trechoComTermo(l.trecho, termo) + "</code></li>";
+    }).join("");
+    var sobra = doc.total_linhas - doc.linhas.length;
+    return "<li>" +
+      F.linkDocumento(doc.caminho, doc.titulo || doc.id || doc.caminho, "item-titulo") +
+      '<span class="item-meta">' + F.escapar([doc.tipo, doc.total_linhas + " linha(s)"].filter(Boolean).join(" · ")) + "</span>" +
+      '<ul class="corpo-linhas">' + linhas +
+        (sobra > 0 ? '<li class="corpo-mais">e mais ' + F.escapar(sobra) + " linha(s) neste documento</li>" : "") +
+      "</ul></li>";
+  }
+
+  function buscarNoCorpo(alvo, termo) {
+    if (!alvo) return null;
+    tokenCorpo += 1;
+    var meu = tokenCorpo;
+    if (!termo || termo.length < 3) {
+      // Nao e erro, e a regra do servidor dita na tela antes de o leitor bater nela.
+      alvo.innerHTML = termo
+        ? '<p class="corpo-nota">digite ao menos 3 caracteres para procurar dentro dos documentos</p>'
+        : "";
+      return null;
+    }
+    alvo.innerHTML = '<p class="corpo-nota">procurando dentro dos documentos…</p>';
+    return fetch("/api/busca?q=" + encodeURIComponent(termo) + "&limite=50")
+      .then(function (r) { return r.json().then(function (c) { return { status: r.status, corpo: c }; }); })
+      .then(function (resp) {
+        if (meu !== tokenCorpo) return null;   // chegou tarde: outro termo ja esta na caixa
+        var d = resp.corpo;
+        if (resp.status !== 200) {
+          alvo.innerHTML = '<h3 class="corpo-titulo">No conteudo</h3><p class="erro">' +
+            F.escapar(d && d.erro ? d.erro : "falha ao buscar no corpo") + "</p>";
+          return null;
+        }
+        if (!d.total) {
+          // O ZERO COM ATESTADO. E a unica razao de esta busca existir: antes o painel dizia
+          // "nenhum documento no filtro" sobre um acervo onde o termo estava, e quem lia nao
+          // tinha como saber que o corpo nunca fora varrido. Agora o zero diz com que controle
+          // positivo o instrumento foi conferido, e sobre quantos arquivos.
+          var c = d.controle_positivo;
+          alvo.innerHTML = '<h3 class="corpo-titulo">No conteudo<span class="lista-total">0</span></h3>' +
+            '<p class="corpo-atestado">nenhuma ocorrencia em ' + F.escapar(F.numero(d.arquivos_varridos)) +
+              " arquivos" +
+              (c ? ", e o instrumento estava lendo: o controle positivo <code>" + F.escapar(c.termo) +
+                   "</code> foi reencontrado em " + F.linkDocumento(c.arquivo, c.arquivo, "") +
+                   " pelo motor <code>" + F.escapar(d.motor) + "</code>" : "") +
+              ". Ausencia para ESTE termo e ESTE corpus — nao cobre outra grafia.</p>";
+          return d;
+        }
+        alvo.innerHTML = '<h3 class="corpo-titulo">No conteudo' +
+            '<span class="lista-total">' + F.escapar(F.numero(d.total)) + "</span>" +
+            '<span class="quadro-nota">' + F.escapar(F.numero(d.total_linhas)) + " linha(s) em " +
+              F.escapar(F.numero(d.arquivos_varridos)) + " arquivos varridos</span></h3>" +
+          '<ul class="lista lista--corpo">' + d.documentos.map(function (doc) {
+            return linhaDoCorpo(doc, termo);
+          }).join("") + "</ul>" +
+          (d.total > d.documentos.length
+            ? '<p class="corpo-nota">mostrando ' + F.escapar(d.documentos.length) + " de " +
+              F.escapar(F.numero(d.total)) + " documentos</p>"
+            : "");
+        return d;
+      })
+      .catch(function (erro) {
+        if (meu !== tokenCorpo) return null;
+        alvo.innerHTML = '<h3 class="corpo-titulo">No conteudo</h3><p class="erro">' +
+          F.escapar(erro.message) + "</p>";
+        return null;
+      });
+  }
+
   // A navegacao crua do acervo — o que a primeira entrega servia como HOME e que agora e UMA
   // rota entre outras. Ela nao virou tabela ordenavel porque a pergunta dela e outra: aqui se
   // procura UM documento por nome, e a resposta e uma lista de links, nao uma planilha.
@@ -393,13 +486,14 @@
             F.escapar(F.numero(dados.total)) + "</span></h2>" +
             '<p class="lista-resumo">' + F.escapar(dados.total
               ? (dados.offset + 1) + "–" + fim + " de " + dados.total + " (lista parcial por construcao)"
-              : "nenhum documento no filtro") + "</p></div>" +
+              : "nenhum documento com este nome") + "</p></div>" +
           '<form class="filtros filtros--linha" id="filtros-doc">' +
             '<label class="campo"><span>Busca</span>' +
-              '<input type="search" id="q" value="' + F.escapar(q) + '" placeholder="caminho, id ou titulo" spellcheck="false"></label>' +
+              '<input type="search" id="q" value="' + F.escapar(q) + '" placeholder="nome ou conteudo" spellcheck="false"></label>' +
             '<label class="campo"><span>Tipo</span><select id="tipo"></select></label>' +
           "</form>" +
           '<ul class="lista">' + itens + "</ul>" +
+          '<section class="corpo-busca" id="corpo-busca"></section>' +
           '<div class="paginacao">' +
             '<button type="button" data-pagina="' + (offset - 100) + '"' + (offset <= 0 ? " disabled" : "") + ">&larr; anteriores</button>" +
             '<button type="button" data-pagina="' + (offset + 100) + '"' + (fim >= dados.total ? " disabled" : "") + ">proximos &rarr;</button>" +
@@ -433,6 +527,7 @@
           });
         }
         alvo.querySelector("#filtros-doc").addEventListener("submit", function (e) { e.preventDefault(); });
+        buscarNoCorpo(alvo.querySelector("#corpo-busca"), q);
         return dados;
       })
       .catch(function (erro) {

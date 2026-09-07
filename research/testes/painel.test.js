@@ -1116,3 +1116,90 @@ test("quadro: a ordem epistemica vem do VALIDADOR, e estado novo entra no lugar 
   assert.deepEqual(ordem, canonico.filter((e) => ordem.includes(e)), "e na ordem que o validador declara");
   assert.ok(!ordem.includes(quadro.SEM_ESTADO), "ausencia nao e estado canonico; `colunas()` a poe no fim sozinha");
 });
+
+test("servidor: /api/busca acha no CORPO — o que casar so por nome nunca achava", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  // Termo que NAO aparece em caminho, id nem titulo: so no corpo. E a forma exata do defeito
+  // medido em 2026-09-07, quando `SIGABRT` dava 0 no painel com 4 documentos no disco.
+  escrever(raiz, "research/notas/so-no-corpo.md", documentoCom({
+    id: "NOTA-001", tipo_documento: "sintese.nota_tecnica", estado_documental: "ativo",
+  }, "# Uma nota qualquer" + "\n\n" + "O termo palavrachavesoNoCorpo aparece aqui, e mais nada o cita."));
+  const base = await subir(t, raiz);
+
+  const porNome = await (await fetch(`${base}/api/entidades?q=palavrachavesoNoCorpo`)).json();
+  assert.equal(porNome.total, 0, "a busca por nome NAO acha — e este era o unico caminho ate hoje");
+
+  const noCorpo = await (await fetch(`${base}/api/busca?q=palavrachavesoNoCorpo`)).json();
+  assert.equal(noCorpo.total, 1, "a busca no corpo acha");
+  assert.equal(noCorpo.documentos[0].caminho, "research/notas/so-no-corpo.md");
+  assert.equal(noCorpo.documentos[0].id, "NOTA-001", "o hit carrega o id do indice, para a lista ter rotulo");
+  assert.ok(noCorpo.documentos[0].linhas[0].trecho.includes("palavrachavesoNoCorpo"),
+    "o trecho da linha vem junto: sem ele o leitor abre o documento sem saber onde olhar");
+  assert.ok(noCorpo.documentos[0].linhas[0].linha > 0, "e o numero da linha");
+});
+
+test("servidor: /api/busca so devolve ZERO com atestado de controle positivo", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const zero = await (await fetch(`${base}/api/busca?q=zzqqxxnaoexistemesmo`)).json();
+  assert.equal(zero.total, 0);
+  // O ponto inteiro desta rota. Antes o painel dizia "nenhum documento no filtro" sobre um
+  // acervo onde o termo estava, porque o corpo nunca era varrido — zero sem prova de que o
+  // instrumento estava ligado. `busca-literal.js` (OP-598/599/606) so devolve zero depois de
+  // reencontrar um controle positivo com o MESMO motor no MESMO corpus.
+  assert.ok(zero.controle_positivo, "zero sem atestado e ausencia nao estabelecida");
+  assert.equal(zero.controle_positivo.passou, true);
+  assert.ok(zero.controle_positivo.termo, "o atestado nomeia o termo de controle");
+  assert.ok(zero.controle_positivo.arquivo, "e o arquivo onde ele foi reencontrado");
+  assert.ok(zero.arquivos_varridos > 0, "e quantos arquivos foram varridos");
+  assert.match(zero.conclusao, /COM controle positivo/);
+
+  // Com hits, o atestado NAO existe: se o motor achou algo, ele estava ligado, e reter o
+  // controle seria pagar uma varredura a mais para provar o que os hits ja provam.
+  const comHit = await (await fetch(`${base}/api/busca?q=Tarefa`)).json();
+  assert.ok(comHit.total > 0);
+  assert.equal(comHit.controle_positivo, null);
+});
+
+test("servidor: /api/busca fixa o motor `node`, recusa termo curto e 304 por ETag", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  // Motor FIXO. `auto` resolve nesta maquina para um ripgrep embutido no executavel do Claude
+  // Code, e o cabecalho de `busca-literal.js` chama esse caminho de "rota FRAGIL: o caminho e
+  // versionado e some quando o harness atualizar". Servidor que fica de pe por dias nao pode
+  // ter a busca amarrada ao numero de versao de outro programa.
+  const r = await (await fetch(`${base}/api/busca?q=Tarefa`)).json();
+  assert.equal(r.motor, "node");
+
+  const curta = await fetch(`${base}/api/busca?q=ab`);
+  assert.equal(curta.status, 400, "1-2 caracteres casam centenas de milhares de linhas");
+  assert.match((await curta.json()).erro, /ao menos 3 caracteres/);
+  assert.equal((await fetch(`${base}/api/busca?q=`)).status, 400);
+
+  const etag = (await fetch(`${base}/api/busca?q=Tarefa`)).headers.get("etag");
+  assert.ok(etag);
+  assert.equal((await fetch(`${base}/api/busca?q=Tarefa`, { headers: { "If-None-Match": etag } })).status, 304);
+  // Consulta diferente, validador diferente — senao o cache serviria o resultado de outro termo.
+  assert.notEqual(etag, (await fetch(`${base}/api/busca?q=Evento`)).headers.get("etag"));
+});
+
+test("publico: a busca no corpo escapa o trecho e ignora resposta fora de ordem", () => {
+  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
+  const fonte = fs.readFileSync(path.join(publico, "visao-listas.js"), "utf8");
+
+  // O trecho vem do CORPO do acervo e nao passa por renderizador de markdown. Escapar o todo
+  // DEPOIS de inserir o <mark> comeria a propria marcacao; inserir sem escapar deixaria um
+  // documento com `<script>` executar na tela de busca.
+  assert.ok(fonte.includes('F.escapar(trecho.slice(0, i)) + "<mark>"'),
+    "cada pedaco do trecho e escapado ANTES de juntar com a marcacao");
+
+  // `tokenCorpo`: digitar produz uma navegacao a cada 250 ms e cada varredura leva ~600 ms.
+  // Sem o token, a resposta de um prefixo antigo chega depois e pinta a tela com um termo que
+  // ja nao esta na caixa.
+  assert.ok(fonte.includes("tokenCorpo += 1"));
+  const guardas = (fonte.match(/if \(meu !== tokenCorpo\) return null;/g) || []).length;
+  assert.equal(guardas, 2,
+    "a guarda vale no sucesso E no erro: so no sucesso, uma falha antiga apagaria a tela nova");
+});

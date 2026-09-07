@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-07
 //
 // Servidor do painel de leitura. `node:http` puro, zero dependencia: `package.json` nao tem
 // `dependencies` nem `devDependencies`, e a primeira dependencia do projeto nao vai ser para
@@ -52,6 +52,7 @@ const path = require("node:path");
 const indice = require("./indice");
 const quadro = require("./quadro");
 const atividade = require("./atividade");
+const buscaLiteral = require("../busca-literal");
 const { renderizar } = require("./markdown");
 const { parseMarkdown } = require("../metadata");
 const { normalizeWikiTarget } = require("../validar");
@@ -237,6 +238,101 @@ function rotaIndice(ctx, req, res) {
     excluidos: EXCLUIDOS_DECLARADOS,
     aviso: AVISO,
   }, `W/"idx-${est.geracao}"`);
+}
+
+// A BUSCA NO CORPO. Ate 2026-09-07 o painel so casava `caminho`, `id` e `titulo`, e servia o
+// zero como "nenhum documento no filtro". Medido no acervo vivo naquele dia: `SIGABRT` dava 0
+// com 4 documentos no disco, `engine_sha256` 0 com 6, `controle positivo` 1 com 128. O rotulo
+// honesto existia no `placeholder` do campo — e sumia justamente quando alguem digitava.
+//
+// Esse zero e a falha que `busca-literal.js` foi escrita para eliminar (OP-598, OP-599, OP-606,
+// promovida por T-152). O painel era o ultimo lugar do fluxo que ainda o emitia. Aqui ele passa
+// a vir com o mesmo ATESTADO que a ferramenta exige de qualquer outro consumidor: `buscar()`
+// nao devolve zero sem reencontrar um controle positivo com o mesmo motor, no mesmo corpus.
+//
+// MOTOR FIXO EM `node`, e nao `auto`. Medido: `auto` resolve aqui para `rg-harness`, um ripgrep
+// embutido no executavel do Claude Code, e o cabecalho da propria ferramenta chama esse caminho
+// de "rota FRAGIL: o caminho e versionado e some quando o harness atualizar". Um servidor que
+// fica de pe por dias nao pode ter a busca amarrada ao numero de versao de outro programa. O
+// motor `node` nao lanca processo nenhum e custa ~600 ms no acervo de hoje.
+//
+// O CORPUS e o do indice, e nao a raiz `research/`: assim todo acerto e um documento que a visao
+// Documento consegue abrir. Buscar em `bundle/` e `outbox/` acharia texto atras de porta que o
+// painel nao tem.
+const BUSCA_MIN = 3;
+const BUSCA_TETO_HITS = 4000;
+const BUSCA_MAX_LINHAS_POR_DOC = 3;
+
+// Memo de UMA consulta. A varredura custa ~600 ms e paginar o resultado a repetiria inteira; a
+// chave leva a geracao, entao acervo que muda invalida sozinho.
+let memoBusca = null;
+
+function agruparHits(hits, indexadas) {
+  const porDoc = new Map();
+  for (const h of hits) {
+    if (!porDoc.has(h.arquivo)) porDoc.set(h.arquivo, { caminho: h.arquivo, linhas: [], total_linhas: 0 });
+    const doc = porDoc.get(h.arquivo);
+    doc.total_linhas += 1;
+    // So as primeiras linhas de cada documento: um documento com 200 acertos nao pode empurrar
+    // os outros para fora da tela. `total_linhas` continua dizendo quantas existem.
+    if (doc.linhas.length < BUSCA_MAX_LINHAS_POR_DOC) doc.linhas.push({ linha: h.linha, trecho: h.trecho });
+  }
+  return [...porDoc.values()].map((doc) => {
+    const e = indexadas.get(doc.caminho);
+    return { ...doc, id: e ? e.id : null, tipo: e ? e.tipo : null, titulo: e ? e.titulo : null };
+  }).sort((a, b) => b.total_linhas - a.total_linhas || a.caminho.localeCompare(b.caminho));
+}
+
+function rotaBusca(ctx, req, res, url) {
+  const q = (url.searchParams.get("q") || "").trim();
+  const { limite, offset } = limiteDe(url);
+
+  // Piso de 3 caracteres: `a` casa 211.557 linhas neste acervo, e a resposta util para isso e
+  // "restrinja", nao meio megabyte de JSON.
+  if (q.length < BUSCA_MIN) {
+    return enviarJson(req, res, 400, { erro: `a busca no corpo exige ao menos ${BUSCA_MIN} caracteres` });
+  }
+
+  const chave = `${indice.geracao()}|${q}`;
+  if (!memoBusca || memoBusca.chave !== chave) {
+    const indexadas = new Map(indice.todas().map((e) => [e.caminho, e]));
+    try {
+      const r = buscaLiteral.buscar({
+        termos: [q], arquivos: [...indexadas.keys()], fixo: true, ignorarCaso: true,
+        projectRoot: ctx.raiz, motor: "node", maxHits: BUSCA_TETO_HITS,
+      });
+      memoBusca = { chave, documentos: agruparHits(r.hits, indexadas), r };
+    } catch (erro) {
+      // As excecoes de `buscar` NAO sao falha do servidor: sao a ferramenta se recusando a
+      // afirmar o que nao pode. Cada uma vira a frase que o leitor precisa, e nunca um 500 —
+      // 500 diria "o painel quebrou" onde o certo e "esta pergunta nao foi respondida".
+      const porCodigo = {
+        HITS_ACIMA_DO_TETO: [400, `'${q}' aparece em mais de ${BUSCA_TETO_HITS} linhas: restrinja o termo`],
+        CONTROLE_IMPOSSIVEL: [409, "zero ocorrencias, mas nenhum controle positivo pode ser derivado: a ausencia NAO foi estabelecida"],
+        CONTROLE_FALHOU: [409, "zero ocorrencias e o controle positivo nao reapareceu: o instrumento nao leu o corpus, e o zero nao vale como ausencia"],
+        CORPUS_ILEGIVEL: [409, "zero ocorrencias sobre corpus com arquivo que nao decodifica como UTF-8: isso nao e ausencia"],
+      };
+      const par = porCodigo[erro.code] || [500, `falha na busca: ${erro.message}`];
+      return enviarJson(req, res, par[0], { erro: par[1], codigo: erro.code || null });
+    }
+  }
+
+  const documentos = memoBusca.documentos;
+  const r = memoBusca.r;
+  enviarJson(req, res, 200, envelope({
+    consulta: q,
+    documentos: documentos.slice(offset, offset + limite),
+    total: documentos.length,
+    total_linhas: r.total_hits,
+    offset,
+    limite,
+    motor: r.motor,
+    arquivos_varridos: r.arquivos_varridos,
+    arquivos_ilegiveis: r.arquivos_ilegiveis,
+    // O atestado so existe quando o resultado e ZERO — e e exatamente ai que ele importa.
+    controle_positivo: r.controle_positivo,
+    conclusao: r.conclusao,
+  }), etagDe(`busca|${q}|${limite}|${offset}`));
 }
 
 function rotaEntidades(ctx, req, res, url) {
@@ -610,6 +706,7 @@ function criarServidor(opcoes = {}) {
       if (url.pathname === "/api/revisoes") return rotaRevisoes(ctx, req, res, url);
       if (url.pathname === "/api/zeladoria") return rotaZeladoria(ctx, req, res, url);
       if (url.pathname === "/api/atividade") return rotaAtividade(ctx, req, res, url);
+      if (url.pathname === "/api/busca") return rotaBusca(ctx, req, res, url);
       if (url.pathname === "/api/entidades") return rotaEntidades(ctx, req, res, url);
       if (url.pathname === "/api/documento") return rotaDocumento(ctx, req, res, url);
       if (url.pathname.startsWith("/raw/")) return rotaRaw(ctx, req, res, url);

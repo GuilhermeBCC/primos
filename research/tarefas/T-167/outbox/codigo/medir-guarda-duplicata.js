@@ -55,7 +55,9 @@ function main() {
       ...(A.get(op.id) || new Set()),
       ...base.caminhoB(op),
       ...v2.caminhoB2(op),
-      ...v2.caminhoD(op),
+      // O caminho D saiu na rodada 2 (RC-T-167): produzia vinculo falso. Ver
+      // `auditar-caminhos-vinculo.js`. Aqui o vinculo serve para dizer se a guarda apontaria a
+      // tarefa CERTA — usar um caminho que inventa vinculo era exatamente o risco errado.
     ]);
     const tarefasReais = [...vinculo].filter((t) => tarefas.has(t)).sort();
     const casadas = guardaDispara(op.id);

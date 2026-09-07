@@ -1221,3 +1221,46 @@ a.wiki { text-decoration-style: dotted; }
   .coluna { transition: none; }
   * { scroll-behavior: auto; }
 }
+
+/* ------------------------------------------------------- busca no corpo dos documentos
+   A secao que `/api/busca` preenche, embaixo da lista por nome. Ela e SEPARADA e rotulada
+   porque as duas buscas respondem perguntas diferentes: a de cima acha um documento pelo
+   nome, esta acha uma frase dentro de qualquer documento. Fundi-las esconderia qual das
+   duas achou — e foi justamente nao saber isso que fez o painel servir zero por dois dias
+   sobre termos que estavam no acervo. */
+.corpo-busca { margin-top: var(--e-6); }
+.corpo-titulo {
+  display: flex; align-items: baseline; gap: var(--e-2);
+  font-size: var(--t-leitura); margin: 0 0 var(--e-3);
+  padding-bottom: var(--e-2); border-bottom: 1px solid var(--borda);
+}
+.corpo-nota { font-size: var(--t-meta); color: var(--tinta-fraca); margin: var(--e-2) 0; }
+/* O atestado do zero le-se inteiro, entao ganha corpo de leitura e nao de meta. Ele e a
+   diferenca entre "nao achei" e "procurei, o instrumento estava ligado, e nao esta la". */
+.corpo-atestado {
+  font-size: var(--t-meta); color: var(--tinta-fraca); line-height: 1.55;
+  margin: var(--e-2) 0; padding: var(--e-3); border-left: 3px solid var(--realce);
+  background: var(--papel-2); border-radius: 0 3px 3px 0;
+}
+.corpo-atestado code { font-family: var(--mono); font-size: var(--t-meta); }
+.lista--corpo { columns: auto; }
+.corpo-linhas { list-style: none; margin: var(--e-1) 0 0; padding: 0; }
+.corpo-linha { display: flex; gap: var(--e-2); align-items: baseline; padding: 1px 0; }
+.corpo-num {
+  font-family: var(--mono); font-size: var(--t-rotulo); color: var(--tinta-fraca);
+  min-width: 3.5ch; text-align: right; flex: none;
+}
+/* `overflow-wrap` e nao `nowrap`: linha de acervo cientifico chega a centenas de colunas, e
+   deixa-la esticar punha a pagina inteira a rolar de lado — o defeito que a aba Atividade ja
+   teve uma vez, quando a secao herdou a classe errada. */
+.corpo-trecho {
+  font-family: var(--mono); font-size: var(--t-meta); color: var(--tinta);
+  overflow-wrap: anywhere; min-width: 0;
+}
+.corpo-trecho mark { background: #fdf0b8; color: inherit; border-radius: 2px; padding: 0 1px; }
+.corpo-mais { font-size: var(--t-rotulo); color: var(--tinta-fraca); padding-left: 4.5ch; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .corpo-trecho mark { background: #6b5a1a; color: #f5efd8; }
+}
+:root[data-theme="dark"] .corpo-trecho mark { background: #6b5a1a; color: #f5efd8; }

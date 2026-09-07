@@ -1734,14 +1734,23 @@ test("Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o 
   assert.match(r.ordem.porque, /nenhum critico volta a receber o parecer/,
     "o porque diz POR QUE mover a tarefa importa, e nao so que ela pode ser movida");
 
-  // CONTROLE: sem parecer aberto, o mesmo freio nao produz aviso nenhum. Sem isto a asercao acima
-  // passaria contra um codigo que colasse a frase em toda ordem de bloqueio.
-  const parecer = path.join(revisoes, "RC-T-991-achado.md");
-  fs.writeFileSync(parecer, fs.readFileSync(parecer, "utf8").replace("estado: aberta", "estado: resolvida"));
-  const limpa = await despertar({ root, ator: "diretor-z2" });
-  assert.equal(limpa.ordem.tarefa, "T-991");
-  assert.deepEqual(limpa.ordem.pareceres_sem_critico_elegivel, [], "fechado o parecer, nao ha freio a denunciar");
-  assert.doesNotMatch(limpa.ordem.porque, /ATENCAO/, "e a frase some junto");
+  // CONTROLE: a frase tem de vir do PARECER, nao da contagem do freio. Mesma contagem (dois
+  // atores na visita corrente), causa ainda viva e nenhum parecer aberto: a ordem do diretor sai
+  // limpa. Sem isto a asercao acima passaria contra um codigo que colasse a frase em toda ordem
+  // de bloqueio que atingisse o limiar.
+  const semParecer = temporaryRoot(t), rootSP = path.join(semParecer, "research", "tarefas");
+  const opsSP = path.join(semParecer, "research", "oportunidades");
+  fs.mkdirSync(opsSP, { recursive: true });
+  escreverOportunidade(opsSP, "OP-9702", "aberta");
+  await bloquearParaTeste(rootSP, "T-992", "montador-z2", "OP-9702", "2026-09-02T10:00:00.000Z");
+  for (const a of ["diretor-w1", "diretor-w2"]) {
+    const passo = await despertar({ root: rootSP, ator: a, reservar: true });
+    assert.equal(passo.ordem.tarefa, "T-992", `${a} recebe a bloqueada de causa viva`);
+  }
+  const limpa = await despertar({ root: rootSP, ator: "diretor-w3" });
+  assert.equal(limpa.ordem.tarefa, "T-992", "a faixa 13 nao tem freio: a tarefa continua servida");
+  assert.deepEqual(limpa.ordem.pareceres_sem_critico_elegivel, [], "sem parecer, nao ha freio a denunciar");
+  assert.doesNotMatch(limpa.ordem.porque, /ATENCAO/, "e a frase nao aparece");
 });
 
 test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {

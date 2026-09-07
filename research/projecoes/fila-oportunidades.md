@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 639.
+Total: 640.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -83,6 +83,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-639 | `defeito` | aberta | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
 | OP-640 | `defeito` | aberta | — | T-108, conferencia de proveniencia do revisor-integrador agente-1 | 2026-09-06 | [[research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1]] |
 | OP-641 | `defeito` | aberta | — | T-159 / RC-T-159, faixa 7 servida a agente-3 em 2026-09-06 | 2026-09-06 | [[research/oportunidades/OP-641-op-195-foi-encerrada-em-2026-08-24-como-sintoma-absorvido-e-]] |
+| OP-642 | `pesquisa` | aberta | — | T-105 | 2026-09-06 | [[research/oportunidades/OP-642-fila-parada-tambem-reporta-so-o-topo-de-um-ranking-ordena-pa]] |
 
 ## Aceitas
 

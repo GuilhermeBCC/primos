@@ -11,12 +11,12 @@ atualizado_em: 2026-09-06
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-057 | `retrospectiva.js` | o controle shuffle de RES-T-105 nao separa a multiplicidade: em nenhum dos oito pontos o k real fica acima das 30 realizacoes embaralhadas, e qualquer conserto de retrospectiva.js que passe a acusar N estados publicara um N que o controle nao distingue do acaso |
 
 ## Fechadas: 56
 

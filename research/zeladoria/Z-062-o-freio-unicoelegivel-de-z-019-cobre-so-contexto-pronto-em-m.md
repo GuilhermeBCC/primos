@@ -39,6 +39,20 @@ montador"). Z-019 consertou a faixa vizinha e deixou esta de pe.
 **Custo por ocorrencia**, identico ao que Z-019 mediu em T-119: uma rodada gasta, um nome de
 subator queimado no ledger (`sub-agente-1-ab`), tarefa parada no mesmo estado.
 
+**Como foi disparado, e o que isso muda.** Nesta rodada o `agente-1` chamou o `despertar`
+mais de uma vez: a primeira chamada com `--reservar` serviu a ordem de MONTAGEM e gravou o
+evento `000010`; as chamadas seguintes leram o estado que a primeira acabara de criar e
+devolveram a escalada. Chamar o despertar duas vezes na mesma rodada e falta do ator contra
+`DESPERTAR.md` §7 (uma rodada, uma ordem), e esta registrada aqui para nao ser omitida.
+
+Isso **reduz a frequencia estimada** do defeito -- ele nao aparece numa rodada bem-comportada
+de ator unico -- e **nao afeta a validade**: `esgotada` (l.1062) decide sem consultar
+`ator_montagem_em_curso` e retorna antes de l.1090, entao qualquer caminho que reavalie uma
+pasta com montagem viva cai nele. Dois caminhos legitimos alcancam o mesmo estado sem
+segunda chamada: outro ator do quadro despertando enquanto a posse esta viva, e a reentrada
+`montando_contexto -> montando_contexto` de posse expirada, que reinicia a posse e deixa o
+antigo dono barrado. Nenhum dos dois foi medido hoje; o conserto proposto cobre os tres.
+
 **Realimentacao.** A recusa do subator e gravada por `registrarRecusa` e entra em
 `atoresBarrados`, engordando o proprio conjunto que dispara o esgotamento. Cada ocorrencia
 torna a seguinte mais provavel.

@@ -1,0 +1,803 @@
+# T-124 — saida bruta de medir-p25.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO contra o valor das Instrucoes)
+node v26.7.0 | plataforma win32 x64
+
+## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
+
+COD-T-114: 21352 B, sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452 (esperado 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452: CONFERE)
+
+declaracoes conferidas: 19 | identicas byte a byte: 19 | diferentes: 0
+
+Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:
+sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
+
+## 1b. VERBATIMIDADE — contra COD-T-115, a segunda fonte
+
+COD-T-115: 34514 B, sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f (esperado 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f: CONFERE)
+
+declaracoes conferidas: 6 | identicas byte a byte: 4 | diferentes: 2
+
+- fracao (difere: 1087 B x 1098 B)
+- medirBlocos (difere: 798 B x 818 B)
+
+Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
+  SEEDS_POR_BLOCO: fonte 104 B | copia 104 B | iguais: sim
+  BLOCOS: fonte 75 B | copia 75 B | iguais: sim
+  AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
+  AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
+  AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
+  extrairDeclaracao: fonte 20396 B | copia 75812 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
+  conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
+  NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
+
+## 1c. VERBATIMIDADE — contra COD-T-117, a fonte de onde ESTE programa foi copiado
+
+COD-T-117: 51913 B, sha256 ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997 (esperado ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997: CONFERE)
+
+declaracoes que devem ser identicas: 9 | identicas byte a byte: 9 | diferentes: 0
+conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: diagnosticoPorW, saidaNaoPerturbada
+(causa: parentese ou colchete solto dentro de comentario — ver comentario de extrairPorChaves)
+
+Declaracoes MODIFICADAS de proposito — o diff, linha a linha, medido e nao descrito:
+
+  fracao: fonte 1087 B, copia 1098 B, linhas diferentes: 2
+    L1 fonte: "function fracao(grade, amplitude, modelo, seedInicial, seeds) {"
+    L1 copia: "function fracao(grade, amplitude, modelo, seedInicial, seeds, ord = ordenar) {"
+    L18 fonte: "    const ordem = ordenar(q);"
+    L18 copia: "    const ordem = ord(q);"
+  medirBlocos: fonte 798 B, copia 818 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocos(grade, amplitude, modelo) {"
+    L1 copia: "function medirBlocos(grade, amplitude, modelo, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+  medirBlocosDesloc: fonte 742 B, copia 762 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocosDesloc(grade, amplitude, modelo, desloc) {"
+    L1 copia: "function medirBlocosDesloc(grade, amplitude, modelo, desloc, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+
+`ordenar` NAO esta nesta lista: ela nao foi tocada, e a secao 1 ja a confere byte a byte
+contra COD-T-114. `ordenarV2` e declaracao NOVA e nao tem contraparte para conferir.
+
+## 1d. CONCILIACAO — a secao 1b devolve `false`, e por que isso NAO e defeito
+
+`conferirVerbatim115` e herdada verbatim e nao sabe que esta tarefa modifica declaracoes
+de proposito. Ela acusa toda diferenca, e esta certa em acusar. O que esta conciliacao
+exige e que o conjunto acusado seja EXATAMENTE o conjunto declarado — nem mais, nem menos.
+
+declaracoes de COD-T-115 que diferem: fracao, medirBlocos
+declaracoes declaradas como modificadas nesta lista: fracao, medirBlocos
+conjuntos identicos: SIM — a copia esta integra e a unica mudanca e a declarada
+
+## 1e. VERBATIMIDADE — contra COD-T-121, a fonte de onde ESTE programa foi copiado
+
+COD-T-121: 61714 B, sha256 30828ce3b6755febb164cc2dd27a6d6aed8a631c9daec9f4b177a2cb17b9a1e1 (esperado 30828ce3b6755febb164cc2dd27a6d6aed8a631c9daec9f4b177a2cb17b9a1e1: CONFERE)
+
+Rota A — igualdade LINHA A LINHA do trecho entre `@HERDADO-INICIO` e `@HERDADO-FIM`
+contra as linhas 3..889 da fonte. Nao depende do extrator fechar declaracao nenhuma.
+linhas comparadas: 887 | divergentes: 0
+
+Rota B — por declaracao nomeada, as que as Instrucoes sec. 8 listam:
+declaracoes conferidas: 52 | identicas byte a byte: 52 | diferentes: 0
+conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: extrairDeclaracao, saidaNaoPerturbada, diagnosticoPorW, extrairPorChaves
+
+`main` NAO esta em nenhuma das duas rotas: e declaracao NOVA desta tarefa e nao tem
+contraparte para conferir. E a unica coisa do arquivo original que ficou de fora da copia.
+
+## 2. GROUND TRUTH NIVEL 6 — saida nao perturbada, linha a linha contra MED-T-114
+
+MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
+linhas comparadas: 554 | divergentes: 0
+
+Quantis nao perturbados de S19 (a base de C-zero) e o `m` de cada W:
+  W=0.5: m=4 de 5 instantes | P25=43.650000000000006 | P75=48.775000000000006 | cobertura mediana=0.1328125 | C2 admite
+  W=1: m=4 de 5 instantes | P25=45.4 | P75=48.775000000000006 | cobertura mediana=0.1328125 | C2 admite
+  W=2: m=4 de 5 instantes | P25=45.4 | P75=48.775000000000006 | cobertura mediana=0.1328125 | C2 admite
+  W=3: m=5 de 5 instantes | P25=39.2 | P75=45.4 | cobertura mediana=0.1328125 | C2 admite
+  W=5: m=5 de 5 instantes | P25=22.5 | P75=33.8 | cobertura mediana=0.368 | C2 admite
+  W=7: m=5 de 5 instantes | P25=18.7 | P75=28.4 | cobertura mediana=0.504 | C2 REPROVA
+  W=10: m=5 de 5 instantes | P25=13.7 | P75=25 | cobertura mediana=0.688 | C2 REPROVA
+
+## 3. GROUND TRUTH NIVEL 5 — identidade `medirBlocosDesloc(desloc=0)` x `medirBlocos`
+
+A = 40 h: medirBlocos 0.400500 | medirBlocosDesloc(0) 0.400500 | esperado 0.400500 => IDENTICO
+Sem esta conferencia, um conjunto 'disjunto' poderia ser o mesmo conjunto com outro nome.
+
+## 4. GROUND TRUTH NIVEL 3 — `f19` (V0) nos cinco degraus, em D1 e D2
+
+| k | A (h) | f19 D1 obtida | publicada | f19 D2 obtida | publicada | bate |
+|--:|--:|--:|--:|--:|--:|:-:|
+| 0 | 40 | 0.4005 | 0.4005 | 0.3927 | 0.3927 | SIM |
+| 1 | 56.569 | 0.2517 | 0.2517 | 0.2435 | 0.2435 | SIM |
+| 2 | 80 | 0.2025 | 0.2025 | 0.2102 | 0.2102 | SIM |
+| 3 | 113.137 | 0.1950 | 0.1950 | 0.2180 | 0.2180 | SIM |
+| 4 | 160 | 0.2090 | 0.2090 | 0.2268 | 0.2268 | SIM |
+
+## 5. GROUND TRUTH NIVEL 1 e 4 — as 35 celulas de `fneg` em D1, contra MED-T-121 sec. 7
+
+MED-T-121: 16926 B, sha256 43bcb85f006cf12dada48e27124fa61181ca39711fcc301cbc42045deb56cf2c (esperado 43bcb85f006cf12dada48e27124fa61181ca39711fcc301cbc42045deb56cf2c: CONFERE)
+celulas lidas da fonte: 35 (esperado 35)
+
+`P25 < 0` e EXATAMENTE `meio + neg` pelos rotulos que a propria fonte imprime.
+A rota de la e `diagnosticoPorW` (herdada verbatim); a daqui e `quatro` (codigo NOVO).
+Igualdade EXATA de inteiros, celula a celula, as 35 publicadas:
+
+| k | A (h) | W | fneg obtida (int) | meio+neg publicado | bate | zero obt/pub | nulo obt/pub |
+|--:|--:|--:|--:|--:|:-:|--:|--:|
+| 0 | 40 | 0.5 | 0 | 0 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 1 | 0 | 0 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 2 | 0 | 0 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 3 | 24 | 24 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 5 | 826 | 826 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 7 | 1303 | 1303 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 10 | 1663 | 1663 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 0.5 | 246 | 246 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 1 | 157 | 157 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 2 | 217 | 217 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 3 | 803 | 803 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 5 | 1604 | 1604 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 7 | 1976 | 1976 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 10 | 2210 | 2210 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 0.5 | 1008 | 1008 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 1 | 927 | 927 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 2 | 940 | 940 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 3 | 1650 | 1650 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 5 | 2143 | 2143 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 7 | 2434 | 2434 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 10 | 2575 | 2575 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 0.5 | 1691 | 1691 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 1 | 1578 | 1578 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 2 | 1671 | 1671 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 3 | 2174 | 2174 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 5 | 2499 | 2499 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 7 | 2726 | 2726 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 10 | 2798 | 2798 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 0.5 | 2178 | 2178 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 1 | 2065 | 2065 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 2 | 2139 | 2139 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 3 | 2530 | 2530 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 5 | 2743 | 2743 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 7 | 2890 | 2890 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 10 | 2939 | 2939 | SIM | 0/0 | 0/0 |
+
+## 6. GROUND TRUTH NIVEL 2 — os cinco totais `P25<0 /28.000` de RES-T-121 sec. 3
+
+| k | A (h) | soma das sete contagens | publicado | bate |
+|--:|--:|--:|--:|:-:|
+| 0 | 40 | 3816 | 3816 | SIM |
+| 1 | 56.569 | 7213 | 7213 | SIM |
+| 2 | 80 | 11677 | 11677 | SIM |
+| 3 | 113.137 | 15137 | 15137 | SIM |
+| 4 | 160 | 17484 | 17484 | SIM |
+
+## 7. C-ZERO — amplitude 0, contra os sete `P25` nao perturbados de RES-T-117 sec. 5
+
+A afirmacao pre-registrada e *`P25(W, seed)` identico em todas as seeds*. A forma EXATA
+de a medir e contar valores DISTINTOS, nao comparar um desvio-padrao com zero: a media
+de 20 doubles identicos, somados em sequencia e divididos por 20, nao devolve o mesmo
+double de volta (o erro e de 1 ulp), entao `sd === 0` REPROVA dado correto — medido
+nesta execucao em 5 dos 7 W, com sd entre 5,3e-15 e 1,4e-14 sobre blocos cujos valores
+sao bit a bit iguais. O sd vai publicado ao lado, como numero informativo, e a coluna
+que decide e a de valores distintos.
+
+| W | P25 distintos nas 4.000 seeds | m25 obtido (h) | med25 obtido (h) | P25 publicado (h) | bate | blocos distintos | max\|b-b0\| | sd entre blocos (informativo) | fneg |
+|--:|--:|--:|--:|--:|:-:|--:|--:|--:|--:|
+| 0.5 | 1 | 43.6500 | 43.6500 | 43.65 | SIM | 1 | 0 | 1.4210854715202004e-14 | 0 |
+| 1 | 1 | 45.4000 | 45.4000 | 45.40 | SIM | 1 | 0 | 7.105427357601002e-15 | 0 |
+| 2 | 1 | 45.4000 | 45.4000 | 45.40 | SIM | 1 | 0 | 7.105427357601002e-15 | 0 |
+| 3 | 1 | 39.2000 | 39.2000 | 39.20 | SIM | 1 | 0 | 1.4210854715202004e-14 | 0 |
+| 5 | 1 | 22.5000 | 22.5000 | 22.50 | SIM | 1 | 0 | 0 | 0 |
+| 7 | 1 | 18.7000 | 18.7000 | 18.70 | SIM | 1 | 0 | 0 | 0 |
+| 10 | 1 | 13.7000 | 13.7000 | 13.70 | SIM | 1 | 0 | 5.329070518200751e-15 | 0 |
+
+C-zero fneg2 = 0 (esperado 0, porque os sete P25 nao perturbados sao positivos)
+C-zero: os sete P25 sao positivos => nenhuma seed negativa. O sorteio EXISTE (perturbar
+consome `rnd()` por celula nao nula), mas `u = (rnd()-0.5)*2*0` e zero e `s + 0 === s`,
+entao a coluna perturbada e bit a bit a serie original — que e o que a coluna de
+valores distintos mede.
+
+## 8. C-SAT — amplitude 1.000 h, as quatro estatisticas
+
+NAO chamo nenhum destes valores de piso nem de saturacao (RC-T-117 achado 1, OP-500).
+| W | m25 (h) | med25 (h) | fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 | -256.5544 | -292.0008 | 0.7500 | 4000 | 0 | 0 |
+| 1 | -236.9531 | -264.8998 | 0.7370 | 4000 | 0 | 0 |
+| 2 | -257.6458 | -287.2147 | 0.7600 | 4000 | 0 | 0 |
+| 3 | -295.0775 | -326.0336 | 0.7895 | 4000 | 0 | 0 |
+| 5 | -298.1621 | -333.2588 | 0.7865 | 4000 | 0 | 0 |
+| 7 | -319.0368 | -359.6325 | 0.7993 | 4000 | 0 | 0 |
+| 10 | -309.3035 | -346.4052 | 0.8017 | 4000 | 0 | 0 |
+C-sat fneg2 = 0.6382 (2553 de 4000)
+
+## 9. AS QUATRO ESTATISTICAS — cinco degraus, sete W, quatro conjuntos de seeds
+
+### D1 (seeds 1..4.000, desloc 0) — decide
+
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 34.0127 | 0.2458 | 32.8400 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.9735 | 0.1923 | 34.8178 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.1167 | 0.2572 | 33.8844 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 23.2175 | 0.2433 | 21.5546 | 0.0060 | 0.0012 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.6042 | 0.2123 | 11.3223 | 0.2065 | 0.0064 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 7.9605 | 0.2516 | 6.6330 | 0.3257 | 0.0074 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 4.6490 | 0.1945 | 3.1444 | 0.4158 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 29.0219 | 0.3549 | 27.3396 | 0.0615 | 0.0038 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 31.2772 | 0.2741 | 29.6163 | 0.0393 | 0.0031 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.0740 | 0.3636 | 28.2931 | 0.0542 | 0.0036 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 17.4585 | 0.3394 | 15.6265 | 0.2008 | 0.0063 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.3656 | 0.3013 | 5.5793 | 0.4010 | 0.0077 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.3528 | 0.3678 | 0.2730 | 0.4940 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -0.7258 | 0.2760 | -2.9028 | 0.5525 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.9467 | 0.5086 | 19.4446 | 0.2520 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 24.6265 | 0.3900 | 22.2318 | 0.2318 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 22.9342 | 0.5139 | 20.5670 | 0.2350 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 9.5978 | 0.4579 | 7.1988 | 0.4125 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.1673 | 0.4307 | -2.8979 | 0.5357 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -5.6112 | 0.5319 | -8.8983 | 0.6085 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -8.3566 | 0.3951 | -11.5113 | 0.6438 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.9317 | 0.7248 | 8.0598 | 0.4228 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 15.2111 | 0.5540 | 11.9088 | 0.3945 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 12.8337 | 0.7264 | 9.5619 | 0.4178 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -1.4483 | 0.6177 | -4.9638 | 0.5435 | 0.0079 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -10.8733 | 0.6218 | -14.8737 | 0.6248 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.9012 | 0.7557 | -21.1666 | 0.6815 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -19.1666 | 0.5599 | -23.8822 | 0.6995 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.2419 | 1.0305 | -7.7403 | 0.5445 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | 1.8900 | 0.7867 | -2.6220 | 0.5162 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -1.4547 | 1.0270 | -6.0920 | 0.5347 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -17.0008 | 0.8460 | -21.9847 | 0.6325 | 0.0076 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -26.0480 | 0.8885 | -31.7078 | 0.6857 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -32.8516 | 1.0749 | -38.9213 | 0.7225 | 0.0071 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -34.4906 | 0.7958 | -40.9307 | 0.7348 | 0.0070 | 4000 | 0 | 0 |
+
+fneg2 de D1, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
+
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1345 | 538 | 0.0054 | 0.3257 | 0.4158 | 0.1354 | -0.0009 |
+| 1 | 56.569 | 0.2712 | 1085 | 0.0070 | 0.4940 | 0.5525 | 0.2729 | -0.0017 |
+| 2 | 80 | 0.3892 | 1557 | 0.0077 | 0.6085 | 0.6438 | 0.3917 | -0.0025 |
+| 3 | 113.137 | 0.4740 | 1896 | 0.0079 | 0.6815 | 0.6995 | 0.4767 | -0.0027 |
+| 4 | 160 | 0.5280 | 2112 | 0.0079 | 0.7225 | 0.7348 | 0.5309 | -0.0029 |
+
+### D2 (seeds 4.001..8.000, desloc 4000) — decide
+
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 33.8902 | 0.2256 | 32.9489 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.5850 | 0.1693 | 34.5789 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.1481 | 0.1521 | 33.8832 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 23.1660 | 0.1993 | 21.6114 | 0.0045 | 0.0011 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.7243 | 0.2039 | 11.4335 | 0.2072 | 0.0064 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 8.0089 | 0.1779 | 6.6149 | 0.3245 | 0.0074 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 4.6249 | 0.2399 | 3.0723 | 0.4158 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 28.8320 | 0.3187 | 27.4406 | 0.0570 | 0.0037 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 30.7348 | 0.2326 | 29.2843 | 0.0508 | 0.0035 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.1037 | 0.2110 | 28.1616 | 0.0483 | 0.0034 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 17.3729 | 0.2663 | 15.0107 | 0.1928 | 0.0062 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.4539 | 0.2969 | 5.6010 | 0.3982 | 0.0077 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.3779 | 0.2568 | 0.6550 | 0.4893 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -0.7515 | 0.3523 | -2.7690 | 0.5443 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.6632 | 0.4524 | 19.4919 | 0.2602 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 23.8623 | 0.3233 | 21.9598 | 0.2288 | 0.0066 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 22.9600 | 0.2946 | 20.3455 | 0.2400 | 0.0068 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 9.4479 | 0.3566 | 5.7805 | 0.4198 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.1264 | 0.4329 | -2.9266 | 0.5373 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -5.6331 | 0.3680 | -8.1259 | 0.5998 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -8.4235 | 0.5129 | -11.1266 | 0.6388 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.5128 | 0.6426 | 8.2889 | 0.4313 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 14.1365 | 0.4525 | 11.4836 | 0.3902 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 12.8495 | 0.4143 | 9.1356 | 0.4203 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -1.7655 | 0.5100 | -6.5522 | 0.5590 | 0.0079 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -10.8862 | 0.6227 | -14.9889 | 0.6248 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.9727 | 0.5256 | -20.5660 | 0.6685 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -19.3100 | 0.7383 | -22.6472 | 0.6987 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.8456 | 0.9120 | -7.4224 | 0.5413 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | 0.3808 | 0.6350 | -3.4632 | 0.5205 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -1.4539 | 0.5843 | -6.6229 | 0.5383 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -17.5541 | 0.7083 | -24.0158 | 0.6498 | 0.0075 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -26.1262 | 0.8812 | -31.9909 | 0.6827 | 0.0074 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -33.0376 | 0.7447 | -38.2450 | 0.7130 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -34.6980 | 1.0533 | -39.7017 | 0.7355 | 0.0070 | 4000 | 0 | 0 |
+
+fneg2 de D2, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
+
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1340 | 536 | 0.0054 | 0.3245 | 0.4158 | 0.1349 | -0.0009 |
+| 1 | 56.569 | 0.2600 | 1040 | 0.0069 | 0.4893 | 0.5443 | 0.2663 | -0.0063 |
+| 2 | 80 | 0.3837 | 1535 | 0.0077 | 0.5998 | 0.6388 | 0.3831 | +0.0007 |
+| 3 | 113.137 | 0.4660 | 1864 | 0.0079 | 0.6685 | 0.6987 | 0.4671 | -0.0011 |
+| 4 | 160 | 0.5275 | 2110 | 0.0079 | 0.7130 | 0.7355 | 0.5244 | +0.0031 |
+
+### I3 (seeds 8.001..12.000, desloc 8000) — informa
+
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 33.9728 | 0.2342 | 32.8533 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.2745 | 0.2890 | 33.8510 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.4256 | 0.2240 | 34.2773 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 22.8435 | 0.2014 | 21.1327 | 0.0035 | 0.0009 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.5016 | 0.1886 | 11.1159 | 0.2015 | 0.0063 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 8.3569 | 0.2101 | 6.7411 | 0.3118 | 0.0073 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 3.8806 | 0.2490 | 1.9387 | 0.4432 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 28.9989 | 0.3353 | 27.3689 | 0.0640 | 0.0039 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 30.2916 | 0.4111 | 28.0429 | 0.0488 | 0.0034 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.4961 | 0.3193 | 28.9348 | 0.0525 | 0.0035 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 16.9943 | 0.3297 | 14.6802 | 0.2028 | 0.0064 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.0829 | 0.2653 | 4.8550 | 0.4098 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.8575 | 0.3067 | 0.5841 | 0.4870 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -1.7329 | 0.3497 | -4.1980 | 0.5813 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.9507 | 0.4775 | 19.4231 | 0.2560 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 23.2319 | 0.5834 | 20.1241 | 0.2407 | 0.0068 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 23.5217 | 0.4539 | 21.3014 | 0.2335 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 8.9994 | 0.4986 | 5.5970 | 0.4213 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.6527 | 0.3641 | -4.1262 | 0.5530 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -4.9716 | 0.4444 | -8.3230 | 0.6010 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -9.7238 | 0.4910 | -13.0426 | 0.6613 | 0.0075 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.9696 | 0.6780 | 8.4477 | 0.4258 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 13.2419 | 0.8274 | 8.6471 | 0.4178 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 13.6563 | 0.6447 | 10.5138 | 0.4095 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -2.1736 | 0.6995 | -6.8321 | 0.5610 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -11.6008 | 0.5069 | -16.8645 | 0.6358 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.0701 | 0.6369 | -20.8240 | 0.6757 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -21.0568 | 0.6955 | -25.8511 | 0.7113 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.1580 | 0.9604 | -6.9846 | 0.5453 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | -0.8879 | 1.1730 | -7.1519 | 0.5385 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -0.2983 | 0.9138 | -5.1835 | 0.5268 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -17.9040 | 0.9898 | -24.1778 | 0.6485 | 0.0075 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -27.1255 | 0.7038 | -34.9983 | 0.6857 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -31.7790 | 0.9099 | -38.4086 | 0.7280 | 0.0070 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -37.0835 | 0.9794 | -44.4065 | 0.7458 | 0.0069 | 4000 | 0 | 0 |
+
+fneg2 de I3, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
+
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1388 | 555 | 0.0055 | 0.3118 | 0.4432 | 0.1382 | +0.0006 |
+| 1 | 56.569 | 0.2850 | 1140 | 0.0071 | 0.4870 | 0.5813 | 0.2831 | +0.0019 |
+| 2 | 80 | 0.3992 | 1597 | 0.0077 | 0.6010 | 0.6613 | 0.3974 | +0.0018 |
+| 3 | 113.137 | 0.4860 | 1944 | 0.0079 | 0.6757 | 0.7113 | 0.4806 | +0.0054 |
+| 4 | 160 | 0.5480 | 2192 | 0.0079 | 0.7280 | 0.7458 | 0.5429 | +0.0051 |
+
+### I4 (seeds 12.001..16.000, desloc 12000) — informa
+
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 34.0247 | 0.2759 | 33.0182 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.2239 | 0.2209 | 33.9817 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.3211 | 0.2724 | 34.0726 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 23.0188 | 0.1836 | 21.0368 | 0.0053 | 0.0011 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.5901 | 0.2348 | 11.0731 | 0.2013 | 0.0063 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 8.3285 | 0.1903 | 6.9644 | 0.3140 | 0.0073 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 4.1611 | 0.2346 | 2.4337 | 0.4290 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 29.0302 | 0.3879 | 27.4408 | 0.0622 | 0.0038 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 30.2139 | 0.3128 | 28.4797 | 0.0455 | 0.0033 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.3578 | 0.3839 | 28.6438 | 0.0485 | 0.0034 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 17.2482 | 0.2657 | 14.6446 | 0.1960 | 0.0063 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.1790 | 0.3425 | 5.1234 | 0.4083 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.7509 | 0.2682 | 0.6232 | 0.4883 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -1.3271 | 0.3228 | -3.9713 | 0.5607 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.9453 | 0.5438 | 19.6772 | 0.2557 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 23.1200 | 0.4425 | 20.7215 | 0.2320 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 23.3314 | 0.5410 | 20.9247 | 0.2400 | 0.0068 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 9.5375 | 0.3716 | 5.9595 | 0.4178 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.5507 | 0.4952 | -3.2863 | 0.5480 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -5.2114 | 0.3832 | -8.3052 | 0.6000 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -9.1537 | 0.4453 | -12.4492 | 0.6470 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.9148 | 0.7635 | 8.5448 | 0.4205 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 13.0801 | 0.6263 | 9.6818 | 0.4080 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 13.3842 | 0.7631 | 10.2348 | 0.4100 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -1.3933 | 0.5382 | -5.8793 | 0.5513 | 0.0079 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -11.5254 | 0.7057 | -15.8638 | 0.6370 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.4832 | 0.5463 | -20.6706 | 0.6725 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -20.2577 | 0.6150 | -24.7772 | 0.7025 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.2835 | 1.0744 | -6.7823 | 0.5383 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | -1.1228 | 0.8862 | -5.8613 | 0.5400 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -0.6868 | 1.0774 | -5.0483 | 0.5325 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -16.9242 | 0.7934 | -22.9745 | 0.6325 | 0.0076 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -27.0694 | 1.0012 | -32.8655 | 0.6953 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -32.4516 | 0.7773 | -38.4440 | 0.7153 | 0.0071 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -35.9768 | 0.8514 | -42.2527 | 0.7402 | 0.0069 | 4000 | 0 | 0 |
+
+fneg2 de I4, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
+
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1355 | 542 | 0.0054 | 0.3140 | 0.4290 | 0.1347 | +0.0008 |
+| 1 | 56.569 | 0.2780 | 1112 | 0.0071 | 0.4883 | 0.5607 | 0.2738 | +0.0042 |
+| 2 | 80 | 0.3882 | 1553 | 0.0077 | 0.6000 | 0.6470 | 0.3882 | +0.0000 |
+| 3 | 113.137 | 0.4705 | 1882 | 0.0079 | 0.6725 | 0.7025 | 0.4724 | -0.0019 |
+| 4 | 160 | 0.5305 | 2122 | 0.0079 | 0.7153 | 0.7402 | 0.5295 | +0.0010 |
+
+## 10. DISPERSAO ENTRE CONJUNTOS — o que T-121 nao tinha
+
+`|D1-D2|` e o que o criterio de morte usa. O `sd` entre os QUATRO conjuntos informa
+quanto da dispersao e conjunto-a-conjunto, e NAO entra no criterio (Instrucoes sec. 5).
+
+| k | A (h) | fneg2 D1 | D2 | I3 | I4 | \|D1-D2\| | sd entre os 4 | amplitude max-min |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1345 | 0.1340 | 0.1388 | 0.1355 | 0.0005 | 0.0018 | 0.0048 |
+| 1 | 56.569 | 0.2712 | 0.2600 | 0.2850 | 0.2780 | 0.0112 | 0.0092 | 0.0250 |
+| 2 | 80 | 0.3892 | 0.3837 | 0.3992 | 0.3882 | 0.0055 | 0.0057 | 0.0155 |
+| 3 | 113.137 | 0.4740 | 0.4660 | 0.4860 | 0.4705 | 0.0080 | 0.0074 | 0.0200 |
+| 4 | 160 | 0.5280 | 0.5275 | 0.5480 | 0.5305 | 0.0005 | 0.0084 | 0.0205 |
+
+## 11. Q1 — extremo interior, sob a regra dos DOIS conjuntos que decidem
+
+Regra declarada antes de medir: ha extremo interior SOMENTE se o mesmo tipo de extremo
+cair no MESMO k interior (k em {1,2,3}) em D1 E em D2. Empate resolvido pelo menor k.
+
+| estatistica | W | argmin D1 | argmin D2 | min interior nos dois | argmax D1 | argmax D2 | max interior nos dois | monotonia D1 |
+|---|--:|--:|--:|:-:|--:|--:|:-:|---|
+| m25 | 0.5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 1 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 2 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 3 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 7 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 10 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 0.5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 1 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 2 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 3 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 7 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 10 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| fneg | 0.5 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 1 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 2 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 3 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 5 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 7 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 10 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg2 (PRIMARIA) | — | 0 | 0 | nao | 4 | 4 | nao | crescente |
+
+curvas com extremo interior sob a regra dos dois conjuntos: 0 de 22
+
+Empates (que o desempate pelo menor k resolveu):
+
+## 12. Q2 — O CRITERIO DE MORTE, sobre D1 e D2 e SOMENTE sobre eles
+
+### 12.1 PRIMARIA — `fneg2`. O veredito le esta linha.
+
+D  = max_k |fneg2(D1,k) - fneg2(D2,k)| = 0.0112, em k_D = 1 (A = 56.569 h)
+k* = argmin de fneg2 em D1 = 0 (A = 40 h) — BORDA
+vizinhos de k*: k=1 dif 0.1367
+P  = a MENOR dessas diferencas = 0.1367 
+D / P = 0.08   [referencia de f19 em RES-T-121 sec. 7.1: 0,0230 / 0,0075 = 3,07]
+monotona em D1: SIM, crescente
+VEREDITO: D > P ? NAO => o criterio de morte NAO dispara
+
+### 12.1b O PASSO MINIMO — a leitura conservadora da mesma razao
+
+`k*` caiu na BORDA de uma curva monotona, entao `P` e o degrau da ponta e nao a
+profundidade de uma bacia — nao ha bacia. Nesta medicao `P` e o MAIOR dos quatro passos,
+logo `D/P` le a razao sinal-ruido no ponto mais favoravel. Contra o passo MINIMO:
+
+| de k | para k | passo em fneg2 |
+|--:|--:|--:|
+| 0 | 1 | +0.1367 |
+| 1 | 2 | +0.1180 |
+| 2 | 3 | +0.0847 |
+| 3 | 4 | +0.0540 |
+
+passo minimo em modulo: 0.0540 (de k=3 para k=4)
+D / passo minimo = 0.21  (contra D/P = 0.08)
+Nos dois enunciados a dispersao de conjunto fica ABAIXO do sinal degrau-a-degrau.
+
+### 12.2 SECUNDARIAS — medidas e publicadas, mas o veredito NAO as le
+
+| estatistica | W | D | k_D | k* | borda | P | D/P | dispara |
+|---|--:|--:|--:|--:|:-:|--:|--:|:-:|
+| m25 | 0.5 | 0.6037 | 4 | 4 | sim | 14.1736 | 0.04 | nao |
+| m25 | 1 | 1.5092 | 4 | 4 | sim | 13.3211 | 0.11 | nao |
+| m25 | 2 | 0.0314 | 0 | 4 | sim | 14.2883 | 0.00 | nao |
+| m25 | 3 | 0.5533 | 4 | 4 | sim | 15.5525 | 0.04 | nao |
+| m25 | 5 | 0.1201 | 0 | 4 | sim | 15.1748 | 0.01 | nao |
+| m25 | 7 | 0.1860 | 4 | 4 | sim | 15.9504 | 0.01 | nao |
+| m25 | 10 | 0.2074 | 4 | 4 | sim | 15.3240 | 0.01 | nao |
+| med25 | 0.5 | 0.3179 | 4 | 4 | sim | 15.8001 | 0.02 | nao |
+| med25 | 1 | 0.8412 | 4 | 4 | sim | 14.5307 | 0.06 | nao |
+| med25 | 2 | 0.5309 | 4 | 4 | sim | 15.6540 | 0.03 | nao |
+| med25 | 3 | 2.0311 | 4 | 4 | sim | 17.0209 | 0.12 | nao |
+| med25 | 5 | 0.2831 | 4 | 4 | sim | 16.8341 | 0.02 | nao |
+| med25 | 7 | 0.7724 | 2 | 4 | sim | 17.7547 | 0.04 | nao |
+| med25 | 10 | 1.2350 | 3 | 4 | sim | 17.0485 | 0.07 | nao |
+| fneg | 0.5 | 0.0085 | 3 | 0 | sim | 0.0615 | 0.14 | nao |
+| fneg | 1 | 0.0115 | 1 | 0 | sim | 0.0393 | 0.29 | nao |
+| fneg | 2 | 0.0060 | 1 | 0 | sim | 0.0542 | 0.11 | nao |
+| fneg | 3 | 0.0173 | 4 | 0 | sim | 0.1948 | 0.09 | nao |
+| fneg | 5 | 0.0030 | 4 | 0 | sim | 0.1945 | 0.02 | nao |
+| fneg | 7 | 0.0130 | 3 | 0 | sim | 0.1683 | 0.08 | nao |
+| fneg | 10 | 0.0082 | 1 | 0 | sim | 0.1367 | 0.06 | nao |
+
+secundarias que disparam: 0 de 21
+concordancia com a primaria (nao dispara): 21 de 21
+
+## 12.3 POST-HOC — a inclinacao de `m25` em `A`, e o que ela atribui
+
+NAO pre-registrada. Hipotese GERADA por este resultado, nao confirmada por ele.
+Minimos quadrados de m25(A) sobre os cinco degraus de D1, contra o valor que a
+maquinaria de quantil preve sozinha: `E[U_(j)]` de `m` uniformes em (-1,1),
+interpolado no `h = (m-1)/4` que `quantil7` usa. O valor esperado NAO usa nenhum
+parametro da serie — so `m`. Ele preve numeros diferentes para m = 4 e para m = 5.
+
+| W | m | inclinacao medida (h de m25 por h de A) | esperado so pela maquinaria | diferenca | R2 |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 4 | -0.3022 | -0.3000 | -0.0022 | 1.000000 |
+| 1 | 4 | -0.2841 | -0.3000 | +0.0159 | 1.000000 |
+| 2 | 4 | -0.3048 | -0.3000 | -0.0048 | 1.000000 |
+| 3 | 5 | -0.3346 | -0.3333 | -0.0012 | 0.999958 |
+| 5 | 5 | -0.3224 | -0.3333 | +0.0110 | 0.999988 |
+| 7 | 5 | -0.3402 | -0.3333 | -0.0069 | 0.999999 |
+| 10 | 5 | -0.3262 | -0.3333 | +0.0071 | 0.999998 |
+
+Leitura: se as inclinacoes casarem com a coluna `esperado` — inclusive na SEPARACAO
+entre os W de m = 4 e os de m = 5 —, a deriva de `m25` e da maquinaria de quantil sob
+ruido, e nao da serie. Isso e evidencia INDEPENDENTE do que N1 mede na secao 13.1b,
+porque nao passa por nenhuma simulacao: e uma constante fechada contra uma regressao.
+
+## 13. MODELO NULO N1 — serie gaussiana casada
+
+Preserva media, desvio-padrao (populacional), numero de instantes e a MASCARA DE NULL
+exata de cada W; destroi a estrutura temporal e o multiconjunto. Mesma escada, mesmas
+seeds de perturbacao (D1), mesmo M1. Fluxo gerador das realizacoes: mulberry32(900000+r).
+
+Casamento verificado, por W (serie congelada x realizacao 1 do nulo):
+  W=0.5: mu 46.2250 sd 3.3214 nao-nulos 4 | nulo: mu alvo 46.2250 sd alvo 3.3214 nao-nulos 4 => mascara IGUAL
+  W=1: mu 47.3750 sd 2.1359 nao-nulos 4 | nulo: mu alvo 47.3750 sd alvo 2.1359 nao-nulos 4 => mascara IGUAL
+  W=2: mu 47.3750 sd 2.1359 nao-nulos 4 | nulo: mu alvo 47.3750 sd alvo 2.1359 nao-nulos 4 => mascara IGUAL
+  W=3: mu 36.1200 sd 18.3627 nao-nulos 5 | nulo: mu alvo 36.1200 sd alvo 18.3627 nao-nulos 5 => mascara IGUAL
+  W=5: mu 25.9400 sd 8.1505 nao-nulos 5 | nulo: mu alvo 25.9400 sd alvo 8.1505 nao-nulos 5 => mascara IGUAL
+  W=7: mu 21.8400 sd 6.6803 nao-nulos 5 | nulo: mu alvo 21.8400 sd alvo 6.6803 nao-nulos 5 => mascara IGUAL
+  W=10: mu 17.7800 sd 6.7624 nao-nulos 5 | nulo: mu alvo 17.7800 sd alvo 6.7624 nao-nulos 5 => mascara IGUAL
+
+piloto: 1 realizacao completa (5 degraus, 4000 seeds) em 0.1 s
+projecao para 20 realizacoes: 2.7 s | teto pre-registrado: 600 s
+DECISAO (por relogio, pre-registrada nas Instrucoes sec. 10 e no pre-registro 1.6 item 6):
+  seeds por degrau no nulo = 4000 (denominador cheio)
+
+20 realizacoes em 2.5 s
+
+### 13.1 N1 — fneg2, a PRIMARIA (denominador 4000 por degrau, 20 realizacoes)
+
+| k | A (h) | media | sd | min | max | D1 medida (denom. 4.000) | D1 dentro de [min,max] do nulo |
+|--:|--:|--:|--:|--:|--:|--:|:-:|
+| 0 | 40 | 0.1310 | 0.0521 | 0.0495 | 0.2655 | 0.1345 | SIM |
+| 1 | 56.569 | 0.2685 | 0.0482 | 0.1888 | 0.3867 | 0.2712 | SIM |
+| 2 | 80 | 0.3857 | 0.0353 | 0.3270 | 0.4718 | 0.3892 | SIM |
+| 3 | 113.137 | 0.4680 | 0.0249 | 0.4265 | 0.5275 | 0.4740 | SIM |
+| 4 | 160 | 0.5246 | 0.0173 | 0.4990 | 0.5660 | 0.5280 | SIM |
+
+extremo de <fneg2> sob N1: argmin k=0, argmax k=4 | monotonia: crescente
+min interior (k em {1,2,3}) sob N1: nao | max interior: nao
+Leitura pre-registrada: extremo interior que aparece TAMBEM em N1 e propriedade da
+maquinaria de quantil sob ruido, nao da serie.
+
+### 13.1b DISTANCIA ENTRE O NULO CASADO E A MEDIDA — reportada antes de interpretada
+
+| k | A (h) | <fneg2> sob N1 | fneg2 em D1 | diferenca | sd do nulo | diferenca em sd |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1310 | 0.1345 | +0.0035 | 0.0521 | 0.07 |
+| 1 | 56.569 | 0.2685 | 0.2712 | +0.0028 | 0.0482 | 0.06 |
+| 2 | 80 | 0.3857 | 0.3892 | +0.0035 | 0.0353 | 0.10 |
+| 3 | 113.137 | 0.4680 | 0.4740 | +0.0060 | 0.0249 | 0.24 |
+| 4 | 160 | 0.5246 | 0.5280 | +0.0034 | 0.0173 | 0.20 |
+
+maior distancia sobre os cinco degraus: 0.24 sd do nulo
+
+### 13.2 N1 — m25, med25 e fneg, por W (denominador 4000 por degrau)
+
+| estatistica | W | k | media | sd | min | max | medida em D1 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| m25 | 0.5 | 0 | 33.6660 | 1.8301 | 29.0604 | 37.9053 | 34.0127 |
+| m25 | 0.5 | 1 | 28.6764 | 1.8298 | 24.0730 | 32.9188 | 29.0219 |
+| m25 | 0.5 | 2 | 21.5992 | 1.8294 | 17.0011 | 25.8430 | 21.9467 |
+| m25 | 0.5 | 3 | 11.5784 | 1.8292 | 6.9866 | 15.8253 | 11.9317 |
+| m25 | 0.5 | 4 | -2.6023 | 1.8293 | -7.1884 | 1.6471 | -2.2419 |
+| m25 | 1 | 0 | 36.0752 | 0.9223 | 34.2363 | 38.1754 | 35.9735 |
+| m25 | 1 | 1 | 31.3737 | 0.9197 | 29.5259 | 33.4738 | 31.2772 |
+| m25 | 1 | 2 | 24.7177 | 0.9179 | 22.8636 | 26.8178 | 24.6265 |
+| m25 | 1 | 3 | 15.3000 | 0.9169 | 13.4417 | 17.4006 | 15.2111 |
+| m25 | 1 | 4 | 1.9777 | 0.9164 | 0.1169 | 4.0796 | 1.8900 |
+| m25 | 2 | 0 | 35.2000 | 1.1391 | 33.2167 | 37.4362 | 35.1167 |
+| m25 | 2 | 1 | 30.1561 | 1.1358 | 28.1957 | 32.3913 | 30.0740 |
+| m25 | 2 | 2 | 23.0163 | 1.1337 | 21.0701 | 25.2514 | 22.9342 |
+| m25 | 2 | 3 | 12.9143 | 1.1321 | 10.9800 | 15.1505 | 12.8337 |
+| m25 | 2 | 4 | -1.3759 | 1.1307 | -3.3017 | 0.8608 | -1.4547 |
+| m25 | 3 | 0 | 18.0895 | 8.6378 | 4.0814 | 31.6157 | 23.2175 |
+| m25 | 3 | 1 | 13.5677 | 8.5994 | -0.5733 | 28.2035 | 17.4585 |
+| m25 | 3 | 2 | 6.3849 | 8.6693 | -7.9500 | 22.0975 | 9.5978 |
+| m25 | 3 | 3 | -4.2910 | 8.7328 | -18.7016 | 12.0612 | -1.4483 |
+| m25 | 3 | 4 | -19.6774 | 8.7778 | -34.1092 | -2.9579 | -17.0008 |
+| m25 | 5 | 0 | 13.4916 | 2.9504 | 8.0597 | 19.5035 | 12.6042 |
+| m25 | 5 | 1 | 8.2156 | 2.9274 | 2.8891 | 14.1367 | 7.3656 |
+| m25 | 5 | 2 | 0.6752 | 2.9155 | -4.6219 | 6.5452 | -0.1673 |
+| m25 | 5 | 3 | -10.0341 | 2.9085 | -15.3261 | -4.1842 | -10.8733 |
+| m25 | 5 | 4 | -25.1991 | 2.9077 | -30.4766 | -19.3619 | -26.0480 |
+| m25 | 7 | 0 | 8.6595 | 3.4134 | 1.5869 | 16.5573 | 7.9605 |
+| m25 | 7 | 1 | 3.0869 | 3.4103 | -4.0478 | 10.9600 | 2.3528 |
+| m25 | 7 | 2 | -4.8691 | 3.4049 | -12.0269 | 2.9790 | -5.6112 |
+| m25 | 7 | 3 | -16.1426 | 3.4002 | -23.3232 | -8.3163 | -16.9012 |
+| m25 | 7 | 4 | -32.0987 | 3.4007 | -39.3055 | -24.2822 | -32.8516 |
+| m25 | 10 | 0 | 4.6836 | 2.3865 | -0.1589 | 9.0677 | 4.6490 |
+| m25 | 10 | 1 | -0.6906 | 2.3936 | -5.5391 | 3.6512 | -0.7258 |
+| m25 | 10 | 2 | -8.3337 | 2.4004 | -13.2011 | -4.0156 | -8.3566 |
+| m25 | 10 | 3 | -19.1603 | 2.4033 | -24.0413 | -14.8582 | -19.1666 |
+| m25 | 10 | 4 | -34.4866 | 2.4063 | -39.3753 | -30.1908 | -34.4906 |
+| med25 | 0.5 | 0 | 32.4006 | 1.8442 | 27.8863 | 36.7508 | 32.8400 |
+| med25 | 0.5 | 1 | 26.8146 | 1.8733 | 22.1338 | 31.1792 | 27.3396 |
+| med25 | 0.5 | 2 | 18.9056 | 1.8424 | 14.3700 | 23.1949 | 19.4446 |
+| med25 | 0.5 | 3 | 7.7091 | 1.8371 | 3.1595 | 11.8691 | 8.0598 |
+| med25 | 0.5 | 4 | -8.1603 | 1.8241 | -12.7433 | -4.0650 | -7.7403 |
+| med25 | 1 | 0 | 34.9744 | 0.9115 | 33.1538 | 36.9638 | 34.8178 |
+| med25 | 1 | 1 | 29.8270 | 0.9408 | 28.0002 | 31.8546 | 29.6163 |
+| med25 | 1 | 2 | 22.5651 | 0.9229 | 20.7128 | 24.5419 | 22.2318 |
+| med25 | 1 | 3 | 12.2608 | 0.9434 | 10.3740 | 14.3193 | 11.9088 |
+| med25 | 1 | 4 | -2.2980 | 0.9363 | -4.2085 | -0.2803 | -2.6220 |
+| med25 | 2 | 0 | 34.0175 | 1.1574 | 31.8635 | 36.2815 | 33.8844 |
+| med25 | 2 | 1 | 28.4679 | 1.1600 | 26.2480 | 30.6091 | 28.2931 |
+| med25 | 2 | 2 | 20.6294 | 1.1748 | 18.4805 | 22.7485 | 20.5670 |
+| med25 | 2 | 3 | 9.5560 | 1.1751 | 7.2323 | 11.7289 | 9.5619 |
+| med25 | 2 | 4 | -6.1203 | 1.1824 | -8.3890 | -4.0232 | -6.0920 |
+| med25 | 3 | 0 | 17.8303 | 8.4188 | 3.6906 | 32.1707 | 21.5546 |
+| med25 | 3 | 1 | 12.3866 | 8.8054 | -2.3621 | 28.8739 | 15.6265 |
+| med25 | 3 | 2 | 4.1021 | 8.8228 | -10.9478 | 20.9071 | 7.1988 |
+| med25 | 3 | 3 | -7.9125 | 8.8202 | -22.5580 | 9.3875 | -4.9638 |
+| med25 | 3 | 4 | -24.8600 | 8.9022 | -39.4594 | -7.8973 | -21.9847 |
+| med25 | 5 | 0 | 12.1552 | 2.9015 | 6.8009 | 18.0766 | 11.3223 |
+| med25 | 5 | 1 | 6.2450 | 2.8941 | 0.7737 | 12.1086 | 5.5793 |
+| med25 | 5 | 2 | -2.1268 | 2.9278 | -7.4741 | 3.5980 | -2.8979 |
+| med25 | 5 | 3 | -14.0080 | 2.9038 | -19.1556 | -8.3262 | -14.8737 |
+| med25 | 5 | 4 | -30.9089 | 2.9903 | -36.6688 | -25.2277 | -31.7078 |
+| med25 | 7 | 0 | 7.1777 | 3.4027 | 0.1135 | 15.2155 | 6.6330 |
+| med25 | 7 | 1 | 0.8708 | 3.3872 | -6.2606 | 8.6956 | 0.2730 |
+| med25 | 7 | 2 | -7.9933 | 3.3584 | -15.1858 | -0.4755 | -8.8983 |
+| med25 | 7 | 3 | -20.7328 | 3.3660 | -27.7857 | -13.0576 | -21.1666 |
+| med25 | 7 | 4 | -38.5989 | 3.3365 | -45.6095 | -30.8085 | -38.9213 |
+| med25 | 10 | 0 | 3.2434 | 2.4126 | -1.5923 | 7.6287 | 3.1444 |
+| med25 | 10 | 1 | -2.8025 | 2.4248 | -7.9225 | 1.6197 | -2.9028 |
+| med25 | 10 | 2 | -11.3082 | 2.4218 | -16.6118 | -6.8550 | -11.5113 |
+| med25 | 10 | 3 | -23.3374 | 2.3799 | -28.8640 | -19.0141 | -23.8822 |
+| med25 | 10 | 4 | -40.3880 | 2.3693 | -45.5841 | -35.9767 | -40.9307 |
+| fneg | 0.5 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| fneg | 0.5 | 1 | 0.0657 | 0.0181 | 0.0285 | 0.1158 | 0.0615 |
+| fneg | 0.5 | 2 | 0.2553 | 0.0235 | 0.2008 | 0.3135 | 0.2520 |
+| fneg | 0.5 | 3 | 0.4257 | 0.0188 | 0.3812 | 0.4713 | 0.4228 |
+| fneg | 0.5 | 4 | 0.5486 | 0.0108 | 0.5240 | 0.5753 | 0.5445 |
+| fneg | 1 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| fneg | 1 | 1 | 0.0394 | 0.0068 | 0.0235 | 0.0548 | 0.0393 |
+| fneg | 1 | 2 | 0.2312 | 0.0093 | 0.2095 | 0.2492 | 0.2318 |
+| fneg | 1 | 3 | 0.3933 | 0.0079 | 0.3785 | 0.4090 | 0.3945 |
+| fneg | 1 | 4 | 0.5154 | 0.0067 | 0.5018 | 0.5298 | 0.5162 |
+| fneg | 2 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| fneg | 2 | 1 | 0.0519 | 0.0097 | 0.0325 | 0.0688 | 0.0542 |
+| fneg | 2 | 2 | 0.2356 | 0.0126 | 0.2102 | 0.2575 | 0.2350 |
+| fneg | 2 | 3 | 0.4172 | 0.0104 | 0.3975 | 0.4375 | 0.4178 |
+| fneg | 2 | 4 | 0.5338 | 0.0059 | 0.5208 | 0.5437 | 0.5347 |
+| fneg | 3 | 0 | 0.1495 | 0.1286 | 0.0000 | 0.3967 | 0.0060 |
+| fneg | 3 | 1 | 0.2868 | 0.1432 | 0.0542 | 0.5430 | 0.2008 |
+| fneg | 3 | 2 | 0.4466 | 0.1116 | 0.2425 | 0.6282 | 0.4125 |
+| fneg | 3 | 3 | 0.5665 | 0.0751 | 0.4158 | 0.6845 | 0.5435 |
+| fneg | 3 | 4 | 0.6471 | 0.0499 | 0.5473 | 0.7252 | 0.6325 |
+| fneg | 5 | 0 | 0.1885 | 0.0683 | 0.0663 | 0.3230 | 0.2065 |
+| fneg | 5 | 1 | 0.3869 | 0.0523 | 0.2790 | 0.4848 | 0.4010 |
+| fneg | 5 | 2 | 0.5252 | 0.0359 | 0.4535 | 0.5927 | 0.5357 |
+| fneg | 5 | 3 | 0.6161 | 0.0235 | 0.5685 | 0.6625 | 0.6248 |
+| fneg | 5 | 4 | 0.6762 | 0.0158 | 0.6448 | 0.7085 | 0.6857 |
+| fneg | 7 | 0 | 0.3071 | 0.0893 | 0.1148 | 0.4965 | 0.3257 |
+| fneg | 7 | 1 | 0.4821 | 0.0629 | 0.3317 | 0.6092 | 0.4940 |
+| fneg | 7 | 2 | 0.6020 | 0.0406 | 0.5080 | 0.6827 | 0.6085 |
+| fneg | 7 | 3 | 0.6739 | 0.0244 | 0.6130 | 0.7225 | 0.6815 |
+| fneg | 7 | 4 | 0.7186 | 0.0153 | 0.6843 | 0.7508 | 0.7225 |
+| fneg | 10 | 0 | 0.4139 | 0.0639 | 0.2978 | 0.5430 | 0.4158 |
+| fneg | 10 | 1 | 0.5500 | 0.0432 | 0.4667 | 0.6338 | 0.5525 |
+| fneg | 10 | 2 | 0.6401 | 0.0280 | 0.5885 | 0.6900 | 0.6438 |
+| fneg | 10 | 3 | 0.6972 | 0.0185 | 0.6640 | 0.7320 | 0.6995 |
+| fneg | 10 | 4 | 0.7338 | 0.0126 | 0.7125 | 0.7568 | 0.7348 |
+
+### 13.3 N1 — Q1 sob o nulo, por curva
+
+| estatistica | W | argmin de <.> | argmax de <.> | min interior | max interior | monotonia |
+|---|--:|--:|--:|:-:|:-:|---|
+| m25 | 0.5 | 4 | 0 | nao | nao | decrescente |
+| m25 | 1 | 4 | 0 | nao | nao | decrescente |
+| m25 | 2 | 4 | 0 | nao | nao | decrescente |
+| m25 | 3 | 4 | 0 | nao | nao | decrescente |
+| m25 | 5 | 4 | 0 | nao | nao | decrescente |
+| m25 | 7 | 4 | 0 | nao | nao | decrescente |
+| m25 | 10 | 4 | 0 | nao | nao | decrescente |
+| med25 | 0.5 | 4 | 0 | nao | nao | decrescente |
+| med25 | 1 | 4 | 0 | nao | nao | decrescente |
+| med25 | 2 | 4 | 0 | nao | nao | decrescente |
+| med25 | 3 | 4 | 0 | nao | nao | decrescente |
+| med25 | 5 | 4 | 0 | nao | nao | decrescente |
+| med25 | 7 | 4 | 0 | nao | nao | decrescente |
+| med25 | 10 | 4 | 0 | nao | nao | decrescente |
+| fneg | 0.5 | 0 | 4 | nao | nao | crescente |
+| fneg | 1 | 0 | 4 | nao | nao | crescente |
+| fneg | 2 | 0 | 4 | nao | nao | crescente |
+| fneg | 3 | 0 | 4 | nao | nao | crescente |
+| fneg | 5 | 0 | 4 | nao | nao | crescente |
+| fneg | 7 | 0 | 4 | nao | nao | crescente |
+| fneg | 10 | 0 | 4 | nao | nao | crescente |
+| fneg2 | — | 0 | 4 | nao | nao | crescente |
+
+⚠️ Com M = 20 realizacoes o percentil extremo resolvivel e 1 - 1/M = 0.95.
+Nada e afirmado em p99 a partir daqui.
+
+## 14. MODELO NULO N2 — produto das marginais, so para `fneg2`
+
+Sob independencia entre P25(7) e P25(10), a fracao conjunta seria fneg(7) x fneg(10).
+O excesso `fneg2 - N2` e a dependencia entre os dois W, e vai publicado COM O SINAL.
+
+| conjunto | k | A (h) | fneg2 medida | N2 = fneg(7)*fneg(10) | excesso | razao fneg2/N2 |
+|---|--:|--:|--:|--:|--:|--:|
+| D1 | 0 | 40 | 0.1345 | 0.1354 | -0.0009 | 0.993 |
+| D1 | 1 | 56.569 | 0.2712 | 0.2729 | -0.0017 | 0.994 |
+| D1 | 2 | 80 | 0.3892 | 0.3917 | -0.0025 | 0.994 |
+| D1 | 3 | 113.137 | 0.4740 | 0.4767 | -0.0027 | 0.994 |
+| D1 | 4 | 160 | 0.5280 | 0.5309 | -0.0029 | 0.995 |
+| D2 | 0 | 40 | 0.1340 | 0.1349 | -0.0009 | 0.993 |
+| D2 | 1 | 56.569 | 0.2600 | 0.2663 | -0.0063 | 0.976 |
+| D2 | 2 | 80 | 0.3837 | 0.3831 | +0.0007 | 1.002 |
+| D2 | 3 | 113.137 | 0.4660 | 0.4671 | -0.0011 | 0.998 |
+| D2 | 4 | 160 | 0.5275 | 0.5244 | +0.0031 | 1.006 |
+| I3 | 0 | 40 | 0.1388 | 0.1382 | +0.0006 | 1.004 |
+| I3 | 1 | 56.569 | 0.2850 | 0.2831 | +0.0019 | 1.007 |
+| I3 | 2 | 80 | 0.3992 | 0.3974 | +0.0018 | 1.005 |
+| I3 | 3 | 113.137 | 0.4860 | 0.4806 | +0.0054 | 1.011 |
+| I3 | 4 | 160 | 0.5480 | 0.5429 | +0.0051 | 1.009 |
+| I4 | 0 | 40 | 0.1355 | 0.1347 | +0.0008 | 1.006 |
+| I4 | 1 | 56.569 | 0.2780 | 0.2738 | +0.0042 | 1.015 |
+| I4 | 2 | 80 | 0.3882 | 0.3882 | +0.0000 | 1.000 |
+| I4 | 3 | 113.137 | 0.4705 | 0.4724 | -0.0019 | 0.996 |
+| I4 | 4 | 160 | 0.5305 | 0.5295 | +0.0010 | 1.002 |
+
+## 15. OS CONTROLES DO PAPEL SEC. 4 QUE NAO SE APLICAM, E POR QUE
+
+- `shuffle`: sobre os instantes de um W deixa P25 EXATAMENTE invariante, porque P25 e
+  quantil do multiconjunto e nao depende da ordem. Seria controle degenerado, e
+  declara-lo como controle que passou contaria como evidencia algo que nao pode falhar;
+- `jitter sigma=0,1`: e o proprio objeto. A escada de A E uma varredura de jitter, com
+  nove amplitudes ja publicadas em MED-T-115;
+- sensibilidade a binning: nao ha histograma no caminho de P25;
+- a bateria dos tres e de MEDICAO DE DEPENDENCIA (informacao mutua, R2, qui-quadrado).
+  Esta tarefa nao mede dependencia entre variaveis: mede uma distribuicao por degrau.
+
+## 16. SINTESE DE VERIFICACAO
+
+- PASSOU — 1. VERBATIM contra COD-T-114
+- FALHOU — 1b. VERBATIM contra COD-T-115 (herdada; devolve false por desenho — ver 1d)
+- PASSOU — 1c. VERBATIM contra COD-T-117
+- PASSOU — 1d. CONCILIACAO de 1b
+- PASSOU — 1e. VERBATIM contra COD-T-121 (linha a linha + por declaracao)
+- PASSOU — GT nivel 1 — 35 celulas de fneg em D1 contra MED-T-121 sec. 7
+- PASSOU — GT nivel 2 — os cinco totais de RES-T-121 sec. 3
+- PASSOU — GT nivel 3 — f19 em D1 e D2
+- PASSOU — GT nivel 4 — zero e nulo nas 35 celulas
+- PASSOU — GT nivel 5 — identidade do deslocamento
+- PASSOU — GT nivel 6 — saida nao perturbada contra MED-T-114
+- PASSOU — C-zero — sete P25 nao perturbados; P25 bit a bit identico nas 4.000 seeds e nos 20 blocos
+
+niveis criticos: 11 de 11 passaram
+(1b esta fora da contagem porque devolver `false` e o comportamento correto dela: e
+herdada verbatim e nao sabe das declaracoes modificadas de proposito. 1d a concilia.)
+
+refinar() foi chamada: NAO (a escada esta fechada em cinco degraus; a secao 1e mede que a declaracao continua byte a byte igual a de COD-T-121)
+
+VEREDITO DO CRITERIO DE MORTE (primaria fneg2): NAO dispara — D = 0.0112, P = 0.1367, D/P = 0.08, k_D = 1
+
+## 17. CUSTO
+
+medicao principal (4 conjuntos x 5 degraus x 4000 seeds): 0.6 s
+modelo nulo N1 (20 realizacoes x 5 degraus x 4000 seeds): 2.5 s
+total do programa: 3.7 s de parede
+Tempo de parede desta maquina NAO e denominador de comparacao com outra sessao
+(papel, sec. 5; OP-440): esta maquina roda agendas concorrentes e nada garante
+exclusividade. Nenhum numero desta entrega depende de tempo.
+

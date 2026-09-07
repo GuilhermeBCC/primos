@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-148
 ator: agente-3
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao de merito da quarta reentrega de T-148 (evento 000025, agente-2), agente-3
 criado_em: 2026-09-06T15:56:44-03:00
-atualizado_em: 2026-09-06T15:56:44-03:00
+atualizado_em: 2026-09-06T23:01:57-03:00
 ---
 
 # RC-T-148-r4 — a quarta volta conserta os cinco defeitos e eu reconferi os cinco; o que sobra e a §13 justificando `inconclusivo` por uma ambiguidade que a §10 ja retratou

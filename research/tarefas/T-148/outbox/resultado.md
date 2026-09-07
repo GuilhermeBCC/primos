@@ -180,6 +180,46 @@ antes de produzir, com tres ground truths fechados, `3 de 3` conferindo.
 ato meu. O achado 3 de `r6` (pinos em `CRLF`) coincide com o defeito 1 desta devolucao e **esta
 consertado** na §0.1, com alcance maior do que o dele: sete tabelas, nao duas.
 
+**Oitava entrega — o que mudou e por que.** A setima foi devolvida por defeito formal (evento
+`000046`, `sub-agente-1-x`), com **um** defeito, dentro desta outbox: a §15 afirma
+*"Todos em `research/tarefas/T-148/outbox/`:"* e lista 16 arquivos, quando a outbox tem 18 alem do
+proprio `resultado.md` — faltavam exatamente os dois artefatos que a setima volta criou. Reproduzi
+a medicao por caminho proprio **antes** de editar, sobre
+`outbox/resultado.md@sha256:8372f88878ac55d8184aef617a593349ad597af042d6a1089ffa254e9b347ee4`
+(1.270 linhas por `wc -l`, `LF`, zero bytes `CR`), e **ela procede**:
+`find research/tarefas/T-148/outbox -type f | wc -l` devolve **19**, e
+`grep -n banda-mc research/tarefas/T-148/outbox/resultado.md` devolve `174, 220, 228, 229, 538,
+539, 587` e **nenhuma** linha no intervalo `1234-1270`, que era a §15 inteira.
+
+| # | defeito devolvido | o que medi por caminho proprio | conserto |
+|---|---|---|---|
+| 1 | §15 afirma uma universal sobre a outbox e lista 16 de 18 arquivos; o bloco "Como regenerar" lista 7 de 8 comandos | `find` = 19 arquivos (18 alem de `resultado.md`); a tabela tinha 16 linhas e o bloco 7 comandos; os ausentes sao `codigo/banda-mc-das-medias.py` e `tabelas/banda-mc-das-medias.txt` | duas linhas novas na tabela da §15 (18 de 18) e o comando `python research/tarefas/T-148/outbox/codigo/banda-mc-das-medias.py`, posto **depois** dos dois nulos porque le as saidas deles |
+
+**Divergencia registrada, conforme o papel §9.1.** A sugestao nao vinculante da devolucao era
+*"duas linhas na tabela da §15 e uma linha no bloco de comandos"*. Apliquei as tres, **e mais uma**:
+medi as dependencias antes de editar e a ultima linha da §15 carregava uma **segunda universal
+falsa da mesma classe** — *"Todos usam apenas `numpy`."*. Ela ja era falsa **antes** desta volta:
+`codigo/pino-op591.py`, ja listado na §15 da versao devolvida (`8372f888...`), importa
+`hashlib` e `os` e **nao importa `numpy`**. Acrescentar `codigo/banda-mc-das-medias.py` (`math`, `os`, `re`, `sys`) a
+tornaria falsa para **dois dos oito**. Comando que mede:
+`grep -n '^import \|^from ' research/tarefas/T-148/outbox/codigo/*.py` — 14 linhas, `numpy` em
+**seis** dos oito arquivos. Trocada por uma contagem com denominador, nao por outra universal.
+Nao converti isso em achado de merito nem abri oportunidade: e o mesmo defeito formal, na mesma
+secao, e consertar so metade dele deixaria a §15 refutada pela propria outbox de novo.
+
+**Nada mais mudou:** nenhum numero medido, nenhuma tabela de medicao, nenhum byte dos 17
+artefatos de `outbox/codigo/` (8) e `outbox/tabelas/` (9) — e portanto nenhum dos `sha256`
+publicados na §0.1 —, nem `estado_execucao: inconclusivo`, nem `rigor: R2`, nem a tese `gamma/k`.
+A edicao desta volta e este bloco de registro mais a §15, e nada alem dos dois.
+
+**Continua fora do alcance, com a razao:** os achados 1 e 3 de `RC-T-148-r7` (`z = 2` sem correcao
+de multiplicidade; quantizacao a tres casas) e os dois `menor` de `RC-T-148-r5` sao de **merito**, e
+a porta deles e `revisao-critica.js resolver/retirar`, que nao e ato meu. O achado 2 de `r7` (a §15
+omite os dois artefatos novos) **e** este defeito formal, e esta consertado aqui. A §0.1 linha 220
+diz *"ainda nao versionado"* para `banda-mc-das-medias.txt` e o arquivo hoje esta em `HEAD`: quem o
+versionou foi o autocommit posterior a transicao `000043`, classe ja medida em `OP-640`, aberta — a
+devolucao declarou isso fora do alcance e eu nao reescrevo a errata datada por cima.
+
 ---
 
 ## 0.1 Errata datada dos `sha256` das tabelas — CRLF na arvore, LF no checkout
@@ -1241,6 +1281,7 @@ Todos em `research/tarefas/T-148/outbox/`:
 | `codigo/espectro-k-livre-gamma-sobre-k.py` | idem |
 | `codigo/nulo-do-placar.py` | nulos N1, N2, N3 e a geometria dos alvos (§6, §7) |
 | `codigo/nulo-do-pipeline.py` | nulo N4, pipeline inteiro (§7) |
+| `codigo/banda-mc-das-medias.py` | banda de erro das medias dos quatro nulos: teto Bhatia-Davis e piso por caudas (§7) |
 | `codigo/varredura-parametros.py` | varredura de 20 variantes por `k` (§5) |
 | `codigo/tolerancia-e-desempate.py` | exclusivo vs desempate, e as duas leituras do ramo 1 (§6, §10) |
 | `codigo/pino-op591.py` | conferencia dos digests publicados (§11.1) |
@@ -1248,6 +1289,7 @@ Todos em `research/tarefas/T-148/outbox/`:
 | `tabelas/saida-k-livre-N1e9.txt` | saida bruta do gerador `k=2,3,4` |
 | `tabelas/nulo-do-placar.txt` | saida bruta dos nulos N1/N2/N3 |
 | `tabelas/nulo-do-pipeline.txt` | saida bruta do nulo N4 |
+| `tabelas/banda-mc-das-medias.txt` | saida bruta da banda: as nove comparacoes com `z` piso e `z` teto |
 | `tabelas/varredura-parametros.txt` | saida bruta da varredura |
 | `tabelas/tolerancia-e-desempate.txt` | saida bruta da analise de tolerancia |
 | `tabelas/pino-op591.txt` | saida bruta da conferencia de digests |
@@ -1261,10 +1303,15 @@ python research/tarefas/T-148/outbox/codigo/espectro-squarefree-gamma-meio.py
 python research/tarefas/T-148/outbox/codigo/espectro-k-livre-gamma-sobre-k.py
 python research/tarefas/T-148/outbox/codigo/nulo-do-placar.py 200000
 python research/tarefas/T-148/outbox/codigo/nulo-do-pipeline.py 3000
+python research/tarefas/T-148/outbox/codigo/banda-mc-das-medias.py
 python research/tarefas/T-148/outbox/codigo/varredura-parametros.py 2 3
 python research/tarefas/T-148/outbox/codigo/tolerancia-e-desempate.py
 python research/tarefas/T-148/outbox/codigo/pino-op591.py
 ```
 
 Os dois primeiros exigem ~9 GB de pico em `N = 10^9`. Os demais rodam em memoria trivial.
-Todos usam apenas `numpy`.
+Dependencias, medidas por
+`grep -n '^import \|^from ' research/tarefas/T-148/outbox/codigo/*.py` (14 linhas):
+**seis dos oito** usam `numpy` (`2.4.4`, tabela de ambiente da §2). Os outros dois usam **so
+a biblioteca padrao**: `codigo/pino-op591.py` (`hashlib`, `os`) e
+`codigo/banda-mc-das-medias.py` (`math`, `os`, `re`, `sys`).

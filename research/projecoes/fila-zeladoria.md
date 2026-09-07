@@ -11,12 +11,12 @@ atualizado_em: 2026-09-07
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-064 | `oportunidades.js` | oportunidades.js --help nao lista --papel, e sem-desfecho grava papel 'sistema' quando quem chama copia o uso |
 
 ## Fechadas: 63
 

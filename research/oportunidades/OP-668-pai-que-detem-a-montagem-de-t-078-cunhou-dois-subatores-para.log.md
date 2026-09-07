@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-07 | sistema | T-078 | criacao | achado em T-078: pai que detem a montagem de T-078 cunhou dois subatores para a mesma tarefa e o despertar recusou os dois por concorrencia: 2 rodadas consumidas sem transicao | 4910118914f7 |
+| 2 | 2026-09-07 | sub-agente-1-ac | T-078 | extensao | corpo preenchido no mesmo ato da criacao: medicao lida do disco de T-078 (evento 000010, tentativas.jsonl, recusa do despertar), criterio de morte e busca de duplicata | 75b2d362afb7 |

@@ -117,3 +117,25 @@ Esses pontos sobreviveram aos cenários examinados; isso não prova eficácia op
 Os achados acima são pedidos de correção da proposta solicitada, não uma fila paralela de implementação. A divergência incidental foi comunicada ao arquiteto para registro no canal vigente, pois esta delegação restringe escrita ao parecer e seu histórico. Nenhuma oportunidade preexistente foi encerrada.
 
 Não houve execução de experimento matemático, leitura de artigos externos, auditoria exaustiva das ferramentas, avaliação de originalidade ou integração. As consultas complementares de norma apenas identificam restrições da proposta; não equivalem a parecer de conformidade. Não foi exigido experimento novo como condição deste parecer: os consertos solicitados são de escopo e operacionalização, e o piloto é o objeto já proposto pelo autor.
+
+## Nota de fechamento da revisão — correção da base e parâmetros do piloto
+
+Após o achado m2, `Get-Content research/avaliacoes/fluxo-ciencia-2026-09-07/avaliacao.md -Tail 16` mostrou a errata datada, preservando a tabela e atribuindo os valores corretos ao gerador. A errata declara uso de execução preliminar como origem do erro; essa explicação é relato do autor, não reconstrução independente deste crítico. Os valores corrigidos dos estados que este parecer comparou coincidem com a reexecução acima. O menor conserto documental de m2 está atendido. Isso não converte esta revisão da proposta em revisão integral da auditoria.
+
+O arquiteto comunicou parâmetros para a versão consolidada: uma frente, uma tarefa científica nova por vez, alternância de atendimento 1:1, limite de 12 atendimentos científicos ou 7 dias. São escolhas de projeto, sem fonte empírica pretendida. Corrigem a indeterminação de B2 se o documento explicitar: encerra no primeiro limite; atendimento inclui trabalho registrado nas etapas de revisão e conserto; ofertas sem trabalho são registradas separadamente; a alternância não afirma igualdade de esforço; esgotamento não implica refutação matemática. O parecer não verificou a redação final ainda inexistente no momento desta nota.
+
+## Conferência delimitada da proposta consolidada — 2026-09-07
+
+Foi lida a versão criada por `Get-Content research/avaliacoes/fluxo-ciencia-2026-09-07/proposta-final.md`. `Get-FileHash -Algorithm SHA256 research/avaliacoes/fluxo-ciencia-2026-09-07/proposta-final.md` identificou os bytes examinados pelo digest `5cc73797092a5ada005f32df0b979fbafb7d47c19440eca5b684cb05cd7bcaa8`.
+
+Alcance: atendimento aos achados B1/B2/M1–M5 e busca de contradição nova grave na redação, sem nova auditoria de dados, implementação ou conformidade.
+
+- B1: atendido no desenho. Seções 3 e 6 mantêm revisão vigente, exigem delta de precedência antes da adoção e preservam outbox do diretor.
+- B2: atendido no desenho. Seções 4 e 5 definem trabalho registrado, contam preparo/reparo/revisão/direção, distinguem ofertas frustradas e encerram no primeiro limite. Alternância não afirma igualdade de esforço.
+- M1: atendido na seção 4 pela distinção de etapa, gate e integridade compartilhada, com evidência e condição de saída.
+- M2: atendido na seção 3 por modalidades distintas, exploração delimitada e ausência de confirmação retroativa.
+- M3: atendido nas seções 5 e 7: seleção prospectiva, decisão de continuidade, resultado parcial e viabilidade local sem conclusão causal.
+- M4: atendido nas seções 3–5: vínculo não certifica ciência e decisão precisa ter encaminhamento; disponibilidade entra na interpretação do desfecho.
+- M5: atendido nas seções 1 e 5–7: seleção mínima, preparo dentro do orçamento, revisão e reformas globais adiadas.
+
+Não foi encontrado bloqueante novo nesta conferência curta. “Atendido no desenho” significa que a objeção à redação foi respondida; não demonstra que a política funciona ou que as ferramentas a implementam. A reserva continua condicionada ao delta normativo e técnico declarado. Este fechamento é um julgamento de mérito da proposta no alcance acima, não integração, aprovação canônica ou autorização para mudar o gate.

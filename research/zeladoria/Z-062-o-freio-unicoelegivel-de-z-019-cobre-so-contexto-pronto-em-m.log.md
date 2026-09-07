@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-07 | sistema | manual | criacao | achado em manual: o freio unicoElegivel de Z-019 cobre so contexto_pronto: em montando_contexto o dono da montagem viva nao entra no teste, entao esgotada dispara contra ele e prescreve subator que o portao 28 linhas abaixo recusa | f8543a1e1de4 |
+| 2 | 2026-09-07 | diretor | agente-1 | extensao | preenchido o corpo do achado: medicao em T-078 de 2026-09-07 (evento 000010, ordem de escalada e recusa do subator no mesmo instante), o menor conserto em despertar.js:1061 e a distincao contra Z-061 | b1c17f01dea4 |

@@ -3,9 +3,11 @@ id: Z-059
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: montar-contexto.js
 origem: T-148 via RC-T-148-r6
+ator_fechamento: agente-1
+op: OP-649
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 ---

@@ -1,0 +1,33 @@
+T-109 -- conferencia FORTE da direcao: valor a valor, nao sinal
+  (A) rota independente : tabelas/saida-verificacao-direcao.txt, bloco [3]
+  (B) passada principal : tabelas/visibilidade-por-mutante.tsv
+
+[1] GROUND TRUTH DO COMPARADOR -- ele acusa a discrepancia que existe para acusar?
+    O achado 3 de RC-T-109-r2 nomeia o cenario: erro de retranscricao em `V5`
+    que mude `div` e `desce` e mantenha `sobe = 0`. Um comparador de SINAL nao
+    o pega. Injeto exatamente isso, em memoria, e exijo que este pegue.
+    perturbacao: V5/p=7  desce 397747 -> 397746, div 397747 -> 397746, `sobe` intacto em 0
+    o balde de V5 NAO muda (continua `so desce`): um comparador de sinal diria RECONFERE
+    este comparador acusou: SIM   (2 celula(s) divergente(s))
+    -> PASSOU. O comparador tem poder sobre o caso que o achado 3 descreve.
+
+[2] COBERTURA -- o que esta sendo comparado
+    alvos no bloco [3] : 17  (C10 C2 C3 C4 C9 E10 E11 E2 E3 E4 E6 E9 T10 T11 T12 V1 V5)
+    primos             : p=7 p=11
+    grandezas          : div, sobe, desce, estouro
+    linhas             : 34
+    celulas esperadas  : 34 x 4 = 136
+    linhas de (A) sem contraparte em (B): 0
+
+[3] CONFERENCIA VALOR A VALOR
+    celulas comparadas : 136
+    divergencias       : 0
+      (nenhuma)
+
+[4] VEREDITO
+    as 34 linhas conferem no VALOR EXATO nas 4 grandezas: 136 numeros, zero
+    divergencia. A reconferencia de direcao passa a provar, sozinha, o valor
+    de todos os 17 alvos -- nao so o balde de 14 e o valor de C3.
+    ESTADO: CONFERE
+
+FIM.

@@ -10,7 +10,7 @@ criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 ---
 
-# RES-T-109 — a cegueira ao predicado de suporte não é particularidade de `E10`: 15 dos 66 mutantes são invisíveis, e nenhum mutante da família `carry` é visível
+# RES-T-109 — a cegueira ao predicado de suporte não é particularidade de `E10`: 15 dos 66 mutantes são invisíveis, e nenhum dos 8 mutantes `carry` que terminam e acusam é visível
 
 **Estado de execução: `passou`. Rigor: R2.** `passou` significa **apenas** que a execução
 satisfez o critério pré-registrado; não é hipótese provada nem claim confirmado. Não promovo
@@ -44,11 +44,13 @@ cd research/tarefas/T-109
 python outbox/codigo/visibilidade-suporte-mutantes.py > outbox/tabelas/saida-visibilidade.txt 2>&1
 python outbox/codigo/verificacao-independente-classe-i.py > outbox/tabelas/saida-verificacao-independente.txt 2>&1
 python outbox/codigo/verificacao-direcao-classe-i.py > outbox/tabelas/saida-verificacao-direcao.txt 2>&1
+python outbox/codigo/conferencia-forte-direcao.py > outbox/tabelas/saida-conferencia-forte.txt 2>&1
 ```
 
-O terceiro comando foi acrescentado na **reentrega** (ver `Errata` ao fim desta seção); os dois
-primeiros e seus artefatos não foram tocados, e seus `sha256` abaixo continuam sendo os mesmos
-publicados na primeira entrega.
+O terceiro comando foi acrescentado na **reentrega r2** e o quarto na **reentrega r3** (ver
+`Errata` ao fim desta seção); os dois primeiros e seus artefatos não foram tocados, e seus
+`sha256` abaixo continuam sendo os mesmos publicados na primeira entrega. O quarto comando não
+remede nada: lê os dois artefatos já congelados e os compara.
 
 `sha256` dos artefatos (CRLF→LF, convenção declarada — política `* text=auto eol=lf` de
 `.gitattributes`):
@@ -60,8 +62,10 @@ publicados na primeira entrega.
 | `outbox/tabelas/saida-visibilidade.txt` | `933b8944842af957ea5e6a340d6d22488d3ae1e1a30687eab9e7f4b57303598f` |
 | `outbox/tabelas/saida-verificacao-independente.txt` | `53cd873e97dcf708c8b71298c4038617ad154b2b6599ab4775507dd357387bdc` |
 | `outbox/tabelas/visibilidade-por-mutante.tsv` | `f9c4554aa1b4db3445361e57e005dc34826927c019927c996326fa5fa7f34963` |
-| `outbox/codigo/verificacao-direcao-classe-i.py` *(reentrega)* | `f84792483e9afc95d4609611976dae4e80cd48bb4f5880122c79f32627ef175e` |
-| `outbox/tabelas/saida-verificacao-direcao.txt` *(reentrega)* | `14f048c1be7f4a5d9962cead967d6d6bbb3a1ad8fedc4ba69c1b2857ca0b967b` |
+| `outbox/codigo/verificacao-direcao-classe-i.py` *(reentrega r2)* | `f84792483e9afc95d4609611976dae4e80cd48bb4f5880122c79f32627ef175e` |
+| `outbox/tabelas/saida-verificacao-direcao.txt` *(reentrega r2)* | `14f048c1be7f4a5d9962cead967d6d6bbb3a1ad8fedc4ba69c1b2857ca0b967b` |
+| `outbox/codigo/conferencia-forte-direcao.py` *(reentrega r3)* | `f5a6a2537ca56b0aa77aed476a34cab335637a532d78fcbb3e1de48bcddc8117` |
+| `outbox/tabelas/saida-conferencia-forte.txt` *(reentrega r3)* | `edd01d3bff08a8003ca9a5d986ba80b097f1cfe13f9fae5e1e23d26317e15183` |
 
 Entradas, ambas do bundle congelado, **importadas ou parseadas e nunca transcritas**:
 
@@ -99,8 +103,69 @@ reproduzem. Reconferi cada defeito antes de editar (papel §9.1) e **os dois pro
 **Nada da faixa autenticada foi reescrito.** Os 5 `sha256` da primeira entrega continuam válidos
 e recomputados (`verificacao-independente-classe-i.py` =
 `b708e01b74bc0e3ab3d68ede7bace6d9089a428de36d995b8a0a2fd27bcba4d0`, idêntico ao publicado); os
-dois artefatos novos entram como linhas próprias, marcadas *(reentrega)*. O pré-registro do
+dois artefatos novos entram como linhas próprias, marcadas *(reentrega r2)*. O pré-registro do
 critério de morte (seção 6) não foi tocado.
+
+### Errata r3 — 2026-09-07, reentrega após a segunda devolução formal
+
+`agente-1` devolveu a reentrega r2 por defeito formal (evento `000023`). O rito passou nos itens
+1 a 6 — os 7 `sha256` recomputados sob CRLF→LF, as classes 6/13/15/32, a família `carry`, a
+partição 3/11/1 e os números de `C3` reconferidos direto do TSV bruto — e reprovou no item 7,
+**linguagem epistemológica**, por defeito **diferente** do da primeira devolução.
+
+**O defeito, e ele procede.** A frase de veredito da seção 6 declarava a qualificação
+**exaustiva** (*"O sentido é esse e só esse"*) enumerando apenas a restrição de **domínio**,
+quando esta mesma entrega mede uma **segunda** restrição, que não é de domínio: a seção 5 e a
+limitação 5 da seção 9 registram que o mecanismo de `T-086` §7 é *"suficiente e não necessário"*
+e *"cobre 3 dos 15"*. O ponteiro para a seção 9 continuava certo, mas o *"e só esse"* fechava a
+lista antes que a segunda restrição entrasse — e quem lesse só a seção do veredito levaria
+*"§7 generaliza"* com a única ressalva sendo o domínio. É o achado 1 de `RC-T-109-r2`,
+severidade `maior`, que não rebaixo nem reclassifico.
+
+**Reconferi a premissa antes de editar (papel §9.1), e não pela leitura do parecer.** Li a
+seção 7 da cópia **congelada** de `T-086` no bundle e recomputei o digest dela:
+
+```
+bundle/arquivos/research/tarefas/T-086/outbox/resultado.md
+sha256 (CRLF→LF) = 3a42125be8db8dd36d31fa8389d1bc73c5d5e2e9aecad4699fe6e616191ccc46
+```
+
+confere com o valor que a devolução cita. E a seção 7 daquele arquivo de fato **amarra as
+duas** coisas: publica a cegueira (*"um comparador que aferisse só o predicado `v > 0` seria
+cego a este mutante em 100 % dos pares"*) **e** a dominação monótona como predição
+(*"`desce = 0` é **predição** do mecanismo, não coincidência"*). **Nenhuma divergência entre a
+minha medição e a premissa da devolução**: o defeito é o que ela demonstra.
+
+**Conserto.** A frase da seção 6 passa a enumerar as **duas** restrições, e o *"e só esse"* sai.
+Adotei a sugestão não vinculante do parecer no conteúdo — nomear que generaliza a **cegueira** e
+não o **mecanismo** — em vez da alternativa de voltar a delegar a lista inteira à seção 9,
+porque a seção 6 é a seção do veredito e é ela que o leitor apressado leva; delegar devolveria
+o mesmo risco que a primeira devolução apontou. A lista fecha remetendo à seção 9 para as demais
+limitações, sem declarar exaustividade sobre elas. **Nenhuma medição nova foi necessária para
+este item, e nenhum número mudou.**
+
+**Os dois achados `menores` de `RC-T-109-r2`, que a devolução deixou à minha escolha, também
+estão tratados:**
+
+- **achado 2 (título).** O título afirmava *"nenhum mutante da família `carry` é visível"*,
+  contando dentro de uma afirmação de **visibilidade** os 4 que não terminam (`C5`–`C8`) e os 2
+  que não acusam (`C1`, `E12`) — e para esses 6 "visível ao comparador de suporte" não está
+  definido pelas definições desta entrega (`suporte_dif` só é contado sobre terminantes, seção
+  3; a classificação usa `div > 0`, seção 4). O título agora diz **"nenhum dos 8 mutantes
+  `carry` que terminam e acusam é visível"**. O corpo já fazia a decomposição correta nas seções
+  0 e 4.2 e não mudou;
+- **achado 3 (força da reconferência).** Consertado **medindo**, não estreitando a frase.
+  `outbox/codigo/conferencia-forte-direcao.py` compara valor a valor as 34 linhas contra o TSV
+  da passada principal: **136 números, zero divergência**, com ground truth próprio que exige
+  que o comparador acuse a perturbação que o achado descreve. A seção 5 traz a medição.
+  **Não alterei `verificacao-direcao-classe-i.py`**: o `sha256` dele já está publicado, e faixa
+  autenticada não se reescreve depois da medição (papel §9.1) — a conferência entra como
+  artefato próprio, com digest próprio.
+
+**Nada da faixa autenticada foi reescrito nesta volta tampouco.** Recomputei os **7** `sha256`
+anteriores sob CRLF→LF e os sete reproduzem, idênticos aos publicados; os dois artefatos de r3
+entram como linhas próprias. O pré-registro do critério de morte (seção 6) continua intocado —
+o que mudou na seção 6 é a oração de **veredito**, que está fora do pré-registro.
 
 ---
 
@@ -490,9 +555,22 @@ classe medida. Resultado (`saida-verificacao-direcao.txt`):
   311.731 / 25.619 em `p = 11`, idênticos aos publicados acima;
 - zero estouros entre os 17 alvos.
 
+**A reconferência é de valor exato, nas 34 linhas — não de sinal.** Isto foi fortalecido na
+reentrega r3: `outbox/codigo/conferencia-forte-direcao.py` faz o `join` entre o bloco `[3]` de
+`saida-verificacao-direcao.txt` (rota independente) e `visibilidade-por-mutante.tsv` (passada
+principal) e compara `div`, `sobe`, `desce` e `estouro` célula a célula — **17 alvos × 2 primos
+× 4 grandezas = 136 números, zero divergência**
+(`saida-conferencia-forte.txt` `[3]`). Antes disso, o artefato provava sozinho o **balde** dos
+14 alvos que não são `C3` e o **valor** só de `C3`; agora prova o valor dos 17. O programa
+começa pelo seu próprio ground truth (`[1]`): injeta em memória a perturbação que um
+comparador de sinal não pegaria — `V5`/`p = 7` com `desce` e `div` alterados em 1 e `sobe`
+intacto em 0, que **não** muda o balde — e exige que o comparador a acuse; ele acusa as 2
+células. Comparador que não pega a discrepância plantada não vale para atestar a ausência dela.
+
 **Portanto a anomalia é fenômeno medido, não artefato do contador — agora nas duas metades.**
 `suporte_dif` e `div` reconferem em `saida-verificacao-independente.txt`; `sobe` e `desce`
-reconferem em `saida-verificacao-direcao.txt`. O que ela mostra é que o
+reconferem em `saida-verificacao-direcao.txt`, no valor exato conferido por
+`saida-conferencia-forte.txt`. O que ela mostra é que o
 mecanismo de `T-086` §7 é **suficiente e não necessário** para a cegueira. Registro isto como
 observação, não como demonstração: não afirmo saber qual é o mecanismo que cobre os 12
 restantes, e formular essa hipótese seria trabalho de outra tarefa. O que a medição sustenta é
@@ -539,10 +617,25 @@ o que ela daria, conforme o pré-registro manda.
 
 Consequência declarada pelo próprio critério, que é preciso ler ao contrário: como ele **não**
 disparou, `E10` **não** é caso isolado, e a seção 7 de `T-086` **generaliza** — no sentido
-restrito e único que esta medição autoriza, dito na **seção 9** (`Limitações e o que ficou fora
-do escopo`). O sentido é esse e só esse: **para os 66 mutantes deste catálogo, em `p = 7` e
-`p = 11`, na faixa `n` de 201 a 2000**. Fora dessa faixa, desse catálogo e desses dois primos a
-medição não diz nada, e a palavra "generaliza" não se estende.
+restrito que esta medição autoriza. Duas restrições qualificam essa palavra, não uma, e a lista
+inteira das limitações desta entrega está na **seção 9** (`Limitações e o que ficou fora do
+escopo`):
+
+1. **de domínio** — **para os 66 mutantes deste catálogo, em `p = 7` e `p = 11`, na faixa `n` de
+   201 a 2000**. Fora dessa faixa, desse catálogo e desses dois primos a medição não diz nada;
+2. **de objeto** — o que generaliza é a **cegueira** que `T-086` §7 relatou, **não o mecanismo**
+   que §7 ofereceu para explicá-la. A seção 7 de `T-086` amarra as duas coisas: publica a
+   cegueira (*"um comparador que aferisse só o predicado `v > 0` seria cego a este mutante em
+   100 % dos pares"*) e a unilateralidade estrita com a dominação monótona que a prediz
+   (*"`desce = 0` é **predição** do mecanismo, não coincidência"*). Esta medição as separa: a
+   cegueira vale para 15 dos 66; a dominação monótona **não** — ela é suficiente e não
+   necessária, e cobre **3 dos 15** (seção 5, e seção 9 limitação 5). Dizer "§7 generaliza" sem
+   esta segunda restrição admitiria a leitura *"cegueira mais mecanismo"*, que é exatamente o
+   que a seção 5 mede ao contrário.
+
+**O sentido é esses dois.** Não declaro exaustiva nenhuma lista maior que esta: as duas
+restrições acima são as que qualificam a palavra "generaliza", e as demais limitações da
+seção 9 continuam valendo sem estarem reproduzidas aqui.
 
 ---
 
@@ -555,7 +648,8 @@ medição não diz nada, e a palavra "generaliza" não se estende.
 | razão `segundos_cpu_somada / segundos_parede` | **0,9895** |
 | tempo total do programa (inclui `[1]` e o parser) | 423,6 s |
 | passada de reconferência independente (suporte/`div`) | 59,9 s |
-| passada de reconferência de direção (`sobe`/`desce`, reentrega) | 59,5 s |
+| passada de reconferência de direção (`sobe`/`desce`, reentrega r2) | 59,5 s |
+| conferência forte valor-a-valor (reentrega r3) | 0,05 s |
 
 Estado da máquina, amostrado pelo próprio programa (`Get-CimInstance`, sem instrumentação nova):
 
@@ -628,7 +722,9 @@ Preservadas em vez de aparadas:
 4. **A âncora (d) é execução única**, e isso está dito na seção 1.4. As únicas células com
    segunda via independente são (a) e (b), que cobrem `E10`. Os outros 65 mutantes têm `div` e
    `estouro` conferidos contra uma corrida só de `T-083` — mais a reconferência por rota
-   independente que a seção 5 fez para os 15 da classe I, que **é** segunda via para esses 15;
+   independente que a seção 5 fez para os 15 da classe I, que **é** segunda via para esses 15,
+   e desde a reentrega r3 é segunda via **no valor exato** para os 17 alvos daquela passada
+   (136 números, `saida-conferencia-forte.txt`), não só no balde;
 5. **Não meço mecanismo.** A seção 5 mede que a explicação de `T-086` §7 cobre 3 dos 15; não
    proponho a explicação dos outros 12, e não afirmo que exista uma só;
 6. **`sobe`/`desce`/`suporte_dif` só sobre terminantes**, por desenho. Os 6 da classe N ficam
@@ -651,6 +747,13 @@ Em `outbox/propostas.md`, para o revisor confirmar ou recusar. Não julgo o que 
    literal não pode disparar, com `OP-292` e `OP-596` como precedentes da mesma anatomia;
 3. **oportunidade / pesquisa** — `suporte_dif` nunca foi medido nos cinco primos, e a
    extrapolação de `p=7`/`p=11` para `p=2` não está autorizada pelos dados (limitação 1 acima).
+
+**Estado na reentrega r3.** As três foram **encaminhadas** por `agente-3` em 2026-09-07
+(bloco `Decisão` de `propostas.md`), e as duas primeiras já voltaram como oportunidades abertas
+roteadas para esta ordem: `OP-645` (proposta 1) e `OP-646` (proposta 2). Nenhuma delas é ato
+meu — não julgo o que propus, e não crio oportunidade. Registro o estado porque a proposta 1
+descreve um defeito que **continua de pé** nesta pasta: o corpo `## Instrucoes` de `tarefa.md`
+segue truncado, e `tarefa.md` está fora da outbox. Não abri proposta nova nesta volta.
 
 ---
 

@@ -3,9 +3,10 @@ id: Z-056
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: despertar.js
 origem: T-159 / RC-T-159, faixa 7 servida a agente-3 e agente-1 em 2026-09-06
+ator_fechamento: agente-1
 criado_em: 2026-09-06
 atualizado_em: 2026-09-06
 ---

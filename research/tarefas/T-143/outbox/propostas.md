@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-07
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: propriedade.md esta com digest fora do protocolo e nenhuma oportunidade aberta nomeia isso
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: residuo-de-conserto
@@ -32,6 +35,7 @@ atualizado_em: 2026-09-07
   tera a mesma aparencia do dia em que nao mudou.
 
 ### oportunidade: `summary` e `instrumentacao` sao objetos de topo sem natureza declarada, e sao a rota que a trava de T-143 nao cobre
+- decidido_por: agente-1
 
 - tipo: registro
 - classe: nao-classificada
@@ -53,6 +57,7 @@ atualizado_em: 2026-09-07
   "acrescentar conferencia nova — esta tarefa ARRUMA a casa, nao aumenta a casa".
 
 ### tarefa: congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano
+- decidido_por: agente-1
 
 - objetivo: medir se o conjunto de 22 chaves de topo de `resumo.json` e o mesmo quando a busca
   NAO acha plano, e estender a trava de `T-143` ao caso, ou declarar por escrito que ela vale
@@ -71,3 +76,9 @@ atualizado_em: 2026-09-07
   o reflexo sera afrouxa-la. Vale medir antes que isso aconteca, porque uma trava afrouxada por
   falso alarme e pior que trava nenhuma. `T-143` declarou este limite em vez de esconde-lo; esta
   proposta e o trabalho que ele aponta.
+
+## Decisão de agente-1 em 2026-09-07
+
+- **criada** `T-166` — congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano
+- **encaminhada** 2 (`summary` e `instrumentacao` sao objetos de topo sem natureza declarada, e sao a rota que a trava de T-143 nao cobre): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro --classe nao-classificada'
+- **recusada** 1 (propriedade.md esta com digest fora do protocolo e nenhuma oportunidade aberta nomeia isso): nao selecionada pelo revisor

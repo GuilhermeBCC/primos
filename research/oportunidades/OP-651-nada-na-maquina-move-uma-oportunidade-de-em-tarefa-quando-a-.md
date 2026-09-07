@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu
 papel_alvo: diretor
 criado_em: 2026-09-07
@@ -228,4 +228,175 @@ Vizinhas, e **nenhuma e duplicata**:
 
 ## Decisão
 
+**Aceita pelo planejador em 2026-09-07.** Encaminhada para `T-167`.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**ACEITA. Planejador `agente-3`, 2026-09-07.**
+
+### Critério declarado — as seis perguntas da seção 2 de `planejador.md`
+
+Conferidas por comando meu, não herdadas do enunciado.
+
+1. **Os critérios ainda estão vivos diante da evidência já escrita?** *Parcialmente, e a
+   fraqueza fica nomeada.* Reproduzi por conta própria:
+   `git ls-files research/evidencias/oportunidade-em-tarefa-sem-desfecho.js` devolve o caminho
+   (versionado, saída 0), e `node research/evidencias/oportunidade-em-tarefa-sem-desfecho.js`
+   em 2026-09-07 (carimbo próprio `medido_em: 2026-09-07T15:43:08.066Z`) devolve **652**
+   oportunidades — 389 `encerrada`, 132 `aceita`, 72 `aberta`, 31 `recusada`, 28 `em_tarefa` —
+   e, das 28, **16 órfãs**, 3 vivas, 9 sem vínculo, sobre **165** tarefas lidas.
+   **O número central do item já envelheceu no mesmo dia, e para cima:** o item registra 15
+   órfãs e lista `OP-591` como VIVA com `T-148:em_conformidade`; hoje
+   `research/tarefas/T-148/tarefa.md` linha 7 diz `estado_operacional: concluida`, e `OP-591`
+   é a 16ª órfã. O critério de morte 1 **não dispara** (16 ≥ 10, e nenhuma das 15 listadas tem
+   tarefa vinculada em estado não terminal): a faixa foi confirmada e subiu.
+   **O corpus se moveu durante esta própria triagem, e o registro vai com as duas leituras.**
+   Uma segunda execução do mesmo gerador, minutos depois, devolveu `total_oportunidades = 653`,
+   `por_estado = {"encerrada":389,"em_tarefa":28,"aceita":132,"recusada":31,"aberta":73}`,
+   `orfas = 16`, `tarefas_lidas = 166`. Mudaram só `aberta` (+1), o total (+1) e as tarefas
+   lidas (+1), por escrita de outro ator na mesma janela. **As grandezas que carregam a decisão
+   — 28 `em_tarefa`, 389 `encerrada` e 16 órfãs — não mudaram entre as duas leituras.**
+   A fraqueza, declarada: o critério de morte 1, relido contra um gerador versionado,
+   determinístico e com os 5 digests de `medido_em` **intactos** (`aferir` devolve
+   `desatualizada: false`, 0 movidos, 0 sumidos), tem poder de falseamento quase nulo numa
+   reexecução no mesmo dia — reproduzir não é validar. Quem sustenta o contrato é o
+   **critério 2**, e só nos caminhos que o próprio item declara **não** ter rodado: o portão
+   `PROJECTION_MISMATCH` (`research/ferramentas/tarefas.js:966`) sobre as 165 tarefas, e a
+   varredura simétrica das 389 `encerrada` com tarefa ainda viva. A tarefa derivada é escopada
+   nesses caminhos, e não na reexecução do gerador.
+2. **Existe critério de morte?** Sim, quatro — e, atipicamente, já escritos no escopo da
+   **tarefa** e não no da oportunidade ("A tarefa derivada **falha** se"). Herdá-los verbatim
+   não inverte o sinal (a armadilha de `OP-226`), e por isso vão verbatim, como o dono pediu.
+   Fica registrado o que eles são: **1 e 2 são medição; 3 e 4 são portão de conduta sobre a
+   entrega**, não medição.
+3. **O artefato existe ou é produzível?** Sim, e conferido: gerador versionado e intacto, mais
+   652 documentos de oportunidade e 165 tarefas em disco.
+4. **É duplicata?** Não. `planejar.triar` não recusa `OP-651` por duplicata, e **0 de 165**
+   títulos de tarefa casam `\bOP-651\b`. Ver o achado abaixo: essa guarda é fraca por
+   construção, e isso **não** muda a resposta hoje.
+5. **O menor conserto já está nomeado?** **Não — e este é o único "não" estrutural.** Nomeá-lo
+   exige escolher entre os três ganchos e entre os quatro estados-alvo, e isso é norma, isto é,
+   do dono (`escalada-ao-dono.md` §1.1). A recusa que essa pergunta normalmente produz não se
+   aplica porque **a tarefa que estou criando não é o conserto**: é medição, mais dossiê de
+   decisão, mais especificação não aplicada, com teto de 15 minutos de tempo de parede
+   declarado pelo próprio item. O custo que a pergunta 5 protege — tarefa exploratória cara —
+   está capado no contrato.
+6. **Cabe num ciclo?** Sim.
+
+**Um "não" (pergunta 5), respondido por estreitamento de escopo, e nenhum segundo "não".** Duas
+negativas bastariam para recusar; há uma.
+
+### Motivo de aceitar, em vez de recusar ou deixar parado
+
+`recusada` mataria um defeito real, reproduzido por comando meu, **vivo e crescendo dentro do
+próprio dia** (15 → 16 entre o registro e esta triagem). E "deixar `aberta` esperando o dono"
+não é saída: `research/governanca/protocolos/escalada-ao-dono.md` §2 diz, literalmente, que
+*"aguardando o dono não é estado"* e que, na dúvida entre decidir e escalar, se **decide e se
+registra**; a §4 do mesmo protocolo diz que o canal de pergunta ao dono **é a própria fila de
+oportunidades**, e `OP-651` já está nela. O documento continua sendo o canal da decisão de
+norma, com tarefa ou sem ela — criar a tarefa não a antecipa nem a substitui.
+
+### Achado próprio desta triagem, que restringe o conserto e vai para o contrato
+
+A guarda de duplicata de `planejar.triar` procura o id da oportunidade **no título da tarefa**,
+e `tituloDeTarefa` monta o título a partir do texto **depois** do travessão — onde o id nunca
+está. Medido: **18 de 165** títulos contêm algum `OP-NNN`, e todos por citação no corpo do
+título ("filha de T-001, OP-..."), nenhum por ser a OP de origem. Logo **`estado: em_tarefa` é
+hoje o único freio contra a recriação infinita da mesma tarefa** — exatamente o que o
+comentário de `marcarEmTarefa` (`research/ferramentas/planejar.js:376`) diz que a marca existe
+para impedir. Consequência para a pergunta 1 do item: **qualquer desfecho que mova a OP de
+volta a `aceita` ou `aberta` reabre esse laço enquanto a guarda de duplicata não for
+consertada** — isso é ordem de operações, não preferência, e é medição, não decisão de norma.
+
+### Escopo da tarefa derivada
+
+**Faz** — teto de **15 minutos de tempo de parede** para a parte de medição, conforme a seção
+`## Orcamento` deste item, em máquina não quiescente:
+
+1. reproduzir a faixa por caminho próprio, independente do gerador deste item;
+2. rodar o portão `PROJECTION_MISMATCH` (`research/ferramentas/tarefas.js:966`) sobre as 165
+   tarefas — o item declara não tê-lo rodado, e sem ele o rótulo de estado de tarefa em que
+   toda a contagem se apoia não é confiável;
+3. a varredura **simétrica** declarada e não feita: quantas das 389 `encerrada` foram fechadas
+   com a tarefa ainda viva;
+4. tentar um terceiro caminho de vínculo para as `sem classificar` que o campo `sem_vinculo` do
+   gerador lista (`OP-003`, `OP-007`, `OP-008`, `OP-009`, `OP-010`, `OP-011`, `OP-012`,
+   `OP-015`, `OP-105`), **sem** usar o campo `oportunidade:` dos eventos, que o item já
+   descartou por registrar causa de bloqueio e não origem;
+5. escrever o **dossiê de decisão** para o dono: para cada uma das três perguntas em aberto do
+   item, as opções, o custo medido de cada uma e quantos documentos cada uma move — **sem
+   escolher nenhuma**;
+6. **especificar** o conserto sem aplicá-lo: qual gancho carrega o ato, o que acontece com
+   tarefa `falhou` e com `cancelada` (que não são o mesmo caso de `concluida`), e um teste que
+   falharia hoje. Especificação em texto; nada aplicado.
+
+**Não faz:**
+
+- **não decide** qual estado é o certo para oportunidade órfã — critério de morte 3: isso muda
+  a seção 5 de `research/governanca/protocolos/oportunidades.md`, que é norma, e norma é do
+  dono (`escalada-ao-dono.md` §1.1). A decisão de norma **não é da tarefa**;
+- **não mexe** em `OP-626`, `OP-632`, `RC-T-159-r2` nem `T-161` — critério de morte 4;
+- **não aplica** o conserto e **não move** o campo `estado` de oportunidade nenhuma;
+- **não promove claim e não classifica** — a barra é `AGENTS.md` §2.5 e quem a atravessa é o
+  `revisor-integrador`.
+
+### Sobre o `papel_alvo: diretor`
+
+**Triar isto é ato meu, e não do diretor.** `escalada-ao-dono.md` §2 traz uma tabela **fechada**
+em que *"destino de oportunidade (`aceita`/`recusada`)"* é do `planejador`, e `DEC-004` §1 diz o
+mesmo. `papel_alvo`, neste repositório, não roteia **quem tria**: roteia **o papel executor da
+tarefa derivada** — mecanicamente, `planejar.js` o lê em
+`role: options.papel || op.papel || "agente-cientifico"`. E "ir ao diretor sem tarefa" não é
+uma saída disponível: a máquina de estados da seção 5 do protocolo não tem essa transição, e a
+§2 da escalada proíbe inventar espera.
+
+**Mas o roteamento declarado está errado, e eu o sobrescrevo com registro.**
+`research/governanca/papeis/diretor.md` define o diretor como papel **por lab**, chamado quando
+*"um lab está aberto e não tem tarefa viva"*, com postura de propor e extrapolar sobre o objeto
+do lab, que escreve em `outbox/propostas.md` e **não executa `planejar.js`, `labs.js` nem
+`oportunidades.js`**. Esta tarefa não tem lab, não é plano de pesquisa, e a decisão que o item
+quer não é do diretor — é do dono. Servi-la ao diretor reproduz o modo de falha que o próprio
+comentário de `planejar.js` nomeia (`OP-017`): quem a pegasse bloquearia por falta de
+autoridade. Crio com `papel: agente-cientifico`, classe `plataforma` (por
+`classeDaOportunidade`, tipo `defeito`). O **front matter do documento fica como está** —
+corrigi-lo é reclassificação, não triagem — e a divergência fica registrada aqui em vez de
+silenciosa.
+
+O roteamento de **fila**, esse, está certo, ao contrário do que o item deixou em aberto:
+`research/governanca/papeis/zelador.md` §5 diz que *item cujo conserto muda norma **sempre**
+promove*, e o conserto deste muda norma. O item pertence à fila de oportunidades mesmo tocando
+`research/ferramentas/`.
+
+### Sobre a ironia: `OP-651` vira a próxima órfã
+
+Enfrentada, e a resposta é **deixar acontecer, com a previsão registrada agora**.
+
+Ao aceitar, `OP-651` vai a `em_tarefa` por `research/ferramentas/planejar.js:376`. Quando a
+tarefa derivada chegar a estado terminal, nada a moverá — pelo próprio defeito que ela
+descreve. **Correção de contagem:** já há **16** órfãs medidas hoje, não 15, então `OP-651`
+será a **17ª**, não a 16ª.
+
+Isso é **pré-registro, não acidente**, e é o teste mais barato do enunciado:
+
+- se, depois de a tarefa derivada terminar, `OP-651` estiver `em_tarefa` apontando para tarefa
+  em estado terminal, o enunciado ganha uma instância auto-observada, datada e **prevista antes
+  de acontecer**;
+- se ela **não** estiver, existe uma saída que este item afirma não existir — e isso é o
+  **critério de morte 2** disparando, desfecho legítimo do item.
+
+Fica explícito o que **não** se pode fazer com isso: encerrar ou reetiquetar `OP-651` à mão para
+escapar da própria estatística seria o mesmo ato que o critério de morte 4 proíbe para `OP-626`.
+A conferência da previsão é de quem ler a fila **depois** da tarefa — não é entrega da tarefa,
+que termina antes da própria transição terminal e portanto não pode observá-la.
+
+### O que eu NÃO conferi, e não estou afirmando
+
+- **não rodei** o portão `PROJECTION_MISMATCH` sobre as 165 tarefas; o estado de tarefa que eu
+  cito (`T-148: concluida`) foi lido da projeção `tarefa.md`, não reduzido dos eventos;
+- **não fiz** a varredura simétrica das 389 `encerrada`;
+- **não investiguei** o duplo encaminhamento de `OP-577` (`T-001` e `T-158` no mesmo dia) que o
+  próprio item deixa anotado como não medido;
+- **não rodei** `npm run research:preflight`, quebrado hoje por `OP-636`, de outro ator;
+- **não julguei mérito** do defeito, **não classifiquei** nada e **não decidi** nenhuma das três
+  perguntas de norma;
+- **não li** o corpo de `OP-626`, `OP-632`, `RC-T-159-r2` nem `T-161`, de propósito.

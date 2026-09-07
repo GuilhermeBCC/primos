@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 652.
+Total: 653.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -96,6 +96,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-652 | `defeito` | aberta | — | T-148, 7a entrega, parecer RC-T-148-r7 (agente-3) | 2026-09-07 | [[research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com]] |
 | OP-653 | `defeito` | aberta | ok | T-077 (revisao critica, sub-agente-2-k) | 2026-09-07 | [[research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi]] |
 | OP-654 | `defeito` | aberta | — | T-112 (merito, revisor-critico agente-3, ao confirmar propostas) | 2026-09-07 | [[research/oportunidades/OP-654-os-quatro-achados-de-rc-t-107-pedem-menor-conserto-dentro-de]] |
+| OP-655 | `registro` | aberta | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
 
 ## Aceitas
 

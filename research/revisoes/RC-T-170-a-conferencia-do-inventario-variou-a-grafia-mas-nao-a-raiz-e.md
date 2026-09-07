@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-170
 ator: agente-1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-170
 criado_em: 2026-09-07T18:05:38-03:00
-atualizado_em: 2026-09-07T18:52:27-03:00
+atualizado_em: 2026-09-07T19:32:07-03:00
 ---
 
 # RC-T-170 — a conferencia do inventario variou a grafia mas nao a RAIZ, e FUNCIONAMENTO.md ficou com a maquina de oportunidades de cinco estados

@@ -27,44 +27,65 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const raiz = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, "..", "..", "..", "..", "..");
-const { readEntries } = require(path.join(raiz, "research", "ferramentas", "historico.js"));
-const dir = path.join(raiz, "research", "oportunidades");
+const RAIZ_PADRAO = path.resolve(__dirname, "..", "..", "..", "..", "..");
 const TAREFA = /\bT-\d{2,}\b/;
 
-let total = 0;
-let antiga = 0;
-let nova = 0;
-const porEstado = {};
-const quaisNova = [];
+// `raiz` e parametro, e nao constante, para que a medida possa ser refeita contra uma arvore de
+// controle (`git archive <commit>` para fora do repositorio) sem editar este arquivo.
+function medirGuarda(raiz = RAIZ_PADRAO) {
+  const { readEntries } = require(path.join(raiz, "research", "ferramentas", "historico.js"));
+  const dir = path.join(raiz, "research", "oportunidades");
 
-for (const nome of fs.readdirSync(dir)) {
-  if (!/^OP-\d+-.*\.md$/.test(nome) || nome.endsWith(".log.md")) continue;
-  total += 1;
-  const arquivo = path.join(dir, nome);
-  const texto = fs.readFileSync(arquivo, "utf8");
-  const fm = texto.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  const estado = ((fm && (fm[1].match(/^estado:[ \t]*(.*)$/m) || [])[1]) || "(sem)").trim();
-  porEstado[estado] = (porEstado[estado] || 0) + 1;
+  let total = 0;
+  let antiga = 0;
+  let nova = 0;
+  const porEstado = {};
+  const quaisNova = [];
 
-  const corpo = texto.slice(fm ? fm[0].length : 0);
-  const historia = `${arquivo.slice(0, -3)}.log.md`;
-  const bruto = fs.existsSync(historia) ? fs.readFileSync(historia, "utf8") : "";
-  if (TAREFA.test(corpo) || TAREFA.test(bruto)) antiga += 1;
+  for (const nome of fs.readdirSync(dir)) {
+    if (!/^OP-\d+-.*\.md$/.test(nome) || nome.endsWith(".log.md")) continue;
+    total += 1;
+    const arquivo = path.join(dir, nome);
+    const texto = fs.readFileSync(arquivo, "utf8");
+    const fm = texto.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const estado = ((fm && (fm[1].match(/^estado:[ \t]*(.*)$/m) || [])[1]) || "(sem)").trim();
+    porEstado[estado] = (porEstado[estado] || 0) + 1;
 
-  const entradas = fs.existsSync(historia) ? readEntries(historia) : [];
-  if (entradas.some((c) => /sem-desfecho/.test(String(c[3] || "")) && TAREFA.test(String(c[5] || "")))) {
-    nova += 1;
-    quaisNova.push(nome);
+    const corpo = texto.slice(fm ? fm[0].length : 0);
+    const historia = `${arquivo.slice(0, -3)}.log.md`;
+    const bruto = fs.existsSync(historia) ? fs.readFileSync(historia, "utf8") : "";
+    if (TAREFA.test(corpo) || TAREFA.test(bruto)) antiga += 1;
+
+    const entradas = fs.existsSync(historia) ? readEntries(historia) : [];
+    if (entradas.some((c) => /sem-desfecho/.test(String(c[3] || "")) && TAREFA.test(String(c[5] || "")))) {
+      nova += 1;
+      quaisNova.push(nome);
+    }
+  }
+
+  return {
+    total,
+    passariam_guarda_antiga: antiga,
+    pct_antiga: total ? ((antiga / total) * 100).toFixed(1) : null,
+    passariam_guarda_nova: nova,
+    pct_nova: total ? ((nova / total) * 100).toFixed(1) : null,
+    quais_passariam_guarda_nova: quaisNova,
+    por_estado: porEstado,
+  };
+}
+
+function main(argv = process.argv.slice(2)) {
+  console.log(JSON.stringify(medirGuarda(argv[0] ? path.resolve(argv[0]) : RAIZ_PADRAO)));
+  return 0;
+}
+
+if (require.main === module) {
+  try {
+    process.exitCode = main();
+  } catch (error) {
+    console.error(`[MEDIR-GUARDA] ${error.message}`);
+    process.exitCode = 1;
   }
 }
 
-console.log(JSON.stringify({
-  total,
-  passariam_guarda_antiga: antiga,
-  pct_antiga: total ? ((antiga / total) * 100).toFixed(1) : null,
-  passariam_guarda_nova: nova,
-  pct_nova: total ? ((nova / total) * 100).toFixed(1) : null,
-  quais_passariam_guarda_nova: quaisNova,
-  por_estado: porEstado,
-}));
+module.exports = { medirGuarda, main };

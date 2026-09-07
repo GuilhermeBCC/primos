@@ -367,6 +367,12 @@ como tarefa a caminho`. Cobre: a lista canonica, a ordem do painel, a faixa de c
 falsas ausentes), o ato com rastro (o documento muda, o historico nomeia a tarefa), a recusa para
 tarefa `cancelada` e a recusa de repetir a aresta.
 
+> **A rodada 2 mexeu neste caso, e as saidas desta secao sao as da rodada 1.** O que mudou: a
+> fixture do validador passou a escrever o `.log.md` como `oportunidades.js sem-desfecho` o
+> escreve, e ganhou uma terceira asercao — citar uma tarefa **no corpo**, sem o ato que moveu o
+> documento, tem de ser **recusado**. As corridas novas, incluindo um **segundo controle** feito
+> so para provar que essa asercao nao passa dos dois lados, estao na §12.4.
+
 ### As duas saidas do MESMO teste
 
 A arvore de controle e uma copia pristina de `HEAD` extraida em **2026-09-07T20:34:34Z** com
@@ -703,8 +709,12 @@ exatamente o que o gatilho 2 proibe. **Ela reprova contra a guarda frouxa.**
   (`mtime` medido em 19:10:05-03:00). E a causa 2 das duas que a guarda nomeia: falso positivo.
   **Nao rodei `git checkout`** — e proibido nesta rodada e apagaria trabalho nao commitado de
   outra sessao;
-- 19:10:22 → 19:11:48-03:00: `tests 312`, `pass 310`, `fail 0`, `skipped 2`, **saida 0**.
-  **Gatilho 1 satisfeito.**
+- 19:10:22 → 19:11:48-03:00: `tests 312`, `pass 310`, `fail 0`, `skipped 2`, **saida 0**;
+- **corrida final, depois de toda edicao desta rodada** (incluindo o registro de historico das
+  duas normas): 19:16:52 → 19:18:09-03:00: `tests 312`, `pass 310`, `fail 0`, `skipped 2`,
+  `duration_ms 76589.2488`, **saida 0**. **Gatilho 1 satisfeito.**
+
+O total de testes nao subiu: as asercoes novas entraram no caso que ja existia.
 
 **Gatilho 6, remedido em 2026-09-07T19:14:11-03:00:** `OP-651` segue `estado: em_tarefa` e
 `OP-664` segue `aberta`; a contagem por estado de 19:04:32-03:00 nao tem a chave `sem_desfecho`

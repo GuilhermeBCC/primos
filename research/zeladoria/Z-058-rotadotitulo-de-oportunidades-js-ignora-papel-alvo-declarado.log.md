@@ -1,0 +1,20 @@
+---
+id: research.historico.zeladoria-z-058-rotadotitulo-de-oportunidades-js-ignora-papel-alvo-declarado
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/zeladoria/Z-058-rotadotitulo-de-oportunidades-js-ignora-papel-alvo-declarado.md
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
+---
+
+# Histórico — Z-058-rotadotitulo-de-oportunidades-js-ignora-papel-alvo-declarado.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-07 | sistema | Z-057 / triagem de agente-1 em 2026-09-07 | criacao | achado em Z-057 / triagem de agente-1 em 2026-09-07: rotaDoTitulo de oportunidades.js ignora --papel-alvo declarado e desvia para a zeladoria um achado que o autor declarou de papel cientifico, que e a declaracao vencendo a heuristica ao contrario | f61cdd19624b |
+| 2 | 2026-09-07 | zelador | zeladoria.js resolver | reclassificacao | resolvido por agente-1: Conserto feito em research/ferramentas/oportunidades.js: a declaracao passa a vencer a heuristica, que era a precedencia ao contrario. rotaDoTitulo ganhou o segundo parametro papelAlvo e devolve null — fica na oportunidade — quando ele esta em PAPEL_DE_CIENCIA, hoje o conjunto de um elemento {agente-cientifico}; main deixou de recalcular a expressao de --papel-alvo duas vezes e passa a mesma papelAlvoBruto ao roteador e a createOpportunity, entao nao ha como as duas leituras divergirem. Nenhuma aresta nova, nenhuma fila nova, nenhuma mudanca de norma: --forcar-op true continua funcionando igual e o comportamento sem --papel-alvo e byte a byte o anterior. O CORTE E ESTREITO DE PROPOSITO e o teste prova isso: so agente-cientifico bloqueia o desvio; diretor, planejador, zelador e revisor-critico continuam sendo desviados, porque a fila de oportunidades e so ciencia e e o papel cientifico que a nomeia. Teste novo em research/testes/operacao.test.js ('Z-058: papel-alvo cientifico declarado bloqueia o desvio que o titulo sozinho faria'): usa o titulo real de Z-057 encurtado; sem declaracao a rota e {fila: zeladoria, alvo: retrospectiva.js}, com 'agente-cientifico' (e com espaco em volta) e null. CONTROLE na mesma asercao com sete papeis de fluxo mais vazio, null e undefined — sem ele a asercao passaria contra um codigo que aceitasse --papel-alvo qualquer, que e o erro oposto e pior, porque esvaziaria esta fila. PROVA de que o teste mede: com o oportunidades.js anterior em stash, o teste FALHA com actual {fila: 'zeladoria', alvo: 'retrospectiva.js'} contra expected null. npm test 302/304 (2 pulados por dependerem de legacy/, 0 falhas). LIMITE DECLARADO, e ele importa porque nao e o caso que originou o item: a fiacao dentro de main foi conferida por leitura, nao por teste — o teste exercita rotaDoTitulo diretamente, porque criar nao aceita --raiz e um teste ponta a ponta escreveria uma OP real na fila viva. RESIDUO DECLARADO E NAO CONSERTADO, com a medicao no corpo do item: o roteador continua cego a alvo de ciencia sem extensao de arquivo, e foi ESSA cegueira — nao o --papel-alvo — que desviou Z-057 na pratica, porque o comando que agente-3 registrou na decisao nao passou --papel-alvo. RES-T-105 e artefato de tarefa, portanto ciencia pela tabela do papel secao 2, mas nao casa ARQUIVO_NO_TITULO, que exige extensao. Nao alarguei o token porque medi o custo: dos 57 itens da zeladoria em 2026-09-07, 20 citam T-NNN no titulo e 2 citam RES-T-NNN, e na maioria a tarefa aparece como ONDE FOI MEDIDO e nao como o que o conserto muda — Z-010, Z-018 e Z-050 sao de fluxo e citam tarefa. Tratar T-NNN como ciencia mandaria cerca de 20 de 57 itens legitimos para a fila errada; tratar so RES-T-NNN acerta Z-057 e erra Z-050, 1 em 2. Escolher qual desvio errado custa menos e decisao de escopo, e o zelador nao a toma (papel, secao 5). O que este conserto entrega e o caso em que o autor DECLAROU: a partir de agora a declaracao nao e mais ignorada. | 4cb50ac98a68 |

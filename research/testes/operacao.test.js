@@ -5592,6 +5592,35 @@ test("o roteamento nao desvia ciencia, nem titulo ambiguo, nem titulo sem arquiv
   assert.equal(rotaDoTitulo(null), null);
 });
 
+// Z-058: `--papel-alvo agente-cientifico` e o autor DECLARANDO a fila, e o desvio le so o titulo,
+// que e heuristica. Ate 2026-09-07 a heuristica vencia a declaracao. Medido no caso real: a
+// proposta 3 de `T-105` foi decidida por `agente-3` como oportunidade com
+// `papel-alvo: agente-cientifico`, e nasceu na zeladoria como `Z-057` porque o titulo nomeia
+// `retrospectiva.js`; so voltou para a fila certa quando um zelador a promoveu a mao (`OP-643`).
+test("Z-058: papel-alvo cientifico declarado bloqueia o desvio que o titulo sozinho faria", () => {
+  const { rotaDoTitulo } = require("../ferramentas/oportunidades.js");
+
+  // o titulo real de Z-057, encurtado: sem a declaracao, o desvio acontece
+  const titulo = "o controle shuffle de RES-T-105 nao separa a multiplicidade, e qualquer conserto "
+    + "de retrospectiva.js que passe a acusar N estados publicara um N indistinguivel do acaso";
+  const semDeclaracao = rotaDoTitulo(titulo);
+  assert.equal(semDeclaracao.fila, "zeladoria");
+  assert.equal(semDeclaracao.alvo, "retrospectiva.js");
+
+  // com a declaracao, o MESMO titulo fica na oportunidade
+  assert.equal(rotaDoTitulo(titulo, "agente-cientifico"), null);
+  assert.equal(rotaDoTitulo(titulo, "  agente-cientifico  "), null);
+
+  // CONTROLE, e sem ele a asercao acima passaria contra um codigo que aceitasse `--papel-alvo`
+  // qualquer: o corte e estreito, e papel de FLUXO continua sendo desviado. A fila de
+  // oportunidades e so ciencia, e e o papel cientifico que a nomeia.
+  for (const papel of ["diretor", "planejador", "zelador", "revisor-critico", "", null, undefined]) {
+    const r = rotaDoTitulo(titulo, papel);
+    assert.ok(r, `papel de fluxo '${papel}' nao pode bloquear o desvio`);
+    assert.equal(r.fila, "zeladoria");
+  }
+});
+
 // Z-010: a porta esta certa, mas derrubar o despertar nao. Medido em 2026-08-26 com
 // `--ator agente-3 --reservar`: duas propostas sem `- classe:` em T-053 dispararam
 // PROPOSTAS_PENDENTES dentro do `--reservar`, o erro subiu ate o `.catch` de `main`, e o

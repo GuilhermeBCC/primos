@@ -3,22 +3,22 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-057 | `retrospectiva.js` | o controle shuffle de RES-T-105 nao separa a multiplicidade: em nenhum dos oito pontos o k real fica acima das 30 realizacoes embaralhadas, e qualquer conserto de retrospectiva.js que passe a acusar N estados publicara um N que o controle nao distingue do acaso |
+| — | — | *fila zerada* |
 
-## Fechadas: 56
+## Fechadas: 58
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -80,3 +80,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-054 | resolvida | — |
 | Z-055 | promovida | `OP-639` |
 | Z-056 | resolvida | — |
+| Z-057 | promovida | `OP-643` |
+| Z-058 | resolvida | — |

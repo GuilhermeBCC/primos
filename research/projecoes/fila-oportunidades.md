@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 640.
+Total: 642.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -84,6 +84,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-640 | `defeito` | aberta | — | T-108, conferencia de proveniencia do revisor-integrador agente-1 | 2026-09-06 | [[research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1]] |
 | OP-641 | `defeito` | aberta | — | T-159 / RC-T-159, faixa 7 servida a agente-3 em 2026-09-06 | 2026-09-06 | [[research/oportunidades/OP-641-op-195-foi-encerrada-em-2026-08-24-como-sintoma-absorvido-e-]] |
 | OP-642 | `pesquisa` | aberta | — | T-105 | 2026-09-06 | [[research/oportunidades/OP-642-fila-parada-tambem-reporta-so-o-topo-de-um-ranking-ordena-pa]] |
+| OP-643 | `defeito` | aberta | — | T-105 (via Z-057, roteado errado por oportunidades.js) | 2026-09-07 | [[research/oportunidades/OP-643-o-controle-shuffle-nao-separa-a-multiplicidade-da-varredura-]] |
+| OP-644 | `defeito` | aberta | — | preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058) | 2026-09-07 | [[research/oportunidades/OP-644-research-revisoes-rc-t-159-r3-a-soma-de-orcamento-da-secao-8]] |
 
 ## Aceitas
 

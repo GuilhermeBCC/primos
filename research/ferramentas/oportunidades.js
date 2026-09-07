@@ -400,7 +400,35 @@ function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = proje
 // seria desviada. Os agentes usam a CLI, que e o caminho que vazava de verdade.
 const ARQUIVO_NO_TITULO = /(?:^|[\s`(\[,])((?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:js|mjs|cjs|md|json|py|c|h|cpp|cu|sh|tex))(?::\d+)?/g;
 
-function rotaDoTitulo(titulo) {
+// DECLARACAO VENCE HEURISTICA, e ate 2026-09-07 vencia ao contrario. `--papel-alvo
+// agente-cientifico` e o autor dizendo, por escrito, que o achado e da fila de ciencia; o
+// desvio le so o TITULO, que e heuristica por construcao — e o titulo perdia. A precedencia
+// certa ja esta escrita em `DESPERTAR.md` secao 2 para a rota de oportunidades: "as declaradas
+// em `papel_alvo` primeiro — alguem as declarou, contra a mencao, que e heuristica".
+//
+// Medido em `Z-057`/`Z-058`: `agente-3` decidiu a proposta 3 de `T-105` como oportunidade com
+// `papel-alvo: agente-cientifico`, e o roteador a mandou para a zeladoria porque o titulo
+// nomeia `retrospectiva.js`. O achado so voltou para a fila certa porque um zelador o promoveu
+// a mao uma rodada depois.
+//
+// O CORTE E ESTREITO DE PROPOSITO: so `agente-cientifico` bloqueia o desvio, e nao um
+// `--papel-alvo` qualquer. Achado de fluxo tem papel-alvo de fluxo (`diretor`, `planejador`,
+// `zelador`), e esses continuam sendo desviados normalmente — a fila de oportunidades e so
+// ciencia, e e o papel cientifico que a nomeia.
+//
+// O QUE ISTO NAO CONSERTA, e a medicao esta em `Z-058`: o roteador continua cego a alvo de
+// ciencia sem extensao de arquivo. `RES-T-105` e artefato de tarefa e nao casa
+// `ARQUIVO_NO_TITULO`, que exige extensao, entao a clausula "algum alvo de ciencia ->
+// oportunidade" nao roda para ele. Medido sobre os 57 itens da zeladoria em 2026-09-07: 20
+// citam um `T-NNN` no titulo e 2 citam `RES-T-NNN`, e em ambos os grupos a maioria cita a
+// tarefa como ONDE FOI MEDIDO, nao como o que o conserto muda — `Z-050` nomeia `RES-T-148` e e
+// legitimamente de fluxo (`montar-contexto.js` cunha bundle_id novo). Alargar o token trocaria
+// um desvio errado por outro, e escolher qual erro custa menos e decisao de escopo, que o
+// zelador nao toma (papel, secao 5).
+const PAPEL_DE_CIENCIA = new Set(["agente-cientifico"]);
+
+function rotaDoTitulo(titulo, papelAlvo) {
+  if (papelAlvo && PAPEL_DE_CIENCIA.has(String(papelAlvo).trim())) return null;
   const { filaDoAlvo } = require("./zeladoria");
   const alvos = [];
   let m;
@@ -418,7 +446,8 @@ function main(argv) {
 
   if (command === "criar") {
     const titulo = options.titulo !== "true" ? options.titulo : null;
-    const rota = options["forcar-op"] === "true" ? null : rotaDoTitulo(titulo);
+    const papelAlvoBruto = options["papel-alvo"] !== "true" ? options["papel-alvo"] : undefined;
+    const rota = options["forcar-op"] === "true" ? null : rotaDoTitulo(titulo, papelAlvoBruto);
     if (rota) {
       const { criar: criarZeladoria } = require("./zeladoria");
       const z = criarZeladoria({
@@ -437,7 +466,7 @@ function main(argv) {
       classe: options.classe !== "true" ? options.classe : undefined,
       origem: options.origem !== "true" ? options.origem : null,
       destino: options.destino !== "true" ? options.destino : undefined,
-      papelAlvo: options["papel-alvo"] !== "true" ? options["papel-alvo"] : undefined,
+      papelAlvo: papelAlvoBruto,
       data: options.data && options.data !== "true" ? options.data : dataLocal(),
     });
     console.log(`${created.id} -> ${path.relative(projectRoot(), created.file).replace(/\\/g, "/")}`);

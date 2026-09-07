@@ -1,0 +1,27 @@
+{
+  "ator": "agente-2",
+  "servida_em": "2026-09-07T23:25:01.246Z",
+  "token": "05a20da9-3e1f-4fe0-bee3-7f835cc5188e",
+  "ordem": {
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
+      {
+        "id": "Z-064",
+        "alvo": "oportunidades.js",
+        "arquivo": "research/zeladoria/Z-064-oportunidades-js-help-nao-lista-papel-e-sem-desfecho-grava-p.md"
+      }
+    ],
+    "ator": "agente-2",
+    "lease_zeladoria_token": "7eea5f88-187a-4bd6-9a24-3e699d4c5654",
+    "lease_zeladoria_expira_em": "2026-09-08T00:25:01.241Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 7eea5f88-187a-4bd6-9a24-3e699d4c5654"
+  },
+  "recusadas": []
+}

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-127
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-127
 criado_em: 2026-09-06T11:55:44-03:00
-atualizado_em: 2026-09-06T11:55:44-03:00
+atualizado_em: 2026-09-06T22:29:04-03:00
 ---
 
 # RC-T-127 — os artefatos que a entrega declara ausentes do disco estao no git do proprio repositorio: CONJECTURA_REPULSAO_FORMAL.md (C-083) recuperavel em 329f324e^ declara demonstracao formal, verificacao numerica e 'Nivel de Rigor R3', entao a pendencia de C-083 por 'nao derivavel' nao se sustenta

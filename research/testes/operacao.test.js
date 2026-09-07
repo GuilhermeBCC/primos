@@ -15,7 +15,7 @@ const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
 const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
-const { despertar, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
+const { despertar, diretorioDaRodada, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
@@ -119,6 +119,15 @@ function temporaryRoot(t) {
   return root;
 }
 function hashFile(file) { return sha256(fs.readFileSync(file)); }
+
+// Z-063: um teste que chama `despertar --reservar` duas vezes seguidas esta simulando duas
+// RODADAS, nao duas ordens na mesma. Em producao a rodada termina quando o agente para; num
+// teste ela nunca termina sozinha, porque as duas chamadas acontecem em milissegundos e a
+// guarda de rodada (lease por ator, 30 min) devolveria a mesma ordem. Este helper e o "o
+// agente parou": encerra a rodada explicitamente entre as duas.
+function encerrarRodada(root, ator) {
+  fs.rmSync(diretorioDaRodada(root, ator), { recursive: true, force: true });
+}
 
 test("OP-242: devolvedores inclui a rota legada sem confundir entrega normal", () => {
   const transicao = (origem, destino, ator) => ({
@@ -791,6 +800,10 @@ test("OP-227 e OP-327: duas reservas continuam a montagem antes de abrir outra t
   await createTask(root, { id: "T-227", title: "montagem prioritaria", role: "agente-cientifico", objective: "montar", instructions: "montar", classe: "plataforma", prioridade: 0, morte: "falha se o ator reservar duas tarefas" });
   await createTask(root, { id: "T-228", title: "nova frente", role: "agente-cientifico", objective: "montar", instructions: "montar", classe: "plataforma", prioridade: 3, morte: "falha se a nova frente preceder a montagem iniciada" });
   const primeira = await despertar({ root, ator: "ator-227", reservar: true });
+  // Z-063: a segunda chamada e a rodada SEGUINTE do mesmo ator — e o que o teste sempre quis
+  // dizer com "duas reservas". Sem encerrar a primeira, a guarda de rodada devolveria a ordem
+  // identica e o teste mediria a guarda em vez da precedencia do seletor, que e o seu assunto.
+  encerrarRodada(root, "ator-227");
   const segunda = await despertar({ root, ator: "ator-227", reservar: true });
   assert.equal(primeira.ordem.tarefa, "T-227");
   assert.equal(segunda.ordem.tarefa, "T-227", "a segunda reserva avanca a mesma montagem, nao abre T-228");
@@ -5787,9 +5800,13 @@ test("OP-112: perdedor de duas reservas concorrentes recebe a proxima tarefa", a
   await entregar(root, "T-720", "Primeira entrega concorrida", "executor-a");
   await entregar(root, "T-721", "Segunda entrega servivel", "executor-a");
 
+  // Z-063: "as duas chamadas" sao duas AGENDAS, e agenda e ator — com o mesmo nome nos dois
+  // lados isto pediria que um unico ator recebesse duas ordens na mesma rodada, que e o que
+  // DESPERTAR.md secao 7 proibe e a guarda de rodada agora recusa. A colisao que OP-112 mede
+  // (perdedor do lock volta ao seletor e pega a proxima) e a mesma com dois atores.
   const resultados = await Promise.all([
     despertar({ root, ator: "critico-b", reservar: true }),
-    despertar({ root, ator: "critico-b", reservar: true }),
+    despertar({ root, ator: "critico-c", reservar: true }),
   ]);
 
   assert.deepEqual(new Set(resultados.map((r) => r.ordem?.tarefa)), new Set(["T-720", "T-721"]));
@@ -5797,6 +5814,57 @@ test("OP-112: perdedor de duas reservas concorrentes recebe a proxima tarefa", a
   assert.ok(perdedor.recusadas.some((r) => r.id === "T-720" && /INVALID_TRANSITION/.test(r.motivo)));
   assert.equal(readTask(root, "T-720").state.status, "em_revisao");
   assert.equal(readTask(root, "T-721").state.status, "em_revisao");
+});
+
+// Z-063: `DESPERTAR.md` secao 7 diz "uma rodada, uma ordem" e nada em `despertar.js` conferia
+// isso — as tres leases existentes sao por TAREFA ou pela FILA, nenhuma por ATOR. Medido em
+// T-078 no dia 2026-09-07: `agente-1` chamou `--reservar` tres vezes, a primeira gravou uma
+// transicao real e as duas seguintes devolveram uma ordem DIFERENTE, sem recusa e sem rastro.
+test("Z-063: a segunda chamada do mesmo ator devolve a MESMA ordem, nao uma segunda", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  await entregar(root, "T-760", "Primeira entrega da rodada", "executor-a");
+  await entregar(root, "T-761", "Segunda entrega, que nao pode ser aberta", "executor-a");
+
+  const primeira = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.ok(primeira.ordem.tarefa);
+  assert.equal(primeira.rodada.repetida, false);
+  const aberta = primeira.ordem.tarefa;
+  const outra = aberta === "T-760" ? "T-761" : "T-760";
+
+  const segunda = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(segunda.rodada.repetida, true, "a repeticao se declara, nao se disfarca de ordem nova");
+  assert.deepEqual(segunda.ordem, primeira.ordem, "identica, byte a byte: o agente que reiniciou retoma o mesmo trabalho");
+  assert.equal(readTask(root, outra).state.status, "resultado_entregue", "a outra tarefa nao pode ser aberta na mesma rodada");
+
+  // E o caminho de saida existe e e explicito: encerrada a rodada, a proxima serve trabalho novo.
+  assert.match(segunda.rodada.como_encerrar, /lease\.js release/);
+  encerrarRodada(root, "critico-b");
+  const terceira = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(terceira.ordem.tarefa, outra, "rodada encerrada libera a proxima ordem");
+});
+
+// Z-063, contrapartida: a guarda protege o ato de SERVIR trabalho, e ordem que bateu numa porta
+// nao serviu nada. Sem esta excecao o proprio caminho de recuperacao que DESPERTAR.md secao 2
+// manda ("resolve o que a porta pede, e reserva") ficaria preso na ordem congelada.
+test("Z-063: ordem que nao reservou nao consome a rodada", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  await entregar(root, "T-762", "Entrega com proposta pendente", "executor-a");
+  const td = path.join(root, "T-762");
+  iniciar(td);
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"),
+    ["", "### tarefa: proposta esquecida", "- morte: um criterio qualquer", ""].join(String.fromCharCode(10)));
+
+  const batida = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(batida.ordem.reserva_recusada.codigo, "PROPOSTAS_PENDENTES");
+  assert.equal(batida.rodada, undefined, "sem reserva, sem rodada consumida");
+
+  await confirmar(td, { ator: "critico-b", executor: "executor-a", aceitar: "nenhuma", root });
+  const depois = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(depois.ordem.reserva_recusada, undefined);
+  assert.equal(depois.rodada.repetida, false, "a rodada so e consumida quando a ordem de fato reserva");
+  assert.equal(readTask(root, "T-762").state.status, "em_revisao");
 });
 
 // OP-358: estes degraus nao podem transicionar ao reservar, porque isso seria julgar. A

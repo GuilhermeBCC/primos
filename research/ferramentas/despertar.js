@@ -31,7 +31,7 @@ const { lerOportunidades } = require("./planejar");
 const { listar: listarZeladoria } = require("./zeladoria");
 const { dataLocal } = require("./metadata");
 const { resolverPapel } = require("./papeis");
-const { acquireLease, isExpired, readLease } = require("./lease");
+const { acquireLease, isExpired, readLease, releaseLease } = require("./lease");
 const { recusasCondicionaisSuperadas } = require("./propor");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -360,6 +360,65 @@ function falhasNaoAbsorvidas(root) {
 // agente-2".
 const ATORES_ANTES_DE_ESCALAR = 2;
 const VEREDITO_TTL_MS = 3_600_000;
+
+// Z-063 — a guarda de `DESPERTAR.md` secao 7, "uma rodada, uma ordem".
+//
+// A regra existia so como prosa. As tres leases deste arquivo sao chaveadas por TAREFA
+// (claim, veredito) ou pela FILA (zeladoria); nenhuma e chaveada por ATOR, entao a segunda
+// chamada do mesmo ator na mesma rodada recebia OUTRA ordem sem nenhum atrito. Medido em
+// 2026-09-07, T-078: `agente-1` chamou `--reservar` tres vezes seguidas — a primeira gravou
+// `contexto_pendente -> montando_contexto` (evento 000010) e as duas seguintes devolveram uma
+// ordem DIFERENTE (`escalada_esgotamento`, que alocou `sub-agente-1-ab`). Nenhuma recusa,
+// nenhum aviso, e nenhum rastro: `tentativas.jsonl` grava RECUSA, nao SERVICO.
+//
+// O caso que a medicao nao alcanca e o pior: leases por tarefa nao atrapalham quando a
+// segunda chamada cai em OUTRA tarefa, entao o mesmo ator podia sair executor em T-A e
+// julgador em T-B na mesma rodada — a fusao de papeis que a secao 7 diz que destroi a
+// separacao de atores. Nao foi executado porque executa-lo seria cometer o defeito.
+//
+// Terceira vez que este repositorio ve o mesmo padrao: o nome do subator virou codigo em
+// 2026-08-27 e a recusa critico-vs-integrador em 2026-08-19, as duas porque "a prosa nao
+// segurava". Agrava aqui, porque o fluxo roda em agenda automatica: nao ha humano no laco
+// para ler a prosa e intervir.
+//
+// A guarda NAO recusa a segunda chamada — devolve a MESMA ordem, identica. Recusar travaria
+// um agente que reiniciou no meio da rodada; devolver a mesma deixa ele retomar e torna uma
+// segunda ordem DISTINTA impossivel por construcao.
+//
+// TTL de 30 min, tirado do ledger e nao do gosto. Sobre os 1635 eventos com `ator`, agrupando
+// os de `agente-1|2|3` em rodadas por corte de 30 min de silencio (488 rodadas): a duracao da
+// rodada tem mediana 4,7 min e p95 27,7 min, enquanto o intervalo ENTRE rodadas consecutivas
+// do mesmo ator tem p05 42,7 min. 30 min fica na separacao: cobre 95% das rodadas legitimas e
+// expira antes da proxima chegar. Expirar nao rouba nada — so devolve, como a posse de
+// `montando_contexto` ja faz.
+const RODADA_TTL_MS = 1_800_000;
+
+// Fica em `research/rodadas/<ator>/`, derivado de `root` como a lease de zeladoria: um root de
+// teste isola a guarda dentro dele em vez de tocar a rodada viva do repositorio.
+function diretorioDaRodada(root, ator) {
+  return path.resolve(PROJECT_ROOT, root, "..", "rodadas", String(ator).replace(/[^A-Za-z0-9._-]/g, "_"));
+}
+
+const leaseDaRodada = (dir) => path.join(dir, "lease");
+
+function lerOrdemDaRodada(dir) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(dir, "ordem.json"), "utf8"));
+  } catch { return null; }
+}
+
+// Escrita direta, sem rename: acontece sempre sob a lease de rodada ja adquirida, portanto nao
+// ha segundo escritor a excluir, e `lease.js` documenta em OP-561 que rename COM substituicao e
+// justamente a operacao que o NTFS recusa em ~2% dos casos.
+function gravarOrdemDaRodada(dir, registro) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "ordem.json"), `${JSON.stringify(registro, null, 2)}\n`, "utf8");
+    return true;
+  } catch { return false; }
+}
+
+const comoEncerrarRodada = (dir, token) => `node research/ferramentas/lease.js release --lease ${path.relative(PROJECT_ROOT, leaseDaRodada(dir)).split(path.sep).join("/")} --token ${token}`;
 
 function leaseVereditoAtiva(root, tarefa, agora = Date.now()) {
   if (!ESTADOS_DE_VEREDITO.has(tarefa.status)) return null;
@@ -1396,8 +1455,71 @@ async function despertar(options = {}) {
   if (options.tarefa && !/^sub-agente-[a-z0-9-]+$/i.test(ator)) {
     throw new Error("--tarefa e exclusivo do subator alocado por uma ordem de esgotamento; atores comuns seguem a prioridade global");
   }
+
+  // Z-063: a guarda de "uma rodada, uma ordem" e adquirida ANTES de selecionar, e nao depois,
+  // porque o que ela protege e o ato de SERVIR — se a selecao ja rodou e a transicao ja
+  // aconteceu, guardar depois nao desfaz nada.
+  //
+  // Sem `--reservar` nao ha guarda: um despertar de inspecao nao pega ordem nenhuma, nao
+  // transiciona, e travar a rodada de quem so quis olhar seria o oposto do que a secao 7 quer.
+  const rodadaDir = diretorioDaRodada(root, ator);
+  const avisosDaRodada = [];
+  let rodadaLease = null;
+  if (options.reservar) {
+    try {
+      rodadaLease = await acquireLease(leaseDaRodada(rodadaDir), {
+        owner: ator,
+        waitMs: 0,
+        ttlMs: options.rodadaTtlMs || RODADA_TTL_MS,
+      });
+    } catch (e) {
+      const codigo = e.code || "ERRO_NA_LEASE_DE_RODADA";
+      if (codigo === "LOCK_BUSY") {
+        const guardado = lerOrdemDaRodada(rodadaDir);
+        const viva = (() => { try { return readLease(leaseDaRodada(rodadaDir)); } catch { return null; } })();
+        if (guardado && guardado.ordem) {
+          return {
+            data: dataLocal(),
+            ator,
+            ordem: guardado.ordem,
+            recusadas: guardado.recusadas || [],
+            rodada: {
+              repetida: true,
+              servida_em: guardado.servida_em,
+              expira_em: viva ? viva.expiresAt : null,
+              porque: "esta rodada ja tem ordem servida; DESPERTAR.md secao 7 da uma ordem por despertar. Esta e a MESMA ordem, nao uma segunda: termine-a, ou encerre a rodada pelo comando abaixo se ela realmente acabou",
+              ...(viva ? { como_encerrar: comoEncerrarRodada(rodadaDir, viva.token) } : {}),
+            },
+          };
+        }
+        // Lease viva e nenhuma ordem gravada: outra chamada do mesmo ator esta no meio de
+        // servir. Nao ha o que devolver identico, e servir uma ordem diferente e exatamente o
+        // defeito. Recusar aqui e a saida correta — a lease expira sozinha.
+        return {
+          data: dataLocal(),
+          ator,
+          ordem: null,
+          recusadas: [{ id: "rodada", motivo: `outra chamada de ${ator} esta servindo uma ordem agora${viva ? ` (ate ${viva.expiresAt})` : ""}; uma rodada, uma ordem` }],
+          mensagem: "rodada ja em curso para este ator",
+        };
+      }
+      // Qualquer outra falha e da guarda, nao da fila. Bloquear a agenda automatica inteira por
+      // um erro de disco na guarda seria pior que o defeito que ela previne, entao a ordem sai
+      // sem ela — e a ausencia fica escrita em `recusadas`, nunca silenciosa.
+      avisosDaRodada.push({ id: "rodada", motivo: `guarda de rodada indisponivel (${codigo}): ${e.message}; a ordem sai sem ela` });
+    }
+  }
+  const encerrarRodadaVazia = () => {
+    if (rodadaLease) { try { releaseLease(leaseDaRodada(rodadaDir), rodadaLease.token); } catch { /* a lease expira sozinha */ } }
+  };
+
   let { ordem, recusadas } = selecionar(root, ator, options);
-  if (!ordem) return { data: dataLocal(), ator, ordem: null, recusadas, mensagem: recusadas.length ? "nada atendivel agora: ha trabalho, mas bloqueado" : "fila vazia" };
+  if (!ordem) {
+    // Nada servido: nao segure a rodada. Fila vazia agora nao pode impedir a proxima chamada de
+    // pegar a tarefa que nascer daqui a um minuto.
+    encerrarRodadaVazia();
+    return { data: dataLocal(), ator, ordem: null, recusadas: [...recusadas, ...avisosDaRodada], mensagem: recusadas.length ? "nada atendivel agora: ha trabalho, mas bloqueado" : "fila vazia" };
+  }
 
   // Reservar e opcional: um despertar de inspecao nao deve mexer no estado. Com --reservar,
   // o agente sai do despertar ja dono da tarefa.
@@ -1516,6 +1638,34 @@ async function despertar(options = {}) {
       ordem = proxima.ordem;
     }
   }
+  recusadas.push(...avisosDaRodada);
+  if (rodadaLease) {
+    // Ordem que NAO reservou nao consome a rodada. `DESPERTAR.md` secao 2 manda, para uma porta
+    // batida no `--reservar`, que "o agente recebe a ordem sem reserva, resolve o que a porta
+    // pede, e reserva" — e essa segunda chamada e a propria norma, nao uma segunda ordem.
+    // Congelar a ordem com `reserva_recusada` dentro deixaria o agente preso: ele consertaria a
+    // proposta pendente e receberia de volta, identica, a ordem que ainda diz que nao reservou.
+    // Medido pelo teste de Z-010, que e exatamente essa sequencia.
+    if (ordem && ordem.reserva_recusada) {
+      encerrarRodadaVazia();
+      return { data: dataLocal(), ator, ordem, recusadas };
+    }
+    if (ordem) {
+      // A ordem servida passa a ter rastro. `tentativas.jsonl` grava recusa, nao servico —
+      // ate aqui a ordem que um ator recebeu nao ficava escrita em lugar nenhum, e foi por
+      // isso que a segunda ordem de T-078 so apareceu quando alguem foi procurar.
+      const gravou = gravarOrdemDaRodada(rodadaDir, { ator, servida_em: new Date().toISOString(), token: rodadaLease.token, ordem, recusadas });
+      if (!gravou) recusadas.push({ id: "rodada", motivo: "ordem servida mas nao gravada em rodadas/; a lease ainda impede uma segunda, mas a repeticao idempotente nao tem o que devolver" });
+      return {
+        data: dataLocal(),
+        ator,
+        ordem,
+        recusadas,
+        rodada: { repetida: false, expira_em: rodadaLease.expiresAt, como_encerrar: comoEncerrarRodada(rodadaDir, rodadaLease.token) },
+      };
+    }
+    encerrarRodadaVazia();
+  }
   return { data: dataLocal(), ator, ordem, recusadas };
 }
 
@@ -1545,4 +1695,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, RODADA_TTL_MS, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, diretorioDaRodada, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };

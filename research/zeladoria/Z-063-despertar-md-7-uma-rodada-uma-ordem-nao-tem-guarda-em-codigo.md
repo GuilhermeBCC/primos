@@ -3,9 +3,10 @@ id: Z-063
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/despertar.js
 origem: manual
+ator_fechamento: agente-3
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 ---

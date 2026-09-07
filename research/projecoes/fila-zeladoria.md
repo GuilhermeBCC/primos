@@ -11,14 +11,14 @@ atualizado_em: 2026-09-07
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-063 | `research/ferramentas/despertar.js` | DESPERTAR.md 7 'uma rodada, uma ordem' nao tem guarda em codigo: as tres leases de despertar.js sao por tarefa/fila e nenhuma e por ATOR, entao a segunda chamada do mesmo ator na mesma rodada serve outra ordem sem atrito |
+| — | — | *fila zerada* |
 
-## Fechadas: 62
+## Fechadas: 63
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -86,3 +86,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-060 | resolvida | — |
 | Z-061 | promovida | `OP-667` |
 | Z-062 | promovida | `OP-666` |
+| Z-063 | resolvida | — |

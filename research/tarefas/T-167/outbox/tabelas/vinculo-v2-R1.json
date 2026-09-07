@@ -1,0 +1,180 @@
+{
+  "medido_em": "2026-09-07T16:08:21.870Z",
+  "duracao_ms": 515,
+  "medidor": "research/tarefas/T-167/outbox/codigo/medir-orfas-v2.js (agente-2, T-167, peca 4)",
+  "caminhos": {
+    "A": "linha `Oportunidade de origem: ... (OP-NNN)` no corpo da tarefa (planejar.js:342)",
+    "B": "carimbo `Encaminhada para T-NNN` SEM grifo, como o gerador de OP-651 o le",
+    "B2": "o MESMO carimbo tolerando **negrito**, `crase` e a redacao 'Tarefa derivada:'",
+    "D": "linha da tabela `## Entradas` do `.log.md` que registra a passagem a `em_tarefa` e nomeia T-NNN"
+  },
+  "em_tarefa": {
+    "total": 29,
+    "alcance_A_ou_B": 20,
+    "alcance_com_B2_e_D": 29,
+    "recuperadas_por_B2_ou_D": 9,
+    "orfas_antes": 16,
+    "orfas_depois": 25,
+    "vivas_depois": 4,
+    "sem_vinculo_depois": 0
+  },
+  "orfas_depois": [
+    "OP-003 -> T-012:concluida",
+    "OP-004 -> T-013:concluida",
+    "OP-007 -> T-009:concluida",
+    "OP-008 -> T-010:concluida",
+    "OP-009 -> T-011:concluida",
+    "OP-010 -> T-008:concluida",
+    "OP-011 -> T-014:concluida",
+    "OP-012 -> T-015:concluida",
+    "OP-015 -> T-008:concluida",
+    "OP-018 -> T-032:falhou",
+    "OP-024 -> T-042:concluida",
+    "OP-031 -> T-043:concluida",
+    "OP-032 -> T-044:concluida",
+    "OP-053 -> T-045:concluida",
+    "OP-054 -> T-046:concluida",
+    "OP-056 -> T-048:concluida",
+    "OP-057 -> T-049:concluida",
+    "OP-085 -> T-050:concluida",
+    "OP-105 -> T-052:concluida",
+    "OP-119 -> T-054:concluida",
+    "OP-121 -> T-055:concluida",
+    "OP-564 -> T-146:concluida",
+    "OP-591 -> T-148:concluida",
+    "OP-602 -> T-151:concluida",
+    "OP-626 -> T-159:concluida"
+  ],
+  "vivas_depois": [
+    "OP-577 -> T-001:cancelada,T-158:criada",
+    "OP-581 -> T-147:criada",
+    "OP-598 -> T-150:bloqueada",
+    "OP-651 -> T-159:concluida,T-167:executando"
+  ],
+  "sem_vinculo_depois": [],
+  "recuperadas": [
+    {
+      "id": "OP-003",
+      "so_por_B2": [
+        "T-012"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-012",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-007",
+      "so_por_B2": [
+        "T-009"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-009",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-008",
+      "so_por_B2": [
+        "T-010"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-010",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-009",
+      "so_por_B2": [
+        "T-011"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-011",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-010",
+      "so_por_B2": [
+        "T-008"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-008",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-011",
+      "so_por_B2": [
+        "T-014"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-014",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-012",
+      "so_por_B2": [
+        "T-015"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-015",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-015",
+      "so_por_B2": [
+        "T-008"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-008",
+          "estado": "concluida"
+        }
+      ]
+    },
+    {
+      "id": "OP-105",
+      "so_por_B2": [
+        "T-052"
+      ],
+      "so_por_D": [],
+      "tarefas": [
+        {
+          "id": "T-052",
+          "estado": "concluida"
+        }
+      ]
+    }
+  ],
+  "peca_3_simetrica_com_B2_e_D": {
+    "encerradas_no_acervo": 389,
+    "encerradas_alcancadas": 3,
+    "encerradas_com_tarefa_viva": 0,
+    "detalhe": []
+  }
+}

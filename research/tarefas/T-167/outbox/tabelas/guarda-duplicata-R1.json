@@ -1,0 +1,358 @@
+{
+  "medido_em": "2026-09-07T16:12:43.245Z",
+  "duracao_ms": 544,
+  "medidor": "research/tarefas/T-167/outbox/codigo/medir-guarda-duplicata.js (agente-2, T-167, peca 5)",
+  "tarefas_lidas": 167,
+  "oportunidades_em_tarefa": 29,
+  "quantas_teriam_o_proprio_id_no_titulo_produzido": 0,
+  "quantas_a_guarda_barraria": 2,
+  "quantas_a_guarda_barraria_APONTANDO_A_TAREFA_CERTA": 0,
+  "barradas_por_acidente": [
+    {
+      "id": "OP-053",
+      "apontaria": [
+        "T-058"
+      ],
+      "origem_real": [
+        "T-045"
+      ]
+    },
+    {
+      "id": "OP-591",
+      "apontaria": [
+        "T-149"
+      ],
+      "origem_real": [
+        "T-148"
+      ]
+    }
+  ],
+  "conclusao_mecanica": "A guarda so barra quando o id da OP aparece no TITULO de alguma tarefa. `tituloDeTarefa` recebe o texto depois do travessao do cabecalho da OP, onde o id nunca esta. Logo o numero que importa e `quantas_teriam_o_proprio_id_no_titulo_produzido`.",
+  "detalhe": [
+    {
+      "id": "OP-003",
+      "titulo_que_planejar_produziria": "duas causas distintas para o mesmo sobreajuste de W3",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-012"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-004",
+      "titulo_que_planejar_produziria": "detector de tautologia nao avalia p nao-primo",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-013"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-007",
+      "titulo_que_planejar_produziria": "C-020 confirmado no registro sem evidencia que sustente qualquer classificacao valida",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-009"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-008",
+      "titulo_que_planejar_produziria": "C-041 cita script que nao alcanca a escala que o claim afirma",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-010"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-009",
+      "titulo_que_planejar_produziria": "C-097 empacota equivalencia e barreira espectral num claim so",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-011"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-010",
+      "titulo_que_planejar_produziria": "C-043 cita como evidencia um script que refuta o proprio claim",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-008"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-011",
+      "titulo_que_planejar_produziria": "10 das 13 retratacoes nao tem claim que se declare retratado por elas",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-014"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-012",
+      "titulo_que_planejar_produziria": "F-08 tem 7 claims na espinha e nenhum documento de fronteira",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-015"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-015",
+      "titulo_que_planejar_produziria": "auditoria conclui que ambos os ajustes contradizem o claim, mas so um contradiz",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-008"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-018",
+      "titulo_que_planejar_produziria": "3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-032"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-024",
+      "titulo_que_planejar_produziria": "a rota CRT do fronteira3 e circular, e quem a refuta e C-109 do proprio projeto",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-042"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-031",
+      "titulo_que_planejar_produziria": "C-108 sustenta-se em razao constante em 4 escalas que nao se mantem fora da decada testada (1.101 em X=2e5); enunciado…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-043"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-032",
+      "titulo_que_planejar_produziria": "R-06 tem duas causas materialmente distintas: ledger declara Fabricado, aritmetica mede troca de logaritmo…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-044"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-053",
+      "titulo_que_planejar_produziria": "resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": true,
+      "tarefas_que_a_guarda_apontaria": [
+        "T-058"
+      ],
+      "tarefa_de_origem_de_verdade": [
+        "T-045"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-054",
+      "titulo_que_planejar_produziria": "gatilho da melhoria continua nao pertence a escada do despertar: ninguem dispara a retrospectiva",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-046"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-056",
+      "titulo_que_planejar_produziria": "labs.js encerrar nao exige segundo ator: quem dirige o lab aprova o proprio encerramento",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-048"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-057",
+      "titulo_que_planejar_produziria": "linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-049"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-085",
+      "titulo_que_planejar_produziria": "escada de Paley, item S1-311: graus e caudas de J(p) com gate completo, o proximo passo declarado do lab",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-050"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-105",
+      "titulo_que_planejar_produziria": "C-081 registra 1,17 como medida de 95 primos mas o valor vem dos 5 primos de C-078 (p<=41); a medicao exata da mesma…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-052"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-119",
+      "titulo_que_planejar_produziria": "Rota 22 prova lim Omega(C(2n,n))/pi(n) = 3/2 mas o item 7 do proprio C-093 diz 2 ln 2, e a medicao confirma 2 ln 2: a…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-054"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-121",
+      "titulo_que_planejar_produziria": "REGISTRY aceita rotulo 'consistente com X' sem nomear qual teorema consumiria o dado, e reducao a lema unico sem…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-055"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-564",
+      "titulo_que_planejar_produziria": "o degrau 12 do despertar serve tarefa bloqueada sem olhar se a oportunidade que a bloqueou ja fechou: 13 das 21…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-146"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-577",
+      "titulo_que_planejar_produziria": "nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM_INTERFACE confere forma…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-001",
+        "T-158"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-581",
+      "titulo_que_planejar_produziria": "degrau 13 sem freio serve T-080 por 35 rodadas e os degraus de lab nunca sao alcancados; mais contador compartilhado…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-147"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-591",
+      "titulo_que_planejar_produziria": "picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": true,
+      "tarefas_que_a_guarda_apontaria": [
+        "T-149"
+      ],
+      "tarefa_de_origem_de_verdade": [
+        "T-148"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-598",
+      "titulo_que_planejar_produziria": "grep -i -F aborta (exit 134) neste ambiente e, sob pipe, devolve zero linhas com exit 0: toda afirmacao de ausencia…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-150"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-602",
+      "titulo_que_planejar_produziria": "a busca semantica existe, funciona e cobre 0,7% do repositorio: o indice RAG aponta para a norma (80 arquivos) e deixa…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-151"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-626",
+      "titulo_que_planejar_produziria": "uma reivindicacao abandonada em executando serve a mesma ordem a todo ator para sempre: medidas 39 de 40 rodadas com…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-159"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    },
+    {
+      "id": "OP-651",
+      "titulo_que_planejar_produziria": "nada na maquina move uma oportunidade de em_tarefa quando a tarefa dela termina: 15 das 28 em_tarefa apontam para…",
+      "id_aparece_no_proprio_titulo": false,
+      "guarda_dispararia": false,
+      "tarefas_que_a_guarda_apontaria": [],
+      "tarefa_de_origem_de_verdade": [
+        "T-159",
+        "T-167"
+      ],
+      "guarda_apontaria_a_tarefa_certa": false
+    }
+  ]
+}

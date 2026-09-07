@@ -1,0 +1,34 @@
+{
+  "medido_em": "2026-09-07T16:09:06.148Z",
+  "duracao_ms": 554,
+  "medidor": "research/tarefas/T-167/outbox/codigo/medir-simetrica.js (agente-2, T-167, peca 3)",
+  "terminal_de_tarefas_js": [
+    "cancelada",
+    "concluida",
+    "falhou"
+  ],
+  "estados_vivos_de_tarefas_js": [
+    "contexto_pendente",
+    "contexto_pronto",
+    "criada",
+    "devolvida",
+    "em_conformidade",
+    "em_revisao",
+    "executando",
+    "montando_contexto",
+    "reivindicada",
+    "resultado_entregue"
+  ],
+  "encerradas_no_acervo": 389,
+  "encerradas_com_vinculo_recuperavel": 3,
+  "encerradas_com_tarefa_viva": 0,
+  "encerradas_que_mencionam_algum_T": 368,
+  "detalhe_com_vinculo": [
+    "OP-019 -> T-034:concluida",
+    "OP-055 -> T-047:concluida",
+    "OP-111 -> T-057:concluida"
+  ],
+  "detalhe_com_tarefa_viva": [],
+  "encerradas_sem_vinculo_mas_que_mencionam_T": 365,
+  "limite_declarado": "O defeito simetrico so pode ser medido onde ha vinculo recuperavel. Fora desse conjunto, o resultado nao e 'nao ha defeito': e 'nao ha instrumento'. O numero que carrega esta peca e o ALCANCE, e nao a contagem de defeitos."
+}

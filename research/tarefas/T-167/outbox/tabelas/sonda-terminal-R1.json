@@ -1,0 +1,22 @@
+{
+  "medido_em": "2026-09-07T16:11:31.582Z",
+  "duracao_ms": 74,
+  "medidor": "research/tarefas/T-167/outbox/codigo/sonda-transicao-terminal.js (agente-2, T-167)",
+  "raiz_temporaria": "os.tmpdir(); NENHUMA escrita no repositorio",
+  "tarefa_criada": "T-001",
+  "aresta_testada": "criada -> cancelada (terminal, NEXT.criada.add('cancelada'))",
+  "refutador_b_portao": {
+    "transicao_terminal_aceita": true,
+    "recusa": null,
+    "veredito": "NAO ha portao: a transicao terminal foi aceita com a oportunidade de origem em em_tarefa",
+    "estado_final_da_tarefa": "cancelada"
+  },
+  "refutador_a_escrita_automatica": {
+    "sha256_da_op_antes": "2f5e08118106000a9768db705c4d21892881d67cd22d1801f58fade7eefbd5cd",
+    "sha256_da_op_depois": "2f5e08118106000a9768db705c4d21892881d67cd22d1801f58fade7eefbd5cd",
+    "documento_mudou": false,
+    "estado_da_op_depois": "em_tarefa",
+    "veredito": "NAO ha escrita automatica: os bytes do documento da oportunidade de origem sao identicos depois da transicao terminal"
+  },
+  "limite_declarado": "A sonda cobre a aresta `criada -> cancelada`. As outras duas terminais (`concluida`, `falhou`) nao foram sondadas aqui porque exigem bundle e lease; para elas a evidencia e OBSERVACIONAL e vem do proprio acervo: 25 oportunidades `em_tarefa` cuja tarefa ja chegou a `concluida` (24) ou `falhou` (1) e que continuam `em_tarefa` — medido por outbox/codigo/medir-orfas-v2.js."
+}

@@ -1,0 +1,1157 @@
+{
+  "medido_em": "2026-09-07T16:10:05.964Z",
+  "medidor": "research/tarefas/T-167/outbox/codigo/procurar-refutadores.js (agente-2, T-167, criterio de morte 2)",
+  "refutador_a_escrita_automatica": {
+    "arquivos_js_varridos": 447,
+    "chamadas_de_escrita_no_projeto": 2275,
+    "arquivos_que_citam_o_diretorio": [
+      ".claude/worktrees/classificar-linhagens/brain.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/benchmark-busca-contexto.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/benchmark-contexto-ponta-a-ponta.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/benchmark-rag-complexo.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/despertar.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/labs.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/montar-contexto.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/oportunidades.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/painel/publico/app.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/painel/publico/visao-listas.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/painel/publico/visao-quadro.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/painel/quadro.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/painel/servidor.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/papeis.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/planejar.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/propor.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/recertificar.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/revisao-critica.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/validar.js",
+      ".claude/worktrees/classificar-linhagens/research/ferramentas/zeladoria.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-047/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-047/bundle/arquivos/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-048/bundle/arquivos/research/ferramentas/labs.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-057/bundle/arquivos/research/ferramentas/despertar.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-057/bundle/arquivos/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/ferramentas/despertar.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/ferramentas/montar-contexto.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/ferramentas/propor.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-070/bundle/arquivos/research/ferramentas/despertar.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-070/bundle/arquivos/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-071/bundle/arquivos/research/ferramentas/montar-contexto.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-102/bundle/arquivos/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-106/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-106/bundle/arquivos/research/ferramentas/tarefas.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-107/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-113/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-114/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-116/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/tarefas/T-119/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      ".claude/worktrees/classificar-linhagens/research/testes/nucleo.test.js",
+      ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+      ".claude/worktrees/classificar-linhagens/research/testes/painel.test.js",
+      ".claude/worktrees/classificar-linhagens/research/testes/zeladoria.test.js",
+      "brain.js",
+      "research/evidencias/oportunidade-em-tarefa-sem-desfecho.js",
+      "research/ferramentas/benchmark-busca-contexto.js",
+      "research/ferramentas/benchmark-contexto-ponta-a-ponta.js",
+      "research/ferramentas/benchmark-rag-complexo.js",
+      "research/ferramentas/busca-literal.js",
+      "research/ferramentas/despertar.js",
+      "research/ferramentas/labs.js",
+      "research/ferramentas/montar-contexto.js",
+      "research/ferramentas/oportunidades.js",
+      "research/ferramentas/painel/publico/app.js",
+      "research/ferramentas/painel/publico/visao-listas.js",
+      "research/ferramentas/painel/publico/visao-quadro.js",
+      "research/ferramentas/painel/quadro.js",
+      "research/ferramentas/painel/servidor.js",
+      "research/ferramentas/papeis.js",
+      "research/ferramentas/planejar.js",
+      "research/ferramentas/propor.js",
+      "research/ferramentas/recertificar.js",
+      "research/ferramentas/retrospectiva.js",
+      "research/ferramentas/revisao-critica.js",
+      "research/ferramentas/tarefas.js",
+      "research/ferramentas/validar.js",
+      "research/ferramentas/zeladoria.js",
+      "research/tarefas/T-047/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-047/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-048/bundle/arquivos/research/ferramentas/labs.js",
+      "research/tarefas/T-057/bundle/arquivos/research/ferramentas/despertar.js",
+      "research/tarefas/T-057/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-069/bundle/arquivos/research/ferramentas/despertar.js",
+      "research/tarefas/T-069/bundle/arquivos/research/ferramentas/montar-contexto.js",
+      "research/tarefas/T-069/bundle/arquivos/research/ferramentas/propor.js",
+      "research/tarefas/T-069/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+      "research/tarefas/T-070/bundle/arquivos/research/ferramentas/despertar.js",
+      "research/tarefas/T-070/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-071/bundle/arquivos/research/ferramentas/montar-contexto.js",
+      "research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+      "research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-102/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+      "research/tarefas/T-105/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-106/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-106/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-107/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-112/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-113/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-114/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-116/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-119/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-146/bundle/arquivos/research/ferramentas/despertar.js",
+      "research/tarefas/T-146/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+      "research/tarefas/T-150/bundle/arquivos/research/ferramentas/benchmark-busca-contexto.js",
+      "research/tarefas/T-151/bundle/arquivos/research/ferramentas/benchmark-busca-contexto.js",
+      "research/tarefas/T-151/bundle/arquivos/research/ferramentas/benchmark-contexto-ponta-a-ponta.js",
+      "research/tarefas/T-151/bundle/arquivos/research/ferramentas/benchmark-rag-complexo.js",
+      "research/tarefas/T-151/outbox/codigo/censo-de-duplicacao.js",
+      "research/tarefas/T-151/outbox/codigo/indexar-corpus.js",
+      "research/tarefas/T-152/outbox/codigo/reproduzir-op606-op607.js",
+      "research/tarefas/T-159/bundle/arquivos/research/ferramentas/despertar.js",
+      "research/tarefas/T-159/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-159/outbox/codigo/despertar-com-freio.js",
+      "research/tarefas/T-167/bundle/arquivos/research/evidencias/oportunidade-em-tarefa-sem-desfecho.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/despertar.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/oportunidades.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/planejar.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/propor.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/retrospectiva.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/revisao-critica.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/tarefas.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/validar.js",
+      "research/tarefas/T-167/bundle/arquivos/research/ferramentas/zeladoria.js",
+      "research/tarefas/T-167/outbox/codigo/medir-orfas.js",
+      "research/tarefas/T-167/outbox/codigo/procurar-refutadores.js",
+      "research/testes/busca-literal.test.js",
+      "research/testes/nucleo.test.js",
+      "research/testes/operacao.test.js",
+      "research/testes/painel.test.js",
+      "research/testes/zeladoria.test.js"
+    ],
+    "escritas_com_oportunidades_na_janela": [
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/ferramentas/oportunidades.js",
+        "linha": 267,
+        "trecho": "fs.mkdirSync(path.dirname(output), { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/ferramentas/oportunidades.js",
+        "linha": 268,
+        "trecho": "fs.writeFileSync(output, `${renderQueue()}\\n`, \"utf8\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/ferramentas/revisao-critica.js",
+        "linha": 225,
+        "trecho": "fs.writeFileSync(destino, corpo, \"utf8\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 439,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 938,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 939,
+        "trecho": "fs.mkdirSync(papeis, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 967,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 444,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 943,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 944,
+        "trecho": "fs.mkdirSync(papeis, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 972,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 444,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 943,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 944,
+        "trecho": "fs.mkdirSync(papeis, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 972,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/nucleo.test.js",
+        "linha": 33,
+        "trecho": "t.after(() => fs.rmSync(root, { recursive: true, force: true }));"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/nucleo.test.js",
+        "linha": 278,
+        "trecho": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/nucleo.test.js",
+        "linha": 279,
+        "trecho": "fs.writeFileSync(path.join(dir, \"RESERVAS.jsonl\"), `${JSON.stringify({ numero: 1, id: \"OP-001\", reservado_em: \"2026-08-25T00:00:00Z\" })}\\n`);"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/nucleo.test.js",
+        "linha": 280,
+        "trecho": "fs.writeFileSync(path.join(dir, \"OP-001-reservada.md\"), \"---\\nid: OP-001\\ntipo_documento: investigacao.oportunidade\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 808,
+        "trecho": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 809,
+        "trecho": "fs.writeFileSync(path.join(dir, \"tarefa.md\"), `---\\nid: ${id}\\n---\\n\\n# ${id}\\n\\n## Instrucoes\\n\\nOportunidade de origem: research/oportunidades/x.md (${origem}).\\n`);"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 985,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1064,
+        "trecho": "fs.mkdirSync(outbox, { recursive: true }); fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1065,
+        "trecho": "fs.writeFileSync(path.join(ops, \"OP-378-gate.md\"), \"---\\nid: OP-378\\nestado: aberta\\n---\\n\", \"utf8\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1066,
+        "trecho": "fs.writeFileSync(path.join(outbox, \"propostas.md\"), ["
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1148,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1149,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-418-causa.md\"), \"---\\nid: OP-418\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1177,
+        "trecho": "fs.mkdirSync(path.join(td, \"outbox\"), { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1178,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1181,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-378-congelamento.md\"), L(["
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1491,
+        "trecho": "fs.writeFileSync(fonte, \"proposta congelada integral\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1492,
+        "trecho": "fs.mkdirSync(path.join(raiz, \"research\", \"oportunidades\"), { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1493,
+        "trecho": "fs.writeFileSync(path.join(raiz, \"research\", \"oportunidades\", \"OP-452-causa.md\"), \"---\\nid: OP-452\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1933,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 1978,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2646,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2647,
+        "trecho": "const escrever = (n, papelAlvo) => fs.writeFileSync("
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2684,
+        "trecho": "fs.cpSync(path.join(PROJECT_ROOT, \"research\", \"ferramentas\"), ferramentas, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2686,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2687,
+        "trecho": "const escrever = (id, estado, papelAlvo) => fs.writeFileSync("
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2868,
+        "trecho": "fs.mkdirSync(tarefas, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2869,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2871,
+        "trecho": "fs.writeFileSync(arquivo, \"---\\nid: OP-378\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2880,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 2882,
+        "trecho": "fs.writeFileSync(sentinela, \"---\\nid: OP-378\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4073,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4075,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, `${id}-causa.md`),"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4113,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4114,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-903-causa.md\"), \"---\\nid: OP-903\\ntipo_documento: investigacao.oportunidade\\nestado: encerrada\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4115,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-904-causa.md\"), \"---\\nid: OP-904\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4204,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": ".claude/worktrees/classificar-linhagens/research/testes/operacao.test.js",
+        "linha": 4205,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      },
+      {
+        "arquivo": "research/ferramentas/oportunidades.js",
+        "linha": 267,
+        "trecho": "fs.mkdirSync(path.dirname(output), { recursive: true });"
+      },
+      {
+        "arquivo": "research/ferramentas/oportunidades.js",
+        "linha": 268,
+        "trecho": "fs.writeFileSync(output, `${renderQueue()}\\n`, \"utf8\");"
+      },
+      {
+        "arquivo": "research/ferramentas/revisao-critica.js",
+        "linha": 232,
+        "trecho": "fs.writeFileSync(destino, corpo, \"utf8\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 439,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 938,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 939,
+        "trecho": "fs.mkdirSync(papeis, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-069/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 967,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 444,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 943,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 944,
+        "trecho": "fs.mkdirSync(papeis, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 972,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 444,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 943,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 944,
+        "trecho": "fs.mkdirSync(papeis, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-103/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 972,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 840,
+        "trecho": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 841,
+        "trecho": "fs.writeFileSync(path.join(dir, \"tarefa.md\"), `---\\nid: ${id}\\n---\\n\\n# ${id}\\n\\n## Instrucoes\\n\\nOportunidade de origem: research/oportunidades/x.md (${origem}).\\n`);"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1058,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1137,
+        "trecho": "fs.mkdirSync(outbox, { recursive: true }); fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1138,
+        "trecho": "fs.writeFileSync(path.join(ops, \"OP-378-gate.md\"), \"---\\nid: OP-378\\nestado: aberta\\n---\\n\", \"utf8\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1139,
+        "trecho": "fs.writeFileSync(path.join(outbox, \"propostas.md\"), ["
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1201,
+        "trecho": "fs.appendFileSync(path.join(td, \"outbox\", \"propostas.md\"), ["
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1295,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1296,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-418-causa.md\"), \"---\\nid: OP-418\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1324,
+        "trecho": "fs.mkdirSync(path.join(td, \"outbox\"), { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1325,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1328,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-378-congelamento.md\"), L(["
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1921,
+        "trecho": "fs.writeFileSync(fonte, \"proposta congelada integral\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1922,
+        "trecho": "fs.mkdirSync(path.join(raiz, \"research\", \"oportunidades\"), { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 1923,
+        "trecho": "fs.writeFileSync(path.join(raiz, \"research\", \"oportunidades\", \"OP-452-causa.md\"), \"---\\nid: OP-452\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 2367,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 2412,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3117,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3118,
+        "trecho": "const escrever = (n, papelAlvo) => fs.writeFileSync("
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3155,
+        "trecho": "fs.cpSync(path.join(PROJECT_ROOT, \"research\", \"ferramentas\"), ferramentas, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3157,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3158,
+        "trecho": "const escrever = (id, estado, papelAlvo) => fs.writeFileSync("
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3341,
+        "trecho": "fs.mkdirSync(tarefas, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3342,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3344,
+        "trecho": "fs.writeFileSync(arquivo, \"---\\nid: OP-378\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3353,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 3355,
+        "trecho": "fs.writeFileSync(sentinela, \"---\\nid: OP-378\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4610,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4612,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, `${id}-causa.md`),"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4650,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4651,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-903-causa.md\"), \"---\\nid: OP-903\\ntipo_documento: investigacao.oportunidade\\nestado: encerrada\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4652,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-904-causa.md\"), \"---\\nid: OP-904\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4741,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-146/bundle/arquivos/research/testes/operacao.test.js",
+        "linha": 4742,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-167/bundle/arquivos/research/ferramentas/oportunidades.js",
+        "linha": 267,
+        "trecho": "fs.mkdirSync(path.dirname(output), { recursive: true });"
+      },
+      {
+        "arquivo": "research/tarefas/T-167/bundle/arquivos/research/ferramentas/oportunidades.js",
+        "linha": 268,
+        "trecho": "fs.writeFileSync(output, `${renderQueue()}\\n`, \"utf8\");"
+      },
+      {
+        "arquivo": "research/tarefas/T-167/bundle/arquivos/research/ferramentas/revisao-critica.js",
+        "linha": 232,
+        "trecho": "fs.writeFileSync(destino, corpo, \"utf8\");"
+      },
+      {
+        "arquivo": "research/testes/nucleo.test.js",
+        "linha": 33,
+        "trecho": "t.after(() => fs.rmSync(root, { recursive: true, force: true }));"
+      },
+      {
+        "arquivo": "research/testes/nucleo.test.js",
+        "linha": 367,
+        "trecho": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/nucleo.test.js",
+        "linha": 368,
+        "trecho": "fs.writeFileSync(path.join(dir, \"RESERVAS.jsonl\"), `${JSON.stringify({ numero: 1, id: \"OP-001\", reservado_em: \"2026-08-25T00:00:00Z\" })}\\n`);"
+      },
+      {
+        "arquivo": "research/testes/nucleo.test.js",
+        "linha": 369,
+        "trecho": "fs.writeFileSync(path.join(dir, \"OP-001-reservada.md\"), \"---\\nid: OP-001\\ntipo_documento: investigacao.oportunidade\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 840,
+        "trecho": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 841,
+        "trecho": "fs.writeFileSync(path.join(dir, \"tarefa.md\"), `---\\nid: ${id}\\n---\\n\\n# ${id}\\n\\n## Instrucoes\\n\\nOportunidade de origem: research/oportunidades/x.md (${origem}).\\n`);"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1058,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1137,
+        "trecho": "fs.mkdirSync(outbox, { recursive: true }); fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1138,
+        "trecho": "fs.writeFileSync(path.join(ops, \"OP-378-gate.md\"), \"---\\nid: OP-378\\nestado: aberta\\n---\\n\", \"utf8\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1139,
+        "trecho": "fs.writeFileSync(path.join(outbox, \"propostas.md\"), ["
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1201,
+        "trecho": "fs.appendFileSync(path.join(td, \"outbox\", \"propostas.md\"), ["
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1295,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1296,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-418-causa.md\"), \"---\\nid: OP-418\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1329,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1330,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-034-causa.md\"), ["
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1371,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1422,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1423,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-378-congelamento.md\"), \"---\\nid: OP-378\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1439,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1475,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1510,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1511,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1513,
+        "trecho": "fs.writeFileSync(path.join(revisoes, \"RC-T-981-achado.md\"),"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1573,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1611,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1612,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1614,
+        "trecho": "const parecer = (id, alvo, estado) => fs.writeFileSync(path.join(revisoes, `RC-${alvo}-${id}.md`),"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1643,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1644,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1646,
+        "trecho": "const parecer = (alvo) => fs.writeFileSync(path.join(revisoes, `RC-${alvo}-x.md`),"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1679,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1707,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1708,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1710,
+        "trecho": "fs.writeFileSync(path.join(revisoes, \"RC-T-991-achado.md\"),"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1743,
+        "trecho": "fs.mkdirSync(opsSP, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1761,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1780,
+        "trecho": "fs.mkdirSync(path.join(td, \"outbox\"), { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1781,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 1784,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-378-congelamento.md\"), L(["
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 2654,
+        "trecho": "fs.writeFileSync(fonte, \"proposta congelada integral\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 2655,
+        "trecho": "fs.mkdirSync(path.join(raiz, \"research\", \"oportunidades\"), { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 2656,
+        "trecho": "fs.writeFileSync(path.join(raiz, \"research\", \"oportunidades\", \"OP-452-causa.md\"), \"---\\nid: OP-452\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 3145,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 3190,
+        "trecho": "fs.rmSync(raiz, { recursive: true, force: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 3965,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 3966,
+        "trecho": "const escrever = (n, papelAlvo) => fs.writeFileSync("
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4003,
+        "trecho": "fs.cpSync(path.join(PROJECT_ROOT, \"research\", \"ferramentas\"), ferramentas, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4005,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4006,
+        "trecho": "const escrever = (id, estado, papelAlvo) => fs.writeFileSync("
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4189,
+        "trecho": "fs.mkdirSync(tarefas, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4190,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4192,
+        "trecho": "fs.writeFileSync(arquivo, \"---\\nid: OP-378\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4201,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 4203,
+        "trecho": "fs.writeFileSync(sentinela, \"---\\nid: OP-378\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5458,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5460,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, `${id}-causa.md`),"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5498,
+        "trecho": "fs.mkdirSync(oportunidades, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5499,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-903-causa.md\"), \"---\\nid: OP-903\\ntipo_documento: investigacao.oportunidade\\nestado: encerrada\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5500,
+        "trecho": "fs.writeFileSync(path.join(oportunidades, \"OP-904-causa.md\"), \"---\\nid: OP-904\\ntipo_documento: investigacao.oportunidade\\nestado: aberta\\n---\\n\");"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5589,
+        "trecho": "fs.mkdirSync(ops, { recursive: true });"
+      },
+      {
+        "arquivo": "research/testes/operacao.test.js",
+        "linha": 5590,
+        "trecho": "fs.mkdirSync(revisoes, { recursive: true });"
+      }
+    ]
+  },
+  "refutador_b_portao": {
+    "total_de_lancamentos_em_tarefas_js": 73,
+    "lancamentos_que_citam_oportunidade": [
+      {
+        "codigo": "INVALID_TASK_ID",
+        "linha": 152,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "INVALID_PATH",
+        "linha": 164,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "INVALID_PATH",
+        "linha": 166,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "CLAIM_LEASE_REQUIRED",
+        "linha": 392,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "SEPARACAO_VIOLADA",
+        "linha": 846,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "QUORUM_INSUFICIENTE",
+        "linha": 852,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "SEPARACAO_VIOLADA",
+        "linha": 882,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "REESCOPO_FORA_DO_BLOQUEIO",
+        "linha": 1003,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "REESCOPO_SEM_RASTRO",
+        "linha": 1005,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "REESCOPO_SEM_FONTE",
+        "linha": 1007,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "BLOQUEIO_AINDA_ABERTO",
+        "linha": 1098,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "SUPERACAO_INCOMPLETA",
+        "linha": 1104,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "SUPERACAO_INCOMPLETA",
+        "linha": 1109,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "REASON_REQUIRED",
+        "linha": 1142,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "DEVOLUCAO_SEM_CONSERTO",
+        "linha": 1180,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "DEVOLUCAO_SEM_CONSERTO",
+        "linha": 1189,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "PROPOSTAS_PENDENTES",
+        "linha": 1193,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "BLOQUEIO_SEM_ACHADO",
+        "linha": 1204,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      },
+      {
+        "codigo": "FALHA_SEM_RASTRO",
+        "linha": 1215,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "FALHA_SEM_RASTRO",
+        "linha": 1217,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "PARECER_BLOQUEANTE_ABERTO",
+        "linha": 1246,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "INVALID_ARGUMENT",
+        "linha": 1301,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": false
+      }
+    ],
+    "lancamentos_que_citam_oportunidade_E_terminal": [
+      {
+        "codigo": "SEPARACAO_VIOLADA",
+        "linha": 846,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "QUORUM_INSUFICIENTE",
+        "linha": 852,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "REASON_REQUIRED",
+        "linha": 1142,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "FALHA_SEM_RASTRO",
+        "linha": 1215,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "FALHA_SEM_RASTRO",
+        "linha": 1217,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      },
+      {
+        "codigo": "PARECER_BLOQUEANTE_ABERTO",
+        "linha": 1246,
+        "cita_oportunidade_na_janela": true,
+        "cita_terminal_na_janela": true
+      }
+    ]
+  },
+  "refutador_c_varredura_geral": {
+    "comando": "node research/ferramentas/validar.js (o que npm run research:preflight executa)",
+    "exit": 1,
+    "linhas_de_saida": 4,
+    "primeiras_linhas": [
+      "[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico",
+      "[AVISO] research/revisoes/RC-T-159-r3-a-soma-de-orcamento-da-secao-8-tem-seis-segundos-parede-e-so.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico",
+      "[RESEARCH] FALHOU (1 erro(s))",
+      "- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4"
+    ],
+    "linhas_sobre_o_par_oportunidade_x_tarefa": []
+  },
+  "duracao_ms": 10970
+}

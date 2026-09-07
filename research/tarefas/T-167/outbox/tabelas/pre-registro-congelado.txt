@@ -1,0 +1,75 @@
+---
+id: T-167-resultado
+tipo_documento: operacao.execucao
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-167
+papel: agente-cientifico
+ator: agente-2
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
+---
+
+# T-167 — a maquina de estados da oportunidade tem entrada em `em_tarefa` e nenhuma saida
+
+## 0. Pre-registro, congelado antes de medir
+
+**Escrito dentro de `montando_contexto`, em 2026-09-07, ANTES de qualquer medicao desta
+tarefa.** O `sha256` desta secao, calculado sobre o arquivo no instante do congelamento, vai
+no motivo da transicao `montando_contexto -> contexto_pronto`, que e evento append-only da
+cadeia de `research/tarefas/T-167/eventos/`. Quem quiser conferir que o criterio nao foi
+escrito depois do resultado compara os dois.
+
+### Hipotese
+
+**Se** a maquina de estados da oportunidade (`aberta -> aceita -> em_tarefa -> encerrada`,
+secao 5 de `research/governanca/protocolos/oportunidades.md`) tem entrada automatica em
+`em_tarefa` e nenhuma saida automatica, **entao** o acervo acumula um residuo mensuravel de
+oportunidades `em_tarefa` cuja unica tarefa vinculada ja esta em estado terminal de
+`tarefas.js` (`concluida`, `falhou`, `cancelada`), **porque** nenhum caminho de codigo le o
+desfecho da tarefa derivada para escrever o campo `estado` da oportunidade de origem.
+
+### Predicoes, uma por peca
+
+| # | teste | predicao pre-registrada |
+|---|---|---|
+| 1 | medidor proprio, escrito do zero, sobre o acervo em disco | `orfas >= 10`, e nenhuma das orfas listadas em `OP-651` com tarefa vinculada em estado NAO terminal |
+| 2 | portao `PROJECTION_MISMATCH` (`tarefas.js:966`) sobre TODAS as tarefas | zero divergencias entre `tarefa.md` e a reducao dos eventos; se houver divergencia numa tarefa citada por alguma orfa, o rotulo daquela linha cai |
+| 3 | varredura simetrica: oportunidades `encerrada` com tarefa vinculada viva | numero desconhecido; sem predicao de valor, so de existencia do defeito simetrico |
+| 4 | terceiro caminho de vinculo para as 9 `sem_vinculo` | ou existe um sinal de vinculo fora dos dois caminhos do gerador e fora do campo `oportunidade:` dos eventos, ou se declara que nao ha |
+| 5 | guarda de duplicata de `planejar.triar` | o id da OP nunca esta no titulo da tarefa por construcao, logo `estado: em_tarefa` e hoje o unico freio contra recriacao |
+
+### Criterio de sucesso
+
+A entrega **passa** se as cinco pecas forem medidas por comando proprio, com hora carimbada,
+e se cada numero publicado nomear o comando que o gerou.
+
+### Criterio de morte, herdado verbatim do contrato
+
+Os quatro criterios do campo `criterio_de_morte` de `research/tarefas/T-167/tarefa.md` valem
+sem alteracao. Os criterios 1 e 2 sao medicao; os criterios 3 e 4 sao portao de conduta sobre
+a entrega, e nao medicao. Em particular:
+
+- **criterio 1** dispara se `orfas < 10` ou se alguma das 15 listadas tiver tarefa vinculada
+  em estado nao terminal no disco de hoje;
+- **criterio 2** dispara se aparecer um dos tres refutadores — escrita automatica do `estado`
+  da OP de origem na transicao terminal, portao que a exija, ou varredura de alcance geral que
+  falhe por causa do par. **Achar um deles nao e derrota: encerra o item por engano de
+  premissa, e e desfecho legitimo.** Esta entrega procura os tres de verdade;
+- **criterio 3** dispara se esta entrega ESCOLHER qual estado e o certo para oportunidade
+  orfa. Ela instrui a decisao e nao a toma;
+- **criterio 4** dispara se esta entrega mexer em `OP-626`, `OP-632`, `RC-T-159-r2` ou
+  `T-161`. Nenhum dos quatro foi lido nem sera tocado.
+
+### Rigor pretendido
+
+**R2** — medicao reproduzivel por artefato versionado na outbox, sobre acervo vivo, com o
+limite de que o acervo se move entre execucoes e por isso cada numero sai com hora.
+
+### O que ja esta declarado ANTES de medir, para nao virar racionalizacao depois
+
+- o acervo se moveu duas vezes hoje durante a triagem (`647/15` do zelador, `652/16` e
+  `653/16` do planejador). Divergencia com esses numeros **nao** e erro por si so;
+- `npm run research:preflight` esta quebrado hoje por `research/evidencias/brain/C-020/`
+  (`OP-636`, outro ator). Se ele contar para alguma conclusao, isso vai dito;
+- esta tarefa **nao** aplica conserto nenhum e **nao** move `estado` de oportunidade nenhuma.

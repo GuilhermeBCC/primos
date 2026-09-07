@@ -1,0 +1,332 @@
+{
+  "medido_em": "2026-09-07T16:12:55.356Z",
+  "duracao_ms": 524,
+  "medidor": "research/tarefas/T-167/outbox/codigo/medir-orfas.js (agente-2, T-167)",
+  "estado_de_tarefa_lido_de": "reducao dos eventos (readEvents + reduceEvents), NAO da projecao tarefa.md",
+  "terminal_de_tarefas_js": [
+    "cancelada",
+    "concluida",
+    "falhou"
+  ],
+  "total_oportunidades": 653,
+  "por_estado": {
+    "encerrada": 389,
+    "em_tarefa": 29,
+    "aceita": 132,
+    "recusada": 31,
+    "aberta": 72
+  },
+  "tarefas_lidas": 167,
+  "peca_2_projection_mismatch": {
+    "portao": "research/ferramentas/tarefas.js:966, exercitado por readTask() em cada tarefa",
+    "tarefas_conferidas": 167,
+    "divergencias": 0,
+    "detalhe": [],
+    "tarefas_sem_cadeia_reduzivel": []
+  },
+  "peca_1_contagem": {
+    "em_tarefa": 29,
+    "orfas": 16,
+    "vivas": 4,
+    "vinculo_quebrado": 0,
+    "sem_vinculo_por_A_ou_B": 9
+  },
+  "orfas": [
+    "OP-004 -> T-013:concluida",
+    "OP-018 -> T-032:falhou",
+    "OP-024 -> T-042:concluida",
+    "OP-031 -> T-043:concluida",
+    "OP-032 -> T-044:concluida",
+    "OP-053 -> T-045:concluida",
+    "OP-054 -> T-046:concluida",
+    "OP-056 -> T-048:concluida",
+    "OP-057 -> T-049:concluida",
+    "OP-085 -> T-050:concluida",
+    "OP-119 -> T-054:concluida",
+    "OP-121 -> T-055:concluida",
+    "OP-564 -> T-146:concluida",
+    "OP-591 -> T-148:concluida",
+    "OP-602 -> T-151:concluida",
+    "OP-626 -> T-159:concluida"
+  ],
+  "vivas": [
+    "OP-577 -> T-001:cancelada,T-158:criada",
+    "OP-581 -> T-147:criada",
+    "OP-598 -> T-150:bloqueada",
+    "OP-651 -> T-167:executando"
+  ],
+  "vinculo_quebrado": [],
+  "peca_4_terceiro_caminho": {
+    "metodo": "mencao de \\bOP-NNN\\b no corpo de tarefa.md OU no texto dos eventos da tarefa, com o campo `oportunidade:` dos eventos REMOVIDO antes da busca",
+    "limite": "produz CANDIDATOS, nao vinculos: mencao nao e origem. Cada candidata exige leitura para virar vinculo.",
+    "itens": [
+      {
+        "id": "OP-003",
+        "criado_em": "2026-08-10",
+        "candidatas_por_C": [
+          {
+            "id": "T-012",
+            "estado_reduzido": "concluida"
+          }
+        ],
+        "origem_declarada": "inventario sato_tate, 05/ago"
+      },
+      {
+        "id": "OP-007",
+        "criado_em": "2026-08-10",
+        "candidatas_por_C": [
+          {
+            "id": "T-105",
+            "estado_reduzido": "bloqueada"
+          },
+          {
+            "id": "T-109",
+            "estado_reduzido": "concluida"
+          },
+          {
+            "id": "T-124",
+            "estado_reduzido": "contexto_pronto"
+          }
+        ],
+        "origem_declarada": "auditoria de claims lote 1, 10/ago"
+      },
+      {
+        "id": "OP-008",
+        "criado_em": "2026-08-11",
+        "candidatas_por_C": [],
+        "origem_declarada": "revisao adversarial do lote 2 de claims, 11/ago"
+      },
+      {
+        "id": "OP-009",
+        "criado_em": "2026-08-11",
+        "candidatas_por_C": [],
+        "origem_declarada": "revisao adversarial do lote 2 de claims, 11/ago"
+      },
+      {
+        "id": "OP-010",
+        "criado_em": "2026-08-11",
+        "candidatas_por_C": [],
+        "origem_declarada": "revisao adversarial do lote 3 de claims, 11/ago"
+      },
+      {
+        "id": "OP-011",
+        "criado_em": "2026-08-11",
+        "candidatas_por_C": [
+          {
+            "id": "T-014",
+            "estado_reduzido": "concluida"
+          }
+        ],
+        "origem_declarada": "fase 1 do plano do brain, 11/ago"
+      },
+      {
+        "id": "OP-012",
+        "criado_em": "2026-08-11",
+        "candidatas_por_C": [
+          {
+            "id": "T-015",
+            "estado_reduzido": "concluida"
+          }
+        ],
+        "origem_declarada": "fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada"
+      },
+      {
+        "id": "OP-015",
+        "criado_em": "2026-08-11",
+        "candidatas_por_C": [
+          {
+            "id": "T-008",
+            "estado_reduzido": "concluida"
+          }
+        ],
+        "origem_declarada": "parecer RC-C-043, ao reproduzir os dois ajustes fora do C++"
+      },
+      {
+        "id": "OP-105",
+        "criado_em": "2026-08-15",
+        "candidatas_por_C": [
+          {
+            "id": "T-050",
+            "estado_reduzido": "concluida"
+          },
+          {
+            "id": "T-052",
+            "estado_reduzido": "concluida"
+          },
+          {
+            "id": "T-054",
+            "estado_reduzido": "concluida"
+          },
+          {
+            "id": "T-055",
+            "estado_reduzido": "concluida"
+          },
+          {
+            "id": "T-134",
+            "estado_reduzido": "bloqueada"
+          }
+        ],
+        "origem_declarada": "relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto"
+      }
+    ]
+  },
+  "peca_3_simetrica": {
+    "encerradas_no_acervo": 389,
+    "encerradas_alcancadas_por_A_ou_B": 3,
+    "encerradas_com_tarefa_viva": 0,
+    "detalhe": [],
+    "limite": "so mede o que A ou B alcancam; encerrada fora do alcance dos dois caminhos nao e negada, e nao classificada"
+  },
+  "peca_5_guarda_de_duplicata": {
+    "guarda": "research/ferramentas/planejar.js triar(): new RegExp(`\\\\b${op.id}\\\\b`).test(t.titulo)",
+    "titulos_lidos": 167,
+    "titulos_com_algum_OP": 18,
+    "titulos_que_citam_a_propria_op_de_origem": 0,
+    "detalhe": [
+      {
+        "tarefa": "T-016",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s1-provas (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-017",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s2-auditoria (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-018",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s3 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-019",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s4 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-020",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s5 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-027",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s1-provas (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-028",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s2-auditoria (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-029",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s3 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-030",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s4 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-031",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s5 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-037",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s1-provas (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-038",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s2-auditoria (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-039",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s3 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-040",
+        "titulo": "aplicar na outbox as tres edicoes de texto do 'Menor conserto' de RC-T-040 (reescopo de conserto, filha logica de T-001/OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-041",
+        "titulo": "Migrar sato_tate_vertical_cliques - lote s5 (filha de T-001, OP-016)",
+        "ops_no_titulo": [
+          "OP-016"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-058",
+        "titulo": "medir se `0.894` sobrevive — a clausula que separa as saidas (2) e (3) de `OP-053`",
+        "ops_no_titulo": [
+          "OP-053"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-095",
+        "titulo": "executar neste repositorio o falsificador do ansatz de Jacobi para c_k(P_p), k=3..6, que OP-107 relata e nao pode verificar",
+        "ops_no_titulo": [
+          "OP-107"
+        ],
+        "origem_pela_linha": []
+      },
+      {
+        "tarefa": "T-149",
+        "titulo": "medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede",
+        "ops_no_titulo": [
+          "OP-591"
+        ],
+        "origem_pela_linha": []
+      }
+    ]
+  }
+}

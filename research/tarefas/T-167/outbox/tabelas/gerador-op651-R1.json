@@ -1,0 +1,69 @@
+{
+  "medido_em": "2026-09-07T16:12:54.632Z",
+  "total_oportunidades": 653,
+  "por_estado": {
+    "encerrada": 389,
+    "em_tarefa": 29,
+    "aceita": 132,
+    "recusada": 31,
+    "aberta": 72
+  },
+  "em_tarefa": 29,
+  "cobertura_do_metodo": {
+    "tarefas_lidas": 167,
+    "tarefas_com_linha_oportunidade_de_origem": 19,
+    "ops_em_tarefa_alcancadas_por_algum_caminho": 20,
+    "ops_em_tarefa_que_so_o_carimbo_alcanca": 5
+  },
+  "alcance_do_medidor_existente": {
+    "medidor": "research/ferramentas/retrospectiva.js medirNaoAplicado",
+    "filtro": "origem comeca por 'retrospectiva:'",
+    "ops_marcadas_no_acervo": 2,
+    "orfas_que_o_medidor_alcanca": 1,
+    "orfas_fora_do_alcance": 15,
+    "o_que_ele_faz": "escreve prosa no relatorio de pulso; nao transiciona estado nem falha portao"
+  },
+  "contagem": {
+    "orfas": 16,
+    "vivas": 4,
+    "vinculo_quebrado": 0,
+    "sem_vinculo": 9
+  },
+  "orfas": [
+    "OP-004 -> T-013:concluida",
+    "OP-018 -> T-032:falhou",
+    "OP-024 -> T-042:concluida",
+    "OP-031 -> T-043:concluida",
+    "OP-032 -> T-044:concluida",
+    "OP-053 -> T-045:concluida",
+    "OP-054 -> T-046:concluida",
+    "OP-056 -> T-048:concluida",
+    "OP-057 -> T-049:concluida",
+    "OP-085 -> T-050:concluida",
+    "OP-119 -> T-054:concluida",
+    "OP-121 -> T-055:concluida",
+    "OP-564 -> T-146:concluida",
+    "OP-591 -> T-148:concluida",
+    "OP-602 -> T-151:concluida",
+    "OP-626 -> T-159:concluida"
+  ],
+  "vivas": [
+    "OP-577 -> T-001:cancelada,T-158:criada",
+    "OP-581 -> T-147:criada",
+    "OP-598 -> T-150:bloqueada",
+    "OP-651 -> T-167:executando"
+  ],
+  "vinculo_quebrado": [],
+  "sem_vinculo": [
+    "OP-003",
+    "OP-007",
+    "OP-008",
+    "OP-009",
+    "OP-010",
+    "OP-011",
+    "OP-012",
+    "OP-015",
+    "OP-105"
+  ],
+  "limite_declarado": "Sem vinculo NAO e sinonimo de orfa: sao OPs que nenhum dos dois caminhos alcanca, e a maioria e anterior a convencao da linha 'Oportunidade de origem:'. Ficam SEM CLASSIFICAR. O estado da tarefa e lido da projecao `tarefa.md`, nao reduzido dos eventos."
+}

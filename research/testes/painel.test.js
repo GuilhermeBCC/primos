@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-07
 //
 // Testes do painel de leitura. Tudo roda em raiz descartavel de `os.tmpdir()`: a suite NAO
 // publica estado do repositorio, e `test/run.js:75` sela `research/projecoes/` antes e depois
@@ -882,7 +882,7 @@ test("evidencias: lista os tres formatos, e a lista `modo_sustentacao` nao vira 
   const base = await subir(t, raiz);
 
   const todas = await (await fetch(`${base}/api/evidencias`)).json();
-  assert.equal(todas.total, 3, "a copia verbatim ENTRA na lista; esconder o que a norma isenta e esconder");
+  assert.equal(todas.total, 4, "a copia verbatim ENTRA na lista; esconder o que a norma isenta e esconder");
 
   const e1 = todas.itens.find((i) => i.id === "EVD-001");
   // O bug que este assert existe para pegar: `String(["a","b"])` da "a,b" e `${obj}` daria
@@ -944,15 +944,22 @@ test("quadro: o bloco de evidencias alimenta o cracha da aba com `retratado`", a
   const base = await subir(t, raiz);
 
   const q = await (await fetch(`${base}/api/quadro`)).json();
-  assert.equal(q.evidencias.total, 3);
+  assert.equal(q.evidencias.total, 4);
   const porEstado = Object.fromEntries(q.evidencias.colunas.map((c) => [c.estado, c.total]));
   assert.equal(porEstado.retratado, 1, "e este numero que vira o cracha da aba Evidencias");
   assert.equal(porEstado.confirmado_no_escopo, 1);
+  assert.equal(porEstado.apoiado_parcialmente, 1);
   assert.equal(porEstado["(sem estado)"], 1);
+
+  // A ordem SERVIDA tambem e a canonica, e `(sem estado)` fecha a fila — `colunas()` poe no fim
+  // o que a ordem nao nomeia. Sem este assert, a faixa da home podia mostrar ordem diferente da
+  // que `ordemEpistemica` calcula, e ninguem notaria.
+  assert.deepEqual(q.evidencias.colunas.map((c) => c.estado),
+    ["apoiado_parcialmente", "confirmado_no_escopo", "retratado", "(sem estado)"]);
 
   // `limite: 0` — o quadro leva CONTAGEM, nao os dossies. Servir os itens aqui inflaria a
   // resposta que ja e a maior do painel, para uma faixa que so mostra numeros.
-  assert.deepEqual(q.evidencias.colunas.map((c) => c.itens.length), [0, 0, 0]);
+  assert.deepEqual(q.evidencias.colunas.map((c) => c.itens.length), [0, 0, 0, 0]);
 });
 
 test("publico: a coluna `id` da aba Evidencias leva a ANCORA da afirmacao, e escapa", () => {

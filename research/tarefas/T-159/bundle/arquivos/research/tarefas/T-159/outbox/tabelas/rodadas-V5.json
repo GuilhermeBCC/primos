@@ -1,0 +1,105 @@
+{
+ "resumo": {
+  "motor": "vivo",
+  "root": "C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh-projects-javascript-primos/46e8967e-2208-4b0f-bdc7-318bb1f7e944/scratchpad/V5-research/tarefas",
+  "rodadas": 6,
+  "segundos_parede": 0.14,
+  "segundos_por_rodada": 0.023,
+  "ordens_distintas": 1,
+  "maior_corrida_da_mesma_ordem": 6,
+  "ordem_mais_servida": [
+   "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES | diretor | aberta",
+   6
+  ],
+  "rodadas_com_degrau_abaixo_da_execucao": 6,
+  "rodadas_sem_ordem": 0,
+  "rodadas_que_alcancaram_lab": 6,
+  "rodadas_com_reserva_recusada": 0,
+  "distribuicao": [
+   {
+    "ordem": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES | diretor | aberta",
+    "rodadas": 6
+   }
+  ]
+ },
+ "linhas": [
+  {
+   "i": 1,
+   "ator": "v5-001",
+   "tarefa": null,
+   "lab": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+   "papel": "diretor",
+   "estado": "aberta",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dirigir LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES: pesquisa aberta sem tarefa viva",
+   "recusadas": 3
+  },
+  {
+   "i": 2,
+   "ator": "v5-002",
+   "tarefa": null,
+   "lab": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+   "papel": "diretor",
+   "estado": "aberta",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dirigir LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES: pesquisa aberta sem tarefa viva",
+   "recusadas": 3
+  },
+  {
+   "i": 3,
+   "ator": "v5-003",
+   "tarefa": null,
+   "lab": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+   "papel": "diretor",
+   "estado": "aberta",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dirigir LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES: pesquisa aberta sem tarefa viva",
+   "recusadas": 3
+  },
+  {
+   "i": 4,
+   "ator": "v5-004",
+   "tarefa": null,
+   "lab": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+   "papel": "diretor",
+   "estado": "aberta",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dirigir LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES: pesquisa aberta sem tarefa viva",
+   "recusadas": 3
+  },
+  {
+   "i": 5,
+   "ator": "v5-005",
+   "tarefa": null,
+   "lab": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+   "papel": "diretor",
+   "estado": "aberta",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dirigir LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES: pesquisa aberta sem tarefa viva",
+   "recusadas": 3
+  },
+  {
+   "i": 6,
+   "ator": "v5-006",
+   "tarefa": null,
+   "lab": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+   "papel": "diretor",
+   "estado": "aberta",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dirigir LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES: pesquisa aberta sem tarefa viva",
+   "recusadas": 3
+  }
+ ]
+}

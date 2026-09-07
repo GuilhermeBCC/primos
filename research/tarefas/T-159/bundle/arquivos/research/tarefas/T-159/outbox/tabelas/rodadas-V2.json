@@ -1,0 +1,698 @@
+{
+ "resumo": {
+  "motor": "freio",
+  "root": "C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh-projects-javascript-primos/46e8967e-2208-4b0f-bdc7-318bb1f7e944/scratchpad/V2-research/tarefas",
+  "rodadas": 40,
+  "segundos_parede": 11.381,
+  "segundos_por_rodada": 0.285,
+  "ordens_distintas": 39,
+  "maior_corrida_da_mesma_ordem": 2,
+  "ordem_mais_servida": [
+   "T-127 | revisor-critico | resultado_entregue",
+   2
+  ],
+  "rodadas_com_degrau_abaixo_da_execucao": 2,
+  "rodadas_que_alcancaram_lab": 0,
+  "rodadas_com_reserva_recusada": 2,
+  "distribuicao": [
+   {
+    "ordem": "T-127 | revisor-critico | resultado_entregue",
+    "rodadas": 2
+   },
+   {
+    "ordem": "T-148 | revisor-integrador | em_conformidade",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-105 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-109 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-143 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-077 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-092 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-112 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-124 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-078 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-128 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-138 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-135 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-123 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-100 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-125 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-125 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-129 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-129 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-132 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-132 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-136 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-136 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-137 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-137 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-140 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-140 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-142 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-142 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-144 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-144 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-145 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-145 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-147 | diretor | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-147 | diretor | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-158 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-158 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-149 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-149 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   }
+  ]
+ },
+ "linhas": [
+  {
+   "i": 1,
+   "ator": "v2-001",
+   "tarefa": "T-127",
+   "lab": null,
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "proximo": "em_revisao",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES",
+   "titulo": "preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em r",
+   "recusadas": 1
+  },
+  {
+   "i": 2,
+   "ator": "v2-002",
+   "tarefa": "T-127",
+   "lab": null,
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "proximo": "em_revisao",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES",
+   "titulo": "preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em r",
+   "recusadas": 1
+  },
+  {
+   "i": 3,
+   "ator": "v2-003",
+   "tarefa": "T-148",
+   "lab": null,
+   "papel": "revisor-integrador",
+   "estado": "em_conformidade",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o ",
+   "recusadas": 1
+  },
+  {
+   "i": 4,
+   "ator": "v2-004",
+   "tarefa": "T-105",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "varrer todos os estados, e nao so o top-1 por soma vitalicia",
+   "recusadas": 4
+  },
+  {
+   "i": 5,
+   "ator": "v2-005",
+   "tarefa": "T-109",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir quantos mutantes do catalogo de T-083 sao invisiveis a um comparador de su",
+   "recusadas": 5
+  },
+  {
+   "i": 6,
+   "ator": "v2-006",
+   "tarefa": "T-143",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "separar no resumo.json o veredito re-derivado pelo auditor do auto-relato do dri",
+   "recusadas": 6
+  },
+  {
+   "i": 7,
+   "ator": "v2-007",
+   "tarefa": "T-077",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "o que separa a familia A da familia B nao esta medido",
+   "recusadas": 7
+  },
+  {
+   "i": 8,
+   "ator": "v2-008",
+   "tarefa": "T-092",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2",
+   "recusadas": 8
+  },
+  {
+   "i": 9,
+   "ator": "v2-009",
+   "tarefa": "T-112",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir se Q(W) e invariante a troca de forma que RC-T-072 propoe, que e a unica p",
+   "recusadas": 9
+  },
+  {
+   "i": 10,
+   "ator": "v2-010",
+   "tarefa": "T-124",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, qu",
+   "recusadas": 10
+  },
+  {
+   "i": 11,
+   "ator": "v2-011",
+   "tarefa": "T-078",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "o estabilizador como subgrupo, e nao como ordem, contra a particao 24/5",
+   "recusadas": 11
+  },
+  {
+   "i": 12,
+   "ator": "v2-012",
+   "tarefa": "T-128",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "dar a migrar.js o comando que promove entidade de preparada para migrada, com os",
+   "recusadas": 12
+  },
+  {
+   "i": 13,
+   "ator": "v2-013",
+   "tarefa": "T-138",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "camada 1 da conferencia de citacao: todo numero do efeito tem de aparecer em alg",
+   "recusadas": 13
+  },
+  {
+   "i": 14,
+   "ator": "v2-014",
+   "tarefa": "T-135",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "o driver do harness passa a conferir existencia e intervalo de cada citation ant",
+   "recusadas": 14
+  },
+  {
+   "i": 15,
+   "ator": "v2-015",
+   "tarefa": "T-123",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir se o desempate por W menor, e nao a estatistica, decide algum veredito de ",
+   "recusadas": 15
+  },
+  {
+   "i": 16,
+   "ator": "v2-016",
+   "tarefa": "T-100",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir o ganho real do paralelismo por linha no nivel A, que o proprio acervo reg",
+   "recusadas": 16
+  },
+  {
+   "i": 17,
+   "ator": "v2-017",
+   "tarefa": "T-125",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos ev",
+   "recusadas": 17
+  },
+  {
+   "i": 18,
+   "ator": "v2-018",
+   "tarefa": "T-125",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos ev",
+   "recusadas": 17
+  },
+  {
+   "i": 19,
+   "ator": "v2-019",
+   "tarefa": "T-129",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "contar quantos dos 69 dossies restantes tem evidencia propria ja produzida nesta",
+   "recusadas": 18
+  },
+  {
+   "i": 20,
+   "ator": "v2-020",
+   "tarefa": "T-129",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "contar quantos dos 69 dossies restantes tem evidencia propria ja produzida nesta",
+   "recusadas": 18
+  },
+  {
+   "i": 21,
+   "ator": "v2-021",
+   "tarefa": "T-132",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "promover C-074, que e a unica entidade hoje pronta para a primeira promocao real",
+   "recusadas": 19
+  },
+  {
+   "i": 22,
+   "ator": "v2-022",
+   "tarefa": "T-132",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "promover C-074, que e a unica entidade hoje pronta para a primeira promocao real",
+   "recusadas": 19
+  },
+  {
+   "i": 23,
+   "ator": "v2-023",
+   "tarefa": "T-136",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "decidir o que fazer com o portao de hash_legado, que e o unico bloqueio real par",
+   "recusadas": 20
+  },
+  {
+   "i": 24,
+   "ator": "v2-024",
+   "tarefa": "T-136",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "decidir o que fazer com o portao de hash_legado, que e o unico bloqueio real par",
+   "recusadas": 20
+  },
+  {
+   "i": 25,
+   "ator": "v2-025",
+   "tarefa": "T-137",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "corrigir a secao Controles e ground truth do dossie canonico de C-074",
+   "recusadas": 21
+  },
+  {
+   "i": 26,
+   "ator": "v2-026",
+   "tarefa": "T-137",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "corrigir a secao Controles e ground truth do dossie canonico de C-074",
+   "recusadas": 21
+  },
+  {
+   "i": 27,
+   "ator": "v2-027",
+   "tarefa": "T-140",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "acrescentar a camada 2, triagem de assunto por embedding, so na direcao de recus",
+   "recusadas": 22
+  },
+  {
+   "i": 28,
+   "ator": "v2-028",
+   "tarefa": "T-140",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "acrescentar a camada 2, triagem de assunto por embedding, so na direcao de recus",
+   "recusadas": 22
+  },
+  {
+   "i": 29,
+   "ator": "v2-029",
+   "tarefa": "T-142",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir com amostra maior a divisao entre prosa e nada, porque n=25 nao separa 40%",
+   "recusadas": 23
+  },
+  {
+   "i": 30,
+   "ator": "v2-030",
+   "tarefa": "T-142",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir com amostra maior a divisao entre prosa e nada, porque n=25 nao separa 40%",
+   "recusadas": 23
+  },
+  {
+   "i": 31,
+   "ator": "v2-031",
+   "tarefa": "T-144",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "decidir o destino dos artefatos de codigo que sairam com legacy e nao estao em f",
+   "recusadas": 24
+  },
+  {
+   "i": 32,
+   "ator": "v2-032",
+   "tarefa": "T-144",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "decidir o destino dos artefatos de codigo que sairam com legacy e nao estao em f",
+   "recusadas": 24
+  },
+  {
+   "i": 33,
+   "ator": "v2-033",
+   "tarefa": "T-145",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
+   "recusadas": 25
+  },
+  {
+   "i": 34,
+   "ator": "v2-034",
+   "tarefa": "T-145",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
+   "recusadas": 25
+  },
+  {
+   "i": 35,
+   "ator": "v2-035",
+   "tarefa": "T-147",
+   "lab": null,
+   "papel": "diretor",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "degrau 13 sem freio serve T-080 por 35 rodadas e os degraus de lab nunca sao alc",
+   "recusadas": 26
+  },
+  {
+   "i": 36,
+   "ator": "v2-036",
+   "tarefa": "T-147",
+   "lab": null,
+   "papel": "diretor",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "degrau 13 sem freio serve T-080 por 35 rodadas e os degraus de lab nunca sao alc",
+   "recusadas": 26
+  },
+  {
+   "i": 37,
+   "ator": "v2-037",
+   "tarefa": "T-158",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM",
+   "recusadas": 27
+  },
+  {
+   "i": 38,
+   "ator": "v2-038",
+   "tarefa": "T-158",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM",
+   "recusadas": 27
+  },
+  {
+   "i": 39,
+   "ator": "v2-039",
+   "tarefa": "T-149",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede",
+   "recusadas": 28
+  },
+  {
+   "i": 40,
+   "ator": "v2-040",
+   "tarefa": "T-149",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede",
+   "recusadas": 28
+  }
+ ]
+}

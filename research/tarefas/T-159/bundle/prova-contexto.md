@@ -1,14 +1,14 @@
 ---
-id: bundle:055ba304-da0b-4c7d-a4d9-73efc1f2f7a4:prova-contexto
+id: bundle:63e25748-dc3d-4587-94ac-016fcb14e911:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:055ba304-da0b-4c7d-a4d9-73efc1f2f7a4
-tarefa_sha256: e7e21196cc4b2b67cb00c083df9253c3ad2d385d0498a8dfdbeda38dea46264e
-tarefa_contrato_sha256: 5529a74df9f92a40654d9dc16475c0a3c8675701bc482d3969a71ab57a1fbc64
+bundle_id: bundle:63e25748-dc3d-4587-94ac-016fcb14e911
+tarefa_sha256: d5ddc76356d1fa042d5c4dd488501361e65e17b4c76733a64ebed83a78f93033
+tarefa_contrato_sha256: 81e1a3d21391dfc01e30c0fe0e75e7def94718aecd11c746a5d55040a85f6ced
 manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: 65476205688a2cfa8a3713056666ff92ab6526219420a9333ab6631bfd9677e2
+contexto_sha256: 28625a6b904e21a6a3d4b377147d431280063345525f2ffcb7ca673aa6416f9d
 ---
 
 # Prova de contexto
@@ -53,7 +53,7 @@ contexto_sha256: 65476205688a2cfa8a3713056666ff92ab6526219420a9333ab6631bfd9677e
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | research/governanca/protocolos/historico-de-arquivo.md | research |  | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | utf-8 | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | 3420 | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | 3420 | 05566add | 2026-08-10 |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | research/governanca/protocolos/oportunidades.md | research |  | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | utf-8 | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | 5663 | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | 5663 | 544ab7dc | 2026-08-12 |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | research/schemas/oportunidade.schema.md | research |  | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | utf-8 | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | 2186 | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | 2186 | 05566add | 2026-08-10 |
-| research.ferramentas.despertar | research/ferramentas/despertar.js | research/ferramentas/despertar.js | research |  | 2430084a1d2428db263f2033563bb9fc3b57f4eba6d654364dc55f2210742140 | utf-8 | 2430084a1d2428db263f2033563bb9fc3b57f4eba6d654364dc55f2210742140 | 93090 | 2430084a1d2428db263f2033563bb9fc3b57f4eba6d654364dc55f2210742140 | 93090 | 82676f17 | 2026-09-06 |
+| research.ferramentas.despertar | research/ferramentas/despertar.js | research/ferramentas/despertar.js | research |  | 2b9b752ad024ec6d84c480764169b1ed8981e9df407460115a75dc66f048689d | utf-8 | 2b9b752ad024ec6d84c480764169b1ed8981e9df407460115a75dc66f048689d | 96113 | 2b9b752ad024ec6d84c480764169b1ed8981e9df407460115a75dc66f048689d | 96113 | 2b41bef2 | 2026-09-06 |
 | research.ferramentas.tarefas | research/ferramentas/tarefas.js | research/ferramentas/tarefas.js | research |  | 2c27f29303c9dd269b688816e9c2d479be1ec79c2ceafff80c56c77c39954c7b | utf-8 | 2c27f29303c9dd269b688816e9c2d479be1ec79c2ceafff80c56c77c39954c7b | 92194 | 2c27f29303c9dd269b688816e9c2d479be1ec79c2ceafff80c56c77c39954c7b | 92194 | 0dca5e22 | 2026-09-03 |
 | research.ferramentas.lease | research/ferramentas/lease.js | research/ferramentas/lease.js | research |  | ce71df7653ad315d99dc2b05d2d43924a84265608feecee2d1ea6474e6d47ed2 | utf-8 | ce71df7653ad315d99dc2b05d2d43924a84265608feecee2d1ea6474e6d47ed2 | 9950 | ce71df7653ad315d99dc2b05d2d43924a84265608feecee2d1ea6474e6d47ed2 | 9950 | ca5a8d01 | 2026-09-01 |
 | research.governanca.despertar.v1 | research/governanca/DESPERTAR.md | research/governanca/DESPERTAR.md | research |  | 67d1f1b8cd04c57b4ec0f98e67bc7d0bd2cf779744972aa643876121d984371c | utf-8 | 67d1f1b8cd04c57b4ec0f98e67bc7d0bd2cf779744972aa643876121d984371c | 23664 | 67d1f1b8cd04c57b4ec0f98e67bc7d0bd2cf779744972aa643876121d984371c | 23664 | 422d9ef3 | 2026-09-03 |
@@ -62,25 +62,37 @@ contexto_sha256: 65476205688a2cfa8a3713056666ff92ab6526219420a9333ab6631bfd9677e
 | OP-581 | research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-.md | research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-.md | research |  | 7d47508f6a04fff4caad59155f92159a4e85295768f76b7cc21c543b0fb72b52 | utf-8 | 7d47508f6a04fff4caad59155f92159a4e85295768f76b7cc21c543b0fb72b52 | 6013 | 7d47508f6a04fff4caad59155f92159a4e85295768f76b7cc21c543b0fb72b52 | 6013 | adaa9b61 | 2026-09-04 |
 | OP-625 | research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md | research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md | research |  | f1f77dc6515513d91248c0c71ae4d7a85f2d1b7ac382df9a12a83d9c8c35242e | utf-8 | f1f77dc6515513d91248c0c71ae4d7a85f2d1b7ac382df9a12a83d9c8c35242e | 7246 | f1f77dc6515513d91248c0c71ae4d7a85f2d1b7ac382df9a12a83d9c8c35242e | 7246 | 08b751c7 | 2026-09-06 |
 | Z-022 | research/zeladoria/Z-022-o-muro-de-despertar-js-conta-atores-servidos-e-nunca-confere.md | research/zeladoria/Z-022-o-muro-de-despertar-js-conta-atores-servidos-e-nunca-confere.md | research |  | 0f42750750f05f97afa835106e6b8e71c239c65cc51b418f9f0e1ee415035a20 | utf-8 | 0f42750750f05f97afa835106e6b8e71c239c65cc51b418f9f0e1ee415035a20 | 713 | 0f42750750f05f97afa835106e6b8e71c239c65cc51b418f9f0e1ee415035a20 | 713 | 8ba28f9f | 2026-08-31 |
-| T-127 | research/tarefas/T-127/tarefa.md | research/tarefas/T-127/tarefa.md | research |  | 3690dcb0610a0a4f6455d56ca72668ac2386aeeb798770fde7a092dd9c0710c3 | utf-8 | 3690dcb0610a0a4f6455d56ca72668ac2386aeeb798770fde7a092dd9c0710c3 | 4866 | 3690dcb0610a0a4f6455d56ca72668ac2386aeeb798770fde7a092dd9c0710c3 | 4866 | aea14312 | 2026-09-06 |
+| T-127 | research/tarefas/T-127/tarefa.md | research/tarefas/T-127/tarefa.md | research |  | c533c1f871a175d067fac11dd1ccc87adda35ea2b084c1350c61981f774d196e | utf-8 | c533c1f871a175d067fac11dd1ccc87adda35ea2b084c1350c61981f774d196e | 4857 | c533c1f871a175d067fac11dd1ccc87adda35ea2b084c1350c61981f774d196e | 4857 | 46b66b36 | 2026-09-06 |
 | 28c90e56-764e-4b99-b1db-0ebb8f6ed125 | research/tarefas/T-127/eventos/000001-tarefa-criada.md | research/tarefas/T-127/eventos/000001-tarefa-criada.md | research |  | 9559762e2991de00e0bafc4db3eb6444d8edfcf48bdf2eff33423fcc1a14df25 | utf-8 | 9559762e2991de00e0bafc4db3eb6444d8edfcf48bdf2eff33423fcc1a14df25 | 1586 | 9559762e2991de00e0bafc4db3eb6444d8edfcf48bdf2eff33423fcc1a14df25 | 1586 | f5f01723 | 2026-08-31 |
 | 8426e5c7-ab58-4ca4-84e7-2415408e7ce7 | research/tarefas/T-127/eventos/000002-tarefa-transicao.md | research/tarefas/T-127/eventos/000002-tarefa-transicao.md | research |  | 07980f67b0b4fe9fef7159b492db600bb48550cc98ca18817ef3a0c2187f5a91 | utf-8 | 07980f67b0b4fe9fef7159b492db600bb48550cc98ca18817ef3a0c2187f5a91 | 2586 | 07980f67b0b4fe9fef7159b492db600bb48550cc98ca18817ef3a0c2187f5a91 | 2586 | cd07f4fe | 2026-08-31 |
 | 782b75cb-3ab1-4894-b71c-4f5b06321a74 | research/tarefas/T-127/eventos/000003-tarefa-transicao.md | research/tarefas/T-127/eventos/000003-tarefa-transicao.md | research |  | 4f989598fd4b9598cdb177ede1ed73322a3b230b07724c354339f2486c6efddd | utf-8 | 4f989598fd4b9598cdb177ede1ed73322a3b230b07724c354339f2486c6efddd | 874 | 4f989598fd4b9598cdb177ede1ed73322a3b230b07724c354339f2486c6efddd | 874 | 2f96a22c | 2026-09-01 |
 | 24a4c4df-227e-49d7-8d0e-69ba59ada3e8 | research/tarefas/T-127/eventos/000004-tarefa-transicao.md | research/tarefas/T-127/eventos/000004-tarefa-transicao.md | research |  | ad84e6c0852ee58215d18d61b45b3c591a0b10f1113c2ecda4d670473bd3b904 | utf-8 | ad84e6c0852ee58215d18d61b45b3c591a0b10f1113c2ecda4d670473bd3b904 | 4508 | ad84e6c0852ee58215d18d61b45b3c591a0b10f1113c2ecda4d670473bd3b904 | 4508 | 2f96a22c | 2026-09-01 |
 | a871deb9-b569-4f6e-b25c-90c1e0c3b775 | research/tarefas/T-127/eventos/000005-tarefa-transicao.md | research/tarefas/T-127/eventos/000005-tarefa-transicao.md | research |  | 2d9817dbd8d1fb0d9136a4765ec84970678ff35844346d451db4d09cbd4d6b0c | utf-8 | 2d9817dbd8d1fb0d9136a4765ec84970678ff35844346d451db4d09cbd4d6b0c | 863 | 2d9817dbd8d1fb0d9136a4765ec84970678ff35844346d451db4d09cbd4d6b0c | 863 | 82676f17 | 2026-09-06 |
 | 524a7294-188b-4eb7-8d14-4cab1baa8289 | research/tarefas/T-127/eventos/000006-tarefa-transicao.md | research/tarefas/T-127/eventos/000006-tarefa-transicao.md | research |  | 28b5b398b82aee5e0a1550d99eb263f4f37d87e373b40ae7cc0467e531a597b2 | utf-8 | 28b5b398b82aee5e0a1550d99eb263f4f37d87e373b40ae7cc0467e531a597b2 | 880 | 28b5b398b82aee5e0a1550d99eb263f4f37d87e373b40ae7cc0467e531a597b2 | 880 | 82676f17 | 2026-09-06 |
-| research.testes.operacao | research/testes/operacao.test.js | research/testes/operacao.test.js | research |  | d40184e69870c3b568cd56644266ca6d69426e22cb007e15330b97fb29636a4a | utf-8 | d40184e69870c3b568cd56644266ca6d69426e22cb007e15330b97fb29636a4a | 368102 | d40184e69870c3b568cd56644266ca6d69426e22cb007e15330b97fb29636a4a | 368102 | 82676f17 | 2026-09-06 |
+| RC-T-159 | research/revisoes/RC-T-159-o-cabecalho-declara-passou-enquanto-o-criterio-de-morte-3-di.md | research/revisoes/RC-T-159-o-cabecalho-declara-passou-enquanto-o-criterio-de-morte-3-di.md | research |  | 343337d4d447da6b8850a2e3b0a72ffec0a08eaa541fe1a3c8e9f822e9987a63 | utf-8 | 343337d4d447da6b8850a2e3b0a72ffec0a08eaa541fe1a3c8e9f822e9987a63 | 17049 | 343337d4d447da6b8850a2e3b0a72ffec0a08eaa541fe1a3c8e9f822e9987a63 | 17049 | f0e0c1b2 | 2026-09-06 |
+| RC-T-159-r2 | research/revisoes/RC-T-159-r2-o-freio-proposto-nao-alcanca-a-faixa-que-op-626-nomeou-8-de-.md | research/revisoes/RC-T-159-r2-o-freio-proposto-nao-alcanca-a-faixa-que-op-626-nomeou-8-de-.md | research |  | dd8ef3c99f6471ff9a8144ad6c920868ef61e025bdebde6a375c42bc3c22a06c | utf-8 | dd8ef3c99f6471ff9a8144ad6c920868ef61e025bdebde6a375c42bc3c22a06c | 18693 | dd8ef3c99f6471ff9a8144ad6c920868ef61e025bdebde6a375c42bc3c22a06c | 18693 | 68d69532 | 2026-09-06 |
+| T-159.outbox.resultado | research/tarefas/T-159/outbox/resultado.md | research/tarefas/T-159/outbox/resultado.md | research | montando_contexto | 088f3aacde7ace4e6846981c8a766c43e3bb04c382e13d5aea77520af12deff8 | utf-8 | 088f3aacde7ace4e6846981c8a766c43e3bb04c382e13d5aea77520af12deff8 | 27308 | 088f3aacde7ace4e6846981c8a766c43e3bb04c382e13d5aea77520af12deff8 | 27308 | 65bdb4d9 | 2026-09-06 |
+| T-159.outbox.propostas | research/tarefas/T-159/outbox/propostas.md | research/tarefas/T-159/outbox/propostas.md | research | montando_contexto | 06237d155a47e8aca5f60643f2f9af37eedfbf1004ea9197d8cdc11a08ed1d04 | utf-8 | 06237d155a47e8aca5f60643f2f9af37eedfbf1004ea9197d8cdc11a08ed1d04 | 6600 | 06237d155a47e8aca5f60643f2f9af37eedfbf1004ea9197d8cdc11a08ed1d04 | 6600 | 28e6f001 | 2026-09-06 |
+| T-159.outbox.codigo.medir-rodadas | research/tarefas/T-159/outbox/codigo/medir-rodadas.js | research/tarefas/T-159/outbox/codigo/medir-rodadas.js | research | montando_contexto | 2eb0b762816633dbeb47ebb4b6943f056874a548904dae27049ebc61ae86a47c | utf-8 | 2eb0b762816633dbeb47ebb4b6943f056874a548904dae27049ebc61ae86a47c | 7174 | 2eb0b762816633dbeb47ebb4b6943f056874a548904dae27049ebc61ae86a47c | 7174 | 65bdb4d9 | 2026-09-06 |
+| T-159.outbox.tabelas.rodadas-V1 | research/tarefas/T-159/outbox/tabelas/rodadas-V1.json | research/tarefas/T-159/outbox/tabelas/rodadas-V1.json | research | montando_contexto | 1cfa3ab27d80ad58644d4a126b20e5f6ea7670fbb57cd8c68df59103b84d114b | utf-8 | 1cfa3ab27d80ad58644d4a126b20e5f6ea7670fbb57cd8c68df59103b84d114b | 14990 | 1cfa3ab27d80ad58644d4a126b20e5f6ea7670fbb57cd8c68df59103b84d114b | 14990 | 43195ec0 | 2026-09-06 |
+| T-159.outbox.tabelas.rodadas-V1b | research/tarefas/T-159/outbox/tabelas/rodadas-V1b.json | research/tarefas/T-159/outbox/tabelas/rodadas-V1b.json | research | montando_contexto | 25d66675a21ef4a3a3271a8b9ae3da05c6f1a33c4c3e3cf8b0911563912642f4 | utf-8 | 25d66675a21ef4a3a3271a8b9ae3da05c6f1a33c4c3e3cf8b0911563912642f4 | 43804 | 25d66675a21ef4a3a3271a8b9ae3da05c6f1a33c4c3e3cf8b0911563912642f4 | 43804 | 43195ec0 | 2026-09-06 |
+| T-159.outbox.tabelas.rodadas-V2 | research/tarefas/T-159/outbox/tabelas/rodadas-V2.json | research/tarefas/T-159/outbox/tabelas/rodadas-V2.json | research | montando_contexto | 2877e5bb964e8cd6dabd09342cd80ce9c6a27e35908db64379ffd591e61c5cb3 | utf-8 | 2877e5bb964e8cd6dabd09342cd80ce9c6a27e35908db64379ffd591e61c5cb3 | 17939 | 2877e5bb964e8cd6dabd09342cd80ce9c6a27e35908db64379ffd591e61c5cb3 | 17939 | 43195ec0 | 2026-09-06 |
+| T-159.outbox.tabelas.rodadas-V2b | research/tarefas/T-159/outbox/tabelas/rodadas-V2b.json | research/tarefas/T-159/outbox/tabelas/rodadas-V2b.json | research | montando_contexto | 6ec88e314cc1a4e232882bd7a805fcf9b07c7221c3e5bc5ff3bab3d237f68526 | utf-8 | 6ec88e314cc1a4e232882bd7a805fcf9b07c7221c3e5bc5ff3bab3d237f68526 | 41035 | 6ec88e314cc1a4e232882bd7a805fcf9b07c7221c3e5bc5ff3bab3d237f68526 | 41035 | 43195ec0 | 2026-09-06 |
+| T-159.outbox.tabelas.rodadas-V5 | research/tarefas/T-159/outbox/tabelas/rodadas-V5.json | research/tarefas/T-159/outbox/tabelas/rodadas-V5.json | research | montando_contexto | 9e5a5d7411a70e7093546d253398fefd2d0660280d1d02d64efb8d73205e64ff | utf-8 | 9e5a5d7411a70e7093546d253398fefd2d0660280d1d02d64efb8d73205e64ff | 2747 | 9e5a5d7411a70e7093546d253398fefd2d0660280d1d02d64efb8d73205e64ff | 2747 | 43195ec0 | 2026-09-06 |
+| a02bc689-87e4-41d2-9e5c-5b2782ce27c8 | research/tarefas/T-159/eventos/000010-tarefa-reescopo.md | research/tarefas/T-159/eventos/000010-tarefa-reescopo.md | research |  | 9343464dedf175ce6ada7aafd701921fc6d9a04feeaac8c891cecc2f1d23fc15 | utf-8 | 9343464dedf175ce6ada7aafd701921fc6d9a04feeaac8c891cecc2f1d23fc15 | 6966 | 9343464dedf175ce6ada7aafd701921fc6d9a04feeaac8c891cecc2f1d23fc15 | 6966 |  |  |
+| b4067f2e-e041-40f5-97a8-76dd4a2f0a76 | research/tarefas/T-159/eventos/000011-tarefa-transicao.md | research/tarefas/T-159/eventos/000011-tarefa-transicao.md | research |  | 937108c5533bd4d151f55241d0b3b698e89db1dd8dfc1a91e236629c87c29dab | utf-8 | 937108c5533bd4d151f55241d0b3b698e89db1dd8dfc1a91e236629c87c29dab | 7868 | 937108c5533bd4d151f55241d0b3b698e89db1dd8dfc1a91e236629c87c29dab | 7868 |  |  |
+| T-161 | research/tarefas/T-161/tarefa.md | research/tarefas/T-161/tarefa.md | research |  | f0679c449825d5740894127558522e5b5f083e92cd4ad1da52a8cedf596cf3a6 | utf-8 | f0679c449825d5740894127558522e5b5f083e92cd4ad1da52a8cedf596cf3a6 | 2922 | f0679c449825d5740894127558522e5b5f083e92cd4ad1da52a8cedf596cf3a6 | 2922 | 28e6f001 | 2026-09-06 |
 
 ## Contabilidade do teto
 
 | componente | bytes |
 |---|---|
-| tarefa.md | 3959 |
+| tarefa.md | 6690 |
 | papel congelado | 28999 |
-| manifesto de montagem | 23529 |
-| instrucoes | 2545 |
-| fontes congeladas | 878343 |
-| totalBytes comparado ao teto | 937375 |
+| manifesto de montagem | 30410 |
+| instrucoes | 2967 |
+| fontes congeladas | 728350 |
+| totalBytes comparado ao teto | 797416 |
 
 ## Exclusoes
 
@@ -112,11 +124,53 @@ contexto_sha256: 65476205688a2cfa8a3713056666ff92ab6526219420a9333ab6631bfd9677e
 | research/oportunidades/*.log.md das quatro OP incorporadas | historicos de arquivo append-only; a entrada relevante de OP-514 (a consolidacao de 2026-08-31) esta transcrita no resultado, e nenhuma decisao depende do resto |
 | research/oportunidades/ (as outras 1.247 entradas) | excluidas em bloco: a busca de duplicata de OP-626 ja nomeia as vizinhas (OP-514, OP-581, OP-625) e as tres estao incorporadas. Nenhuma outra cita despertar.js:1111 nem tentativasSemProgresso |
 | research/zeladoria/ (os outros 51 itens) | excluidos em bloco: so Z-022 originou OP-514, e a fila de zeladoria esta em ZERO abertas neste instante (conferido por zeladoria.js listar), fato que a propria medicao precisa declarar porque uma fila nao-vazia mudaria toda rodada de despertar |
-| research/revisoes/ | excluida em bloco: OP-626 declara que nenhum parecer aberto cita despertar.js:1111 nem tentativasSemProgresso, e esta tarefa nao julga entrega nenhuma |
+| research/testes/operacao.test.js | 372.304 B (33,8% do teto). Entrou na volta 1 como instrumento do criterio de morte 2, que exigia rodar a suite. A VOLTA 2 NAO RODA MEDICAO NENHUMA — e o criterio de morte 3 do contrato reescopado diz que precisar dela e falha da tarefa —, entao a suite nao e instrumento aqui e sozinha estourava o teto de 1.000.000 B (o build recusou com totalBytes 1.169.209 antes desta exclusao). LIMITE DECLARADO: as linhas de exclusao acima que dizem "dependencia estatica APENAS de research/testes/operacao.test.js" herdam a razao da volta 1; na volta 2 esses arquivos ficam de fora simplesmente por nao serem lidos. A corrida de suite que RC-T-159-r2 fez contra o prototipo (182 de 182 pass) esta transcrita dentro do parecer congelado |
+| research/revisoes/ (os demais pareceres) | VOLTA 2 REVISA ESTA LINHA: dois arquivos desta pasta DEIXARAM de ser excluidos e entraram como fonte congelada — RC-T-159 e RC-T-159-r2, que sao o contrato de trabalho desta volta. O resto de research/revisoes/ continua excluido em bloco: nenhum outro parecer tem alvo_entidade T-159, e esta tarefa nao julga entrega de ninguem |
+| research/tarefas/T-159/outbox/codigo/despertar-com-freio.js | 98.716 B, o prototipo do conserto. EXCLUIDO DE PROPOSITO: nenhum dos nove achados pede mudanca nele, o sha256 LF dele ja esta publicado na entrega e conferido pelos dois criticos, e instalar/alterar o conserto e objeto de T-161, nao desta volta. LIMITE DECLARADO: por nao congela-lo, esta volta nao afirma nada novo sobre o interior do prototipo — so repete o que os pareceres mediram sobre ele |
+| research/oportunidades/OP-632-*, research/zeladoria/Z-053-*, research/oportunidades/OP-630-* | itens criados por agente-1 na mesma rodada, a JUSANTE desta entrega. Excluidos por dois motivos: (a) esta tarefa nao pode escrever neles e nao os julga; (b) o que a entrega corrigida precisa dizer sobre eles ja esta escrito, com caminho e linha, dentro dos dois pareceres congelados e do evento 000011. Congela-los convidaria a alargar o escopo para consertar item vizinho |
+| research/tarefas/T-159/eventos/ (os outros 10 eventos) | so os eventos 000010 (reescopo) e 000011 (reabertura) mudam o contrato desta volta; os demais registram a volta 1, cujo desfecho ja esta descrito nos dois pareceres |
+| research/tarefas/T-159/bundle/ da volta 1 | o bundle da volta 1 e SUBSTITUIDO por este build e nao pode ser congelado dentro de si mesmo. Ele continua recuperavel no git: pasta versionada, ultimo commit 773466d4 (autocommit 2026-09-06 11:38:19). A pergunta 10 do revisor-critico foi respondida contra ele nos dois pareceres (RC-T-159 item 8 e RC-T-159-r2 item 10 de "O que nao caiu"), e nenhuma das duas leituras achou exclusao que mudasse a conclusao |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
 
-Total comparado ao teto (`totalBytes`): 937375. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 797416. Limite: 1000000.
+
+## Nota da montagem — volta 2 (acrescentada a mao por `agente-2` DEPOIS do `build`, e declarada como tal)
+
+Esta secao nao foi gerada por `montar-contexto.js build`. Ela existe porque a montagem da volta 2
+encontrou uma deriva que o `build` reporta como `HASH_MISMATCH` e resolve em silencio pelo
+`refresh`, e o papel §7 manda nao silenciar anomalia. Nenhum numero aqui vem de prosa: todos vem
+de `montar-contexto.js build`/`refresh` e de `git log --oneline -1 -- <caminho>`.
+
+**Tres fontes da volta 1 mudaram no disco entre as duas voltas.** O `refresh` atualizou a coluna
+`sha256` do manifesto depois de eu examinar cada mudanca, como manda o §0.1 do papel:
+
+| caminho | sha256 na volta 1 | sha256 congelado agora | ultimo commit |
+|---|---|---|---|
+| `research/ferramentas/despertar.js` | `2430084a1d2428db263f2033563bb9fc3b57f4eba6d654364dc55f2210742140` | `2b9b752ad024ec6d84c480764169b1ed8981e9df407460115a75dc66f048689d` | `2b41bef2` (2026-09-06) |
+| `research/testes/operacao.test.js` | `d40184e69870c3b568cd56644266ca6d69426e22cb007e15330b97fb29636a4a` | nao congelado nesta volta (ver `Exclusoes`) | `ab98f8ba` (2026-09-06) |
+| `research/tarefas/T-127/tarefa.md` | `3690dcb0610a0a4f6455d56ca72668ac2386aeeb798770fde7a092dd9c0710c3` | `c533c1f871a175d067fac11dd1ccc87adda35ea2b084c1350c61981f774d196e` | `46b66b36` (2026-09-06) |
+
+**A que importa e a primeira, e o motor vivo ficou intocado por MIM, nao por todos.** A entrega da
+volta 1 publica `2430084a…` como prova de que `despertar.js` estava intocado; os dois pareceres
+recalcularam esse valor e o confirmaram. Ele continua sendo o hash do arquivo **contra o qual as
+medicoes da entrega rodaram**, e nada nesta volta o altera. O que mudou e que outro ator escreveu
+em `despertar.js` depois: `git diff 82676f17 2b41bef2 -- research/ferramentas/despertar.js` devolve
+`1 file changed, 41 insertions(+), 3 deletions(-)`, e o bloco novo se identifica como `Z-056` —
+duas funcoes novas (`freioDoParecer`, `avisoDoFreio`) e dois campos novos na ordem de bloqueada.
+Nao e desta tarefa, nao foi conferido por mim alem de ler o diff, e **nao** e o conserto de
+`T-159`: o comentario do proprio bloco diz que ele roteia aviso ao diretor na faixa de bloqueada,
+faixa que nenhuma corrida desta entrega mediu.
+
+**Consequencia registrada, e ela e um limite novo da entrega, nao um achado:** quem for reproduzir
+`T-159` hoje pega um `despertar.js` que **nao** e o que a entrega mediu. O bundle congela a versao
+de hoje (`2b9b752a…`) para que a diferenca seja visivel, e a entrega corrigida ganha uma errata
+datada em vez de reescrever o hash publicado — `research/governanca/papeis/agente-cientifico.md`
+§6 e §9.1 mandam preservar os bytes que o pino autentica.
+
+**O que esta nota NAO afirma.** Nao afirma que `Z-056` esteja certo ou errado; nao afirma que ele
+mude qualquer numero da entrega; e nao afirma nada sobre `operacao.test.js`, que esta volta nem
+congelou nem rodou.

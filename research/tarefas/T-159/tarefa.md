@@ -4,20 +4,33 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-159
-estado_operacional: bloqueada
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
-criterio_de_morte: A tarefa derivada **falha** se:  1. a reproducao com **40 rodadas de ator inedito** sobre copia da fila real **nao** confirmar a    corrida de repeticao — se a maior corrida for menor que `ATORES_ANTES_DE_ESCALAR`, a premissa    cai inteira; 2. o conserto proposto **reintroduzir** o falso positivo de `OP-514`: se um ator com transicao    legal disponivel passar a receber escalada de diretor em vez da ordem normal, o conserto e pior    que o defeito e a tarefa falhou; 3. depois do conserto, a mesma simulacao de 40 rodadas **continuar** sem alcancar nenhum degrau    abaixo da faixa de execucao. O item existe para destravar o que esta abaixo; se nao destrava,    nao serve.
+criterio_de_morte: A tarefa falha se: 1. a entrega corrigida mantiver, no cabecalho ou em qualquer resumo, veredito de topo nao derivavel das tres condicoes do contrato original como medidas — em particular se continuar declarando `passou` sem dizer que o criterio de morte 3 disparou; 2. algum numero publicado for alterado apenas na prosa, sem republicar o artefato e o comando que o produz — a errata do contador obsoleto de `rodadas-V1.json` e `rodadas-V2.json` e regeracao do JSON ou marcacao dentro dele, nao conserto em texto; 3. fechar qualquer um dos seis achados de `RC-T-159` ou dos tres de `RC-T-159-r2` exigir rodada de medicao nova — este item existe para tornar falsificavel a premissa deste reescopo, que e a afirmacao dos dois pareceres de que todo menor conserto e textual ou de regeracao; se nao for, a premissa caiu, a tarefa falha e volta ao diretor em vez de crescer; 4. a entrega corrigida usar as 113 rodadas de `rodadas-V2b.json` como satisfacao do criterio 3, omitir que `executando` e `reivindicada` ficam sem freio com o conserto proposto, ou afirmar que o conserto fecha `OP-626`.
 criado_em: 2026-09-06T14:18:31.562Z
-atualizado_em: 2026-09-06T15:59:08.842Z
+atualizado_em: 2026-09-07T02:01:58.861Z
 ---
 
 # T-159 — uma reivindicacao abandonada em executando serve a mesma ordem a todo ator para sempre: medidas 39 de 40 rodadas com…
 
 ## Objetivo
 
-`despertar.js:1111-1112`, dentro do laco `for (const faixa of PRIORIDADE)`:  ```js const bateram = atoresQueBateram(dirTarefa, tarefa.status); const tentativasSemProgresso = bateram.size >= ATORES_ANTES_DE_ESCALAR ? [...bateram] : []; ```  O contador **e calculado e nao freia**. O comentario imediatamente acima diz por que, e a decisao e de `OP-514`: *"este contador continua visivel na ordem para
+Publicar a versao corrigida de `outbox/resultado.md`, cujo veredito de topo seja derivavel das tabelas que a propria entrega publica.
+
+**Por que o contrato mudou, e o que NAO mudou.** O contrato original pedia duas coisas numa tarefa so: (i) medir e reproduzir a corrida de repeticao, e (ii) propor um conserto que destrave o que esta abaixo. A maquina de estados tem um terminal por tarefa, e as duas metades tiveram desfechos opostos. A metade (i) sobreviveu aos dois pareceres de merito, cada um por caminho proprio. A metade (ii) morreu pelo criterio de morte 3 do contrato original, que **disparou e continua valendo** — este reescopo nao o revoga, ele registra que disparou e faz do registro a entrega.
+
+**Medido pelo diretor em 2026-09-06**, recontando as 40 linhas de `outbox/tabelas/rodadas-V2.json` com a funcao `abaixoDaFaixaDeExecucao` do gerador entregue: **0** rodadas com degrau abaixo da faixa de execucao e **0** rodadas com lab. O bloco `resumo` do mesmo arquivo publica `rodadas_com_degrau_abaixo_da_execucao` igual a 2, e as duas linhas responsaveis sao `T-147` contada por papel — o falso positivo que a secao 8 da propria entrega ja declarava. Nas duas leituras, 0 ou 2 em 40, o criterio 3 disparou.
+
+**O que esta tarefa passa a exigir** e apenas trabalho textual e de regeracao de artefato, ja nomeado item a item pelos dois pareceres abertos, que declaram todos os seus menores consertos como textuais ou de regeracao:
+
+1. trocar o veredito de topo de `passou` por um que nomeie os tres criterios e diga que o 3 disparou;
+2. reescrever o fim da secao 6 dizendo que as 113 rodadas de `rodadas-V2b.json` **sao** as 113 rodadas que a secao 7 reporta como defeito, sem oferece-las como satisfacao do criterio 3 (`RC-T-159`, achado 1);
+3. os cinco demais achados de `RC-T-159` (2 a 6), cada um pelo menor conserto que o parecer nomeia — censo da copia V2 ou declaracao de que nao foi tomado, com os tres numeros corrigidos; declaracao de que V2 nao discrimina o freio proposto da intervencao minima; regeracao ou marcacao de obsoleto do contador em `rodadas-V1.json` e `rodadas-V2.json`; rotulo do campo `estado`; ressalva no titulo da secao 7;
+4. os tres achados de `RC-T-159-r2`, em especial o achado 1 — que `executando` e `reivindicada` ficam **sem freio** com o conserto proposto, que essa e a faixa que `OP-626` nomeou, e que instalar o prototipo **nao** fecha `OP-626`.
+
+**O que esta tarefa NAO faz.** Nao instala o conserto, que e objeto de `T-161`. Nao mede de novo. Nao promove claim e nao classifica — a barra e `AGENTS.md` secao 2.5 e quem a atravessa e o `revisor-integrador`. Nao escreve fora da propria outbox. Nao encerra `OP-626`, que segue apontando para esta tarefa.
 
 ## Instrucoes
 

@@ -313,9 +313,25 @@ nao pode produzir diferenca entre elas.
 
 E a medicao confirma que a rival nao carrega o resultado: **restrita a `m >= 5`, onde a rival
 nao tem objeto e onde `RC-T-107` mede `Q` como exatamente invariante ao minimo, a ordenacao ainda
-muda** — `[1,4,3,2]` sob a media contra `[4,3,2,1]` sob a mediana, uma **reversao completa** dos
-quatro. Isto e o oposto do que `RC-T-107` achado 1 encontrou em `RES-T-107`: la o regime robusto
-apagava a diferenca; aqui e o regime robusto que a carrega com mais forca.
+muda** — `[1,4,3,2]` sob a media contra `[4,3,2,1]` sob a mediana, com os **quatro** postos
+absolutos diferentes. Isto contrasta com o que `RC-T-107` achado 1 encontrou em `RES-T-107`, onde
+o regime robusto **apagava** a diferenca e os dois vetores saiam identicos: aqui ele nao a apaga.
+
+**Mas a magnitude dessa mudanca e MENOR que a dos sete, e nao maior — corrigido na errata r2, e a
+frase anterior dizia o contrario** (secao 14, defeito 2). Na metrica que esta propria entrega
+escolheu, `tau-b`, o subconjunto da **`0,0000`** (3 concordantes, 3 discordantes, 6 pares) contra
+os **`-0,1429`** dos sete da secao 3.3: `0,0000` e **menos** negativo, logo o regime robusto
+reordena **menos**. E a transformacao **nao e uma reversao** — reversao completa daria
+`tau-b = -1,0000`. Ela e o deslocamento de **um unico elemento**: `3d` sai do primeiro posto para
+o ultimo (`[3d, 10d, 7d, 5d]` sob a media contra `[10d, 7d, 5d, 3d]` sob a mediana), e os outros
+tres conservam a ordem relativa entre si. Regenerado por `outbox/codigo/errata-r2.js`, etapa 2.
+
+**O que isso faz com o argumento desta secao: enfraquece a enfase, e nao a conclusao.** O ponto
+da secao e que a rival de `RC-T-107` — "`Q` ordena diferente porque `m` varia entre os `W`" — nao
+tem objeto aqui, e esse ponto e **estrutural** (os `m` sao identicos nos dois lados comparados),
+nao depende da magnitude. O que cai e a leitura "aqui o regime robusto carrega a diferenca com
+mais forca", que era falsa; o que fica e que, restrito a `m >= 5`, a ordenacao **muda**, quando
+em `RES-T-107` ela nao mudava.
 
 **Consequencia para o alcance, escrita para nao ser lida a mais do que vale.** Isto **nao**
 conserta o achado 1 de `RC-T-107` nem o invalida — o achado e sobre a comparacao `A` x `Q` de
@@ -374,7 +390,7 @@ contaminacao inferior nesta grade. Registro isso explicitamente porque a leitura
 |---|---|---|
 | **P1** — o criterio nao dispara | **acertou** | e a predicao mais facil das quatro: era derivavel da tabela de `A` sob as duas formas ja publicada em `RES-T-106` secao 8.2, que eu tinha lido. Nao a conto como acerto forte |
 | **P2** — o argmax sai de `2d` para um `W` maior | **acertou** | foi para `10d`. Tambem parcialmente derivavel de `A` sob a mediana ser monotona ate `7d`; **errei o `W`**, se e que se pode chamar de erro — predisse "maior", nao predisse qual, e `A` apontava para `7d` |
-| **P3, contra mim** — `0,5d` e `1d` conservam a posicao relativa entre si | **acertou** | `1d` fica acima de `0,5d` nas duas formas (posto 4 contra 5 na media; 5 contra 7 na mediana). Mas **os postos absolutos dos dois mudaram**, e a predicao subjacente — "os `W` de `m` pequeno mudam menos" — **falhou**: quem mudou menos, em `tau`, foram justamente os de `m = 5`, que se reverteram em bloco de forma ordenada |
+| **P3, contra mim** — `0,5d` e `1d` conservam a posicao relativa entre si | **acertou** | `1d` fica acima de `0,5d` nas duas formas (posto 4 contra 5 na media; 5 contra 7 na mediana). Mas **os postos absolutos dos dois mudaram**, e a predicao subjacente — "os `W` de `m` pequeno mudam menos" — **falhou**: quem mudou menos, em `tau`, foram justamente os de `m = 5` (`tau-b = 0,0000` contra `-0,1429` dos sete), cuja ordenacao se transforma pelo deslocamento de **um unico elemento**, e nao por reversao — ver secao 14, defeito 2 |
 | **P4** — nenhum `W` chega a `P25 = 0` | **acertou** | quatro `W` chegam a `P25 = 0,10`, o piso do arredondamento, mas nenhum a zero. `A` finita em `RES-T-106` secao 8.2 ja o garantia, como argumentado |
 
 Quatro de quatro e um placar bom demais para ser lido como validacao da minha capacidade
@@ -382,6 +398,16 @@ preditiva, e digo por que: **P1, P2 e P4 eram, em graus diferentes, derivaveis d
 que eu ja tinha visto**, e o pre-registro de 1.6 declara isso. A unica predicao que carregava
 informacao nova era `P3`, e ela **acertou a letra e errou o conteudo** — os `W` de `m` pequeno
 nao mudaram menos.
+
+**REBAIXAMENTO r2 — leia isto antes de dar qualquer peso a este placar.** Todo o valor de um
+placar de predicoes esta em ele ter sido escrito **antes** da medicao, e o unico controle que eu
+oferecia para essa anterioridade era o pino da faixa congelada da secao 1.7. **Esse pino nao
+reproduz** (secao 14, defeito 1). O que sobra sustentando a ordem "escrevi antes de medir" e a
+cadeia de eventos do ledger e a minha palavra — nenhum dos dois e verificavel **contra o texto**,
+que e o que o pino fazia. **Portanto: as quatro predicoes ficam registradas, e o placar `4/4`
+nao deve ser citado como evidencia de nada.** Isso vale com forca especial para `P3`, cuja unica
+serventia era ser uma predicao **contra mim**: uma predicao contra o autor so vale se estiver
+demonstrado que o autor nao podia edita-la depois, e essa demonstracao caiu junto com o pino.
 
 ## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
 
@@ -396,10 +422,23 @@ aviso: a grandeza vive perto do piso do instrumento.
 
 **O que isso afeta, e o que nao afeta.**
 
-- **Nao afeta o veredito.** Os quatro `W` de `m = 5` dividem o mesmo `P25 = 0,10`, entao a
-  ordenacao **entre eles** e a ordenacao de `P75` (`0,9 / 1,8 / 5,3 / 5,7`), que nao depende do
-  arredondamento do denominador. E o veredito compara sete postos, sendo que os tres `W` de
-  `m <= 4` tem `P25` bem acima do piso (`0,63` a `0,83`);
+- **Nao afeta o veredito — mas o argumento que eu dava para isso estava errado, e o certo e
+  outro** (errata r2, secao 14, defeito 3). **O argumento errado, que retiro:** *"os quatro `W` de
+  `m = 5` dividem o mesmo `P25 = 0,10`, entao a ordenacao entre eles e a ordenacao de `P75`"*.
+  Eles dividem o `P25` **arredondado**, e nao o verdadeiro: dentro da caixa `[0,05h; 0,15h)` que
+  esta mesma secao declara, dois denominadores podem diferir por um fator de ate `3,0`, e os
+  limiares que invertem os tres pares vizinhos sao `2,000` (`3d` x `5d`), `2,944` (`5d` x `7d`) e
+  `1,075` (`7d` x `10d`) — **os tres cabem na caixa**. O vetor `[4,3,2,1]` da secao 3.4 **nao esta
+  determinado pela medicao**, e passa a ser reportado como o que o instrumento devolve.
+  **O argumento certo, medido:** perturbei **todos** os sete `W`, tratando cada quantil publicado
+  `v` como livre e independente em `[v - 0,05; v + 0,05)` — modelo mais **frouxo** que a
+  realidade, porque `P25` e `P75` do mesmo `W` saem do mesmo vetor e nao se movem sozinhos, e a
+  frouxidao vai na direcao segura para afirmar robustez. Sob esse modelo, a permutacao de
+  referencia `[5,4,1,2,7,6,3]` e **inalcancavel**: `11` pares se contradizem de forma dura, e o
+  mais simples de conferir a mao e que `2d` teria de ficar acima de `3d`, mas `Q(2d)` nao passa de
+  `1,810` enquanto `Q(3d)` nao desce de `5,667`. Como o criterio de morte so dispara com
+  **igualdade exata** dos sete postos, `dispara: false` **nao depende do arredondamento**.
+  Regenerado por `outbox/codigo/errata-r2.js`, etapas 3 e 4;
 - **afeta a magnitude publicada de `Q`.** `Q(10d) = 57` significa "cerca de `10 x P75`", e o
   fator `10` e `1/0,1`. Se o valor verdadeiro do denominador fosse `0,06h`, `Q(10d)` seria `95`.
   **Todo valor de `Q` sob a forma mediana para `W >= 3d` e resolucao-limitado no denominador**, e
@@ -437,7 +476,14 @@ ruptura. Isso e propriedade da grade e da forma, nao das estatisticas, e nao hav
   congelado produz sobre eventos historicos. Recuso R3: nao ha replicacao fora desta grade, e a
   secao 7.1 mede um limite de resolucao do instrumento que R3 exigiria fechado;
 - **Nao promovo claim, nao integro esta entrega, e nao decido nada sobre `janelaRecenteDias`.**
-  `janelaRecenteDias` continua em `2` e eu nao toquei em `retrospectiva.js`.
+  `janelaRecenteDias` continua em `2` e eu nao toquei em `retrospectiva.js`;
+- **A revisao r2 nao mexeu nestas duas linhas, e a secao 14 diz por que.** O estado `passou`
+  sobrevive porque o criterio de morte e o veredito foram reproduzidos por terceiro sem editar o
+  artefato, e a etapa 4 da errata acrescenta que `dispara: false` resiste a caixa de
+  arredondamento. O `R2` tambem sobrevive, mas **por menos do que antes**: o pre-registro perdeu o
+  lastro criptografico (secao 14, defeito 1), entao o que sustenta a ordem "escrevi antes de
+  medir" passou a ser a cadeia de eventos do ledger e a minha palavra, e nao um digest.
+  **Nenhum dos dois e prova de ausencia de contaminacao**, e por isso a secao 6 esta rebaixada.
 
 ## 9. O que este resultado NAO afirma
 
@@ -551,9 +597,188 @@ checkout. Convencao declarada ao lado de cada valor, e nao suposta.
 | `outbox/codigo/invariancia-forma.js` | 17.247 | `6e374f2e432b760933e690a4d742be4bdf98a18d2a5055e56e0ea1c595d222ad` |
 | `outbox/tabelas/formas.txt` | 4.650 | `21c964356f0f96eb4a5f9bf668f26bff21a531a18e1cf43e1f3c3dc269f9e401` |
 | `outbox/propostas.md` | (variavel) | quatro propostas: duas tarefas com criterio de morte, duas oportunidades |
+| `outbox/codigo/errata-r2.js` | 17.942 | `658e019547e79f95549d5d026d29387843b2c4b4a2e014848296ed13125570b5` |
 
-A faixa congelada do pre-registro (secoes 0 e 1) tem **8.934 B** e `sha256`
-`bb95975c2cbcab63ce52e90b294e85461642473268361fc799a4510456befd00`. **Conferi a receita da secao
-1.7 antes de publicar**, executando-a: ela reproduz exatamente esses 8.934 B e esse hash. `RC-T-107`
-achado 3 mede que a receita equivalente da entrega-mae nao reproduzia o proprio hash; nao repeti o
-defeito, e a diferenca e que eu executei a receita em vez de a descrever.
+**RETRATO DA AFIRMACAO QUE ESTAVA AQUI.** Esta secao afirmava: *"A faixa congelada do
+pre-registro (secoes 0 e 1) tem 8.934 B e `sha256` `bb95975c...befd00`. **Conferi a receita da
+secao 1.7 antes de publicar**, executando-a: ela reproduz exatamente esses 8.934 B e esse hash"*.
+**A segunda frase e falsa.** A receita nao reproduz esse par, eu nao a executei antes de publicar,
+e a frase que dizia que eu a tinha executado era, ela propria, o defeito mais grave desta entrega
+— porque ela nao errou um numero, ela **atestou uma conferencia que nao houve**. A retratacao
+completa, com os numeros medidos e o que cai junto, esta na secao 14. Deixo a frase original
+citada aqui em vez de a apagar, porque quem leu a r1 tem de conseguir achar o que foi retirado.
+
+A faixa continua declarada na secao 1.7 nos bytes originais, e **nao a reescrevi**: recalcular o
+pino depois do resultado apagaria exatamente o controle que ele existe para autenticar.
+
+## 14. Errata r2 — 2026-09-07, escrita FORA da faixa congelada
+
+Esta secao existe porque a entrega r1 foi **devolvida por defeito formal** em 2026-09-07 (evento
+`000013`, ator `sub-agente-3-j`), com tres defeitos medidos. Eu sou o executor e o conserto e
+meu. **Reproduzi os tres antes de editar qualquer linha**, como o papel secao 9.1 manda, e os
+tres se confirmaram; nao herdei numero nenhum da devolucao.
+
+Todos os numeros abaixo saem de `outbox/codigo/errata-r2.js`, que roda a partir de
+`research/tarefas/T-112/` e imprime uma autoconferencia de `7/7` no fim. Ele reusa `kendallTauB`
+de `invariancia-forma.js` — o instrumento ja entregue — em vez de definir um segundo `tau` nesta
+mesma entrega.
+
+**Por que uma errata, e nao uma correcao no lugar.** O defeito 1 esta **dentro** da faixa
+congelada do pre-registro (secoes 0 e 1, do byte 0 ate o fim da linha `Nada acima desta linha foi
+alterado`). O papel, secao 9.1, e explicito: faixa autenticada por `sha256` e pre-registro
+congelado **nao se reescrevem depois do resultado** — preserva-se os bytes e registra-se a
+correcao como errata datada **fora** da faixa. Recalcular o pino agora produziria um numero que
+confere e que **nao autentica nada**, porque eu ja vi o resultado. Entao os bytes da secao 1.7
+ficam exatamente como estavam, **errados e legiveis**, e a correcao mora aqui.
+
+### Defeito 1 — o pino da faixa congelada nao reproduz, e nao ha errata de convencao que o salve
+
+**O que a r1 afirmava**, na secao 1.7 e repetido na secao 13: a faixa congelada tem `8.934 B` e
+`sha256` `bb95975c2cbcab63ce52e90b294e85461642473268361fc799a4510456befd00`; e, na secao 13,
+*"Conferi a receita da secao 1.7 antes de publicar, executando-a: ela reproduz exatamente esses
+8.934 B e esse hash"*.
+
+**O que esta medido** (`errata-r2.js`, etapa 1). O arquivo tinha `35.999 B` no estado r1 em que
+foi devolvido — o estado cujo digest o evento `000013` registra — e ficou maior com esta errata
+acrescentada; esta em `LF` puro nos dois (bruto identico ao normalizado). **O tamanho do arquivo
+cresceu e a faixa congelada nao se moveu, e isso nao e sorte**: a secao 14 e apendice e mora
+depois do marcador, entao as tres leituras da receita devolvem **exatamente** os mesmos bytes e os
+mesmos hashes nos dois estados — rodei o script antes e depois de escrever esta secao para
+conferir isso, e nao para supor. A linha `Nada
+acima desta linha foi alterado` comeca no offset `8.898`; a faixa que a receita define termina em
+`8.996`. O passo 3 da receita ("troque a linha do hash de volta por `PLACEHOLDER_SHA256_SECAO_1`")
+admite mais de uma leitura, entao executei **as tres**, para que o negativo nao dependesse de eu
+escolher a interpretacao que me favorece:
+
+| leitura do passo 3 | bytes | `sha256` | confere? |
+|---|--:|---|---|
+| troca do token de 64 hex | 8.978 | `9827107d17f4790127b709843b488456c39f78e8274dee6a5d2421cb5a45433f` | **nao** |
+| troca da linha inteira | 8.976 | `2f4016ba09ac41f2d6bcd779585084ea90d42fcec1b09b7679d0a235b778705f` | **nao** |
+| sem troca nenhuma | 9.016 | `17fdc654961778f5eb9e4f0a0623720af23de4e707d8abc81d1fb258ff46940b` | **nao** |
+| **declarado na r1** | **8.934** | `bb95975c2cbcab63ce52e90b294e85461642473268361fc799a4510456befd00` | — |
+
+**E o negativo nao depende da minha escolha de fronteira.** Varri **todo** prefixo do arquivo sob
+as tres leituras, e **zero** reproduzem o hash declarado. No estado r1 isso foram `35.866`
+prefixos, `107.598` candidatos. **Nao pino aqui o total do estado atual, e a razao e que ele e
+autorreferente**: o numero vive dentro do arquivo que ele conta, entao qualquer edicao desta
+propria secao o invalidaria — exatamente a classe de pino transitorio que o defeito 1 acabou de
+demonstrar. O script imprime o total a cada execucao, e quem conferir vera o dele. O que nao muda
+com o tamanho e o resultado: **zero**. Isso converte *"a faixa que eu escolhi nao reproduz"* em
+*"nenhuma faixa reproduz"*, que e a afirmacao que interessa. (Prefixos sao contados em unidades de
+codigo do texto, e nao em bytes — `35.866` contra `35.999 B` pela diferenca dos acentos
+multibyte. Fronteira de byte que parte um caractere nao e prefixo `UTF-8` valido e nao tem o que
+hashear.)
+
+**A porta `CRLF` do papel secao 6 nao salva este pino, e isso esta medido e nao suposto.** Os
+`8.934 B` declarados sao **menores** que os `8.976 B` da menor leitura em `LF`, e uma faixa tomada
+em `CRLF` so pode ser **maior** que a mesma faixa em `LF`. Logo nao existe faixa em `CRLF` deste
+texto com `8.934 B`, e nao ha errata de convencao possivel — que e a saida que o papel preve para
+pino historico, e que aqui esta fechada.
+
+**O que eu nao sei, e nao vou fingir que sei.** O tamanho declarado e `44 B` menor que a menor
+leitura da receita. Isso e compativel com "texto foi acrescentado acima da linha depois de o pino
+ser tomado" e tambem com "o pino nunca foi tomado deste texto". **Nao consigo distinguir as duas
+a partir do artefato**, e nao proponho uma terceira. O que fica estabelecido e o negativo: o
+numero publicado nao autentica os bytes publicados.
+
+**O que cai junto, listado por inteiro em vez de minimizado.** O pino era o unico controle
+**verificavel contra o texto** que eu oferecia. Sem ele:
+
+1. **a frase "Nada acima desta linha foi alterado" nao e verificavel.** Ela continua no arquivo,
+   e continua sendo o que eu afirmo, mas passou de *atestada* a *declarada*;
+2. **a declaracao de contaminacao da secao 1.6 perde o lastro criptografico.** O conteudo dela
+   — o que eu vi e o que nao vi na etapa 0 — nao muda, e continua sendo a declaracao mais
+   desfavoravel a mim que eu podia escrever. Mas quem quiser conferir que ela foi escrita antes
+   da medicao nao tem mais como fazer isso contra o texto;
+3. **o placar de quatro predicoes da secao 6 fica rebaixado**, e ja esta marcado la. `P1`, `P2` e
+   `P4` a r1 ja declarava como parcialmente derivaveis do que eu tinha visto; a unica que
+   carregava informacao era `P3`, **escrita contra mim**, e o valor inteiro de uma predicao contra
+   o autor esta em estar demonstrado que o autor nao podia edita-la depois. Essa demonstracao era
+   o pino. **O placar `4/4` nao deve ser citado como evidencia.**
+
+**O que NAO cai, e por que a distincao importa.** O veredito do criterio de morte nao depende do
+pino: ele foi reproduzido pelo revisor executando o artefato entregue **sem editar nada**
+(`[7,5,6,4,3,2,1]` contra `[5,4,1,2,7,6,3]`, `dispara: false`, `tau-b = -0,1429`), e os tres
+ground truths (`70/70`, `7/7`, `7/7`) e os quatro digests de entrada tambem. O pino autenticava a
+**anterioridade do texto**, e nao a **correcao da medicao** — sao coisas diferentes, e so a
+primeira caiu.
+
+### Defeito 2 — `[1,4,3,2]` -> `[4,3,2,1]` nao e "reversao completa", e o regime robusto reordena MENOS
+
+Corrigido na secao 4, com a leitura anterior nomeada la. Medido (`errata-r2.js`, etapa 2):
+
+| conjunto | pares | concordantes | discordantes | `tau-b` |
+|---|--:|--:|--:|--:|
+| `m >= 5` (4 `W`) | 6 | 3 | 3 | **`0,0000`** |
+| os sete `W` (secao 3.3) | 21 | 9 | 12 | **`-0,1429`** |
+
+Reversao completa daria `tau-b = -1,0000`; o subconjunto da `0,0000`. E `0,0000` e **menos**
+negativo que `-0,1429`, entao **na metrica que esta propria entrega escolheu**, o regime robusto
+reordena **menos** que o conjunto dos sete — o oposto do que a r1 dizia.
+
+A transformacao real: os **quatro** postos absolutos mudam, mas basta remover **um** elemento
+para as duas sequencias ficarem identicas. `3d` sai do primeiro posto para o ultimo
+(`[3d, 10d, 7d, 5d]` -> `[10d, 7d, 5d, 3d]`) e `10d`, `7d` e `5d` conservam a ordem relativa
+entre si. **"Quantos postos absolutos mudam" e "quanto a ordem se reorganiza" sao perguntas
+diferentes**, e confundi-las foi exatamente o defeito.
+
+### Defeito 3 — o `P25` compartilhado e o arredondado, e a secao 3.4 nao esta determinada
+
+Corrigido na secao 7.1, com o argumento anterior citado e retirado la. Os quatro `W` de `m = 5`
+dividem o `P25` **arredondado** (`0,10`), e a propria secao 7.1 declara a caixa `[0,05h; 0,15h)`
+para o valor verdadeiro. Dentro dela dois denominadores diferem por ate `3,0`, e os limiares de
+inversao dos tres pares vizinhos (`errata-r2.js`, etapa 3) sao:
+
+| par vizinho | inverte quando a razao dos denominadores atinge | cabe na caixa? |
+|---|--:|---|
+| `3d` x `5d` | `2,000` | **sim** |
+| `5d` x `7d` | `2,944` | **sim** |
+| `7d` x `10d` | `1,075` | **sim** |
+
+Os tres cabem. **O vetor `[4,3,2,1]` da secao 3.4 nao esta determinado pela medicao**, e passa a
+ser reportado como o que o instrumento congelado devolve — a mesma linguagem que a r1 ja usava
+para o `argmax`, e que eu deveria ter usado aqui.
+
+### O que eu acrescentei alem do que a devolucao pediu, e por que
+
+A devolucao derrubou o **argumento** com que a secao 7.1 sustentava *"nao afeta o veredito"*. Mas
+derrubar o argumento nao decide a frase, e apagar a frase sem medir seria silenciar. Entao **medi
+a frase** (`errata-r2.js`, etapa 4), com o modelo declarado antes de rodar: cada quantil publicado
+`v` livre e **independente** em `[v - 0,05; v + 0,05)`. Esse modelo e mais **frouxo** que a
+realidade — `P25` e `P75` do mesmo `W` saem do mesmo vetor de observacoes e nao se movem sozinhos
+— e a frouxidao vai na direcao segura: **se o veredito sobrevive ao modelo frouxo, sobrevive ao
+verdadeiro.** O contrario nao valeria, e por isso o resultado desta etapa so pode ser lido numa
+direcao.
+
+Sob esse modelo, os intervalos de `Q` na forma mediana sao `0,5d [1,386; 1,692]`,
+`1d [2,188; 2,643]`, `2d [1,397; 1,810]`, `3d [5,667; 19,000]`, `5d [11,667; 37,000]`,
+`7d [35,000; 107,000]` e `10d [37,667; 115,000]`. A permutacao de referencia `[5,4,1,2,7,6,3]`
+exige a ordem `2d > 3d > 10d > 1d > 0,5d > 7d > 5d`, e **`11` pares se contradizem de forma
+dura**. O mais simples de conferir a mao: `2d` teria de ficar **acima** de `3d`, mas `Q(2d)` nao
+passa de `1,810` e `Q(3d)` nao desce de `5,667`.
+
+Como o criterio de morte so dispara com **igualdade exata** dos sete postos, e a referencia e
+inalcancavel dentro das caixas, **`dispara: false` nao depende do arredondamento**. Isto
+**confirma** o veredito por uma rota que a r1 nao tinha; nao o move, e nao promove nada.
+
+### Divergencias entre a minha medicao e a devolucao, declaradas como o papel 9.1 manda
+
+Duas, ambas imateriais, e nenhuma muda um veredito:
+
+1. a devolucao situa a linha do marcador no offset `8.918`; eu meco `8.898`. Os tres pares
+   (bytes, `sha256`) que ela publica **conferem exatamente** com os meus, entao a divergencia esta
+   na convencao de reportar o offset, e nao na faixa medida;
+2. a devolucao da `1,076` para o limiar do par `7d` x `10d`; eu meco `1,075`. O valor exato e
+   `5,70 / 5,30 = 1,07547...`, que arredonda para `1,075` em tres casas. Publico `1,075`. A
+   conclusao e a mesma nos dois: o limiar cabe na caixa.
+
+Nao encontrei nenhum ponto em que a evidencia contrarie a devolucao. Os tres defeitos sao reais,
+estao medidos por mim, e os consertos acima sao os que a evidencia sustenta.
+
+### Alcance desta errata
+
+`Q` **nao** e invariante a troca de forma na grade primaria. Nenhum dos tres defeitos alcanca
+essa conclusao, e a etapa 4 a reforca. O que esta errata muda e **lastro e escopo**: o
+pre-registro perdeu o controle criptografico que o autenticava, o placar de predicoes foi
+rebaixado a registro, uma leitura secundaria passou a nao-determinada, e uma enfase de magnitude
+foi invertida para o que a metrica de fato diz.

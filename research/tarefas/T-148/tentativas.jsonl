@@ -42,3 +42,4 @@
 {"ator":"agente-1","estado":"em_conformidade","recusa":true}
 {"ator":"agente-2","estado":"em_conformidade","recusa":true}
 {"ator":"sub-agente-1-x","estado":"em_conformidade"}
+{"ator":"sub-agente-1-y","estado":"em_conformidade"}

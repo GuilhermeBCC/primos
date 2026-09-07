@@ -1,5 +1,35 @@
 {
  "resumo": {
+  "errata_volta_2": {
+   "data": "2026-09-07",
+   "autor": "agente-2",
+   "motivo": "RC-T-159 achado 4",
+   "campo_obsoleto": "rodadas_com_degrau_abaixo_da_execucao",
+   "valor_publicado_preservado": 2,
+   "valor_correto": 0,
+   "por_que_o_valor_publicado_esta_errado": "este arquivo foi gerado pela PRIMEIRA versao de medir-rodadas.js, que contava 'degrau abaixo da faixa de execucao' por PAPEL da ordem (diretor, curador, planejador). A versao entregue conta por ESTADO servido, na funcao abaixoDaFaixaDeExecucao. As duas linhas responsaveis pela diferenca sao i=35 e i=36, ambas T-147, papel diretor, estados contexto_pendente e montando_contexto — dois estados DENTRO da faixa de execucao. T-147 tem diretor como papel EXECUTOR; contar por papel a marcava como se a selecao tivesse alcancado um degrau abaixo, e nao alcancou.",
+   "por_que_o_valor_errado_NAO_foi_sobrescrito": "os bytes originais deste arquivo estao citados por sha256 em tres lugares que nao se reescrevem: RC-T-159 achado 4, RC-T-159-r2 item 8 de 'O que nao caiu' e o evento 000010 de T-159 (campo fonte_sha256). Apagar o 2 apagaria o objeto que os tres conferiram. O campo fica como esta e esta errata fica ao lado dele.",
+   "por_que_o_ARQUIVO_NAO_foi_regerado": "regerar exigiria rodar despertar de novo, e (a) o criterio de morte 3 do contrato reescopado de T-159 diz que precisar de medicao nova faz a tarefa falhar; (b) a raiz desta corrida era uma copia em scratchpad que NAO existe mais (ver resumo.root); (c) a fila viva mudou desde 2026-09-06, entao uma corrida nova produziria OUTRO dataset com o mesmo nome de arquivo, trocando a evidencia por baixo dos dois pareceres. RC-T-159 achado 4 oferece as duas saidas ('regerar as duas tabelas ... ou marcar o campo como obsoleto dentro do proprio JSON') e esta e a segunda.",
+   "comando_que_reproduz_o_valor_correto": "node research/tarefas/T-159/outbox/codigo/recontar-degraus.js rodadas-V2.json",
+   "o_que_o_comando_faz": "le as 40 linhas deste mesmo arquivo e reaplica abaixoDaFaixaDeExecucao, exportada por outbox/codigo/medir-rodadas.js. Nao roda despertar, nao copia fila, nao escreve ledger.",
+   "sha256_lf_antes_desta_errata": "2877e5bb964e8cd6dabd09342cd80ce9c6a27e35908db64379ffd591e61c5cb3",
+   "bytes_de_linhas_inalterados": true,
+   "outros_campos_conferidos_e_sem_divergencia": [
+    "rodadas",
+    "ordens_distintas",
+    "maior_corrida_da_mesma_ordem",
+    "rodadas_sem_ordem",
+    "rodadas_que_alcancaram_lab",
+    "rodadas_com_reserva_recusada"
+   ],
+   "grandezas_de_pasta_que_este_resumo_NAO_publica_e_que_RC_T_159_pede": {
+    "pastas_distintas_servidas": 27,
+    "pastas_distintas_que_transicionaram": 25,
+    "rodadas_de_transicao_efetivada": 37,
+    "pares_tarefa_papel_estado_distintos": 39,
+    "nota": "ordens_distintas conta o par (tarefa|papel|estado), e `estado` e o estado DEPOIS da transicao — por isso 39 pares para 27 pastas. Ver RC-T-159 achados 2 e 5. Recomputadas pelo mesmo comando acima."
+   }
+  },
   "motor": "freio",
   "root": "C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh-projects-javascript-primos/46e8967e-2208-4b0f-bdc7-318bb1f7e944/scratchpad/V2-research/tarefas",
   "rodadas": 40,

@@ -1,0 +1,108 @@
+==============================================================================
+T-109 -- reconferencia independente da DIRECAO (sobe/desce) dos 15 da classe I
+==============================================================================
+Python 3.14.7
+lado (A) por Legendre/soma de digitos, SEM math.comb e SEM divisao repetida
+mutantes RETRANSCRITOS a mao, NAO importados de enumeracao-mutantes.py
+sobe = (r > a), desce = (r < a), contados so sobre pares TERMINANTES
+faixa n de 201 a 2000, todo k, primos [7, 11], CAP = 64
+
+[1] GROUND TRUTH -- Legendre/digitos contra math.comb + divisao repetida
+    v_7 (C( 200, 100)): Legendre  0, divisao  0  CONFERE
+    v_11(C( 200, 100)): Legendre  1, divisao  1  CONFERE
+    v_7 (C( 243,   6)): Legendre  1, divisao  1  CONFERE
+    v_11(C( 243,   6)): Legendre  2, divisao  2  CONFERE
+    v_7 (C( 240,  10)): Legendre  1, divisao  1  CONFERE
+    v_11(C( 240,  10)): Legendre  1, divisao  1  CONFERE
+    v_7 (C(1000, 500)): Legendre  0, divisao  0  CONFERE
+    v_11(C(1000, 500)): Legendre  0, divisao  0  CONFERE
+    v_7 (C(2000,1000)): Legendre  2, divisao  2  CONFERE
+    v_11(C(2000,1000)): Legendre  2, divisao  2  CONFERE
+    v_7 (C(1729,  42)): Legendre  2, divisao  2  CONFERE
+    v_11(C(1729,  42)): Legendre  2, divisao  2  CONFERE
+    -> as duas rotas concordam
+
+[2] PASSADA -- 17 alvos x 2 primos
+    ... n =  400  (1.6 s)
+    ... n =  800  (8.4 s)
+    ... n = 1200  (19.7 s)
+    ... n = 1600  (36.9 s)
+    ... n = 2000  (59.5 s)
+    tempo de parede: 59.5 s
+    pares por primo: 1982700
+
+[3] DIRECAO DA DIVERGENCIA, por alvo e por primo
+    sobe = pares em que o mutante SUPERESTIMA (r > a)
+    desce = pares em que o mutante SUBESTIMA  (r < a)
+    a identidade sobe + desce + estouro = div e conferida linha a linha
+
+    id    p           div        sobe       desce     estouro    id_ok
+    ------------------------------------------------------------------
+    V1    7        227143           0      227143           0      sim
+    V1    11       154880           0      154880           0      sim
+    V5    7        397747           0      397747           0      sim
+    V5    11       284130           0      284130           0      sim
+    E6    7        216678      216678           0           0      sim
+    E6    11       147785      147785           0           0      sim
+    T10   7         27804           0       27804           0      sim
+    T10   11         6600           0        6600           0      sim
+    T11   7         34339           0       34339           0      sim
+    T11   11        14630           0       14630           0      sim
+    T12   7        721182           0      721182           0      sim
+    T12   11       658132           0      658132           0      sim
+    E3    7        227143           0      227143           0      sim
+    E3    11       154880           0      154880           0      sim
+    C2    7        227143           0      227143           0      sim
+    C2    11       154880           0      154880           0      sim
+    C3    7        461853      402318       59535           0      sim
+    C3    11       337350      311731       25619           0      sim
+    C4    7        209475      209475           0           0      sim
+    C4    11       147345      147345           0           0      sim
+    C9    7          2205           0        2205           0      sim
+    C9    11          605           0         605           0      sim
+    C10   7        227143           0      227143           0      sim
+    C10   11       154880           0      154880           0      sim
+    E9    7         66465           0       66465           0      sim
+    E9    11        28655           0       28655           0      sim
+    E10   7         13320       13320           0           0      sim
+    E10   11         3690        3690           0           0      sim
+    E11   7        101143           0      101143           0      sim
+    E11   11        72050           0       72050           0      sim
+    E2    7       1982700     1982700           0           0      sim
+    E2    11      1982700     1982700           0           0      sim
+    E4    7       1494933     1237305      257628           0      sim
+    E4    11      1827222     1217215      610007           0      sim
+
+    -> identidade sobe + desce + estouro = div: confere nas 34 linhas
+
+[4] CONTROLES DE DIRECAO -- o contador `sobe` esta vivo?
+    E2  p=7   sobe = 1982700   (>0, contador vivo)
+    E2  p=11  sobe = 1982700   (>0, contador vivo)
+    E4  p=7   sobe = 1237305   (>0, contador vivo)
+    E4  p=11  sobe = 1217215   (>0, contador vivo)
+    C4  p=7   sobe = 209475    desce = 0
+    C4  p=11  sobe = 147345    desce = 0
+    C2  p=7   sobe = 0         desce = 227143
+    C2  p=11  sobe = 0         desce = 154880
+    -> os dois contadores se mexem: SIM
+
+[5] PARTICAO DE DIRECAO DOS 15 -- reconferida contra a secao 5 do resultado
+    so sobe  ( 3): C4 E10 E6
+    so desce (11): C10 C2 C9 E11 E3 E9 T10 T11 T12 V1 V5
+    ambos    ( 1): C3
+    nenhum   ( 0): -
+
+    particao publicada na secao 5 (3 / 11 / 1): RECONFERE por rota independente
+    C3 p=7   sobe/desce medido (402318, 59535), publicado (402318, 59535)  CONFERE
+    C3 p=11  sobe/desce medido (311731, 25619), publicado (311731, 25619)  CONFERE
+
+[6] VEREDITO
+    estouros do teto entre os 17 alvos: 0 (esperado 0)
+
+    -> a DIRECAO tambem reconfere por rota independente. 12 dos 15 nao sao
+       estritamente unilaterais tambem sob Legendre e sob os mutantes
+       retranscritos a mao. Somada a reconferencia de suporte_dif e div em
+       saida-verificacao-independente.txt, as DUAS metades da anomalia da
+       secao 5 estao medidas por rota independente.
+
+FIM.

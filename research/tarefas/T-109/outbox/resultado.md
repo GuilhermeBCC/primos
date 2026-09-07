@@ -43,7 +43,12 @@ Comandos que geraram cada número deste documento:
 cd research/tarefas/T-109
 python outbox/codigo/visibilidade-suporte-mutantes.py > outbox/tabelas/saida-visibilidade.txt 2>&1
 python outbox/codigo/verificacao-independente-classe-i.py > outbox/tabelas/saida-verificacao-independente.txt 2>&1
+python outbox/codigo/verificacao-direcao-classe-i.py > outbox/tabelas/saida-verificacao-direcao.txt 2>&1
 ```
+
+O terceiro comando foi acrescentado na **reentrega** (ver `Errata` ao fim desta seção); os dois
+primeiros e seus artefatos não foram tocados, e seus `sha256` abaixo continuam sendo os mesmos
+publicados na primeira entrega.
 
 `sha256` dos artefatos (CRLF→LF, convenção declarada — política `* text=auto eol=lf` de
 `.gitattributes`):
@@ -55,6 +60,8 @@ python outbox/codigo/verificacao-independente-classe-i.py > outbox/tabelas/saida
 | `outbox/tabelas/saida-visibilidade.txt` | `933b8944842af957ea5e6a340d6d22488d3ae1e1a30687eab9e7f4b57303598f` |
 | `outbox/tabelas/saida-verificacao-independente.txt` | `53cd873e97dcf708c8b71298c4038617ad154b2b6599ab4775507dd357387bdc` |
 | `outbox/tabelas/visibilidade-por-mutante.tsv` | `f9c4554aa1b4db3445361e57e005dc34826927c019927c996326fa5fa7f34963` |
+| `outbox/codigo/verificacao-direcao-classe-i.py` *(reentrega)* | `f84792483e9afc95d4609611976dae4e80cd48bb4f5880122c79f32627ef175e` |
+| `outbox/tabelas/saida-verificacao-direcao.txt` *(reentrega)* | `14f048c1be7f4a5d9962cead967d6d6bbb3a1ad8fedc4ba69c1b2857ca0b967b` |
 
 Entradas, ambas do bundle congelado, **importadas ou parseadas e nunca transcritas**:
 
@@ -65,6 +72,35 @@ Entradas, ambas do bundle congelado, **importadas ou parseadas e nunca transcrit
 
 Importar em vez de transcrever é o que impede erro de cópia nas 66 definições; parsear em vez
 de digitar é o que impede erro de transcrição nas 264 células da âncora (d).
+
+### Errata — 2026-09-07, reentrega após devolução formal
+
+`agente-1` devolveu esta entrega por defeito formal (evento `000017`), com dois defeitos
+medidos, ambos no texto publicado. A ciência não foi devolvida: o revisor recomputou os 7
+`sha256`, as classes 6/13/15/32, a família `carry` e a identidade `sobe + desce = div`, e todos
+reproduzem. Reconferi cada defeito antes de editar (papel §9.1) e **os dois procedem**:
+
+1. **a conclusão excedia a evidência.** A frase *"portanto a anomalia é fenômeno medido, não
+   artefato do contador"* apoiava-se em `verificacao-independente-classe-i.py`, que mede
+   `suporte_dif` e `div` e **não** mede `sobe`/`desce` — a grandeza de que a anomalia da seção 5
+   é feita. Conferido por `grep -n "sobe\|desce"` sobre o arquivo: hit único, linha 14, dentro de
+   comentário. É o achado 1 de `RC-T-109`, severidade `maior`, que não rebaixo nem reclassifico.
+   **Conserto:** medi a grandeza que faltava, em vez de estreitar a frase. Escrevi
+   `outbox/codigo/verificacao-direcao-classe-i.py`, que refaz a passada pela mesma rota
+   independente e conta `sobe`/`desce` com controles de direção. A partição 3/11/1 e os números
+   exatos de `C3` reconferem. A seção 5 traz a medição;
+2. **três ponteiros de seção erravam o alvo**, e os três apontavam justamente para a
+   qualificação que segura uma afirmação forte. Conferidos contra os cabeçalhos deste documento:
+   "dito na seção 8" → é a **seção 9** (`Limitações`); "proposta de oportunidade (§9)" → é a
+   **seção 10** (`Propostas registradas`); "seção 3, coluna `a=0`" → a coluna `a=0` só existe na
+   **seção 5** (matriz 2×2); a seção 3 não a tem. Os três estão corrigidos, e na primeira também
+   escrevi por extenso qual é o sentido restrito, em vez de só apontar para ele.
+
+**Nada da faixa autenticada foi reescrito.** Os 5 `sha256` da primeira entrega continuam válidos
+e recomputados (`verificacao-independente-classe-i.py` =
+`b708e01b74bc0e3ab3d68ede7bace6d9089a428de36d995b8a0a2fd27bcba4d0`, idêntico ao publicado); os
+dois artefatos novos entram como linhas próprias, marcadas *(reentrega)*. O pré-registro do
+critério de morte (seção 6) não foi tocado.
 
 ---
 
@@ -157,8 +193,9 @@ controle que dispara em 100 % dos pares prova pouco):
 
 **Uma leitura honesta da taxa de `E2`, que o número bruto esconde.** `E2` acusa
 `suporte_dif = 411.581` em `p = 7`, e 411.581 é exatamente a população de pares com `a = 0`
-naquele primo (seção 3, coluna `a=0`). Isto é, **sobre a população que o predicado de suporte
-pode discriminar, `E2` erra em 100 % dos casos** — a taxa 0,207586 é baixa só porque o
+naquele primo (**seção 5**, matriz 2×2: os 15 têm `(a=0,M=0) = 411.581` e `(a=0,M>0) = 0`, logo
+a coluna `a = 0` soma 411.581 — a seção 3 não tem coluna `a=0`). Isto é, **sobre a população
+que o predicado de suporte pode discriminar, `E2` erra em 100 % dos casos** — a taxa 0,207586 é baixa só porque o
 denominador é o total de pares. `E2` é portanto um controle positivo *forte* no sentido de
 `OP-284` só sob o denominador global; sob o denominador relevante ele é o caso saturado que
 `OP-284` diz provar pouco. `E4` não tem esse problema: ele acusa nas duas direções
@@ -423,7 +460,39 @@ Resultado (`saida-verificacao-independente.txt`), sobre os mesmos 1.982.700 pare
   `a=0,M>0` = 411.581 e `a>0,M=0` = 9.261);
 - zero estouros entre os 17 alvos, como esperado — nenhum deles é da classe N.
 
-**Portanto a anomalia é fenômeno medido, não artefato do contador.** O que ela mostra é que o
+**Mas esse programa cobre só metade da anomalia, e a metade que ele cobre não é a que importa
+mais.** A anomalia desta seção tem duas metades: (i) os 15 têm `suporte_dif = 0`; e (ii) 12 dos
+15 **não** são estritamente unilaterais. `verificacao-independente-classe-i.py` mede `suporte_dif`
+e `div`, e **não computa `sobe` nem `desce` em lugar nenhum** — a única ocorrência dos dois termos
+naquele arquivo é um comentário na linha 14, e o cabeçalho de `[3]` em
+`saida-verificacao-independente.txt` declara `(a=0,M=0) (a=0,M>0) (a>0,M=0) (a>0,M>0) |
+fora_da_diagonal | div`, sem as duas colunas. E a identidade `sobe + desce = div` prende a
+**soma**, nunca a divisão entre as parcelas: um contador que trocasse os dois lados devolveria o
+mesmo `div`. A metade (ii) — que é a que contradiz `T-086` §7 — ficava, portanto, medida por uma
+rota só. **Isso foi um defeito da primeira entrega, apontado pela devolução formal de `agente-1`
+(evento `000017`) e pelo achado 1 de `RC-T-109`, e o consertei medindo, não estreitando a frase.**
+
+`outbox/codigo/verificacao-direcao-classe-i.py` refaz a passada pela **mesma rota independente**
+— Legendre/soma de dígitos, mutantes retranscritos à mão — e conta `sobe = (r > a)` e
+`desce = (r < a)` sobre pares terminantes, com a mesma definição da passada principal. Controles
+de direção: `E2` e `E4` **obrigam** `sobe` a se mexer (se `sobe` estivesse morto, "11 só descem"
+não distinguiria fenômeno de contador quebrado, exatamente como "tudo na diagonal" não distinguia
+no programa anterior); `C4` (só sobe) e `C2` (só desce) aferem os dois sentidos dentro da própria
+classe medida. Resultado (`saida-verificacao-direcao.txt`):
+
+- `sobe + desce + estouro = div` confere nas **34** linhas (17 alvos × 2 primos), sem exceção;
+- controles vivos: `E2` dá `sobe` = 1.982.700 nos dois primos, `E4` dá 1.237.305 (`p=7`) e
+  1.217.215 (`p=11`); `C4` dá `sobe` = 209.475 / 147.345 com `desce` = 0, e `C2` dá `sobe` = 0
+  com `desce` = 227.143 / 154.880. Os **dois** contadores se mexem;
+- **a partição de direção reconfere exatamente**: 3 só sobem (`C4`, `E6`, `E10`), 11 só descem,
+  1 nos dois sentidos (`C3`) — os mesmos conjuntos, membro a membro;
+- **`C3` reconfere no número exato**: `sobe`/`desce` = 402.318 / 59.535 em `p = 7` e
+  311.731 / 25.619 em `p = 11`, idênticos aos publicados acima;
+- zero estouros entre os 17 alvos.
+
+**Portanto a anomalia é fenômeno medido, não artefato do contador — agora nas duas metades.**
+`suporte_dif` e `div` reconferem em `saida-verificacao-independente.txt`; `sobe` e `desce`
+reconferem em `saida-verificacao-direcao.txt`. O que ela mostra é que o
 mecanismo de `T-086` §7 é **suficiente e não necessário** para a cegueira. Registro isto como
 observação, não como demonstração: não afirmo saber qual é o mecanismo que cobre os 12
 restantes, e formular essa hipótese seria trabalho de outra tarefa. O que a medição sustenta é
@@ -455,7 +524,7 @@ inclusive. `E10` diverge (13.320 pares em `p=7`, 3.690 em `p=11`) e **não** dis
 começar, por medição congelada em `T-086` `[3c]` e reproduzida em `RC-T-086-r2`.
 → **NÃO DISPARA.** E não podia disparar: sob esta leitura a tarefa não pode falhar pelo próprio
 critério, o que o papel §0.4 não admite. É defeito do campo, e está registrado como proposta de
-oportunidade (§9 deste documento).
+oportunidade (**seção 10** deste documento).
 
 **Leitura B (consequente).** O "todo" quantifica sobre os divergentes **exceto** `E10` — a única
 leitura sob a qual a oração *"nesse caso `E10` é caso isolado"* faz sentido. Dispara se e somente
@@ -470,7 +539,10 @@ o que ela daria, conforme o pré-registro manda.
 
 Consequência declarada pelo próprio critério, que é preciso ler ao contrário: como ele **não**
 disparou, `E10` **não** é caso isolado, e a seção 7 de `T-086` **generaliza** — no sentido
-restrito e único que esta medição autoriza, dito na seção 8.
+restrito e único que esta medição autoriza, dito na **seção 9** (`Limitações e o que ficou fora
+do escopo`). O sentido é esse e só esse: **para os 66 mutantes deste catálogo, em `p = 7` e
+`p = 11`, na faixa `n` de 201 a 2000**. Fora dessa faixa, desse catálogo e desses dois primos a
+medição não diz nada, e a palavra "generaliza" não se estende.
 
 ---
 
@@ -482,7 +554,8 @@ restrito e único que esta medição autoriza, dito na seção 8.
 | segundos de CPU do processo | **415,2 s** |
 | razão `segundos_cpu_somada / segundos_parede` | **0,9895** |
 | tempo total do programa (inclui `[1]` e o parser) | 423,6 s |
-| passada de reconferência independente | 59,9 s |
+| passada de reconferência independente (suporte/`div`) | 59,9 s |
+| passada de reconferência de direção (`sobe`/`desce`, reentrega) | 59,5 s |
 
 Estado da máquina, amostrado pelo próprio programa (`Get-CimInstance`, sem instrumentação nova):
 
@@ -493,6 +566,13 @@ Estado da máquina, amostrado pelo próprio programa (`Get-CimInstance`, sem ins
 
 Ambiente: Python 3.14.7, `C:\Python314\python.exe`, `Windows-11-10.0.26200-SP0`, processo único
 de thread única, sem `Pool`.
+
+**A passada de direção não tem razão cpu/parede medida** — `verificacao-direcao-classe-i.py` não
+amostra o estado da máquina, e nesse ponto ele é igual a `verificacao-independente-classe-i.py`.
+Logo os **59,5 s** são parede-de-uma-sessão-só e **não servem de base de custo** para outra
+tarefa (`OP-440`, papel §5). Ficam aqui só como ordem de grandeza, e a coincidência com os
+59,9 s da outra reconferência é esperada: os dois programas percorrem os mesmos 17 alvos × 2
+primos × 1.982.700 pares, com o mesmo `_laco`, diferindo apenas nos contadores acumulados.
 
 **Por que os dois últimos números estão aqui (`OP-440`, papel §5).** Esta máquina roda três
 agendas autônomas que dividem os mesmos núcleos, e tempo de parede de outra sessão não é

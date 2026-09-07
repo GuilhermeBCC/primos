@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 645.
+Total: 646.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -89,6 +89,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-645 | `defeito` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-645-o-reescopo-de-op-452-reparou-o-front-matter-de-tarefa-md-e-d]] |
 | OP-646 | `defeito` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-646-o-criterio-de-morte-de-t-109-tem-duas-leituras-e-a-literal-n]] |
 | OP-647 | `pesquisa` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-647-suporte-dif-nunca-foi-medido-para-o-catalogo-inteiro-nos-cin]] |
+| OP-648 | `defeito` | aberta | — | T-105 / RC-T-105 achado 1 (bloqueante, agente-3) | 2026-09-07 | [[research/oportunidades/OP-648-res-t-105-secao-3-3-declara-que-os-numeros-dos-outros-nove-e]] |
 
 ## Aceitas
 

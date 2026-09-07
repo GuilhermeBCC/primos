@@ -64,7 +64,7 @@ test("Z-033: marcarEmTarefa preserva o que ja existe sob '## Decisão' ao gravar
       // `lerOportunidades` o produz; a fixture fica fora do projeto e entra por caminho relativo.
       caminho: path.relative(PROJECT_ROOT, arquivoOp).split(path.sep).join("/"),
     };
-    const r = await criar(op, { root, prioridade: 3 });
+    const r = await criar(op, { root, prioridade: 3, ator: "agente-teste" });
     assert.match(r.tarefa, /^T-\d+$/);
     const depois = fs.readFileSync(arquivoOp, "utf8");
     assert.match(depois, /^estado: em_tarefa$/m, "a OP e marcada em_tarefa");
@@ -92,7 +92,7 @@ test("Z-038: titulo '## Decisão' na ultima linha sem quebra final recebe a marc
       id: "OP-992", tipo: "defeito", estado: "aberta", titulo: "fixture de Z-038",
       oportunidade: "uma frase falseavel", morte: "se a marca for parar antes do front matter",
       caminho: path.relative(PROJECT_ROOT, arquivoOp).split(path.sep).join("/"),
-    }, { root, prioridade: 3 });
+    }, { root, prioridade: 3, ator: "agente-teste" });
     const depois = fs.readFileSync(arquivoOp, "utf8");
     assert(depois.startsWith("---\nid: OP-992"), "o front matter continua na primeira linha:\n" + depois);
     assert(depois.indexOf("**Aceita pelo planejador em") > depois.indexOf("## Decisão"), "a marca vem depois do titulo");
@@ -114,11 +114,54 @@ test("Z-033: sem titulo '## Decisão', a marca cria a secao no fim sem tocar o r
       id: "OP-991", tipo: "defeito", estado: "aberta", titulo: "fixture b de Z-033",
       oportunidade: "uma frase falseavel", morte: "se apagar a busca de duplicata",
       caminho: path.relative(PROJECT_ROOT, arquivoOp).split(path.sep).join("/"),
-    }, { root, prioridade: 3 });
+    }, { root, prioridade: 3, ator: "agente-teste" });
     const depois = fs.readFileSync(arquivoOp, "utf8");
     assert(depois.includes("## Busca de duplicata\n\nnada encontrado"), "o corpo anterior sobrevive");
     assert(depois.lastIndexOf("## Decisão") > depois.indexOf("nada encontrado"), "a secao nova vai para o fim");
     assert.match(depois, /\*\*Aceita pelo planejador em/);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("Z-060: o ator da triagem chega ao disco — carimbo da OP e entrada de historico — e criar() o exige", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-planejar-z060-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const arquivoOp = path.join(raiz, "OP-993-fixture.md");
+  const relativo = path.relative(PROJECT_ROOT, arquivoOp).split(path.sep).join("/");
+  fs.writeFileSync(arquivoOp, [
+    "---", "id: OP-993", "estado: aberta", "atualizado_em: 2026-09-07", "---", "",
+    "# OP-993 — fixture", "", "## Oportunidade", "", "uma frase falseavel", "", "## Decisão", "",
+  ].join("\n"), "utf8");
+  // `appendHistory` recusa historico ausente, e e nele que a triagem passa a nomear o ator.
+  fs.writeFileSync(arquivoOp.replace(/\.md$/, ".log.md"), [
+    "---", "id: research.historico.op-993", "tipo_documento: operacao.historico_arquivo",
+    "estado_documental: ativo", "autoria: Guilherme Farias Lima", "alvo: OP-993-fixture.md",
+    "criado_em: 2026-09-07", "atualizado_em: 2026-09-07", "---", "",
+    "# Histórico — OP-993-fixture.md", "", "## Entradas", "",
+    "| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |",
+    "|--:|------|-------|--------|--------------|--------|---------------|",
+    "| 1 | 2026-09-07 | zelador | fixture | criacao | fixture de Z-060 | 000000000000 |", "",
+  ].join("\n"), "utf8");
+  const op = {
+    id: "OP-993", tipo: "defeito", estado: "aberta", titulo: "fixture de Z-060",
+    oportunidade: "uma frase falseavel", morte: "se a triagem nao nomear quem a fez",
+    caminho: relativo,
+  };
+  try {
+    await assert.rejects(
+      () => criar({ ...op }, { root, prioridade: 3 }),
+      /--ator obrigatorio/,
+      "sem ator, criar() recusa em vez de gravar triagem anonima",
+    );
+    await criar(op, { root, prioridade: 3, ator: "agente-medidor" });
+    const depois = fs.readFileSync(arquivoOp, "utf8");
+    assert.match(depois, /\*\*Aceita pelo planejador em \d{4}-\d{2}-\d{2} por `agente-medidor`\.\*\*/, depois);
+    // O rastro que `evidencias/oportunidade-em-tarefa-sem-desfecho.js` le nao pode ter mudado.
+    assert.match(depois, /Encaminhada para `T-\d{3,}`/);
+    const log = fs.readFileSync(arquivoOp.replace(/\.md$/, ".log.md"), "utf8");
+    assert.match(log, /triada por agente-medidor/, log);
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

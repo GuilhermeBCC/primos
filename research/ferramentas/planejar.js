@@ -333,6 +333,12 @@ function conferirOrcamento(op, options = {}) {
 // `criar` mexe. Selecionar e agir sao coisas diferentes em todo este fluxo.
 async function criar(op, options) {
   const root = options.root || RAIZ_TAREFAS;
+  // Z-060: `planejar()` exigia `--ator` e o descartava — nenhum registro nomeava quem triou, e a
+  // mensagem de erro prometia "o fluxo confere" contra um dado que nao existia em lugar nenhum.
+  // O ator agora atravessa ate o disco. Exigir aqui e barato: `main` so chega neste ponto depois
+  // de `planejar()`, que ja recusa ator vazio, entao a guarda nao fecha nenhum caminho legitimo.
+  const ator = String(options.ator || "").trim();
+  if (!ator) throw new Error(`${op.id}: --ator obrigatorio em criar(): sem ele a triagem nao deixa rastro de quem a fez.`);
   const morte = op.morte || options.morte;
   if (!String(morte || "").trim()) {
     throw new Error(`${op.id}: criterio de morte obrigatorio. Sem a medicao que faz a tarefa falhar, ela nunca termina.`);
@@ -366,17 +372,20 @@ async function criar(op, options) {
   // Marcar a origem e o que fecha o laco. Sem isto a OP continua `aberta`, volta a ser
   // candidata na rodada seguinte, e o planejador recria a mesma tarefa indefinidamente — a
   // guarda de duplicata por titulo so atenua, e depende de o titulo casar.
-  marcarEmTarefa(op, r.state?.id || r.id);
+  marcarEmTarefa(op, r.state?.id || r.id, ator);
   return { tarefa: r.state?.id || r.id, oportunidade: op.id };
 }
 
-function marcarEmTarefa(op, tarefaId) {
+function marcarEmTarefa(op, tarefaId, ator) {
   const arquivo = path.join(PROJECT_ROOT, op.caminho);
   let texto = fs.readFileSync(arquivo, "utf8");
   texto = texto.replace(/^estado: .*$/m, "estado: em_tarefa");
   texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${dataLocal()}`);
   const i = texto.search(/^## Decis[aã]o\s*$/m);
-  const decisao = `\n**Aceita pelo planejador em ${dataLocal()}.** Encaminhada para \`${tarefaId}\`.\n`;
+  // Z-060: o ator entra DEPOIS da data, de proposito. O prefixo "**Aceita pelo planejador em"
+  // e o rastro "Encaminhada para `T-NNN`" sao lidos por terceiros (evidencias/oportunidade-em-
+  // tarefa-sem-desfecho.js, planejar.test.js); mexer neles quebraria leitor que nao e deste ato.
+  const decisao = `\n**Aceita pelo planejador em ${dataLocal()} por \`${ator}\`.** Encaminhada para \`${tarefaId}\`.\n`;
   // Z-033: a versao anterior fazia `texto.slice(0, fim) + decisao` e DESCARTAVA tudo abaixo do
   // titulo — a decisao que o planejador tinha acabado de redigir sumia (medido em OP-564,
   // 2026-09-01). A marca entra logo abaixo do titulo e o resto do documento e preservado.
@@ -392,7 +401,9 @@ function marcarEmTarefa(op, tarefaId) {
   fs.writeFileSync(arquivo, texto, "utf8");
   try {
     appendHistory(arquivo, {
-      motivo: `aceita pelo planejador e encaminhada para ${tarefaId}; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada`,
+      // O ator vai no motivo, e nao numa coluna nova: a tabela de `historico-de-arquivo.md` e
+      // norma, e norma nao e do zelador (papeis/zelador.md secao 5).
+      motivo: `triada por ${ator}; aceita pelo planejador e encaminhada para ${tarefaId}; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada`,
       // `tipo` faltava, e `appendHistory` nao tem padrao: gravava `tipo_mudanca: undefined`,
       // que o validador recusa. So apareceu quando o planejador criou tarefa pela primeira
       // vez de verdade — ate entao este caminho nunca tinha rodado.
@@ -420,7 +431,7 @@ async function main(argv) {
   }
   const criadas = [];
   for (const op of plano.candidatas.slice(0, plano.vagas)) {
-    try { criadas.push(await criar(op, { root: flags.root, orcamento: flags.orcamento })); }
+    try { criadas.push(await criar(op, { root: flags.root, orcamento: flags.orcamento, ator: flags.ator })); }
     catch (e) { console.log(`[recusada] ${e.message}`); }
   }
   console.log(criadas.length ? criadas.map((c) => `${c.tarefa} <- ${c.oportunidade}`).join("\n") : "nenhuma candidata elegivel");

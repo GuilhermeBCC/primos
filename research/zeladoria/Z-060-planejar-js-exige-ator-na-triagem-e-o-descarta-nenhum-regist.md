@@ -3,9 +3,10 @@ id: Z-060
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: planejar.js
 origem: T-167 (auditoria de rito da volta 2, por sub-auditoria-integrador no papel revisor-integrador)
+ator_fechamento: agente-3
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 ---

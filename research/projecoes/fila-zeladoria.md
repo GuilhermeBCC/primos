@@ -11,14 +11,14 @@ atualizado_em: 2026-09-07
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-060 | `planejar.js` | planejar.js exige --ator na triagem e o descarta: nenhum registro nomeia quem triou uma tarefa, e nenhuma guarda de separacao pode le-lo |
+| — | — | *fila zerada* |
 
-## Fechadas: 59
+## Fechadas: 60
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -83,3 +83,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-057 | promovida | `OP-643` |
 | Z-058 | resolvida | — |
 | Z-059 | promovida | `OP-649` |
+| Z-060 | resolvida | — |

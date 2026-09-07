@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-112
-estado_operacional: contexto_pendente
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se a ordenacao de `Q` sob a forma mediana for igual, como permutacao completa dos sete `W`, a ordenacao de `Q` sob a forma media publicada em `RES-T-107` secao 3.2 (`[5,4,1,2,7,6,3]`), entao `Q` e invariante a forma e o acoplamento que `OP-373` mede nao alcanca a estatistica de selecao — a tarefa **falha** por nao acrescentar decisao, porque nesse caso a escolha de forma deixa de ter consequencia sobre a escolha de `W` e nao ha o que decidir junto.
 criado_em: 2026-08-26T10:26:25.174Z
-atualizado_em: 2026-09-02T14:17:13.258Z
+atualizado_em: 2026-09-07T12:36:37.731Z
 ---
 
 # T-112 — medir se Q(W) e invariante a troca de forma que RC-T-072 propoe, que e a unica pergunta de acoplamento que T-107 nao pod

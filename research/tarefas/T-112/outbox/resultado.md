@@ -1,0 +1,559 @@
+---
+id: RES-T-112
+tipo_documento: evidencia.resultado
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-112
+papel: agente-cientifico
+ator: agente-1
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
+---
+
+# RES-T-112 — Q(W) e invariante a troca de forma media/mediana na grade primaria?
+
+## 0. Aceite do bundle (papel, secao 1)
+
+Aceito. `bundle:3dff00af-f666-409d-a8ae-38222833a91c`, 12 fontes, `contexto_sha256`
+`110c2694450f1c3c44b5a207ebc7499b3615b342cc7b688b5c0ade7600403c91`, `totalBytes` 404.410 de
+1.000.000. Objetivo unico; criterio de morte pre-registrado e integro em `tarefa.md`; instrumento
+(`replay.js`), formula (`estatistica.js`) e fonte (a cadeia de eventos congelada em
+`instrucoes.md`) acessiveis dentro do bundle; `outbox` declarada. Nenhum parecer bloqueante
+aberto contra T-112.
+
+**Eu montei este bundle** (etapa 0 do papel, evento 000007). O que isso custa em independencia e
+o que o compensa estao declarados na secao 1.6, e nao escondidos.
+
+## 1. Pre-registro — escrito e congelado ANTES de computar qualquer valor da forma mediana
+
+### 1.1 O que a tarefa fixa, e que eu portanto NAO escolho
+
+Diferente de `T-107`, esta tarefa chega com a definicao operacional ja escrita, por outro ator,
+no proprio contrato. `tarefa.md` diz: *"se a ordenacao de `Q` sob a forma mediana for igual, como
+**permutacao completa dos sete `W`**, a ordenacao de `Q` sob a forma media publicada em
+`RES-T-107` secao 3.2 (`[5,4,1,2,7,6,3]`)"*. Nao ha "mesma ordenacao" a definir e nao ha leitura
+a escolher: e a permutacao completa dos sete, contra um vetor literal. Respondo a essa, e
+qualquer outra leitura que eu reporte e secundaria e vai marcada como tal.
+
+Isso remove desta tarefa o vicio principal que o pre-registro de `T-107` teve de mitigar por
+escrito: la o executor escolheu a definicao de "mesma ordenacao" e teve de declarar as tres para
+que nenhuma escolha posterior o resgatasse. Aqui a escolha nao e minha.
+
+### 1.2 Hipotese
+
+**Se** a grandeza da janela trocar de `media_recente_horas` para `mediana_recente_horas` sobre
+os mesmos cinco instantes e os mesmos sete `W`, **entao** o vetor de postos de `Q = P75/P25`
+muda, **porque** as duas formas nao sao transformacao monotona uma da outra sobre este conjunto:
+`RES-T-106` secao 7.1 mede que a mediana da janela cai a `~0,1h` sempre que a janela contem o
+lote de represamento, isto e, exatamente nos instantes em que a media esta alta, e a secao 8.2
+mede a consequencia sobre a estatistica de extremos — `A(W)` tem maximo interior em `3d` sob a
+media (`9,1x`) e e monotona crescente ate `7d` sob a mediana (`102x`). Uma reordenacao dessa
+magnitude em `A` so e compativel com invariancia de `Q` se a troca de forma mexer **apenas** nos
+extremos de cada serie e deixar os quartis intactos, o que exigiria que o colapso a `~0,1h`
+atingisse sempre o instante ja minimo e o achatamento sempre o ja maximo, em todos os sete `W`.
+
+### 1.3 Predicoes, falseaveis e especificas
+
+- **P1 (principal).** O criterio de morte **nao dispara**: o vetor de postos de `Q` sob a forma
+  mediana **difere** de `[5,4,1,2,7,6,3]` em ao menos um dos sete postos;
+- **P2.** O `argmax` de `Q` sai de `2d` (o argmax da forma media, `RES-T-107` secao 3.2) e vai
+  para um `W` maior, porque e para la que a forma mediana desloca a amplitude (`A` de `7d` vai de
+  `2,0x` para `102x`);
+- **P3, contra mim.** Os `W` de `m` pequeno mudam **menos** que os de `m` grande. Com `m = 2`
+  (`W = 0,5d`) os quantis tipo 7 interpolam entre as duas unicas observacoes e `Q` e funcao dos
+  extremos, iguais aos de `A`; com `m = 3` (`W = 1d`), `h = 0,5` e `h = 1,5` e `P25` ainda carrega
+  metade do minimo. Predigo que `0,5d` e `1d` conservam a posicao relativa entre si nas duas
+  formas. Se **todos** os sete conservarem, `P1` cai e o criterio dispara;
+- **P4.** Ao menos um `W` tera `P25` abaixo de `0,5h`, pelo colapso a `~0,1h` de `RES-T-106`
+  secao 7.1. Como `replay.js` arredonda por `Math.round(h*10)/10` (linha 39 do arquivo congelado),
+  uma mediana de `0,02h` vira `0`, e `razaoInterquartil` devolve `Infinity` quando `P25 === 0`.
+  Predigo que **nenhum** `W` chega a `P25 = 0` na grade primaria, porque `RES-T-106` secao 8.2
+  publica `A` **finita** nos sete (`2,5` a `102`), e `A = max/min` seria `Infinity` se o minimo
+  fosse zero. Se aparecer `Infinity`, isso e contradicao com a fonte congelada e eu paro e
+  reporto antes de interpretar.
+
+### 1.4 Criterio de sucesso e criterio de morte
+
+- **Sucesso:** o vetor de postos difere de `[5,4,1,2,7,6,3]`, e a diferenca e atribuivel, com
+  numero, ao mecanismo da secao 1.2 e nao a variacao de `m` entre os `W`;
+- **Criterio de morte, integral de `tarefa.md`:** *"se a ordenacao de `Q` sob a forma mediana for
+  igual, como permutacao completa dos sete `W`, a ordenacao de `Q` sob a forma media publicada em
+  `RES-T-107` secao 3.2 (`[5,4,1,2,7,6,3]`), entao `Q` e invariante a forma e o acoplamento que
+  `OP-373` mede nao alcanca a estatistica de selecao — a tarefa **falha** por nao acrescentar
+  decisao"*. Se disparar, registro `falhou` e nao troco de leitura para escapar;
+- **Nulo contra o qual a igualdade sera lida:** sob permutacao aleatoria uniforme dos sete `W`, a
+  probabilidade de coincidencia exata do vetor completo e `1/7! = 1/5040 = 1,98e-4`. Portanto
+  igualdade, se ocorrer, **nao** e coincidencia, e disparar o criterio e evidencia positiva de
+  invariancia — nao ausencia de evidencia. Este e o unico modelo nulo aplicavel: T-112 nao propoe
+  estatistica candidata nova (`Q` vem pre-registrada de `RES-T-107` secao 1.3) e nao mede
+  dependencia, entao os controles de shuffle, jitter e binning (papel, secao 4) nao tem objeto;
+- **Rigor pretendido:** R2 — uma configuracao, uma grade ja pre-registrada, nenhum dado novo alem
+  da serie que o replay produz sobre eventos historicos congelados.
+
+### 1.5 Guarda herdada, e a marca de `W = 0,5d`
+
+`RES-T-106` secao 1.4 declara a estatistica **nao computavel** para `W` com menos de 3 instantes
+com `n >= 1`. Na grade primaria isso reprova `W = 0,5d` (`m = 2`). Marco `0,5d` em **toda** tabela
+onde ele aparecer, como `RES-T-107` secao 1.6 se obrigou e como `RC-T-106` achado 3 exige. **Nao
+posso retira-lo**: a ordenacao de referencia `[5,4,1,2,7,6,3]` o inclui no posto 5, e a
+comparacao do criterio de morte e sobre os sete.
+
+### 1.6 Contaminacao declarada — o que eu vi na etapa 0, e o que eu nao vi
+
+Eu montei este bundle, e portanto vi dados antes de escrever esta secao. Declaro exatamente
+quais, porque a fronteira aqui e mais favoravel do que a de `RES-T-107` secao 1.7 e seria
+desonesto nao a nomear:
+
+1. **Vi a forma media inteira.** Conferi as 70 celulas de `n` e `media_recente_horas` da grade
+   primaria contra `varredura_w.txt` como conferencia de integridade da fonte, antes de congelar.
+   Isso e o lado **conhecido** da comparacao, ja publicado em `RES-T-106` secao 4 e `RES-T-107`
+   secao 3.2 desde agosto;
+2. **NAO vi a forma mediana em ponto nenhum.** Nao computei `mediana_recente_horas`, nao computei
+   `A` sob a forma mediana, nao computei `Q` sob forma nenhuma, e nao rodei `estatistica.js`. O
+   objeto desta tarefa esta, no momento em que escrevo, tao fechado para mim quanto para qualquer
+   leitor. Os unicos numeros da forma mediana que conheco sao os **sete `A` ja publicados** em
+   `RES-T-106` secao 8.2, que estao no bundle e sao a base declarada da secao 1.2 — conhecimento
+   publico desde 24/ago, e nao medicao minha;
+3. **A definicao operacional nao e minha** (secao 1.1), que e a mitigacao mais forte disponivel:
+   nao ha leitura que eu possa escolher depois para me resgatar.
+
+O que resta de risco: eu escolhi as fontes do bundle. A auditoria disso e o `prova-contexto.md`,
+com as 12 fontes hasheadas, as 11 exclusoes com motivo escrito e as 4 referencias nao resolvidas,
+e a pergunta 10 do `revisor-critico` existe para ler exatamente essa lista.
+
+### 1.7 Congelamento
+
+`sha256` deste arquivo no estado "secoes 0 e 1, sem mais nada", tomado **antes** de
+`outbox/codigo/invariancia-forma.js` existir e antes de eu computar qualquer mediana:
+
+`bb95975c2cbcab63ce52e90b294e85461642473268361fc799a4510456befd00`
+
+A faixa congelada tem **8.934 B** em `LF`.
+
+**Receita de verificacao, escrita para ser executavel e nao para parecer executavel.**
+`RC-T-107` achado 3 mede que a receita equivalente de `RES-T-107` secao 1.8 nao reproduzia o
+proprio hash porque a faixa comecava no titulo e nao no byte 0. Evito o defeito nomeando a
+fronteira sem ambiguidade:
+
+1. tome o arquivo do **byte 0** — front matter YAML **incluido** — ate o **fim da linha** que
+   comeca com `Nada acima desta linha foi alterado`, essa linha **inclusive**, com a quebra de
+   linha que a termina;
+2. normalize as quebras para **LF**;
+3. troque a linha do hash de volta por `PLACEHOLDER_SHA256_SECAO_1`;
+4. recompute o `sha256`.
+
+O tamanho exato dessa faixa vai publicado ao lado do hash quando ele for preenchido.
+
+Nada acima desta linha foi alterado depois de eu ver o primeiro valor de `mediana_recente_horas`.
+
+## 2. Instrumento e ground truth (papel, secao 3)
+
+`outbox/codigo/invariancia-forma.js`, `sha256` (LF)
+`6e374f2e432b760933e690a4d742be4bdf98a18d2a5055e56e0ea1c595d222ad`, 17.247 B. Le **somente** o
+bundle: nao abre o repositorio, nao usa rede, nao grava nada.
+
+**O instrumento e o congelado, e nao uma reimplementacao.** Uso `vazaoAsOf`, `grade` e `GRADE_W`
+de `replay.js`, e `quantil`, `razaoInterquartil` e `amplitude` de `estatistica.js`, todos por
+`require` do arquivo em `bundle/arquivos/`. **Nao chamo `carregarCadeias`** — ela varreria
+`research/tarefas` vivo, fora do bundle; a fonte vem do bloco congelado de `instrucoes.md`. O
+unico `require` relativo de `replay.js` esta dentro dessa funcao, entao nao chama-la mantem o
+arquivo carregavel sozinho e `OP-394` nao o alcanca.
+
+**`postos` e `vetorDePostos` nao sao exportados por `estatistica.js`**, e a comparacao do criterio
+de morte e contra um vetor produzido por aquela exata definicao de posto (posto minimo em empate,
+decrescente por valor). Copiei as duas funcoes e **o programa confere a copia contra o texto do
+arquivo congelado**, byte a byte, em vez de eu declarar igualdade por inspecao (papel, secao 2).
+A unica diferenca autorizada e o parametro `p` renomeado para `p2`, porque `p` e o helper de
+caminho do meu arquivo; a renomeacao e desfeita antes da comparacao. **As duas conferem.**
+
+Digest das quatro entradas, conferido pelo programa antes de ler qualquer numero — **quatro de
+quatro batem**:
+
+| entrada | sha256 esperado | bytes | bate |
+|---|---|--:|---|
+| `replay.js` | `dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a` | 7.260 | sim |
+| `estatistica.js` | `4c9da06cbd871d56f485155b21bd8e2dc6324f3457ef2fb09129518bec748650` | 10.695 | sim |
+| `varredura_w.txt` (LF) | `cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12` | 5.256 | sim |
+| cadeia de eventos congelada (LF) | `9366cc84dbbc6210081f7bc01d463b70e0b3bc6710d1bb6ffc6371331b17f8bd` | 28.428 | sim |
+
+### 2.1 As tres conferencias de ground truth
+
+| conferencia | contra | resultado |
+|---|---|---|
+| **GT1** — `n` e `media_recente_horas` por instante | `varredura_w.txt`, bloco *primario — top-1 movel* | **70 de 70 celulas** |
+| **GT2** — `A(W)` com a media | `RES-T-106` secao 4 (`3,2 / 2,7 / 8,2 / 9,1 / 1,8 / 2,0 / 2,5`) | **7 de 7** |
+| **GT3** — `A(W)` com a **mediana** | `RES-T-106` secao 8.2 (`2,5 / 4,5 / 13 / 39 / 78 / 102 / 85`) | **7 de 7** |
+
+Mais dois controles que nao sao ground truth do papel mas valem o mesmo: os **estados de gargalo**
+saem `criada / criada / criada / contexto_pendente / contexto_pendente`, identicos a `RES-T-106`
+secao 1.6; e o vetor de postos de `Q` sob a forma **media** sai `[5,4,1,2,7,6,3]`, **identico a
+`RES-T-107` secao 3.2**. Este ultimo e o controle mais importante desta entrega: sem ele, a
+comparacao do criterio de morte ficaria sem chao.
+
+### 2.2 O que o ancoramento alcanca, e o que ele NAO alcanca (`OP-447`, `RC-T-107` achado 2)
+
+**Nao repito aqui o defeito que `RC-T-107` achado 2 mediu contra a entrega-mae.** A pergunta de
+`OP-447` — existe perturbacao da entrada que mova `f` e deixe `g` fixa? — tem resposta **sim**
+para o par (`Q`, `A`), e o parecer congelado no bundle a mede: trocar um unico valor interior da
+serie primaria de `W = 3d` de `3,2` para `2,66` deixa `A(3d)` em `9,13` e o ancoramento em 7 de 7,
+e move `Q(3d)` de `3,13` para `3,76`, mudando o argmax.
+
+Portanto, **GT3 sozinho nao valida `Q` sob a forma mediana**: ele fixa o `min` e o `max` de cada
+serie e nada mais. O que fecha o resto da lacuna nesta entrega, e que a entrega-mae nao tinha:
+
+1. **GT1 pina o vetor de janela inteiro pelo lado do denominador.** `media_recente_horas` e
+   `mediana_recente_horas` saem do **mesmo** vetor `rec`, na **mesma** passada de `vazaoAsOf`
+   (`replay.js`, linhas 148-160). GT1 confere `n` e a **soma** desse vetor (a media, com `n`
+   conhecido) em 70 celulas. Somados a GT3, que confere `min` e `max` da mediana, ficam pinados
+   quatro funcionais do mesmo objeto;
+2. **e ainda assim `P25` e `P75` da forma mediana continuam sem testemunha externa**, porque a
+   serie de `mediana_recente_horas` por instante **nunca foi publicada em fonte nenhuma** — e
+   exatamente a limitacao de `RES-T-107` secao 8 que criou esta tarefa. Esta entrega e a primeira
+   publicacao dessa serie (secao 3.1), e por isso o proximo a medi-la tera testemunha que eu nao
+   tive.
+
+Isso e limite real, e nao o exagero nem o escondo: **quatro funcionais pinados de fora, os dois
+quartis pinados so pela reproducibilidade do instrumento**.
+
+## 3. O resultado
+
+### 3.1 A serie de `mediana_recente_horas`, publicada pela primeira vez
+
+Grade primaria, `12:00Z` de `2026-08-20` a `2026-08-24`, tratamento primario top-1 movel.
+`—` significa `n = 0` no instante: medida **ausente**, e nao zero. `***` marca o `W` que a guarda
+de `RES-T-106` secao 1.4 reprova.
+
+| `W` (d) | `n` por instante | `m` | `mediana_recente_horas` por instante |
+|--:|---|--:|---|
+| 0,5 *** | 6 / 6 / 0 / 0 / 0 | 2 | 0,6 / 1,5 / — / — / — |
+| 1 | 9 / 14 / 6 / 0 / 0 | 3 | 0,6 / 0,9 / 2,7 / — / — |
+| 2 | 18 / 23 / 20 / 6 / 0 | 4 | 0,8 / 0,9 / 1,3 / 0,1 / — |
+| 3 | 28 / 32 / 29 / 21 / 6 | 5 | 3,9 / 0,9 / 0,9 / 0,1 / 0,1 |
+| 5 | 36 / 47 / 48 / 44 / 36 | 5 | 7,8 / 1,8 / 1,6 / 0,1 / 0,1 |
+| 7 | 56 / 69 / 56 / 54 / 50 | 5 | 10,2 / 5,3 / 2,3 / 0,1 / 0,1 |
+| 10 | 77 / 91 / 88 / 77 / 76 | 5 | 8,5 / 5,4 / 5,7 / 0,1 / 0,1 |
+
+Os `n` sao **identicos** aos da forma media (GT1), como tem de ser: a troca de forma nao muda a
+janela, muda o funcional aplicado ao mesmo vetor. Logo os `m` sao os mesmos `2 / 3 / 4 / 5 / 5 /
+5 / 5`, e a guarda reprova o mesmo `W = 0,5d` nas duas formas.
+
+### 3.2 `Q` sob as duas formas
+
+| `W` (d) | `m` | guarda | min | `P25` | `P75` | max | `A(W)` | `Q(W)` | posto `Q` |
+|--:|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| **forma media** ||||||||||
+| 0,5 *** | 2 | REPROVA | 0,5 | 0,78 | 1,33 | 1,6 | 3,20 | 1,71 | 5 |
+| 1 | 3 | ok | 1 | 1,15 | 2,00 | 2,7 | 2,70 | 1,74 | 4 |
+| 2 | 4 | ok | 1,2 | 1,58 | 5,90 | 9,8 | 8,17 | **3,75** | **1** |
+| 3 | 5 | ok | 1,5 | 3,20 | 10,00 | 13,7 | 9,13 | 3,13 | 2 |
+| 5 | 5 | ok | 8,7 | 11,70 | 12,50 | 15,4 | 1,77 | 1,07 | 7 |
+| 7 | 5 | ok | 10,2 | 10,50 | 16,80 | 20,8 | 2,04 | 1,60 | 6 |
+| 10 | 5 | ok | 7,2 | 7,30 | 15,70 | 17,7 | 2,46 | 2,15 | 3 |
+| **forma mediana** ||||||||||
+| 0,5 *** | 2 | REPROVA | 0,6 | 0,83 | 1,27 | 1,5 | 2,50 | 1,55 | 7 |
+| 1 | 3 | ok | 0,6 | 0,75 | 1,80 | 2,7 | 4,50 | 2,40 | 5 |
+| 2 | 4 | ok | 0,1 | 0,63 | 1,00 | 1,3 | 13,00 | 1,60 | 6 |
+| 3 | 5 | ok | 0,1 | 0,10 | 0,90 | 3,9 | 39,00 | 9,00 | 4 |
+| 5 | 5 | ok | 0,1 | 0,10 | 1,80 | 7,8 | 78,00 | 18,00 | 3 |
+| 7 | 5 | ok | 0,1 | 0,10 | 5,30 | 10,2 | 102,00 | 53,00 | 2 |
+| 10 | 5 | ok | 0,1 | 0,10 | 5,70 | 8,5 | 85,00 | **57,00** | **1** |
+
+A linha `Q(3d)` da forma media sai `3,13`. `RC-T-107` registra que o valor exato e `10/3,2 =
+3,125` e que o revisor obteve `3,12` por meio-para-par. Uso `Math.round(x*100)/100` de
+`estatistica.js`, que e meio-para-cima e da `3,13`, **igual a entrega-mae**. Nao move posto,
+argmax nem veredito.
+
+### 3.3 Veredito do criterio de morte
+
+A leitura e a de `tarefa.md`, permutacao completa dos sete `W`, e nao e minha para redefinir.
+
+```
+referencia (forma media, RES-T-107 secao 3.2):  [5, 4, 1, 2, 7, 6, 3]
+obtido     (forma mediana):                     [7, 5, 6, 4, 3, 2, 1]
+```
+
+**O criterio de morte NAO dispara.** Os **sete de sete** postos diferem — nenhum `W` conserva a
+posicao. `tau-b` de Kendall entre os dois vetores: **`-0,1429`** (9 concordantes, 12 discordantes,
+21 pares, zero empates nos dois vetores). Um `tau` **negativo** significa que a forma mediana nao
+apenas reordena: ela ordena, na media dos pares, na direcao **contraria** a da forma media.
+
+Contra o nulo pre-registrado em 1.4: coincidencia exata teria probabilidade `1/5040 = 1,98e-4`.
+Nao houve coincidencia, entao o nulo nao e chamado a decidir nada aqui — ele fica registrado
+porque, **se** tivesse havido, o registro impediria a leitura preguicosa de "deu igual por acaso".
+
+**`Q` NAO e invariante a troca de forma.** O acoplamento que `OP-373` mede sobre `A` alcanca
+tambem a estatistica de selecao robusta, e nao e propriedade so de `A`.
+
+### 3.4 Leituras secundarias — declaradas como secundarias, e reportadas por inteiro
+
+Nenhuma delas e o criterio de morte. Reporto as tres para que a proxima tarefa nao remeca.
+
+| leitura | `W` cobertos | forma media | forma mediana | mesma? |
+|---|---|---|---|---|
+| admissiveis pela guarda de 3 | 1, 2, 3, 5, 7, 10 | `[4,1,2,6,5,3]` | `[5,6,4,3,2,1]` | **nao** |
+| restrita a `m >= 5` (`RC-T-107` achado 1) | 3, 5, 7, 10 | `[1,4,3,2]` | `[4,3,2,1]` | **nao** |
+| `argmax` de `Q` | os sete | `2d` | **`10d`** | **nao** |
+
+**A terceira linha desta tabela e o resultado mais importante depois do veredito**, e ela e sobre
+`RC-T-107` e nao sobre `RES-T-107`. Ver secao 4.
+
+## 4. A explicacao rival de `RC-T-107` nao explica esta medicao, e isso esta medido
+
+`RC-T-107` achado 1 mede que a diferenca de ordenacao entre `A` e `Q` na grade primaria de
+`RES-T-107` vem **inteira** do regime `m <= 4`: restrita aos quatro `W` com `m >= 5`, `A` e `Q`
+dao `[1,4,3,2]` os dois, vetores identicos e mesmo argmax. A rival que o parecer levanta e que
+"`Q` ordena diferente porque `m` varia entre os `W`, e quantis tipo 7 sao funcao de indices
+`h = (m-1)p` que mudam de posicao com `m`".
+
+**Essa rival nao pode explicar o que esta medido aqui, e a razao e estrutural.** A comparacao de
+T-112 nao e `A` contra `Q`: e **`Q` contra `Q`**, sobre os **mesmos** `W`, com os **mesmos** `m`.
+Os `m` sao `2 / 3 / 4 / 5 / 5 / 5 / 5` nos dois lados (secao 3.1), porque a troca de forma nao
+muda a janela. A variacao de `m` entre `W` e **identica** nas duas colunas comparadas e portanto
+nao pode produzir diferenca entre elas.
+
+E a medicao confirma que a rival nao carrega o resultado: **restrita a `m >= 5`, onde a rival
+nao tem objeto e onde `RC-T-107` mede `Q` como exatamente invariante ao minimo, a ordenacao ainda
+muda** — `[1,4,3,2]` sob a media contra `[4,3,2,1]` sob a mediana, uma **reversao completa** dos
+quatro. Isto e o oposto do que `RC-T-107` achado 1 encontrou em `RES-T-107`: la o regime robusto
+apagava a diferenca; aqui e o regime robusto que a carrega com mais forca.
+
+**Consequencia para o alcance, escrita para nao ser lida a mais do que vale.** Isto **nao**
+conserta o achado 1 de `RC-T-107` nem o invalida — o achado e sobre a comparacao `A` x `Q` de
+`RES-T-107`, que continua exatamente como o parecer a mediu. O que esta medido e que **a
+conclusao de T-112 nao herda aquela fragilidade**, porque o eixo comparado e outro.
+
+## 5. O mecanismo, medido antes de interpretar (papel, secao 7)
+
+Ordenacao diferente sozinha nao prova nada. A causa candidata estava pre-registrada na secao 1.2,
+vinda de `RES-T-106` secao 7.1: *"a mediana da janela fica em ~0,1h sempre que a janela contem o
+lote de represamento, entao ela cresce em amplitude exatamente onde a media achata"*. Meco a
+razao `mediana / media`, por instante e por `W`:
+
+| `W` (d) | `mediana / media` por instante (20 a 24/ago) |
+|--:|---|
+| 0,5 *** | 1,2 / 0,94 / — / — / — |
+| 1 | 0,6 / 0,69 / 1 / — / — |
+| 2 | 0,17 / 0,75 / 0,76 / **0,01** / — |
+| 3 | 0,28 / 0,28 / 0,6 / **0,01** / **0,01** |
+| 5 | 0,51 / 0,15 / 0,18 / **0,01** / **0,01** |
+| 7 | 0,49 / 0,32 / 0,22 / **0,01** / **0,01** |
+| 10 | 0,48 / 0,36 / 0,36 / **0,01** / **0,01** |
+
+**O mecanismo confere, e o colapso e datado.** Nos dois ultimos instantes — `23/ago 12:00Z` e
+`24/ago 12:00Z`, os dois com gargalo `contexto_pendente` — a mediana cai a `0,1h` em **todo**
+`W >= 2d`, contra media de `7,2h` a `12,5h`: razao `0,01`, isto e, a mediana e **cem vezes** menor
+que a media da mesma janela. Nos tres primeiros instantes a razao fica entre `0,15` e `1,2`. Nao
+e ruido distribuido: e uma quebra de regime com data.
+
+### 5.1 A consequencia que ninguem tinha medido: sob a forma mediana, `Q` perde a robustez pela qual foi escolhida
+
+`Q = P75/P25` foi pre-registrada em `RES-T-107` secao 1.3 por ter **ponto de ruptura 25% em cada
+cauda**: o minimo pode ir a zero sem mover `Q`, desde que **menos de um quarto** dos instantes o
+faca.
+
+Na grade primaria, o colapso atinge **2 dos 5 instantes** para `W >= 3d`, isto e, **40%** da
+amostra — **acima** do ponto de ruptura de 25%. A consequencia e aritmetica e esta na tabela da
+secao 3.2: para os quatro `W` de `m = 5`, `P25` vale **exatamente `0,10`**, que e o valor
+colapsado. Com `m = 5`, `h = (5-1) x 0,25 = 1` exato, entao `P25` e a **segunda menor observacao**
+— e as duas menores sao as duas colapsadas.
+
+Logo, nesses quatro `W`, `Q = P75 / 0,1 = 10 x P75`, e `A = max / 0,1 = 10 x max`. **As duas
+estatisticas passam a compartilhar o denominador**, e a unica coisa que as separa e o numerador
+(`P75` contra `max`). Isso explica, com numero, por que sob a forma mediana `A` e `Q` ficam tao
+parecidas — `A` da `[4,3,1,2]` e `Q` da `[4,3,2,1]` nos quatro, discordando so no topo, porque
+`max(7d) = 10,2 > max(10d) = 8,5` enquanto `P75(7d) = 5,3 < P75(10d) = 5,7`.
+
+**Isto e um achado contra o uso de `Q`, e nao a favor dela.** `Q` nao e uma estatistica robusta
+"em geral": ela e robusta ate 25% de contaminacao por cauda, e a forma mediana **fabrica** 40% de
+contaminacao inferior nesta grade. Registro isso explicitamente porque a leitura oposta —
+"`Q` reordena, logo `Q` e melhor" — nao se sustenta no que eu medi.
+
+## 6. As quatro predicoes, contadas honestamente
+
+| predicao | resultado | comentario |
+|---|---|---|
+| **P1** — o criterio nao dispara | **acertou** | e a predicao mais facil das quatro: era derivavel da tabela de `A` sob as duas formas ja publicada em `RES-T-106` secao 8.2, que eu tinha lido. Nao a conto como acerto forte |
+| **P2** — o argmax sai de `2d` para um `W` maior | **acertou** | foi para `10d`. Tambem parcialmente derivavel de `A` sob a mediana ser monotona ate `7d`; **errei o `W`**, se e que se pode chamar de erro — predisse "maior", nao predisse qual, e `A` apontava para `7d` |
+| **P3, contra mim** — `0,5d` e `1d` conservam a posicao relativa entre si | **acertou** | `1d` fica acima de `0,5d` nas duas formas (posto 4 contra 5 na media; 5 contra 7 na mediana). Mas **os postos absolutos dos dois mudaram**, e a predicao subjacente — "os `W` de `m` pequeno mudam menos" — **falhou**: quem mudou menos, em `tau`, foram justamente os de `m = 5`, que se reverteram em bloco de forma ordenada |
+| **P4** — nenhum `W` chega a `P25 = 0` | **acertou** | quatro `W` chegam a `P25 = 0,10`, o piso do arredondamento, mas nenhum a zero. `A` finita em `RES-T-106` secao 8.2 ja o garantia, como argumentado |
+
+Quatro de quatro e um placar bom demais para ser lido como validacao da minha capacidade
+preditiva, e digo por que: **P1, P2 e P4 eram, em graus diferentes, derivaveis da tabela de `A`
+que eu ja tinha visto**, e o pre-registro de 1.6 declara isso. A unica predicao que carregava
+informacao nova era `P3`, e ela **acertou a letra e errou o conteudo** — os `W` de `m` pequeno
+nao mudaram menos.
+
+## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
+
+### 7.1 `P25 = 0,10` em quatro `W` e o piso de arredondamento do instrumento, nao um valor medido
+
+`replay.js` linha 39 arredonda por `Math.round((ms/HORA)*10)/10`, uma casa decimal. O valor
+`0,1h` que aparece em `P25` e em `min` para `W >= 2d` **e o piso desse arredondamento**, nao uma
+medida com essa precisao: o valor verdadeiro esta em `[0,05h; 0,15h)`. `RC-T-072`, ao reproduzir
+o achado 1 de forma independente, mediu a mediana daquela janela em **`0,020h`** — que arredonda
+para `0,0`, e nao para `0,1`. Nao ha contradicao (sao instantes e janelas diferentes), mas ha
+aviso: a grandeza vive perto do piso do instrumento.
+
+**O que isso afeta, e o que nao afeta.**
+
+- **Nao afeta o veredito.** Os quatro `W` de `m = 5` dividem o mesmo `P25 = 0,10`, entao a
+  ordenacao **entre eles** e a ordenacao de `P75` (`0,9 / 1,8 / 5,3 / 5,7`), que nao depende do
+  arredondamento do denominador. E o veredito compara sete postos, sendo que os tres `W` de
+  `m <= 4` tem `P25` bem acima do piso (`0,63` a `0,83`);
+- **afeta a magnitude publicada de `Q`.** `Q(10d) = 57` significa "cerca de `10 x P75`", e o
+  fator `10` e `1/0,1`. Se o valor verdadeiro do denominador fosse `0,06h`, `Q(10d)` seria `95`.
+  **Todo valor de `Q` sob a forma mediana para `W >= 3d` e resolucao-limitado no denominador**, e
+  nao deve ser citado como grandeza precisa;
+- **afeta a fragilidade do argmax.** `P75(7d) = 5,3` e `P75(10d) = 5,7` estao a **7,5%** um do
+  outro. Se os denominadores verdadeiros dos dois `W` diferirem em mais de 7,5% — o que o
+  arredondamento a uma casa nao permite descartar — o argmax pode ser `7d` em vez de `10d`.
+  **Reporto o argmax `10d` como o que o instrumento congelado devolve, e nao como fato robusto.**
+
+Nao "consertei" isso, e a razao e de escopo: desarredondar exigiria editar `replay.js`, que e o
+instrumento congelado cuja identidade byte a byte e o que torna esta medicao atribuivel. Proponho
+a medicao como tarefa separada (`outbox/propostas.md`).
+
+### 7.2 A mediana e MAIOR que a media em um instante
+
+`W = 0,5d`, `20/ago 12:00Z`: media `0,5h`, mediana `0,6h`, razao `1,2`. E o unico caso em 35
+celulas. Nao e erro: com `n = 6` fechamentos, uma distribuicao com cauda inferior (poucos
+fechamentos muito rapidos) tem mediana acima da media. Reporto por completude, e porque e a unica
+celula da tabela do mecanismo que aponta na direcao contraria a todas as outras.
+
+### 7.3 Sob a forma mediana, `A` e `Q` quase concordam — e isso e o contrario do que a linhagem esperava
+
+`RES-T-107` existe porque `A` e cega ao minimo e `Q` nao seria. Sob a forma mediana, na secao 5.1,
+as duas passam a dividir o denominador e concordam em tres dos quatro postos de `m >= 5`. A
+"cegueira" de `A` e a "robustez" de `Q` **convergem** quando a contaminacao passa do ponto de
+ruptura. Isso e propriedade da grade e da forma, nao das estatisticas, e nao havia sido medido.
+
+## 8. Classificacao (papel, secao 8)
+
+- **Estado de execucao:** `passou`. A execucao satisfez o criterio pre-registrado: o criterio de
+  morte foi respondido, com os tres ground truths passando, e o veredito e que ele **nao dispara**.
+  `passou` significa **apenas** isso. **Nao e hipotese provada e nao e claim confirmado**;
+- **Rigor alcancado:** **R2**, como pretendido, e nao mais. Uma configuracao, uma grade de cinco
+  instantes ja pre-registrada por outra tarefa, nenhum dado novo alem da serie que o instrumento
+  congelado produz sobre eventos historicos. Recuso R3: nao ha replicacao fora desta grade, e a
+  secao 7.1 mede um limite de resolucao do instrumento que R3 exigiria fechado;
+- **Nao promovo claim, nao integro esta entrega, e nao decido nada sobre `janelaRecenteDias`.**
+  `janelaRecenteDias` continua em `2` e eu nao toquei em `retrospectiva.js`.
+
+## 9. O que este resultado NAO afirma
+
+1. **Nao afirma que `W = 10d` deve ser escolhido.** `argmax Q = 10d` sob a forma mediana e o que
+   a medicao devolve; a secao 7.1 mede que essa escolha e fragil a 7,5%, e a secao 5.1 mede que
+   `Q` esta fora do proprio ponto de ruptura nesse regime. **Esta tarefa nao recalibra `W` e a
+   linha 100 de `retrospectiva.js` proibe faze-lo enquanto `OP-371` estiver aberta.** Quem ler
+   esta tabela como recalibracao esta lendo o que ela nao diz;
+2. **nao afirma que a forma mediana e melhor nem pior** que a media. Mede que a escolha entre elas
+   **tem consequencia** sobre a selecao de `W`, o que e o oposto de uma recomendacao;
+3. **nao afirma nada fora da grade primaria de cinco instantes.** Nao rodei a grade secundaria de
+   21 instantes nem os oito pontos de `RES-T-047` — os dois estao fora do criterio de morte desta
+   tarefa e o segundo esta declarado em `Exclusoes` do bundle;
+4. **nao resolve `OP-371`, nao julga `RC-T-072` e nao reabre `RC-T-107`.**
+
+## 10. Limitacoes e o que ficou fora do escopo
+
+1. **Uma grade so, cinco instantes, uma janela historica.** O `tau = -0,1429` e computado sobre 21
+   pares de sete `W` numa unica configuracao. Nao ha replica;
+2. **A premissa do motivo da tarefa envelheceu, e o bundle registra isso.** `tarefa.md` foi escrita
+   em 26/ago dizendo que *"quem responder a `RC-T-072` pode aceitar o menor conserto sem
+   recalibrar `W`"*. Conferido pela montagem no arquivo vivo: **`RC-T-072` esta `resolvida` desde
+   2026-09-03**, mas por **roteamento e nao por conserto** — o historico do parecer registra, do
+   proprio ator que o fechou, *"o achado 1 segue VIVO"* e *"nenhum dos dois menores consertos
+   entrou"*. **`OP-373` esta `encerrada` desde 2026-09-01** por conserto **documental** (a tabela
+   de inversao foi escrita no comentario de `LIMIARES.janelaRecenteDias`), sem medicao nova.
+   **Quem carrega o achado hoje e `OP-371`, `aceita`**, e e ela que gatilha a precondicao
+   `NAO RECALIBRAR W` desde `Z-048`. **O destinatario deste resultado, portanto, nao e mais "quem
+   responder a `RC-T-072`" e sim "quem encerrar `OP-371`"**, e a resposta que este resultado lhe
+   da e: **nao da para aceitar a forma mediana sem recalibrar `W`** — os sete postos mudam;
+3. **`P25` e `P75` da forma mediana nao tem testemunha externa** (secao 2.2). Esta entrega e a
+   primeira publicacao da serie; o proximo a medi-la tera contra o que conferir, eu nao tive;
+4. **`Q` sob a forma mediana e resolucao-limitada no denominador** para `W >= 3d` (secao 7.1). As
+   magnitudes de `Q` nesses `W` nao devem ser citadas como precisas;
+5. **A grade herda a guarda de `RES-T-106` secao 1.4 e nao a discute.** `W = 0,5d` entra no
+   veredito com `m = 2`, marcado, porque a ordenacao de referencia o inclui;
+6. **`vazao.paradas` filtrada por estado ao longo do tempo** continua nao resolvida, como em toda
+   montagem desta linhagem desde `RES-T-047`;
+7. **Eu montei o proprio bundle.** A independencia que isso custa esta declarada na secao 1.6 e a
+   auditoria dela e o `prova-contexto.md`.
+
+## 11. Transferencia (papel, secao 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.**
+
+**Estrutura abstrata:** *um estimador escolhido por ter ponto de ruptura `b` deixa de proteger
+quando a transformacao da entrada — nao a entrada — fabrica contaminacao acima de `b`. A troca de
+forma da grandeza e um gerador de contaminacao, e o ponto de ruptura tem de ser conferido contra a
+forma, nao so contra os dados.* Aqui: `Q` tem `b = 25%` por cauda; trocar media por mediana da
+janela leva 2 de 5 instantes ao piso, isto e, 40% > 25%; e `P25` cai dentro da massa colapsada.
+
+**Frentes candidatas.** (a) Qualquer outro par (forma, estatistica) do proprio
+`retrospectiva.js` — `razaoEsperaRecente` e `passagensRecentesMin` sao calibrados contra
+`media_recente_horas` e herdariam a mesma questao; (b) a grade secundaria de 21 instantes, onde a
+fracao colapsada e diferente e o teste do ponto de ruptura seria quantitativo em vez de binario.
+
+**Custo real de testar.** Baixo para (b): o instrumento, a formula e a grade estao os tres
+congelados e `replay.js` ja aceita `grade("secundaria")`; e uma tarefa de aritmetica sobre a mesma
+fonte. Medio para (a): exige decidir o que "contaminacao" significa para um gatilho de razao, o
+que e escolha de escopo e nao medicao.
+
+**Risco de falsa analogia.** Alto para (a) e baixo para (b). `razaoEsperaRecente` compara duas
+grandezas de populacoes diferentes (`RC-T-072` achado 2, ainda literal), entao "ponto de ruptura"
+ali nao e a mesma nocao e a transferencia poderia importar a palavra sem o objeto. **Transferencia
+gera hipotese, nao prova**, e nao proponho (a) como tarefa por esse motivo.
+
+## 12. Preflight
+
+Rodei `npm run research:preflight` ao fechar a rodada, como o papel secao 6 manda. **FALHOU, e a
+falha nao e minha.**
+
+```
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-159-r3-...: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+Nesta rodada eu escrevi em `research/tarefas/T-112/` e em nada mais: `tarefa.md` por transicao,
+`manifesto-montagem.md`, `bundle/` e `outbox/`. **Nenhum dos tres caminhos da saida e meu**, e o
+papel secao 6 e explicito — falha por outra coisa se registra e nao se conserta nesta rodada.
+Registrei em `outbox/propostas.md` (proposta 3), incluindo os dois AVISOS pela mesma razao. Nao
+sei se a falha e anterior a esta rodada ou nao, e nao afirmo que seja: afirmo que os arquivos que
+a produzem estao fora do que eu toquei.
+
+### 12.1 Um portao do fluxo me barrou, e ele estava certo
+
+A primeira versao do programa era um script de linha reta, sem `module.exports`. A transicao
+para `resultado_entregue` foi **recusada** com `CODIGO_SEM_INTERFACE`: *"artefato outbox/codigo
+precisa exportar a interface reutilizavel"*. Registro porque a recusa e exatamente a licao de
+`RC-T-072` achado 3 e de `OP-251`, que ampliaram a allowlist de outbox para que o proximo a medir
+nao reimplemente o instrumento — gravar o codigo sem interface teria cumprido a letra e perdido o
+motivo.
+
+Refatorei em funcoes exportadas (`carregarEntradas`, `serieDasDuasFormas`, `quadro`,
+`kendallTauB`, `postos`, `vetorDePostos`, `medir`) e **reconferi que a saida nao mudou**:
+comparei o JSON da versao anterior com o da refatorada e `criterio_de_morte`, `quadro_mediana`,
+`leituras_secundarias` e `mecanismo` sao **identicos por `JSON.stringify`**. Nenhum numero desta
+entrega depende da refatoracao. As duas tarefas propostas em `outbox/propostas.md` reusam
+`carregarEntradas` e `serieDasDuasFormas` diretamente; a proposta 2 so precisa passar
+`"secundaria"` como nome de grade.
+
+## 13. Artefatos desta entrega
+
+Digests em `LF` (papel, secao 6), porque esta maquina e Windows e `.gitattributes` entrega `LF` no
+checkout. Convencao declarada ao lado de cada valor, e nao suposta.
+
+| arquivo | bytes (LF) | `sha256` (LF) |
+|---|--:|---|
+| `outbox/resultado.md` | (este arquivo) | — publicado pelo revisor, nao por mim: um digest do proprio arquivo dentro dele nunca fecha |
+| `outbox/codigo/invariancia-forma.js` | 17.247 | `6e374f2e432b760933e690a4d742be4bdf98a18d2a5055e56e0ea1c595d222ad` |
+| `outbox/tabelas/formas.txt` | 4.650 | `21c964356f0f96eb4a5f9bf668f26bff21a531a18e1cf43e1f3c3dc269f9e401` |
+| `outbox/propostas.md` | (variavel) | quatro propostas: duas tarefas com criterio de morte, duas oportunidades |
+
+A faixa congelada do pre-registro (secoes 0 e 1) tem **8.934 B** e `sha256`
+`bb95975c2cbcab63ce52e90b294e85461642473268361fc799a4510456befd00`. **Conferi a receita da secao
+1.7 antes de publicar**, executando-a: ela reproduz exatamente esses 8.934 B e esse hash. `RC-T-107`
+achado 3 mede que a receita equivalente da entrega-mae nao reproduzia o proprio hash; nao repeti o
+defeito, e a diferenca e que eu executei a receita em vez de a descrever.

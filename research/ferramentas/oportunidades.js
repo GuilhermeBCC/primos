@@ -648,7 +648,7 @@ function main(argv) {
   // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
   // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
   // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
-  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--mesmo-com-parecer true]");
+  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--papel P: quem age em encerrar/sem-desfecho; sem ela o historico grava 'sistema' e o ator se perde] [--mesmo-com-parecer true]");
   return 1;
 }
 

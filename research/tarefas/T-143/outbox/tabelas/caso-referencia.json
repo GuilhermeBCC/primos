@@ -1,0 +1,13 @@
+{
+  "enunciado": "T-143: caso de referencia para medir que nenhum valor mudou",
+  "corpus": ["P0: origem declarada."],
+  "metodos": [{
+    "id": "passo_unico", "rotulo": "passo unico",
+    "pre": ["P0: origem declarada."],
+    "efeitos": ["P1: destino alcancado."],
+    "evidencia": ["citation:AGENTS.md#L1-L5"]
+  }],
+  "destino": "Alcancar o destino.",
+  "criterio": "P1: destino alcancado.",
+  "dimensoes": ["teste"]
+}

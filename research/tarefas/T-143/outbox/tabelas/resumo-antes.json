@@ -1,0 +1,101 @@
+{
+  "atomic_steps": 1,
+  "auditor": {
+    "codigo": 0,
+    "veredito": {
+      "atomic_step_count": 1,
+      "auditor": "independent_audit.py",
+      "imports_discovery_harness": false,
+      "independently_verified": true,
+      "nested_discoveries_checked": [],
+      "report_sha256": "ddea5dcad187dcf9ad8971457a7417e03a3275623480c84e260bd384aa74be0c",
+      "run_id": "solve-69ef484b4f75db23",
+      "transitions_checked": 1
+    },
+    "verificado_por": "auditor"
+  },
+  "blocking_frontier": [],
+  "caminho": [
+    {
+      "referencias": [
+        "method:passo_unico",
+        "citation:AGENTS.md#L1-L5"
+      ],
+      "rotulo": "passo unico"
+    }
+  ],
+  "citacoes": {
+    "conferidas": 1,
+    "garante": "arquivo existe e intervalo de linhas cabe nele",
+    "nao_garante": "que a linha citada sustente o efeito declarado",
+    "nao_garante_no_caminho": "que a linha citada sustente o efeito declarado; e que numero de citacoes no caminho seja o mesmo que na entrada — a entrada pode declarar metodo que o caminho otimo nao usa",
+    "no_caminho": 1,
+    "sem_intervalo": [],
+    "verificado_por": "driver"
+  },
+  "connections_found": 1,
+  "contract_sha256": "e22142c715b0a9633a0199bb10139ca3908881a0bf13b8e6df9975f3916613fd",
+  "engine_sha256": "9d1da09bef44bf507e24b841f7702f9970ae1a6151ec2a15561a8db1d77c0b07",
+  "immediate_options": [
+    {
+      "dimension": "automatic node connection",
+      "label": "passo unico",
+      "step_id": "step-8c7002960ddf",
+      "target_state_id": "state-963d1d2d0982",
+      "verified": true
+    }
+  ],
+  "input_sha256": "3e8eb6f74ecf78f0f8c2d221baed1adb9278c4dccf32b1b880e269736a7312d2",
+  "instrumentacao": {
+    "contadores": {
+      "kmc_suprimidas_na_criacao": 1,
+      "poda_chamadas": 1,
+      "poda_comparacoes_de_dominancia": 1,
+      "poda_transicoes_removidas": 0,
+      "poda_varreduras": 1,
+      "shortest_path_arestas_indexadas": 2,
+      "shortest_path_arestas_relaxadas": 2,
+      "shortest_path_chamadas": 2,
+      "shortest_path_extracoes": 4
+    },
+    "tempos_volateis": {
+      "aviso": "VOLATIL: tempo de relogio DESTA maquina nesta corrida. Nunca entra em baseline e nao se compara entre maquinas — e indicio de ordem de grandeza, nunca evidencia.",
+      "total_segundos": 0.38005259999772534
+    }
+  },
+  "motor_versao": "v001-9d1da09bef44",
+  "numeros": {
+    "conferidos": 0,
+    "escapes": [],
+    "limiar_digitos": 2,
+    "nao_garante": "que a afirmacao esteja certa; numero certo em contexto errado passa",
+    "verificado_por": "driver"
+  },
+  "problem": "T-143: caso de referencia para medir que nenhum valor mudou",
+  "run_id": "solve-69ef484b4f75db23",
+  "search_exhaustive": false,
+  "status": "plan_found",
+  "step_ids": [
+    "step-8c7002960ddf"
+  ],
+  "summary": {
+    "atomic_steps_in_optimal_path": 1,
+    "connections_found": 1,
+    "graphs": 1,
+    "obstacles": 0,
+    "parameter_connection_metrics": {
+      "agent_connections_accepted": 0,
+      "agent_connections_rejected": 0,
+      "agent_judgments": 0,
+      "pairs_compared": 0,
+      "pairs_pending": 0,
+      "pairs_shortlisted": 0
+    },
+    "states": 2,
+    "steps": 1,
+    "verified_transitions": 1
+  },
+  "termination_reason": "first_verified_solution",
+  "toca_conjectural": false,
+  "verdict_epoch": 1
+}

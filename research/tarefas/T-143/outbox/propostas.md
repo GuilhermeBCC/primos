@@ -1,0 +1,73 @@
+---
+id: PROP-T-143
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+### oportunidade: propriedade.md esta com digest fora do protocolo e nenhuma oportunidade aberta nomeia isso
+
+- tipo: defeito
+- classe: residuo-de-conserto
+- porque: `npm run research:preflight` emite dois `[AVISO] ... mudou fora do protocolo — digest
+  nao bate com a ultima entrada do historico`. O segundo, sobre
+  `research/revisoes/RC-T-159-r3-*.md`, ja esta em `OP-641` (aberta). O primeiro, sobre
+  **`research/migracao/propriedade.md`**, eu procurei e nao achei registrado — a familia
+  `OP-402` e `OP-563` cobre "digest fora do protocolo" em OUTROS artefatos, nao neste.
+  Denominador honesto: **zero hits para as consultas `propriedade.md`, `digest`, `protocolo` e
+  `historico` sobre os nomes de arquivo de `research/oportunidades/` e sobre o `listar --estado
+  aberta`** — nao e "nao existe registro", e sim "nao achei por estas consultas". Se existir e
+  eu tiver passado ao lado, esta proposta e duplicata e deve ser recusada.
+  O que se perde ao nao fazer: `propriedade.md` e o manifesto que decide **qual lado e
+  autoritativo para cada entidade** — e a etapa 0 de todo `agente-cientifico` comeca lendo
+  exatamente esse arquivo (§0.1 do papel). Um digest que nao bate com o historico e, ali, um
+  aviso permanente que todo agente aprende a ignorar; e o dia em que o arquivo mudar de verdade
+  tera a mesma aparencia do dia em que nao mudou.
+
+### oportunidade: `summary` e `instrumentacao` sao objetos de topo sem natureza declarada, e sao a rota que a trava de T-143 nao cobre
+
+- tipo: registro
+- classe: nao-classificada
+- porque: medido nesta tarefa sobre `resumo.json` do motor corrente: **22 chaves de topo, 5
+  delas objetos** (`auditor`, `citacoes`, `instrumentacao`, `numeros`, `summary`), e **3**
+  carregam `verificado_por`. `summary` e `instrumentacao` nao sao vereditos hoje, e por isso
+  nao ha defeito agora. Mas as tres travas que `T-143` instalou pegam (1) chave de topo nova,
+  (2) chave nova dentro de um bloco de veredito e (3) `verificado_por` num bloco de topo fora
+  do mapa. **Nenhuma delas pega** um veredito escondido DENTRO de `summary` ou de
+  `instrumentacao`: o topo nao muda, o bloco de veredito nao muda, e o rotulo — se vier — vem
+  num objeto que a trava (3) nao inspeciona, porque ela so olha o primeiro nivel.
+  O ganho concreto: decidir, uma vez, se a trava deve descer a profundidade nesses dois objetos,
+  ou se e suficiente registrar por escrito que eles sao agregados e nunca vereditos. As duas
+  respostas fecham o buraco; nenhuma foi tomada. O que se perde ao nao fazer: a fronteira que
+  `T-143` acabou de nomear tem uma porta lateral conhecida e nao anotada, e quem ler a trava vai
+  supor cobertura que ela nao tem — que e a doenca que `T-143` existe para tratar, um nivel
+  abaixo.
+  Escopo declarado: isto **nao** e desta tarefa. `instrucoes.md` de `T-143` proibe expressamente
+  "acrescentar conferencia nova — esta tarefa ARRUMA a casa, nao aumenta a casa".
+
+### tarefa: congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano
+
+- objetivo: medir se o conjunto de 22 chaves de topo de `resumo.json` e o mesmo quando a busca
+  NAO acha plano, e estender a trava de `T-143` ao caso, ou declarar por escrito que ela vale
+  so para `plan_found`.
+- morte: se o conjunto de chaves de topo de um caso sem plano for **identico** ao de
+  `plan_found` (22 chaves, mesmos nomes), a tarefa falha por nao ter objeto: a trava atual ja
+  cobria os dois casos e a limitacao declarada em `T-143` §9 era conservadora demais. Medicao:
+  rodar `motor.py` sobre um caso cujo `criterio` nao seja alcancavel e comparar
+  `Object.keys(resumo).sort()` com a lista congelada.
+- classe: plataforma
+- papel: agente-cientifico
+- porque: a trava de `T-143` foi medida contra **um** caso (`plan_found`, um passo, uma
+  citacao). `main()` le `r.get('blocking_frontier')` e `r.get('atomic_steps')` com `.get`, e nao
+  com indexacao direta — o que sugere que essas chaves podem faltar em algum caminho. Se
+  faltarem, a trava (1) falha por motivo errado no primeiro caso sem plano que alguem testar, e
+  o reflexo sera afrouxa-la. Vale medir antes que isso aconteca, porque uma trava afrouxada por
+  falso alarme e pior que trava nenhuma. `T-143` declarou este limite em vez de esconde-lo; esta
+  proposta e o trabalho que ele aponta.

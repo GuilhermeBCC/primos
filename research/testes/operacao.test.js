@@ -2135,6 +2135,110 @@ test("OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver
   assert.equal(resumo.auditor.codigo, 0);
 });
 
+// T-143 (OP-546): a TRAVA do rotulo `verificado_por`. O rotulo sozinho e prosa: nada impede que o
+// proximo veredito entre em `resumo.json` sem dizer de que lado da fronteira ele esta, e
+// `PROP-LINGUAGEM-ASERCAO` ja propoe um quarto (`verdadeiro`/`falso` sobre dados) que tambem le o
+// disco e tambem ficaria fora do alcance de `audita()`. O teste acima assere os tres rotulos por
+// VALOR; nenhum teste asseria o CONJUNTO, e e o conjunto que o campo novo atravessa.
+//
+// Tres congelamentos, cada um pegando um descuido diferente:
+//   (1) as chaves de topo de `resumo.json` — veredito novo entra em `main()` como
+//       `r["<algo>"] = {...}`, ou seja, como CHAVE DE TOPO: congelar o conjunto faz o teste falhar
+//       no instante em que ele aparece, e obriga quem o acrescentou a declarar a natureza;
+//   (2) as chaves DENTRO de cada bloco de veredito — campo novo somado a um bloco que ja existe
+//       nao muda o topo e passaria por (1) sem ser visto;
+//   (3) que nenhum objeto de topo carregue `verificado_por` sem estar no mapa congelado — pega o
+//       caso em que (1) foi atualizado no automatico, sem ninguem parar para pensar na fronteira.
+//
+// Falha aqui NAO e defeito do teste: e o pedido de uma decisao. Atualizar as listas E o ato de
+// decidir de que lado a chave nova fica, e tem de vir com essa decisao escrita.
+//
+// LIMITE DECLARADO: as listas descrevem o `resumo.json` do motor CORRENTE (bloco `atual` de
+// `PROVENIENCIA.md`) para ESTE caso. Versao nova do motor que mude o relatorio compacto de
+// `cli.concise_solution_report` faz (1) falhar — isso tambem e decisao a tomar, nao ruido a
+// silenciar. (2) e (3) sao do driver e nao dependem da versao.
+test("T-143/OP-546: o conjunto de chaves de resumo.json esta congelado, e todo veredito declara verificado_por", (t) => {
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: T-143 nao exercitada nesta maquina");
+    return;
+  }
+
+  // Mesmo caso do teste de OP-546 logo acima: um passo, uma citacao valida, `plan_found`.
+  const caso = {
+    enunciado: "teste de fronteira congelada",
+    corpus: ["P0: origem declarada."],
+    metodos: [{
+      id: "passo_unico", rotulo: "passo unico",
+      pre: ["P0: origem declarada."],
+      efeitos: ["P1: destino alcancado."],
+      evidencia: ["citation:AGENTS.md#L1-L5"],
+    }],
+    destino: "Alcancar o destino.",
+    criterio: "P1: destino alcancado.",
+    dimensoes: ["teste"],
+  };
+  const arquivo = path.join(dir, "caso.json");
+  fs.writeFileSync(arquivo, JSON.stringify(caso), "utf8");
+  const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, "out")], { encoding: "utf8" });
+  assert.equal(r.status, 0, `${r.stdout || ""}${r.stderr || ""}`);
+  const resumo = JSON.parse(fs.readFileSync(path.join(dir, "out", "saida", "resumo.json"), "utf8"));
+
+  // (1) O TOPO. Acrescentar OU remover chave aqui falha.
+  const CHAVES_DE_TOPO = [
+    "atomic_steps", "auditor", "blocking_frontier", "caminho", "citacoes", "connections_found",
+    "contract_sha256", "engine_sha256", "immediate_options", "input_sha256", "instrumentacao",
+    "motor_versao", "numeros", "problem", "run_id", "search_exhaustive", "status", "step_ids",
+    "summary", "termination_reason", "toca_conjectural", "verdict_epoch",
+  ].sort();
+  assert.deepEqual(
+    Object.keys(resumo).sort(), CHAVES_DE_TOPO,
+    "chave de topo entrou ou saiu de resumo.json sem decisao de fronteira: se e veredito, declare `verificado_por` e acrescente ao mapa VEREDITOS abaixo; se nao e, acrescente a esta lista dizendo por que nao e",
+  );
+
+  // (2) e (3) O MAPA DA FRONTEIRA. `auditor` roda em SUBPROCESSO e re-deriva de spec/relatorio;
+  // `citacoes`/`numeros` leem disco na PORTA e ninguem os re-confere.
+  const VEREDITOS = {
+    auditor: { verificado_por: "auditor", chaves: ["codigo", "veredito", "verificado_por"] },
+    citacoes: {
+      verificado_por: "driver",
+      chaves: ["conferidas", "garante", "nao_garante", "nao_garante_no_caminho", "no_caminho",
+               "sem_intervalo", "verificado_por"],
+    },
+    numeros: {
+      verificado_por: "driver",
+      chaves: ["conferidos", "escapes", "limiar_digitos", "nao_garante", "verificado_por"],
+    },
+  };
+
+  for (const [nome, esperado] of Object.entries(VEREDITOS)) {
+    assert.deepEqual(
+      Object.keys(resumo[nome]).sort(), [...esperado.chaves].sort(),
+      `chave entrou ou saiu de resumo.${nome} sem decisao: o bloco de veredito e o que a fronteira nomeia`,
+    );
+    assert.equal(
+      resumo[nome].verificado_por, esperado.verificado_por,
+      `resumo.${nome}.verificado_por mudou de lado da fronteira`,
+    );
+  }
+
+  // (3) Nenhum bloco de topo carrega `verificado_por` sem estar no mapa. Pega o veredito novo
+  // mesmo que alguem tenha atualizado CHAVES_DE_TOPO no automatico.
+  const rotulados = Object.entries(resumo)
+    .filter(([, v]) => v && typeof v === "object" && !Array.isArray(v) && "verificado_por" in v)
+    .map(([k]) => k)
+    .sort();
+  assert.deepEqual(
+    rotulados, Object.keys(VEREDITOS).sort(),
+    "bloco de topo com `verificado_por` fora do mapa VEREDITOS: um veredito novo apareceu e a fronteira nao foi decidida",
+  );
+});
+
 test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e contada", (t) => {
   // Ate 2026-08-31 o driver carregava a `citation:` pelo caminho sem abrir o arquivo: um caso
   // com citacao para linha inexistente devolvia `plan_found` igual, e o veredito ficava sem

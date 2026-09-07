@@ -1,10 +1,10 @@
 ---
-id: bundle:41e9bde9-ed12-48dd-b163-cc468da04ceb:instrucoes
+id: bundle:9dc9f665-5133-4116-9bd1-39af6abf1a98:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:41e9bde9-ed12-48dd-b163-cc468da04ceb
+bundle_id: bundle:9dc9f665-5133-4116-9bd1-39af6abf1a98
 ---
 
 # Instrucoes
@@ -518,6 +518,44 @@ e que T-121 nao tinha.
 Se **nao** disparar, isso **nao** promove nada: significa que a estatistica tem resolucao neste
 instrumento, e a atribuicao de Q1 passa a ser legivel. Quem julga merito e o `revisor-critico`;
 quem integra e o `revisor-integrador`.
+
+### 18. RETOMADA DE 2026-09-07 — quem assina, e as seis derivas que examinei
+
+A montagem de 31/ago foi de `agente-3` e **nunca congelou**: `T-124` entrou em `bloqueada` pelo
+livelock que `OP-523` mediu, e `auditoria-externa` a devolveu a `contexto_pendente` em 02/set
+depois que a autoaresta guardada de `montando_contexto` fechou a causa. Em 2026-09-07 o
+despertar serviu a pasta a **`agente-1`**, que reentrou em `montando_contexto` (evento `000006`)
+e **e quem assina `contexto_pronto`**. O bundle parcial de 31/ago nao foi apagado, como a regra
+de expiracao promete; o que segue e a conferencia que a assinatura exige.
+
+**As fontes cientificas nao se moveram.** Conferi por `sha256` na retomada: `cadeia_congelada.csv`
+(`af09e376...`), `MED-T-121` (`43bcb85f...`), `COD-T-121` (`30828ce3...`) e `RES-T-121`
+(`6723f9e9...`) continuam byte a byte identicos ao que o plano de 31/ago declarou, e nenhum
+arquivo novo apareceu nas outbox de `T-114`, `T-115`, `T-117` ou `T-121`. Os estados tambem
+conferem: `T-114`, `T-115` e `T-117` `concluida`; `T-121` `falhou` — logo as duas linhas
+`origem_estado: falhou` da tabela de `## Arquivos` continuam corretas e nao envelheceram entre
+plano e build. **Nenhum parecer novo** foi aberto contra as quatro fontes.
+
+**Seis fontes derivaram, todas normativas, e todas por acrescimo datado.** `build` recusou com
+`HASH_MISMATCH`; examinei as seis antes de aceitar qualquer hash novo, e cada uma acrescenta
+paragrafo sem reescrever nada:
+
+| fonte | o que mudou | alcanca esta medicao? |
+|---|---|---|
+| `research/governanca/papeis/agente-cientifico.md` | tres regras novas de montagem: sucessor de script legado; largura de bracket contra o piso de `double`; e a regra de serie em `Exclusoes` (`OP-367`) | **sim, e a obedeço nesta retomada** — e por ela que as duas linhas de exclusao novas existem. As outras duas nao se aplicam: esta tarefa nao cita script de `legacy/` e nao tem minimizador por secao aurea |
+| `research/governanca/protocolos/ciclo-tarefa.md` | documenta a autoaresta `montando_contexto → montando_contexto` | **sim, e e a regra que destravou esta pasta**. Nao muda medicao nenhuma |
+| `research/revisoes/RC-T-114-...md` | correcao datada de `OP-479`: o `0,5%` de propagacao estava alto por fator exato `√3`; o valor correto e `0,2403%`, e a margem de selecao `S19`/`S20` passa de `~33` para `~71` desvios | **nao alcanca.** Nenhum dos dois numeros entra em `m25`, `med25`, `fneg` ou `fneg2`, e a secao 12 ja declara que esta tarefa nao alcanca `RC-T-114` e nao o enfraquece. Congelo a versao **com** a correcao |
+| `research/taxonomia/estados.md` | referente do eixo de originalidade (`OP-270`) | nao. Esta tarefa nao promove claim |
+| `research/governanca/PAPEIS.md` | so `atualizado_em` | nao |
+| `research/migracao/MAPEAMENTO-LEGADO.md` | convencao da coluna `Evidencia` do `REGISTRY.md` legado (`OP-202`) | nao. O portao de precedencia da secao 14 leu `REGISTRY.md` por termo e achou 11 falsos positivos de normalizacao, nenhum deles lido pela coluna `Evidencia` |
+
+Os seis hashes foram atualizados por `montar-contexto.js refresh`, que so toca a coluna `sha256`.
+**Nenhuma deriva foi aceita sem o diff aberto**, que e o que o papel secao 0.1 exige.
+
+**O que a retomada NAO mudou:** as Instrucoes das secoes 1 a 17, a estatistica primaria fixada na
+secao 3.1, o criterio de morte da secao 6, os conjuntos de seeds da secao 5, o portao de
+precedencia da secao 14 e a correcao da secao 16 sao de `agente-3` e ficam como estavam. Nao
+reabri escolha de fonte para acomodar resultado nenhum — nao ha resultado ainda.
 
 
 

@@ -130,8 +130,8 @@ quatro.** Sete varreduras, sete grafias, com `busca-literal.js` (nao existe bina
 >
 > | # | grafia | raizes | hora | o que revelou |
 > |---|---|---|---|---|
-> | G8 | **seta**, regex `(aceita\|em_tarefa\|encerrada)\s*(→\|->\|=>)\s*(aceita\|em_tarefa\|encerrada\|recusada\|sem_desfecho)` | **todo o repositorio**: 17 raizes de `research/` + 4 arquivos de raiz + `artigos`, `bin`, `lib`, `public`, `test`, `server.js`, `brain.js` | 18:56:49-03:00 | `[BUSCA_LITERAL:HITS_ACIMA_DO_TETO] 228 hits excedem o teto 200` — a varredura casada e grande demais para uma lista que ninguem confere, entao quebrei por raiz |
-> | G9 | a mesma grafia de seta, **uma raiz por vez** | as mesmas, 30 chamadas | 18:57:05-03:00 | `research/tarefas` **213** / `research/revisoes` 5 / `research/governanca` 3 / `research/oportunidades` 3 / `research/ferramentas` 1 / `research/evidencias` **1** / `research/avaliacoes` 1 / **`FUNCIONAMENTO.md` 1**; **zero** em `schemas`, `testes`, `labs`, `projecoes`, `entregas`, `contexto`, `linhagens`, `migracao`, `taxonomia`, `zeladoria`, `AGENTS.md`, `lib`, `public`, `test`, `server.js`, `brain.js` |
+> | G8 | **seta**, regex `(aceita\|em_tarefa\|encerrada)\s*(→\|->\|=>)\s*(aceita\|em_tarefa\|encerrada\|recusada\|sem_desfecho)` | **todo o repositorio numa chamada so**: `research` inteiro + `AGENTS.md`, `FUNCIONAMENTO.md`, `CLASSIFICACAO-2026-08-31.md`, `LEIA-ME-WORKTREE.md`, `artigos`, `bin`, `lib`, `public`, `test`, `server.js`, `brain.js`, `package.json` | 18:56:49-03:00 | `[BUSCA_LITERAL:HITS_ACIMA_DO_TETO] 228 hits excedem o teto 200` — a ferramenta recusa lista que ninguem confere, entao quebrei por raiz |
+> | G9 | a mesma grafia de seta, **uma raiz por vez** | 30 chamadas: as 17 pastas de `research/` + `research/MANIFESTO.md` e `.log.md` + os 4 arquivos da raiz + `artigos`, `bin`, `lib`, `public`, `test`, `server.js`, `brain.js` | 18:57:05-03:00 | `research/tarefas` **213** / `research/revisoes` 5 / `research/governanca` 3 / `research/oportunidades` 3 / `research/ferramentas` 1 / `research/evidencias` **1** / `research/avaliacoes` 1 / **`FUNCIONAMENTO.md` 1**; **zero** em `schemas`, `testes`, `labs`, `projecoes`, `entregas`, `contexto`, `linhagens`, `migracao`, `taxonomia`, `zeladoria`, `MANIFESTO*`, `AGENTS.md`, `CLASSIFICACAO`, `LEIA-ME`, `lib`, `public`, `test`, `server.js`, `brain.js`. `artigos` devolveu `CORPUS_ILEGIVEL` e `bin`, `CONTROLE_IMPOSSIVEL` — nao contam como zero medido aqui, e foram remedidos em 19:14:11-03:00 (§12.6) |
 > | G10 | seta, **listando os hits** fora de `research/tarefas` | 7 raizes com hit | 18:57:28-03:00 | 15 hits em 2010 arquivos; **duas superficies vivas nao tratadas**: `FUNCIONAMENTO.md:140` e `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14`. As outras 13 sao decisao, norma ja tratada, parecer, ou documento de oportunidade |
 > | G11 | termo unico `em_tarefa`, **so nas raizes que a rodada 1 NAO varreu** | 18 caminhos, um por vez | 18:57:52-03:00 | `research/projecoes` 66 / `research/zeladoria` 9 / `research/evidencias` 7 / `research/entregas` 1 / **`FUNCIONAMENTO.md` 1**; zero nas outras 13. Detalhe por arquivo em 18:58:10-03:00 |
 >
@@ -168,7 +168,7 @@ duas raizes que nenhuma varredura da rodada 1 tocou. O piso do contrato e 5; `DE
 | 16 | `research/ferramentas/retrospectiva.js` `medirPulso` `oportunidades_pesquisa` | baldes de contagem | **alterada** — balde proprio, nao somado a `aceitas` |
 | 17 | `research/ferramentas/evidencia.js` (comentario) | prosa: *"nao inventa um sexto estado ... ja sao cinco"* | **alterada** — a frase virou falsa |
 | 18 | `research/testes/painel.test.js` | a **quinta**, fora das raizes que `DEC-006` varreu | **alterada** |
-| 19 | `FUNCIONAMENTO.md:137-146` (**raiz do repositorio**) | mapa de leitura consolidado; desenha a maquina com **seta** e cita a linha do schema que esta entrega alterou | **alterada** na rodada 2 — razao em §12.1 |
+| 19 | `FUNCIONAMENTO.md:137-159` (**raiz do repositorio**) | mapa de leitura consolidado; desenha a maquina com **seta** e cita a linha do schema que esta entrega alterou | **alterada** na rodada 2 — razao em §12.1 |
 | 20 | `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14-15` (**`research/evidencias`**) | evidencia datada que instruiu `DEC-006`; enumera a maquina em prosa e afirma que nao existe saida | **nao alterada, DECLARADA fora de escopo com razao** — §12.2 |
 
 Mais o **schema** (`research/schemas/oportunidade.schema.md`: enumeracao, regras e invariantes) e
@@ -575,6 +575,9 @@ lados). A guarda de duplicata **nao foi tocada** — e item proprio (`DEC-006` �
 
 ## 11. O que eu NAO conferi, e nao estou afirmando
 
+> Esta lista e da **rodada 1**. A rodada 2 acrescentou itens proprios, e eles estao na §12.6 —
+> inclusive um que esta lista nao sabia que faltava: a conferencia da rodada 1 nao variou a raiz.
+
 - **o codigo de saida da corrida de `npm test` da linha de base** (20:24Z): os contadores foram
   capturados, o `exit code` nao. O da corrida final foi medido, e e 0;
 - **o painel renderizado.** Alterei a ordem das colunas e o mapa de faixa, e o teste do servidor
@@ -600,3 +603,153 @@ lados). A guarda de duplicata **nao foi tocada** — e item proprio (`DEC-006` �
   inventario e a lista de superficies por caminho, nao o total de ocorrencias;
 - **nada em `research/evidencias/brain/C-020/`** (`OP-636`, outro ator), nem `T-167`, nem
   `OP-626`, `OP-632`, `RC-T-159-r2`, `T-161`.
+
+---
+
+## 12. Rodada 2 — o conserto da devolucao `000010`, ato a ato
+
+A rodada 1 foi devolvida em 2026-09-07T21:53:10.590Z (evento `000010`, `agente-3`) por **defeito
+formal**, com `RC-T-170` corrigido para `bloqueante` e `aberta` por `agente-1`. Os dois mediram a
+mesma coisa por caminhos proprios, e **os dois estao certos**: a afirmacao de conferencia da §2
+nao se sustentava. Reivindiquei em 2026-09-07T18:56:10-03:00 e passei a `executando` em
+18:56:20-03:00, como `agente-2`.
+
+**O que caiu foi o ALCANCE ESCRITO, e o conserto desta rodada e sobre o escrito e sobre duas
+superficies** — a maquina de estados instalada na rodada 1 nao mudou, e o portao continua verde.
+
+### 12.1 `FUNCIONAMENTO.md` — decidi **ALTERAR**, e nao declarar
+
+`RC-T-170` e a devolucao sugerem declarar; a ordem desta rodada deixa a escolha comigo, com razao
+escrita. **Alterei**, por tres razoes, na ordem em que pesam:
+
+1. **esta entrega e que tornou o documento falso.** `FUNCIONAMENTO.md` §"Oportunidade" cita
+   `research/schemas/oportunidade.schema.md` — a linha exata da enumeracao que a rodada 1 mudou —
+   e desenhava a maquina com cinco estados. A segunda porta do gatilho 3 ("declarar fora de
+   escopo com razao") existe para superficie que **nao se deve tocar**; nao para uma que o
+   proprio conserto deixou mentindo sobre o arquivo que ela manda o leitor abrir. Declarar aqui
+   seria registrar a divergencia norma-vs-documento em vez de fecha-la, e essa divergencia e a
+   classe de defeito que `T-170` existe para remover;
+2. **nao e governanca do dono.** `escalada-ao-dono.md` §1 item 1 fecha a lista em `AGENTS.md`,
+   `README.md`, `DEC-*`, `research/governanca/papeis/`, `research/governanca/protocolos/` e *"os
+   demais documentos de `research/governanca/`"*. `FUNCIONAMENTO.md` esta na raiz e nao e nenhum
+   deles — li o protocolo por comando meu em 2026-09-07T19:00:11-03:00. E o §2 do mesmo protocolo
+   e explicito: *"Na duvida entre decidir e escalar: decida, registre o criterio"*;
+3. **alterar nao sela o nome, e eu escrevi isso dentro do arquivo.** O bloco novo termina com uma
+   citacao em destaque: *"O identificador `sem_desfecho` e PROPOSTA ao dono, nao decisao de
+   agente (`DEC-006` §3) ... Se o nome mudar, mudam os tres no mesmo ato"*. O gatilho 5 proibe
+   selar; um marcador de provisoriedade e o oposto de selar. O documento tambem se declara
+   derivado (*"a fonte de verdade continua sendo os arquivos individuais"*), entao ele acompanha
+   o schema por construcao.
+
+**O que escrevi:** a aresta `em_tarefa → sem_desfecho` no bloco da maquina, o paragrafo do que o
+rotulo afirma e do que nao afirma, o comando que e a unica entrada (ato com rastro), e o aviso de
+proposta. Corrigi tambem a linha citada no titulo da secao, que apontava para
+`oportunidade.schema.md:26` e hoje aponta para a enumeracao em `:25` (medido em
+2026-09-07T19:01:54-03:00).
+
+**Conferido depois (G12, 19:10:59-03:00):** o arquivo passou de 1 hit de seta para 2 —
+`:140` (as arestas antigas) e `:142` (a nova).
+
+### 12.2 `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js` — decidi **DECLARAR**
+
+Aqui a escolha e a inversa, e a razao principal e cientifica e nao de escopo:
+
+1. **e evidencia datada.** `tipo_documento: evidencia.codigo`, escrita para medir o mundo **antes**
+   do conserto: as 25 oportunidades presas em `em_tarefa`. As linhas 14-15 sao a descricao do
+   mundo que ela mediu. O proprio arquivo declara, nas linhas 32-33, a politica de copia
+   divergente — *"este script e evidencia e tem de continuar rodando igual mesmo que a ferramenta
+   mude depois"*. Reescrever a prosa de uma evidencia para casar com o mundo posterior a ela e
+   editar o registro, nao consertar o defeito;
+2. **esta fora do escopo de escrita desta rodada.** A ordem lista o que posso escrever
+   (`research/ferramentas/`, `research/schemas/`, `research/testes/`,
+   `research/governanca/protocolos/oportunidades.md`, `research/tarefas/T-170/`) e abre exececao
+   nominal so para `FUNCIONAMENTO.md`. `research/evidencias/` nao esta la;
+3. **o limite que isso deixa, declarado e nao escondido:** enquanto a linha 15 estiver como esta,
+   quem ler aquele script le que *"nenhuma ferramenta deste repositorio escreve a saida quando a
+   tarefa derivada atinge um estado TERMINAL"* — **falso desde a rodada 1 para a faixa
+   `concluida`**, e verdadeiro ainda para `falhou` e `cancelada`. Nomeio o conserto exato, de uma
+   linha, para quem tiver o escopo: acrescentar depois da linha 15
+   *"ERRATA 2026-09-07: `T-170` instalou a saida para a faixa `concluida`
+   (`oportunidades.js sem-desfecho`); a afirmacao acima descreve o mundo medido antes disso"*.
+   **Nao a apliquei**, e essa e a divergencia registrada 2 da §12.5.
+
+### 12.3 Achado 3 — a guarda que quase nao cobrava nada
+
+Consertada nesta rodada, com a medicao e o texto novo na §4. O parecer a classificou `menor` e
+disse que caberia na tarefa sucessora; consertei aqui porque a prosa do schema **ja estava
+publicada** afirmando simetria com `recusada` e `encerrada`, e prosa que promete mais do que a
+maquina cobra e o defeito de origem desta tarefa em escala menor. Custo: cinco linhas em
+`validar.js`, o texto de duas normas e uma asercao nova no teste.
+
+### 12.4 O portao e os dois controles, com as saidas
+
+| corrida | arvore | hora | resultado |
+|---|---|---|---|
+| teste do caso `DEC-006/T-170` | **viva, com o conserto** | 19:05:58-03:00 | `tests 1`, `pass 1`, `fail 0` |
+| **controle 1** — `git archive ee212397` (commit anterior a primeira edicao de codigo) com o `operacao.test.js` de hoje por cima | **sem o conserto** | 19:07:05 e 19:08:16-03:00 | `tests 1`, `pass 0`, **`fail 1`**, `AssertionError: 'sem_desfecho' tem de ser estado canonico em oportunidades.js`. **Saida 1** medida na segunda corrida: na primeira eu li a saida por `tail` e o codigo que apareceu era o do `tail`, nao o do runner — repeti sem o cano justamente por isso |
+| **controle 2** — `git archive HEAD` (`7ca424b4`, o conserto da rodada 1, com a guarda FROUXA) com o mesmo teste por cima | **com o estado, sem o achado 3** | 19:08:05-03:00 | `tests 1`, `pass 0`, **`fail 1`**, **saida 1**, `AssertionError: rotulo sem referente ... o validador tem de pegar` |
+
+O controle 2 e novo desta rodada e existe por uma razao: sem ele, a asercao nova de achado 3
+poderia ser decorativa — passando dos dois lados e nao travando regressao nenhuma, que e
+exatamente o que o gatilho 2 proibe. **Ela reprova contra a guarda frouxa.**
+
+**`npm test`, as duas corridas, e por que a primeira nao conta como reprovacao:**
+
+- 19:08:27 → 19:09:53-03:00: `tests 312`, `pass 310`, `fail 0`, `skipped 2`, **saida 1**. A saida
+  1 **nao** veio de teste: veio da guarda de projecao da suite, que acusou
+  `research/projecoes/fila-zeladoria.md` reescrita **durante** a corrida. Li o diff, como a
+  propria guarda manda: a projecao passou de "Abertas: 0" para "Abertas: 1" com `Z-061`, item de
+  zeladoria sobre `despertar.js` e `T-078` — **outro ator, outra sessao**, escrito em 19:09:34
+  (`mtime` medido em 19:10:05-03:00). E a causa 2 das duas que a guarda nomeia: falso positivo.
+  **Nao rodei `git checkout`** — e proibido nesta rodada e apagaria trabalho nao commitado de
+  outra sessao;
+- 19:10:22 → 19:11:48-03:00: `tests 312`, `pass 310`, `fail 0`, `skipped 2`, **saida 0**.
+  **Gatilho 1 satisfeito.**
+
+**Gatilho 6, remedido em 2026-09-07T19:14:11-03:00:** `OP-651` segue `estado: em_tarefa` e
+`OP-664` segue `aberta`; a contagem por estado de 19:04:32-03:00 nao tem a chave `sem_desfecho`
+— **zero documentos migrados**, e nenhum estado de oportunidade mudou por minha mao.
+
+**`validar.js`, comparado contra a base declarada** (falha por `research/evidencias/brain/C-020/`,
+`OP-636`, outro ator, mais 2 avisos preexistentes): em 19:14:17-03:00 apareceram **4** avisos —
+dois deles meus, `oportunidade.schema.md` e `protocolos/oportunidades.md` mudados fora do
+protocolo. Registrei o historico dos dois por `historico.js registrar` em 19:14:41-03:00
+(entradas 4 e 6) e reconferi em 19:14:48-03:00: **1 erro (o de `C-020`) e os 2 avisos
+preexistentes** — exatamente a base, nem um a mais.
+
+### 12.5 Divergencias registradas
+
+1. **Onde a exclusao e declarada.** O parecer e a devolucao apontam a tabela `## Exclusoes` de
+   `bundle/prova-contexto.md` como prova de que nada foi declarado. Nao a preenchi: e artefato
+   **gerado** por `montar-contexto.js`, `estado_documental: final`, e as exclusoes dele sao as
+   fontes deixadas fora do bundle de contexto — outra pergunta. Preencher a mao falsificaria
+   artefato gerado e mexeria em regiao congelada. **A declaracao de escopo vive na §2 desta
+   entrega**, que e o que o criterio de morte 3 pede;
+2. **O menor conserto do achado 1 nao foi seguido inteiro.** Ele nomeia errata de uma linha no
+   script de evidencia; eu **declarei** em vez de alterar, pela razao da §12.2, e escrevi a
+   errata exata para quem tiver escopo. Divirjo do conserto sugerido, nao do achado — o achado
+   procede, e por isso a superficie entrou no inventario como linha 20;
+3. **Nao trato a contagem de superficies como numero comparavel entre rodadas.** A rodada 1
+   disse "18"; esta diz "20" porque acrescenta duas em raizes que a rodada 1 nao varreu. Nao
+   afirmo que 20 seja o total do repositorio: afirmo que e o total **das raizes e grafias
+   declaradas**, e a §2 agora publica raiz ao lado de grafia justamente para que a proxima
+   varredura possa achar a 21a sem precisar derrubar a frase.
+
+### 12.6 O que a rodada 2 NAO conferiu
+
+- **nao reconferi as 18 superficies da rodada 1 uma a uma.** `agente-1` as reconferiu contra
+  `ee212397` e nao achou superficie declarada que nao tivesse mudado; **eu me apoiei nisso**, e
+  digo que me apoiei em medicao de terceiro em vez de refazer;
+- **`artigos/` e `bin/` so foram varridos com a grafia de seta**, em 19:14:11-03:00: `total_hits`
+  0 em 78 arquivos, com controle positivo (`documentclass`) reencontrado. Nao varri esses dois
+  com as outras grafias, e a saida da propria ferramenta declara o limite: *"ausencia PARA ESTAS
+  CONSULTAS E ESTE CORPUS"*;
+- **`research/tarefas/` (213 hits de seta) nao foi lido item a item.** Declarei a raiz inteira
+  fora de escopo por classe — registro e projecao de eventos —, e nao afirmo que nao haja, entre
+  esses 213, algum documento que se comporte como norma viva;
+- **nao recomputei `frozen_sha256` do bundle**, entao nao afirmo, por hash, que a regiao congelada
+  esta intacta; afirmo que nao escrevi la;
+- **nao abri o painel**, pelo mesmo motivo da §11: nenhum documento esta no estado novo;
+- **nao fechei `RC-T-170`, nao mexi na severidade dele e nao rejulguei o merito** — fechar parecer
+  e do critico. Nao toquei em `OP-651`, `OP-664`, `OP-626`, `OP-632`, `RC-T-159-r2`, `T-161` nem
+  em `research/evidencias/brain/C-020/`.

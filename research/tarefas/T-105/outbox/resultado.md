@@ -70,7 +70,7 @@ de ver resultado.
 ## 2. Instrumento, entrada e a copia verbatim
 
 **Programa:** `outbox/codigo/varredura-estados.js`, `sha256`
-`e10dd8a08308f17cc991e5f30ce08c8f9d209d065f9dc44cddabb320f0e3f5d2`, 27.454 B.
+`88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84`, 28.515 B.
 **Saida bruta integral:** `outbox/tabelas/medicao.txt`, `sha256`
 `621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827`, 17.338 B. Os dois digests
 sao de bytes **em LF** (nenhum `\r` nos arquivos, conferido: o digest bruto e o digest
@@ -102,7 +102,13 @@ e nao por inspecao nem por contador local de chaves:
 | `const GRADE_W =` | 41 | 41 | IDENTICOS |
 
 `carregarCadeias`, `grade` e `main` de `replay.js` **nao** foram copiados: eles varrem a
-arvore viva, que e leitura fora do bundle. `research/ferramentas/retrospectiva.js` **nao foi
+arvore viva, que e leitura fora do bundle. O programa exporta a interface reutilizavel
+(`vazaoAsOf`, `mediana`, `horas`, `GRADE_W` mais `cadeiasDoCsv`, `passagensAsOf`,
+`kEmbaralhado`, `razao`, `cruza`, `PONTOS` e o proprio `relatorio`), pela mesma razao que fez
+`replay.js` existir: `RC-T-072` achado 3 mediu que o replay de `RES-T-072` nao estava no
+repositorio e teve de ser reimplementado. A saida bruta e byte a byte identica antes e depois
+de acrescentar os `exports` (`sha256` de `medicao.txt` inalterado), entao a interface e inerte
+a medicao. `research/ferramentas/retrospectiva.js` **nao foi
 executado** — entrou so como leitura, e e dele que vem o significado de `media_recente_horas`,
 `media_horas`, `passagens` e `vazao.gargalo`, e o texto do achado.
 
@@ -431,5 +437,25 @@ Transferencia gera hipotese, nao prova. Vai como proposta.
 
 ## 11. Preflight
 
-`npm run research:preflight` rodado ao final desta rodada; resultado registrado no motivo da
-transicao para `resultado_entregue`.
+`npm run research:preflight` rodado ao final desta rodada. **FALHOU, e nao por nada que esta
+rodada escreveu:**
+
+```
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a
+        ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+Conferido por `git status --porcelain`: os unicos caminhos que esta rodada tocou sao
+`research/tarefas/T-105/` (bundle, eventos, manifesto de montagem e outbox). Nem
+`research/evidencias/` nem `research/migracao/propriedade.md` foram escritos por mim.
+
+**Nao abro oportunidade nova**, porque o erro ja esta registrado: `OP-007` (*"C-020 confirmado
+no registro sem evidencia que sustente"*), `OP-018` (*"3 entidades com parecer bloqueante
+aberto: C-020, C-043, C-097"*) e `OP-627` (*"preparar C-020 colide com RC-C-020 achado 2"*)
+cobrem exatamente esta entidade. Abrir uma quarta seria duplicata. Registro aqui, na saida,
+como `DESPERTAR.md` §6 manda, e **nao conserto o que nao e meu nesta rodada**.
+
+O aviso sobre `propriedade.md` e igualmente anterior a esta rodada: o arquivo entrou no bundle
+por leitura, congelado por `sha256`, e nao foi escrito.

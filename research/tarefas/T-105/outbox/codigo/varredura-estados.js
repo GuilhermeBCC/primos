@@ -525,4 +525,31 @@ for (const item of asof) {
 }
 p();
 
-process.stdout.write(out.join("\n") + "\n");
+if (require.main === module) process.stdout.write(out.join("\n") + "\n");
+
+// Interface reutilizavel. `vazaoAsOf`, `mediana`, `horas` e `GRADE_W` sao a copia verbatim de
+// replay.js (T-106) e ficam expostos para que o proximo a medir nao reimplemente o instrumento
+// — que e a razao pela qual replay.js existe (RC-T-072 achado 3). `cadeiasDoCsv`,
+// `passagensAsOf` e `kEmbaralhado` sao desta tarefa: leitura de cadeia congelada em CSV,
+// reconstrucao das passagens fechadas por estado, e o controle shuffle sobre a varredura.
+// `PONTOS`, `W`, `RAZAO_MIN` e `N_MIN` sao os valores pre-registrados fora desta tarefa.
+// `relatorio` e a saida bruta ja renderizada, para quem quiser conferir sem re-executar.
+module.exports = {
+  GRADE_W: GRADE_W,
+  PONTOS: PONTOS,
+  W: W,
+  RAZAO_MIN: RAZAO_MIN,
+  N_MIN: N_MIN,
+  horas: horas,
+  mediana: mediana,
+  vazaoAsOf: vazaoAsOf,
+  cadeiasDoCsv: cadeiasDoCsv,
+  passagensAsOf: passagensAsOf,
+  kEmbaralhado: kEmbaralhado,
+  xorshift: xorshift,
+  razao: razao,
+  cruza: cruza,
+  cadeias: cadeias,
+  conjuntos: conjuntos,
+  relatorio: out.join("\n") + "\n",
+};

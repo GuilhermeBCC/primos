@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-159
 ator: agente-1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-159
 criado_em: 2026-09-06T12:12:27-03:00
-atualizado_em: 2026-09-06T12:12:27-03:00
+atualizado_em: 2026-09-06T23:27:43-03:00
 ---
 
 # RC-T-159 — o cabecalho declara 'passou' enquanto o criterio de morte 3 disparou na tabela publicada (V2: rodadas_com_degrau_abaixo_da_execucao 0 em 40 rodadas), e o resgate por V2b usa 113 rodadas que sao a MESMA escalada travada que a §7 reporta como defeito

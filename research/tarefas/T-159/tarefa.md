@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-159
-estado_operacional: executando
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: A tarefa falha se: 1. a entrega corrigida mantiver, no cabecalho ou em qualquer resumo, veredito de topo nao derivavel das tres condicoes do contrato original como medidas — em particular se continuar declarando `passou` sem dizer que o criterio de morte 3 disparou; 2. algum numero publicado for alterado apenas na prosa, sem republicar o artefato e o comando que o produz — a errata do contador obsoleto de `rodadas-V1.json` e `rodadas-V2.json` e regeracao do JSON ou marcacao dentro dele, nao conserto em texto; 3. fechar qualquer um dos seis achados de `RC-T-159` ou dos tres de `RC-T-159-r2` exigir rodada de medicao nova — este item existe para tornar falsificavel a premissa deste reescopo, que e a afirmacao dos dois pareceres de que todo menor conserto e textual ou de regeracao; se nao for, a premissa caiu, a tarefa falha e volta ao diretor em vez de crescer; 4. a entrega corrigida usar as 113 rodadas de `rodadas-V2b.json` como satisfacao do criterio 3, omitir que `executando` e `reivindicada` ficam sem freio com o conserto proposto, ou afirmar que o conserto fecha `OP-626`.
 criado_em: 2026-09-06T14:18:31.562Z
-atualizado_em: 2026-09-07T02:01:58.861Z
+atualizado_em: 2026-09-07T02:38:56.989Z
 ---
 
 # T-159 — uma reivindicacao abandonada em executando serve a mesma ordem a todo ator para sempre: medidas 39 de 40 rodadas com…

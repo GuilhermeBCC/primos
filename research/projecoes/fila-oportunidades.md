@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 662.
+Total: 663.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -105,6 +105,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-662 | `defeito` | aberta | — | T-077 (parecer RC-T-077-r3, 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-]] |
 | OP-663 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-663-res-t-124-sec-10-e-15-atribuem-o-mergulho-ao-argmax-sem-que-]] |
 | OP-664 | `defeito` | aberta | — | RC-T-170 (parecer de merito de T-170, agente-1) | 2026-09-07 | [[research/oportunidades/OP-664-varredura-de-inventario-de-superficie-varia-grafia-e-nao-var]] |
+| OP-665 | `defeito` | aberta | — | T-170, rodada de conformidade de agente-3 em 2026-09-07T18:53-03:00 | 2026-09-07 | [[research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad]] |
 
 ## Aceitas
 

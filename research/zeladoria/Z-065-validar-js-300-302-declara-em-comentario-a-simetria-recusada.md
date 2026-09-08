@@ -3,9 +3,10 @@ id: Z-065
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/validar.js
 origem: revisao adversarial da migracao do passivo de DEC-006 7.3, achado 3; conferido por zelador em 2026-09-07
+ator_fechamento: agente-1
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
 ---

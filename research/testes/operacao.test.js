@@ -5629,21 +5629,22 @@ test("Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da or
   fs.writeFileSync(path.join(revisoes, "RC-T-911.md"), "---\nid: RC-T-911\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nalvo_entidade: T-911\nseveridade: bloqueante\nestado: resolvida\n---\n\n# RC-T-911\n");
 
   const motivo = "a causa medida foi consertada fora da tarefa de origem";
+  const artefato = "research/tarefas/T-910/outbox/resultado.md";
   assert.throws(
-    () => encerrarOportunidade("OP-910", { motivo, raiz }),
+    () => encerrarOportunidade("OP-910", { motivo, artefato, raiz }),
     (e) => /RC-T-910/.test(e.message) && /reavaliado/.test(e.message),
   );
   // parecer resolvido: encerra sem atrito
-  const limpa = encerrarOportunidade("OP-911", { motivo, raiz });
+  const limpa = encerrarOportunidade("OP-911", { motivo, artefato, raiz });
   assert.equal(limpa.pareceres.length, 0);
   assert.match(fs.readFileSync(path.join(ops, "OP-911-causa.md"), "utf8"), /^estado: encerrada$/m);
 
   // a saida por cima existe, mas fica escrita no historico com o id do parecer
-  const porCima = encerrarOportunidade("OP-910", { motivo, raiz, mesmoComParecer: true });
+  const porCima = encerrarOportunidade("OP-910", { motivo, artefato, raiz, mesmoComParecer: true });
   assert.deepEqual(porCima.pareceres, ["RC-T-910"]);
   const log = fs.readFileSync(path.join(ops, "OP-910-causa.log.md"), "utf8");
   assert.ok(log.includes("RC-T-910"), "o parecer superado tem de ficar no historico");
-  assert.throws(() => encerrarOportunidade("OP-910", { motivo, raiz }), /ja esta encerrada/);
+  assert.throws(() => encerrarOportunidade("OP-910", { motivo, artefato, raiz }), /ja esta encerrada/);
 });
 
 test("Z-003: encerrar exige id valido e motivo com substancia", (t) => {
@@ -5651,6 +5652,85 @@ test("Z-003: encerrar exige id valido e motivo com substancia", (t) => {
   const raiz = temporaryRoot(t);
   assert.throws(() => encerrarOportunidade("nada", { motivo: "x".repeat(30), raiz }), /--id obrigatorio/);
   assert.throws(() => encerrarOportunidade("OP-912", { motivo: "curto", raiz }), /--motivo obrigatorio/);
+});
+
+// Z-065. `oportunidade.schema.md:47` exige que `encerrada` aponte o artefato que a resolveu, e
+// nada no caminho de `encerrar` cobrava isso: o unico portao (`pareceresBloqueantesDaOrigem`) so
+// dispara quando a `origem` casa `/T-[0-9]{2,}/`, e em `OP-018` ele passou vazio. Medido em
+// 2026-09-07: 398 documentos em `encerrada`, 218 sem entrada de historico do ato.
+test("Z-065: encerrar exige o artefato que resolveu, e o grava na linha do ato", (t) => {
+  const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
+  const raiz = temporaryRoot(t);
+  const ops = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(ops, { recursive: true });
+  // `origem` SEM `T-NNN`, que e a instancia medida (`OP-018`): ali o portao de parecer nao
+  // dispara, e ate Z-065 nao restava nenhuma exigencia no caminho de `encerrar`.
+  const arquivo = path.join(ops, "OP-920-causa.md");
+  fs.writeFileSync(arquivo, "---\nid: OP-920\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: aberta\norigem: retrospectiva:bloqueios-abertos (2026-08-12)\ncriado_em: 2026-09-07\natualizado_em: 2026-09-07\n---\n\n# OP-920 causa\n");
+  fs.writeFileSync(arquivo.replace(/\.md$/, ".log.md"), "# Historico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------|---------------|\n");
+
+  const motivo = "a causa medida foi consertada fora da tarefa de origem";
+  assert.throws(() => encerrarOportunidade("OP-920", { motivo, raiz }), /--artefato obrigatorio/);
+  assert.throws(() => encerrarOportunidade("OP-920", { motivo, artefato: "  ", raiz }), /--artefato obrigatorio/);
+  // `parseArgs` transforma flag sem valor em "true": aceitar isso gravaria rastro falso
+  assert.throws(() => encerrarOportunidade("OP-920", { motivo, artefato: "true", raiz }), /--artefato obrigatorio/);
+
+  const feito = encerrarOportunidade("OP-920", { motivo, artefato: "research/ferramentas/validar.js", raiz });
+  assert.equal(feito.artefato, "research/ferramentas/validar.js");
+  assert.match(fs.readFileSync(arquivo, "utf8"), /^estado: encerrada$/m);
+  // o rastro vai na MESMA linha do ato que gravou o estado, e com o prefixo que a guarda de
+  // `validar.js` procura
+  const log = fs.readFileSync(arquivo.replace(/\.md$/, ".log.md"), "utf8");
+  assert.match(log, /artefato: research\/ferramentas\/validar\.js/);
+  assert.ok(log.includes(motivo), "o motivo original nao pode ser engolido pelo prefixo");
+});
+
+// Z-065, a outra metade. `validar.js:300` declarava em comentario a simetria dos tres rotulos,
+// mas so `recusada` e `sem_desfecho` viraram codigo: para `encerrada` nao havia verificacao
+// nenhuma. Este teste trava as DUAS coisas ao mesmo tempo — que a guarda cobra o rastro do ato
+// novo, E que ela nao reprova o acervo, que e a razao de ela ser datada. Medido em 2026-09-07:
+// 398 documentos em `encerrada`, 218 sem entrada de historico do ato; uma guarda no molde exato
+// da de `sem_desfecho` reprovaria os 218, que e o oposto do servico dela.
+test("Z-065: validar cobra o artefato de 'encerrada' no ato novo, e nao reprova o acervo", (t) => {
+  const { validateResearch } = require("../ferramentas/validar.js");
+  const { appendHistory } = require("../ferramentas/historico.js");
+  const raiz = temporaryRoot(t);
+  const ops = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(ops, { recursive: true });
+  const arquivo = path.join(ops, "OP-903-fixture.md");
+  const historia = `${arquivo.slice(0, -3)}.log.md`;
+
+  // `ato` e null quando o documento foi posto em `encerrada` a mao, que e o caso dos 218.
+  const problemas = (ato) => {
+    fs.rmSync(historia, { force: true });
+    fs.writeFileSync(arquivo, [
+      "---", "id: OP-903", "tipo_documento: investigacao.oportunidade", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "tipo: defeito", "estado: encerrada",
+      "origem: retrospectiva:bloqueios-abertos (2026-08-12)",
+      "criado_em: 2026-08-12", "atualizado_em: 2026-09-08", "---", "", "# OP-903 fixture", "",
+    ].join("\n"));
+    createHistory(arquivo, { motivo: "fixture criada pelo proprio caso de teste", papel: "arquiteto", origem: "operacao.test.js", data: "2026-08-12", root: raiz });
+    if (ato) appendHistory(arquivo, { motivo: ato.motivo, papel: "sistema", origem: "oportunidades.js encerrar", tipo: "reclassificacao", data: ato.data });
+    return validateResearch(raiz).issues.filter((i) => /OP-903/.test(i) && /exige o artefato/.test(i));
+  };
+
+  // o ato novo sem artefato e o unico caso acusado
+  assert.ok(
+    problemas({ data: "2026-09-08", motivo: "a causa foi consertada fora da tarefa de origem" }).some((i) => /exige o artefato/.test(i)),
+    "ato de encerramento posterior ao corte sem 'artefato:' tem de ser acusado",
+  );
+  assert.deepEqual(
+    problemas({ data: "2026-09-08", motivo: "artefato: research/ferramentas/validar.js — a causa foi consertada" }),
+    [],
+    "o mesmo ato com o rastro tem de passar",
+  );
+  // ACERVO: as duas formas em que os 398 aparecem no disco, e nenhuma pode ser reprovada
+  assert.deepEqual(
+    problemas({ data: "2026-09-05", motivo: "encerrada antes de --artefato existir" }),
+    [],
+    "ato anterior ao corte nao pode ser reprovado: quem o gravou nao tinha como saber",
+  );
+  assert.deepEqual(problemas(null), [], "documento sem ato nenhum (os 218) nao pode ser reprovado");
 });
 
 // Z-004 (migrado de OP-184). O braco 2 do criterio de morte de T-067 era decidivel pela

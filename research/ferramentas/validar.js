@@ -276,6 +276,10 @@ function sectionBody(body, title) {
   return match ? match[1].trim() : null;
 }
 
+// Data do conserto de Z-065 mais um dia: 9 encerramentos legitimos foram gravados em 2026-09-07
+// antes de `--artefato` existir, e a guarda abaixo nao pode reprovar quem nao tinha como saber.
+const ENCERRADA_ARTEFATO_DESDE = "2026-09-08";
+
 function validateOpportunity(metadata, body, file, projectRoot, issues) {
   const label = path.relative(projectRoot, file).replace(/\\/g, "/");
   const named = path.basename(file, ".md").match(/^(OP-\d+)-.+$/);
@@ -324,6 +328,34 @@ function validateOpportunity(metadata, body, file, projectRoot, issues) {
     const rastro = entradas.some((e) => /sem-desfecho/.test(String(e.origem || "")) && /\bT-\d{2,}\b/.test(String(e.motivo || "")));
     if (!rastro) {
       issues.push(`${label}: estado 'sem_desfecho' exige o rastro do ato que o escreveu — entrada no '${HISTORY_SUFFIX}' companheiro com origem 'oportunidades.js sem-desfecho' e a tarefa (T-NNN) que terminou sem resolver no motivo`);
+    }
+  }
+  // Z-065. A METADE QUE FALTAVA do comentario acima: `recusada` virou codigo em `:297` e
+  // `sem_desfecho` logo acima, mas para `encerrada` nao havia verificacao nenhuma, e do outro
+  // lado `oportunidades.js encerrar` nao pedia artefato. Medido em 2026-09-07 varrendo o front
+  // matter de `research/oportunidades/`: 398 documentos em `encerrada`, 180 com entrada de
+  // historico do ato, 218 sem nenhuma.
+  //
+  // POR QUE ESTA GUARDA E DATADA, e a de `sem_desfecho` nao e. Aquela pode cobrar sem data
+  // porque nenhum documento estava no estado: ela reprova acervo zero por construcao. Esta, no
+  // molde exato, reprovaria os 218 — o oposto do servico, e o mesmo acidente que ja obrigou a
+  // refazer a versao anterior daquela guarda. Entao ela cobra o rastro SO do ato de encerramento
+  // posterior ao corte, que e mudanca de codigo e nao de norma: a retroatividade dos 218 e
+  // decisao de escopo que ninguem tomou, e fabrica-la aqui seria decidir por baixo.
+  //
+  // O corte e `2026-09-08`, um dia depois do conserto, porque 9 encerramentos legitimos foram
+  // gravados em 2026-09-07 antes dele. Conferido depois de escrita: a guarda acusa 0 dos 398.
+  //
+  // BURACO DECLARADO: documento posto em `encerrada` A MAO depois do corte nao tem ato nenhum,
+  // logo nao e alcancado — indistinguivel dos 218 pelo unico sinal disponivel. Fecha-lo exige
+  // decidir o retroativo, que e o que esta guarda evita decidir.
+  if (metadata.estado === "encerrada") {
+    const historia = `${file.slice(0, -3)}${HISTORY_SUFFIX}`;
+    const entradas = fs.existsSync(historia) ? parseHistoryEntries(historia) : [];
+    const atos = entradas.filter((e) => /oportunidades\.js encerrar/.test(String(e.origem || "")));
+    const posteriores = atos.filter((e) => String(e.data || "") >= ENCERRADA_ARTEFATO_DESDE);
+    if (posteriores.length && !posteriores.some((e) => /\bartefato:\s*\S/.test(String(e.motivo || "")))) {
+      issues.push(`${label}: estado 'encerrada' exige o artefato que a resolveu (oportunidade.schema.md:47) — o ato de encerramento em ${posteriores[posteriores.length - 1].data} nao o nomeia. Use 'oportunidades.js encerrar --artefato <o que resolveu>', que grava 'artefato: ...' no motivo da entrada do '${HISTORY_SUFFIX}' companheiro`);
     }
   }
   if (metadata.tipo === "pesquisa" && sectionBody(body, "Crit[eé]rio de morte") === null) {

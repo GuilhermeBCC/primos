@@ -361,9 +361,27 @@ function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
   return { alvo, pareceres };
 }
 
-function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projectRoot() } = {}) {
+// Z-065. `--artefato` e obrigatorio, e nao e adorno: `oportunidade.schema.md:47` diz que
+// `estado: encerrada` EXIGE apontar o artefato que a resolveu, e ate aqui nada no caminho de
+// `encerrar` cobrava isso. O unico portao era `pareceresBloqueantesDaOrigem` (acima), e ele so
+// dispara quando a `origem` da OP casa `/T-[0-9]{2,}/` — em `OP-018` (`origem`
+// `retrospectiva:bloqueios-abertos (2026-08-12)`) o portao passou vazio e o rotulo foi gravado
+// sem referente. Medido em 2026-09-07 sobre o front matter de `research/oportunidades/`: 398
+// documentos em `encerrada`, 180 com entrada de historico de origem `oportunidades.js encerrar`,
+// 218 sem nenhuma.
+//
+// O artefato vai para a MESMA linha de historico do ato que grava o estado, no molde de
+// `--tarefa` em `marcarSemDesfecho`: o prefixo `artefato:` e o que a guarda de `validar.js`
+// procura, entao ele e formato e nao enfeite. Nao vai para o front matter porque campo novo e
+// mudanca de `oportunidade.schema.md`, e a linha 47 dele ja enuncia a exigencia — o que faltava
+// era o ato cobra-la.
+function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, raiz = projectRoot() } = {}) {
   if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
   if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres");
+  const artefatoLimpo = String(artefato == null ? "" : artefato).trim();
+  if (artefatoLimpo.length < 3 || artefatoLimpo === "true") {
+    throw new Error("--artefato obrigatorio: \'encerrada\' e o unico estado que aponta o artefato que resolveu a oportunidade (oportunidade.schema.md:47). Passe o caminho, id ou referencia do que a resolveu — minimo 3 caracteres");
+  }
   const dir = path.join(raiz, "research", "oportunidades");
   const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
   if (!nome) throw new Error("oportunidade nao encontrada: " + id);
@@ -387,11 +405,11 @@ function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = proje
   fs.writeFileSync(arquivo, texto, "utf8");
   const sufixo = pareceres.length ? " [encerrada com " + pareceres.length + " parecer(es) bloqueante(s) aberto(s): " + pareceres.map((p) => p.id).join(", ") + "]" : "";
   try {
-    appendHistory(arquivo, { motivo: String(motivo).trim() + sufixo, papel: papel || "sistema", origem: "oportunidades.js encerrar", tipo: "reclassificacao" });
+    appendHistory(arquivo, { motivo: "artefato: " + artefatoLimpo + " — " + String(motivo).trim() + sufixo, papel: papel || "sistema", origem: "oportunidades.js encerrar", tipo: "reclassificacao" });
   } catch (error) {
     console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
   }
-  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), alvo, pareceres: pareceres.map((p) => p.id) };
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), artefato: artefatoLimpo, alvo, pareceres: pareceres.map((p) => p.id) };
 }
 
 // A SAIDA QUE A MAQUINA NAO TINHA (T-170, implementando `DEC-006`).
@@ -612,7 +630,7 @@ function main(argv) {
   }
 
   if (command === "encerrar") {
-    const r = encerrarOportunidade(options.id, { motivo: options.motivo, papel: options.papel !== "true" ? options.papel : null, mesmoComParecer: options["mesmo-com-parecer"] === "true" || options["mesmo-com-parecer"] === true });
+    const r = encerrarOportunidade(options.id, { motivo: options.motivo, artefato: options.artefato, papel: options.papel !== "true" ? options.papel : null, mesmoComParecer: options["mesmo-com-parecer"] === "true" || options["mesmo-com-parecer"] === true });
     console.log(r.id + " -> encerrada" + (r.pareceres.length ? " (por cima de " + r.pareceres.join(", ") + ")" : ""));
     return 0;
   }
@@ -648,7 +666,7 @@ function main(argv) {
   // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
   // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
   // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
-  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--papel P: quem age em encerrar/sem-desfecho; sem ela o historico grava 'sistema' e o ator se perde] [--mesmo-com-parecer true]");
+  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em encerrar/sem-desfecho; sem ela o historico grava 'sistema' e o ator se perde] [--mesmo-com-parecer true]");
   return 1;
 }
 

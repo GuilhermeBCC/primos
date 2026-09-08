@@ -83,6 +83,61 @@ Encontrados OP-107, OP-183, OP-356 e OP-445 — todos sobre artefato de tarefa o
 sobre a exigencia do estado. `Z-059` cita OP-437 encerrada, mas por CRLF em `montar-contexto`.
 Nenhuma duplicata.
 
+## Atualizacao de 2026-09-07 (zelador agente-1, rodada seguinte a que promoveu esta OP)
+
+Escrita por quem promoveu o item e depois voltou a ele. **Nao decide nada aqui** — o que esta OP
+pede continua aberto. O que mudou e o estado do mundo que ela descreve, e deixar o enunciado como
+estava faria o diretor re-derivar o que ja foi medido.
+
+**Duas premissas do titulo cairam.** `validar.js` agora verifica `estado: encerrada`, e
+`oportunidades.js encerrar` agora exige `--artefato` e o grava com o prefixo `artefato:` na mesma
+linha de historico do ato. Os dois consertos sao os que o proprio `Z-065` descrevia em
+`## O menor conserto`.
+
+**A pergunta desta OP NAO caiu, e e o que sobra.** A guarda instalada e **datada**: cobra o rastro
+so de ato de encerramento com data `>= 2026-09-08` (corte um dia apos o conserto, porque 9
+encerramentos legitimos foram gravados em 2026-09-07, antes de `--artefato` existir). Foi a saida
+barata que `Z-065` prescrevia em `## Cuidado de escopo`, e ela existe **exatamente para nao
+decidir** o destino dos 218. Conferido depois de escrita, varrendo `research/oportunidades/`: 398
+documentos em `encerrada`, 180 com o rastro do ato, 218 sem — e a guarda acusa **0 dos 398**.
+
+Entao o passivo esta intacto e a decisao continua sendo do diretor. O que a instalacao muda e o
+custo dela: o `preflight` **nao** quebra mais na rodada da instalacao, porque a guarda ja esta
+instalada e verde. A decisao de retroatividade deixou de ser pre-requisito e virou uma escolha
+entre tres, todas agora baratas: (a) manter o corte e aceitar os 218 como passivo declarado; (b)
+levantar o rastro dos 218 e adiantar o corte; (c) decidir que a linha 47 do schema pede citacao no
+corpo e nao rastro do ato — que e o segundo braco do criterio de morte abaixo, e nesse caso a
+guarda instalada e a errada e deve ser refeita.
+
+**Buraco declarado, e ele e novo.** Documento posto em `encerrada` **a mao** depois do corte nao
+tem ato nenhum no `.log.md`, logo a guarda datada nao o alcanca — e indistinguivel dos 218 pelo
+unico sinal disponivel. Fecha-lo exige justamente decidir o retroativo. Esta registrado em
+comentario em `validar.js`, junto da guarda.
+
+## Residuo de processo achado ao voltar a este item
+
+`Z-065` tem **dois** atos de fechamento no `.log.md`: `zeladoria.js promover` (entrada 2, que criou
+esta OP) e `zeladoria.js resolver` (entrada 4, da rodada seguinte). Nao foi corrida entre atores: o
+`git` mostra que o commit `832f6423` gravou `estado: promovida` com `ator_fechamento: agente-1`, e
+o autocommit `0cb73739`, 6 minutos depois, gravou `estado: aberta` com o campo removido, no mesmo
+diff em que o corpo do item foi preenchido. O front matter foi reescrito **a mao** por cima do
+estado que o comando havia gravado, e o item voltou a fila como se nunca tivesse sido promovido.
+
+O lock de `zeladoria.js` protege o fechamento **concorrente** — dois `resolver` no mesmo instante —
+e nao alcanca isto, que e uma reabertura por edicao posterior. O `.log.md` e append-only e por isso
+manteve as duas entradas: a contradicao esta legivel, e e assim que ela foi achada.
+
+**Alcance, medido em 2026-09-07** varrendo `research/zeladoria/Z-*.md` e cruzando o `estado` do
+front matter com os atos de fechamento na coluna `origem` do `.log.md` companheiro: **1 item** com
+dois atos (`Z-065`), e **nenhum** item fechado no ledger e `aberta` no front matter. Uma primeira
+contagem minha acusou 3 (`Z-030`, `Z-033`, `Z-065`) e estava errada — o predicado casava tambem
+mencao ao comando em prosa no `motivo`; contado pela coluna `origem`, sobra so `Z-065`.
+
+Nao promovi isto a item proprio: a fila de zeladoria termina a rodada em zero e um item novo aqui
+ficaria aberto. Fica registrado onde o achado nasceu, para quem decidir esta OP decidir junto se
+vale guarda propria — o candidato barato seria `validar.js` recusar item de zeladoria cujo front
+matter contradiz o ultimo ato do proprio ledger.
+
 ## Decisao
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

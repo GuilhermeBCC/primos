@@ -1,27 +1,105 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-08T00:05:10.345Z",
-  "token": "62131966-1567-497c-be32-445bda7137cb",
+  "servida_em": "2026-09-08T12:35:26.502Z",
+  "token": "dd018493-178c-4b1c-981f-7a8175324f96",
   "ordem": {
-    "tarefa": null,
-    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/zeladoria",
-    "estado_atual": null,
+    "tarefa": "T-077",
+    "lab": null,
+    "titulo": "gerar subator para T-077, sem ator elegivel em 'devolvida'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-077",
+    "estado_atual": "devolvida",
     "proximo_estado": null,
-    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
-    "itens": [
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-1, agente-3 estao barrados por separacao em 'devolvida' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-1-ad --tarefa T-077 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-1-ad",
+    "ator": "agente-1",
+    "oportunidades": [
       {
-        "id": "Z-065",
-        "alvo": "research/ferramentas/validar.js",
-        "arquivo": "research/zeladoria/Z-065-validar-js-300-302-declara-em-comentario-a-simetria-recusada.md"
+        "id": "OP-653",
+        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
+        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-662",
+        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
+        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-576",
+        "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
+        "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-579",
+        "arquivo": "research/oportunidades/OP-579-o-portao-2-de-migrar-js-promote-dossie-diverge-tem-cobertura.md",
+        "titulo": "o portao 2 de migrar.js promote (DOSSIE_DIVERGE) tem cobertura zero em teste: toda entidade da suite e TST-NNN e nao casa com ^C-[0-9]+$, entao o portao e pulado inclusive no caminho feliz",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-580",
+        "arquivo": "research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor.md",
+        "titulo": "bloqueios() indexa parecer por igualdade exata de alvo e ignora alvo em faixa: o portao PARECER_BLOQUEANTE_ABERTO de migrar.js e o backstop validateCriticalReviews compartilham o mesmo ponto cego",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-587",
+        "arquivo": "research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-.md",
+        "titulo": "motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-589",
+        "arquivo": "research/oportunidades/OP-589-o-log-md-de-900-264-b-do-lab-sato-tate-vertical-cliques-font.md",
+        "titulo": "o LOG.md de 900.264 B do lab sato_tate_vertical_cliques, fonte que OP-257 e RC-T-076 nomeiam como o corpus nao lido, nao existe mais em lugar nenhum do repositorio depois da migracao obsidian -> fontes-legadas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-623",
+        "arquivo": "research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md",
+        "titulo": "o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-627",
+        "arquivo": "research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic.md",
+        "titulo": "preparar C-020 colide com RC-C-020 achado 2: estado_epistemico e derivado do simbolo do REGISTRY e nao aceita flag, entao hipotese_experimental + confirmado_no_escopo + rigor<R3 nao tem entrada honesta",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-630",
+        "arquivo": "research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u.md",
+        "titulo": "uma pasta em contexto_pronto espera indefinidamente por um unico ator elegivel e nada mede a espera: T-127 ficou 109.921 h e as duas unicas linhas de tentativas.jsonl nunca sao lidas por gatilho nenhum",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-632",
+        "arquivo": "research/oportunidades/OP-632-a-ausencia-de-freio-na-escada-de-despertar-js-e-desenho-de-v.md",
+        "titulo": "a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-639",
+        "arquivo": "research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md",
+        "titulo": "em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida",
+        "porque": "papel_alvo declarado"
       }
     ],
-    "ator": "agente-1",
-    "lease_zeladoria_token": "d07c584a-7dca-456e-a32d-1d9244e9a153",
-    "lease_zeladoria_expira_em": "2026-09-08T01:05:10.343Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token d07c584a-7dca-456e-a32d-1d9244e9a153"
+    "oportunidades_omitidas": {
+      "quantas": 22,
+      "de": 34,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo diretor --estado aberta"
+    }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-077",
+      "motivo": "agente-1, agente-3 foram barrados por separacao em 'devolvida': sem ator elegivel (esgotamento)"
+    }
+  ]
 }

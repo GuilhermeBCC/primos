@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: em_tarefa
 origem: revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07
 papel_alvo: diretor
 criado_em: 2026-09-07
@@ -131,5 +131,36 @@ o estado de cada candidata por `head` do front matter:
   seria numero sem comando.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-07 por `agente-3`.** Encaminhada para `T-173`.
+
+**Critério declarado (`DEC-004` §1).** Aceita como classe 2 da ordem do papel — defeito de
+rastreabilidade: citação que não alcança. As seis perguntas: (1) o critério da oportunidade
+segue vivo — o artefato continua ausente da árvore, conferido por mim em 2026-09-07 21:26:45;
+(2) há critério de morte, e ele foi **reescrito no escopo da tarefa** (§2.2 do papel): o
+critério de `OP-669` mede a *existência do defeito* e a tarefa faz *preparação e censo*, de
+modo que herdá-lo verbatim inverteria o sinal; (3) o artefato é produzível — recuperável por
+`git show 329f324e~1:...`, `sha256 62982adb…`; (4) não é duplicata: `OP-545` mede
+`parecer fechado → código` e `OP-576` mede `tarefa viva → código`, e nenhuma das duas
+mede `claim vivo → evidência`; (5) o menor conserto está nomeado, e a triagem mediu que
+**ele não é aplicável por papel nenhum** — nenhuma ferramenta do repositório escreve em
+`fontes-legadas/`, e `preparar-linhagem.js aplicar` (único ato que toca
+`research/migracao/propriedade.md`, do `revisor-integrador`) é `.md`-only e recusa
+destino fora de `research/linhagens/`; por isso `T-173` entrega o **pedido** e para, e
+aplicar é escalada ao dono; (6) cabe num ciclo — 80 linhas de claim, 72 sustentadas, 51
+citações distintas de arquivo de código (medido em 2026-09-07 21:30:13/21:30:25).
+
+**Escopo ampliado pelo dono na mesma rodada:** além do caso de `C-043`, `T-173` varre o
+`REGISTRY` inteiro, porque a checagem de citações de `329f324e` tem furo comprovado — o
+`REGISTRY` já citava o `.cpp` **no próprio commit que o apagou**
+(`git show 329f324e:fontes-legadas/brain/REGISTRY.md | grep -c auditoria_r_crivo` → `1`),
+o arquivo nunca esteve no manifesto (`grep -rn auditoria_r_crivo research/migracao/` → vazio,
+`EXIT=1`), e o placar publicado naquele commit conta *"citações que viram ponteiro vazio: 1
+(um .exe)"* — esta não foi contada.
+
+**O que esta aceitação NÃO decide.** Não rejulga `C-043` e não move o status dele;
+`RC-C-043` achado 3 (`maior`) continua aberto. Não contesta nem reverte o encerramento de
+`OP-018`. Não absorve `OP-545`: se `T-173` medir que as duas cobrem o mesmo conjunto, a
+absorção é ato do diretor e o achado volta registrado.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

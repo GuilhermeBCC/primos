@@ -181,7 +181,7 @@ Mudar norma é atribuição do dono, conforme a leitura de `research/governanca/
 4. **Executar o percurso dentro do limite:** registrar evidência, revisão, reparos e decisão. Propostas não geram automaticamente uma nova frente de execução.
 5. **Avaliar viabilidade e decidir expansão:** aproveitar o registro existente para identificar o que funcionou e o que impediu. Expandir somente com base em ciclos observados; alterar parâmetros de forma prospectiva.
 
-Critérios mínimos para aceitar a implementação de seleção: uma entrega em revisão mantém sua reserva; ator impedido não recebe papel proibido; tarefa já em lease não é duplicada; manutenção ordinária recebe sua vez; incidente não dispensa integridade; orçamento inclui reentrega e preparo; encerrar o piloto restaura o comportamento anterior. São critérios propostos para futuros testes, não testes executados nesta rodada.
+Critérios mínimos para aceitar a implementação de seleção: tarefa `criada` da frente é servida antes de tarefa de manutenção em `em_conformidade` ou em qualquer outra faixa de estado; uma entrega em revisão mantém sua reserva; ator impedido não recebe papel proibido; tarefa já em lease não é duplicada; frente sem etapa elegível para o ator gera recusa registrada em `tentativas.jsonl` e a rodada vai para a fila ordinária; incidente não dispensa integridade; a cota científica inclui reentrega e a cota de preparação inclui reparos da própria implementação; encerrar o piloto restaura o comportamento anterior. São critérios propostos para futuros testes, não testes executados nesta rodada.
 
 ## 8. Destino dos achados adversariais
 
@@ -197,7 +197,21 @@ Critérios mínimos para aceitar a implementação de seleção: uma entrega em 
 | m1 — “final” sugerir norma ativa | Cabeçalho e abertura: proposta em rascunho |
 | m2 — tempos atribuídos à captura errada | Errata datada na avaliação-base; a proposta não usa os tempos discrepantes |
 
-Essa tabela registra a resposta do autor da proposta ao parecer. Não transforma a revisão do desenho inicial em aprovação independente desta redação nem em parecer de integração. Divergências novas devem permanecer identificadas; ninguém julga o próprio trabalho.
+Segundo parecer, sobre a versão de 2026-09-07 deste documento:
+
+| Achado do segundo parecer | Tratamento nesta versão |
+|---|---|
+| B1 — cota de 12 menor que qualquer caso observado | Seções 2 e 5: custo observado na tabela; cota científica de 24 rondas separada da cota de preparação; rondas contadas por ator responsável |
+| B2 — delta mirava a zeladoria, frente perde a vez nas faixas de estado | Seção 6: ordem das faixas explicitada; linha da zeladoria condicional; linha de `despertar.js` nomeia o mecanismo e o caminho `tarefaAlvo`; critério de aceite novo na §7 |
+| M1 — alternância 1:1 exigia estado global inexistente | Seção 4: regra “frente primeiro se elegível”, sem contador; recusa registrada em `tentativas.jsonl` |
+| M2 — preparação sem dono nem posição | Seções 5 e 6: cota própria de preparação; tarefa de plataforma criada pelo dono com `prioridade: 0`; piloto só admite a frente após integração |
+| M3 — portão vermelho por OP-661 decidia o desfecho | Seção 4: leitura de `DESPERTAR.md` §6 adotada; preflight vermelho por causa alheia não muda o desfecho nem é pré-condição |
+| M4 — contar subagentes punia a revisão exigida | Seção 4: subagentes fora da cota, em coluna própria do relatório |
+| m1 — atribuição de reparo sem árbitro | Seção 4: atribuição segue a tarefa nomeada na evidência da interrupção |
+| m2 — único candidato depende de resultado inconclusivo | Seção 5: T-149 e T-148 nomeados; prontidão é o primeiro trabalho do piloto |
+| m3 — minutos nunca disponíveis | Seções 4 e 5: menção retirada; relatório usa carimbos de tempo das transições |
+
+Essas tabelas registram a resposta do autor da proposta aos pareceres. Não transformam nenhuma das revisões em aprovação independente desta redação nem em parecer de integração. Divergências novas devem permanecer identificadas; ninguém julga o próprio trabalho.
 
 ## 9. Resultado esperado e limites
 

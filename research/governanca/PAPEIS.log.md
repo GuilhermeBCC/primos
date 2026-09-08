@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/PAPEIS.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-08
 ---
 
 # Histórico — PAPEIS.md
@@ -31,3 +31,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 13 | 2026-08-26 | arquiteto | decisao do dono sobre roteamento de achados, 2026-08-26 | extensao | o papel zelador foi criado e o indice de papeis precisava lista-lo, senao o portao acusaria papel com arquivo e nao declarado na norma e nenhum agente saberia que a fila de zeladoria existe | a79b11e59490 |
 | 14 | 2026-08-26 | arquiteto | Z-002, decisao do dono sobre roteamento de achados, 2026-08-26 | extensao | a entrada 13 carimbou a79b11e59490 e cobria so a listagem do zelador no indice de papeis; a especificacao do papel — secao 10, +35 linhas com Faz, Nunca faz, O que roteia para ele e Saida — foi acrescentada depois do carimbo e ficou sem entrada, deixando o preflight avisar mudou fora do protocolo desde 12:34 de 2026-08-26. O texto de PAPEIS.md nao muda neste ato: so o historico passa a registrar o acrescimo que ja ocorreu | e453065be7f8 |
 | 15 | 2026-08-31 | arquiteto | OP-514 | correcao | a competencia do diretor estava acionada por duas ordens servidas sem transicao, mesmo quando as guardas aceitavam um ator e o dry-run era legal; falta de ator agora chega ao diretor apenas por esgotamento comprovado pelas guardas | a29dadf6408b |
+| 16 | 2026-09-08 | dono | ordem direta do dono, 2026-09-08, sobre proposta-final.md (digest 32c01a9c85fd) e revisao-adversarial-proposta-final.md | extensao | DEC-008: o Faz do zelador (secao 10) ganha uma linha: durante o piloto de frente cientifica ele pode ser servido so depois da etapa elegivel da frente admitida, e quando servido drena ate o zero do mesmo jeito | caac39ecd178 |

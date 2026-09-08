@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/DESPERTAR.md
 criado_em: 2026-08-12
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-08
 ---
 
 # Histórico — DESPERTAR.md
@@ -45,3 +45,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 27 | 2026-09-02 | dono | ordem direta do dono, 2026-09-01 | extensao | Z-041, ordem do dono em 2026-09-01: a secao 4 passa a dizer o que os campos de ordem de tarefa bloqueada significam e separa os dois atos — bloqueio_caiu true e uma transicao na faixa 7, bloqueio_caiu false e decisao de escopo na faixa 13 | a33699364c4b |
 | 28 | 2026-09-02 | dono | ordem direta do dono, 2026-09-01 | correcao | Z-041, segunda parede: a secao 4 passa a dizer que bloqueio_caiu false pode ser oportunidade viva OU parecer bloqueante aberto, que o segundo nao e ato do diretor, e que a ordem traz os arquivos em pareceres_bloqueantes | 202664a1ba28 |
 | 29 | 2026-09-03 | dono | ordem direta do dono, 2026-09-02 | extensao | Z-045, ordem do dono em 2026-09-02 executando OP-566: degrau 7 novo serve parecer bloqueante aberto que trava tarefa viva ao revisor-critico, com recorte (so o que trava, 14 e nao 103), posicao depois dos degraus de julgamento e antes da faixa de bloqueio caido, separacao (executor barrado, autor autorizado explicitamente) e freio contra fome; tabela renumerada 7-16 para 8-17 e conferida contra o array por script | 67d1f1b8cd04 |
+| 30 | 2026-09-08 | dono | ordem direta do dono, 2026-09-08, sobre proposta-final.md (digest 32c01a9c85fd) e revisao-adversarial-proposta-final.md | extensao | DEC-008: a secao 4 ganha a excecao unica a precedencia da zeladoria: durante o piloto de frente cientifica a etapa elegivel da frente admitida vem antes da zeladoria e de todas as faixas; a zeladoria e servida quando a frente nao tem etapa elegivel para o ator e continua terminando em zero; vigencia a partir da integracao da tarefa de plataforma e fim pela remocao do arquivo da frente | cad714f57e45 |

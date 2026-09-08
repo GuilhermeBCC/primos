@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/FLUXO.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-08
 ---
 
 # Histórico — FLUXO.md
@@ -29,3 +29,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 11 | 2026-09-02 | dono | ordem direta do dono, 2026-09-01 | correcao | Z-041, segunda parede: causa caida passa a exigir tres condicoes, e a terceira e nenhum parecer de merito bloqueante aberto contra a tarefa. Medido: das 6 bloqueadas com a OP encerrada em 2026-09-01, 5 tinham parecer bloqueante aberto, e nelas o ato que falta e de revisor-critico, nao de diretor | a9f9c0c48f17 |
 | 12 | 2026-09-02 | dono | revisao adversarial de bb50783c, 2026-09-01 | correcao | Z-042: tabela corrigida contra o array (10 contexto_pendente e 11 criada estavam invertidos), linha 0 da zeladoria acrescentada, escalada por esgotamento sai da numeracao porque dispara de dentro do laco, prosa corrige faixa 11 para 10, 21 tarefas para 23 com a decomposicao, 5 de 6 para 5 de 5, e o argumento da terceira condicao passa a citar PARECER_BLOQUEANTE_ABERTO quatro degraus depois em vez de dizer que a porta seguinte nega. Conferencia da tabela agora e por script | 14a336c4ec01 |
 | 13 | 2026-09-03 | dono | ordem direta do dono, 2026-09-02 | extensao | Z-045, ordem do dono em 2026-09-02 executando OP-566: degrau 7 novo serve parecer bloqueante aberto que trava tarefa viva ao revisor-critico, com recorte (so o que trava, 14 e nao 103), posicao depois dos degraus de julgamento e antes da faixa de bloqueio caido, separacao (executor barrado, autor autorizado explicitamente) e freio contra fome; tabela renumerada 7-16 para 8-17 e conferida contra o array por script | 5fec3c8822cc |
+| 14 | 2026-09-08 | dono | ordem direta do dono, 2026-09-08, sobre proposta-final.md (digest 32c01a9c85fd) e revisao-adversarial-proposta-final.md | extensao | DEC-008: paragrafo depois da tabela de faixas registra o piloto de frente cientifica: enquanto existir piloto-frente-admitida.md e a implementacao estiver integrada, a etapa elegivel da frente e servida antes da linha 0 e de todas as demais; a tabela nao ganha linha porque espelha o array e a frente e decidida antes do laco, como a linha 0; ate a integracao a escada vale sem excecao | 04a88d21064d |
+| 15 | 2026-09-08 | dono | revisor separado sobre o paragrafo de DEC-008, 2026-09-08 | correcao | O paragrafo justificava nao abrir linha na tabela por ela espelhar o array, mas a linha 0 e as linhas de traco ja estao fora do array; a razao passa a ser que a tabela descreve o que despertar.js percorre hoje, e a linha da frente entra pelo dono quando a tarefa de plataforma for integrada | 0aeabec36731 |

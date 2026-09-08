@@ -12,7 +12,7 @@ atualizado_em: 2026-09-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 673.
+Total: 675.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -114,7 +114,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-672 | `defeito` | aberta | — | T-124 | 2026-09-08 | [[research/oportunidades/OP-672-rc-t-124-e-op-663-dizem-menor-passo-e-res-t-124-sec-12-1b-pu]] |
 | OP-673 | `defeito` | aberta | — | T-124 | 2026-09-08 | [[research/oportunidades/OP-673-revisor-critico-sec-13-nomeia-duas-portas-o-achado-caiu-nao-]] |
 | OP-674 | `defeito` | aberta | — | RC-T-173, achado registrado como oportunidade pelo revisor-critico em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-674-vocabulario-do-censo-de-citacoes-chama-de-presente-o-arquivo]] |
-| OP-675 | `defeito` | aberta | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
+| OP-676 | `defeito` | aberta | — | RC-T-112-r4 achado 1, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg]] |
+| OP-677 | `defeito` | aberta | — | RC-T-112-r4 achado 2, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-]] |
 
 ## Aceitas
 
@@ -575,7 +576,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-370 | `defeito` | encerrada | **movida** | T-096 | 2026-08-24 | [[research/oportunidades/OP-370-a-pergunta-de-transferencia-entre-frentes-que-revisor-integr]] |
 | OP-372 | `defeito` | encerrada | **movida** | T-074 (montagem, agente-1) | 2026-08-24 | [[research/oportunidades/OP-372-t-074-exige-ajuste-em-16-primos-e-4-cegos-e-so-7-colunas-de-]] |
 | OP-373 | `defeito` | encerrada | **movida** | T-106 | 2026-08-24 | [[research/oportunidades/OP-373-a-escolha-de-janelarecentedias-inverte-sob-a-forma-mediana-d]] |
-| OP-377 | `defeito` | encerrada | ok | T-078 (montagem, agente-3) | 2026-08-25 | [[research/oportunidades/OP-377-o-portao-de-precedencia-da-montagem-nao-tem-lista-canonica-d]] |
+| OP-377 | `defeito` | encerrada | **movida** | T-078 (montagem, agente-3) | 2026-08-25 | [[research/oportunidades/OP-377-o-portao-de-precedencia-da-montagem-nao-tem-lista-canonica-d]] |
 | OP-378 | `registro` | encerrada | — | diretriz do dono em 2026-08-24 e 2026-08-25; primeira aplicacao T-078 | 2026-08-25 | [[research/oportunidades/OP-378-tarefas-de-pesquisa-nova-ficam-congeladas-enquanto-o-passivo]] |
 | OP-379 | `defeito` | encerrada | — | T-086 | 2026-08-25 | [[research/oportunidades/OP-379-parecer-rc-t-086-de-agente-1-esta-gravado-com-severidade-mai]] |
 | OP-380 | `defeito` | encerrada | — | T-086 | 2026-08-25 | [[research/oportunidades/OP-380-duas-revisoes-criticas-distintas-do-mesmo-alvo-compartilham-]] |
@@ -717,4 +718,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
+| OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
 

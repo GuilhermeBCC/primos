@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-08
 ---
 
 # Papel: zelador
@@ -97,6 +97,11 @@ O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a
 ## 3. A regra que define esta fila: ela termina em zero
 
 Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
+
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
 
 Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
 

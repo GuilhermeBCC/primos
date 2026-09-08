@@ -12,6 +12,10 @@ atualizado_em: 2026-09-08
 
 # Pedido de restauração — `auditoria_r_crivo.cpp` (evidência de `C-043`)
 
+**O programa que produziu a saída do portão está publicado** em `../gerador/portao.js`, com o
+`manifesto-teste.md` que ele gerou, byte a byte como rodaram; o runbook está em
+`../gerador/COMO-RODAR.md`.
+
 **Este documento pede; não aplica.** Nenhum papel do fluxo escreve em `fontes-legadas/`
 (`research/governanca/papeis/revisor-integrador.md:109`), e nenhuma ferramenta do repositório
 grava lá. Quem aplica é o dono.

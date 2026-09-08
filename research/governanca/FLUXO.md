@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-08
 ---
 
 # Fluxo Documental de Ponta a Ponta
@@ -60,6 +60,18 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 | 17 | vaga na fila e oportunidade elegível | `planejador` |
 | — | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado. **Não é um degrau**: dispara de dentro do laço, na faixa em que a tarefa está, e por isso pode vir antes de qualquer linha de 5 a 11. Ordens servidas sem transição são telemetria, não prova de bloqueio |
 | — | nada atende | pare: fila vazia é estado legítimo |
+
+**Piloto de frente científica (`DEC-008`, decidido pelo dono em 2026-09-08).** Enquanto existir
+`research/governanca/piloto-frente-admitida.md` e a tarefa de plataforma que implementa
+`DEC-008` estiver integrada, a etapa elegível da tarefa nele declarada é servida **antes da
+linha 0 e de todas as demais**, ao ator que acordou, com as mesmas guardas de separação e lease;
+se não houver etapa elegível para ele, a recusa é registrada no `tentativas.jsonl` da tarefa e a
+escada acima vale sem alteração. A tabela descreve o que `despertar.js` percorre hoje, e hoje ele
+não percorre a frente; por isso ela ainda não ganha linha. Quando a tarefa de plataforma for
+integrada, o dono acrescenta a linha antes da 0, fora do array como a 0 e as linhas "—", e a
+conferência por script continua valendo para as linhas do array. Até lá, a escada acima vale
+sem exceção. Cotas, fim e o que a decisão não faz estão em
+[[research/governanca/DEC-008-piloto-de-frente-cientifica.md]].
 
 ### Por que parecer que trava tem degrau próprio, e por que ele fica em 7
 

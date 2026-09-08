@@ -4,7 +4,7 @@ tipo_documento: avaliacao.revisao_adversarial
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-08
 ---
 
 # Revisão adversarial da proposta final de fluxo científico
@@ -128,3 +128,7 @@ Manter a proposta como desenho. Antes de qualquer ativação, alterar quatro coi
 ## Limites
 
 Rondas são estimativa por heurística de agrupamento temporal, declarada no script; não são contagem de ordens emitidas nem de subagentes lançados sem evento. O estado da zeladoria e o `Test-Path` de T-149 leem a árvore viva em 2026-09-07, não o snapshot. Não foi executado experimento matemático, nem revisão de mérito de T-108, T-109, T-148 ou T-149, nem implementação de nada em `despertar.js`. Este parecer não substitui a revisão anterior; complementa-a com uma leitura que ela declarou não ter feito, a do custo observado e do ponto exato de privação no seletor.
+
+## Errata de 2026-09-08 — B1 afirmou mais do que os números sustentam
+
+O título de B1 diz que a cota de 12 era "menor que qualquer caso científico observado". A própria tabela de B1 contradiz o título: T-108 custou 9 rondas, e 9 cabe em 12. O que os números sustentam é mais estreito: os dois casos com devolução, T-109 com 14 e T-148 com 22 sem subagentes, excedem 12; e a versão examinada somava preparação e subagentes na mesma cota, o que T-108 não mediu. A entrada 3 da proposta registrou essa correção antes deste texto; a conclusão de B1, separar as cotas e contá-las por ator responsável, não muda. O comando é o mesmo: `node research/avaliacoes/fluxo-ciencia-2026-09-07/contar-rondas.js`. O texto original de B1 fica como registro datado, corrigido por esta nota.

@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-08
 ---
 
 # Contrato de despertar
@@ -160,6 +160,14 @@ Para `zelador`, a pasta é `research/zeladoria/` e a ordem traz `itens` no lugar
 uma lista, não um documento. Esta faixa vem **antes de todas as outras**, inclusive de entrega
 esperando revisão, e a exceção é deliberada: a fila de zeladoria é a única que termina toda
 rodada em zero, e uma faixa mais baixa nunca seria alcançada com dezenas de tarefas vivas.
+
+Exceção única a essa precedência, decidida pelo dono em 2026-09-08
+([[research/governanca/DEC-008-piloto-de-frente-cientifica.md]]): durante o piloto de frente
+científica, a etapa elegível da tarefa declarada em `research/governanca/piloto-frente-admitida.md`
+vem antes da zeladoria e de todas as faixas. A zeladoria é servida nas rodadas em que a frente
+não tem etapa elegível para o ator que acordou, e continua terminando em zero quando servida. A
+exceção vigora a partir da integração da tarefa de plataforma que a implementa e termina quando
+o dono remover o arquivo da frente.
 
 O custo é pago uma vez por lote de chegada, não por item. Se você recebeu esta ordem, leve
 **todos** os itens: cada um sai por `zeladoria.js resolver` ou `zeladoria.js promover --op`, e

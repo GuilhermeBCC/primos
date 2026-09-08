@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-08
 ---
 
 # Papeis da Nova Arquitetura
@@ -291,6 +291,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;

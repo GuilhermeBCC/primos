@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/papeis/zelador.md
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-08
 ---
 
 # Histórico — zelador.md
@@ -24,3 +24,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 6 | 2026-08-26 | sistema | regra-nas-duas-pontas | extensao | a regra so era conferida na entrada da zeladoria e OP-466 vazou para a fila de oportunidades sobre tarefas.js: oportunidades.js criar passa a rotear em vez de recusar, e o residuo do caminho programatico fica declarado | 1c4640832a48 |
 | 7 | 2026-08-27 | arquiteto | piloto Graphify e decisao do dono, 2026-08-27 | extensao | Graphify vive em research/ferramentas e package.json, mas faltava contrato de propriedade e limite de uso; o zelador passa a ser dono e primeiro usuario opcional, com confirmacao obrigatoria na fonte e sem transformar a projecao em despertar, prioridade ou gate | 052294b5b145 |
 | 8 | 2026-08-29 | arquiteto | decisao do dono, 2026-08-29 | remocao | Graphify saiu do piloto e deixou de ser responsabilidade opcional do zelador; a descoberta local permanece no piloto LLM mais RAG | b05a40715a87 |
+| 9 | 2026-09-08 | dono | ordem direta do dono, 2026-09-08, sobre proposta-final.md (digest 32c01a9c85fd) e revisao-adversarial-proposta-final.md | extensao | DEC-008: a secao 3 ganha a nota de que a excecao do piloto e a posicao da fila, nao a regra de terminar em zero; quem recebe a ordem de zeladoria leva todos como antes | 9464bd79e924 |

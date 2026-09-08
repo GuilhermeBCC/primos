@@ -12,9 +12,20 @@ atualizado_em: 2026-09-08
 
 # Censo das citações de arquivo em linhas de claim sustentadas do `REGISTRY`
 
-Fonte: `fontes-legadas/brain/REGISTRY.md`, na árvore de `2026-09-08`.
+Fonte: `fontes-legadas/brain/REGISTRY.md`, na árvore e no histórico do repositório em
+`2026-09-08T12:40Z` — **antes** de esta `outbox` existir. Essa é a população, e nomeá-la
+importa: o instrumento inclui na varredura os caminhos sob `research/tarefas/*/outbox/`, então
+uma reexecução feita depois da entrega mede uma população contaminada pela própria entrega
+(`../gerador/COMO-RODAR.md` §3.1).
+
 Todos os números vieram de comando meu, com hora, em `2026-09-08`. A tabela linha a linha
 está em `censo.csv`, ao lado (uma linha por par claim × caminho citado).
+
+**O instrumento está publicado em `../gerador/`** — `censo.js`, `atrib.js`, `derivados.js`,
+`derivados2.js`, `gerar.js` e `portao.js`, byte a byte como rodaram, mais `dumps.sh` (os três
+dumps de entrada), `censo.json` (o intermediário) e `COMO-RODAR.md` (o runbook, a reexecução
+conferida e os defeitos conhecidos do próprio instrumento). Todo `node censo.js` /
+`node derivados.js` / `node atrib.js` citado abaixo se refere a esses arquivos.
 
 ## 1. Universo, medido
 
@@ -152,11 +163,32 @@ commit `329f324e`. Não são "caminhos já quebrados antes": eles **existiam** e
 deixaram de existir em `329f324e`. O placar daquele commit contou `1`; o censo encontra `41`
 caminhos distintos — razão medida `41` (`node derivados.js`, `2026-09-08 09:50:07`).
 
-Isto sustenta a hipótese pré-registrada: o defeito não é um arquivo azarado, é **furo no
-método de checagem de citações daquele commit**. O método conferiu as origens **declaradas no
-manifesto de propriedade** — e o `REGISTRY` cita evidência por **basename**, fora do
-manifesto. `grep -rn auditoria_r_crivo research/migracao/` vazio (medido pelo planejador) é a
-instância; as outras são a mesma classe.
+Isto sustenta a hipótese pré-registrada no que ela tem de **medido**: o defeito não é um
+arquivo azarado, é **furo de alcance no método de checagem de citações daquele commit**. Essa
+parte está medida — 41 caminhos distintos existiam em `329f324e~1`, sumiram em `329f324e`, e o
+placar do próprio commit diz `1`.
+
+**O sub-mecanismo, porém, é hipótese, não medição** (achado 1 de `RC-T-173`, e o crítico está
+certo). Nenhum artefato desta entrega mostra o método de checagem de `329f324e`, e a mensagem
+daquele commit **não nomeia corpus** para a linha `citacoes que viram ponteiro vazio 1` — ela
+nomeia corpus para as outras cinco linhas do placar, não para essa. Ficam duas leituras, e
+elas nomeiam consertos diferentes:
+
+- **hipótese A — a checagem conferiu as origens declaradas no manifesto de propriedade, e o
+  `REGISTRY` cita evidência por basename, fora do manifesto.** O que a apoia, medido: nenhum
+  dos 41 caminhos distintos está declarado no manifesto; `grep -rn auditoria_r_crivo
+  research/migracao/` vazio (medido pelo planejador) é a instância; `RC-T-173` reconferiu que
+  os 635 registros do manifesto têm `origem_legada` `.md` em 100% dos casos e que os 3 dos 41
+  que são `.md` dão zero ocorrência em `research/migracao/propriedade.md`. Conserto que ela
+  nomeia: **resolver basename fora do manifesto**;
+- **hipótese B, rival não excluída — a checagem de citações nunca leu
+  `fontes-legadas/brain/REGISTRY.md`.** Sob ela o placar `1` também sai certo do ponto de
+  vista do instrumento, e os 41 também escapam. Conserto que ela nomeia: **incluir o `REGISTRY`
+  no corpus varrido**.
+
+Não tenho como distinguir A de B com o que está publicado, e não escolho. O que sobrevive às
+duas, e é o que esta entrega afirma, está em `resultado.md` §7: *a checagem conferiu a
+população que conhecia e publicou o placar como se fosse a população inteira*.
 
 **O que este número não afirma.** Ele não afirma que 41 claims perderam o mérito, nem que
 `329f324e` foi errado. Afirma que a conferência de citações daquele commit tinha alcance menor

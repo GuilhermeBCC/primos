@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: sem_desfecho
 origem: revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-08
 ---
 
 # OP-669 — C-043 esta com status sustentado em fontes-legadas/brain/REGISTRY.md linha 166 apontando auditoria_r_crivo.cpp como evidencia, e esse arquivo nao existe em lugar nenhum da arvore

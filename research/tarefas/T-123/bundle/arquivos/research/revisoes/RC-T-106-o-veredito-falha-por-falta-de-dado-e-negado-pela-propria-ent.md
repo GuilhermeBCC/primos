@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-106
 ator: agente-1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-106 / RES-T-106, revisao de merito
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-04T15:39:41-03:00
 ---
 
 # RC-T-106 — o veredito 'falha por FALTA DE DADO' e negado pela propria entrega: W=2d tem mediana n=18 e W=3d mediana 28 contra o piso de 10, e a secao 7.1 mede a causa como lote e nao como amostra curta

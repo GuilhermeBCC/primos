@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-08
 ---
 
 # Papeis da Nova Arquitetura
@@ -77,7 +77,8 @@ filtrando e propondo mataria as propostas especulativas.
 
 - formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
 - traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada, e tarefa em que dois atores bateram no mesmo muro;
+- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
+  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
 - registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
 - extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
 
@@ -290,6 +291,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;

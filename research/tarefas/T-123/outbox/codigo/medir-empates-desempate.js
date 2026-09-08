@@ -855,4 +855,40 @@ function main() {
   process.stdout.write(`${out.join("\n")}\n`);
 }
 
-main();
+/* =========================================================================== *
+ * INTERFACE REUTILIZAVEL — acrescentada na REENTREGA de 2026-09-08 (OP-482).  *
+ * =========================================================================== */
+// Esta secao esta INTEIRAMENTE abaixo do marcador "FIM DO BLOCO HERDADO" da linha 445:
+// nenhuma linha de calculo, entrada, saida ou formatacao foi tocada. O que muda e so a
+// fronteira do modulo: `main()` deixa de rodar no `require` e as declaracoes ficam
+// alcancaveis por nome.
+//
+// AUTORIDADE: evento `000014` de T-123 (decisao de escopo do `diretor` `agente-2`,
+// 2026-09-03), rota (i) de `OP-571`. A edicao foi autorizada como SOMENTE ESTRUTURAL, e a
+// autorizacao exige que a saida continue identica a `outbox/tabelas/medicao.txt` — conferido:
+// 265 linhas, `exit=0`, `stderr` vazio, `sha256` LF `8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc`,
+// o MESMO de antes da edicao. Os dois digests deste arquivo estao na errata de `resultado.md`.
+//
+// NAO ha `setResolucao` aqui, ao contrario do que `medir-resolucao-horas.js` de T-120 fez pelo
+// mesmo `OP-482`: a autorizacao permite exportar "as funcoes JA definidas", e `passagem(cadeias,
+// fatorS, fatorOrdem)` ja atribui `FATOR_S`/`FATOR_ORDEM` na primeira linha, entao um consumidor
+// varia a resolucao por ela, sem funcao nova. Acrescentar um setter seria codigo novo, e codigo
+// novo nao esta autorizado.
+
+module.exports = {
+  // entrada congelada (confere o sha256 da cadeia antes de devolver)
+  carregarCadeiaCongelada,
+  // nucleo herdado
+  vazaoAsOf, mediana, quantil7, calcularA, calcularQ, ordenarPor,
+  // grades e constantes do experimento
+  GRADE_W, GRADES, DEFINIDOR, PISO_C1, SEEDS, HORA, DIA, TERMINAIS,
+  POS_A_PUBLICADO, COM_PISO_RESOLUCAO, SATURADAS_PUBLICADO,
+  // medicao herdada
+  medirGrade, n1Q, posQNuloDeUmSeed, verificarGroundTruth, passagem,
+  // o objeto de T-123: empates de topo, empates fora do topo e o nulo deles
+  FORMAS, grupoTopo, todosEmpates, nuloEmpates, episodios,
+  // executavel
+  main,
+};
+
+if (require.main === module) main();

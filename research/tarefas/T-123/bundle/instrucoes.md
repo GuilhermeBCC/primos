@@ -1,16 +1,78 @@
 ---
-id: bundle:52831421-7d20-4345-9441-0ec62e536b88:instrucoes
+id: bundle:48d5466a-0110-4d85-8b59-fe0a223dcdf5:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:52831421-7d20-4345-9441-0ec62e536b88
+bundle_id: bundle:48d5466a-0110-4d85-8b59-fe0a223dcdf5
 ---
 
 # Instrucoes
 
 Proposta pelo executor de T-120, confirmada por `agente-1`. Montagem (etapa 0 do papel
-`agente-cientifico`) por `agente-3` em 2026-08-29.
+`agente-cientifico`) por `agente-3` em 2026-08-29; **REMONTAGEM por `agente-1` em 2026-09-08**,
+descrita na secao 0 abaixo, que voce le antes de tudo.
+
+### 0. ESTA E UMA REMONTAGEM, E O QUE ELA MUDA
+
+A medicao cientifica de T-123 **ja esta feita e entregue**. A outbox contem `resultado.md`,
+`outbox/codigo/medir-empates-desempate.js` e `outbox/tabelas/medicao.txt`, todos com `sha256`
+publicado, e o rito ja passou uma vez por `em_conformidade`. O que reabriu a tarefa nao foi
+duvida sobre a medicao: foi um **portao de conformidade** (`CODIGO_SEM_INTERFACE`, `OP-482`)
+que entrou no repositorio 6h54min DEPOIS da entrega original e que barra a reentrega do `.js`.
+`OP-571` registrou a colisao, e o `diretor` (`agente-2`) decidiu o escopo no evento `000014`
+desta tarefa, em 2026-09-03.
+
+Portanto **esta rodada nao remede nada**. O que a etapa 1 faz esta na secao 17, e so isso.
+Tudo que as secoes 1 a 16 dizem sobre COMO medir permanece no bundle como registro do que
+foi medido — nao como ordem de medir de novo.
+
+O que esta remontagem acrescentou, e por que:
+
+| acrescimo | por que |
+|---|---|
+| evento `000014` de T-123 (autorizacao do `diretor`) | **e a unica autoridade da edicao da secao 17.** Sem ele no bundle, a etapa 1 nao tem como ler a autorizacao que executa, e o papel secao 10 proibe reabrir o repositorio para busca-la |
+| `OP-571` | a oportunidade que mediu a colisao entre o portao e o pino ja publicado, com as tres rotas e o criterio de morte. A autorizacao cita rota (i) e rota (ii) por nome; sem a OP no bundle os nomes ficam soltos |
+
+E o que ela **remediu** nos hashes esta na secao 0.1.
+
+### 0.1 DERIVA DE FONTE DESDE 2026-08-29 — 12 arquivos, examinados um a um
+
+O papel secao 0.1 manda examinar a mudanca antes de atualizar o hash que ela passa a
+autenticar. Examinei os 12 por `git log`/`git diff`. Nenhum e regressao; **dois sao materiais
+para o que esta tarefa mediu**, e eu os declaro antes dos outros dez.
+
+**MATERIAL 1 — `RES-T-120` secao 4.1, o ground truth desta tarefa, MUDOU DE AFIRMACAO, e mudou
+PARA CONCORDAR COM A ENTREGA DE T-123.** A versao congelada em 2026-08-29 afirmava em prosa
+*"A 3 casas o empate se desfaz e o argmax vai para `W = 2d`"*. A versao viva afirma o oposto:
+*"A 3 casas **o empate nao se desfaz: ele encolhe de tres membros para dois**"*, com
+`A(2d) === A(3d) === 608,8795180722891`, e publica a errata de reentrega dizendo que a frase
+antiga contradizia a tabela que estava logo acima dela. Isto importa porque `resultado.md` de
+T-123, secao 4.1, ja publicou **exatamente esse achado** contra a versao antiga — pre-registrou
+`P4` (*"o empate de `G3` sob `A` nao sobrevive a 3 casas"*), mediu, e a declarou **FALSEADA**.
+A deriva, portanto, **remove uma contradicao** entre o bundle e a entrega em vez de criar uma:
+a fonte-mae se corrigiu na direcao do que esta tarefa mediu. Refresquei o hash sabendo disso, e
+declaro que o refresco NAO valida a entrega — quem julga merito e o `revisor-critico`.
+
+**MATERIAL 2 — os dois pareceres BLOQUEANTES da secao 12 estao `resolvida`.** `RC-T-106` passou
+a `resolvida` em 2026-09-04 e `RC-T-072` em 2026-09-03; a secao 12 foi reescrita e nao apaga o
+que dizia. As tarefas alvo (`T-106`, `T-072`) continuam `bloqueada`, entao a coluna
+`origem_estado` delas nao muda.
+
+Os outros dez, em uma linha cada:
+
+| arquivo | o que mudou | material? |
+|---|---|---|
+| `T-120/outbox/codigo/medir-resolucao-horas.js` | ganhou `module.exports`, `setResolucao`/`getResolucao` e a guarda `if (require.main === module)` na reentrega de 2026-09-01 — **a MESMA edicao que a secao 17 autoriza aqui**, pelo MESMO `OP-482`, e por isso o arquivo congelado e agora tambem o modelo verbatim da edicao | nao para a medicao; **sim como precedente** |
+| `T-116/outbox/resultado.md` | ganhou a secao 14, errata de 2026-08-29 (`OP-507`): no SEGUNDO colocado ha `1 de 25` divergencias entre `A` cheia e arredondada (`S21`), onde a secao 7.4 dizia `0 de 25` para o argmax | nao muda medicao de T-123 (que conta empate no TOPO), mas e vizinho do objeto e vai declarado |
+| `RC-T-114` | correcao datada de 2026-09-01 (`OP-479`): o `0,5%` de propagacao estava alto por fator exato `sqrt(3)` | nao |
+| `RC-T-106`, `RC-T-072` | `estado: aberta` para `resolvida` | ver MATERIAL 2 |
+| `research/taxonomia/estados.md` | nota sobre o referente do eixo de originalidade (`OP-270`) | nao |
+| `research/schemas/evento.schema.md` | acrescenta `tarefa.reescopo` | nao |
+| `research/governanca/protocolos/ciclo-tarefa.md` | documenta a autoaresta `montando_contexto -> montando_contexto` | nao; e a aresta que ESTA rodada usou |
+| `research/governanca/PAPEIS.md` | precedencia da frente cientifica admitida sobre a zeladoria | nao |
+| `research/governanca/papeis/agente-cientifico.md` | e o papel que executa; entra integral e atualizado, como o papel secao 0.3 exige | nao |
+| `research/migracao/MAPEAMENTO-LEGADO.md` | secao 7, convencao da coluna `Evidencia` do `REGISTRY.md` legado (`OP-202`) | nao |
 
 ESTA TAREFA NAO PRODUZ NUMERO NOVO SOBRE A CADEIA. Ela conta uma coisa que ja estava dentro
 dos numeros publicados e que ninguem contou: **empates exatos no topo da ordenacao**, sobre as
@@ -259,18 +321,26 @@ linhagem, e omiti-lo faria a entrega parecer descoberta:
   "dois eventos": sao medias sobre `n = 3` e `n = 4` duracoes. Se voce escrever sobre o piso,
   use esta leitura, nao a de `RES-T-120` secao 5.4.
 
-### 12. PARECERES BLOQUEANTES ABERTOS CONTRA FONTES QUE VOCE USA
+### 12. PARECERES BLOQUEANTES CONTRA FONTES QUE VOCE USA — OS DOIS FECHARAM
 
-Dois, e os dois estao no bundle com os alvos deles, para que nao fique parecer sem alvo nem alvo
-sem parecer (`OP-133`):
+Eram dois, bloqueantes e ABERTOS quando este bundle foi montado em 2026-08-29, e os dois estao
+no bundle com os alvos deles para que nao fique parecer sem alvo nem alvo sem parecer
+(`OP-133`). **Na remontagem de 2026-09-08 os dois estao `resolvida`**, e eu nao apago o que esta
+secao dizia — registro a mudanca ao lado:
 
-- **`RC-T-106`**, bloqueante e aberta, contra `RES-T-106`, que e a fonte normativa de `C1`, `C2`,
-  `C3` e do desempate por `W` menor. **A regra que esta tarefa mede vem de uma entrega com
-  parecer bloqueante aberto contra ela**, e isso vai dito na entrega antes de qualquer numero;
-- **`RC-T-072`**, bloqueante e aberta, contra `RES-T-072`, de onde vem o piso `10` que `C1`
-  aplica. O piso fica fixo aqui e nao e varrido; a divida vai declarada.
+- **`RC-T-106`**, contra `RES-T-106`, fonte normativa de `C1`, `C2`, `C3` e do desempate por `W`
+  menor. Era bloqueante e aberta; passou a `resolvida` em 2026-09-04. **A entrega ja publicada
+  de T-123 foi escrita sob a versao ABERTA**, e a frase que ela traz sobre isso e fotografia
+  daquele instante, nao erro;
+- **`RC-T-072`**, contra `RES-T-072`, de onde vem o piso `10` que `C1` aplica. Era bloqueante e
+  aberta; passou a `resolvida` em 2026-09-03, fechada por roteamento, com o achado 1 vivo e
+  transportado por `OP-371`. O piso continua fixo aqui e nao e varrido.
 
-Declarar nao e resolver. Voce nao levanta bloqueio de parecer (papel, secao 10).
+`T-106` e `T-072` continuam `bloqueada` como tarefas: parecer resolvido nao transiciona a tarefa
+alvo, e a coluna `origem_estado` das duas nao muda.
+
+Declarar nao e resolver. Voce nao levanta bloqueio de parecer (papel, secao 10) — e nesta rodada
+nao ha nenhum a levantar.
 
 ### 13. FONTES MUTAVEIS, DECLARADAS
 
@@ -279,7 +349,7 @@ registra o estado no instante do congelamento:
 
 | fonte | estado da produtora | o que isso significa |
 |---|---|---|
-| `RES-T-120`, `PROP-T-120`, instrumento de T-120 | `em_revisao` | o veredito de T-120 ainda pode mudar; os numeros que voce citar dela sao fotografia |
+| `RES-T-120`, `PROP-T-120`, instrumento de T-120 | `falhou` desde 2026-09-08 (era `em_revisao` na montagem de 08-29) | **T-120 falhou por CRITERIO DE MORTE PRE-REGISTRADO, nao por erro** (evento `000040`, sexta visita a `em_conformidade`, atestada por `sub-agente-3-h`): a conjuncao das tres faixas disparou. Papel secao 8: `falhou` e RESULTADO, e os numeros valem. O achado cientifico que sobrevive e que o piso de `0,1 h` DEFLACIONAVA as razoes em vez de infla-las |
 | `RES-T-118` | `falhou` (por criterio de morte, NAO por erro) | `falhou` e resultado, e os numeros valem; papel secao 8 |
 | `RES-T-113` | `falhou` | idem |
 | `RES-T-106`, `RES-T-072` | `bloqueada` | as fontes normativas estao bloqueadas por parecer; secao 12 |
@@ -322,6 +392,43 @@ sobre a montagem** e vale oportunidade.
 
 O token esta em `pasta/lease/lease.md`. A claim lease renova por 4 horas na transicao para
 `executando`; se a execucao passar disso, renove antes de expirar sem trocar o dono.
+
+### 17. O QUE A ETAPA 1 FAZ NESTA RODADA — e e SO isto
+
+A autoridade e o evento `000014` desta tarefa, congelado no bundle. Leia-o inteiro antes de
+tocar em qualquer arquivo; o que segue e o resumo executavel dele, e **em qualquer divergencia
+entre este resumo e o evento congelado, vale o evento**.
+
+O `diretor` autorizou a **rota (i)** de `OP-571`: pagar a interface UMA vez em
+`outbox/codigo/medir-empates-desempate.js`. A autorizacao e estreita e vem com tres exigencias,
+porque ela troca um pino ja publicado por conformidade de portao:
+
+1. **a edicao e SOMENTE estrutural** — envolver a chamada nua `main();` da ultima linha em
+   `if (require.main === module) { main(); }` e acrescentar `module.exports` das funcoes JA
+   definidas. **Nenhuma linha de calculo, entrada, saida ou formatacao pode mudar.** O modelo
+   verbatim desta edicao esta no proprio bundle: `medir-resolucao-horas.js` de T-120 recebeu a
+   mesma edicao pelo mesmo `OP-482` em 2026-09-01, com a secao de interface inteiramente abaixo
+   do marcador de fim do bloco herdado — copie a FORMA, nao os nomes;
+2. **reexecutar o programa depois da edicao e conferir que a saida e identica**, LF-normalizada,
+   a `outbox/tabelas/medicao.txt`, cujo `sha256` esta publicado e **NAO pode ser tocado**. Se a
+   saida divergir em um byte, a edicao nao foi estrutural: desfaca e devolva;
+3. **publicar em `resultado.md` uma ERRATA DATADA com os DOIS digests** — o de medicao
+   (`abf68d68...`) e o novo —, nomeando o evento `000014` e `OP-571` como autoridade, no molde
+   que o papel secao 6 ja define para pino em CRLF. As 4 linhas de `resultado.md` que hoje citam
+   `abf68d68` (`:76`, `:337`, `:492`, `:507`) passam a dizer a QUAL dos dois digests cada uma se
+   refere. **Sem a errata a rota nao esta cumprida**: o ponto do papel secao 9.1 e nunca perder o
+   rastro do que foi medido, nao a imutabilidade do arquivo por si.
+
+A rota (ii) de `OP-571` (`--superar-bloqueio`) **NAO** esta autorizada: ela so tiraria a tarefa
+de `bloqueada` e nao atravessa o portao, que dispara um degrau adiante, em `resultado_entregue`.
+
+**O que esta rodada NAO faz, e a lista e vinculante:** nao remede nada; nao toca
+`outbox/tabelas/medicao.txt` nem `outbox/tabelas/pre-registro.txt`; nao mexe em nenhum numero,
+tabela, veredito ou conclusao de `resultado.md`; nao responde ao Achado 1 de `RC-T-123` (a
+leitura causal do `68%` do nulo), que e **merito**, segue `aberta` com severidade `maior`, e
+pertence ao `revisor-critico`, nao a voce; nao resolve parecer; nao promove claim.
+
+Feito isso, a saida e `resultado_entregue`.
 
 ### SE O CRITERIO DE MORTE DISPARAR
 

@@ -25,6 +25,12 @@
 //
 // O main() e NOVO e esta abaixo do marcador de fim do bloco herdado.
 //
+// REENTREGA 2026-09-01 (OP-482): no FIM do arquivo, tambem abaixo daquele marcador, foram
+// acrescentados `module.exports`, `setResolucao`/`getResolucao` e a guarda
+// `if (require.main === module)`. Nenhuma linha do bloco herdado foi tocada e as tres excecoes
+// acima continuam sendo tres; o comportamento como executavel e identico (a saida reproduz
+// `outbox/tabelas/medicao.txt` byte a byte depois da mudanca).
+//
 // PISO_C1, SEEDS, GRADE_W, as grades, o DEFINIDOR e o ground truth NAO mudam.
 //
 // AS TRES PASSAGENS (pre-registro secao 9, sha256 abaixo):
@@ -828,4 +834,40 @@ function main() {
   process.stdout.write(`${out.join("\n")}\n`);
 }
 
-main();
+/* =========================================================================== *
+ * INTERFACE REUTILIZAVEL — acrescentada na REENTREGA de 2026-09-01 (OP-482).  *
+ * =========================================================================== */
+// Esta secao esta INTEIRAMENTE abaixo do marcador "FIM DO BLOCO HERDADO": nenhuma linha do
+// bloco copiado verbatim de medir-c1-q-selecao.js foi tocada, e as tres excecoes declaradas no
+// cabecalho continuam sendo tres. O que muda aqui e so a fronteira do modulo: `main()` deixa de
+// rodar no `require` e as declaracoes ficam alcancaveis por nome.
+//
+// A razao e concreta e eu a paguei nesta mesma rodada: para conferir de onde vinham os valores
+// `0,083` e `0,095` da secao 5.2 de RES-T-120, tive de compilar este arquivo a mao (`new
+// Module(...)._compile`) depois de remover a chamada `main();` por regex — exatamente o
+// "neutraliza main() em VM" que OP-482 nomeia. Com a interface abaixo, a proxima tarefa faz
+// `require` e chama.
+//
+// `setResolucao` existe porque FATOR_ORDEM e FATOR_S sao estado de modulo (`let`): sem ela um
+// consumidor so alcanca as tres passagens que `main()` escolheu, e nao pode variar a resolucao
+// por conta propria — que e o objeto desta tarefa.
+const setResolucao = (fatorOrdem, fatorS) => { FATOR_ORDEM = fatorOrdem; FATOR_S = fatorS; };
+const getResolucao = () => ({ FATOR_ORDEM, FATOR_S });
+
+module.exports = {
+  // entrada congelada (confere o sha256 da cadeia antes de devolver)
+  carregarCadeiaCongelada,
+  // nucleo herdado
+  vazaoAsOf, mediana, quantil7, calcularA, calcularQ, ordenarPor,
+  // grades e constantes do experimento
+  GRADE_W, GRADES, DEFINIDOR, PISO_C1, SEEDS, HORA, DIA, TERMINAIS,
+  POS_A_PUBLICADO, COM_PISO_RESOLUCAO, SATURADAS_PUBLICADO,
+  // medicao
+  medirGrade, n1Q, posQNuloDeUmSeed, verificarGroundTruth, passagem,
+  // resolucao (o objeto de T-120)
+  setResolucao, getResolucao,
+  // executavel
+  main,
+};
+
+if (require.main === module) main();

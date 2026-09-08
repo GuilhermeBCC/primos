@@ -3,7 +3,7 @@ id: montagem:T-123:9985661e-5b13-4bf4-b405-c29f2130edda
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-08-29
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-08
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-123
@@ -20,7 +20,69 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 ## Instrucoes
 
 Proposta pelo executor de T-120, confirmada por `agente-1`. Montagem (etapa 0 do papel
-`agente-cientifico`) por `agente-3` em 2026-08-29.
+`agente-cientifico`) por `agente-3` em 2026-08-29; **REMONTAGEM por `agente-1` em 2026-09-08**,
+descrita na secao 0 abaixo, que voce le antes de tudo.
+
+### 0. ESTA E UMA REMONTAGEM, E O QUE ELA MUDA
+
+A medicao cientifica de T-123 **ja esta feita e entregue**. A outbox contem `resultado.md`,
+`outbox/codigo/medir-empates-desempate.js` e `outbox/tabelas/medicao.txt`, todos com `sha256`
+publicado, e o rito ja passou uma vez por `em_conformidade`. O que reabriu a tarefa nao foi
+duvida sobre a medicao: foi um **portao de conformidade** (`CODIGO_SEM_INTERFACE`, `OP-482`)
+que entrou no repositorio 6h54min DEPOIS da entrega original e que barra a reentrega do `.js`.
+`OP-571` registrou a colisao, e o `diretor` (`agente-2`) decidiu o escopo no evento `000014`
+desta tarefa, em 2026-09-03.
+
+Portanto **esta rodada nao remede nada**. O que a etapa 1 faz esta na secao 17, e so isso.
+Tudo que as secoes 1 a 16 dizem sobre COMO medir permanece no bundle como registro do que
+foi medido — nao como ordem de medir de novo.
+
+O que esta remontagem acrescentou, e por que:
+
+| acrescimo | por que |
+|---|---|
+| evento `000014` de T-123 (autorizacao do `diretor`) | **e a unica autoridade da edicao da secao 17.** Sem ele no bundle, a etapa 1 nao tem como ler a autorizacao que executa, e o papel secao 10 proibe reabrir o repositorio para busca-la |
+| `OP-571` | a oportunidade que mediu a colisao entre o portao e o pino ja publicado, com as tres rotas e o criterio de morte. A autorizacao cita rota (i) e rota (ii) por nome; sem a OP no bundle os nomes ficam soltos |
+
+E o que ela **remediu** nos hashes esta na secao 0.1.
+
+### 0.1 DERIVA DE FONTE DESDE 2026-08-29 — 12 arquivos, examinados um a um
+
+O papel secao 0.1 manda examinar a mudanca antes de atualizar o hash que ela passa a
+autenticar. Examinei os 12 por `git log`/`git diff`. Nenhum e regressao; **dois sao materiais
+para o que esta tarefa mediu**, e eu os declaro antes dos outros dez.
+
+**MATERIAL 1 — `RES-T-120` secao 4.1, o ground truth desta tarefa, MUDOU DE AFIRMACAO, e mudou
+PARA CONCORDAR COM A ENTREGA DE T-123.** A versao congelada em 2026-08-29 afirmava em prosa
+*"A 3 casas o empate se desfaz e o argmax vai para `W = 2d`"*. A versao viva afirma o oposto:
+*"A 3 casas **o empate nao se desfaz: ele encolhe de tres membros para dois**"*, com
+`A(2d) === A(3d) === 608,8795180722891`, e publica a errata de reentrega dizendo que a frase
+antiga contradizia a tabela que estava logo acima dela. Isto importa porque `resultado.md` de
+T-123, secao 4.1, ja publicou **exatamente esse achado** contra a versao antiga — pre-registrou
+`P4` (*"o empate de `G3` sob `A` nao sobrevive a 3 casas"*), mediu, e a declarou **FALSEADA**.
+A deriva, portanto, **remove uma contradicao** entre o bundle e a entrega em vez de criar uma:
+a fonte-mae se corrigiu na direcao do que esta tarefa mediu. Refresquei o hash sabendo disso, e
+declaro que o refresco NAO valida a entrega — quem julga merito e o `revisor-critico`.
+
+**MATERIAL 2 — os dois pareceres BLOQUEANTES da secao 12 estao `resolvida`.** `RC-T-106` passou
+a `resolvida` em 2026-09-04 e `RC-T-072` em 2026-09-03; a secao 12 foi reescrita e nao apaga o
+que dizia. As tarefas alvo (`T-106`, `T-072`) continuam `bloqueada`, entao a coluna
+`origem_estado` delas nao muda.
+
+Os outros dez, em uma linha cada:
+
+| arquivo | o que mudou | material? |
+|---|---|---|
+| `T-120/outbox/codigo/medir-resolucao-horas.js` | ganhou `module.exports`, `setResolucao`/`getResolucao` e a guarda `if (require.main === module)` na reentrega de 2026-09-01 — **a MESMA edicao que a secao 17 autoriza aqui**, pelo MESMO `OP-482`, e por isso o arquivo congelado e agora tambem o modelo verbatim da edicao | nao para a medicao; **sim como precedente** |
+| `T-116/outbox/resultado.md` | ganhou a secao 14, errata de 2026-08-29 (`OP-507`): no SEGUNDO colocado ha `1 de 25` divergencias entre `A` cheia e arredondada (`S21`), onde a secao 7.4 dizia `0 de 25` para o argmax | nao muda medicao de T-123 (que conta empate no TOPO), mas e vizinho do objeto e vai declarado |
+| `RC-T-114` | correcao datada de 2026-09-01 (`OP-479`): o `0,5%` de propagacao estava alto por fator exato `sqrt(3)` | nao |
+| `RC-T-106`, `RC-T-072` | `estado: aberta` para `resolvida` | ver MATERIAL 2 |
+| `research/taxonomia/estados.md` | nota sobre o referente do eixo de originalidade (`OP-270`) | nao |
+| `research/schemas/evento.schema.md` | acrescenta `tarefa.reescopo` | nao |
+| `research/governanca/protocolos/ciclo-tarefa.md` | documenta a autoaresta `montando_contexto -> montando_contexto` | nao; e a aresta que ESTA rodada usou |
+| `research/governanca/PAPEIS.md` | precedencia da frente cientifica admitida sobre a zeladoria | nao |
+| `research/governanca/papeis/agente-cientifico.md` | e o papel que executa; entra integral e atualizado, como o papel secao 0.3 exige | nao |
+| `research/migracao/MAPEAMENTO-LEGADO.md` | secao 7, convencao da coluna `Evidencia` do `REGISTRY.md` legado (`OP-202`) | nao |
 
 ESTA TAREFA NAO PRODUZ NUMERO NOVO SOBRE A CADEIA. Ela conta uma coisa que ja estava dentro
 dos numeros publicados e que ninguem contou: **empates exatos no topo da ordenacao**, sobre as
@@ -269,18 +331,26 @@ linhagem, e omiti-lo faria a entrega parecer descoberta:
   "dois eventos": sao medias sobre `n = 3` e `n = 4` duracoes. Se voce escrever sobre o piso,
   use esta leitura, nao a de `RES-T-120` secao 5.4.
 
-### 12. PARECERES BLOQUEANTES ABERTOS CONTRA FONTES QUE VOCE USA
+### 12. PARECERES BLOQUEANTES CONTRA FONTES QUE VOCE USA — OS DOIS FECHARAM
 
-Dois, e os dois estao no bundle com os alvos deles, para que nao fique parecer sem alvo nem alvo
-sem parecer (`OP-133`):
+Eram dois, bloqueantes e ABERTOS quando este bundle foi montado em 2026-08-29, e os dois estao
+no bundle com os alvos deles para que nao fique parecer sem alvo nem alvo sem parecer
+(`OP-133`). **Na remontagem de 2026-09-08 os dois estao `resolvida`**, e eu nao apago o que esta
+secao dizia — registro a mudanca ao lado:
 
-- **`RC-T-106`**, bloqueante e aberta, contra `RES-T-106`, que e a fonte normativa de `C1`, `C2`,
-  `C3` e do desempate por `W` menor. **A regra que esta tarefa mede vem de uma entrega com
-  parecer bloqueante aberto contra ela**, e isso vai dito na entrega antes de qualquer numero;
-- **`RC-T-072`**, bloqueante e aberta, contra `RES-T-072`, de onde vem o piso `10` que `C1`
-  aplica. O piso fica fixo aqui e nao e varrido; a divida vai declarada.
+- **`RC-T-106`**, contra `RES-T-106`, fonte normativa de `C1`, `C2`, `C3` e do desempate por `W`
+  menor. Era bloqueante e aberta; passou a `resolvida` em 2026-09-04. **A entrega ja publicada
+  de T-123 foi escrita sob a versao ABERTA**, e a frase que ela traz sobre isso e fotografia
+  daquele instante, nao erro;
+- **`RC-T-072`**, contra `RES-T-072`, de onde vem o piso `10` que `C1` aplica. Era bloqueante e
+  aberta; passou a `resolvida` em 2026-09-03, fechada por roteamento, com o achado 1 vivo e
+  transportado por `OP-371`. O piso continua fixo aqui e nao e varrido.
 
-Declarar nao e resolver. Voce nao levanta bloqueio de parecer (papel, secao 10).
+`T-106` e `T-072` continuam `bloqueada` como tarefas: parecer resolvido nao transiciona a tarefa
+alvo, e a coluna `origem_estado` das duas nao muda.
+
+Declarar nao e resolver. Voce nao levanta bloqueio de parecer (papel, secao 10) — e nesta rodada
+nao ha nenhum a levantar.
 
 ### 13. FONTES MUTAVEIS, DECLARADAS
 
@@ -289,7 +359,7 @@ registra o estado no instante do congelamento:
 
 | fonte | estado da produtora | o que isso significa |
 |---|---|---|
-| `RES-T-120`, `PROP-T-120`, instrumento de T-120 | `em_revisao` | o veredito de T-120 ainda pode mudar; os numeros que voce citar dela sao fotografia |
+| `RES-T-120`, `PROP-T-120`, instrumento de T-120 | `falhou` desde 2026-09-08 (era `em_revisao` na montagem de 08-29) | **T-120 falhou por CRITERIO DE MORTE PRE-REGISTRADO, nao por erro** (evento `000040`, sexta visita a `em_conformidade`, atestada por `sub-agente-3-h`): a conjuncao das tres faixas disparou. Papel secao 8: `falhou` e RESULTADO, e os numeros valem. O achado cientifico que sobrevive e que o piso de `0,1 h` DEFLACIONAVA as razoes em vez de infla-las |
 | `RES-T-118` | `falhou` (por criterio de morte, NAO por erro) | `falhou` e resultado, e os numeros valem; papel secao 8 |
 | `RES-T-113` | `falhou` | idem |
 | `RES-T-106`, `RES-T-072` | `bloqueada` | as fontes normativas estao bloqueadas por parecer; secao 12 |
@@ -333,6 +403,43 @@ sobre a montagem** e vale oportunidade.
 O token esta em `pasta/lease/lease.md`. A claim lease renova por 4 horas na transicao para
 `executando`; se a execucao passar disso, renove antes de expirar sem trocar o dono.
 
+### 17. O QUE A ETAPA 1 FAZ NESTA RODADA — e e SO isto
+
+A autoridade e o evento `000014` desta tarefa, congelado no bundle. Leia-o inteiro antes de
+tocar em qualquer arquivo; o que segue e o resumo executavel dele, e **em qualquer divergencia
+entre este resumo e o evento congelado, vale o evento**.
+
+O `diretor` autorizou a **rota (i)** de `OP-571`: pagar a interface UMA vez em
+`outbox/codigo/medir-empates-desempate.js`. A autorizacao e estreita e vem com tres exigencias,
+porque ela troca um pino ja publicado por conformidade de portao:
+
+1. **a edicao e SOMENTE estrutural** — envolver a chamada nua `main();` da ultima linha em
+   `if (require.main === module) { main(); }` e acrescentar `module.exports` das funcoes JA
+   definidas. **Nenhuma linha de calculo, entrada, saida ou formatacao pode mudar.** O modelo
+   verbatim desta edicao esta no proprio bundle: `medir-resolucao-horas.js` de T-120 recebeu a
+   mesma edicao pelo mesmo `OP-482` em 2026-09-01, com a secao de interface inteiramente abaixo
+   do marcador de fim do bloco herdado — copie a FORMA, nao os nomes;
+2. **reexecutar o programa depois da edicao e conferir que a saida e identica**, LF-normalizada,
+   a `outbox/tabelas/medicao.txt`, cujo `sha256` esta publicado e **NAO pode ser tocado**. Se a
+   saida divergir em um byte, a edicao nao foi estrutural: desfaca e devolva;
+3. **publicar em `resultado.md` uma ERRATA DATADA com os DOIS digests** — o de medicao
+   (`abf68d68...`) e o novo —, nomeando o evento `000014` e `OP-571` como autoridade, no molde
+   que o papel secao 6 ja define para pino em CRLF. As 4 linhas de `resultado.md` que hoje citam
+   `abf68d68` (`:76`, `:337`, `:492`, `:507`) passam a dizer a QUAL dos dois digests cada uma se
+   refere. **Sem a errata a rota nao esta cumprida**: o ponto do papel secao 9.1 e nunca perder o
+   rastro do que foi medido, nao a imutabilidade do arquivo por si.
+
+A rota (ii) de `OP-571` (`--superar-bloqueio`) **NAO** esta autorizada: ela so tiraria a tarefa
+de `bloqueada` e nao atravessa o portao, que dispara um degrau adiante, em `resultado_entregue`.
+
+**O que esta rodada NAO faz, e a lista e vinculante:** nao remede nada; nao toca
+`outbox/tabelas/medicao.txt` nem `outbox/tabelas/pre-registro.txt`; nao mexe em nenhum numero,
+tabela, veredito ou conclusao de `resultado.md`; nao responde ao Achado 1 de `RC-T-123` (a
+leitura causal do `68%` do nulo), que e **merito**, segue `aberta` com severidade `maior`, e
+pertence ao `revisor-critico`, nao a voce; nao resolve parecer; nao promove claim.
+
+Feito isso, a saida e `resultado_entregue`.
+
 ### SE O CRITERIO DE MORTE DISPARAR
 
 Classifique a execucao como `falhou` **por criterio de morte pre-registrado** (papel, secao 8) e
@@ -344,46 +451,48 @@ prometia e o efeito nao estava la. E, dada a secao 5, se ele disparar isso contr
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
 |---|---|---|---|---|
+| 64b11e66-b1b3-4b27-bf25-e8f25a5bd680 | research/tarefas/T-123/eventos/000014-tarefa-transicao.md | 79b731d3a3b75300e4e36fa596b4a4dee8bd873e6b8aecbd344f96e4c9d6c450 | **A AUTORIDADE DA SECAO 17, e a unica.** Decisao de escopo do `diretor` (`agente-2`, 2026-09-03) que encerrou o bloqueio de `OP-571` e autorizou a rota (i). Traz as tres exigencias por extenso, o que NAO foi autorizado (rota (ii)) e o que NAO foi cancelado, mais a medicao que mostra por que o conserto prospectivo do portao nao alcanca T-123 (o evento `000010` nao tem `outbox_codigo_sha256`, e o `.js` tem `module.exports` e `require.main` em contagem zero). Acrescentado na remontagem de 2026-09-08. Evento append-only: IMUTAVEL |  |
+| OP-571 | research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de.md | d3b5c540d5c7cfbf37c0aaa8c4719343dcb3068854b45dce70188b099264528a | a oportunidade que mediu a colisao entre o portao `CODIGO_SEM_INTERFACE` (`OP-482`) e o pino `sha256` ja publicado, com as duas datas (entrega 2026-08-31T20:08:07Z, portao 2026-09-01T03:02:18Z, 6h54min de diferenca), as tres rotas de conserto e o criterio de morte. `estado: encerrada`, `papel_alvo: diretor`. Entra porque o evento `000014` cita as rotas (i) e (ii) por nome e sem a OP os nomes ficam soltos. Acrescentada na remontagem de 2026-09-08 |  |
 | T-114.outbox.cadeia-congelada | research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv | af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 | A UNICA ENTRADA DE DADO. 1.296 linhas, 57.505 B, 114 tarefas; primeira linha `T-001,2026-08-11T20:57:50.063Z,`, ultima `T-114,2026-08-26T14:05:36.457Z,montando_contexto`. Timestamps em MILISSEGUNDOS. Confira o `sha256` antes de medir e aborte se divergir. T-114 esta `concluida`: imutavel |  |
-| T-120.outbox.instrumento | research/tarefas/T-120/outbox/codigo/medir-resolucao-horas.js | 9af0e70f215419feb1a26db501fefe394cf9c83558daace334488dc0ed637108 | O INSTRUMENTO, 831 linhas, e ele ja tem tudo (Instrucoes secao 8): `horas`/`horasS` parametrizados por `FATOR_ORDEM` e `FATOR_S`, `vazaoAsOf`, `mediana`, `GRADE_W`, `quantil7`, `calcularQ`, `calcularA` (com `A` cheia e `Around`), **`ordenarPor`, que E o desempate `C3` sob teste** (`(porW[b][campo] - porW[a][campo]) \|\| (a - b)`), `mulberry32`, `embaralhar`, `medirGrade` (computa `A`, `Q`, `Qround`, `minS`, `maxS`, `c1`, `guarda`), `n1Q`, `posQNuloDeUmSeed`, `verificarGroundTruth` (82 celulas), e as constantes `G1`, `G2`, `G3`, `S`, `GRADES`, `DEFINIDOR`, `POS_A_PUBLICADO`, `COM_PISO_RESOLUCAO`, `SATURADAS_PUBLICADO`. `PISO_C1 = 10`, `SEEDS = 200`. Escreve so em `stdout`. NAO roda de dentro de `bundle/arquivos/`: `BUNDLE` resolve `__dirname/../../bundle` — copie para `outbox/codigo/` de T-123. MUTAVEL | em_revisao |
-| RES-T-120 | research/tarefas/T-120/outbox/resultado.md | 2fef31ec1f5ab83734f908f289ad6b0a36fb88e551681f28066a391832c06e37 | a entrega-mae e a RAZAO DE ESTA TAREFA EXISTIR. **Secao 4.1 e o caso unico conhecido**: `G3` sob `A` com `A(1d) = A(2d) = A(3d) = 505,0000`, grupo de TRES, `C3` escolhendo `W = 1` que `C1` reprova, e o empate se desfazendo a 3 casas — leia antes de tudo, e trate como ground truth (Instrucoes secao 9.6), nao como achado. Secao 4.2 `S5` sob `Q`, sem piso, margem `1,36%`; 4.3 a contagem de trocas (2 em 50); 2.2 as 82 celulas identicas em P1, que autorizam usar `FATOR = 10` como a resolucao publicada; 5.2 mede que o piso DEFLACIONAVA as razoes; 5.4 as 26 celulas do piso, **corrigida por `RC-T-120` achado 1**; 3 os vereditos `POS_A = 13`, `POS_Q = 13`, intersecao `11` a 3 casas. MUTAVEL | em_revisao |
+| T-120.outbox.instrumento | research/tarefas/T-120/outbox/codigo/medir-resolucao-horas.js | 9d54ea673228ae0addae0d1589ee736db8164bee5e9ebf1b9f07e008b0d88769 | O INSTRUMENTO, 831 linhas, e ele ja tem tudo (Instrucoes secao 8): `horas`/`horasS` parametrizados por `FATOR_ORDEM` e `FATOR_S`, `vazaoAsOf`, `mediana`, `GRADE_W`, `quantil7`, `calcularQ`, `calcularA` (com `A` cheia e `Around`), **`ordenarPor`, que E o desempate `C3` sob teste** (`(porW[b][campo] - porW[a][campo]) \|\| (a - b)`), `mulberry32`, `embaralhar`, `medirGrade` (computa `A`, `Q`, `Qround`, `minS`, `maxS`, `c1`, `guarda`), `n1Q`, `posQNuloDeUmSeed`, `verificarGroundTruth` (82 celulas), e as constantes `G1`, `G2`, `G3`, `S`, `GRADES`, `DEFINIDOR`, `POS_A_PUBLICADO`, `COM_PISO_RESOLUCAO`, `SATURADAS_PUBLICADO`. `PISO_C1 = 10`, `SEEDS = 200`. Escreve so em `stdout`. NAO roda de dentro de `bundle/arquivos/`: `BUNDLE` resolve `__dirname/../../bundle` — copie para `outbox/codigo/` de T-123. MUTAVEL | falhou |
+| RES-T-120 | research/tarefas/T-120/outbox/resultado.md | c537557329be6e890037a7d773674424468446b52c423807761437fcaff76390 | a entrega-mae e a RAZAO DE ESTA TAREFA EXISTIR. **Secao 4.1 e o caso unico conhecido**: `G3` sob `A` com `A(1d) = A(2d) = A(3d) = 505,0000`, grupo de TRES, `C3` escolhendo `W = 1` que `C1` reprova, e o empate se desfazendo a 3 casas — leia antes de tudo, e trate como ground truth (Instrucoes secao 9.6), nao como achado. Secao 4.2 `S5` sob `Q`, sem piso, margem `1,36%`; 4.3 a contagem de trocas (2 em 50); 2.2 as 82 celulas identicas em P1, que autorizam usar `FATOR = 10` como a resolucao publicada; 5.2 mede que o piso DEFLACIONAVA as razoes; 5.4 as 26 celulas do piso, **corrigida por `RC-T-120` achado 1**; 3 os vereditos `POS_A = 13`, `POS_Q = 13`, intersecao `11` a 3 casas. MUTAVEL | falhou |
 | RC-T-120 | research/revisoes/RC-T-120-o-veredito-de-t-120-reproduz-byte-a-byte-e-a-exclusao-mais-c.md | c42e8168aa8ed7298c82af0e82d090e5f5cf435203ce42d8474e9afd5ad435e5 | parecer `maior` ABERTO contra a entrega-mae, e **o precedente mais forte desta tarefa** (Instrucoes secao 11). **Achado 2 ja publica a tabela de margens 1o-x-2o por grade e por estatistica em P1 e reporta 1 de 50 pares com margem `0,000%` — `G3` sob `A`, empate exato.** Sua Q1 na forma cheia e REPLICACAO disso. O mesmo achado declara o proprio limite (margem pequena e necessaria, nao suficiente) e diz que a consequencia pertence a entrega — esta. Achado 1 corrige a leitura do piso (medias de `n=3` e `n=4`, nao dois eventos); achado 3 mede que os tres graus de liberdade do criterio de T-120 eram dois |  |
-| PROP-T-120 | research/tarefas/T-120/outbox/propostas.md | 361643488d9e58b104197d03a0db9b5bd71576645ab97a7e0bdd28d56d69aa25 | o texto integral da proposta que virou T-123, escrita pelo executor de T-120 e confirmada por `agente-1`. Serve a conferir por igualdade de string que `objetivo` e `criterio_de_morte` de `tarefa.md` vieram dela sem deriva, e a expor o que a proposta prometia contra o que a tarefa pede. MUTAVEL | em_revisao |
+| PROP-T-120 | research/tarefas/T-120/outbox/propostas.md | 361643488d9e58b104197d03a0db9b5bd71576645ab97a7e0bdd28d56d69aa25 | o texto integral da proposta que virou T-123, escrita pelo executor de T-120 e confirmada por `agente-1`. Serve a conferir por igualdade de string que `objetivo` e `criterio_de_morte` de `tarefa.md` vieram dela sem deriva, e a expor o que a proposta prometia contra o que a tarefa pede. MUTAVEL | falhou |
 | RES-T-118 | research/tarefas/T-118/outbox/resultado.md | f807fdf14629888e7495fd921d24bfb8c8c741805bc14f36361710addceaf55f | a fonte dos TRES NUMEROS DE REFERENCIA a 1 casa, que e a resolucao desta tarefa. **Secao 3 publica `POS_A = 14`, `POS_Q = 14` e a INTERSECAO = 12 POR NOME DE GRADE** — cross-check obrigatorio (Instrucoes secao 9.4). Secao 1.4 a decisao de arredondamento de `Q`; 1.5 as bordas; **2.1 A ANOMALIA DE PROCESSO** em que a primeira versao do programa falhou o ground truth (21 de 82) por reescrever em vez de copiar — leia antes de tocar no instrumento; 2.2 o ground truth de 82 celulas; 7.1 as tres grades com `p25 = 0,1000` e a regra `h = (m-1)/4`; 7.2 as bordas; 7.3 as 5 saturadas. MUTAVEL (`falhou` por criterio de morte, NAO por erro) | falhou |
 | RC-T-118 | research/revisoes/RC-T-118-o-veredito-12-de-14-reproduz-byte-a-byte-e-sobrevive-a-guard.md | 3bf21b25f5b1fa8f78a71ea133223684ea4b5135a2d128a4104dad086300430d | parecer `maior` ABERTO contra a fonte dos tres numeros de referencia. Entra porque parecer sem alvo, ou alvo sem parecer, fica nao-avaliavel por construcao (`OP-133`). Leia antes de tratar `14 / 14 / 12` como firme |  |
-| RES-T-116 | research/tarefas/T-116/outbox/resultado.md | 6b24110ac6f29773b5c38e61f662ab35cc9e11e2480203e55a3aa99d953d8037 | a fonte de `POS_A` e **a origem da predicao que esta tarefa quantifica**: secao 1.5 declara que `A` e gravada com `Math.round(A*10)/10`, que *"arredondar cria empates entre `W` vizinhos"* e que o arredondamento *"empurra o veredito PARA o meu sucesso"* — Instrucoes secao 3.1. Secao 2.1 o ground truth de 82 celulas; secao 3 a tabela das 25 grades com a coluna `admissiveis` de `C1`; 3.1 nomeia as 14 de `POS_A`; 4 a forma do admissivel (contiguo e sufixo, 25 de 25); 7.1 as 11 com `min_t s = 0,1`; 7.4 o argmax cheio contra o arredondado; 7.6 `S19` e `S20` saturadas |  |
+| RES-T-116 | research/tarefas/T-116/outbox/resultado.md | a27b67f506733f5888a3dd175c0009489c210fe00e72ff1dc3080d06924957e5 | a fonte de `POS_A` e **a origem da predicao que esta tarefa quantifica**: secao 1.5 declara que `A` e gravada com `Math.round(A*10)/10`, que *"arredondar cria empates entre `W` vizinhos"* e que o arredondamento *"empurra o veredito PARA o meu sucesso"* — Instrucoes secao 3.1. Secao 2.1 o ground truth de 82 celulas; secao 3 a tabela das 25 grades com a coluna `admissiveis` de `C1`; 3.1 nomeia as 14 de `POS_A`; 4 a forma do admissivel (contiguo e sufixo, 25 de 25); 7.1 as 11 com `min_t s = 0,1`; 7.4 o argmax cheio contra o arredondado; 7.6 `S19` e `S20` saturadas |  |
 | RC-T-116 | research/revisoes/RC-T-116-a-fragilidade-do-piso-10-foi-instrumentada-so-no-sentido-que.md | c643e0ed638caf7aaa722bc3db5605958f26efe12cfe32b8d6c8ad73d5b163a9 | parecer `maior` ABERTO. **Achado 1** mede a curva do piso de `C1` — 9 grades no piso 9, 14 no 10, 15 no 11 — e nomeia as 5 de margem `9` (`G3`, `S11`, `S15`, `S17`, `S22`), o que torna o denominador `14` instavel (Instrucoes secao 11); achado 2 e vinculante contra a leitura de qualquer `delta`; achado 4 mede que o gargalo troca dentro de 5 das 14 |  |
 | RES-T-115 | research/tarefas/T-115/outbox/resultado.md | 37acb404721ca6b1e54e5cccf9a3c20a8aca5525d9cf4ff3622748151131bd87 | **entra por causa do empate, e e ground truth da varredura** (Instrucoes secao 9.5): secao 2.3 publica `Q(1) = Q(2) = 1.0616740088105727` em `S20`, empate exato de ponto flutuante nas posicoes 5 e 6, separado so pelo desempate, reproduzido numa terceira implementacao independente. Secao 1.3 registra a convencao de que empate resolve pelo `W` menor **por igualdade exata de ponto flutuante**, que e a definicao de `===` que a secao 3 das Instrucoes usa; a secao 1.4 declara o caso de borda *"empate exato em `Q` entre dois `W`"* ANTES de olhar; a secao 3 mede a perturbacao por `0,05 h` — ruido aleatorio, especie diferente da quantizacao que esta tarefa conta, e a diferenca vai dita |  |
 | RC-T-115 | research/revisoes/RC-T-115-o-resultado-governante-de-0-05-h-e-deterministico-por-aritme.md | f8c502eb2cd823f8b176416fad2f02f5866aac347fcc75360ca26d2294c6a325 | parecer `maior` ABERTO contra `RES-T-115`. Julga o resultado governante de `0,05 h` deterministico por aritmetica, o que limita quanto da robustez de `Q` sob perturbacao pode ser invocado aqui. Entra junto com o alvo (`OP-133`) |  |
 | RES-T-114 | research/tarefas/T-114/outbox/resultado.md | 85e57edee21c448d0ba4608185f8462cacf06d7c31c8425c3e7c875c68f09bfc | a fonte das 25 GRADES e da regra de ordenacao. **Secao 1.3 fixa a ordenacao e o desempate e declara que a igualdade de empate e por IGUALDADE EXATA DE PONTO FLUTUANTE, escrita antes de ver empate nenhum** — e a definicao normativa que a Instrucoes secao 3 aplica. Secao 2.2 as 25 grades por extenso e a conferencia contra o `DEFINIDOR` (colisoes: NENHUMA); 2.1 o ground truth de 68 celulas; secao 3 o argmax de `Q` e o segundo nas 25; **7.2 publica os sete `Q` de `S19` e `S20` e nomeia o empate de `S20` entre `W = 1` e `W = 2`**; 7.3 que `A` explode onde `Q` nao se move |  |
-| RC-T-114 | research/revisoes/RC-T-114-as-25-grades-reproduzem-byte-a-byte-sob-implementacao-indepe.md | f73a0769fb879875fe54164c9036630ca19532cfa6a2a9ab25858c67dd798159 | parecer `maior` ABERTO contra a fonte das 25 grades, e **a terceira implementacao independente que reproduziu o empate de `S20`**. Achado 1 corrige a caracterizacao do regime; achado 2 obriga a publicar a probabilidade do criterio de sucesso sob o nulo quando ele tem a forma *"existe pelo menos uma grade"* — que e exatamente a forma do criterio desta tarefa, entao o achado 2 e VINCULANTE aqui (Instrucoes secao 10); achado 3 mede a rival do arredondamento caindo 1000 de 1000 sobre `Q` |  |
+| RC-T-114 | research/revisoes/RC-T-114-as-25-grades-reproduzem-byte-a-byte-sob-implementacao-indepe.md | fd56207dbf29cda20d685182a07d7f084dc3025d4dcd4e3dae4e61275c84599e | parecer `maior` ABERTO contra a fonte das 25 grades, e **a terceira implementacao independente que reproduziu o empate de `S20`**. Achado 1 corrige a caracterizacao do regime; achado 2 obriga a publicar a probabilidade do criterio de sucesso sob o nulo quando ele tem a forma *"existe pelo menos uma grade"* — que e exatamente a forma do criterio desta tarefa, entao o achado 2 e VINCULANTE aqui (Instrucoes secao 10); achado 3 mede a rival do arredondamento caindo 1000 de 1000 sobre `Q` |  |
 | RES-T-113 | research/tarefas/T-113/outbox/resultado.md | 9fbb2388621c3207d8dfb1938646b814982702140b300ce40fcd73bc8539961a | **a fonte normativa de `C3` aplicado a `Q`**: `RES-T-114` secao 1.3 declara que o desempate por `W` menor foi herdado de `RES-T-113` secao 4, que por sua vez o herda de `C3` em `RES-T-106` secao 1.4. Entra porque esta tarefa mede `C3`, e medir uma regra sem a cadeia de proveniencia dela e medir sem saber o que se mede. MUTAVEL | falhou |
 | RC-T-113 | research/revisoes/RC-T-113-a-unica-conclusao-positiva-contra-o-objetivo-secao-8-1-e-ofe.md | 750e787d4081c78466cbb36a0e1014b8fc4fcf6cd323f6a55e3c2510a5f3a2fb | parecer `maior` ABERTO contra `RES-T-113`. Achado 1: filtrar-e-maximizar e maximizar-no-restrito sao a mesma operacao para regra binaria — relevante porque a decomposicao (a)/(b)/(c) da Instrucoes secao 3 depende de `C1` ser binario e independente do desempate. Entra com o alvo (`OP-133`) |  |
 | RES-T-107 | research/tarefas/T-107/outbox/resultado.md | 18d20c673d84d3e65ccf0f4b448152ab630007c00ef13f95b8b03b668c5d6c19 | **a FONTE NORMATIVA de `Q`, e ela nasceu POR CAUSA DE UM EMPATE.** Secao 1.3 define `Q = P75/P25` e o quantil tipo 7; secao 3.2 publica `Q(W)` e `m` da grade primaria, celulas do ground truth; **secao 5 mede o empate triplo `A = 495` em `1d`, `2d` e `3d` da grade secundaria se desfazendo sob `Q`, e a secao 7.3 registra o empate de `A` nos oito pontos (`3d` e `5d`, ambos `2,85`) sendo exato porque as duas janelas tinham o MESMO minimo (`9,6 h`) e o MESMO maximo (`27,4 h`)** — que e o mecanismo que `RES-T-120` 4.1 reencontrou em `G3`. Tratar como precedente, nao como achado |  |
 | RC-T-107 | research/revisoes/RC-T-107-a-diferenca-de-ordenacao-da-grade-primaria-vem-inteira-do-re.md | ef6d7d246fc7de16a4260b3c50406e68ec2a4976f8f6c8cac401c9a44b32e50b | parecer `maior` ABERTO contra a fonte normativa de `Q`. **Achado 1 e vinculante**: grades que compartilham instantes nao sao corroboracao independente, o que obriga a reportar `S1` a `S22` como familia e a contar EPISODIOS ao lado de grades (Instrucoes secao 11) |  |
 | RES-T-106 | research/tarefas/T-106/outbox/resultado.md | 02f813fc798fdf8a33f3b8a51dc5d2760723a8426db752aec40199c2874f1d30 | **a FONTE NORMATIVA de `C1`, `C2` e `C3`.** Secao 1.4 e a linha literal que define o objeto desta tarefa: *"amplitude e quanto ela pode [cair]. Empate: `W` menor"* — e o piso `10` de `C1` e a guarda de 3 instantes; 1.3.1 a 1.3.3 a grade de `W` e as duas definidoras; 1.6 a leitura top-1 movel, que E a definicao de `s`; secao 3 a mediana de `n` por `W` e o veredito de `C1` na grade primaria; 7.2 registra a instabilidade de `A` contra o proprio autor. MUTAVEL, e com parecer BLOQUEANTE aberto | bloqueada |
-| RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | ba799723c655f8656dc1ed2dab68b97647c8f595c676adf03d3e2cce172cdde4 | parecer **BLOQUEANTE** e ABERTO contra a fonte normativa de `C1`/`C3`, e **o achado central dele e o objeto desta tarefa**: *"tres janelas diferentes com amplitude identica ao decimo nao e medida de janela"*, registrado na decisao sobre a proposta 2 a respeito da grade secundaria. Achado 5 mede que em T-106 `C1` era inalcancavel por construcao; achado 3 obriga a marca da guarda em `W = 0,5d` em toda tabela. Instrucoes secao 12: declarar, nao resolver |  |
+| RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | parecer **BLOQUEANTE** e ABERTO contra a fonte normativa de `C1`/`C3`, e **o achado central dele e o objeto desta tarefa**: *"tres janelas diferentes com amplitude identica ao decimo nao e medida de janela"*, registrado na decisao sobre a proposta 2 a respeito da grade secundaria. Achado 5 mede que em T-106 `C1` era inalcancavel por construcao; achado 3 obriga a marca da guarda em `W = 0,5d` em toda tabela. Instrucoes secao 12: declarar, nao resolver |  |
 | RES-T-072 | research/tarefas/T-072/outbox/resultado.md | 3b992aa872543aefd6188039e9d8ae84cb52821b8b290c5d32a62ad564a3081f | a entrega de onde vem o piso `10` que `RES-T-106` secao 1.4 adota para `C1` e que fica FIXO nesta tarefa. Secao 5 e a unica fonte de `n` e de `passagens` nos oito pontos; 9.1 data a troca de gargalo em `2026-08-22T16:00Z`. Entra tambem porque `RC-T-072` esta no bundle e parecer sem alvo fica nao-avaliavel (`OP-133`). MUTAVEL | bloqueada |
-| RC-T-072 | research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md | bfb7da09fbbb1de04a2635dcb480d6f082b739030121d075dac5cb96edcd7ddf | parecer **BLOQUEANTE** e ABERTO contra `RES-T-072`, a entrega de onde vem o piso `10` que esta tarefa aplica sem varrer. Entra porque omitir bloqueante aberto contra fonte usada seria a omissao que `OP-367` mediu |  |
+| RC-T-072 | research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md | e856368c350869857027a8fe4a9444a7efc3a503627b3134ff50173a172d71ec | parecer **BLOQUEANTE** e ABERTO contra `RES-T-072`, a entrega de onde vem o piso `10` que esta tarefa aplica sem varrer. Entra porque omitir bloqueante aberto contra fonte usada seria a omissao que `OP-367` mediu |  |
 | SRC-BRAIN-REGISTRY | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |  |
 | SRC-BRAIN-STATE | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |  |
 | SRC-BRAIN-RETRACTIONS | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |  |
 | research.manifesto | research/MANIFESTO.md | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | perfil normativo e papel |  |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |  |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |  |
-| research.taxonomia.estados.v1 | research/taxonomia/estados.md | c0eae04d9ac7282f204d5297631b5d9852fe181d8d4326cd82420301aa053ae1 | perfil normativo e papel |  |
+| research.taxonomia.estados.v1 | research/taxonomia/estados.md | af9cbfbd5f4f155f7db1a2098c2529d8ea3c1a74e13080ac0d62ae01b15c66ac | perfil normativo e papel |  |
 | research.taxonomia.relacoes.v1 | research/taxonomia/relacoes.md | e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0 | perfil normativo e papel |  |
 | research.taxonomia.aliases-legado.v1 | research/taxonomia/aliases-legado.md | fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114 | perfil normativo e papel |  |
 | research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |  |
 | research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | dca455f26d0c59936bca9f323a85f9a82078dc536f747cd3150ee95cc4d7b2df | perfil normativo e papel |  |
 | research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |  |
 | research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 4ebcee17dc83f3446babc44bb23a8d2cf368997779e077b897c8eda85250b437 | perfil normativo e papel |  |
-| research.schemas.evento.v1 | research/schemas/evento.schema.md | e25943cc318d37432232b54c1267618fba901361c8872294c8dded4ce8d95732 | perfil normativo e papel |  |
+| research.schemas.evento.v1 | research/schemas/evento.schema.md | 8ba5231b6fd861ea7424c57090a602b02635fc97d68a241a0a985d12ecb2b93e | perfil normativo e papel |  |
 | research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |  |
-| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | 1880b834c16dd5e5a304c9cbaae614aade0cf47beed9b0eed39a833f7873c739 | perfil normativo e papel |  |
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 233014248f2a15f928f1c4087ad2332587829a1dc4a99e8cd8444a714fc18e6a | perfil normativo e papel |  |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | e453065be7f816f1f63116059e76e1647b14c6aa81d86a4d69e77bd94c7d5309 | Wikilink normativo de research/MANIFESTO.md |  |
-| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 4e13b60ae68558cfb33ed00454b57d32c3043a1b0bdebc4009afebc5e756d752 | Wikilink normativo de research/taxonomia/aliases-legado.md |  |
+| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | c380b052e2785bee61685512b1e33c6a30d60532f33c81b9d20b04ec4bab0e45 | perfil normativo e papel |  |
+| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 1926a3d00a022fe9f5412e0716cde1942bb2780e8ead31800b3f1bd99bd3f112 | perfil normativo e papel |  |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | caac39ecd178682d7cfeee2c5dc341c0dc42dfe3e6516769dba731fa88f7f39e | Wikilink normativo de research/MANIFESTO.md |  |
+| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | Wikilink normativo de research/taxonomia/aliases-legado.md |  |
 | research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |  |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |  |
 
@@ -402,7 +511,9 @@ prometia e o efeito nao estava la. E, dada a secao 5, se ele disparar isso contr
 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md, research/governanca/protocolos/melhoria-continua.md, pulso-da-pesquisa.md, historico-de-arquivo.md, oportunidades.md, research/schemas/oportunidade.schema.md, research/migracao/equivalencias.md | 63 kB de norma de fluxo e de curadoria. O que o executor precisa para propor esta escrito no papel dele, secao 9.5, que esta no bundle. **Nao muda nenhuma conclusao cientifica**; se ele precisar da forma exata de uma oportunidade, o comando esta no papel |
 | research/migracao/propriedade.md | o manifesto de propriedade e lido pela propria ferramenta de montagem (`ownershipPath`) e o resultado da resolucao esta registrado em `prova-contexto.md`. Incluir o ledger inteiro no bundle nao acrescenta medicao |
 | research/oportunidades/OP-*.md | as oportunidades citadas nestas Instrucoes (`OP-093`, `OP-133`, `OP-147`, `OP-367`, `OP-394`) entram por ID e pelo que este manifesto declara delas, nao pelo arquivo. Nenhuma acrescenta medicao; o que cada uma obriga esta escrito acima em prosa |
-| research/tarefas/T-123/eventos/ e research/tarefas/T-123/lease/ | historico operacional da propria tarefa. Nao e insumo cientifico, e le-lo durante a etapa 1 nao muda nenhuma medicao |
+| research/tarefas/T-123/eventos/ (TODOS menos o `000014`) e research/tarefas/T-123/lease/ | historico operacional da propria tarefa. Nao e insumo cientifico, e le-lo durante a etapa 1 nao muda nenhuma medicao. **A remontagem de 2026-09-08 abriu UMA excecao nomeada**: o evento `000014` entra no bundle porque deixou de ser historico e virou a AUTORIDADE da secao 17 — sem ele a etapa 1 executaria uma autorizacao que nao pode ler. Os outros 14 continuam fora, e o que a devolucao do evento `000010` exigiu ja esta aplicado na outbox e resumido na secao 17 |
+| research/ferramentas/tarefas.js | o codigo VIVO do portao `CODIGO_SEM_INTERFACE` que motivou esta remontagem. Fica fora porque a etapa 1 **satisfaz** o portao, nao o le nem o conserta: o que ele exige esta escrito por extenso no evento `000014` (linha `if (require.main === module) { main(); }` mais `module.exports`) e demonstrado em forma verbatim pelo instrumento de T-120 congelado neste mesmo bundle, que ja recebeu a edicao. Alem disso, editar ferramenta e implementacao, de outra tarefa e de outro papel. **Nao muda nenhuma conclusao** |
+| research/oportunidades/OP-482*, research/tarefas/T-120/eventos/ | `OP-482` e a origem do portao e `OP-571` ja republica o que dela importa aqui (a exigencia, a data e a colisao); os eventos de T-120 sao historico operacional de outra tarefa. **Nao muda nenhuma conclusao** |
 | research/tarefas/T-120/bundle/, T-118/bundle/, T-116/bundle/, T-114/bundle/ | os bundles das ancestrais contem copias dos mesmos artefatos ja congelados aqui. Incluir os dois lados duplicaria centenas de kB e criaria duas copias da mesma fonte no mesmo bundle |
 
 ## Referencias nao resolvidas

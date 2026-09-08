@@ -9,7 +9,7 @@ tarefa_id: T-123
 rigor: R2
 estado_execucao: passou
 criado_em: 2026-08-29
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-08
 ---
 
 # RES-T-123 — o desempate decidiu 1 veredito em 28, e a grade onde ele decidiu empata em 68% dos sorteios do nulo
@@ -73,7 +73,11 @@ tres falseadas sao o resultado desta tarefa**, e duas delas contradizem prosa pu
 ## 2. Instrumento e ground truth (papel, secao 3)
 
 `outbox/codigo/medir-empates-desempate.js`, `sha256`
-`abf68d68392a7e7dfaab87ea48ad3f41245a235334ea5b0af54ee2aa6553384f`, 858 linhas. Saida integral
+`abf68d68392a7e7dfaab87ea48ad3f41245a235334ea5b0af54ee2aa6553384f`, 858 linhas — **este e o
+digest da versao QUE MEDIU, e e o que esta secao afirma.** O arquivo no disco hoje e a versao
+de 2026-09-08, `sha256` `b949f6409d00ed36e1f2f3ad0aff5d2b794a2b9d3a2572cc819e698ab98cd8b4`,
+894 linhas, que difere so pela interface de modulo e **regenera esta mesma saida byte a byte**;
+ver a errata da secao 15. Saida integral
 em `outbox/tabelas/medicao.txt`, `sha256`
 `8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc`, 265 linhas. Ambiente:
 `node v26.7.0`, Windows, execucao unica, ~2 s, sem flags. O programa nao escreve arquivo; toda
@@ -334,7 +338,8 @@ nenhum.
 ## 6. Todo numero cita sua fonte (papel, secao 6)
 
 Todos os valores desta entrega vem de `outbox/codigo/medir-empates-desempate.js`
-(`abf68d68...`), sobre `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`
+(`abf68d68...`, o digest da versao que MEDIU; o arquivo em disco e `b949f640...` desde
+2026-09-08 e regenera a mesma saida — secao 15), sobre `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`
 (`af09e376...`), e estao impressos em `outbox/tabelas/medicao.txt` (`8ac0738a...`). As
 quantidades, nomeadas:
 
@@ -490,6 +495,7 @@ diferentes** — a separacao de atores e exatamente o que uma retomada silencios
 | conferencia | esperado | obtido | veredito |
 |---|---|---|:-:|
 | `sha256` de `outbox/codigo/medir-empates-desempate.js` | `abf68d68...` (secao 2) | `abf68d68392a7e7d...` | **CONFERE** |
+| — a conferencia acima e de 2026-08-31 e vale para a versao que mediu. Em 2026-09-08 o arquivo passou a `b949f640...` pela edicao estrutural da secao 15, que regenera a mesma `medicao.txt` | | | |
 | `sha256` de `outbox/tabelas/medicao.txt` | `8ac0738a...` (secao 2) | `8ac0738a016ed9d2...` | **CONFERE** |
 | `sha256` de `outbox/tabelas/pre-registro.txt` | `49441a2d...` (secao 1) | `49441a2d0ed995b9...` | **CONFERE** |
 | `sha256` da cadeia congelada de T-114 | `af09e376...` (secao 2.1) | `af09e376d2f07ffb...` | **CONFERE** |
@@ -504,7 +510,9 @@ iguais nas duas — os arquivos ja estao em LF, entao a politica `* text=auto eo
 
 **Ela nao sobe o rigor, e a secao 9 continua valendo como escrita.** A secao 9 recusa `R3`
 porque *"nao houve reproducao por implementacao independente nesta rodada"*, e a minha
-reexecucao **e o mesmo programa**, `abf68d68...`, no mesmo `node v26.7.0` e no mesmo Windows.
+reexecucao **e o mesmo programa**, `abf68d68...` (e a reexecucao de 2026-09-08, na secao 15, e
+`b949f640...`, que e o mesmo programa mais a fronteira de modulo), no mesmo `node v26.7.0` e no
+mesmo Windows.
 Ela demonstra determinismo — que a saida congelada nao foi editada a mao e que o programa a
 regenera —, e nao demonstra corretude. Uma implementacao independente daria outra coisa, e
 nao foi feita.
@@ -528,3 +536,95 @@ Nenhum byte das secoes 0 a 13, de `outbox/codigo/`, de `outbox/tabelas/`, de
 `outbox/propostas.md` ou do `bundle/`. As duas propostas da secao 12 continuam **pendentes** e
 por confirmar: `agente-1` nao as julgou nem as criou, e a porta `PROPOSTAS_PENDENTES` que elas
 levantam para o revisor e legitima e fica de pe.
+
+> **Errata datada de 2026-09-08 sobre esta secao 14.4, por `agente-1`.** Duas afirmacoes acima
+> deixaram de valer, e eu nao as apago (papel, secoes 6 e 9.1: clarifica com nota, nao
+> reescreve). (a) *"Nenhum byte de `outbox/codigo/`"* valia em 2026-08-31 e **nao vale mais** —
+> a edicao estrutural da secao 15, autorizada pelo `diretor`, tocou
+> `medir-empates-desempate.js`. Nenhum byte de `outbox/tabelas/` foi tocado, e essa metade
+> continua verdadeira. (b) *"As duas propostas"* ficou defasada em duas etapas: a secao 12 foi
+> corrigida para **tres** na reentrega de 2026-09-02 (`grep -c` dos blocos de terceiro nivel em
+> `outbox/propostas.md` devolve `3`), e as tres foram decididas por `agente-2`, o que o evento
+> `000010` da tarefa registra. Logo `PROPOSTAS_PENDENTES` **nao** esta mais de pe. Esta linha
+> ficou para tras porque a reentrega de 09-02 consertou a secao 12 e nao varreu as citacoes
+> dela — o mesmo defeito de consistencia que o evento `000010` mediu —, e eu a registro em vez
+> de deixa-la passar calada.
+
+## 15. ERRATA DATADA — 2026-09-08: o instrumento tem DOIS digests, e por que
+
+**Isto nao muda nenhum numero, nenhuma tabela, nenhum veredito e nenhuma conclusao desta
+entrega.** Muda um arquivo de codigo, e o registro do que ele era quando mediu.
+
+### 15.1 Os dois digests
+
+| versao | `sha256` (LF) | linhas | bytes | o que e |
+|---|---|--:|--:|---|
+| **a que MEDIU** | `abf68d68392a7e7dfaab87ea48ad3f41245a235334ea5b0af54ee2aa6553384f` | 858 | — | a versao de 2026-08-29, citada nas secoes 2, 6, 14.2 e 14.3. **Todo numero desta entrega saiu dela** |
+| **a que esta em disco** | `b949f6409d00ed36e1f2f3ad0aff5d2b794a2b9d3a2572cc819e698ab98cd8b4` | 894 | 49.268 | a de 2026-09-08: a mesma, mais 36 linhas de interface de modulo abaixo do marcador `FIM DO BLOCO HERDADO` da linha 445 |
+
+Convencao declarada (papel, secao 6): o arquivo esta sob `* text=auto eol=lf` de
+`.gitattributes` e **nao contem CRLF**, entao os digests bruto e LF-normalizado coincidem nas
+duas versoes. Os dois valores acima sao reproduziveis por um checkout limpo.
+
+### 15.2 A autoridade, e ela nao e minha
+
+Quem autorizou foi o **`diretor`**: evento `000014` desta tarefa, `agente-2`, 2026-09-03, rota
+(i) de `OP-571`. Sem essa decisao a edicao seria proibida — o papel secao 9.1 diz que *"faixa
+autenticada por `sha256` nao se reescreve depois do resultado"*, e foi exatamente por isso que a
+rodada de 2026-09-02 **bloqueou** a tarefa em vez de editar (evento `000013`).
+
+O que forcou a decisao: o portao `CODIGO_SEM_INTERFACE` (`OP-482`) entrou no repositorio em
+`2026-09-01T03:02:18Z`, **6h54min depois** da entrega original desta tarefa
+(`2026-08-31T20:08:07.856Z`, evento `000007`), e barra a reentrega de um `.js` sem
+`module.exports` e sem a guarda `require.main`. `OP-571` mediu a colisao e esta `encerrada`; o
+conserto que ela produziu e prospectivo e nao alcanca T-123, porque o evento de devolucao
+`000010` e anterior ao campo `outbox_codigo_sha256` de que esse conserto depende.
+
+### 15.3 O que a edicao fez, exatamente
+
+Somente estrutural, como a autorizacao exige:
+
+- a chamada nua `main();` da ultima linha virou `if (require.main === module) main();`;
+- foi acrescentado `module.exports` com **29 nomes ja definidos** no arquivo — nucleo herdado
+  (`vazaoAsOf`, `mediana`, `quantil7`, `calcularA`, `calcularQ`, `ordenarPor`), grades e
+  constantes, medicao (`medirGrade`, `n1Q`, `posQNuloDeUmSeed`, `verificarGroundTruth`,
+  `passagem`), o objeto de T-123 (`FORMAS`, `grupoTopo`, `todosEmpates`, `nuloEmpates`,
+  `episodios`) e `main`;
+- tudo isso **abaixo** do marcador da linha 445. Nenhuma linha de calculo, entrada, saida ou
+  formatacao foi tocada.
+
+**Nao acrescentei `setResolucao`/`getResolucao`**, ao contrario do que
+`medir-resolucao-horas.js` de T-120 fez pelo mesmo `OP-482`. A autorizacao permite exportar *"as
+funcoes JA definidas"*, e `passagem(cadeias, fatorS, fatorOrdem)` ja atribui `FATOR_S` e
+`FATOR_ORDEM` na primeira linha — um consumidor varia a resolucao por ela. Um setter seria
+codigo novo, e codigo novo nao esta autorizado.
+
+### 15.4 A conferencia que a autorizacao exige, e ela e o unico motivo de a errata valer
+
+Reexecutei o programa **antes** e **depois** da edicao, no mesmo ambiente, e comparei contra
+`outbox/tabelas/medicao.txt` — que **nao foi tocado** e cujo `sha256`
+`8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc` continua publicado nas
+secoes 2, 6 e 14.2:
+
+| corrida | programa | `sha256` da saida (LF) | linhas | `exit` | `stderr` |
+|---|---|---|--:|--:|---|
+| antes | `abf68d68...` | `8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc` | 265 | `0` | vazio |
+| depois | `b949f640...` | `8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc` | 265 | `0` | vazio |
+| `medicao.txt` publicado | — | `8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc` | 265 | — | — |
+
+Os tres digests sao **o mesmo valor**. Ambiente: `node v26.7.0`, Windows, execucao unica, sem
+flags. Alem disso, carregar o arquivo por `require` devolve **29 chaves** e **nao executa**
+`main()` — que e a metade do portao que a chamada nua reprovava.
+
+### 15.5 O que esta errata NAO faz
+
+- **nao revalida a medicao.** O digest novo prova que o arquivo em disco regenera a saida
+  publicada; nao prova que a saida esteja certa. Corretude e merito, e merito e do
+  `revisor-critico`;
+- **nao responde ao Achado 1 de `RC-T-123`** (a leitura causal do `68%` do nulo). Esse parecer
+  segue `aberta`, severidade `maior`, e o achado continua vivo;
+- **nao toca `outbox/tabelas/`.** `medicao.txt` e `pre-registro.txt` estao byte a byte como
+  estavam, e e por isso que a conferencia de 15.4 significa alguma coisa: se eu pudesse mexer nos
+  dois lados, a igualdade dos digests nao provaria nada;
+- **nao sobe o rigor.** A secao 9 continua valendo como escrita, e a secao 14.3 continua certa:
+  reexecutar o mesmo programa demonstra determinismo, nao corretude.

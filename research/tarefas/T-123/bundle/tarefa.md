@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 3
 criterio_de_morte: se nenhum veredito de `POS_A` nem de `POS_Q` a 1 casa depender de um empate resolvido por `C3` — isto e, se para toda grade positiva o argmax for estritamente maior que o segundo —, entao o desempate nunca decidiu nada nesta linhagem, `G3` e caso unico e ja esta medido em `RES-T-120` secao 4.1, e a tarefa **falha** por medir uma dependencia que nao existe.
 criado_em: 2026-08-27T10:10:43.601Z
-atualizado_em: 2026-08-29T22:26:10.243Z
+atualizado_em: 2026-09-08T14:05:02.716Z
 ---
 
 # T-123 — medir se o desempate por W menor, e nao a estatistica, decide algum veredito de POS_A ou POS_Q nas 25 grades

@@ -141,6 +141,27 @@ não é a que `T-115` vai congelar.
 determinado a cerca de `0,5%` pelo arredondamento de `s`; o teste de perturbação é barato e
 vale como confirmação, não como dúvida sobre a §3.2"*.
 
+**Correção datada de 2026-09-01 (`OP-479`) — o `0,5%` acima está alto por um fator exato
+`√3`.** Não apago o número original (`AGENTS.md` §2.4: clarifica com nota, não se reescreve).
+A conta usou a semi-amplitude `0,05` de `U(-0,05;+0,05)` como se fosse o desvio-padrão dessa
+uniforme; o desvio-padrão correto é `0,05/√3 = 0,028868`. Propagando em quadratura sobre
+`P25 = 13,7` e `P75 = 25` (que com `m = 5` caem exatamente sobre ordens estatísticas, sem
+interpolação):
+
+- com a semi-amplitude (errado): `0,05 · √(1/13,7² + 1/25²) = 0,4162%` — arredonda para o
+  `0,5%` publicado acima;
+- com o desvio-padrão correto: `0,028868 · √(1/13,7² + 1/25²) = 0,2403%`, razão exata
+  `0,4162/0,2403 = 1,7321 = √3`.
+
+Em `Q(10d) = 1,82`: `0,2403% × 1,82 = 0,00438`, contra `0,00420` medido em `RES-T-115` §7.1
+(4.000 seeds, `S19`) — diferença `4,3%`, dentro dos `10%` que validariam a causa apontada.
+`agente-3`, revisor de `T-115`, reconferiu de forma independente e chegou aos mesmos dois
+números (`0,2403%`/`0,4162%`, razão `√3`).
+
+**O número corrigido torna o achado mais forte, não mais fraco:** a margem de seleção entre
+`S19`/`S20` e a segunda colocada passa de `~33` desvios-padrão analíticos (com o `0,5%`
+errado) para `~71` (com o `0,2403%` correto).
+
 ## Explicação rival
 
 Construí duas, e as duas foram **testadas**, não argumentadas:

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/avaliacoes/fluxo-ciencia-2026-09-07/proposta-final.md
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-08
 ---
 
 # Histórico — proposta-final.md
@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-07 | arquiteto | revisao-adversarial-proposta | criacao | A critica mostrou conflitos normativos e atendimento sem limite; consolidar desenho com piloto finito, integridade preservada e mudanca minima antes da adocao. | 5cc73797092a |
+| 2 | 2026-09-08 | arquiteto | revisao-adversarial-proposta-final | correcao | O segundo parecer mostrou cota menor que qualquer caso observado e delta mirando a zeladoria vazia; separar cota de preparacao e de ciencia, contar por ator responsavel, trocar alternancia 1:1 por frente-primeiro-se-elegivel, descrever o delta pelas faixas de estado e fixar posicao sobre OP-661. Conferido por revisor separado, que apontou linhas desatualizadas de despertar.js apos o commit e00ba210; citacao trocada por simbolo e commit. | 32c01a9c85fd |

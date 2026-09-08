@@ -1,31 +1,25 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-08T12:35:28.924Z",
-  "token": "8db68a4d-6158-418c-a852-acf8694f87db",
+  "servida_em": "2026-09-08T12:46:40.678Z",
+  "token": "d3e4e43e-2c80-4626-acdb-21dfde62eaf6",
   "ordem": {
-    "tarefa": "T-077",
+    "tarefa": "T-112",
     "lab": null,
-    "titulo": "gerar subator para T-077, sem ator elegivel em 'devolvida'",
+    "titulo": "gerar subator para T-112, sem ator elegivel em 'em_conformidade'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-077",
-    "estado_atual": "devolvida",
+    "pasta": "research/tarefas/T-112",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-1, agente-3 estao barrados por separacao em 'devolvida' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-n --tarefa T-077 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-3-n",
+    "porque": "agente-2, agente-3 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-o --tarefa T-112 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-3-o",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-653",
-        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
-        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-662",
-        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
-        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
+        "id": "OP-656",
+        "arquivo": "research/oportunidades/OP-656-exclusao-de-fonte-justificada-por-esta-resumido-nas-instruco.md",
+        "titulo": "exclusao de fonte justificada por 'esta resumido nas Instrucoes' nao confere que o resumo carregue o que a entrega vai citar: T-112 excluiu RC-T-072 assim e depois citou dela 0,020h, numero que ela nao publica (mede 0,05h) e que inverte a conclusao da frase",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
@@ -87,11 +81,17 @@
         "arquivo": "research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md",
         "titulo": "em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-645",
+        "arquivo": "research/oportunidades/OP-645-o-reescopo-de-op-452-reparou-o-front-matter-de-tarefa-md-e-d.md",
+        "titulo": "o reescopo de OP-452 reparou o front matter de tarefa.md e deixou o corpo ## Instrucoes truncado (356 B, tres fragmentos, costura no offset 248), em T-109 e possivelmente em T-089, T-105, T-106 e T-108",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 22,
-      "de": 34,
+      "quantas": 21,
+      "de": 33,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo diretor --estado aberta"
     }
@@ -99,7 +99,11 @@
   "recusadas": [
     {
       "id": "T-077",
-      "motivo": "agente-1, agente-3 foram barrados por separacao em 'devolvida': sem ator elegivel (esgotamento)"
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-2, agente-3 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
     }
   ]
 }

@@ -7,7 +7,7 @@ tarefa_id: T-112
 papel: agente-cientifico
 ator: agente-1
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-08
 ---
 
 # RES-T-112 — Q(W) e invariante a troca de forma media/mediana na grade primaria?
@@ -217,7 +217,7 @@ quartis pinados so pela reproducibilidade do instrumento**.
 
 ## 3. O resultado
 
-### 3.1 A serie de `mediana_recente_horas`, publicada pela primeira vez
+### 3.1 A serie de `mediana_recente_horas` sobre a grade primaria
 
 Grade primaria, `12:00Z` de `2026-08-20` a `2026-08-24`, tratamento primario top-1 movel.
 `—` significa `n = 0` no instante: medida **ausente**, e nao zero. `***` marca o `W` que a guarda
@@ -274,8 +274,16 @@ obtido     (forma mediana):                     [7, 5, 6, 4, 3, 2, 1]
 
 **O criterio de morte NAO dispara.** Os **sete de sete** postos diferem — nenhum `W` conserva a
 posicao. `tau-b` de Kendall entre os dois vetores: **`-0,1429`** (9 concordantes, 12 discordantes,
-21 pares, zero empates nos dois vetores). Um `tau` **negativo** significa que a forma mediana nao
-apenas reordena: ela ordena, na media dos pares, na direcao **contraria** a da forma media.
+21 pares, zero empates nos dois vetores). **O que esse `tau` sustenta e a contagem amostral, e
+nada alem dela**: nos 21 pares comparados, 12 discordam e 9 concordam. `P(tau-b <= -0,1429)` sob o
+nulo pre-registrado em 1.4 e **`0,3863`** (`errata-r4.js`, etapa 2) — sorteio comum, e portanto o
+valor **nao** distingue o observado de reordenacao ao acaso.
+
+*(Esta frase dizia, ate a r3: "Um `tau` **negativo** significa que a forma mediana nao apenas
+reordena: ela ordena, na media dos pares, na direcao **contraria** a da forma media." **Retirada
+na errata r4, secao 16, defeito 2**, e citada aqui em vez de apagada. Um valor que a secao 4 desta
+mesma entrega declara indistinguivel de acaso nao sustenta afirmacao sobre a **direcao** em que a
+forma mediana ordena; sustenta a contagem, que e outra coisa.)*
 
 Contra o nulo pre-registrado em 1.4: coincidencia exata teria probabilidade `1/5040 = 1,98e-4`.
 Nao houve coincidencia, entao o nulo nao e chamado a decidir nada aqui — ele fica registrado
@@ -395,7 +403,7 @@ essa massa de **"contaminacao"**, o termo e o **tecnico da teoria do ponto de ru
 de observacoes encostada num extremo da distribuicao — e **nao** carrega nenhuma afirmacao de que
 o dado esteja errado. As duas coisas sao independentes, e a r2 as misturava.
 
-### 5.1 A consequencia que ninguem tinha medido: sob a forma mediana, `Q` perde a robustez pela qual foi escolhida
+### 5.1 A consequencia que esta medicao expoe: sob a forma mediana, `Q` perde a robustez pela qual foi escolhida
 
 `Q = P75/P25` foi pre-registrada em `RES-T-107` secao 1.3 por ter **ponto de ruptura 25% em cada
 cauda**: o minimo pode ir a zero sem mover `Q`, desde que **menos de um quarto** dos instantes o
@@ -410,8 +418,11 @@ colapsado. Com `m = 5`, `h = (5-1) x 0,25 = 1` exato, entao `P25` e a **segunda 
 Logo, nesses quatro `W`, `Q = P75 / 0,1 = 10 x P75`, e `A = max / 0,1 = 10 x max`. **As duas
 estatisticas passam a compartilhar o denominador**, e a unica coisa que as separa e o numerador
 (`P75` contra `max`). Isso explica, com numero, por que sob a forma mediana `A` e `Q` ficam tao
-parecidas — `A` da `[4,3,1,2]` e `Q` da `[4,3,2,1]` nos quatro, discordando so no topo, porque
-`max(7d) = 10,2 > max(10d) = 8,5` enquanto `P75(7d) = 5,3 < P75(10d) = 5,7`.
+parecidas — `A` da `[4,3,1,2]` e `Q` da `[4,3,2,1]` nos quatro, concordando em **dois** dos quatro
+postos e discordando no **par do topo** (postos 1 e 2, isto e, `7d` e `10d`), porque
+`max(7d) = 10,2 > max(10d) = 8,5` enquanto `P75(7d) = 5,3 < P75(10d) = 5,7`. **"Parecidas" e,
+portanto, uma semelhanca de cauda**: a secao 7.3 mede que a discordancia cai exatamente no unico
+posto que uma selecao de `W` le.
 
 **O que isto e, dito uma vez so e sem exceder a medicao** (corrigido na errata r3, secao 15,
 defeito 3; a r2 dava tres descricoes incompativeis destas mesmas nove celulas). A garantia de
@@ -526,15 +537,36 @@ celulas. Nao e erro: com `n = 6` fechamentos, uma distribuicao com cauda inferio
 fechamentos muito rapidos) tem mediana acima da media. Reporto por completude, e porque e a unica
 celula da tabela do mecanismo que aponta na direcao contraria a todas as outras.
 
-### 7.3 Sob a forma mediana, `A` e `Q` quase concordam — e isso e o contrario do que a linhagem esperava
+### 7.3 Sob a forma mediana, `A` e `Q` concordam na cauda e discordam no topo — e o topo e o unico posto que uma selecao de `W` le
 
 `RES-T-107` existe porque `A` e cega ao minimo e `Q` nao seria. Sob a forma mediana, na secao 5.1,
-as duas passam a dividir o denominador e concordam em tres dos quatro postos de `m >= 5`. A
-"cegueira" de `A` e a "robustez" de `Q` **convergem** quando a contaminacao — no sentido tecnico
-fixado na secao 5 — passa do ponto de ruptura. Isso e propriedade **conjunta** de grade, forma e
-estatistica, exatamente como a secao 5.1 enuncia, e nao havia sido medido. (A frase anterior dizia
-*"propriedade da grade e da forma, nao das estatisticas"*, e eu a retiro na errata r3, secao 15,
-defeito 3: `25%` e o ponto de ruptura **de `Q`**, entao a estatistica nao sai do enunciado.)
+as duas passam a dividir o denominador e concordam em **dois** dos quatro postos de `m >= 5`
+(`errata-r4.js`, etapa 1, posicao a posicao):
+
+| `W` | `A` | posto de `A` | `Q` | posto de `Q` | |
+|--:|--:|--:|--:|--:|---|
+| `3d` | `39` | 4 | `9` | 4 | concorda |
+| `5d` | `78` | 3 | `18` | 3 | concorda |
+| `7d` | `102` | **1** | `53` | **2** | discorda |
+| `10d` | `85` | **2** | `57` | **1** | discorda |
+
+Os dois postos que discordam sao **o primeiro e o segundo**: `argmax_A = 7d` contra
+`argmax_Q = 10d` na mesma saida. A convergencia, entao, esta na **cauda** — e a discordancia cai
+exatamente no unico posto que uma selecao de `W` usa.
+
+*(Esta secao dizia, ate a r3, que as duas "concordam em tres dos quatro postos", sob o titulo
+"`A` e `Q` quase concordam". **Retirado na errata r4, secao 16, defeito 1**, e citado aqui em vez
+de apagado: sao dois dos quatro, o numero certo ja estava publicado na linha da secao 5.1
+(`A` da `[4,3,1,2]` e `Q` da `[4,3,2,1]`), e as duas secoes da mesma entrega afirmavam coisas
+incompativeis sobre o mesmo par de vetores.)*
+
+A "cegueira" de `A` e a "robustez" de `Q` **convergem parcialmente** quando a contaminacao — no
+sentido tecnico fixado na secao 5 — passa do ponto de ruptura. Isso e propriedade **conjunta** de
+grade, forma e estatistica, exatamente como a secao 5.1 enuncia. **Nao afirmo que isto seja
+inedito**: nao ha, no bundle congelado, resultado de precedencia que eu possa citar (secao 16,
+defeito 3). (A frase anterior dizia *"propriedade da grade e da forma, nao das estatisticas"*, e eu
+a retiro na errata r3, secao 15, defeito 3: `25%` e o ponto de ruptura **de `Q`**, entao a
+estatistica nao sai do enunciado.)
 
 ## 8. Classificacao (papel, secao 8)
 
@@ -561,6 +593,15 @@ defeito 3: `25%` e o ponto de ruptura **de `Q`**, entao a estatistica nao sai do
   os tres ground truths e os quatro digests de entrada continuam de pe. O que a r3 estreita e o
   **escopo do que a entrega afirma**: uma predicao passa de "falhou" a **nao decidida**, e um
   veredito sobre `Q` em geral vira um enunciado condicional sobre este par (grade, forma).
+- **A revisao r4 tambem nao mexe nestas duas linhas, e a secao 16 diz por que.** Os tres defeitos
+  desta volta sao de **texto** outra vez: uma contradicao interna entre a secao 7.3 e a secao 5.1,
+  uma leitura de direcao que o `P` da propria entrega recusa, e tres afirmacoes de precedencia sem
+  busca que as sustente. Nenhum toca o instrumento nem o criterio de morte, e `dispara: false` e
+  decidido por **igualdade exata** dos sete postos — conta em que nem a contagem da 7.3, nem o
+  sinal de `tau`, nem as frases de ineditismo entram. O que a r4 estreita e, de novo, o **escopo**:
+  a convergencia entre `A` e `Q` sob a forma mediana passa de "quase completa" a **parcial e so na
+  cauda**, com `argmax_A != argmax_Q`; a leitura de direcao cai e sobra a contagem amostral; e o
+  ineditismo deixa de ser afirmado, virando **incerteza declarada**.
 
 ## 9. O que este resultado NAO afirma
 
@@ -575,6 +616,13 @@ defeito 3: `25%` e o ponto de ruptura **de `Q`**, entao a estatistica nao sai do
    21 instantes nem os oito pontos de `RES-T-047` — os dois estao fora do criterio de morte desta
    tarefa e o segundo esta declarado em `Exclusoes` do bundle;
 4. **nao resolve `OP-371`, nao julga `RC-T-072` e nao reabre `RC-T-107`.**
+5. **nao afirma que nada disto seja inedito.** Nao ha, no bundle congelado, resultado de busca de
+   precedencia que eu possa citar: `bundle/prova-contexto.md` tem uma linha de `Exclusoes` que diz
+   ter rodado a varredura e **nenhuma secao que publique o resultado dela** (`errata-r4.js`,
+   etapa 3; secao 16, defeito 3). Os tres lugares onde a r3 afirmava precedencia — os titulos das
+   secoes 3.1 e 5.1 e uma frase da secao 7.3 — passaram a **declarar a incerteza**, e as tres
+   frases retiradas estao citadas na tabela do conserto, na secao 16. Ausencia de precedente nao
+   estabelece originalidade, e aqui nem a ausencia esta estabelecida.
 
 ## 10. Limitacoes e o que ficou fora do escopo
 
@@ -646,6 +694,21 @@ Registrei em `outbox/propostas.md` (proposta 3), incluindo os dois AVISOS pela m
 sei se a falha e anterior a esta rodada ou nao, e nao afirmo que seja: afirmo que os arquivos que
 a produzem estao fora do que eu toquei.
 
+**Acrescimo da volta r4 — a pergunta que a r1 deixou aberta agora tem resposta.** Rodei o preflight
+outra vez ao fechar esta volta e a saida e **identica**, os mesmos dois AVISOS e o mesmo erro
+unico. Os tres caminhos ja estao registrados e **abertos** na fila de oportunidades, cada um por
+outra tarefa e nenhum por T-112: `research/evidencias/brain/C-020/evidencia.md` em **`OP-661`**
+(origem `T-124`), a deriva de `research/migracao/propriedade.md` em **`OP-636`** (origem `T-108`),
+e a de `RC-T-159-r3` em **`OP-644`** (origem: rodada de zeladoria de 2026-09-07). Entao a falha
+**e anterior a esta rodada e ja esta roteada** — o que a r1 nao podia afirmar, e eu afirmo agora
+com os IDs. Nao consertei nenhum e nao abri oportunidade nova, porque as tres existentes cobrem
+exatamente estes tres caminhos e duplicar encheria a fila.
+
+*(Esta consulta a fila de oportunidades e um ato de **rito**, exigido pelo papel secao 6 para
+fechar a rodada, e nao leitura de fonte cientifica fora do bundle: nenhum numero do resultado, do
+criterio de morte ou das erratas vem dela, e nada nela entra como evidencia a favor ou contra a
+hipotese.)*
+
 ### 12.1 Um portao do fluxo me barrou, e ele estava certo
 
 A primeira versao do programa era um script de linha reta, sem `module.exports`. A transicao
@@ -676,6 +739,15 @@ checkout. Convencao declarada ao lado de cada valor, e nao suposta.
 | `outbox/propostas.md` | (variavel) | quatro propostas: duas tarefas com criterio de morte, duas oportunidades |
 | `outbox/codigo/errata-r2.js` | 17.942 | `658e019547e79f95549d5d026d29387843b2c4b4a2e014848296ed13125570b5` |
 | `outbox/codigo/errata-r3.js` | 11.474 | `77d76ca54ff2310d9a2d3922205ef332e7e9a5e89bb383099f86d9c874f409e9` |
+| `outbox/codigo/errata-r4.js` | 13.088 | `821f12d1f8a8877e8f8f5d1b5a35b0749c842d1373a22af6d61375531d265cd5` |
+
+**Os quatro artefatos anteriores NAO foram editados na volta r4, e os digests acima sao os mesmos
+publicados na r3.** Reconferi os quatro sobre os bytes `LF` antes de reentregar
+(`invariancia-forma.js` `17.247 B`, `formas.txt` `4.650 B`, `errata-r2.js` `17.942 B`,
+`errata-r3.js` `11.474 B`), com `CR = 0` nos sete arquivos da `outbox`, contados byte a byte. A
+r4 acrescenta um script e nao reescreve nenhum: `errata-r4.js` **reusa** `medir` de
+`invariancia-forma.js` e `etapa2` de `errata-r3.js` em vez de os alterar, pela mesma razao que a
+r3 preservou os bytes da r2.
 
 **`errata-r2.js` NAO foi editado nesta volta, e imprime uma linha que a r3 retira.** Ao rodar
 `node outbox/codigo/errata-r2.js`, a etapa 2 imprime *"comparacao na mesma metrica: `0,0000` e
@@ -1052,3 +1124,204 @@ viraram uma so, mais fraca que a mais forte das tres e mais precisa que todas.
 **Nao promovi claim, nao integrei a propria entrega, nao reabri o merito e nao rebaixei severidade
 nenhuma.** Nao mexi na faixa congelada, nao editei `replay.js` nem `invariancia-forma.js`, e nao
 escrevi uma linha fora da `outbox/`.
+
+## 16. Errata r4 — 2026-09-08, escrita FORA da faixa congelada
+
+Esta secao existe porque a entrega r3 foi **devolvida por defeito formal** em 2026-09-08 (evento
+`000025`, ator `sub-agente-3-o`), com tres defeitos medidos. Eu sou o executor e o conserto e meu.
+**Reproduzi os tres antes de editar qualquer linha**, como o papel secao 9.1 manda, e os tres se
+confirmaram; nao herdei numero nenhum da devolucao nem de parecer nenhum.
+
+Todos os numeros abaixo saem de `outbox/codigo/errata-r4.js`, que roda a partir de
+`research/tarefas/T-112/` e imprime uma autoconferencia de `10/10` no fim. Ele reusa `medir` de
+`invariancia-forma.js` e `etapa2` de `errata-r3.js` — os dois instrumentos ja entregues e ja
+hasheados — em vez de redefinir `quadro`, `postos` ou `tau`, pela mesma razao que as r2 e r3 os
+reusam: uma segunda definicao das mesmas grandezas na mesma entrega e exatamente o defeito que a
+interface reutilizavel existe para evitar.
+
+**Onde estes consertos moram, e por que nao ha reescrita de faixa.** Os tres defeitos desta volta
+sao de **texto** e estao **fora** da faixa congelada do pre-registro (secoes 0 e 1) — os sitios de
+defeito sao as secoes **3.1, 3.3, 5.1 e 7.3**. Corrigi **no lugar**, citando textualmente cada
+frase retirada. Alem desses quatro, esta volta **acrescenta** (e nao corrige) tres coisas, todas
+declaradas: um marcador na secao 8, um item 5 na secao 9, e a linha de `errata-r4.js` mais o
+paragrafo de reconferencia na secao 13.
+
+A faixa congelada continua intocada nos bytes originais, como desde a r2 — a primeira linha que
+esta volta altera e a **220**, e a faixa termina na 147. As secoes 14 e 15 tambem estao intocadas,
+e por isso esta errata e uma secao nova em vez de uma edicao delas: apagar uma errata datada
+esconderia que a mesma classe de erro foi cometida mais de uma vez.
+
+### Defeito 1 — a secao 7.3 contradizia a secao 5.1 sobre o mesmo par de vetores
+
+**O que a r3 afirmava**, na secao 7.3, sob o titulo *"Sob a forma mediana, `A` e `Q` quase
+concordam"*: *"as duas passam a dividir o denominador e concordam em tres dos quatro postos de
+`m >= 5`."*
+
+**Medido** (`errata-r4.js`, etapa 1). A comparacao e feita **posicao a posicao** sobre a saida de
+`invariancia-forma.js`, e nao sobre nenhuma das duas frases da entrega:
+
+| `W` | `A` | posto de `A` | `Q` | posto de `Q` | |
+|--:|--:|--:|--:|--:|---|
+| `3d` | `39` | 4 | `9` | 4 | concorda |
+| `5d` | `78` | 3 | `18` | 3 | concorda |
+| `7d` | `102` | 1 | `53` | 2 | discorda |
+| `10d` | `85` | 2 | `57` | 1 | discorda |
+
+Sao **dois** dos quatro, nao tres. E os dois que discordam sao **o primeiro e o segundo posto**:
+`argmax_A = 7d` contra `argmax_Q = 10d` na mesma saida.
+
+**Nenhuma medicao nova foi necessaria: o numero certo ja estava dentro da propria entrega.** A
+secao 5.1 ja publicava *"`A` da `[4,3,1,2]` e `Q` da `[4,3,2,1]` nos quatro, discordando so no
+topo"*. As secoes 5.1 e 7.3 da **mesma entrega** afirmavam, portanto, coisas incompativeis sobre o
+mesmo par de vetores, e o titulo da 7.3 anunciava a magnitude errada.
+
+**A secao 5.1 tambem foi apertada, e digo o que mudou nela.** Ela estava **certa** nos vetores e
+ambigua na prosa: *"discordando so no topo"* pode ser lido como uma unica posicao, quando a troca
+envolve o **par** de postos 1 e 2. Trocada por *"concordando em dois dos quatro postos e
+discordando no par do topo (postos 1 e 2, isto e, `7d` e `10d`)"*, com a leitura acrescentada de
+que "parecidas" e uma semelhanca de **cauda**. Nenhum numero da 5.1 mudou; a ambiguidade que a
+7.3 amplificou para "tres dos quatro" e que saiu.
+
+**O que isto muda de substantivo, e nao so de contagem.** "Tres dos quatro" descreve convergencia
+quase completa; "dois dos quatro, e os dois do topo" descreve convergencia **na cauda** com
+divergencia exatamente no unico posto que uma selecao de `W` le. A leitura fica **mais fraca** para
+a tese de convergencia e **mais relevante** para o objeto da tarefa, porque `argmax_A` diferente de
+`argmax_Q` significa que as duas estatisticas escolheriam `W` diferentes sob a mesma forma. Titulo
+e frase foram trocados, com a frase antiga citada no lugar.
+
+### Defeito 2 — a secao 3.3 lia direcao num numero que a secao 4 declara indistinguivel de acaso
+
+**O que a r3 afirmava**, na secao 3.3, onde o veredito e enunciado: *"Um `tau` **negativo**
+significa que a forma mediana nao apenas reordena: ela ordena, na media dos pares, na direcao
+**contraria** a da forma media."*
+
+**Medido** (`errata-r4.js`, etapa 2, que reusa a etapa 2 de `errata-r3.js`):
+
+| grandeza | valor |
+|---|--:|
+| `tau-b` observado nos sete `W` | `-0,1429` |
+| concordantes / discordantes / pares | `9` / `12` / `21` |
+| `P(tau-b <= -0,1429)` sob o nulo pre-registrado da secao 1.4 | `0,3863` |
+| indistinguivel de acaso ao limiar convencional `0,05` | **sim** |
+
+`P = 0,3863`, e a secao 4 (e a secao 15, defeito 2) desta **mesma entrega** ja escrevem, com esse
+mesmo numero, que os valores observados *"sao sorteios comuns sob o nulo: nenhum deles se distingue
+de acaso"*. Um valor que a propria entrega declara indistinguivel de acaso **nao sustenta
+afirmacao sobre a DIRECAO** em que a forma mediana ordena — direcao e inferencia sobre o processo
+que gerou os dados, e e justamente o que um `P` grande recusa a distinguir.
+
+**O que sobrevive, e que e o que o numero de fato mede:** a contagem amostral. Nos 21 pares,
+**12 discordam e 9 concordam**. Isso e descricao do observado, nao inferencia, e por isso nao
+depende do nulo. E o que a palavra *"significa"* excedia.
+
+**Terceira volta da mesma classe, e a razao de ela ter escapado.** A r1 lia *"reordena mais"*, a r2
+trocou por *"reordena menos"*, a r3 **retirou** a classe nas secoes 4, 6, 14 e 15 — e deixou a
+secao 3.3 intacta. A causa e localizada e vale registrar: o `P = 0,3863` **nasce** na r3, entao
+quando a r3 varreu as leituras de magnitude ela varreu as secoes que a devolucao da r2 nomeava, e
+nao a secao onde o veredito e enunciado, que a devolucao da r2 nao tinha motivo para nomear. Uma
+correcao guiada pela lista de coordenadas da devolucao alcanca as coordenadas, nao a classe. Nesta
+volta varri a classe: **`OP-631` ja cobre a taxa de escape de revisao** que isto exemplifica, e
+nao proponho oportunidade nova.
+
+### Defeito 3 — tres afirmacoes de ineditismo sem uma busca de precedencia que as sustente
+
+**O que a r3 afirmava**, em tres lugares: o titulo da secao 5.1, a secao 7.3 e o titulo da secao
+3.1 — as tres frases estao citadas na tabela do conserto, abaixo. O terceiro lugar **nao** estava
+nomeado na devolucao; eu o achei varrendo a classe, pela razao do paragrafo final do defeito 2.
+
+**Medido** (`errata-r4.js`, etapa 3). A pergunta e uma so: existe, dentro do bundle congelado, um
+resultado de precedencia que qualquer leitor possa conferir?
+
+| medicao | resultado |
+|---|---|
+| ocorrencias de `precedenc`, `inedit`, `originalidade` nos quatro documentos do bundle (`prova-contexto.md`, `instrucoes.md`, `tarefa.md`, `manifesto.md`) | **1**, e e uma linha de `Exclusoes` |
+| secao de `bundle/prova-contexto.md` que **publica** resultado de precedencia | **NENHUMA** (os titulos sao: `Prova de contexto`, `Fontes incorporadas`, `Contabilidade do teto`, `Exclusoes`, `Referencias nao resolvidas`) |
+| linhas que **apontam** para um resultado de precedencia | **1** |
+| ocorrencias do mesmo vocabulario no corpo da entrega (fora desta secao 16) | **impresso por `errata-r4.js` a cada execucao, e nao congelado aqui** — ver o paragrafo seguinte |
+
+**Por que este ultimo numero nao esta congelado numa tabela.** Ele muda com o proprio conserto:
+toda frase que **declara a incerteza** usa o vocabulario que a medicao conta, entao um valor
+publicado aqui envelheceria na edicao seguinte e viraria numero sem fonte. `errata-r4.js` o imprime
+a cada execucao, e o que importa e a leitura: **antes do conserto o corpo da entrega tinha zero
+ocorrencias das tres palavras** — medida que a devolucao publica e que eu reconferi por
+`grep -icE "precedenc|inedit|originalidade"` na copia entregue, antes de editar qualquer linha.
+**Esse zero era o defeito**: tres afirmacoes de ineditismo e nenhuma palavra sobre precedencia em
+lugar nenhum do documento. Depois do conserto as ocorrencias existem e sao todas declaracoes de
+incerteza — nas secoes 7.3, 9 e nesta — e nenhuma e afirmacao de precedencia. O que a
+autoconferencia **congela** e o par que nao depende de redacao: as tres frases retiradas tem
+**zero** ocorrencias fora desta secao 16, e **pelo menos uma** citacao dentro dela.
+
+A unica mencao existente e a linha de `Exclusoes` sobre `fontes-legadas/`, que diz *"A varredura de
+precedencia leu REGISTRY.md e RETRACTIONS.md e o resultado esta na secao acima"* — e **nao existe
+secao acima que o publique**. A montagem afirmou ter rodado a varredura e nao publicou o resultado
+dela; a entrega, por sua vez, afirmava ineditismo em tres lugares sem citar secao nenhuma. O papel
+secao 0.2 e literal em ambos os pontos: resultado de lista e *"zero hits para estas consultas"* e
+nunca *"zero precedentes"*, e ausencia de precedente **nao** estabelece originalidade.
+
+**Conserto.** A devolucao dava duas portas — a secao conferida ao lado de cada frase, ou a troca da
+afirmacao por declaracao de incerteza. **Escolhi a segunda, e a escolha e forcada pela medicao**:
+nao ha secao conferivel para citar, entao a primeira porta nao existe neste bundle. As tres frases
+sairam:
+
+| onde | era | ficou |
+|---|---|---|
+| titulo da secao 3.1 | *"A serie de `mediana_recente_horas`, publicada pela primeira vez"* | *"A serie de `mediana_recente_horas` sobre a grade primaria"* — descritivo, sem afirmacao de precedencia |
+| titulo da secao 5.1 | *"A consequencia que ninguem tinha medido: sob a forma mediana, `Q` perde a robustez pela qual foi escolhida"* | *"A consequencia que esta medicao expoe: ..."* — afirma o que esta medicao mostra, nao o que outros nao mostraram |
+| secao 7.3 | *"... exatamente como a secao 5.1 enuncia, e nao havia sido medido."* | *"... exatamente como a secao 5.1 enuncia. **Nao afirmo que isto seja inedito**: nao ha, no bundle congelado, resultado de precedencia que eu possa citar"* |
+
+**Uma tentacao recusada, e vale dizer qual.** Para o titulo da 3.1 escrevi primeiro *"que nenhuma
+fonte do bundle publica"*, que parecia a troca conservadora. Medi antes de deixar: o termo
+`mediana_recente_horas` aparece em **8 dos 19** arquivos do bundle. Nenhum deles publica a **serie
+por instante**, mas separar "publica o termo" de "publica a serie" exigiria uma medicao que eu nao
+fiz, e trocar uma afirmacao de precedencia por uma afirmacao de ausencia nao medida seria repetir a
+anatomia de `OP-451` e a de `OP-656`. O titulo ficou puramente descritivo, sem afirmacao de
+ausencia nenhuma.
+
+**Onde estas tres frases foram para, e por que nao ha citacao verbatim ao lado de cada titulo.** As
+tres frases retiradas estao citadas **nesta secao**, na tabela acima, e nao ao lado de cada titulo
+consertado. Diferenca deliberada em relacao as erratas r2 e r3: um titulo de secao com um bloco de
+retratacao dentro dele quebra a navegacao do documento, e uma afirmacao de precedencia repetida
+verbatim ao longo do texto e exatamente o que um leitor apressado citaria de volta. A
+autoconferencia de `errata-r4.js` mede isto: as tres frases tem **zero** ocorrencias fora desta
+secao 16.
+
+### Divergencias entre a minha medicao e a devolucao, declaradas como o papel 9.1 manda
+
+**Nenhuma que contrarie a devolucao.** Os tres defeitos se confirmaram com os mesmos numeros que
+ela publica: `[4,3,1,2]` contra `[4,3,2,1]`, dois dos quatro postos, `argmax_A = 7` contra
+`argmax_Q = 10`; `P = 0,3863` sob o nulo pre-registrado; e zero ocorrencias do vocabulario de
+precedencia na entrega.
+
+**Um acrescimo, declarado como acrescimo.** A devolucao nomeava duas coordenadas do defeito 3
+(as linhas dos titulos da 5.1 e da 7.3). Achei uma **terceira** da mesma classe, no titulo da
+secao 3.1, e a consertei junto. Isto vai alem do que a devolucao pediu e digo por que: as tres
+voltas anteriores mostram que corrigir as coordenadas nomeadas e deixar a classe viva produz a
+volta seguinte pela mesma causa. Se o revisor entender que o acrescimo excede o escopo da
+devolucao formal, a linha do titulo da 3.1 e a unica edicao desta volta que nao estava nomeada, e
+esta isolada.
+
+**Uma medicao da devolucao que eu qualifico, sem a contrariar.** A devolucao mede *"grep
+case-insensitive por `precedenc`, `inedit` e `originalidade` na entrega inteira devolve ZERO
+ocorrencias"* e conclui que nao ha busca de precedencia. Confirmo o zero e a conclusao. Acrescento
+o que o grep na entrega nao alcanca: a causa nao esta so na entrega, esta no **bundle** — a linha
+de `Exclusoes` que aponta para um resultado de precedencia inexistente e da etapa 0, que foi minha.
+Registro isso como defeito da minha propria montagem, e nao o uso para diminuir o defeito da
+entrega.
+
+### Alcance desta errata
+
+`Q` **nao** e invariante a troca de forma na grade primaria. **Nenhum dos tres defeitos desta volta
+alcanca essa conclusao**, e nada nela se move: o veredito continua `[7,5,6,4,3,2,1]` contra
+`[5,4,1,2,7,6,3]`, `dispara: false`, sete postos mudados de sete, decidido por **igualdade exata**
+dos sete postos. Nem a contagem da 7.3, nem o sinal de `tau`, nem as frases de ineditismo entram
+nessa conta. Os ground truths seguem `70/70`, `7/7`, `7/7`, e os quatro digests de entrada `4/4`.
+
+O que esta errata muda e **lastro, magnitude e escopo**: uma contradicao interna entre duas secoes
+foi resolvida a favor do numero que o instrumento produz, e na direcao que **enfraquece** a leitura
+de convergencia; uma leitura de direcao foi retirada e substituida pela contagem amostral, que e o
+que o `P` sustenta; e tres afirmacoes de precedencia viraram descricao e declaracao explicita de
+incerteza.
+
+**Nao promovi claim, nao integrei a propria entrega, nao reabri o merito e nao rebaixei severidade
+nenhuma.** Nao mexi na faixa congelada, nao editei `replay.js`, `invariancia-forma.js`,
+`errata-r2.js` nem `errata-r3.js`, e nao escrevi uma linha fora da `outbox/`.

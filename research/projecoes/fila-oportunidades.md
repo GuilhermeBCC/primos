@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 666.
+Total: 669.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -109,6 +109,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-666 | `defeito` | aberta | — | Z-062 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-666-o-freio-unicoelegivel-nao-cobre-montando-contexto-mas-o-cons]] |
 | OP-667 | `defeito` | aberta | — | Z-061 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-667-tentativasdavisitacorrente-delimita-a-visita-pela-linha-vizi]] |
 | OP-668 | `defeito` | aberta | — | T-078 | 2026-09-07 | [[research/oportunidades/OP-668-pai-que-detem-a-montagem-de-t-078-cunhou-dois-subatores-para]] |
+| OP-669 | `defeito` | aberta | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
+| OP-670 | `registro` | aberta | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-670-a-subfaixa-falhou-cancelada-de-dec-006-secao-6b-perdeu-o-uni]] |
+| OP-671 | `defeito` | aberta | — | Z-065, triado por zelador agente-1 em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-671-schema-linha-47-exige-artefato-em-encerrada-e-validar-js-nao]] |
 
 ## Aceitas
 
@@ -246,39 +249,31 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-573 | `registro` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-573-fontes-legadas-tem-704-arquivos-e-547-origens-declaradas-157]] |
 | OP-574 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-574-o-registry-nao-declara-sha256-de-artefato-nenhum-e-o-ramo-a-]] |
 | OP-575 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-575-o-inventario-congelado-de-t-141-conta-3693-caminhos-sob-lega]] |
-| OP-003 | `registro` | em_tarefa | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
-| OP-004 | `defeito` | em_tarefa | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
-| OP-007 | `registro` | em_tarefa | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
-| OP-008 | `registro` | em_tarefa | **movida** | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-008-c-041-cita-script-que-nao-alcanca-a-escala-que-o-claim-afirm]] |
-| OP-009 | `registro` | em_tarefa | — | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-009-c-097-empacota-equivalencia-e-barreira-espectral-num-claim-s]] |
-| OP-010 | `registro` | em_tarefa | — | revisao adversarial do lote 3 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-010-c-043-cita-como-evidencia-um-script-que-refuta-o-proprio-cla]] |
-| OP-011 | `registro` | em_tarefa | — | fase 1 do plano do brain, 11/ago | 2026-08-11 | [[research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado]] |
-| OP-012 | `defeito` | em_tarefa | — | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-012-f-08-tem-7-claims-na-espinha-e-nenhum-documento-de-fronteira]] |
-| OP-015 | `defeito` | em_tarefa | — | parecer RC-C-043, ao reproduzir os dois ajustes fora do C++ | 2026-08-11 | [[research/oportunidades/OP-015-auditoria-conclui-que-ambos-os-ajustes-contradizem-o-claim-m]] |
-| OP-018 | `defeito` | em_tarefa | — | retrospectiva:bloqueios-abertos (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-018-3-entidade-s-com-parecer-bloqueante-aberto-c-020-c-043-c-097]] |
-| OP-024 | `defeito` | em_tarefa | — | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
-| OP-031 | `defeito` | em_tarefa | ok | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
-| OP-032 | `defeito` | em_tarefa | — | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
-| OP-053 | `defeito` | em_tarefa | **movida** | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
-| OP-054 | `defeito` | em_tarefa | **movida** | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
-| OP-056 | `defeito` | em_tarefa | — | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
-| OP-057 | `defeito` | em_tarefa | **movida** | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
-| OP-085 | `pesquisa` | em_tarefa | **movida** | estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c]] |
-| OP-105 | `registro` | em_tarefa | **movida** | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | 2026-08-15 | [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem]] |
-| OP-119 | `defeito` | em_tarefa | **movida** | adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto | 2026-08-16 | [[research/oportunidades/OP-119-rota-22-prova-lim-omega-c-2n-n-pi-n-3-2-mas-o-item-7-do-prop]] |
-| OP-121 | `registro` | em_tarefa | **movida** | secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119) | 2026-08-16 | [[research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo]] |
-| OP-564 | `defeito` | em_tarefa | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
 | OP-577 | `defeito` | em_tarefa | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-581 | `defeito` | em_tarefa | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
-| OP-591 | `pesquisa` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
-| OP-602 | `defeito` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
-| OP-626 | `defeito` | em_tarefa | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
-| OP-651 | `defeito` | em_tarefa | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
-_vazio._
+| ID | tipo | estado | evidência | origem | criada | documento |
+|:--:|:----:|:------:|:---------:|--------|:------:|-----------|
+| OP-003 | `registro` | sem_desfecho | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
+| OP-007 | `registro` | sem_desfecho | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
+| OP-008 | `registro` | sem_desfecho | **movida** | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-008-c-041-cita-script-que-nao-alcanca-a-escala-que-o-claim-afirm]] |
+| OP-011 | `registro` | sem_desfecho | — | fase 1 do plano do brain, 11/ago | 2026-08-11 | [[research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado]] |
+| OP-024 | `defeito` | sem_desfecho | — | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
+| OP-032 | `defeito` | sem_desfecho | — | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
+| OP-053 | `defeito` | sem_desfecho | **movida** | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
+| OP-054 | `defeito` | sem_desfecho | **movida** | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
+| OP-056 | `defeito` | sem_desfecho | — | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
+| OP-057 | `defeito` | sem_desfecho | **movida** | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
+| OP-105 | `registro` | sem_desfecho | **movida** | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | 2026-08-15 | [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem]] |
+| OP-119 | `defeito` | sem_desfecho | **movida** | adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto | 2026-08-16 | [[research/oportunidades/OP-119-rota-22-prova-lim-omega-c-2n-n-pi-n-3-2-mas-o-item-7-do-prop]] |
+| OP-121 | `registro` | sem_desfecho | **movida** | secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119) | 2026-08-16 | [[research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo]] |
+| OP-591 | `pesquisa` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
+| OP-602 | `defeito` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
+| OP-626 | `defeito` | sem_desfecho | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
+| OP-651 | `defeito` | sem_desfecho | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 
 ## Recusadas
 
@@ -322,12 +317,18 @@ _vazio._
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-001 | `defeito` | encerrada | — | auditoria de arquitetura, 05/ago | 2026-08-10 | [[research/oportunidades/OP-001-aliases-legado-mapeia-vocabulario-ingles-ausente-do-legado-r]] |
 | OP-002 | `registro` | encerrada | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-002-lab-c7-paley-modular-citado-por-5-documentos-nao-existe]] |
+| OP-004 | `defeito` | encerrada | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-005 | `defeito` | encerrada | — | piloto de migracao CTB, 05/ago | 2026-08-10 | [[research/oportunidades/OP-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p]] |
 | OP-006 | `registro` | encerrada | — | auditoria de migracao MER, 05/ago | 2026-08-10 | [[research/oportunidades/OP-006-veredito-inapelavel-cita-evidencia-por-caminho-absoluto-mort]] |
+| OP-009 | `registro` | encerrada | — | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-009-c-097-empacota-equivalencia-e-barreira-espectral-num-claim-s]] |
+| OP-010 | `registro` | encerrada | — | revisao adversarial do lote 3 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-010-c-043-cita-como-evidencia-um-script-que-refuta-o-proprio-cla]] |
+| OP-012 | `defeito` | encerrada | — | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-012-f-08-tem-7-claims-na-espinha-e-nenhum-documento-de-fronteira]] |
 | OP-013 | `defeito` | encerrada | — | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-013-23-claims-apontam-para-uma-fronteira-cujo-documento-nao-os-l]] |
 | OP-014 | `defeito` | encerrada | — | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-014-claims-escopados-direto-em-objetivo-mas-documento-de-objetiv]] |
+| OP-015 | `defeito` | encerrada | — | parecer RC-C-043, ao reproduzir os dois ajustes fora do C++ | 2026-08-11 | [[research/oportunidades/OP-015-auditoria-conclui-que-ambos-os-ajustes-contradizem-o-claim-m]] |
 | OP-016 | `defeito` | encerrada | — | T-001 | 2026-08-12 | [[research/oportunidades/OP-016-t-001-nao-cabe-em-bundle-unico-corpus-sim-lista-minimos-soma]] |
 | OP-017 | `defeito` | encerrada | — | T-002 | 2026-08-12 | [[research/oportunidades/OP-017-preparar-linhagem-js-escreve-fora-de-outbox-e-nenhum-papel-d]] |
+| OP-018 | `defeito` | encerrada | — | retrospectiva:bloqueios-abertos (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-018-3-entidade-s-com-parecer-bloqueante-aberto-c-020-c-043-c-097]] |
 | OP-019 | `registro` | encerrada | — | retrospectiva:labs-sem-objeto (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-019-16-de-18-labs-sem-objeto-declarado]] |
 | OP-021 | `defeito` | encerrada | — | decisao de OP-017 (rota a), 12/ago | 2026-08-12 | [[research/oportunidades/OP-021-as-11-tarefas-de-linhagem-mandam-escrever-onde-a-rota-a-de-o]] |
 | OP-022 | `defeito` | encerrada | — | EXT-ZETA23 (Anthropic, 11/ago), registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-022-conferir-se-algum-claim-de-f-01-f-04-muda-com-a-nova-frontei]] |
@@ -338,6 +339,7 @@ _vazio._
 | OP-028 | `defeito` | encerrada | — | T-033, montagem de contexto por opus-rodada-4 | 2026-08-13 | [[research/oportunidades/OP-028-despertar-js-nao-entrega-ao-montador-as-oportunidades-aberta]] |
 | OP-029 | `defeito` | encerrada | — | T-033, executor terminado por limite de sessao em 13/ago | 2026-08-14 | [[research/oportunidades/OP-029-tarefa-reivindicada-cujo-executor-morre-fica-orfa-a-escada-n]] |
 | OP-030 | `defeito` | encerrada | — | T-033, atestado de rito de agente-3 em 14/ago | 2026-08-14 | [[research/oportunidades/OP-030-despertar-reservar-transiciona-sem-conferir-o-artefato-do-pa]] |
+| OP-031 | `defeito` | encerrada | ok | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
 | OP-033 | `defeito` | encerrada | — | T-033 | 2026-08-14 | [[research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume]] |
 | OP-034 | `defeito` | encerrada | — | T-033 | 2026-08-14 | [[research/oportunidades/OP-034-cabecalho-do-registry-subconta-retratacoes-diz-retracoes-9-c]] |
 | OP-035 | `registro` | encerrada | — | T-033 | 2026-08-14 | [[research/oportunidades/OP-035-t-033-chegou-a-concluida-sem-que-nenhum-avaliacao-revisao-cr]] |
@@ -386,6 +388,7 @@ _vazio._
 | OP-082 | `defeito` | encerrada | — | T-039 | 2026-08-15 | [[research/oportunidades/OP-082-montagem-declara-verdade-conferida-o-zero-de-declaracoes-de-]] |
 | OP-083 | `defeito` | encerrada | — | T-038 | 2026-08-15 | [[research/oportunidades/OP-083-despertar-oferece-t-038-como-revisor-critico-a-3-dos-4-atore]] |
 | OP-084 | `defeito` | encerrada | — | revisao adversarial do pulso, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-084-createhistory-grava-data-undefined-em-propriedade-log-md-qua]] |
+| OP-085 | `pesquisa` | encerrada | **movida** | estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c]] |
 | OP-086 | `pesquisa` | encerrada | **movida** | objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-086-excesso-de-ressonancia-rho-q-d-em-curvas-cm-rho-maior-que-1-]] |
 | OP-087 | `pesquisa` | encerrada | **movida** | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e]] |
 | OP-088 | `pesquisa` | encerrada | **movida** | objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-088-v-chapeu-k-x-e-o-1-em-x-ou-cresce-como-ln-q-decide-o-que-res]] |
@@ -706,6 +709,7 @@ _vazio._
 | OP-558 | `defeito` | encerrada | — | T-120 | 2026-09-01 | [[research/oportunidades/OP-558-propor-js-confirmar-nao-consegue-registrar-recusa-de-propost]] |
 | OP-559 | `defeito` | encerrada | — | T-131, revisao de merito (agente-2, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-559-vigenciadoparecer-compara-data-local-sem-hora-contra-instant]] |
 | OP-561 | `defeito` | encerrada | **movida** | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-561-o-teste-separacao-executor-critico-falha-por-eperm-no-window]] |
+| OP-564 | `defeito` | encerrada | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
 | OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |

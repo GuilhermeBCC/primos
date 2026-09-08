@@ -272,3 +272,68 @@ test("F11: criar numa raiz de teste nao publica a fixture na fila real", () => {
   });
   assert.equal(selo(), antes, "foi exatamente esta escrita que `npm test` publicava no repositorio");
 });
+
+// Z-066. A guarda "so item 'aberta' pode ser fechado" lia o front matter, que e justamente o
+// campo que uma reescrita do `.md` apaga — e reescrever o corpo e o que `criar` manda fazer.
+// Medido em `Z-065`: promovida em `OP-671` as 00:08:47Z, front matter reposto para `aberta` as
+// 00:16:49Z por uma reescrita sem ato, servida como ordem aberta as 00:25:01Z e fechada uma
+// SEGUNDA vez as 00:26:12Z. Estes tres testes prendem as tres metades do conserto.
+function comLedger(raiz, linhas) {
+  fs.mkdirSync(raiz, { recursive: true });
+  fs.writeFileSync(path.join(raiz, ".ledger.jsonl"), linhas.map((l) => JSON.stringify(l)).join("\n") + "\n", "utf8");
+}
+
+test("Z-066: item fechado no ledger nao volta a ser 'aberta' porque o front matter foi reescrito", () => {
+  const raiz = tmpdir();
+  escreverItem(raiz, "Z-001", { estado: "aberta", alvo: "research/ferramentas/zeladoria.js" });
+  comLedger(raiz, [
+    { numero: 1, id: "Z-001", evento: "reserva", em: "2026-09-07T00:00:00.000Z" },
+    { numero: null, id: "Z-001", evento: "promovida", de: "aberta", ator: "agente-1", motivo: "m", op: "OP-999", em: "2026-09-07T00:08:47.346Z" },
+  ]);
+
+  const [item] = listar({ raiz });
+  assert.equal(item.estado, "promovida", "o ledger e o ato; o front matter e a projecao dele");
+  assert.equal(item.op, "OP-999", "o vinculo com a OP sobrevive a queda do campo no arquivo");
+  assert.equal(item.divergencia.estado_no_arquivo, "aberta");
+  assert.equal(item.divergencia.evento_no_ledger, "promovida");
+  assert.equal(item.divergencia.ator, "agente-1");
+});
+
+test("Z-066: o segundo fechamento e recusado, e a recusa nomeia a divergencia", () => {
+  const raiz = tmpdir();
+  escreverItem(raiz, "Z-001", { estado: "aberta", alvo: "research/ferramentas/zeladoria.js" });
+  comLedger(raiz, [
+    { numero: 1, id: "Z-001", evento: "reserva", em: "2026-09-07T00:00:00.000Z" },
+    { numero: null, id: "Z-001", evento: "promovida", de: "aberta", ator: "agente-1", motivo: "m", op: "OP-999", em: "2026-09-07T00:08:47.346Z" },
+  ]);
+
+  assert.throws(
+    () => zeladoria.trocarEstado("Z-001", "resolvida", { raiz, ator: "agente-2", motivo: "fechando de novo o que ja fora fechado" }),
+    (erro) => {
+      // sem a divergencia na mensagem, quem abriu o `.md` e leu `aberta` procura o defeito no ato
+      assert.match(erro.message, /ja esta 'promovida'/);
+      assert.match(erro.message, /front matter diz 'estado: aberta'/);
+      assert.match(erro.message, /OP-999/);
+      assert.match(erro.message, /agente-1/);
+      return true;
+    },
+  );
+});
+
+test("Z-066: a reconciliacao nao reprova o acervo — item coerente segue como estava", () => {
+  const raiz = tmpdir();
+  escreverItem(raiz, "Z-001", { estado: "aberta", alvo: "research/ferramentas/zeladoria.js" });
+  escreverItem(raiz, "Z-002", { estado: "resolvida", alvo: "research/ferramentas/zeladoria.js" });
+  comLedger(raiz, [
+    { numero: 1, id: "Z-001", evento: "reserva", em: "2026-09-07T00:00:00.000Z" },
+    { numero: 2, id: "Z-002", evento: "reserva", em: "2026-09-07T00:00:00.000Z" },
+    { numero: null, id: "Z-002", evento: "resolvida", de: "aberta", ator: "agente-1", motivo: "m", op: null, em: "2026-09-07T00:10:00.000Z" },
+  ]);
+
+  const itens = listar({ raiz });
+  const porId = Object.fromEntries(itens.map((i) => [i.id, i]));
+  assert.equal(porId["Z-001"].estado, "aberta", "aberto sem fechamento no ledger continua aberto");
+  assert.equal(porId["Z-001"].divergencia, null);
+  assert.equal(porId["Z-002"].estado, "resolvida", "fechado que concorda com o ledger nao muda");
+  assert.equal(porId["Z-002"].divergencia, null, "concordancia nao e divergencia");
+});

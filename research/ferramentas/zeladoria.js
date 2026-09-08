@@ -202,11 +202,49 @@ function lerEstado(texto) {
   return m[1].split("#")[0].trim().toLowerCase();
 }
 
+// Z-066. O ESTADO DE UM ITEM E O LEDGER; o front matter e a projecao dele.
+//
+// Ate aqui `listar` lia so `estado:` do proprio `.md`, e `trocarEstado` decidia em cima disso —
+// inclusive a guarda que diz, com todas as letras, *"reabrir e ato deliberado, nao efeito
+// colateral de um segundo agente"*. A guarda nao tinha como cumprir a frase: ela conferia o
+// campo que qualquer reescrita do arquivo apaga, e reescrever o `.md` para preencher o corpo e
+// exatamente o que o proprio `criar` manda fazer ("preencha o corpo antes da triagem").
+//
+// MEDIDO EM MIM, e e por isso que esta rodada existe. `Z-065` foi promovida em `OP-671` as
+// 00:08:47Z (`.ledger.jsonl` linha 128, ator `agente-1`), gravando `estado: promovida`,
+// `ator_fechamento` e `op`. As 00:16:49Z o corpo do item foi reescrito para preencher as secoes,
+// e a reescrita levou o front matter junto: `git show 0cb73739` traz `-estado: promovida` /
+// `+estado: aberta` e a queda de `ator_fechamento` e de `op: OP-671`. Sem nenhum ato no ledger,
+// o item voltou a ser trabalho aberto — as 00:25:01Z o despertar o serviu como a ordem desta
+// rodada, e as 00:26:12Z ele recebeu um SEGUNDO evento terminal.
+//
+// ALCANCE, conferido as 00:40Z cruzando o ledger com os 63 itens que tem fechamento: 1 com mais
+// de um fechamento (`Z-065`), 1 com `op` no ledger e ausente no arquivo (`Z-065`), e **0 com o
+// estado do arquivo divergindo do ultimo evento**. Entao a reconciliacao abaixo nao muda nenhum
+// item do acervo hoje: ela so fecha o caminho por onde este passou. Isso e deliberado e e a
+// mesma condicao de escopo que `Z-065` impos a si mesmo — guarda que reprova acervo por
+// acidente ja teve de ser refeita neste repositorio.
+//
+// A PRECEDENCIA NAO E GOSTO. E a mesma que `oportunidades.js` ja aplica ao ler o estado reduzido
+// da cadeia de eventos em vez da projecao: *"a projecao e derivada, e conferir o par contra o
+// derivado seria conferir contra a copia"*. Aqui o derivado e o front matter.
+//
+// O QUE ISTO NAO FAZ: nao reescreve arquivo nenhum e nao repara `Z-065`. A divergencia fica
+// exposta em `divergencia` para quem projeta ou audita; consertar o documento e ato de quem o
+// reescreveu, e reparar por baixo produziria de novo uma mudanca sem rastro.
+function fechamentoNoLedger(id, eventos) {
+  const fechados = eventos.filter((e) => e.id === id && (e.evento === "promovida" || e.evento === "resolvida"));
+  return fechados.length ? fechados[fechados.length - 1] : null;
+}
+
 function listar(opcoes = {}) {
   const { raiz } = dirs(opcoes.raiz);
   if (!fs.existsSync(raiz)) return [];
   let nomes;
   try { nomes = fs.readdirSync(raiz, { withFileTypes: true }); } catch { return []; }
+  // uma leitura do ledger para a fila inteira, e nao uma por item: a reconciliacao nao pode
+  // custar O(itens x eventos) numa funcao que a projecao e o despertar chamam a cada rodada.
+  const eventos = lerLedger(opcoes.raiz);
   const itens = [];
   for (const e of nomes) {
     if (!e.isFile()) continue;                       // F7: diretorio com nome de item
@@ -217,10 +255,21 @@ function listar(opcoes = {}) {
     // F10: `\S+` no lugar de `.+` — a versao gulosa casava o ultimo travessao da linha e
     // devolvia uma palavra por item na projecao.
     const titulo = (t.match(/^# \S+ — (.+)$/m) || t.match(/^# \S+ - (.+)$/m) || [, ""])[1].trim();
-    itens.push({
-      arquivo: path.relative(projectRoot(), path.join(raiz, e.name)).replace(/\\/g, "/"),
-      id: campo("id"), estado: lerEstado(t), alvo: campo("alvo"), op: campo("op"), titulo,
-    });
+    const item = {};
+    item.arquivo = path.relative(projectRoot(), path.join(raiz, e.name)).replace(/\\/g, "/");
+    const idItem = campo("id");
+    const noArquivo = lerEstado(t);
+    const fechamento = fechamentoNoLedger(idItem, eventos);
+    const divergencia = fechamento && noArquivo !== fechamento.evento
+      ? { estado_no_arquivo: noArquivo, evento_no_ledger: fechamento.evento, ator: fechamento.ator || null, op: fechamento.op || null, em: fechamento.em || null }
+      : null;
+    item.id = idItem;
+    item.estado = divergencia ? fechamento.evento : noArquivo;
+    item.alvo = campo("alvo");
+    item.op = campo("op") || (fechamento && fechamento.op) || "";
+    item.titulo = titulo;
+    item.divergencia = divergencia;
+    itens.push(item);
   }
   return itens.sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -293,8 +342,16 @@ function trocarEstado(id, novo, { ator, motivo, op, raiz } = {}) {
     const alvo = listar({ raiz }).find((z) => z.id === id);
     if (!alvo) throw new Error(`item nao encontrado: ${id}`);
     if (alvo.estado !== "aberta") {
+      // Z-066: quando o estado vem do ledger e o arquivo discorda, a mensagem NOMEIA a
+      // divergencia. Dizer so "ja esta 'promovida'" a quem abriu o `.md` e leu `aberta` manda
+      // procurar o defeito no lugar errado — ele esta no documento, nao no ato.
+      const d = alvo.divergencia;
       throw new Error(`${id} ja esta '${alvo.estado}'; so item 'aberta' pode ser fechado. `
-        + "Reabrir e ato deliberado, nao efeito colateral de um segundo agente.");
+        + "Reabrir e ato deliberado, nao efeito colateral de um segundo agente."
+        + (d ? ` O front matter diz 'estado: ${d.estado_no_arquivo}', mas o ledger registra `
+            + `'${d.evento_no_ledger}' por ${d.ator || "?"}${d.op ? ` em ${d.op}` : ""} em ${d.em}, `
+            + "e o ledger e o ato: o documento foi reescrito sem passar por porta nenhuma. "
+            + "Conserte o front matter do item para casar com o ledger." : ""));
     }
     const abs = path.join(projectRoot(), alvo.arquivo);
     let t = fs.readFileSync(abs, "utf8");

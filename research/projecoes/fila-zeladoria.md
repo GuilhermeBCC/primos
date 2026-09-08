@@ -11,12 +11,12 @@ atualizado_em: 2026-09-07
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-066 | `research/ferramentas/zeladoria.js` | zeladoria.js trocarEstado le o estado do proprio .md e nunca o ledger: reescrita do front matter reabriu Z-065 depois de promovida, e a fila serviu como trabalho aberto um item ja fechado |
 
 ## Fechadas: 65
 
@@ -88,4 +88,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-062 | promovida | `OP-666` |
 | Z-063 | resolvida | — |
 | Z-064 | resolvida | — |
-| Z-065 | promovida | `OP-671` |
+| Z-065 | resolvida | — |

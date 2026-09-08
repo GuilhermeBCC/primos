@@ -12,7 +12,7 @@ atualizado_em: 2026-09-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 671.
+Total: 673.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -113,6 +113,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-671 | `defeito` | aberta | — | Z-065, triado por zelador agente-1 em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-671-schema-linha-47-exige-artefato-em-encerrada-e-validar-js-nao]] |
 | OP-672 | `defeito` | aberta | — | T-124 | 2026-09-08 | [[research/oportunidades/OP-672-rc-t-124-e-op-663-dizem-menor-passo-e-res-t-124-sec-12-1b-pu]] |
 | OP-673 | `defeito` | aberta | — | T-124 | 2026-09-08 | [[research/oportunidades/OP-673-revisor-critico-sec-13-nomeia-duas-portas-o-achado-caiu-nao-]] |
+| OP-674 | `defeito` | aberta | — | RC-T-173, achado registrado como oportunidade pelo revisor-critico em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-674-vocabulario-do-censo-de-citacoes-chama-de-presente-o-arquivo]] |
+| OP-675 | `defeito` | aberta | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
 
 ## Aceitas
 

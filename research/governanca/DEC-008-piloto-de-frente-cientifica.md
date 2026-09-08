@@ -54,12 +54,20 @@ que o fluxo sustenta ciência. Essas são escolhas abaixo, marcadas como juízo.
 
 ## 2. O que fica decidido
 
-1. **Regra de seleção: frente primeiro se elegível.** Na rodada de qualquer ator, o despertar
-   serve a próxima etapa elegível da tarefa admitida na frente, qualquer que seja o estado
-   dela, **antes da linha 0 (zeladoria) e de todas as faixas de estado**, com as mesmas guardas
-   de separação de atores e de lease que valem hoje. Se a frente não tiver etapa elegível para
-   esse ator, a recusa é registrada com motivo no `tentativas.jsonl` da tarefa da frente e a
-   rodada segue para a escada atual, sem alteração. Não há contador de vez nem alternância.
+1. **Regra de seleção: frente primeiro se elegível.** A frente é uma tarefa **e o lab dela**.
+   Na rodada de qualquer ator, o despertar serve a próxima etapa elegível da frente **antes da
+   linha 0 (zeladoria) e de todas as faixas de estado**, com as mesmas guardas de separação de
+   atores e de lease que valem hoje. Etapa elegível da frente é: a tarefa admitida, em qualquer
+   estado, inclusive `bloqueada`, servida ao papel que o estado pede, com o diretor decidindo
+   reescopo ou decomposição quando a causa do bloqueio estiver viva; e, quando a tarefa estiver
+   terminal, o lab admitido servido ao diretor para a decisão de continuidade, que encerra o
+   ciclo do piloto. Se a frente não tiver etapa elegível para esse ator, a recusa é registrada
+   com motivo no `tentativas.jsonl` da tarefa da frente e a rodada segue para a escada atual,
+   sem alteração. Não há contador de vez nem alternância. O modo vinculado `--tarefa` de
+   `despertar.js` não basta como implementação: ele cobre só as faixas de estado e sai sem
+   procurar bloqueio nem lab, pelo comentário da OP-475 e pelo bloco que devolve ordem nula, hoje
+   nas linhas 1047 e 1307–1314; a tarefa de plataforma precisa cobrir também bloqueio e direção
+   da frente.
 
 2. **Onde a frente é declarada.** Num único arquivo,
    `research/governanca/piloto-frente-admitida.md`, escrito só pelo dono, por ser governança
@@ -67,7 +75,10 @@ que o fluxo sustenta ciência. Essas são escolhas abaixo, marcadas como juízo.
    admitidos; pergunta; por que este caso; evidência já disponível; trabalho já feito;
    dependências conhecidas; atores elegíveis por papel; data de admissão; e as cotas do item 4.
    Direção e planejamento conferem a prontidão antes; o dono admite. Não se cria aprovação
-   humana por tarefa: admitida a frente, cada etapa segue com o papel competente.
+   humana por tarefa: admitida a frente, cada etapa segue com o papel competente. O lab
+   continua na frente depois de a tarefa terminar, até a decisão de continuidade ser
+   registrada. Uma tarefa por vez: tarefa nova que essa decisão criar só entra na frente por
+   nova admissão do dono.
 
 3. **Unidade contada: ronda do ator responsável.** Uma ronda é uma ordem servida pelo despertar
    ao ator que resultou em pelo menos um evento registrado na tarefa. Subagentes lançados dentro
@@ -118,6 +129,20 @@ que o fluxo sustenta ciência. Essas são escolhas abaixo, marcadas como juízo.
    pelo dono, a qualquer momento e sem justificar (`DEC-004` §5). Ao terminar, o dono remove o
    arquivo e o comportamento anterior volta; a implementação permanece no código, inativa.
 
+   **Atendimento dirigido da preparação.** Prioridade de tarefa só ordena dentro da faixa:
+   `prioridadeEfetiva` é usada uma única vez em `despertar.js`, na ordenação das candidatas da
+   faixa corrente, e nunca pula faixa; uma tarefa `criada` com `prioridade: 0` continua na última
+   faixa, como T-149. Por isso a tarefa de plataforma não espera a escada: o dono a nomeia nesta
+   decisão, por entrada de histórico, e ela recebe atendimento dirigido por subatores vinculados
+   (`--tarefa`, `DESPERTAR.md` §5.6), gerados pelos atores que o dono designar, um subator por
+   etapa, com nomes distintos para execução, revisão e conformidade, e com as guardas de
+   separação e lease mantidas. É a autorização única desta decisão para usar o modo vinculado sem
+   esgotamento por separação; não vale para nenhuma outra tarefa. T-050 é precedente do
+   mecanismo, não do gatilho: lá o modo vinculado fechou uma tarefa de prioridade 0 que a escada
+   não alcançava, acionado por esgotamento; aqui o gatilho é esta decisão. A exceção fica anotada
+   também em `DESPERTAR.md` §5.6, que é onde o ator lê a regra do `--tarefa`. A integração
+   continua pelo rito normal e sob o item 6.
+
 9. **Desfecho registrado.** O relatório final fica em
    `research/avaliacoes/fluxo-ciencia-2026-09-07/`, com: ofertas sem atendimento, rondas por
    cota, subagentes em coluna própria, carimbos de tempo das transições, artefatos, devoluções,
@@ -131,7 +156,8 @@ que o fluxo sustenta ciência. Essas são escolhas abaixo, marcadas como juízo.
 - `research/governanca/FLUXO.md`: parágrafo depois da tabela de faixas, dizendo que a frente é
   decidida antes do laço, como a linha 0, e por isso a tabela não ganha linha.
 - `research/governanca/DESPERTAR.md` §4: parágrafo depois do que explica a precedência da
-  zeladoria, registrando a exceção única e sua vigência.
+  zeladoria, registrando a exceção única e sua vigência; e §5.6, nota de que o modo vinculado
+  também serve a tarefa de preparação nomeada por esta decisão.
 - `research/governanca/PAPEIS.md` §10: linha no "Faz" do zelador.
 - `research/governanca/papeis/zelador.md` §3: nota de que a exceção é à posição da fila, não à
   regra de terminar em zero.
@@ -141,9 +167,8 @@ Cada arquivo recebe entrada no próprio histórico, com este DEC como origem.
 ## 4. O que esta decisão NÃO faz
 
 - **não toca em código.** `despertar.js` muda por tarefa de plataforma, com execução, revisão e
-  conformidade como qualquer outra. Para que essa tarefa não espere na faixa `criada` como T-149
-  esperou, o dono a cria com `prioridade: 0`, precedente de T-050 registrado em `DESPERTAR.md`.
-  Criar essa tarefa é o ato seguinte, não este;
+  conformidade como qualquer outra, servida por atendimento dirigido conforme o item 8 da §2.
+  Criar essa tarefa e nomeá-la aqui é o ato seguinte, não este;
 - **não admite frente nem escolhe caso.** O arquivo do item 2 ainda não existe. T-149 não é
   reescopada, e a proposta registra que ela é hoje o único candidato vinculado a lab e que sua
   pergunta depende de um resultado de T-148 declarado inconclusivo: conferir isso é o primeiro

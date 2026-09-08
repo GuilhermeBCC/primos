@@ -63,7 +63,7 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 
 **Piloto de frente científica (`DEC-008`, decidido pelo dono em 2026-09-08).** Enquanto existir
 `research/governanca/piloto-frente-admitida.md` e a tarefa de plataforma que implementa
-`DEC-008` estiver integrada, a etapa elegível da tarefa nele declarada é servida **antes da
+`DEC-008` estiver integrada, a etapa elegível da frente nele declarada, tarefa e lab, é servida **antes da
 linha 0 e de todas as demais**, ao ator que acordou, com as mesmas guardas de separação e lease;
 se não houver etapa elegível para ele, a recusa é registrada no `tentativas.jsonl` da tarefa e a
 escada acima vale sem alteração. A tabela descreve o que `despertar.js` percorre hoje, e hoje ele

@@ -163,8 +163,8 @@ rodada em zero, e uma faixa mais baixa nunca seria alcançada com dezenas de tar
 
 Exceção única a essa precedência, decidida pelo dono em 2026-09-08
 ([[research/governanca/DEC-008-piloto-de-frente-cientifica.md]]): durante o piloto de frente
-científica, a etapa elegível da tarefa declarada em `research/governanca/piloto-frente-admitida.md`
-vem antes da zeladoria e de todas as faixas. A zeladoria é servida nas rodadas em que a frente
+científica, a etapa elegível da frente declarada em `research/governanca/piloto-frente-admitida.md`,
+tarefa e lab, vem antes da zeladoria e de todas as faixas. A zeladoria é servida nas rodadas em que a frente
 não tem etapa elegível para o ator que acordou, e continua terminando em zero quando servida. A
 exceção vigora a partir da integração da tarefa de plataforma que a implementa e termina quando
 o dono remover o arquivo da frente.
@@ -295,6 +295,12 @@ e corrigiu três afirmações erradas de quem o instruiu. Nenhum dos dois carimb
    `despertar`; o subator nunca executa um papel lembrado pelo pai contra uma tarefa que já
    mudou de estado. Se lease, separação, mudança de estado ou outra guarda legítima recusar o
    alvo, a recusa é o resultado da rodada — o subator não reserva outra tarefa;
+
+   Uma exceção ao gatilho, não ao mecanismo, decidida pelo dono em 2026-09-08
+   ([[research/governanca/DEC-008-piloto-de-frente-cientifica.md]], item 8): a tarefa de
+   preparação do piloto, nomeada no histórico daquela decisão, recebe subatores vinculados por
+   ordem do dono, sem esperar esgotamento por separação. Vale só para essa tarefa; as guardas de
+   separação e lease continuam iguais;
 3. **O que você diz por escrito**: que recusar é resultado legítimo, e que transição terminal
    (`concluida`, `falhou`, `cancelada`) é irreversível no grafo;
 4. **Na sua linha final** (§8): diga que gerou subator, com que ator, e por qual barra.

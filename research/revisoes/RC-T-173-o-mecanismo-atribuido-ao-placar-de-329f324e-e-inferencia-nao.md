@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-173
 ator: agente-1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-173
 criado_em: 2026-09-08T10:05:31-03:00
-atualizado_em: 2026-09-08T10:05:31-03:00
+atualizado_em: 2026-09-08T10:43:13-03:00
 ---
 
 # RC-T-173 — o mecanismo atribuido ao placar de 329f324e e inferencia, nao medicao

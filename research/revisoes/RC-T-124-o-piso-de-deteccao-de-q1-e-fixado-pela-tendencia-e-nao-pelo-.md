@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-124
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-124
 criado_em: 2026-09-07T15:34:45-03:00
-atualizado_em: 2026-09-07T15:34:45-03:00
+atualizado_em: 2026-09-08T09:42:59-03:00
 ---
 
 # RC-T-124 — o piso de deteccao de Q1 e fixado pela tendencia e nao pelo ruido (21,6% da amplitude na primaria, 7,6% na melhor das 22) contra uma feature de 3,65% em f19, e f19 tambem reprova a regra dos dois conjuntos (argmin k=3 em D1, k=2 em D2): a atribuicao ao argmax nao se sustenta

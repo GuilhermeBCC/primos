@@ -168,7 +168,7 @@ Cada arquivo recebe entrada no próprio histórico, com este DEC como origem.
 
 - **não toca em código.** `despertar.js` muda por tarefa de plataforma, com execução, revisão e
   conformidade como qualquer outra, servida por atendimento dirigido conforme o item 8 da §2.
-  Criar essa tarefa e nomeá-la aqui é o ato seguinte, não este;
+  Criar essa tarefa e nomeá-la aqui foi o ato seguinte, registrado na §5;
 - **não admite frente nem escolhe caso.** O arquivo do item 2 ainda não existe. T-149 não é
   reescopada, e a proposta registra que ela é hoje o único candidato vinculado a lab e que sua
   pergunta depende de um resultado de T-148 declarado inconclusivo: conferir isso é o primeiro
@@ -180,7 +180,21 @@ Cada arquivo recebe entrada no próprio histórico, com este DEC como origem.
 - **não conclui** que a reserva funciona, que a proporção é ótima ou que o fluxo passa a
   sustentar ciência.
 
-## 5. Como saber se falhou
+## 5. Tarefas nomeadas por esta decisão
+
+Criadas em 2026-09-08 por ordem do dono, pelas ferramentas do projeto (`createTask` e
+`planejar.criar`), como o item 4 da §4 previa:
+
+| tarefa | papel nesta decisão | origem | atendimento |
+|---|---|---|---|
+| `T-174` | preparação: implementa o item 1 da §2 em `despertar.js`, cota de 12 rondas | esta decisão | dirigido, item 8 da §2 |
+| `T-175` | impedimento de ativação: leva o dossiê preparado C-020 ao estado que sua evidência sustenta, para o portão voltar a verde sem dispensa | OP-661, marcada `em_tarefa` | fila ordinária, como o item 6 da §2 diz; sem atendimento dirigido, ela espera na faixa `criada` como T-149 esperou |
+
+O item 6 vale como está: enquanto T-175 não for integrada e o portão continuar vermelho, T-174
+pode executar e ser revisada, mas não integra, e a ativação fica registrada como impedida.
+Dar atendimento dirigido a T-175 exigiria nova entrada nesta decisão; esta não o faz.
+
+## 6. Como saber se falhou
 
 Se a tarefa de plataforma estourar a cota de preparação, o piloto não era mínimo, e a proposta
 previu esse desfecho. Se a frente, servida antes de todas as faixas, não chegar a evidência

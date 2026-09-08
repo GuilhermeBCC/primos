@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: em_tarefa
 origem: T-124
 papel_alvo: revisor-integrador
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-08
 ---
 
 # OP-661 — research:preflight esta vermelho por C-020 (hipotese confirmada no escopo exige R3 ou R4) desde antes desta rodada, e toda entrega que passar por ele entrega com o portao ja falhando
@@ -62,5 +62,7 @@ de distinguir regressao da rodada de passivo antigo. Se a triagem julgar que ess
 sustenta sozinho, encerrar como duplicata de `OP-007` e a saida correta.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-08 por `arquiteto`.** Encaminhada para `T-175`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

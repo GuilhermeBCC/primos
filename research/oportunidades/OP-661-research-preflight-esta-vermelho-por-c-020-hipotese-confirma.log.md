@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-07 | sistema | T-124 | criacao | achado em T-124: research:preflight esta vermelho por C-020 (hipotese confirmada no escopo exige R3 ou R4) desde antes desta rodada, e toda entrega que passar por ele entrega com o portao ja falhando | 19b43209633c |
 | 2 | 2026-09-07 | arquiteto | manual | correcao | corpo preenchido pelo revisor-critico ao confirmar PROP-T-124 (agente-2): oportunidade, por que vale, custo, criterio de morte e busca de duplicata | aa821a9ade5b |
+| 3 | 2026-09-08 | planejador | planejar.js | reclassificacao | triada por arquiteto; aceita pelo planejador e encaminhada para T-175; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 13a2d246b69d |

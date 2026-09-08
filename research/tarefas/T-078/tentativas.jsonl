@@ -7,3 +7,4 @@
 {"ator":"sub-agente-2-c","estado":"montando_contexto"}
 {"ator":"sub-agente-1-ab","estado":"montando_contexto","recusa":true}
 {"ator":"sub-agente-1-ac","estado":"montando_contexto","recusa":true}
+{"ator":"agente-1","estado":"contexto_pronto","recusa":true}

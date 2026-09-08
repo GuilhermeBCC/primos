@@ -12,7 +12,7 @@ atualizado_em: 2026-09-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 675.
+Total: 676.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -101,7 +101,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-658 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-658-tarefa-md-de-t-124-atribui-a-res-t-117-sec-5-uma-tabela-por-]] |
 | OP-659 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-659-controle-de-invariancia-escrito-como-sd-0-reprova-dado-bit-a]] |
 | OP-660 | `pesquisa` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-660-fneg2-e-fneg-7-x-fneg-10-coincidem-nos-20-pontos-medidos-e-n]] |
-| OP-661 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-662 | `defeito` | aberta | — | T-077 (parecer RC-T-077-r3, 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-]] |
 | OP-663 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-663-res-t-124-sec-10-e-15-atribuem-o-mergulho-ao-argmax-sem-que-]] |
 | OP-664 | `defeito` | aberta | — | RC-T-170 (parecer de merito de T-170, agente-1) | 2026-09-07 | [[research/oportunidades/OP-664-varredura-de-inventario-de-superficie-varia-grafia-e-nao-var]] |
@@ -116,6 +115,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-674 | `defeito` | aberta | — | RC-T-173, achado registrado como oportunidade pelo revisor-critico em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-674-vocabulario-do-censo-de-citacoes-chama-de-presente-o-arquivo]] |
 | OP-676 | `defeito` | aberta | — | RC-T-112-r4 achado 1, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg]] |
 | OP-677 | `defeito` | aberta | — | RC-T-112-r4 achado 2, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-]] |
+| OP-678 | `defeito` | aberta | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
 
 ## Aceitas
 
@@ -256,7 +256,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-577 | `defeito` | em_tarefa | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-581 | `defeito` | em_tarefa | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
-| OP-669 | `defeito` | em_tarefa | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
+| OP-661 | `defeito` | em_tarefa | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -279,6 +279,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-602 | `defeito` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
 | OP-626 | `defeito` | sem_desfecho | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
 | OP-651 | `defeito` | sem_desfecho | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
+| OP-669 | `defeito` | sem_desfecho | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
 
 ## Recusadas
 

@@ -1,0 +1,378 @@
+==============================================================================
+[BLOCO 0] GROUND TRUTH — o programa se confere contra valor congelado antes de produzir
+==============================================================================
+fonte dos valores esperados: bundle/instrucoes.md itens (A), (C), (I), (M)
+  OK   ordem do grupo G: obtido=48 esperado=48
+  OK   numero de fatores: obtido=14 esperado=14
+  OK   classes de par (classify_pair): obtido=[["Q1_anchor_same_vertex",4],["Q2_anchor_distinct_same_side",12],["Q3_anchor_distinct_cross",12],["Q4_anchor_edge_incident",24],["Q5_anchor_edge_disjoint",24],["Q6_edge_edge_adjacent",12],["Q7_edge_edge_disjoint",3]] esperado=[["Q1_anchor_same_vertex",4],["Q2_anchor_distinct_same_side",12],["Q3_anchor_distinct_cross",12],["Q4_anchor_edge_incident",24],["Q5_anchor_edge_disjoint",24],["Q6_edge_edge_adjacent",12],["Q7_edge_edge_disjoint",3]]
+  OK   orbitas totais incluindo grau 0: obtido=572 esperado=572
+  OK   orbitas de grau 1..14: obtido=571 esperado=571
+  OK   soma dos tamanhos de orbita = 2^14: obtido=16384 esperado=16384
+  OK   todo |O| divide 48: obtido=true esperado=true
+  OK   29 orbitas congeladas (grau,tamanho,representante) reproduzidas: obtido=[] esperado=[]
+  OK   36 orbitas da anomalia (grau,tamanho) reproduzidas: obtido=[] esperado=[]
+  OK   W(61)=T_61/|O| assume exatamente 2 valores nas 29: obtido=[-70224,1008] esperado=[-70224,1008]
+  OK   W(61) inteiro em todas as 29: obtido=true esperado=true
+ground_truth_ok=true
+  OK   rotulos estruturais constantes em toda a orbita (29 orbitas, todos os membros): obtido=[] esperado=[]
+
+==============================================================================
+[BLOCO 1] CONJUNTO L DE ROTULOS — fixado ANTES de olhar qual separa
+==============================================================================
+|L| = 104 rotulos  (estrato 1 = 61, estrato 2 = 43)
+
+ESTRATO 1 — funcao de T_O ou do ajuste de forma fechada. A familia B FOI DEFINIDA pela forma
+fechada de T_O (bundle item N); separar com um rotulo deste estrato e circular por construcao.
+ESTRATO 2 — funcao SO da mascara e da acao de G = S4 x C2. Nenhum primo, nenhum T_O.
+
+id|estrato|regra de derivacao
+A-T61|1|T_O em p=61, coluna T_61 da tabela (A)
+A-T73|1|T_O em p=73, coluna T_73 da tabela (A)
+A-T89|1|T_O em p=89, coluna T_89 da tabela (A)
+A-T97|1|T_O em p=97, coluna T_97 da tabela (A)
+A-T101|1|T_O em p=101, coluna T_101 da tabela (A)
+A-T109|1|T_O em p=109, coluna T_109 da tabela (A)
+A-T113|1|T_O em p=113, coluna T_113 da tabela (A)
+A-W61|1|W(p)=T_O/|O| em p=61, razao das colunas T_61 e tamanho_orbita de (A)
+A-W73|1|W(p)=T_O/|O| em p=73, razao das colunas T_73 e tamanho_orbita de (A)
+A-W89|1|W(p)=T_O/|O| em p=89, razao das colunas T_89 e tamanho_orbita de (A)
+A-W97|1|W(p)=T_O/|O| em p=97, razao das colunas T_97 e tamanho_orbita de (A)
+A-W101|1|W(p)=T_O/|O| em p=101, razao das colunas T_101 e tamanho_orbita de (A)
+A-W109|1|W(p)=T_O/|O| em p=109, razao das colunas T_109 e tamanho_orbita de (A)
+A-W113|1|W(p)=T_O/|O| em p=113, razao das colunas T_113 e tamanho_orbita de (A)
+A-sinalT61|1|sinal de T_61 (coluna T_61 de (A))
+A-vetorSinais|1|vetor dos 7 sinais de T_O em (A)
+A-base|1|coluna base_usada da tabela (B)
+A-rank|1|coluna rank da tabela (B)
+A-livres|1|coluna livres da tabela (B)
+A-coefVetor|1|vetor completo de coeficientes da tabela (B)
+A-coef0|1|coeficiente de indice 0 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef1|1|coeficiente de indice 1 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef2|1|coeficiente de indice 2 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef3|1|coeficiente de indice 3 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef4|1|coeficiente de indice 4 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef5|1|coeficiente de indice 5 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef6|1|coeficiente de indice 6 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef7|1|coeficiente de indice 7 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef8|1|coeficiente de indice 8 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef9|1|coeficiente de indice 9 da tabela (B) (ausente na base de 6 => "vazio")
+A-coefNaoNulos|1|quantidade de coeficientes nao nulos em (B)
+A-coefSuporte|1|indices dos coeficientes nao nulos em (B)
+A-coefNormalizado|1|vetor de coeficientes de (B) dividido pelo primeiro nao nulo
+A-primosPresentes|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor 4
+A-statusIncompleto|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "COMPLETO"
+A-residuesGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "61:0;73:0;89:0;97:0"
+A-statusGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "FECHA"
+A-zeroInteiroGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+A-zeroInteiro7|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+A-modeloPrediz|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "4/4"
+A-modeloExato|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-prediz4Depois|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "4/4"
+A-dependeDeU|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-ehPolinomioEmP|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+A-grauDoPolinomio|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-predicoesExatas|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "0/11"
+A-PemCinco|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-valeEmComposto|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-valeEmNegativo|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-valeEmZero|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-temModelo|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-anulaEmP5U21|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-divisivelPorPmenos5|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-vereditoAntiR13|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "PERSISTE_FORA_DO_GATE"
+A-residuosForaDoGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "101:0;109:0;113:0"
+A-dependeMassaAllPositive|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-fechaEm|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor 16
+A-primos16|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157"
+A-classe1|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "0/2"
+A-classe5|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "0/4"
+A-quasiPolinomio|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+E-grau|2|popcount do representante (= grau da orbita)
+E-tamanho|2||O|, cardinalidade da orbita sob G
+E-stabOrdem|2||Stab_G(rep)| = 48/|O|
+E-stabS4Ordem|2||Stab ∩ (S4 x 1)|, parte do estabilizador sem troca de lado
+E-rep|2|mascara canonica (menor mascara da orbita) — rotulo injetivo por construcao
+E-nA|2|quantidade de fatores A (ancora) na mascara
+E-nE|2|quantidade de fatores E (aresta) na mascara
+E-aCanon|2|multiconjunto ordenado dos codigos de ancora por vertice (0 nenhum,1 lado0,2 lado1,3 ambos), canonizado sob a troca de lado
+E-nAmbos|2|vertices com os dois lados ancorados
+E-nNenhum|2|vertices sem ancora
+E-nUmLado|2|vertices com exatamente um lado ancorado
+E-parLados|2|par nao ordenado (min,max) das contagens de ancora por lado
+E-edegSeq|2|sequencia de graus do grafo E sobre os 4 vertices, ordenada
+E-comps|2|componentes conexas do grafo E sobre os 4 vertices
+E-triangulos|2|triangulos do grafo E
+E-eMax|2|grau maximo do grafo E
+E-eMin|2|grau minimo do grafo E
+E-eRegular|2|grafo E regular
+E-eCompleto|2|grafo E e K4
+E-eVazio|2|grafo E vazio
+E-eComplemento|2|arestas do complemento do grafo E
+E-suporte|2|quantidade de vertices com ao menos uma ancora
+E-arestasDentro|2|arestas E com os dois extremos no suporte de ancoras
+E-arestasCruzam|2|arestas E com exatamente um extremo no suporte de ancoras
+E-arestasFora|2|arestas E com nenhum extremo no suporte de ancoras
+E-completoNoSuporte|2|E restrito ao suporte de ancoras e completo
+E-aConstNoSuporte|2|todos os vertices do suporte tem o mesmo codigo de ancora
+E-completoDentroVazioFora|2|E completo no suporte e sem aresta cruzando nem fora
+E-temTroca|2|o estabilizador contem algum elemento com troca de lado
+E-trocaPura|2|a troca de lado pura (permutacao identidade) fixa o representante
+E-membrosFixosPorTrocaPura|2|quantos membros da orbita a troca de lado pura fixa
+E-blocosVertice|2|tamanhos dos blocos de vertice sob a projecao do estabilizador em S4
+E-transitivo|2|o estabilizador age transitivamente nos 4 vertices
+E-ordensStab|2|multiconjunto das ordens dos elementos do estabilizador
+E-perfilLocalCanon|2|multiconjunto de (codigo de ancora, grau em E) por vertice, canonizado sob a troca de lado
+E-nEparidade|2|paridade de nE
+E-nAparidade|2|paridade de nA
+E-tamPotenciaDe2|2||O| e potencia de 2
+E-grauMenosNE|2|grau - nE (identico a nA; entra para expor a redundancia)
+E-grauParidade|2|paridade do grau
+E-stabParidade|2|paridade de |Stab|
+E-suporteVsNE|2|par (suporte de ancoras, nE)
+E-nAvsNE|2|par (nA, nE)
+
+COMPLETUDE DECLARADA: L NAO e o conjunto completo dos rotulos que a enumeracao produz.
+Fica de fora, explicitamente: (a) rotulos que exigem avaliar chi ou W em primos fora dos 7
+congelados; (b) invariantes do estabilizador como grupo abstrato alem de ordem e multiconjunto
+de ordens de elemento (tipo de isomorfismo, reticulado de subgrupos); (c) qualquer rotulo que
+dependa de dado fora do bundle.
+
+==============================================================================
+[BLOCO 2] n_real — rotulos de L que separam exatamente {28,221,226,550,563} das outras 24
+==============================================================================
+criterio de separacao: o conjunto de valores do rotulo nas 5 e disjunto do conjunto de valores nas 24
+n_real = 33   (estrato 1 = 30, estrato 2 = 3)
+  ACERTA A-T61 (estrato 1)  valores_em_B=[-421344 -561792 -280896 -70224 -140448]  |valores_em_A|=4  valores_em_A=[48384 24192 12096 6048]
+  ACERTA A-T73 (estrato 1)  valores_em_B=[-3096720 -4128960 -2064480 -516120 -1032240]  |valores_em_A|=4  valores_em_A=[345984 172992 86496 43248]
+  ACERTA A-T89 (estrato 1)  valores_em_B=[-3341520 -4455360 -2227680 -556920 -1113840]  |valores_em_A|=4  valores_em_A=[298368 149184 74592 37296]
+  ACERTA A-T97 (estrato 1)  valores_em_B=[6673680 8898240 4449120 1112280 2224560]  |valores_em_A|=4  valores_em_A=[-591744 -295872 -147936 -73968]
+  ACERTA A-T101 (estrato 1)  valores_em_B=[-11062656 -14750208 -7375104 -1843776 -3687552]  |valores_em_A|=4  valores_em_A=[893952 446976 223488 111744]
+  ACERTA A-T109 (estrato 1)  valores_em_B=[-11924640 -15899520 -7949760 -1987440 -3974880]  |valores_em_A|=4  valores_em_A=[888576 444288 222144 111072]
+  ACERTA A-T113 (estrato 1)  valores_em_B=[-2118960 -2825280 -1412640 -353160 -706320]  |valores_em_A|=4  valores_em_A=[134784 67392 33696 16848]
+  ACERTA A-W61 (estrato 1)  valores_em_B=[-70224]  |valores_em_A|=1  valores_em_A=[1008]
+  ACERTA A-W73 (estrato 1)  valores_em_B=[-516120]  |valores_em_A|=1  valores_em_A=[7208]
+  ACERTA A-W89 (estrato 1)  valores_em_B=[-556920]  |valores_em_A|=1  valores_em_A=[6216]
+  ACERTA A-W97 (estrato 1)  valores_em_B=[1112280]  |valores_em_A|=1  valores_em_A=[-12328]
+  ACERTA A-W101 (estrato 1)  valores_em_B=[-1843776]  |valores_em_A|=1  valores_em_A=[18624]
+  ACERTA A-W109 (estrato 1)  valores_em_B=[-1987440]  |valores_em_A|=1  valores_em_A=[18512]
+  ACERTA A-W113 (estrato 1)  valores_em_B=[-353160]  |valores_em_A|=1  valores_em_A=[2808]
+  ACERTA A-sinalT61 (estrato 1)  valores_em_B=[-1]  |valores_em_A|=1  valores_em_A=[1]
+  ACERTA A-vetorSinais (estrato 1)  valores_em_B=["-1,-1,-1,1,-1,-1,-1"]  |valores_em_A|=1  valores_em_A=["1,1,1,-1,1,1,1"]
+  ACERTA A-base (estrato 1)  valores_em_B=[10]  |valores_em_A|=1  valores_em_A=[6]
+  ACERTA A-rank (estrato 1)  valores_em_B=[10]  |valores_em_A|=1  valores_em_A=[6]
+  ACERTA A-coefVetor (estrato 1)  valores_em_B=["0,-240,480,108,-216,0,-12,24,0,0" "0,-320,640,144,-288,0,-16,32,0,0" "0,-160,320,72,-144,0,-8,16,0,0" "0,-40,80,18,-36,0,-2,4,0,0" "0,-80,160,36,-72,0,-4,8,0,0"]  |valores_em_A|=4  valores_em_A=["960,-672,960,96,-192,0" "480,-336,480,48,-96,0" "240,-168,240,24,-48,0" "120,-84,120,12,-24,0"]
+  ACERTA A-coef0 (estrato 1)  valores_em_B=[0]  |valores_em_A|=4  valores_em_A=[960 480 240 120]
+  ACERTA A-coef1 (estrato 1)  valores_em_B=[-240 -320 -160 -40 -80]  |valores_em_A|=4  valores_em_A=[-672 -336 -168 -84]
+  ACERTA A-coef3 (estrato 1)  valores_em_B=[108 144 72 18 36]  |valores_em_A|=4  valores_em_A=[96 48 24 12]
+  ACERTA A-coef4 (estrato 1)  valores_em_B=[-216 -288 -144 -36 -72]  |valores_em_A|=4  valores_em_A=[-192 -96 -48 -24]
+  ACERTA A-coef6 (estrato 1)  valores_em_B=[-12 -16 -8 -2 -4]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coef7 (estrato 1)  valores_em_B=[24 32 16 4 8]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coef8 (estrato 1)  valores_em_B=[0]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coef9 (estrato 1)  valores_em_B=[0]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coefNaoNulos (estrato 1)  valores_em_B=[6]  |valores_em_A|=1  valores_em_A=[5]
+  ACERTA A-coefSuporte (estrato 1)  valores_em_B=["1,2,3,4,6,7"]  |valores_em_A|=1  valores_em_A=["0,1,2,3,4"]
+  ACERTA A-coefNormalizado (estrato 1)  valores_em_B=["0,1,-2,-0.45,0.9,0,0.05,-0.1,0,0"]  |valores_em_A|=1  valores_em_A=["1,-0.7,1,0.1,-0.2,0"]
+  ACERTA E-rep (estrato 2)  valores_em_B=[271 2837 2879 16128 16213]  |valores_em_A|=24  valores_em_A=[283 287 307 319 781 797 ...]
+  ACERTA E-ordensStab (estrato 2)  valores_em_B=["1,2,2,2,2,2,2,2" "1,2,2,2,3,3" "1,2,2,2,2,2,2,2,3,3,6,6" "1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,6,6,6" "1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4"]  |valores_em_A|=4  valores_em_A=["1" "1,2" "1,2,2,2" "1,2,2,2,2,2,4,4"]
+  ACERTA E-perfilLocalCanon (estrato 2)  valores_em_B=["0:0+0:0+3:1+3:1" "0:0+1:2+1:2+1:2" "0:0+3:2+3:2+3:2" "0:3+0:3+0:3+0:3" "1:3+1:3+1:3+1:3"]  |valores_em_A|=24  valores_em_A=["0:0+1:0+2:1+3:1" "0:0+1:0+3:1+3:1" "0:0+0:1+3:0+3:1" "0:0+3:0+3:1+3:1" "0:0+0:1+1:2+3:1" "0:0+1:1+1:2+3:1" ...]
+rotulos constantes nas 29 (nao induzem particao nenhuma): 31
+rotulos injetivos nas 29 (separam QUALQUER subconjunto, inclusive os 118755): 2 -> E-rep, E-perfilLocalCanon
+
+==============================================================================
+[BLOCO 3] MODELO NULO — o MESMO L contra M alvos nulos de tamanho 5 sorteados das 29
+==============================================================================
+M = 2000   semente = 20260820   PRNG = mulberry32   sorteio = Fisher-Yates, uniforme, sem reposicao dentro do alvo
+espaco amostral: C(29,5) = 118755 subconjuntos de tamanho 5
+alvos nulos identicos ao alvo verdadeiro: 0 de 2000
+
+estrato|n_real|media_nulo|desvio_nulo|min_nulo|max_nulo|fracao_de_nulos_com_contagem_maior_ou_igual_a_n_real
+todos|33|2.043|0.210|2|4|0.0000
+1_derivado_de_T_O|30|0.000|0.000|0|0|0.0000
+2_estrutural|3|2.043|0.210|2|4|0.0415
+
+taxa nula POR ROTULO — fracao dos M alvos nulos que o proprio rotulo tambem separa.
+Um rotulo que separa o alvo verdadeiro e tambem separa boa parte dos alvos sorteados nao explicou nada.
+rotulo|estrato|separa_o_alvo_verdadeiro|valores_distintos_nas_29|taxa_nula
+E-rep|2|true|29|1.0000
+E-perfilLocalCanon|2|true|29|1.0000
+E-nAvsNE|2|false|20|0.0405
+E-suporteVsNE|2|false|14|0.0020
+E-aCanon|2|false|15|0.0005
+A-T61|1|true|9|0.0000
+A-T73|1|true|9|0.0000
+A-T89|1|true|9|0.0000
+A-T97|1|true|9|0.0000
+A-T101|1|true|9|0.0000
+A-T109|1|true|9|0.0000
+A-T113|1|true|9|0.0000
+A-W61|1|true|2|0.0000
+A-W73|1|true|2|0.0000
+A-W89|1|true|2|0.0000
+A-W97|1|true|2|0.0000
+A-W101|1|true|2|0.0000
+A-W109|1|true|2|0.0000
+A-W113|1|true|2|0.0000
+A-sinalT61|1|true|2|0.0000
+A-vetorSinais|1|true|2|0.0000
+A-base|1|true|2|0.0000
+A-rank|1|true|2|0.0000
+A-coefVetor|1|true|9|0.0000
+A-coef0|1|true|5|0.0000
+A-coef1|1|true|9|0.0000
+A-coef3|1|true|9|0.0000
+A-coef4|1|true|9|0.0000
+A-coef6|1|true|6|0.0000
+A-coef7|1|true|6|0.0000
+A-coef8|1|true|2|0.0000
+A-coef9|1|true|2|0.0000
+A-coefNaoNulos|1|true|2|0.0000
+A-coefSuporte|1|true|2|0.0000
+A-coefNormalizado|1|true|2|0.0000
+E-ordensStab|2|true|9|0.0000
+rotulos que nao separam alvo nenhum (nem o verdadeiro, nem qualquer nulo): 68
+  A-livres, A-coef2, A-coef5, A-primosPresentes, A-statusIncompleto, A-residuesGate, A-statusGate, A-zeroInteiroGate, A-zeroInteiro7, A-modeloPrediz, A-modeloExato, A-prediz4Depois, A-dependeDeU, A-ehPolinomioEmP, A-grauDoPolinomio, A-predicoesExatas, A-PemCinco, A-valeEmComposto, A-valeEmNegativo, A-valeEmZero, A-temModelo, A-anulaEmP5U21, A-divisivelPorPmenos5, A-vereditoAntiR13, A-residuosForaDoGate, A-dependeMassaAllPositive, A-fechaEm, A-primos16, A-classe1, A-classe5, A-quasiPolinomio, E-grau, E-tamanho, E-stabOrdem, E-stabS4Ordem, E-nA, E-nE, E-nAmbos, E-nNenhum, E-nUmLado, E-parLados, E-edegSeq, E-comps, E-triangulos, E-eMax, E-eMin, E-eRegular, E-eCompleto, E-eVazio, E-eComplemento, E-suporte, E-arestasDentro, E-arestasCruzam, E-arestasFora, E-completoNoSuporte, E-aConstNoSuporte, E-completoDentroVazioFora, E-temTroca, E-trocaPura, E-membrosFixosPorTrocaPura, E-blocosVertice, E-transitivo, E-nEparidade, E-nAparidade, E-tamPotenciaDe2, E-grauMenosNE, E-grauParidade, E-stabParidade
+
+==============================================================================
+[BLOCO 3B] NULO EXATO — censo dos 118755 alvos, sem amostragem
+==============================================================================
+identidade usada: um rotulo separa um alvo de tamanho 5 se e so se o alvo e uniao de fibras
+inteiras do rotulo. Enumerando os subconjuntos de fibras com soma 5 obtem-se, para cada rotulo,
+a lista EXATA dos alvos que ele separa. Nenhum alvo fora dessas listas e separado por rotulo algum.
+  OK   censo reproduz n_real no alvo verdadeiro: obtido=33 esperado=33
+  OK   censo reproduz n_real do estrato 1: obtido=30 esperado=30
+  OK   censo reproduz n_real do estrato 2: obtido=3 esperado=3
+
+estrato|n_real|media_exata|max_exato|alvos_com_contagem_>=_n_real|fracao_exata
+todos|33|2.04146|33|1|8.421e-6
+1_derivado_de_T_O|30|0.00144|30|1|8.421e-6
+2_estrutural|3|2.04002|9|4592|3.867e-2
+
+rotulo|estrato|separa_o_alvo_verdadeiro|alvos_que_o_rotulo_separa|de_118755|taxa_exata
+E-rep|2|true|118755|118755|1.000e+0
+E-perfilLocalCanon|2|true|118755|118755|1.000e+0
+E-nAvsNE|2|false|4157|118755|3.500e-2
+E-aCanon|2|false|265|118755|2.231e-3
+E-suporteVsNE|2|false|237|118755|1.996e-3
+E-parLados|2|false|27|118755|2.274e-4
+A-T61|1|true|13|118755|1.095e-4
+A-T73|1|true|13|118755|1.095e-4
+A-T89|1|true|13|118755|1.095e-4
+A-T97|1|true|13|118755|1.095e-4
+A-T101|1|true|13|118755|1.095e-4
+A-T109|1|true|13|118755|1.095e-4
+A-T113|1|true|13|118755|1.095e-4
+A-coefVetor|1|true|13|118755|1.095e-4
+A-coef1|1|true|13|118755|1.095e-4
+A-coef3|1|true|13|118755|1.095e-4
+A-coef4|1|true|13|118755|1.095e-4
+E-ordensStab|2|true|13|118755|1.095e-4
+E-tamanho|2|false|9|118755|7.579e-5
+E-stabOrdem|2|false|9|118755|7.579e-5
+A-coef2|1|false|7|118755|5.894e-5
+E-membrosFixosPorTrocaPura|2|false|6|118755|5.052e-5
+E-edegSeq|2|false|4|118755|3.368e-5
+E-arestasDentro|2|false|4|118755|3.368e-5
+A-coef0|1|true|3|118755|2.526e-5
+E-nA|2|false|3|118755|2.526e-5
+E-grauMenosNE|2|false|3|118755|2.526e-5
+E-stabS4Ordem|2|false|2|118755|1.684e-5
+E-nUmLado|2|false|2|118755|1.684e-5
+E-blocosVertice|2|false|2|118755|1.684e-5
+A-W61|1|true|1|118755|8.421e-6
+A-W73|1|true|1|118755|8.421e-6
+A-W89|1|true|1|118755|8.421e-6
+A-W97|1|true|1|118755|8.421e-6
+A-W101|1|true|1|118755|8.421e-6
+A-W109|1|true|1|118755|8.421e-6
+A-W113|1|true|1|118755|8.421e-6
+A-sinalT61|1|true|1|118755|8.421e-6
+A-vetorSinais|1|true|1|118755|8.421e-6
+A-base|1|true|1|118755|8.421e-6
+A-rank|1|true|1|118755|8.421e-6
+A-coef6|1|true|1|118755|8.421e-6
+A-coef7|1|true|1|118755|8.421e-6
+A-coef8|1|true|1|118755|8.421e-6
+A-coef9|1|true|1|118755|8.421e-6
+A-coefNaoNulos|1|true|1|118755|8.421e-6
+A-coefSuporte|1|true|1|118755|8.421e-6
+A-coefNormalizado|1|true|1|118755|8.421e-6
+E-grau|2|false|1|118755|8.421e-6
+E-nE|2|false|1|118755|8.421e-6
+E-nAmbos|2|false|1|118755|8.421e-6
+E-nNenhum|2|false|1|118755|8.421e-6
+E-comps|2|false|1|118755|8.421e-6
+E-eMax|2|false|1|118755|8.421e-6
+E-eMin|2|false|1|118755|8.421e-6
+E-eComplemento|2|false|1|118755|8.421e-6
+E-suporte|2|false|1|118755|8.421e-6
+E-stabParidade|2|false|1|118755|8.421e-6
+rotulos que nao separam alvo nenhum dos 118755: 46 de 104
+alvos distintos separados por ao menos um rotulo: 118755 de 118755
+
+rotulos VAZIOS (separam TODOS os 118755 alvos, logo separar com eles nao e informacao): E-rep, E-perfilLocalCanon
+estrato 2 sem os vazios: 41 rotulos
+  separam o alvo verdadeiro: 1 -> E-ordensStab
+  alvos dos 118755 separados por AO MENOS UM rotulo estrutural nao vazio: 4592
+  fracao exata = 3.867e-2  (= 3.87 por cento dos alvos)
+  LEITURA: esta e a fracao de alvos SORTEADOS que tambem receberiam 'algum rotulo estrutural
+  o separa'. E o numero que a condicao 4 do modelo nulo pre-registrado manda comparar.
+estrato 1 sem os vazios: 61 rotulos; alvos separados por ao menos um: 13 (1.095e-4)
+
+==============================================================================
+[BLOCO 4] CONTROLE — o rotulo separa 5 de 24, ou apenas 5 de 31? (tabela (C) integral)
+==============================================================================
+as 7 orbitas das 36 que nao estao nas 29: 102, 103, 224, 479, 491, 517, 547
+Estrato 2 e computavel nas 36 (so depende da mascara). Estrato 1 nao: as tabelas (A) e (B) nao
+trazem T_O nem coeficiente para as 7. Logo este bloco corre SO no estrato 2.
+rotulos do estrato 2 que separam nas 29: E-rep, E-ordensStab, E-perfilLocalCanon
+  E-rep: separa_tambem_nas_36=true
+  E-ordensStab: separa_tambem_nas_36=true
+  E-perfilLocalCanon: separa_tambem_nas_36=true
+
+==============================================================================
+[BLOCO 5] PERFIL ESTRUTURAL DAS 29 — tabela integral, para leitura e conferencia independente
+==============================================================================
+orbita|familia|grau|tam|rep|stabOrdem|nA|nE|aCanon|suporte|dentro|cruza|fora|completoNoSuporte|aConstNoSuporte|completoDentroVazioFora|edegSeq|comps|tri|temTroca|trocaPura|blocosVertice|transitivo|perfilLocalCanon|ordensStab
+28|B|5|6|271|8|4|1|0033|2|1|0|0|true|true|true|0,0,1,1|3|0|true|true|2,2|false|0:0+0:0+3:1+3:1|1,2,2,2,2,2,2,2
+37|A|5|48|283|1|4|1|0123|3|1|0|0|false|false|false|0,0,1,1|3|0|false|false|1,1,1,1|false|0:0+1:0+2:1+3:1|1
+38|A|6|24|287|2|5|1|0133|3|1|0|0|false|false|false|0,0,1,1|3|0|false|false|1,1,2|false|0:0+1:0+3:1+3:1|1,2
+41|A|5|24|307|2|4|1|0033|2|0|1|0|false|true|false|0,0,1,1|3|0|true|true|1,1,1,1|false|0:0+0:1+3:0+3:1|1,2
+45|A|7|12|319|4|6|1|0333|3|1|0|0|false|true|false|0,0,1,1|3|0|true|true|1,1,2|false|0:0+3:0+3:1+3:1|1,2,2,2
+88|A|5|48|781|1|3|2|0013|2|1|1|0|true|false|false|0,1,1,2|2|0|false|false|1,1,1,1|false|0:0+0:1+1:2+3:1|1
+98|A|6|48|797|1|4|2|0113|3|2|0|0|false|false|false|0,1,1,2|2|0|false|false|1,1,1,1|false|0:0+1:1+1:2+3:1|1
+100|A|7|48|799|1|5|2|0133|3|2|0|0|false|false|false|0,1,1,2|2|0|false|false|1,1,1,1|false|0:0+1:1+3:1+3:2|1
+217|A|5|24|2821|2|2|3|0011|2|1|2|0|true|true|false|0,2,2,2|2|1|false|false|1,1,2|false|0:0+0:2+1:2+1:2|1,2
+220|A|7|12|2831|4|4|3|0033|2|1|2|0|true|true|false|0,2,2,2|2|1|true|true|1,1,2|false|0:0+0:2+3:2+3:2|1,2,2,2
+221|B|6|8|2837|6|3|3|0111|3|3|0|0|true|true|true|0,2,2,2|2|1|false|false|1,3|false|0:0+1:2+1:2+1:2|1,2,2,2,3,3
+222|A|6|24|2838|2|3|3|0112|3|3|0|0|true|false|true|0,2,2,2|2|1|false|false|1,1,2|false|0:0+1:2+1:2+2:2|1,2
+223|A|7|24|2839|2|4|3|0113|3|3|0|0|true|false|true|0,2,2,2|2|1|false|false|1,1,2|false|0:0+1:2+1:2+3:2|1,2
+225|A|8|24|2847|2|5|3|0133|3|3|0|0|true|false|true|0,2,2,2|2|1|false|false|1,1,2|false|0:0+1:2+3:2+3:2|1,2
+226|B|9|4|2879|12|6|3|0333|3|3|0|0|true|true|true|0,2,2,2|2|1|true|true|1,3|false|0:0+3:2+3:2+3:2|1,2,2,2,2,2,2,2,3,3,6,6
+231|A|6|24|2885|2|3|3|0111|3|1|2|0|false|true|false|0,2,2,2|2|1|false|false|1,1,2|false|0:2+1:0+1:2+1:2|1,2
+253|A|9|12|3023|4|6|3|0333|3|1|2|0|false|true|false|0,2,2,2|2|1|true|true|1,1,2|false|0:2+3:0+3:2+3:2|1,2,2,2
+306|A|6|48|3349|1|3|3|0111|3|2|1|0|false|true|false|1,1,2,2|1|0|false|false|1,1,1,1|false|0:1+1:1+1:2+1:2|1
+346|A|9|24|3439|2|6|3|1233|4|3|0|0|false|false|false|1,1,2,2|1|0|true|false|2,2|false|1:1+2:1+3:2+3:2|1,2
+380|A|6|24|3860|2|2|4|0011|2|1|2|1|true|true|false|1,2,2,3|1|1|false|false|1,1,2|false|0:1+0:3+1:2+1:2|1,2
+411|A|8|24|3925|2|4|4|1111|4|4|0|0|false|true|false|1,2,2,3|1|1|false|false|1,1,2|false|1:1+1:2+1:2+1:3|1,2
+431|A|10|24|3965|2|6|4|1133|4|4|0|0|false|false|false|1,2,2,3|1|1|false|false|1,1,2|false|1:1+1:3+3:2+3:2|1,2
+499|A|6|24|7952|2|1|5|0001|1|0|2|3|true|true|false|2,2,3,3|1|2|false|false|1,1,2|false|0:2+0:3+0:3+1:2|1,2
+503|A|8|24|7957|2|3|5|0111|3|3|2|0|true|true|false|2,2,3,3|1|2|false|false|1,1,2|false|0:2+1:2+1:3+1:3|1,2
+512|A|9|24|7989|2|4|5|0113|3|3|2|0|true|false|false|2,2,3,3|1|2|false|false|1,1,2|false|0:2+1:3+1:3+3:2|1,2
+550|B|6|1|16128|48|0|6|0000|0|0|0|6|true|true|false|3,3,3,3|1|4|true|true|4|true|0:3+0:3+0:3+0:3|1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,6,6,6
+553|A|8|12|16133|4|2|6|0011|2|1|4|1|true|true|false|3,3,3,3|1|4|false|false|2,2|false|0:3+0:3+1:3+1:3|1,2,2,2
+563|B|10|2|16213|24|4|6|1111|4|6|0|0|true|true|true|3,3,3,3|1|4|false|false|4|true|1:3+1:3+1:3+1:3|1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4
+566|A|10|6|16218|8|4|6|1122|4|6|0|0|true|false|true|3,3,3,3|1|4|true|false|4|true|1:3+1:3+2:3+2:3|1,2,2,2,2,2,4,4
+
+as 7 orbitas de comparacao (nas 36, fora das 29):
+orbita|familia|grau|tam|rep|stabOrdem|nA|nE|aCanon|suporte|dentro|cruza|fora|completoNoSuporte|aConstNoSuporte|completoDentroVazioFora|edegSeq|comps|tri|temTroca|trocaPura|blocosVertice|transitivo|perfilLocalCanon|ordensStab
+102|-|7|24|829|2|5|2|0133|3|2|0|0|false|false|false|0,1,1,2|2|0|false|false|1,1,2|false|0:0+1:2+3:1+3:1|1,2
+103|-|8|12|831|4|6|2|0333|3|2|0|0|false|true|false|0,1,1,2|2|0|true|true|1,1,2|false|0:0+3:1+3:1+3:2|1,2,2,2
+224|-|7|24|2843|2|4|3|0123|3|3|0|0|true|false|true|0,2,2,2|2|1|true|false|1,1,2|false|0:0+1:2+2:2+3:2|1,2
+479|-|8|6|7765|8|4|4|1111|4|4|0|0|false|true|false|2,2,2,2|1|0|false|false|4|true|1:2+1:2+1:2+1:2|1,2,2,2,2,2,4,4
+491|-|12|3|7935|16|8|4|3333|4|4|0|0|false|true|false|2,2,2,2|1|0|true|true|4|true|3:2+3:2+3:2+3:2|1,2,2,2,2,2,2,2,2,2,2,2,4,4,4,4
+517|-|8|24|8017|2|3|5|0111|3|2|3|0|false|true|false|2,2,3,3|1|2|false|false|1,1,2|false|0:3+1:2+1:2+1:3|1,2
+547|-|11|12|8182|4|6|5|1233|4|5|0|0|false|false|false|2,2,3,3|1|2|true|false|2,2|false|1:3+2:3+3:2+3:2|1,2,2,2
+
+==============================================================================
+[FIM] ground_truth_ok=true  |L|=104  n_real=33  n_real_estrato1=30  n_real_estrato2=3
+==============================================================================

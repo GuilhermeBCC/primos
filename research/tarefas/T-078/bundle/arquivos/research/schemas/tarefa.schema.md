@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-26
 ---
 
 # Schema canônico de tarefa
@@ -23,7 +23,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-<número>
 estado_operacional: criada
-papel: <curador|diretor|planejador|montador-contexto|agente-cientifico|revisor-critico|revisor-integrador>
+papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador|zelador>
 classe: <pesquisa|migracao|plataforma>
 prioridade: <0-9, menor é atendida antes>
 criterio_de_morte: <a medição que faz esta tarefa falhar>

@@ -1,15 +1,15 @@
 ---
-id: bundle:6a0c65a3-84aa-4808-b64e-4bd7d664ba26:contexto
+id: bundle:98424fa3-3f61-4c59-a383-e8bc124e4825:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:6a0c65a3-84aa-4808-b64e-4bd7d664ba26
+gerado_por: agente-cientifico
+bundle_id: bundle:98424fa3-3f61-4c59-a383-e8bc124e4825
 ---
 
 # Contexto — T-078
 
-## legacy/brain/REGISTRY.md
+## fontes-legadas/brain/REGISTRY.md
 
 # 📋 RESEARCH REGISTRY — Single Source of Truth
 > **Última atualização**: 20/jul/2026 | **Claims**: 79 | **Retrações**: 13 | **Frentes**: 9 ativas
@@ -297,7 +297,7 @@ bundle_id: bundle:6a0c65a3-84aa-4808-b64e-4bd7d664ba26
 4. **Todo resultado novo recebe ID** na sessão em que é obtido
 5. **Format**: Claims = `C-NNN`, Retratações = `R-NN`, Fronteiras = `F-NN`, Oportunidades = `O-NN`
 
-## legacy/brain/.research/STATE.md
+## fontes-legadas/brain/.research/STATE.md
 
 # STATE — Snapshot Completo do Laboratório
 # Última atualização: 2026-05-17
@@ -370,7 +370,7 @@ obsidian/
 ├── data/brain.db   ← 💾 SQLite — grafo sincronizado com REGISTRY.md
 └── index.html      ← 🌐 Dashboard visual (Segundo Cérebro)
 
-## legacy/brain/.research/RETRACTIONS.md
+## fontes-legadas/brain/.research/RETRACTIONS.md
 
 # RETRACTIONS — Append-Only (NUNCA deletar linhas)
 # Formato: R-NN | data | claim original | motivo | evidência
@@ -402,7 +402,7 @@ tipo_documento: governanca.constituicao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-29
 ---
 
 # Manifesto da Arquitetura Documental de Pesquisa
@@ -489,8 +489,9 @@ parcial deve atingir uma clausula, nunca derrubar por conveniencia o documento i
 
 ## 6. Contrato dos papeis
 
-- **montador-contexto:** seleciona e congela contexto; nao pesquisa nem decide merito;
-- **agente-cientifico:** executa apenas a tarefa do bundle; nao integra nem promove;
+- **agente-cientifico:** na etapa 0 seleciona e congela o contexto; da etapa 1 em diante
+  executa apenas a tarefa do bundle que congelou; nao integra nem promove. O papel
+  `montador-contexto`, que fazia a etapa 0 ate 2026-08-25, foi aposentado nele;
 - **revisor-critico:** ataca o merito da entrega e mede a distancia entre o medido e o
   concluido; nao integra, nao promove e nao propoe a tese substituta;
 - **revisor-integrador:** valida proveniencia, semantica e conformidade; e o unico que
@@ -786,7 +787,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Estados canônicos e eixos independentes
@@ -852,6 +853,18 @@ candidata_original | originalidade_aprovada`
 
 Somente decisão humana autorizada após busca de precedência pode registrar
 `originalidade_aprovada`. Busca sem resultado não prova originalidade.
+
+**Referente:** o eixo classifica **o documento que carrega o campo** — como aquele
+artefato foi produzido (extração verbatim, reconstrução independente, síntese candidata a
+original) —, nunca a originalidade do enunciado, fórmula ou fato de que o documento trata.
+Quando o que precisa ser registrado é a precedência do OBJETO (por exemplo, "este teorema já
+era conhecido antes deste documento existir"), essa afirmação vai em prosa no corpo do
+documento, com fonte citável, e não neste campo. Um par de documentos que descreve o mesmo
+objeto (uma medição e uma nota de precedência sobre ela, por exemplo) pode legitimamente
+divergir neste campo, porque cada um está classificando a própria produção, não o objeto
+comum. Ambiguidade medida em `OP-270`: dois documentos do par `MED-C093`/`PREC-C093` usavam
+o campo com referentes diferentes — um sobre a própria produção, outro sobre o enunciado —
+sem que a norma declarasse qual dos dois era o certo.
 
 ## `estado_publicacao`
 
@@ -923,9 +936,11 @@ mesma máquina escrita em português, e divergir dela é defeito **desta** seç�
 
 ## `fase` de propriedade durante migração
 
-`legado | preparada | validada | migrada | legado_projetado | encerrada`
+`legado | preparada | validada | migrada`
 
 A fase controla o escritor autorizado da entidade; não altera estado epistemológico.
+Somente `migrada` transfere autoridade para `research/`. Projeção e encerramento de
+consumidores são estados da infraestrutura e não criam fases de propriedade.
 
 ## research/taxonomia/relacoes.md
 
@@ -1312,7 +1327,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-26
 ---
 
 # Schema canônico de tarefa
@@ -1331,7 +1346,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-<número>
 estado_operacional: criada
-papel: <curador|diretor|planejador|montador-contexto|agente-cientifico|revisor-critico|revisor-integrador>
+papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador|zelador>
 classe: <pesquisa|migracao|plataforma>
 prioridade: <0-9, menor é atendida antes>
 criterio_de_morte: <a medição que faz esta tarefa falhar>
@@ -1412,7 +1427,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Schema canônico de evento operacional
@@ -1434,7 +1449,7 @@ gerado_por: sistema-operacional
 evento_id: <UUID do evento>
 tarefa_id: T-<número>
 sequencia: <inteiro positivo>
-tipo_evento: <tarefa.criada|tarefa.transicao>
+tipo_evento: <tarefa.criada|tarefa.transicao|tarefa.reescopo>
 ocorrido_em: <ISO-8601>
 hash_anterior: <SHA-256|null>
 hash: <SHA-256 do evento normalizado sem este campo>
@@ -1451,6 +1466,20 @@ Exigir `titulo`, `papel`, `objetivo_sha256` e `instrucoes_sha256`. Deve ser sequ
 Exigir `estado_anterior`, `estado_destino` e motivo no corpo. O estado anterior deve
 ser a redução exata do evento precedente e o destino deve obedecer ao schema de
 tarefa.
+
+## Se `tipo_evento: tarefa.reescopo`
+
+Exigir `estado_operacional: bloqueada`, `ator`, `fonte`, `fonte_sha256`, os digests anterior
+e posterior do objetivo, o digest anterior e o valor posterior do `criterio_de_morte`, e as
+classes anterior e posterior. O evento não muda o estado: restaura contrato recuperável
+somente enquanto a tarefa está bloqueada e ancora a restauração numa fonte congelada cujo
+digest foi conferido. Reescopo sem mudança, sem fonte ou fora de `bloqueada` é recusado.
+
+Em `estado_destino: devolvida`, a ferramenta registra `outbox_sha256` para a outbox inteira
+e `outbox_markdown_sha256` como fotografia estável `caminho=digest` dos Markdown. O primeiro
+impede reentrega sem conserto; o segundo permite que a reentrega atualize `atualizado_em`
+somente nos artefatos que realmente mudaram. Evento antigo sem a fotografia continua
+legível e não recebe inferência retroativa.
 
 ## Integridade
 
@@ -1490,7 +1519,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Protocolo do ciclo de tarefa
@@ -1499,6 +1528,11 @@ Fluxo autorizado:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
 executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
+
+Há uma autoaresta operacional guardada: `montando_contexto → montando_contexto` registra a
+nova posse quando a anterior expirou após 4 horas. Ela preserva o estado e o bundle parcial,
+mas cria evento append-only com o retomador; dentro da janela é recusada. Assim quem assina
+`contexto_pronto` continua sendo quem montou, inclusive depois de abandono e retomada.
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
@@ -1513,18 +1547,20 @@ trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `o
 gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
 conserto, nunca por transição.
 
-**Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
-executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
-antes de fazer o teste. Quem executou não julga o mérito nem atesta o rito do que produziu; e
-quem deu o parecer de mérito não atesta a conformidade — dois pareceres do mesmo ator são um
-parecer escrito duas vezes. As duas últimas exclusões mantêm mérito e rito em atores
-diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O fluxo confere nas duas
-pontas: na transição e na seleção do despertar.
+**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
+mérito nem atesta o rito do que produziu; quem deu o parecer de mérito não atesta a
+conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes; e quem julgou
+não volta a executar, o que inclui **montar** o bundle do conserto. As duas primeiras mantêm
+mérito e rito em atores diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O
+fluxo confere nas duas pontas: na transição e na seleção do despertar.
 
-Duas exclusões **não** são impostas, e é decisão, não esquecimento: montador × crítico e
-montador × integrador. Exigi-las num quadro pequeno de atores deixaria tarefa sem ninguém que
-pudesse movê-la, que é a falha que `bloqueada` existe para não repetir. A que importa —
-montador × executor — é a única em que o mesmo ator escolheria e usaria o próprio contexto.
+**A exclusão montador × executor não existe mais**, e não foi esquecimento: em 2026-08-25 a
+montagem virou a etapa 0 do papel que executa, e exigir atores distintos deixaria toda tarefa
+sem ninguém que pudesse movê-la — a falha que `bloqueada` existe para não repetir. O que ela
+protegia ("escolher a prova antes de fazer o teste") passou a ser garantido por prova escrita
+em vez de por separação: o bundle congela por digest antes de a medição começar,
+`prova-contexto.md` registra o que ficou de fora, e o crítico julga a seleção de fontes junto
+com o resultado. A troca está declarada em `PAPEIS.md` §8.
 
 Ela **não** produz um segundo ataque ao mérito: o integrador confere rito, e o papel dele
 proíbe julgar mérito. A condição 3 é um refutador só, por decisão registrada em `DEC-005`.
@@ -1544,9 +1580,22 @@ só apareceram ao rodar; cada uma custou uma falha.
 ### 1. Monte o bundle DEPOIS de `montando_contexto`, nunca antes
 
 O bundle congela uma cópia de `tarefa.md`. Como `tarefa.md` é projeção da cadeia de eventos,
-**toda transição o reescreve** — e invalida o hash congelado.
+**toda transição o reescreve**. A prova separa por isso dois pins:
 
-Montar logo após `create` produz, na transição seguinte:
+- `tarefa_sha256` autentica os bytes da fotografia `bundle/tarefa.md`;
+- `tarefa_contrato_sha256` autentica o contrato, excluindo somente `estado_operacional` e
+  `atualizado_em`, que são projeção da cadeia e não instrução de trabalho.
+
+Na leitura de bundle antigo, que ainda não declara o segundo campo, a porta autentica primeiro
+o `tarefa_sha256` contra a fotografia e então deriva dela o mesmo digest de contrato. Assim uma
+segunda volta não exige forjar ou regravar o bundle, mas mudança de identidade, papel, objetivo,
+instruções ou critério de morte continua fechando a porta (`OP-157`, `OP-273`, `OP-420`).
+
+Montar logo após `create` continua sendo ordem errada: o manifesto de montagem fixa a
+fotografia bruta do estado em que o plano foi produzido, e `build` recusa se essa fotografia
+mudar antes da publicação.
+
+Antes da separação dos pins, a transição seguinte também produzia:
 
 ```
 [BUNDLE_NOT_READY] Hash da tarefa diverge para T-NNN.
@@ -1600,17 +1649,259 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-09-01
 ---
 
 # Papel: agente-cientifico
 
-Executa **uma** tarefa, dentro de `research/tarefas/T-NNN/`. Todo o contexto vem no
-bundle: não pesquisa o repositório, não abre caminhos externos, não usa rede e escreve
-apenas na `outbox/` autorizada. Se faltar informação, **devolve a tarefa** — não recompõe
-contexto por iniciativa própria.
+Executa **uma** tarefa, dentro de `research/tarefas/T-NNN/`, e **monta o próprio bundle
+antes** — a montagem é a etapa 0 deste papel, não um papel à parte. Depois que o bundle é
+congelado, todo o contexto vem dele: não pesquisa mais o repositório, não abre caminhos
+externos, não usa rede e escreve apenas na `outbox/` autorizada. Se faltar informação
+**depois do congelamento**, devolve ou bloqueia a tarefa — não alarga o bundle por
+iniciativa própria.
 
-Este arquivo é tudo que você precisa para executar. Não procure norma fora dele.
+Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
+
+> **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
+> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
+> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+
+## 0. Montagem — antes de existir bundle
+
+Durante a etapa 0 você é o **único** papel autorizado a percorrer o projeto completo. Essa
+autorização vale só aqui, e termina no instante em que o bundle é congelado. Da etapa 1 em
+diante, ler fora do bundle é violação de escopo.
+
+A separação que a etapa 0 custou está declarada, não esquecida: você escolhe as próprias
+fontes. O que sustenta a honestidade dessa escolha não é um segundo ator, é **prova
+escrita** — o digest que congela o bundle antes de você medir qualquer coisa, o
+`prova-contexto.md` que registra o que ficou de fora e por quê, e a **pergunta 10** do
+`revisor-critico` (§2 do papel dele), que lê essa lista de exclusões e pergunta se alguma
+delas mudaria a conclusão. Escolher a prova depois de ver o teste continua sendo o vício que
+isto tudo existe para impedir; agora quem o impede é o registro, e ele só funciona se você
+congelar antes de medir.
+
+**Você não monta tarefa que julgou.** O código recusa a entrada em `montando_contexto` para
+quem abriu o mérito, fechou o mérito, devolveu por defeito formal ou bloqueou pelo rito
+desta mesma tarefa — em qualquer volta. E quem assina `contexto_pronto` tem de ser quem
+entrou em `montando_contexto`: assinatura de terceiro apagaria a proveniência da seleção, que
+é justamente o controle que restou.
+
+### 0.1 Resolva a propriedade antes de ler qualquer fonte
+
+Consulte [[research/migracao/propriedade.md]] e determine **uma** origem autorizada por
+entidade:
+
+| fase | quem é autoritativo |
+|---|---|
+| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `migrada` | `research/` |
+
+Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
+é dual-write — o defeito que esta arquitetura existe para impedir.
+
+**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
+permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
+autoritativo com certeza. Mas o caminho pedido tem de estar na raiz legada. Caminho fora de
+lá, para entidade não registrada, reivindica autoridade do lado `research/` sem registro
+algum: aí a referência é **não resolvida** e bloqueia a montagem (`OP-025`, depois de a
+montagem de `T-032` parar por isto).
+
+Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
+vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
+do digest que **você** registra na montagem.
+
+Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
+`HASH_MISMATCH`. Quando a deriva for legítima, rode
+`node research/ferramentas/montar-contexto.js refresh --manifest <manifesto-montagem.md>
+--project-root <raiz>` e confira os hashes reportados antes do `build`. O comando atualiza
+somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
+Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
+
+**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
+se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
+manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
+declarada, e nunca prova que o documento histórico não existiu.
+
+Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+`caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
+(`OP-317`, `OP-414`).
+
+### 0.2 Portão de precedência — antes de montar tarefa que afirme novidade
+
+Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
+uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
+
+Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rodar o portão:
+
+1. derive candidatos do `objetivo`, do `criterio_de_morte` e das linhas de claim ou
+   retratação consultadas — identificadores, constantes, símbolos e substantivos técnicos;
+2. registre a lista efetivamente executada, não a lista pretendida. Normalize Unicode e
+   compare também as grafias ASCII e LaTeX pertinentes. Se a consulta passar por JavaScript
+   ou shell, publique a serialização (`JSON.stringify`) e os code points: uma barra perdida
+   por escape muda a consulta sem produzir erro;
+3. use controles positivos nomeados: a mesma receita precisa reencontrar ao menos um caso
+   conhecido de cada classe de grafia que declara cobrir. Controle que não reaparece invalida
+   o negativo;
+4. escreva o denominador correto. Resultado de lista manual é **"zero hits para estas
+   consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
+   Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
+   sobre a população declarada.
+
+Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
+não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
+
+Execute a busca por `node research/ferramentas/portao-precedencia.js buscar`, passando cada
+consulta em `--termo`, cada arquivo ou diretório em `--em` e pelo menos um caso conhecido em
+`--controle TERMO::ARQUIVO` para cada classe de grafia coberta. A ferramenta normaliza
+Unicode/ASCII/LaTeX, publica consulta efetiva e code points, falha se algum arquivo não for
+UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
+
+- tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
+- tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
+  `<ID>`", e o bundle diz isso explicitamente;
+- as consultas registradas dão **zero hits** → registre consultas, raízes e controles.
+  Ausência de precedente **não** foi estabelecida e não prova originalidade.
+
+Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
+**conservadora** — a que não promove.
+
+### 0.3 O que entra no bundle
+
+Em `research/tarefas/T-NNN/bundle/`:
+
+- `tarefa.md` — objetivo único e verificável;
+- `papel.md` — o arquivo do papel que vai executar, integral;
+- `instrucoes.md` — escopo, entradas, saídas, permissões, critérios de aceitação;
+- `contexto.md` — o contexto integral, já resolvido;
+- `prova-contexto.md` — como o contexto foi obtido e o que foi excluído;
+- `manifesto.md` — hashes, origem (`legacy`/`research`), exclusões, referências não
+  resolvidas;
+- `arquivos/` — cópias **congeladas** das fontes;
+- a allowlist da `outbox/`.
+
+Antes de citar por caminho um script de `legacy/` em `instrucoes.md`, confira se
+`research/evidencias/` já tem sucessor declarado (comentário de cabeçalho do tipo "sucessor
+de..."). Ferramenta legada nomeada sem essa checagem propaga defeito já registrado: o gate de
+tautologia foi citado pela versão superada (que mede se uma **coluna do dataset** é polinômio
+em `p`, não se a **fórmula candidata** vale fora dos primos) depois de `OP-004` já ter aberto a
+sucessora (`detector-tautologia-v2.js`, `T-013`) — em `OP-346`, medido em `T-095`, isso exigiu
+correção manual dentro do próprio `instrucoes.md` porque a checagem não tinha norma escrita
+para valer da próxima vez.
+
+Critério de aceitação manda **medir**, nunca concordar com uma conclusão pré-gravada. Se a
+montagem obtém zero por lista, parser, janela ou amostra, o critério preserva o denominador e
+pede ao executor que tente refutar o zero fora do instrumento: por exemplo, “confira se há
+declaração em prosa não reconhecida”. É proibido pedir “declare o zero como verdade
+conferida”. Critério e entrega repetindo a mesma afirmação não são duas evidências.
+
+A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
+ou bloqueada — e isso é falha da sua montagem, não do bundle.
+
+Quando `instrucoes.md` manda ler a largura final de um bracket (busca por seção áurea ou
+equivalente) como barra de erro do minimizador, confira antes que a busca **para** acima do
+piso aritmético do tipo usado — `double` tem `eps ≈ 2.22e-16`, e um bracket que contrai até aí
+não mede a função, mede ruído de arredondamento comparando consigo mesmo. Nesse regime a
+incerteza real do minimizador está em outro lugar: concordância entre pares que rodam sobre
+dados bit-idênticos, ou a curvatura da bacia (`CV ≈ c·(alpha-alpha_min)² + ruído`, resolução
+esperada `sqrt(eps·CV/c)`). Publicar a largura do bracket como precisão nesse regime erra por
+várias ordens de grandeza (`OP-339`, medido em `T-093`: bracket `1.110e-16`, incerteza real
+`~2e-9`, sete ordens de diferença) — a mesma doença de `OP-330`/`OP-331` com o sinal invertido:
+lá a tolerância era grossa demais para o passo da grade, aqui a precisão publicada é fina
+demais para o que o instrumento resolve.
+
+Fonte sob `research/tarefas/T-NNN/outbox/` passa por uma porta própria, independente da
+extensão. Se a tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável e pode
+entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa declarar
+`origem_estado` igual ao estado atual: isso registra que você decidiu congelar uma fotografia
+mutável. O `build` recusa declaração ausente ou envelhecida; mudança de estado entre plano e
+build exige nova conferência, nunca atualização silenciosa.
+
+Fonte que existe no disco no instante da montagem e não entra no bundle cai obrigatoriamente
+em `Exclusões`, com motivo escrito — nunca fica de fora sem registro nenhum. Vale em especial
+para série de arquivos do mesmo padrão de nome (ex.: `research/projecoes/retrospectiva-*.md`):
+se você incorpora um intervalo da série, todo arquivo do mesmo padrão presente no disco e não
+incorporado tem de aparecer em `Exclusões` — mesmo que a exclusão seja em bloco, para a série
+inteira, com um único motivo. `Exclusões` pode nomear uma classe inteira ("séries e projeções
+do experimento original", por exemplo); o que não pode é a ausência silenciosa. Sem isso, as
+três tabelas de `prova-contexto.md` afirmam, por construção, que a série termina onde a
+montagem parou de olhar — e não onde ela de fato termina (`OP-367`, medido em `T-072`: bundle
+montado em 24/ago listava `RETRO-2026-08-12` a `RETRO-2026-08-19` em `Fontes incorporadas`, e
+nenhuma das três tabelas mencionava `retrospectiva-2026-08-20.md` nem `-21.md`, que já
+existiam no disco havia três e quatro dias — o executor validou o alarme contra uma série que
+a prova de contexto fingia terminar cinco dias antes de quando ele de fato trabalhou).
+
+**Afirmar ausência sobre um arquivo que a própria montagem já hasheou exige a busca que a
+sustenta (`OP-451`).** Uma linha de `Referências não resolvidas` que declare um dado "não
+publicado em fonte nenhuma" ou equivalente, quando esse mesmo arquivo já está listado com
+`sha256` em `Fontes incorporadas` ou em `Dados transcritos`, não pode ficar em afirmação nua:
+nomeie a seção buscada dentro do arquivo, ou a contagem que a confirma — do jeito que
+"zero ocorrências em nove arquivos" e "zero linhas em 691" já fazem em outras linhas do mesmo
+documento. Medido em `T-113`: `prova-contexto.md` declarou "não publicada em fonte nenhuma"
+sobre a cobertura mediana da grade secundária, e essa mediana estava publicada algumas linhas
+abaixo, no mesmo `varredura_w.txt` que a montagem tinha acabado de ler, transcrever e
+hashear (`RC-T-113` achado 3). A montagem tinha o arquivo aberto; a afirmação de ausência não
+tinha busca por trás.
+
+### 0.4 Critério de morte no bundle
+
+Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
+hipótese ser abandonada, e quantas tentativas antes de pivotar. Critério escrito depois de
+ver o resultado não é critério.
+
+Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
+≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
+reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
+
+**Portão de calibração não mistura valor com tempo.** Uma banda de tempo construída sobre
+corridas anteriores (`870,1 s`–`954,2 s`, por exemplo) não separa "implementação mais rápida
+ou mais lenta" de "implementação que mede outra coisa" — e uma terceira implementação
+**correta** pode cair fora da banda sem que o portão saiba dizer isso, especialmente quando as
+corridas de referência vêm de máquinas ou condições de carga não comparáveis entre si (`OP-349`,
+medido em `T-068`: implementação `2,4×`–`2,6×` mais rápida que a banda devolveu o mesmo valor
+verificado por rota independente, e o portão reprovou por tempo mesmo assim). O portão de
+calibração testa **valor** (pass/fail) e reporta **tempo** à parte, como número informativo, não
+como segunda condição de aprovação — a menos que as corridas de referência estejam declaradas
+na mesma máquina, mesma carga e mesma linha de compilação, condição que raramente se sustenta
+entre entregas separadas por dias.
+
+### 0.5 Conflito é objeto, não obstáculo
+
+Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
+**bloqueiam** a montagem. Registre o conflito explicitamente; não o omita para tornar a
+própria tarefa executável — e a tentação aqui é maior que era, porque quem monta agora é
+quem quer executar.
+
+Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
+**falha** e exige decomposição explícita da tarefa, que é do `diretor`. **Nunca trunque
+silenciosamente** — um bundle truncado produz execução que parece completa e não é.
+
+Critério de morte que usa esse limite nomeia a grandeza da ferramenta: **`totalBytes`
+comparado ao teto**, não “corpo do lote”, soma da coluna de fontes nem tamanho final do
+diretório. `prova-contexto.md` publica a decomposição regenerável: tarefa, papel congelado,
+manifesto de montagem, instruções e fontes congeladas. A soma desses cinco componentes é o
+único valor que o portão compara ao limite.
+
+### 0.6 Nunca, na etapa 0
+
+- formular conclusão científica ou escolher a hipótese enquanto monta;
+- executar experimento ou editar artefato científico;
+- omitir conflito para destravar a própria montagem;
+- alargar o bundle depois de congelá-lo;
+- integrar entrega;
+- escrever simultaneamente em fila e projeção.
+
+### 0.7 Saída da etapa 0
+
+`operacao.manifesto_contexto` válido, com o bundle congelado por digest. Só então a tarefa
+transiciona para `contexto_pronto`, e só então começa a etapa 1.
+
+A transição para `contexto_pronto` é **assinatura**, não trabalho: o congelamento inteiro
+acontece dentro de `montando_contexto`. Por isso é `montando_contexto` que exige `--ator` e
+barra o julgador — barrar só na assinatura deixaria o bundle já escolhido.
 
 ## 1. Aceite — antes de tocar em dado
 
@@ -1622,6 +1913,13 @@ Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados 
 produz resultado utilizável.
 
 ## 2. Hipótese antes de código
+
+Comparação de código copiado **verbatim** usa o extrator canônico
+`research/ferramentas/extrair-declaracao-js.js`; não copie para a outbox um contador local de
+chaves, parênteses ou colchetes. O extrator ignora comentários, strings, templates e regex ao
+achar o fim da declaração e compara os bytes originais do trecho encontrado. Se uma forma de
+declaração não for reconhecida, registre-a como não auditada e abra oportunidade — não declare
+igualdade por inspeção nem deixe o leitor correr até o fim do arquivo.
 
 Nenhum experimento relevante começa sem isto escrito:
 
@@ -1647,6 +1945,18 @@ Todo programa novo **começa** conferindo tabela conhecida, e a verificação ap
 Falhou qualquer verificação, **nenhum resultado daquele programa vale**. Corrija antes de
 interpretar. A regra existe porque um crivo rodou 29 experimentos sem nunca ter sido
 conferido contra valor tabelado.
+
+**Grandeza nova ancorada contra tabela de grandeza antiga: declare o que o ancoramento
+exercita (`OP-447`).** Se a entrega introduz uma grandeza nova `f` (por exemplo
+`Q = P75/P25`) e reaproveita, como ground truth, uma tabela publicada para uma grandeza
+antiga `g` (por exemplo `A = max/min`), "N de N células conferem" só valida `f` se `g`
+depender dos mesmos argumentos que `f` lê. `A = max/min` é função de duas observações
+extremas; `Q = P75/P25` é função do interior — conferir `A` não toca no que `Q` lê, e "21 de
+21" pode ler como validação forte sem validar nada do objeto novo (medido em `RC-T-107`: uma
+perturbação de 17% num valor interior deixa `A` e o ancoramento intactos e move `Q` o
+bastante para mudar o argmax da grade). Antes de publicar o ancoramento, pergunte: existe
+perturbação da entrada que mova `f` e deixe `g` fixa? Se existir, diga isso ao lado do número
+de células conferidas — o ancoramento cobre a leitura antiga, não a nova.
 
 ## 4. Controles obrigatórios
 
@@ -1679,6 +1989,20 @@ obtida. Comparação usa a mesma entrada, máquina, configuração e métrica. R
 surpreendente manda verificar erro de implementação, benchmark injusto, aquecimento/cache
 e concorrente subótimo — antes de documentar.
 
+**Tempo de parede de outra sessão não é denominador (`OP-440`).** Esta máquina roda três
+agendas autônomas que dividem os mesmos núcleos, e nada nelas garante exclusividade. Um
+tempo de parede medido hoje pode divergir por um fator (não uma porcentagem) do mesmo
+código medido noutra sessão só por causa da carga concorrente — medido em
+`research/tarefas/T-100/outbox/resultado.md` §5: `4,4916x` de parede sobre o mesmo script
+(`sha256` conferido) em duas sessões, `2,11` núcleos efetivos de 12 pedidos num `Pool`.
+Quando publicar tempo absoluto que servirá de base de custo para outra tarefa: (a) declare o
+estado da máquina no momento da medição (`%CPU` e memória livre, o mínimo que
+`Get-CimInstance`/`top` já dá sem instrumentação nova); (b) publique
+`segundos_cpu_somada / segundos_parede` ao lado da parede — é o número que torna a
+contenção visível; um valor bem abaixo do teto de processos pedido é sinal de máquina
+disputada, não de código lento. Sem os dois, o número é parede-de-uma-sessão-só e quem lê
+não distingue "o código ficou mais lento" de "a máquina estava ocupada".
+
 ## 6. Todo número cita sua fonte
 
 Cada valor que você registra nomeia (a) o script que o gera e (b) a **quantidade exata**
@@ -1688,6 +2012,26 @@ algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
 
 Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
 documentais reais tinham a mesma anatomia: código certo, documentação errada.
+
+**Digest de artefato textual novo usa LF.** Para arquivo versionado sob a política
+`* text=auto eol=lf` de `.gitattributes`, normalize `CRLF → LF` antes de calcular e
+publicar `sha256`, e declare a convenção ao lado do valor. Assim o pino confere com os bytes
+que um checkout limpo entrega. Arquivo marcado `-text` e binário continuam usando os bytes
+brutos; não normalize esses casos. Pino histórico em CRLF não se reescreve: recebe errata
+datada com os dois digests e a indicação de qual é reproduzível pelo checkout.
+
+## 6.5 Comando de proveniencia nao passa por shell
+
+Ao automatizar Git por Node, passe programa e argumentos separadamente com
+`execFileSync("git", [argumentos...])` ou `spawnSync`. Nao use `execSync("git ...")` para
+revisoes que contenham `^`: no Windows, `cmd.exe` consome o acento circunflexo como escape,
+e `git show SHA^:arquivo` pode virar `git show SHA:arquivo` com `exit=0`, fabricando um
+"antes" identico ao "depois".
+
+Gerador de antes/depois tambem aborta quando as duas versoes sao identicas, salvo quando a
+igualdade e o objeto explicitamente pre-registrado. Obter o SHA do pai por extenso antes da
+leitura e uma alternativa valida. A regra vale para evidencia de proveniencia; nao muda o
+objeto cientifico nem autoriza leitura fora do bundle.
 
 ## 7. Anomalia não se silencia
 
@@ -1709,14 +2053,32 @@ como evidência contra a hipótese.
 Preserve limitações e o que ficou fora do escopo. Não promova a própria conclusão: quem
 julga mérito é o `revisor-critico`, quem integra é o `revisor-integrador`.
 
-## 9. Faltou contexto: devolva com ponto-alvo
+Feche toda entrega respondendo: **a estrutura abstrata deste resultado se aplica a outra
+frente?** Responda `sim` ou `não`. Se sim, registre a estrutura abstrata, as frentes
+candidatas, o custo real de testar e o risco de falsa analogia. Transferência gera hipótese,
+não prova. Se não, uma frase com a razão basta.
 
-Não invente e não saia procurando. Devolva declarando **onde está**, **onde precisa
-chegar** (o que exatamente desbloqueia), **o que já tentou** e **que tipo de ajuda falta** —
-dado, decisão de escopo, ou fonte ausente do bundle.
+## 9. Faltou contexto na etapa 1: devolva com ponto-alvo
+
+Não invente, e não volte a procurar no repositório — a etapa 0 acabou quando o bundle
+congelou. Devolva declarando **onde está**, **onde precisa chegar** (o que exatamente
+desbloqueia), **o que já tentou** e **que tipo de ajuda falta** — dado, decisão de escopo,
+ou fonte ausente do bundle.
 
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
+
+### 9.1 Ao receber devolução formal
+
+A devolução vincula o **defeito demonstrado**, não uma redação sugerida. Reproduza o
+comando ou confira a evidência antes de editar. Se a sugestão contrariar a medição, não
+publique o erro: corrija o defeito que a evidência sustenta e declare no motivo da reentrega
+a divergência, o comando e o resultado.
+
+Faixa autenticada por `sha256` e pré-registro congelado não se reescrevem depois do
+resultado. Quando o defeito estiver dentro dela, preserve os bytes e registre a correção
+como errata datada fora da faixa. Recalcular o hash depois da medição apagaria justamente o
+controle que ele autentica.
 
 ## 9.5 Propor tarefa e oportunidade
 
@@ -1741,9 +2103,24 @@ seguir investigando seria.
 Não julgue o que propôs. Proposta recusada pelo revisor não volta para discussão nesta
 tarefa.
 
+## 9.6 Artefatos reprodutíveis opcionais
+
+Quando a execução produzir código ou tabelas necessários para regenerar a evidência, grave-os
+na outbox. O papel autoriza, como saídas opcionais, somente estes padrões tipados:
+
+- `outbox/codigo/*.js`, `outbox/codigo/*.py`, `outbox/codigo/*.cpp` e
+  `outbox/codigo/*.sh`;
+- `outbox/tabelas/*.txt`, `outbox/tabelas/*.csv`, `outbox/tabelas/*.tsv` e
+  `outbox/tabelas/*.json`.
+
+O `*` substitui um único nome de arquivo, nunca um diretório. A tarefa também pode ampliar
+`outbox_opcional` com caminhos concretos previstos na montagem. Saída opcional é autorizada,
+mas não é cobrada para entregar quando o experimento legitimamente não a produz.
+
 ## 10. Nunca
 
-- reconstruir contexto global ou consultar fonte fora do bundle;
+- consultar fonte fora do bundle **depois de congelá-lo**: na etapa 1 o bundle é o mundo,
+  e reabrir o repositório para tapar um buraco é refazer a etapa 0 já vendo o resultado;
 - alterar objetivo, critério ou escopo depois de aceitar;
 - promover claim, integrar a própria entrega ou emitir decisão estratégica;
 - criar preprint, compilado ou documento com linguagem definitiva antes da revisão crítica;
@@ -1760,7 +2137,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-08
 ---
 
 # Papeis da Nova Arquitetura
@@ -1833,7 +2210,8 @@ filtrando e propondo mataria as propostas especulativas.
 
 - formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
 - traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada, e tarefa em que dois atores bateram no mesmo muro;
+- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
+  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
 - registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
 - extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
 
@@ -1851,34 +2229,37 @@ Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e
 lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 [[research/governanca/papeis/diretor.md]].
 
-## 4. Montador de contexto — `montador-contexto`
+## 4. Agente cientifico — `agente-cientifico`
 
-### Faz
+Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
+nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
+decisao do dono. A etapa continua inteira; o que mudou e quem a executa, e o ganho e uma
+rodada de despertar por tarefa em vez de duas.
 
-- recebe uma tarefa candidata;
-- resolve IDs e caminhos;
-- aplica precedencia normativa;
-- coleta somente o contexto necessario;
-- registra conflitos e leitura conservadora;
-- congela fontes com digest;
-- emite bundle e handoff.
+**A medicao que foi citada na hora da decisao nao a sustentava, e isso esta registrado aqui
+de proposito.** Alegou-se "12 tarefas paradas em `contexto_pendente` contra zero em
+`contexto_pronto`". As 12 tinham sido despejadas ali por um ato administrativo unico, em 2,2
+segundos, duas horas antes da leitura — saida em bloco do congelamento de `OP-378`, nao
+espera por montador. E o ledger completo diz o contrario do que se concluiu:
+`contexto_pronto`, que E o estado de handoff, tem 100 passagens com **mediana de 24
+minutos**; `contexto_pendente` tem mediana de 4 minutos com cauda longa alimentada por
+criacao em lote. O zero em `contexto_pronto` e o que uma fila de prioridade estrita produz
+por construcao — aquela faixa e drenada antes de qualquer montagem nova comecar.
 
-### Nunca faz
+A decisao fica de pe pelo motivo que sobra: **uma ordem por tarefa em vez de duas**, com
+quadro de 4 a 5 atores por dia. O que nao fica de pe e a afirmacao de que o handoff era o
+gargalo medido.
 
-- formular conclusao cientifica nova;
-- executar experimento;
-- editar artefato cientifico;
-- omitir conflito para tornar a tarefa executavel;
-- integrar entrega;
-- escrever simultaneamente em fila e projecao.
+### Faz — etapa 0, montagem (era `montador-contexto`)
 
-### Saida
+- resolve IDs, caminhos e propriedade legado/`research` antes de ler qualquer fonte;
+- aplica o portao de precedencia normativa por constante e termo exato;
+- coleta somente o contexto necessario, e registra conflito e leitura conservadora;
+- congela as fontes com digest e emite o bundle que ele mesmo vai consumir;
+- **bloqueia** em vez de truncar: conflito, fonte ausente ou teto de contexto param a
+  montagem e viram `bloqueada` mais oportunidade.
 
-`operacao.manifesto_contexto` válido e bundle entregue ao `agente-cientifico`.
-
-## 5. Agente cientifico — `agente-cientifico`
-
-### Faz
+### Faz — etapa 1, execucao
 
 - valida ID e digest do bundle;
 - aceita ou rejeita o contrato antes de executar;
@@ -1886,12 +2267,12 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 - executa exatamente a tarefa;
 - produz outputs, run record, evidencia e manifest;
 - relata anomalias, falhas e limitacoes;
-- entrega ao revisor-integrador.
+- entrega ao revisor-critico.
 
 ### Nunca faz
 
-- reconstruir contexto global;
-- consultar fontes fora do bundle sem devolver a tarefa;
+- alargar o bundle depois de congela-lo: falta de fonte devolve ou bloqueia a tarefa;
+- omitir conflito para tornar a propria tarefa executavel;
 - alterar objetivo, criterio ou escopo;
 - promover claim;
 - emitir decisao estrategica;
@@ -1900,9 +2281,11 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 
 ### Saida
 
-Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
+Bundle congelado (`operacao.manifesto_contexto` valido), artefatos classificados na
+`outbox/` e entrega ao `revisor-critico`. Detalhe em
+[[research/governanca/papeis/agente-cientifico.md]].
 
-## 6. Revisor critico — `revisor-critico`
+## 5. Revisor critico — `revisor-critico`
 
 ### Faz
 
@@ -1918,7 +2301,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
+- revisar entrega que produziu — e produzir passou a incluir montar o bundle dela (secao 8);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -1927,7 +2310,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 `avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
 Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
-## 7. Revisor-integrador — `revisor-integrador`
+## 6. Revisor-integrador — `revisor-integrador`
 
 ### Faz
 
@@ -1949,9 +2332,10 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
 ### Saida
 
-Decisao revisada + evento canonico unico.
+Decisao revisada + evento canonico unico. Detalhe em
+[[research/governanca/papeis/revisor-integrador.md]].
 
-## 8. Dono
+## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
 final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
@@ -1959,48 +2343,67 @@ qualquer momento, sem justificar. O destino das oportunidades da fila e decisao 
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
-## 9. Segregacao minima
+## 8. Segregacao minima
 
 | origem | destino permitido |
 |---|---|
 | curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
-| diretor | montador-contexto (via tarefa criada, com lab declarado) |
-| planejador | montador-contexto (via tarefa criada, a partir da fila) |
-| montador-contexto | agente-cientifico |
+| diretor | agente-cientifico (via tarefa criada, com lab declarado) |
+| planejador | agente-cientifico (via tarefa criada, a partir da fila) |
 | agente-cientifico | revisor-critico |
 | revisor-critico | revisor-integrador |
 | revisor-integrador | superficie canonica |
 | dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
 
-Nenhum papel pula uma etapa por conveniencia.
+Nenhum papel pula uma etapa por conveniencia. A cadeia perdeu um degrau em 2026-08-25, e
+**nao** foi por conveniencia: a etapa continua obrigatoria e no mesmo lugar, mudou de dono.
 
 Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
-exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
-julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
-decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
-combinacao pode. A separacao que importa e por entrega, nao por identidade.
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Em tarefas diferentes,
+qualquer combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
 promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
-(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre montador, executor, critico e
-integrador — os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar
-entrega.
+(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre executor, critico e integrador —
+os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar entrega.
 
 ### As exclusoes que o codigo impoe
 
 | exclusao | onde | por que |
 |---|---|---|
-| executor != montador | transicao para `reivindicada` | quem escolhe as fontes nao mede dentro delas |
 | critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
 | integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
 | integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
+| executor != julgador **ja na montagem** | transicao para `montando_contexto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito. Quatro julgadores contam: quem abriu o merito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
+| quem assina == quem montou | transicao para `contexto_pronto` | sem isto o julgador montava o bundle inteiro em `montando_contexto` e pedia a um terceiro que carimbasse — e `ator_montagem` gravava o carimbador |
 
-Montador != critico e montador != integrador **nao** sao impostas. E decisao declarada:
-exigi-las num quadro pequeno de atores deixaria tarefa sem quem a movesse, que e a livelock
-que `bloqueada` existe para nao repetir.
+### A exclusao aposentada, e o que ficou no lugar
 
-## 10. Melhoria continua
+`executor != montador` foi imposta de 2026-08-12 a 2026-08-25, na transicao para
+`reivindicada`. Ela caiu junto com o papel: com a montagem virando etapa 0 do executor, ela
+barraria toda tarefa e nenhuma andaria — a mesma livelock que `bloqueada` existe para nao
+repetir.
+
+O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
+garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
+congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
+excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado.
+
+Esse terceiro item e o unico que exige alguem fazer alguma coisa, e por um dia ele foi
+ficcao: a norma o afirmava aqui e o documento do `revisor-critico` nao pedia nada disso. Ele
+existe desde 2026-08-26 como a **pergunta 10** de `revisor-critico.md` §2, conferivel contra
+a lista de exclusoes de `prova-contexto.md`. Se essa pergunta sair de la, a troca deixa de
+existir e esta secao volta a mentir.
+
+A troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
+que nao espera por um segundo ator.
+
+As exclusoes montador x critico e montador x integrador deixaram de existir como categoria
+— o montador nao existe. O que as substitui e mais forte, e esta na tabela acima: quem
+julgou nao pode nem montar.
+
+## 9. Melhoria continua
 
 O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
 [[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as
@@ -2012,6 +2415,43 @@ A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
 ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
 confere o fim.
 
+## 10. Zelador — `zelador`
+
+Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
+abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
+decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
+
+### Faz
+
+- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
+- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
+  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
+- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
+- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
+
+### Nunca faz
+
+- julgar merito — item que pede decidir se um resultado se sustenta, promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
+  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- consertar a propria entrega de outra rodada;
+- fechar item sem tocar no arquivo.
+
+### O que roteia para ele
+
+Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
+`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. Sem alvo declarado nao e achado, e suspeita.
+
+### Saida
+
+Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
+[[research/governanca/papeis/zelador.md]].
+
 ## research/migracao/MAPEAMENTO-LEGADO.md
 
 ---
@@ -2020,7 +2460,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-31
 relacoes:
   substitui:
     - '[[research/taxonomia/aliases-legado.md]]'
@@ -2216,6 +2656,27 @@ todos os números acima:
    classificar o artefato; **insuficiente** para julgar se a conclusão se sustenta. Nenhum
    número desta tabela é evidência sobre mérito científico.
 
+## 7. Convenção da coluna `Evidência` do `REGISTRY.md` legado
+
+Medido em `fontes-legadas/brain/REGISTRY.md` (`OP-202`): a coluna `Evidência` do cabeçalho
+`| ID | Claim | Status | Evidência | Data |` é usada com **dois sentidos opostos**, e nada
+no arquivo declara qual vale onde.
+
+- **Linhas `✅` (aprovadas):** a célula carrega suporte ao texto da coluna `Claim` —
+  contagens, nomes de programa, número de testes.
+- **Linhas `❌`/`⚠️` (não-aprovadas):** a célula carrega a evidência **do status**, isto é, a
+  razão da reprovação ou da ressalva — nunca suporte ao `Claim`. Verbatim, as quatro linhas
+  `❌`: `C-004` linha 92 (`Red team: β=1.38, depois k log k`), `C-012` linha 100 (`3 somas
+  comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH`), `C-034` linha 154
+  (`Drift ln(x) + confirmation bias`), `C-046` linha 169 (`π-li dominado por zeros`).
+
+Ler a célula de uma linha `❌`/`⚠️` como se fosse suporte ao `Claim` produz leitura invertida:
+foi o que aconteceu com a linha 101 (`C-013`, status `⚠️`, célula `Drift residual é
+logarítmico`) — lida por engano como citação de suporte que se autoinvalida, quando sob esta
+convenção ela é apenas o motivo do `⚠️`. Antes de julgar mérito de uma linha não-aprovada,
+confira o `Status` primeiro: a célula `Evidência` responde "por que este status", não "o que
+sustenta este claim".
+
 ## research/schemas/cabecalho.schema.md
 
 ---
@@ -2363,7 +2824,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-09-01
 ---
 
 # Papel: planejador
@@ -2386,17 +2847,70 @@ já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
 Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
 como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
 
-## 2. As cinco perguntas antes de aceitar
+## 2. As seis perguntas antes de aceitar
 
-1. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
-   é tarefa — é opinião com cronograma.
-2. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
+1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
+   aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
+   a originou já fornecem. Se essa evidência já satisfaz o sucesso por construção, ou já torna
+   impossível a morte no domínio declarado, devolva para reformulação: executar não vai decidir
+   o que o contrato promete decidir. Isso é conferir consistência do contrato, não julgar mérito.
+   Quando houver modelo nulo, o contrato também declara antes do congelamento um **limiar de
+   vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
+   poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
+2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
+   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
+   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
+   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
+   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
+   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
+   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
+   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
+   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
+   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
+   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
+   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
+   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
+   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
+   o herdou intacto (`OP-226`, medido em `T-047`).
+   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
+   devolve a partir de um índice discreto, não de uma função contínua), confira que a
+   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
+   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
+   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
+   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
+   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
+   quantum de leitura do instrumento.
+   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
+   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
+   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
+   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
+   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
+   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
+   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
+   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
+   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
+   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
+   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
+   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
+   de fato.
+   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
+   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
+   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
+   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
+   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
+   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
+   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
+   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
+   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
+   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
+   ajuste.
+3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
-3. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
+4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
    a fila crescer sem o trabalho andar.
-4. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
+5. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
    vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
-5. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
+6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
    Fatie antes de criar.
 
 Duas respostas negativas bastam para recusar.
@@ -2407,7 +2921,13 @@ Duas respostas negativas bastam para recusar.
   quem a atravessa é o `revisor-integrador`. Você cria investigação e conserto;
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
-- **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
+- **criar sem olhar o tamanho da fila.** O teto automático de 12 foi **desligado por
+  decisão do dono em 2026-09-01** (`planejar.js`, `TETO_PADRAO = Infinity`): ele passou a
+  segurar trabalho já aprovado — a triagem de 31/ago-01/set deixou 119 oportunidades
+  `aceita`, cerca de dez rodadas de espera, e espera é evidência envelhecendo. O que o
+  teto dizia continua verdade: *fila que só cresce é indistinguível de sistema quebrado*.
+  O que mudou é quem responde por isso — passa a ser seu julgamento, com `plano.vivas` à
+  vista, e não um limite que decide sozinho. Para religar numa rodada: `--teto 12`;
 - **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
@@ -2434,7 +2954,7 @@ frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 cont
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas cinco perguntas. Ele é
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
 
 ## 5. O que você escreve
@@ -2445,7 +2965,31 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 - **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
 - **critério de aceitação** — como se sabe que ficou pronto;
 - **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
-  recusa sem ele.
+  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
+  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
+  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
+  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
+  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
+  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
+  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
+  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
+  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
+  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
+  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
+  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
+  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
+  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
+  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
+  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
+  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
+  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
+  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
+  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
+  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
+  pode sustentá-la ou derrubá-la depois de medida — não antes;
+- **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
+  acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
+  congelado antes da execução; não se escolhe depois de ver o resultado.
 
 Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
 fazendo o adjacente razoável em vez do pedido.
@@ -2551,7 +3095,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-28
 ---
 
 # Papel: diretor
@@ -2643,11 +3187,28 @@ próximo diretor de recomeçar do zero.
 
 ## 6. Suas saídas
 
-- **tarefas**, via `research/ferramentas/planejar.js`, com o lab declarado;
-- **atualização do `lab.md`**: objeto e critério de encerramento quando faltarem, e novas
-  linhas em "técnicas descartadas" quando uma tarefa falhar por técnica;
+Você escreve todas elas em `outbox/propostas.md`, no formato definido por
+`research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
+`oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
+fazem a escrita global com outro ator.
+
+**Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
+emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
+`oportunidades.js criar` e use o `OP-NNN` devolvido na transição. O portão
+`BLOQUEIO_SEM_ACHADO` exige uma oportunidade já existente; `outbox/propostas.md` não produz
+ID antes da confirmação de outro ator. Esta exceção não autoriza o diretor a criar
+oportunidades em nenhum outro caso.
+
+- **tarefas**, com lab, papel, classe e critério de morte declarados;
+- **atualização de lab**: objeto e critério de encerramento quando faltarem, e novas linhas
+  em "técnicas descartadas" quando uma tarefa falhar por técnica;
 - **oportunidades**, quando o que você achou pertence a outro lab ou não é deste ciclo;
-- **proposta de encerramento**, com desfecho e o que foi tentado.
+- **encerramento de lab**, com desfecho e o que foi tentado.
+
+## Saidas opcionais da outbox
+
+- `outbox/propostas.md` — tarefas, oportunidades, atualizações ou encerramentos que outro
+  ator ainda precisa confirmar; ausência significa que a decisão não produziu trabalho novo.
 
 ## 7. Limite
 
@@ -2664,7 +3225,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # Papel: revisor-critico
@@ -2684,7 +3245,7 @@ tal — nunca como endosso.
 Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
 julga o que está escrito, não a intenção.
 
-## 2. As nove perguntas
+## 2. As dez perguntas
 
 1. Existe contraexemplo simples?
 2. O resultado pode ser artefato de implementação?
@@ -2694,7 +3255,9 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
-9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+9. Alguma afirmação de **ausência ou ineditismo** foi feita sem conferir o corpo da fonte —
+   artigo externo ou artefato congelado no bundle — que a sustentaria ou refutaria?
+10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
 
 A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
 *"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
@@ -2703,10 +3266,35 @@ exatamente o que a afirmação mede. A forma que passa declara a profundidade �
 `[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
 corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
 
+Para fonte interna congelada no bundle, o corpo já está disponível: a forma que passa nomeia
+o arquivo e a seção conferida e mostra o comando quando a conclusão é fato do repositório.
+*"Isto não aparece nas fontes"* e *"ninguém havia notado isto"* não passam por impressão ou
+memória; exigem a comparação contra cada fonte que a própria entrega nomeia. Se a fonte
+congelada já registra o fato, a alegação de ausência ou ineditismo é falsa mesmo quando a
+medição nova está correta.
+
 Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
-ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
-que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
-medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
+ausência ou ineditismo carrega ao lado dela a profundidade da leitura externa ou a seção
+interna conferida. Um experimento já mediu a ausência de uma citação que estava no artigo;
+outra entrega reivindicou ineditismo contra uma seção congelada que já declarava o fato.
+Nenhuma das outras oito perguntas pegava isso — elas atacam a medição, e aqui a medição
+estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
+
+### A 10 é nova, e é o controle que substituiu uma separação de atores
+
+Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
+a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
+**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
+foi feita — a separação foi só removida.
+
+Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
+excluído e por quê**, e `bundle/manifesto.md`, que lista as referências não resolvidas.
+Para cada exclusão, pergunte se a conclusão da entrega sobreviveria àquela fonte estar
+dentro. Severidade `bloqueante` quando a exclusão é de fonte que mediria a mesma coisa por
+outro caminho, ou de precedente que tornaria o resultado não-inédito.
+
+O executor montou o próprio bundle sabendo o que queria medir. Isso não é acusação: é a
+razão pela qual a leitura da lista de exclusões deixou de ser opcional.
 
 ## 3. Gate de tautologia — o que erro zero não protege
 
@@ -2822,14 +3410,18 @@ invalida tudo, em parte, ou nada.
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
 
-**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
-Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
-qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
-escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
-quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
-o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
-implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
-entregou; essa o código impõe, e é a que protege o parecer.
+**Você não monta bundle de tarefa que julgou, e o código recusa.** Este parágrafo dizia o
+contrário até 2026-08-25, quando o papel `montador-contexto` foi aposentado: montar virou a
+etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de existir junto
+com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
+(`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
+`contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
+não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
+
+O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
+oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
+escrita (`OP-072`, `OP-125`), para não deixar tarefa sem ninguém que pudesse movê-la num
+quadro pequeno de atores. O que nunca mudou é julgar o mérito do que você mesmo entregou.
 
 Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
 que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
@@ -2861,6 +3453,50 @@ Três perguntas por proposta, e duas negativas bastam para recusar:
 
 **Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
 escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
+
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
 
 ## research/governanca/protocolos/melhoria-continua.md
 
@@ -3027,7 +3663,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Protocolo de Convivencia com o Repositorio Atual
@@ -3055,8 +3691,11 @@ Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E pro
 - exigir que executor atualize Markdown e evento canonico;
 - integrar a mesma entrega pelos dois protocolos.
 
-O registro de migração declara `legado | preparada | validada | migrada |
-legado_projetado | encerrada`.
+O registro de migração declara somente `legado | preparada | validada | migrada`.
+`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
+legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
+fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
+normativa e um portão próprios.
 
 ## 3. Shadow read permitido
 
@@ -3090,9 +3729,10 @@ usou o vocabulario novo.
 
 ## 6. Regra para bundles
 
-O montador pode ler legado; o agente cientifico recebe apenas o bundle e os artefatos
-explicitamente autorizados. Se faltar contexto, ele devolve a tarefa. Nao abre o legado
-para completar por iniciativa propria.
+O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
+a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
+depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
+reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
 
 ## 7. Falha segura
 
@@ -3301,7 +3941,7 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -3309,6 +3949,46 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 
@@ -3348,7 +4028,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -3371,6 +4051,20 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
 - evidência nova sobre oportunidade existente entra **no documento existente**, com data.
   Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
 - o autor da oportunidade **não** preenche `## Decisão`.
@@ -3382,6 +4076,7 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
 ## research/tarefas/T-053/tarefa.md
@@ -3392,13 +4087,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-053
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: nenhuma orbita fechar nos quatro primos, ou toda orbita que fecha ter vetor de coeficientes identicamente zero (o mesmo colapso que matou os 11 candidatos de graus/caudas em T-050) — negativo limpo que encerra a linha vertical de S1.
 criado_em: 2026-08-16T15:06:36.122Z
-atualizado_em: 2026-08-20T05:07:23.123Z
+atualizado_em: 2026-08-26T23:37:13.155Z
 ---
 
 # T-053 — orbitas de D4 sob o estabilizador dos 14 fatores, o pivo que S1-311 declara
@@ -3423,17 +4118,22 @@ tarefa_id: T-053
 papel: agente-cientifico
 prefixo: STV
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # T-053 — S1-311, clausula final: orbitas de D4 sob `G = S4 x C2`
 
 ## 0. Estado de execucao
 
-- **execucao: `inconclusivo`.** Nenhuma das duas metades do criterio de morte disparou, e o
-  criterio de sucesso pre-registrado so e satisfeito sob **uma** das duas leituras possiveis
-  do controle decisivo. As duas leituras discordam sobre 36 dos 256 fechamentos, e a
-  desempate e juizo de merito — nao meu. Detalhe em §8.
+- **execucao: `passou`.** Nenhuma das duas metades do criterio de morte disparou, e o
+  criterio de sucesso **como esta pre-registrado** — *"nao e identidade formal em `Z[p]`"* —
+  e satisfeito por **36** candidatos. As duas leituras do controle decisivo discordam sobre
+  esses 36, mas nao sao co-iguais: a formula pre-registrada nomeia o anel, e por isso vincula
+  a leitura de §7.2; §7.1 e uma operacionalizacao dela que a **propria entrega mede
+  invalida** (36 falsos positivos). O veredito sob a outra leitura tambem esta emitido em §8,
+  e a divergencia de montagem segue registrada em `OP-236`. Detalhe em §8. **`passou`
+  significa apenas que a execucao satisfez o criterio pre-registrado** (papel §8): nao e
+  hipotese provada nem claim confirmado, e §7.5 continua valendo integralmente.
 - **rigor alcancado:** R2 (computacional local, reprodutivel, ground truth conferido contra
   tabela congelada antes de qualquer resultado, dois controles pre-registrados medidos,
   incluindo o **poder** do nulo que `RC-T-050` achado 1 cobra).
@@ -3508,9 +4208,27 @@ dos proprios programas, nao em teste separado.
 | celulas das 3 tabelas de estratos congeladas (61/73/89/97), 57 linhas | 228 | **0** | `gate_orbitas_s1_311.js` |
 | linhas do gate congelado `mapa_estratos_nao_globais_s1_309.csv` reproduzidas | 29 | **0** | idem |
 | `91` pares → 7 classes `Q1..Q7` nos tamanhos que o modulo congelado declara | 7 | **0** | idem |
-| `|D4| = (p-2)(p-3)(p-4)(p-5)` nos 20 primos | 20 | **0** | idem |
+| `|D4| = (p-2)(p-3)(p-4)(p-5)` nos 20 primos (`d4_count` = `expected_d4`, `d4_ok`) | 20 | **0** | enumerador |
 | `chi` de Legendre: `Σ chi = 0`, imagem em `{-1,0,1}`, `chi(-1) = +1` | 20 primos | **0** | enumerador |
 | mascaras reconferidas pela rota verbatim (`factor_value` + `chi`) contra a rota rapida | 193/primo | **0** | enumerador |
+
+**Correcao de fonte, exigida pela devolucao formal do evento `000016` e medida por mim antes
+de escrever.** A linha do `|D4|` atribuia a conferencia dos 20 primos a
+`gate_orbitas_s1_311.js`, pela cadeia de `idem` que comeca na linha das tabelas de estratos.
+A atribuicao estava **errada**: aquele script imprime `|D4|=` em **7** primos
+(`TODOS = GATE_PRIMES + FORA_DO_GATE = 61, 73, 89, 97, 101, 109, 113`, linhas 21-23 e 152-160),
+e `tabelas/saida_gate_orbitas_s1_311.txt` tem exatamente **7** linhas `|D4|=`. A fonte certa e
+o **enumerador**, que imprime `d4_count`, `expected_d4` e `d4_ok` para cada `p` que recebe
+(`enumera_padroes_sinais.cpp` linhas 171 e 179) e que rodou nos 20 primos de `p=13` a `p=197`
+(§2). Reconferi regenerando `p=13` com o `.exe` congelado da outbox: `d4_count=7920`,
+`expected_d4=7920`, `d4_ok=True`, `status_ground_truth: PASSOU`, e
+`tabelas/hist_sinais_p13.csv` saiu com o mesmo `sha256`
+(`d55c354c968f1f5c60f82bf6b95f1e05101ac34c58180bb8e7ca4051795e2643`). **O denominador 20 esta
+certo e o preambulo desta secao continua valendo**: a conferencia sai no output do programa.
+A mesma conferencia existe ainda como `throw` silencioso em `modelo_p_u_blind.js` linhas
+110-111 (`AJUSTE` de 16 + `CEGOS` de 4 = 20) e em `polinomialidade_anti_r13.js` linhas
+104-105 (16 primos), mas essas sao redundantes e **fora** do output, e por isso nao sao a
+fonte que a tabela cita.
 
 `grupo_ordem = 48`, `orbita_respeita_classe = true`: a acao `transform_factor(f, perm,
 swap_anchor)` que reconstrui em JS reproduz a particao congelada dos 91 pares em
@@ -3647,16 +4365,27 @@ fechada exata:
 
 | | `(p-5)` divide identicamente | nao divide |
 |---|--:|--:|
-| **FECHA** | **249** | **0** |
-| **FALHA** | **0** | **190** |
+| **FECHA** | **249** | **0** — celula livre |
+| **FALHA** | **0** — **forcada por algebra** | **190** |
 
-**Concordancia 100,00 %.** E o discriminante e mesmo a divisibilidade identica, nao o ponto:
-**439 de 439** modelos se anulam em `(p, u²) = (5, 1)` — inclusive os 190 que falham.
+**A celula `FALHA & divisivel` nao poderia ser diferente, e por isso nao e evidencia.** Se a
+forma fechada e exata e `(p-5)` a divide identicamente, entao `T_O(p) ≡ 0 mod (p-5)` em todo
+primo e o candidato fecha **necessariamente**: `FALHA & divisivel = 0` e consequencia
+algebrica, nao medicao. O conteudo empirico do quadro esta inteiro na outra celula, e o que
+se pode afirmar dela e **zero excecao na unica celula livre** (`FECHA & nao divide = 0`, em
+249 fechamentos com forma fechada) — nao "concordancia 100,00 %", que soma o teorema à
+medicao. E o discriminante e mesmo a divisibilidade identica, nao o ponto: **439 de 439**
+modelos se anulam em `(p, u²) = (5, 1)` — inclusive os 190 que falham.
 
-**Consequencia, e ela e sobre o gate e nao sobre os candidatos:** o gate `mod (p-5)` de
-`S1-309`/`S1-311` e um **detector de divisibilidade por `(p-5)` na forma fechada**. Ele nao
-mede conteudo aritmetico; mede uma propriedade algebrica da forma fechada do candidato.
-Nao interpreto alem disso, e registro como oportunidade.
+**Consequencia, e ela e sobre o gate e nao sobre os candidatos:** sobre as orbitas que
+admitem forma fechada exata, o gate `mod (p-5)` de `S1-309`/`S1-311` se comporta como
+**detector de divisibilidade por `(p-5)` na forma fechada**. Ele nao mede conteudo
+aritmetico; mede uma propriedade algebrica da forma fechada do candidato. **O denominador,
+declarado porque a frase nao vale como universal:** o quadro cobre **439 de 571** orbitas —
+as que admitem forma fechada exata na escada de bases de §7.4 — e explica **249 de 256**
+fechamentos. As **7** orbitas que fecham sem forma fechada (§7.4) ficam **fora** deste
+mecanismo e nao estao cobertas pela afirmacao. Nao interpreto alem disso, e registro como
+oportunidade.
 
 ### 7.4 Os 36 que sobrevivem a §7.2 — reportados antes de interpretar (papel §7)
 
@@ -3674,7 +4403,16 @@ Testes que distinguem bug de fenomeno, e os resultados:
    como polinomio seguem polinomio na outra amostra;
 4. **tem forma fechada em `(p, u²)`, com `p = u² + v²` e `u` impar?** Ajuste exato em 16
    primos, predicao **cega** em 4 primos (`173, 181, 193, 197`) que foram **enumerados
-   depois** de a hipotese ser formada:
+   depois** de a hipotese ser formada. **Isto e busca de modelo, e a escada de bases fica
+   declarada aqui e nao so no codigo:** `outbox/codigo/modelo_p_u_blind.js` linhas 73-79 tem
+   **tres** bases de monomios `p^i (u²)^j` — **6, 10 e 15** monomios, graus totais 2, 3 e 4 —
+   e escolhe, por candidato, a **menor que ajusta exato** (linhas 156-160). Distribuicao
+   medida, recontada de `outbox/tabelas/modelo_p_u2.csv` coluna `base_usada`: das **439** com
+   modelo exato, **425 usaram a base de 6**, **14 a de 10** e **0 a de 15**; entre os **29**
+   sobreviventes com modelo, **24 usaram 6**, **5 usaram 10** e **0 a de 15**. Em todos,
+   `livres = 0` (coluna `livres`, 0 linhas com valor diferente de zero em 439) — o sistema e
+   determinado, o `rank` iguala o tamanho da base. Com 16 primos de ajuste, isso e 10 ou 6
+   restricoes satisfeitas exatamente **alem** do ajuste, mais as 4 predicoes cegas:
 
 | | |
 |---|--:|
@@ -3694,6 +4432,18 @@ T_O(p) = 48 · (p - 5) · (p - 2 - 2u²)
 ```
 
 O fator `(p-5)` aparece **explicito** — e por isso ela fecha, pelo mecanismo de §7.3.
+
+**O gate de tautologia nao foi aplicado as 29 formas em `(p, u²)`, e declaro por que.** Para
+os 220 polinomios em `p`, §7.2 o roda inteiro (composto, negativo, zero — `220/220` em cada
+braco). Para as formas em `(p, u²)` a avaliacao **nao existe**: conferi
+`outbox/codigo/modelo_p_u_blind.js` e ele nao avalia em `p` composto, negativo ou zero. A
+razao e que `u` vem de `p = u² + v²` com `u` impar, e **fora dos primos `≡ 1 mod 4` esse `u`
+nao esta definido, ou esta ambiguo** — `25 = 3² + 4²` da `u = 3` sem ambiguidade, mas
+`65 = 1² + 8² = 4² + 7²` da dois valores, e em `p` negativo ou zero a representacao nao
+existe. O gate e, portanto, **parcialmente** aplicavel (compostos `≡ 1 mod 4` de
+representacao unica), e nao o rodei nem nesse caso. **Consequencia declarada: as 29 formas em
+`(p, u²)` permanecem nao testadas pelo gate de tautologia**, e nada nesta entrega as promove —
+§7.5 diz explicitamente que nao afirmo conteudo aritmetico para elas.
 
 **As 7 sem forma fechada** (orbitas 102, 103, 224, 479, 491, 517, 547; graus 7, 8, 7, 8, 12,
 8, 11) sao o unico residuo desta tarefa para o qual **nao tenho forma fechada nenhuma** e que
@@ -3736,7 +4486,7 @@ para **nenhum** dos 256 (conferido: `0 de 256`). A dependencia e consequencia de
 all-positive existir so em `p=97` entre os quatro primos do gate, nao propriedade dos
 candidatos. Registro como limite da medicao.
 
-## 8. Por que `inconclusivo`, e nao `passou` nem `falhou`
+## 8. O veredito: `passou` sob o criterio pre-registrado, e por que nao `falhou` nem `inconclusivo`
 
 **O criterio de morte, como esta escrito em `tarefa.md`, nao disparou — nos dois ramos:**
 
@@ -3748,23 +4498,51 @@ candidatos. Registro como limite da medicao.
   mesma anatomia que `RC-T-050` achado 1 encontrou na terceira conjuncao de `T-050`. Vai como
   oportunidade.
 
-**O criterio de sucesso depende de qual leitura do controle decisivo se adota, e as duas
-discordam:**
+**O criterio de sucesso pre-registrado nomeia o anel, e e essa formula que decide.** Verbatim
+de `outbox/hipotese-pre-registrada.md` (sha registrado antes de qualquer medicao, §1):
+*"apoiada se `>=1` candidato fecha nos quatro primos (com `primos_presentes = 4`), **e** nao e
+identidade formal em `Z[p]`, **e** o nulo de emparelhamento tem poder medido maior que zero e
+o candidato fecha com frequencia baixa sob ele."*
 
-| leitura | quantos colapsam | criterio de sucesso |
-|---|--:|---|
-| literal das Instrucoes (§7.1): "a igualdade persiste fora do gate ⟹ identidade formal" | 260 de 260 | **nao** satisfeito |
-| verbatim de `R-13` (§7.2): "polinomio puro em `p`, vale composto/negativo/zero" | 220 de 256 | **satisfeito** por 36 candidatos |
+**"Identidade formal em `Z[p]`" e uma afirmacao sobre o anel de polinomios — e e exatamente o
+marcador de §7.2.** As duas leituras nao sao definicoes rivais: e uma **definicao** (§7.2, o
+verbatim de `R-13`: polinomio puro em `p`, valido em composto, negativo e zero) e uma
+**operacionalizacao** dela (§7.1: persistir fora do gate). E esta entrega mede a
+operacionalizacao **invalida**: persistir noutros primos e condicao necessaria de identidade
+polinomial, nao suficiente, e §7.2 exibe as 36 testemunhas — fecham em 16/16 primos e **nao**
+sao polinomio em `p`, com o controle do ajustador passando (`220/220` seguem polinomio numa
+amostra disjunta, §7.4 teste 3). Uma regra de decisao que a propria medicao demonstra gerar 36
+falsos positivos nao empata com a definicao que ela pretendia operacionalizar. O codigo
+entregue ja adota a definicao: `outbox/tabelas/saida_polinomialidade.txt` linha 16 anota, de
+proprio punho do programa, `FECHA  & ~polinomio  = 36   <- unicos candidatos possiveis de
+conteudo aritmetico`.
 
-Sob a segunda leitura os 36 satisfazem as tres conjuncoes: fecham nos quatro primos, nao sao
-identidade formal no sentido de `R-13`, e o nulo tem poder 1,000 com frequencia de fechamento
-0,000 sob permutacao.
+**Emito os dois vereditos, e declaro qual governa:**
 
-**Nao adoto nenhuma das duas como "a" leitura.** A diferenca entre elas nao e detalhe: e a
-diferenca entre encerrar a linha vertical de `S1` e mante-la aberta com 36 candidatos. Escolher
-a leitura que produz o resultado mais interessante depois de ver o resultado seria exatamente
-o que a §5 das Instrucoes proibe para agrupamentos, aplicado ao criterio. `RC-T-050` achado 2
-ja registrou uma entrega confundindo veredito com criterio; nao repito.
+| leitura | quantos colapsam | criterio de sucesso | estado |
+|---|--:|---|---|
+| **§7.2 — verbatim de `R-13`, "polinomio puro em `p`, vale composto/negativo/zero"; e a definicao que a formula pre-registrada `em Z[p]` nomeia** | 220 de 256 | **satisfeito** por 36 candidatos | **governa: `passou`** |
+| §7.1 — literal das Instrucoes, "a igualdade persiste fora do gate ⟹ identidade formal" | 260 de 260 | **nao** satisfeito | operacionalizacao medida invalida; sob ela a linha vertical de `S1` encerraria |
+
+**Veredito sob o contrato que vincula: `passou`, R2.** Os 36 satisfazem as tres conjuncoes do
+criterio pre-registrado: fecham nos quatro primos com `primos_presentes = 4`, nao sao
+identidade formal em `Z[p]` no sentido exato de `R-13`, e o nulo de emparelhamento tem poder
+medido 1,000 com frequencia de fechamento 0,000 sob permutacao.
+
+**O que `passou` nao significa aqui, e o limite e o mesmo de §7.5.** Satisfazer o criterio
+pre-registrado nao estabelece conteudo aritmetico: dos 36, **29** tem forma fechada exata em
+`(p, u²)` que pode ser identidade formal num anel **maior** (`Z[p,u]`) em vez de conteudo
+aritmetico — rival que esta entrega **nao** exclui e nao afirma contra — e **7** nao tem forma
+fechada em base nenhuma testada, o que a explicacao mais barata atribui a base curta demais.
+Nao promovo claim sobre nenhum dos 36. Quem julga merito e o `revisor-critico`; quem integra e
+o `revisor-integrador`.
+
+**A divergencia entre as duas leituras permanece registrada como `OP-236`, e e de montagem,
+nao de merito.** O que estava em aberto nunca foi o veredito sob um contrato — sob cada uma
+das duas leituras havia resposta determinada, e ambas estao acima. O que estava em aberto e
+qual contrato o bundle deveria ter fixado, e isso e defeito de montagem: nenhuma fonte
+congelada arbitra entre a letra das Instrucoes e o verbatim de `R-13`, e cada montagem futura
+escolheria uma sem saber que escolheu. `OP-236` fica **aberta** por isso.
 
 ## 9. O que medi, o que nao medi, e o limite do que afirmo (criterio 1)
 
@@ -3797,10 +4575,14 @@ ja registrou uma entrega confundindo veredito com criterio; nao repito.
 
 **O limite do que afirmo:** afirmo que, **na familia pre-registrada nesta montagem e nos 20
 primos que enumerei**, 256 de 571 orbitas fecham o gate completo; que 220 delas sao identidade
-formal no sentido exato de `R-13`, confirmado onde a aritmetica nao existe; que fechar o gate
-e equivalente, com concordancia 100 % nas 439 orbitas com forma fechada, a `(p-5)` dividir a
-forma identicamente; e que 36 fechamentos nao sao polinomio em `p`, dos quais 29 tem forma
-fechada em `(p, u²)` que prediz 4 primos cegos exatamente. **Nao afirmo que os 36 tenham
+formal no sentido exato de `R-13`, confirmado onde a aritmetica nao existe; que, nas 439
+orbitas com forma fechada exata, fechar o gate acompanha `(p-5)` dividir a forma
+identicamente com **zero excecao na unica celula livre** (`FECHA & nao divide = 0`, em 249
+fechamentos com forma fechada) — e **nao** com "concordancia 100 %", porque a celula
+`FALHA & divisivel = 0` e forcada por algebra e nao e medicao (§7.3), e porque as **7**
+orbitas que fecham sem forma fechada ficam fora da afirmacao; e que 36 fechamentos nao sao
+polinomio em `p`, dos quais 29 tem forma fechada em `(p, u²)` que prediz 4 primos cegos
+exatamente. **Nao afirmo que os 36 tenham
 conteudo aritmetico** — `R-13` e a prova viva de que este tipo de evidencia nao basta. Nao
 afirmo originalidade: o portao de precedencia da montagem mediu ausencia destes simbolos em
 tres arquivos, numa data, e ausencia de precedente nao prova originalidade.
@@ -3834,16 +4616,22 @@ Tabelas e saidas integrais (`outbox/tabelas/`): `hist_sinais_p*.csv` (20 histogr
 `polinomialidade_orbitas.csv`, `modelo_p_u2.csv`, `anomalia_36_sobreviventes.csv`,
 `mecanismo_divisibilidade.csv`, `dependencia_all_positive.csv`, e os `saida_*.txt`.
 
-Propostas: `outbox/propostas.md` — 4 oportunidades e 2 tarefas, cada uma com criterio de
-morte. Escrevi todos os campos em **uma linha** de proposito: `OP-138` (aberta, e chegou a
+Propostas: `outbox/propostas.md` — **6 oportunidades e 2 tarefas** (as duas tarefas com
+criterio de morte; oportunidade nao o exige). As duas ultimas sao desta volta de conserto
+formal e nao das medicoes: a 7 e sobre a escalada por esgotamento, a 8 e sobre a devolucao
+do evento `000016` ter ditado texto com premissa medida errada (§3). Escrevi todos os campos em **uma linha** de proposito: `OP-138` (aberta, e chegou a
 esta ordem pela rota de oportunidades) mede que `propor.js` le cada campo com regex de uma
 linha e descarta a continuacao, e o nome do campo e `papel_alvo` porque o parser aceita so
-`[a-z_]+`. Conferi que os 6 blocos parseiam com os campos inteiros, sem truncamento.
+`[a-z_]+`. Conferi que os **8** blocos parseiam com os campos inteiros, sem truncamento.
 
 **Preflight:** `npm run research:preflight` → `PASSOU: 2708 documentos, 2708 IDs, 1 aviso`.
 O aviso e `OP-233` ("mudou fora do protocolo — digest nao bate com a ultima entrada do
 historico"). **Nao e meu**: nao toquei em `research/oportunidades/` nesta rodada, e o aviso
 nao e falha. Registro sem consertar, como manda o contrato de despertar §6.
+
+Na volta de conserto formal de 2026-08-26 (sub-agente-1-f), `npm run research:preflight` →
+`PASSOU: 4184 documentos, 4184 IDs`, **sem aviso**: o `OP-233` acima ja nao aparece. As duas
+medicoes ficam lado a lado porque sao de datas diferentes e nenhuma se reescreve.
 
 **Nada foi escrito em `legacy/` nem em `obsidian/`.** Os dois scripts congelados que montam
 caminho de saida (`granular_p97_estratos_sinais.cpp` pela variavel `base`,
@@ -4102,13 +4890,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-077
-estado_operacional: em_conformidade
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, esgotados os rotulos que a enumeracao de T-053 produz por orbita, nenhum particionar exatamente {28,221,226,550,563} contra as outras 24, porque entao a familia e propriedade da acao e nao do rotulo, e a pergunta muda de objeto.
 criado_em: 2026-08-20T07:31:29.653Z
-atualizado_em: 2026-08-20T11:07:27.303Z
+atualizado_em: 2026-09-08T12:44:40.592Z
 ---
 
 # T-077 — o que separa a familia A da familia B nao esta medido
@@ -4132,9 +4920,163 @@ gerado_por: agente-cientifico
 tarefa_id: T-077
 ator: agente-2
 criado_em: 2026-08-20
+atualizado_em: 2026-09-08
 ---
 
 # T-077 — resultado
+
+## 0. Volta de 2026-09-07 — o que mudou nesta reentrega, e o que não mudou
+
+**Nenhum número mudou. O veredito não mudou. O que mudou foi redação que a medição não
+sustentava, e ela mudou porque a devolução formal do evento `000010` o exigiu.**
+
+Esta é a segunda passagem do executor (`agente-2`) por esta tarefa. A primeira entregou em
+2026-08-20; `RC-T-077` (`agente-3`, severidade `maior`, **não bloqueante**) julgou o mérito,
+reproduziu a entrega inteira de duas formas e achou quatro frases erradas ao lado de números
+certos; o evento `000010` devolveu por defeito **formal**, nomeando os quatro consertos. A
+tarefa foi depois `bloqueada` por separação (`OP-383`) e destravada para `contexto_pendente`,
+o que obrigou a **remontar o bundle** — hoje `bundle:9fc56de2`, com a auditoria de deriva em
+`bundle/prova-contexto.md` e nas instruções.
+
+**Antes de tocar em texto, reconferi a medição (papel §9.1).** Três checagens, nesta ordem:
+
+| o que conferi | como | resultado |
+|---|---|---|
+| a saída congelada ainda reproduz | `node outbox/codigo/analise.js`, `node v26.7.0`, exit 0 | `diff` contra `outbox/tabelas/saida_analise.txt` **vazio**; `grep -c FALHA` = **0** |
+| o dado embutido no script bate com a fonte viva de T-053 | cruzamento por órbita de `TAB_A`/`TAB_B`/`TAB_C` contra `gate_orbitas_s1_311.csv`, `modelo_p_u2.csv`, `anomalia_36_sobreviventes.csv` | 29 + 29 + 36 linhas, **0 divergências** |
+| o bundle remontado carrega o mesmo dado | blocos verbatim (A)–(H), (I), (L), (M) contra os CSV e o código vivos | **0 linhas ausentes** da fonte viva, nos onze blocos |
+
+**Os quatro consertos aplicados**, cada um conferido contra `RC-T-077` congelado em
+`bundle/arquivos/research/revisoes/` e contra a saída congelada, antes de editar:
+
+1. **§6/A2 e §8 item 3** (achado 1, `maior`) — `|Stab| = 48/|O|` é o **mesmo** eixo de `|O|`
+   reescrito, não um eixo independente; a novidade é só a refinação por multiconjunto de ordens
+   de elemento;
+2. **§4** (achado 2, `menor`) — **46**, não 68, é o número de rótulos que não separam alvo
+   nenhum **dos 118.755**; o 68 é sobre os 2.000 nulos sorteados;
+3. **§5.3 e §8** (achado 3, `menor`) — reduzir `L` de 104 para 41 foi decisão minha
+   **pós-medição**, e sobre o `L` literal do pré-registro a condição 4 não dispara;
+4. **§8 item 1** (achado 4, `menor`) — "reconferência sobre a mesma implementação congelada",
+   não "medição independente".
+
+**Duas coisas que esta volta acrescenta e que ninguém pediu, porque calar seria pior:**
+
+- **uma divergência declarada contra o próprio parecer** (§5.3): o achado 3 afirma que a
+  terceira condição de §1 já barra `passou` sozinha, e a medição diz que não — ela elimina os 30
+  do estrato 1 e não elimina `E-ordensStab`, que é do estrato 2. Corrigi o defeito que a
+  evidência sustenta e declarei a divergência, como manda o papel §9.1, em vez de publicar a
+  redação sugerida;
+- **um achado novo, e ele é sobre o instrumento** (§5.3, e proposta 6 em `propostas.md`): a
+  condição 4 do bundle **não pode reprovar** nesta tarefa. `max_exato = 33 = n_real` e o único
+  alvo dos 118.755 que alcança o limiar é o verdadeiro, porque 30 dos 33 rótulos que compõem
+  `n_real` são funções de `T_O`, que define a família B. É a mesma anatomia de A1 e da classe
+  que `OP-235` nomeia, agora no critério de **sucesso**.
+
+### 0.1 Terceira passagem, 2026-09-07 — devolução formal `000021`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado e o veredito não mudou.** O
+evento `000021` (`sub-agente-3-k`) passou os itens 1–4 da ordem de verificação — os dois
+`sha256` batem, `node outbox/codigo/analise.js` reproduz com `diff` vazio e 0 `FALHA`,
+`ground_truth_ok = true`, as 7 propostas estão decididas — e parou no item 5 com **três
+defeitos formais**, os mesmos que `RC-T-077-r2` deixara abertos ao integrador. Todos são de
+texto e de citação. **Reconferi cada um por conta própria antes de editar (papel §9.1)**, e em
+nenhum a sugestão contrariou a medição:
+
+| defeito | o que a evidência mostra | onde consertei |
+|---|---|---|
+| 1 — atribuição de condição | `E-rep` e `E-perfilLocalCanon` **separam** o alvo verdadeiro (`saida_analise.txt` linhas 251-252, terceiro campo `true`) e compõem `n_real = 33` (linha 144); logo **passam** a primeira condição. Quem os barra é a **segunda**, taxa exata `1,000`. O texto contradizia a tabela impressa em §5.3 ao lado | §8 |
+| 2 — citação de linha | o verbatim *"rotulos que nao separam alvo nenhum dos 118755: 46 de 104"* está na linha **309**; a 310 é *"alvos distintos separados por ao menos um rotulo: 118755 de 118755"*, outra afirmação. Conferido por `awk 'NR==309||NR==310'`. O número **46** está certo | §4 e §8 |
+| 3 — especificidade do agregado | a união `4.592` (`3,867e-2`) responde *"algum rótulo estrutural separaria este alvo"*, não a sentença que o achado recebeu. `E-nAvsNE` sozinho é `4.157` — **90,5 %** da união — e **não** separa o alvo verdadeiro. Restrita a censo `≤ 13`: `38` (`3,200e-4`), `120,8` vezes mais rara | §5.3 (com tabela e fonte regenerável) e §8 |
+
+**O que esta passagem acrescenta ao documento são dois valores derivados, não medidos de novo:**
+`528` (`4,446e-3`, união sem `E-nAvsNE`) e `38` (`3,200e-4`, união restrita a censo `≤ 13`).
+Ambos saem dos mesmos censos congelados, por agregação diferente do **mesmo**
+`alvosPorRotulo` que `analise.js` já exporta; `4.592` e `4.157` já estavam publicados na saída
+congelada (linhas 315 e 253). §5.3 publica o trecho executável que os regenera e a saída dele
+verbatim, para que nenhum dos quatro fique sendo número sem fonte (papel §6).
+
+**O que esta passagem não faz:** não rejulga o veredito `inconclusivo`, que `RC-T-077-r2`
+declara não cair; não promove nada; não reabre a medição. A razão de fundo para não promover
+o achado — `max_exato = 33 = n_real`, limiar inatingível por construção — é **independente**
+desta fração e continua de pé. O defeito 3 é a mesma anatomia que `OP-653` registra sobre a
+condição 4 do bundle.
+
+**Errata de pino: o `sha256` de `outbox/codigo/analise.js` mudou nesta volta, e os dois ficam
+publicados.** O portão `CODIGO_SEM_INTERFACE` de `tarefas.js` (`OP-482`), que **não existia** em
+2026-08-20, recusa a entrega de `outbox/codigo/*.js` sem `module.exports` e sem `main` sob
+`if (require.main === module)`. Cumpri-lo obriga a tocar o arquivo, então declaro em vez de
+apagar:
+
+| digest (LF, `sha256`) | quando | o que é |
+|---|---|---|
+| `06a1bc9df9fa8e3f119841e47b76aaee278c87aeea912249e9e32a306a6a19fd` | 2026-08-20 | versão medida por `RC-T-077` e citada em `OP-259` `medido_em` |
+| `8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22` | 2026-09-07 | esta, com a interface exigida pelo portão |
+
+A mudança de corpo é **uma**: `say` passou a acumular num vetor em vez de escrever direto, e o
+flush do fim, sob `require.main === module`, junta com `"\n"` e acrescenta o `"\n"` final —
+mesma sequência de bytes. O resto do acréscimo é o `module.exports`, avaliado depois de toda a
+computação, que expõe a reconstrução do universo (`FACTORS`, `transformFactor`,
+`orbitasDeMascaras`, `orbs`), o objeto (`IDS29`, `FAMILIA_B`, `L`), os `n_real` por estrato e os
+censos — que é exatamente o que `OP-482` pede para a tarefa seguinte não recopiar declaração.
+**Conferido depois da mudança:** `node outbox/codigo/analise.js` devolve arquivo com `sha256`
+`67acced16292a54c70f5d22b85ae33c1c7e94ed55dc88c106589d2834664f9af`, **idêntico** ao de
+`outbox/tabelas/saida_analise.txt` (`diff` vazio, 0 linhas `FALHA`, exit 0). O arquivo não tem
+`CRLF`: digest bruto e digest normalizado em LF coincidem. **Nenhum número desta entrega depende
+dessa troca**, e o digest de 20/ago não foi reescrito em lugar nenhum — está acima, com a data.
+
+**O veredito segue `inconclusivo`** — e passa a repousar declaradamente numa decisão minha,
+pós-medição (a redução de `L`), e não na letra da regra pré-registrada. Não promovo claim e não
+julgo o próprio mérito: a leitura é do `revisor-critico`.
+
+> **Errata de 2026-09-08 (devolução formal `000027`, defeito 2):** a frase acima — "repousa
+> numa decisão minha, pós-medição (a redução de `L`)" — **foi superada**, e fica onde está
+> apenas como registro datado do que a terceira passagem escreveu. O apoio que ela nomeia é
+> justamente o `3,867e-2` que o parágrafo anterior desta mesma seção retira como estatística
+> não comparável ao achado. O `inconclusivo` **não** muda; o que muda é a perna que o sustenta,
+> agora nomeada em §0.2 e medida em §8: o critério de sucesso pré-registrado é **degenerado**
+> (`max_exato = 33 = n_real`, alcançado por um único alvo dos 118.755). Nenhum número foi
+> tocado.
+
+### 0.2 Quarta passagem, 2026-09-08 — devolução formal `000027`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado, o veredito `inconclusivo` não
+mudou e nenhum parecer foi reclassificado.** O evento `000027` (`sub-agente-1-aa`) passou os
+itens 1-4 e 6 da ordem de verificação — os dois `sha256` batem, `node outbox/codigo/analise.js`
+reproduz com `diff` vazio e 0 `FALHA`, `ground_truth_ok = true`, o bloco executável de §5.3
+reproduz as quatro linhas verbatim, as 7 propostas estão decididas, nenhum parecer bloqueante
+aberto — e parou no item 5 com **dois defeitos formais**, ambos de texto e de citação,
+computáveis do que já está publicado. **Reconferi cada um por conta própria antes de editar
+(papel §9.1)**, e em nenhum a sugestão contrariou a medição:
+
+| defeito | o que eu medi | onde consertei |
+|---|---|---|
+| 1 — coordenada de `R-13` | na cópia congelada `bundle/arquivos/fontes-legadas/brain/REGISTRY.md` (`sha256` `c11f467a…`, que confere com `prova-contexto.md` linha 20), `awk 'NR==232'` devolve a linha de **`R-12`** e `grep -n "R-13"` devolve **233**. O prefixo `legacy/` não existe no disco (`ls -d legacy` → `No such file or directory`); a raiz é `fontes-legadas/`, como `bundle/instrucoes.md` 594/596 já mapeia. `RETRACTIONS.md` linha 21 **é** `R-13` (conferido, `sha256` `662e222b…`) e a leitura de §7 sobrevive inteira | §7 |
+| 2 — conclusão além da evidência | das **três** leituras da condição 2 que esta entrega publica, **duas dizem "pequena"**: `8,421e-6` sob o `L` literal (saída linha 246) e `3,200e-4` sob a união restrita a censo `≤ 13` (§5.3). A única que não diz é o `3,867e-2`, e é exatamente a que §5.3 e §8 já retiram como agregado não comparável ao achado. Logo a condição 2 **não** barra `E-ordensStab` sob leitura que sobreviva, e o `inconclusivo` não podia repousar na redução de `L`, que produz o número retirado | §5.3, §8, resumo executivo e errata de §0.1 |
+
+**O defeito 2 estava em cinco lugares, não nos dois que a devolução nomeou.** A devolução mediu
+as linhas 598 e 620 de §8; ao conferir a medição encontrei a mesma afirmação propagada no resumo
+executivo ("não cruza a barra pré-registrada do modelo nulo"), em §5.3 duas vezes ("quem barra
+`E-ordensStab` é a segunda condição" e "passa a repousar numa decisão pós-medição minha") e no
+fecho de §0.1. Consertei os cinco: deixar três de pé manteria o documento contradizendo a si
+mesmo dentro da mesma seção. O fecho de §0.1 é registro datado da terceira passagem e por isso
+**não** foi reescrito — recebeu errata datada ao lado, como manda o papel §9.1.
+
+**A troca de apoio, dita inteira.** O `inconclusivo` passa a repousar em três pernas que esta
+entrega mede e que **não** dependem do `3,867e-2`: (1) o critério de sucesso pré-registrado é
+**degenerado** — `max_exato = 33 = n_real`, alcançado por um único alvo dos 118.755, logo nenhum
+sorteio pode reprovar; (2) `L` é declaradamente **incompleto** (§3.1), e a lacuna (b) é
+exatamente a vizinhança do único rótulo estrutural que separa; (3) a separação sobrevivente tem
+**explicação de contagem pura** (§5, A2) — `E-tamanho` e `E-stabOrdem` com o mesmo censo `9` e a
+mesma taxa `7,579e-5` (saída linhas 269-270, conferidas por mim). Detalhe em §8.
+
+**O que esta passagem não faz:** não rejulga o mérito, não reclassifica parecer nenhum
+(`RC-T-077-r2` e `RC-T-077-r3` seguem `maior` e abertas, e não as toquei), não reabre a medição,
+não promove nada e não registra oportunidade nova — o lado do bundle do defeito 1 já é `OP-662`
+e o instrumento do defeito 2 já é `OP-653`. Nenhum valor de `outbox/codigo/analise.js` nem de
+`outbox/tabelas/saida_analise.txt` foi alterado, e os dois `sha256` publicados em §0.1 seguem
+válidos.
+
+---
 
 **Estado de execução:** `inconclusivo`.
 **Rigor alcançado:** R2 (censo exato sobre dado congelado, com ground truth reproduzido e
@@ -4144,7 +5086,15 @@ O critério de morte pré-registrado **não disparou**: 33 rótulos de `L` parti
 `{28, 221, 226, 550, 563}` contra as outras 24. Mas `passou` seria leitura errada, e a razão é
 o próprio controle que o bundle exigiu: dos 33, **30 são circulares por construção** e **2 dos
 3 restantes separam os 118.755 alvos possíveis**, isto é, separam qualquer coisa. Sobra **um**
-rótulo estrutural não vazio, e ele não cruza a barra pré-registrada do modelo nulo.
+rótulo estrutural não vazio, `E-ordensStab`. **Corrigido em 2026-09-08 (devolução formal
+`000027`, defeito 2):** a redação anterior fechava aqui com "e ele não cruza a barra
+pré-registrada do modelo nulo", e a entrega não sustenta isso — das três leituras da condição 2
+que ela publica, **duas dizem "pequena"** (`8,421e-6` sob o `L` literal, `3,200e-4` sob a união
+restrita a censo `≤ 13`), e a única que não diz é o `3,867e-2`, que §8 retira como estatística
+não comparável ao achado. O que impede `passou` **não** é a barra do modelo nulo: é que a barra
+é **degenerada** — com `max_exato = 33 = n_real`, o único alvo dos 118.755 que a alcança é o
+próprio alvo verdadeiro, logo nenhum sorteio pode reprovar e aprovar nela não é evidência
+(§5.3 e §8). Nenhum número mudou.
 
 Isto não é claim, não é promoção, e a leitura de mérito é do `revisor-critico`.
 
@@ -4297,11 +5247,26 @@ o alvo verdadeiro com eles não é informação sobre o alvo verdadeiro.
 
 Sobra **`E-ordensStab`**, único rótulo estrutural não vazio de `L` que separa a partição 24/5.
 
-**31 dos 104 rótulos são constantes nas 29** e não induzem partição nenhuma. **68 dos 104 não
-separam alvo nenhum** — nem o verdadeiro, nem qualquer um dos 118.755. Entre eles, e isto
-confirma por medição independente as anomalias A2 e A3 de T-075: `E-tamanho` (`|O|`),
-`E-grau`, `E-stabOrdem`, `E-nA`, `E-nE`, `E-suporte`, `E-edegSeq`, `E-transitivo`,
-`E-completoNoSuporte`, `E-blocosVertice`.
+**31 dos 104 rótulos são constantes nas 29** e não induzem partição nenhuma. **46 dos 104 não
+separam alvo nenhum dos 118.755** (`saida_analise.txt` **linha 309**, verbatim: *"rotulos que
+nao separam alvo nenhum dos 118755: 46 de 104"*).
+
+**Correção de denominador, aplicada em 2026-09-07 (achado 2 de `RC-T-077`, `menor`), conferida
+contra a saída congelada antes de editar.** A redação anterior escrevia **68** e o descrevia
+como *"nem o verdadeiro, nem qualquer um dos 118.755"*. O 68 é outro número: sai da **linha
+232**, *"rotulos que nao separam alvo nenhum (nem o verdadeiro, nem qualquer nulo): 68"*, e
+"nulo" ali são os **2.000 sorteados** de §5.1 — não o censo. Trocar 68 por 46 corrige uma
+inflação de 48 % na seletividade aparente da varredura, justamente no parágrafo que existe para
+dizer quão pouco os rótulos discriminam. Nada disso muda o veredito.
+
+Dos 10 rótulos que este parágrafo nomeava como exemplo, **8 separam pelo menos um alvo no
+censo** e só 2 são mudos nele — medido nas linhas 269-311 da saída congelada: `E-tamanho` 9,
+`E-stabOrdem` 9, `E-edegSeq` 4, `E-nA` 3, `E-blocosVertice` 2, `E-grau` 1, `E-nE` 1,
+`E-suporte` 1; mudos no censo: `E-transitivo` e `E-completoNoSuporte`. Os dez continuam na
+lista dos **68 que não separam nenhum dos 2.000 nulos sorteados** (linha 233), e é essa a
+afirmação que a fonte sustenta. A conexão com as anomalias A2 e A3 de T-075 permanece, com a
+palavra corrigida pelo achado 4 abaixo: é **reconferência sobre a mesma implementação
+congelada**, não medição independente.
 
 ---
 
@@ -4366,10 +5331,129 @@ união dos alvos separados por **ao menos um** rótulo estrutural não vazio é 
 118.755**, isto é **3,87 %**. Essa é a fração de alvos sorteados que também receberiam a
 sentença "algum rótulo estrutural o separa".
 
-**3,87 % não é pequeno.** Pela regra pré-registrada nas `instrucoes.md`, passo 4, escrevo com a
-palavra que ela exige: **o rótulo estrutural achado NÃO é estrutura.** Um em cada 26
-subconjuntos de tamanho 5 sorteados das 29 receberia a mesma sentença, e a varredura testou 41
-rótulos estruturais contra um alvo fixo.
+**3,87 % não é pequeno**, e **a redução de `L` que produz esse número é decisão minha,
+pós-medição — não exigência do texto pré-registrado.** Declarado em 2026-09-07 (achado 3 de
+`RC-T-077`, `menor`), conferido contra a saída congelada antes de editar:
+
+- **sobre o `L` literal do pré-registro**, o passo 4 das `instrucoes.md` compara a fração de
+  alvos nulos com contagem `≥ n_real` para o `L` **fixado antes de olhar** — os 104 rótulos,
+  com `n_real = 33`. Esse número está impresso na linha 246 da saída: `todos|33|2.04146|33|1|`
+  **`8.421e-6`**, e é **pequeno**. Pela letra do que foi pré-registrado, **a condição 4 não
+  dispara**;
+- **e ela não dispara por construção, o que a torna inútil aqui — isto é medição, não
+  desculpa.** Na mesma linha 246, `max_exato = 33 = n_real`: o único alvo dos 118.755 que
+  alcança a contagem `33` é **o próprio alvo verdadeiro** (linha 241, `censo reproduz n_real no
+  alvo verdadeiro: obtido=33 esperado=33`), e a média sobre os 118.755 é `2,04`. A razão é que
+  **30 dos 33** rótulos que contam para `n_real` são os circulares do estrato 1 — funções de
+  `T_O`, que **define** a família B (§1.1). Nenhum alvo sorteado pode empatar com um limiar que
+  só o alvo verdadeiro atinge, e por isso a fração sai `1/118.755` qualquer que fosse o achado
+  estrutural. É a mesma doença de A1 e da classe que `OP-235` nomeia — ramo de critério que não
+  pode disparar por construção —, agora no lado do critério de **sucesso** em vez do de morte.
+  Registro como oportunidade (§10), e é este defeito, e não a letra da regra, que justifica ter
+  reduzido `L`;
+- **os 3,87 % vêm de um `L` reduzido depois da medição** — os 41 rótulos do estrato 2 sem os
+  dois injetivos, com `n_real` recomputado para 1 (linhas 313-316: `estrato 2 sem os vazios: 41
+  rotulos`, `alvos ... separados por AO MENOS UM rotulo estrutural nao vazio: 4592`,
+  `fracao exata = 3.867e-2`). A redução é metodologicamente melhor que a regra original e
+  empurra na direção **conservadora**, o oposto de conveniência — é o conteúdo de `OP-259`, que
+  propus nesta mesma entrega. Mas é escolha do executor, feita depois de ver o resultado, e a
+  redação anterior a apresentava como *"a regra pré-registrada [...] escrevo com a palavra que
+  ela exige"*, o que atribuía ao pré-registro uma estatística que ele não define.
+
+**Segunda correção, aplicada em 2026-09-07 (devolução formal `000021`, defeito 3;
+`RC-T-077-r2` achado 1, `maior`): o `3,867e-2` agrega a UNIÃO sobre `L` e não distingue
+especificidade.** A união responde *"algum rótulo estrutural separaria este alvo"*. A sentença
+que o achado de fato recebeu é mais forte — *"um rótulo tão específico quanto `E-ordensStab`
+separaria este alvo"* —, e as duas não têm o mesmo denominador. A decomposição, computada dos
+mesmos censos congelados:
+
+| recorte da união (estrato 2, sem os dois injetivos) | alvos | fração | alvo verdadeiro dentro |
+|---|---|---|---|
+| os 41 rótulos, como §8 publicava sozinho | 4.592 | `3,867e-2` | sim |
+| só `E-nAvsNE` | 4.157 | `3,500e-2` | **não** |
+| os 41 **sem** `E-nAvsNE` | 528 | `4,446e-3` | sim |
+| os 21 com censo `≤ 13` (a taxa exata do próprio `E-ordensStab`) | 38 | `3,200e-4` | sim |
+
+`E-nAvsNE` sozinho responde por **90,5 %** da união (`4.157/4.592`) e **não** separa o alvo
+verdadeiro (`saida_analise.txt` linha 253, `E-nAvsNE|2|false|4157|118755|3.500e-2`, terceiro
+campo `false`): ele infla o agregado sem ser comparável ao achado. Removê-lo derruba a união a
+`4,446e-3`; restringir a especificidade a derruba a `3,200e-4`, que é `120,8` vezes mais rara
+que `3,867e-2` (`4.592/38`).
+
+Fonte regenerável dos quatro valores. Não abre arquivo nenhum além do script já congelado:
+agrega de outra forma o **mesmo** `alvosPorRotulo` que `analise.js` (`sha256 8264a0f7…`) já
+exporta, sem remedir nada. Rodar de `research/tarefas/T-077/`, como `node -e "<o bloco>"` ou
+salvando o bloco num arquivo dessa pasta — nos dois casos o `require` relativo resolve para
+`outbox/codigo/analise.js`. Conferido nesta volta pelas duas rotas:
+
+```js
+const A = require("./outbox/codigo/analise.js"), T = 118755;
+const V = A.L.filter((l) => A.alvosPorRotulo.get(l.id).length === T).map((l) => l.id);
+const nv = A.L.filter((l) => l.estrato === 2 && !V.includes(l.id));
+const R = [...A.FAMILIA_B].sort((a, b) => a - b).join(",");
+const c = A.alvosPorRotulo.get("E-ordensStab").length;   // 13
+const U = (s) => { const u = new Set(); for (const l of s) for (const k of A.alvosPorRotulo.get(l.id)) u.add(k); return u; };
+const peq = nv.filter((l) => { const q = A.alvosPorRotulo.get(l.id).length; return q > 0 && q <= c; });
+for (const [n, s] of [["uniao dos " + nv.length, nv], ["so E-nAvsNE", nv.filter((l) => l.id === "E-nAvsNE")],
+                      ["sem E-nAvsNE", nv.filter((l) => l.id !== "E-nAvsNE")], ["censo<=" + c + " (" + peq.length + " rotulos)", peq]]) {
+  const u = U(s);
+  console.log(n + " | " + u.size + " | " + (u.size / T).toExponential(3) + " | alvo verdadeiro: " + u.has(R));
+}
+```
+
+Saída obtida em `node v26.7.0`, verbatim:
+
+```
+uniao dos 41 | 4592 | 3.867e-2 | alvo verdadeiro: true
+so E-nAvsNE | 4157 | 3.500e-2 | alvo verdadeiro: false
+sem E-nAvsNE | 528 | 4.446e-3 | alvo verdadeiro: true
+censo<=13 (21 rotulos) | 38 | 3.200e-4 | alvo verdadeiro: true
+```
+
+Com as duas correções a frase que sustento é: **sobre o `L` reduzido, o rótulo estrutural
+achado NÃO é estrutura pelo agregado que a condição 4 manda comparar** — um em cada 26
+subconjuntos de tamanho 5 sorteados das 29 receberia *algum* separador estrutural —, **mas o
+agregado não mede a especificidade do achado**: um em cada 3.125 (`118.755/38`) receberia um
+separador tão específico quanto `E-ordensStab`, e é este o número comparável. A varredura
+testou 41 rótulos estruturais contra um alvo fixo. O veredito permanece `inconclusivo` — o que
+esta correção derruba é a **perna estatística** da frase, não a conclusão, e nada aqui promove
+o achado: a razão de §5.3 e §8 para não promovê-lo (`max_exato = 33 = n_real`, limiar
+inatingível por construção) é independente desta fração e continua de pé.
+
+**Divergência que declaro em vez de publicar (papel §9.1).** `RC-T-077` achado 3 escreve, ao
+justificar que nada disso muda o veredito, que *"o critério de sucesso do próprio executor (§1,
+três condições) já barra `passou` de forma independente, pela terceira condição"*. **Não é o que
+a medição diz, e não publico o erro.** A terceira condição de §1 é *"o rótulo não for função de
+`T_O`"*; ela elimina os **30** do estrato 1 e **não** elimina `E-ordensStab`, que é função só da
+máscara e da ação de `G` (§1.1, estrato 2). Conferido na saída congelada antes de editar:
+`E-ordensStab` está no estrato `2` em todas as linhas em que aparece (91-123, 231, 268, 314,
+327-329). Quem seria o candidato a barrá-lo é a **segunda** condição — a fração nula —, e é
+exatamente a condição cuja leitura este achado 3 reabre. **Corrigido em 2026-09-08 (devolução
+formal `000027`, defeito 2):** a redação anterior afirmava aqui que a segunda condição **barra**
+`E-ordensStab`, e o parágrafo seguinte, na mesma seção, já dizia o oposto — sob o `L` literal a
+fração é `8,421e-6` e a condição **não** dispara. Das três leituras publicadas, duas dizem
+"pequena"; a única que barra é a do `L` reduzido, cujo `3,867e-2` esta mesma §5.3 retira logo
+acima como agregado não comparável. Nenhuma condição de §1 barra `E-ordensStab` sob leitura que
+sobreviva — e é isso, não um barramento, que o parágrafo seguinte diz inteiro. Registro a
+consequência sem escondê-la e sem promover nada com ela.
+
+**A consequência, dita inteira: sob a letra do pré-registro as três condições de §1 seriam
+satisfeitas por `E-ordensStab`** — `n_real ≥ 1` (condição 1), fração nula pequena (condição 2:
+`8,421e-6` sobre o `L` literal, e `1,095e-4` para o próprio `E-ordensStab`, linha 268) e não ser
+função de `T_O` (condição 3). **Mantenho `inconclusivo` mesmo assim, e a razão não é modéstia:**
+a condição 2 só sai "pequena" porque o limiar `n_real = 33` é inatingível por construção para
+qualquer alvo que não seja o verdadeiro, como o item anterior mede. Trocar o veredito para
+`passou` seria adotar, depois de ver o resultado, a leitura que produz o resultado mais
+interessante, apoiada num teste que a própria entrega mede como incapaz de reprovar — o vício
+que o bundle desta tarefa e `OP-235` existem para conter. **O veredito `inconclusivo` não muda
+por isto.** **Corrigido em 2026-09-08 (devolução formal `000027`, defeito 2):** a redação
+anterior fechava dizendo que o veredito "passa a repousar declaradamente numa decisão
+pós-medição minha (a redução de `L`)" — e essa redução é exatamente o que produz o `3,867e-2`
+retirado acima. O apoio correto é o que este próprio parágrafo acaba de medir e que **não**
+depende da redução: o limiar `n_real = 33` é inatingível por construção para qualquer alvo que
+não seja o verdadeiro, logo o critério de sucesso pré-registrado não pode reprovar e satisfazê-lo
+não é evidência. As outras duas pernas estão em §8. Quem julga se elas se sustentam é o
+`revisor-critico`; eu não as promovo.
 
 Para o estrato 1 a mesma união dá **13 de 118.755** (`1,095e-4`), que **é** pequeno — e não
 sustenta nada, porque é circular: a família B foi definida pela forma fechada de `T_O`, e medir
@@ -4407,7 +5491,18 @@ da tabela `T_O` (só 4 ou 5 valores distintos entre as 29), não descoberta.
   "`|Stab| ≥ 6`" acerta 28 das 29 e erra uma.
 - **Por que é estranho:** 566 é exatamente a órbita que T-075 já tinha isolado na anomalia A2 —
   `|O| = 6` na família A contra `|O| = 6` da órbita 28 na família B. A mesma órbita reaparece
-  como obstrução única em um eixo independente (simetria, não tamanho).
+  como obstrução única **no mesmo eixo, reescrito** — `|Stab| = 48/|O|` pelo teorema
+  órbita-estabilizador, com `|G| = 48` —, e a única novidade é a refinação por multiconjunto de
+  ordens de elemento. **Corrigido em 2026-09-07 (achado 1 de `RC-T-077`, `maior`), conferido
+  contra a saída congelada antes de editar:** a redação anterior dizia "um eixo independente
+  (simetria, não tamanho)", e a própria saída desta entrega mede que não é independente —
+  `E-tamanho` e `E-stabOrdem` têm **o mesmo** censo `9` e **a mesma** taxa exata `7,579e-5`
+  (`saida_analise.txt` linhas 269 e 270), porque `|Stab|` é função bijetiva de `|O|` e os dois
+  rótulos induzem a mesma partição das 29. A linha 92 da saída já define `E-stabOrdem` como
+  `|Stab_G(rep)| = 48/|O|`. Portanto a regra "`|Stab| ≥ 6` acerta 28 das 29 e erra a 566" é a
+  mesma frase que "`|O| ≤ 8` acerta 28 das 29 e erra a 566", que é literalmente a anomalia A2 de
+  T-075. A 566 é obstrução única em **um** eixo, não em dois, e A2 não confirma nada por um
+  segundo caminho. Isto não toca o veredito `inconclusivo`, que não repousa em A2.
 - **O que distingue as duas:** 28 e 566 têm a mesma ordem de estabilizador (8) e multiconjuntos
   de ordens de elemento diferentes — `1,2,2,2,2,2,2,2` para a 28 (todo elemento não trivial é
   involução) contra `1,2,2,2,2,2,4,4` para a 566 (há elementos de ordem 4). É **só** por isso
@@ -4444,10 +5539,29 @@ sobre o que as tabelas de T-053 conseguem e não conseguem distinguir dentro des
 
 ## 7. `R-13` — a linha lida antes de concluir
 
-`legacy/brain/.research/RETRACTIONS.md` linha 21 e `legacy/brain/REGISTRY.md` linha 232, ambos
-congelados no bundle: `R-13` foi retratada por **erro semântico** — uma relação que era
-identidade formal em `Z[p]`, sem conteúdo aritmético, e que sobreviveu a **cinco** predições
-cegas out-of-sample com erro zero.
+`fontes-legadas/brain/.research/RETRACTIONS.md` linha 21 e `fontes-legadas/brain/REGISTRY.md`
+linha 233, ambos congelados no bundle: `R-13` foi retratada por **erro semântico** — uma relação
+que era identidade formal em `Z[p]`, sem conteúdo aritmético, e que sobreviveu a **cinco**
+predições cegas out-of-sample com erro zero.
+
+**Coordenada corrigida em 2026-09-08 (devolução formal `000027`, defeito 1), remedida por mim
+antes de editar.** A redação anterior citava `legacy/brain/REGISTRY.md` **linha 232**, e as duas
+metades estavam erradas. **(i) O número da linha:** na cópia congelada
+`bundle/arquivos/fontes-legadas/brain/REGISTRY.md`, `sha256`
+`c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26` (conferido por mim, bate com
+`prova-contexto.md` linha 20), `awk 'NR==232'` devolve a linha de **`R-12`** ("4ª lei de `C-044`:
+`H·T ~ (ln ln X)³`") e `grep -n "R-13"` devolve **233** — a única linha de `R-13` na tabela.
+`bundle/instrucoes.md` linha 74 já escrevia `R-13` (linha 233), enquanto as linhas 162 e 165 do
+mesmo arquivo escreviam 232: o bundle se contradiz e a entrega copiou o lado errado. **A
+contradição do bundle não é conserto desta entrega** e já está na fila como `OP-662`; o que
+conserto aqui é a coordenada que **eu** publiquei. **(ii) O prefixo do caminho:** `legacy/` não
+existe no disco (`ls -d legacy` na raiz devolve `No such file or directory`); a raiz legada é
+`fontes-legadas/`, exatamente como `bundle/instrucoes.md` linhas 594 e 596 já registram no
+mapeamento durável. **O que não muda:** `RETRACTIONS.md` linha 21 **é** `R-13` — conferido por
+mim na cópia congelada `bundle/arquivos/fontes-legadas/brain/.research/RETRACTIONS.md`, `sha256`
+`662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d`, que também bate com
+`prova-contexto.md` (linha 22) —, os dois arquivos **estão** de fato congelados no bundle, e a
+leitura desta seção sobrevive inteira. Nenhum número medido foi tocado.
 
 Isto é diretamente o eixo desta tarefa, e a leitura muda a conclusão do estrato 1. Os 30 rótulos
 derivados de `T_O` separam com fração nula `1,095e-4` — um número que, lido sozinho, pareceria
@@ -4467,20 +5581,111 @@ podia disparar.
 
 **Não é `passou`.** `passou` significaria que a execução satisfez o critério pré-registrado de
 sucesso, que exigia as três coisas juntas: `n_real ≥ 1`, fração nula pequena, e o rótulo não
-ser função de `T_O`. A terceira elimina os 30 do estrato 1. A primeira elimina `E-rep` e
-`E-perfilLocalCanon`, que separam tudo. Resta `E-ordensStab`, e a segunda condição o barra:
-**3,87 %** dos alvos sorteados também receberiam um separador estrutural, e a regra
-pré-registrada do bundle manda escrever, com essa palavra, que **não é estrutura**.
+ser função de `T_O`. A terceira elimina os 30 do estrato 1. A **segunda** também elimina
+`E-rep` e `E-perfilLocalCanon`.
+
+**Corrigido em 2026-09-07 (devolução formal `000021`, defeito 1).** A redação anterior
+atribuía essa eliminação à **primeira** condição, e a saída congelada diz o contrário: os dois
+**separam** o alvo verdadeiro — `saida_analise.txt` linha 251 `E-rep|2|true|118755|118755|1.000e+0`
+e linha 252 `E-perfilLocalCanon|2|true|118755|118755|1.000e+0`, terceiro campo `true` —, logo
+**passam** `n_real ≥ 1` e compõem o próprio `n_real = 33` (linha 144). A tabela de §5.3 já
+imprimia "separa o alvo verdadeiro: **sim**" para ambos, ao lado do texto que dizia o oposto.
+Quem os barra é a **segunda** condição, a fração nula: eles separam **todos** os 118.755 alvos,
+taxa exata `1,000`, o oposto de "pequena". Conferido por conta própria antes de editar, sobre
+os mesmos censos congelados; nenhum número mudou.
+
+Resta `E-ordensStab`, e **a segunda condição não o barra sob nenhuma leitura que sobreviva** —
+corrigido em 2026-09-08 (devolução formal `000027`, defeito 2), remedido por mim antes de
+editar. A redação anterior escrevia "a segunda condição o barra também: **3,87 %** dos alvos
+sorteados também receberiam um separador estrutural", e o parágrafo imediatamente abaixo, escrito
+na rodada anterior, **retira** exatamente esse `3,87 %` como estatística não comparável ao
+achado. A afirmação ficava apoiada no único número que a própria entrega tinha acabado de
+retirar. Esta entrega publica **três** leituras da fração de alvos nulos com contagem
+`≥ n_real` (§1, condição 2), e **duas delas dizem "pequena"**:
+
+| leitura de `L` | `n_real` | alvos com contagem `≥ n_real` | fração | fonte congelada | condição 2 |
+|---|---|---|---|---|---|
+| `L` literal do pré-registro, 104 rótulos | 33 | 1 de 118.755 | `8,421e-6` | `saida_analise.txt` linha 246, `todos\|33\|2.04146\|33\|1\|8.421e-6` | **satisfeita** |
+| `L` reduzido pós-medição, 41 estruturais | 1 | 4.592 de 118.755 | `3,867e-2` | linhas 313-316 | não satisfeita |
+| união restrita a censo `≤ 13`, 21 rótulos | 1 | 38 de 118.755 | `3,200e-4` | §5.3, bloco regenerável | **satisfeita** |
+
+A única leitura que **não** satisfaz a condição 2 é a do meio, e é precisamente aquela cujo apoio
+o parágrafo seguinte retira. Logo a frase antiga não tem, dentro desta entrega, estatística que a
+sustente, e eu a retiro. **Isto é conserto de escopo declarado, não de número:** nenhum dos três
+valores mudou, nenhum artefato pinado foi tocado, e o veredito `inconclusivo` **não** cai — o que
+muda é qual perna o sustenta, e isso está três parágrafos abaixo.
+
+**Esse `3,87 %`, porém, não é a estatística comparável ao achado — corrigido em 2026-09-07
+(devolução formal `000021`, defeito 3; `RC-T-077-r2` achado 1, `maior`). A decomposição está
+em §5.3 e é computável dos censos já publicados.** A união sobre os 41 estruturais responde
+*"algum rótulo estrutural separaria este alvo"*; `E-nAvsNE` sozinho responde por **90,5 %**
+dela (4.157 de 4.592) e **não** separa o alvo verdadeiro. Restrita a rótulos tão específicos
+quanto o observado — censo `≤ 13`, a taxa exata do próprio `E-ordensStab` —, a fração é
+**`3,200e-4`**, `120,8` vezes mais rara (`4.592/38`). O veredito segue `inconclusivo`: o que
+cai é a **perna estatística** desta frase, não a conclusão.
+
+**De onde esse `3,87 %` vem, corrigido em 2026-09-07 (achado 3 de `RC-T-077`) — leia §5.3
+antes deste parágrafo.** Os **3,87 %** vêm de um `L` reduzido **depois** da medição (41 rótulos
+estruturais, sem os dois injetivos, `n_real` recomputado para 1), e não do `L` literal do
+pré-registro. Sobre o `L` literal — 104 rótulos, `n_real = 33` — a fração é `8,421e-6`,
+**pequena**, e a condição 4 do bundle **não dispara**; sob essa leitura as três condições de §1
+seriam satisfeitas por `E-ordensStab`. Não troco o veredito por isso, e §5.3 mede por quê: com
+`max_exato = 33 = n_real` e a média em `2,04`, o único alvo dos 118.755 que alcança o limiar é
+o próprio alvo verdadeiro, porque 30 dos 33 rótulos que compõem `n_real` são funções de `T_O`,
+que **define** a família B. O teste literal não pode reprovar, logo aprovar nele não é
+evidência.
+
+**Em que o `inconclusivo` se apoia — corrigido em 2026-09-08 (devolução formal `000027`,
+defeito 2).** A redação anterior fechava dizendo que `inconclusivo` "fica declaradamente apoiado
+numa decisão minha, pós-medição, e não na letra da regra" — e essa decisão pós-medição é a
+redução de `L` de 104 para 41, cujo produto é o `3,867e-2` que o parágrafo anterior retira. O
+veredito ficava pendurado no apoio já retirado. Ele não precisa desse apoio: as três pernas que
+o sustentam são medidas nesta entrega e **nenhuma delas depende do `3,867e-2`**.
+
+1. **O critério de sucesso pré-registrado é degenerado — não pode reprovar.** É a medição do
+   parágrafo acima e de §5.3: `max_exato = 33 = n_real` (linha 246 da saída), alcançado por
+   **um** alvo dos 118.755, que é o próprio alvo verdadeiro (linha 241), porque 30 dos 33
+   rótulos que compõem `n_real` são funções de `T_O`, que **define** a família B. Passar num
+   teste que nenhum sorteio pode reprovar não é evidência de estrutura — mesma classe que
+   `OP-235` nomeia, agora do lado do critério de sucesso. **Esta é a perna principal**, e ela
+   sobrevive inteira à retirada do `3,867e-2`;
+2. **`L` é declaradamente incompleto** (§3.1): ficaram de fora os invariantes do estabilizador
+   como grupo abstrato além da ordem e do multiconjunto de ordens de elemento — e é exatamente
+   nessa vizinhança que mora o único rótulo estrutural que separa. Um `L` que não esgota não
+   autoriza `passou` nem dispara o critério de morte, que fala em "esgotados os rótulos";
+3. **a separação sobrevivente tem explicação de contagem pura** (§5, A2): a `566` é obstrução
+   única num eixo só, e `E-tamanho` e `E-stabOrdem` têm o **mesmo** censo `9` e a **mesma** taxa
+   exata `7,579e-5` — a separação repousa numa coincidência de cardinalidade, não em mecanismo
+   demonstrado.
+
+Nenhuma das três é decisão pós-medição sobre o instrumento: são propriedades do que foi medido.
+`inconclusivo` fica, apoiado nelas.
 
 **É `inconclusivo`**, e a pergunta da `tarefa.md` fica onde estava: *o que separa a família A da
 família B não está medido*. O que esta rodada acrescenta é que agora se sabe **por que** não
 está, e o que exatamente teria de ser feito diferente:
 
-1. `|O|` e grau não separam — confirmado por medição independente da de T-075 (§4);
-2. mais 39 rótulos estruturais não separam (§4, lista dos 68 mudos);
+1. `|O|` e grau não separam — **reconferência sobre a mesma implementação congelada** de T-075
+   (§4). Corrigido em 2026-09-07 (achado 4 de `RC-T-077`, `menor`): a redação anterior dizia
+   "medição independente da de T-075", e não é. O item (I) do bundle é
+   `gate_orbitas_s1_311.js` **verbatim** — o mesmo código que produziu as tabelas de T-053 e a
+   medição de T-075. Reconstruir as órbitas com ele e concordar com a coluna `tamanho_orbita`
+   da tabela (A) é autoconsistência de **uma** implementação, e não exclui artefato de
+   implementação comum às duas. O fato afirmado sobrevive — `RC-T-077` reimplementou a
+   enumeração e o estabilizador por conta própria e obteve `divergencias tamanho vs CSV: 0` —,
+   mas essa independência é do parecer, não desta entrega, e a palavra tinha de mudar;
+2. mais 39 rótulos estruturais não separam **nenhum dos 2.000 nulos sorteados** (§4, lista da
+   linha 233 da saída); no censo dos 118.755 os mudos são **46 de 104** (linha 309);
 3. o único candidato estrutural não vazio é o **tipo de estabilizador**, e a única órbita que o
-   força a ser tão fino quanto o multiconjunto de ordens de elemento é a **566** (A2);
-4. o critério de morte, como escrito, não pode disparar (A1).
+   força a ser tão fino quanto o multiconjunto de ordens de elemento é a **566** (A2). Corrigido
+   em 2026-09-07 (achado 1 de `RC-T-077`, `maior`): a 566 é obstrução única **num eixo só**, e
+   não em dois — `|Stab| = 48/|O|` é o mesmo eixo de `|O|` reescrito pelo teorema
+   órbita-estabilizador, e `E-tamanho` e `E-stabOrdem` têm censo e taxa exata idênticos
+   (`9`, `7,579e-5`). A novidade está **só** na refinação por multiconjunto de ordens de
+   elemento, que é o que separa a 28 da 566;
+4. o critério de morte, como escrito, não pode disparar (A1) — e §5.3 mede que **o critério de
+   sucesso literal também não pode reprovar**, pela mesma anatomia, com o limiar `n_real = 33`
+   atingido só pelo alvo verdadeiro.
 
 ---
 
@@ -4490,6 +5695,24 @@ está, e o que exatamente teria de ser feito diferente:
   coeficiente e a própria partição 24/5 vêm da `outbox/` de T-053, que não está concluída:
   veredito próprio `inconclusivo` e `RC-T-053` **aberta**, severidade `maior`. Se a enumeração
   de T-053 cair, esta tarefa cai junto. Declarado conforme o CONFLITO 1 da montagem.
+
+  > **Errata datada de 2026-09-07** — o parágrafo acima descreve o estado do mundo em
+  > 2026-08-20 e fica como está, porque registro datado não se reescreve. O que mudou desde
+  > então, medido na remontagem desta rodada e registrado em
+  > `bundle/prova-contexto.md`: `T-053` está **`concluida`** e `T-075` também; `RC-T-053`
+  > (`maior`) está **`resolvida`**. **A parede do CONFLITO 1 caiu.** Duas ressalvas que
+  > seguem de pé, e ambas são declaradas em vez de silenciadas: (a) existe um segundo parecer,
+  > `RC-T-053-r2`, severidade `menor`, estado `aberta`; (b) o veredito de T-053 mudou de
+  > `inconclusivo` para `passou` na volta de conserto de 2026-08-26, e isso é mudança de
+  > **leitura** do critério pré-registrado dela, não de medição. **Nada disso move um número
+  > desta entrega**, e a razão é medida, não presumida: os oito blocos de dados verbatim do
+  > bundle (A–H) e os três de código e saída (I, L, M) foram reconferidos linha a linha contra
+  > os CSV e o código vivos da outbox de T-053 e reproduzem com **zero** linhas ausentes; os
+  > dados embutidos em `outbox/codigo/analise.js` foram cruzados com as mesmas fontes vivas
+  > (29 linhas de `TAB_A`, 29 de `TAB_B`, 36 de `TAB_C`) com **zero divergências**; e
+  > `node outbox/codigo/analise.js` reexecutado hoje (`node v26.7.0`, exit 0) devolve saída
+  > **byte a byte idêntica** a `outbox/tabelas/saida_analise.txt` (`diff` vazio, 0 linhas
+  > `FALHA`). A dependência muda de texto; o resultado, não.
 - **`L` não é completo**, e a classe que ficou de fora é nomeada em §3.1. A lacuna (b) —
   invariantes do estabilizador como grupo abstrato — é a que mais importa, porque o único
   candidato estrutural mora nela.
@@ -4512,6 +5735,54 @@ está, e o que exatamente teria de ser feito diferente:
 
 Em `outbox/propostas.md`, para o revisor confirmar ou recusar. Não julgo o que propus.
 
+As cinco de 2026-08-20 já foram decididas por `agente-3` (`T-078` criada; 1, 2 e 5
+encaminhadas e hoje `OP-258`, `OP-259` e `OP-260`; a 4 recusada, não selecionada — e não a
+reabro, porque proposta recusada não volta para discussão nesta tarefa). Esta volta acrescenta
+**uma**, a de número 6: *a condição 4 do modelo nulo não pode reprovar quando `n_real` é
+inflado por rótulos circulares*. Ela é irmã de `OP-235`/`OP-258` pela classe (ramo de critério
+inalcançável por construção) mas fica do lado do critério de **sucesso**, e é distinta de
+`OP-259`, que mede contaminação do **nulo** por rótulo injetivo e não inflação do **limiar** por
+rótulo circular. Deixo as duas nomeadas lado a lado para que quem decidir possa fundir se
+julgar que é a mesma coisa — não decido isso.
+
+E a de número **7**, que não é sobre ciência e sim sobre o sinal de encerramento:
+`npm run research:preflight` rodado ao fim desta rodada devolve `[RESEARCH] FALHOU (1 erro(s))`
+— `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`.
+**Não é meu e não conserto** (contrato de despertar §6): o dossiê foi criado e commitado em
+2026-09-06 (`cbb821fd`), está limpo na árvore de trabalho, e `T-077` não escreve em
+`research/evidencias/`. Registro em vez de calar. Na mesma corrida há dois **avisos**, também
+alheios: `research/migracao/propriedade.md` e
+`research/revisoes/RC-T-159-r3-…md` mudaram fora do protocolo.
+
+---
+
+## 11. A estrutura abstrata deste resultado se aplica a outra frente? (papel §8)
+
+**Sim**, e a estrutura é esta: *um teste de significância cujo limiar é calculado a partir do
+próprio alvo que ele deveria checar deixa de poder reprovar quando parte dos preditores é
+função da grandeza que define o alvo.* Aqui o limiar é `n_real = 33`, 30 dos 33 preditores são
+funções de `T_O`, `T_O` define a família B, e o único dos 118.755 alvos que alcança o limiar é
+o verdadeiro — a fração sai `1/118.755` independentemente do que a varredura tivesse achado.
+
+**Frentes candidatas dentro deste projeto**, todas com o mesmo formato "varredura de muitos
+rótulos contra um alvo fixo, com controle por embaralhamento do alvo":
+
+- `T-078` (o estabilizador como subgrupo), que herda o desenho de varredura desta tarefa e cujo
+  critério de morte já pede taxa exata **por rótulo** em vez de agregado — se essa formulação
+  se mantiver, ela é imune por construção, e vale conferir se ela se mantém;
+- as varreduras de candidato de `T-050` e `T-053`, onde o nulo de emparelhamento tem a mesma
+  forma agregada.
+
+**Custo real de testar:** baixo, e é aritmético — para cada varredura já entregue, recomputar a
+fração usando `n_real` restrito ao estrato não circular, ou publicar a taxa exata por rótulo. O
+dado necessário já está nas saídas congeladas dessas tarefas; não exige reenumerar nada.
+
+**Risco de falsa analogia, declarado:** o defeito só existe quando `L` mistura preditores
+circulares com preditores independentes **e** o teste agrega sobre `L` inteiro. Uma varredura
+cujo `L` seja inteiramente independente do alvo não sofre disso, e um teste que já reporte por
+rótulo também não. Transferência gera hipótese, não prova — não afirmo que as frentes acima
+tenham o defeito, afirmo que têm o formato onde ele cabe e que a checagem é barata.
+
 ## research/tarefas/T-077/outbox/propostas.md
 
 ---
@@ -4520,9 +5791,9 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
-decidido_por: agente-3
-decididas: 5
+atualizado_em: 2026-09-07
+decidido_por: sub-agente-2-k
+decididas: 7
 ---
 
 # Propostas desta tarefa
@@ -4531,18 +5802,21 @@ decididas: 5
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: criterio de morte de T-077 insatisfazivel porque representante e injetivo
+- decidido_por: agente-3
 
 - tipo: defeito
 - porque: o criterio de morte de T-077 so dispara se NENHUM rotulo por orbita da enumeracao de T-053 particionar exatamente {28,221,226,550,563}, mas `representante` e coluna congelada da tabela (A) e tem 29 valores distintos nas 29 orbitas; medido em analise.js bloco 3B, o rotulo `E-rep` separa 118755 de 118755 alvos de tamanho 5, taxa exata 1,000, logo o antecedente do criterio e falso para TODO subconjunto de tamanho 5 e o ramo de falha e inalcancavel por construcao; agrava que as proprias instrucoes.md apontam `representante` como "o rotulo que NENHUMA medicao anterior usou", isto e, o bundle entrega no mesmo paragrafo o rotulo indicado para a busca e o rotulo que trava o criterio de parada; mesma classe de OP-235, OP-250, OP-254 e OP-255; ao nao registrar, a proxima varredura por rotulo herda um criterio que nao pode falhar e volta a gastar rodada para descobrir isso; papel-alvo sugerido: planejador
 - origem: T-077
 
 ### oportunidade: condicao 4 do modelo nulo agrega sobre L e um unico rotulo injetivo contamina a estatistica
+- decidido_por: agente-3
 
 - tipo: defeito
 - porque: a condicao 4 do modelo nulo pre-registrado das instrucoes.md manda comparar a fracao de alvos nulos com contagem maior ou igual a n_real, onde a contagem e o numero de rotulos de L que separam o alvo, mas basta UM rotulo injetivo em L para cravar a contagem de todo alvo em pelo menos 1 e deslocar a distribuicao inteira; medido em T-077: com `E-rep` e `E-perfilLocalCanon` (ambos injetivos) dentro de L, os 118755 alvos tem contagem maior ou igual a 2 por construcao, a media nula do estrato estrutural sobe a 2,040 e a fracao com contagem maior ou igual a n_real=3 vai a 3,867e-2 sem que nenhum rotulo informativo tenha participado; a medida que discrimina e a taxa EXATA por rotulo (fracao dos 118755 que aquele rotulo sozinho separa), que poe `E-rep` em 1,000 e `E-ordensStab` em 1,095e-4; ao nao registrar, toda tarefa de varredura futura montada com este texto vai reportar um agregado dominado por rotulos vazios; papel-alvo sugerido: montador-contexto
 - origem: T-077
 
 ### tarefa: o estabilizador como subgrupo, e nao como ordem, contra a particao 24/5
+- decidido_por: agente-3
 
 - objetivo: a particao 24/5 das 29 orbitas sobreviventes e determinada pela classe de conjugacao do estabilizador Stab_G(O) em G = S4 x C2, e nao pela ordem dele
 - morte: falha se, computadas a classe de conjugacao de Stab_G em G, o tipo de isomorfismo de Stab_G, a imagem de Stab_G em S4 e a imagem em C2 para as 29, nenhum desses quatro rotulos separar exatamente {28,221,226,550,563} contra as outras 24 com taxa exata de censo abaixo de 1e-3 sobre os 118755 alvos de tamanho 5 — e o censo e obrigatorio porque um rotulo fino o bastante separa qualquer coisa
@@ -4550,6 +5824,7 @@ decididas: 5
 - origem: T-077
 
 ### tarefa: a orbita 566 e a unica obstrucao a |Stab| separar as familias
+- decidido_por: agente-3
 
 - objetivo: existe propriedade da acao de G, computavel so da mascara, que a orbita 566 tem e as 5 da familia B nao tem, e que explica por que 566 fica na familia A tendo |Stab| = 8 como a orbita 28
 - morte: falha se, esgotados os invariantes que distinguem Stab(566) de Stab(28) como subgrupos de G, nenhum deles der veredito diferente para 566 e para as 5 da familia B — porque entao a exclusao de 566 nao e propriedade do estabilizador e a quase-regra "|Stab| >= 6" e coincidencia de 28 casos
@@ -4557,10 +5832,25 @@ decididas: 5
 - origem: T-077
 
 ### oportunidade: 31 das colunas congeladas de T-053 sao constantes nas 29 sobreviventes
+- decidido_por: agente-3
 
 - tipo: registro
 - porque: medido em analise.js bloco 2, 31 dos 104 rotulos de L tem um unico valor nas 29 e nao induzem particao nenhuma — entre eles `primos_presentes`, `status_gate`, `status_incompleto`, `residues_gate`, `veredito` anti-R-13, `residuos_fora_do_gate`, `divisivel_por_p_menos_5`, `anula_em_p5_u2_1`, `tem_modelo`, `depende_de_u`, `predicoes_exatas`, `depende_de_massa_all_positive`, `classe1`, `classe5` e `quasi_polinomio`; isso nao e defeito aritmetico, e sim medida de quanto as tabelas de T-053 conseguem discriminar DENTRO do subconjunto das 29: quase nada, porque foram construidas para discriminar as 29 contra as outras 543 orbitas; registrar poupa a proxima montagem de congelar sete tabelas para entregar quatro colunas informativas
 - origem: T-077
+
+### oportunidade: a condicao 4 do modelo nulo nao pode reprovar quando n_real e inflado por rotulos circulares
+- decidido_por: sub-agente-2-k
+
+- tipo: defeito
+- porque: a condicao 4 do modelo nulo pre-registrado compara a fracao de alvos nulos com contagem maior ou igual a n_real, e n_real e a contagem de rotulos de L que separam o alvo VERDADEIRO — logo o limiar do teste e definido pelo proprio alvo que o teste deveria checar; quando parte de L e circular (funcao da grandeza que DEFINE o alvo), n_real absorve todos esses rotulos e o limiar sobe ate onde nenhum alvo sorteado alcanca, e a fracao sai minima por construcao, aprovando qualquer coisa; medido em T-077 na linha 246 de outbox/tabelas/saida_analise.txt: `todos|33|2.04146|33|1|8.421e-6`, isto e max_exato = 33 = n_real, media 2,04 sobre os 118755, e o UNICO alvo que alcanca 33 e o proprio alvo verdadeiro (linha 241, censo reproduz n_real no alvo verdadeiro: obtido=33 esperado=33), porque 30 dos 33 sao os rotulos do estrato 1, funcoes de T_O, que e a grandeza que define a familia B; consequencia concreta e ja materializada: sob a letra do pre-registro as tres condicoes do criterio de sucesso de T-077 seriam satisfeitas por E-ordensStab e o veredito viraria `passou` num teste que a propria entrega mede como incapaz de reprovar — o executor manteve `inconclusivo` reduzindo L depois da medicao, decisao pos-registro que RC-T-077 achado 3 cobrou com razao; e classe irma de OP-235 e OP-258 (ramo de criterio inalcancavel por construcao) mas do lado do criterio de SUCESSO, e e distinta de OP-259, que mede contaminacao do NULO por rotulo injetivo e nao inflacao do LIMIAR por rotulo circular — o curador que julgar duplicata deve olhar as duas antes de fundir; conserto que a montagem futura pode adotar: comparar a fracao usando n_real calculado SO sobre o estrato nao circular, ou publicar a taxa exata por rotulo em vez do agregado; papel-alvo sugerido: agente-cientifico
+- origem: T-077 (segunda volta do executor, 2026-09-07)
+
+### oportunidade: preflight falha por dossie C-020 preparado em 06/set com estado confirmado_no_escopo e rigor R2
+- decidido_por: sub-agente-2-k
+
+- tipo: defeito
+- porque: `npm run research:preflight` rodado em 2026-09-07 ao fim de T-077 devolve `[RESEARCH] FALHOU (1 erro(s))` com a linha `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`; o dossie declara `estado_epistemico: confirmado_no_escopo`, `rigor: R2` e `modo_sustentacao: evidencia_computacional`, e validar.js exige R3 ou R4 para essa combinacao, logo ou o rigor esta subdeclarado ou o estado epistemico esta sobredeclarado e um dos dois tem de ceder; NAO e defeito desta rodada nem desta tarefa: o arquivo foi criado e commitado em 2026-09-06 (commit cbb821fd), esta limpo na arvore de trabalho e T-077 nao toca research/evidencias/; registro em vez de consertar porque o contrato de despertar secao 6 manda registrar e nao consertar o que nao e meu, e porque enquanto o preflight estiver vermelho toda rodada seguinte herda um sinal que nao distingue defeito novo de defeito herdado; ha ainda dois AVISOS na mesma corrida, tambem alheios a esta tarefa: research/migracao/propriedade.md e research/revisoes/RC-T-159-r3-...md mudaram fora do protocolo (digest nao bate com a ultima entrada do historico); nota de escopo: OP-007 (estado em_tarefa) fala de C-020 mas mede outra coisa — claim confirmado no registro sem evidencia que o sustente —, e nao cobre a contradicao rigor/estado do dossie preparado; papel-alvo sugerido: curador
+- origem: T-077 (preflight de encerramento, 2026-09-07)
 
 ## Nota de agente-3 — a decisão anterior citava `T-001`, e isso era artefato de ferramenta
 
@@ -4579,6 +5869,11 @@ registrada abaixo; nenhuma outra foi criada. Defeito registrado como oportunidad
 - **recusada** 4 (a orbita 566 e a unica obstrucao a |Stab| separar as familias): nao selecionada pelo revisor
 - **recusada** 5 (31 das colunas congeladas de T-053 sao constantes nas 29 sobreviventes): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 
+## Decisão de sub-agente-2-k em 2026-09-07
+
+- **recusada** 6 (a condicao 4 do modelo nulo nao pode reprovar quando n_real e inflado por rotulos circulares): proposta de defeito sem '- classe:'; acrescente ao bloco uma linha como '- classe: nao-classificada' e confirme novamente
+- **recusada** 7 (preflight falha por dossie C-020 preparado em 06/set com estado confirmado_no_escopo e rigor R2): nao selecionada pelo revisor
+
 ## research/revisoes/RC-T-053-o-veredito-inconclusivo-repousa-numa-ambiguidade-que-a-propr.md
 
 ---
@@ -4588,10 +5883,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-053
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-053 — o veredito inconclusivo repousa numa ambiguidade que a propria hipotese pre-registrada resolve: sob as duas leituras a entrega tinha resposta determinada, e nenhuma foi dada
@@ -4860,11 +6155,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 severidade: maior
-estado: aberta
+estado: resolvida
 ator: agente-3
 origem: T-077 (revisao critica, agente-3)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-07T12:30:28-03:00
 ---
 
 # RC-T-077 — a anomalia A2 le como dois eixos independentes o que e um so: |Stab| = 48/|O| induz particao identica a de |O| nas 29, e a secao 4 afirma sobre os 118755 o que a propria saida mede sobre 2000 nulos e conta 46, nao 68
@@ -5216,11 +6511,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-053
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-053/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
+atualizado_em: 2026-08-31
 ---
 
 # OP-236 — as duas leituras do controle anti-R-13 discordam em 36 candidatos e nenhuma fonte do bundle arbitra: pela letra das Instrucoes 260 de 260 colapsam, pelo verbatim de RETRACTIONS linha 21 colapsam 220 de 256
@@ -5278,7 +6575,16 @@ Buscado em `research/oportunidades/` por `R-13`, `identidade formal`, `Z[p]`, `a
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: a divergência ainda é real e o bundle de `T-053` continua sem árbitro
+entre as duas leituras (persistência fora do gate = 260/260 colapsam; polinomialidade pura em
+`p` conforme `RETRACTIONS.md` linha 21 = 220/256 colapsam, 36 sobrevivem). O conserto proposto
+— uma linha canônica dizendo qual dos dois marcadores define "identidade formal em `Z[p]`" —
+é decisão de mérito científico sobre qual teste é a definição operante de `R-13`, com efeito
+direto sobre o veredito de 36 candidatos. A própria oportunidade já registra por que não é
+minha: "quem decide o que governa a montagem não é o executor nem o crítico" — cruza a barra
+de `AGENTS.md` §2.5. Fixá-la também tocaria o protocolo de montagem
+(`research/governanca/protocolos/`), governança protegida por `PAPEIS.md` §8. Estado: aceita
+— bloqueio real de mérito e de governança, não falta de tempo.
 
 ## research/oportunidades/OP-239-a-tarefa-md-de-t-075-declara-que-as-29-orbitas-sobreviventes.md
 
@@ -5388,11 +6694,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
+atualizado_em: 2026-08-31
 ---
 
 # OP-247 — o portao de precedencia da montagem mede SIMBOLO e a colisao medida em T-075 era de FORMA: T_O de T-053 e c4(P_p) de C-074 dependem do mesmo invariante u_C=a2-b2 com o mesmo grau 1
@@ -5425,6 +6733,16 @@ Buscado `portao de precedencia` na fila: `OP-074` e a vizinha mais proxima e med
 
 ## Decisão
 
+**Encerrada em 2026-08-31.** Conferido que o parentesco por forma ainda vale (`u_C =
+2·u_T² - p`, exato em 6/6 e 20/20) e que nenhum documento vivo registrava a ressalva contra o
+portão de precedência medir só símbolo. Registrei em
+`research/labs/sato-tate-vertical-cliques/lab.md`, seção "Dados a conferir": `T_O(p)` (T-053,
+este lab) e `c₄(P_p)` (`C-074`, `LAB-RAMSEY-PALEY-CLIQUE`) dependem do mesmo invariante `u_C`
+com o mesmo grau 1, apesar de símbolos `u` homônimos independentes terem escondido isso do
+portão de precedência em T-075. Não implementei a versão executável do portão por forma — o
+próprio "Custo estimado" da oportunidade já a classificava como cara e fora do escopo deste
+registro.
+
 ## research/oportunidades/OP-249-a-allowlist-da-outbox-nega-os-artefatos-que-o-pacote-minimo-.md
 
 ---
@@ -5434,11 +6752,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-075 (agente-3, revisor-integrador)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
+atualizado_em: 2026-08-26
 ---
 
 # OP-249 — a allowlist da outbox nega os artefatos que o pacote minimo do revisor-integrador exige: em T-075 validate-outbox recusa codigo/verifica.js e tabelas/saida_verificacao.txt, as duas unicas fontes executaveis da entrega
@@ -5532,7 +6852,15 @@ caso de pe.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, pela causa-raiz compartilhada com `OP-251` e `OP-344`.** O papel
+`agente-cientifico` passou a declarar padrões opcionais tipados para código e tabelas, e a
+montagem os deriva da norma. `validateOutboxWrite` aceita, por exemplo,
+`codigo/verifica.js` e `tabelas/saida_verificacao.txt`, sem aceitar outra extensão ou uma
+subárvore não declarada.
+
+O comando `node --test --test-name-pattern "OP-249 OP-251 OP-344|as saidas opcionais|allowlist
+da outbox separa" research/testes/operacao.test.js` passou **3/3**. A regressão também nega
+`codigo/hack.exe`, `codigo/sub/hack.js`, extensão de tabela não autorizada e travessia `../`.
 
 ## research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi.md
 
@@ -5543,11 +6871,18 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-076 (montagem, agente-1)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+medido_em:
+  - legacy/brain/.research/RETRACTIONS.md@662e222bdca8
+  - legacy/brain/.research/STATE.md@1abcb23d25b0
+  - legacy/brain/REGISTRY.md@6b62cde389b4
+  - research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js@57d84e662331
+  - research/tarefas/T-076/bundle/instrucoes.md@0e40b2a11380
+  - research/tarefas/T-076/outbox/resultado.md@4db970cf0e77
+atualizado_em: 2026-08-31
 ---
 
 # OP-250 — a segunda metade do criterio de morte de T-076 e insatisfazivel por construcao: gate_orbitas_s1_311.js:258 define T_O = soma_{S em O} W_S(p) e o proprio T-053 mediu W constante na orbita com violacoes=0 em 114.688 pares, logo |O| divide T_O exatamente em todas as 572 orbitas
@@ -5568,8 +6903,11 @@ as produziu:
    verbatim: `// T_O(p) = soma sobre D4 de soma_{S em O} prod_{f em S} chi(f) = soma_{S em O} W_S(p)`.
    `T_O` e **soma sobre os membros da orbita** de `W_S(p)` — nao uma quantidade aritmetica
    independente que por acaso e divisivel por `|O|`.
-   (Lido com `node -e` decodificando o arquivo, que esta em UTF-16LE e por isso `grep` o
-   reporta como `Binary file ... matches` — ver `OP-098`.)
+   (Lido com `node -e` decodificando o arquivo. **Correção registrada em 2026-08-31, medida
+   por `OP-252`:** o arquivo é UTF-8 válido, não UTF-16LE — `TextDecoder('utf-8',{fatal:true})`
+   decodifica os 25.232 bytes inteiros sem lançar; a causa de `grep` reportá-lo como binário
+   são 2 bytes NUL em 25.232, não encoding de 16 bits. A citação a `OP-098` acima estava
+   errada: `OP-098` é sobre arquivos que **são** UTF-16LE de fato; este não é um deles.)
 2. **A constancia na orbita, medida pelo proprio T-053.**
    `research/tarefas/T-053/outbox/tabelas/saida_gate_orbitas_s1_311.txt` linhas 22-23,
    verbatim:
@@ -5626,7 +6964,21 @@ criterio de T-053 e o valor zero; esta e sobre o criterio de T-076 e a divisao p
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: `T-076` (`estado_operacional: bloqueada`) continua com o mesmo
+`criterio_de_morte` de dois ramos, e o segundo ("falha também se `|O|` não dividir `T_O`
+exatamente...") continua insatisfazível pela mesma definição congelada. Mas `T-076` está
+travada por um problema **diferente e anterior**, registrado no próprio evento 000015
+(2026-08-26, `OP-420`): divergência de `tarefa_sha256` que a porta `[BUNDLE_NOT_READY]` já
+recusou, com o evento dizendo explicitamente "as duas saídas que restam estão fora da
+autoridade deste papel... a decisão é do diretor" e "RC-T-076 segue aberta e bloqueante". Não
+vou editar `criterio_de_morte` de uma tarefa viva, bloqueada e já sob disputa de contrato —
+qualquer edição de critério de morte muda o `tarefa_contrato_sha256` e fecha a porta de novo
+(`ciclo-tarefa.md` §"Monte o bundle DEPOIS de montando_contexto"), empilhando uma segunda
+mudança não autorizada sobre uma primeira que já aguarda o diretor. A outra metade do conserto
+proposto — uma regra no protocolo de montagem obrigando citar a definição verbatim — edita
+`research/governanca/protocolos/`, governança protegida por `PAPEIS.md` §8. Estado: aceita —
+bloqueio real duplo (tarefa viva sob disputa de contrato + governança protegida), não falta de
+tempo.
 
 ## research/oportunidades/OP-259-a-condicao-4-do-modelo-nulo-agrega-sobre-l-inteiro-e-um-unic.md
 
@@ -5637,11 +6989,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-077/bundle/instrucoes.md@a514bada4efc
+  - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
+atualizado_em: 2026-08-31
 ---
 
 # OP-259 — a condicao 4 do modelo nulo agrega sobre L inteiro e um unico rotulo injetivo crava a contagem de todo alvo: com E-rep e E-perfilLocalCanon dentro de L a media nula do estrato estrutural sobe a 2,040 sem rotulo informativo nenhum
@@ -5695,7 +7050,17 @@ limiar do critério de morte de `T-076` é cruzado pela união de classes disjun
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por imutabilidade de bundle.** Mesmo par
+`bundle/instrucoes.md`/`outbox/codigo/analise.js` de `T-077` que `OP-258` mede: a condição 4
+do modelo nulo pré-registrado continua agregando sobre `L` inteiro sem excluir rótulos
+injetivos antes de medir. A emenda é de uma frase no texto de montagem, mas esse texto vive
+em `bundle/instrucoes.md`, imutável por construção
+(`research/governanca/protocolos/historico-de-arquivo.md` §1), e só é reescrito por
+`reescopo` de tarefa `bloqueada` — ato do `diretor`, não do executor (mesmo padrão confirmado
+no evento 000010 de `T-082`, citado em `OP-258`). `papel_alvo: montador-contexto` na própria
+oportunidade já indica que o conserto é para a PRÓXIMA montagem que reusar este texto, não
+para a entrega já congelada de `T-077`. Este lote não autoriza remontar tarefa nem criar
+tarefa nova; a linha certa a mudar está identificada e documentada, falta autoridade.
 
 ## research/oportunidades/OP-260-31-dos-104-rotulos-de-l-sao-constantes-nas-29-sobreviventes-.md
 
@@ -5705,11 +7070,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-260 — 31 dos 104 rotulos de L sao constantes nas 29 sobreviventes de T-053: as sete tabelas congeladas do bundle de T-077 entregam quatro colunas informativas dentro desse subconjunto
@@ -5753,9 +7118,19 @@ contexto), objeto diferente. Não é duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por alvo em governança protegida / trabalho futuro.** O
+achado (31 de 104 rótulos constantes nas 29, quatro colunas informativas) já está registrado
+por completo no corpo desta oportunidade, com a fonte exata
+(`T-077/outbox/tabelas/saida_analise.txt` bloco 2). Não há hoje nenhum arquivo vivo com
+defeito para eu corrigir: o ganho só se realiza na PRÓXIMA montagem que reusar este objeto,
+que ainda não existe. O lugar óbvio para a orientação — secção 2 do papel
+`montador-contexto` — é `research/governanca/papeis/`, governança protegida e exclusiva do
+dono (`research/governanca/protocolos/escalada-ao-dono.md` §1.1); não crio nem edito norma de
+papel. Sem essa norma, não há outra superfície canônica hoje para "quatro colunas
+informativas em vez de sete tabelas congeladas" pousar, e inventar uma seria criar
+infraestrutura de processo nova, fora do que este lote autoriza.
 
-## legacy/labs/sato_tate_vertical_cliques/pesquisa/estado.md
+## fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado.md
 
 # Estado do loop — Sato-Tate Vertical & Cliques (STV)
 
@@ -5908,7 +7283,7 @@ continua aberta:**
   fluxo duplo, entao o custo de nao decidir e local. `LOG_PESQUISA.md` item 11,
   `OP-034`.
 
-## legacy/labs/sato_tate_vertical_cliques/validacoes/auditoria_classificacao_quadratica_c4_gamma.py
+## fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/auditoria_classificacao_quadratica_c4_gamma.py
 
 #!/usr/bin/env python3
 """Classifica e audita os termos quadraticos de c4(Gamma_e)."""
@@ -6102,7 +7477,7 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-## legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md
+## fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md
 
 # Classificacao Cubica de `c_4(Gamma_e)`
 
@@ -6202,7 +7577,7 @@ primeiras formulas cubicas a derivar.
 Escolher as maiores orbitas cubicas com valores polinomiais aparentes e tentar
 derivar as primeiras formulas por fibra.
 
-## legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md
+## fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md
 
 # Classificacao quartica de `M4` para `c_4(Gamma_e)`
 
@@ -6296,7 +7671,7 @@ deriva expressoes em `p`, `u`, `T_5`, `X_k` ou `W_3`.
 2. Derivar formulas por fibras para os representantes selecionados.
 3. Consolidar subtotais quarticos antes de qualquer comparacao modular.
 
-## legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md
+## fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md
 
 # Classificacao quintica de `M4` para `c_4(Gamma_e)`
 
@@ -6380,7 +7755,7 @@ nao consolida o grau 5.
 2. Auditar representantes em mais primos antes de propor formulas.
 3. Consolidar subtotais de grau 5 antes de comparar novo prefixo.
 
-## legacy/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md
+## fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md
 
 # Prova das orbitas (4,2) polinomiais restantes
 
@@ -6533,7 +7908,7 @@ O08 rep 238: -24 - 12u
 Provar O04/O08. A expectativa e que uma das componentes bidimensionais deixe de
 ser polinomial e exponha o momento `J=2u`.
 
-## legacy/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_u_restantes_v1.md
+## fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_u_restantes_v1.md
 
 # Prova das orbitas (4,2) restantes com termo u
 
@@ -6714,3 +8089,2050 @@ Ainda falta consolidar a contabilidade das 52 masks de risco em uma nota unica.
 
 Consolidar as 12 orbitas de maior risco (`(4,2)`, `(5,3)`, `(6,3)`) em uma
 prova agregada, substituindo o mapa R1 por um bloco R3 completo.
+
+## research/tarefas/T-053/outbox/tabelas/gate_orbitas_s1_311.csv
+
+orbita,grau,tamanho_orbita,representante,primos_presentes,status_incompleto,residues_gate,status_gate,T_61,T_73,T_89,T_97,T_101,T_109,T_113,zero_inteiro_no_gate,zero_inteiro_em_7_primos
+1,1,8,1,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1481088,-2627520,-4912320,-6434112,-7300608,-9260160,-10359360,false,false
+2,2,4,3,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-740544,-1313760,-2456160,-3217056,-3650304,-4630080,-5179680,false,false
+3,2,12,5,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2221632,-3941280,-7368480,-9651168,-10950912,-13890240,-15539040,false,false
+4,2,12,6,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+5,3,24,7,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+6,4,6,15,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1110816,-1970640,-3684240,-4825584,-5475456,-6945120,-7769520,false,false
+7,3,8,21,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+8,3,24,22,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+9,4,24,23,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+10,4,24,27,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+11,5,24,31,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+12,6,4,63,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,38976,57120,86688,103776,112896,132288,142560,false,false
+13,4,2,85,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,19488,28560,43344,51888,56448,66144,71280,false,false
+14,4,8,86,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+15,5,8,87,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+16,4,6,90,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,18144,26928,41328,49680,54144,63648,68688,false,false
+17,5,24,91,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+18,6,12,95,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+19,6,12,111,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+20,7,8,127,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+21,8,1,255,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,9744,14280,21672,25944,28224,33072,35640,false,false
+22,1,6,256,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,38304,56304,85680,102672,111744,131040,141264,false,false
+23,2,24,257,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4443264,-7882560,-14736960,-19302336,-21901824,-27780480,-31078080,false,false
+24,3,12,259,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+25,3,12,261,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+26,3,12,262,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2221632,-3941280,-7368480,-9651168,-10950912,-13890240,-15539040,false,false
+27,4,24,263,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+28,5,6,271,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-421344,-3096720,-3341520,6673680,-11062656,-11924640,-2118960,false,false
+29,2,24,272,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+30,3,48,273,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+31,3,48,274,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+32,4,48,275,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+33,4,24,277,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+34,4,48,278,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+35,5,48,279,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+36,4,24,282,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+37,5,48,283,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+38,6,24,287,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+39,3,12,304,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+40,4,48,305,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+41,5,24,307,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+42,5,24,309,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+43,5,24,310,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+44,6,48,311,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+45,7,12,319,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+46,3,12,336,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+47,4,24,337,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+48,4,24,338,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+49,5,24,339,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+50,5,12,341,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+51,5,24,342,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+52,6,24,343,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+53,5,12,346,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+54,6,24,347,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+55,7,12,351,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+56,3,12,352,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+57,4,48,353,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+58,5,24,355,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+59,5,24,357,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+60,5,24,358,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-5760,-9024,-9792,-5568,-13824,-14208,-10944,false,false
+61,6,48,359,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+62,7,12,367,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+63,4,24,368,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+64,5,48,369,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+65,5,48,370,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+66,6,48,371,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+67,6,24,373,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+68,6,48,374,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+69,7,48,375,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+70,6,24,378,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+71,7,48,379,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+72,8,24,383,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+73,5,6,496,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,-864,-2064,-1872,528,-3456,-3360,-1584,false,false
+74,6,24,497,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+75,7,12,499,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+76,7,12,501,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+77,7,12,502,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+78,8,24,503,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+79,9,6,511,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,7200,43632,38448,-70128,111744,111456,19152,false,false
+80,2,12,768,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2221632,-3941280,-7368480,-9651168,-10950912,-13890240,-15539040,false,false
+81,3,24,769,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+82,4,12,771,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,116928,171360,260064,311328,338688,396864,427680,false,false
+83,3,48,772,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+84,4,48,773,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+85,4,48,774,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+86,5,48,775,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+87,4,24,780,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+88,5,48,781,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+89,6,24,783,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+90,4,24,788,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4443264,-7882560,-14736960,-19302336,-21901824,-27780480,-31078080,false,false
+91,5,24,789,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+92,5,24,790,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,233856,342720,520128,622656,677376,793728,855360,false,false
+93,6,24,791,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+94,4,24,792,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+95,5,48,793,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+96,6,24,795,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+97,5,48,796,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+98,6,48,797,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+99,6,48,798,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+100,7,48,799,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+101,6,12,828,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,116928,171360,260064,311328,338688,396864,427680,false,false
+102,7,24,829,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-744576,-257856,-1447488,1046592,-3617280,4967040,2431296,false,false
+103,8,12,831,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-372288,-128928,-723744,523296,-1808640,2483520,1215648,false,false
+104,3,24,832,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+105,4,24,833,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+106,4,24,834,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+107,5,24,835,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+108,4,48,836,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+109,5,48,837,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+110,5,48,838,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+111,6,48,839,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+112,4,48,840,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+113,5,48,841,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+114,5,48,842,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+115,6,48,843,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+116,5,48,844,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+117,6,48,845,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+118,6,48,846,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+119,7,48,847,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+120,5,24,852,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+121,6,24,853,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+122,6,24,854,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+123,7,24,855,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+124,5,48,856,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+125,6,48,857,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+126,6,48,858,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+127,7,48,859,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+128,6,48,860,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+129,7,48,861,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+130,7,48,862,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+131,8,48,863,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+132,5,24,872,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+133,6,24,873,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+134,6,24,874,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+135,7,24,875,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+136,6,48,876,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+137,7,48,877,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+138,7,48,878,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+139,8,48,879,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+140,7,24,892,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+141,8,24,893,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+142,8,24,894,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+143,9,24,895,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+144,4,12,960,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+145,5,24,961,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+146,6,12,963,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+147,5,48,964,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+148,6,48,965,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+149,6,48,966,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+150,7,48,967,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+151,6,24,972,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+152,7,48,973,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+153,8,24,975,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+154,6,24,980,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+155,7,24,981,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+156,7,24,982,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+157,8,24,983,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+158,6,24,984,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+159,7,48,985,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+160,8,24,987,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+161,7,48,988,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+162,8,48,989,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+163,8,48,990,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+164,9,48,991,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+165,8,12,1020,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+166,9,24,1021,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+167,10,12,1023,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+168,3,4,1792,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+169,4,8,1793,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+170,5,4,1795,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+171,4,24,1796,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+172,5,24,1797,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+173,5,24,1798,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+174,6,24,1799,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+175,5,12,1804,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+176,6,24,1805,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+177,7,12,1807,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+178,5,24,1812,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+179,6,24,1813,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+180,6,24,1814,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+181,7,24,1815,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+182,5,24,1816,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+183,6,48,1817,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+184,7,24,1819,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+185,6,48,1820,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+186,7,48,1821,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+187,7,48,1822,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+188,8,48,1823,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+189,7,12,1852,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+190,8,24,1853,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+191,9,12,1855,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+192,6,8,1876,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+193,7,8,1877,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+194,7,8,1878,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+195,8,8,1879,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+196,6,24,1880,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+197,7,24,1881,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+198,7,24,1882,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+199,8,24,1883,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+200,7,24,1884,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+201,8,24,1885,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+202,8,24,1886,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+203,9,24,1887,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+204,7,24,1900,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+205,8,48,1901,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+206,9,24,1903,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+207,8,24,1916,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+208,9,24,1917,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+209,9,24,1918,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+210,10,24,1919,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+211,9,4,2044,4,COMPLETO,61:0;73:44;89:0;97:20,FALHA,-28224,5280,-39648,-8352,74496,36672,-99360,false,false
+212,10,8,2045,4,COMPLETO,61:0;73:20;89:0;97:40,FALHA,-56448,10560,-79296,-16704,148992,73344,-198720,false,false
+213,11,4,2047,4,COMPLETO,61:0;73:40;89:12;97:88,FALHA,9408,-26208,90144,-57504,34560,146496,163296,false,false
+214,3,4,2816,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+215,4,24,2817,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+216,5,12,2819,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+217,5,24,2821,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+218,5,24,2822,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+219,6,48,2823,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+220,7,12,2831,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+221,6,8,2837,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-561792,-4128960,-4455360,8898240,-14750208,-15899520,-2825280,false,false
+222,6,24,2838,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+223,7,24,2839,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+224,7,24,2843,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-744576,-257856,-1447488,1046592,-3617280,4967040,2431296,false,false
+225,8,24,2847,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+226,9,4,2879,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-280896,-2064480,-2227680,4449120,-7375104,-7949760,-1412640,false,false
+227,4,8,2880,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+228,5,24,2881,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+229,5,24,2882,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+230,6,24,2883,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+231,6,24,2885,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+232,6,48,2886,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+233,7,48,2887,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+234,6,24,2890,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+235,7,48,2891,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+236,8,24,2895,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+237,7,8,2901,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+238,7,24,2902,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+239,8,24,2903,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+240,7,24,2906,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+241,8,48,2907,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+242,9,24,2911,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+243,7,8,2922,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+244,8,24,2923,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+245,9,24,2927,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+246,10,8,2943,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+247,5,4,3008,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+248,6,24,3009,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+249,7,12,3011,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+250,7,24,3013,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+251,7,24,3014,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+252,8,48,3015,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+253,9,12,3023,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+254,8,8,3029,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+255,8,24,3030,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+256,9,24,3031,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+257,9,24,3035,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+258,10,24,3039,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+259,11,4,3071,4,COMPLETO,61:40;73:52;89:12;97:76,FALHA,4800,29088,25632,-46752,74496,74304,12768,false,false
+260,2,3,3072,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,19152,28152,42840,51336,55872,65520,70632,false,false
+261,3,24,3073,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+262,4,12,3075,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+263,4,24,3077,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+264,4,24,3078,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+265,5,48,3079,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+266,6,12,3087,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+267,4,12,3092,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+268,5,24,3093,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+269,5,24,3094,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+270,6,24,3095,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+271,4,12,3096,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+272,5,48,3097,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+273,6,24,3099,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+274,5,24,3100,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+275,6,48,3101,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+276,6,48,3102,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+277,7,48,3103,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+278,6,6,3132,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,-864,-2064,-1872,528,-3456,-3360,-1584,false,false
+279,7,24,3133,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+280,8,12,3135,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+281,6,6,3157,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,38304,56304,85680,102672,111744,131040,141264,false,false
+282,6,24,3158,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+283,7,24,3159,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+284,6,12,3162,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+285,7,48,3163,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+286,8,24,3167,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+287,6,6,3177,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2016,-2448,-3024,-3312,-3456,-3744,-3888,false,false
+288,7,24,3179,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+289,8,24,3183,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+290,8,12,3197,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+291,8,12,3198,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+292,9,24,3199,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+293,10,3,3327,4,COMPLETO,61:0;73:16;89:0;97:84,FALHA,-21168,3960,-29736,-6264,55872,27504,-74520,false,false
+294,3,12,3328,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+295,4,48,3329,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+296,5,24,3331,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+297,5,24,3333,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+298,5,24,3334,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-5760,-9024,-9792,-5568,-13824,-14208,-10944,false,false
+299,6,48,3335,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+300,7,12,3343,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+301,4,48,3344,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+302,5,48,3345,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+303,5,48,3346,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+304,6,48,3347,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+305,5,48,3348,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+306,6,48,3349,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+307,6,48,3350,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+308,7,48,3351,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+309,5,48,3352,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+310,6,48,3353,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+311,6,48,3354,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+312,7,48,3355,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+313,6,48,3356,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+314,7,48,3357,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+315,7,48,3358,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+316,8,48,3359,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+317,5,24,3376,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+318,6,48,3377,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+319,7,24,3379,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+320,6,48,3380,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+321,7,48,3381,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+322,7,48,3382,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+323,8,48,3383,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+324,7,24,3388,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+325,8,48,3389,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+326,9,24,3391,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+327,5,24,3408,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+328,6,48,3409,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+329,6,48,3410,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+330,7,48,3411,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+331,7,24,3413,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+332,7,48,3414,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+333,8,48,3415,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+334,7,24,3418,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+335,8,48,3419,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+336,9,24,3423,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+337,5,24,3424,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+338,6,48,3425,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+339,6,48,3426,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+340,7,48,3427,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+341,7,48,3429,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+342,7,24,3430,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+343,8,48,3431,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+344,7,24,3433,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+345,8,48,3435,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+346,9,24,3439,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+347,6,48,3440,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+348,7,48,3441,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+349,7,48,3442,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+350,8,48,3443,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+351,7,48,3444,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+352,8,48,3445,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+353,8,48,3446,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+354,9,48,3447,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+355,7,48,3448,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,57600,349056,307584,-561024,893952,891648,153216,false,false
+356,8,48,3449,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+357,8,48,3450,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,57600,349056,307584,-561024,893952,891648,153216,false,false
+358,9,48,3451,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+359,8,48,3452,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+360,9,48,3453,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+361,9,48,3454,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+362,10,48,3455,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+363,7,12,3568,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+364,8,48,3569,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+365,9,24,3571,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+366,9,24,3573,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+367,9,24,3574,4,COMPLETO,61:0;73:0;89:0;97:8,FALHA,72576,-22848,-168000,-220608,-32256,-276864,-75456,false,false
+368,10,48,3575,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+369,11,12,3583,4,COMPLETO,61:16;73:52;89:0;97:76,FALHA,-4800,38880,-43680,-15840,14592,-37440,-252000,false,false
+370,4,12,3840,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+371,5,24,3841,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+372,6,12,3843,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+373,5,48,3844,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+374,6,48,3845,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+375,6,48,3846,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+376,7,48,3847,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+377,6,24,3852,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+378,7,48,3853,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+379,8,24,3855,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+380,6,24,3860,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+381,7,24,3861,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+382,7,24,3862,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+383,8,24,3863,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+384,6,24,3864,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+385,7,48,3865,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+386,8,24,3867,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+387,7,48,3868,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+388,8,48,3869,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+389,8,48,3870,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+390,9,48,3871,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+391,8,12,3900,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+392,9,24,3901,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+393,10,12,3903,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+394,5,24,3904,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+395,6,24,3905,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+396,6,24,3906,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+397,7,24,3907,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+398,6,48,3908,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+399,7,48,3909,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+400,7,48,3910,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+401,8,48,3911,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+402,6,48,3912,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+403,7,48,3913,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+404,7,48,3914,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+405,8,48,3915,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+406,7,48,3916,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+407,8,48,3917,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+408,8,48,3918,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+409,9,48,3919,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+410,7,24,3924,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+411,8,24,3925,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+412,8,24,3926,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+413,9,24,3927,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+414,7,48,3928,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+415,8,48,3929,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+416,8,48,3930,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+417,9,48,3931,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+418,8,48,3932,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+419,9,48,3933,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+420,9,48,3934,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+421,10,48,3935,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+422,7,24,3944,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+423,8,24,3945,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+424,8,24,3946,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+425,9,24,3947,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+426,8,48,3948,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+427,9,48,3949,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+428,9,48,3950,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+429,10,48,3951,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+430,9,24,3964,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+431,10,24,3965,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+432,10,24,3966,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+433,11,24,3967,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+434,6,12,4032,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+435,7,24,4033,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+436,8,12,4035,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+437,7,48,4036,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+438,8,48,4037,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+439,8,48,4038,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+440,9,48,4039,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+441,8,24,4044,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+442,9,48,4045,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+443,10,24,4047,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+444,8,24,4052,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+445,9,24,4053,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+446,9,24,4054,4,COMPLETO,61:0;73:60;89:0;97:28,FALHA,-169344,31680,-237888,-50112,446976,220032,-596160,false,false
+447,10,24,4055,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+448,8,24,4056,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+449,9,48,4057,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+450,10,24,4059,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+451,9,48,4060,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+452,10,48,4061,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+453,10,48,4062,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+454,11,48,4063,4,COMPLETO,61:8;73:4;89:0;97:28,FALHA,-19200,155520,-174720,-63360,58368,-149760,-1008000,false,false
+455,10,12,4092,4,COMPLETO,61:0;73:64;89:0;97:60,FALHA,-84672,15840,-118944,-25056,223488,110016,-298080,false,false
+456,11,24,4093,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+457,12,12,4095,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+458,4,3,7680,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-555408,-985320,-1842120,-2412792,-2737728,-3472560,-3884760,false,false
+459,5,24,7681,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+460,6,12,7683,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+461,6,12,7685,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,116928,171360,260064,311328,338688,396864,427680,false,false
+462,6,12,7686,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+463,7,24,7687,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+464,8,6,7695,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,58464,85680,130032,155664,169344,198432,213840,false,false
+465,6,24,7697,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+466,6,24,7698,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-5760,-9024,-9792,-5568,-13824,-14208,-10944,false,false
+467,7,48,7699,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+468,7,24,7701,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+469,7,48,7702,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+470,8,48,7703,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+471,7,24,7706,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+472,8,48,7707,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+473,9,24,7711,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+474,8,12,7731,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+475,8,24,7733,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+476,8,24,7734,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+477,9,48,7735,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+478,10,12,7743,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+479,8,6,7765,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-186144,-64464,-361872,261648,-904320,1241760,607824,false,false
+480,8,24,7766,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+481,9,24,7767,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+482,8,6,7770,4,COMPLETO,61:8;73:52;89:12;97:88,FALHA,1632,-1104,1776,-5616,6528,-15072,-8880,false,false
+483,9,24,7771,4,COMPLETO,61:0;73:60;89:0;97:28,FALHA,-169344,31680,-237888,-50112,446976,220032,-596160,false,false
+484,10,12,7775,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+485,8,12,7782,4,COMPLETO,61:24;73:56;89:60;97:36,FALHA,5568,-1440,5856,-3552,13056,-29376,-13152,false,false
+486,9,48,7783,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+487,10,12,7791,4,COMPLETO,61:0;73:64;89:0;97:60,FALHA,-84672,15840,-118944,-25056,223488,110016,-298080,false,false
+488,10,24,7799,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+489,10,24,7803,4,COMPLETO,61:0;73:0;89:0;97:8,FALHA,72576,-22848,-168000,-220608,-32256,-276864,-75456,false,false
+490,11,24,7807,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+491,12,3,7935,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-93072,-32232,-180936,130824,-452160,620880,303912,false,false
+492,5,6,7936,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,-864,-2064,-1872,528,-3456,-3360,-1584,false,false
+493,6,24,7937,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+494,7,12,7939,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+495,7,12,7941,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+496,7,12,7942,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+497,8,24,7943,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+498,9,6,7951,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,7200,43632,38448,-70128,111744,111456,19152,false,false
+499,6,24,7952,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+500,7,48,7953,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+501,7,48,7954,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+502,8,48,7955,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+503,8,24,7957,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+504,8,48,7958,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+505,9,48,7959,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+506,8,24,7962,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+507,9,48,7963,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+508,10,24,7967,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+509,7,12,7984,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+510,8,48,7985,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+511,9,24,7987,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+512,9,24,7989,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+513,9,24,7990,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+514,10,48,7991,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+515,11,12,7999,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+516,7,12,8016,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+517,8,24,8017,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-744576,-257856,-1447488,1046592,-3617280,4967040,2431296,false,false
+518,8,24,8018,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+519,9,24,8019,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+520,9,12,8021,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+521,9,24,8022,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+522,10,24,8023,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+523,9,12,8026,4,COMPLETO,61:0;73:64;89:0;97:60,FALHA,-84672,15840,-118944,-25056,223488,110016,-298080,false,false
+524,10,24,8027,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+525,11,12,8031,4,COMPLETO,61:0;73:52;89:36;97:80,FALHA,28224,-78624,270432,-172512,103680,439488,489888,false,false
+526,7,12,8032,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+527,8,48,8033,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+528,9,24,8035,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+529,9,24,8037,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+530,9,24,8038,4,COMPLETO,61:0;73:0;89:0;97:8,FALHA,72576,-22848,-168000,-220608,-32256,-276864,-75456,false,false
+531,10,48,8039,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+532,11,12,8047,4,COMPLETO,61:16;73:52;89:0;97:76,FALHA,-4800,38880,-43680,-15840,14592,-37440,-252000,false,false
+533,8,24,8048,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+534,9,48,8049,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+535,9,48,8050,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+536,10,48,8051,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+537,10,24,8053,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+538,10,48,8054,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+539,11,48,8055,4,COMPLETO,61:8;73:4;89:0;97:28,FALHA,-19200,155520,-174720,-63360,58368,-149760,-1008000,false,false
+540,10,24,8058,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+541,11,48,8059,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+542,12,24,8063,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+543,9,6,8176,4,COMPLETO,61:0;73:32;89:0;97:76,FALHA,-42336,7920,-59472,-12528,111744,55008,-149040,false,false
+544,10,24,8177,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+545,11,12,8179,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+546,11,12,8181,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+547,11,12,8182,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-372288,-128928,-723744,523296,-1808640,2483520,1215648,false,false
+548,12,24,8183,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+549,13,6,8191,4,COMPLETO,61:0;73:60;89:60;97:40,FALHA,14112,-39312,135216,-86256,51840,219744,244944,false,false
+550,6,1,16128,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-70224,-516120,-556920,1112280,-1843776,-1987440,-353160,false,false
+551,7,8,16129,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+552,8,4,16131,4,COMPLETO,61:40;73:52;89:12;97:76,FALHA,4800,29088,25632,-46752,74496,74304,12768,false,false
+553,8,12,16133,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+554,8,12,16134,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+555,9,24,16135,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+556,10,6,16143,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,7200,43632,38448,-70128,111744,111456,19152,false,false
+557,9,8,16149,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+558,9,24,16150,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+559,10,24,16151,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+560,10,24,16155,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+561,11,24,16159,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+562,12,4,16191,4,COMPLETO,61:0;73:40;89:12;97:88,FALHA,9408,-26208,90144,-57504,34560,146496,163296,false,false
+563,10,2,16213,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-140448,-1032240,-1113840,2224560,-3687552,-3974880,-706320,false,false
+564,10,8,16214,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+565,11,8,16215,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+566,10,6,16218,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,6048,43248,37296,-73968,111744,111072,16848,false,false
+567,11,24,16219,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+568,12,12,16223,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+569,12,12,16239,4,COMPLETO,61:16;73:52;89:0;97:76,FALHA,-4800,38880,-43680,-15840,14592,-37440,-252000,false,false
+570,13,8,16255,4,COMPLETO,61:0;73:12;89:24;97:84,FALHA,18816,-52416,180288,-115008,69120,292992,326592,false,false
+571,14,1,16383,4,COMPLETO,61:0;73:44;89:24;97:68,FALHA,2352,-6552,22536,-14376,8640,36624,40824,false,false
+
+## research/tarefas/T-053/outbox/tabelas/anomalia_36_sobreviventes.csv
+
+orbita,grau,tam,fecha_em,primos,classe1,classe5,quasi_polinomio
+28,5,6,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+37,5,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+38,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+41,5,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+45,7,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+88,5,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+98,6,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+100,7,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+102,7,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+103,8,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+217,5,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+220,7,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+221,6,8,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+222,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+223,7,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+224,7,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+225,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+226,9,4,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+231,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+253,9,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+306,6,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+346,9,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+380,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+411,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+431,10,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+479,8,6,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+491,12,3,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+499,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+503,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+512,9,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+517,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+547,11,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+550,6,1,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+553,8,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+563,10,2,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+566,10,6,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+
+## research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js
+
+// T-053 — gate de orbitas de D4 sob G = S4 x C2.
+//
+// Entrada: histogramas de padrao de sinal produzidos por enumera_padroes_sinais.cpp.
+// Familia de candidatos: PRE-REGISTRADA em bundle/instrucoes.md, secao "A familia de
+// candidatos". Nada aqui a reescreve.
+//
+// GROUND TRUTH primeiro (papel secao 3): antes de emitir qualquer resultado novo, o script
+//   (a) reconstroi as 3 tabelas de estratos congeladas (61/73/89/97) do histograma;
+//   (b) reproduz as 29 linhas do gate congelado mapa_estratos_nao_globais_s1_309.csv;
+//   (c) reconfere o grupo contra o congelado: 91 pares -> 7 classes Q1..Q7 nos tamanhos
+//       que auditoria_classificacao_quadratica_c4_gamma.py declara.
+// Falhou qualquer uma, nenhum resultado abaixo vale.
+
+"use strict";
+const fs = require("fs");
+const path = require("path");
+
+const RAIZ = path.resolve(__dirname, "..", "..");
+const BUNDLE = path.join(RAIZ, "bundle", "arquivos", "legacy", "labs", "sato_tate_vertical_cliques");
+const TAB = path.join(RAIZ, "outbox", "tabelas");
+const GATE_PRIMES = [61, 73, 89, 97];
+const FORA_DO_GATE = [101, 109, 113];
+const TODOS = [...GATE_PRIMES, ...FORA_DO_GATE];
+const N = 14, NMASK = 1 << N;
+const out = [];
+const say = (s) => { out.push(s); console.log(s); };
+
+// ---------------------------------------------------------------- os 14 fatores e o grupo
+// all_factors() verbatim de auditoria_classificacao_quadratica_c4_gamma.py
+const FACTORS = [];
+for (let i = 0; i < 4; i++) { FACTORS.push(["A", i, 0]); FACTORS.push(["A", i, 1]); }
+for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) FACTORS.push(["E", i, j]);
+const KEY = (f) => f.join("|");
+const INDEX = new Map(FACTORS.map((f, i) => [KEY(f), i]));
+
+// transform_factor(f, perm, swap_anchor) verbatim do mesmo modulo
+function transformFactor(f, perm, swap) {
+  const [kind, a, b] = f;
+  if (kind === "A") { let side = b; if (swap) side = 1 - side; return ["A", perm[a], side]; }
+  const i = perm[a], j = perm[b];
+  return ["E", Math.min(i, j), Math.max(i, j)];
+}
+function permutacoes(arr) {
+  if (arr.length <= 1) return [arr];
+  const r = [];
+  for (let i = 0; i < arr.length; i++) {
+    const rest = [...arr.slice(0, i), ...arr.slice(i + 1)];
+    for (const q of permutacoes(rest)) r.push([arr[i], ...q]);
+  }
+  return r;
+}
+// G = S4 x C2, ordem 48, como permutacoes dos 14 indices de fator
+const G = [];
+for (const perm of permutacoes([0, 1, 2, 3])) for (const swap of [false, true]) {
+  const img = FACTORS.map((f) => INDEX.get(KEY(transformFactor(f, perm, swap))));
+  if (img.some((v) => v === undefined)) throw new Error("acao do grupo saiu do conjunto de fatores");
+  G.push(img);
+}
+
+// ------------------------------------------------------- (c) conferencia do grupo congelado
+function classifyPair(a, b) {                       // classify_pair verbatim
+  if (a[0] === "A" && b[0] === "A") {
+    if (a[1] === b[1]) return "Q1_anchor_same_vertex";
+    return a[2] === b[2] ? "Q2_anchor_distinct_same_side" : "Q3_anchor_distinct_cross";
+  }
+  if (a[0] === "E" && b[0] === "E") {
+    const va = new Set([a[1], a[2]]), vb = new Set([b[1], b[2]]);
+    return [...va].some((v) => vb.has(v)) ? "Q6_edge_edge_adjacent" : "Q7_edge_edge_disjoint";
+  }
+  const anchor = a[0] === "A" ? a : b, edge = a[0] === "A" ? b : a;
+  return (anchor[1] === edge[1] || anchor[1] === edge[2]) ? "Q4_anchor_edge_incident" : "Q5_anchor_edge_disjoint";
+}
+const TAM_ESPERADO = { Q1_anchor_same_vertex: 4, Q2_anchor_distinct_same_side: 12,
+  Q3_anchor_distinct_cross: 12, Q4_anchor_edge_incident: 24, Q5_anchor_edge_disjoint: 24,
+  Q6_edge_edge_adjacent: 12, Q7_edge_edge_disjoint: 3 };
+
+// orbitas de mascaras sob G
+function orbitasDeMascaras() {
+  const orbId = new Int32Array(NMASK).fill(-1);
+  const orbs = [];
+  const permMask = (g, m) => { let r = 0; for (let i = 0; i < N; i++) if (m & (1 << i)) r |= (1 << g[i]); return r; };
+  for (let m = 0; m < NMASK; m++) {
+    if (orbId[m] !== -1) continue;
+    const id = orbs.length, membros = new Set();
+    for (const g of G) membros.add(permMask(g, m));
+    for (const s of membros) orbId[s] = id;
+    orbs.push({ id, rep: m, grau: popcount(m), membros: [...membros].sort((a, b) => a - b) });
+  }
+  return { orbId, orbs };
+}
+function popcount(x) { let c = 0; while (x) { x &= x - 1; c++; } return c; }
+
+// -------------------------------------------------------------------- leitura e transformada
+function lerHistograma(p) {
+  const f = path.join(TAB, `hist_sinais_p${p}.csv`);
+  const h = new Float64Array(NMASK);
+  const linhas = fs.readFileSync(f, "utf8").trim().split(/\r?\n/).slice(1);
+  let soma = 0;
+  for (const l of linhas) { const c = l.split(","); const m = +c[1], n = +c[3]; h[m] = n; soma += n; }
+  return { h, soma, linhas: linhas.length };
+}
+// Walsh-Hadamard: W[S] = sum_m h[m] * (-1)^popcount(S & m) = soma sobre D4 de prod_{f in S} chi(f)
+function wht(h) {
+  const w = Float64Array.from(h);
+  for (let len = 1; len < NMASK; len <<= 1)
+    for (let i = 0; i < NMASK; i += len << 1)
+      for (let j = i; j < i + len; j++) { const a = w[j], b = w[j + len]; w[j] = a + b; w[j + len] = a - b; }
+  return w;
+}
+const modNorm = (x, m) => { const r = x % m; return r < 0 ? r + m : r; };
+
+// elementary_coeff(n,d): coeficiente de z^d em (1+z)^(14-n)(1-z)^n
+function elementaryCoeff(n, d) {
+  let poly = new Array(N + 1).fill(0); poly[0] = 1;
+  for (let i = 0; i < N; i++) { const s = i < n ? -1 : 1; for (let k = Math.min(i + 1, N); k >= 1; k--) poly[k] += s * poly[k - 1]; }
+  return poly[d];
+}
+
+// ============================================================================ GROUND TRUTH
+say("[GROUND_TRUTH]");
+let gtFalhas = 0;
+
+// (c) grupo
+{
+  const pares = [], classes = {};
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) pares.push([FACTORS[i], FACTORS[j]]);
+  for (const [a, b] of pares) { const c = classifyPair(a, b); classes[c] = (classes[c] || 0) + 1; }
+  const tamOk = JSON.stringify(Object.keys(classes).sort().map((k) => [k, classes[k]]))
+             === JSON.stringify(Object.keys(TAM_ESPERADO).sort().map((k) => [k, TAM_ESPERADO[k]]));
+  // orbitas de pares sob G respeitam as classes (orbit_ok do congelado)
+  const { orbId } = orbitasDeMascaras();
+  let orbitaRespeitaClasse = true;
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const alvo = classifyPair(FACTORS[i], FACTORS[j]);
+    for (const g of G) { const a = FACTORS[g[i]], b = FACTORS[g[j]];
+      if (classifyPair(a, b) !== alvo) orbitaRespeitaClasse = false; }
+  }
+  const nOrbPares = new Set();
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) nOrbPares.add(orbId[(1 << i) | (1 << j)]);
+  say(`grupo_ordem=${G.length}`);
+  say(`grupo_ordem_esperada=48 ok=${G.length === 48}`);
+  say(`pares=${pares.length} esperado=91 ok=${pares.length === 91}`);
+  say(`classes_tamanhos=${JSON.stringify(classes)}`);
+  say(`classes_batem_congelado=${tamOk}`);
+  say(`orbitas_de_pares=${nOrbPares.size} classes_congeladas=7 ok=${nOrbPares.size === 7}`);
+  say(`orbita_respeita_classe=${orbitaRespeitaClasse}`);
+  if (!(tamOk && pares.length === 91 && G.length === 48 && nOrbPares.size === 7 && orbitaRespeitaClasse)) gtFalhas++;
+}
+
+// (a) tabelas de estratos congeladas
+const HIST = {}, W = {}, COUNT_NEGS = {};
+for (const p of TODOS) {
+  const { h, soma, linhas } = lerHistograma(p);
+  const esperado = (p - 2) * (p - 3) * (p - 4) * (p - 5);
+  if (soma !== esperado) { say(`FALHA soma do histograma p=${p}: ${soma} != ${esperado}`); gtFalhas++; }
+  HIST[p] = h; W[p] = wht(h);
+  const cn = new Array(N + 1).fill(0);
+  for (let m = 0; m < NMASK; m++) if (h[m]) cn[popcount(m)] += h[m];
+  COUNT_NEGS[p] = cn;
+  say(`p=${p} |D4|=${soma} esperado=${esperado} ok=${soma === esperado} padroes_ocupados=${linhas}`);
+}
+
+function conferirCongelada(arquivo, colContrib, colRes) {
+  const txt = fs.readFileSync(path.join(BUNDLE, "resultados", arquivo), "utf8").trim().split(/\r?\n/);
+  const head = txt[0].split(","); let cel = 0, bad = 0;
+  for (const l of txt.slice(1)) {
+    const c = l.split(","), r = {}; head.forEach((k, i) => r[k] = c[i]);
+    const p = +r.p, mod = +r.mod, negs = +r.negs;
+    const contribEsp = +r[colContrib], resEsp = +r[colRes];
+    const cnt = COUNT_NEGS[p][negs];
+    const contrib = cnt * (elementaryCoeff(negs, 7) + elementaryCoeff(negs, 8));
+    cel += 4;
+    if (+r.zeros !== 0) { bad++; say(`  DIVERGENCIA zeros p=${p} negs=${negs}`); }
+    if (cnt !== +r.count) { bad++; say(`  DIVERGENCIA count p=${p} negs=${negs} obtido=${cnt} congelado=${r.count}`); }
+    if (contrib !== contribEsp) { bad++; say(`  DIVERGENCIA contribuicao p=${p} negs=${negs} obtido=${contrib} congelado=${contribEsp}`); }
+    if (modNorm(contrib, mod) !== resEsp) { bad++; say(`  DIVERGENCIA residuo p=${p} negs=${negs} obtido=${modNorm(contrib, mod)} congelado=${resEsp}`); }
+  }
+  say(`${arquivo}: linhas=${txt.length - 1} celulas=${cel} divergencias=${bad}`);
+  if (bad) gtFalhas++;
+  return txt.length - 1;
+}
+let linhasCongeladas = 0;
+linhasCongeladas += conferirCongelada("contra_auditoria_p61_e7_e8_padroes.csv", "contribution_e7e8", "residue_e7e8");
+linhasCongeladas += conferirCongelada("classificacao_excecoes_agregados_e7_padroes.csv", "contribution_e7e8", "residue_e7e8");
+linhasCongeladas += conferirCongelada("granular_p97_estratos_sinais.csv", "coeff_sum_e7e8", "residue_e7e8");
+
+// (b) reproduzir as 29 linhas do gate congelado
+function groupKey(name, negs) {                      // group_key verbatim
+  if (name === "individual") return `n=${negs}`;
+  if (name === "paridade") return negs % 2 === 0 ? "negs_par" : "negs_impar";
+  if (name === "metade") return negs <= 7 ? "n<=7" : "n>=8";
+  if (name === "complemento") return `pair=${Math.min(negs, 15 - negs)}`;
+  if (name === "faixa_central") return (negs >= 6 && negs <= 9) ? "central_6_9" : "borda";
+  throw new Error(name);
+}
+const AGRUPAMENTOS = ["individual", "paridade", "metade", "complemento", "faixa_central"];
+{
+  const linhas = [];
+  for (const g of AGRUPAMENTOS) {
+    const acc = new Map();
+    for (const p of GATE_PRIMES) for (let n = 0; n <= N; n++) {
+      const cnt = COUNT_NEGS[p][n];
+      if (!cnt) continue;                            // estrato ausente: o congelado o IGNORA (OP-116)
+      const k = `${groupKey(g, n)} ${p}`;
+      acc.set(k, (acc.get(k) || 0) + cnt * (elementaryCoeff(n, 7) + elementaryCoeff(n, 8)));
+    }
+    const porGrupo = new Map();
+    for (const [k, v] of acc) { const [key, p] = k.split(" ");
+      if (!porGrupo.has(key)) porGrupo.set(key, []); porGrupo.get(key).push([+p, modNorm(v, +p - 5)]); }
+    for (const key of [...porGrupo.keys()].sort()) {
+      const res = porGrupo.get(key).sort((a, b) => a[0] - b[0]);
+      linhas.push({ grouping: g, group: key,
+        residues_gate: res.map(([p, r]) => `${p}:${r}`).join(";"),
+        status_gate: res.every(([, r]) => r === 0) ? "FECHA" : "FALHA" });
+    }
+  }
+  const congelado = fs.readFileSync(path.join(BUNDLE, "resultados", "mapa_estratos_nao_globais_s1_309.csv"), "utf8")
+    .trim().split(/\r?\n/).slice(1).map((l) => { const c = l.split(","); return { grouping: c[0], group: c[1], residues_gate: c[2], status_gate: c[3] }; });
+  let bad = 0;
+  const chave = (r) => `${r.grouping}|${r.group}`;
+  const meu = new Map(linhas.map((r) => [chave(r), r]));
+  for (const r of congelado) { const m = meu.get(chave(r));
+    if (!m || m.residues_gate !== r.residues_gate || m.status_gate !== r.status_gate) { bad++;
+      say(`  DIVERGENCIA gate ${chave(r)} obtido=${m ? m.residues_gate + "/" + m.status_gate : "AUSENTE"} congelado=${r.residues_gate}/${r.status_gate}`); } }
+  say(`gate_s1_309_congelado: linhas=${congelado.length} reproduzidas=${congelado.length - bad} divergencias=${bad}`);
+  if (bad || congelado.length !== 29) gtFalhas++;
+}
+say(`status_ground_truth: ${gtFalhas === 0 ? "PASSOU" : "FALHOU"} (falhas=${gtFalhas})`);
+if (gtFalhas) { fs.writeFileSync(path.join(TAB, "saida_gate_orbitas_s1_311.txt"), out.join("\n") + "\n"); process.exit(1); }
+say("");
+
+// ================================================================ PREDICAO 2 pre-registrada
+say("[PREDICAO_2_W_CONSTANTE_NA_ORBITA]");
+const { orbId, orbs } = orbitasDeMascaras();
+{
+  let viola = 0, checados = 0, maxDesvio = 0;
+  for (const o of orbs) { for (const p of TODOS) { const v0 = W[p][o.membros[0]];
+    for (const s of o.membros) { checados++; const d = Math.abs(W[p][s] - v0); if (d > 0) { viola++; maxDesvio = Math.max(maxDesvio, d); } } } }
+  say(`orbitas=${orbs.length} pares_(orbita,primo)_checados=${checados} violacoes=${viola} desvio_max=${maxDesvio}`);
+  say(`predicao_2_confirmada=${viola === 0}`);
+}
+say("");
+
+// ============================================================== MULTIPLICIDADE, antes de ler
+say("[MULTIPLICIDADE]");
+const orbsGate = orbs.filter((o) => o.grau >= 1);           // grau 0 = conjunto vazio, fora da familia (d = 1..14)
+const porGrau = {};
+for (const o of orbsGate) porGrau[o.grau] = (porGrau[o.grau] || 0) + 1;
+say(`subconjuntos_possiveis=2^14=${NMASK}`);
+say(`orbitas_totais_incluindo_grau_0=${orbs.length}`);
+say(`orbitas_ao_gate_graus_1_a_14=${orbsGate.length}`);
+for (let d = 1; d <= N; d++) say(`  grau_${d}: orbitas=${porGrau[d] || 0} subconjuntos=${binom(N, d)}`);
+function binom(n, k) { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); }
+say("");
+
+// ============================================================================== O GATE
+// candidato nivel 1 (familia pre-registrada, item 3): uma orbita = um candidato.
+// T_O(p) = soma sobre D4 de soma_{S em O} prod_{f em S} chi(f) = soma_{S em O} W_S(p)
+function TO(o, p) { let s = 0; const w = W[p]; for (const m of o.membros) s += w[m]; return s; }
+
+say("[GATE_ORBITAS]");
+const linhasGate = [];
+for (const o of orbsGate) {
+  const res = GATE_PRIMES.map((p) => [p, modNorm(TO(o, p), p - 5)]);
+  const inteiros = TODOS.map((p) => TO(o, p));
+  const primosPresentes = GATE_PRIMES.length;   // T_O e soma sobre TODO D4: definida em todo primo
+  const fecha = res.every(([, r]) => r === 0);
+  const zeroInteiroNoGate = GATE_PRIMES.every((p, i) => inteiros[i] === 0);
+  const zeroInteiroEm7 = inteiros.every((v) => v === 0);
+  linhasGate.push({ orbita: o.id, grau: o.grau, tamanho_orbita: o.membros.length,
+    representante: o.rep, primos_presentes: primosPresentes,
+    status_incompleto: primosPresentes === 4 ? "COMPLETO" : "INCOMPLETO",
+    residues_gate: res.map(([p, r]) => `${p}:${r}`).join(";"),
+    status_gate: primosPresentes === 4 && fecha ? "FECHA" : "FALHA",
+    T_61: inteiros[0], T_73: inteiros[1], T_89: inteiros[2], T_97: inteiros[3],
+    T_101: inteiros[4], T_109: inteiros[5], T_113: inteiros[6],
+    zero_inteiro_no_gate: zeroInteiroNoGate, zero_inteiro_em_7_primos: zeroInteiroEm7 });
+}
+const fecham = linhasGate.filter((r) => r.status_gate === "FECHA");
+const incompletas = linhasGate.filter((r) => r.status_incompleto === "INCOMPLETO");
+say(`candidatos_nivel_1_ao_gate=${linhasGate.length}`);
+say(`linhas_INCOMPLETO=${incompletas.length}   (contadas como fechamento: 0, por construcao)`);
+say(`fecham_nos_quatro_primos=${fecham.length}`);
+const fechamZero = fecham.filter((r) => r.zero_inteiro_no_gate);
+say(`  destes, com T_O = 0 como INTEIRO nos quatro primos=${fechamZero.length}`);
+say(`  destes, com T_O = 0 como INTEIRO nos sete primos=${fecham.filter((r) => r.zero_inteiro_em_7_primos).length}`);
+say(`  destes, com algum T_O != 0 (fechamento nao trivial)=${fecham.filter((r) => !r.zero_inteiro_no_gate).length}`);
+say(`fecham_por_grau=${JSON.stringify(fecham.reduce((a, r) => (a[r.grau] = (a[r.grau] || 0) + 1, a), {}))}`);
+say("");
+
+// candidato nivel 2 (item 5): os 5 agrupamentos pre-registrados sobre o rotulo de orbita (grau)
+say("[GATE_AGRUPAMENTOS_SOBRE_ROTULO_DE_ORBITA]");
+const linhasAgr = [];
+for (const g of AGRUPAMENTOS) {
+  const grupos = new Map();
+  for (const o of orbsGate) { const k = groupKey(g, o.grau); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); }
+  for (const k of [...grupos.keys()].sort()) {
+    const membros = grupos.get(k);
+    const inteiros = TODOS.map((p) => membros.reduce((s, o) => s + TO(o, p), 0));
+    const res = GATE_PRIMES.map((p, i) => [p, modNorm(inteiros[i], p - 5)]);
+    linhasAgr.push({ grouping: g, group: k, orbitas_no_grupo: membros.length, primos_presentes: 4,
+      status_incompleto: "COMPLETO", residues_gate: res.map(([p, r]) => `${p}:${r}`).join(";"),
+      status_gate: res.every(([, r]) => r === 0) ? "FECHA" : "FALHA",
+      T_61: inteiros[0], T_73: inteiros[1], T_89: inteiros[2], T_97: inteiros[3],
+      T_101: inteiros[4], T_109: inteiros[5], T_113: inteiros[6],
+      zero_inteiro_no_gate: GATE_PRIMES.every((p, i) => inteiros[i] === 0) });
+  }
+}
+const fechamAgr = linhasAgr.filter((r) => r.status_gate === "FECHA");
+say(`candidatos_nivel_2_ao_gate=${linhasAgr.length}`);
+say(`fecham_nos_quatro_primos=${fechamAgr.length}`);
+for (const r of fechamAgr) say(`  ${r.grouping}::${r.group} -> ${r.residues_gate} | T inteiros: ${r.T_61},${r.T_73},${r.T_89},${r.T_97} | zero_inteiro=${r.zero_inteiro_no_gate}`);
+say(`TOTAL_candidatos_ao_gate=${linhasGate.length + linhasAgr.length}`);
+say(`TOTAL_fechamentos=${fecham.length + fechamAgr.length}`);
+say("");
+
+// escreve tabelas
+const csv = (rows, cols) => [cols.join(",")].concat(rows.map((r) => cols.map((c) => r[c]).join(","))).join("\n") + "\n";
+fs.writeFileSync(path.join(TAB, "gate_orbitas_s1_311.csv"), csv(linhasGate,
+  ["orbita", "grau", "tamanho_orbita", "representante", "primos_presentes", "status_incompleto",
+   "residues_gate", "status_gate", "T_61", "T_73", "T_89", "T_97", "T_101", "T_109", "T_113",
+   "zero_inteiro_no_gate", "zero_inteiro_em_7_primos"]));
+fs.writeFileSync(path.join(TAB, "gate_agrupamentos_orbitas_s1_311.csv"), csv(linhasAgr,
+  ["grouping", "group", "orbitas_no_grupo", "primos_presentes", "status_incompleto", "residues_gate",
+   "status_gate", "T_61", "T_73", "T_89", "T_97", "T_101", "T_109", "T_113", "zero_inteiro_no_gate"]));
+
+// ===================================================== CONTROLE 2 (decisivo): anti-R-13
+say("[CONTROLE_ANTI_R13]");
+const todosFechamentos = [
+  ...fecham.map((r) => ({ rotulo: `orbita_${r.orbita}(grau=${r.grau},|O|=${r.tamanho_orbita})`, ...r })),
+  ...fechamAgr.map((r) => ({ rotulo: `${r.grouping}::${r.group}`, ...r })),
+];
+say(`fechamentos_a_testar=${todosFechamentos.length}`);
+let colapsam = 0, sobrevivem = 0, ramoSubstituto = 0;
+const detalhe = [];
+for (const r of todosFechamentos) {
+  const fora = FORA_DO_GATE.map((p, i) => [p, modNorm([r.T_101, r.T_109, r.T_113][i], p - 5)]);
+  // LEITURA LITERAL do criterio pre-registrado (Instrucoes, controles, item 2):
+  // "Se a igualdade persistir ali [fora do gate], o candidato e identidade formal em Z[p]".
+  // Persistir fora do gate e o COLAPSO, nao sobrevivencia. A classificacao decisiva entre
+  // "identidade formal em Z[p]" e "forma fechada num anel maior" vem do teste de
+  // polinomialidade (polinomialidade_anti_r13.js), nao daqui.
+  const zeroSempre = r.zero_inteiro_no_gate && [r.T_101, r.T_109, r.T_113].every((v) => v === 0);
+  let veredito;
+  if (zeroSempre) { veredito = "COLAPSO_TRIVIAL_T_O_IDENTICAMENTE_ZERO"; colapsam++; }
+  else if (fora.every(([, x]) => x === 0)) { veredito = "PERSISTE_FORA_DO_GATE"; sobrevivem++; ramoSubstituto++; }
+  else { veredito = "REFUTADO_FORA_DO_GATE"; ramoSubstituto++; }
+  detalhe.push({ candidato: r.rotulo, ...(r.grau !== undefined ? { grau: r.grau } : {}),
+    residuos_fora_do_gate: fora.map(([p, x]) => `${p}:${x}`).join(";"),
+    T_101: r.T_101, T_109: r.T_109, T_113: r.T_113, veredito });
+}
+say(`colapso_trivial (T_O = 0 em todos os 7 primos)=${colapsam}`);
+say(`refutados_pelo_ramo_substituto (avaliacao em 101/109/113)=${ramoSubstituto - sobrevivem}`);
+say(`PERSISTEM_FORA_DO_GATE=${sobrevivem}   <- pela leitura LITERAL do criterio, isto e identidade formal`);
+say("   (a separacao entre identidade formal em Z[p] e forma fechada em Z[p,u] esta em saida_polinomialidade.txt)");
+for (const d of detalhe.slice(0, 5)) say(`  ${JSON.stringify(d)}`);
+say(`  [... ${detalhe.length} linhas em anti_r13_orbitas.csv]`);
+fs.writeFileSync(path.join(TAB, "anti_r13_orbitas.csv"), csv(detalhe,
+  ["candidato", "residuos_fora_do_gate", "T_101", "T_109", "T_113", "veredito"]));
+say("");
+
+// ============================== CONTROLE 1: nulo de emparelhamento, COM O PODER MEDIDO
+// RC-T-050 achado 1: em T-050 este nulo teve poder EXATAMENTE ZERO. Nao herdo nem assumo:
+// meco. O analogo para orbitas e permutar o histograma entre os 16384 padroes de sinal,
+// dentro de cada primo (preserva |D4| e a marginal do padrao).
+say("[CONTROLE_NULO_DE_EMPARELHAMENTO]");
+{
+  const M = 200;
+  let seed = 20260820;
+  const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
+  const contagens = [];
+  const fechaPorCandidato = new Map(todosFechamentos.map((r) => [r.rotulo, 0]));
+  const orbsPorRotulo = new Map();
+  for (const r of fecham) orbsPorRotulo.set(`orbita_${r.orbita}(grau=${r.grau},|O|=${r.tamanho_orbita})`,
+    { tipo: "orbita", orbs: [orbs[r.orbita]] });
+  for (const r of fechamAgr) { const g = r.grouping, k = r.group;
+    orbsPorRotulo.set(`${g}::${k}`, { tipo: "agrupamento", orbs: orbsGate.filter((o) => groupKey(g, o.grau) === k) }); }
+
+  for (let it = 0; it < M; it++) {
+    const Wp = {};
+    for (const p of GATE_PRIMES) {
+      const h = Float64Array.from(HIST[p]);
+      for (let i = NMASK - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = h[i]; h[i] = h[j]; h[j] = t; }
+      Wp[p] = wht(h);
+    }
+    const somaOrb = (lista, p) => { let s = 0; for (const o of lista) for (const m of o.membros) s += Wp[p][m]; return s; };
+    let n = 0;
+    for (const o of orbsGate) if (GATE_PRIMES.every((p) => modNorm(somaOrb([o], p), p - 5) === 0)) n++;
+    for (const g of AGRUPAMENTOS) { const grupos = new Map();
+      for (const o of orbsGate) { const k = groupKey(g, o.grau); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); }
+      for (const [, lista] of grupos) if (GATE_PRIMES.every((p) => modNorm(somaOrb(lista, p), p - 5) === 0)) n++; }
+    contagens.push(n);
+    for (const [rot, info] of orbsPorRotulo)
+      if (GATE_PRIMES.every((p) => modNorm(somaOrb(info.orbs, p), p - 5) === 0)) fechaPorCandidato.set(rot, fechaPorCandidato.get(rot) + 1);
+  }
+  const media = contagens.reduce((a, b) => a + b, 0) / M;
+  const sd = Math.sqrt(contagens.reduce((a, b) => a + (b - media) ** 2, 0) / M);
+  say(`permutacoes M=${media !== null ? M : M}  (piso do papel: 20)`);
+  say(`fechamentos_por_permutacao: media=${media.toFixed(3)} sigma=${sd.toFixed(3)} min=${Math.min(...contagens)} max=${Math.max(...contagens)}`);
+  say(`observado_real=${fecham.length + fechamAgr.length}`);
+  say(`percentil_extremo_resolvivel=1-1/${M}=p${(100 * (1 - 1 / M)).toFixed(1)}`);
+  say("poder do nulo POR CANDIDATO que fechou no dado real:");
+  let semPoder = 0;
+  for (const [rot, c] of fechaPorCandidato) {
+    const frac = c / M;
+    if (c === M) semPoder++;
+    say(`  ${rot}: fecha em ${c}/${M} permutacoes (frequencia=${frac.toFixed(3)}) poder=${c === M ? "ZERO" : (1 - frac).toFixed(3)}`);
+  }
+  say(`candidatos_para_os_quais_o_nulo_tem_poder_ZERO=${semPoder} de ${fechaPorCandidato.size}`);
+}
+say("");
+
+// ================================================ dependencia de massa all-positive (S1-311)
+say("[DEPENDENCIA_DE_MASSA_ALL_POSITIVE]");
+{
+  // massa all-positive = estrato negs=0, isto e a mascara 0. Um candidato "depende" dela se
+  // remove-la do histograma muda T_O em algum primo do gate.
+  const dep = [];
+  for (const r of todosFechamentos) {
+    const info = r.orbita !== undefined ? [orbs[r.orbita]] : orbsGate.filter((o) => groupKey(r.grouping, o.grau) === r.group);
+    let muda = false;
+    for (const p of GATE_PRIMES) {
+      if (!HIST[p][0]) continue;                       // sem massa all-positive nesse primo
+      const h = Float64Array.from(HIST[p]); h[0] = 0; const w2 = wht(h);
+      let a = 0, b = 0; for (const o of info) for (const m of o.membros) { a += W[p][m]; b += w2[m]; }
+      if (a !== b) muda = true;
+    }
+    dep.push({ candidato: r.rotulo, depende_de_massa_all_positive: muda });
+  }
+  const nDep = dep.filter((d) => d.depende_de_massa_all_positive).length;
+  say(`N_all_positive por primo: ${TODOS.map((p) => `${p}:${HIST[p][0]}`).join(" ")}`);
+  say(`fechamentos_que_dependem_de_massa_all_positive=${nDep} de ${dep.length}`);
+  for (const d of dep) say(`  ${d.candidato}: depende=${d.depende_de_massa_all_positive}`);
+  fs.writeFileSync(path.join(TAB, "dependencia_all_positive.csv"), csv(dep, ["candidato", "depende_de_massa_all_positive"]));
+}
+
+fs.writeFileSync(path.join(TAB, "saida_gate_orbitas_s1_311.txt"), out.join("\n") + "\n");
+console.log("\n[saida integral gravada em outbox/tabelas/saida_gate_orbitas_s1_311.txt]");
+
+## research/tarefas/T-053/outbox/tabelas/saida_gate_orbitas_s1_311.txt
+
+[GROUND_TRUTH]
+grupo_ordem=48
+grupo_ordem_esperada=48 ok=true
+pares=91 esperado=91 ok=true
+classes_tamanhos={"Q1_anchor_same_vertex":4,"Q2_anchor_distinct_same_side":12,"Q3_anchor_distinct_cross":12,"Q4_anchor_edge_incident":24,"Q5_anchor_edge_disjoint":24,"Q6_edge_edge_adjacent":12,"Q7_edge_edge_disjoint":3}
+classes_batem_congelado=true
+orbitas_de_pares=7 classes_congeladas=7 ok=true
+orbita_respeita_classe=true
+p=61 |D4|=10923024 esperado=10923024 ok=true padroes_ocupados=16383
+p=73 |D4|=23319240 esperado=23319240 ok=true padroes_ocupados=16383
+p=89 |D4|=53421480 esperado=53421480 ok=true padroes_ocupados=16383
+p=97 |D4|=76405080 esperado=76405080 ok=true padroes_ocupados=16384
+p=101 |D4|=90345024 esperado=90345024 ok=true padroes_ocupados=16383
+p=109 |D4|=123854640 esperado=123854640 ok=true padroes_ocupados=16384
+p=113 |D4|=143736120 esperado=143736120 ok=true padroes_ocupados=16384
+contra_auditoria_p61_e7_e8_padroes.csv: linhas=14 celulas=56 divergencias=0
+classificacao_excecoes_agregados_e7_padroes.csv: linhas=28 celulas=112 divergencias=0
+granular_p97_estratos_sinais.csv: linhas=15 celulas=60 divergencias=0
+gate_s1_309_congelado: linhas=29 reproduzidas=29 divergencias=0
+status_ground_truth: PASSOU (falhas=0)
+
+[PREDICAO_2_W_CONSTANTE_NA_ORBITA]
+orbitas=572 pares_(orbita,primo)_checados=114688 violacoes=0 desvio_max=0
+predicao_2_confirmada=true
+
+[MULTIPLICIDADE]
+subconjuntos_possiveis=2^14=16384
+orbitas_totais_incluindo_grau_0=572
+orbitas_ao_gate_graus_1_a_14=571
+  grau_1: orbitas=2 subconjuntos=14
+  grau_2: orbitas=7 subconjuntos=91
+  grau_3: orbitas=18 subconjuntos=364
+  grau_4: orbitas=40 subconjuntos=1001
+  grau_5: orbitas=68 subconjuntos=2002
+  grau_6: orbitas=96 subconjuntos=3003
+  grau_7: orbitas=108 subconjuntos=3432
+  grau_8: orbitas=96 subconjuntos=3003
+  grau_9: orbitas=68 subconjuntos=2002
+  grau_10: orbitas=40 subconjuntos=1001
+  grau_11: orbitas=18 subconjuntos=364
+  grau_12: orbitas=7 subconjuntos=91
+  grau_13: orbitas=2 subconjuntos=14
+  grau_14: orbitas=1 subconjuntos=1
+
+[GATE_ORBITAS]
+candidatos_nivel_1_ao_gate=571
+linhas_INCOMPLETO=0   (contadas como fechamento: 0, por construcao)
+fecham_nos_quatro_primos=256
+  destes, com T_O = 0 como INTEIRO nos quatro primos=0
+  destes, com T_O = 0 como INTEIRO nos sete primos=0
+  destes, com algum T_O != 0 (fechamento nao trivial)=256
+fecham_por_grau={"1":2,"2":7,"3":18,"4":40,"5":49,"6":73,"7":30,"8":28,"9":4,"10":3,"11":1,"12":1}
+
+[GATE_AGRUPAMENTOS_SOBRE_ROTULO_DE_ORBITA]
+candidatos_nivel_2_ao_gate=27
+fecham_nos_quatro_primos=4
+  individual::n=1 -> 61:0;73:0;89:0;97:0 | T inteiros: -1442784,-2571216,-4826640,-6331440 | zero_inteiro=false
+  individual::n=2 -> 61:0;73:0;89:0;97:0 | T inteiros: -9378096,-16712904,-31373160,-41154360 | zero_inteiro=false
+  individual::n=3 -> 61:0;73:0;89:0;97:0 | T inteiros: -888384,-1969824,-4352544,-6030048 | zero_inteiro=false
+  individual::n=4 -> 61:0;73:0;89:0;97:0 | T inteiros: -2443056,-5417016,-11969496,-16582632 | zero_inteiro=false
+TOTAL_candidatos_ao_gate=598
+TOTAL_fechamentos=260
+
+[CONTROLE_ANTI_R13]
+fechamentos_a_testar=260
+colapso_trivial (T_O = 0 em todos os 7 primos)=0
+refutados_pelo_ramo_substituto (avaliacao em 101/109/113)=0
+PERSISTEM_FORA_DO_GATE=260   <- pela leitura LITERAL do criterio, isto e identidade formal
+   (a separacao entre identidade formal em Z[p] e forma fechada em Z[p,u] esta em saida_polinomialidade.txt)
+  {"candidato":"orbita_1(grau=1,|O|=8)","grau":1,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-7300608,"T_109":-9260160,"T_113":-10359360,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_2(grau=2,|O|=4)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-3650304,"T_109":-4630080,"T_113":-5179680,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_3(grau=2,|O|=12)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-10950912,"T_109":-13890240,"T_113":-15539040,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_4(grau=2,|O|=12)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":223488,"T_109":262080,"T_113":282528,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_5(grau=3,|O|=24)","grau":3,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":446976,"T_109":524160,"T_113":565056,"veredito":"PERSISTE_FORA_DO_GATE"}
+  [... 260 linhas em anti_r13_orbitas.csv]
+
+[CONTROLE_NULO_DE_EMPARELHAMENTO]
+permutacoes M=200  (piso do papel: 20)
+fechamentos_por_permutacao: media=0.010 sigma=0.099 min=0 max=1
+observado_real=260
+percentil_extremo_resolvivel=1-1/200=p99.5
+poder do nulo POR CANDIDATO que fechou no dado real:
+  orbita_1(grau=1,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_2(grau=2,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_3(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_4(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_5(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_6(grau=4,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_7(grau=3,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_8(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_9(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_10(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_11(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_12(grau=6,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_13(grau=4,|O|=2): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_14(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_15(grau=5,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_16(grau=4,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_17(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_18(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_19(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_20(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_21(grau=8,|O|=1): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_22(grau=1,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_23(grau=2,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_24(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_25(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_26(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_27(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_28(grau=5,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_29(grau=2,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_30(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_31(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_32(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_33(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_34(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_35(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_36(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_37(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_38(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_39(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_40(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_41(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_42(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_43(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_44(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_45(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_46(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_47(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_48(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_49(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_50(grau=5,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_51(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_52(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_56(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_57(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_59(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_63(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_64(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_67(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_68(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_70(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_74(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_76(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_77(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_78(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_80(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_81(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_82(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_83(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_84(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_85(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_86(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_87(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_88(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_89(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_90(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_91(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_92(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_93(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_94(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_95(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_96(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_97(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_98(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_99(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_100(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_101(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_102(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_103(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_104(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_105(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_106(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_107(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_108(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_109(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_110(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_111(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_112(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_115(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_120(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_121(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_122(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_123(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_124(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_126(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_132(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_133(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_136(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_144(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_146(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_147(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_149(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_151(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_154(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_155(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_156(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_157(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_158(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_159(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_160(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_168(grau=3,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_169(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_170(grau=5,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_171(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_172(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_173(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_174(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_176(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_178(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_179(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_180(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_181(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_182(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_183(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_192(grau=6,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_193(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_194(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_195(grau=8,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_196(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_197(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_198(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_199(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_200(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_202(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_214(grau=3,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_215(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_216(grau=5,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_217(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_218(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_219(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_220(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_221(grau=6,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_222(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_223(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_224(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_225(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_226(grau=9,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_227(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_229(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_230(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_231(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_247(grau=5,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_248(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_253(grau=9,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_260(grau=2,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_261(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_262(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_263(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_264(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_266(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_267(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_268(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_269(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_271(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_272(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_273(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_276(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_281(grau=6,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_282(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_283(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_284(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_286(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_287(grau=6,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_294(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_295(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_296(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_299(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_301(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_303(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_304(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_306(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_309(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_313(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_317(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_318(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_327(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_328(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_329(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_330(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_332(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_335(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_337(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_338(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_339(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_346(grau=9,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_347(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_348(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_350(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_370(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_371(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_372(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_374(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_375(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_377(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_379(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_380(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_394(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_395(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_396(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_397(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_398(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_400(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_403(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_405(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_406(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_408(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_411(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_431(grau=10,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_436(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_439(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_441(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_458(grau=4,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_459(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_460(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_461(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_462(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_463(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_464(grau=8,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_465(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_472(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_474(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_476(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_479(grau=8,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_491(grau=12,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_493(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_494(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_496(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_497(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_499(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_503(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_512(grau=9,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_517(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_547(grau=11,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_550(grau=6,|O|=1): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_553(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_563(grau=10,|O|=2): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_566(grau=10,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=1: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=2: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=3: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=4: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+candidatos_para_os_quais_o_nulo_tem_poder_ZERO=0 de 260
+
+[DEPENDENCIA_DE_MASSA_ALL_POSITIVE]
+N_all_positive por primo: 61:0 73:0 89:0 97:1680 101:0 109:1680 113:2520
+fechamentos_que_dependem_de_massa_all_positive=260 de 260
+  orbita_1(grau=1,|O|=8): depende=true
+  orbita_2(grau=2,|O|=4): depende=true
+  orbita_3(grau=2,|O|=12): depende=true
+  orbita_4(grau=2,|O|=12): depende=true
+  orbita_5(grau=3,|O|=24): depende=true
+  orbita_6(grau=4,|O|=6): depende=true
+  orbita_7(grau=3,|O|=8): depende=true
+  orbita_8(grau=3,|O|=24): depende=true
+  orbita_9(grau=4,|O|=24): depende=true
+  orbita_10(grau=4,|O|=24): depende=true
+  orbita_11(grau=5,|O|=24): depende=true
+  orbita_12(grau=6,|O|=4): depende=true
+  orbita_13(grau=4,|O|=2): depende=true
+  orbita_14(grau=4,|O|=8): depende=true
+  orbita_15(grau=5,|O|=8): depende=true
+  orbita_16(grau=4,|O|=6): depende=true
+  orbita_17(grau=5,|O|=24): depende=true
+  orbita_18(grau=6,|O|=12): depende=true
+  orbita_19(grau=6,|O|=12): depende=true
+  orbita_20(grau=7,|O|=8): depende=true
+  orbita_21(grau=8,|O|=1): depende=true
+  orbita_22(grau=1,|O|=6): depende=true
+  orbita_23(grau=2,|O|=24): depende=true
+  orbita_24(grau=3,|O|=12): depende=true
+  orbita_25(grau=3,|O|=12): depende=true
+  orbita_26(grau=3,|O|=12): depende=true
+  orbita_27(grau=4,|O|=24): depende=true
+  orbita_28(grau=5,|O|=6): depende=true
+  orbita_29(grau=2,|O|=24): depende=true
+  orbita_30(grau=3,|O|=48): depende=true
+  orbita_31(grau=3,|O|=48): depende=true
+  orbita_32(grau=4,|O|=48): depende=true
+  orbita_33(grau=4,|O|=24): depende=true
+  orbita_34(grau=4,|O|=48): depende=true
+  orbita_35(grau=5,|O|=48): depende=true
+  orbita_36(grau=4,|O|=24): depende=true
+  orbita_37(grau=5,|O|=48): depende=true
+  orbita_38(grau=6,|O|=24): depende=true
+  orbita_39(grau=3,|O|=12): depende=true
+  orbita_40(grau=4,|O|=48): depende=true
+  orbita_41(grau=5,|O|=24): depende=true
+  orbita_42(grau=5,|O|=24): depende=true
+  orbita_43(grau=5,|O|=24): depende=true
+  orbita_44(grau=6,|O|=48): depende=true
+  orbita_45(grau=7,|O|=12): depende=true
+  orbita_46(grau=3,|O|=12): depende=true
+  orbita_47(grau=4,|O|=24): depende=true
+  orbita_48(grau=4,|O|=24): depende=true
+  orbita_49(grau=5,|O|=24): depende=true
+  orbita_50(grau=5,|O|=12): depende=true
+  orbita_51(grau=5,|O|=24): depende=true
+  orbita_52(grau=6,|O|=24): depende=true
+  orbita_56(grau=3,|O|=12): depende=true
+  orbita_57(grau=4,|O|=48): depende=true
+  orbita_59(grau=5,|O|=24): depende=true
+  orbita_63(grau=4,|O|=24): depende=true
+  orbita_64(grau=5,|O|=48): depende=true
+  orbita_67(grau=6,|O|=24): depende=true
+  orbita_68(grau=6,|O|=48): depende=true
+  orbita_70(grau=6,|O|=24): depende=true
+  orbita_74(grau=6,|O|=24): depende=true
+  orbita_76(grau=7,|O|=12): depende=true
+  orbita_77(grau=7,|O|=12): depende=true
+  orbita_78(grau=8,|O|=24): depende=true
+  orbita_80(grau=2,|O|=12): depende=true
+  orbita_81(grau=3,|O|=24): depende=true
+  orbita_82(grau=4,|O|=12): depende=true
+  orbita_83(grau=3,|O|=48): depende=true
+  orbita_84(grau=4,|O|=48): depende=true
+  orbita_85(grau=4,|O|=48): depende=true
+  orbita_86(grau=5,|O|=48): depende=true
+  orbita_87(grau=4,|O|=24): depende=true
+  orbita_88(grau=5,|O|=48): depende=true
+  orbita_89(grau=6,|O|=24): depende=true
+  orbita_90(grau=4,|O|=24): depende=true
+  orbita_91(grau=5,|O|=24): depende=true
+  orbita_92(grau=5,|O|=24): depende=true
+  orbita_93(grau=6,|O|=24): depende=true
+  orbita_94(grau=4,|O|=24): depende=true
+  orbita_95(grau=5,|O|=48): depende=true
+  orbita_96(grau=6,|O|=24): depende=true
+  orbita_97(grau=5,|O|=48): depende=true
+  orbita_98(grau=6,|O|=48): depende=true
+  orbita_99(grau=6,|O|=48): depende=true
+  orbita_100(grau=7,|O|=48): depende=true
+  orbita_101(grau=6,|O|=12): depende=true
+  orbita_102(grau=7,|O|=24): depende=true
+  orbita_103(grau=8,|O|=12): depende=true
+  orbita_104(grau=3,|O|=24): depende=true
+  orbita_105(grau=4,|O|=24): depende=true
+  orbita_106(grau=4,|O|=24): depende=true
+  orbita_107(grau=5,|O|=24): depende=true
+  orbita_108(grau=4,|O|=48): depende=true
+  orbita_109(grau=5,|O|=48): depende=true
+  orbita_110(grau=5,|O|=48): depende=true
+  orbita_111(grau=6,|O|=48): depende=true
+  orbita_112(grau=4,|O|=48): depende=true
+  orbita_115(grau=6,|O|=48): depende=true
+  orbita_120(grau=5,|O|=24): depende=true
+  orbita_121(grau=6,|O|=24): depende=true
+  orbita_122(grau=6,|O|=24): depende=true
+  orbita_123(grau=7,|O|=24): depende=true
+  orbita_124(grau=5,|O|=48): depende=true
+  orbita_126(grau=6,|O|=48): depende=true
+  orbita_132(grau=5,|O|=24): depende=true
+  orbita_133(grau=6,|O|=24): depende=true
+  orbita_136(grau=6,|O|=48): depende=true
+  orbita_144(grau=4,|O|=12): depende=true
+  orbita_146(grau=6,|O|=12): depende=true
+  orbita_147(grau=5,|O|=48): depende=true
+  orbita_149(grau=6,|O|=48): depende=true
+  orbita_151(grau=6,|O|=24): depende=true
+  orbita_154(grau=6,|O|=24): depende=true
+  orbita_155(grau=7,|O|=24): depende=true
+  orbita_156(grau=7,|O|=24): depende=true
+  orbita_157(grau=8,|O|=24): depende=true
+  orbita_158(grau=6,|O|=24): depende=true
+  orbita_159(grau=7,|O|=48): depende=true
+  orbita_160(grau=8,|O|=24): depende=true
+  orbita_168(grau=3,|O|=4): depende=true
+  orbita_169(grau=4,|O|=8): depende=true
+  orbita_170(grau=5,|O|=4): depende=true
+  orbita_171(grau=4,|O|=24): depende=true
+  orbita_172(grau=5,|O|=24): depende=true
+  orbita_173(grau=5,|O|=24): depende=true
+  orbita_174(grau=6,|O|=24): depende=true
+  orbita_176(grau=6,|O|=24): depende=true
+  orbita_178(grau=5,|O|=24): depende=true
+  orbita_179(grau=6,|O|=24): depende=true
+  orbita_180(grau=6,|O|=24): depende=true
+  orbita_181(grau=7,|O|=24): depende=true
+  orbita_182(grau=5,|O|=24): depende=true
+  orbita_183(grau=6,|O|=48): depende=true
+  orbita_192(grau=6,|O|=8): depende=true
+  orbita_193(grau=7,|O|=8): depende=true
+  orbita_194(grau=7,|O|=8): depende=true
+  orbita_195(grau=8,|O|=8): depende=true
+  orbita_196(grau=6,|O|=24): depende=true
+  orbita_197(grau=7,|O|=24): depende=true
+  orbita_198(grau=7,|O|=24): depende=true
+  orbita_199(grau=8,|O|=24): depende=true
+  orbita_200(grau=7,|O|=24): depende=true
+  orbita_202(grau=8,|O|=24): depende=true
+  orbita_214(grau=3,|O|=4): depende=true
+  orbita_215(grau=4,|O|=24): depende=true
+  orbita_216(grau=5,|O|=12): depende=true
+  orbita_217(grau=5,|O|=24): depende=true
+  orbita_218(grau=5,|O|=24): depende=true
+  orbita_219(grau=6,|O|=48): depende=true
+  orbita_220(grau=7,|O|=12): depende=true
+  orbita_221(grau=6,|O|=8): depende=true
+  orbita_222(grau=6,|O|=24): depende=true
+  orbita_223(grau=7,|O|=24): depende=true
+  orbita_224(grau=7,|O|=24): depende=true
+  orbita_225(grau=8,|O|=24): depende=true
+  orbita_226(grau=9,|O|=4): depende=true
+  orbita_227(grau=4,|O|=8): depende=true
+  orbita_229(grau=5,|O|=24): depende=true
+  orbita_230(grau=6,|O|=24): depende=true
+  orbita_231(grau=6,|O|=24): depende=true
+  orbita_247(grau=5,|O|=4): depende=true
+  orbita_248(grau=6,|O|=24): depende=true
+  orbita_253(grau=9,|O|=12): depende=true
+  orbita_260(grau=2,|O|=3): depende=true
+  orbita_261(grau=3,|O|=24): depende=true
+  orbita_262(grau=4,|O|=12): depende=true
+  orbita_263(grau=4,|O|=24): depende=true
+  orbita_264(grau=4,|O|=24): depende=true
+  orbita_266(grau=6,|O|=12): depende=true
+  orbita_267(grau=4,|O|=12): depende=true
+  orbita_268(grau=5,|O|=24): depende=true
+  orbita_269(grau=5,|O|=24): depende=true
+  orbita_271(grau=4,|O|=12): depende=true
+  orbita_272(grau=5,|O|=48): depende=true
+  orbita_273(grau=6,|O|=24): depende=true
+  orbita_276(grau=6,|O|=48): depende=true
+  orbita_281(grau=6,|O|=6): depende=true
+  orbita_282(grau=6,|O|=24): depende=true
+  orbita_283(grau=7,|O|=24): depende=true
+  orbita_284(grau=6,|O|=12): depende=true
+  orbita_286(grau=8,|O|=24): depende=true
+  orbita_287(grau=6,|O|=6): depende=true
+  orbita_294(grau=3,|O|=12): depende=true
+  orbita_295(grau=4,|O|=48): depende=true
+  orbita_296(grau=5,|O|=24): depende=true
+  orbita_299(grau=6,|O|=48): depende=true
+  orbita_301(grau=4,|O|=48): depende=true
+  orbita_303(grau=5,|O|=48): depende=true
+  orbita_304(grau=6,|O|=48): depende=true
+  orbita_306(grau=6,|O|=48): depende=true
+  orbita_309(grau=5,|O|=48): depende=true
+  orbita_313(grau=6,|O|=48): depende=true
+  orbita_317(grau=5,|O|=24): depende=true
+  orbita_318(grau=6,|O|=48): depende=true
+  orbita_327(grau=5,|O|=24): depende=true
+  orbita_328(grau=6,|O|=48): depende=true
+  orbita_329(grau=6,|O|=48): depende=true
+  orbita_330(grau=7,|O|=48): depende=true
+  orbita_332(grau=7,|O|=48): depende=true
+  orbita_335(grau=8,|O|=48): depende=true
+  orbita_337(grau=5,|O|=24): depende=true
+  orbita_338(grau=6,|O|=48): depende=true
+  orbita_339(grau=6,|O|=48): depende=true
+  orbita_346(grau=9,|O|=24): depende=true
+  orbita_347(grau=6,|O|=48): depende=true
+  orbita_348(grau=7,|O|=48): depende=true
+  orbita_350(grau=8,|O|=48): depende=true
+  orbita_370(grau=4,|O|=12): depende=true
+  orbita_371(grau=5,|O|=24): depende=true
+  orbita_372(grau=6,|O|=12): depende=true
+  orbita_374(grau=6,|O|=48): depende=true
+  orbita_375(grau=6,|O|=48): depende=true
+  orbita_377(grau=6,|O|=24): depende=true
+  orbita_379(grau=8,|O|=24): depende=true
+  orbita_380(grau=6,|O|=24): depende=true
+  orbita_394(grau=5,|O|=24): depende=true
+  orbita_395(grau=6,|O|=24): depende=true
+  orbita_396(grau=6,|O|=24): depende=true
+  orbita_397(grau=7,|O|=24): depende=true
+  orbita_398(grau=6,|O|=48): depende=true
+  orbita_400(grau=7,|O|=48): depende=true
+  orbita_403(grau=7,|O|=48): depende=true
+  orbita_405(grau=8,|O|=48): depende=true
+  orbita_406(grau=7,|O|=48): depende=true
+  orbita_408(grau=8,|O|=48): depende=true
+  orbita_411(grau=8,|O|=24): depende=true
+  orbita_431(grau=10,|O|=24): depende=true
+  orbita_436(grau=8,|O|=12): depende=true
+  orbita_439(grau=8,|O|=48): depende=true
+  orbita_441(grau=8,|O|=24): depende=true
+  orbita_458(grau=4,|O|=3): depende=true
+  orbita_459(grau=5,|O|=24): depende=true
+  orbita_460(grau=6,|O|=12): depende=true
+  orbita_461(grau=6,|O|=12): depende=true
+  orbita_462(grau=6,|O|=12): depende=true
+  orbita_463(grau=7,|O|=24): depende=true
+  orbita_464(grau=8,|O|=6): depende=true
+  orbita_465(grau=6,|O|=24): depende=true
+  orbita_472(grau=8,|O|=48): depende=true
+  orbita_474(grau=8,|O|=12): depende=true
+  orbita_476(grau=8,|O|=24): depende=true
+  orbita_479(grau=8,|O|=6): depende=true
+  orbita_491(grau=12,|O|=3): depende=true
+  orbita_493(grau=6,|O|=24): depende=true
+  orbita_494(grau=7,|O|=12): depende=true
+  orbita_496(grau=7,|O|=12): depende=true
+  orbita_497(grau=8,|O|=24): depende=true
+  orbita_499(grau=6,|O|=24): depende=true
+  orbita_503(grau=8,|O|=24): depende=true
+  orbita_512(grau=9,|O|=24): depende=true
+  orbita_517(grau=8,|O|=24): depende=true
+  orbita_547(grau=11,|O|=12): depende=true
+  orbita_550(grau=6,|O|=1): depende=true
+  orbita_553(grau=8,|O|=12): depende=true
+  orbita_563(grau=10,|O|=2): depende=true
+  orbita_566(grau=10,|O|=6): depende=true
+  individual::n=1: depende=true
+  individual::n=2: depende=true
+  individual::n=3: depende=true
+  individual::n=4: depende=true
+
+## research/tarefas/T-077/outbox/tabelas/saida_analise.txt
+
+==============================================================================
+[BLOCO 0] GROUND TRUTH — o programa se confere contra valor congelado antes de produzir
+==============================================================================
+fonte dos valores esperados: bundle/instrucoes.md itens (A), (C), (I), (M)
+  OK   ordem do grupo G: obtido=48 esperado=48
+  OK   numero de fatores: obtido=14 esperado=14
+  OK   classes de par (classify_pair): obtido=[["Q1_anchor_same_vertex",4],["Q2_anchor_distinct_same_side",12],["Q3_anchor_distinct_cross",12],["Q4_anchor_edge_incident",24],["Q5_anchor_edge_disjoint",24],["Q6_edge_edge_adjacent",12],["Q7_edge_edge_disjoint",3]] esperado=[["Q1_anchor_same_vertex",4],["Q2_anchor_distinct_same_side",12],["Q3_anchor_distinct_cross",12],["Q4_anchor_edge_incident",24],["Q5_anchor_edge_disjoint",24],["Q6_edge_edge_adjacent",12],["Q7_edge_edge_disjoint",3]]
+  OK   orbitas totais incluindo grau 0: obtido=572 esperado=572
+  OK   orbitas de grau 1..14: obtido=571 esperado=571
+  OK   soma dos tamanhos de orbita = 2^14: obtido=16384 esperado=16384
+  OK   todo |O| divide 48: obtido=true esperado=true
+  OK   29 orbitas congeladas (grau,tamanho,representante) reproduzidas: obtido=[] esperado=[]
+  OK   36 orbitas da anomalia (grau,tamanho) reproduzidas: obtido=[] esperado=[]
+  OK   W(61)=T_61/|O| assume exatamente 2 valores nas 29: obtido=[-70224,1008] esperado=[-70224,1008]
+  OK   W(61) inteiro em todas as 29: obtido=true esperado=true
+ground_truth_ok=true
+  OK   rotulos estruturais constantes em toda a orbita (29 orbitas, todos os membros): obtido=[] esperado=[]
+
+==============================================================================
+[BLOCO 1] CONJUNTO L DE ROTULOS — fixado ANTES de olhar qual separa
+==============================================================================
+|L| = 104 rotulos  (estrato 1 = 61, estrato 2 = 43)
+
+ESTRATO 1 — funcao de T_O ou do ajuste de forma fechada. A familia B FOI DEFINIDA pela forma
+fechada de T_O (bundle item N); separar com um rotulo deste estrato e circular por construcao.
+ESTRATO 2 — funcao SO da mascara e da acao de G = S4 x C2. Nenhum primo, nenhum T_O.
+
+id|estrato|regra de derivacao
+A-T61|1|T_O em p=61, coluna T_61 da tabela (A)
+A-T73|1|T_O em p=73, coluna T_73 da tabela (A)
+A-T89|1|T_O em p=89, coluna T_89 da tabela (A)
+A-T97|1|T_O em p=97, coluna T_97 da tabela (A)
+A-T101|1|T_O em p=101, coluna T_101 da tabela (A)
+A-T109|1|T_O em p=109, coluna T_109 da tabela (A)
+A-T113|1|T_O em p=113, coluna T_113 da tabela (A)
+A-W61|1|W(p)=T_O/|O| em p=61, razao das colunas T_61 e tamanho_orbita de (A)
+A-W73|1|W(p)=T_O/|O| em p=73, razao das colunas T_73 e tamanho_orbita de (A)
+A-W89|1|W(p)=T_O/|O| em p=89, razao das colunas T_89 e tamanho_orbita de (A)
+A-W97|1|W(p)=T_O/|O| em p=97, razao das colunas T_97 e tamanho_orbita de (A)
+A-W101|1|W(p)=T_O/|O| em p=101, razao das colunas T_101 e tamanho_orbita de (A)
+A-W109|1|W(p)=T_O/|O| em p=109, razao das colunas T_109 e tamanho_orbita de (A)
+A-W113|1|W(p)=T_O/|O| em p=113, razao das colunas T_113 e tamanho_orbita de (A)
+A-sinalT61|1|sinal de T_61 (coluna T_61 de (A))
+A-vetorSinais|1|vetor dos 7 sinais de T_O em (A)
+A-base|1|coluna base_usada da tabela (B)
+A-rank|1|coluna rank da tabela (B)
+A-livres|1|coluna livres da tabela (B)
+A-coefVetor|1|vetor completo de coeficientes da tabela (B)
+A-coef0|1|coeficiente de indice 0 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef1|1|coeficiente de indice 1 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef2|1|coeficiente de indice 2 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef3|1|coeficiente de indice 3 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef4|1|coeficiente de indice 4 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef5|1|coeficiente de indice 5 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef6|1|coeficiente de indice 6 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef7|1|coeficiente de indice 7 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef8|1|coeficiente de indice 8 da tabela (B) (ausente na base de 6 => "vazio")
+A-coef9|1|coeficiente de indice 9 da tabela (B) (ausente na base de 6 => "vazio")
+A-coefNaoNulos|1|quantidade de coeficientes nao nulos em (B)
+A-coefSuporte|1|indices dos coeficientes nao nulos em (B)
+A-coefNormalizado|1|vetor de coeficientes de (B) dividido pelo primeiro nao nulo
+A-primosPresentes|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor 4
+A-statusIncompleto|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "COMPLETO"
+A-residuesGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "61:0;73:0;89:0;97:0"
+A-statusGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "FECHA"
+A-zeroInteiroGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+A-zeroInteiro7|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+A-modeloPrediz|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "4/4"
+A-modeloExato|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-prediz4Depois|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "4/4"
+A-dependeDeU|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-ehPolinomioEmP|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+A-grauDoPolinomio|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-predicoesExatas|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "0/11"
+A-PemCinco|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-valeEmComposto|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-valeEmNegativo|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-valeEmZero|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "vazio"
+A-temModelo|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-anulaEmP5U21|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-divisivelPorPmenos5|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-vereditoAntiR13|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "PERSISTE_FORA_DO_GATE"
+A-residuosForaDoGate|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "101:0;109:0;113:0"
+A-dependeMassaAllPositive|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor true
+A-fechaEm|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor 16
+A-primos16|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157"
+A-classe1|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "0/2"
+A-classe5|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor "0/4"
+A-quasiPolinomio|1|coluna homonima das tabelas (A),(B),(C),(D),(E),(F),(G) — constante nas 29, valor false
+E-grau|2|popcount do representante (= grau da orbita)
+E-tamanho|2||O|, cardinalidade da orbita sob G
+E-stabOrdem|2||Stab_G(rep)| = 48/|O|
+E-stabS4Ordem|2||Stab ∩ (S4 x 1)|, parte do estabilizador sem troca de lado
+E-rep|2|mascara canonica (menor mascara da orbita) — rotulo injetivo por construcao
+E-nA|2|quantidade de fatores A (ancora) na mascara
+E-nE|2|quantidade de fatores E (aresta) na mascara
+E-aCanon|2|multiconjunto ordenado dos codigos de ancora por vertice (0 nenhum,1 lado0,2 lado1,3 ambos), canonizado sob a troca de lado
+E-nAmbos|2|vertices com os dois lados ancorados
+E-nNenhum|2|vertices sem ancora
+E-nUmLado|2|vertices com exatamente um lado ancorado
+E-parLados|2|par nao ordenado (min,max) das contagens de ancora por lado
+E-edegSeq|2|sequencia de graus do grafo E sobre os 4 vertices, ordenada
+E-comps|2|componentes conexas do grafo E sobre os 4 vertices
+E-triangulos|2|triangulos do grafo E
+E-eMax|2|grau maximo do grafo E
+E-eMin|2|grau minimo do grafo E
+E-eRegular|2|grafo E regular
+E-eCompleto|2|grafo E e K4
+E-eVazio|2|grafo E vazio
+E-eComplemento|2|arestas do complemento do grafo E
+E-suporte|2|quantidade de vertices com ao menos uma ancora
+E-arestasDentro|2|arestas E com os dois extremos no suporte de ancoras
+E-arestasCruzam|2|arestas E com exatamente um extremo no suporte de ancoras
+E-arestasFora|2|arestas E com nenhum extremo no suporte de ancoras
+E-completoNoSuporte|2|E restrito ao suporte de ancoras e completo
+E-aConstNoSuporte|2|todos os vertices do suporte tem o mesmo codigo de ancora
+E-completoDentroVazioFora|2|E completo no suporte e sem aresta cruzando nem fora
+E-temTroca|2|o estabilizador contem algum elemento com troca de lado
+E-trocaPura|2|a troca de lado pura (permutacao identidade) fixa o representante
+E-membrosFixosPorTrocaPura|2|quantos membros da orbita a troca de lado pura fixa
+E-blocosVertice|2|tamanhos dos blocos de vertice sob a projecao do estabilizador em S4
+E-transitivo|2|o estabilizador age transitivamente nos 4 vertices
+E-ordensStab|2|multiconjunto das ordens dos elementos do estabilizador
+E-perfilLocalCanon|2|multiconjunto de (codigo de ancora, grau em E) por vertice, canonizado sob a troca de lado
+E-nEparidade|2|paridade de nE
+E-nAparidade|2|paridade de nA
+E-tamPotenciaDe2|2||O| e potencia de 2
+E-grauMenosNE|2|grau - nE (identico a nA; entra para expor a redundancia)
+E-grauParidade|2|paridade do grau
+E-stabParidade|2|paridade de |Stab|
+E-suporteVsNE|2|par (suporte de ancoras, nE)
+E-nAvsNE|2|par (nA, nE)
+
+COMPLETUDE DECLARADA: L NAO e o conjunto completo dos rotulos que a enumeracao produz.
+Fica de fora, explicitamente: (a) rotulos que exigem avaliar chi ou W em primos fora dos 7
+congelados; (b) invariantes do estabilizador como grupo abstrato alem de ordem e multiconjunto
+de ordens de elemento (tipo de isomorfismo, reticulado de subgrupos); (c) qualquer rotulo que
+dependa de dado fora do bundle.
+
+==============================================================================
+[BLOCO 2] n_real — rotulos de L que separam exatamente {28,221,226,550,563} das outras 24
+==============================================================================
+criterio de separacao: o conjunto de valores do rotulo nas 5 e disjunto do conjunto de valores nas 24
+n_real = 33   (estrato 1 = 30, estrato 2 = 3)
+  ACERTA A-T61 (estrato 1)  valores_em_B=[-421344 -561792 -280896 -70224 -140448]  |valores_em_A|=4  valores_em_A=[48384 24192 12096 6048]
+  ACERTA A-T73 (estrato 1)  valores_em_B=[-3096720 -4128960 -2064480 -516120 -1032240]  |valores_em_A|=4  valores_em_A=[345984 172992 86496 43248]
+  ACERTA A-T89 (estrato 1)  valores_em_B=[-3341520 -4455360 -2227680 -556920 -1113840]  |valores_em_A|=4  valores_em_A=[298368 149184 74592 37296]
+  ACERTA A-T97 (estrato 1)  valores_em_B=[6673680 8898240 4449120 1112280 2224560]  |valores_em_A|=4  valores_em_A=[-591744 -295872 -147936 -73968]
+  ACERTA A-T101 (estrato 1)  valores_em_B=[-11062656 -14750208 -7375104 -1843776 -3687552]  |valores_em_A|=4  valores_em_A=[893952 446976 223488 111744]
+  ACERTA A-T109 (estrato 1)  valores_em_B=[-11924640 -15899520 -7949760 -1987440 -3974880]  |valores_em_A|=4  valores_em_A=[888576 444288 222144 111072]
+  ACERTA A-T113 (estrato 1)  valores_em_B=[-2118960 -2825280 -1412640 -353160 -706320]  |valores_em_A|=4  valores_em_A=[134784 67392 33696 16848]
+  ACERTA A-W61 (estrato 1)  valores_em_B=[-70224]  |valores_em_A|=1  valores_em_A=[1008]
+  ACERTA A-W73 (estrato 1)  valores_em_B=[-516120]  |valores_em_A|=1  valores_em_A=[7208]
+  ACERTA A-W89 (estrato 1)  valores_em_B=[-556920]  |valores_em_A|=1  valores_em_A=[6216]
+  ACERTA A-W97 (estrato 1)  valores_em_B=[1112280]  |valores_em_A|=1  valores_em_A=[-12328]
+  ACERTA A-W101 (estrato 1)  valores_em_B=[-1843776]  |valores_em_A|=1  valores_em_A=[18624]
+  ACERTA A-W109 (estrato 1)  valores_em_B=[-1987440]  |valores_em_A|=1  valores_em_A=[18512]
+  ACERTA A-W113 (estrato 1)  valores_em_B=[-353160]  |valores_em_A|=1  valores_em_A=[2808]
+  ACERTA A-sinalT61 (estrato 1)  valores_em_B=[-1]  |valores_em_A|=1  valores_em_A=[1]
+  ACERTA A-vetorSinais (estrato 1)  valores_em_B=["-1,-1,-1,1,-1,-1,-1"]  |valores_em_A|=1  valores_em_A=["1,1,1,-1,1,1,1"]
+  ACERTA A-base (estrato 1)  valores_em_B=[10]  |valores_em_A|=1  valores_em_A=[6]
+  ACERTA A-rank (estrato 1)  valores_em_B=[10]  |valores_em_A|=1  valores_em_A=[6]
+  ACERTA A-coefVetor (estrato 1)  valores_em_B=["0,-240,480,108,-216,0,-12,24,0,0" "0,-320,640,144,-288,0,-16,32,0,0" "0,-160,320,72,-144,0,-8,16,0,0" "0,-40,80,18,-36,0,-2,4,0,0" "0,-80,160,36,-72,0,-4,8,0,0"]  |valores_em_A|=4  valores_em_A=["960,-672,960,96,-192,0" "480,-336,480,48,-96,0" "240,-168,240,24,-48,0" "120,-84,120,12,-24,0"]
+  ACERTA A-coef0 (estrato 1)  valores_em_B=[0]  |valores_em_A|=4  valores_em_A=[960 480 240 120]
+  ACERTA A-coef1 (estrato 1)  valores_em_B=[-240 -320 -160 -40 -80]  |valores_em_A|=4  valores_em_A=[-672 -336 -168 -84]
+  ACERTA A-coef3 (estrato 1)  valores_em_B=[108 144 72 18 36]  |valores_em_A|=4  valores_em_A=[96 48 24 12]
+  ACERTA A-coef4 (estrato 1)  valores_em_B=[-216 -288 -144 -36 -72]  |valores_em_A|=4  valores_em_A=[-192 -96 -48 -24]
+  ACERTA A-coef6 (estrato 1)  valores_em_B=[-12 -16 -8 -2 -4]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coef7 (estrato 1)  valores_em_B=[24 32 16 4 8]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coef8 (estrato 1)  valores_em_B=[0]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coef9 (estrato 1)  valores_em_B=[0]  |valores_em_A|=1  valores_em_A=["vazio"]
+  ACERTA A-coefNaoNulos (estrato 1)  valores_em_B=[6]  |valores_em_A|=1  valores_em_A=[5]
+  ACERTA A-coefSuporte (estrato 1)  valores_em_B=["1,2,3,4,6,7"]  |valores_em_A|=1  valores_em_A=["0,1,2,3,4"]
+  ACERTA A-coefNormalizado (estrato 1)  valores_em_B=["0,1,-2,-0.45,0.9,0,0.05,-0.1,0,0"]  |valores_em_A|=1  valores_em_A=["1,-0.7,1,0.1,-0.2,0"]
+  ACERTA E-rep (estrato 2)  valores_em_B=[271 2837 2879 16128 16213]  |valores_em_A|=24  valores_em_A=[283 287 307 319 781 797 ...]
+  ACERTA E-ordensStab (estrato 2)  valores_em_B=["1,2,2,2,2,2,2,2" "1,2,2,2,3,3" "1,2,2,2,2,2,2,2,3,3,6,6" "1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,6,6,6" "1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4"]  |valores_em_A|=4  valores_em_A=["1" "1,2" "1,2,2,2" "1,2,2,2,2,2,4,4"]
+  ACERTA E-perfilLocalCanon (estrato 2)  valores_em_B=["0:0+0:0+3:1+3:1" "0:0+1:2+1:2+1:2" "0:0+3:2+3:2+3:2" "0:3+0:3+0:3+0:3" "1:3+1:3+1:3+1:3"]  |valores_em_A|=24  valores_em_A=["0:0+1:0+2:1+3:1" "0:0+1:0+3:1+3:1" "0:0+0:1+3:0+3:1" "0:0+3:0+3:1+3:1" "0:0+0:1+1:2+3:1" "0:0+1:1+1:2+3:1" ...]
+rotulos constantes nas 29 (nao induzem particao nenhuma): 31
+rotulos injetivos nas 29 (separam QUALQUER subconjunto, inclusive os 118755): 2 -> E-rep, E-perfilLocalCanon
+
+==============================================================================
+[BLOCO 3] MODELO NULO — o MESMO L contra M alvos nulos de tamanho 5 sorteados das 29
+==============================================================================
+M = 2000   semente = 20260820   PRNG = mulberry32   sorteio = Fisher-Yates, uniforme, sem reposicao dentro do alvo
+espaco amostral: C(29,5) = 118755 subconjuntos de tamanho 5
+alvos nulos identicos ao alvo verdadeiro: 0 de 2000
+
+estrato|n_real|media_nulo|desvio_nulo|min_nulo|max_nulo|fracao_de_nulos_com_contagem_maior_ou_igual_a_n_real
+todos|33|2.043|0.210|2|4|0.0000
+1_derivado_de_T_O|30|0.000|0.000|0|0|0.0000
+2_estrutural|3|2.043|0.210|2|4|0.0415
+
+taxa nula POR ROTULO — fracao dos M alvos nulos que o proprio rotulo tambem separa.
+Um rotulo que separa o alvo verdadeiro e tambem separa boa parte dos alvos sorteados nao explicou nada.
+rotulo|estrato|separa_o_alvo_verdadeiro|valores_distintos_nas_29|taxa_nula
+E-rep|2|true|29|1.0000
+E-perfilLocalCanon|2|true|29|1.0000
+E-nAvsNE|2|false|20|0.0405
+E-suporteVsNE|2|false|14|0.0020
+E-aCanon|2|false|15|0.0005
+A-T61|1|true|9|0.0000
+A-T73|1|true|9|0.0000
+A-T89|1|true|9|0.0000
+A-T97|1|true|9|0.0000
+A-T101|1|true|9|0.0000
+A-T109|1|true|9|0.0000
+A-T113|1|true|9|0.0000
+A-W61|1|true|2|0.0000
+A-W73|1|true|2|0.0000
+A-W89|1|true|2|0.0000
+A-W97|1|true|2|0.0000
+A-W101|1|true|2|0.0000
+A-W109|1|true|2|0.0000
+A-W113|1|true|2|0.0000
+A-sinalT61|1|true|2|0.0000
+A-vetorSinais|1|true|2|0.0000
+A-base|1|true|2|0.0000
+A-rank|1|true|2|0.0000
+A-coefVetor|1|true|9|0.0000
+A-coef0|1|true|5|0.0000
+A-coef1|1|true|9|0.0000
+A-coef3|1|true|9|0.0000
+A-coef4|1|true|9|0.0000
+A-coef6|1|true|6|0.0000
+A-coef7|1|true|6|0.0000
+A-coef8|1|true|2|0.0000
+A-coef9|1|true|2|0.0000
+A-coefNaoNulos|1|true|2|0.0000
+A-coefSuporte|1|true|2|0.0000
+A-coefNormalizado|1|true|2|0.0000
+E-ordensStab|2|true|9|0.0000
+rotulos que nao separam alvo nenhum (nem o verdadeiro, nem qualquer nulo): 68
+  A-livres, A-coef2, A-coef5, A-primosPresentes, A-statusIncompleto, A-residuesGate, A-statusGate, A-zeroInteiroGate, A-zeroInteiro7, A-modeloPrediz, A-modeloExato, A-prediz4Depois, A-dependeDeU, A-ehPolinomioEmP, A-grauDoPolinomio, A-predicoesExatas, A-PemCinco, A-valeEmComposto, A-valeEmNegativo, A-valeEmZero, A-temModelo, A-anulaEmP5U21, A-divisivelPorPmenos5, A-vereditoAntiR13, A-residuosForaDoGate, A-dependeMassaAllPositive, A-fechaEm, A-primos16, A-classe1, A-classe5, A-quasiPolinomio, E-grau, E-tamanho, E-stabOrdem, E-stabS4Ordem, E-nA, E-nE, E-nAmbos, E-nNenhum, E-nUmLado, E-parLados, E-edegSeq, E-comps, E-triangulos, E-eMax, E-eMin, E-eRegular, E-eCompleto, E-eVazio, E-eComplemento, E-suporte, E-arestasDentro, E-arestasCruzam, E-arestasFora, E-completoNoSuporte, E-aConstNoSuporte, E-completoDentroVazioFora, E-temTroca, E-trocaPura, E-membrosFixosPorTrocaPura, E-blocosVertice, E-transitivo, E-nEparidade, E-nAparidade, E-tamPotenciaDe2, E-grauMenosNE, E-grauParidade, E-stabParidade
+
+==============================================================================
+[BLOCO 3B] NULO EXATO — censo dos 118755 alvos, sem amostragem
+==============================================================================
+identidade usada: um rotulo separa um alvo de tamanho 5 se e so se o alvo e uniao de fibras
+inteiras do rotulo. Enumerando os subconjuntos de fibras com soma 5 obtem-se, para cada rotulo,
+a lista EXATA dos alvos que ele separa. Nenhum alvo fora dessas listas e separado por rotulo algum.
+  OK   censo reproduz n_real no alvo verdadeiro: obtido=33 esperado=33
+  OK   censo reproduz n_real do estrato 1: obtido=30 esperado=30
+  OK   censo reproduz n_real do estrato 2: obtido=3 esperado=3
+
+estrato|n_real|media_exata|max_exato|alvos_com_contagem_>=_n_real|fracao_exata
+todos|33|2.04146|33|1|8.421e-6
+1_derivado_de_T_O|30|0.00144|30|1|8.421e-6
+2_estrutural|3|2.04002|9|4592|3.867e-2
+
+rotulo|estrato|separa_o_alvo_verdadeiro|alvos_que_o_rotulo_separa|de_118755|taxa_exata
+E-rep|2|true|118755|118755|1.000e+0
+E-perfilLocalCanon|2|true|118755|118755|1.000e+0
+E-nAvsNE|2|false|4157|118755|3.500e-2
+E-aCanon|2|false|265|118755|2.231e-3
+E-suporteVsNE|2|false|237|118755|1.996e-3
+E-parLados|2|false|27|118755|2.274e-4
+A-T61|1|true|13|118755|1.095e-4
+A-T73|1|true|13|118755|1.095e-4
+A-T89|1|true|13|118755|1.095e-4
+A-T97|1|true|13|118755|1.095e-4
+A-T101|1|true|13|118755|1.095e-4
+A-T109|1|true|13|118755|1.095e-4
+A-T113|1|true|13|118755|1.095e-4
+A-coefVetor|1|true|13|118755|1.095e-4
+A-coef1|1|true|13|118755|1.095e-4
+A-coef3|1|true|13|118755|1.095e-4
+A-coef4|1|true|13|118755|1.095e-4
+E-ordensStab|2|true|13|118755|1.095e-4
+E-tamanho|2|false|9|118755|7.579e-5
+E-stabOrdem|2|false|9|118755|7.579e-5
+A-coef2|1|false|7|118755|5.894e-5
+E-membrosFixosPorTrocaPura|2|false|6|118755|5.052e-5
+E-edegSeq|2|false|4|118755|3.368e-5
+E-arestasDentro|2|false|4|118755|3.368e-5
+A-coef0|1|true|3|118755|2.526e-5
+E-nA|2|false|3|118755|2.526e-5
+E-grauMenosNE|2|false|3|118755|2.526e-5
+E-stabS4Ordem|2|false|2|118755|1.684e-5
+E-nUmLado|2|false|2|118755|1.684e-5
+E-blocosVertice|2|false|2|118755|1.684e-5
+A-W61|1|true|1|118755|8.421e-6
+A-W73|1|true|1|118755|8.421e-6
+A-W89|1|true|1|118755|8.421e-6
+A-W97|1|true|1|118755|8.421e-6
+A-W101|1|true|1|118755|8.421e-6
+A-W109|1|true|1|118755|8.421e-6
+A-W113|1|true|1|118755|8.421e-6
+A-sinalT61|1|true|1|118755|8.421e-6
+A-vetorSinais|1|true|1|118755|8.421e-6
+A-base|1|true|1|118755|8.421e-6
+A-rank|1|true|1|118755|8.421e-6
+A-coef6|1|true|1|118755|8.421e-6
+A-coef7|1|true|1|118755|8.421e-6
+A-coef8|1|true|1|118755|8.421e-6
+A-coef9|1|true|1|118755|8.421e-6
+A-coefNaoNulos|1|true|1|118755|8.421e-6
+A-coefSuporte|1|true|1|118755|8.421e-6
+A-coefNormalizado|1|true|1|118755|8.421e-6
+E-grau|2|false|1|118755|8.421e-6
+E-nE|2|false|1|118755|8.421e-6
+E-nAmbos|2|false|1|118755|8.421e-6
+E-nNenhum|2|false|1|118755|8.421e-6
+E-comps|2|false|1|118755|8.421e-6
+E-eMax|2|false|1|118755|8.421e-6
+E-eMin|2|false|1|118755|8.421e-6
+E-eComplemento|2|false|1|118755|8.421e-6
+E-suporte|2|false|1|118755|8.421e-6
+E-stabParidade|2|false|1|118755|8.421e-6
+rotulos que nao separam alvo nenhum dos 118755: 46 de 104
+alvos distintos separados por ao menos um rotulo: 118755 de 118755
+
+rotulos VAZIOS (separam TODOS os 118755 alvos, logo separar com eles nao e informacao): E-rep, E-perfilLocalCanon
+estrato 2 sem os vazios: 41 rotulos
+  separam o alvo verdadeiro: 1 -> E-ordensStab
+  alvos dos 118755 separados por AO MENOS UM rotulo estrutural nao vazio: 4592
+  fracao exata = 3.867e-2  (= 3.87 por cento dos alvos)
+  LEITURA: esta e a fracao de alvos SORTEADOS que tambem receberiam 'algum rotulo estrutural
+  o separa'. E o numero que a condicao 4 do modelo nulo pre-registrado manda comparar.
+estrato 1 sem os vazios: 61 rotulos; alvos separados por ao menos um: 13 (1.095e-4)
+
+==============================================================================
+[BLOCO 4] CONTROLE — o rotulo separa 5 de 24, ou apenas 5 de 31? (tabela (C) integral)
+==============================================================================
+as 7 orbitas das 36 que nao estao nas 29: 102, 103, 224, 479, 491, 517, 547
+Estrato 2 e computavel nas 36 (so depende da mascara). Estrato 1 nao: as tabelas (A) e (B) nao
+trazem T_O nem coeficiente para as 7. Logo este bloco corre SO no estrato 2.
+rotulos do estrato 2 que separam nas 29: E-rep, E-ordensStab, E-perfilLocalCanon
+  E-rep: separa_tambem_nas_36=true
+  E-ordensStab: separa_tambem_nas_36=true
+  E-perfilLocalCanon: separa_tambem_nas_36=true
+
+==============================================================================
+[BLOCO 5] PERFIL ESTRUTURAL DAS 29 — tabela integral, para leitura e conferencia independente
+==============================================================================
+orbita|familia|grau|tam|rep|stabOrdem|nA|nE|aCanon|suporte|dentro|cruza|fora|completoNoSuporte|aConstNoSuporte|completoDentroVazioFora|edegSeq|comps|tri|temTroca|trocaPura|blocosVertice|transitivo|perfilLocalCanon|ordensStab
+28|B|5|6|271|8|4|1|0033|2|1|0|0|true|true|true|0,0,1,1|3|0|true|true|2,2|false|0:0+0:0+3:1+3:1|1,2,2,2,2,2,2,2
+37|A|5|48|283|1|4|1|0123|3|1|0|0|false|false|false|0,0,1,1|3|0|false|false|1,1,1,1|false|0:0+1:0+2:1+3:1|1
+38|A|6|24|287|2|5|1|0133|3|1|0|0|false|false|false|0,0,1,1|3|0|false|false|1,1,2|false|0:0+1:0+3:1+3:1|1,2
+41|A|5|24|307|2|4|1|0033|2|0|1|0|false|true|false|0,0,1,1|3|0|true|true|1,1,1,1|false|0:0+0:1+3:0+3:1|1,2
+45|A|7|12|319|4|6|1|0333|3|1|0|0|false|true|false|0,0,1,1|3|0|true|true|1,1,2|false|0:0+3:0+3:1+3:1|1,2,2,2
+88|A|5|48|781|1|3|2|0013|2|1|1|0|true|false|false|0,1,1,2|2|0|false|false|1,1,1,1|false|0:0+0:1+1:2+3:1|1
+98|A|6|48|797|1|4|2|0113|3|2|0|0|false|false|false|0,1,1,2|2|0|false|false|1,1,1,1|false|0:0+1:1+1:2+3:1|1
+100|A|7|48|799|1|5|2|0133|3|2|0|0|false|false|false|0,1,1,2|2|0|false|false|1,1,1,1|false|0:0+1:1+3:1+3:2|1
+217|A|5|24|2821|2|2|3|0011|2|1|2|0|true|true|false|0,2,2,2|2|1|false|false|1,1,2|false|0:0+0:2+1:2+1:2|1,2
+220|A|7|12|2831|4|4|3|0033|2|1|2|0|true|true|false|0,2,2,2|2|1|true|true|1,1,2|false|0:0+0:2+3:2+3:2|1,2,2,2
+221|B|6|8|2837|6|3|3|0111|3|3|0|0|true|true|true|0,2,2,2|2|1|false|false|1,3|false|0:0+1:2+1:2+1:2|1,2,2,2,3,3
+222|A|6|24|2838|2|3|3|0112|3|3|0|0|true|false|true|0,2,2,2|2|1|false|false|1,1,2|false|0:0+1:2+1:2+2:2|1,2
+223|A|7|24|2839|2|4|3|0113|3|3|0|0|true|false|true|0,2,2,2|2|1|false|false|1,1,2|false|0:0+1:2+1:2+3:2|1,2
+225|A|8|24|2847|2|5|3|0133|3|3|0|0|true|false|true|0,2,2,2|2|1|false|false|1,1,2|false|0:0+1:2+3:2+3:2|1,2
+226|B|9|4|2879|12|6|3|0333|3|3|0|0|true|true|true|0,2,2,2|2|1|true|true|1,3|false|0:0+3:2+3:2+3:2|1,2,2,2,2,2,2,2,3,3,6,6
+231|A|6|24|2885|2|3|3|0111|3|1|2|0|false|true|false|0,2,2,2|2|1|false|false|1,1,2|false|0:2+1:0+1:2+1:2|1,2
+253|A|9|12|3023|4|6|3|0333|3|1|2|0|false|true|false|0,2,2,2|2|1|true|true|1,1,2|false|0:2+3:0+3:2+3:2|1,2,2,2
+306|A|6|48|3349|1|3|3|0111|3|2|1|0|false|true|false|1,1,2,2|1|0|false|false|1,1,1,1|false|0:1+1:1+1:2+1:2|1
+346|A|9|24|3439|2|6|3|1233|4|3|0|0|false|false|false|1,1,2,2|1|0|true|false|2,2|false|1:1+2:1+3:2+3:2|1,2
+380|A|6|24|3860|2|2|4|0011|2|1|2|1|true|true|false|1,2,2,3|1|1|false|false|1,1,2|false|0:1+0:3+1:2+1:2|1,2
+411|A|8|24|3925|2|4|4|1111|4|4|0|0|false|true|false|1,2,2,3|1|1|false|false|1,1,2|false|1:1+1:2+1:2+1:3|1,2
+431|A|10|24|3965|2|6|4|1133|4|4|0|0|false|false|false|1,2,2,3|1|1|false|false|1,1,2|false|1:1+1:3+3:2+3:2|1,2
+499|A|6|24|7952|2|1|5|0001|1|0|2|3|true|true|false|2,2,3,3|1|2|false|false|1,1,2|false|0:2+0:3+0:3+1:2|1,2
+503|A|8|24|7957|2|3|5|0111|3|3|2|0|true|true|false|2,2,3,3|1|2|false|false|1,1,2|false|0:2+1:2+1:3+1:3|1,2
+512|A|9|24|7989|2|4|5|0113|3|3|2|0|true|false|false|2,2,3,3|1|2|false|false|1,1,2|false|0:2+1:3+1:3+3:2|1,2
+550|B|6|1|16128|48|0|6|0000|0|0|0|6|true|true|false|3,3,3,3|1|4|true|true|4|true|0:3+0:3+0:3+0:3|1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,6,6,6
+553|A|8|12|16133|4|2|6|0011|2|1|4|1|true|true|false|3,3,3,3|1|4|false|false|2,2|false|0:3+0:3+1:3+1:3|1,2,2,2
+563|B|10|2|16213|24|4|6|1111|4|6|0|0|true|true|true|3,3,3,3|1|4|false|false|4|true|1:3+1:3+1:3+1:3|1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4
+566|A|10|6|16218|8|4|6|1122|4|6|0|0|true|false|true|3,3,3,3|1|4|true|false|4|true|1:3+1:3+2:3+2:3|1,2,2,2,2,2,4,4
+
+as 7 orbitas de comparacao (nas 36, fora das 29):
+orbita|familia|grau|tam|rep|stabOrdem|nA|nE|aCanon|suporte|dentro|cruza|fora|completoNoSuporte|aConstNoSuporte|completoDentroVazioFora|edegSeq|comps|tri|temTroca|trocaPura|blocosVertice|transitivo|perfilLocalCanon|ordensStab
+102|-|7|24|829|2|5|2|0133|3|2|0|0|false|false|false|0,1,1,2|2|0|false|false|1,1,2|false|0:0+1:2+3:1+3:1|1,2
+103|-|8|12|831|4|6|2|0333|3|2|0|0|false|true|false|0,1,1,2|2|0|true|true|1,1,2|false|0:0+3:1+3:1+3:2|1,2,2,2
+224|-|7|24|2843|2|4|3|0123|3|3|0|0|true|false|true|0,2,2,2|2|1|true|false|1,1,2|false|0:0+1:2+2:2+3:2|1,2
+479|-|8|6|7765|8|4|4|1111|4|4|0|0|false|true|false|2,2,2,2|1|0|false|false|4|true|1:2+1:2+1:2+1:2|1,2,2,2,2,2,4,4
+491|-|12|3|7935|16|8|4|3333|4|4|0|0|false|true|false|2,2,2,2|1|0|true|true|4|true|3:2+3:2+3:2+3:2|1,2,2,2,2,2,2,2,2,2,2,2,4,4,4,4
+517|-|8|24|8017|2|3|5|0111|3|2|3|0|false|true|false|2,2,3,3|1|2|false|false|1,1,2|false|0:3+1:2+1:2+1:3|1,2
+547|-|11|12|8182|4|6|5|1233|4|5|0|0|false|false|false|2,2,3,3|1|2|true|false|2,2|false|1:3+2:3+3:2+3:2|1,2,2,2
+
+==============================================================================
+[FIM] ground_truth_ok=true  |L|=104  n_real=33  n_real_estrato1=30  n_real_estrato2=3
+==============================================================================

@@ -4,7 +4,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-31
 relacoes:
   substitui:
     - '[[research/taxonomia/aliases-legado.md]]'
@@ -199,3 +199,24 @@ todos os números acima:
 2. **Leitura parcial.** Título, front matter e as primeiras ~40 linhas. Suficiente para
    classificar o artefato; **insuficiente** para julgar se a conclusão se sustenta. Nenhum
    número desta tabela é evidência sobre mérito científico.
+
+## 7. Convenção da coluna `Evidência` do `REGISTRY.md` legado
+
+Medido em `fontes-legadas/brain/REGISTRY.md` (`OP-202`): a coluna `Evidência` do cabeçalho
+`| ID | Claim | Status | Evidência | Data |` é usada com **dois sentidos opostos**, e nada
+no arquivo declara qual vale onde.
+
+- **Linhas `✅` (aprovadas):** a célula carrega suporte ao texto da coluna `Claim` —
+  contagens, nomes de programa, número de testes.
+- **Linhas `❌`/`⚠️` (não-aprovadas):** a célula carrega a evidência **do status**, isto é, a
+  razão da reprovação ou da ressalva — nunca suporte ao `Claim`. Verbatim, as quatro linhas
+  `❌`: `C-004` linha 92 (`Red team: β=1.38, depois k log k`), `C-012` linha 100 (`3 somas
+  comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH`), `C-034` linha 154
+  (`Drift ln(x) + confirmation bias`), `C-046` linha 169 (`π-li dominado por zeros`).
+
+Ler a célula de uma linha `❌`/`⚠️` como se fosse suporte ao `Claim` produz leitura invertida:
+foi o que aconteceu com a linha 101 (`C-013`, status `⚠️`, célula `Drift residual é
+logarítmico`) — lida por engano como citação de suporte que se autoinvalida, quando sob esta
+convenção ela é apenas o motivo do `⚠️`. Antes de julgar mérito de uma linha não-aprovada,
+confira o `Status` primeiro: a célula `Evidência` responde "por que este status", não "o que
+sustenta este claim".

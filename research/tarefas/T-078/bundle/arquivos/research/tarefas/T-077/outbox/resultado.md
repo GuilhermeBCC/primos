@@ -7,9 +7,163 @@ gerado_por: agente-cientifico
 tarefa_id: T-077
 ator: agente-2
 criado_em: 2026-08-20
+atualizado_em: 2026-09-08
 ---
 
 # T-077 — resultado
+
+## 0. Volta de 2026-09-07 — o que mudou nesta reentrega, e o que não mudou
+
+**Nenhum número mudou. O veredito não mudou. O que mudou foi redação que a medição não
+sustentava, e ela mudou porque a devolução formal do evento `000010` o exigiu.**
+
+Esta é a segunda passagem do executor (`agente-2`) por esta tarefa. A primeira entregou em
+2026-08-20; `RC-T-077` (`agente-3`, severidade `maior`, **não bloqueante**) julgou o mérito,
+reproduziu a entrega inteira de duas formas e achou quatro frases erradas ao lado de números
+certos; o evento `000010` devolveu por defeito **formal**, nomeando os quatro consertos. A
+tarefa foi depois `bloqueada` por separação (`OP-383`) e destravada para `contexto_pendente`,
+o que obrigou a **remontar o bundle** — hoje `bundle:9fc56de2`, com a auditoria de deriva em
+`bundle/prova-contexto.md` e nas instruções.
+
+**Antes de tocar em texto, reconferi a medição (papel §9.1).** Três checagens, nesta ordem:
+
+| o que conferi | como | resultado |
+|---|---|---|
+| a saída congelada ainda reproduz | `node outbox/codigo/analise.js`, `node v26.7.0`, exit 0 | `diff` contra `outbox/tabelas/saida_analise.txt` **vazio**; `grep -c FALHA` = **0** |
+| o dado embutido no script bate com a fonte viva de T-053 | cruzamento por órbita de `TAB_A`/`TAB_B`/`TAB_C` contra `gate_orbitas_s1_311.csv`, `modelo_p_u2.csv`, `anomalia_36_sobreviventes.csv` | 29 + 29 + 36 linhas, **0 divergências** |
+| o bundle remontado carrega o mesmo dado | blocos verbatim (A)–(H), (I), (L), (M) contra os CSV e o código vivos | **0 linhas ausentes** da fonte viva, nos onze blocos |
+
+**Os quatro consertos aplicados**, cada um conferido contra `RC-T-077` congelado em
+`bundle/arquivos/research/revisoes/` e contra a saída congelada, antes de editar:
+
+1. **§6/A2 e §8 item 3** (achado 1, `maior`) — `|Stab| = 48/|O|` é o **mesmo** eixo de `|O|`
+   reescrito, não um eixo independente; a novidade é só a refinação por multiconjunto de ordens
+   de elemento;
+2. **§4** (achado 2, `menor`) — **46**, não 68, é o número de rótulos que não separam alvo
+   nenhum **dos 118.755**; o 68 é sobre os 2.000 nulos sorteados;
+3. **§5.3 e §8** (achado 3, `menor`) — reduzir `L` de 104 para 41 foi decisão minha
+   **pós-medição**, e sobre o `L` literal do pré-registro a condição 4 não dispara;
+4. **§8 item 1** (achado 4, `menor`) — "reconferência sobre a mesma implementação congelada",
+   não "medição independente".
+
+**Duas coisas que esta volta acrescenta e que ninguém pediu, porque calar seria pior:**
+
+- **uma divergência declarada contra o próprio parecer** (§5.3): o achado 3 afirma que a
+  terceira condição de §1 já barra `passou` sozinha, e a medição diz que não — ela elimina os 30
+  do estrato 1 e não elimina `E-ordensStab`, que é do estrato 2. Corrigi o defeito que a
+  evidência sustenta e declarei a divergência, como manda o papel §9.1, em vez de publicar a
+  redação sugerida;
+- **um achado novo, e ele é sobre o instrumento** (§5.3, e proposta 6 em `propostas.md`): a
+  condição 4 do bundle **não pode reprovar** nesta tarefa. `max_exato = 33 = n_real` e o único
+  alvo dos 118.755 que alcança o limiar é o verdadeiro, porque 30 dos 33 rótulos que compõem
+  `n_real` são funções de `T_O`, que define a família B. É a mesma anatomia de A1 e da classe
+  que `OP-235` nomeia, agora no critério de **sucesso**.
+
+### 0.1 Terceira passagem, 2026-09-07 — devolução formal `000021`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado e o veredito não mudou.** O
+evento `000021` (`sub-agente-3-k`) passou os itens 1–4 da ordem de verificação — os dois
+`sha256` batem, `node outbox/codigo/analise.js` reproduz com `diff` vazio e 0 `FALHA`,
+`ground_truth_ok = true`, as 7 propostas estão decididas — e parou no item 5 com **três
+defeitos formais**, os mesmos que `RC-T-077-r2` deixara abertos ao integrador. Todos são de
+texto e de citação. **Reconferi cada um por conta própria antes de editar (papel §9.1)**, e em
+nenhum a sugestão contrariou a medição:
+
+| defeito | o que a evidência mostra | onde consertei |
+|---|---|---|
+| 1 — atribuição de condição | `E-rep` e `E-perfilLocalCanon` **separam** o alvo verdadeiro (`saida_analise.txt` linhas 251-252, terceiro campo `true`) e compõem `n_real = 33` (linha 144); logo **passam** a primeira condição. Quem os barra é a **segunda**, taxa exata `1,000`. O texto contradizia a tabela impressa em §5.3 ao lado | §8 |
+| 2 — citação de linha | o verbatim *"rotulos que nao separam alvo nenhum dos 118755: 46 de 104"* está na linha **309**; a 310 é *"alvos distintos separados por ao menos um rotulo: 118755 de 118755"*, outra afirmação. Conferido por `awk 'NR==309||NR==310'`. O número **46** está certo | §4 e §8 |
+| 3 — especificidade do agregado | a união `4.592` (`3,867e-2`) responde *"algum rótulo estrutural separaria este alvo"*, não a sentença que o achado recebeu. `E-nAvsNE` sozinho é `4.157` — **90,5 %** da união — e **não** separa o alvo verdadeiro. Restrita a censo `≤ 13`: `38` (`3,200e-4`), `120,8` vezes mais rara | §5.3 (com tabela e fonte regenerável) e §8 |
+
+**O que esta passagem acrescenta ao documento são dois valores derivados, não medidos de novo:**
+`528` (`4,446e-3`, união sem `E-nAvsNE`) e `38` (`3,200e-4`, união restrita a censo `≤ 13`).
+Ambos saem dos mesmos censos congelados, por agregação diferente do **mesmo**
+`alvosPorRotulo` que `analise.js` já exporta; `4.592` e `4.157` já estavam publicados na saída
+congelada (linhas 315 e 253). §5.3 publica o trecho executável que os regenera e a saída dele
+verbatim, para que nenhum dos quatro fique sendo número sem fonte (papel §6).
+
+**O que esta passagem não faz:** não rejulga o veredito `inconclusivo`, que `RC-T-077-r2`
+declara não cair; não promove nada; não reabre a medição. A razão de fundo para não promover
+o achado — `max_exato = 33 = n_real`, limiar inatingível por construção — é **independente**
+desta fração e continua de pé. O defeito 3 é a mesma anatomia que `OP-653` registra sobre a
+condição 4 do bundle.
+
+**Errata de pino: o `sha256` de `outbox/codigo/analise.js` mudou nesta volta, e os dois ficam
+publicados.** O portão `CODIGO_SEM_INTERFACE` de `tarefas.js` (`OP-482`), que **não existia** em
+2026-08-20, recusa a entrega de `outbox/codigo/*.js` sem `module.exports` e sem `main` sob
+`if (require.main === module)`. Cumpri-lo obriga a tocar o arquivo, então declaro em vez de
+apagar:
+
+| digest (LF, `sha256`) | quando | o que é |
+|---|---|---|
+| `06a1bc9df9fa8e3f119841e47b76aaee278c87aeea912249e9e32a306a6a19fd` | 2026-08-20 | versão medida por `RC-T-077` e citada em `OP-259` `medido_em` |
+| `8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22` | 2026-09-07 | esta, com a interface exigida pelo portão |
+
+A mudança de corpo é **uma**: `say` passou a acumular num vetor em vez de escrever direto, e o
+flush do fim, sob `require.main === module`, junta com `"\n"` e acrescenta o `"\n"` final —
+mesma sequência de bytes. O resto do acréscimo é o `module.exports`, avaliado depois de toda a
+computação, que expõe a reconstrução do universo (`FACTORS`, `transformFactor`,
+`orbitasDeMascaras`, `orbs`), o objeto (`IDS29`, `FAMILIA_B`, `L`), os `n_real` por estrato e os
+censos — que é exatamente o que `OP-482` pede para a tarefa seguinte não recopiar declaração.
+**Conferido depois da mudança:** `node outbox/codigo/analise.js` devolve arquivo com `sha256`
+`67acced16292a54c70f5d22b85ae33c1c7e94ed55dc88c106589d2834664f9af`, **idêntico** ao de
+`outbox/tabelas/saida_analise.txt` (`diff` vazio, 0 linhas `FALHA`, exit 0). O arquivo não tem
+`CRLF`: digest bruto e digest normalizado em LF coincidem. **Nenhum número desta entrega depende
+dessa troca**, e o digest de 20/ago não foi reescrito em lugar nenhum — está acima, com a data.
+
+**O veredito segue `inconclusivo`** — e passa a repousar declaradamente numa decisão minha,
+pós-medição (a redução de `L`), e não na letra da regra pré-registrada. Não promovo claim e não
+julgo o próprio mérito: a leitura é do `revisor-critico`.
+
+> **Errata de 2026-09-08 (devolução formal `000027`, defeito 2):** a frase acima — "repousa
+> numa decisão minha, pós-medição (a redução de `L`)" — **foi superada**, e fica onde está
+> apenas como registro datado do que a terceira passagem escreveu. O apoio que ela nomeia é
+> justamente o `3,867e-2` que o parágrafo anterior desta mesma seção retira como estatística
+> não comparável ao achado. O `inconclusivo` **não** muda; o que muda é a perna que o sustenta,
+> agora nomeada em §0.2 e medida em §8: o critério de sucesso pré-registrado é **degenerado**
+> (`max_exato = 33 = n_real`, alcançado por um único alvo dos 118.755). Nenhum número foi
+> tocado.
+
+### 0.2 Quarta passagem, 2026-09-08 — devolução formal `000027`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado, o veredito `inconclusivo` não
+mudou e nenhum parecer foi reclassificado.** O evento `000027` (`sub-agente-1-aa`) passou os
+itens 1-4 e 6 da ordem de verificação — os dois `sha256` batem, `node outbox/codigo/analise.js`
+reproduz com `diff` vazio e 0 `FALHA`, `ground_truth_ok = true`, o bloco executável de §5.3
+reproduz as quatro linhas verbatim, as 7 propostas estão decididas, nenhum parecer bloqueante
+aberto — e parou no item 5 com **dois defeitos formais**, ambos de texto e de citação,
+computáveis do que já está publicado. **Reconferi cada um por conta própria antes de editar
+(papel §9.1)**, e em nenhum a sugestão contrariou a medição:
+
+| defeito | o que eu medi | onde consertei |
+|---|---|---|
+| 1 — coordenada de `R-13` | na cópia congelada `bundle/arquivos/fontes-legadas/brain/REGISTRY.md` (`sha256` `c11f467a…`, que confere com `prova-contexto.md` linha 20), `awk 'NR==232'` devolve a linha de **`R-12`** e `grep -n "R-13"` devolve **233**. O prefixo `legacy/` não existe no disco (`ls -d legacy` → `No such file or directory`); a raiz é `fontes-legadas/`, como `bundle/instrucoes.md` 594/596 já mapeia. `RETRACTIONS.md` linha 21 **é** `R-13` (conferido, `sha256` `662e222b…`) e a leitura de §7 sobrevive inteira | §7 |
+| 2 — conclusão além da evidência | das **três** leituras da condição 2 que esta entrega publica, **duas dizem "pequena"**: `8,421e-6` sob o `L` literal (saída linha 246) e `3,200e-4` sob a união restrita a censo `≤ 13` (§5.3). A única que não diz é o `3,867e-2`, e é exatamente a que §5.3 e §8 já retiram como agregado não comparável ao achado. Logo a condição 2 **não** barra `E-ordensStab` sob leitura que sobreviva, e o `inconclusivo` não podia repousar na redução de `L`, que produz o número retirado | §5.3, §8, resumo executivo e errata de §0.1 |
+
+**O defeito 2 estava em cinco lugares, não nos dois que a devolução nomeou.** A devolução mediu
+as linhas 598 e 620 de §8; ao conferir a medição encontrei a mesma afirmação propagada no resumo
+executivo ("não cruza a barra pré-registrada do modelo nulo"), em §5.3 duas vezes ("quem barra
+`E-ordensStab` é a segunda condição" e "passa a repousar numa decisão pós-medição minha") e no
+fecho de §0.1. Consertei os cinco: deixar três de pé manteria o documento contradizendo a si
+mesmo dentro da mesma seção. O fecho de §0.1 é registro datado da terceira passagem e por isso
+**não** foi reescrito — recebeu errata datada ao lado, como manda o papel §9.1.
+
+**A troca de apoio, dita inteira.** O `inconclusivo` passa a repousar em três pernas que esta
+entrega mede e que **não** dependem do `3,867e-2`: (1) o critério de sucesso pré-registrado é
+**degenerado** — `max_exato = 33 = n_real`, alcançado por um único alvo dos 118.755, logo nenhum
+sorteio pode reprovar; (2) `L` é declaradamente **incompleto** (§3.1), e a lacuna (b) é
+exatamente a vizinhança do único rótulo estrutural que separa; (3) a separação sobrevivente tem
+**explicação de contagem pura** (§5, A2) — `E-tamanho` e `E-stabOrdem` com o mesmo censo `9` e a
+mesma taxa `7,579e-5` (saída linhas 269-270, conferidas por mim). Detalhe em §8.
+
+**O que esta passagem não faz:** não rejulga o mérito, não reclassifica parecer nenhum
+(`RC-T-077-r2` e `RC-T-077-r3` seguem `maior` e abertas, e não as toquei), não reabre a medição,
+não promove nada e não registra oportunidade nova — o lado do bundle do defeito 1 já é `OP-662`
+e o instrumento do defeito 2 já é `OP-653`. Nenhum valor de `outbox/codigo/analise.js` nem de
+`outbox/tabelas/saida_analise.txt` foi alterado, e os dois `sha256` publicados em §0.1 seguem
+válidos.
+
+---
 
 **Estado de execução:** `inconclusivo`.
 **Rigor alcançado:** R2 (censo exato sobre dado congelado, com ground truth reproduzido e
@@ -19,7 +173,15 @@ O critério de morte pré-registrado **não disparou**: 33 rótulos de `L` parti
 `{28, 221, 226, 550, 563}` contra as outras 24. Mas `passou` seria leitura errada, e a razão é
 o próprio controle que o bundle exigiu: dos 33, **30 são circulares por construção** e **2 dos
 3 restantes separam os 118.755 alvos possíveis**, isto é, separam qualquer coisa. Sobra **um**
-rótulo estrutural não vazio, e ele não cruza a barra pré-registrada do modelo nulo.
+rótulo estrutural não vazio, `E-ordensStab`. **Corrigido em 2026-09-08 (devolução formal
+`000027`, defeito 2):** a redação anterior fechava aqui com "e ele não cruza a barra
+pré-registrada do modelo nulo", e a entrega não sustenta isso — das três leituras da condição 2
+que ela publica, **duas dizem "pequena"** (`8,421e-6` sob o `L` literal, `3,200e-4` sob a união
+restrita a censo `≤ 13`), e a única que não diz é o `3,867e-2`, que §8 retira como estatística
+não comparável ao achado. O que impede `passou` **não** é a barra do modelo nulo: é que a barra
+é **degenerada** — com `max_exato = 33 = n_real`, o único alvo dos 118.755 que a alcança é o
+próprio alvo verdadeiro, logo nenhum sorteio pode reprovar e aprovar nela não é evidência
+(§5.3 e §8). Nenhum número mudou.
 
 Isto não é claim, não é promoção, e a leitura de mérito é do `revisor-critico`.
 
@@ -172,11 +334,26 @@ o alvo verdadeiro com eles não é informação sobre o alvo verdadeiro.
 
 Sobra **`E-ordensStab`**, único rótulo estrutural não vazio de `L` que separa a partição 24/5.
 
-**31 dos 104 rótulos são constantes nas 29** e não induzem partição nenhuma. **68 dos 104 não
-separam alvo nenhum** — nem o verdadeiro, nem qualquer um dos 118.755. Entre eles, e isto
-confirma por medição independente as anomalias A2 e A3 de T-075: `E-tamanho` (`|O|`),
-`E-grau`, `E-stabOrdem`, `E-nA`, `E-nE`, `E-suporte`, `E-edegSeq`, `E-transitivo`,
-`E-completoNoSuporte`, `E-blocosVertice`.
+**31 dos 104 rótulos são constantes nas 29** e não induzem partição nenhuma. **46 dos 104 não
+separam alvo nenhum dos 118.755** (`saida_analise.txt` **linha 309**, verbatim: *"rotulos que
+nao separam alvo nenhum dos 118755: 46 de 104"*).
+
+**Correção de denominador, aplicada em 2026-09-07 (achado 2 de `RC-T-077`, `menor`), conferida
+contra a saída congelada antes de editar.** A redação anterior escrevia **68** e o descrevia
+como *"nem o verdadeiro, nem qualquer um dos 118.755"*. O 68 é outro número: sai da **linha
+232**, *"rotulos que nao separam alvo nenhum (nem o verdadeiro, nem qualquer nulo): 68"*, e
+"nulo" ali são os **2.000 sorteados** de §5.1 — não o censo. Trocar 68 por 46 corrige uma
+inflação de 48 % na seletividade aparente da varredura, justamente no parágrafo que existe para
+dizer quão pouco os rótulos discriminam. Nada disso muda o veredito.
+
+Dos 10 rótulos que este parágrafo nomeava como exemplo, **8 separam pelo menos um alvo no
+censo** e só 2 são mudos nele — medido nas linhas 269-311 da saída congelada: `E-tamanho` 9,
+`E-stabOrdem` 9, `E-edegSeq` 4, `E-nA` 3, `E-blocosVertice` 2, `E-grau` 1, `E-nE` 1,
+`E-suporte` 1; mudos no censo: `E-transitivo` e `E-completoNoSuporte`. Os dez continuam na
+lista dos **68 que não separam nenhum dos 2.000 nulos sorteados** (linha 233), e é essa a
+afirmação que a fonte sustenta. A conexão com as anomalias A2 e A3 de T-075 permanece, com a
+palavra corrigida pelo achado 4 abaixo: é **reconferência sobre a mesma implementação
+congelada**, não medição independente.
 
 ---
 
@@ -241,10 +418,129 @@ união dos alvos separados por **ao menos um** rótulo estrutural não vazio é 
 118.755**, isto é **3,87 %**. Essa é a fração de alvos sorteados que também receberiam a
 sentença "algum rótulo estrutural o separa".
 
-**3,87 % não é pequeno.** Pela regra pré-registrada nas `instrucoes.md`, passo 4, escrevo com a
-palavra que ela exige: **o rótulo estrutural achado NÃO é estrutura.** Um em cada 26
-subconjuntos de tamanho 5 sorteados das 29 receberia a mesma sentença, e a varredura testou 41
-rótulos estruturais contra um alvo fixo.
+**3,87 % não é pequeno**, e **a redução de `L` que produz esse número é decisão minha,
+pós-medição — não exigência do texto pré-registrado.** Declarado em 2026-09-07 (achado 3 de
+`RC-T-077`, `menor`), conferido contra a saída congelada antes de editar:
+
+- **sobre o `L` literal do pré-registro**, o passo 4 das `instrucoes.md` compara a fração de
+  alvos nulos com contagem `≥ n_real` para o `L` **fixado antes de olhar** — os 104 rótulos,
+  com `n_real = 33`. Esse número está impresso na linha 246 da saída: `todos|33|2.04146|33|1|`
+  **`8.421e-6`**, e é **pequeno**. Pela letra do que foi pré-registrado, **a condição 4 não
+  dispara**;
+- **e ela não dispara por construção, o que a torna inútil aqui — isto é medição, não
+  desculpa.** Na mesma linha 246, `max_exato = 33 = n_real`: o único alvo dos 118.755 que
+  alcança a contagem `33` é **o próprio alvo verdadeiro** (linha 241, `censo reproduz n_real no
+  alvo verdadeiro: obtido=33 esperado=33`), e a média sobre os 118.755 é `2,04`. A razão é que
+  **30 dos 33** rótulos que contam para `n_real` são os circulares do estrato 1 — funções de
+  `T_O`, que **define** a família B (§1.1). Nenhum alvo sorteado pode empatar com um limiar que
+  só o alvo verdadeiro atinge, e por isso a fração sai `1/118.755` qualquer que fosse o achado
+  estrutural. É a mesma doença de A1 e da classe que `OP-235` nomeia — ramo de critério que não
+  pode disparar por construção —, agora no lado do critério de **sucesso** em vez do de morte.
+  Registro como oportunidade (§10), e é este defeito, e não a letra da regra, que justifica ter
+  reduzido `L`;
+- **os 3,87 % vêm de um `L` reduzido depois da medição** — os 41 rótulos do estrato 2 sem os
+  dois injetivos, com `n_real` recomputado para 1 (linhas 313-316: `estrato 2 sem os vazios: 41
+  rotulos`, `alvos ... separados por AO MENOS UM rotulo estrutural nao vazio: 4592`,
+  `fracao exata = 3.867e-2`). A redução é metodologicamente melhor que a regra original e
+  empurra na direção **conservadora**, o oposto de conveniência — é o conteúdo de `OP-259`, que
+  propus nesta mesma entrega. Mas é escolha do executor, feita depois de ver o resultado, e a
+  redação anterior a apresentava como *"a regra pré-registrada [...] escrevo com a palavra que
+  ela exige"*, o que atribuía ao pré-registro uma estatística que ele não define.
+
+**Segunda correção, aplicada em 2026-09-07 (devolução formal `000021`, defeito 3;
+`RC-T-077-r2` achado 1, `maior`): o `3,867e-2` agrega a UNIÃO sobre `L` e não distingue
+especificidade.** A união responde *"algum rótulo estrutural separaria este alvo"*. A sentença
+que o achado de fato recebeu é mais forte — *"um rótulo tão específico quanto `E-ordensStab`
+separaria este alvo"* —, e as duas não têm o mesmo denominador. A decomposição, computada dos
+mesmos censos congelados:
+
+| recorte da união (estrato 2, sem os dois injetivos) | alvos | fração | alvo verdadeiro dentro |
+|---|---|---|---|
+| os 41 rótulos, como §8 publicava sozinho | 4.592 | `3,867e-2` | sim |
+| só `E-nAvsNE` | 4.157 | `3,500e-2` | **não** |
+| os 41 **sem** `E-nAvsNE` | 528 | `4,446e-3` | sim |
+| os 21 com censo `≤ 13` (a taxa exata do próprio `E-ordensStab`) | 38 | `3,200e-4` | sim |
+
+`E-nAvsNE` sozinho responde por **90,5 %** da união (`4.157/4.592`) e **não** separa o alvo
+verdadeiro (`saida_analise.txt` linha 253, `E-nAvsNE|2|false|4157|118755|3.500e-2`, terceiro
+campo `false`): ele infla o agregado sem ser comparável ao achado. Removê-lo derruba a união a
+`4,446e-3`; restringir a especificidade a derruba a `3,200e-4`, que é `120,8` vezes mais rara
+que `3,867e-2` (`4.592/38`).
+
+Fonte regenerável dos quatro valores. Não abre arquivo nenhum além do script já congelado:
+agrega de outra forma o **mesmo** `alvosPorRotulo` que `analise.js` (`sha256 8264a0f7…`) já
+exporta, sem remedir nada. Rodar de `research/tarefas/T-077/`, como `node -e "<o bloco>"` ou
+salvando o bloco num arquivo dessa pasta — nos dois casos o `require` relativo resolve para
+`outbox/codigo/analise.js`. Conferido nesta volta pelas duas rotas:
+
+```js
+const A = require("./outbox/codigo/analise.js"), T = 118755;
+const V = A.L.filter((l) => A.alvosPorRotulo.get(l.id).length === T).map((l) => l.id);
+const nv = A.L.filter((l) => l.estrato === 2 && !V.includes(l.id));
+const R = [...A.FAMILIA_B].sort((a, b) => a - b).join(",");
+const c = A.alvosPorRotulo.get("E-ordensStab").length;   // 13
+const U = (s) => { const u = new Set(); for (const l of s) for (const k of A.alvosPorRotulo.get(l.id)) u.add(k); return u; };
+const peq = nv.filter((l) => { const q = A.alvosPorRotulo.get(l.id).length; return q > 0 && q <= c; });
+for (const [n, s] of [["uniao dos " + nv.length, nv], ["so E-nAvsNE", nv.filter((l) => l.id === "E-nAvsNE")],
+                      ["sem E-nAvsNE", nv.filter((l) => l.id !== "E-nAvsNE")], ["censo<=" + c + " (" + peq.length + " rotulos)", peq]]) {
+  const u = U(s);
+  console.log(n + " | " + u.size + " | " + (u.size / T).toExponential(3) + " | alvo verdadeiro: " + u.has(R));
+}
+```
+
+Saída obtida em `node v26.7.0`, verbatim:
+
+```
+uniao dos 41 | 4592 | 3.867e-2 | alvo verdadeiro: true
+so E-nAvsNE | 4157 | 3.500e-2 | alvo verdadeiro: false
+sem E-nAvsNE | 528 | 4.446e-3 | alvo verdadeiro: true
+censo<=13 (21 rotulos) | 38 | 3.200e-4 | alvo verdadeiro: true
+```
+
+Com as duas correções a frase que sustento é: **sobre o `L` reduzido, o rótulo estrutural
+achado NÃO é estrutura pelo agregado que a condição 4 manda comparar** — um em cada 26
+subconjuntos de tamanho 5 sorteados das 29 receberia *algum* separador estrutural —, **mas o
+agregado não mede a especificidade do achado**: um em cada 3.125 (`118.755/38`) receberia um
+separador tão específico quanto `E-ordensStab`, e é este o número comparável. A varredura
+testou 41 rótulos estruturais contra um alvo fixo. O veredito permanece `inconclusivo` — o que
+esta correção derruba é a **perna estatística** da frase, não a conclusão, e nada aqui promove
+o achado: a razão de §5.3 e §8 para não promovê-lo (`max_exato = 33 = n_real`, limiar
+inatingível por construção) é independente desta fração e continua de pé.
+
+**Divergência que declaro em vez de publicar (papel §9.1).** `RC-T-077` achado 3 escreve, ao
+justificar que nada disso muda o veredito, que *"o critério de sucesso do próprio executor (§1,
+três condições) já barra `passou` de forma independente, pela terceira condição"*. **Não é o que
+a medição diz, e não publico o erro.** A terceira condição de §1 é *"o rótulo não for função de
+`T_O`"*; ela elimina os **30** do estrato 1 e **não** elimina `E-ordensStab`, que é função só da
+máscara e da ação de `G` (§1.1, estrato 2). Conferido na saída congelada antes de editar:
+`E-ordensStab` está no estrato `2` em todas as linhas em que aparece (91-123, 231, 268, 314,
+327-329). Quem seria o candidato a barrá-lo é a **segunda** condição — a fração nula —, e é
+exatamente a condição cuja leitura este achado 3 reabre. **Corrigido em 2026-09-08 (devolução
+formal `000027`, defeito 2):** a redação anterior afirmava aqui que a segunda condição **barra**
+`E-ordensStab`, e o parágrafo seguinte, na mesma seção, já dizia o oposto — sob o `L` literal a
+fração é `8,421e-6` e a condição **não** dispara. Das três leituras publicadas, duas dizem
+"pequena"; a única que barra é a do `L` reduzido, cujo `3,867e-2` esta mesma §5.3 retira logo
+acima como agregado não comparável. Nenhuma condição de §1 barra `E-ordensStab` sob leitura que
+sobreviva — e é isso, não um barramento, que o parágrafo seguinte diz inteiro. Registro a
+consequência sem escondê-la e sem promover nada com ela.
+
+**A consequência, dita inteira: sob a letra do pré-registro as três condições de §1 seriam
+satisfeitas por `E-ordensStab`** — `n_real ≥ 1` (condição 1), fração nula pequena (condição 2:
+`8,421e-6` sobre o `L` literal, e `1,095e-4` para o próprio `E-ordensStab`, linha 268) e não ser
+função de `T_O` (condição 3). **Mantenho `inconclusivo` mesmo assim, e a razão não é modéstia:**
+a condição 2 só sai "pequena" porque o limiar `n_real = 33` é inatingível por construção para
+qualquer alvo que não seja o verdadeiro, como o item anterior mede. Trocar o veredito para
+`passou` seria adotar, depois de ver o resultado, a leitura que produz o resultado mais
+interessante, apoiada num teste que a própria entrega mede como incapaz de reprovar — o vício
+que o bundle desta tarefa e `OP-235` existem para conter. **O veredito `inconclusivo` não muda
+por isto.** **Corrigido em 2026-09-08 (devolução formal `000027`, defeito 2):** a redação
+anterior fechava dizendo que o veredito "passa a repousar declaradamente numa decisão
+pós-medição minha (a redução de `L`)" — e essa redução é exatamente o que produz o `3,867e-2`
+retirado acima. O apoio correto é o que este próprio parágrafo acaba de medir e que **não**
+depende da redução: o limiar `n_real = 33` é inatingível por construção para qualquer alvo que
+não seja o verdadeiro, logo o critério de sucesso pré-registrado não pode reprovar e satisfazê-lo
+não é evidência. As outras duas pernas estão em §8. Quem julga se elas se sustentam é o
+`revisor-critico`; eu não as promovo.
 
 Para o estrato 1 a mesma união dá **13 de 118.755** (`1,095e-4`), que **é** pequeno — e não
 sustenta nada, porque é circular: a família B foi definida pela forma fechada de `T_O`, e medir
@@ -282,7 +578,18 @@ da tabela `T_O` (só 4 ou 5 valores distintos entre as 29), não descoberta.
   "`|Stab| ≥ 6`" acerta 28 das 29 e erra uma.
 - **Por que é estranho:** 566 é exatamente a órbita que T-075 já tinha isolado na anomalia A2 —
   `|O| = 6` na família A contra `|O| = 6` da órbita 28 na família B. A mesma órbita reaparece
-  como obstrução única em um eixo independente (simetria, não tamanho).
+  como obstrução única **no mesmo eixo, reescrito** — `|Stab| = 48/|O|` pelo teorema
+  órbita-estabilizador, com `|G| = 48` —, e a única novidade é a refinação por multiconjunto de
+  ordens de elemento. **Corrigido em 2026-09-07 (achado 1 de `RC-T-077`, `maior`), conferido
+  contra a saída congelada antes de editar:** a redação anterior dizia "um eixo independente
+  (simetria, não tamanho)", e a própria saída desta entrega mede que não é independente —
+  `E-tamanho` e `E-stabOrdem` têm **o mesmo** censo `9` e **a mesma** taxa exata `7,579e-5`
+  (`saida_analise.txt` linhas 269 e 270), porque `|Stab|` é função bijetiva de `|O|` e os dois
+  rótulos induzem a mesma partição das 29. A linha 92 da saída já define `E-stabOrdem` como
+  `|Stab_G(rep)| = 48/|O|`. Portanto a regra "`|Stab| ≥ 6` acerta 28 das 29 e erra a 566" é a
+  mesma frase que "`|O| ≤ 8` acerta 28 das 29 e erra a 566", que é literalmente a anomalia A2 de
+  T-075. A 566 é obstrução única em **um** eixo, não em dois, e A2 não confirma nada por um
+  segundo caminho. Isto não toca o veredito `inconclusivo`, que não repousa em A2.
 - **O que distingue as duas:** 28 e 566 têm a mesma ordem de estabilizador (8) e multiconjuntos
   de ordens de elemento diferentes — `1,2,2,2,2,2,2,2` para a 28 (todo elemento não trivial é
   involução) contra `1,2,2,2,2,2,4,4` para a 566 (há elementos de ordem 4). É **só** por isso
@@ -319,10 +626,29 @@ sobre o que as tabelas de T-053 conseguem e não conseguem distinguir dentro des
 
 ## 7. `R-13` — a linha lida antes de concluir
 
-`legacy/brain/.research/RETRACTIONS.md` linha 21 e `legacy/brain/REGISTRY.md` linha 232, ambos
-congelados no bundle: `R-13` foi retratada por **erro semântico** — uma relação que era
-identidade formal em `Z[p]`, sem conteúdo aritmético, e que sobreviveu a **cinco** predições
-cegas out-of-sample com erro zero.
+`fontes-legadas/brain/.research/RETRACTIONS.md` linha 21 e `fontes-legadas/brain/REGISTRY.md`
+linha 233, ambos congelados no bundle: `R-13` foi retratada por **erro semântico** — uma relação
+que era identidade formal em `Z[p]`, sem conteúdo aritmético, e que sobreviveu a **cinco**
+predições cegas out-of-sample com erro zero.
+
+**Coordenada corrigida em 2026-09-08 (devolução formal `000027`, defeito 1), remedida por mim
+antes de editar.** A redação anterior citava `legacy/brain/REGISTRY.md` **linha 232**, e as duas
+metades estavam erradas. **(i) O número da linha:** na cópia congelada
+`bundle/arquivos/fontes-legadas/brain/REGISTRY.md`, `sha256`
+`c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26` (conferido por mim, bate com
+`prova-contexto.md` linha 20), `awk 'NR==232'` devolve a linha de **`R-12`** ("4ª lei de `C-044`:
+`H·T ~ (ln ln X)³`") e `grep -n "R-13"` devolve **233** — a única linha de `R-13` na tabela.
+`bundle/instrucoes.md` linha 74 já escrevia `R-13` (linha 233), enquanto as linhas 162 e 165 do
+mesmo arquivo escreviam 232: o bundle se contradiz e a entrega copiou o lado errado. **A
+contradição do bundle não é conserto desta entrega** e já está na fila como `OP-662`; o que
+conserto aqui é a coordenada que **eu** publiquei. **(ii) O prefixo do caminho:** `legacy/` não
+existe no disco (`ls -d legacy` na raiz devolve `No such file or directory`); a raiz legada é
+`fontes-legadas/`, exatamente como `bundle/instrucoes.md` linhas 594 e 596 já registram no
+mapeamento durável. **O que não muda:** `RETRACTIONS.md` linha 21 **é** `R-13` — conferido por
+mim na cópia congelada `bundle/arquivos/fontes-legadas/brain/.research/RETRACTIONS.md`, `sha256`
+`662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d`, que também bate com
+`prova-contexto.md` (linha 22) —, os dois arquivos **estão** de fato congelados no bundle, e a
+leitura desta seção sobrevive inteira. Nenhum número medido foi tocado.
 
 Isto é diretamente o eixo desta tarefa, e a leitura muda a conclusão do estrato 1. Os 30 rótulos
 derivados de `T_O` separam com fração nula `1,095e-4` — um número que, lido sozinho, pareceria
@@ -342,20 +668,111 @@ podia disparar.
 
 **Não é `passou`.** `passou` significaria que a execução satisfez o critério pré-registrado de
 sucesso, que exigia as três coisas juntas: `n_real ≥ 1`, fração nula pequena, e o rótulo não
-ser função de `T_O`. A terceira elimina os 30 do estrato 1. A primeira elimina `E-rep` e
-`E-perfilLocalCanon`, que separam tudo. Resta `E-ordensStab`, e a segunda condição o barra:
-**3,87 %** dos alvos sorteados também receberiam um separador estrutural, e a regra
-pré-registrada do bundle manda escrever, com essa palavra, que **não é estrutura**.
+ser função de `T_O`. A terceira elimina os 30 do estrato 1. A **segunda** também elimina
+`E-rep` e `E-perfilLocalCanon`.
+
+**Corrigido em 2026-09-07 (devolução formal `000021`, defeito 1).** A redação anterior
+atribuía essa eliminação à **primeira** condição, e a saída congelada diz o contrário: os dois
+**separam** o alvo verdadeiro — `saida_analise.txt` linha 251 `E-rep|2|true|118755|118755|1.000e+0`
+e linha 252 `E-perfilLocalCanon|2|true|118755|118755|1.000e+0`, terceiro campo `true` —, logo
+**passam** `n_real ≥ 1` e compõem o próprio `n_real = 33` (linha 144). A tabela de §5.3 já
+imprimia "separa o alvo verdadeiro: **sim**" para ambos, ao lado do texto que dizia o oposto.
+Quem os barra é a **segunda** condição, a fração nula: eles separam **todos** os 118.755 alvos,
+taxa exata `1,000`, o oposto de "pequena". Conferido por conta própria antes de editar, sobre
+os mesmos censos congelados; nenhum número mudou.
+
+Resta `E-ordensStab`, e **a segunda condição não o barra sob nenhuma leitura que sobreviva** —
+corrigido em 2026-09-08 (devolução formal `000027`, defeito 2), remedido por mim antes de
+editar. A redação anterior escrevia "a segunda condição o barra também: **3,87 %** dos alvos
+sorteados também receberiam um separador estrutural", e o parágrafo imediatamente abaixo, escrito
+na rodada anterior, **retira** exatamente esse `3,87 %` como estatística não comparável ao
+achado. A afirmação ficava apoiada no único número que a própria entrega tinha acabado de
+retirar. Esta entrega publica **três** leituras da fração de alvos nulos com contagem
+`≥ n_real` (§1, condição 2), e **duas delas dizem "pequena"**:
+
+| leitura de `L` | `n_real` | alvos com contagem `≥ n_real` | fração | fonte congelada | condição 2 |
+|---|---|---|---|---|---|
+| `L` literal do pré-registro, 104 rótulos | 33 | 1 de 118.755 | `8,421e-6` | `saida_analise.txt` linha 246, `todos\|33\|2.04146\|33\|1\|8.421e-6` | **satisfeita** |
+| `L` reduzido pós-medição, 41 estruturais | 1 | 4.592 de 118.755 | `3,867e-2` | linhas 313-316 | não satisfeita |
+| união restrita a censo `≤ 13`, 21 rótulos | 1 | 38 de 118.755 | `3,200e-4` | §5.3, bloco regenerável | **satisfeita** |
+
+A única leitura que **não** satisfaz a condição 2 é a do meio, e é precisamente aquela cujo apoio
+o parágrafo seguinte retira. Logo a frase antiga não tem, dentro desta entrega, estatística que a
+sustente, e eu a retiro. **Isto é conserto de escopo declarado, não de número:** nenhum dos três
+valores mudou, nenhum artefato pinado foi tocado, e o veredito `inconclusivo` **não** cai — o que
+muda é qual perna o sustenta, e isso está três parágrafos abaixo.
+
+**Esse `3,87 %`, porém, não é a estatística comparável ao achado — corrigido em 2026-09-07
+(devolução formal `000021`, defeito 3; `RC-T-077-r2` achado 1, `maior`). A decomposição está
+em §5.3 e é computável dos censos já publicados.** A união sobre os 41 estruturais responde
+*"algum rótulo estrutural separaria este alvo"*; `E-nAvsNE` sozinho responde por **90,5 %**
+dela (4.157 de 4.592) e **não** separa o alvo verdadeiro. Restrita a rótulos tão específicos
+quanto o observado — censo `≤ 13`, a taxa exata do próprio `E-ordensStab` —, a fração é
+**`3,200e-4`**, `120,8` vezes mais rara (`4.592/38`). O veredito segue `inconclusivo`: o que
+cai é a **perna estatística** desta frase, não a conclusão.
+
+**De onde esse `3,87 %` vem, corrigido em 2026-09-07 (achado 3 de `RC-T-077`) — leia §5.3
+antes deste parágrafo.** Os **3,87 %** vêm de um `L` reduzido **depois** da medição (41 rótulos
+estruturais, sem os dois injetivos, `n_real` recomputado para 1), e não do `L` literal do
+pré-registro. Sobre o `L` literal — 104 rótulos, `n_real = 33` — a fração é `8,421e-6`,
+**pequena**, e a condição 4 do bundle **não dispara**; sob essa leitura as três condições de §1
+seriam satisfeitas por `E-ordensStab`. Não troco o veredito por isso, e §5.3 mede por quê: com
+`max_exato = 33 = n_real` e a média em `2,04`, o único alvo dos 118.755 que alcança o limiar é
+o próprio alvo verdadeiro, porque 30 dos 33 rótulos que compõem `n_real` são funções de `T_O`,
+que **define** a família B. O teste literal não pode reprovar, logo aprovar nele não é
+evidência.
+
+**Em que o `inconclusivo` se apoia — corrigido em 2026-09-08 (devolução formal `000027`,
+defeito 2).** A redação anterior fechava dizendo que `inconclusivo` "fica declaradamente apoiado
+numa decisão minha, pós-medição, e não na letra da regra" — e essa decisão pós-medição é a
+redução de `L` de 104 para 41, cujo produto é o `3,867e-2` que o parágrafo anterior retira. O
+veredito ficava pendurado no apoio já retirado. Ele não precisa desse apoio: as três pernas que
+o sustentam são medidas nesta entrega e **nenhuma delas depende do `3,867e-2`**.
+
+1. **O critério de sucesso pré-registrado é degenerado — não pode reprovar.** É a medição do
+   parágrafo acima e de §5.3: `max_exato = 33 = n_real` (linha 246 da saída), alcançado por
+   **um** alvo dos 118.755, que é o próprio alvo verdadeiro (linha 241), porque 30 dos 33
+   rótulos que compõem `n_real` são funções de `T_O`, que **define** a família B. Passar num
+   teste que nenhum sorteio pode reprovar não é evidência de estrutura — mesma classe que
+   `OP-235` nomeia, agora do lado do critério de sucesso. **Esta é a perna principal**, e ela
+   sobrevive inteira à retirada do `3,867e-2`;
+2. **`L` é declaradamente incompleto** (§3.1): ficaram de fora os invariantes do estabilizador
+   como grupo abstrato além da ordem e do multiconjunto de ordens de elemento — e é exatamente
+   nessa vizinhança que mora o único rótulo estrutural que separa. Um `L` que não esgota não
+   autoriza `passou` nem dispara o critério de morte, que fala em "esgotados os rótulos";
+3. **a separação sobrevivente tem explicação de contagem pura** (§5, A2): a `566` é obstrução
+   única num eixo só, e `E-tamanho` e `E-stabOrdem` têm o **mesmo** censo `9` e a **mesma** taxa
+   exata `7,579e-5` — a separação repousa numa coincidência de cardinalidade, não em mecanismo
+   demonstrado.
+
+Nenhuma das três é decisão pós-medição sobre o instrumento: são propriedades do que foi medido.
+`inconclusivo` fica, apoiado nelas.
 
 **É `inconclusivo`**, e a pergunta da `tarefa.md` fica onde estava: *o que separa a família A da
 família B não está medido*. O que esta rodada acrescenta é que agora se sabe **por que** não
 está, e o que exatamente teria de ser feito diferente:
 
-1. `|O|` e grau não separam — confirmado por medição independente da de T-075 (§4);
-2. mais 39 rótulos estruturais não separam (§4, lista dos 68 mudos);
+1. `|O|` e grau não separam — **reconferência sobre a mesma implementação congelada** de T-075
+   (§4). Corrigido em 2026-09-07 (achado 4 de `RC-T-077`, `menor`): a redação anterior dizia
+   "medição independente da de T-075", e não é. O item (I) do bundle é
+   `gate_orbitas_s1_311.js` **verbatim** — o mesmo código que produziu as tabelas de T-053 e a
+   medição de T-075. Reconstruir as órbitas com ele e concordar com a coluna `tamanho_orbita`
+   da tabela (A) é autoconsistência de **uma** implementação, e não exclui artefato de
+   implementação comum às duas. O fato afirmado sobrevive — `RC-T-077` reimplementou a
+   enumeração e o estabilizador por conta própria e obteve `divergencias tamanho vs CSV: 0` —,
+   mas essa independência é do parecer, não desta entrega, e a palavra tinha de mudar;
+2. mais 39 rótulos estruturais não separam **nenhum dos 2.000 nulos sorteados** (§4, lista da
+   linha 233 da saída); no censo dos 118.755 os mudos são **46 de 104** (linha 309);
 3. o único candidato estrutural não vazio é o **tipo de estabilizador**, e a única órbita que o
-   força a ser tão fino quanto o multiconjunto de ordens de elemento é a **566** (A2);
-4. o critério de morte, como escrito, não pode disparar (A1).
+   força a ser tão fino quanto o multiconjunto de ordens de elemento é a **566** (A2). Corrigido
+   em 2026-09-07 (achado 1 de `RC-T-077`, `maior`): a 566 é obstrução única **num eixo só**, e
+   não em dois — `|Stab| = 48/|O|` é o mesmo eixo de `|O|` reescrito pelo teorema
+   órbita-estabilizador, e `E-tamanho` e `E-stabOrdem` têm censo e taxa exata idênticos
+   (`9`, `7,579e-5`). A novidade está **só** na refinação por multiconjunto de ordens de
+   elemento, que é o que separa a 28 da 566;
+4. o critério de morte, como escrito, não pode disparar (A1) — e §5.3 mede que **o critério de
+   sucesso literal também não pode reprovar**, pela mesma anatomia, com o limiar `n_real = 33`
+   atingido só pelo alvo verdadeiro.
 
 ---
 
@@ -365,6 +782,24 @@ está, e o que exatamente teria de ser feito diferente:
   coeficiente e a própria partição 24/5 vêm da `outbox/` de T-053, que não está concluída:
   veredito próprio `inconclusivo` e `RC-T-053` **aberta**, severidade `maior`. Se a enumeração
   de T-053 cair, esta tarefa cai junto. Declarado conforme o CONFLITO 1 da montagem.
+
+  > **Errata datada de 2026-09-07** — o parágrafo acima descreve o estado do mundo em
+  > 2026-08-20 e fica como está, porque registro datado não se reescreve. O que mudou desde
+  > então, medido na remontagem desta rodada e registrado em
+  > `bundle/prova-contexto.md`: `T-053` está **`concluida`** e `T-075` também; `RC-T-053`
+  > (`maior`) está **`resolvida`**. **A parede do CONFLITO 1 caiu.** Duas ressalvas que
+  > seguem de pé, e ambas são declaradas em vez de silenciadas: (a) existe um segundo parecer,
+  > `RC-T-053-r2`, severidade `menor`, estado `aberta`; (b) o veredito de T-053 mudou de
+  > `inconclusivo` para `passou` na volta de conserto de 2026-08-26, e isso é mudança de
+  > **leitura** do critério pré-registrado dela, não de medição. **Nada disso move um número
+  > desta entrega**, e a razão é medida, não presumida: os oito blocos de dados verbatim do
+  > bundle (A–H) e os três de código e saída (I, L, M) foram reconferidos linha a linha contra
+  > os CSV e o código vivos da outbox de T-053 e reproduzem com **zero** linhas ausentes; os
+  > dados embutidos em `outbox/codigo/analise.js` foram cruzados com as mesmas fontes vivas
+  > (29 linhas de `TAB_A`, 29 de `TAB_B`, 36 de `TAB_C`) com **zero divergências**; e
+  > `node outbox/codigo/analise.js` reexecutado hoje (`node v26.7.0`, exit 0) devolve saída
+  > **byte a byte idêntica** a `outbox/tabelas/saida_analise.txt` (`diff` vazio, 0 linhas
+  > `FALHA`). A dependência muda de texto; o resultado, não.
 - **`L` não é completo**, e a classe que ficou de fora é nomeada em §3.1. A lacuna (b) —
   invariantes do estabilizador como grupo abstrato — é a que mais importa, porque o único
   candidato estrutural mora nela.
@@ -386,3 +821,51 @@ está, e o que exatamente teria de ser feito diferente:
 ## 10. Propostas
 
 Em `outbox/propostas.md`, para o revisor confirmar ou recusar. Não julgo o que propus.
+
+As cinco de 2026-08-20 já foram decididas por `agente-3` (`T-078` criada; 1, 2 e 5
+encaminhadas e hoje `OP-258`, `OP-259` e `OP-260`; a 4 recusada, não selecionada — e não a
+reabro, porque proposta recusada não volta para discussão nesta tarefa). Esta volta acrescenta
+**uma**, a de número 6: *a condição 4 do modelo nulo não pode reprovar quando `n_real` é
+inflado por rótulos circulares*. Ela é irmã de `OP-235`/`OP-258` pela classe (ramo de critério
+inalcançável por construção) mas fica do lado do critério de **sucesso**, e é distinta de
+`OP-259`, que mede contaminação do **nulo** por rótulo injetivo e não inflação do **limiar** por
+rótulo circular. Deixo as duas nomeadas lado a lado para que quem decidir possa fundir se
+julgar que é a mesma coisa — não decido isso.
+
+E a de número **7**, que não é sobre ciência e sim sobre o sinal de encerramento:
+`npm run research:preflight` rodado ao fim desta rodada devolve `[RESEARCH] FALHOU (1 erro(s))`
+— `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`.
+**Não é meu e não conserto** (contrato de despertar §6): o dossiê foi criado e commitado em
+2026-09-06 (`cbb821fd`), está limpo na árvore de trabalho, e `T-077` não escreve em
+`research/evidencias/`. Registro em vez de calar. Na mesma corrida há dois **avisos**, também
+alheios: `research/migracao/propriedade.md` e
+`research/revisoes/RC-T-159-r3-…md` mudaram fora do protocolo.
+
+---
+
+## 11. A estrutura abstrata deste resultado se aplica a outra frente? (papel §8)
+
+**Sim**, e a estrutura é esta: *um teste de significância cujo limiar é calculado a partir do
+próprio alvo que ele deveria checar deixa de poder reprovar quando parte dos preditores é
+função da grandeza que define o alvo.* Aqui o limiar é `n_real = 33`, 30 dos 33 preditores são
+funções de `T_O`, `T_O` define a família B, e o único dos 118.755 alvos que alcança o limiar é
+o verdadeiro — a fração sai `1/118.755` independentemente do que a varredura tivesse achado.
+
+**Frentes candidatas dentro deste projeto**, todas com o mesmo formato "varredura de muitos
+rótulos contra um alvo fixo, com controle por embaralhamento do alvo":
+
+- `T-078` (o estabilizador como subgrupo), que herda o desenho de varredura desta tarefa e cujo
+  critério de morte já pede taxa exata **por rótulo** em vez de agregado — se essa formulação
+  se mantiver, ela é imune por construção, e vale conferir se ela se mantém;
+- as varreduras de candidato de `T-050` e `T-053`, onde o nulo de emparelhamento tem a mesma
+  forma agregada.
+
+**Custo real de testar:** baixo, e é aritmético — para cada varredura já entregue, recomputar a
+fração usando `n_real` restrito ao estrato não circular, ou publicar a taxa exata por rótulo. O
+dado necessário já está nas saídas congeladas dessas tarefas; não exige reenumerar nada.
+
+**Risco de falsa analogia, declarado:** o defeito só existe quando `L` mistura preditores
+circulares com preditores independentes **e** o teste agrega sobre `L` inteiro. Uma varredura
+cujo `L` seja inteiramente independente do alvo não sofre disso, e um teste que já reporte por
+rótulo também não. Transferência gera hipótese, não prova — não afirmo que as frentes acima
+tenham o defeito, afirmo que têm o formato onde ele cabe e que a checagem é barata.

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-260 — 31 dos 104 rotulos de L sao constantes nas 29 sobreviventes de T-053: as sete tabelas congeladas do bundle de T-077 entregam quatro colunas informativas dentro desse subconjunto
@@ -52,4 +52,14 @@ contexto), objeto diferente. Não é duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por alvo em governança protegida / trabalho futuro.** O
+achado (31 de 104 rótulos constantes nas 29, quatro colunas informativas) já está registrado
+por completo no corpo desta oportunidade, com a fonte exata
+(`T-077/outbox/tabelas/saida_analise.txt` bloco 2). Não há hoje nenhum arquivo vivo com
+defeito para eu corrigir: o ganho só se realiza na PRÓXIMA montagem que reusar este objeto,
+que ainda não existe. O lugar óbvio para a orientação — secção 2 do papel
+`montador-contexto` — é `research/governanca/papeis/`, governança protegida e exclusiva do
+dono (`research/governanca/protocolos/escalada-ao-dono.md` §1.1); não crio nem edito norma de
+papel. Sem essa norma, não há outra superfície canônica hoje para "quatro colunas
+informativas em vez de sete tabelas congeladas" pousar, e inventar uma seria criar
+infraestrutura de processo nova, fora do que este lote autoriza.

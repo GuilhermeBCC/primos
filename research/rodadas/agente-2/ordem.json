@@ -1,116 +1,98 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-09T19:24:57.971Z",
-  "token": "888a4cd1-84aa-4dc9-9451-1fd143d1ac6c",
+  "servida_em": "2026-09-09T20:24:58.702Z",
+  "token": "0a2c5a16-7503-4320-b25b-5f59fd5f6bbf",
   "ordem": {
-    "tarefa": "T-123",
-    "titulo": "medir se o desempate por W menor, e nao a estatistica, decide algum veredito de POS_A ou POS_Q nas 25 grades",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-123",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-123-o-68-do-nulo-confunde-contagem-de-instantes-com-atividade-do.md",
-        "severidade": "maior",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      },
-      {
-        "arquivo": "research/revisoes/RC-T-123-r2-o-68-e-efeito-do-comprimento-da-grade-e-isso-agora-esta-medi.md",
-        "severidade": "maior",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-123-o-68-do-nulo-confunde-contagem-de-instantes-com-atividade-do.md, research/revisoes/RC-T-123-r2-o-68-e-efeito-do-comprimento-da-grade-e-isso-agora-esta-medi.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "tarefa": "T-077",
+    "titulo": "o que separa a familia A da familia B nao esta medido",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-077",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-679",
-        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
-        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "id": "OP-653",
+        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
+        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-680",
-        "arquivo": "research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi.md",
-        "titulo": "restricao de ator escrita em prosa no motivo de um evento fica no ledger com cara de autoridade e nenhum codigo a le: o evento 000014 de T-123 diz que o executor nao pode ser agente-1, agente-1 executou, e nenhuma guarda reclamou",
+        "id": "OP-662",
+        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
+        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-582",
-        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
-        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
+        "id": "OP-686",
+        "arquivo": "research/oportunidades/OP-686-a-condicao-4-do-modelo-nulo-exige-a-palavra-pequena-e-nenhum.md",
+        "titulo": "a condicao 4 do modelo nulo exige a palavra pequena e nenhuma fonte define o limiar: em T-077 o mesmo criterio classifica 3,2e-4 como pequena e 3,867e-2 e 0,0415 como nao pequena, e o placar de duas contra tres que a entrega publica depende inteiramente desse corte nao declarado",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-522",
+        "arquivo": "research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente.md",
+        "titulo": "ninguem contou quantos pares (grade, W) tem medianaN exatamente no piso 10 de C1, onde um evento decide a admissibilidade",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-586",
-        "arquivo": "research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu.md",
-        "titulo": "parecer nao grava autor: RC-T-066 voltou com parecer_autor null e a entrega atribuiu a RC-T-066 o ator errado",
+        "id": "OP-578",
+        "arquivo": "research/oportunidades/OP-578-os-dois-achados-menores-de-rc-t-141-r2-ficam-abertos-com-t-1.md",
+        "titulo": "os dois achados menores de RC-T-141-r2 ficam abertos com T-141 concluida e perdem rota: o 1.582 da secao 3 e 1.584 pela aspa que a propria entrega documenta, e a ambiguidade e 19 de 43 por arquivo e nao 20 de 44 por token",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-592",
-        "arquivo": "research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra.md",
-        "titulo": "fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira",
+        "id": "OP-588",
+        "arquivo": "research/oportunidades/OP-588-camada-1-de-motor-py-casa-numero-por-substring-sem-fronteira.md",
+        "titulo": "camada 1 de motor.py casa numero por substring sem fronteira de digito e normaliza milhar so no token: 153 e 15 passam contra fonte que diz 1536, e efeito 1536 RECUSA fonte legitima que escreve 1.536",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-604",
-        "arquivo": "research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536.md",
-        "titulo": "o abort de grep -i -F tem tres assinaturas (134 pelo shell, 1536 por spawnSync com stderr vazio, 0 sob pipe) e OP-598 so registra a primeira",
+        "id": "OP-593",
+        "arquivo": "research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u.md",
+        "titulo": "C-090 esta CONFIRMED em R3 por evidencia_computacional, e o unico artefato que ele cita (generate_plots.py) nao existe no repositorio; os geradores de OP-591 regeneram o resultado e podem consertar o claim em vez de competir com ele",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-613",
-        "arquivo": "research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero.md",
-        "titulo": "a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada",
+        "id": "OP-594",
+        "arquivo": "research/oportunidades/OP-594-os-dois-sha256-que-op-591-publica-como-pino-dos-geradores-na.md",
+        "titulo": "os dois sha256 que OP-591 publica como pino dos geradores nao reproduzem: nenhum dos 11.816 arquivos rastreados do repositorio tem digest dd93150e60c09ac0 nem aa90d070883d600a",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-617",
-        "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
-        "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
+        "id": "OP-595",
+        "arquivo": "research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c.md",
+        "titulo": "a Busca de duplicata de OP-591 nega precedencia que existe: C-090 cobre o caso k=2 no REGISTRY legado, e artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex secao 5 ja traz a mesma medicao E a derivacao de Perron",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-624",
-        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
-        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
+        "id": "OP-596",
+        "arquivo": "research/oportunidades/OP-596-o-criterio-de-morte-1-de-op-591-tem-duas-leituras-e-a-litera.md",
+        "titulo": "o criterio de morte 1 de OP-591 tem duas leituras e a literal se autodispara: 5 dos 20 alvos gamma_n/3 caem dentro da tolerancia de 0,15 largura de algum gamma_m/2, logo tese verdadeira implica morte declarada",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-625",
-        "arquivo": "research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md",
-        "titulo": "atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas",
+        "id": "OP-597",
+        "arquivo": "research/oportunidades/OP-597-metade-do-controle-discriminante-de-op-591-e-vazia-p-placar-.md",
+        "titulo": "metade do controle discriminante de OP-591 e vazia: P(placar de /2 igual a zero em k=3) = 0,64 sob o nulo, medido por Monte Carlo de 400.000 sorteios e por integracao analitica da medida de atribuicao",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-631",
-        "arquivo": "research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis.md",
-        "titulo": "achado contra o executor vira estado e achado contra o revisor vira prosa: 142 pareceres com ZERO retiradas contra 38 divergencias de executor registradas so em campo motivo, e por isso nao ha taxa de acerto do revisor nem fila para contestacao",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-652",
-        "arquivo": "research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com.md",
-        "titulo": "o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse",
+        "id": "OP-603",
+        "arquivo": "research/oportunidades/OP-603-benchmark-busca-contexto-js-chama-spawnsync-rg-e-nao-ha-bina.md",
+        "titulo": "benchmark-busca-contexto.js chama spawnSync(\"rg\") e nao ha binario rg nesta maquina: executar() lanca com status null (ENOENT)",
         "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 31,
-      "de": 43,
+      "quantas": 53,
+      "de": 65,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
-    }
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
+    },
+    "lease_token": "f6391e47-c028-404d-a82d-c13a1949a97e"
   },
-  "recusadas": [
-    {
-      "id": "T-100",
-      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao, ator_bloqueio_merito; aguarda executor ou outro ator"
-    }
-  ]
+  "recusadas": []
 }

@@ -167,6 +167,16 @@ exatamente a vizinhança do único rótulo estrutural que separa; (3) a separaç
 entre as 29, **5 são exatamente a família B** e a sexta é a `566`, e é isso que o censo `13` do
 próprio `E-ordensStab` quantifica (saída linha 268, conferida por mim). Detalhe em §8.
 
+> **Errata de 2026-09-09 (devolução formal `000039`, defeito 2):** a perna **(1)** acima está
+> enunciada sem o escopo que a evidência lhe dá, e fica onde está apenas como registro datado do
+> que a quarta passagem escreveu. Ela é verdadeira **sob a leitura literal de `L`** (`n_real = 33`,
+> `max_exato = 33`, 1 alvo, saída linha 246) e falsa sob as três leituras do estrato 2
+> pré-registrado (`n_real = 3`, `max_exato = 9`, 4.592 alvos, linha 248; 83 de 2.000 no nulo
+> sorteado, linha 191), onde a barra **não** é degenerada e **reprova**. As pernas (2) e (3) não
+> têm essa dependência. O tripé continua sustentando o `inconclusivo` nas cinco leituras, mas por
+> **disjunção** e não por independência — §8 traz a correção medida. **Nenhum número mudou** e o
+> `inconclusivo` **não** cai.
+
 **O que esta passagem não faz:** não rejulga o mérito, não reclassifica parecer nenhum
 (`RC-T-077-r2` e `RC-T-077-r3` seguem `maior` e abertas, e não as toquei), não reabre a medição,
 não promove nada e não registra oportunidade nova — o lado do bundle do defeito 1 já é `OP-662`
@@ -193,11 +203,21 @@ pré-registrada do modelo nulo", e a entrega não sustenta isso — mas **corrig
 estrato 2, §5.2), `0,0415` (nulo sorteado obrigatório do estrato 2, §5.1) e o mesmo `3,867e-2`
 alcançado por redução pós-medição de `L` não dizem — e as **duas primeiras dessas três são
 pré-registradas**, pela estratificação que §1.1 declara antes de medir. O pré-registro, portanto,
-não decide sozinho a condição 2, e §8 traz as cinco com a proveniência de cada uma. O que impede
-`passou` **não** é a barra do modelo nulo — sob nenhuma das cinco leituras —: é que a barra
-é **degenerada** — com `max_exato = 33 = n_real`, o único alvo dos 118.755 que a alcança é o
-próprio alvo verdadeiro, logo nenhum sorteio pode reprovar e aprovar nela não é evidência
-(§5.3 e §8). Nenhum número mudou.
+não decide sozinho a condição 2, e §8 traz as cinco com a proveniência de cada uma. **O que
+impede `passou` é condicional à leitura, e não a mesma coisa nas cinco — corrigido em 2026-09-09
+(devolução formal `000039`, defeito 2).** Sob o `L` **literal** do pré-registro a barra do modelo
+nulo não é o que impede, porque ela é **degenerada**: `max_exato = 33 = n_real` (saída linha 246,
+`todos|33|2.04146|33|1|8.421e-6`), o único alvo dos 118.755 que a alcança é o próprio alvo
+verdadeiro, logo nenhum sorteio pode reprovar e aprovar nela não é evidência. Sob as **três**
+leituras do **estrato 2 pré-registrado** a barra **não** é degenerada e é exatamente ela que
+impede: `max_exato = 9 > n_real = 3` com **4.592** dos 118.755 alcançando o limiar (linha 248,
+`2_estrutural|3|2.04002|9|4592|3.867e-2`) e **83** de 2.000 no nulo sorteado obrigatório
+(linha 191, fração `0,0415`) — ali a condição 2 é **reprovada**, não satisfeita. A quinta
+leitura (união restrita a censo `≤ 13`, `3,200e-4`, §5.3) satisfaz a condição 2 sem ser
+degenerada (38 alvos, `n_real = 1`), mas é uma **redução pós-medição** de `L` — o limiar `13` é
+o censo do próprio rótulo achado —, e adotá-la depois de ver o resultado é o vício que §5.3 e
+`OP-235` nomeiam. O `inconclusivo` sobrevive às cinco, portanto, por uma **disjunção** e não por
+uma propriedade comum a todas (§5.3 e §8). Nenhum número mudou.
 
 Isto não é claim, não é promoção, e a leitura de mérito é do `revisor-critico`.
 
@@ -230,6 +250,51 @@ outbox e foram consertados nela; o lado do instrumento do defeito 2 já é `OP-6
 bundle do conserto de `R-13` já é `OP-662`. Nenhum valor de `outbox/codigo/analise.js` nem de
 `outbox/tabelas/saida_analise.txt` foi alterado, e os dois `sha256` publicados em §0.1 seguem
 válidos e reconferidos nesta rodada.
+
+### 0.4 Sexta passagem, 2026-09-09 — devolução formal `000039`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado, o veredito `inconclusivo` não
+mudou e nenhum parecer foi reclassificado** (`RC-T-077-r2`, `-r3`, `-r4` e `-r5` seguem `maior` e
+abertas, e não as toquei). O evento `000039` (`sub-agente-1-ag`) passou os itens 1-4 e 6 da ordem
+de verificação e parou no item 5 com **dois defeitos formais**, ambos de texto e computáveis do
+que já estava publicado. **Reconferi os dois por conta própria antes de editar (papel §9.1)**,
+contra a saída congelada e reexecutando o script; **em nenhum dos dois a minha medição contrariou
+a devolução**, e por isso não há divergência a declarar nesta volta.
+
+| defeito | o que eu medi | onde consertei |
+|---|---|---|
+| 1 — §5.3 apresentava como corrente a enumeração de **três** leituras que §8 declara superada, sem errata ao lado | na cópia revisada (`outbox/resultado.md@sha256 fe11968c64e2348192923b23c511869a8d2252ca755fe9c1bbb32e9aed7c82ed`, a mesma que a devolução declara ter lido), `grep -n "leitura que sobreviva" outbox/resultado.md` devolvia **141** (registro datado, com errata em 143-151), **145** (a errata), **578** (**sozinha**, sem errata) e **749** (a correção de §8). A 749-750 daquela cópia declara essa exata redação "longe demais na direção oposta" e a 761 publica "A enumeração honesta tem **cinco** leituras". As coordenadas desta cópia mudaram com o conserto; as âncoras textuais, não | §5.3 (errata datada ao lado do registro, sem reescrever o registro) |
+| 2 — duas frases quantificavam sobre **as cinco** leituras uma propriedade que a saída congelada mostra em **uma** | por `awk` sobre `saida_analise.txt`: linha 246 `todos|33|2.04146|33|1|8.421e-6` é degenerada (`max_exato = n_real = 33`, 1 alvo); mas a linha 248 `2_estrutural|3|2.04002|9|4592|3.867e-2` tem `max_exato = 9 > n_real = 3` com **4.592** dos 118.755, e a linha 191 dá `0,0415` no nulo sorteado — sob o estrato 2 a barra **não** é degenerada e o sorteio **pode** reprovar. E o mecanismo da perna 1 (30 dos 33 rótulos são funções de `T_O`) não existe ali: linha 377, `n_real_estrato1=30 n_real_estrato2=3`, `30 + 3 = 33`, logo o estrato 2 tem **zero** | resumo executivo, §8 (frase de consequência e perna 1 do tripé), errata em §0.2 |
+
+**O defeito 2 estava em quatro lugares, não nos dois que a devolução nomeou.** A devolução mediu
+o resumo executivo (linhas 196-199 da cópia revisada) e a frase de consequência de §8 (779-781
+da mesma cópia); ao conferir a medição
+encontrei a mesma dependência não declarada na **perna 1 do tripé em §8**, que é onde ela é
+enunciada e onde o leitor a encontra primeiro, e no **registro do tripé em §0.2**. Consertei os
+quatro: as duas frases nomeadas por reescrita, a perna 1 por escopo acrescentado no lugar do
+enunciado, e §0.2 por errata datada ao lado — §0.2 é registro datado da quarta passagem e por
+isso **não** foi reescrita, como manda o papel §9.1. A devolução `000039` observa que esta é a
+quarta devolução da mesma família em cinco passagens e pede que a volta varra **todas** as
+ocorrências em vez das coordenadas nomeadas; foi o que fiz, e publico o comando da varredura para
+que a próxima possa repeti-la: `grep -n -iE "cinco leituras|tr[êe]s leituras|nenhuma (das )?(cinco )?leitura|degenerad" outbox/resultado.md`.
+
+**A forma da correção, dita sem suavizar.** O veredito `inconclusivo` **não** cai e continua
+valendo sob as cinco leituras — mas por **disjunção**, não por independência: sob o `L` literal a
+barra é degenerada e aprovar nela não é evidência; sob as três do estrato 2 pré-registrado a
+condição 2 **reprova**; sob a união restrita a censo `≤ 13` a leitura é redução pós-medição. A
+afirmação que caiu é a de que as três pernas "não dependem de qual leitura vença" — a perna 1
+depende, e é a declarada principal. **Isso não move o veredito; move a razão publicada dele**, e
+a razão publicada é o que a revisão de mérito julga.
+
+**O que esta passagem não faz:** não rejulga o mérito, não reclassifica parecer nenhum, não
+reabre a medição, não promove nada e não registra oportunidade nova — os dois defeitos viviam na
+outbox e foram consertados nela, e a própria devolução `000039` registra que não há lacuna de
+instrumento a abrir (o defeito 1 é alcançável por um `grep` de uma linha) e que o lado do
+instrumento da ambiguidade da condição 2 já é `OP-653` e `OP-686`. Nenhum valor de
+`outbox/codigo/analise.js` nem de `outbox/tabelas/saida_analise.txt` foi alterado; reexecutei
+`node outbox/codigo/analise.js` nesta volta (exit 0, `node v26.7.0`), o `diff` contra a saída
+congelada é **vazio**, `grep -c FALHA` devolve **0**, e os dois `sha256` publicados em §0.1 seguem
+válidos e reconferidos.
 
 ---
 
@@ -580,6 +645,24 @@ acima como agregado não comparável. Nenhuma condição de §1 barra `E-ordensS
 sobreviva — e é isso, não um barramento, que o parágrafo seguinte diz inteiro. Registro a
 consequência sem escondê-la e sem promover nada com ela.
 
+> **Errata de 2026-09-09 (devolução formal `000039`, defeito 1):** as duas frases acima —
+> *Das três leituras publicadas, duas dizem "pequena"; a única que barra é a do `L` reduzido* e
+> *Nenhuma condição de §1 barra `E-ordensStab` sob leitura que sobreviva* — **foram superadas**,
+> e ficam onde estão apenas como registro datado do que a quarta passagem escreveu aqui. §8 já
+> declara essa exata redação superada em dois pontos: o parágrafo que a chama "longe demais na
+> direção oposta" e a linha que abre "A enumeração honesta tem **cinco** leituras". As leituras são
+> **cinco**, não três, e a única reprovadora **não** é a do `L` reduzido — as três que reprovam
+> são as do **estrato 2 pré-registrado** de §1.1 (censo exato `3,867e-2`, saída linha 248; nulo
+> sorteado obrigatório `0,0415`, linha 191; e a redução pós-medição de `L`, que é o **mesmo**
+> conjunto de 4.592 alvos da primeira, elemento a elemento). Duas delas são pré-registradas, logo
+> "leitura que sobreviva" não as exclui. Conferido nesta volta contra a saída congelada
+> (`sha256 67acced1…`, `diff` vazio na reexecução). **A enumeração corrente é a tabela de cinco
+> linhas de §8**; a desta seção não é. **Nenhum número mudou** e o `inconclusivo` **não** cai.
+> O que esta seção justifica — não publicar a redação sugerida por `RC-T-077` achado 3, porque a
+> terceira condição de §1 **não** elimina `E-ordensStab` — não depende da frase superada e
+> continua de pé: aquela divergência é sobre a **terceira** condição, e o que caiu aqui é uma
+> afirmação sobre a **segunda**.
+
 **A consequência, dita inteira: sob a letra do pré-registro as três condições de §1 seriam
 satisfeitas por `E-ordensStab`** — `n_real ≥ 1` (condição 1), fração nula pequena (condição 2:
 `8,421e-6` sobre o `L` literal, e `1,095e-4` para o próprio `E-ordensStab`, linha 268) e não ser
@@ -777,9 +860,24 @@ número** — a estratificação de §1.1 já chega, e ela é pré-registrada.
 pré-registro autoriza tanto o `L` literal (§1) quanto a estratificação (§1.1), e as duas dão
 respostas opostas. Essa ambiguidade é do instrumento, não do dado, e já está registrada como
 `OP-653`. **Nenhum número mudou, nenhum artefato pinado foi tocado, e o veredito `inconclusivo`
-não cai** — e agora ele não cai *sob nenhuma das cinco leituras*, porque as três pernas que o
-sustentam (§0.2) não dependem de qual delas vença. O que muda é que a entrega deixa de afirmar
-sobre o pré-registro o contrário do que §5.1 e §5.2 dela mesma publicam.
+não cai** — e não cai sob nenhuma das cinco leituras. **Corrigido em 2026-09-09 (devolução formal
+`000039`, defeito 2), remedido por mim antes de editar (papel §9.1):** a redação anterior dava a
+razão errada, escrevendo que "as três pernas que o sustentam (§0.2) **não dependem de qual delas
+vença**". Dependem. A perna **1** — a barra degenerada — é propriedade da leitura **literal** e de
+mais nenhuma: na linha 246 `max_exato = 33 = n_real` alcançado por **1** alvo, mas na linha 248
+`max_exato = 9` contra `n_real = 3` com **4.592** alvos, e na linha 191 são **83** de 2.000; e o
+mecanismo que a perna 1 invoca — 30 dos 33 rótulos de `n_real` são funções de `T_O` — não existe
+no estrato 2, cujos 3 rótulos têm **zero** funções de `T_O` por construção da estratificação
+(saída linha 377, `n_real_estrato1=30 n_real_estrato2=3`, e `30 + 3 = 33`). O que a evidência
+sustenta é uma **disjunção**, não uma independência: nas **duas** leituras em que a condição 2 é
+satisfeita a barra não pode reprovar (perna 1, sob o `L` literal) ou a leitura é redução
+pós-medição (união restrita a censo `≤ 13`); nas **três** em que não é, a barra do modelo nulo
+**reprova** e nem se chega a `passou`. **As pernas 2 e 3 (§0.2) essas sim valem sob qualquer
+leitura** — `L` incompleto é propriedade de `L`, e a explicação de contagem pura é propriedade
+do censo `13` de `E-ordensStab` —, e são elas que fecham as leituras em que a perna 1 não
+alcança. Este é o mesmo defeito que `RC-T-077-r5` achado 2 mede; medi-o por conta própria contra
+a saída congelada antes de editar e não o herdei. O que muda também é que a entrega deixa de
+afirmar sobre o pré-registro o contrário do que §5.1 e §5.2 dela mesma publicam.
 
 **Esse `3,87 %`, porém, não é a estatística comparável ao achado — corrigido em 2026-09-07
 (devolução formal `000021`, defeito 3; `RC-T-077-r2` achado 1, `maior`). A decomposição está
@@ -822,7 +920,15 @@ o sustentam são medidas nesta entrega e **nenhuma delas depende do `3,867e-2`**
    rótulos que compõem `n_real` são funções de `T_O`, que **define** a família B. Passar num
    teste que nenhum sorteio pode reprovar não é evidência de estrutura — mesma classe que
    `OP-235` nomeia, agora do lado do critério de sucesso. **Esta é a perna principal**, e ela
-   sobrevive inteira à retirada do `3,867e-2`;
+   sobrevive inteira à retirada do `3,867e-2`. **Escopo, corrigido em 2026-09-09 (devolução
+   formal `000039`, defeito 2):** esta perna é propriedade da leitura **literal** de `L` e de mais
+   nenhuma, e digo isso onde ela é enunciada em vez de deixar o leitor descobrir em §8. Sob o
+   estrato 2 pré-registrado a barra **não** é degenerada — `n_real = 3` e `max_exato = 9`, com
+   4.592 dos 118.755 alcançando o limiar (linha 248) e 83 de 2.000 no nulo sorteado (linha 191) —
+   e o mecanismo aqui invocado não existe ali: os 30 rótulos que são funções de `T_O` estão
+   **todos** no estrato 1 (linha 377, `n_real_estrato1=30 n_real_estrato2=3`; `30 + 3 = 33`),
+   logo os 3 do estrato 2 têm **zero**. Sob essas três leituras o que impede `passou` não é esta
+   perna: é que a condição 2 **reprova**. As pernas 2 e 3 abaixo não têm essa dependência;
 2. **`L` é declaradamente incompleto** (§3.1): ficaram de fora os invariantes do estabilizador
    como grupo abstrato além da ordem e do multiconjunto de ordens de elemento — e é exatamente
    nessa vizinhança que mora o único rótulo estrutural que separa. Um `L` que não esgota não

@@ -11,12 +11,12 @@ atualizado_em: 2026-09-09
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-070 | `validar.js` | historico-de-arquivo secao 1 isenta outbox de tarefa por serem 'imutaveis por construcao' e a outbox de T-100 foi editada em 2026-09-01, 09-08 e 09-09: a secao 5 e citada como conformidade enquanto validar.js:765 exclui outbox da listagem, entao nenhuma ferramenta pode acusar a proxima edicao silenciosa |
 
 ## Fechadas: 69
 

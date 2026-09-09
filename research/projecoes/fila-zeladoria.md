@@ -11,14 +11,14 @@ atualizado_em: 2026-09-08
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-067 | `research/governanca/DEC-008-piloto-de-frente-cientifica.md` | DEC-008 apresenta como verbatim do dono uma frase que e reformulacao do assistente: o bloco citado nasceu num Write do assistente as 13:28:16.761Z, e o verbatim real e de 13:24:28.503Z |
+| — | — | *fila zerada* |
 
-## Fechadas: 66
+## Fechadas: 67
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -90,3 +90,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-064 | resolvida | — |
 | Z-065 | resolvida | — |
 | Z-066 | resolvida | — |
+| Z-067 | promovida | `OP-682` |

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a.md
+criado_em: 2026-09-08
+atualizado_em: 2026-09-08
+---
+
+# Histórico — OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-08 | sistema | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | criacao | achado em Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08: DEC-008 exibe como verbatim do dono uma frase escrita pelo assistente: o conserto muda norma DEC-*, exclusiva do dono por escalada-ao-dono.md §1 | b1ad56d12ab1 |
+| 2 | 2026-09-08 | zelador | Z-067 promovido nesta rodada | correcao | corpo preenchido (enunciado falseavel, por que vale, custo, criterio de morte, busca de duplicata) e titulo H1 corrigido: a versao de criacao dizia 'exclusiva do dono por escalada-ao-dono.md 1', e DEC-009 4 derrubou o item 1 dessa lista fechada — norma passou a ser editavel pelo fluxo pelo mesmo rito que qualquer entrega, o que muda o destino da OP de escalada para tarefa | 764647b76a65 |

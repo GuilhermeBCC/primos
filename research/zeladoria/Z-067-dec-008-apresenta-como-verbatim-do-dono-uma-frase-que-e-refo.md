@@ -3,9 +3,11 @@ id: Z-067
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: research/governanca/DEC-008-piloto-de-frente-cientifica.md
 origem: achado de passagem do arquiteto ao consertar DEC-009 apos parecer adversarial, 2026-09-08; DEC-009 nao conserta DEC-008 por ordem expressa
+ator_fechamento: agente-3
+op: OP-682
 criado_em: 2026-09-08
 atualizado_em: 2026-09-08
 ---

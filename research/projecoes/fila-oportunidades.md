@@ -12,7 +12,7 @@ atualizado_em: 2026-09-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 679.
+Total: 680.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -119,6 +119,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-679 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren]] |
 | OP-680 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi]] |
 | OP-681 | `registro` | aberta | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
+| OP-682 | `defeito` | aberta | — | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a]] |
 
 ## Aceitas
 

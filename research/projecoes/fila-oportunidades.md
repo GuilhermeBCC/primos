@@ -12,7 +12,7 @@ atualizado_em: 2026-09-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 676.
+Total: 678.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -116,6 +116,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-676 | `defeito` | aberta | — | RC-T-112-r4 achado 1, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg]] |
 | OP-677 | `defeito` | aberta | — | RC-T-112-r4 achado 2, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-]] |
 | OP-678 | `defeito` | aberta | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
+| OP-679 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren]] |
+| OP-680 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi]] |
 
 ## Aceitas
 

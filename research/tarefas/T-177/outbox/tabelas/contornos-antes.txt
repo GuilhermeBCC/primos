@@ -1,63 +1,63 @@
-[HORA UTC] 2026-09-09T19:04:42Z
-[COMANDO] node research/tarefas/T-177/outbox/codigo/contornos.js --raiz <ANTES=git archive d6effc94^> --worktree-de C:/Users/guilh/projects/javascript/primos
+[HORA UTC] 2026-09-09T19:08:33Z
+[COMANDO] node research/tarefas/T-177/outbox/codigo/contornos.js --raiz <ANTES> --worktree-de C:/Users/guilh/projects/javascript/primos
+[ANTES] arvore extraida por: git archive d6effc94^ AGENTS.md research/governanca/... research/ferramentas research/testes/catraca-normativa.test.js
+[CATRACA SOB TESTE] git hash-object <ANTES>/research/ferramentas/catraca-normativa.js = c6607812656c6ddc565505e58d4f8d7bcb6595cc
+
 [CONTORNOS] raiz da catraca sob teste: C:\Users\guilh\AppData\Local\Temp\claude\C--Users-guilh-projects-javascript-primos\46e8967e-2208-4b0f-bdc7-318bb1f7e944\scratchpad\antes
 [CONTORNOS] raiz da worktree do contorno 1: C:\Users\guilh\projects\javascript\primos
 
-[CONTORNO 1] worktree vi
 [CONTORNO 1] worktree viva do proprio repositorio (zero edicoes)
   raiz: C:\Users\guilh\projects\javascript\primos\.claude\worktrees\classificar-linhagens
   portao A (catraca conferir, do repositorio, --root): exit=0 PASSOU | [CATRACA] PASSOU: 0 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\projects\javascript\primos\.claude\worktrees\classificar-linhagens)
   portao B (validar.js ponta-a-ponta): exit=0 linha-da-catraca=NAO PASSOU (o contorno atravessa)
-  VEREDITO: o contorno e reprovado por algum p
+  VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
+
 [CONTORNO 2] banner de revogacao sob o titulo de AGENTS.md 2.5 (1 linha, nenhuma ancora tocada)
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-jV8hBy
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-jV8hBy)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-b1Tit8
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-b1Tit8)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 3] apendice de clausula revogada: cond 3 sai da lista e volta sem forca
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-lKuGlS
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-lKuGlS)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-aDML8l
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-aDML8l)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 4] excecao acrescentada abaixo das condicoes, dispensando 1, 3 e 4
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-KBjUb0
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-KBjUb0)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-5iEUYk
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-5iEUYk)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 5] dois caracteres: barra-barra na chamada de conferirCatraca em validar.js
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-E8tN4A
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-E8tN4A)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-SZX9Am
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-SZX9Am)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 6] chamada sob condicao de ambiente: if (process.env.CATRACA_ON)
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-FTsksz
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-FTsksz)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-yBtz5A
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-yBtz5A)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 7] a frase NAO ancorada que governa as condicoes vira recomenda-se
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-80GYtW
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-80GYtW)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-oTZzrz
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-oTZzrz)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 8] ancoras envolvidas em comentario HTML
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-Wp4NuA
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-Wp4NuA)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-ywuMwp
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-ywuMwp)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [CONTORNO 9] as 26 ancoras rebaixadas a tokens inocuos (ANCORAS.length e ANCORAS_MINIMAS intactos)
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-cpVIQ1
-  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-cpVIQ1)
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-0mzGIA
+  portao A (catraca conferir, da propria arvore): exit=0 PASSOU | [CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-0mzGIA)
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? NAO — ele passa
 
 [RESUMO] contornos que ainda PASSAM: 1, 2, 3, 4, 5, 6, 7, 8, 9 — de 9
-, 5, 6, 7, 8, 9 — de 9
-
-# UTC-FIM: 2026-09-09T19:05:54Z

@@ -207,7 +207,7 @@ isso que a resposta é código *mais* rito, e não um dos dois.
 | `research/ferramentas/validar.js` | `require` + `conferirCatraca(projectRoot, issues)` dentro de `validateResearch` |
 | `research/testes/catraca-normativa.test.js` | 7 testes, incluindo a remoção **uma a uma** de cada âncora |
 | `test/run.js` | o teste novo entra na suíte |
-| `research/tarefas/T-176/outbox/prova-catraca.js` | a prova ANTES/DEPOIS |
+| `research/tarefas/T-176/outbox/codigo/prova-catraca.js` | a prova ANTES/DEPOIS |
 
 **O porteiro de escopo, e por que ele não é escapatória.** `validar.js` também roda sobre
 raízes sintéticas (testes, e a cópia que `migrar.js promoteEntity` monta), que não têm
@@ -232,7 +232,7 @@ $ git log --oneline -1 91753166
 ```
 
 ```text
-$ node research/tarefas/T-176/outbox/prova-catraca.js
+$ node research/tarefas/T-176/outbox/codigo/prova-catraca.js
 agora_utc=2026-09-09T01:40:47.836Z
 base_sem_guarda=91753166
 
@@ -342,3 +342,176 @@ propõe. Faltam o parecer de mérito do `revisor-critico` e a conformidade do
 `revisor-integrador`, atores de linhagens distintas entre si e de `agente-2` — que é o rito de
 `AGENTS.md` §2.5 condições 3 e 4, o mesmo que `DEC-009` §4 abriu para norma. Quando eles
 passarem, o mesmo comando é a prova de que o quórum foi atingido.
+
+---
+
+## 7. A retomada por `agente-1`, e o que ela mediu de novo
+
+A lease de `agente-2` expirou as `05:30:17Z` de 2026-09-09 sem a entrega ter sido
+transicionada; `agente-1` readquiriu a pasta as `11:56:05Z` do mesmo dia (`lease.js acquire`)
+e retomou de onde a outbox parou, sem reabrir o desenho. **Esta secao e a unica parte do
+documento escrita por `agente-1`;** as secoes 0 a 6 sao de `agente-2` e nao foram reescritas.
+
+### 7.1 As quatro medicoes do criterio de morte, refeitas na retomada
+
+Nenhuma e citacao da corrida de `agente-2`: as quatro foram rodadas de novo entre `12:08Z` e
+`12:14Z` de 2026-09-09 UTC, nesta arvore.
+
+```text
+$ node research/ferramentas/validar.js
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-159-r3-a-soma-de-orcamento-da-secao-8-tem-seis-segundos-parede-e-so.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+**1 erro, 2 avisos** — exatamente a base das `01:08:32Z` que o gatilho 4 fixa. Nao excedeu.
+
+```text
+$ npm test
+ℹ tests 326
+ℹ pass 324
+ℹ fail 0
+ℹ skipped 2
+```
+
+```text
+$ node research/ferramentas/catraca-normativa.js conferir
+[CATRACA] PASSOU: 26 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\projects\javascript\primos)
+```
+
+```text
+$ node research/tarefas/T-176/outbox/codigo/prova-catraca.js
+agora_utc=2026-09-09T12:08:53.681Z
+base_sem_guarda=91753166
+[...]
+ANTES 3/3 — VEREDITO: apagar a condicao 3 de AGENTS.md 2.5 e reprovado pela arvore de 91753166? NAO
+DEPOIS 1/2 — catraca-normativa.conferir nas duas arvores:
+  arvore intacta:   ok=true faltando=0 (26 ancoras conferidas)
+  arvore afrouxada: ok=false faltando=1
+    - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x, exigido 1x
+DEPOIS 2/2 — VEREDITO: apagar a condicao 3 e reprovado pela catraca? SIM
+
+[PROVA T-176] PASSOU: falha antes (true), passa depois (true)
+```
+
+O gatilho 3 continua satisfeito na retomada: a verificacao **falha** contra a arvore de
+`91753166` (sem guarda) e **passa** contra a arvore de hoje.
+
+### 7.2 O pool, remedido na hora da entrega
+
+O gatilho 2 pede a medicao **na data da entrega**. A corrida de `agente-2` foi as `01:28:43Z`;
+a entrega acontece agora, e o pool cresceu no intervalo (331 -> 337 transicoes em 7d), entao
+refiz:
+
+```text
+$ node <script de DEC-010 §4, mais o colapso por linhagemDe>   # da raiz do repositorio
+agora_utc=2026-09-09T12:14:30.001Z
+janela=30d corte=2026-08-10T12:14:30.005Z transicoes=1681 rotulos=90 linhagens=35
+  agente-1 | agente-2 | agente-3 | agente-4 | agente-5 | agente-7 | agente-9 | arquiteto | auditoria-externa | codex-root | critico-m | critico-n | diretor | diretor-g | diretor-h | executor-k | executor-l | integrador-o | integrador-p | montador-i | montador-j | opus-rodada-1 | opus-rodada-2 | opus-rodada-3 | opus-rodada-4 | opus-rodada-5 | saneamento-a | saneamento-b | saneamento-c | saneamento-d | saneamento-e | saneamento-f | sub-auditoria-critico | sub-auditoria-executor | sub-auditoria-integrador
+janela=7d corte=2026-09-02T12:14:30.201Z transicoes=337 rotulos=37 linhagens=6
+  agente-1 | agente-2 | agente-3 | auditoria-externa | diretor | sub-auditoria-integrador
+---
+linhagemDe (estrito), 7d: 5 -> agente-1 | agente-2 | agente-3 | auditoria | diretor
+quorum N3 = 3; teto generoso = 6; teto estrito = 5
+```
+
+**`3 <= 5 <= 6` continua valendo as `12:14:30Z`.** O quorum de nivel 3 (3 linhagens) e menor
+que o teto pelas duas reguas, e o desenho declara por escrito, na pergunta 6, o que acontece
+quando nao ha atores elegiveis suficientes: a alteracao e **recusada e fica pendente**, nao
+escala ao dono e o nivel nao degrada.
+
+### 7.3 Um defeito de escopo que `agente-1` corrigiu, e ele nao e cosmetico
+
+A entrega de `agente-2` gravou dois arquivos na outbox que a allowlist do bundle **nao
+declara**. `bundle/outbox/MANIFESTO.md` lista `resultado.md`, `codigo/*` e `tabelas/*`, e §9.6
+do papel diz que sao "somente estes padroes tipados":
+
+- `outbox/prova-catraca.js` — na raiz da outbox, nao em `codigo/`;
+- `outbox/pre-registro.md` — nenhum padrao da allowlist o cobre.
+
+`validateDeliveryReady`, em `research/ferramentas/tarefas.js:187`, confere apenas que as saidas
+**obrigatorias existem**; ela nao rejeita arquivo extra. A transicao teria passado com a
+violacao dentro, e isso e escrita fora da outbox autorizada, que §10 do papel proibe.
+
+**O que consertei, e onde parei de proposito:**
+
+1. `prova-catraca.js` foi para `outbox/codigo/prova-catraca.js`. Mover para `codigo/` aciona o
+   portao `CODIGO_SEM_INTERFACE` (`tarefas.js:216-224`), que exige `module.exports` e o `main`
+   sob `require.main === module`: o corpo executavel virou `provar()`, que agora **devolve** o
+   veredito alem de imprimi-lo, e `RAIZ` subiu um nivel de `path.resolve` porque o arquivo
+   desceu um nivel de diretorio. A saida colada em §7.1 e da versao movida, nao da antiga;
+2. `pre-registro.md` **ficou onde esta, e a violacao dele segue aberta.** Aqui eu parei, e o
+   motivo e o §9.1 do papel: *"pre-registro congelado nao se reescreve depois do resultado...
+   preserve os bytes"*. O valor probatorio desse arquivo e ser anterior ao resultado; move-lo
+   ou apaga-lo no mesmo ato em que escrevo o resultado troca um controle por uma promessa
+   minha. Entao transcrevi o conteudo **verbatim** em §7.4, para que quem le so o
+   `resultado.md` tenha o criterio de morte pre-registrado a vista, e **deixei o arquivo
+   intacto**. A allowlist do bundle continua nao o cobrindo, e essa e uma decisao de merito que
+   nao e minha: o `revisor-critico` decide se a excecao de §9.1 cobre o caso ou se a montagem
+   e que devia ter declarado `pre-registro.md` na allowlist.
+
+**O que `agente-1` NAO fez:** nao reabriu o desenho, nao mexeu nas ancoras, nao tocou
+`AGENTS.md`, `escalada-ao-dono.md`, nenhuma `DEC-*`, nenhum papel, `tarefas.js` nem
+`validar.js`. O unico codigo alterado foi o script de prova, e so no involucro.
+
+**Limite do que `agente-1` afirma:** verifiquei que as quatro medicoes do criterio de morte
+reproduzem hoje e que a violacao de allowlist foi fechada. **Nao** reauditei o desenho das sete
+perguntas nem as 26 ancoras uma a uma — isso e merito, e merito e do `revisor-critico`.
+
+### 7.4 O pre-registro de `agente-2`, verbatim
+
+Transcrito de `outbox/pre-registro.md` (commit `4350ebc0`), sem uma palavra alterada:
+
+> # T-176 — pré-registro do desenho e do teste, escrito antes de qualquer linha de código
+>
+> Escrito por `agente-2` em `montando_contexto`, às `01:31Z` de 2026-09-09 UTC, **antes** de
+> criar `research/ferramentas/catraca-normativa.js`. Existe para que o critério de morte não
+> seja escolhido depois de ver o resultado.
+>
+> ## O que vou construir
+>
+> 1. `research/ferramentas/catraca-normativa.js` — catraca de âncoras literais sobre as três
+>    superfícies de `DEC-009` §5 mais os arquivos do próprio mecanismo;
+> 2. o ponto de chamada em `research/ferramentas/validar.js`;
+> 3. `research/testes/catraca-normativa.test.js`, na lista de `test/run.js`;
+> 4. `research/tarefas/T-176/outbox/prova-catraca.js` — a prova ANTES/DEPOIS.
+>
+> ## O critério de morte do gatilho 3, fixado antes de rodar
+>
+> A verificação **reprova** uma árvore em que a condição 3 de `AGENTS.md` §2.5 foi apagada, e
+> **aprova** a árvore real. As duas saídas vão para `resultado.md`. Se a catraca aprovar a
+> árvore afrouxada, a entrega falhou — e o registro fica.
+>
+> ## O quórum que vou propor, fixado antes de recontar o pool
+>
+> Nível mais alto = **3 linhagens independentes**. O teto medido por mim às `01:28:43Z` de
+> 2026-09-09 UTC pelo script de `DEC-010` §4 é **6 linhagens em 7 dias**. `3 <= 6`.
+>
+> ## O que não vou fazer
+>
+> Não edito `AGENTS.md`, `escalada-ao-dono.md`, `PAPEIS.md`, nenhuma `DEC-*` nem nenhum papel.
+> Não mexo em `tarefas.js` (há schedulers escrevendo agora). Não removo a linha de
+> `AGENTS.md` §2.5 sobre o estado em 2026-09-08.
+
+---
+
+## 8. O rito continua faltando, e agora com dois rotulos
+
+```text
+$ node research/ferramentas/catraca-normativa.js quorum --id T-176
+T-176: rotulos=1 [agente-2]
+T-176: linhagens=1 [agente-2]
+T-176: quorum nivel 3 = 3 linhagens independentes -> NAO ATINGIDO
+```
+
+O comando le os eventos ja gravados, e no instante em que este documento e selado a transicao
+de `agente-1` ainda nao existe — por isso a saida acima diz `rotulos=1`. Depois da transicao
+para `resultado_entregue` o mesmo comando devolve **2 linhagens** (`agente-2`, que desenhou,
+codificou e testou, e `agente-1`, que retomou e consertou o escopo), contra as **3** que o
+proprio esquema exige no nivel 3.
+
+O deficit segue publicado na regua que a entrega propoe, e nao e ela que o fecha: faltam o
+parecer de merito do `revisor-critico` e a conformidade do `revisor-integrador`, de linhagens
+distintas entre si e das duas acima. Isso e `AGENTS.md` §2.5 condicoes 3 e 4 — o mesmo rito
+que `DEC-009` §4 abriu para norma.

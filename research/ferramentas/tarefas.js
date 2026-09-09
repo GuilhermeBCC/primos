@@ -14,6 +14,12 @@ const path = require("node:path");
 const { parseMarkdownFile } = require("./metadata.js");
 const { acquireLease, isExpired, readLease, releaseLease, renewLease } = require("./lease.js");
 const { papelAposentado } = require("./papeis.js");
+// T-177 — a cobranca do quorum de nivel 3 na TRANSICAO. Ate esta linha existir,
+// `linhagensDaTarefa` estava exportada e ninguem a chamava fora da CLI da propria catraca: o
+// quorum de nivel 3 era prosa, e `T-176` foi concluida-tentada com 2 linhagens sem que nada
+// barrasse. As duas linhas (este require e a chamada de `exigirQuorumNivel3`) sao ancoras de
+// LINHA INTEIRA da catraca, entao tira-las reprova `validar.js` no mesmo ato.
+const { ARQUIVOS_ANCORADOS, NIVEIS, linhagensDaTarefa, noEscopo } = require("./catraca-normativa.js");
 // Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
 const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
 
@@ -730,6 +736,41 @@ function ultimaTransicaoPara(eventos, estadoDestino) {
 // `contexto_pronto` deixava o julgador escolher todas as fontes e um terceiro ator assinar
 // por ele. Pior, `ator_montagem` passava a projetar o assinante, e o ledger gravava o
 // montador errado.
+// T-177 — quais arquivos guardados por ancora mudaram desde que ESTA tarefa entrou em
+// `executando`. O sinal e o mtime, e a escolha e deliberada: nao depende de `git` (o portao
+// nao pode ficar mudo quando um subprocesso falha), roda em qualquer raiz e e testavel sem
+// montar repositorio. O LIMITE, dito sem eufemismo: mtime e uma APROXIMACAO POR CIMA. Ele
+// acusa arquivo regravado sem mudanca de conteudo, e acusa mudanca feita por OUTRA tarefa
+// dentro da mesma janela de tempo. Erra para o lado de COBRAR o quorum caro, que e o lado
+// seguro; nao erra para o lado de dispensar.
+function arquivosNivel3Tocados(projectRoot, desdeISO) {
+  const desde = Date.parse(desdeISO || "");
+  if (!Number.isFinite(desde)) return null;
+  return ARQUIVOS_ANCORADOS.filter((rel) => {
+    try { return fs.statSync(path.join(projectRoot, rel)).mtimeMs > desde; } catch { return false; }
+  });
+}
+
+// A cobranca em si. Estreita de proposito: so em `concluida`, so em raiz que E copia do
+// repositorio, e so quando algum arquivo guardado por ancora mudou na janela de execucao.
+// Tarefa que nao toca nivel 3 transiciona como sempre transicionou — e ha teste para isso.
+// Conta so as linhagens que carregam PAPEL (achado 2 de RC-T-176: contar qualquer transicao
+// dizia ATINGIDO com tres montagens sucessivas) e soma o ator desta transicao, que ainda nao
+// tem evento no disco.
+function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
+  if (status !== "concluida") return null;
+  const projectRoot = path.resolve(raizAbsoluta(root), "..", "..");
+  if (!noEscopo(projectRoot)) return null;
+  const tocados = arquivosNivel3Tocados(projectRoot, ultimaTransicaoPara(eventos, "executando")?.at);
+  if (!tocados || !tocados.length) return { cobrado: false, tocados: tocados || [] };
+  const exigido = NIVEIS[3].quorum;
+  const { linhagens, papeis } = linhagensDaTarefa(projectRoot, id, { comPapel: true, extras: [{ ator, estadoAnterior: previous, estadoDestino: status }] });
+  if (linhagens.length < exigido) {
+    throw taskError("QUORUM_N3_INSUFICIENTE", `${id} tocou ${tocados.length} arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) durante a execucao, e o nivel 3 exige ${exigido} linhagens independentes entre executor, critico e integrador. Contadas ${linhagens.length}: [${linhagens.join(" | ")}] (executor: ${papeis.executor?.join(" | ") || "AUSENTE"}; critico: ${papeis.critico?.join(" | ") || "AUSENTE"}; integrador: ${papeis.integrador?.join(" | ") || "AUSENTE"}). Rotulo distinto nao basta: 'sub-agente-1-x' e 'agente-1' sao a MESMA linhagem. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id ${id}'.`);
+  }
+  return { cobrado: true, tocados, linhagens };
+}
+
 const EXIGEM_ATOR = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
 
 // Tres exclusoes, e cada uma tem uma razao propria:
@@ -1246,6 +1287,10 @@ async function transitionTask(root, id, status, options = {}) {
         throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer com 'node research/ferramentas/revisao-critica.js resolver --arquivo <parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"' (ou 'retirar', se o achado nao procede) depois de enactar o menor conserto, ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
       }
     }
+    // Porta 7 (T-177) — quorum de nivel 3 cobrado por CODIGO, e nao so por prosa. Fica ANTES
+    // do retorno de `--dry-run` de proposito: perguntar se a porta passa tem de exercer a
+    // cobranca, senao a conferencia mente sobre o portao que ela diz conferir.
+    exigirQuorumNivel3(root, id, current.events, previous, status, atorEfetivo);
     if (options.dryRun) return { ok: true, modo: "SEM ESCREVER", id, estado_anterior: previous, estado_destino: status, ator: atorEfetivo || null };
     // OP-426/OP-446: cinco minutos protegem a reivindicacao que ainda nao comecou, mas nao
     // sao o orcamento da execucao. A entrada efetiva renova o MESMO token por quatro horas;
@@ -1308,5 +1353,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

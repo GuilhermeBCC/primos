@@ -6294,3 +6294,68 @@ test("DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqu
     /unica aresta para 'sem_desfecho' sai de 'em_tarefa'/,
   );
 });
+
+// ---------------------------------------------------------------------------------------
+// T-177 — a cobranca do quorum de nivel 3 na transicao. RC-T-176 achado 1: `linhagensDaTarefa`
+// existia, estava exportada e ninguem a chamava fora da CLI da propria catraca, entao o
+// quorum de nivel 3 era prosa. Os dois testes abaixo prendem as duas pontas: a cobranca
+// DISPARA quando a entrega toca arquivo guardado por ancora, e NAO dispara quando nao toca.
+// ---------------------------------------------------------------------------------------
+test("T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre", async (t) => {
+  const { arquivosNivel3Tocados } = require("../ferramentas/tarefas.js");
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), "research-t177-quorum-"));
+  t.after(() => fs.rmSync(proj, { recursive: true, force: true }));
+  const raiz = path.join(proj, "research"), root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  // A raiz E copia do repositorio (tem `AGENTS.md`), que e a condicao para a cobranca olhar.
+  const agents = path.join(proj, "AGENTS.md");
+  fs.copyFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), agents);
+  const antigo = new Date("2020-01-01T00:00:00Z");
+  fs.utimesSync(agents, antigo, antigo);
+
+  await entregar(root, "T-950", "entrega que nao toca nivel 3", "agente-a");
+  await transitionTask(root, "T-950", "em_revisao", { reason: "abre merito", ator: "agente-b" });
+  escreverParecer(raiz, "T-950");
+  await transitionTask(root, "T-950", "em_conformidade", { reason: "fecha merito", ator: "agente-b" });
+  assert.deepEqual(arquivosNivel3Tocados(proj, new Date(Date.now() - 60_000).toISOString()), [], "nenhum arquivo ancorado mudou na janela");
+  // Um so rotulo de linhagem entre os tres atores (`agente-a|b|c` colapsam em `agente`), e
+  // ainda assim passa: a cobranca de nivel 3 nao se aplica a esta entrega.
+  await transitionTask(root, "T-950", "concluida", { reason: "conformidade atestada", ator: "agente-c" });
+  assert.equal(readTask(root, "T-950").state.status, "concluida");
+});
+
+test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel", async (t) => {
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), "research-t177-n3-"));
+  t.after(() => fs.rmSync(proj, { recursive: true, force: true }));
+  const raiz = path.join(proj, "research"), root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const agents = path.join(proj, "AGENTS.md");
+  fs.copyFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), agents);
+
+  // Caso B — a entrega toca `AGENTS.md` e os tres atores sao a MESMA linhagem.
+  await entregar(root, "T-951", "entrega que toca nivel 3", "agente-a");
+  await transitionTask(root, "T-951", "em_revisao", { reason: "abre merito", ator: "agente-b" });
+  escreverParecer(raiz, "T-951");
+  await transitionTask(root, "T-951", "em_conformidade", { reason: "fecha merito", ator: "agente-b" });
+  const agora = new Date();
+  fs.utimesSync(agents, agora, agora);
+  await assert.rejects(
+    () => transitionTask(root, "T-951", "concluida", { reason: "conformidade atestada", ator: "agente-c" }),
+    (e) => e.code === "QUORUM_N3_INSUFICIENTE" && /AGENTS\.md/.test(e.message),
+  );
+  // A mesma porta responde igual em conferencia: `--dry-run` exerce a cobranca.
+  await assert.rejects(
+    () => transitionTask(root, "T-951", "concluida", { reason: "so conferindo", ator: "agente-c", dryRun: true }),
+    (e) => e.code === "QUORUM_N3_INSUFICIENTE",
+  );
+
+  // Caso C — mesma entrega de nivel 3, tres linhagens de verdade: passa.
+  await entregar(root, "T-952", "entrega de nivel 3 com quorum", "agente-1");
+  await transitionTask(root, "T-952", "em_revisao", { reason: "abre merito", ator: "auditoria" });
+  escreverParecer(raiz, "T-952");
+  await transitionTask(root, "T-952", "em_conformidade", { reason: "fecha merito", ator: "auditoria" });
+  const agora2 = new Date();
+  fs.utimesSync(agents, agora2, agora2);
+  await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "diretor" });
+  assert.equal(readTask(root, "T-952").state.status, "concluida");
+});

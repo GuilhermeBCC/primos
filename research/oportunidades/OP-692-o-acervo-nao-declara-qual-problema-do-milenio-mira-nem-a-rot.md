@@ -1,0 +1,124 @@
+---
+id: OP-692
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: pesquisa
+estado: aberta
+origem: DEC-011, licao 4 (programa antes do enxame)
+destino: lab
+papel_alvo: curador
+criado_em: 2026-09-09
+atualizado_em: 2026-09-09
+---
+
+# OP-692 — o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011
+
+## Oportunidade
+
+**Enunciado falseável:** nenhum documento vivo de `research/` — labs, governança, `MANIFESTO.md`,
+`AGENTS.md` — declara **qual** problema do milênio o projeto mira, nem uma **rota** (um programa)
+que ligue os labs abertos a um enunciado oficial do Clay Mathematics Institute. Falsifica-se
+exibindo o documento.
+
+`DEC-011` §2 retém a publicação até *"ter resolvido um dos problemas do milenio"*. Uma condição
+cujo objeto não está escrito em lugar nenhum não é verificável pelo fluxo — e a diretriz 3
+(`DEC-009`) exige que seja o fluxo, e não o dono, quem a verifique. Esta oportunidade pede ao
+`curador` três coisas, nesta ordem:
+
+1. **escolher o alvo** a partir do acervo, com escopo negativo declarado (o que o projeto **não**
+   mira, e por quê);
+2. **escrever o programa:** o que dos labs abertos aponta para um caso do enunciado oficial, o que
+   é nicho e não aponta (e fica como nicho, sem ser rebaixado por isso), e qual é o **primeiro
+   objeto de lab** que leva do estado atual a um caso do enunciado;
+3. **registrar o enunciado oficial verbatim**, com fonte, e os casos que ele próprio admite como
+   suficientes — porque `OP-693` mede que provar um caso e anunciar o problema é o erro do
+   momento.
+
+**Esta oportunidade não escolhe o alvo, e a razão está em `DEC-011` §6.** O que ela dá ao curador
+é o inventário [medição], não a resposta:
+
+```sh
+grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md | wc -l
+# 0
+
+grep -h "^estado_lab:" research/labs/*/lab.md | sort | uniq -c
+#   9 estado_lab: aberta
+#   8 estado_lab: encerrada
+#   1 estado_lab: suspensa
+
+grep -rli "riemann\|GRH\|zeros de zeta" research/labs/*/lab.md
+# research/labs/crivo-tensorial-bridge/lab.md
+# research/labs/generalizacao-espectral-algebrica/lab.md
+# research/labs/unificacao-fine-structure-alpha/lab.md
+```
+
+Três dos nove labs abertos citam Riemann ou GRH; `curvas-elipticas-schoof` é a vizinhança de
+Birch–Swinnerton-Dyer; os demais (escada de Paley, Mertens de segunda ordem, crivagem de Kummer,
+informação de crivo, P-007) são nicho. O acervo também já **fechou** uma rota para RH por
+teorema próprio — `C-109`, no-go de Parseval — e `artigos/INDEX.md` marca o artigo 10 como
+*"NÃO SUBMETER"* pelo mesmo motivo. Nada disso é escolha; é o que o curador vai ler.
+
+## Por que vale
+
+**Alinhamento à diretriz 1 (`DEC-009` §7):** é a lição central do caso Navier–Stokes, medida em
+`DEC-011` §3 e §4. Charles Fefferman, autor do enunciado oficial, disse que os heróis foram
+Córdoba e Martínez-Zoroa — os que escreveram o **programa** que o enxame executou. A OpenAI pôs
+dez mil agentes por 88 horas sobre um caminho que humanos tinham aberto. Este projeto não
+compete em computação; o que ele pode ter é o programa. Hoje não tem: cada lab persegue o
+próprio objeto sem relação declarada com alvo nenhum, e `DEC-008` §1 mediu **7 de 9** labs
+abertos sem tarefa viva.
+
+**O que se perde ao não fazer:** a retenção de `DEC-011` fica **indefinida por construção** — não
+há como o fluxo saber se chegou, porque não há onde chegar escrito. E o `despertar.js` continua
+servindo o que está elegível, que é o oposto de dirigir.
+
+**O que não se perde, e é preciso dizer:** os labs de nicho. A lição 4 de `DEC-011` não manda
+converter Paley ou Mertens em Riemann; manda saber o que é rota e o que é nicho, e o nicho é
+onde este projeto tem menos concorrência de enxames.
+
+## Custo estimado
+
+**Uma rodada de `curador` para decidir e escrever; médio em decisão, zero em código.** O que o
+torna caro:
+
+- **precedência:** cada trecho de rota afirmado contra literatura conhecida — o projeto já pagou
+  por reivindicar sem conferir (`R-13`, `C-109`), e um programa que ignore o que já está provado
+  ou refutado na literatura é programa de papel;
+- **honestidade do escopo negativo:** dizer que um lab **não** aponta para o alvo, por escrito, é
+  o que a maioria dos programas evita e o que faz este valer;
+- **enunciado verbatim:** ler o texto oficial do Clay Mathematics Institute para o problema
+  escolhido e listar os casos, sem paráfrase.
+
+## Critério de morte
+
+1. **Morre por ausência de rota:** ao fim da rodada do curador, **nenhum** lab aberto tem caminho
+   declarável até algum caso de um enunciado oficial. Desfecho honesto: registrar que a condição
+   de `DEC-011` não é alcançável a partir do acervo atual. A retenção da publicação **continua**
+   (é decisão do dono), mas o fluxo passa a saber e a dizer isso;
+2. **Morre por paráfrase:** o documento do programa não consegue citar o enunciado oficial
+   verbatim com os casos que ele admite. É o modo de falha de `OP-693` aplicado ao alvo;
+3. **O lab derivado falha** se escolher o alvo por dedução — *"o projeto é de primos, logo
+   Riemann"* — sem o escopo negativo e sem o primeiro objeto de lab. Alvo sem rota é slogan.
+
+## Busca de duplicata
+
+Buscado em 2026-09-09:
+
+```sh
+grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md
+# nenhum arquivo
+
+ls research/governanca/piloto-frente-admitida.md
+# No such file or directory
+```
+
+`DEC-008` (piloto de frente científica) é o vizinho mais próximo e **não** é duplicata: ela decide
+**como** uma frente admitida é servida antes das faixas; esta oportunidade decide **para onde**
+apontar. O programa que ela pede é o que daria a `DEC-008` uma frente para admitir. As
+oportunidades vivas de ciência (`OP-107`, `T-095` e a fila de `sato-tate-vertical-cliques`) são
+objetos de lab, não rota entre labs, e não se sobrepõem.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

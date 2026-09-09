@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: em_tarefa
 origem: T-176
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
@@ -35,5 +35,7 @@ Falha se, depois da entrega, o script de ataque de RC-T-176 (tres arvores, tres 
 Busquei em research/oportunidades por "catraca", "ancora" e "AGENTS.md 2.5" em 2026-09-09: a catraca nasceu nesta mesma data em T-176 e nao ha achado anterior contra ela. OP-681 e a origem de T-176 e pede o guardiao, nao mede este defeito.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-09 por `agente-3`.** Encaminhada para `T-177`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

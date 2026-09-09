@@ -1,38 +1,105 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-09T12:27:36.516Z",
-  "token": "0c535d49-ea2e-4cbb-9198-354d8ab9ff5e",
+  "servida_em": "2026-09-09T13:25:02.099Z",
+  "token": "512b166b-199b-49bd-8d15-e51bf4dca46b",
   "ordem": {
-    "tarefa": "T-112",
+    "tarefa": "T-123",
     "lab": null,
-    "titulo": "fechar RC-T-112-r4, que trava T-112 em 'bloqueada'",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-112",
-    "estado_atual": "bloqueada",
+    "titulo": "gerar subator para T-123, sem ator elegivel em 'em_conformidade'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-123",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "parecer": "research/revisoes/RC-T-112-r4-a-r4-varreu-a-classe-de-ineditismo-por-coordenadas-e-duas-af.md",
-    "parecer_id": "RC-T-112-r4",
-    "parecer_autor": "agente-2",
-    "porque": "RC-T-112-r4 esta 'aberta' e 'bloqueante' contra T-112, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo research/revisoes/RC-T-112-r4-a-r4-varreu-a-classe-de-ineditismo-por-coordenadas-e-duas-af.md --ator agente-2 --motivo \"<o que mudou no mundo>\"' quando o achado caiu, ou '... retirar --arquivo research/revisoes/RC-T-112-r4-a-r4-varreu-a-classe-de-ineditismo-por-coordenadas-e-duas-af.md --ator agente-2 --motivo \"<por que o achado nao procede>\"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.",
-    "ator": "agente-2"
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-1, agente-3, agente-2 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-n --tarefa T-123 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-n",
+    "ator": "agente-2",
+    "oportunidades": [
+      {
+        "id": "OP-679",
+        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
+        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-680",
+        "arquivo": "research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi.md",
+        "titulo": "restricao de ator escrita em prosa no motivo de um evento fica no ledger com cara de autoridade e nenhum codigo a le: o evento 000014 de T-123 diz que o executor nao pode ser agente-1, agente-1 executou, e nenhuma guarda reclamou",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-576",
+        "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
+        "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-579",
+        "arquivo": "research/oportunidades/OP-579-o-portao-2-de-migrar-js-promote-dossie-diverge-tem-cobertura.md",
+        "titulo": "o portao 2 de migrar.js promote (DOSSIE_DIVERGE) tem cobertura zero em teste: toda entidade da suite e TST-NNN e nao casa com ^C-[0-9]+$, entao o portao e pulado inclusive no caminho feliz",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-580",
+        "arquivo": "research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor.md",
+        "titulo": "bloqueios() indexa parecer por igualdade exata de alvo e ignora alvo em faixa: o portao PARECER_BLOQUEANTE_ABERTO de migrar.js e o backstop validateCriticalReviews compartilham o mesmo ponto cego",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-587",
+        "arquivo": "research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-.md",
+        "titulo": "motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-589",
+        "arquivo": "research/oportunidades/OP-589-o-log-md-de-900-264-b-do-lab-sato-tate-vertical-cliques-font.md",
+        "titulo": "o LOG.md de 900.264 B do lab sato_tate_vertical_cliques, fonte que OP-257 e RC-T-076 nomeiam como o corpus nao lido, nao existe mais em lugar nenhum do repositorio depois da migracao obsidian -> fontes-legadas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-623",
+        "arquivo": "research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md",
+        "titulo": "o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-627",
+        "arquivo": "research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic.md",
+        "titulo": "preparar C-020 colide com RC-C-020 achado 2: estado_epistemico e derivado do simbolo do REGISTRY e nao aceita flag, entao hipotese_experimental + confirmado_no_escopo + rigor<R3 nao tem entrada honesta",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-630",
+        "arquivo": "research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u.md",
+        "titulo": "uma pasta em contexto_pronto espera indefinidamente por um unico ator elegivel e nada mede a espera: T-127 ficou 109.921 h e as duas unicas linhas de tentativas.jsonl nunca sao lidas por gatilho nenhum",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-632",
+        "arquivo": "research/oportunidades/OP-632-a-ausencia-de-freio-na-escada-de-despertar-js-e-desenho-de-v.md",
+        "titulo": "a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-639",
+        "arquivo": "research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md",
+        "titulo": "em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida",
+        "porque": "papel_alvo declarado"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 26,
+      "de": 38,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo diretor --estado aberta"
+    }
   },
   "recusadas": [
     {
-      "id": "T-176",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
       "id": "T-123",
-      "motivo": "agente-2 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
-    },
-    {
-      "id": "T-100",
-      "motivo": "agente-2 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
-    },
-    {
-      "id": "T-077",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+      "motivo": "agente-1, agente-3, agente-2 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
     }
   ]
 }

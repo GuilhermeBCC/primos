@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 688.
+Total: 692.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -125,8 +125,11 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-686 | `defeito` | aberta | **movida** | T-077 (revisao critica RC-T-077-r5, sub-agente-1-af) | 2026-09-09 | [[research/oportunidades/OP-686-a-condicao-4-do-modelo-nulo-exige-a-palavra-pequena-e-nenhum]] |
 | OP-687 | `defeito` | aberta | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-687-bundle-de-t-176-nao-congelou-nenhuma-das-cinco-superficies-n]] |
 | OP-688 | `defeito` | aberta | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-688-a-allowlist-de-bundle-outbox-manifesto-md-nao-cobre-pre-regi]] |
-| OP-689 | `defeito` | aberta | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 | OP-690 | `defeito` | aberta | — | Z-068 (T-176) | 2026-09-09 | [[research/oportunidades/OP-690-duas-sessoes-do-mesmo-ator-trabalham-a-mesma-ordem-servida-p]] |
+| OP-691 | `pesquisa` | aberta | — | DEC-011, licao 1 (prova formal) | 2026-09-09 | [[research/oportunidades/OP-691-piloto-de-prova-formal-em-lean-4-das-formulas-exatas-c3-e-c4]] |
+| OP-692 | `pesquisa` | aberta | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
+| OP-693 | `defeito` | aberta | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
+| OP-694 | `defeito` | aberta | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 
 ## Aceitas
 
@@ -269,6 +272,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-661 | `defeito` | em_tarefa | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
+| OP-689 | `defeito` | em_tarefa | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 

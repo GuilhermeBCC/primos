@@ -39,8 +39,8 @@ cujo objeto não está escrito em lugar nenhum não é verificável pelo fluxo �
 é o inventário [medição], não a resposta:
 
 ```sh
-grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md | wc -l
-# 0
+grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md | grep -v DEC-011 | wc -l
+# 0   (DEC-011 e o log dela são excluídos: nasceram desta decisão e citam o milênio por isso)
 
 grep -h "^estado_lab:" research/labs/*/lab.md | sort | uniq -c
 #   9 estado_lab: aberta
@@ -53,11 +53,14 @@ grep -rli "riemann\|GRH\|zeros de zeta" research/labs/*/lab.md
 # research/labs/unificacao-fine-structure-alpha/lab.md
 ```
 
-Três dos nove labs abertos citam Riemann ou GRH; `curvas-elipticas-schoof` é a vizinhança de
-Birch–Swinnerton-Dyer; os demais (escada de Paley, Mertens de segunda ordem, crivagem de Kummer,
-informação de crivo, P-007) são nicho. O acervo também já **fechou** uma rota para RH por
-teorema próprio — `C-109`, no-go de Parseval — e `artigos/INDEX.md` marca o artigo 10 como
-*"NÃO SUBMETER"* pelo mesmo motivo. Nada disso é escolha; é o que o curador vai ler.
+`[juízo]` Três dos nove labs abertos citam Riemann ou GRH; `curvas-elipticas-schoof` é a
+vizinhança de Birch–Swinnerton-Dyer; os demais (escada de Paley, Mertens de segunda ordem,
+crivagem de Kummer, informação de crivo, P-007) são nicho — classificar é juízo deste papel, e o
+curador pode discordar. O que **não** é juízo: o acervo já fechou uma rota para RH — `C-109`,
+no-go de Parseval, que a própria evidência declara *"NÃO é contribuição original: vale como
+verificação/reconstrução independente"* de Fiorilli–Martin —, e `artigos/INDEX.md` linha 19 marca
+o artigo 10 como *"NÃO SUBMETER"* porque *"teorema-âncora já é conhecido"*. Nada disso é escolha
+de alvo; é o que o curador vai ler.
 
 ## Por que vale
 
@@ -79,8 +82,10 @@ onde este projeto tem menos concorrência de enxames.
 
 ## Custo estimado
 
-**Uma rodada de `curador` para decidir e escrever; médio em decisão, zero em código.** O que o
-torna caro:
+**Uma rodada de `curador` para decidir e escrever; médio em decisão, zero em código.** É
+`tipo: pesquisa` e não `registro` porque o desfecho não é editar documento existente: é abrir o
+objeto de um lab (`destino: lab`) — o programa é o objeto, e a rota que ele declara é hipótese
+falseável pelo critério de morte abaixo. O que o torna caro:
 
 - **precedência:** cada trecho de rota afirmado contra literatura conhecida — o projeto já pagou
   por reivindicar sem conferir (`R-13`, `C-109`), e um programa que ignore o que já está provado
@@ -106,8 +111,8 @@ torna caro:
 Buscado em 2026-09-09:
 
 ```sh
-grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md
-# nenhum arquivo
+grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md | grep -v DEC-011
+# nenhum arquivo antes desta decisão (DEC-011 e o log dela excluídos)
 
 ls research/governanca/piloto-frente-admitida.md
 # No such file or directory
@@ -115,9 +120,9 @@ ls research/governanca/piloto-frente-admitida.md
 
 `DEC-008` (piloto de frente científica) é o vizinho mais próximo e **não** é duplicata: ela decide
 **como** uma frente admitida é servida antes das faixas; esta oportunidade decide **para onde**
-apontar. O programa que ela pede é o que daria a `DEC-008` uma frente para admitir. As
-oportunidades vivas de ciência (`OP-107`, `T-095` e a fila de `sato-tate-vertical-cliques`) são
-objetos de lab, não rota entre labs, e não se sobrepõem.
+apontar. O programa que ela pede é o que daria a `DEC-008` uma frente para admitir. Os objetos
+de `sato-tate-vertical-cliques` e dos demais labs abertos são objetos de lab, não rota entre
+labs, e não se sobrepõem.
 
 ## Decisão
 

@@ -11,16 +11,18 @@ criado_em: 2026-09-09
 atualizado_em: 2026-09-09
 ---
 
-# OP-691 — piloto de prova formal em Lean 4 das formulas exatas c3 e c4 de cliques do grafo de Paley: a condicao 1 da barra ja admite prova formal completa e nenhum claim do acervo a usa
+# OP-691 — piloto de prova formal em Lean 4 das formulas exatas c3 e c4 de cliques do grafo de Paley: a condicao 1 da barra ja admite prova formal completa e nenhum claim do acervo tem prova verificada por maquina
 
 ## Oportunidade
 
 **Enunciado falseável:** as fórmulas exatas de contagem de 3-cliques (`c3`) e 4-cliques (`c4`)
-do grafo de Paley `P_p`, que a raiz de `research/labs/sato-tate-vertical-cliques/` carrega como
-R3 com auditoria independente, podem ser **enunciadas e provadas em Lean 4 sobre Mathlib com zero
-`sorry`**, e o par `arquivo .lean` + `lake build` satisfaz a condição 1 de `AGENTS.md` §2.5 na
-modalidade *"prova formal completa"* — modalidade que a barra admite desde que existe e que
-**nenhum** claim do acervo usa. Falsifica-se de duas formas: a formalização não fecha dentro do
+do grafo de Paley `P_p`, que `research/labs/sato-tate-vertical-cliques/lab.md:25` registra como
+*"fórmula validada e composição formal (R3 interno para J(p)=2u)"*, podem ser **enunciadas e
+provadas em Lean 4 sobre Mathlib com zero `sorry`**, e o par `arquivo .lean` + `lake build`
+satisfaz a condição 1 de `AGENTS.md` §2.5 na modalidade *"prova formal completa"* — na leitura
+`[juízo]` de que prova **verificada por máquina** é a forma mais forte dessa modalidade. O texto
+da condição não diz quem verifica; hoje, nos claims que a satisfazem por prova, quem verifica é
+humano (medido abaixo). Falsifica-se de duas formas: a formalização não fecha dentro do
 orçamento da §Custo, ou o enunciado exato exigido pelo Lean revela hipótese que o claim não
 escreve (e isso não mata a oportunidade — é o achado dela, ver §Critério de morte).
 
@@ -39,23 +41,28 @@ teorema — e o papel `revisor-critico.md` §3 registra, verbatim, o que a difer
 > cegas out-of-sample, era uma identidade em `Z[p]`.
 
 O gate de tautologia (§3 do mesmo papel) pega esse erro **depois**, avaliando em `p` não-primo.
-Lean pega **antes**, por construção: para enunciar `c3(p)` é preciso escrever `p.Prime` e
-`p % 4 = 1` no tipo do teorema, e uma identidade polinomial vazia não fecha contra `ZMod p` com
-caractere de Legendre — ela só fecha em `Z[p]`. É a mesma proteção, movida da auditoria para o
-enunciado.
+Lean pega **antes**, por construção: o tipo do teorema tem de nomear o objeto — o corpo finito e
+o grafo de Paley sobre ele, com o caractere quadrático como adjacência —, e uma identidade
+polinomial vazia não fecha contra esse objeto; ela só fecha em `Z[p]`. É a mesma proteção, movida
+da auditoria para o enunciado. **Cuidado que `OP-350` (aceita) já mediu:** para `c4` a candidata
+vale legitimamente em `GF(q)` com `q` não-primo, porque o objeto existe fora dos primos; por isso
+o enunciado certo nomeia o corpo finito, e **não** exige `p` primo como se isso fosse a proteção
+— exigir isso reproduziria o erro que `OP-350` nomeia.
 
-**A régua externa mudou em 2026-09-08, e é medida em `DEC-011` §3:** as duas provas de blow-up
-anunciadas naquela semana (OpenAI para Navier–Stokes forçado; Alpöge–Buckmaster para IPM,
-Boussinesq e Euler 3D) foram entregues **com formalização em Lean**, e é a formalização que
-sustentou a prioridade de Alpöge–Buckmaster quando o anúncio deles foi ultrapassado em 12 horas.
-`DEC-011` retém a publicação até um problema do milênio resolvido; quando ela liberar, prova
-formal é o que a comunidade e o Clay Mathematics Institute vão pedir primeiro, e o projeto não
-tem uma linha de Lean.
+**A régua externa mudou em 2026-09-08, e está em `DEC-011` §3 `[fonte externa]`:** as duas provas
+de blow-up anunciadas naquela semana (OpenAI para Navier–Stokes forçado; Alpöge–Buckmaster para
+IPM, Boussinesq e Euler 3D) foram entregues **com formalização em Lean**. Alpöge–Buckmaster
+anunciaram primeiro, com preprints e Lean públicos, e a OpenAI reconhece a prioridade deles em
+Euler forçado; `[juízo]` é o artefato público e verificável que sustenta essa prioridade quando o
+segundo anúncio chega 12 horas depois. `DEC-011` retém a publicação até um problema do milênio
+resolvido; quando ela liberar, prova formal é o que a comunidade e o Clay Mathematics Institute
+vão pedir primeiro, e o projeto não tem uma linha de Lean.
 
-**O que se perde ao não fazer:** a condição 1 da barra continua satisfeita, para teoremas, por
-"script + comando + saída" — que regenera **números**, não a **prova**. Um claim de fórmula
-exata fica sustentado por auditoria humana e por um gate que só corre quando alguém lembra de
-correr.
+**O que se perde ao não fazer:** os claims que satisfazem a condição 1 por prova continuam
+sustentados por prova **escrita e auditada por humano** — `C-109` (R4) e `C-111` são os dois que
+citam prova completa, e nenhum dos 76 é verificado por máquina — e por um gate de tautologia que
+só corre quando alguém lembra de correr (`OP-286`, aceita, mediu três entregas seguidas sem
+rodá-lo).
 
 **Medido em 2026-09-09, a partir da raiz do repositório:**
 
@@ -63,8 +70,15 @@ correr.
 grep -n "prova formal" AGENTS.md
 # 81: 1. **artefato regenerável** — script + comando + saída, prova formal completa, ou fonte
 
-grep -rli "lean 4\|lean4\|mathlib" research/labs research/governanca research/evidencias research/MANIFESTO.md AGENTS.md | wc -l
-# 0
+grep -rhn "^rigor:" research/evidencias/brain/C-*/evidencia.md | sed 's/^[0-9]*://' | sort | uniq -c
+#   3 rigor: R0    6 rigor: R1    34 rigor: R2    32 rigor: R3    1 rigor: R4
+
+grep -rli "prova completa\|prova formal\|demonstra[çc][aã]o formal\|theorem1_proof" research/evidencias/brain/C-*/evidencia.md
+# research/evidencias/brain/C-109/evidencia.md   ("Prova completa: artigos/10_rh_primorial_obstructions/theorem1_proof.md")
+# research/evidencias/brain/C-111/evidencia.md
+
+grep -rli "lean 4\|lean4\|mathlib" research/labs research/governanca research/evidencias research/MANIFESTO.md AGENTS.md | grep -v DEC-011
+# research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md — nota em `externas/` sobre trabalho de terceiros, não claim C-NNN
 
 which lean lake elan
 # nenhum dos três no PATH
@@ -104,25 +118,32 @@ Três medições, e cada uma mata uma coisa diferente:
    descarta a oportunidade; abre oportunidade de `registro` contra o claim afetado, com o
    enunciado corrigido. Um piloto que só acha isso já pagou o custo.
 
-A tarefa derivada **falha** se entregar `.lean` com `sorry`, ou `.lean` que só compila contra
-`Z[p]` sem `p.Prime` no tipo — que é exatamente a tautologia que o piloto existe para excluir.
+A tarefa derivada **falha** se entregar `.lean` com `sorry`, ou `.lean` cujo tipo não nomeie o
+corpo finito e o grafo (isto é, que só compile como identidade em `Z[p]`) — que é exatamente a
+tautologia que o piloto existe para excluir, sem cair no erro inverso que `OP-350` nomeia.
 
 ## Busca de duplicata
 
 Buscado em 2026-09-09:
 
 ```sh
-# oportunidades vivas (aberta|aceita|em_tarefa|sem_desfecho) que citem Lean/formalização
-for f in research/oportunidades/OP-*.md; do case "$f" in *.log.md) continue;; esac; \
-  st=$(grep -m1 '^estado:' "$f" | awk '{print $2}'); \
-  case "$st" in aberta|aceita|em_tarefa|sem_desfecho) grep -qi "lean 4\|lean4\|mathlib\|formaliza" "$f" && echo "$st $f";; esac; done
-# nenhuma linha antes desta OP
+# oportunidades vivas (aberta|aceita|em_tarefa|sem_desfecho) que citem Lean 4 / Mathlib
+grep -li -E "lean 4|lean4|mathlib" research/oportunidades/OP-*.md | grep -v '\.log\.md' \
+  | xargs -r grep -l -E '^estado: (aberta|aceita|em_tarefa|sem_desfecho)'
+# só OP-691 (esta)
 
-grep -rli "lean 4\|lean4\|mathlib\|formaliza" research/labs research/governanca research/MANIFESTO.md AGENTS.md
+# vizinhas vivas do gate de tautologia, por "tautolog|Z\[p\]|identidade formal" (parecer de 2026-09-09):
+# OP-350 [aceita] — o ramo (d) classifica teorema verdadeiro como tautologia quando o objeto existe fora dos primos
+# OP-473 [aceita] — "não é identidade formal em Z[p]" é satisfeito por qualquer fórmula não-polinomial em p
+# OP-286 [aceita] — o gate é obrigatório antes de R2+ e três entregas seguidas não o rodaram
+
+grep -rli "lean 4\|lean4\|mathlib\|formaliza" research/labs research/governanca research/MANIFESTO.md AGENTS.md | grep -v DEC-011
 # research/labs/inevitabilidade-estrutural-primos-ramsey/lab.md  (lab encerrada; "formaliza-las" no sentido de formular hipótese, não de prova formal)
 ```
 
-Nenhuma oportunidade, lab ou norma trata de prova formal mecanizada. `revisor-critico.md` §3
+Nenhuma oportunidade, lab ou norma pede prova verificada por máquina. `OP-350`, `OP-473` e
+`OP-286` (aceitas) são as vizinhas vivas do gate de tautologia e não se sobrepõem a este piloto;
+`OP-350` é restrição a ele e está no critério de morte. `revisor-critico.md` §3
 (gate de tautologia) é o vizinho mais próximo e é complementar, não duplicata: ele testa a fórmula
 **depois** de escrita; esta oportunidade testa o **enunciado**. `OP-693` (mesma origem) trata do
 outro lado do mesmo problema — o teorema provado ser o teorema mirado — e não se sobrepõe: lá é

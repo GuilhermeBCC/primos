@@ -53,9 +53,12 @@ linha do que foi carimbado.
 ## Por que vale
 
 **Alinhamento à diretriz 1 (`DEC-009` §7):** a retenção de `DEC-011` só é segura se retido não
-significar sem data. O caso de 2026-09-08, medido em `DEC-011` §3: Alpöge e Buckmaster foram
-ultrapassados em 12 horas pelo anúncio da OpenAI e **mantiveram** a prioridade em Euler porque
-tinham Lean público desde 2026-08-22. E o mesmo caso mostra o outro lado — um laboratório com
+significar sem data. O caso de 2026-09-08, em `DEC-011` §3 `[fonte externa]`: Alpöge e
+Buckmaster anunciaram primeiro, com preprints e Lean públicos; a OpenAI anunciou cerca de 12 horas
+depois e **reconhece** a prioridade deles em Euler forçado; e Buckmaster diz ter acelerado o
+próprio anúncio sob pressão, depois que a OpenAI soube do avanço. `[juízo]` O que sustentou a
+prioridade foi o artefato público e datado — e eles o tiveram **publicando**, que é o que
+`DEC-011` retira deste projeto; daí o carimbo sem conteúdo. E o mesmo caso mostra o outro lado — um laboratório com
 computação pode jogar milhares de agentes num problema no instante em que ouve que alguém
 avançou. Este projeto vai segurar resultados por tempo indeterminado. Sem âncora, se alguém
 publicar a escada de Paley, a oscilação de Mertens de segunda ordem ou qualquer claim do acervo

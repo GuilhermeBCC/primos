@@ -45,8 +45,9 @@ se diz ter provado — que nada compara: daí a classe `divergencia-nao-comparad
 **Por que esta é uma oportunidade e não um item de zeladoria, e foi criada com `--forcar-op`:**
 o título nomeia arquivos de norma, e o roteador de `oportunidades.js` mandaria isto para a
 zeladoria. Mas a zeladoria é de ator único e termina a rodada em zero, e mudar
-`revisor-critico.md` é alteração de norma de governança — nível 2 da escala de `DEC-010`, cobrada
-pelo rito de três rótulos distintos de `tarefas.js`. Só uma tarefa com parecer de mérito e
+`revisor-critico.md` é alteração de norma de governança — nível 2 do esquema de `T-176`
+(`research/ferramentas/catraca-normativa.js:41-45`, entrega ainda em revisão) que responde à
+direção de `DEC-010`, cobrado pelo rito de três rótulos distintos de `tarefas.js`. Só uma tarefa com parecer de mérito e
 conformidade dá esse rito. O planejador tria; o conserto é de quem a tarefa designar.
 
 ## Por que vale
@@ -58,10 +59,14 @@ textos. Hoje ninguém é obrigado a fazê-lo, e a barra de `AGENTS.md` §2.5 nã
 isso: a condição 1 regenera, a 2 olha bloqueantes, a 3 exige refutador que tentou — mas o
 refutador não tem item de lista mandando conferir o enunciado — e a 4 é conformidade.
 
-**O caso que motiva, medido em `DEC-011` §3:** o teorema da OpenAI atinge as alternativas (C) e
-(D) do enunciado de Navier–Stokes, **com força externa suave**; as manchetes apagaram o "com
-força", e a crítica "resolveu o problema errado" é exatamente a distância entre o teorema provado
-e o problema nomeado. O caso sem força é outro teorema.
+**O caso que motiva, em `DEC-011` §3 `[fonte externa]`:** o teorema da OpenAI atinge as
+alternativas (C) e (D) do enunciado oficial de Navier–Stokes — alternativas que o próprio
+enunciado nomeia e que **admitem** força externa suave. Pela letra, é caso nomeado. A disputa
+"resolveu o problema errado" existe porque as manchetes disseram "resolveu Navier–Stokes" sem
+nomear a alternativa, e o leitor comparou a prova com o espírito sem força de (A)/(B). O gate que
+esta oportunidade pede produz exatamente as três linhas que faltaram: o enunciado oficial
+verbatim; a alternativa atingida, (C) e (D); e o que o enunciado pede e a prova não dá — (A) e
+(B) seguem abertas. Com essas linhas escritas não há disputa; sem elas, há.
 
 **O precedente interno, que já custou um R3:** o lab `c7` caiu porque a "fórmula exata" valia em
 `p` não-primo — identidade em `Z[p]`, não aritmética (`R-13`; `revisor-critico.md` §3 registra
@@ -100,7 +105,8 @@ não "nada falta".
    teorema-âncora já é conhecido, é candidato natural —, não produzir a linha (3). Gate que não
    acha diferença num claim que o próprio acervo já sabe que não resolve RH é recitação;
 3. **A tarefa derivada falha** se o gate aceitar paráfrase do enunciado externo no lugar do
-   verbatim com fonte. Paráfrase é onde o "com força" desaparece.
+   verbatim com fonte. Paráfrase é onde a alternativa atingida desaparece: "resolveu
+   Navier–Stokes" no lugar de "(C) e (D), com força suave".
 
 ## Busca de duplicata
 
@@ -113,6 +119,12 @@ grep -li -E "enunciado oficial|teorema provado|problema mirado|gate de enunciado
 #           num script que não mede; assunto diferente (validação empírica de script), não duplicata
 # OP-691, OP-692 — mesma origem (DEC-011), complementares: prova formal e programa; não normam revisão
 # OP-693 — esta
+
+# vizinhas vivas do gate de tautologia, por "tautolog|Z\[p\]|identidade formal" (parecer de 2026-09-09):
+# OP-350 [aceita] — o ramo (d) classifica teorema verdadeiro como tautologia quando o objeto existe fora dos primos
+# OP-473 [aceita] — "não é identidade formal em Z[p]" é satisfeito por qualquer fórmula não-polinomial em p
+# OP-286 [aceita] — o gate é obrigatório antes de R2+ e três entregas seguidas não o rodaram
+# as três são sobre o gate de p não-primo; nenhuma sobre comparar com enunciado externo
 ```
 
 `revisor-critico.md` §3 (gate de tautologia) é o vizinho, e é complementar: ele testa se a fórmula

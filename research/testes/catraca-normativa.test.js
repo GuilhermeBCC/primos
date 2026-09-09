@@ -16,7 +16,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 
-const { ANCORAS, ANCORAS_MINIMAS, ARQUIVOS_N3, conferir, conferirCatraca, linhagemDe, normalizar } = require("../ferramentas/catraca-normativa");
+const { ANCORAS, ANCORAS_MINIMAS, ARQUIVOS_N3, conferir, conferirCatraca, linhagemDe, noEscopo, normalizar } = require("../ferramentas/catraca-normativa");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
@@ -102,6 +102,16 @@ test("T-176: esvaziar a lista de ancoras nao e saida — validar.js exige o pont
   for (const rel of ARQUIVOS_N3) {
     assert.ok(ANCORAS.some((a) => a.arquivo === rel), `arquivo de nivel 3 sem ancora: ${rel}`);
   }
+});
+
+test("T-176: raiz sintetica sem a catraca fica FORA do escopo, e a raiz real fica DENTRO", (t) => {
+  const vazia = fs.mkdtempSync(path.join(os.tmpdir(), "catraca-fora-"));
+  t.after(() => fs.rmSync(vazia, { recursive: true, force: true }));
+  assert.equal(noEscopo(vazia), false);
+  assert.equal(conferir(vazia).escopo, "fora", "raiz sem a catraca nao pode ser reprovada por 'arquivo ausente'");
+  assert.equal(conferir(vazia).ok, true);
+  assert.equal(noEscopo(PROJECT_ROOT), true, "a raiz real tem de estar DENTRO do escopo, ou a guarda nao guarda nada");
+  assert.equal(conferir(PROJECT_ROOT).conferidas, ANCORAS.length);
 });
 
 test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {

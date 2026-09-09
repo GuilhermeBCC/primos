@@ -153,8 +153,19 @@ function ocorrencias(agulha, palheiro) {
 // O nucleo. Devolve `{ ok, faltando, conferidas }` e nao lanca: quem chama decide o que fazer
 // com a lista. `projectRoot` e parametro para que a prova ANTES/DEPOIS possa rodar a MESMA
 // funcao contra uma arvore afrouxada de mentira, sem tocar a arvore real.
+// A raiz que a catraca guarda e a que CARREGA a catraca. `validar.js` roda tambem sobre
+// raizes sinteticas de teste e sobre a copia que `migrar.js promoteEntity` monta para checar
+// promocao, e nenhuma delas tem `AGENTS.md` — sem este porteiro a catraca reprovava toda
+// promocao por "arquivo ausente", que e ruido e nao guarda (medido: 2 testes de `nucleo`
+// quebraram na primeira versao). Nao e escapatoria: apagar este arquivo da raiz real faz o
+// `require` de `validar.js` estourar, que e mais barulhento do que qualquer aviso.
+function noEscopo(projectRoot) {
+  return fs.existsSync(path.join(projectRoot, "research", "ferramentas", "catraca-normativa.js"));
+}
+
 function conferir(projectRoot) {
   const faltando = [];
+  if (!noEscopo(projectRoot)) return { ok: true, faltando, conferidas: 0, escopo: "fora" };
   if (ANCORAS.length < ANCORAS_MINIMAS) {
     faltando.push({ id: "invariante-contagem", arquivo: "research/ferramentas/catraca-normativa.js", motivo: `a lista tem ${ANCORAS.length} ancoras e ANCORAS_MINIMAS exige ${ANCORAS_MINIMAS}` });
   }
@@ -218,4 +229,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ANCORAS, ANCORAS_MINIMAS, ARQUIVOS_N3, NIVEIS, conferir, conferirCatraca, linhagemDe, linhagensDaTarefa, normalizar };
+module.exports = { ANCORAS, ANCORAS_MINIMAS, ARQUIVOS_N3, NIVEIS, conferir, conferirCatraca, linhagemDe, linhagensDaTarefa, noEscopo, normalizar };

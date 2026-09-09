@@ -9,7 +9,7 @@ tarefa_id: T-123
 rigor: R2
 estado_execucao: passou
 criado_em: 2026-08-29
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-09
 ---
 
 # RES-T-123 — o desempate decidiu 1 veredito em 28, e a grade onde ele decidiu empata em 68% dos sorteios do nulo
@@ -628,3 +628,131 @@ flags. Alem disso, carregar o arquivo por `require` devolve **29 chaves** e **na
   dois lados, a igualdade dos digests nao provaria nada;
 - **nao sobe o rigor.** A secao 9 continua valendo como escrita, e a secao 14.3 continua certa:
   reexecutar o mesmo programa demonstra determinismo, nao corretude.
+
+## 16. ERRATA DATADA — 2026-09-09: o CONTEXTO tambem tem DOIS bundles, e por que
+
+**Isto nao muda nenhum numero, nenhuma tabela, nenhum veredito e nenhuma conclusao das secoes
+0 a 13.** Muda o registro de contra qual contexto esta entrega mediu, e corrige duas linhas de
+status que envelheceram. Escrita por `agente-3` (executor), na reentrega que responde a
+devolucao por defeito formal do evento `000022` (`sub-agente-2-n`, 2026-09-09), e o achado esta
+aberto em `OP-679`.
+
+O defeito e real e eu o confirmo: a **secao 0 aceita um bundle que nao esta mais nesta pasta**,
+e a secao 15 registrou minuciosamente os dois digests do `.js` sem dizer uma palavra sobre os
+dois bundles, embora a substituicao do bundle e a edicao do `.js` tenham acontecido na mesma
+rodada de 2026-09-08. **A ausencia de registro e que e o defeito** — nao um digest fabricado, e
+a secao 16.2 mede por que essa distincao importa.
+
+### 16.1 Os dois bundles
+
+| versao | `bundle_id` | `contexto_sha256` declarado no proprio `prova-contexto.md` | arquivos | montado por | quando | por qual evento |
+|---|---|---|--:|---|---|---|
+| **o que MEDIU** | `bundle:52831421-7d20-4345-9441-0ec62e536b88` | `dcc680e223eba8dbe581852227a1f28cac190c77e7b7558681db2b962eacecb4` | 42 | `agente-3` | `assembled_at 2026-08-29T22:37:38.608Z` | `000003` (`contexto_pendente -> montando_contexto`) e `000004` (`-> contexto_pronto`) |
+| **o que esta em disco** | `bundle:48d5466a-0110-4d85-8b59-fe0a223dcdf5` | `098b2bd2fd6d15bdbc8edfce4dc12707e1bc73dd7b0b2c878a54dead8506cfae` | 44 | `agente-1` | `assembled_at 2026-09-08T14:11:44.436Z` | `000015` (`contexto_pendente -> montando_contexto`) e `000016` (`-> contexto_pronto`) |
+
+**Todo numero das secoes 1 a 13 saiu do bundle de 42 arquivos**, o de `52831421`. O de `44` foi
+montado depois da medicao e nao a alterou.
+
+Fontes de cada valor, todas regeneraveis: `bundle_id` e `assembled_at` de
+`bundle/manifesto.md`; `contexto_sha256` do frontmatter de `bundle/prova-contexto.md`, que e o
+campo canonico — `montar-contexto.js:946` o grava e `tarefas.js:190` o confere contra o
+`contexto.md` do bundle; a contagem por `find bundle/arquivos -type f | wc -l`; o ator e o
+instante da remontagem pelos eventos citados. Para a versao de 2026-08-29, que nao esta mais no
+disco, os valores vem do commit `9248e251` (pai de `8ac45431`, *"T-123: remonta o bundle e paga
+a interface autorizada pelo diretor"*), lido com `git show`/`git ls-tree` passando programa e
+argumentos separados e SHA por extenso, sem `^` (papel, secao 6.5).
+
+**A contagem 42 -> 44 e um acrescimo puro, medido e nao inferido.** `diff` entre
+`git ls-tree -r --name-only 9248e251 -- .../bundle/arquivos` e o mesmo em `8ac45431`: **2
+adicionados, 0 removidos**. Os dois sao
+`research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de.md`
+e `research/tarefas/T-123/eventos/000014-tarefa-transicao.md` — exatamente os dois documentos da
+autorizacao que a secao 15.2 cita. Nenhuma das 42 fontes contra as quais esta entrega mediu saiu
+do bundle.
+
+### 16.2 A divergencia com a devolucao, declarada porque a medicao a contraria (papel, secao 9.1)
+
+O evento `000022` afirma: *"sha256 de bundle/contexto.md da 098b2bd2 (bruto) e a1829399 (LF) —
+NENHUM dos dois e dcc680e2"*. Os tres digests estao certos, e a leitura de que `dcc680e2` nao
+corresponde a nada **nao esta**: `dcc680e2` e o `contexto_sha256` declarado pelo
+`prova-contexto.md` do bundle de 2026-08-29 — medido agora por
+`git show 9248e2514e7c490d2f9432a835932f4625937f34:research/tarefas/T-123/bundle/prova-contexto.md`,
+cujo frontmatter traz `bundle_id: bundle:52831421-...` e `contexto_sha256: dcc680e223eba8db...`.
+A secao 0 nao publicou um digest fabricado; publicou o campo canonico do bundle que estava na
+pasta quando mediu. Os dois lados comparavam **quantidades diferentes**: o campo declarado pela
+ferramenta, de um lado; o `sha256` do arquivo `bundle/contexto.md` hoje em disco, do outro.
+
+Registro isto porque o defeito muda de forma, nao de existencia — e um digest correto de um
+bundle **ausente**, o que continua reprovando pelo mesmo motivo que a devolucao nomeia: quem
+auditar a pergunta 10 do `revisor-critico` a partir da secao 0 procura nesta pasta um contexto
+que nao esta aqui.
+
+**E `dcc680e2` nao e reconstruivel a partir do git, o que torna esta errata a unica rota de
+volta ate ele.** Medido: o blob de `9248e251` da `0fdb648452f8657c...` (LF, 747.838 bytes, zero
+`CR`), e a conversao em bloco LF -> CRLF desse blob da `c6c87895129bb3f0...` — **nenhum dos dois
+e `dcc680e2`**. A causa e que o `contexto.md` tem quebras de linha **mistas**: o exemplar de hoje
+tem `1.059` bytes `CR` em `835.333` bytes totais, entao `* text=auto eol=lf` de `.gitattributes`
+normaliza na entrada e nenhuma conversao em bloco reconstroi a mistura na saida. O digest do
+bundle antigo sobrevive por estar escrito, nao por ser recomputavel.
+
+Convencao declarada (papel, secao 6) para o bundle em disco: `098b2bd2fd6d15bd...` sao os bytes
+brutos como estao nesta maquina (com os `1.059` `CR`), e `a1829399301a005b...` e o valor
+`CRLF -> LF` normalizado, reproduzivel por um checkout limpo. **O campo canonico
+`contexto_sha256` e o bruto** (`098b2bd2`), porque `tarefas.js:190` compara contra os bytes do
+arquivo como ele esta no disco. Os dois ficam publicados aqui justamente porque **nao
+coincidem**, e omitir um deles deixaria o leitor sem saber qual confere com o que.
+
+### 16.3 As duas linhas de status que envelheceram, corrigidas e nao apagadas
+
+Nenhuma frase historica e reescrita (papel, secoes 6 e 9.1: clarifica com nota):
+
+- **linhas 24-25** — *"eu, `agente-3`, montei este bundle e o executei"*. **Verdadeiro** para
+  `52831421`, o bundle contra o qual todo numero desta entrega foi medido. **Falso** para o que
+  esta em disco: `48d5466a` foi montado por `agente-1` (eventos `000015` e `000016`). A
+  assimetria que a frase declara — quem monta escolhe as proprias fontes — continua valendo para
+  a medicao; sobre a remontagem de 09-08 ela nao vale, porque ali montador e executor sao atores
+  distintos. A secao 14 ja registra que esta entrega tem dois atores, e esta linha estende esse
+  registro ao contexto;
+- **linhas 33 e 37** — `RC-T-106` e `RC-T-072` declarados *"(bloqueante, ABERTA)"*, e a linha 40
+  dizendo *"eu nao resolvo nenhum dos dois"*. **Verdadeiro em 2026-08-29**, e **defasado hoje**:
+  medido em `research/revisoes/`, `RC-T-106` esta `estado: resolvida`
+  (`atualizado_em: 2026-09-04T15:39:41-03:00`) e `RC-T-072` esta `estado: resolvida`
+  (`atualizado_em: 2026-09-03T23:28:38-03:00`) — ambos resolvidos **depois** desta entrega, e por
+  outros atores. A declaracao da secao 0.1 permanece como foi escrita porque era correta quando
+  escrita; quem ler hoje deve ler os dois como **resolvidos**. A secao 14.3, que diz que a
+  reexecucao *"nao resolve os dois pareceres bloqueantes"*, ficou defasada pela mesma razao — nao
+  porque a reexecucao passou a resolve-los, mas porque eles ja nao estao abertos. **Isto nao
+  promove nada**: severidade e estado de parecer sao merito, e merito e do `revisor-critico`; eu
+  apenas transcrevo o campo `estado:` que os dois arquivos trazem hoje.
+
+### 16.4 A linha 536 da secao 14.4, que a errata anterior deixou de pe
+
+A secao 14.4 afirma que `agente-1` nao tocou nenhum byte *"de `outbox/codigo/`, de
+`outbox/tabelas/`, de `outbox/propostas.md` ou do `bundle/`"*, e a errata de 2026-09-08 que a
+segue corrigiu `outbox/codigo/` e as propostas **e deixou `bundle/` de pe** — sendo que o bundle
+inteiro foi substituido na mesma rodada, pelo mesmo ator. Corrijo agora: **_"nem do `bundle/`"_
+nao vale.** `agente-1` substituiu o bundle completo entre os eventos `000015` e `000016`, como a
+secao 16.1 mede. `outbox/tabelas/` continua intocado, e essa parte da frase segue verdadeira —
+`medicao.txt` (`8ac0738a...`) e `pre-registro.txt` (`49441a2d...`) estao byte a byte como
+estavam.
+
+Registro tambem **por que** a errata de 09-08 falhou aqui, porque e o mesmo defeito que ela
+propria diagnosticou uma linha acima: uma reentrega consertou o que tinha acabado de mexer e
+**nao varreu as citacoes** do que tinha mexido. Em 09-08 o `.js` foi tratado com dois digests, e
+o `bundle`, trocado na mesma rodada, com nenhum.
+
+### 16.5 O que esta errata NAO faz
+
+- **nao toca numero, tabela, veredito nem conclusao das secoes 0 a 13**, nem `outbox/tabelas/`,
+  nem reescreve frase historica. O defeito era ausencia de registro, e o conserto e acrescentar
+  registro — foi exatamente o que a devolucao autorizou, e nada alem;
+- **nao revalida a medicao e nao sobe o rigor.** A secao 9 continua valendo como escrita. Saber
+  contra qual bundle se mediu nao torna a medicao certa;
+- **nao responde ao Achado 1 de `RC-T-123` nem ao Achado 1 de `RC-T-123-r2`.** Os dois seguem
+  `aberta`, severidade `maior`, e continuam vivos. A devolucao explicitamente nao os julgou, e eu
+  tampouco;
+- **nao fecha `OP-679`.** O achado que ela mede e este, e quem a fecha nao sou eu;
+- **nao afirma que o bundle de 44 e equivalente ao de 42 para efeito de medicao.** Ele nao foi
+  usado para medir nada. O que esta medido e que ele **contem** as 42 fontes originais mais 2
+  documentos da autorizacao, e por isso a substituicao nao retirou base de nenhuma conclusao —
+  mas conferir qual bundle sustenta o que e do `revisor-critico`, nao meu.

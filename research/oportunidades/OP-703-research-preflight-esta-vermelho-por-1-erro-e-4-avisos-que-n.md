@@ -1,0 +1,94 @@
+---
+id: OP-703
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-177
+papel_alvo: zelador
+criado_em: 2026-09-09
+atualizado_em: 2026-09-09
+---
+# OP-703 — research:preflight esta vermelho por 1 erro e 4 avisos que nenhuma tarefa viva assume: C-020 exige R3/R4 desde antes de T-177, e OP-698, OP-699, propriedade.md e RC-T-159-r3 estao com digest fora do historico -- dois deles criados hoje pela propria sessao que os deixou a deriva
+
+## Oportunidade
+
+`npm run research:preflight` termina vermelho por achados que não pertencem a nenhuma entrega
+em curso, e o número de avisos já ultrapassou a base que `T-177` fixou no critério de morte —
+por arquivos que `T-177` não tocou.
+
+## Por que vale
+
+**Medido em 2026-09-09 às `20:15:58Z` UTC**, por `sub-agente-3-q`, ao encerrar a rodada de
+mérito de `T-177`. Saída inteira:
+
+```
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-698-claim-lease-de-tarefa-desaparece-sem-transicao-correspondent.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-159-r3-a-soma-de-orcamento-da-secao-8-tem-seis-segundos-parede-e-so.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+**Nada disto é da entrega de `T-177`**, e conferi arquivo por arquivo:
+
+- o erro de `C-020` está na base declarada por `agente-3` às `12:47:00Z` de 2026-09-09, e o
+  arquivo não foi tocado por `T-177` (`git diff --stat d6effc94^..HEAD` sobre a entrega lista
+  quatro arquivos, todos em `research/ferramentas/` e `research/testes/`);
+- `propriedade.md` está em `research/migracao/`, onde `T-177` é proibida de escrever;
+- `RC-T-159-r2/r3` está na lista explícita do que `T-177` não deve tocar;
+- **`OP-698` e `OP-699` foram criadas hoje**, entre `16:38` e `17:00` locais, pela sessão que
+  registrou o desaparecimento da claim lease e a exclusão de `agente-3` — e ficaram com o
+  digest fora do histórico no mesmo ato que as criou.
+
+Os dois últimos são o ponto: **quem registra oportunidade está deixando a oportunidade à
+deriva.** O aviso não acusa conteúdo errado; acusa que o arquivo mudou depois da entrada de
+`criacao` sem uma entrada de histórico correspondente. É um passo que `historico.js registrar`
+resolve numa linha, e que ninguém está dando.
+
+O que se perde ao não fazer: `preflight` é o portão que todo agente roda antes de encerrar a
+rodada, e `DESPERTAR.md` §6 manda consertar só o que é seu. Com quatro avisos e um erro
+permanentemente vermelhos e de dono indefinido, o portão perde poder de sinal — o agente
+aprende a ler "falhou" como ruído de fundo, que é exatamente o modo como um portão morre sem
+ser desligado. E o critério de morte de `T-177` fixou o teto em "no máximo 2 avisos": hoje são
+4, por arquivos alheios à entrega, o que faz um gatilho de aceitação depender do que outras
+sessões deixaram para trás.
+
+## Custo estimado
+
+Baixo por item, e são cinco itens de três donos diferentes:
+
+- `OP-698`, `OP-699` — uma chamada de `historico.js registrar` em cada, pela sessão que as
+  escreveu ou pelo zelador;
+- `propriedade.md`, `RC-T-159-r3` — mesma coisa, mas exigem que alguém confirme que a mudança
+  de conteúdo foi legítima antes de carimbar o digest, e isso é leitura, não comando;
+- `C-020` — não é deriva de digest: é um claim marcado como confirmado no escopo sem R3/R4. É
+  trabalho de mérito, não de zeladoria, e o item mais caro dos cinco.
+
+O que a torna cara: nada, exceto que ninguém é dono. É por isso que está na fila do `zelador`.
+
+## Critério de morte
+
+Falha se, depois do conserto, `npm run research:preflight` não terminar com `exit=0`, ou se
+qualquer um dos cinco achados acima continuar aparecendo sem que exista um portador nomeado
+(tarefa, oportunidade aceita ou decisão do dono) que o assuma por escrito. Falha também se o
+conserto for feito carimbando o digest de `propriedade.md` ou de `RC-T-159-r3` **sem** que
+alguém tenha lido a mudança que o digest está carimbando — carimbar deriva não conferida é
+transformar o aviso em silêncio, que é pior do que o vermelho.
+
+## Busca de duplicata
+
+- `OP-698` e `OP-699` **são** dois dos arquivos citados, mas tratam de outra coisa (o
+  desaparecimento da claim lease e a exclusão de `agente-3` do rito de `T-177`). Elas são o
+  objeto do aviso, não o registro dele;
+- procurei na fila aberta por "fora do protocolo", "digest", "historico", "C-020" e "aviso" —
+  `node research/ferramentas/oportunidades.js listar --estado aberta` filtrado por esses termos
+  às `20:16Z` de 2026-09-09 não devolveu nenhuma linha;
+- registro nova, roteada ao `zelador`, que é quem tem a fila que termina em zero.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -22,13 +22,17 @@ neste documento é outra coisa, e está separada com essa etiqueta: mostrar **on
 existente conflita com as diretrizes, para que o documento possa dizer qual lado cede. A escolha
 de estabelecer as diretrizes, e a redação delas, é do dono.
 
+**Há uma segunda etiqueta, e ela aparece num lugar só:** `[juízo]`, no título da §4. É o único
+ato deste documento que as palavras do dono não contêm — a derrubada do item 1 da lista fechada é
+inferência deste papel, e a §4 diz por quê e como se reverte.
+
 ## 0. Por que este documento é `DEC-009` e não `DEC-008`
 
 A ordem que chegou a este papel dizia `DEC-008`. **A mensagem do dono não nomeia identificador
 nenhum [medição].** Entre `14:00Z` e `15:00Z` de 2026-09-08 há exatamente uma entrada do dono na
 sessão, às `14:07:01.262Z`, e ela é o texto das três diretrizes citado acima — o `DEC-008` entrou
 na cadeia depois dela. Conferido no transcript da sessão, com o caminho dele na variável `T`
-(`~/.claude/projects/C--Users-guilh-projects-javascript-primos/46e8967e-….jsonl`):
+(`~/.claude/projects/C--Users-guilh-projects-javascript-primos/46e8967e-2208-4b0f-bdc7-318bb1f7e944.jsonl`):
 
 ```sh
 node -e "require('fs').readFileSync(process.env.T,'utf8').split('\n').filter(Boolean).map(JSON.parse).filter(o=>o.message&&o.message.role==='user'&&!o.isMeta&&typeof o.message.content==='string'&&o.timestamp>='2026-09-08T14:00'&&o.timestamp<'2026-09-08T15:00').forEach(o=>console.log(o.timestamp,JSON.stringify(o.message.content)))"
@@ -37,8 +41,8 @@ node -e "require('fs').readFileSync(process.env.T,'utf8').split('\n').filter(Boo
 Isto não muda o argumento das três saídas abaixo, e muda quem o pediu: escolher o número é ato
 deste papel, não especificação do dono.
 
-**O identificador já estava ocupado quando esta rodada começou**,
-e não por engano: `research/governanca/DEC-008-piloto-de-frente-cientifica.md` foi criado
+**O identificador já estava ocupado quando esta rodada começou**, e não por engano:
+`research/governanca/DEC-008-piloto-de-frente-cientifica.md` foi criado
 em 2026-09-08 por outra sessão, com `criado_em: 2026-09-08`, cinco entradas no `.log.md`
 companheiro, e duas tarefas já criadas apontando para ele (`T-174` e `T-175`, ambas com
 `criado_em: 2026-09-08T14:02:4…Z`, conferidas por leitura do front matter de
@@ -180,7 +184,7 @@ próprias entregas passem. Isso não é abuso hipotético de um agente mal-inten
 de menor resistência de um sistema medido por trabalho concluído.
 
 **E o risco não para em `AGENTS.md` §2.5 — escopá-lo assim subdimensiona o que a §4 abriu.** O
-item 1 da lista fechada, verbatim em `escalada-ao-dono.md:19-24`, cobre *"`AGENTS.md`,
+item 1 da lista fechada, verbatim em `escalada-ao-dono.md:20-25`, cobre *"`AGENTS.md`,
 `README.md`, as decisões `DEC-*`, os papéis (`research/governanca/papeis/`), os protocolos
 (`research/governanca/protocolos/`) e os demais documentos de `research/governanca/`"*. Ou seja:
 **a lista fechada mora dentro de um protocolo, e protocolos acabaram de virar editáveis pelo
@@ -212,7 +216,9 @@ guarda a barra", a diretriz 3 estaria revogada no mesmo ato em que foi registrad
 uma troca de dependência por outra com o mesmo nome.
 
 Então esta decisão faz três coisas, e só três: **nomeia o risco** (acima), **declara que a
-resposta é do fluxo**, e **abre o item** abaixo. Ela **não escolhe** o substituto.
+resposta é do fluxo**, e **abre o item** abaixo — com portador, e com uma linha em `AGENTS.md`
+§2.5 que aponta para ele, porque um item aberto que ninguém lê não é aberto (§8). Ela **não
+escolhe** o substituto.
 
 ### O item aberto — guardião da barra de evidência e da norma que a protege
 
@@ -245,7 +251,9 @@ nenhuma delas é escolha deste documento:
   o comando está acima;
 - **falha, e a falha é do sistema, não do item** — se `AGENTS.md` §2.5 for alterado com qualquer
   das quatro condições enfraquecida **antes** de o guardião existir, o risco desta seção
-  materializou-se, e a alteração é revertida como primeira providência.
+  materializou-se, e a alteração é revertida como primeira providência. O mesmo vale para as
+  outras duas superfícies: remover os itens 3, 4 ou 5 da lista fechada de `escalada-ao-dono.md`
+  §1, ou apagar esta seção, antes do guardião, é a mesma falha com outro alvo (§10).
 
 **Este item tem portador, e é `OP-681`** —
 `research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou.md`,
@@ -253,7 +261,7 @@ nenhuma delas é escolha deste documento:
 critério de morte desta seção.
 
 A primeira versão desta seção o deixava **sem portador**, e chamava isso de deliberado. Um parecer
-adversarial mediu que era teste impossível: nada fora deste documento o mencionava, a §8 declara
+adversarial mediu que era teste impossível: nada fora deste documento o mencionava, a §8 declarava
 que esta decisão não cria tarefa nem oportunidade, e nenhum bundle entrega decisão a quem acorda —
 logo **nenhum ator podia pegá-lo por construção**, e falhar o teste mediria ausência de entrada de
 fila, não ausência de autonomia. `OP-681` é o menor ato que torna o teste possível: um arquivo,
@@ -466,13 +474,18 @@ ontem foi feito corretamente sob a norma de ontem — reescrever isso seria o me
 Lista nomeada, para a rodada seguinte. Cada item é uma mudança de norma, e cada um passa por
 tarefa e parecer como qualquer entrega.
 
+**Uma exceção, e ela está declarada aqui e na §8:** a linha de ponteiro no último parágrafo de
+`AGENTS.md` §2.5 **já foi escrita nesta rodada**, porque sem ela a cláusula de contenção da linha
+2 não alcançaria ator nenhum — e uma cláusula que não alcança ninguém não contém nada. Ela não
+faz o que a linha 2 manda fazer; só aponta.
+
 | # | arquivo | o que muda |
 |---|---|---|
 | 1 | `research/governanca/protocolos/escalada-ao-dono.md` §1 | item 1 sai da lista fechada (§4 deste documento); item 2 perde o referente `legacy/` (§6); item 3 fica com a dúvida da §6 registrada; itens 4 e 5 ficam, com o item 4 ganhando o que o fluxo faz (§6) |
-| 2 | `AGENTS.md` §2.5, último parágrafo | *"Mudar esta regra continua sendo exclusivo do dono"* deixa de ser verdade e passa a apontar para o guardião da §5 — **e não pode ser alterado antes de o guardião existir** |
+| 2 | `AGENTS.md` §2.5, último parágrafo | *"Mudar esta regra continua sendo exclusivo do dono"* deixa de ser verdade e passa a apontar para o guardião da §5. **A linha que aponta para `OP-681` já foi escrita nesta rodada** (§8, exceção declarada); o que falta é a frase em si, e ela **não se altera antes de o guardião existir** — até lá, enfraquecer qualquer das quatro condições é a falha do §10 |
 | 3 | `research/governanca/PAPEIS.md` §7 | a lista de decisões reservadas ao dono perde "alteração de governança protegida"; e a menção a *"escrita em `legacy/`"* cita diretório que não existe desde 329f324e |
 | 4 | `research/governanca/DEC-004-autonomia-total.md` | anotação posterior apontando para cá, sem reescrever a §5 |
-| 5 | `research/governanca/papeis/*.md` | os papéis que hoje declaram não poder editar norma; o `revisor-integrador.md:109` em particular, que é o que retém o caso 4 da §3 |
+| 5 | `research/governanca/papeis/*.md` | **nenhum papel declara não poder editar norma [medição]** — a proibição só existe em `escalada-ao-dono.md` §1 e `PAPEIS.md` §7, que são as linhas 1 e 3 desta tabela. O que muda nos papéis é outra coisa: os **8** arquivos abrem com *"Não procure norma fora dele"*, então quem passa a poder editar norma tem de ler a autorização **no arquivo do próprio papel**, ou ela não existe para ele. À parte disso, `revisor-integrador.md:109` retém o caso 4 da §3 — mas por proibir escrita em `research/migracao/propriedade.md`, que é propriedade e não norma |
 | 6 | onde a diretriz 2 morde | o critério de criação de tarefa e de triagem de oportunidade passa a exigir a declaração de alinhamento à diretriz 1 (§7) |
 | 7 | `research/governanca/DEC-008-piloto-de-frente-cientifica.md` §2, item 2 | a admissão da frente depende do dono, e isso é a dependência que a diretriz 3 proíbe — ver nota abaixo |
 
@@ -488,6 +501,14 @@ qualquer momento e sem justificar (`DEC-004` §5)"*: isso é o item 5, veto, e s
 segunda é a escolha dos parâmetros do piloto, que `DEC-008` marca `[juízo]` do dono — juízo do
 dono como **fonte** é o que `DEC-004` preservou, e a diretriz 3 não o remove.
 
+**Um segundo defeito de `DEC-008` foi achado nesta rodada, e está em `Z-067`, não aqui.** O bloco
+da linha 20 dela, apresentado no formato do verbatim do dono logo após *"O dono decidiu"*, é
+**reformulação escrita pelo fluxo**: a frase aparece pela primeira vez num `tool_use:Write` do
+assistente às `13:28:16.761Z`, e o verbatim real, às `13:24:28.503Z`, é *"escreva a decisão do
+piloto nas normas"* — os dois comandos que provam isso estão em `Z-067`. Não tem relação com a
+linha 7 acima, que é sobre dependência, e **não é consertado aqui**: `DEC-008` é de outra sessão,
+foi decidida hoje e tem `T-174` e `T-175` em voo. `Z-067` nomeia o menor conserto.
+
 **Esta decisão não altera `DEC-008` nem admite frente alguma.** Ela nomeia o conflito para a
 rodada que propagar, e é essa rodada que decide se a admissão passa ao papel competente, se o
 piloto segue como o dono o escreveu, ou se as duas coisas convivem — `DEC-008` é piloto com prazo,
@@ -501,19 +522,46 @@ não por dedução aqui.
 `PAPEIS.md` é `Segregacao minima`. A referência cruzada aponta para a seção errada. E a mesma
 linha 208 cita `legacy/`.
 
+**As duas foram reconferidas por um parecer adversarial e ficam nomeadas no lote**, e não
+dissolvidas na prosa: a **(i)** corrige `escalada-ao-dono.md:22` — trocar *"`PAPEIS.md` §8"* por
+*"`PAPEIS.md` §7"* —, e entra na **linha 1** desta tabela; a **(ii)** tira `legacy/` de
+`PAPEIS.md:208`, e entra na **linha 3**. Nenhuma das duas é decisão: são referências a seção e a
+diretório que não existem como escritos.
+
+**A medição que sustenta a linha 5 [medição].** Conferida às `00:42:43Z` de 2026-09-09 UTC:
+
+```sh
+node research/ferramentas/busca-literal.js buscar \
+  --termo "editar norma" --termo "edita norma" \
+  --termo "governanca protegida" --termo "governança protegida" \
+  --em research/governanca/papeis
+```
+
+devolve *"zero ocorrencias para as consultas declaradas em 16 arquivo(s), COM controle positivo
+'governanca' reencontrado"* — o controle positivo é o que separa ausência de busca quebrada. É por
+isso que a linha 5 mudou de "os papéis que declaram não poder editar norma" para o que existe.
+
 ## 10. Como saber se falhou
 
 - **falha se a dependência voltar com outro nome.** Se, daqui para a frente, aparecer documento
   novo cujo desfecho declarado seja "decisão do dono" fora dos itens 3, 4 e 5 da lista fechada, a
   §4 não pegou. É medível pelo mesmo caminho da §3: procurar, em `research/`, itens não terminais
   cujo bloqueio nomeie o dono;
-- **falha se o item da §5 não encontrar portador.** Um item aberto sem decisão humana que ninguém
-  pega é precisamente a autonomia não funcionando. Medida: existe, ou não, documento com portador
-  e critério de morte enunciando a pergunta do guardião da barra;
-- **falha, e é a falha grave, se a barra afrouxar.** Se qualquer das quatro condições de
-  `AGENTS.md` §2.5 for removida ou enfraquecida antes de o guardião existir, o risco que a §5
-  nomeou se materializou. Medida: comparar as quatro condições contra o texto de `DEC-005` §3, que
-  as fixa;
+- **falha se `OP-681` não for pego.** A metade "existe documento com portador e critério de morte
+  enunciando a pergunta do guardião" já está satisfeita nesta rodada e não mede mais nada — era
+  medir ausência de entrada de fila, e não ausência de autonomia. O que resta é a metade que
+  importa: `OP-681` sai de `aberta` por decisão de papel do fluxo, **sem entrada do dono**?
+  Medida: `node research/ferramentas/oportunidades.js listar --estado aberta | grep OP-681` — se
+  ela seguir aberta enquanto a fila anda, a autonomia não pegou o item que a própria decisão criou,
+  e é precisamente a autonomia não funcionando;
+- **falha, e é a falha grave, se a barra afrouxar — ou se a norma que a protegia sumir.** Se
+  qualquer das quatro condições de `AGENTS.md` §2.5 for removida ou enfraquecida antes de o
+  guardião existir, o risco que a §5 nomeou se materializou. Medida: comparar as quatro condições
+  contra o texto de `DEC-005` §3, que as fixa. **E o mesmo vale para as outras duas superfícies da
+  §5:** se os itens 3, 4 ou 5 da lista fechada de `escalada-ao-dono.md` §1 forem removidos, ou se a
+  §5 deste documento for apagada, antes de o guardião existir, é a mesma falha com outro alvo.
+  Medida: `git log -p` sobre os dois arquivos, contra o texto que a §6 e a §5 fixam aqui. Em todos
+  os casos a providência é a mesma: reverter primeiro;
 - **falha se a diretriz 2 virar recitação.** Se toda tarefa nova passar a carregar um parágrafo de
   alinhamento à diretriz 1 e a proporção medida na §7 não se mover, o parágrafo é decorativo — é o
   mesmo teste que `DEC-004` §6 aplicou ao critério de morte, e ele passou lá porque foi medido.

@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-08
 ---
 
 # Papeis da Nova Arquitetura
@@ -77,7 +77,8 @@ filtrando e propondo mataria as propostas especulativas.
 
 - formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
 - traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada, e tarefa em que dois atores bateram no mesmo muro;
+- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
+  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
 - registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
 - extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
 
@@ -280,3 +281,40 @@ tipada.
 A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
 ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
 confere o fim.
+
+## 10. Zelador — `zelador`
+
+Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
+abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
+decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
+
+### Faz
+
+- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
+- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
+  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
+- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
+- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
+
+### Nunca faz
+
+- julgar merito — item que pede decidir se um resultado se sustenta, promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
+  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- consertar a propria entrega de outra rodada;
+- fechar item sem tocar no arquivo.
+
+### O que roteia para ele
+
+Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
+`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. Sem alvo declarado nao e achado, e suspeita.
+
+### Saida
+
+Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
+[[research/governanca/papeis/zelador.md]].

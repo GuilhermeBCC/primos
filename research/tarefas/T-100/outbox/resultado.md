@@ -77,9 +77,11 @@ comparacao de tempo mede a distribuicao, e nao duas aritmeticas diferentes.
 | `redundante` | **cada** trabalhador monta a mesma linha | cada um extrai a fatia `k ≡ w (mod W)` | montagem duplicada `W` vezes; zero IPC por entrada |
 
 Medi os dois porque medir so o `ipc` seria benchmark injusto (papel secao 5: *concorrente
-suboptimo* e uma das quatro causas a descartar antes de documentar). O `redundante` e a
-**forma mais forte** da alavanca sob este nivel A: se ela nao alcanca `2x` ali, nao alcanca
-em lugar nenhum sem mudar o nivel. Todo o veredito abaixo usa o `redundante` — o modo que
+suboptimo* e uma das quatro causas a descartar antes de documentar). O `redundante` e
+**o mais forte dos dois extremos medidos** da alavanca sob este nivel A: se ela nao alcanca
+`2x` ali, nao alcanca no outro extremo medido sem mudar o nivel. O meio do espectro —
+montar uma vez em memoria compartilhada — **nao foi medido**, e a secao 9 e a proposta 3 da
+outbox dizem isso; esta secao nao afirma nada sobre ele. Todo o veredito abaixo usa o `redundante` — o modo que
 **favorece** a hipotese.
 
 A fatia e **estridada** (`k, k+W, k+2W, ...`), nao contigua em blocos: as entradas do meio da
@@ -232,9 +234,27 @@ execucao deterministica identica. Registro sem interpretar; e consistente com o 
 
 ---
 
+**Correcao datada de 2026-09-08 (`OP-623`, sobre os achados 3 a 6 de `RC-T-100`).** O
+conserto de 2026-09-01 fechou os dois achados `bloqueante` e parou ali; `OP-623` reverificou
+em 2026-09-05 que os outros quatro seguiam verbatim. Foram consertados agora, e o escopo foi
+**rotulo e alcance de frase**: nenhum numero, tabela, portao ou veredito mudou, e o braco 2
+do criterio de morte de `OP-623` proibia que mudasse.
+
+| achado | onde | o que dizia | o que passa a dizer | reconferido em 2026-09-08 |
+|---|---|---|---|---|
+| 3 `maior` | secao 2 | `redundante` era chamado do superlativo absoluto da alavanca, contra a secao 9 e a proposta 3 | `o mais forte dos dois extremos medidos`, e a secao passa a dizer explicitamente que o meio nao foi medido | l.386-387 e proposta 3 do bundle: as duas afirmam os extremos, e agora a secao 2 concorda com elas |
+| 4 `menor` | secao 10, frente 2 | os tres motores `.cpp` `apareceriam` em `REGISTRY.md` com paralelismo declarado | `nao localizei paralelismo declarado dentro do bundle` | `grep` dos tres nomes no bundle congelado: **1** ocorrencia fora deste arquivo e do proprio parecer, em `RES-T-065` l.609 (era l.577 em 26/ago; +32 linhas dos blocos aditivos de 2026-08-31), nenhuma em `REGISTRY.md`; `grep -i` de `paralel/thread/openmp/nucleo` em `REGISTRY.md` devolve **0** |
+| 5 `menor` | cabecalho 6.1 | `3 repeticoes por ponto`, generalizando `n=3` sobre as quatro linhas `ipc` | `3 repeticoes por ponto no modo redundante; n=1 no ipc` | `escala-13-3.csv`: `redundante` tem `n=3` nos 7 valores de `W`; `ipc` tem `n=1` nos 4 |
+| 6 `menor` | tabela 6.2 | a coluna rotulava `serial (s)` a celula `1,458` de `13,3` | coluna `denominador (s)`, com nota de rodape dizendo que `13,3` e `redundante W=1` | nos tres CSV as unicas linhas `modo=serial` sao `11,4` (`1 730,727`) e as duas de `17,3` (`53,683` e `65,524`); `13,3` nao tem nenhuma. `1,458` e a mediana exata de `[1,482; 1,424; 1,458]` |
+
+Fonte de cada reconferencia: `bundle:8cb2c13e-d272-416a-9068-e210507f8e10`, que congelou
+`RC-T-100.md`, `OP-623.md`, os tres CSV e `propostas.md` desta outbox antes de qualquer
+edicao — o `resultado.md` de `26 174 B` (`sha256` LF `3684aca3...`) tambem esta congelado
+la, e e contra ele que o braco *"nenhum digito muda"* foi medido.
+
 ## 6. Por que a alavanca nao rende: a montagem nao e paralelizavel, e ela nao e pequena
 
-### 6.1 A curva de escala em `p=13, m=3` (3 repeticoes por ponto)
+### 6.1 A curva de escala em `p=13, m=3` (3 repeticoes por ponto no modo `redundante`; `n=1` no `ipc`)
 
 Denominador: `redundante W=1`, mediana `1,458 s`. Fonte: `outbox/tabelas/escala-13-3.csv`.
 
@@ -264,11 +284,17 @@ Duas leituras:
 
 ### 6.2 O speedup em 12 processos cai com o tamanho da linha
 
-| `p,m` | `N` | coeficientes | serial (s) | `W=12` (s) | speedup |
+| `p,m` | `N` | coeficientes | denominador (s) | `W=12` (s) | speedup |
 |---|---:|---:|---:|---:|---:|
-| `13,3` | 2 197 | 2 414 503 | 1,458 | 0,747 | `1,9518x` |
+| `13,3` | 2 197 | 2 414 503 | 1,458 † | 0,747 | `1,9518x` |
 | `17,3` | 4 913 | 12 071 241 | 59,603 | 20,901 | **`2,8516x`** |
 | `11,4` | **14 641** | 107 186 761 | 1 730,727 | 1 074,275 | **`1,6111x`** |
+
+† O denominador de `13,3` **nao e `serial`**: nao existe linha de modo `serial` para `13,3`
+em CSV nenhum da entrega (conferido nos tres: `alvo-11-4.csv`, `escala-13-3.csv` e
+`escala-17-3.csv` — as unicas linhas `serial` sao `11,4` e as duas de `17,3`). A celula e a
+mediana de `redundante W=1`, como a secao 6.1 ja declarava. As linhas `17,3` e `11,4` sao
+`serial` de verdade.
 
 Em `13,3` o `1,95x` e piso artificial: a rodada inteira dura `1,4 s` e o start-up do pool
 (`spawn`, ~`0,3 s`) come `20%` dela. O ponto limpo do meio e `17,3`, com `2,85x` e
@@ -425,7 +451,8 @@ cresce"*. As tres frentes candidatas abaixo herdam essa correcao onde citam `f` 
    analogia e a maquina: com mais RAM livre o termo de duplicacao encolhe e o maximo interior
    desloca para `N` maior.
 2. **Os motores de curva eliptica do legado** (`m2_ec_psiE.cpp`, `m2_ec_detrended.cpp`,
-   `zeros_LE_v2.cpp`), que aparecem em `REGISTRY.md` com paralelismo declarado. **Custo real
+   `zeros_LE_v2.cpp`), para os quais **nao localizei paralelismo declarado dentro do
+   bundle**. **Custo real
    de testar:** alto — sao C++, fora do bundle, e exigiriam montagem propria. **Risco de
    falsa analogia: alto** — ali o item por trabalhador e um primo `p`, de tamanho ~constante,
    e o `f` que cresce com o item pode simplesmente nao existir. A estrutura so transfere se a

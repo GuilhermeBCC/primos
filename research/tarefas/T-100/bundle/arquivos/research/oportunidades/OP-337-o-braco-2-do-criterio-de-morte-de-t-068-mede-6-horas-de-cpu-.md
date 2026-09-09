@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-068 (agente-2, montador-contexto)
 papel_alvo: planejador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-337 — o braco 2 do criterio de morte de T-068 mede "6 horas de CPU" e a unica alavanca medida para caber no orcamento (paralelismo por linha de Pascal, ate 12x, RES-T-067 10.3) empurra a metrica para cima enquanto divide o tempo de parede: as duas leituras dao vereditos opostos perto de 5 h de trabalho serial
@@ -130,4 +130,19 @@ unica alavanca medida para satisfazer o proprio criterio.**
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado em 2026-08-31, seguindo exatamente a saída que o próprio achado recomendava: **não
+mexi em `T-068`** (bundle já congelado, a mitigação da seção 7 já cobre a rodada corrente) e
+fixei o vocabulário para as próximas tarefas.
+
+Adicionei ao item 5 de `research/governanca/papeis/planejador.md` ("O que você escreve"), no
+ponto sobre critério de morte, a regra: critério que mede tempo tem de nomear a unidade sem
+ambiguidade — parede de um processo ou `user+sys` somado sobre todos os processos — porque as
+duas leituras podem divergir por um fator da ordem do número de processos exatamente na faixa
+em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma leitura para baixo e
+a outra para cima ao mesmo tempo. O próprio caso de `T-068` (6 horas de CPU, divergência perto
+de 5h de trabalho serial) ficou como exemplo. Histórico registrado em
+`research/governanca/papeis/planejador.log.md`.
+
+Não fiz a validação opcional em `planejar.js` que o "Custo estimado" também sugeria — o próprio
+achado a marca como extra, não como parte do conserto mínimo, e o parágrafo de norma já
+resolve o defeito descrito no critério de morte da oportunidade.

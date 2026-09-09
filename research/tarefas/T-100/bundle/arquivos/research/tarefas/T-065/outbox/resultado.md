@@ -404,6 +404,18 @@ fatoracao real em 113 453 463 coeficientes. Mas ele **e** o motivo pelo qual nao
 esta proposto como oportunidade (secao 11), porque qualquer reimplementacao "mais rapida" deste
 gate herda o defeito em silencio.
 
+**Fechamento de `OP-181` (2026-08-31).** O conserto que a oportunidade pede — manter uma linha
+de controle por fatoração real em pelo menos um ponto de base prima por gate — já existe **neste
+mesmo arquivo**: `coluna_aritmetica_real()` (chamada a partir de `main()`, não é código morto)
+computa `T` por fatoração de fato de `C(n,k)` para `p ∈ {7,11,13}` e é exatamente o que produziu
+os números da §5.3. Reproduzido hoje, do zero: **0 divergências em 6.266.702 coeficientes
+fatorados de fato** (`p=7`: `m=1..4`; `p=11`: `m=1..3`; `p=13`: `m=1..3`), ~6 s de CPU. `T-067`
+estendeu esse mesmo controle a `p=13,m=4` e a `p=17,19`, também com 0 divergências
+(`research/tarefas/T-067/outbox/resultado.md`, "zero divergências", portão 4). O risco estrutural
+que a oportunidade nomeia é real — o `min`-sobre-fatores de `gate_base_composta()` de fato
+colapsa para a mesma conta em base prima — mas o controle independente que o detectaria já
+existe, já rodou e não achou divergência nenhuma.
+
 ### 7.3 Anomalia — reportada antes de interpretada (papel secao 7)
 
 **O que era esperado.** `RC-T-063`, no bloco "O que isso mede" do Achado 1, escreve verbatim:
@@ -508,6 +520,26 @@ disponivel ja no ponto mais barato — em `m=1` a separacao e `5,000e-01` para `
 ponto e entrega menos poder por ponto. Isso e aritmetica sobre a definicao de `A` e `B`, nao
 ajuste, e **contraria a intuicao de que ir a primos maiores fortalece a evidencia de decaimento**.
 Registro como achado que alimenta `OP-172` e nao como conclusao desta tarefa.
+
+**Fechamento de `OP-172` (2026-08-31), retrospectiva sobre o acervo.** O critério de morte de
+`OP-172` tem dois ramos. Testados os dois com `research/evidencias/op172-poder-faixa-barata-vs-cara.py`,
+reconstruindo `A(p,m)` pela fórmula fechada (sem reexecutar nenhuma contagem) sobre os seis
+primos publicados por `T-063` (2, 3, 5) e por esta tarefa (7, 11, 13):
+
+1. **Ramo 1 — a separação é decrescente em `m` em toda tarefa do acervo?** Sim, nas seis. Nenhum
+   contraexemplo achado.
+2. **Ramo 2 — a faixa barata sozinha exclui o que a faixa cara exclui?** Sim. Refeito o mesmo
+   ajuste de mínimos quadrados em log que produziu a tabela acima, restrito aos **três** pontos
+   mais baratos (`m=1,2,3`) de cada primo: os quatro rivais (`B`, `C`, `D`, `E`) continuam
+   excluídos por desvio relativo entre `2,1e-2` e `12,6`, muito acima do `0` exato de `A` — a
+   mesma conclusão que a faixa completa (`m` até 16) dá, gastando uma fração pequena do
+   orçamento. Nenhum dos 24 pares `(p, família)` testados caiu no caso "a faixa cara exclui algo
+   que a barata não exclui".
+
+**Nenhum dos dois ramos de morte disparou — `OP-172` está confirmada, não refutada, pela
+retrospectiva que seu próprio critério pediu.** A recomendação que a oportunidade implicava —
+orçar tarefas de escala desta família pelos `m` baixos, não pelo teto de `m` — fica sustentada
+por medição em seis primos, não só no caso original de `T-063`.
 
 ---
 

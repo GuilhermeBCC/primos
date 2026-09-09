@@ -1,10 +1,10 @@
 ---
-id: bundle:e7569571-f138-4d65-afd4-d05bd4abb287:contexto
+id: bundle:8cb2c13e-d272-416a-9068-e210507f8e10:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:e7569571-f138-4d65-afd4-d05bd4abb287
+bundle_id: bundle:8cb2c13e-d272-416a-9068-e210507f8e10
 ---
 
 # Contexto — T-100
@@ -402,7 +402,7 @@ tipo_documento: governanca.constituicao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-29
 ---
 
 # Manifesto da Arquitetura Documental de Pesquisa
@@ -787,7 +787,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Estados canônicos e eixos independentes
@@ -853,6 +853,18 @@ candidata_original | originalidade_aprovada`
 
 Somente decisão humana autorizada após busca de precedência pode registrar
 `originalidade_aprovada`. Busca sem resultado não prova originalidade.
+
+**Referente:** o eixo classifica **o documento que carrega o campo** — como aquele
+artefato foi produzido (extração verbatim, reconstrução independente, síntese candidata a
+original) —, nunca a originalidade do enunciado, fórmula ou fato de que o documento trata.
+Quando o que precisa ser registrado é a precedência do OBJETO (por exemplo, "este teorema já
+era conhecido antes deste documento existir"), essa afirmação vai em prosa no corpo do
+documento, com fonte citável, e não neste campo. Um par de documentos que descreve o mesmo
+objeto (uma medição e uma nota de precedência sobre ela, por exemplo) pode legitimamente
+divergir neste campo, porque cada um está classificando a própria produção, não o objeto
+comum. Ambiguidade medida em `OP-270`: dois documentos do par `MED-C093`/`PREC-C093` usavam
+o campo com referentes diferentes — um sobre a própria produção, outro sobre o enunciado —
+sem que a norma declarasse qual dos dois era o certo.
 
 ## `estado_publicacao`
 
@@ -924,9 +936,11 @@ mesma máquina escrita em português, e divergir dela é defeito **desta** seç�
 
 ## `fase` de propriedade durante migração
 
-`legado | preparada | validada | migrada | legado_projetado | encerrada`
+`legado | preparada | validada | migrada`
 
 A fase controla o escritor autorizado da entidade; não altera estado epistemológico.
+Somente `migrada` transfere autoridade para `research/`. Projeção e encerramento de
+consumidores são estados da infraestrutura e não criam fases de propriedade.
 
 ## research/taxonomia/relacoes.md
 
@@ -1332,7 +1346,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-<número>
 estado_operacional: criada
-papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador>
+papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador|zelador>
 classe: <pesquisa|migracao|plataforma>
 prioridade: <0-9, menor é atendida antes>
 criterio_de_morte: <a medição que faz esta tarefa falhar>
@@ -1413,7 +1427,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Schema canônico de evento operacional
@@ -1435,7 +1449,7 @@ gerado_por: sistema-operacional
 evento_id: <UUID do evento>
 tarefa_id: T-<número>
 sequencia: <inteiro positivo>
-tipo_evento: <tarefa.criada|tarefa.transicao>
+tipo_evento: <tarefa.criada|tarefa.transicao|tarefa.reescopo>
 ocorrido_em: <ISO-8601>
 hash_anterior: <SHA-256|null>
 hash: <SHA-256 do evento normalizado sem este campo>
@@ -1452,6 +1466,20 @@ Exigir `titulo`, `papel`, `objetivo_sha256` e `instrucoes_sha256`. Deve ser sequ
 Exigir `estado_anterior`, `estado_destino` e motivo no corpo. O estado anterior deve
 ser a redução exata do evento precedente e o destino deve obedecer ao schema de
 tarefa.
+
+## Se `tipo_evento: tarefa.reescopo`
+
+Exigir `estado_operacional: bloqueada`, `ator`, `fonte`, `fonte_sha256`, os digests anterior
+e posterior do objetivo, o digest anterior e o valor posterior do `criterio_de_morte`, e as
+classes anterior e posterior. O evento não muda o estado: restaura contrato recuperável
+somente enquanto a tarefa está bloqueada e ancora a restauração numa fonte congelada cujo
+digest foi conferido. Reescopo sem mudança, sem fonte ou fora de `bloqueada` é recusado.
+
+Em `estado_destino: devolvida`, a ferramenta registra `outbox_sha256` para a outbox inteira
+e `outbox_markdown_sha256` como fotografia estável `caminho=digest` dos Markdown. O primeiro
+impede reentrega sem conserto; o segundo permite que a reentrega atualize `atualizado_em`
+somente nos artefatos que realmente mudaram. Evento antigo sem a fotografia continua
+legível e não recebe inferência retroativa.
 
 ## Integridade
 
@@ -1491,7 +1519,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # Protocolo do ciclo de tarefa
@@ -1500,6 +1528,11 @@ Fluxo autorizado:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
 executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
+
+Há uma autoaresta operacional guardada: `montando_contexto → montando_contexto` registra a
+nova posse quando a anterior expirou após 4 horas. Ela preserva o estado e o bundle parcial,
+mas cria evento append-only com o retomador; dentro da janela é recusada. Assim quem assina
+`contexto_pronto` continua sendo quem montou, inclusive depois de abandono e retomada.
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
@@ -1616,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # Papel: agente-cientifico
@@ -1663,8 +1696,8 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `legacy/` |
-| `migrada`, `legado_projetado`, `encerrada` | `research/` |
+| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
 é dual-write — o defeito que esta arquitetura existe para impedir.
@@ -1687,23 +1720,51 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
-`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
-(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
-sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
-Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
-`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
+**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
+se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
+manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
+declarada, e nunca prova que o documento histórico não existiu.
+
+Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+`caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
+(`OP-317`, `OP-414`).
 
 ### 0.2 Portão de precedência — antes de montar tarefa que afirme novidade
 
 Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
 uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
 
+Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rodar o portão:
+
+1. derive candidatos do `objetivo`, do `criterio_de_morte` e das linhas de claim ou
+   retratação consultadas — identificadores, constantes, símbolos e substantivos técnicos;
+2. registre a lista efetivamente executada, não a lista pretendida. Normalize Unicode e
+   compare também as grafias ASCII e LaTeX pertinentes. Se a consulta passar por JavaScript
+   ou shell, publique a serialização (`JSON.stringify`) e os code points: uma barra perdida
+   por escape muda a consulta sem produzir erro;
+3. use controles positivos nomeados: a mesma receita precisa reencontrar ao menos um caso
+   conhecido de cada classe de grafia que declara cobrir. Controle que não reaparece invalida
+   o negativo;
+4. escreva o denominador correto. Resultado de lista manual é **"zero hits para estas
+   consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
+   Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
+   sobre a população declarada.
+
+Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
+não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
+
+Execute a busca por `node research/ferramentas/portao-precedencia.js buscar`, passando cada
+consulta em `--termo`, cada arquivo ou diretório em `--em` e pelo menos um caso conhecido em
+`--controle TERMO::ARQUIVO` para cada classe de grafia coberta. A ferramenta normaliza
+Unicode/ASCII/LaTeX, publica consulta efetiva e code points, falha se algum arquivo não for
+UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
+
 - tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
 - tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
   `<ID>`", e o bundle diz isso explicitamente;
-- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
-  originalidade.
+- as consultas registradas dão **zero hits** → registre consultas, raízes e controles.
+  Ausência de precedente **não** foi estabelecida e não prova originalidade.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
@@ -1722,8 +1783,68 @@ Em `research/tarefas/T-NNN/bundle/`:
 - `arquivos/` — cópias **congeladas** das fontes;
 - a allowlist da `outbox/`.
 
+Antes de citar por caminho um script de `legacy/` em `instrucoes.md`, confira se
+`research/evidencias/` já tem sucessor declarado (comentário de cabeçalho do tipo "sucessor
+de..."). Ferramenta legada nomeada sem essa checagem propaga defeito já registrado: o gate de
+tautologia foi citado pela versão superada (que mede se uma **coluna do dataset** é polinômio
+em `p`, não se a **fórmula candidata** vale fora dos primos) depois de `OP-004` já ter aberto a
+sucessora (`detector-tautologia-v2.js`, `T-013`) — em `OP-346`, medido em `T-095`, isso exigiu
+correção manual dentro do próprio `instrucoes.md` porque a checagem não tinha norma escrita
+para valer da próxima vez.
+
+Critério de aceitação manda **medir**, nunca concordar com uma conclusão pré-gravada. Se a
+montagem obtém zero por lista, parser, janela ou amostra, o critério preserva o denominador e
+pede ao executor que tente refutar o zero fora do instrumento: por exemplo, “confira se há
+declaração em prosa não reconhecida”. É proibido pedir “declare o zero como verdade
+conferida”. Critério e entrega repetindo a mesma afirmação não são duas evidências.
+
 A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
 ou bloqueada — e isso é falha da sua montagem, não do bundle.
+
+Quando `instrucoes.md` manda ler a largura final de um bracket (busca por seção áurea ou
+equivalente) como barra de erro do minimizador, confira antes que a busca **para** acima do
+piso aritmético do tipo usado — `double` tem `eps ≈ 2.22e-16`, e um bracket que contrai até aí
+não mede a função, mede ruído de arredondamento comparando consigo mesmo. Nesse regime a
+incerteza real do minimizador está em outro lugar: concordância entre pares que rodam sobre
+dados bit-idênticos, ou a curvatura da bacia (`CV ≈ c·(alpha-alpha_min)² + ruído`, resolução
+esperada `sqrt(eps·CV/c)`). Publicar a largura do bracket como precisão nesse regime erra por
+várias ordens de grandeza (`OP-339`, medido em `T-093`: bracket `1.110e-16`, incerteza real
+`~2e-9`, sete ordens de diferença) — a mesma doença de `OP-330`/`OP-331` com o sinal invertido:
+lá a tolerância era grossa demais para o passo da grade, aqui a precisão publicada é fina
+demais para o que o instrumento resolve.
+
+Fonte sob `research/tarefas/T-NNN/outbox/` passa por uma porta própria, independente da
+extensão. Se a tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável e pode
+entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa declarar
+`origem_estado` igual ao estado atual: isso registra que você decidiu congelar uma fotografia
+mutável. O `build` recusa declaração ausente ou envelhecida; mudança de estado entre plano e
+build exige nova conferência, nunca atualização silenciosa.
+
+Fonte que existe no disco no instante da montagem e não entra no bundle cai obrigatoriamente
+em `Exclusões`, com motivo escrito — nunca fica de fora sem registro nenhum. Vale em especial
+para série de arquivos do mesmo padrão de nome (ex.: `research/projecoes/retrospectiva-*.md`):
+se você incorpora um intervalo da série, todo arquivo do mesmo padrão presente no disco e não
+incorporado tem de aparecer em `Exclusões` — mesmo que a exclusão seja em bloco, para a série
+inteira, com um único motivo. `Exclusões` pode nomear uma classe inteira ("séries e projeções
+do experimento original", por exemplo); o que não pode é a ausência silenciosa. Sem isso, as
+três tabelas de `prova-contexto.md` afirmam, por construção, que a série termina onde a
+montagem parou de olhar — e não onde ela de fato termina (`OP-367`, medido em `T-072`: bundle
+montado em 24/ago listava `RETRO-2026-08-12` a `RETRO-2026-08-19` em `Fontes incorporadas`, e
+nenhuma das três tabelas mencionava `retrospectiva-2026-08-20.md` nem `-21.md`, que já
+existiam no disco havia três e quatro dias — o executor validou o alarme contra uma série que
+a prova de contexto fingia terminar cinco dias antes de quando ele de fato trabalhou).
+
+**Afirmar ausência sobre um arquivo que a própria montagem já hasheou exige a busca que a
+sustenta (`OP-451`).** Uma linha de `Referências não resolvidas` que declare um dado "não
+publicado em fonte nenhuma" ou equivalente, quando esse mesmo arquivo já está listado com
+`sha256` em `Fontes incorporadas` ou em `Dados transcritos`, não pode ficar em afirmação nua:
+nomeie a seção buscada dentro do arquivo, ou a contagem que a confirma — do jeito que
+"zero ocorrências em nove arquivos" e "zero linhas em 691" já fazem em outras linhas do mesmo
+documento. Medido em `T-113`: `prova-contexto.md` declarou "não publicada em fonte nenhuma"
+sobre a cobertura mediana da grade secundária, e essa mediana estava publicada algumas linhas
+abaixo, no mesmo `varredura_w.txt` que a montagem tinha acabado de ler, transcrever e
+hashear (`RC-T-113` achado 3). A montagem tinha o arquivo aberto; a afirmação de ausência não
+tinha busca por trás.
 
 ### 0.4 Critério de morte no bundle
 
@@ -1735,6 +1856,18 @@ Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medi
 ≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
 reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
 
+**Portão de calibração não mistura valor com tempo.** Uma banda de tempo construída sobre
+corridas anteriores (`870,1 s`–`954,2 s`, por exemplo) não separa "implementação mais rápida
+ou mais lenta" de "implementação que mede outra coisa" — e uma terceira implementação
+**correta** pode cair fora da banda sem que o portão saiba dizer isso, especialmente quando as
+corridas de referência vêm de máquinas ou condições de carga não comparáveis entre si (`OP-349`,
+medido em `T-068`: implementação `2,4×`–`2,6×` mais rápida que a banda devolveu o mesmo valor
+verificado por rota independente, e o portão reprovou por tempo mesmo assim). O portão de
+calibração testa **valor** (pass/fail) e reporta **tempo** à parte, como número informativo, não
+como segunda condição de aprovação — a menos que as corridas de referência estejam declaradas
+na mesma máquina, mesma carga e mesma linha de compilação, condição que raramente se sustenta
+entre entregas separadas por dias.
+
 ### 0.5 Conflito é objeto, não obstáculo
 
 Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
@@ -1745,6 +1878,12 @@ quem quer executar.
 Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
 **falha** e exige decomposição explícita da tarefa, que é do `diretor`. **Nunca trunque
 silenciosamente** — um bundle truncado produz execução que parece completa e não é.
+
+Critério de morte que usa esse limite nomeia a grandeza da ferramenta: **`totalBytes`
+comparado ao teto**, não “corpo do lote”, soma da coluna de fontes nem tamanho final do
+diretório. `prova-contexto.md` publica a decomposição regenerável: tarefa, papel congelado,
+manifesto de montagem, instruções e fontes congeladas. A soma desses cinco componentes é o
+único valor que o portão compara ao limite.
 
 ### 0.6 Nunca, na etapa 0
 
@@ -1775,6 +1914,13 @@ produz resultado utilizável.
 
 ## 2. Hipótese antes de código
 
+Comparação de código copiado **verbatim** usa o extrator canônico
+`research/ferramentas/extrair-declaracao-js.js`; não copie para a outbox um contador local de
+chaves, parênteses ou colchetes. O extrator ignora comentários, strings, templates e regex ao
+achar o fim da declaração e compara os bytes originais do trecho encontrado. Se uma forma de
+declaração não for reconhecida, registre-a como não auditada e abra oportunidade — não declare
+igualdade por inspeção nem deixe o leitor correr até o fim do arquivo.
+
 Nenhum experimento relevante começa sem isto escrito:
 
 - **Hipótese:** se [condição], então [efeito], porque [mecanismo];
@@ -1799,6 +1945,18 @@ Todo programa novo **começa** conferindo tabela conhecida, e a verificação ap
 Falhou qualquer verificação, **nenhum resultado daquele programa vale**. Corrija antes de
 interpretar. A regra existe porque um crivo rodou 29 experimentos sem nunca ter sido
 conferido contra valor tabelado.
+
+**Grandeza nova ancorada contra tabela de grandeza antiga: declare o que o ancoramento
+exercita (`OP-447`).** Se a entrega introduz uma grandeza nova `f` (por exemplo
+`Q = P75/P25`) e reaproveita, como ground truth, uma tabela publicada para uma grandeza
+antiga `g` (por exemplo `A = max/min`), "N de N células conferem" só valida `f` se `g`
+depender dos mesmos argumentos que `f` lê. `A = max/min` é função de duas observações
+extremas; `Q = P75/P25` é função do interior — conferir `A` não toca no que `Q` lê, e "21 de
+21" pode ler como validação forte sem validar nada do objeto novo (medido em `RC-T-107`: uma
+perturbação de 17% num valor interior deixa `A` e o ancoramento intactos e move `Q` o
+bastante para mudar o argmax da grade). Antes de publicar o ancoramento, pergunte: existe
+perturbação da entrada que mova `f` e deixe `g` fixa? Se existir, diga isso ao lado do número
+de células conferidas — o ancoramento cobre a leitura antiga, não a nova.
 
 ## 4. Controles obrigatórios
 
@@ -1831,6 +1989,20 @@ obtida. Comparação usa a mesma entrada, máquina, configuração e métrica. R
 surpreendente manda verificar erro de implementação, benchmark injusto, aquecimento/cache
 e concorrente subótimo — antes de documentar.
 
+**Tempo de parede de outra sessão não é denominador (`OP-440`).** Esta máquina roda três
+agendas autônomas que dividem os mesmos núcleos, e nada nelas garante exclusividade. Um
+tempo de parede medido hoje pode divergir por um fator (não uma porcentagem) do mesmo
+código medido noutra sessão só por causa da carga concorrente — medido em
+`research/tarefas/T-100/outbox/resultado.md` §5: `4,4916x` de parede sobre o mesmo script
+(`sha256` conferido) em duas sessões, `2,11` núcleos efetivos de 12 pedidos num `Pool`.
+Quando publicar tempo absoluto que servirá de base de custo para outra tarefa: (a) declare o
+estado da máquina no momento da medição (`%CPU` e memória livre, o mínimo que
+`Get-CimInstance`/`top` já dá sem instrumentação nova); (b) publique
+`segundos_cpu_somada / segundos_parede` ao lado da parede — é o número que torna a
+contenção visível; um valor bem abaixo do teto de processos pedido é sinal de máquina
+disputada, não de código lento. Sem os dois, o número é parede-de-uma-sessão-só e quem lê
+não distingue "o código ficou mais lento" de "a máquina estava ocupada".
+
 ## 6. Todo número cita sua fonte
 
 Cada valor que você registra nomeia (a) o script que o gera e (b) a **quantidade exata**
@@ -1840,6 +2012,13 @@ algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
 
 Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
 documentais reais tinham a mesma anatomia: código certo, documentação errada.
+
+**Digest de artefato textual novo usa LF.** Para arquivo versionado sob a política
+`* text=auto eol=lf` de `.gitattributes`, normalize `CRLF → LF` antes de calcular e
+publicar `sha256`, e declare a convenção ao lado do valor. Assim o pino confere com os bytes
+que um checkout limpo entrega. Arquivo marcado `-text` e binário continuam usando os bytes
+brutos; não normalize esses casos. Pino histórico em CRLF não se reescreve: recebe errata
+datada com os dois digests e a indicação de qual é reproduzível pelo checkout.
 
 ## 6.5 Comando de proveniencia nao passa por shell
 
@@ -1888,6 +2067,18 @@ ou fonte ausente do bundle.
 
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
+
+### 9.1 Ao receber devolução formal
+
+A devolução vincula o **defeito demonstrado**, não uma redação sugerida. Reproduza o
+comando ou confira a evidência antes de editar. Se a sugestão contrariar a medição, não
+publique o erro: corrija o defeito que a evidência sustenta e declare no motivo da reentrega
+a divergência, o comando e o resultado.
+
+Faixa autenticada por `sha256` e pré-registro congelado não se reescrevem depois do
+resultado. Quando o defeito estiver dentro dela, preserve os bytes e registre a correção
+como errata datada fora da faixa. Recalcular o hash depois da medição apagaria justamente o
+controle que ele autentica.
 
 ## 9.5 Propor tarefa e oportunidade
 
@@ -1946,7 +2137,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-08
 ---
 
 # Papeis da Nova Arquitetura
@@ -2019,7 +2210,8 @@ filtrando e propondo mataria as propostas especulativas.
 
 - formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
 - traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada, e tarefa em que dois atores bateram no mesmo muro;
+- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
+  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
 - registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
 - extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
 
@@ -2223,6 +2415,43 @@ A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
 ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
 confere o fim.
 
+## 10. Zelador — `zelador`
+
+Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
+abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
+decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
+
+### Faz
+
+- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
+- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
+  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
+- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
+- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
+
+### Nunca faz
+
+- julgar merito — item que pede decidir se um resultado se sustenta, promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
+  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- consertar a propria entrega de outra rodada;
+- fechar item sem tocar no arquivo.
+
+### O que roteia para ele
+
+Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
+`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. Sem alvo declarado nao e achado, e suspeita.
+
+### Saida
+
+Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
+[[research/governanca/papeis/zelador.md]].
+
 ## research/migracao/MAPEAMENTO-LEGADO.md
 
 ---
@@ -2231,7 +2460,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-31
 relacoes:
   substitui:
     - '[[research/taxonomia/aliases-legado.md]]'
@@ -2426,6 +2655,27 @@ todos os números acima:
 2. **Leitura parcial.** Título, front matter e as primeiras ~40 linhas. Suficiente para
    classificar o artefato; **insuficiente** para julgar se a conclusão se sustenta. Nenhum
    número desta tabela é evidência sobre mérito científico.
+
+## 7. Convenção da coluna `Evidência` do `REGISTRY.md` legado
+
+Medido em `fontes-legadas/brain/REGISTRY.md` (`OP-202`): a coluna `Evidência` do cabeçalho
+`| ID | Claim | Status | Evidência | Data |` é usada com **dois sentidos opostos**, e nada
+no arquivo declara qual vale onde.
+
+- **Linhas `✅` (aprovadas):** a célula carrega suporte ao texto da coluna `Claim` —
+  contagens, nomes de programa, número de testes.
+- **Linhas `❌`/`⚠️` (não-aprovadas):** a célula carrega a evidência **do status**, isto é, a
+  razão da reprovação ou da ressalva — nunca suporte ao `Claim`. Verbatim, as quatro linhas
+  `❌`: `C-004` linha 92 (`Red team: β=1.38, depois k log k`), `C-012` linha 100 (`3 somas
+  comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH`), `C-034` linha 154
+  (`Drift ln(x) + confirmation bias`), `C-046` linha 169 (`π-li dominado por zeros`).
+
+Ler a célula de uma linha `❌`/`⚠️` como se fosse suporte ao `Claim` produz leitura invertida:
+foi o que aconteceu com a linha 101 (`C-013`, status `⚠️`, célula `Drift residual é
+logarítmico`) — lida por engano como citação de suporte que se autoinvalida, quando sob esta
+convenção ela é apenas o motivo do `⚠️`. Antes de julgar mérito de uma linha não-aprovada,
+confira o `Status` primeiro: a célula `Evidência` responde "por que este status", não "o que
+sustenta este claim".
 
 ## research/schemas/cabecalho.schema.md
 
@@ -2701,7 +2951,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Manifesto Canonico de Propriedade
@@ -2710,7 +2960,8 @@ atualizado_em: 2026-08-04
 
 Esta tabela e a unica fonte operacional para a propriedade de entidades durante a
 migracao. Uma entidade so pode ocupar uma fase aprovada:
-`legado`, `preparada`, `validada`, `migrada`, `legado_projetado` ou `encerrada`.
+`legado`, `preparada`, `validada` ou `migrada`. Nenhuma fase paralela transfere autoridade:
+projeção do legado e encerramento de consumidor são estados da infraestrutura, não da entidade.
 
 Nenhuma entidade foi pre-migrada. Linhas devem ser adicionadas apenas depois do
 inventario e da validacao de proveniencia previstos no plano de migracao.
@@ -2740,6 +2991,27 @@ O que isto **nao** conserta: um hash regravado certifica o conteudo de hoje, nao
 conteudo de maio era esse. Para os dois ultimos acima, a certificacao anterior era falsa desde
 o dia em que foi escrita, e regravar torna o registro verdadeiro daqui para a frente sem
 recuperar o que se perdeu.
+
+## O limite do baseline: nada anterior a 14/jul/2026 e recuperavel do git
+
+Medido (`OP-210`): o commit inicial do repositorio, `91101954` ("Commit inicial: baseline
+versionado do projeto primos"), e datado de **14/jul/2026** e a propria mensagem declara a
+causa — `.git` estava vazio/corrompido e `brain.db` a 0 bytes antes dele. `git log --follow`
+sobre qualquer arquivo de `legacy/labs_archive/` (hoje `fontes-legadas/labs/...`) para no
+maximo nesse commit: nao existe, e nao pode existir, historico de versao anterior a ele.
+
+Isso importa porque celulas do `REGISTRY.md` datam evidencia por dia (`14/mai`, `24/mai`) —
+datas **anteriores** ao baseline. Confirmado em `complexity_analysis.js` e
+`pattern_search.js` de `ramsey_paley_clique/src/` (evidencia citada por `C-076`, `C-078` e
+`C-081`, datada de 24/mai): o `git log --follow` dos dois para exatamente no commit inicial,
+sem edicao entre ele e hoje. **O repositorio nao pode provar nem refutar que o conteudo de
+24/mai era o mesmo que o do baseline** — a hipotese rival barata ("uma versao anterior media
+outra coisa e foi editada antes de 14/jul") nao e excluivel por nenhum artefato aqui.
+
+Quem datar um artefato de `legacy/`/`fontes-legadas/` a uma data anterior a 14/jul/2026 esta
+**inferindo a partir do texto do artefato e do proprio REGISTRY**, nao lendo historico de
+versao — o git nao tem o que mostrar antes daquele dia. Isso nao invalida a data citada; move
+a carga de prova para fora do controle de versao.
 
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
@@ -3373,11 +3645,16 @@ recuperar o que se perdeu.
 | STV-DIAGNOSTICO-SEXTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md | c13dd52d6116d1f570f458e1794e38b36fed46a3b74c7a872e72def450a4b8e1 | 2026-08-18T00:00:00-03:00 |
 | STV-DIAGNOSTICO-SEXTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md | 64596c1bf64805d11e0fb0c5f47aa8c013ae245178e9b863561e39ff75e2b5c0 | 2026-08-18T00:00:00-03:00 |
 | STV-DIAGNOSTICO-TRACO-CUBICO-REPRESENTANTE-LEGENDRE-V1 | obsidian | research/linhagens/stv/STV-diagnostico-traco-cubico-representante-legendre-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md | fc1b1af5fad89dd2a3587b9ed7a14168709c034bfb4e3a18c23c2f343c0404b5 | 2026-08-18T00:00:00-03:00 |
+| C-043 | obsidian | research/evidencias/brain/C-043/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-092 | obsidian | research/evidencias/brain/C-092/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-093 | obsidian | research/evidencias/brain/C-093/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-094 | obsidian | research/evidencias/brain/C-094/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-112 | obsidian | research/evidencias/brain/C-112/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
 
 ## Regras da tabela
 
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
-- `Origem atual` e `research` nas fases `migrada`, `legado_projetado` e `encerrada`.
+- `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
 - `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
@@ -3395,7 +3672,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-09-01
 ---
 
 # Papel: planejador
@@ -3418,17 +3695,70 @@ já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
 Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
 como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
 
-## 2. As cinco perguntas antes de aceitar
+## 2. As seis perguntas antes de aceitar
 
-1. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
-   é tarefa — é opinião com cronograma.
-2. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
+1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
+   aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
+   a originou já fornecem. Se essa evidência já satisfaz o sucesso por construção, ou já torna
+   impossível a morte no domínio declarado, devolva para reformulação: executar não vai decidir
+   o que o contrato promete decidir. Isso é conferir consistência do contrato, não julgar mérito.
+   Quando houver modelo nulo, o contrato também declara antes do congelamento um **limiar de
+   vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
+   poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
+2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
+   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
+   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
+   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
+   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
+   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
+   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
+   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
+   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
+   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
+   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
+   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
+   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
+   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
+   o herdou intacto (`OP-226`, medido em `T-047`).
+   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
+   devolve a partir de um índice discreto, não de uma função contínua), confira que a
+   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
+   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
+   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
+   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
+   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
+   quantum de leitura do instrumento.
+   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
+   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
+   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
+   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
+   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
+   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
+   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
+   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
+   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
+   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
+   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
+   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
+   de fato.
+   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
+   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
+   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
+   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
+   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
+   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
+   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
+   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
+   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
+   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
+   ajuste.
+3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
-3. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
+4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
    a fila crescer sem o trabalho andar.
-4. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
+5. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
    vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
-5. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
+6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
    Fatie antes de criar.
 
 Duas respostas negativas bastam para recusar.
@@ -3439,7 +3769,13 @@ Duas respostas negativas bastam para recusar.
   quem a atravessa é o `revisor-integrador`. Você cria investigação e conserto;
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
-- **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
+- **criar sem olhar o tamanho da fila.** O teto automático de 12 foi **desligado por
+  decisão do dono em 2026-09-01** (`planejar.js`, `TETO_PADRAO = Infinity`): ele passou a
+  segurar trabalho já aprovado — a triagem de 31/ago-01/set deixou 119 oportunidades
+  `aceita`, cerca de dez rodadas de espera, e espera é evidência envelhecendo. O que o
+  teto dizia continua verdade: *fila que só cresce é indistinguível de sistema quebrado*.
+  O que mudou é quem responde por isso — passa a ser seu julgamento, com `plano.vivas` à
+  vista, e não um limite que decide sozinho. Para religar numa rodada: `--teto 12`;
 - **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
@@ -3466,7 +3802,7 @@ frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 cont
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas cinco perguntas. Ele é
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
 
 ## 5. O que você escreve
@@ -3477,7 +3813,31 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 - **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
 - **critério de aceitação** — como se sabe que ficou pronto;
 - **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
-  recusa sem ele.
+  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
+  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
+  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
+  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
+  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
+  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
+  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
+  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
+  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
+  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
+  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
+  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
+  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
+  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
+  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
+  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
+  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
+  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
+  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
+  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
+  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
+  pode sustentá-la ou derrubá-la depois de medida — não antes;
+- **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
+  acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
+  congelado antes da execução; não se escolhe depois de ver o resultado.
 
 Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
 fazendo o adjacente razoável em vez do pedido.
@@ -3583,7 +3943,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-28
 ---
 
 # Papel: diretor
@@ -3680,6 +4040,13 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
 
+**Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
+emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
+`oportunidades.js criar` e use o `OP-NNN` devolvido na transição. O portão
+`BLOQUEIO_SEM_ACHADO` exige uma oportunidade já existente; `outbox/propostas.md` não produz
+ID antes da confirmação de outro ator. Esta exceção não autoriza o diretor a criar
+oportunidades em nenhum outro caso.
+
 - **tarefas**, com lab, papel, classe e critério de morte declarados;
 - **atualização de lab**: objeto e critério de encerramento quando faltarem, e novas linhas
   em "técnicas descartadas" quando uma tarefa falhar por técnica;
@@ -3706,7 +4073,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # Papel: revisor-critico
@@ -3736,7 +4103,8 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
-9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+9. Alguma afirmação de **ausência ou ineditismo** foi feita sem conferir o corpo da fonte —
+   artigo externo ou artefato congelado no bundle — que a sustentaria ou refutaria?
 10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
 
 A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
@@ -3746,10 +4114,19 @@ exatamente o que a afirmação mede. A forma que passa declara a profundidade �
 `[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
 corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
 
+Para fonte interna congelada no bundle, o corpo já está disponível: a forma que passa nomeia
+o arquivo e a seção conferida e mostra o comando quando a conclusão é fato do repositório.
+*"Isto não aparece nas fontes"* e *"ninguém havia notado isto"* não passam por impressão ou
+memória; exigem a comparação contra cada fonte que a própria entrega nomeia. Se a fonte
+congelada já registra o fato, a alegação de ausência ou ineditismo é falsa mesmo quando a
+medição nova está correta.
+
 Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
-ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
-que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
-medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
+ausência ou ineditismo carrega ao lado dela a profundidade da leitura externa ou a seção
+interna conferida. Um experimento já mediu a ausência de uma citação que estava no artigo;
+outra entrega reivindicou ineditismo contra uma seção congelada que já declarava o fato.
+Nenhuma das outras oito perguntas pegava isso — elas atacam a medição, e aqui a medição
+estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
 
 ### A 10 é nova, e é o controle que substituiu uma separação de atores
 
@@ -3925,6 +4302,50 @@ Três perguntas por proposta, e duas negativas bastam para recusar:
 **Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
 escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
 
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
+
 ## research/governanca/papeis/revisor-integrador.md
 
 ---
@@ -3933,7 +4354,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-09-07
 ---
 
 # Papel: revisor-integrador
@@ -3965,8 +4386,71 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
+    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
+    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
+No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
+normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
+conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
+exija errata datada que publique os digests LF e CRLF e identifique o LF como o reproduzível
+por checkout.
+
+Número produzido por computação exige o **programa que produziu o número**, comando, entradas
+e saída; reclassificar o documento como `avaliacao.auditoria` não dispensa nada. Se o gerador
+original se perdeu, a entrega declara `gerador_original: ausente` e não atribui mecanismo a
+ele. Uma reprodução independente pode sustentar o número no escopo que reproduziu, desde que
+publique seu próprio programa e seja nomeada `reproducao_independente`; ela não vira o gerador
+original por equivalência presumida.
+
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+Dois limites, e nenhum dos dois se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
+  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
+  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
+  norma é do dono. Registre e siga;
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
 
 ## 1-bis. Integração de linhagem — o ato que só você pode fazer
 
@@ -4065,7 +4549,25 @@ node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-
 ```
 
 O motivo é **obrigatório** e é a única coisa escrita que diz qual defeito fez a entrega
-voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e o texto certo.
+voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e a afirmação
+que falhou.
+
+**A devolução vincula o defeito, não uma redação ditada.** Registre a afirmação que
+falhou, a evidência ou o comando que a refuta e o lugar onde ela ocorre. Se oferecer texto
+substituto, marque-o como sugestão não vinculante: o executor mede de novo antes de aplicá-lo.
+Quando a medição do executor contrariar a premissa da devolução, ele corrige o defeito
+demonstrado, preserva região congelada e registra no motivo da reentrega a divergência, o
+comando e o resultado. Obedecer literalmente não autoriza publicar erro nem reescrever
+pré-registro. O integrador seguinte julga a reentrega pelos artefatos, não pela coincidência
+textual com a sugestão anterior.
+
+**Toda coordenada declara qual cópia leu.** Para fonte que existe no bundle, cite
+`bundle/arquivos/<caminho>@<sha256>:<linha>` e baseie o conserto pedido na cópia congelada,
+que é a única acessível ao executor. Leitura adicional do repositório vivo se identifica
+como `vivo@<sha256>:<linha>` e nunca substitui silenciosamente a coordenada congelada. Se as
+duas cópias divergirem, registre a divergência; defeito que existe apenas no vivo não é
+conserto da outbox. Quando a divergência impedir decidir o rito, bloqueie a tarefa com uma
+oportunidade em vez de mandar o executor editar contra uma fonte que ele não pode ler.
 
 Depois disso a tarefa sai da sua mão: `devolvida` é servida ao **executor**, não a um
 revisor, e a rota do conserto é `devolvida → reivindicada → executando → resultado_entregue`.
@@ -4276,7 +4778,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # Protocolo de Convivencia com o Repositorio Atual
@@ -4304,8 +4806,11 @@ Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E pro
 - exigir que executor atualize Markdown e evento canonico;
 - integrar a mesma entrega pelos dois protocolos.
 
-O registro de migração declara `legado | preparada | validada | migrada |
-legado_projetado | encerrada`.
+O registro de migração declara somente `legado | preparada | validada | migrada`.
+`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
+legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
+fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
+normativa e um portão próprios.
 
 ## 3. Shadow read permitido
 
@@ -4551,7 +5056,7 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -4559,6 +5064,46 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 
@@ -4598,7 +5143,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -4621,6 +5166,20 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
 - evidência nova sobre oportunidade existente entra **no documento existente**, com data.
   Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
 - o autor da oportunidade **não** preenche `## Decisão`.
@@ -4632,6 +5191,7 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
 ## research/tarefas/T-068/outbox/fatoracao-literal.py
@@ -7636,6 +8196,18 @@ fatoracao real em 113 453 463 coeficientes. Mas ele **e** o motivo pelo qual nao
 esta proposto como oportunidade (secao 11), porque qualquer reimplementacao "mais rapida" deste
 gate herda o defeito em silencio.
 
+**Fechamento de `OP-181` (2026-08-31).** O conserto que a oportunidade pede — manter uma linha
+de controle por fatoração real em pelo menos um ponto de base prima por gate — já existe **neste
+mesmo arquivo**: `coluna_aritmetica_real()` (chamada a partir de `main()`, não é código morto)
+computa `T` por fatoração de fato de `C(n,k)` para `p ∈ {7,11,13}` e é exatamente o que produziu
+os números da §5.3. Reproduzido hoje, do zero: **0 divergências em 6.266.702 coeficientes
+fatorados de fato** (`p=7`: `m=1..4`; `p=11`: `m=1..3`; `p=13`: `m=1..3`), ~6 s de CPU. `T-067`
+estendeu esse mesmo controle a `p=13,m=4` e a `p=17,19`, também com 0 divergências
+(`research/tarefas/T-067/outbox/resultado.md`, "zero divergências", portão 4). O risco estrutural
+que a oportunidade nomeia é real — o `min`-sobre-fatores de `gate_base_composta()` de fato
+colapsa para a mesma conta em base prima — mas o controle independente que o detectaria já
+existe, já rodou e não achou divergência nenhuma.
+
 ### 7.3 Anomalia — reportada antes de interpretada (papel secao 7)
 
 **O que era esperado.** `RC-T-063`, no bloco "O que isso mede" do Achado 1, escreve verbatim:
@@ -7740,6 +8312,26 @@ disponivel ja no ponto mais barato — em `m=1` a separacao e `5,000e-01` para `
 ponto e entrega menos poder por ponto. Isso e aritmetica sobre a definicao de `A` e `B`, nao
 ajuste, e **contraria a intuicao de que ir a primos maiores fortalece a evidencia de decaimento**.
 Registro como achado que alimenta `OP-172` e nao como conclusao desta tarefa.
+
+**Fechamento de `OP-172` (2026-08-31), retrospectiva sobre o acervo.** O critério de morte de
+`OP-172` tem dois ramos. Testados os dois com `research/evidencias/op172-poder-faixa-barata-vs-cara.py`,
+reconstruindo `A(p,m)` pela fórmula fechada (sem reexecutar nenhuma contagem) sobre os seis
+primos publicados por `T-063` (2, 3, 5) e por esta tarefa (7, 11, 13):
+
+1. **Ramo 1 — a separação é decrescente em `m` em toda tarefa do acervo?** Sim, nas seis. Nenhum
+   contraexemplo achado.
+2. **Ramo 2 — a faixa barata sozinha exclui o que a faixa cara exclui?** Sim. Refeito o mesmo
+   ajuste de mínimos quadrados em log que produziu a tabela acima, restrito aos **três** pontos
+   mais baratos (`m=1,2,3`) de cada primo: os quatro rivais (`B`, `C`, `D`, `E`) continuam
+   excluídos por desvio relativo entre `2,1e-2` e `12,6`, muito acima do `0` exato de `A` — a
+   mesma conclusão que a faixa completa (`m` até 16) dá, gastando uma fração pequena do
+   orçamento. Nenhum dos 24 pares `(p, família)` testados caiu no caso "a faixa cara exclui algo
+   que a barata não exclui".
+
+**Nenhum dos dois ramos de morte disparou — `OP-172` está confirmada, não refutada, pela
+retrospectiva que seu próprio critério pediu.** A recomendação que a oportunidade implicava —
+orçar tarefas de escala desta família pelos `m` baixos, não pelo teto de `m` — fica sustentada
+por medição em seis primos, não só no caso original de `T-063`.
 
 ---
 
@@ -7867,13 +8459,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-068/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-349 — a banda de calibracao de tempo do bundle de T-068 (870,1 s a 954,2 s em p=11 m=4) nao discrimina: T-068 rodou o mesmo ponto em 362,057 s com T = 150 070 250 identico ao publicado, passando no teste de valor e falhando no de tempo, e OP-174 impede o diff que decidiria
@@ -7953,7 +8545,24 @@ o achado e contra o meu proprio instrumento.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, parcialmente consertada. Fiz a parte "barata e documental" que o achado
+descrevia: adicionei a `research/governanca/papeis/agente-cientifico.md` §0.4 a regra de que
+portão de calibração testa **valor** (pass/fail) e reporta **tempo** à parte, informativo, a
+menos que as corridas de referência estejam na mesma máquina/carga/compilação — com o próprio
+caso de `T-068` (implementação `2,4×`–`2,6×` mais rápida, valor idêntico por rota independente,
+reprovada por tempo mesmo assim) como exemplo. **Não editei `T-068/bundle/instrucoes.md`**: a
+tarefa está `concluída`, o bundle está congelado, e reescrever a seção 4.2 agora seria editar
+um artefato imutável por construção — o mesmo limite que bloqueou `OP-340`.
+
+A parte "alta" que o achado nomeava como bloqueio real — congelar os `.py` de `RES-T-065` e
+`RES-T-067` para fazer o diff que decidiria entre "implementação mais rápida" e "implementação
+que mede outra coisa" — **não está mais bloqueada pela ferramenta**: conferi que `OP-174`
+("`montar-contexto.js` não congela `.py` de `outbox`") foi encerrada em 2026-08-26, antes desta
+triagem, e agora reconhece artefato de tarefa produtora `concluída`. Mas executar esse diff é
+trabalho de investigação novo — montar um bundle, comparar os três `.py`, decidir — e este lote
+não autoriza criar tarefa nem rodar `planejar.js`. A pergunta de mérito ("qual implementação
+mede a quantidade certa") segue genuinamente aberta e depende de um trabalho ainda não
+iniciado, agora desbloqueado na ferramenta mas fora do meu alcance neste lote.
 
 ## research/oportunidades/OP-337-o-braco-2-do-criterio-de-morte-de-t-068-mede-6-horas-de-cpu-.md
 
@@ -7964,11 +8573,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-068 (agente-2, montador-contexto)
 papel_alvo: planejador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-337 — o braco 2 do criterio de morte de T-068 mede "6 horas de CPU" e a unica alavanca medida para caber no orcamento (paralelismo por linha de Pascal, ate 12x, RES-T-067 10.3) empurra a metrica para cima enquanto divide o tempo de parede: as duas leituras dao vereditos opostos perto de 5 h de trabalho serial
@@ -8089,7 +8698,22 @@ unica alavanca medida para satisfazer o proprio criterio.**
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado em 2026-08-31, seguindo exatamente a saída que o próprio achado recomendava: **não
+mexi em `T-068`** (bundle já congelado, a mitigação da seção 7 já cobre a rodada corrente) e
+fixei o vocabulário para as próximas tarefas.
+
+Adicionei ao item 5 de `research/governanca/papeis/planejador.md` ("O que você escreve"), no
+ponto sobre critério de morte, a regra: critério que mede tempo tem de nomear a unidade sem
+ambiguidade — parede de um processo ou `user+sys` somado sobre todos os processos — porque as
+duas leituras podem divergir por um fator da ordem do número de processos exatamente na faixa
+em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma leitura para baixo e
+a outra para cima ao mesmo tempo. O próprio caso de `T-068` (6 horas de CPU, divergência perto
+de 5h de trabalho serial) ficou como exemplo. Histórico registrado em
+`research/governanca/papeis/planejador.log.md`.
+
+Não fiz a validação opcional em `planejar.js` que o "Custo estimado" também sugeria — o próprio
+achado a marca como extra, não como parte do conserto mínimo, e o parágrafo de norma já
+resolve o defeito descrito no critério de morte da oportunidade.
 
 ## research/revisoes/RC-T-068-os-dois-bracos-do-criterio-de-morte-nao-caem-e-reproduzi-o-z.md
 
@@ -8629,3 +9253,928 @@ Os itens 3 e 4 são `menor` e não sustentam o bloqueio sozinhos. O bloqueio é 
 - **`OP-150` recorreu.** `propostas.md` registra as duas propostas de oportunidade como
   **"recusada"**, quando na verdade foram aceitas e encaminhadas para `OP-193` e `OP-194`. Um leitor
   futuro lerá rejeição onde houve admissão por outra porta. É exatamente o que `OP-150` mede.
+
+## research/revisoes/RC-T-100-a-coluna-segundos-cpu-somada-da-propria-entrega-refuta-a-cau.md
+
+---
+id: RC-T-100
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-100
+ator: agente-2
+severidade: bloqueante
+estado: resolvida
+origem: T-100 outbox/resultado.md e outbox/tabelas/*.csv
+criado_em: 2026-08-26
+atualizado_em: 2026-09-05T19:27:49-03:00
+---
+
+# RC-T-100 — a coluna segundos_cpu_somada da propria entrega refuta a causa que ela conclui: no alvo p=11 m=4 a maquina entregou 2,11 nucleos efetivos dos 12, a fracao sequencial medida e 5,47% e o teto de Amdahl da propria realizacao e 7,49x, entao o 1,61x mede disponibilidade de nucleo e nao a alavanca
+
+## Contrato e execução
+
+**O que a tarefa prometia afirmar.** `tarefa.md`, congelada em 2026-08-21 e portanto cinco
+dias antes desta rodada: *o speedup de parede do nivel A ao distribuir a extracao de `v_p`
+das `n+1` entradas de uma linha ja montada entre 12 processos, em `p=11, m=4`, e de pelo menos
+`2x` contra a rodada serial de `362,057 s` medida em `T-068`, mantendo `T` identico*. Criterio
+de morte em dois bracos, verbatim.
+
+**O que o artefato de fato mede.** Rodei as contas de `outbox/tabelas/*.csv` de novo, linha a
+linha. A entrega mede, e mede bem:
+
+- `T = 150 070 250` em **todas** as 26 linhas de CSV com modo paralelo ou serial, em
+  `W = 1,2,3,4,6,8,12`, nos dois modos paralelos e nos tres pontos (`13,3`, `17,3`, `11,4`),
+  com `diferenca_exata = 0`, `max_v` e `coef_com_v_positivo` identicos aos de `T-068`. **O
+  braco 2 nao dispara, e isso esta demonstrado.**
+- Parede paralela `W=12` no alvo: `1 089,087 s` e `1 059,463 s`, mediana `1 074,275 s`
+  (`max/min = 1,028x`). Contra a serial da mesma sessao (`1 730,727 s`): `1,6111x`. Recomputei
+  as tres razoes de 4.1 e os tres tetos de 2x — batem no digito publicado.
+- **O braco 1 dispara na letra do criterio: `1,6111x < 2x` com 12 processos.** Nao
+  reinterpreto criterio depois de ver resultado, e nao e isso que este parecer contesta.
+
+**A lacuna, e ela e uma so.** A entrega nao para no numero. Ela conclui uma **causa** — que o
+custo sequencial da montagem domina, que `f` cresce com o tamanho do item, e que por isso *"a
+serie medida nao autoriza usar `12x`, nem `2x`, como fator de reducao para `N > 14 641`"*
+(secao 6.2), estrutura que a secao 10 inteira transporta para outras frentes. Essa causa e
+**refutada pela coluna `segundos_cpu_somada` dos CSV da propria entrega**, que a entrega
+publica e nao usa. O que foi medido e um numero de parede sob 2,11 nucleos efetivos; o que foi
+concluido e uma propriedade do algoritmo. Sao coisas diferentes, e a distancia entre elas e o
+achado 1.
+
+## Achados
+
+### 1. `bloqueante` — a razao `segundos_cpu_somada / segundos_parede` diz que a maquina entregou 2,11 nucleos dos 12, e o teto de Amdahl da propria realizacao e `7,49x`
+
+A entrega instrumentou o que a refuta e nao leu. `_tarefa_redundante`
+(`outbox/codigo/paralelo.py`) mede `time.process_time()` **dentro de cada trabalhador** e
+`roda_redundante` soma: `segundos_cpu_somada` e CPU de fato consumida pelos `W` processos.
+Dividida pela parede, ela da a **concorrencia media efetivamente entregue**. Calculada dos CSV
+publicados, sem medir nada novo:
+
+| ponto | modo | parede (s) | `cpu_somada` (s) | nucleos efetivos |
+|---|---|---:|---:|---:|
+| `13,3` | `redundante W=1` | 1,458 | 1,297 | **0,890** |
+| `13,3` | `redundante W=12` | 0,747 | 4,703 | **6,296** |
+| `17,3` | `serial` | 59,604 | 48,125 | **0,807** |
+| `17,3` | `redundante W=12` | 20,902 | 66,594 | **3,186** |
+| `11,4` | `serial` | 1 730,727 | 1 416,000 | **0,818** |
+| `11,4` | `redundante W=12` | 1 074,275 | 2 267,297 | **2,111** |
+
+Duas leituras, e as duas sao letais para a causa concluida:
+
+**(a) Ate o braco serial ficou fora da CPU.** `0,818` nucleo em `p=11, m=4` significa que um
+processo unico, sozinho, foi desescalonado `18%` do tempo. Isso nao pode ser causado pela
+realizacao paralela — nao ha realizacao paralela ali. E contencao externa, medida, no proprio
+denominador.
+
+**(b) O teto de Amdahl da realizacao, calculado com os numeros da entrega, e `7,49x` — nao
+`2x`, e muito menos `1,61x`.** Do modelo que a propria entrega descreve (cada trabalhador
+monta a linha inteira e extrai `1/W` das entradas), `cpu_somada(W) = W*M + E` e
+`cpu_somada(1) = M + E`, com `M` a montagem por trabalhador e `E` a extracao total:
+
+| ponto | `M` (s) | `E` (s) | `f = M/(M+E)` | teto de parede em `W=12` | speedup que o teto permite | medido | % do teto |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `13,3` | 0,310 | 0,987 | **23,87%** | 0,392 s | `3,72x` | `1,9518x` | 52,5% |
+| `17,3` | 1,679 | 46,446 | **3,49%** | 5,549 s | `10,74x` | `2,8516x` | 26,6% |
+| `11,4` | 77,391 | 1 338,609 | **5,47%** | 188,941 s | `9,16x` | `1,6111x` | **17,6%** |
+
+No alvo, a realizacao alcancou **17,6% do proprio teto**. Os `5,9x` que faltam nao estao no
+`f` — estao nos `9,9` nucleos que a maquina nao entregou.
+
+E o `M` acima e **superestimado**, o que torna o teto um piso: parte dos `851,3 s` de
+sobrecarga vem de `islice(row, w, None, W)`, que faz cada trabalhador percorrer as `n+1`
+entradas da linha para descartar `11/12` delas — custo de realizacao, nao de montagem. Menos
+`M` ⟹ menos `f` ⟹ teto **maior** que `7,49x`.
+
+**Menor conserto, e nao exige experimento novo:** publicar a coluna
+`segundos_cpu_somada / segundos_parede` (os dados ja estao nos CSV entregues) e reescrever a
+secao 6.2 como *"a realizacao alcancou 17,6% do proprio teto de Amdahl numa maquina que
+entregou 2,11 dos 12 nucleos"*, retirando a atribuicao ao custo sequencial da recorrencia.
+
+### 2. `bloqueante` — *"`f` cresce com o tamanho do item"* e falsificado pelos numeros da entrega, e o mecanismo aponta ao contrario
+
+Secao 6.2 afirma, como o achado que importa para o acervo, que a fracao irredutivel `f`
+**cresce** com o tamanho do item, e e disso que a secao 10 destila a estrutura abstrata
+transportada para tres frentes. Medido dos CSV: `f` = `23,87%` (`N=2 197`), `3,49%`
+(`N=4 913`), `5,47%` (`N=14 641`). **Nao cresce — o maior `f` esta no menor `N`.**
+
+E tinha de ser assim: a montagem custa somas de inteiros grandes, a extracao custa `divmod`
+sobre inteiros de `O(N)` bits, e o custo por entrada da extracao cresce com `N` mais rapido
+que o da soma. `E/M` cresce, logo `f` **cai** com `N`. A entrega leu `f` a partir do speedup de
+parede, que confunde `f` com disponibilidade de nucleo; lido da CPU, o sinal inverte.
+
+O que de fato cai com `N` e a **fracao do teto alcancada** (`52,5% -> 26,6% -> 17,6%`), e essa
+e a assinatura de pressao de memoria: o conjunto de trabalho e `W` copias da linha (~`430 MB`
+em `11,4`, pelo proprio calculo da secao 6.2) contra `1 027 MB` livres. Isso e estado de
+maquina e e propriedade do modo `redundante` — nao do nivel A, e nao da alavanca.
+
+**Menor conserto:** retirar a afirmacao sobre `f` e a proibicao de extrapolar para
+`N > 14 641`, ou reescreve-la condicionada ao estado de maquina medido.
+
+### 3. `maior` — a entrega chama `redundante` de *"a forma mais forte da alavanca"* e se contradiz na secao 9
+
+Secao 2: *"o `redundante` e a **forma mais forte** da alavanca sob este nivel A: se ela nao
+alcanca `2x` ali, nao alcanca em lugar nenhum sem mudar o nivel"*. Secao 9 e a proposta 3 de
+`outbox/propostas.md` dizem o oposto, e corretamente: *"os dois modos medidos sao os extremos
+do espectro (IPC total, duplicacao total), e o meio nao foi medido"*, sendo o meio — montar uma
+vez em memoria compartilhada — *"exatamente a rota que a mecanica sugere"*. As duas afirmacoes
+nao podem valer juntas, e e a da secao 2 que sustenta o alcance do veredito.
+
+**Menor conserto:** trocar *"forma mais forte"* por *"o mais forte dos dois extremos medidos"*
+na secao 2.
+
+### 4. `menor` — afirmacao sobre o conteudo de uma fonte do bundle que a fonte nao sustenta
+
+Secao 10, frente candidata 2: *"Os motores de curva eliptica do legado (`m2_ec_psiE.cpp`,
+`m2_ec_detrended.cpp`, `zeros_LE_v2.cpp`), que aparecem em `REGISTRY.md` com paralelismo
+declarado"*. Rodei
+`grep -rn "m2_ec_psiE\|m2_ec_detrended\|zeros_LE_v2" bundle/arquivos/` : **uma** ocorrencia
+em todo o bundle, e nao em `REGISTRY.md` — e `RES-T-065` l.577, citando `OP-152`. Os outros
+dois nomes nao aparecem em lugar nenhum do bundle.
+`grep -n -i "paralel\|thread\|openmp\|omp\|nucleo" REGISTRY.md` nao devolve paralelismo
+declarado para motor nenhum. `REGISTRY.md` tem computacao de curva eliptica em C++ (l.100,
+*"3 somas comparadas em C++"*), mas nem esses nomes nem essa propriedade.
+
+As `instrucoes.md` do bundle exigem que afirmacao sobre o estado do repositorio nomeie o
+comando que a produziu, e proibem ler fora do bundle. Esta afirmacao nao nomeia comando e nao
+confere contra o bundle. Nao altera o veredito — a secao 10 e declaradamente geradora de
+hipotese —, mas e uma citacao que nao existe.
+
+**Menor conserto:** riscar a oracao *"que aparecem em `REGISTRY.md` com paralelismo
+declarado"*, ou substituir por *"nao localizei paralelismo declarado para esses motores dentro
+do bundle"*.
+
+### 5. `menor` — *"3 repeticoes por ponto"* nao vale para as quatro linhas `ipc`
+
+Cabecalho da secao 6.1. Em `escala-13-3.csv` as quatro linhas `ipc` tem `repeticao,1` e nenhuma
+segunda: `n=1`. A tabela publica `min = mediana = max` para elas, o que e honesto, mas o
+cabecalho generaliza `n=3` sobre pontos com `n=1`. Como as linhas `ipc` sustentam a leitura 1
+da secao 6.1 (*"o `ipc` nunca ganha do serial"*), vale dizer que ali `n=1`.
+
+**Menor conserto:** *"3 repeticoes por ponto no modo `redundante`; `n=1` no `ipc`"*.
+
+### 6. `menor` — a coluna *"serial (s)"* da secao 6.2 nao e `serial` na linha `13,3`
+
+A linha `13,3` da tabela de 6.2 traz `1,458 s` sob o rotulo `serial (s)`. Esse valor e a
+mediana de `redundante_w1_13_3`, e **nao existe nenhuma linha de modo `serial` para `13,3` em
+CSV nenhum** da entrega. As outras duas linhas da tabela (`17,3` e `11,4`) sao `serial` de
+verdade. A secao 6.1 declara corretamente o denominador (*"redundante `W=1`"*); e a tabela de
+6.2, que e a que carrega a comparacao entre escalas, que o rotula errado.
+
+**Menor conserto:** rotular a celula como `redundante W=1`, ou medir o `serial` de `13,3`.
+
+## Explicação rival
+
+**A alternativa mais barata que produz exatamente o `1,61x` observado:** a maquina tinha
+`40%` da CPU consumida por outros processos e `1 027 MB` de `24 280 MB` livres, e por isso
+entregou `2,11` nucleos efetivos aos `12` pedidos — enquanto o braco serial precisa de `1`
+nucleo e ~`36 MB`. A penalidade **nao e simetrica entre os dois bracos**, e e a razao entre
+eles que o criterio de morte mede.
+
+A entrega enuncia a simetria como premissa e nao a testa. Secao 3: *"Isto **nao** invalida as
+razoes medidas dentro desta sessao (numerador e denominador sofrem a mesma carga)"*. E a unica
+frase que sustenta o veredito causal, e ha quatro medicoes contra ela:
+
+1. **`0,818` nucleo no braco serial** (achado 1a). Se a carga fosse neutra, seria `~1,0`.
+2. **Duas rodadas seriais identicas de `17,3` na mesma sessao deram `53,683 s` e `65,524 s`** —
+   `22%` de dispersao entre execucoes do mesmo comando, dentro da janela em que se afirma carga
+   comum. A margem que separa o veredito do limiar e `24,1%`.
+3. **A degradacao cresce com o conjunto de trabalho, que e o que o paralelismo multiplica por
+   `W`.** Contra `RES-T-067` 10.3, congelada no bundle: `17,3` custou `48,64 s` la e
+   `53,68`-`65,52 s` hoje (`1,10`-`1,35x`), enquanto `11,4` — conjunto ~10x maior — custou
+   `362,06 s` em `T-068` e `1 626,20 s` hoje pelo **mesmo arquivo byte a byte** (`4,49x`). Item
+   maior, degradacao maior: assinatura de memoria, nao de algoritmo.
+4. **O mesmo ponto `p=11, m=4` ja tem quatro paredes registradas neste acervo**: `954,2 s`
+   (`RES-T-067` 10.3), `362,057 s` (`RES-T-068` l.447), `1 626,203 s` e `1 730,727 s` (hoje).
+   Banda de `4,78x` para a mesma computacao. `OP-349` ja media parte disso.
+
+**Foi excluida?** Nao. A entrega **mede** a carga (secao 3), **mede** a nao-reproducao do
+denominador (secao 5) e **mede** a concorrencia (a coluna `cpu_somada`), e ainda assim conclui
+pela causa algoritmica. Ela exclui um rival diferente e menor — *"a minha implementacao e o
+concorrente suboptimo"* —, e essa exclusao esta correta e sobrevive (`6,4%` contra o codigo de
+`T-068`). Mas o rival que importa nao e a implementacao do numerador: e a **maquina sob o
+numerador**, e ele fica de pe.
+
+**Sendo justo com o lado que nao tenho como fechar daqui:** `process_time` conta usuario+sistema,
+entao concorrencia baixa e compativel com duas causas — contencao externa de CPU (medida, item
+1) e espera por memoria com `W` copias da linha vivas. A segunda e propriedade do modo
+`redundante`, nao da alavanca, e e exatamente o que memoria compartilhada removeria — a rota
+que a entrega concede nao ter medido (achado 3). **Sob qualquer das duas, a conclusao *"a
+alavanca do bundle de T-068 secao 4.1 nao existe na pratica"* nao se segue.**
+
+## O que não caiu
+
+Tentei derrubar a entrega e a maior parte dela ficou de pe. Isto nao e endosso; e o que
+sobreviveu.
+
+- **O braco 2, e ele e a parte mais solida.** `T = 150 070 250` nas 26 linhas de CSV, em
+  `W = 1,2,3,4,6,8,12`, nos dois modos paralelos e nos tres pontos, com `diferenca_exata = 0`.
+  A corretude da distribuicao estridada esta demonstrada, e a leitura da entrega — *"a alavanca
+  funciona, so nao rende o prometido"* — e correta na primeira metade.
+- **O braco 1 dispara na letra do criterio.** `1,6111x < 2x` com 12 processos. O criterio nao
+  condicionou a maquina, e nao o reinterpreto agora: o achado 1 ataca a **causa concluida**,
+  nao o disparo.
+- **Os portoes de ground truth, e eles sao reais.** Recorrencia aditiva contra `math.comb` nas
+  `20 301` entradas com `n<=200`, `0` divergencias; `C(200,100)` com `v_13 = 2` por divisao
+  literal; `T_13(13^2)=6 084` e `T_13(13^3)=2 214 576` pelos tres modos. O portao 1 e
+  verificacao independente de verdade, nao auto-consistencia.
+- **A aritmetica publicada.** Recomputei as tres razoes de 4.1, os tres tetos de `2x`, os tres
+  excessos percentuais, o `4,4916x`/`3,8183x` da secao 5, o `3,63x` de CPU de `13,3` e as
+  medianas de todas as tabelas. Batem no digito.
+- **A exclusao do rival "minha implementacao e lenta".** O teste esta certo e e o teste certo:
+  rodar o codigo congelado de `T-068` na mesma janela. `6,4%` de parede e `3,9%` de CPU de
+  distancia. **A implementacao do executor esta limpa.**
+- **A honestidade da entrega sobre o proprio limite.** Secoes 3, 5 e 9 declaram a maquina nao
+  quiesciente, o `n=1` no denominador serial, a corroboracao que nao e replicacao, e recusam o
+  R3 por isso. O material que sustenta este parecer veio quase todo da propria entrega. O
+  defeito nao e ocultacao: e nao ter deixado a medicao alcancar a conclusao.
+- **A pergunta 10 do papel — selecao de fontes — passa limpa.** `bundle/prova-contexto.md` traz
+  `## Exclusoes` e `## Referencias nao resolvidas` **vazias**, `655 786 B` de `1 000 000`, e
+  `45` fontes incorporadas incluindo as duas que mais poderiam contrariar o resultado
+  (`RES-T-067` 10.3, com o `12x` sob teste, e `OP-349`, com a banda de calibracao). Nenhuma
+  exclusao para interrogar.
+- **A secao 7 mede `OP-337` de verdade.** `1,6012x` de CPU para cima contra `1,6111x` de parede
+  para baixo em `11,4`, e `3,63x` contra `1,95x` em `13,3`. Recomputados, corretos, e a entrega
+  se abstem de dar veredito sobre `OP-337`, corretamente.
+- **O modo `ipc`.** Nunca ganha do serial em `W` nenhum (`0,565x` a `0,683x`). A leitura literal
+  de 4.1 esta refutada, e essa refutacao nao depende de nenhum achado acima.
+- **O gate de tautologia (papel secao 3) nao se aplica**, e conferi antes de dispensa-lo: a
+  entrega nao promove formula fechada. `T_fechada` e usada como verdade tabelada, fora da regiao
+  cronometrada, e nenhum claim sobe de nivel aqui.
+- **Nada em `legacy/`.** Os `45` `sha256` do bundle seguem conferindo; o controle da secao 5 foi
+  rodado de copia fora do bundle, como a entrega declara.
+
+## Oportunidades
+
+Encaminhadas nesta rodada pelo protocolo de oportunidades. As duas primeiras vieram de
+`outbox/propostas.md` e foram confirmadas por mim como revisor; a terceira e a quarta sairam
+desta critica.
+
+- **`OP-439`** (`defeito`, `divergencia-nao-comparada`) — parede de outra sessao nao e
+  denominador: `fatoracao-literal.py`, byte a byte o mesmo, rodou `4,4916x` mais lento com todo
+  valor de conteudo identico. Proposta 1 do executor, confirmada.
+- **`OP-440`** (`defeito`, `nao-classificada`) — as tres agendas autonomas dividem uma maquina
+  de 12 nucleos e nenhuma tarefa de benchmark declara maquina quiesciente como pre-condicao.
+  Proposta 2 do executor, confirmada; acrescentei a ela a medicao de concorrencia efetiva do
+  achado 1, que e o numero que torna a contencao visivel sem instrumentacao nova.
+- **`OP-441`** (`defeito`, `residuo-de-conserto`) — `OP-378` segue `estado: aberta` e o portao
+  `congelamentoPesquisaAtivo` recusou a proposta 3 desta entrega, embora o evento `000008` de
+  `T-100` registre que o dono retirou o congelamento, que e o proprio criterio de morte de
+  `OP-378`. Eu **aceitei** a proposta 3 como revisor (`--aceitar 3`) e o portao a sobrepos.
+- **A proposta 3 do executor continua valendo e este parecer a reforca.** Ela pede medir se
+  memoria compartilhada ou build sem GIL levantam o teto — e o achado 1 mostra que o teto de
+  Amdahl da realizacao ja e `>= 7,49x`, de modo que a pergunta viavel deixou de ser *"da para
+  passar de `2x`?"* e passou a ser *"quanto do teto se alcanca numa maquina quiesciente?"*.
+  Quando `OP-441` for resolvida, a proposta entra na fila com essa motivacao mais forte.
+
+**Nao exijo experimento novo como condicao deste parecer** (papel secao 10). Os menores
+consertos dos achados 1 e 2 sao releitura dos CSV ja entregues e reescrita de escopo; os dos
+achados 3 a 6 sao correcoes de texto.
+
+## research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md
+
+---
+id: OP-623
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: RC-T-100 achados 3 a 6, reverificados por agente-2 em 2026-09-05 ao fechar o parecer
+papel_alvo: diretor
+criado_em: 2026-09-05
+atualizado_em: 2026-09-05
+---
+
+# OP-623 — o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)
+
+## Oportunidade
+
+O conserto de 2026-09-01 que encerrou `OP-444` tratou os dois achados `bloqueante` de
+`RC-T-100` e parou ali: reverificado em 2026-09-05 contra
+`research/tarefas/T-100/outbox/resultado.md`, os achados 3 (`maior`) a 6 (`menor`) do mesmo
+parecer estao **verbatim como foram apontados em 2026-08-26**, e cada um tem menor conserto
+de uma linha ja escrito no parecer.
+
+O que caiu, e conferi antes de afirmar o resto: a secao 6.2 hoje publica
+`cpu_somada / parede` (l.297-307), mede `0,818` nucleo no braco serial (l.310), calcula
+`f` por `M = (cpu_somada(12) - cpu_somada(1))/11` (l.314), declara o teto de Amdahl de
+`7,49x` e os `17,6%` alcancados (l.323-325), e a secao 10 le `f` **caindo** com `N`
+(`23,87% -> 3,49% -> 5,47%`, l.409-411). Achados 1 e 2 fechados.
+
+O que ficou de pe, por linha:
+
+| achado | severidade | onde | o que continua escrito |
+|---|---|---|---|
+| 3 | `maior` | l.81 | *"o `redundante` e a **forma mais forte** da alavanca sob este nivel A"*, contra a secao 9 e a proposta 3 da propria outbox, que dizem — corretamente — que os dois modos medidos sao os **extremos** e o meio (memoria compartilhada) nao foi medido |
+| 4 | `menor` | l.427-428 | *"(`m2_ec_psiE.cpp`, `m2_ec_detrended.cpp`, `zeros_LE_v2.cpp`), que aparecem em `REGISTRY.md` com paralelismo declarado"* — o bundle nao sustenta: `grep` dos tres nomes em `bundle/arquivos/` da **uma** ocorrencia, em `RES-T-065` l.577, e nenhuma em `REGISTRY.md` |
+| 5 | `menor` | l.237 | cabecalho *"(3 repeticoes por ponto)"* sobre a secao que inclui as quatro linhas `ipc` de `escala-13-3.csv`, todas com `repeticao,1` |
+| 6 | `menor` | l.267 | a tabela de 6.2 rotula `serial (s)` a celula `1,458` da linha `13,3`, que e mediana de `redundante_w1_13_3`; nao existe linha de modo `serial` para `13,3` em CSV nenhum da entrega |
+
+## Por que vale
+
+O achado 3 e o de peso: e ele que sustenta o **alcance** do veredito. Enquanto a l.81 disser
+*"forma mais forte"*, a entrega afirma ter medido o limite superior da alavanca, quando
+mediu um dos dois extremos e concede na secao 9 que o meio — a rota que a mecanica sugere —
+nao foi medido. Com os achados 1 e 2 consertados, essa e a ultima frase do documento que
+ainda diz mais do que a medicao permite, e o custo de deixa-la e que a secao 10 continua
+transportando esse alcance para tres frentes.
+
+O achado 4 e uma citacao a uma propriedade que a fonte nao tem, num documento que sera lido
+como acervo. Os achados 5 e 6 sao rotulos que descrevem errado o proprio denominador — o
+tipo de defeito que so aparece quando alguem tenta reproduzir e nao acha a linha `serial`
+de `13,3`.
+
+O que se perde ao nao fazer: `RC-T-100` foi resolvida em 2026-09-05 porque a **causa
+bloqueante** caiu. Se estes quatro nao forem registrados fora dela, morrem com o parecer —
+que e exatamente o modo de falha que a faixa de fechamento de parecer existe para nao criar.
+
+## Custo estimado
+
+Baixo, e nao exige experimento nem releitura de CSV: sao quatro edicoes de texto no mesmo
+arquivo, com o texto substituto ja escrito no *menor conserto* de cada achado de `RC-T-100`.
+Ordem de grandeza: uma rodada curta de `agente-cientifico`. O que a encarece um pouco e o
+rito, nao o trabalho — a entrega esta em tarefa que precisa ser reaberta pelo `diretor`
+antes de alguem poder edita-la.
+
+## Criterio de morte
+
+Falha se, aberto `research/tarefas/T-100/outbox/resultado.md` apos o conserto, qualquer uma
+das quatro medicoes abaixo ainda der positivo:
+
+1. `grep -n "forma mais forte" resultado.md` devolve linha;
+2. `grep -n "aparecem em .REGISTRY.md. com paralelismo declarado" resultado.md` devolve linha;
+3. a secao 6.1 declara `3 repeticoes por ponto` sem qualificar `n=1` para o modo `ipc`;
+4. a tabela da secao 6.2 rotula a celula `1,458` da linha `13,3` como `serial`.
+
+Falha tambem — e este braco importa — se o conserto **alterar numero, tabela ou veredito**:
+o escopo e rotulo e alcance de frase, e nenhum dos quatro achados toca medicao. Qualquer
+digito diferente entre a versao anterior e a posterior e defeito, nao conserto.
+
+## Busca de duplicata
+
+Buscado em `research/oportunidades/` por `RC-T-100`: devolve `OP-439`, `OP-440`, `OP-444` e
+esta. `OP-444` e a que cobre este parecer e esta `encerrada`, declarando no historico
+(entrada 3, 2026-09-01) exatamente o que consertou — *"Secoes 6.2 e 10 [...] cpu_somada/parede
+publicada, f recalculado, teto de Amdahl 7,49x"* —, isto e, os achados 1 e 2 e nada alem.
+`OP-439` e o denominador de outra sessao e `OP-440` e a maquina nao quiesciente; nenhuma das
+duas menciona os achados 3 a 6. Buscado tambem por `forma mais forte` em
+`research/oportunidades/*.md`: nenhuma ocorrencia. Sem duplicata.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-100/outbox/resultado.md
+
+---
+id: RES-T-100
+tipo_documento: investigacao.resultado
+estado_documental: final
+autoria: Guilherme Farias Lima
+tarefa_id: T-100
+papel: agente-cientifico
+ator: agente-1
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+---
+
+# T-100 — o paralelismo por linha do nivel A rende `1,61x` em 12 processos, nao `12x`, e o `2x` do criterio de morte nao e alcancado: o braco 1 DISPARA, o braco 2 nao
+
+**Estado de execucao: `falhou` pelo braco 1 do criterio de morte pre-registrado.**
+**Rigor alcancado: R2** (medicao replicada, com controle contemporaneo e portao de ground
+truth; nao sobe a R3 porque a maquina nao estava quiesciente — secao 3).
+
+Nao pratico a transicao terminal. As `instrucoes.md` do bundle mandam entregar em
+`resultado_entregue` declarando que a medicao disparou, e deixar o `revisor-critico`
+transicionar com `--por-criterio-de-morte`. Resultado negativo tambem passa por revisao.
+
+---
+
+## 1. Hipotese, predicao e criterio — pre-registrados no bundle
+
+Nao formulei hipotese nova: ela veio congelada em `tarefa.md` e em `bundle/instrucoes.md`,
+e eu a executo como esta. Reescrita na forma do papel secao 2:
+
+- **Hipotese:** se a extracao de `v_p` das `n+1` entradas de uma linha de Pascal ja montada
+  for distribuida entre 12 processos, entao a parede do nivel A cai por pelo menos `2x`,
+  porque essa extracao (uma divisao de inteiro grande por entrada) e o custo dominante e
+  nao e sequencial em `n` — so a **montagem** da linha e.
+- **Predicao:** ao rodar `p=11, m=4` com 12 processos, espera-se parede `<= 181,029 s`
+  contra a rodada serial de `362,057 s` de `T-068`, com `T` identico a `150 070 250`.
+- **Criterio de sucesso:** apoiada se o speedup de parede em 12 processos for `>= 2x`.
+- **Criterio de morte (dois bracos, verbatim de `tarefa.md`):**
+  - **braco 1** — *"falha se o speedup medido ficar abaixo de 2x com 12 processos (o custo
+    sequencial da recorrencia aditiva de Pascal domina e a alavanca do bundle de T-068
+    secao 4.1 nao existe na pratica)"*;
+  - **braco 2** — *"falha tambem se qualquer rodada paralela devolver T diferente do T
+    serial 150 070 250, caso em que o resultado e o T divergente e o numero de processos
+    que o produziu"*.
+- **Rigor pretendido:** R2.
+
+O criterio estava escrito antes de eu ver qualquer numero: esta em
+`research/tarefas/T-100/tarefa.md`, congelado em `bundle/tarefa.md`
+(`tarefa_sha256: 0093b59b55860f4aa6ec9c4ebdf050c2db7c688782bb8f5ff31faea9722ae48d`,
+`tarefa_contrato_sha256: b948013deef0373997e61186e4e414155969fc4bf6dd374b4cd5d306833a9a88`),
+criado em `2026-08-21T22:33:39.785Z` — cinco dias antes desta rodada.
+
+**Aceite (papel secao 1).** Conferi o digest antes de tocar em dado: recomputei `sha256` das
+45 fontes da tabela de `prova-contexto.md` contra as copias em `bundle/arquivos/`
+— **45 de 45 conferem, 0 divergentes, 0 ausentes** — e `sha256(bundle/contexto.md) =
+488695106f1a781de084f39be241a3e848a1f6127186142cb374ad3bfa418d74`, identico ao
+`contexto_sha256` declarado no cabecalho de `prova-contexto.md`. Objetivo unico, criterio de
+morte presente, `outbox` declarada, 0 exclusoes e 0 referencias nao resolvidas no manifesto.
+Aceito.
+
+---
+
+## 2. O que foi implementado, e por que sao dois modos e nao um
+
+`outbox/codigo/paralelo.py`. O nivel A e preservado palavra por palavra: cada `C(n,k)` e
+montado por **recorrencia aditiva de Pascal** (`row = [1, *map(add, row, islice(row,1,None)), 1]`,
+o inteiro grande e formado de fato) e `v_p` sai da **divisao sucessiva desse inteiro** por `p`
+ate o resto ser nao nulo. Nada usa `V(n)-V(k)-V(n-k)`, nem `(n+1)V(n)-2 sum V(k)`, nem carries
+de Kummer, nem `min` sobre fatores da base.
+
+A rotina de extracao (`extrai`) e **byte a byte a mesma nos tres modos**, de proposito: assim a
+comparacao de tempo mede a distribuicao, e nao duas aritmeticas diferentes.
+
+| modo | quem monta a linha | quem extrai | o que paga |
+|---|---|---|---|
+| `serial` | o proprio processo | o proprio processo | nada (denominador) |
+| `ipc` | so o mestre | `W` trabalhadores | serializar cada inteiro grande para os filhos |
+| `redundante` | **cada** trabalhador monta a mesma linha | cada um extrai a fatia `k ≡ w (mod W)` | montagem duplicada `W` vezes; zero IPC por entrada |
+
+Medi os dois porque medir so o `ipc` seria benchmark injusto (papel secao 5: *concorrente
+suboptimo* e uma das quatro causas a descartar antes de documentar). O `redundante` e a
+**forma mais forte** da alavanca sob este nivel A: se ela nao alcanca `2x` ali, nao alcanca
+em lugar nenhum sem mudar o nivel. Todo o veredito abaixo usa o `redundante` — o modo que
+**favorece** a hipotese.
+
+A fatia e **estridada** (`k, k+W, k+2W, ...`), nao contigua em blocos: as entradas do meio da
+linha sao as maiores, e um corte em blocos produziria desbalanceamento de carga que nada tem
+a ver com a alavanca.
+
+---
+
+## 3. Ground truth primeiro, e o estado da maquina
+
+**Portoes, antes de qualquer medicao** (`python outbox/codigo/paralelo.py portoes`, papel
+secao 3). Nao ha tabela de `pi(x)`/`psi(x)` neste objeto; o valor tabelado do nivel A e
+`T_p(p^m)`:
+
+| portao | o que confere | resultado |
+|---|---|---|
+| 1 | recorrencia aditiva contra `math.comb`, **todas** as `20 301` entradas com `n<=200` | `0` divergencias — PASSOU |
+| 2 | extracao literal: `C(200,100)` inteiro completo, 3 passos de divisao, `v_13 = 2` | PASSOU |
+| 3 | `T_13(13^2) = 6 084` e `T_13(13^3) = 2 214 576` pelos **tres** modos | `1` valor distinto por ponto — PASSOU |
+
+Nenhum resultado deste arquivo valeria se qualquer um falhasse.
+
+**O estado da maquina, e ele nao e neutro.** Medido com
+`Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor` e `Win32_OperatingSystem`, as
+`2026-08-26T06:44Z`, no meio da bateria:
+
+```
+%CPU total: 40
+RAM livre MB: 1027 de 24280
+```
+
+**A maquina estava a 40% de CPU e com 1,0 GB livre de 24 GB antes de eu iniciar qualquer
+rodada.** `Get-Process` lista oito processos `claude` entre os de maior CPU acumulada — o
+proprio fluxo autonomo roda tres agentes na mesma maquina. Isto **nao** invalida as razoes
+medidas dentro desta sessao (numerador e denominador sofrem a mesma carga), mas invalida
+qualquer comparacao com parede registrada em outro dia, e e o que a secao 5 mede.
+
+**Ambiente** (impresso por toda rodada): CPython `3.14.7`, `Windows-11-10.0.26200-SP0`,
+`os.cpu_count() = 12`, `multiprocessing` start method `spawn`, `sys.flags.optimize = 0`,
+sem `-O`. Execucao deterministica: nao ha semente, nao ha dado sintetico nem aleatorio, e
+por isso o piso de 20 seeds do papel secao 4 nao se aplica — o que se replica aqui e o
+**tempo**, e ele esta replicado onde o custo permitiu.
+
+---
+
+## 4. O alvo: `p=11, m=4`, 12 processos
+
+`N = 14 641`, `107 186 761` coeficientes, `257 257 011` divisoes realizadas (contador
+nomeado, `OP-152`). Toda linha abaixo saiu de `outbox/codigo/paralelo.py` e esta em
+`outbox/tabelas/alvo-11-4.csv`, uma linha por repeticao.
+
+| rodada | modo | proc | `T` medido | parede (s) | CPU somada (s) |
+|---|---|---:|---:|---:|---:|
+| esta sessao, rep 1 | `serial` | 1 | **150 070 250** | 1 730,727 | 1 416,000 |
+| esta sessao, rep 1 | `redundante` | 12 | **150 070 250** | 1 089,087 | 2 267,844 |
+| esta sessao, rep 2 | `redundante` | 12 | **150 070 250** | 1 059,463 | 2 266,750 |
+| **controle**: `fatoracao-literal.py` de `T-068`, congelado, rodado hoje | `serial` | 1 | **150 070 250** | 1 626,203 | 1 363,438 |
+| `T-068` publicado (`RES-T-068` l.447) | `serial` | 1 | 150 070 250 | 362,057 | 357,078 |
+
+`diferenca_exata = 0` em todas. `max_v = 3` e `coef_com_v_positivo = 88 212 025` em todas —
+identicos aos de `T-068`. `entradas_invalidas = 0`.
+
+Mediana da parede paralela em 12 processos: **`1 074,275 s`** (n=2, `max/min = 1,028x`).
+
+### 4.1 Braco 1 — DISPARA, sob os tres denominadores possiveis
+
+Razoes recomputadas dos tempos acima por `outbox/codigo/derivadas.py`, que nao mede nada:
+so le os CSV e divide.
+
+| denominador | parede (s) | speedup contra `1 074,275 s` | `>= 2x`? |
+|---|---:|---:|---|
+| (a) **mesma implementacao, mesma sessao** | 1 730,727 | `1 730,727 / 1 074,275 =` **`1,6111x`** | **nao** |
+| (b) codigo de `T-068`, congelado, rodado hoje | 1 626,203 | `1 626,203 / 1 074,275 =` **`1,5138x`** | **nao** |
+| (c) **denominador pre-registrado** (`T-068`, 21/ago) | 362,057 | `362,057 / 1 074,275 =` **`0,3370x`** | **nao** |
+
+Para alcancar `2x`, a parede paralela teria de cair a `865,364 s` sob (a), a `813,101 s` sob
+(b) ou a `181,029 s` sob (c). O medido excede esses tetos por `24,1%`, `32,1%` e `493,4%`.
+
+**A margem contra a variabilidade.** O numerador paralelo replicou com `max/min = 1,028x`. O
+denominador (a) tem `n=1`, mas e corroborado por (b), que e uma implementacao independente
+medida na mesma janela e da o **mesmo lado** do limiar. Para o braco 1 nao disparar sob (a),
+a parede serial teria de ser `>= 2 148,550 s` — `24,1%` acima do que duas implementacoes
+distintas mediram hoje. Nao e excluido, e por isso o rigor fica em R2, mas a leitura
+conservadora e que o `2x` nao foi alcancado.
+
+### 4.2 Braco 2 — NAO dispara
+
+`T = 150 070 250` em **todas** as rodadas paralelas, em todo `W` testado
+(`1, 2, 3, 4, 6, 8, 12`), nos dois modos paralelos, e nos dois pontos auxiliares. Nenhum `T`
+divergente foi produzido; nao ha, portanto, "o `T` divergente e o numero de processos que o
+produziu" a reportar. A corretude da distribuicao esta demonstrada; **e so a promessa de
+tempo que cai.**
+
+Esta separacao e o valor central da entrega: a alavanca **funciona** — ela so **nao rende o
+que foi afirmado**.
+
+---
+
+## 5. Anomalia, reportada antes de interpretada: o denominador pre-registrado nao reproduz
+
+**O que era esperado.** Que `362,057 s` fosse uma propriedade do codigo de `T-068` no ponto
+`p=11, m=4`, reutilizavel como denominador cinco dias depois. O criterio de morte foi escrito
+sobre essa premissa.
+
+**O que foi observado.** Copiei `fatoracao-literal.py` do bundle para fora do bundle (sem
+tocar no congelado: `sha256` do original e da copia sao ambos
+`52fe26f46afe0e3bf2355da808bbd14b5f214ddf170fcd87b7b523cc8ab02b71`, identico ao registrado
+no manifesto) e rodei `portao5` sem alterar um byte. Saida:
+
+```
+parede = 1626.203 s   cpu = 1363.438 s   6.5912e+04 coef/s
+T_medido = 150070250   diferenca_exata = 0   max_v = 3   coef_com_v_positivo = 88212025
+PORTAO 5: PASSOU
+```
+
+**Todo valor de conteudo e identico ao de `T-068`. So o tempo nao e:**
+`1 626,203 / 362,057 = 4,4916x` de parede, `1 363,438 / 357,078 = 3,8183x` de CPU.
+
+**Por que e estranho.** O mesmo arquivo, no mesmo ponto, na mesma maquina, sob o mesmo
+interpretador, e `4,49x` mais lento. O numero `362,057 s` nao autentica o codigo: autentica
+o **estado da maquina** em `2026-08-21`.
+
+**O teste que distingue bug de fenomeno, e ele foi feito.** Se a lentidao fosse da *minha*
+implementacao, o codigo de `T-068` teria rodado rapido hoje. Rodou lento tambem. E, medidos
+lado a lado na mesma janela, os dois estao a `6,4%` de distancia:
+
+```
+parede  1730,727 / 1626,203 = 1,0643x
+cpu     1416,000 / 1363,438 = 1,0386x
+```
+
+Logo: a minha implementacao **nao** e o concorrente suboptimo — o custo extra dela e `6,4%`
+de parede, e nao os `378%` observados contra o numero publicado. **A carga da maquina
+responde por essencialmente toda a diferenca.**
+
+**A consequencia para o veredito, e ela e explicita.** O braco 1 do criterio, lido ao pe da
+letra (denominador (c)), compara uma parede medida hoje contra uma parede medida em outro dia
+— e isso mede estado de maquina, nao paralelismo. **Eu declaro o disparo pela leitura (a)**,
+que e a unica que isola a alavanca, e registro que (b) e (c) dao o mesmo veredito. As tres
+concordam; se discordassem, eu teria de bloquear a tarefa em vez de decidir sozinho qual vale.
+
+Isto e a mesma anatomia que `OP-349` ja registra contra a banda `870,1 s`–`954,2 s` de
+`T-068`, e generaliza: **nao e a banda que nao discrimina; e o tempo de parede que nao e
+comparavel entre sessoes nesta maquina.** Proponho a oportunidade correspondente na secao 8.
+
+**Segunda anomalia, menor, mesma familia.** O modo `ipc` em `p=13, m=3, W=4` mediu `8,222 s`
+dentro do comando `portoes` e `2,316 s` no comando `bench` dedicado — `3,55x` para uma
+execucao deterministica identica. Registro sem interpretar; e consistente com o `2,20x` que
+`OP-402` mede sobre `verificacao-kummer-estendida.py`.
+
+---
+
+## 6. Por que a alavanca nao rende: a montagem nao e paralelizavel, e ela nao e pequena
+
+### 6.1 A curva de escala em `p=13, m=3` (3 repeticoes por ponto)
+
+Denominador: `redundante W=1`, mediana `1,458 s`. Fonte: `outbox/tabelas/escala-13-3.csv`.
+
+| modo | `W` | min (s) | mediana (s) | max (s) | speedup |
+|---|---:|---:|---:|---:|---:|
+| `redundante` | 1 | 1,424 | 1,458 | 1,482 | `1,0000x` |
+| `redundante` | 2 | 0,890 | 0,938 | 1,148 | `1,5544x` |
+| `redundante` | 3 | 0,656 | 0,672 | 0,676 | `2,1696x` |
+| `redundante` | 4 | 0,580 | 0,594 | 0,653 | **`2,4545x`** |
+| `redundante` | 6 | 0,579 | 0,624 | 0,688 | `2,3365x` |
+| `redundante` | 8 | 0,626 | 0,631 | 0,638 | `2,3106x` |
+| `redundante` | 12 | 0,736 | 0,747 | 0,810 | `1,9518x` |
+| `ipc` | 2 | 2,581 | 2,581 | 2,581 | `0,5649x` |
+| `ipc` | 4 | 2,316 | 2,316 | 2,316 | `0,6295x` |
+| `ipc` | 8 | 2,179 | 2,179 | 2,179 | `0,6691x` |
+| `ipc` | 12 | 2,134 | 2,134 | 2,134 | `0,6832x` |
+
+Duas leituras:
+
+1. **O `ipc` nunca ganha do serial.** Em nenhum `W`. Serializar o inteiro grande para o filho
+   custa mais que dividi-lo. A leitura literal de `4.1` — *um montador, `W` extratores* — e a
+   pior realizacao possivel da alavanca.
+2. **O `redundante` satura em `W=4` (`2,45x`) e PIORA de `W=6` em diante.** Em `W=12` ja
+   perdeu para `W=3`. A curva nao e a de Amdahl com fracao serial fixa: e a de Amdahl **mais**
+   um termo que cresce com `W`, porque cada processo monta a linha inteira e o conjunto de
+   trabalho total e multiplicado por `W`.
+
+### 6.2 O speedup em 12 processos cai com o tamanho da linha
+
+| `p,m` | `N` | coeficientes | serial (s) | `W=12` (s) | speedup |
+|---|---:|---:|---:|---:|---:|
+| `13,3` | 2 197 | 2 414 503 | 1,458 | 0,747 | `1,9518x` |
+| `17,3` | 4 913 | 12 071 241 | 59,603 | 20,901 | **`2,8516x`** |
+| `11,4` | **14 641** | 107 186 761 | 1 730,727 | 1 074,275 | **`1,6111x`** |
+
+Em `13,3` o `1,95x` e piso artificial: a rodada inteira dura `1,4 s` e o start-up do pool
+(`spawn`, ~`0,3 s`) come `20%` dela. O ponto limpo do meio e `17,3`, com `2,85x` e
+repeticoes (`n=2` de cada lado; serial `min 53,683 / max 65,524`, paralelo
+`min 20,659 / max 21,144`).
+
+**E aqui esta o achado que importa para o acervo: a alavanca vai na direcao errada.** Ela
+rende `2,85x` em `N=4 913` e **`1,61x` em `N=14 641`** — cai `43%` quando a linha triplica.
+A causa e estrutural e mensuravel: em `p=11, m=4` a maior entrada `C(14640,7320)` tem
+~`14 640` bits (~`1 830 B`), o conjunto de trabalho de **um** processo e ~2 linhas (~`36 MB`),
+e com 12 processos isso e ~`430 MB` de linhas vivas simultaneas — numa maquina com `1,0 GB`
+livre. O trabalho por entrada cresce com `N`, mas o custo de manter `W` copias da linha
+cresce junto, e o segundo vence.
+
+**A extrapolacao que isso proibe.** `RES-T-067` 10.3 usa o `12x` para trazer `p=17, m=4`
+(`N = 83 521`, `3 487 920 481` coeficientes) *"para a casa da hora"*. Os alvos nao alcancados
+tem `N` **maior** que o `N = 14 641` onde eu medi `1,61x`, e a serie medida e decrescente
+nessa direcao. Nao meco `p=17, m=4` e nao afirmo o valor la; afirmo que **a serie medida nao
+autoriza usar `12x`, nem `2x`, como fator de reducao para `N > 14 641`** — e que o piso de
+`1,40 h` de `RES-T-067` 10.3, dividido por `12`, e uma conta sem lastro medido.
+
+**Correcao datada de 2026-09-01 (`OP-444`, sobre os achados 1 e 2 bloqueantes de
+`RC-T-100`) — a causa acima e a direcao de `f` estao erradas; a proibicao de extrapolar
+sobrevive, por outro motivo.** Nao apago o texto acima (`AGENTS.md` §2.4): ele fica como
+registro do que a entrega concluiu primeiro. O que segue e releitura dos mesmos CSV, sem
+experimento novo, usando a coluna `segundos_cpu_somada` que os proprios arquivos ja trazem.
+
+*A tabela que faltava, calculada dos CSV publicados:*
+
+| `p,m` | `N` | modo | parede (s) | `cpu_somada` (s) | nucleos efetivos |
+|---|---:|---|---:|---:|---:|
+| `11,4` | 14 641 | serial | 1 730,727 | 1 416,000 | `0,818` |
+| `11,4` | 14 641 | redundante `W=12` | 1 074,275 | 2 267,297 | `2,111` |
+| `17,3` | 4 913 | serial | 59,604 | 48,125 | `0,807` |
+| `17,3` | 4 913 | redundante `W=12` | 20,902 | 66,594 | `3,186` |
+| `13,3` | 2 197 | redundante `W=1` | 1,458 | 1,297 | `0,890` |
+| `13,3` | 2 197 | redundante `W=12` | 0,747 | 4,703 | `6,296` |
+
+**(a) Ate o braco serial ficou fora da CPU** — `0,818` nucleo em `11,4` — e nao ha realizacao
+paralela nesse braco. Isso e contencao externa medida no proprio denominador, nao efeito do
+algoritmo.
+
+**(b) `f`, calculado por `M = (cpu_somada(12) - cpu_somada(1))/11` e `E = cpu_somada(1) - M`,
+NAO cresce com `N`: cai.** `f` = `23,87%` (`N=2 197`), `3,49%` (`N=4 913`), `5,47%`
+(`N=14 641`, recalculo aqui: `M = (2267,297-1416,000)/11 = 77,391 s`,
+`E = 1416,000-77,391 = 1338,609 s`, `f = 77,391/1416,000 = 5,47%`). O maior `f` esta no
+**menor** `N` — o oposto do que a secao acima afirma. A leitura original tirou `f` do
+speedup de **parede**, que confunde `f` com disponibilidade de nucleo; lida da CPU, o sinal
+inverte, porque a extracao custa `divmod` sobre inteiros de `O(N)` bits e cresce com `N`
+mais rapido que as somas da montagem (`E/M` cresce, `f = M/(M+E)` cai).
+
+**(c) O teto de Amdahl da propria realizacao em `W=12`, no alvo, e
+`1/(f+(1-f)/12) = 1/(0,0547+0,9453/12) = 7,49x`.** Nao `2x`, e muito menos o `1,61x` medido. **A realizacao alcancou `17,6%` do proprio teto de
+Amdahl numa maquina que entregou `2,11` dos `12` nucleos pedidos.** Os `5,9x` que faltam nao
+estao em `f` — estao nos `9,9` nucleos que a maquina nao entregou. `M` acima esta
+superestimado (`islice(row, w, None, W)` faz cada trabalhador percorrer as `n+1` entradas da
+linha para descartar `11/12` delas, custo de realizacao e nao de montagem), o que torna o
+teto um **piso**: o teto real e maior ainda.
+
+**O que de fato cai com `N` e a fracao do proprio teto alcancada** (`52,5% -> 26,6% ->
+17,6%`), assinatura de pressao de memoria (`W` copias da linha, ~`430 MB` em `11,4`, contra
+`1 027 MB` livres na sessao) — propriedade do modo `redundante` sob esta maquina, nao do
+nivel A nem da alavanca em si.
+
+**A proibicao de extrapolar sobrevive, mas nao pela causa escrita acima.** Nao e que `f`
+cresca com o item — cai. E que a serie medida nao isola a alavanca da disponibilidade de
+nucleo: `1,61x` e um numero de maquina em `2,11` nucleos efetivos, nao de algoritmo em
+`12`. Ate se medir em maquina quiescente (fora do escopo deste conserto, ver `OP-440`), a
+pergunta viavel deixou de ser *"da para passar de `2x`?"* — o teto ja e `>= 7,49x` — e
+passou a ser *"quanto do teto se alcanca numa maquina quiesciente?"*.
+
+---
+
+## 7. As duas leituras de "horas de CPU" divergem, e agora com numero
+
+`OP-337` afirma que o paralelismo *empurra a metrica de CPU para cima enquanto divide a
+parede*, e que as duas leituras dao vereditos opostos. Ate hoje era previsao com um `+30%`
+suposto. Medido, em `p=11, m=4`:
+
+| leitura | serial | `redundante W=12` | efeito |
+|---|---:|---:|---|
+| (a) parede | `1 730,727 s` | `1 074,275 s` | **dividida por `1,6111x`** |
+| (b) CPU somada | `1 416,000 s` | `2 267,297 s` | **multiplicada por `1,6012x`** |
+
+E em `p=13, m=3` o efeito e mais bruto: CPU somada vai de `1,297 s` (`W=1`) a `4,703 s`
+(`W=12`) — `3,63x` — enquanto a parede so cai `1,95x`.
+
+O `+30%` de sobrecarga que `OP-337` supoe e otimista por um fator de 2 no modo `redundante`,
+porque ali a sobrecarga nao e sincronizacao: e a montagem inteira da linha, feita `W` vezes.
+A tabela de vereditos opostos de `OP-337` continua valida e a faixa de divergencia e **mais
+larga** do que ela estima. Nao promovo isso a veredito sobre `OP-337` — nao e minha tarefa
+—, registro a medicao.
+
+---
+
+## 8. Propostas
+
+Escritas em `outbox/propostas.md`. Nao as julgo nem as crio: quem cria e o revisor, ao
+confirmar. Sao duas oportunidades e uma tarefa; a tarefa leva criterio de morte.
+
+---
+
+## 9. Limitacoes e o que ficou fora do escopo
+
+- **A maquina nao estava quiesciente** (`40%` de CPU, `1,0 GB` livres de `24 GB`). As razoes
+  intra-sessao sao validas; os valores absolutos de parede nao sao comparaveis com os de
+  outras sessoes. E por isso que o rigor fica em **R2** e nao sobe.
+- **`n=1` no denominador serial de `p=11, m=4`.** Cada repeticao custa ~29 min de parede.
+  Corroborei com uma implementacao independente (o codigo congelado de `T-068`) na mesma
+  janela, em vez de repetir a minha; e corroboracao, nao replicacao.
+- **Nao medi `p=13, m=4` nem `p=17, m=4`.** Fora do objetivo unico, que nomeia `p=11, m=4`.
+  A secao 6.2 diz o que a serie medida **nao** autoriza extrapolar, e nao afirma valor la.
+- **Nao testei paralelismo por thread** (build sem GIL, PEP 703). O interpretador desta
+  maquina e o padrao, com GIL, e `divmod` de inteiro grande o segura. E a proposta 3.
+- **Nao testei memoria compartilhada** para eliminar a duplicacao da montagem — os dois modos
+  medidos sao os extremos do espectro (IPC total, duplicacao total), e o meio nao foi medido.
+- **Nao promovo claim, e nao integro esta entrega.** O veredito de merito e do
+  `revisor-critico`; a transicao terminal por criterio de morte tambem.
+- Nao escrevi em `legacy/` nem fora de `outbox/`. O bundle nao foi alterado: os `sha256` das
+  45 fontes seguem conferindo.
+
+---
+
+## 10. A estrutura abstrata se aplica a outra frente?
+
+**Sim.**
+
+**A estrutura abstrata.** *Uma alavanca de paralelismo e cotada pelo numero de unidades de
+execucao (`12` processos → `12x`) quando a parte sequencial do algoritmo nao pode ser
+compartilhada, e portanto tem de ser ou transmitida (custo de IPC por item) ou refeita por
+trabalhador (custo de duplicacao × `W`). O ganho real e limitado por `1/f`, com `f` a fracao
+irredutivel, e — a diferenca que este resultado acrescenta — `f` **cresce com o tamanho do
+item**, de modo que a curva de speedup contra o tamanho do problema tem maximo interior e
+**decresce** exatamente na faixa onde a alavanca foi invocada como solucao.*
+
+**Correcao datada de 2026-09-01 (`OP-444`):** a frase acima erra a direcao de `f`, pela mesma
+causa corrigida na secao 6.2 — `f` foi lido do speedup de parede, que confunde `f` com
+disponibilidade de nucleo. Lido de `cpu_somada`, `f` **cai** com `N` (`23,87% -> 3,49% ->
+5,47%`), nao cresce. O que de fato cai com `N`, e sustenta o maximo interior observado na
+curva de parede, e a **fracao do teto de Amdahl alcancada** (`52,5% -> 26,6% -> 17,6%`),
+assinatura de pressao de memoria (`W` copias da linha vivas contra a RAM livre da sessao) e
+nao da recorrencia em si. A estrutura abstrata precisa ser lida assim: *"o ganho real e
+limitado por `1/f` com `f` decrescente, e a fracao desse teto que a maquina entrega cai com o
+tamanho do item porque o conjunto de trabalho (`W` copias) cresce junto"* — nao *"`f`
+cresce"*. As tres frentes candidatas abaixo herdam essa correcao onde citam `f` crescente.
+
+**Frentes candidatas neste acervo, e o que cada uma tem em comum com esta:**
+
+1. **Qualquer alvo do nivel A com `N > 14 641`** (`p=13,m=4`; `p=17,m=4`; `p=19,m=4`;
+   `p=13,m=5`, todos listados em `RES-T-067` 10.3). Mesma recorrencia, mesmo `f`, itens
+   maiores. **Custo real de testar:** o piso e o proprio tempo serial do alvo — `>= 1,4 h`
+   para `p=13,m=4`, `>= 12 h` para `p=17,m=4` (`RES-T-067` 10.3). **Risco de falsa
+   analogia: baixo** — e o mesmo codigo, mesmo nivel, so muda `N`. O que pode quebrar a
+   analogia e a maquina: com mais RAM livre o termo de duplicacao encolhe e o maximo interior
+   desloca para `N` maior.
+2. **Os motores de curva eliptica do legado** (`m2_ec_psiE.cpp`, `m2_ec_detrended.cpp`,
+   `zeros_LE_v2.cpp`), que aparecem em `REGISTRY.md` com paralelismo declarado. **Custo real
+   de testar:** alto — sao C++, fora do bundle, e exigiriam montagem propria. **Risco de
+   falsa analogia: alto** — ali o item por trabalhador e um primo `p`, de tamanho ~constante,
+   e o `f` que cresce com o item pode simplesmente nao existir. A estrutura so transfere se a
+   parte sequencial for proporcional ao item, e isso precisa ser medido antes, nao assumido.
+3. **Toda tarefa cujo orcamento de tempo foi escrito dividindo um piso serial por um fator de
+   paralelismo nao medido.** Aqui a transferencia nao e do mecanismo, e do **defeito de
+   metodo**: `RES-T-067` 10.3 e `OP-337` fazem exatamente essa conta. **Custo real de
+   testar: baixo** — e varredura documental, nao experimento. **Risco de falsa analogia:
+   baixo**, porque o que transfere e a exigencia de lastro, nao o valor `1,61x`.
+
+**Transferencia gera hipotese, nao prova.** Nada acima esta medido fora de `p=11, m=4`,
+`p=13, m=3` e `p=17, m=3`, e o `1,61x` e desses pontos e desta maquina.
+
+---
+
+## 11. Como reproduzir
+
+Da pasta `research/tarefas/T-100`:
+
+```
+python outbox/codigo/paralelo.py portoes
+python outbox/codigo/paralelo.py bench --p 11 --m 4 --modo serial     --workers 1  --repeticoes 1 --csv outbox/tabelas/alvo-11-4.csv
+python outbox/codigo/paralelo.py bench --p 11 --m 4 --modo redundante --workers 12 --repeticoes 2 --csv outbox/tabelas/alvo-11-4.csv
+python outbox/codigo/paralelo.py bench --p 17 --m 3 --modo serial     --workers 1  --repeticoes 2 --csv outbox/tabelas/escala-17-3.csv
+python outbox/codigo/paralelo.py bench --p 17 --m 3 --modo redundante --workers 12 --repeticoes 2 --csv outbox/tabelas/escala-17-3.csv
+python outbox/codigo/derivadas.py
+```
+
+O controle da secao 5 e `fatoracao-literal.py portao5` executado **de uma copia fora do
+bundle** — o script grava `fatoracao-literal.csv` e `progresso.csv` ao lado de si mesmo, e
+roda-lo de dentro de `bundle/arquivos/` teria escrito no congelado e quebrado o digest.
+Conferi que a copia e byte a byte identica por `sha256` antes de executar.
+
+Artefatos: `outbox/codigo/paralelo.py`, `outbox/codigo/derivadas.py`,
+`outbox/tabelas/alvo-11-4.csv`, `outbox/tabelas/escala-13-3.csv`,
+`outbox/tabelas/escala-17-3.csv`, `outbox/tabelas/derivadas.txt`, `outbox/propostas.md`.
+
+## research/tarefas/T-100/outbox/tabelas/escala-13-3.csv
+
+rotulo,base,m,N,coeficientes,modo,processos,repeticao,T_medido,diferenca_exata,diferenca_e_zero,max_v,coef_com_v_positivo,segundos_parede,segundos_cpu_mestre,segundos_cpu_somada,coef_por_segundo
+redundante_w1_13_3,13,3,2197,2414503,redundante,1,1,2214576,0,True,2,1660932,1.482,0.047,1.297,1.6294e+06
+redundante_w1_13_3,13,3,2197,2414503,redundante,1,2,2214576,0,True,2,1660932,1.424,0.000,1.297,1.6952e+06
+redundante_w1_13_3,13,3,2197,2414503,redundante,1,3,2214576,0,True,2,1660932,1.458,0.000,1.328,1.6557e+06
+redundante_w2_13_3,13,3,2197,2414503,redundante,2,1,2214576,0,True,2,1660932,1.148,0.094,1.438,2.1035e+06
+redundante_w2_13_3,13,3,2197,2414503,redundante,2,2,2214576,0,True,2,1660932,0.890,0.016,1.406,2.7143e+06
+redundante_w2_13_3,13,3,2197,2414503,redundante,2,3,2214576,0,True,2,1660932,0.938,0.016,1.391,2.5746e+06
+redundante_w3_13_3,13,3,2197,2414503,redundante,3,1,2214576,0,True,2,1660932,0.676,0.047,1.547,3.5717e+06
+redundante_w3_13_3,13,3,2197,2414503,redundante,3,2,2214576,0,True,2,1660932,0.672,0.000,1.531,3.5904e+06
+redundante_w3_13_3,13,3,2197,2414503,redundante,3,3,2214576,0,True,2,1660932,0.656,0.016,1.516,3.6793e+06
+redundante_w4_13_3,13,3,2197,2414503,redundante,4,1,2214576,0,True,2,1660932,0.653,0.047,1.688,3.6989e+06
+redundante_w4_13_3,13,3,2197,2414503,redundante,4,2,2214576,0,True,2,1660932,0.580,0.016,1.609,4.1655e+06
+redundante_w4_13_3,13,3,2197,2414503,redundante,4,3,2214576,0,True,2,1660932,0.594,0.031,1.641,4.0616e+06
+redundante_w6_13_3,13,3,2197,2414503,redundante,6,1,2214576,0,True,2,1660932,0.624,0.031,2.250,3.8675e+06
+redundante_w6_13_3,13,3,2197,2414503,redundante,6,2,2214576,0,True,2,1660932,0.688,0.047,2.266,3.5092e+06
+redundante_w6_13_3,13,3,2197,2414503,redundante,6,3,2214576,0,True,2,1660932,0.579,0.016,2.344,4.1714e+06
+redundante_w8_13_3,13,3,2197,2414503,redundante,8,1,2214576,0,True,2,1660932,0.638,0.047,3.047,3.7835e+06
+redundante_w8_13_3,13,3,2197,2414503,redundante,8,2,2214576,0,True,2,1660932,0.631,0.031,3.062,3.8284e+06
+redundante_w8_13_3,13,3,2197,2414503,redundante,8,3,2214576,0,True,2,1660932,0.626,0.047,3.078,3.8562e+06
+redundante_w12_13_3,13,3,2197,2414503,redundante,12,1,2214576,0,True,2,1660932,0.810,0.078,4.703,2.9798e+06
+redundante_w12_13_3,13,3,2197,2414503,redundante,12,2,2214576,0,True,2,1660932,0.736,0.016,4.656,3.2788e+06
+redundante_w12_13_3,13,3,2197,2414503,redundante,12,3,2214576,0,True,2,1660932,0.747,0.000,4.703,3.2319e+06
+ipc_w2_13_3,13,3,2197,2414503,ipc,2,1,2214576,0,True,2,1660932,2.581,1.578,,9.3565e+05
+ipc_w4_13_3,13,3,2197,2414503,ipc,4,1,2214576,0,True,2,1660932,2.316,1.625,,1.0426e+06
+ipc_w8_13_3,13,3,2197,2414503,ipc,8,1,2214576,0,True,2,1660932,2.179,1.766,,1.1078e+06
+ipc_w12_13_3,13,3,2197,2414503,ipc,12,1,2214576,0,True,2,1660932,2.134,1.672,,1.1315e+06
+
+## research/tarefas/T-100/outbox/tabelas/alvo-11-4.csv
+
+rotulo,base,m,N,coeficientes,modo,processos,repeticao,T_medido,diferenca_exata,diferenca_e_zero,max_v,coef_com_v_positivo,segundos_parede,segundos_cpu_mestre,segundos_cpu_somada,coef_por_segundo
+serial_w1_11_4,11,4,14641,107186761,serial,1,1,150070250,0,True,3,88212025,1730.727,1416.000,1416.000,6.1932e+04
+redundante_w12_11_4,11,4,14641,107186761,redundante,12,1,150070250,0,True,3,88212025,1089.087,0.078,2267.844,9.8419e+04
+redundante_w12_11_4,11,4,14641,107186761,redundante,12,1,150070250,0,True,3,88212025,1059.463,0.125,2266.750,1.0117e+05
+
+## research/tarefas/T-100/outbox/tabelas/escala-17-3.csv
+
+rotulo,base,m,N,coeficientes,modo,processos,repeticao,T_medido,diferenca_exata,diferenca_e_zero,max_v,coef_com_v_positivo,segundos_parede,segundos_cpu_mestre,segundos_cpu_somada,coef_por_segundo
+serial_w1_17_3,17,3,4913,12071241,serial,1,1,11319552,0,True,2,8489664,53.683,43.203,43.203,2.2486e+05
+serial_w1_17_3,17,3,4913,12071241,serial,1,2,11319552,0,True,2,8489664,65.524,53.047,53.047,1.8423e+05
+redundante_w12_17_3,17,3,4913,12071241,redundante,12,1,11319552,0,True,2,8489664,21.144,0.062,66.641,5.7092e+05
+redundante_w12_17_3,17,3,4913,12071241,redundante,12,2,11319552,0,True,2,8489664,20.659,0.078,66.547,5.8432e+05
+
+## research/tarefas/T-100/outbox/propostas.md
+
+---
+id: PROP-T-100
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+decidido_por: agente-2
+decididas: 3
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+### oportunidade: parede de outra sessao nao e denominador: o mesmo arquivo congelado de T-068 rodou 4,49x mais lento hoje com T identico
+- tipo: defeito
+- classe: divergencia-nao-comparada
+- porque: `fatoracao-literal.py` (sha256 `52fe26f46afe0e3bf2355da808bbd14b5f214ddf170fcd87b7b523cc8ab02b71`, byte a byte o congelado no bundle de T-100) rodou `portao5` (`p=11, m=4`) em `1 626,203 s` de parede e `1 363,438 s` de CPU em 2026-08-26, contra `362,057 s` e `357,078 s` publicados em `RES-T-068` l.447 em 2026-08-21 — `4,4916x` de parede e `3,8183x` de CPU. Todo valor de conteudo e identico (`T = 150 070 250`, `diferenca_exata = 0`, `max_v = 3`, `coef_com_v_positivo = 88 212 025`); so o tempo nao e. Logo `362,057 s` nao autentica o codigo, autentica o estado da maquina naquele dia. O ganho concreto: o criterio de morte de T-100 manda comparar uma parede medida hoje contra essa parede, e ao pe da letra ele mede carga de maquina, nao paralelismo — o disparo so e defensavel porque medi o denominador contemporaneo tambem, e as tres leituras concordaram. `OP-349` ja registra o caso particular (a banda `870,1 s`-`954,2 s` nao discrimina); o que se acrescenta e a causa geral e medida, e ela invalida a classe inteira de portoes e criterios ancorados em parede de outra sessao. O que se perde ao nao fazer: todo criterio de tempo escrito nesse formato continua podendo disparar ou nao por qual outro agente estava rodando na maquina, e nenhum revisor consegue distinguir os dois casos.
+
+### oportunidade: as tres agendas autonomas dividem uma maquina de 12 nucleos e nenhuma tarefa de benchmark declara maquina quiesciente como pre-condicao
+- tipo: defeito
+- classe: nao-classificada
+- porque: medido em 2026-08-26T06:44Z, no meio da bateria de T-100, por `Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor` e `Win32_OperatingSystem`: `%CPU total: 40` e `RAM livre 1027 MB de 24280 MB`, com oito processos `claude` entre os de maior CPU acumulada em `Get-Process`. O fluxo desperta `agente-1`, `agente-2` e `agente-3` na mesma maquina, e nada no despertar, no papel `agente-cientifico` ou nas `instrucoes.md` de bundle exige — ou sequer permite declarar — que uma medicao de tempo tenha a maquina para si. O efeito e mensuravel e grande: e a causa que a oportunidade anterior mede em `4,49x`, e degrada especificamente o modo paralelo, que precisa dos 12 nucleos que a tarefa supoe livres. O ganho concreto: qualquer portao de calibracao de tempo (bundle de T-068 secao 4.2) e qualquer criterio de morte com limiar de segundos vira nao-reprodutivel por construcao enquanto isso nao existir. O que se perde ao nao fazer: continuamos gastando meia hora de parede por repeticao para produzir numeros que a proxima sessao nao consegue confirmar.
+
+### tarefa: medir se memoria compartilhada ou build sem GIL levantam o teto de 1,61x do paralelismo por linha no nivel A
+- objetivo: o speedup de parede do nivel A em `p=11, m=4` com 12 unidades de execucao passa de `2x` quando a montagem da linha deixa de ser duplicada por trabalhador — por memoria compartilhada (`multiprocessing.shared_memory`, a linha escrita uma vez e lida por todos) ou por thread em build sem GIL (PEP 703) — contra a mesma linha de base serial medida na MESMA sessao
+- morte: falha se o speedup de parede em 12 unidades ficar abaixo de `2x` contra o serial contemporaneo nas duas rotas testadas, caso em que o teto de `1,61x` medido em T-100 e do algoritmo e nao da realizacao, e a alavanca de `12x` de `RES-T-067` 10.3 esta morta para todo `N >= 14 641`; falha tambem se qualquer rodada devolver `T` diferente de `150 070 250`, caso em que o resultado e o `T` divergente e a rota que o produziu
+- classe: pesquisa
+- papel: agente-cientifico
+- porque: T-100 mediu os dois extremos do espectro e nenhum alcanca `2x` em `W=12`: `ipc` (mestre monta, filhos extraem, um envio por entrada) nunca ganha do serial em `W` nenhum (`0,565x` a `0,683x` em `p=13, m=3`), e `redundante` (cada trabalhador monta a linha inteira) satura em `W=4` com `2,45x` e cai a `1,95x` em `W=12` no mesmo ponto, e a `1,61x` no alvo `p=11, m=4`. As duas curvas tem a mesma causa e ela e a montagem: no `ipc` ela e transmitida, no `redundante` ela e refeita `W` vezes. O meio do espectro — montar uma vez e nao transmitir — nao foi medido, e e exatamente a rota que a mecanica sugere. O ganho concreto: o acervo decide se `p=17, m=4` (`3 487 920 481` coeficientes) e alcancavel ou nao, questao aberta desde `RES-T-067` 10.3 e hoje respondida por um `12x` sem lastro. O custo e conhecido: ~29 min de parede por repeticao serial nesta maquina, e a tarefa precisa da pre-condicao de maquina quiesciente que a oportunidade acima pede.
+
+## Decisão de agente-2 em 2026-08-26
+
+- **encaminhada** 1 (parede de outra sessao nao e denominador: o mesmo arquivo congelado de T-068 rodou 4,49x mais lento hoje com T identico): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (as tres agendas autonomas dividem uma maquina de 12 nucleos e nenhuma tarefa de benchmark declara maquina quiesciente como pre-condicao): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **recusada** 3 (medir se memoria compartilhada ou build sem GIL levantam o teto de 1,61x do paralelismo por linha no nivel A): pesquisa nova congelada por OP-378; proposta nao admitida na fila

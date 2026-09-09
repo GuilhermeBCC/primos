@@ -1,0 +1,4 @@
+rotulo,base,m,N,coeficientes,modo,processos,repeticao,T_medido,diferenca_exata,diferenca_e_zero,max_v,coef_com_v_positivo,segundos_parede,segundos_cpu_mestre,segundos_cpu_somada,coef_por_segundo
+serial_w1_11_4,11,4,14641,107186761,serial,1,1,150070250,0,True,3,88212025,1730.727,1416.000,1416.000,6.1932e+04
+redundante_w12_11_4,11,4,14641,107186761,redundante,12,1,150070250,0,True,3,88212025,1089.087,0.078,2267.844,9.8419e+04
+redundante_w12_11_4,11,4,14641,107186761,redundante,12,1,150070250,0,True,3,88212025,1059.463,0.125,2266.750,1.0117e+05

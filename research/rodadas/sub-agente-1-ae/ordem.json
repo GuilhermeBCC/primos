@@ -1,0 +1,99 @@
+{
+  "ator": "sub-agente-1-ae",
+  "servida_em": "2026-09-09T00:32:45.827Z",
+  "token": "9aa23622-93a8-4458-bccf-9c3db6017882",
+  "ordem": {
+    "tarefa": "T-077",
+    "titulo": "o que separa a familia A da familia B nao esta medido",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-077",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "sub-agente-1-ae",
+    "oportunidades": [
+      {
+        "id": "OP-653",
+        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
+        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-662",
+        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
+        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-583",
+        "arquivo": "research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re.md",
+        "titulo": "PARECER_AUSENTE conta pareceres em qualquer estado: tarefa reescopada e reexecutada satisfaz o portao com um parecer antigo ja resolvido, sem novo julgamento de merito",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-590",
+        "arquivo": "research/oportunidades/OP-590-montar-contexto-js-pina-fonte-md-em-crlf-e-guarda-a-copia-em.md",
+        "titulo": "montar-contexto.js pina fonte .md em CRLF e guarda a copia em LF: 2 dos 51 pinos de bundle/prova-contexto.md de T-120 nao conferem sobre os bytes que o proprio bundle armazena, e o conserto de OP-437 escopou fora as fontes .md",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-599",
+        "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+        "titulo": "instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-600",
+        "arquivo": "research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage.md",
+        "titulo": "o merge 0867f6fa ja integrou a classificacao das 547 linhagens junto com a entrega de T-133, e a decisao que OP-543 pede ao integrador ja foi tomada por omissao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-640",
+        "arquivo": "research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1.md",
+        "titulo": "digest de outbox/propostas.md publicado em RES-T-108 secao 13 (28baa5fe...1574d) nao confere hoje (da7f88f8...92bc43) porque propor.js confirmar escreveu decidido_por/decididas no mesmo arquivo depois da entrega; os outros 3 pinos da secao 13 conferem, entao o integrador ve divergencia sem poder distinguir adulteracao de anotacao do proprio fluxo",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-657",
+        "arquivo": "research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu.md",
+        "titulo": "git status --porcelain nao prova 'arquivo nao tocado' nesta maquina: o autocommit varre o trabalho em curso e derrota a prova do ramo (c) de T-143 e toda conferencia de rito feita por git status",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-679",
+        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
+        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-576",
+        "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
+        "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-582",
+        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
+        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-584",
+        "arquivo": "research/oportunidades/OP-584-a-7-de-t-135-outbox-resultado-md-afirma-que-um-caso-com-cita.md",
+        "titulo": "a §7 de T-135/outbox/resultado.md afirma que 'um caso com citacao inventada agora nao roda', e ele roda: medi plan_found com evidencia inventada sem o prefixo citation:",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 23,
+      "de": 35,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+    },
+    "lease_veredito_token": "14f7bd7c-7b7e-439a-885b-5f1bd697ac90",
+    "lease_veredito_expira_em": "2026-09-09T01:32:45.800Z"
+  },
+  "recusadas": []
+}

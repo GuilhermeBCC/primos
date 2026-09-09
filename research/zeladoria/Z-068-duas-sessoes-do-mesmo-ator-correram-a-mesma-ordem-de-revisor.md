@@ -3,9 +3,11 @@ id: Z-068
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: revisao-critica.js
 origem: T-176
+ator_fechamento: agente-1
+op: OP-690
 criado_em: 2026-09-09
 atualizado_em: 2026-09-09
 ---

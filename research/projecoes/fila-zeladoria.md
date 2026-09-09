@@ -11,15 +11,14 @@ atualizado_em: 2026-09-09
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-068 | `revisao-critica.js` | duas sessoes do mesmo ator correram a mesma ordem de revisor-critico em T-176 e a segunda sobrescreveu o parecer da primeira: a lease de rodada nao contem disparo duplicado e revisao-critica.js so desvia para -r2 quando o arquivo ja existe |
-| Z-069 | `zelador.md` | zelador.md linhas 153-154 ainda dizem que AGENTS.md, as DEC-*, os papeis e os protocolos sao do dono: referencia morta desde DEC-009 secao 4 |
+| — | — | *fila zerada* |
 
-## Fechadas: 67
+## Fechadas: 69
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -92,3 +91,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-065 | resolvida | — |
 | Z-066 | resolvida | — |
 | Z-067 | promovida | `OP-682` |
+| Z-068 | promovida | `OP-690` |
+| Z-069 | resolvida | — |

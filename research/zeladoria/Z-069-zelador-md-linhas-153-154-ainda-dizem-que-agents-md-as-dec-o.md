@@ -3,9 +3,10 @@ id: Z-069
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: zelador.md
 origem: T-176
+ator_fechamento: agente-1
 criado_em: 2026-09-09
 atualizado_em: 2026-09-09
 ---

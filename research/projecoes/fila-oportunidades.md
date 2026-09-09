@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 687.
+Total: 688.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -126,6 +126,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-687 | `defeito` | aberta | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-687-bundle-de-t-176-nao-congelou-nenhuma-das-cinco-superficies-n]] |
 | OP-688 | `defeito` | aberta | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-688-a-allowlist-de-bundle-outbox-manifesto-md-nao-cobre-pre-regi]] |
 | OP-689 | `defeito` | aberta | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
+| OP-690 | `defeito` | aberta | — | Z-068 (T-176) | 2026-09-09 | [[research/oportunidades/OP-690-duas-sessoes-do-mesmo-ator-trabalham-a-mesma-ordem-servida-p]] |
 
 ## Aceitas
 

@@ -102,6 +102,8 @@ duas vezes, e nenhuma promoção acontece sem artefato regenerável e sem parece
 **Mudar esta regra continua sendo exclusivo do dono.** Um sistema que reescreve o próprio
 gate de promoção contorna a barra por dentro. `README.md` não se modifica sem autorização.
 
+**Estado desta regra em 2026-09-08:** `DEC-009` §4 derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md` §1, que era a única guarda deste parágrafo, e o substituto está aberto e **sem decisão** em `OP-681`; até ele existir, enfraquecer qualquer das quatro condições acima é a falha que `DEC-009` §10 manda reverter como primeira providência — acrescentar condição segue o rito normal.
+
 ### 2.6 Classificação
 
 Documento novo segue `research/taxonomia/` (vocabulários) e `research/schemas/`

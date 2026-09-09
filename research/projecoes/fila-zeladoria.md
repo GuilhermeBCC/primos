@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+criado_em: 2026-09-08
+atualizado_em: 2026-09-08
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-067 | `research/governanca/DEC-008-piloto-de-frente-cientifica.md` | DEC-008 apresenta como verbatim do dono uma frase que e reformulacao do assistente: o bloco citado nasceu num Write do assistente as 13:28:16.761Z, e o verbatim real e de 13:24:28.503Z |
 
 ## Fechadas: 66
 

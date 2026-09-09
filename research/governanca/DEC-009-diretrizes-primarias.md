@@ -24,7 +24,20 @@ de estabelecer as diretrizes, e a redação delas, é do dono.
 
 ## 0. Por que este documento é `DEC-009` e não `DEC-008`
 
-A ordem do dono dizia `DEC-008`. **O identificador já estava ocupado quando esta rodada começou**,
+A ordem que chegou a este papel dizia `DEC-008`. **A mensagem do dono não nomeia identificador
+nenhum [medição].** Entre `14:00Z` e `15:00Z` de 2026-09-08 há exatamente uma entrada do dono na
+sessão, às `14:07:01.262Z`, e ela é o texto das três diretrizes citado acima — o `DEC-008` entrou
+na cadeia depois dela. Conferido no transcript da sessão, com o caminho dele na variável `T`
+(`~/.claude/projects/C--Users-guilh-projects-javascript-primos/46e8967e-….jsonl`):
+
+```sh
+node -e "require('fs').readFileSync(process.env.T,'utf8').split('\n').filter(Boolean).map(JSON.parse).filter(o=>o.message&&o.message.role==='user'&&!o.isMeta&&typeof o.message.content==='string'&&o.timestamp>='2026-09-08T14:00'&&o.timestamp<'2026-09-08T15:00').forEach(o=>console.log(o.timestamp,JSON.stringify(o.message.content)))"
+```
+
+Isto não muda o argumento das três saídas abaixo, e muda quem o pediu: escolher o número é ato
+deste papel, não especificação do dono.
+
+**O identificador já estava ocupado quando esta rodada começou**,
 e não por engano: `research/governanca/DEC-008-piloto-de-frente-cientifica.md` foi criado
 em 2026-09-08 por outra sessão, com `criado_em: 2026-09-08`, cinco entradas no `.log.md`
 companheiro, e duas tarefas já criadas apontando para ele (`T-174` e `T-175`, ambas com
@@ -37,9 +50,9 @@ próximo livre. **A segunda está proibida pelo princípio de que estado passado
 não emendar `DEC-006`. A primeira produziria dois documentos com o mesmo `id` no front matter.
 Sobra a terceira, e ela é a que este documento toma. Conferido às 14:20:23Z com
 `find research -name "DEC-*.md" -not -name "*.log.md"`, que varre `research/` inteiro: os
-identificadores em uso iam de `DEC-001` a `DEC-008`, e nem todos moram em
-`research/governanca/` — `DEC-002` está em `research/migracao/` e `DEC-003` em
-`research/oportunidades/`. `DEC-009` era o primeiro livre.
+identificadores em uso iam de `DEC-001` a `DEC-008`, e três deles não moram lado a lado com os
+outros — `DEC-001` está em `research/governanca/decisoes/`, `DEC-002` em `research/migracao/` e
+`DEC-003` em `research/oportunidades/`. `DEC-009` era o primeiro livre.
 
 **Escolher o número é decisão do fluxo, e a diretriz 3 é exatamente o que autoriza tomá-la sem
 perguntar.** Se o dono quiser o outro número, ele reverte — é o que `DEC-004` §5 reserva a ele.
@@ -123,10 +136,18 @@ um documento de decisão inteiro, com histórico próprio.
 quem registra: zero além deste documento. Nada a implementar aqui"*. Ela existe só para dar
 portador a uma decisão que nenhum papel pode tomar.
 
-## 4. O que fica decidido sobre o item 1 da lista fechada
+## 4. O que fica decidido sobre o item 1 da lista fechada [juízo]
 
 **O item 1 cede.** A norma do projeto passa a ser editável pelo fluxo, pelo papel competente, com
 o mesmo rito que qualquer entrega — e a exceção que sobra está na §5.
+
+**Esta seção é a única coisa deste documento que as palavras do dono não contêm, e a etiqueta
+`[juízo]` está aqui por isso.** O dono escreveu que o sistema é totalmente autônomo e não deve
+depender de decisões de um humano; ele não escreveu que o item 1 da lista fechada de um protocolo
+cai. **A derrubada é inferência deste papel** — da diretriz 3 mais a medição da §3 —, e é o único
+ato deste documento que muda *quem pode editar norma*. Como toda inferência registrada, é
+**reversível pelo dono a qualquer momento e sem justificar**, que é o que `DEC-004` §5 lhe reserva.
+Se a inferência estiver errada, o erro é deste papel e não da diretriz.
 
 Isto **cumpre** `DEC-004`; não a revoga. `DEC-004` decidiu a autonomia e reservou "mudar norma"
 como a única dependência sobrevivente, chamando-a de *"assíncrona: nada espera por ela para
@@ -158,11 +179,31 @@ editar `AGENTS.md` §2.5 — as quatro condições da barra de evidência — e 
 próprias entregas passem. Isso não é abuso hipotético de um agente mal-intencionado: é o caminho
 de menor resistência de um sistema medido por trabalho concluído.
 
-**Hoje não há guarda nenhuma contra isso [medição].** Conferido às 14:18:59Z com
-`grep -n "AGENTS" research/ferramentas/validar.js`: três ocorrências, **todas em comentário**, e
-nenhuma regra de validação — as três citam `AGENTS.md` §2.4 ou um caveat, e nenhuma lê o conteúdo
-do arquivo. O validador não confere `AGENTS.md`. A única proteção da barra era o item 1 da lista
-fechada, e este documento acabou de derrubá-lo.
+**E o risco não para em `AGENTS.md` §2.5 — escopá-lo assim subdimensiona o que a §4 abriu.** O
+item 1 da lista fechada, verbatim em `escalada-ao-dono.md:19-24`, cobre *"`AGENTS.md`,
+`README.md`, as decisões `DEC-*`, os papéis (`research/governanca/papeis/`), os protocolos
+(`research/governanca/protocolos/`) e os demais documentos de `research/governanca/`"*. Ou seja:
+**a lista fechada mora dentro de um protocolo, e protocolos acabaram de virar editáveis pelo
+fluxo.** Três consequências, e nenhuma é hipótese:
+
+- **os itens 3, 4 e 5 que a §6 declara sobreviventes ficaram removíveis sem guardião.** O que os
+  mantém de pé, hoje, é o texto do próprio protocolo que o fluxo agora pode editar. A §6 diz que
+  eles sobrevivem à diretriz 3; não diz que sobrevivem a uma edição do arquivo onde moram;
+- **`PAPEIS.md` §7 está na mesma condição** — a lista de decisões reservadas ao dono é um
+  parágrafo em `research/governanca/PAPEIS.md`, coberto pelo mesmo item 1 que caiu;
+- **este documento também.** `DEC-009` é uma decisão `DEC-*` em `research/governanca/`. A cláusula
+  que declara a lacuna é removível pelo mesmo ato que a lacuna permite.
+
+**Hoje não há guarda nenhuma contra nada disso [medição].** Conferido às 14:18:59Z e reconferido
+às `00:37:23Z` de 2026-09-09 UTC com `grep -n "AGENTS" research/ferramentas/validar.js`: três
+ocorrências — linhas 491, 498 e 700 —, **todas em comentário**, e nenhuma regra de validação; as
+três citam `AGENTS.md` §2.4 ou um caveat, e nenhuma lê o conteúdo do arquivo. E, às `00:39:51Z`,
+`grep -n "escalada-ao-dono\|DEC-009\|PAPEIS" research/ferramentas/validar.js` devolve **seis**
+linhas, **todas de `PAPEIS`** — `escalada-ao-dono.md` e `DEC-009` têm **zero**. As de `PAPEIS.md`
+não guardam a §7: o validador lê o arquivo (linha 707) apenas para cruzar a **lista de papéis**
+contra os arquivos de `governanca/papeis/`, e não olha a lista de decisões reservadas ao dono. A
+única proteção das superfícies acima era o item 1 da lista fechada, e este documento acabou de
+derrubá-lo.
 
 ### A resposta é do fluxo, e é isso que fica decidido
 
@@ -173,10 +214,13 @@ uma troca de dependência por outra com o mesmo nome.
 Então esta decisão faz três coisas, e só três: **nomeia o risco** (acima), **declara que a
 resposta é do fluxo**, e **abre o item** abaixo. Ela **não escolhe** o substituto.
 
-### O item aberto — guardião da barra de evidência
+### O item aberto — guardião da barra de evidência e da norma que a protege
 
-**Pergunta:** o que impede o fluxo de afrouxar `AGENTS.md` §2.5 para se aprovar, agora que
-nenhum ator externo guarda esse arquivo?
+**Pergunta:** o que impede o fluxo de afrouxar **`AGENTS.md` §2.5, `escalada-ao-dono.md` §1 e
+este documento** para se aprovar, agora que nenhum ator externo guarda esses arquivos? É uma
+pergunta só, sobre três superfícies: as quatro condições da barra, a lista fechada que as
+protegia, e a decisão que declara a lacuna. `PAPEIS.md` §7 entra por reflexo, por ser projeção da
+lista fechada.
 
 **Candidatas nomeadas, nenhuma decidida.** Estão aqui para não serem redescobertas do zero, e
 nenhuma delas é escolha deste documento:
@@ -194,7 +238,7 @@ nenhuma delas é escolha deste documento:
 **Critério de morte do item, e ele é falseável nos dois sentidos:**
 
 - **morre por resposta** — existe decisão registrada, com parecer de mérito do `revisor-critico` e
-  conformidade do `revisor-integrador`, que fixa o guardião da §2.5 sob a diretriz 3;
+  conformidade do `revisor-integrador`, que fixa o guardião das três superfícies sob a diretriz 3;
 - **morre por refutação** — é medido que a barra **já** tem guarda contra afrouxamento por agente:
   uma verificação, em código ou em rito conferido, que recuse uma alteração de `AGENTS.md` §2.5
   que remova ou enfraqueça qualquer das quatro condições. A medição de hoje devolve o contrário, e
@@ -203,10 +247,21 @@ nenhuma delas é escolha deste documento:
   das quatro condições enfraquecida **antes** de o guardião existir, o risco desta seção
   materializou-se, e a alteração é revertida como primeira providência.
 
-**Este item ainda não tem portador, e isso é deliberado.** Constituí-lo como oportunidade ou
-tarefa é a rodada seguinte (§8). **Se ninguém o pegar, a diretriz 3 falhou no primeiro teste** —
-porque o que ela promete é exatamente que um item aberto sem decisão humana encontre executor
-sozinho. Isso é observável, e a §10 diz como.
+**Este item tem portador, e é `OP-681`** —
+`research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou.md`,
+`tipo: registro`, `papel_alvo: diretor`, criada nesta rodada com o enunciado, a medição e o
+critério de morte desta seção.
+
+A primeira versão desta seção o deixava **sem portador**, e chamava isso de deliberado. Um parecer
+adversarial mediu que era teste impossível: nada fora deste documento o mencionava, a §8 declara
+que esta decisão não cria tarefa nem oportunidade, e nenhum bundle entrega decisão a quem acorda —
+logo **nenhum ator podia pegá-lo por construção**, e falhar o teste mediria ausência de entrada de
+fila, não ausência de autonomia. `OP-681` é o menor ato que torna o teste possível: um arquivo,
+nenhuma edição de norma.
+
+**O teste continua de pé, e agora mede o que promete.** Se ninguém pegar `OP-681`, **a diretriz 3
+falhou no primeiro teste** — porque o que ela promete é exatamente que um item aberto sem decisão
+humana encontre executor sozinho. Isso é observável, e a §10 diz como.
 
 ## 6. Os outros quatro itens da lista fechada, um a um
 
@@ -272,6 +327,22 @@ registro; nenhuma é "aguardando o dono", que `escalada-ao-dono.md` §2 já decl
 O dono, se tiver a intenção na cabeça, a coloca na fila como qualquer outra fonte — que é
 exatamente o papel que `DEC-004` lhe deu.
 
+**Onde a marca é escrita, e ela não ganha campo novo [medição].** Conferido às `00:40:50Z` de
+2026-09-09 UTC:
+
+```sh
+grep -rn "informacao ausente\|informação ausente" research/schemas research/ferramentas
+```
+
+devolve **zero** — nenhum schema tem campo para isso e nenhuma ferramenta o pede. Então "decidir
+marcado" se escreve no campo que **já existe e já é obrigatório**: o **`motivo` da entrada do
+`.log.md`** do arquivo que a decisão mudou (protocolo
+`research/governanca/protocolos/historico-de-arquivo.md`) e, quando o desfecho é de oportunidade,
+o `--motivo` de `oportunidades.js encerrar` ou de `oportunidades.js sem-desfecho`, que a ferramenta
+grava no histórico no mesmo ato. O texto da marca é a frase *"decidido sob informação ausente"*
+seguida do que seria preciso saber. **Criar campo próprio é mudança de schema**, passa por tarefa e
+parecer, e não é ato desta decisão.
+
 ### Item 5 — veto e reversão
 
 **Sobrevive intacto, e não é dependência.** O texto dele já diz: *"por iniciativa dele, a qualquer
@@ -316,14 +387,15 @@ grep -l -E '^criado_em: 2026-09-0[78]' research/zeladoria/Z-*.md \
 | oportunidades criadas na janela, tipo `defeito` | **31** | B |
 | oportunidades criadas na janela, tipo `pesquisa` | **2** | B |
 | oportunidades criadas na janela, tipo `registro` | **2** | B |
-| tarefas que chegaram a estado terminal na janela, `plataforma` | **5** | C |
-| tarefas que chegaram a estado terminal na janela, `pesquisa` | **2** | C |
+| tarefas em estado terminal com `atualizado_em` na janela, `plataforma` | **5** | C |
+| tarefas em estado terminal com `atualizado_em` na janela, `pesquisa` | **2** | C |
 | itens de zeladoria criados na janela | **9** | D |
 
 **A leitura, e ela inclui a correção da minha própria hipótese de partida.** Entrei nesta rodada
 com a afirmação de que a sessão de 07/08 de setembro produziu *"nenhum item de pesquisa"*. **A
 medição a derruba em parte, e o número correto fica publicado:** as duas tarefas de classe
-`pesquisa` que **concluíram** na janela são `T-109` e `T-148`, e há duas de pesquisa criadas
+`pesquisa` que aparecem **em estado terminal com atualização na janela** são `T-109` e `T-148`, e
+há duas de pesquisa criadas
 (`T-168`, `T-169`, ambas em `criada` às 14:10:57Z — criadas e nunca despachadas). A afirmação
 verdadeira é mais fraca e mais útil: **na criação, plataforma supera pesquisa por 12 a 2, e
 oportunidade de defeito supera oportunidade de pesquisa por 31 a 2.** Ciência aconteceu na
@@ -333,6 +405,13 @@ janela; o que a janela criou foi predominantemente plataforma.
 concluída pode ter custado mais rondas que dez de plataforma criadas — `DEC-008` §1 mediu
 exatamente isso para `T-109` e `T-148` (14 e 22 rondas). Contar documentos é o instrumento barato,
 e é o que sustenta a afirmação sobre **criação**, não sobre custo nem sobre valor.
+
+**Segundo limite, e é do comando C.** Ele filtra por `atualizado_em`, então prova **terminal com
+atualização na janela** — não *"chegou a terminal na janela"*. Uma tarefa concluída antes e apenas
+tocada depois entra na contagem, e o front matter não guarda a data da transição. O rótulo da
+tabela foi corrigido para o que o comando prova. As duas afirmações fortes desta seção — 12 a 2 na
+criação de tarefas, 31 a 2 na de oportunidades — vêm de A e B, que filtram por `criado_em` e não
+dependem disso.
 
 ### O que isso significa daqui para a frente, e o que ele NÃO significa
 
@@ -349,11 +428,19 @@ ontem foi feito corretamente sob a norma de ontem — reescrever isso seria o me
 
 ## 8. O que esta decisão NÃO faz
 
-- **não reescreve `AGENTS.md`, `escalada-ao-dono.md`, `PAPEIS.md` nem papel nenhum.** Ela decide,
-  e nomeia o que tem de mudar (§9). A propagação vai por tarefa, com parecer de mérito e
-  conformidade, e é a próxima rodada — inclusive porque a §5 acabou de declarar que não existe
-  guarda alguma sobre `AGENTS.md`, e a primeira mudança de norma feita sob a diretriz 3 não
-  deveria ser feita às pressas pelo mesmo ator que a autorizou;
+- **não reescreve `escalada-ao-dono.md`, `PAPEIS.md` nem papel nenhum, e escreve de `AGENTS.md`
+  uma linha só.** Ela decide, e nomeia o que tem de mudar (§9). A propagação vai por tarefa, com
+  parecer de mérito e conformidade, e é a próxima rodada — inclusive porque a §5 acabou de declarar
+  que não existe guarda alguma sobre `AGENTS.md`, e a primeira mudança de norma feita sob a
+  diretriz 3 não deveria ser feita às pressas pelo mesmo ator que a autorizou. **A exceção, e é
+  uma:** o último parágrafo de `AGENTS.md` §2.5 recebeu uma linha que aponta para `OP-681` e para o
+  §10 daqui. Ela **não toca nas quatro condições**, não afrouxa nada e não reescreve a frase
+  *"mudar esta regra continua sendo exclusivo do dono"* — só registra, no arquivo que o item
+  protege, que a guarda dele caiu e onde a substituta está sendo decidida. Sem ela a cláusula da §9
+  linha 2 não alcançaria ninguém: `DEC-009` aparecia em dois arquivos (ela e o `.log.md`),
+  `montar-contexto.js` não entrega decisão a bundle nenhum (`grep -c "DEC-"` devolve **0**), e os
+  **8** arquivos de papel abrem com *"Não procure norma fora dele"* — medições de `OP-681`. Uma
+  linha no arquivo que o próprio ator vai editar é o único lugar que ele lê;
 - **não revoga `DEC-004` — a cumpre.** `DEC-004` decidiu a autonomia; a exceção "mudar norma"
   era a única dependência que ela deixou de pé, e a §3 mede que essa exceção deixou de ser
   assíncrona. `DEC-004` não muda uma linha e recebe anotação;
@@ -361,8 +448,14 @@ ontem foi feito corretamente sob a norma de ontem — reescrever isso seria o me
   §6b), **nem o nome `sem_desfecho`** (`DEC-006` §3). Nomeia quem decide agora — o fluxo, pelo
   papel competente — e por qual porta: tarefa com critério de morte, parecer de mérito,
   conformidade, registro;
-- **não cria tarefa nem oportunidade, e não move estado de nada.** Uma ordem por rodada: registra
-  a norma e para. `OP-018`, `OP-632`, `OP-670`, `RC-T-159-r2` e `T-161` ficam como estão;
+- **não cria tarefa, não move estado de nada, e cria exatamente dois portadores.** `OP-681` — o
+  item aberto da §5, que sem portador era teste impossível (a §5 explica). E `Z-067`, item de
+  zeladoria sobre `research/governanca/DEC-008-piloto-de-frente-cientifica.md:20`, achado de
+  passagem nesta rodada: o bloco apresentado como verbatim do dono é reformulação escrita pelo
+  fluxo. **Este documento não conserta `DEC-008`** — `DEC-008` é de outra sessão, foi decidida hoje
+  e tem `T-174` e `T-175` em voo; `Z-067` nomeia o menor conserto e quem o pegar decide se
+  `resolver` ou `promover`. Fora esses dois arquivos, nada é criado: `OP-018`, `OP-632`, `OP-670`,
+  `RC-T-159-r2` e `T-161` ficam como estão, e nenhuma oportunidade muda de estado;
 - **não toca em código.** Nenhuma ferramenta muda por este ato;
 - **não muda** rito de revisão, gates de promoção, separação de atores, classes de tarefa, a
   barra de `AGENTS.md` §2.5, nem o papel do dono como fonte e veto;

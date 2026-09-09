@@ -118,3 +118,5 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
+
+module.exports = { parecer, ateConformidade, fecharPelaCLI, montarCaso, main };

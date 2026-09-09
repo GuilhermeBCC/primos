@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 695.
+Total: 696.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -130,6 +130,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-695 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-695-a-lease-de-execucao-expirou-com-a-sessao-do-dono-ainda-viva-]] |
 | OP-696 | `defeito` | aberta | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente) | 2026-09-09 | [[research/oportunidades/OP-696-ambiente-lean-4-e-mathlib-nesta-maquina-lake-build-de-um-pro]] |
 | OP-697 | `pesquisa` | aberta | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 2 de 2 (c3 sozinho) | 2026-09-09 | [[research/oportunidades/OP-697-c3-do-grafo-de-paley-em-lean-4-com-zero-sorry-e-tipo-que-nom]] |
+| OP-698 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-698-claim-lease-de-tarefa-desaparece-sem-transicao-correspondent]] |
 
 ## Aceitas
 

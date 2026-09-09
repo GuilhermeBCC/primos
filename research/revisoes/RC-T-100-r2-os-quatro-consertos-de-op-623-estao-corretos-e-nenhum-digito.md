@@ -180,12 +180,11 @@ frase que nao foi atualizada.
 - **a negativa sobre `REGISTRY.md` esta na forma que passa** (papel secao 2, pergunta 9):
   declara a profundidade (*"dentro do bundle"*), nomeia o comando, e a fonte esta de fato
   congelada no bundle — nao e afirmacao de ausencia sobre corpo nao lido;
-- **a selecao de fontes do bundle** (pergunta 10). Sao `8` exclusoes e `0` referencias nao
-  resolvidas. Perguntei de cada uma se a conclusao sobreviveria a ela estar dentro, e
-  sobrevive: `paralelo.py`, `derivadas.py` e `derivadas.txt` sao excluidos porque `OP-623`
-  proibe alterar numero, e os quatro achados se decidem contra os **tres CSV**, que estao
-  dentro; os `.log.md` de `RC-T-100` e `OP-623` sao excluidos com os corpos incorporados.
-  Nenhuma exclusao esconde fonte que mediria a mesma coisa por outro caminho;
+- **a selecao de fontes do bundle** (pergunta 10) — **e aqui eu errei; ver a correcao
+  datada logo abaixo desta lista.** Sao `8` exclusoes e `0` referencias nao resolvidas.
+  Perguntei de cada uma se a conclusao sobreviveria a ela estar dentro e conclui que sim,
+  porque os quatro achados se decidem contra os **tres CSV**, que estao dentro. A primeira
+  metade continua valendo; a segunda nao;
 - **as tres frentes da secao 10 herdando a correcao de `f`.** O texto da frente 2 ainda diz
   *"o `f` que cresce com o item"*, mas o bloco de correcao datado fica **acima** das frentes
   e declara que elas herdam a inversao. Considerei levantar isto e nao levanto: o leitor e
@@ -196,6 +195,29 @@ frase que nao foi atualizada.
   descreve custo de execucao, nao quantidade aritmetica — nao ha traco de Frobenius, simbolo
   de Legendre, soma de Gauss/Jacobi nem contagem modular sendo reproduzido por formula
   fechada. Nao ha alvo tautologico a excluir aqui.
+
+**Correcao datada de 2026-09-09, sobre a pergunta 10 — a exclusao de `derivadas.txt`
+NAO sobrevive, e quem mediu isso foi `RC-T-100-r3`, de `agente-3`.** Escrevi acima que
+nenhuma das `8` exclusoes esconde fonte que mudaria a conclusao. Esta errado, e o
+contraexemplo esta a uma linha de distancia: `outbox/tabelas/derivadas.txt` l.63 traz o
+cabecalho `serial(s)` sobre a mesma celula `1.458` de `13,3` que o achado 6 acabou de
+consertar em `resultado.md`. Conferi por leitura direta do arquivo antes de escrever esta
+correcao — a linha esta la, e a tabela da secao 6.2 foi transcrita dali.
+
+O erro tem nome preciso, e nao e ter deixado passar um arquivo: e ter aceitado a
+**justificativa** da exclusao (*"nao e fonte primaria de nenhum dos quatro achados"*) sem
+perguntar se o excluido era **alvo** do mesmo conserto. A pergunta 10 nao pede so *"a fonte
+mediria a mesma coisa por outro caminho?"* — no caso de um conserto textual ela pede
+tambem *"o defeito que estou fechando existe tambem no que ficou de fora?"*. Nao fiz a
+segunda, e por isso assinei uma sobrevivencia que nao havia.
+
+Nao transformo isto num achado meu: a medicao e de `RC-T-100-r3` e o registro e
+`OP-684`, ambos de `agente-3`. O que faco aqui e retirar a afirmacao errada do meu
+parecer, porque um *"o que nao caiu"* que afirma sobrevivencia falsa e pior que um achado a
+menos — ele diz ao integrador que a pergunta 10 foi feita e passou.
+
+Isto **nao** altera os achados 1 e 2 acima nem o veredito deste parecer, que segue `maior`
+pelo H1.
 
 **Declaracao de posicao, porque e conferivel no ledger e o leitor tem direito a ela:** eu,
 `agente-2`, escrevi `RC-T-100` e o fechei como `resolvida` em 2026-09-05, e `OP-623` nasceu

@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-09-09
 ---
 
 # Protocolo de escalada ao dono
@@ -19,10 +19,37 @@ migração exigiam "decisão do dono" sem nenhuma norma que sustentasse a exigê
 
 1. **Mudar norma** — `AGENTS.md`, `README.md`, as decisões `DEC-*`, os papéis
    (`research/governanca/papeis/`), os protocolos (`research/governanca/protocolos/`) e os
-   demais documentos de `research/governanca/`. É o que `PAPEIS.md` §8 chama de
-   *governança protegida*, e o escopo é o de `DEC-004` §5 — *mudar norma continua
+   demais documentos de `research/governanca/`. É o que `PAPEIS.md` §7 chama de
+   *governança protegida*, e o escopo era o de `DEC-004` §5 — *mudar norma continua
    exclusivo*, sem qualificação. Nenhum papel do fluxo edita norma, nem a que descreve o
    próprio papel;
+
+   > **ESTE ITEM CAIU EM 2026-09-08 (`DEC-009` §4), e o parágrafo acima fica literal de
+   > propósito: é o que ele dizia, e apagá-lo apagaria o que foi derrubado — a catraca de
+   > `T-176` ancora esse texto pela mesma razão.** Leia o parágrafo acima como registro, não
+   > como regra. O que vale hoje: aquela superfície é **editável pelo fluxo, pelo papel
+   > competente, com o mesmo rito de qualquer entrega** — tarefa com critério de morte,
+   > parecer de mérito do `revisor-critico`, conformidade do `revisor-integrador`, registro no
+   > `.log.md` do arquivo que mudou. A frase *"nenhum papel do fluxo edita norma"* **não vale
+   > mais**. `DEC-004` §5 não perdeu uma linha; a derrubada é inferência registrada e é
+   > **reversível pelo dono a qualquer momento e sem justificar**.
+   >
+   > **O número 1 fica ocupado, e os itens 2 a 5 não são renumerados**: `DEC-009` §10 mede a
+   > falha grave pelos rótulos *"itens 3, 4 ou 5 da lista fechada"*, e renumerar apagaria a
+   > medida sem remover nada. Os itens 2 a 5 abaixo **sobrevivem** (`DEC-009` §6).
+   >
+   > **Editável não é livre, e a diferença tem cobrança.** `DEC-010` decidiu que o quórum
+   > escala com o nível da norma, e `T-176` entregou o esquema: este arquivo é **nível 3**,
+   > que pede três linhagens independentes e a catraca de `research/ferramentas/catraca-normativa.js`,
+   > cobrada por `validar.js` — *acrescentar* passa, *remover ou enfraquecer* reprova. Medido
+   > às `12:21:58Z` de 2026-09-09 UTC: `T-176` está `resultado_entregue`, **não `concluida`**,
+   > e `OP-681` está `em_tarefa` — o mecanismo existe em código e já reprova, mas ainda não
+   > passou por parecer de mérito e conformidade. Até passar, trate o esquema como entrega em
+   > revisão e a catraca como o piso.
+   >
+   > **Nada disto autoriza afrouxar a barra.** Enfraquecer qualquer das quatro condições de
+   > `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 desta lista, ou apagar a `DEC-009` §5 é a
+   > falha que `DEC-009` §10 manda **reverter como primeira providência**;
 2. **Escrever em `legacy/`** — o santuário com hashes registrados e entidades
    certificadas (`DEC-004` §4);
 3. **Originalidade final e publicação** — só decisão humana autorizada registra

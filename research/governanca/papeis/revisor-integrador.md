@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-09
 ---
 
 # Papel: revisor-integrador
@@ -97,7 +97,16 @@ Dois limites, e nenhum dos dois se contorna aqui:
   respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
   diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
   voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
-  norma é do dono. Registre e siga;
+  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
+  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
+  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
+  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
+  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
+  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
+  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
+  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
+  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
+  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
 - **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
   o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
   aresta não mudam com ela.

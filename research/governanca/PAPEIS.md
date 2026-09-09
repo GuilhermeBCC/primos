@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-09
 ---
 
 # Papeis da Nova Arquitetura
@@ -205,8 +205,21 @@ Decisao revisada + evento canonico unico. Detalhe em
 ## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
-qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
+
+**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
+derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
+§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
+papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada**: ate o guardiao
+existir (`OP-681` aberta, direcao em `DEC-010`, desenho em `T-176`), enfraquecer qualquer
+das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista fechada ou
+apagar a §5 de `DEC-009` e a falha que `DEC-009` §10 manda reverter como primeira
+providencia. E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde
+`329f324e`** (2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser
+estendido aos sucessores nem retirado deles.
+
+O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
@@ -301,8 +314,10 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Nunca faz
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
-  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
+  (`DEC-009` §4), mas alterar norma exige o quorum graduado de `DEC-010`, que ainda nao
+  existe (`OP-681`, `T-176`), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove, e isso e transitorio (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 

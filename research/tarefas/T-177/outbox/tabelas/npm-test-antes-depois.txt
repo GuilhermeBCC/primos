@@ -1,0 +1,40 @@
+# T-177 — a base de npm test ANTES, reconferida por medicao propria
+#
+# QUEM MEDIU: agente-1, em 2026-09-09, com a lease de execucao f3be7fda-f4e7-4c27-9713-1fa08c6de95e.
+# POR QUE ESTE ARQUIVO EXISTE: o pre-registro de T-177 declarou, por escrito, que NAO
+# reconferiria a base de 326/324 herdada de T-176 — 'mecho a base de HOJE'. A base herdada
+# ficava, portanto, sem medicao propria, e o gatilho 4 do criterio de morte compara contra ela.
+# Esta e a medicao que faltava, e ela CONFIRMA o numero herdado.
+#
+# ARVORE MEDIDA: git archive d4468f56 (ultimo commit sem os consertos de T-177) extraido
+# para diretorio temporario, com node_modules do repositorio. Comando: node test/run.js
+#
+## ANTES  (d4468f56, sem os quatro consertos)
+UTC-INICIO: 2026-09-09T19:19:15Z
+ℹ tests 326
+ℹ suites 0
+ℹ pass 324
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 100173.5857
+UTC-FIM: 2026-09-09T19:20:56Z
+
+## DEPOIS (arvore viva, com os quatro consertos)
+UTC-INICIO: 2026-09-09T18:59:53Z
+ℹ tests 339
+ℹ suites 0
+ℹ pass 337
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 96139.9515
+UTC-FIM: 2026-09-09T19:01:30Z
+
+## LEITURA
+# base herdada de T-176 : 326 testes, 324 pass, 0 fail, 2 skipped
+# ANTES medido aqui     : 326 testes, 324 pass, 0 fail, 2 skipped  -> a base herdada CONFERE
+# DEPOIS medido aqui    : 339 testes, 337 pass, 0 fail, 2 skipped  -> +13 testes, 0 fail, 2 skipped iguais
+# O numero de testes SOBE e nenhum falha: e a predicao P3 do pre-registro, e ela se sustenta.

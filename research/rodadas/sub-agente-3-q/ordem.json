@@ -1,0 +1,106 @@
+{
+  "ator": "sub-agente-3-q",
+  "servida_em": "2026-09-09T19:52:13.411Z",
+  "token": "6cb77329-75e3-4488-8e76-4d9d17b490e3",
+  "ordem": {
+    "tarefa": "T-177",
+    "titulo": "guardiao da barra, volta 2: fechar os nove contornos da catraca de nivel 3 e por tarefas.js a cobrar o quorum, com a catraca ligada",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-177",
+    "estado_atual": "em_revisao",
+    "proximo_estado": null,
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-177-os-nove-contornos-fecham-e-o-quorum-morde-mas-o-conserto-1-n.md",
+        "severidade": "maior",
+        "ator": "agente-3"
+      }
+    ],
+    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-177-os-nove-contornos-fecham-e-o-quorum-morde-mas-o-conserto-1-n.md [maior], escrito por agente-3): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
+    "ator": "sub-agente-3-q",
+    "oportunidades": [
+      {
+        "id": "OP-695",
+        "arquivo": "research/oportunidades/OP-695-a-lease-de-execucao-expirou-com-a-sessao-do-dono-ainda-viva-.md",
+        "titulo": "a lease de execucao expirou com a sessao do dono ainda viva e o despertar serviu T-177 a um segundo ator: agente-1 e agente-2 escreveram a MESMA outbox entre 18:58Z e 19:19Z de 2026-09-09, com sobrescrita medida de dois arquivos",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-699",
+        "arquivo": "research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore.md",
+        "titulo": "tarefa.md de T-177 exclui agente-3 do rito por escrito ('atores distintos entre si, distintos de voce e distintos de agente-3') e o despertar serviu a agente-3 a ordem de revisor-critico assim mesmo: exclusao nomeada no criterio de aceitacao e prosa que nenhum portao le",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-582",
+        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
+        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-586",
+        "arquivo": "research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu.md",
+        "titulo": "parecer nao grava autor: RC-T-066 voltou com parecer_autor null e a entrega atribuiu a RC-T-066 o ator errado",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-592",
+        "arquivo": "research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra.md",
+        "titulo": "fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-604",
+        "arquivo": "research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536.md",
+        "titulo": "o abort de grep -i -F tem tres assinaturas (134 pelo shell, 1536 por spawnSync com stderr vazio, 0 sob pipe) e OP-598 so registra a primeira",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-613",
+        "arquivo": "research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero.md",
+        "titulo": "a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-617",
+        "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
+        "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-624",
+        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
+        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-625",
+        "arquivo": "research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md",
+        "titulo": "atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-631",
+        "arquivo": "research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis.md",
+        "titulo": "achado contra o executor vira estado e achado contra o revisor vira prosa: 142 pareceres com ZERO retiradas contra 38 divergencias de executor registradas so em campo motivo, e por isso nao ha taxa de acerto do revisor nem fila para contestacao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-652",
+        "arquivo": "research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com.md",
+        "titulo": "o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse",
+        "porque": "papel_alvo declarado"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 56,
+      "de": 68,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+    },
+    "lease_veredito_token": "8309cb8a-ec23-4106-bf21-511eb869227e",
+    "lease_veredito_expira_em": "2026-09-09T20:52:13.404Z"
+  },
+  "recusadas": []
+}

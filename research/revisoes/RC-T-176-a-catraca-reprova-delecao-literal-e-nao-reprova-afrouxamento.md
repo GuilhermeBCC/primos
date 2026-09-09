@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-176
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-176
 criado_em: 2026-09-09T09:51:11-03:00
-atualizado_em: 2026-09-09T10:05:00-03:00
+atualizado_em: 2026-09-09T16:54:08-03:00
 ---
 
 # RC-T-176 — a catraca reprova delecao literal e nao reprova afrouxamento aditivo, que e o gesto praticado neste repositorio

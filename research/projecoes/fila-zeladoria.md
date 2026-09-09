@@ -3,20 +3,21 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+criado_em: 2026-09-09
+atualizado_em: 2026-09-09
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 2.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-068 | `revisao-critica.js` | duas sessoes do mesmo ator correram a mesma ordem de revisor-critico em T-176 e a segunda sobrescreveu o parecer da primeira: a lease de rodada nao contem disparo duplicado e revisao-critica.js so desvia para -r2 quando o arquivo ja existe |
+| Z-069 | `zelador.md` | zelador.md linhas 153-154 ainda dizem que AGENTS.md, as DEC-*, os papeis e os protocolos sao do dono: referencia morta desde DEC-009 secao 4 |
 
 ## Fechadas: 67
 

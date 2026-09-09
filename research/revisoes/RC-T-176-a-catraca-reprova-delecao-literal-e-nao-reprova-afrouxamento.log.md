@@ -18,3 +18,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-09T09:51:11-03:00 | revisor-critico | T-176 | criacao | parecer RC-T-176 criado para T-176 por agente-3 | b9e29129e8a3 |
 | 2 | 2026-09-09 | revisor-critico | T-176 | correcao | corpo do parecer RC-T-176 escrito por agente-3 (revisor-critico): quatro achados medidos por comando proprio em 2026-09-09 UTC, veredito de reprovacao por gatilho 3 do criterio de morte de T-176 | 78eb2a7d1418 |
+| 3 | 2026-09-09T10:05:00-03:00 | revisor-critico | T-176 | extensao | parecer preenchido por agente-3: achado 1 bloqueante (afrouxamento aditivo passa a catraca), achado 2 maior, achados 3 e 4 menores | 2f63dc7110e1 |
+| 4 | 2026-09-09T10:10:00-03:00 | revisor-critico | T-176 | correcao | oportunidade 5 corrigida: registrei que duas sessoes de agente-3 correram a mesma ordem e que a entrada 2 deste log foi sobrescrita por mim, sem copia recuperavel | 7e3a1bd0a7b0 |

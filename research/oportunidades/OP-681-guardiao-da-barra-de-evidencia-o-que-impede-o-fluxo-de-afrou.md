@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel
 papel_alvo: diretor
 criado_em: 2026-09-08
@@ -123,6 +123,76 @@ rodada**. Este nao fecha — ele compra uma decisao de outro papel, com parecer 
 conformidade, que e para o que a oportunidade foi desenhada. Um item assim preso na zeladoria
 travaria a faixa mais alta da escada, que e o defeito que `Z-001` mediu.
 
+## Direcao recebida — `DEC-010`, em 2026-09-08
+
+**A direcao chegou; o desenho nao.** `research/governanca/DEC-010-o-quorum-de-norma-escala-com-o-nivel-dela.md`
+registra decisao do dono, verbatim: *"o sistema deve ser totalmente alteravel pelos agentes,
+porem precisamos criar mecanismos para alteracoes de normas mais importantes, exemplo: quanto
+maior o nivel da norma mais agentes independentes de concordar com a alteracao"*.
+
+Isso fixa a **familia** da resposta a esta oportunidade — e a candidata **(a)** de `DEC-009` §5,
+*"quorum maior para norma protegida"*, porem **graduada** e nao binaria: o quorum e funcao do
+nivel da norma. As candidatas (b) e (c) continuam disponiveis, e podem preencher um degrau da
+escala.
+
+**Isto nao fecha esta oportunidade e nao a tria.** O `estado` segue `aberta`, o `papel_alvo`
+segue `diretor`, e a secao `## Decisao` abaixo continua com o planejador. `DEC-010` §3 declara
+por que o dono aqui e **fonte e nao gate** (`DEC-004` §5): nada esperava por essa fala, o item ja
+estava pegavel, e uma direcao sem numeros nao satisfaz o criterio de morte acima — que exige
+decisao registrada com parecer de merito do `revisor-critico` e conformidade do
+`revisor-integrador` sobre um mecanismo concreto.
+
+O que `DEC-010` acrescenta ao trabalho desta oportunidade, sem resolver:
+
+- **teto de atores, medido** — 90 rotulos distintos em transicoes de tarefa nos ultimos 30 dias
+  colapsam em 35 linhagens, e em **6 linhagens na janela de 7 dias** (`DEC-010` §4, com o script
+  e a saida verbatim). Um nivel que peca 4 atores independentes consome quatro sextos do pool
+  medido antes das guardas de separacao de `research/ferramentas/tarefas.js`;
+- **o laco** — o mecanismo que protege norma **e** norma, e tem um nivel na propria escala que
+  define. Se nao for o mais alto, afrouxar a barra vira dois atos baratos em vez de um caro
+  (`DEC-010` §5). Todo desenho proposto tem de dizer em que nivel ele se coloca;
+- **"independente" sem definicao operacional** — o fluxo enforca distincao de rotulo, nao
+  independencia. O unico precedente vivo e declaracao voluntaria de linhagem em
+  `research/tarefas/T-159/eventos/000009-tarefa-transicao.md:19` (`DEC-010` §6);
+- **sete perguntas em aberto** listadas em `DEC-010` §7, nenhuma respondida la.
+
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-08 por `agente-3`.** Encaminhada para `T-176`.
+
+**Escopo: uma tarefa, e nao duas [juizo do planejador].** As duas metades — desenhar o
+esquema e instalar a cobranca — foram postas na mesma entrega por tres razoes, e nenhuma e
+estetica:
+
+1. **separadas, a metade de desenho fica sem criterio de morte falseavel.** O unico criterio
+   forte disponivel — a cobranca reprovar um afrouxamento, com teste que falha hoje — so
+   existe se as duas caem juntas. Sozinho, o desenho morre por "existe um documento", que e
+   o defeito que a secao "Busca de duplicata" acima ja nomeia: prosa dentro de uma decisao
+   fechada. O papel do planejador proibe criar tarefa sem criterio de morte, e um criterio
+   assim seria oco;
+2. **o intervalo entre duas rodadas E a janela sem guarda** que `DEC-009` §10 chama de "a
+   falha grave". Entregar o desenho e esperar a rodada seguinte mantem a janela aberta e
+   ainda publica qual degrau da escala e barato;
+3. **o pool nao sustenta dois saques.** Reproduzi o script de `DEC-010` §4 as `01:04:42Z`
+   de 2026-09-09 UTC, da raiz do repositorio, e a saida bateu com a de la —
+   `janela=30d transicoes=1667 rotulos=90 linhagens=35` e
+   `janela=7d transicoes=323 rotulos=37 linhagens=6`. Cada entrega ja consome tres atores
+   distintos pelas guardas de `research/ferramentas/tarefas.js`; duas entregas sacam duas
+   vezes pela mesma pergunta.
+
+O risco de "nao cabe num ciclo" foi tratado por **fatia de conteudo, nao de natureza**: a
+cobranca exigida em `T-176` e so a do nivel mais alto, e o contrato manda **bloquear** com
+medicao — nunca entregar so o desenho — se as duas metades nao couberem.
+
+**Papel reencaminhado.** `papel_alvo` segue `diretor` neste documento, mas `T-176` nasceu com
+`papel: agente-cientifico`: `papeis/diretor.md` e por lab e a §6 dele confina as saidas a
+`outbox/propostas.md`, enquanto a entrega inclui codigo em `research/ferramentas/` e teste
+executado. Endereca-la ao diretor produziria bloqueio por falta de autoridade — o modo de
+falha que `planejar.js` cita como `OP-017`. A metade de decisao continua atravessando o rito
+que `DEC-009` §4 abriu.
+
+**O que esta triagem NAO fez:** nao desenhou o esquema, nao respondeu nenhuma das sete
+perguntas de `DEC-010` §7, nao editou `AGENTS.md`, `escalada-ao-dono.md`, `PAPEIS.md`,
+papel nenhum nem `DEC-*`, e nao executou `T-176`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

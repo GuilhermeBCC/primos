@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 683.
+Total: 684.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -122,6 +122,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-683 | `defeito` | aberta | — | RC-T-100-r2, revisao de merito de T-100 por agente-2 em 2026-09-09 | 2026-09-09 | [[research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m]] |
 | OP-684 | `defeito` | aberta | — | RC-T-100-r3, rito de merito de T-100 em 2026-09-09 | 2026-09-09 | [[research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-]] |
 | OP-685 | `defeito` | aberta | — | RC-T-100-r2 (agente-2) e RC-T-100-r3 (agente-3), ambos criados em 2026-09-09 contra a mesma visita de T-100 em em_revisao | 2026-09-09 | [[research/oportunidades/OP-685-op-358-esta-encerrada-e-o-defeito-voltou-por-outra-porta-o-d]] |
+| OP-686 | `defeito` | aberta | — | T-077 (revisao critica RC-T-077-r5, sub-agente-1-af) | 2026-09-09 | [[research/oportunidades/OP-686-a-condicao-4-do-modelo-nulo-exige-a-palavra-pequena-e-nenhum]] |
 
 ## Aceitas
 

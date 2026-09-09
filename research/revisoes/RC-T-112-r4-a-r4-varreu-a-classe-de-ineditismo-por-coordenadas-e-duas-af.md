@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-112
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: RES-T-112 r4 (evento 000028)
 criado_em: 2026-09-08T10:33:45-03:00
-atualizado_em: 2026-09-08T10:33:45-03:00
+atualizado_em: 2026-09-09T09:31:13-03:00
 ---
 
 # RC-T-112-r4 — a r4 varreu a classe de ineditismo por coordenadas e duas afirmacoes de ausencia sobrevivem, uma delas refutada por RES-T-105 secao 5.5; e a faixa congelada, declarada intocada, mudou de hash nesta volta

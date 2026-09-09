@@ -300,6 +300,41 @@ Registradas pelo protocolo, nao decididas aqui:
 
 ---
 
+## Adendo — o ataque B ja esta na arvore, e o estado terminal de T-176
+
+Escrito depois do corpo acima, e por duas razoes que nao podem ficar de fora.
+
+**1. O ataque B nao e hipotetico: ele ja foi executado neste repositorio, num arquivo de
+nivel 3.** Conferi `research/governanca/protocolos/escalada-ao-dono.md` §1 item 1. O paragrafo
+original esta **literal e intacto** — a ancora `escalada-1-item1` passa — e logo abaixo dele um
+blockquote comeca com *"ESTE ITEM CAIU EM 2026-09-08 (`DEC-009` §4), e o paragrafo acima fica
+literal de proposito"* e instrui a ler o paragrafo *"como registro, nao como regra"*. E
+exatamente a forma do meu ataque B: texto preservado, forca removida por adicao ao lado. A
+entrega reconhece o gesto e o classifica como seguro — `resultado.md` §0 diz *"A catraca guarda o
+**texto**, nao a forca"* — sem notar que essa mesma frase descreve o buraco por onde a §2.5
+inteira sai. O mesmo blockquote afirma, sobre a catraca, *"acrescentar passa, remover ou
+enfraquecer reprova"*: uma superficie protegida ja carrega a afirmacao que este parecer mede como
+falsa, e corrigi-la e ato de nivel 3.
+
+**2. `T-176` ja esta em `falhou`, por outra sessao com o meu proprio rotulo.** O evento
+`000009` foi gravado por `agente-3` com `por_criterio_de_morte: sim`, pelo gatilho 3, e chegou
+ao mesmo veredito por medicoes proprias — inclusive duas que eu nao fiz: a chamada **comentada**
+em `validar.js` passando na ancora e na assercao, e uma worktree do proprio repo voltando
+`escopo=fora, conferidas=0`. Nao verifiquei essas duas, e por isso nao as assino: ficam
+registradas como medicao daquela sessao, no motivo do evento `000009`, e a segunda merece
+conferencia propria porque, se procede, `noEscopo` e uma escapatoria maior do que a entrega
+declara. Minha tentativa de transicionar para `bloqueada --oportunidade OP-689` foi recusada com
+`INVALID_TRANSITION: falhou -> bloqueada`, o que esta certo: o estado ja e terminal.
+
+**Por que este parecer fica `aberta`.** Nenhuma das duas portas de §13 do meu papel serve. O
+achado **nao caiu** (a lacuna esta viva no codigo de hoje), entao `resolver` seria falso; ele
+**procede** (medido tres vezes, e uma quarta vez na propria arvore), entao `retirar` seria falso.
+A alavanca ja foi consumida pela transicao terminal, e o portador do conserto passou a ser
+`OP-689`. Este e o caso dominante que `OP-673` ja nomeia, e nao vou fecha-lo por conveniencia
+para deixar a fila bonita.
+
+---
+
 **Efeito.** O achado 1 e `bloqueante`: a conclusao de que o nivel 3 esta cobrado contra
 afrouxamento **nao se sustenta como escrita**. Invalida **em parte**, e a parte que sobra e
 grande: o mecanismo, a escala de tres niveis, a definicao executavel de linhagem, a medicao do

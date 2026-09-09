@@ -255,8 +255,12 @@ function linhagemDe(rotulo) {
 }
 
 // Conta as linhagens distintas que assinaram transicoes de uma tarefa. E a cobranca de RITO
-// do nivel 3: o `revisor-integrador` roda isto e cola a saida. NAO bloqueia a transicao —
-// `tarefas.js` nao foi tocado nesta entrega, e a entrega declara essa fatia.
+// do nivel 3, e desde T-177 ela BLOQUEIA a transicao: `tarefas.js` chama esta funcao em
+// `exigirQuorumNivel3` e recusa `concluida` abaixo de 3 linhagens com papel quando a entrega
+// tocou arquivo guardado por ancora. Ate T-176 a funcao estava exportada e ninguem a chamava
+// fora da CLI daqui — o quorum de nivel 3 era prosa, e a propria T-176 foi concluida-tentada
+// com 1 linhagem com papel sem que nada barrasse (achado 1 de RC-T-176). O comentario anterior
+// dizia "NAO bloqueia a transicao"; ficou falso no ato em que T-177 instalou a chamada.
 //
 // T-177, achado 2 de RC-T-176: contar QUALQUER transicao fazia o comando dizer ATINGIDO com
 // tres montagens sucessivas e nenhum julgamento. `comPapel` conta so as tres transicoes que

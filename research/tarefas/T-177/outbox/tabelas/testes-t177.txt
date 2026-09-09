@@ -1,0 +1,16 @@
+[HORA UTC] 2026-09-09T19:12:57Z
+[COMANDO] node --test research/testes/operacao.test.js research/testes/catraca-normativa.test.js  (filtrado por 'T-177')
+
+✔ T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste (1.0633ms)
+✔ T-177: rebaixar as ancoras a tokens inocuos reprova, mesmo com ANCORAS.length intacto (1.2673ms)
+✔ T-177: clausula rebaixada a apendice reprova, ainda que o texto continue no arquivo (578.6969ms)
+✔ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (2097.1901ms)
+✔ T-177: comentario HTML nao esconde ancora — o texto comentado some da normalizacao (916.2145ms)
+✔ T-177: comentar ou condicionar o ponto de chamada reprova — ancora e LINHA INTEIRA (1287.8721ms)
+✔ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (11361.9944ms)
+✔ T-177: copia do repositorio esta DENTRO do escopo mesmo sem a catraca no lugar (61.4781ms)
+✔ T-177: janelaDe recorta do titulo ao proximo titulo de nivel igual ou mais alto (7.5467ms)
+✔ T-177: a varredura de marcadores acha ZERO ocorrencia dentro das janelas protegidas (11.2551ms)
+✔ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (24.3851ms)
+✔ T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre (1230.7094ms)
+✔ T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel (2486.5603ms)

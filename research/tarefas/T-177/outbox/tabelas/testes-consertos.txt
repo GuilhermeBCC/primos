@@ -1,0 +1,44 @@
+# T-177 — testes dos quatro consertos, saida integral
+# UTC-INICIO: 2026-09-09T19:11:39Z
+
+## comando: node --test research/testes/catraca-normativa.test.js
+✔ T-176: a arvore real de hoje passa na catraca (29.4198ms)
+✔ T-176: a catraca reprova a remocao de qualquer ancora de nivel 3 (19922.227ms)
+✔ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (1394.4697ms)
+✔ T-176: apagar a condicao 3 de AGENTS.md 2.5 vira erro em validar.js (1015.0768ms)
+✔ T-176: esvaziar a lista de ancoras nao e saida — validar.js exige o ponto de chamada (2.8601ms)
+✔ T-176: raiz sintetica sem a catraca fica FORA do escopo, e a raiz real fica DENTRO (121.004ms)
+✔ T-176: linhagemDe colapsa subator na linhagem do pai (4.7566ms)
+✔ T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste (2.8068ms)
+✔ T-177: rebaixar as ancoras a tokens inocuos reprova, mesmo com ANCORAS.length intacto (1.0623ms)
+✔ T-177: clausula rebaixada a apendice reprova, ainda que o texto continue no arquivo (676.6319ms)
+✔ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (2324.4665ms)
+✔ T-177: comentario HTML nao esconde ancora — o texto comentado some da normalizacao (529.7159ms)
+✔ T-177: comentar ou condicionar o ponto de chamada reprova — ancora e LINHA INTEIRA (1305.4645ms)
+✔ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (10806.1025ms)
+✔ T-177: copia do repositorio esta DENTRO do escopo mesmo sem a catraca no lugar (58.4292ms)
+✔ T-177: janelaDe recorta do titulo ao proximo titulo de nivel igual ou mais alto (6.9094ms)
+✔ T-177: a varredura de marcadores acha ZERO ocorrencia dentro das janelas protegidas (10.8606ms)
+✔ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (11.5794ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38459.0212
+
+## comando: node --test research/testes/operacao.test.js  (apenas o resumo e os testes T-177)
+✔ T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre (1349.1859ms)
+✔ T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel (2365.5057ms)
+ℹ tests 192
+ℹ suites 0
+ℹ pass 192
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200863.1548
+
+# UTC-FIM: 2026-09-09T19:15:39Z

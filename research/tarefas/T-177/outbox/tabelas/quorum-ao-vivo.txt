@@ -1,0 +1,30 @@
+# T-177 — o comando quorum corrigido (achado 2 de RC-T-176), medido ao vivo
+# UTC: 2026-09-09T19:15:54Z
+
+## comando: node research/ferramentas/catraca-normativa.js quorum --id T-176
+T-176: rotulos=3 [agente-1 | agente-2 | agente-3] (TODAS as transicoes; nao e o quorum)
+T-176: linhagens com papel=1 [agente-2]
+T-176:   executor: agente-2
+T-176:   critico: AUSENTE
+T-176:   integrador: AUSENTE
+T-176: quorum nivel 3 = 3 linhagens independentes com papel -> NAO ATINGIDO
+   exit=1
+
+## comando: node research/ferramentas/catraca-normativa.js quorum --id T-177
+T-177: rotulos=1 [agente-2] (TODAS as transicoes; nao e o quorum)
+T-177: linhagens com papel=1 [agente-2]
+T-177:   executor: agente-2
+T-177:   critico: AUSENTE
+T-177:   integrador: AUSENTE
+T-177: quorum nivel 3 = 3 linhagens independentes com papel -> NAO ATINGIDO
+   exit=1
+
+## comando: node research/ferramentas/catraca-normativa.js quorum --id T-175
+T-175: rotulos=0 [] (TODAS as transicoes; nao e o quorum)
+T-175: linhagens com papel=0 []
+T-175:   executor: AUSENTE
+T-175:   critico: AUSENTE
+T-175:   integrador: AUSENTE
+T-175: quorum nivel 3 = 3 linhagens independentes com papel -> NAO ATINGIDO
+   exit=1
+

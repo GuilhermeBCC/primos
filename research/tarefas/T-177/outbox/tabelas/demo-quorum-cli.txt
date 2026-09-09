@@ -1,0 +1,100 @@
+# T-177 — conserto 4 demonstrado pela CLI de producao (gatilho 3 do criterio de morte)
+# comando: node research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js
+# UTC-INICIO: 2026-09-09T19:18:16Z
+
+
+[CASO A — NAO toca arquivo ancorado; tres atores da MESMA linhagem]
+  comando: node research/ferramentas/tarefas.js transition --root <tmp>/research/tarefas --id T-950 --status concluida --reason "conformidade atestada" --ator agente-c
+  atores : executor=agente-a critico=agente-b integrador=agente-c
+  esperado: exit=0 (transiciona como sempre transicionou)
+  exit=0
+  | {
+  |   "event": {
+  |     "version": 1,
+  |     "taskId": "T-950",
+  |     "seq": 10,
+  |     "eventId": "d377bf8a-6420-4250-ba95-36d90fd8fa94",
+  |     "at": "2026-09-09T19:18:17.516Z",
+  |     "type": "tarefa.transicao",
+  |     "payload": {
+  |       "estado_anterior": "em_conformidade",
+  |       "estado_destino": "concluida",
+  |       "motivo": "conformidade atestada",
+  |       "ator": "agente-c"
+  |     },
+  |     "prevHash": "75fd7cff29927622aa37bba308a3da5f3888ecf4de61c0e1c96f9d28dea42c71",
+  |     "hash": "1b5ab4ed11986e7187a149904fa88242a4cce652f147f0159619c0a91fb452b9"
+  |   },
+  |   "state": {
+  |     "id": "T-950",
+  |     "tipo_documento": "operacao.tarefa",
+  |     "estado_documental": "ativo",
+  |     "autoria": "Guilherme Farias Lima",
+  |     "tarefa_id": "T-950",
+  |     "estado_operacional": "concluida",
+  |     "papel": "agente-cientifico",
+  |     "classe": "pesquisa",
+  |     "prioridade": 5,
+  |     "criterio_de_morte": "criterio de teste: a asercao seguinte nao se sustenta",
+  |     "criado_em": "2026-09-09T19:18:16.930Z",
+  |     "atualizado_em": "2026-09-09T19:18:17.516Z",
+  |     "status": "concluida",
+  |     "updatedAt": "2026-09-09T19:18:17.516Z",
+  |     "transicoesHistoricas": []
+  |   }
+  | }
+  VEREDITO: COMO ESPERADO
+
+[CASO B — TOCA AGENTS.md; tres atores da MESMA linhagem]
+  comando: node research/ferramentas/tarefas.js transition --root <tmp>/research/tarefas --id T-951 --status concluida --reason "conformidade atestada" --ator agente-c
+  atores : executor=agente-a critico=agente-b integrador=agente-c
+  esperado: exit!=0 com QUORUM_N3_INSUFICIENTE
+  exit=1
+  | [QUORUM_N3_INSUFICIENTE] T-951 tocou 1 arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md) durante a execucao, e o nivel 3 exige 3 linhagens independentes entre executor, critico e integrador. Contadas 1: [agente] (executor: agente; critico: agente; integrador: agente). Rotulo distinto nao basta: 'sub-agente-1-x' e 'agente-1' sao a MESMA linhagem. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id T-951'.
+  VEREDITO: COMO ESPERADO
+
+[CASO C — TOCA AGENTS.md; TRES linhagens distintas com papel]
+  comando: node research/ferramentas/tarefas.js transition --root <tmp>/research/tarefas --id T-952 --status concluida --reason "conformidade atestada" --ator diretor
+  atores : executor=agente-1 critico=auditoria integrador=diretor
+  esperado: exit=0 (o portao deixa passar quem pagou)
+  exit=0
+  | {
+  |   "event": {
+  |     "version": 1,
+  |     "taskId": "T-952",
+  |     "seq": 10,
+  |     "eventId": "354be62a-4a39-4fd9-bdeb-3288000fc1c9",
+  |     "at": "2026-09-09T19:18:18.168Z",
+  |     "type": "tarefa.transicao",
+  |     "payload": {
+  |       "estado_anterior": "em_conformidade",
+  |       "estado_destino": "concluida",
+  |       "motivo": "conformidade atestada",
+  |       "ator": "diretor"
+  |     },
+  |     "prevHash": "e25c553d1e4518a93959ed47416ce2f2127967ac6501acb3627411ab1d0961b7",
+  |     "hash": "834a41252455b790295a8f1768d1efa602eddeac5c2490adc8d87c6644553d69"
+  |   },
+  |   "state": {
+  |     "id": "T-952",
+  |     "tipo_documento": "operacao.tarefa",
+  |     "estado_documental": "ativo",
+  |     "autoria": "Guilherme Farias Lima",
+  |     "tarefa_id": "T-952",
+  |     "estado_operacional": "concluida",
+  |     "papel": "agente-cientifico",
+  |     "classe": "pesquisa",
+  |     "prioridade": 5,
+  |     "criterio_de_morte": "criterio de teste: a asercao seguinte nao se sustenta",
+  |     "criado_em": "2026-09-09T19:18:17.879Z",
+  |     "atualizado_em": "2026-09-09T19:18:18.168Z",
+  |     "status": "concluida",
+  |     "updatedAt": "2026-09-09T19:18:18.168Z",
+  |     "transicoesHistoricas": []
+  |   }
+  | }
+  VEREDITO: COMO ESPERADO
+
+[RESUMO] 3 casos, 0 divergencia(s). A cobranca e ESTREITA (A passa), MORDE (B reprova) e NAO E PAREDE (C passa).
+# exit=0
+# UTC-FIM: 2026-09-09T19:18:18Z

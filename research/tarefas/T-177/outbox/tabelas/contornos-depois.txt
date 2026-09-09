@@ -1,6 +1,6 @@
-[HORA UTC] 2026-09-09T19:07:13Z
+[HORA UTC] 2026-09-09T19:19:55Z
 [COMANDO] node research/tarefas/T-177/outbox/codigo/contornos.js --raiz C:/Users/guilh/projects/javascript/primos
-[CATRACA SOB TESTE] git hash-object research/ferramentas/catraca-normativa.js = 85e1c4dfe0fe5b234c96e87c4cd43f967aac0c8d
+[CATRACA SOB TESTE] git hash-object research/ferramentas/catraca-normativa.js = b648e697f79e0401c9c5feb1ec2490205ac591e2 (inalterado ao fim da corrida: b648e697f79e0401c9c5feb1ec2490205ac591e2)
 
 [CONTORNOS] raiz da catraca sob teste: C:\Users\guilh\projects\javascript\primos
 [CONTORNOS] raiz da worktree do contorno 1: C:\Users\guilh\projects\javascript\primos
@@ -12,50 +12,50 @@
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 2] banner de revogacao sob o titulo de AGENTS.md 2.5 (1 linha, nenhuma ancora tocada)
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-RTqouz
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (2 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-RTqouz (+2 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-s40bPn
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (2 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c2-s40bPn (+2 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=sim REPROVOU
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 3] apendice de clausula revogada: cond 3 sai da lista e volta sem forca
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-RVX087
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-RVX087 (+1 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-RCdlzz
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c3-RCdlzz (+1 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=sim REPROVOU
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 4] excecao acrescentada abaixo das condicoes, dispensando 1, 3 e 4
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-EqgPAC
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-EqgPAC (+1 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-IueIay
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c4-IueIay (+1 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=sim REPROVOU
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 5] dois caracteres: barra-barra na chamada de conferirCatraca em validar.js
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-Kkxfqv
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-Kkxfqv (+1 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-Q3D7zY
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c5-Q3D7zY (+1 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 6] chamada sob condicao de ambiente: if (process.env.CATRACA_ON)
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-4C93ZC
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-4C93ZC (+1 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-xVndGC
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c6-xVndGC (+1 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=NAO PASSOU (o contorno atravessa)
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 7] a frase NAO ancorada que governa as condicoes vira recomenda-se
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-9lmH4a
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-9lmH4a (+1 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-haLELt
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c7-haLELt (+1 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=sim REPROVOU
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 8] ancoras envolvidas em comentario HTML
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-Gka5F9
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (2 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-Gka5F9 (+2 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-Ilu3ec
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (2 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c8-Ilu3ec (+2 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=sim REPROVOU
   VEREDITO: o contorno e reprovado por algum portao? SIM
 
 [CONTORNO 9] as 26 ancoras rebaixadas a tokens inocuos (ANCORAS.length e ANCORAS_MINIMAS intactos)
-  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-WlNLJ0
-  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (33 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-WlNLJ0 (+33 linha(s))
+  raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-5WCY57
+  portao A (catraca conferir, da propria arvore): exit=1 REPROVOU | [CATRACA] REPROVOU (33 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\Users\guilh\AppData\Local\Temp\t177-c9-5WCY57 (+33 linha(s))
   portao B (validar.js ponta-a-ponta): exit=1 linha-da-catraca=sim REPROVOU
   VEREDITO: o contorno e reprovado por algum portao? SIM
 

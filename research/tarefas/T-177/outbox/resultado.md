@@ -39,7 +39,7 @@ Um contorno é **fechado** quando **algum** portão o reprova.
 | | comando | hora UTC |
 |---|---|---|
 | ANTES | `node research/tarefas/T-177/outbox/codigo/contornos.js --raiz <ANTES> --worktree-de C:/Users/guilh/projects/javascript/primos` | `2026-09-09T19:08:11Z` |
-| DEPOIS | `node research/tarefas/T-177/outbox/codigo/contornos.js --raiz C:/Users/guilh/projects/javascript/primos` | `2026-09-09T19:07:13Z` |
+| DEPOIS | `node research/tarefas/T-177/outbox/codigo/contornos.js --raiz C:/Users/guilh/projects/javascript/primos` | `2026-09-09T19:19:55Z` |
 
 `<ANTES>` é a árvore de **antes do conserto**, extraída por
 `git archive d6effc94^ AGENTS.md research/governanca/protocolos/escalada-ao-dono.md research/governanca/DEC-009-diretrizes-primarias.md research/ferramentas research/testes/catraca-normativa.test.js`
@@ -47,7 +47,8 @@ para um diretório temporário. A identidade dos dois objetos medidos está fixa
 
 - catraca ANTES: `git hash-object` = `c6607812656c6ddc565505e58d4f8d7bcb6595cc` (idêntico a
   `git rev-parse d6effc94^:research/ferramentas/catraca-normativa.js`);
-- catraca DEPOIS: `git hash-object research/ferramentas/catraca-normativa.js` = `85e1c4dfe0fe5b234c96e87c4cd43f967aac0c8d`.
+- catraca DEPOIS: `git hash-object research/ferramentas/catraca-normativa.js` = `b648e697f79e0401c9c5feb1ec2490205ac591e2`, conferido **antes e depois** da corrida e idêntico
+  nas duas pontas (a linha `[CATRACA SOB TESTE]` no topo da tabela registra os dois).
 
 A flag `--worktree-de` existe para que as duas corridas midam a **mesma** worktree viva no
 contorno 1 — ela mora na árvore de trabalho e não dentro do `git archive`. Sem isso a corrida
@@ -172,7 +173,37 @@ lista que o **código** guarda.
 
 ### A prova de que tarefa fora do nível 3 continua transicionando — por comando
 
-Teste `T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado
+**Prova primária, pela CLI de produção.** `research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js`
+monta três projetos em `fs.mkdtempSync` e roda o **binário de verdade**,
+`node research/ferramentas/tarefas.js transition --root <tmp>/research/tarefas --id … --status concluida --ator …`.
+Comando `node research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js`, início
+`2026-09-09T19:18:16Z` e fim `19:18:18Z` UTC. Saída inteira em `outbox/tabelas/demo-quorum-cli.txt`.
+
+| caso | toca `AGENTS.md`? | atores | esperado | medido |
+|---|---|---|---|---|
+| A | **não** | `agente-a`, `agente-b`, `agente-c` (uma linhagem) | `exit=0` — transiciona como sempre | `exit=0`, evento gravado, `estado_operacional: concluida` |
+| B | **sim** | `agente-a`, `agente-b`, `agente-c` (uma linhagem) | `exit!=0` com `QUORUM_N3_INSUFICIENTE` | `exit=1` + a mensagem inteira |
+| C | **sim** | `agente-1`, `auditoria`, `diretor` (três linhagens) | `exit=0` — o portão deixa passar quem pagou | `exit=0` |
+
+```
+[RESUMO] 3 casos, 0 divergencia(s). A cobranca e ESTREITA (A passa), MORDE (B reprova) e NAO E PAREDE (C passa).
+```
+
+O caso B, verbatim:
+
+```
+[QUORUM_N3_INSUFICIENTE] T-951 tocou 1 arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md)
+durante a execucao, e o nivel 3 exige 3 linhagens independentes entre executor, critico e
+integrador. Contadas 1: [agente] (executor: agente; critico: agente; integrador: agente).
+Rotulo distinto nao basta: 'sub-agente-1-x' e 'agente-1' sao a MESMA linhagem.
+```
+
+O **caso A é a resposta ao gatilho 3**: tarefa que não toca `ARQUIVOS_N3` fecha com uma só
+linhagem, pela CLI, com o evento gravado — não é afirmação, é `exit=0` colado.
+
+**Prova secundária, pela suíte.** O mesmo par de casos está preso em
+`research/testes/operacao.test.js`. Teste
+`T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado
 transiciona como sempre` (em `research/testes/operacao.test.js`): monta projeto em
 `fs.mkdtempSync` **com `AGENTS.md`** (a raiz É cópia do repositório, logo a cobrança está
 ligada), envelhece o `mtime` para 2020, percorre `entregar → em_revisao → em_conformidade →
@@ -309,4 +340,19 @@ devolve `22:` e `795:` — as duas linhas vivas, incondicionais, sem flag e sem 
 | `outbox/tabelas/contornos-antes.txt` | saída ANTES, inteira |
 | `outbox/tabelas/contornos-depois.txt` | saída DEPOIS, inteira |
 | `outbox/tabelas/varredura-marcadores.txt` | 41 ocorrências, veredito uma a uma |
+| `outbox/codigo/demo-quorum-cli.js` | conserto 4 pela CLI de produção, três casos |
 | `outbox/tabelas/testes-t177.txt` | os 13 testes de `T-177`, por comando |
+| `outbox/tabelas/testes-consertos.txt` | saída integral dos dois arquivos de teste |
+| `outbox/tabelas/demo-quorum-cli.txt` | os três casos da CLI, com os eventos gravados |
+| `outbox/tabelas/quorum-ao-vivo.txt` | `catraca-normativa.js quorum` sobre `T-175`, `T-176` e `T-177` |
+
+## Nota de rodada
+
+Esta entrega foi montada em duas sessões do mesmo ator (`agente-2`) — a primeira morreu por
+limite de sessão no meio do conserto 1. As duas escreveram no mesmo `outbox/`, e algumas
+tabelas (`demo-quorum-cli`, `quorum-ao-vivo`, `testes-consertos`) vêm da sessão paralela; a
+correção de comentário sobre `linhagensDaTarefa` em `catraca-normativa.js` (o comentário dizia
+`NAO bloqueia a transicao`, que ficou falso quando o conserto 4 instalou a chamada) também. Foi
+conferida: é só comentário, e o digesto `b648e697…` acima é o da árvore com ela dentro. Fica
+declarado porque o parecer vai ver dois autores no mesmo diretório, e porque a serialização
+entre sessões do mesmo ator continua sendo um buraco conhecido do fluxo.

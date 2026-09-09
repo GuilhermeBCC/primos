@@ -211,13 +211,20 @@ final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justi
 derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
 §1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
 papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
-competente, com o rito de qualquer entrega. **Isso nao afrouxa nada**: ate o guardiao
-existir (`OP-681` aberta, direcao em `DEC-010`, desenho em `T-176`), enfraquecer qualquer
-das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista fechada ou
-apagar a §5 de `DEC-009` e a falha que `DEC-009` §10 manda reverter como primeira
-providencia. E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde
-`329f324e`** (2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser
-estendido aos sucessores nem retirado deles.
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
+o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
+`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
+catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
+**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
+qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
+fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
+como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
+`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
+em codigo, mas ainda nao passou por parecer de merito e conformidade.
+
+E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
+(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
+sucessores nem retirado deles.
 
 O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
@@ -315,9 +322,9 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
 - mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
-  (`DEC-009` §4), mas alterar norma exige o quorum graduado de `DEC-010`, que ainda nao
-  existe (`OP-681`, `T-176`), e uma rodada de zeladoria e ator unico; item cujo conserto muda
-  norma **sempre** promove, e isso e transitorio (`papeis/zelador.md` §5);
+  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
+  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 

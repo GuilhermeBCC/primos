@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: DEC-011, licao 1 (prova formal)
 papel_alvo: planejador
 criado_em: 2026-09-09
@@ -152,3 +152,18 @@ norma de revisão, aqui é artefato de prova.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Recusada pelo planejador em 2026-09-09 por `sub-arquiteto-a`** — duas respostas negativas (perguntas 3 e 6 de `planejador.md` §2), com a reabertura nomeada abaixo. O dono pode reverter.
+
+Declaro a linhagem: sou subator da sessão `arquiteto`, autora desta oportunidade e de `DEC-011`. Trio por ordem direta do dono em 2026-09-09 ("pode rodar o planejador pra triar as 4 OPs"); por isso cada resposta traz o comando que eu mesmo rodei, não a leitura de quem escreveu.
+
+1. **Critérios vivos?** Sim. `which lean lake elan` devolve vazio nos três (2026-09-09); nenhum dos três critérios de morte foi decidido pela evidência já escrita. Sem modelo nulo, não há limiar de vacuidade a conferir.
+2. **Critério de morte?** Sim: três medições, e a cláusula de falha da tarefa (`.lean` com `sorry`, ou tipo que não nomeia corpo finito e grafo) é observável.
+3. **Artefato existe ou é produzível?** **Não, como está escrita.** O objeto matemático existe (`research/labs/sato-tate-vertical-cliques/lab.md:25`: "c3–c5 com fórmula validada e composição formal (R3 interno para J(p)=2u)"), mas o instrumento não: `which lean lake elan` vazio, e a própria §Custo estima "um dia de tarefa de plataforma só para `lake build` de um projeto mínimo passar". O dry-run de `triar-dec011.js` classifica a tarefa derivada como `classe_tarefa=pesquisa`; o primeiro ciclo dela seria plataforma.
+4. **Duplicata?** Não. `grep -li -E "lean 4|lean4|mathlib" research/oportunidades/OP-*.md | grep -v '\.log\.md' | xargs -r grep -l -E '^estado: (aberta|aceita|em_tarefa|sem_desfecho)'` devolve só `OP-691`; o mesmo padrão sobre `research/tarefas/*/tarefa.md` devolve zero. `OP-350`, `OP-473` e `OP-286` estão `aceita` (conferido por `grep -m1 '^estado:'`) e tratam do gate de `p` não-primo.
+5. **Menor conserto nomeado?** Sim para a etapa `c3` (piloto mínimo); mas o contrato amarra três etapas — ambiente, `c3`, `c4` — numa só oportunidade.
+6. **Cabe num ciclo?** **Não, pela própria OP:** §Custo diz "um dia" para o ambiente, "dias de tarefa" para `c3`, "semanas" para `c4`; o critério de morte 2 conta "três rodadas de tarefa de pesquisa". `planejador.md` §2.6: "Fatie antes de criar". O script restrito desta rodada não fatia (uma tarefa por OP, contrato herdado inteiro) e criar tarefa à mão está fora do mandato.
+
+**Por que `recusada` e não "devolvida para reformulação":** `planejar.triar()` (`research/ferramentas/planejar.js:222`) não lê `## Decisão`; uma OP `aberta` com pedido de reformulação volta à fila, e a próxima rodada de `planejar.js --criar` criaria a tarefa sem fatiar. Recusa é reversível por um ato explícito — reescrever `estado: aberta` com motivo no histórico.
+
+**Reabertura, fatiada:** (i) uma oportunidade de `defeito`/plataforma com o critério 1 atual como critério de morte (ambiente Lean 4 + Mathlib nesta máquina, `lake build` de projeto mínimo passando), sem matemática; (ii) esta OP reduzida a `c3` só, condicionada a (i) `encerrada`, com o critério 2 e a cláusula de falha da tarefa; (iii) `c4` fora, até `c3` fechar com zero `sorry`.

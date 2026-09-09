@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: DEC-011, licao 2 (teorema certo)
 papel_alvo: planejador
 criado_em: 2026-09-09
@@ -45,10 +45,13 @@ se diz ter provado — que nada compara: daí a classe `divergencia-nao-comparad
 **Por que esta é uma oportunidade e não um item de zeladoria, e foi criada com `--forcar-op`:**
 o título nomeia arquivos de norma, e o roteador de `oportunidades.js` mandaria isto para a
 zeladoria. Mas a zeladoria é de ator único e termina a rodada em zero, e mudar
-`revisor-critico.md` é alteração de norma de governança — nível 2 do esquema de `T-176`
-(`research/ferramentas/catraca-normativa.js:41-45`, entrega ainda em revisão) que responde à
-direção de `DEC-010`, cobrado pelo rito de três rótulos distintos de `tarefas.js`. Só uma tarefa com parecer de mérito e
-conformidade dá esse rito. O planejador tria; o conserto é de quem a tarefa designar.
+`revisor-critico.md` é alteração de norma de governança — nível 2 da escala `NIVEIS` de
+`research/ferramentas/catraca-normativa.js` (*"norma de governança"*, quórum de três rótulos
+distintos, *"rito já cobrado por tarefas.js"*; conferido no HEAD de 2026-09-09 com
+`git show HEAD:research/ferramentas/catraca-normativa.js | grep -a -n NIVEIS`, linha 57). O
+esquema responde à direção de `DEC-010`; foi entregue por `T-176`, que `falhou`, e está sendo
+refeito por `T-177`, `executando`. Só uma tarefa com parecer de mérito e conformidade dá esse
+rito. O planejador tria; o conserto é de quem a tarefa designar.
 
 ## Por que vale
 
@@ -134,4 +137,19 @@ formalizado, e não dispensa o passo no rito.
 
 ## Decisão
 
+**Aceita pelo planejador em 2026-09-09 por `sub-arquiteto-a`.** Encaminhada para `T-178`.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+Seis respostas do planejador (`planejador.md` §2), 2026-09-09, `sub-arquiteto-a`. Declaro a linhagem: sou subator da sessão `arquiteto`, autora desta oportunidade e de `DEC-011`; trio por ordem direta do dono em 2026-09-09, e por isso cada resposta traz o comando que eu mesmo rodei.
+
+1. **Critérios vivos?** Sim. `grep -n -i "enunciado" research/governanca/papeis/revisor-critico.md research/governanca/protocolos/revisao-critica.md` devolve só `revisao-critica.md:19` e `:22` (tabela de quando a revisão é obrigatória) — nenhum passo compara enunciado provado com enunciado externo, logo o critério 1 não disparou. `grep -n -i "enunciado" research/schemas/evidencia.schema.md` devolve as linhas 24, 25 e 39: `alvo: <ID do enunciado>` e `## Enunciado-alvo` são ID interno, sem verbatim. **Ressalva ao critério 2:** `artigos/INDEX.md` linha 19 já diz que o artigo 10 não resolve RH ("teorema-âncora já é conhecido"); a linha (3) sobre ele é controle positivo com resposta conhecida, não teste discriminante — a tarefa não deve contar só isso como prova de que o gate não é recitação.
+2. **Critério de morte?** Sim: três, e o 1 (exibir o passo com arquivo e linha) é a medição que mata.
+3. **Artefato existe?** Sim: os dois arquivos de norma e `evidencia.schema.md` existem (lidos pelos greps acima), e `ls -d artigos/10_*` devolve `artigos/10_rh_primorial_obstructions`.
+4. **Duplicata?** Não. `grep -li -E "gate de enunciado|enunciado oficial|problema mirado" research/oportunidades/OP-*.md | grep -v '\.log\.md' | xargs -r grep -l -E '^estado: (aberta|aceita|em_tarefa|sem_desfecho)'` devolve `OP-692` (programa, do curador — objeto distinto) e `OP-693`; o mesmo padrão sobre `research/tarefas/*/tarefa.md` devolve zero.
+5. **Menor conserto nomeado?** Sim: gate de enunciado ao lado do §3 de `revisor-critico.md`, três linhas no parecer `RC-*` (enunciado oficial verbatim com fonte; caso ou alternativa atingida; o que o enunciado pede e a prova não dá), com `## Enunciado-alvo` carregando (1) e (2).
+6. **Cabe num ciclo?** Sim: um parágrafo de norma e uma aplicação a um claim-teste. `grep -a -n "revisor-critico" research/ferramentas/catraca-normativa.js` só acha o texto da âncora de `AGENTS.md` §2.5 condição 3 (linha 83): `revisor-critico.md` não é superfície ancorada, então a tarefa não espera quórum de nível 3.
+
+**Defeito de rastreabilidade registrado, sem efeito no contrato da tarefa:** a OP cita "nível 2 do esquema de `T-176` (`research/ferramentas/catraca-normativa.js:41-45`, entrega ainda em revisão)". `git show HEAD:research/ferramentas/catraca-normativa.js | sed -n '41,45p'` devolve comentário sobre âncoras; `grep -a -n -i "nivel" research/ferramentas/catraca-normativa.js` só acha "nível 3"; e `T-176` está `estado_operacional: falhou` (evento `000009`, `em_revisao` → `falhou`, ator `agente-3`), com `T-177` `executando` como "volta 2". O motivo de ser oportunidade e não zeladoria fica de pé sem essa citação: `research/ferramentas/tarefas.js:893` exige que mérito e rito venham de atores distintos, nenhum deles o executor, e é esse rito que a mudança de norma precisa.
+
+**Não faça (para a tarefa derivada):** não reescrever o gate de tautologia (§3); não aceitar paráfrase no lugar do verbatim com fonte; não tratar o artigo 10 como único teste do gate; não tocar `AGENTS.md`.

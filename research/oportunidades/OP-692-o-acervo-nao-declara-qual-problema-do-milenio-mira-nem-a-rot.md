@@ -127,3 +127,5 @@ labs, e não se sobrepõem.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Não triada pelo planejador em 2026-09-09 (`sub-arquiteto-a`): segue `aberta` para o `curador`.** `destino: lab` e `papel_alvo: curador`; `planejar.triar()` a recusa por desenho — dry-run de `triar-dec011.js` em 2026-09-09: "destino 'lab': cabe ao curador, nao ao planejador". O `estado` não muda por este ato. Declaro a linhagem: sou subator da sessão `arquiteto`, autora desta oportunidade; registro só o encaminhamento, não a decisão, que é do curador.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: em_tarefa
 origem: DEC-011, licao 3 (prioridade sem publicar)
 papel_alvo: planejador
 criado_em: 2026-09-09
@@ -125,4 +125,17 @@ insumo, não resposta. Nenhuma oportunidade viva trata de ancoragem externa de d
 
 ## Decisão
 
+**Aceita pelo planejador em 2026-09-09 por `sub-arquiteto-a`.** Encaminhada para `T-179`.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+Seis respostas do planejador (`planejador.md` §2), 2026-09-09, `sub-arquiteto-a`. Declaro a linhagem: sou subator da sessão `arquiteto`, autora desta oportunidade e de `DEC-011`; trio por ordem direta do dono em 2026-09-09, e por isso cada resposta traz o comando que eu mesmo rodei.
+
+1. **Critérios vivos?** Sim. Em 2026-09-09: `git remote -v` devolve vazio; `git tag -n1` lista quatro tags (`marco-antes-do-planejador`, `marco-revisao-final`, `marco-triagem-conferida`, `op-412-evidencia-aferivel`), todas locais; `grep -rl "^originalidade: originalidade_aprovada" research/evidencias | wc -l` devolve `0`; `ls -d research/evidencias/brain/C-* | wc -l` devolve `76`. O critério 1 não disparou.
+2. **Critério de morte?** Sim: quatro, e os critérios 3 e 4 reduzem a um teste observável — um terceiro verifica a data sem este disco, e o comando de verificação com a saída está no artefato regenerável.
+3. **Artefato produzível?** Sim, com ressalva. `which ots` devolve vazio; `which python pip` devolve `/c/Python314/python` e `/c/Python314/Scripts/pip`; rede não foi medida aqui. **Ressalva de contrato:** o critério 4 não declara o instrumento de `verify` nem a latência até o carimbo ficar verificável. A tarefa declara, antes de carimbar, contra o que `verify` roda nesta máquina e quanto tempo leva; carimbo cuja verificação depende de recurso que a máquina não tem morre por formulação, não por mérito, e isso conta como morte por má formulação do planejador.
+4. **Duplicata?** Não. `grep -li -E "prova de exist|opentimestamps|ancora(gem)? externa|git remote|sem remote" research/oportunidades/OP-*.md | grep -v '\.log\.md' | xargs -r grep -l -E '^estado: (aberta|aceita|em_tarefa|sem_desfecho)'` devolve só `OP-694`; o padrão `opentimestamps|carimbo de (data|tempo)` sobre `research/tarefas/*/tarefa.md` devolve zero; `OP-657` (`aberta`) é proveniência dentro desta máquina.
+5. **Menor conserto nomeado?** Sim: a própria OP descarta (b) como carimbo, e sobra (a) — carimbo do hash do `HEAD` ou de um manifesto em serviço público de timestamp.
+6. **Cabe num ciclo?** Sim: instalar o cliente, carimbar o `HEAD` uma vez, entregar comando e saída. A cadência fica como proposta escrita, não como automação instalada.
+
+**Não faça (para a tarefa derivada):** nada além de digests sai desta máquina (`DEC-011` §2.a; critério 2); não instalar gancho ou automação de cadência nesta tarefa; não criar remote; não publicar conteúdo em lugar nenhum. Carimbar é ato para fora do repositório: o evento da tarefa registra o que saiu (o digest) e para onde, antes de sair.

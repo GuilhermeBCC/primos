@@ -7,7 +7,7 @@ tarefa_id: T-100
 papel: agente-cientifico
 ator: agente-1
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-09
 ---
 
 # T-100 — o paralelismo por linha do nivel A rende `1,61x` em 12 processos, nao `12x`, e o `2x` do criterio de morte nao e alcancado: o braco 1 DISPARA, o braco 2 nao

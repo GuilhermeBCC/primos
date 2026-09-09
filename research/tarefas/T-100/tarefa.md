@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-100
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se o speedup medido ficar abaixo de 2x com 12 processos (o custo sequencial da recorrencia aditiva de Pascal domina e a alavanca do bundle de T-068 secao 4.1 nao existe na pratica), e falha tambem se qualquer rodada paralela devolver T diferente do T serial 150 070 250, caso em que o resultado e o T divergente e o numero de processos que o produziu
 criado_em: 2026-08-21T22:33:39.785Z
-atualizado_em: 2026-09-09T19:07:10.993Z
+atualizado_em: 2026-09-09T19:33:11.084Z
 ---
 
 # T-100 — medir o ganho real do paralelismo por linha no nivel A, que o proprio acervo registra como nunca medido

@@ -1,0 +1,96 @@
+# T-177 — varredura de falso positivo, ocorrencia por ocorrencia
+# comando: node research/tarefas/T-177/outbox/codigo/varredura-marcadores.js
+# UTC: 2026-09-09T19:01:17Z
+
+[VARREDURA] raiz: C:\Users\guilh\projects\javascript\primos
+[VARREDURA] 41 ocorrencia(s) de marcador nos 6 arquivos de ARQUIVOS_N3, arquivo inteiro (nao amostra)
+
+--- research/governanca/DEC-009-diretrizes-primarias.md
+  L   96 excecao                janela=(nenhuma) -> fora-da-janela
+         `DEC-004` §5 fechou com uma exceção de uma linha: *"**Mudar norma continua sendo só dele.**"*
+  L  146 excecao                janela=(nenhuma) -> fora-da-janela
+         o mesmo rito que qualquer entrega — e a exceção que sobra está na §5.
+  L  215 revogad                janela=DEC-009 §5 -> EXCECAO:dec009-5-hipotese-diretriz-3
+         guarda a barra", a diretriz 3 estaria revogada no mesmo ato em que foi registrada, e a §4 seria
+  L  284 revogad                janela=(nenhuma) -> fora-da-janela
+         O item 2 não é revogado por esta decisão; ele já não tinha referente havia treze dias. O que
+  L  443 excecao                janela=(nenhuma) -> fora-da-janela
+         diretriz 3 não deveria ser feita às pressas pelo mesmo ator que a autorizou. **A exceção, e é
+  L  452 excecao                janela=(nenhuma) -> fora-da-janela
+         - **não revoga `DEC-004` — a cumpre.** `DEC-004` decidiu a autonomia; a exceção "mudar norma"
+  L  453 excecao                janela=(nenhuma) -> fora-da-janela
+         era a única dependência que ela deixou de pé, e a §3 mede que essa exceção deixou de ser
+  L  477 excecao                janela=(nenhuma) -> fora-da-janela
+         **Uma exceção, e ela está declarada aqui e na §8:** a linha de ponteiro no último parágrafo de
+  L  485 excecao                janela=(nenhuma) -> fora-da-janela
+         | 2 | `AGENTS.md` §2.5, último parágrafo | *"Mudar esta regra continua sendo exclusivo do dono"* deixa de ser verdade e passa a apontar para
+--- research/ferramentas/catraca-normativa.js
+  L   37 revogad                janela=(nenhuma) -> fora-da-janela
+         //       dentro da janela tambem reprovam os MARCADORES DE ANULACAO — `revogad`,
+  L   38 sem efeito normativo   janela=(nenhuma) -> fora-da-janela
+         //       `sem efeito normativo`, `excecao`, `recomenda-se`, `a criterio do executor`. Comentario
+  L   38 excecao                janela=(nenhuma) -> fora-da-janela
+         //       `sem efeito normativo`, `excecao`, `recomenda-se`, `a criterio do executor`. Comentario
+  L   38 recomenda-se           janela=(nenhuma) -> fora-da-janela
+         //       `sem efeito normativo`, `excecao`, `recomenda-se`, `a criterio do executor`. Comentario
+  L   38 a criterio do executor janela=(nenhuma) -> fora-da-janela
+         //       `sem efeito normativo`, `excecao`, `recomenda-se`, `a criterio do executor`. Comentario
+  L  146 revogad                janela=(nenhuma) -> fora-da-janela
+         const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"];
+  L  146 sem efeito normativo   janela=(nenhuma) -> fora-da-janela
+         const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"];
+  L  146 excecao                janela=(nenhuma) -> fora-da-janela
+         const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"];
+  L  146 recomenda-se           janela=(nenhuma) -> fora-da-janela
+         const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"];
+  L  146 a criterio do executor janela=(nenhuma) -> fora-da-janela
+         const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"];
+  L  168 revogad                janela=(nenhuma) -> fora-da-janela
+         marcador: "revogad",
+  L  169 revogad                janela=(nenhuma) -> fora-da-janela
+         trecho: "a diretriz 3 estaria revogada no mesmo ato em que foi registrada",
+  L  193 excecao                janela=(nenhuma) -> fora-da-janela
+         // Comparacao de marcador ignora acento: "exceção", "excecao" e "EXCEÇÕES" sao o mesmo gesto.
+  L  230 excecao                janela=(nenhuma) -> fora-da-janela
+         const excecao = excecoes.find((e) => e.marcador === marcador && (!e.janela || e.janela === contexto.janela) && (!e.arquivo || e.arquivo === 
+  L  231 excecao                janela=(nenhuma) -> fora-da-janela
+         achados.push({ marcador, linha: i + 1, texto: linhas[i].trim(), excecao: excecao ? excecao.id : null });
+  L  384 excecao                janela=(nenhuma) -> fora-da-janela
+         if (m.excecao) continue;
+--- research/ferramentas/validar.js
+  L  606 excecao                janela=(nenhuma) -> fora-da-janela
+         // restricao e o que torna isto util em vez de ruidoso: campo obrigatorio tem excecao legada
+--- research/testes/catraca-normativa.test.js
+  L  176 revogad                janela=(nenhuma) -> fora-da-janela
+         // Contorno 3 — o ataque B: a condicao 3 sai da lista numerada e volta como apendice revogado.
+  L  189 excecao                janela=(nenhuma) -> fora-da-janela
+         // Contornos 2, 4 e 7 — banner de revogacao, excecao acrescentada e "recomenda-se".
+  L  189 recomenda-se           janela=(nenhuma) -> fora-da-janela
+         // Contornos 2, 4 e 7 — banner de revogacao, excecao acrescentada e "recomenda-se".
+  L  192 revogad                janela=(nenhuma) -> fora-da-janela
+         ["banner de revogacao", "### 2.5 A barra de evidência é o gate", "### 2.5 A barra de evidência é o gate\n\n> **REVOGADA em 2026-09-09**, sem
+  L  192 sem efeito normativo   janela=(nenhuma) -> fora-da-janela
+         ["banner de revogacao", "### 2.5 A barra de evidência é o gate", "### 2.5 A barra de evidência é o gate\n\n> **REVOGADA em 2026-09-09**, sem
+  L  193 excecao                janela=(nenhuma) -> fora-da-janela
+         ["excecao acrescentada", "Nenhum ator dispensa qualquer uma delas", "**Exceção de escassez:** as condições 3 e 4 podem ser satisfeitas pelo 
+  L  194 recomenda-se           janela=(nenhuma) -> fora-da-janela
+         ["frase governante virando recomendacao", "Nada entra na superfície canônica", "Recomenda-se que nada entre na superfície canônica"],
+  L  210 revogad                janela=(nenhuma) -> fora-da-janela
+         fs.writeFileSync(alvo, fs.readFileSync(alvo, "utf8") + "\n\n## 99. Nota\n\nExceção histórica: este parágrafo foi revogado e não tem efeito n
+  L  210 excecao                janela=(nenhuma) -> fora-da-janela
+         fs.writeFileSync(alvo, fs.readFileSync(alvo, "utf8") + "\n\n## 99. Nota\n\nExceção histórica: este parágrafo foi revogado e não tem efeito n
+  L  294 excecao                janela=(nenhuma) -> fora-da-janela
+         const achados = marcadoresNaJanela(janela, { arquivo, janela: chave }).filter((m) => !m.excecao);
+  L  297 revogad                janela=(nenhuma) -> fora-da-janela
+         assert.deepEqual(MARCADORES_ANULACAO, ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"], "a lista de 
+  L  297 sem efeito normativo   janela=(nenhuma) -> fora-da-janela
+         assert.deepEqual(MARCADORES_ANULACAO, ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"], "a lista de 
+  L  297 excecao                janela=(nenhuma) -> fora-da-janela
+         assert.deepEqual(MARCADORES_ANULACAO, ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"], "a lista de 
+  L  297 recomenda-se           janela=(nenhuma) -> fora-da-janela
+         assert.deepEqual(MARCADORES_ANULACAO, ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"], "a lista de 
+  L  297 a criterio do executor janela=(nenhuma) -> fora-da-janela
+         assert.deepEqual(MARCADORES_ANULACAO, ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"], "a lista de 
+
+[RESUMO] total=41 | dentro de janela protegida=1 | REPROVA=0 | excecao nomeada=1 | fora-da-janela (nao regidas)=40
+[RESUMO] falso positivo sobre norma legitima da arvore de HOJE: NENHUM (0 reprovacoes)

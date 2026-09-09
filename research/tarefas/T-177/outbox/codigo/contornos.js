@@ -134,11 +134,16 @@ function portaoB(alvo) {
   return { passou: !((r.status || 0) !== 0 && catraca), exit: r.status, catraca, nota: "" };
 }
 
-function rodar(raizRepo) {
+// `raizWorktree` existe por causa do contorno 1 e so dele. A worktree viva mora na arvore de
+// trabalho e nao dentro de um `git archive`, entao a corrida ANTES — que roda a catraca de um
+// commit antigo, extraida para um diretorio temporario — precisa apontar para a MESMA worktree
+// real que a corrida DEPOIS mede. Trocar o alvo entre as duas corridas mediria dois objetos
+// diferentes e a tabela ANTES/DEPOIS nao provaria nada.
+function rodar(raizRepo, raizWorktree = raizRepo) {
   const linhas = [];
   for (const c of CONTORNOS) {
     let alvo, tmp = null;
-    if (c.worktree) alvo = path.join(raizRepo, c.worktree);
+    if (c.worktree) alvo = path.join(raizWorktree, c.worktree);
     else { tmp = copiarArvore(raizRepo, "t177-c" + c.n + "-"); c.mut(tmp); alvo = tmp; }
     const a = portaoA(raizRepo, alvo), b = portaoB(alvo);
     const reprovado = !a.passou || b.passou === false;
@@ -157,7 +162,11 @@ function rodar(raizRepo) {
 
 if (require.main === module) {
   const i = process.argv.indexOf("--raiz");
-  rodar(path.resolve(i >= 0 ? process.argv[i + 1] : RAIZ_PADRAO));
+  const w = process.argv.indexOf("--worktree-de");
+  const raiz = path.resolve(i >= 0 ? process.argv[i + 1] : RAIZ_PADRAO);
+  console.log("[CONTORNOS] raiz da catraca sob teste: " + raiz);
+  console.log("[CONTORNOS] raiz da worktree do contorno 1: " + path.resolve(w >= 0 ? process.argv[w + 1] : raiz));
+  rodar(raiz, path.resolve(w >= 0 ? process.argv[w + 1] : raiz));
 }
 
 module.exports = { CONTORNOS, copiarArvore, portaoA, portaoB, rodar };

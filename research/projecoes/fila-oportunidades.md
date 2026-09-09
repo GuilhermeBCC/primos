@@ -128,7 +128,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-690 | `defeito` | aberta | — | Z-068 (T-176) | 2026-09-09 | [[research/oportunidades/OP-690-duas-sessoes-do-mesmo-ator-trabalham-a-mesma-ordem-servida-p]] |
 | OP-692 | `pesquisa` | aberta | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-695 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-695-a-lease-de-execucao-expirou-com-a-sessao-do-dono-ainda-viva-]] |
-| OP-696 | `defeito` | aberta | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente) | 2026-09-09 | [[research/oportunidades/OP-696-ambiente-lean-4-e-mathlib-nesta-maquina-lake-build-de-um-pro]] |
 | OP-697 | `pesquisa` | aberta | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 2 de 2 (c3 sozinho) | 2026-09-09 | [[research/oportunidades/OP-697-c3-do-grafo-de-paley-em-lean-4-com-zero-sorry-e-tipo-que-nom]] |
 | OP-698 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-698-claim-lease-de-tarefa-desaparece-sem-transicao-correspondent]] |
 
@@ -276,6 +275,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-689 | `defeito` | em_tarefa | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
+| OP-696 | `defeito` | em_tarefa | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente) | 2026-09-09 | [[research/oportunidades/OP-696-ambiente-lean-4-e-mathlib-nesta-maquina-lake-build-de-um-pro]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 

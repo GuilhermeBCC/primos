@@ -1,27 +1,108 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-09T00:57:31.797Z",
-  "token": "6e15b429-5be7-457f-95e9-1ebc1161a8da",
+  "servida_em": "2026-09-09T12:10:55.179Z",
+  "token": "3060804d-26db-4b6f-ba47-ffb7179f4097",
   "ordem": {
-    "tarefa": null,
-    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/zeladoria",
-    "estado_atual": null,
+    "tarefa": "T-100",
+    "titulo": "medir o ganho real do paralelismo por linha no nivel A, que o proprio acervo registra como nunca medido",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-100",
+    "estado_atual": "em_revisao",
     "proximo_estado": null,
-    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
-    "itens": [
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "ator": "agente-3",
+    "oportunidades": [
       {
-        "id": "Z-067",
-        "alvo": "research/governanca/DEC-008-piloto-de-frente-cientifica.md",
-        "arquivo": "research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md"
+        "id": "OP-623",
+        "arquivo": "research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md",
+        "titulo": "o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-582",
+        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
+        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-586",
+        "arquivo": "research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu.md",
+        "titulo": "parecer nao grava autor: RC-T-066 voltou com parecer_autor null e a entrega atribuiu a RC-T-066 o ator errado",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-592",
+        "arquivo": "research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra.md",
+        "titulo": "fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-604",
+        "arquivo": "research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536.md",
+        "titulo": "o abort de grep -i -F tem tres assinaturas (134 pelo shell, 1536 por spawnSync com stderr vazio, 0 sob pipe) e OP-598 so registra a primeira",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-613",
+        "arquivo": "research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero.md",
+        "titulo": "a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-617",
+        "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
+        "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-624",
+        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
+        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-625",
+        "arquivo": "research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md",
+        "titulo": "atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-631",
+        "arquivo": "research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis.md",
+        "titulo": "achado contra o executor vira estado e achado contra o revisor vira prosa: 142 pareceres com ZERO retiradas contra 38 divergencias de executor registradas so em campo motivo, e por isso nao ha taxa de acerto do revisor nem fila para contestacao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-652",
+        "arquivo": "research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com.md",
+        "titulo": "o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-665",
+        "arquivo": "research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad.md",
+        "titulo": "research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio",
+        "porque": "papel_alvo declarado"
       }
     ],
-    "ator": "agente-3",
-    "lease_zeladoria_token": "8a025976-7403-4fdb-ac90-bbe9015214c4",
-    "lease_zeladoria_expira_em": "2026-09-09T01:57:31.775Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 8a025976-7403-4fdb-ac90-bbe9015214c4"
+    "oportunidades_omitidas": {
+      "quantas": 28,
+      "de": 40,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+    },
+    "lease_veredito_token": "e58d3add-5507-4adc-a3de-ae838177824f",
+    "lease_veredito_expira_em": "2026-09-09T13:10:55.169Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-077",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-123",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    }
+  ]
 }

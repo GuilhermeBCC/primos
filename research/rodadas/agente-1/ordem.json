@@ -1,24 +1,18 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-09T01:05:04.867Z",
-  "token": "70dba0fe-682e-48c2-b183-5223237f936f",
+  "servida_em": "2026-09-09T11:55:08.850Z",
+  "token": "2cba6514-3839-4c25-845e-2d87763c897c",
   "ordem": {
-    "tarefa": "T-100",
-    "titulo": "medir o ganho real do paralelismo por linha no nivel A, que o proprio acervo registra como nunca medido",
+    "tarefa": "T-176",
+    "titulo": "guardiao da barra de evidencia: o que impede o fluxo de afrouxar AGENTS.md 2.5, escalada-ao-dono.md 1 ou DEC-009 agora…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-100",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "pasta": "research/tarefas/T-176",
+    "estado_atual": "executando",
+    "proximo_estado": null,
+    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
     "ator": "agente-1",
     "oportunidades": [
-      {
-        "id": "OP-623",
-        "arquivo": "research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md",
-        "titulo": "o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-522",
         "arquivo": "research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente.md",
@@ -84,51 +78,33 @@
         "arquivo": "research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar.md",
         "titulo": "reconferir o hit do motor com um segundo matcher e descartar em silencio o que ele nao casa produz ausencia atestada falsa: 5 casos medidos em busca-literal.js de T-150",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-607",
+        "arquivo": "research/oportunidades/OP-607-auditargrep-de-busca-literal-js-responde-seguro-true-para-co.md",
+        "titulo": "auditarGrep de busca-literal.js responde seguro:true para comandos grep que abortam: 5 grafias medidas, porque flag de valor grudado (-C1, -A3, -B2, -m2) faz pular o argumento seguinte",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 45,
-      "de": 57,
+      "quantas": 59,
+      "de": 71,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }
   },
   "recusadas": [
     {
+      "id": "T-100",
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
       "id": "T-077",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_merito; aguarda executor ou outro ator"
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
       "id": "T-123",
       "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-112-r4",
-      "motivo": "agente-1 executou T-112 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-072",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-082",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-105",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-150",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-092",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao, ator_merito; aguarda executor ou outro ator"
     }
   ]
 }

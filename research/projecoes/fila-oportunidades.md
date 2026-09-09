@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+criado_em: 2026-09-09
+atualizado_em: 2026-09-09
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 680.
+Total: 682.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -118,8 +118,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-678 | `defeito` | aberta | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
 | OP-679 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren]] |
 | OP-680 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi]] |
-| OP-681 | `registro` | aberta | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-682 | `defeito` | aberta | — | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a]] |
+| OP-683 | `defeito` | aberta | — | RC-T-100-r2, revisao de merito de T-100 por agente-2 em 2026-09-09 | 2026-09-09 | [[research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m]] |
+| OP-684 | `defeito` | aberta | — | RC-T-100-r3, rito de merito de T-100 em 2026-09-09 | 2026-09-09 | [[research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-]] |
 
 ## Aceitas
 
@@ -261,6 +262,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-581 | `defeito` | em_tarefa | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-661 | `defeito` | em_tarefa | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
+| OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 

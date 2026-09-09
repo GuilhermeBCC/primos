@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-123
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-123
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-09T16:36:23-03:00
 ---
 
 # RC-T-123 — o 68% do nulo confunde contagem de instantes com atividade do piso, e G3 e a unica grade de 26 instantes contra 5 ou 6 de todas as outras 24

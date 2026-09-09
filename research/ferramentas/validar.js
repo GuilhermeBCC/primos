@@ -15,6 +15,11 @@ const { parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { findRetiredDatabaseArtifacts } = require("./artefatos-aposentados");
 const { bloqueios } = require("./revisao-critica");
 const { readEntries: readHistoryEntries } = require("./historico");
+// T-176 — a catraca do nivel 3 do esquema de quorum graduado de `DEC-010`. Ate esta linha
+// existir, `grep -n "AGENTS" research/ferramentas/validar.js` devolvia 3 ocorrencias, TODAS
+// em comentario, e `grep -c "escalada-ao-dono\|DEC-009"` devolvia 0: nao havia guarda nenhuma
+// contra afrouxar `AGENTS.md` 2.5, a lista fechada de `escalada-ao-dono.md` 1 ou `DEC-009` 5.
+const { conferirCatraca } = require("./catraca-normativa");
 
 const DOCUMENT_TYPES = new Set([
   ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
@@ -787,6 +792,7 @@ function validateResearch(projectRoot) {
   validateCodeHeaders(projectRoot, issues);
   validateCriticalReviews(projectRoot, issues);
   validateNormVsCode(projectRoot, issues);
+  conferirCatraca(projectRoot, issues);
   validateDefectClass(projectRoot, issues);
   validateOpportunityReservations(projectRoot, issues);
   const ownershipPath = path.join(root, "migracao", "propriedade.md");

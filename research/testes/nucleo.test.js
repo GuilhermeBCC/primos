@@ -189,15 +189,20 @@ test("criterio de encerramento nao declara coincidencia enquanto qualquer camada
 });
 
 // `AGENTS.md` §2.4 e "Todo numero cita sua fonte"; a regra de que o legado segue autoritativo
-// enquanto a fase nao for `migrada` esta em `AGENTS.md`:252, sob "## 4. Onde esta a norma". A
+// enquanto a fase nao for `migrada` esta em `AGENTS.md`:254, sob "## 4. Onde esta a norma". A
 // projecao citou o endereco errado na superficie mais lida do projeto — o teste ancora o certo.
 test("a projecao cita a norma de autoridade no endereco que existe", () => {
   const agents = fs.readFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), "utf8").split("\n");
   assert.match(agents[65], /^### 2\.4 Todo n[uú]mero cita sua fonte/, "§2.4 e sobre fonte de numero, nao sobre autoridade do legado");
-  assert.match(agents[251], /continua autoritativo enquanto a entidade estiver em/, "a norma de autoridade tem de estar em AGENTS.md:252");
+  // 2026-09-09 (T-176): 252 -> 254. O commit `08d73f8e` acrescentou 2 linhas a `AGENTS.md`
+  // 2.5 em 2026-09-08 e a ancora por NUMERO DE LINHA saiu do lugar — `npm test` estava
+  // vermelho por deriva, nao por regressao. Fica registrado porque e o defeito que a catraca
+  // de `research/ferramentas/catraca-normativa.js` evita: ancora por TEXTO reprova remocao e
+  // tolera adicao; ancora por linha faz o contrario.
+  assert.match(agents[253], /continua autoritativo enquanto a entidade estiver em/, "a norma de autoridade tem de estar em AGENTS.md:254");
   const index = renderIndex(buildGraph({ projectRoot: PROJECT_ROOT }));
   assert.doesNotMatch(index, /AGENTS\.md` §2\.4/, "a projecao nao pode enderecar a autoridade do legado em §2.4");
-  assert.match(index, /AGENTS\.md`:252/);
+  assert.match(index, /AGENTS\.md`:254/);
 });
 
 test("ledger de retratacoes divergente bloqueia a projecao", () => {

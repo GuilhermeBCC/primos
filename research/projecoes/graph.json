@@ -2,7 +2,7 @@
   "meta": {
     "title": "Segundo Cerebro — projecao dos arquivos do projeto",
     "author": "Guilherme Farias Lima",
-    "source_digest": "d3849a9f6e37f845bc26d669d10caf8f32ff92ab391c7cd6fd2b7fdef930b3c5",
+    "source_digest": "69d2506454c30893ed56ac43531681c373a7d31abb39ef18a3c90bf66596c17e",
     "stats": {
       "objectives": 6,
       "frontiers": 9,
@@ -13,10 +13,10 @@
       "claims_registry_contradiction": 1,
       "claims_with_external_neighbours": 3,
       "retractions_total": 13,
-      "claims_so_legado": 10,
+      "claims_so_legado": 4,
       "claims_so_research": 0,
-      "claims_em_ambos": 70,
-      "entidades_total": 630,
+      "claims_em_ambos": 76,
+      "entidades_total": 635,
       "entidades_migradas": 0
     },
     "projection": true,
@@ -30,19 +30,13 @@
   "reconciliacao": {
     "total": 80,
     "no_registry": 80,
-    "com_dossie": 70,
-    "ambos": 70,
+    "com_dossie": 76,
+    "ambos": 76,
     "so_legado": [
       "C-012",
       "C-013",
-      "C-020",
       "C-083",
-      "C-112",
-      "C-043",
-      "C-044",
-      "C-092",
-      "C-093",
-      "C-094"
+      "C-044"
     ],
     "so_research": [],
     "divergencias_de_id": []
@@ -496,7 +490,7 @@
       "evidence": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza",
       "retraction": null,
       "source": "obsidian",
-      "presente_em": "so_legado"
+      "presente_em": "ambos"
     },
     {
       "id": "C-021",
@@ -748,7 +742,7 @@
       "evidence": "`TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva \"Corolário\" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112",
       "retraction": null,
       "source": "obsidian",
-      "presente_em": "so_legado"
+      "presente_em": "ambos"
     },
     {
       "id": "C-098",
@@ -932,7 +926,7 @@
       "evidence": "`auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar \"converge para -0,029\" de \"cresce devagar sem limite\" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` (\"AMBOS contradizem\") está errada e é `OP-015`",
       "retraction": null,
       "source": "obsidian",
-      "presente_em": "so_legado"
+      "presente_em": "ambos"
     },
     {
       "id": "C-044",
@@ -1196,7 +1190,7 @@
       "evidence": "`08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** (\"mais estável\", \"menor variância\" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1**",
       "retraction": null,
       "source": "obsidian",
-      "presente_em": "so_legado"
+      "presente_em": "ambos"
     },
     {
       "id": "C-093",
@@ -1208,7 +1202,7 @@
       "evidence": "`16_kummer_cumulative_valuation.py`. **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint",
       "retraction": null,
       "source": "obsidian",
-      "presente_em": "so_legado"
+      "presente_em": "ambos"
     },
     {
       "id": "C-094",
@@ -1220,7 +1214,7 @@
       "evidence": "`19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → \"lei de potência empírica **R2**\", não \"Teorema Provado\". Lit. próxima: Sárközy; Granville–Ramaré",
       "retraction": null,
       "source": "obsidian",
-      "presente_em": "so_legado"
+      "presente_em": "ambos"
     },
     {
       "id": "C-100",

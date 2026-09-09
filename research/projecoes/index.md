@@ -26,17 +26,17 @@ autoria: Guilherme Farias Lima
 > declarar parece completa.
 
 > **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua
-> vindo do legado (`AGENTS.md`:252, sob "## 4. Onde esta a norma"; a tabela por entidade e
+> vindo do legado (`AGENTS.md`:254, sob "## 4. Onde esta a norma"; a tabela por entidade e
 > `research/migracao/propriedade.md`). O que esta secao mede e quem esta na lista, nao de onde
 > vem o texto de quem esta nela.
 
-- nas duas camadas: **70**
-- so no legado, ainda sem dossie em `research/`: **10** — C-012, C-013, C-020, C-083, C-112, C-043, C-044, C-092, C-093, C-094
+- nas duas camadas: **76**
+- so no legado, ainda sem dossie em `research/`: **4** — C-012, C-013, C-083, C-044
 - so em `research/`, sem linha no `REGISTRY`: **0**
 
 > **Quando a leitura do legado pode cair:** quando as duas listas acima ficarem vazias
 > E todas as entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje
-> falta dossie em `research/` para 10 claim(s), e nenhuma das 630 entidades do manifesto alcancou a fase `migrada`
+> falta dossie em `research/` para 4 claim(s), e nenhuma das 635 entidades do manifesto alcancou a fase `migrada`
 > — a promocao tem comando proprio desde 2026-08-31 (`migrar.js promote`) e e ato do
 > revisor-integrador, nao desta projecao.
 

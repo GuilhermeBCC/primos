@@ -1,24 +1,24 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-10T20:25:13.387Z",
-  "token": "dc4a0dc9-1db6-492a-a65e-71992fb4e81c",
+  "servida_em": "2026-09-10T21:25:13.416Z",
+  "token": "9997e9e3-3634-4ce2-9348-f0fc8482d6b6",
   "ordem": {
-    "tarefa": "T-180",
-    "titulo": "ambiente Lean 4 e Mathlib nesta maquina: lake build de um projeto minimo passa ou nao passa, e sem isso nenhuma prova…",
+    "tarefa": "T-175",
+    "titulo": "Portao vermelho por C-020: alinhar estado_epistemico ao rigor do dossie preparado, ou elevar o rigor com reproducao…",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-180",
+    "pasta": "research/tarefas/T-175",
     "estado_atual": "em_revisao",
-    "proximo_estado": null,
+    "proximo_estado": "em_revisao",
     "parecer_ja_escrito": [
       {
-        "arquivo": "research/revisoes/RC-T-180-o-ambiente-fecha-de-verdade-axiomas-propext-sem-sorryax-e-os.md",
+        "arquivo": "research/revisoes/RC-T-175-a-transicao-sat-unsat-que-o-dossie-lista-como-apoiada-tem-ex.md",
         "severidade": "maior",
         "ator": "agente-2",
         "anterior_a_esta_entrega": true
       }
     ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-180-o-ambiente-fecha-de-verdade-axiomas-propext-sem-sorryax-e-os.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-175-a-transicao-sat-unsat-que-o-dossie-lista-como-apoiada-tem-ex.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -95,22 +95,11 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 42,
-      "de": 54,
+      "quantas": 51,
+      "de": 63,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
-    },
-    "lease_veredito_token": "c9e5ef92-6230-429d-94ff-7bbb23269017",
-    "lease_veredito_expira_em": "2026-09-10T21:25:13.384Z"
-  },
-  "recusadas": [
-    {
-      "id": "T-175",
-      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao, ator_merito; aguarda executor ou outro ator"
-    },
-    {
-      "id": "T-077",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     }
-  ]
+  },
+  "recusadas": []
 }

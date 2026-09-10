@@ -1,33 +1,21 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-10T15:04:55.663Z",
-  "token": "98d25cd1-63d0-4317-8f1b-2d2a2d6c8ae3",
+  "servida_em": "2026-09-10T17:05:20.749Z",
+  "token": "219b4f89-e309-4f47-bdd5-8ad02e7adea4",
   "ordem": {
-    "tarefa": "T-123",
+    "tarefa": "T-180",
     "lab": null,
-    "titulo": "gerar subator para T-123, sem ator elegivel em 'em_conformidade'",
+    "titulo": "gerar subator para T-180, sem ator elegivel em 'devolvida'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-123",
-    "estado_atual": "em_conformidade",
+    "pasta": "research/tarefas/T-180",
+    "estado_atual": "devolvida",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-3, agente-1 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-1-aj --tarefa T-123 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-1-aj",
+    "porque": "agente-1, agente-2, agente-3 estao barrados por separacao em 'devolvida' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-1-ak --tarefa T-180 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-1-ak",
     "ator": "agente-1",
     "oportunidades": [
-      {
-        "id": "OP-679",
-        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
-        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-680",
-        "arquivo": "research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi.md",
-        "titulo": "restricao de ator escrita em prosa no motivo de um evento fica no ledger com cara de autoridade e nenhum codigo a le: o evento 000014 de T-123 diz que o executor nao pode ser agente-1, agente-1 executou, e nenhuma guarda reclamou",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-576",
         "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
@@ -87,11 +75,23 @@
         "arquivo": "research/oportunidades/OP-645-o-reescopo-de-op-452-reparou-o-front-matter-de-tarefa-md-e-d.md",
         "titulo": "o reescopo de OP-452 reparou o front matter de tarefa.md e deixou o corpo ## Instrucoes truncado (356 B, tres fragmentos, costura no offset 248), em T-109 e possivelmente em T-089, T-105, T-106 e T-108",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-646",
+        "arquivo": "research/oportunidades/OP-646-o-criterio-de-morte-de-t-109-tem-duas-leituras-e-a-literal-n.md",
+        "titulo": "o criterio de morte de T-109 tem duas leituras e a literal nao pode disparar: E10 falsifica o antecedente por medicao congelada antes de a tarefa comecar, mesma anatomia de OP-292 e OP-596",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-666",
+        "arquivo": "research/oportunidades/OP-666-o-freio-unicoelegivel-nao-cobre-montando-contexto-mas-o-cons.md",
+        "titulo": "o freio unicoElegivel nao cobre montando_contexto, mas o conserto de um ato prescrito por Z-062 e falseado por tres testes vivos que afirmam o contrario: decidir qual das duas normas vale antes de mexer no codigo",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 34,
-      "de": 46,
+      "quantas": 29,
+      "de": 41,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo diretor --estado aberta"
     }
@@ -99,15 +99,7 @@
   "recusadas": [
     {
       "id": "T-180",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_merito; aguarda executor ou outro ator"
-    },
-    {
-      "id": "T-077",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_merito; aguarda executor ou outro ator"
-    },
-    {
-      "id": "T-123",
-      "motivo": "agente-3, agente-1 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+      "motivo": "agente-1, agente-2, agente-3 foram barrados por separacao em 'devolvida': sem ator elegivel (esgotamento)"
     }
   ]
 }

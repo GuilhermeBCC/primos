@@ -7,7 +7,7 @@ gerado_por: agente-cientifico
 tarefa_id: T-077
 ator: agente-2
 criado_em: 2026-08-20
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-10
 ---
 
 # T-077 — resultado
@@ -177,6 +177,17 @@ próprio `E-ordensStab` quantifica (saída linha 268, conferida por mim). Detalh
 > **disjunção** e não por independência — §8 traz a correção medida. **Nenhum número mudou** e o
 > `inconclusivo` **não** cai.
 
+> **Errata de 2026-09-10 (devolução formal `000045`, defeito 2):** as duas erratas acima são
+> registro datado da quinta e da sexta passagens e ficam como estão, mas contam linhas de tabela
+> como leituras distintas: "as leituras são **cinco**", "as três leituras do estrato 2
+> pré-registrado" e "nas cinco leituras". As cinco linhas de §8 dão **três** partições distintas
+> dos 118.755 alvos — **1** alvo (`L` literal, saída linha 246), **4.592** (estrato 2, linha 248) e
+> **38** (união restrita a censo `≤ 13`, §5.3). O `0,0415` (linha 191) é a estimativa por sorteio
+> da **mesma** partição de 4.592, e a linha "`L` reduzido pós-medição" chega ao **mesmo** conjunto
+> de 4.592 por um caminho que **não** é pré-registrado. Das três partições, **duas** são
+> pré-registradas (`L` literal e estrato 2) e discordam entre si. §8 traz a contagem corrigida.
+> **Nenhum número mudou** e o `inconclusivo` **não** cai.
+
 **O que esta passagem não faz:** não rejulga o mérito, não reclassifica parecer nenhum
 (`RC-T-077-r2` e `RC-T-077-r3` seguem `maior` e abertas, e não as toquei), não reabre a medição,
 não promove nada e não registra oportunidade nova — o lado do bundle do defeito 1 já é `OP-662`
@@ -196,28 +207,33 @@ o próprio controle que o bundle exigiu: dos 33, **30 são circulares por constr
 3 restantes separam os 118.755 alvos possíveis**, isto é, separam qualquer coisa. Sobra **um**
 rótulo estrutural não vazio, `E-ordensStab`. **Corrigido em 2026-09-08 (devolução formal
 `000027`, defeito 2):** a redação anterior fechava aqui com "e ele não cruza a barra
-pré-registrada do modelo nulo", e a entrega não sustenta isso — mas **corrigido de novo em
-2026-09-09 (devolução formal `000033`, defeito 2)**, porque a redação de 08/set enumerava
-**três** leituras da condição 2 e a entrega publica **cinco**: `8,421e-6` sob o `L` literal e
-`3,200e-4` sob a união restrita a censo `≤ 13` dizem "pequena"; `3,867e-2` (censo exato do
-estrato 2, §5.2), `0,0415` (nulo sorteado obrigatório do estrato 2, §5.1) e o mesmo `3,867e-2`
-alcançado por redução pós-medição de `L` não dizem — e as **duas primeiras dessas três são
-pré-registradas**, pela estratificação que §1.1 declara antes de medir. O pré-registro, portanto,
-não decide sozinho a condição 2, e §8 traz as cinco com a proveniência de cada uma. **O que
-impede `passou` é condicional à leitura, e não a mesma coisa nas cinco — corrigido em 2026-09-09
-(devolução formal `000039`, defeito 2).** Sob o `L` **literal** do pré-registro a barra do modelo
-nulo não é o que impede, porque ela é **degenerada**: `max_exato = 33 = n_real` (saída linha 246,
+pré-registrada do modelo nulo", e a entrega não sustenta isso. **Corrigido em 2026-09-09
+(devoluções formais `000033` e `000039`) e de novo em 2026-09-10 (devolução formal `000045`,
+defeito 2)**, porque as redações anteriores contavam como leituras distintas linhas de tabela que
+medem a mesma partição. A tabela de §8 tem cinco linhas e elas dão **três partições distintas**
+dos 118.755 alvos: **1** alvo sob o `L` literal (`8,421e-6`, saída linha 246), **38** sob a união
+restrita a censo `≤ 13` (`3,200e-4`, §5.3) e **4.592** sob o estrato 2 de §1.1 (`3,867e-2`, linha
+248). As outras duas linhas não são partições a mais: o `0,0415` do nulo sorteado obrigatório
+(linha 191) é a estimativa por sorteio da **mesma** partição de 4.592, e o "`L` reduzido
+pós-medição" chega ao **mesmo** conjunto de 4.592, elemento a elemento. Pelo corte que a coluna
+de §8 usa — e que nenhuma fonte desta entrega fixa (`OP-686`) —, as partições de 1 e de 38 alvos
+dizem "pequena" e a de 4.592 não. **Duas das três são pré-registradas** — o `L` literal (§1) e a
+estratificação (§1.1) — e **caem em lados opostos**; a de 38 alvos, que também diz "pequena", é
+redução pós-medição. O pré-registro, portanto, não decide sozinho a condição 2, e §8 traz as três
+com a proveniência de cada uma. **O que impede `passou` é condicional à partição, e não a mesma
+coisa nas três.** Sob o `L` **literal** do pré-registro a barra do modelo nulo não é o que
+impede, porque ela é **degenerada**: `max_exato = 33 = n_real` (saída linha 246,
 `todos|33|2.04146|33|1|8.421e-6`), o único alvo dos 118.755 que a alcança é o próprio alvo
-verdadeiro, logo nenhum sorteio pode reprovar e aprovar nela não é evidência. Sob as **três**
-leituras do **estrato 2 pré-registrado** a barra **não** é degenerada e é exatamente ela que
-impede: `max_exato = 9 > n_real = 3` com **4.592** dos 118.755 alcançando o limiar (linha 248,
-`2_estrutural|3|2.04002|9|4592|3.867e-2`) e **83** de 2.000 no nulo sorteado obrigatório
-(linha 191, fração `0,0415`) — ali a condição 2 é **reprovada**, não satisfeita. A quinta
-leitura (união restrita a censo `≤ 13`, `3,200e-4`, §5.3) satisfaz a condição 2 sem ser
-degenerada (38 alvos, `n_real = 1`), mas é uma **redução pós-medição** de `L` — o limiar `13` é
-o censo do próprio rótulo achado —, e adotá-la depois de ver o resultado é o vício que §5.3 e
-`OP-235` nomeiam. O `inconclusivo` sobrevive às cinco, portanto, por uma **disjunção** e não por
-uma propriedade comum a todas (§5.3 e §8). Nenhum número mudou.
+verdadeiro, logo nenhum sorteio pode reprovar e aprovar nela não é evidência. Sob o **estrato 2
+pré-registrado** a barra **não** é degenerada e é exatamente ela que impede: `max_exato = 9 >
+n_real = 3` com **4.592** dos 118.755 alcançando o limiar (linha 248,
+`2_estrutural|3|2.04002|9|4592|3.867e-2`), o que o nulo sorteado obrigatório estima em **83** de
+2.000 (linha 191, fração `0,0415`) — ali a condição 2 é **reprovada**, não satisfeita. A partição
+de 38 alvos (união restrita a censo `≤ 13`, `3,200e-4`, §5.3) satisfaz a condição 2 sem ser
+degenerada (`n_real = 1`), mas é uma **redução pós-medição** de `L` — o limiar `13` é o censo do
+próprio rótulo achado —, e adotá-la depois de ver o resultado é o vício que §5.3 e `OP-235`
+nomeiam. O `inconclusivo` sobrevive às três, portanto, por uma **disjunção** e não por uma
+propriedade comum a todas (§5.3 e §8). Nenhum número mudou.
 
 Isto não é claim, não é promoção, e a leitura de mérito é do `revisor-critico`.
 
@@ -286,6 +302,15 @@ afirmação que caiu é a de que as três pernas "não dependem de qual leitura 
 depende, e é a declarada principal. **Isso não move o veredito; move a razão publicada dele**, e
 a razão publicada é o que a revisão de mérito julga.
 
+> **Errata de 2026-09-10 (devolução formal `000045`, defeito 2):** o parágrafo acima é registro
+> datado da sexta passagem e fica como está, mas "as cinco leituras" e "as três do estrato 2
+> pré-registrado" contam linhas de tabela como leituras distintas e rotulam como pré-registrada
+> uma linha que a própria tabela de §8 chama "`L` reduzido pós-medição". São **três** partições
+> distintas; a de 4.592 alvos é **uma** só — pré-registrada pela estratificação de §1.1, medida
+> pelo censo, estimada pelo sorteio e reencontrada pela redução pós-medição. A disjunção sobrevive
+> com três termos em vez de cinco. §0.5 traz a medição. **Nenhum número mudou** e o
+> `inconclusivo` **não** cai.
+
 **O que esta passagem não faz:** não rejulga o mérito, não reclassifica parecer nenhum, não
 reabre a medição, não promove nada e não registra oportunidade nova — os dois defeitos viviam na
 outbox e foram consertados nela, e a própria devolução `000039` registra que não há lacuna de
@@ -295,6 +320,51 @@ instrumento da ambiguidade da condição 2 já é `OP-653` e `OP-686`. Nenhum va
 `node outbox/codigo/analise.js` nesta volta (exit 0, `node v26.7.0`), o `diff` contra a saída
 congelada é **vazio**, `grep -c FALHA` devolve **0**, e os dois `sha256` publicados em §0.1 seguem
 válidos e reconferidos.
+
+### 0.5 Sétima passagem, 2026-09-10 — devolução formal `000045`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado, o veredito `inconclusivo` não
+mudou e nenhum parecer foi reclassificado** (`RC-T-077-r2` a `-r6` seguem `maior` e abertas, e
+não as toquei). O evento `000045` (`sub-agente-1-ai`) passou os itens 1-4 e 6 da ordem de
+verificação e parou no item 5 com **dois defeitos formais**, os mesmos que `RC-T-077-r6` mede nos
+achados 1 e 2. Declaro a cópia que consertei: a que a devolução leu,
+`outbox/resultado.md@sha256 787e62242404212bc3fcc3279895011e73450e5c6122dc16fce9f5a8c3054b9f`
+(LF, zero CR); as coordenadas abaixo são dessa cópia, e mudaram com o conserto. **Reconferi os
+dois por conta própria antes de editar (papel §9.1)**, e em nenhum a minha medição contrariou a
+devolução.
+
+| defeito | o que eu medi | onde consertei |
+|---|---|---|
+| 1 — o título de A3 (linha 744) negava o bloco 4 da saída | nas duas tabelas do bloco 5 (linhas 336-364 e 368-374, 36 órbitas), testei por coluna se os valores das 5 da família B são disjuntos dos das outras 31: `rep`, `ordensStab` e `perfilLocalCanon` → `true`; `stabOrdem`, `tam` e `grau` → `false`. O bloco 4 (linhas 327-330) diz o mesmo, e o corpo de A3 também | título de A3, reescrito, com nota de correção no corpo |
+| 2 — a contagem de leituras da condição 2 contava como distintas linhas que o documento declara idênticas ou pós-medição | por `node -e` sobre `alvosPorRotulo` do módulo: `L` literal → **1** alvo (o verdadeiro); estrato 2 com `n_real = 3` → **4.592**; união dos 41 não vazios → **4.592**, idênticos elemento a elemento; união restrita a censo `≤ 13` → **38**. Três conjuntos distintos e encaixados. O `0,0415` da linha 191 é `83/2.000`, estimativa por sorteio da fração exata `4.592/118.755 = 0,038668` da mesma partição, a `0,66` desvio-padrão binomial dela | resumo executivo e §8 reescritos (frase de abertura, tabela com coluna de partição, disjunção, perna 1); erratas datadas em §0.2, §0.4 e §5.3 |
+
+**Uma divergência numérica mínima, declarada e não herdada (papel §9.1):** a devolução escreve
+`4.592/118.755 = 0,038672`; `node -e "console.log((4592/118755).toFixed(6))"` devolve
+`0.038668`. A diferença não move nada — as duas arredondam para o `3.867e-2` que a saída
+congelada publica — e uso o valor recomputado.
+
+**O defeito 2 estava em mais lugares que os nomeados.** A devolução nomeou o resumo executivo
+(201-206 e 211-212), §8 (823-825, 844 e 872-875), a errata de §0.2 (173) e §0.4 (283). Varrendo
+o documento inteiro achei a mesma contagem também na errata de §5.3 (653-657, "as três que
+reprovam são as do estrato 2 pré-registrado", numa lista que inclui a redução pós-medição), na
+errata de §0.2 da quinta passagem (146, "as leituras são **cinco**"), na 176 ("nas cinco
+leituras"), na 863 ("nenhuma das cinco leituras"), na 904 ("as cinco") e na perna 1 de §8 (930,
+"sob essas três leituras"). Texto corrente foi reescrito; registro datado recebeu errata ao lado.
+
+**Varri também fora da família nomeada, porque é isso que `OP-708` mede.** Li cada um dos 25
+títulos de seção contra o próprio corpo e conferi contra a saída congelada as contagens de §3,
+§4 e A4. Achei **um** defeito que nenhuma devolução nomeou: §3 escrevia **31** colunas constantes
+no estrato 1, e a saída lista **28**. Consertei com nota datada no próprio parágrafo; o 31 de §4
+e de A4 é outro número (o total de `L`) e está certo. Comandos da varredura, para a próxima volta
+repetir: `grep -n -iE "cinco leituras|tr[êe]s leituras|leitura a mais|nas (cinco|tr[êe]s)|separa 5 de 31|nas 36|constantes" outbox/resultado.md`
+e `grep -n "^#" outbox/resultado.md`, lido contra o corpo de cada seção.
+
+**O que esta passagem não faz:** não fixa o limiar de "pequena" — a devolução não pede, é o eixo
+de `OP-686`, e declaro a dependência ao lado da tabela de §8 —, não rejulga o mérito, não promove
+nada, não registra oportunidade nova e não toca `outbox/codigo/analise.js` nem
+`outbox/tabelas/saida_analise.txt`. Reexecutei `node outbox/codigo/analise.js` nesta volta (exit
+0, `node v26.7.0`): `diff` vazio contra a saída congelada, `grep -c FALHA` = **0**, e os dois
+`sha256` de §0.1 seguem válidos.
 
 ---
 
@@ -377,11 +447,20 @@ famílias de derivação:
 **Estrato 1 (61).** Os 7 `T_O(p)` das colunas `T_61…T_113` de (A); os 7 `W(p) = T_O/|O|`; sinal
 de `T_61`; vetor dos 7 sinais; `base_usada`; `rank`; `livres`; vetor de coeficientes de (B);
 os 10 coeficientes individualmente; contagem de coeficientes não nulos; suporte dos não nulos;
-vetor normalizado pelo primeiro não nulo; e as **31 colunas constantes nas 29** das tabelas
+vetor normalizado pelo primeiro não nulo; e as **28 colunas constantes nas 29** das tabelas
 (A),(B),(C),(D),(E),(F),(G) — `primos_presentes`, `status_gate`, `veredito` anti-`R-13`,
 `divisivel_por_p_menos_5`, `depende_de_u` e as demais. As constantes entram por completude: um
 rótulo constante não induz partição nenhuma, e omiti-las faria a varredura parecer mais
 seletiva do que é.
+
+**Corrigido em 2026-09-10, fora das duas devoluções e declarado por isso (§0.5):** este parágrafo
+escrevia **31** colunas constantes no estrato 1, e a saída congelada lista **28** —
+`grep -c "constante nas 29" outbox/tabelas/saida_analise.txt` devolve 28 (linhas 62-89), e as
+outras 33 entradas `A-` das linhas 28-132 são as famílias nomeadas acima
+(`7 + 7 + 1 + 1 + 1 + 1 + 1 + 1 + 10 + 1 + 1 + 1 = 33`; `33 + 28 = 61`). O **31** é outro número e
+está certo onde aparece em §4 e em A4: é o total de rótulos constantes nas 29 em `L` inteiro —
+30 do estrato 1 (as 28 colunas, mais `A-livres` e `A-coef5`) e 1 do estrato 2 (`E-eVazio`),
+medido por `node -e` sobre as funções de rótulo do módulo exportado. Nenhum número medido mudou.
 
 **Estrato 2 (43).** Grau; `|O|`; `|Stab|`; `|Stab ∩ (S4 × 1)|`; máscara canônica; `nA`; `nE`;
 multiconjunto de códigos de âncora por vértice canonizado sob a troca de lado; vértices com
@@ -663,6 +742,14 @@ consequência sem escondê-la e sem promover nada com ela.
 > continua de pé: aquela divergência é sobre a **terceira** condição, e o que caiu aqui é uma
 > afirmação sobre a **segunda**.
 
+> **Errata de 2026-09-10 (devolução formal `000045`, defeito 2):** a errata acima é registro
+> datado da sexta passagem e fica como está, mas repete a contagem que caiu: "as leituras são
+> **cinco**" e "as três que reprovam são as do estrato 2 pré-registrado", numa lista que inclui a
+> redução pós-medição de `L` — que ela mesma declara ser o **mesmo** conjunto de 4.592 alvos.
+> Contada por partição, é **uma** a que reprova — os 4.592 alvos do estrato 2 de §1.1,
+> pré-registrada, medida pelo censo e estimada pelo sorteio —, e não três. §8 traz a contagem
+> corrigida. **Nenhum número mudou.**
+
 **A consequência, dita inteira: sob a letra do pré-registro as três condições de §1 seriam
 satisfeitas por `E-ordensStab`** — `n_real ≥ 1` (condição 1), fração nula pequena (condição 2:
 `8,421e-6` sobre o `L` literal, e `1,095e-4` para o próprio `E-ordensStab`, linha 268) e não ser
@@ -741,7 +828,7 @@ da tabela `T_O` (só 4 ou 5 valores distintos entre as 29), não descoberta.
   A separação repousa inteiramente nessa coincidência de cardinalidade, e é isso que o censo
   quantifica em `13/118.755`.
 
-### A3 — nenhum rótulo do estrato 2 separa 5 de 31, e nenhum foi testado nas 36 pelo estrato 1
+### A3 — os três rótulos do estrato 2 que separam nas 29 também separam 5 de 31; o estrato 1 não foi testado nas 36
 
 Bloco 4 da saída: os três rótulos do estrato 2 que separam nas 29 (`E-rep`, `E-ordensStab`,
 `E-perfilLocalCanon`) **também separam nas 36**, incluindo as 7 órbitas de comparação
@@ -749,6 +836,17 @@ Bloco 4 da saída: os três rótulos do estrato 2 que separam nas 29 (`E-rep`, `
 três separam 5 de 31, não apenas 5 de 24. Mas o estrato 1 **não é testável** nas 36, porque as
 tabelas (A) e (B) não trazem `T_O` nem coeficiente para as 7 — limitação do bundle, registrada,
 não contornada.
+
+**Título corrigido em 2026-09-10 (devolução formal `000045`, defeito 1), remedido por mim antes
+de editar (papel §9.1).** O título anterior dizia "nenhum rótulo do estrato 2 separa 5 de 31", o
+contrário do que o bloco 4 da saída publica (linhas 327-330: `E-rep`, `E-ordensStab` e
+`E-perfilLocalCanon`, os três com `separa_tambem_nas_36=true`) e do que o parágrafo acima já
+dizia. Conferi por uma rota que não passa pelo censo do módulo: nas duas tabelas do bloco 5
+(linhas 336-364, as 29, e 368-374, as 7 de comparação, 36 linhas), testei coluna a coluna se os
+valores das 5 da família B são disjuntos dos valores das outras 31 — `rep`, `ordensStab` e
+`perfilLocalCanon` dão `true`; `stabOrdem`, `tam` e `grau` dão `false`. O corpo estava certo e não
+foi tocado; a segunda metade do título (estrato 1 não testável nas 36) confere com as linhas
+325-326 da saída e com §9. Nenhum número mudou.
 
 Registro adicional, medido no bloco 5: entre as 7 de comparação, `|Stab| ≥ 6` valeria também
 para a **479** (`|Stab| = 8`) e a **491** (`|Stab| = 16`), o que degrada ainda mais a
@@ -820,10 +918,15 @@ Quem os barra é a **segunda** condição, a fração nula: eles separam **todos
 taxa exata `1,000`, o oposto de "pequena". Conferido por conta própria antes de editar, sobre
 os mesmos censos congelados; nenhum número mudou.
 
-Resta `E-ordensStab`, e **o pré-registro não decide sozinho se a segunda condição o barra: das
-cinco leituras que esta entrega publica, duas dizem "pequena" e três não, e as três que não
-dizem incluem duas que o próprio pré-registro autoriza** — corrigido em 2026-09-09 (devolução
-formal `000033`, defeito 2), remedido por mim antes de editar (papel §9.1).
+Resta `E-ordensStab`, e **o pré-registro não decide sozinho se a segunda condição o barra: as
+cinco linhas da tabela abaixo dão três partições distintas dos 118.755 alvos, duas dizem
+"pequena" e uma não, e as duas pré-registradas — o `L` literal (§1) e o estrato 2 (§1.1) — caem
+em lados opostos pelo corte que a última coluna usa, que esta entrega não fixa (ver abaixo da
+tabela)** — corrigido em 2026-09-09 (devolução formal `000033`, defeito 2) e de novo em
+2026-09-10 (devolução formal `000045`, defeito 2), remedido por mim antes de editar (papel §9.1).
+A redação de 2026-09-09 contava cinco leituras, duas a favor e três contra, e as três contra são
+a mesma partição de 4.592 alvos, medida pelo censo, estimada pelo sorteio e reencontrada pela
+redução pós-medição.
 
 Duas redações anteriores caíram aqui, e registro as duas. A de 2026-09-07 escrevia "a segunda
 condição o barra também: **3,87 %** dos alvos sorteados também receberiam um separador
@@ -841,26 +944,40 @@ estratos em toda medição abaixo") e que §5.2 já publica na sua própria tabe
 três linhas omitia ainda a fração do estrato 2 no **modelo nulo sorteado obrigatório** do
 bundle, `0,0415`, que §5.1 desta mesma entrega publica.
 
-A enumeração honesta tem **cinco** leituras:
+A tabela tem **cinco** linhas e **três** partições. A coluna "partição" diz qual conjunto de
+alvos cada linha mede e quem o fixou — contagem corrigida em 2026-09-10 (devolução formal
+`000045`, defeito 2); a redação de 2026-09-09 abria esta tabela com "A enumeração honesta tem
+**cinco** leituras", contando linhas como leituras:
 
-| leitura de `L` | `n_real` | alvos com contagem `≥ n_real` | fração | fonte congelada | condição 2 |
-|---|---|---|---|---|---|
-| `L` literal do pré-registro, 104 rótulos — censo exato | 33 | 1 de 118.755 | `8,421e-6` | `saida_analise.txt` linha 246, `todos\|33\|2.04146\|33\|1\|8.421e-6` | **satisfeita** |
-| **estrato 2 do pré-registro (§1.1), 43 estruturais — censo exato** | **3** | **4.592 de 118.755** | **`3,867e-2`** | `saida_analise.txt` linha 248, `2_estrutural\|3\|2.04002\|9\|4592\|3.867e-2`; §5.2 | **não satisfeita** |
-| **estrato 2 do pré-registro (§1.1), 43 estruturais — nulo sorteado obrigatório, 2.000 alvos** | **3** | **83 de 2.000** (recomposto de `0,0415 × 2.000`; a saída publica a fração, não a contagem) | **`0,0415`** | `saida_analise.txt` linha 191, `2_estrutural\|3\|2.043\|0.210\|2\|4\|0.0415`; §5.1 | **não satisfeita** |
-| `L` reduzido pós-medição, 41 estruturais — censo exato | 1 | 4.592 de 118.755 | `3,867e-2` | linhas 313-316 | não satisfeita |
-| união restrita a censo `≤ 13`, 21 rótulos | 1 | 38 de 118.755 | `3,200e-4` | §5.3, bloco regenerável | **satisfeita** |
+| leitura de `L` | partição | `n_real` | alvos com contagem `≥ n_real` | fração | fonte congelada | condição 2 |
+|---|---|---|---|---|---|---|
+| `L` literal do pré-registro, 104 rótulos — censo exato | **P1**, pré-registrada (§1) | 33 | 1 de 118.755 | `8,421e-6` | `saida_analise.txt` linha 246, `todos\|33\|2.04146\|33\|1\|8.421e-6` | **satisfeita** |
+| **estrato 2 do pré-registro (§1.1), 43 estruturais — censo exato** | **P2**, pré-registrada (§1.1) | **3** | **4.592 de 118.755** | **`3,867e-2`** | `saida_analise.txt` linha 248, `2_estrutural\|3\|2.04002\|9\|4592\|3.867e-2`; §5.2 | **não satisfeita** |
+| estrato 2 do pré-registro (§1.1), 43 estruturais — nulo sorteado obrigatório, 2.000 alvos | P2, **estimada** por sorteio | 3 | 83 de 2.000 (recomposto de `0,0415 × 2.000`; a saída publica a fração, não a contagem) | `0,0415` | `saida_analise.txt` linha 191, `2_estrutural\|3\|2.043\|0.210\|2\|4\|0.0415`; §5.1 | não satisfeita |
+| `L` reduzido pós-medição, 41 estruturais — censo exato | P2, **reencontrada** pós-medição | 1 | 4.592 de 118.755 | `3,867e-2` | linhas 313-316 | não satisfeita |
+| união restrita a censo `≤ 13`, 21 rótulos | **P3**, pós-medição (§5.3) | 1 | 38 de 118.755 | `3,200e-4` | §5.3, bloco regenerável | **satisfeita** |
 
 **As linhas 2 e 4 são o mesmo conjunto de 4.592 alvos**, medido pelos dois caminhos: a linha 4
 não é uma leitura a mais, é a mesma partição alcançada por uma redução pós-medição de `L`. O que
 o defeito da redação anterior escondia é que **não é preciso reduzir `L` para chegar a esse
-número** — a estratificação de §1.1 já chega, e ela é pré-registrada.
+número** — a estratificação de §1.1 já chega, e ela é pré-registrada. **A linha 3 também não é
+uma partição a mais:** é a estimativa por sorteio da fração exata da linha 2 — `83/2.000 =
+0,0415` contra `4.592/118.755 = 0,038668`, a `0,66` desvio-padrão binomial dela, com
+`n = 2.000`. Os três conjuntos são distintos e encaixados — o de 1 alvo (o verdadeiro) dentro do
+de 38, o de 38 dentro do de 4.592 —, medido por mim nesta volta por `node -e` sobre
+`alvosPorRotulo` do módulo exportado.
+
+**O corte de "pequena" que a última coluna usa não é fixado por esta entrega**, e a contagem por
+partição não o fixa: é o eixo que `OP-686` registra e que `RC-T-077-r3` e `-r5` (achado 3) medem.
+A coluna separa `3,200e-4` de `3,867e-2`; sob um corte de `0,05`, por exemplo, `3,867e-2` e
+`0,0415` também sairiam "pequena". Declaro a dependência em vez de escolher o corte depois de ver
+as frações.
 
 **O que eu afirmo e o que eu não afirmo.** Não digo qual leitura governa a condição 2: o
 pré-registro autoriza tanto o `L` literal (§1) quanto a estratificação (§1.1), e as duas dão
 respostas opostas. Essa ambiguidade é do instrumento, não do dado, e já está registrada como
 `OP-653`. **Nenhum número mudou, nenhum artefato pinado foi tocado, e o veredito `inconclusivo`
-não cai** — e não cai sob nenhuma das cinco leituras. **Corrigido em 2026-09-09 (devolução formal
+não cai** — e não cai sob nenhuma das três partições. **Corrigido em 2026-09-09 (devolução formal
 `000039`, defeito 2), remedido por mim antes de editar (papel §9.1):** a redação anterior dava a
 razão errada, escrevendo que "as três pernas que o sustentam (§0.2) **não dependem de qual delas
 vença**". Dependem. A perna **1** — a barra degenerada — é propriedade da leitura **literal** e de
@@ -869,13 +986,15 @@ mais nenhuma: na linha 246 `max_exato = 33 = n_real` alcançado por **1** alvo, 
 mecanismo que a perna 1 invoca — 30 dos 33 rótulos de `n_real` são funções de `T_O` — não existe
 no estrato 2, cujos 3 rótulos têm **zero** funções de `T_O` por construção da estratificação
 (saída linha 377, `n_real_estrato1=30 n_real_estrato2=3`, e `30 + 3 = 33`). O que a evidência
-sustenta é uma **disjunção**, não uma independência: nas **duas** leituras em que a condição 2 é
+sustenta é uma **disjunção**, não uma independência: nas **duas** partições em que a condição 2 é
 satisfeita a barra não pode reprovar (perna 1, sob o `L` literal) ou a leitura é redução
-pós-medição (união restrita a censo `≤ 13`); nas **três** em que não é, a barra do modelo nulo
-**reprova** e nem se chega a `passou`. **As pernas 2 e 3 (§0.2) essas sim valem sob qualquer
-leitura** — `L` incompleto é propriedade de `L`, e a explicação de contagem pura é propriedade
-do censo `13` de `E-ordensStab` —, e são elas que fecham as leituras em que a perna 1 não
-alcança. Este é o mesmo defeito que `RC-T-077-r5` achado 2 mede; medi-o por conta própria contra
+pós-medição (união restrita a censo `≤ 13`); na **única** em que não é — os 4.592 alvos do
+estrato 2, medidos pelo censo, estimados pelo sorteio e reencontrados pela redução pós-medição —,
+a barra do modelo nulo **reprova** e nem se chega a `passou` (contagem por partição corrigida em
+2026-09-10, devolução formal `000045`, defeito 2; a redação de 2026-09-09 escrevia "nas **três**
+em que não é"). **As pernas 2 e 3 (§0.2) essas sim valem sob qualquer partição** — `L`
+incompleto é propriedade de `L`, e a explicação de contagem pura é propriedade do censo `13` de
+`E-ordensStab` —, e são elas que fecham as partições em que a perna 1 não alcança. Este é o mesmo defeito que `RC-T-077-r5` achado 2 mede; medi-o por conta própria contra
 a saída congelada antes de editar e não o herdei. O que muda também é que a entrega deixa de
 afirmar sobre o pré-registro o contrário do que §5.1 e §5.2 dela mesma publicam.
 
@@ -901,7 +1020,7 @@ três condições de §1 seriam satisfeitas por `E-ordensStab`. **Corrigido em 2
 formal `000033`, defeito 2):** a redação anterior tirava daqui uma consequência sobre *o*
 pré-registro, no singular, e o pré-registro tem duas leituras — sob a estratificação de §1.1,
 também pré-registrada, a condição 2 **não** é satisfeita, pelo censo exato (`3,867e-2`, §5.2) e
-pelo nulo sorteado obrigatório (`0,0415`, §5.1). A tabela acima traz as cinco. Não troco o veredito por isso, e §5.3 mede por quê: com
+pelo nulo sorteado obrigatório (`0,0415`, §5.1). A tabela acima traz as cinco linhas e as três partições. Não troco o veredito por isso, e §5.3 mede por quê: com
 `max_exato = 33 = n_real` e a média em `2,04`, o único alvo dos 118.755 que alcança o limiar é
 o próprio alvo verdadeiro, porque 30 dos 33 rótulos que compõem `n_real` são funções de `T_O`,
 que **define** a família B. O teste literal não pode reprovar, logo aprovar nele não é
@@ -927,8 +1046,10 @@ o sustentam são medidas nesta entrega e **nenhuma delas depende do `3,867e-2`**
    4.592 dos 118.755 alcançando o limiar (linha 248) e 83 de 2.000 no nulo sorteado (linha 191) —
    e o mecanismo aqui invocado não existe ali: os 30 rótulos que são funções de `T_O` estão
    **todos** no estrato 1 (linha 377, `n_real_estrato1=30 n_real_estrato2=3`; `30 + 3 = 33`),
-   logo os 3 do estrato 2 têm **zero**. Sob essas três leituras o que impede `passou` não é esta
-   perna: é que a condição 2 **reprova**. As pernas 2 e 3 abaixo não têm essa dependência;
+   logo os 3 do estrato 2 têm **zero**. Sob essa partição — medida pelo censo e estimada pelo
+   sorteio — o que impede `passou` não é esta perna: é que a condição 2 **reprova** (corrigido em
+   2026-09-10, devolução formal `000045`, defeito 2: a redação anterior escrevia "sob essas três
+   leituras"). As pernas 2 e 3 abaixo não têm essa dependência;
 2. **`L` é declaradamente incompleto** (§3.1): ficaram de fora os invariantes do estabilizador
    como grupo abstrato além da ordem e do multiconjunto de ordens de elemento — e é exatamente
    nessa vizinhança que mora o único rótulo estrutural que separa. Um `L` que não esgota não

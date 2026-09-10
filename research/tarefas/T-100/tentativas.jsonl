@@ -10,3 +10,4 @@
 {"ator":"sub-agente-2-o","estado":"em_conformidade"}
 {"ator":"agente-2","estado":"devolvida","recusa":true}
 {"ator":"agente-1","estado":"resultado_entregue","recusa":true}
+{"ator":"agente-2","estado":"em_conformidade","recusa":true}

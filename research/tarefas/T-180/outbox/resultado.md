@@ -56,13 +56,14 @@ theorem piloto : (2 : ℕ) + 2 = 4 := by norm_num
 
 ## O que mediu
 
-- Que o toolchain resolve dentro do projeto e reporta Lean 4.33.1 / Lake 5.0.0
-  (comandos `--version` acima).
+- Que o toolchain resolve dentro do projeto: os comandos `--version` reportam as versoes
+  registradas na secao **Versoes** acima e em `tabelas/versoes.txt`.
 - Que o cache pre-compilado do Mathlib e obtido pela rede: o `lake exe cache get` (disparado
   automaticamente pelo template `math` dentro do `lake new`) reportou
-  `Attempting to download 8690 file(s) ... mathlib4 cache` e saiu com codigo 0; contagem de
-  olean no cache por `find .lake/packages/mathlib/.lake/build/lib -name "*.olean" | wc -l` = 8322.
-- Que `lake build` fecha um objetivo que depende de `import Mathlib` (8708 jobs, exit 0).
+  `Attempting to download 8690 file(s) ... mathlib4 cache` e saiu com codigo 0; a contagem
+  `find .lake/packages/mathlib/.lake/build/lib -name "*.olean" | wc -l` deu `8322 olean`.
+- Que `lake build` fecha um objetivo que depende de `import Mathlib`: a linha decisiva do topo
+  (`Build completed successfully`, `LAKE BUILD EXIT: 0`), com todos os jobs construidos.
 
 ## O que NAO mediu / limite do que se afirma
 

@@ -1,27 +1,37 @@
-=== lake build INICIO ===
-⚠ [8706/8708] Built Primospiloto.Basic (390s)
-warning: Primospiloto/Basic.lean:1:1: * '-/':
+# Saida de: lake build   (projeto C:\Users\guilh\lean\primos-lean-piloto)
+# Rodado em: 2026-09-09T22:09:49.3476797-03:00
+⚠ [8763/8765] Built PrimosLeanPiloto.Basic (44s)
+warning: PrimosLeanPiloto/Basic.lean:1:1: * '-/':
 Copyright too short!
 
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-warning: Primospiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
-Please, add a module doc-string before `/-- Teorema piloto trivial: verifica que o ambiente Lean 4 + Mathlib compila
-    um `import Mathlib` e fecha um objetivo com `norm_num`, sem `sorry`. -/
+warning: PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Teorema trivial do piloto T-180: so verifica que o ambiente Lean 4 + Mathlib
+    compila e checa uma prova sem `sorry`. NAO e matematica de OP-697 (c3/Paley):
+    o contrato da T-180 e apenas o ambiente. -/
 theorem piloto : (2 : ℕ) + 2 = 4 := by norm_num`.
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-warning: Primospiloto/Basic.lean:1:1: * '-/':
+info: PrimosLeanPiloto/Basic.lean:10:0: 'piloto' depends on axioms: [propext]
+warning: PrimosLeanPiloto/Basic.lean:1:1: * '-/':
 Copyright too short!
 
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-warning: Primospiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+warning: PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `#print axioms piloto`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PrimosLeanPiloto/Basic.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
 Please, add a module doc-string before ``.
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-✔ [8707/8708] Built Primospiloto (45s)
-Build completed successfully (8708 jobs).
-=== LAKE BUILD EXIT: 0 ===
-
-[exited with code 0]
+✔ [8764/8765] Built PrimosLeanPiloto (40s)
+Build completed successfully (8765 jobs).
+EXIT_CODE=0

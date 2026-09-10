@@ -216,8 +216,11 @@ some sem registro.
 
 Nao e escolha de estilo: `montar-contexto.js` calcula o digest das fontes textuais **em LF**,
 e a primeira tentativa de `build` desta rodada falhou com `HASH_MISMATCH` em **7 fontes**
-exatamente por isso — eu havia escrito os valores brutos da arvore. Os sete sao os seis
-`.txt` da outbox e a `saida_divergencia.txt` de `T-091`.
+exatamente por isso — eu havia escrito os valores brutos da arvore. Os sete sao **seis dos
+sete `.txt`** desta outbox e a `saida_divergencia.txt` de `T-091`. O `.txt` que **nao** divergiu
+e `tabelas/fracao_por_escala_10e7.txt`, e a razao esta na propria entrega: os artefatos escritos
+por Node saem em LF e nunca passam pela normalizacao, enquanto os que saem de `printf` no
+Windows saem em CRLF. Os tres `.js`/`.cpp` de `codigo/` tambem nao divergiram, pelo mesmo motivo.
 
 O caso de `T-091` merece o registro por extenso, porque ele **muda um pino publicado**: o
 manifesto de 26/ago pinava `cfa51617149d2209...`, que e o byte da arvore em `CRLF`; o valor

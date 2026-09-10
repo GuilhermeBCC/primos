@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-180
-estado_operacional: montando_contexto
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: 1. **Morre por infraestrutura:** depois de uma tarefa de plataforma inteira, `lake build` não    completa. A tarefa registra o comando e a saída exata do erro, e a oportunidade encerra com    o artefato "Lean não atingível neste ambiente, por este erro". `OP-697` morre junto, por falta    de artefato, sem gastar tarefa; 2. **A tarefa derivada falha** se entregar ambiente sem artefato regenerável: `lakefile`,    `lean-toolchain`, o `.lean` do teorema trivial e a saída de `lake build` têm de estar na    outbox, com o comando que qualquer ator repete do zero; 3. **A tarefa derivada falha** se instalar Lean e tentar já provar `c3` — isso é `OP-697`, e o    contrato desta é só o ambiente.
 criado_em: 2026-09-09T19:42:41.655Z
-atualizado_em: 2026-09-09T21:06:34.530Z
+atualizado_em: 2026-09-10T00:16:24.881Z
 ---
 
 # T-180 — ambiente Lean 4 e Mathlib nesta maquina: lake build de um projeto minimo passa ou nao passa, e sem isso nenhuma prova…

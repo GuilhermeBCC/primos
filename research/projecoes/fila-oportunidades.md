@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+criado_em: 2026-09-10
+atualizado_em: 2026-09-10
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 709.
+Total: 710.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -142,6 +142,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-708 | `defeito` | aberta | — | T-077 (revisao critica RC-T-077-r6, sub-agente-1-ah) | 2026-09-09 | [[research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad]] |
 | OP-709 | `defeito` | aberta | — | RC-T-128-r2, achado 1 (T-128 segunda volta) | 2026-09-09 | [[research/oportunidades/OP-709-a-guarda-pos-escrita-de-migrar-js-promote-reprova-por-reposi]] |
 | OP-711 | `defeito` | aberta | — | RC-T-128-r2 achado 2 (T-128 segunda volta); declarado por RES-T-128 sec. 6.5 e pelas linhas 93-94 de bundle/prova-contexto.md | 2026-09-09 | [[research/oportunidades/OP-711-dependencia-estatica-fora-de-research-e-incongelavel-e-cai-o]] |
+| OP-712 | `defeito` | aberta | — | RC-T-100-r2 achados 1 e 2, conferidos por sub-agente-2-q (revisor-integrador) na conformidade de T-100 em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-712-t-100-vai-a-estado-terminal-com-os-achados-1-maior-h1-l-13-a]] |
 
 ## Aceitas
 

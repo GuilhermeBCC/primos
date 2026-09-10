@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-175
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-175
 criado_em: 2026-09-10T16:30:25-03:00
-atualizado_em: 2026-09-10T16:30:25-03:00
+atualizado_em: 2026-09-10T18:36:30-03:00
 ---
 
 # RC-T-175 — a transicao SAT-UNSAT que o dossie lista como apoiada tem explicacao aritmetica nao excluida: k=6 e impossivel por Hasse para p ate 10^7 e k=5 nao-ressonante tem contagem esperada 0.47

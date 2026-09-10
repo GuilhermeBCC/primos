@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 0
 criterio_de_morte: (a) JULGAR SENTIDO: se a conferencia tentar decidir se a LINHA CITADA SUSTENTA o efeito, a tarefa FALHA. Conferir existencia e deterministico e cabe no driver; julgar sentido exige leitor e hoje isso quer dizer modelo de linguagem, com custo e com o corpus exposto. As duas coisas se parecem e sao diferentes, e confundi-las daria ao veredito um lastro que ele nao tem. (b) MOTOR CONGELADO TOCADO: se a mudanca alterar qualquer arquivo sob `research/ferramentas/harness/versoes/`, a tarefa FALHA — aquilo e copia congelada do motor externo e existe para que a entrada de ontem rode no motor de ontem. O conserto e no driver, `motor.py`, que e codigo deste repositorio. (c) SILENCIO: se uma citacao quebrada passar sem erro, ou se a corrida continuar e apenas avisar, falha — o ponto e recusar na porta. Prova exigida: um `caso.json` com citacao para arquivo inexistente e outro com intervalo de linhas fora do arquivo, e os dois recusados.
 criado_em: 2026-08-31T22:11:26.602Z
-atualizado_em: 2026-08-31T22:11:26.887Z
+atualizado_em: 2026-09-10T00:51:34.880Z
 ---
 
 # T-135 — o driver do harness passa a conferir existencia e intervalo de cada citation antes de rodar, e recusa na porta quando quebra

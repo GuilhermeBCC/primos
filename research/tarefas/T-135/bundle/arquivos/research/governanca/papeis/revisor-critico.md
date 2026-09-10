@@ -232,3 +232,47 @@ Três perguntas por proposta, e duas negativas bastam para recusar:
 
 **Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
 escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
+
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.

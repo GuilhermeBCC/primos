@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 703.
+Total: 705.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -137,6 +137,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-703 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-703-research-preflight-esta-vermelho-por-1-erro-e-4-avisos-que-n]] |
 | OP-704 | `defeito` | aberta | — | T-177, rodada de agente-3 de 2026-09-09T19:48Z | 2026-09-09 | [[research/oportunidades/OP-704-a-lease-de-rodada-nao-impede-duas-sessoes-do-mesmo-ator-com-]] |
 | OP-705 | `defeito` | aberta | — | Z-070 (promovido pelo zelador agente-1 em 2026-09-09); medicao em RC-T-100-r4 achado 1 (maior) | 2026-09-09 | [[research/oportunidades/OP-705-historico-de-arquivo-md-secao-1-isenta-outbox-de-tarefa-como]] |
+| OP-706 | `defeito` | aberta | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-706-motor-py-nao-tem-bloco-research-meta-e-nao-esta-em-proprieda]] |
+| OP-707 | `defeito` | aberta | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-707-rag-harness-piloto-caso-json-e-nomeado-como-entrada-por-cami]] |
 
 ## Aceitas
 
@@ -279,7 +281,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-661 | `defeito` | em_tarefa | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
-| OP-689 | `defeito` | em_tarefa | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-696 | `defeito` | em_tarefa | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente) | 2026-09-09 | [[research/oportunidades/OP-696-ambiente-lean-4-e-mathlib-nesta-maquina-lake-build-de-um-pro]] |
@@ -747,4 +748,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
 | OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
+| OP-689 | `defeito` | encerrada | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 

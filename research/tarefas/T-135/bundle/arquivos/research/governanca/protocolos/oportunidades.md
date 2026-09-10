@@ -92,7 +92,7 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -100,6 +100,46 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 

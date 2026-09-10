@@ -1,10 +1,10 @@
 ---
-id: bundle:6e274967-f969-4e9d-b0f7-52759a00404f:contexto
+id: bundle:f1813a19-3856-4a66-841b-114c2abf778b:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:6e274967-f969-4e9d-b0f7-52759a00404f
+bundle_id: bundle:f1813a19-3856-4a66-841b-114c2abf778b
 ---
 
 # Contexto — T-135
@@ -854,6 +854,18 @@ candidata_original | originalidade_aprovada`
 Somente decisão humana autorizada após busca de precedência pode registrar
 `originalidade_aprovada`. Busca sem resultado não prova originalidade.
 
+**Referente:** o eixo classifica **o documento que carrega o campo** — como aquele
+artefato foi produzido (extração verbatim, reconstrução independente, síntese candidata a
+original) —, nunca a originalidade do enunciado, fórmula ou fato de que o documento trata.
+Quando o que precisa ser registrado é a precedência do OBJETO (por exemplo, "este teorema já
+era conhecido antes deste documento existir"), essa afirmação vai em prosa no corpo do
+documento, com fonte citável, e não neste campo. Um par de documentos que descreve o mesmo
+objeto (uma medição e uma nota de precedência sobre ela, por exemplo) pode legitimamente
+divergir neste campo, porque cada um está classificando a própria produção, não o objeto
+comum. Ambiguidade medida em `OP-270`: dois documentos do par `MED-C093`/`PREC-C093` usavam
+o campo com referentes diferentes — um sobre a própria produção, outro sobre o enunciado —
+sem que a norma declarasse qual dos dois era o certo.
+
 ## `estado_publicacao`
 
 `interno | rascunho | preprint_pronto | nao_submeter | submetido | publicado |
@@ -1637,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # Papel: agente-cientifico
@@ -1771,6 +1783,15 @@ Em `research/tarefas/T-NNN/bundle/`:
 - `arquivos/` — cópias **congeladas** das fontes;
 - a allowlist da `outbox/`.
 
+Antes de citar por caminho um script de `legacy/` em `instrucoes.md`, confira se
+`research/evidencias/` já tem sucessor declarado (comentário de cabeçalho do tipo "sucessor
+de..."). Ferramenta legada nomeada sem essa checagem propaga defeito já registrado: o gate de
+tautologia foi citado pela versão superada (que mede se uma **coluna do dataset** é polinômio
+em `p`, não se a **fórmula candidata** vale fora dos primos) depois de `OP-004` já ter aberto a
+sucessora (`detector-tautologia-v2.js`, `T-013`) — em `OP-346`, medido em `T-095`, isso exigiu
+correção manual dentro do próprio `instrucoes.md` porque a checagem não tinha norma escrita
+para valer da próxima vez.
+
 Critério de aceitação manda **medir**, nunca concordar com uma conclusão pré-gravada. Se a
 montagem obtém zero por lista, parser, janela ou amostra, o critério preserva o denominador e
 pede ao executor que tente refutar o zero fora do instrumento: por exemplo, “confira se há
@@ -1780,12 +1801,50 @@ conferida”. Critério e entrega repetindo a mesma afirmação não são duas e
 A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
 ou bloqueada — e isso é falha da sua montagem, não do bundle.
 
+Quando `instrucoes.md` manda ler a largura final de um bracket (busca por seção áurea ou
+equivalente) como barra de erro do minimizador, confira antes que a busca **para** acima do
+piso aritmético do tipo usado — `double` tem `eps ≈ 2.22e-16`, e um bracket que contrai até aí
+não mede a função, mede ruído de arredondamento comparando consigo mesmo. Nesse regime a
+incerteza real do minimizador está em outro lugar: concordância entre pares que rodam sobre
+dados bit-idênticos, ou a curvatura da bacia (`CV ≈ c·(alpha-alpha_min)² + ruído`, resolução
+esperada `sqrt(eps·CV/c)`). Publicar a largura do bracket como precisão nesse regime erra por
+várias ordens de grandeza (`OP-339`, medido em `T-093`: bracket `1.110e-16`, incerteza real
+`~2e-9`, sete ordens de diferença) — a mesma doença de `OP-330`/`OP-331` com o sinal invertido:
+lá a tolerância era grossa demais para o passo da grade, aqui a precisão publicada é fina
+demais para o que o instrumento resolve.
+
 Fonte sob `research/tarefas/T-NNN/outbox/` passa por uma porta própria, independente da
 extensão. Se a tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável e pode
 entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa declarar
 `origem_estado` igual ao estado atual: isso registra que você decidiu congelar uma fotografia
 mutável. O `build` recusa declaração ausente ou envelhecida; mudança de estado entre plano e
 build exige nova conferência, nunca atualização silenciosa.
+
+Fonte que existe no disco no instante da montagem e não entra no bundle cai obrigatoriamente
+em `Exclusões`, com motivo escrito — nunca fica de fora sem registro nenhum. Vale em especial
+para série de arquivos do mesmo padrão de nome (ex.: `research/projecoes/retrospectiva-*.md`):
+se você incorpora um intervalo da série, todo arquivo do mesmo padrão presente no disco e não
+incorporado tem de aparecer em `Exclusões` — mesmo que a exclusão seja em bloco, para a série
+inteira, com um único motivo. `Exclusões` pode nomear uma classe inteira ("séries e projeções
+do experimento original", por exemplo); o que não pode é a ausência silenciosa. Sem isso, as
+três tabelas de `prova-contexto.md` afirmam, por construção, que a série termina onde a
+montagem parou de olhar — e não onde ela de fato termina (`OP-367`, medido em `T-072`: bundle
+montado em 24/ago listava `RETRO-2026-08-12` a `RETRO-2026-08-19` em `Fontes incorporadas`, e
+nenhuma das três tabelas mencionava `retrospectiva-2026-08-20.md` nem `-21.md`, que já
+existiam no disco havia três e quatro dias — o executor validou o alarme contra uma série que
+a prova de contexto fingia terminar cinco dias antes de quando ele de fato trabalhou).
+
+**Afirmar ausência sobre um arquivo que a própria montagem já hasheou exige a busca que a
+sustenta (`OP-451`).** Uma linha de `Referências não resolvidas` que declare um dado "não
+publicado em fonte nenhuma" ou equivalente, quando esse mesmo arquivo já está listado com
+`sha256` em `Fontes incorporadas` ou em `Dados transcritos`, não pode ficar em afirmação nua:
+nomeie a seção buscada dentro do arquivo, ou a contagem que a confirma — do jeito que
+"zero ocorrências em nove arquivos" e "zero linhas em 691" já fazem em outras linhas do mesmo
+documento. Medido em `T-113`: `prova-contexto.md` declarou "não publicada em fonte nenhuma"
+sobre a cobertura mediana da grade secundária, e essa mediana estava publicada algumas linhas
+abaixo, no mesmo `varredura_w.txt` que a montagem tinha acabado de ler, transcrever e
+hashear (`RC-T-113` achado 3). A montagem tinha o arquivo aberto; a afirmação de ausência não
+tinha busca por trás.
 
 ### 0.4 Critério de morte no bundle
 
@@ -1796,6 +1855,18 @@ ver o resultado não é critério.
 Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
 ≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
 reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
+
+**Portão de calibração não mistura valor com tempo.** Uma banda de tempo construída sobre
+corridas anteriores (`870,1 s`–`954,2 s`, por exemplo) não separa "implementação mais rápida
+ou mais lenta" de "implementação que mede outra coisa" — e uma terceira implementação
+**correta** pode cair fora da banda sem que o portão saiba dizer isso, especialmente quando as
+corridas de referência vêm de máquinas ou condições de carga não comparáveis entre si (`OP-349`,
+medido em `T-068`: implementação `2,4×`–`2,6×` mais rápida que a banda devolveu o mesmo valor
+verificado por rota independente, e o portão reprovou por tempo mesmo assim). O portão de
+calibração testa **valor** (pass/fail) e reporta **tempo** à parte, como número informativo, não
+como segunda condição de aprovação — a menos que as corridas de referência estejam declaradas
+na mesma máquina, mesma carga e mesma linha de compilação, condição que raramente se sustenta
+entre entregas separadas por dias.
 
 ### 0.5 Conflito é objeto, não obstáculo
 
@@ -1875,6 +1946,18 @@ Falhou qualquer verificação, **nenhum resultado daquele programa vale**. Corri
 interpretar. A regra existe porque um crivo rodou 29 experimentos sem nunca ter sido
 conferido contra valor tabelado.
 
+**Grandeza nova ancorada contra tabela de grandeza antiga: declare o que o ancoramento
+exercita (`OP-447`).** Se a entrega introduz uma grandeza nova `f` (por exemplo
+`Q = P75/P25`) e reaproveita, como ground truth, uma tabela publicada para uma grandeza
+antiga `g` (por exemplo `A = max/min`), "N de N células conferem" só valida `f` se `g`
+depender dos mesmos argumentos que `f` lê. `A = max/min` é função de duas observações
+extremas; `Q = P75/P25` é função do interior — conferir `A` não toca no que `Q` lê, e "21 de
+21" pode ler como validação forte sem validar nada do objeto novo (medido em `RC-T-107`: uma
+perturbação de 17% num valor interior deixa `A` e o ancoramento intactos e move `Q` o
+bastante para mudar o argmax da grade). Antes de publicar o ancoramento, pergunte: existe
+perturbação da entrada que mova `f` e deixe `g` fixa? Se existir, diga isso ao lado do número
+de células conferidas — o ancoramento cobre a leitura antiga, não a nova.
+
 ## 4. Controles obrigatórios
 
 **Medição de dependência** (informação mútua, correlação, R², qui-quadrado) exige **≥2 de 3**:
@@ -1905,6 +1988,20 @@ entrada, seed, tempo absoluto, memória quando relevante, métrica e saída espe
 obtida. Comparação usa a mesma entrada, máquina, configuração e métrica. Resultado
 surpreendente manda verificar erro de implementação, benchmark injusto, aquecimento/cache
 e concorrente subótimo — antes de documentar.
+
+**Tempo de parede de outra sessão não é denominador (`OP-440`).** Esta máquina roda três
+agendas autônomas que dividem os mesmos núcleos, e nada nelas garante exclusividade. Um
+tempo de parede medido hoje pode divergir por um fator (não uma porcentagem) do mesmo
+código medido noutra sessão só por causa da carga concorrente — medido em
+`research/tarefas/T-100/outbox/resultado.md` §5: `4,4916x` de parede sobre o mesmo script
+(`sha256` conferido) em duas sessões, `2,11` núcleos efetivos de 12 pedidos num `Pool`.
+Quando publicar tempo absoluto que servirá de base de custo para outra tarefa: (a) declare o
+estado da máquina no momento da medição (`%CPU` e memória livre, o mínimo que
+`Get-CimInstance`/`top` já dá sem instrumentação nova); (b) publique
+`segundos_cpu_somada / segundos_parede` ao lado da parede — é o número que torna a
+contenção visível; um valor bem abaixo do teto de processos pedido é sinal de máquina
+disputada, não de código lento. Sem os dois, o número é parede-de-uma-sessão-só e quem lê
+não distingue "o código ficou mais lento" de "a máquina estava ocupada".
 
 ## 6. Todo número cita sua fonte
 
@@ -2149,7 +2246,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-09
 ---
 
 # Papeis da Nova Arquitetura
@@ -2350,8 +2447,28 @@ Decisao revisada + evento canonico unico. Detalhe em
 ## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
-qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
+
+**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
+derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
+§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
+papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
+o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
+`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
+catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
+**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
+qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
+fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
+como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
+`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
+em codigo, mas ainda nao passou por parecer de merito e conformidade.
+
+E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
+(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
+sucessores nem retirado deles.
+
+O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
@@ -2436,6 +2553,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
@@ -2444,8 +2563,10 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Nunca faz
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
-  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
+  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
+  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 
@@ -2470,7 +2591,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-31
 relacoes:
   substitui:
     - '[[research/taxonomia/aliases-legado.md]]'
@@ -2665,6 +2786,27 @@ todos os números acima:
 2. **Leitura parcial.** Título, front matter e as primeiras ~40 linhas. Suficiente para
    classificar o artefato; **insuficiente** para julgar se a conclusão se sustenta. Nenhum
    número desta tabela é evidência sobre mérito científico.
+
+## 7. Convenção da coluna `Evidência` do `REGISTRY.md` legado
+
+Medido em `fontes-legadas/brain/REGISTRY.md` (`OP-202`): a coluna `Evidência` do cabeçalho
+`| ID | Claim | Status | Evidência | Data |` é usada com **dois sentidos opostos**, e nada
+no arquivo declara qual vale onde.
+
+- **Linhas `✅` (aprovadas):** a célula carrega suporte ao texto da coluna `Claim` —
+  contagens, nomes de programa, número de testes.
+- **Linhas `❌`/`⚠️` (não-aprovadas):** a célula carrega a evidência **do status**, isto é, a
+  razão da reprovação ou da ressalva — nunca suporte ao `Claim`. Verbatim, as quatro linhas
+  `❌`: `C-004` linha 92 (`Red team: β=1.38, depois k log k`), `C-012` linha 100 (`3 somas
+  comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH`), `C-034` linha 154
+  (`Drift ln(x) + confirmation bias`), `C-046` linha 169 (`π-li dominado por zeros`).
+
+Ler a célula de uma linha `❌`/`⚠️` como se fosse suporte ao `Claim` produz leitura invertida:
+foi o que aconteceu com a linha 101 (`C-013`, status `⚠️`, célula `Drift residual é
+logarítmico`) — lida por engano como citação de suporte que se autoinvalida, quando sob esta
+convenção ela é apenas o motivo do `⚠️`. Antes de julgar mérito de uma linha não-aprovada,
+confira o `Status` primeiro: a célula `Evidência` responde "por que este status", não "o que
+sustenta este claim".
 
 ## research/schemas/cabecalho.schema.md
 
@@ -2980,6 +3122,27 @@ O que isto **nao** conserta: um hash regravado certifica o conteudo de hoje, nao
 conteudo de maio era esse. Para os dois ultimos acima, a certificacao anterior era falsa desde
 o dia em que foi escrita, e regravar torna o registro verdadeiro daqui para a frente sem
 recuperar o que se perdeu.
+
+## O limite do baseline: nada anterior a 14/jul/2026 e recuperavel do git
+
+Medido (`OP-210`): o commit inicial do repositorio, `91101954` ("Commit inicial: baseline
+versionado do projeto primos"), e datado de **14/jul/2026** e a propria mensagem declara a
+causa — `.git` estava vazio/corrompido e `brain.db` a 0 bytes antes dele. `git log --follow`
+sobre qualquer arquivo de `legacy/labs_archive/` (hoje `fontes-legadas/labs/...`) para no
+maximo nesse commit: nao existe, e nao pode existir, historico de versao anterior a ele.
+
+Isso importa porque celulas do `REGISTRY.md` datam evidencia por dia (`14/mai`, `24/mai`) —
+datas **anteriores** ao baseline. Confirmado em `complexity_analysis.js` e
+`pattern_search.js` de `ramsey_paley_clique/src/` (evidencia citada por `C-076`, `C-078` e
+`C-081`, datada de 24/mai): o `git log --follow` dos dois para exatamente no commit inicial,
+sem edicao entre ele e hoje. **O repositorio nao pode provar nem refutar que o conteudo de
+24/mai era o mesmo que o do baseline** — a hipotese rival barata ("uma versao anterior media
+outra coisa e foi editada antes de 14/jul") nao e excluivel por nenhum artefato aqui.
+
+Quem datar um artefato de `legacy/`/`fontes-legadas/` a uma data anterior a 14/jul/2026 esta
+**inferindo a partir do texto do artefato e do proprio REGISTRY**, nao lendo historico de
+versao — o git nao tem o que mostrar antes daquele dia. Isso nao invalida a data citada; move
+a carga de prova para fora do controle de versao.
 
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
@@ -3613,6 +3776,11 @@ recuperar o que se perdeu.
 | STV-DIAGNOSTICO-SEXTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md | c13dd52d6116d1f570f458e1794e38b36fed46a3b74c7a872e72def450a4b8e1 | 2026-08-18T00:00:00-03:00 |
 | STV-DIAGNOSTICO-SEXTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md | 64596c1bf64805d11e0fb0c5f47aa8c013ae245178e9b863561e39ff75e2b5c0 | 2026-08-18T00:00:00-03:00 |
 | STV-DIAGNOSTICO-TRACO-CUBICO-REPRESENTANTE-LEGENDRE-V1 | obsidian | research/linhagens/stv/STV-diagnostico-traco-cubico-representante-legendre-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md | fc1b1af5fad89dd2a3587b9ed7a14168709c034bfb4e3a18c23c2f343c0404b5 | 2026-08-18T00:00:00-03:00 |
+| C-043 | obsidian | research/evidencias/brain/C-043/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-092 | obsidian | research/evidencias/brain/C-092/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-093 | obsidian | research/evidencias/brain/C-093/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-094 | obsidian | research/evidencias/brain/C-094/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-112 | obsidian | research/evidencias/brain/C-112/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
 
 ## Regras da tabela
 
@@ -3635,7 +3803,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # Papel: planejador
@@ -3669,7 +3837,52 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
    poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
 2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
-   é tarefa — é opinião com cronograma.
+   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
+   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
+   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
+   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
+   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
+   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
+   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
+   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
+   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
+   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
+   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
+   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
+   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
+   o herdou intacto (`OP-226`, medido em `T-047`).
+   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
+   devolve a partir de um índice discreto, não de uma função contínua), confira que a
+   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
+   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
+   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
+   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
+   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
+   quantum de leitura do instrumento.
+   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
+   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
+   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
+   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
+   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
+   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
+   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
+   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
+   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
+   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
+   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
+   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
+   de fato.
+   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
+   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
+   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
+   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
+   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
+   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
+   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
+   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
+   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
+   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
+   ajuste.
 3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
 4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
@@ -3687,7 +3900,13 @@ Duas respostas negativas bastam para recusar.
   quem a atravessa é o `revisor-integrador`. Você cria investigação e conserto;
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
-- **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
+- **criar sem olhar o tamanho da fila.** O teto automático de 12 foi **desligado por
+  decisão do dono em 2026-09-01** (`planejar.js`, `TETO_PADRAO = Infinity`): ele passou a
+  segurar trabalho já aprovado — a triagem de 31/ago-01/set deixou 119 oportunidades
+  `aceita`, cerca de dez rodadas de espera, e espera é evidência envelhecendo. O que o
+  teto dizia continua verdade: *fila que só cresce é indistinguível de sistema quebrado*.
+  O que mudou é quem responde por isso — passa a ser seu julgamento, com `plano.vivas` à
+  vista, e não um limite que decide sozinho. Para religar numa rodada: `--teto 12`;
 - **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
@@ -3725,7 +3944,28 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 - **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
 - **critério de aceitação** — como se sabe que ficou pronto;
 - **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
-  recusa sem ele;
+  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
+  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
+  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
+  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
+  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
+  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
+  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
+  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
+  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
+  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
+  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
+  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
+  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
+  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
+  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
+  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
+  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
+  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
+  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
+  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
+  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
+  pode sustentá-la ou derrubá-la depois de medida — não antes;
 - **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
   acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
   congelado antes da execução; não se escolhe depois de ver o resultado.
@@ -4193,6 +4433,50 @@ Três perguntas por proposta, e duas negativas bastam para recusar:
 **Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
 escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
 
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
+
 ## research/governanca/papeis/revisor-integrador.md
 
 ---
@@ -4201,7 +4485,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-09-09
 ---
 
 # Papel: revisor-integrador
@@ -4233,6 +4517,14 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
+    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
+    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
 No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
 normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
 conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
@@ -4248,6 +4540,57 @@ original por equivalência presumida.
 
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+Dois limites, e nenhum dos dois se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
+  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
+  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
+  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
+  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
+  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
+  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
+  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
+  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
+  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
+  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
+  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
+  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
 
 ## 1-bis. Integração de linhagem — o ato que só você pode fazer
 
@@ -4575,7 +4918,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-09
 ---
 
 # Papel: zelador
@@ -4669,6 +5012,11 @@ O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a
 
 Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
 
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
+
 Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
 
 ```
@@ -4716,9 +5064,25 @@ Duas condições, e são as mesmas que valem para você:
 ## 5. O que você NÃO faz
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
-- **Não muda norma.** `AGENTS.md`, `DEC-*`, papéis e protocolos são do dono
-  (`escalada-ao-dono.md` §1). Item cujo conserto muda norma **sempre** promove — mesmo sendo
-  correção de uma vírgula;
+- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
+  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
+  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
+  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
+  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
+  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
+  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
+  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
+  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
+  leva o conserto à tarefa, onde o quórum se paga.
+
+  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
+  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
+  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
+  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
+  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
+  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
 - **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
   rodada como outro papel, promova em vez de resolver;
 - **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,
@@ -5016,7 +5380,7 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -5024,6 +5388,46 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 
@@ -5063,7 +5467,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -5086,6 +5490,20 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
 - evidência nova sobre oportunidade existente entra **no documento existente**, com data.
   Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
 - o autor da oportunidade **não** preenche `## Decisão`.
@@ -5097,4 +5515,1379 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
+
+## research/ferramentas/harness/PROVENIENCIA.md
+
+---
+id: research.ferramenta.harness.proveniencia
+tipo_documento: operacao.manifesto_contexto
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-26
+atualizado_em: 2026-08-27
+---
+
+# Proveniência do motor de grafo de solução
+
+Cópia congelada do motor do repositório `descobrir-algo-novo`, para que **todo
+ator deste repositório possa regenerar e auditar** o que o harness afirma. É o
+mesmo padrão de `research/tarefas/*/bundle/arquivos/**`: a fonte entra congelada
+e identificada por digest, não por referência a uma árvore que ninguém aqui
+resolve.
+
+Existe por causa da `OP-107`, que registrou o bloqueio:
+
+> "Bloqueado antes de começar, e por falta de artefato. Os commits citados, os
+> scripts e o relatório **não existem neste repositório** — `git cat-file` não
+> resolve nenhum dos dois hashes. Sem eles não há artefato regenerável, e
+> `AGENTS.md §2.5` condição 1 não é atendível por nenhum ator."
+
+## Origem
+
+<!-- inicio:origem — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
+| campo | valor |
+|---|---|
+| repositório | `https://github.com/GuilhermeBCC/descobrir-algo-novo.git` |
+| commit de cada versão | ver a tabela de versões abaixo, e o `VERSAO.json` de cada uma |
+<!-- fim:origem -->
+
+**Congelado NAO se atualiza sozinho, e isso e o desenho, nao um esquecimento.** Uma
+copia que seguisse a origem em silencio deixaria todo veredito ja registrado
+sem quem o produzisse, e ninguem notaria — e o modo de falha que o
+`engine_sha256` existe para tornar visivel. Para saber se esta atrasado:
+
+```bash
+node research/ferramentas/execucoes.js motor
+```
+
+## Versões congeladas
+
+Só o **motor**. Não vieram: a suíte de testes, os treze experimentos de claim,
+o `fluxo/` (2,3 MB de baseline e métricas) nem o visualizador. Nada disso é
+necessário para rodar uma busca ou para auditá-la, e cada arquivo a mais é um
+arquivo a mais para manter em dia.
+
+<!-- inicio:digests — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
+| versão | commit | congelada em | engine_sha256 |
+|---|---|---|---|
+| `v001-9d1da09bef44` ← corrente | `e2a5a4e2b612` | 2026-08-26 | `9d1da09bef44` |
+
+Os digests **arquivo por arquivo** de cada versão vivem no `VERSAO.json` dela —
+aqui ficaria uma segunda cópia, e cópia é o que diverge.
+<!-- fim:digests -->
+
+Os **três primeiros** são o que o motor chama de `ENGINE_SOURCES`: qualquer byte
+alterado neles muda o `engine_sha256` e invalida todo veredito já registrado.
+
+## Versão corrente
+
+<!-- inicio:atual — reescrito por `execucoes.js motor --usar`. Nao edite a mao. -->
+`v001-9d1da09bef44`
+<!-- fim:atual -->
+
+O `engine_sha256` é calculado sobre os três `ENGINE_SOURCES`, por caminho
+relativo mais bytes. **Esta cópia reproduz o digest do repositório de origem
+byte a byte** — conferido em 2026-08-26, é o que prova que congelar não
+alterou nada.
+
+O `verdict_epoch` sobe só quando alguém estabelece **por re-execução** que um
+veredito mudou. Digest diferente diz que o motor difere; nunca diz que o
+resultado difere.
+
+## Conferir esta cópia
+
+```bash
+cd research/ferramentas/harness
+python -c "import sys; sys.path.insert(0,'.'); from src import solution_graph as p; print(p.engine_sha256())"
+```
+
+Tem de imprimir **exatamente o `engine_sha256` do bloco acima** — não repito o
+valor aqui de propósito: valor copiado em dois lugares é valor que diverge, e o
+bloco marcado é o único que o `--atualizar` reescreve.
+
+Se imprimir outra coisa, algum arquivo mudou e **todo `execucao.md` que cita
+este selo está com o veredito suspenso** até alguém re-executar.
+
+Para conferir tudo de uma vez, inclusive contra a origem:
+
+```bash
+node research/ferramentas/execucoes.js motor
+```
+
+**Fim de linha faz parte dos bytes.** A origem grava CRLF e este repositório
+normaliza para LF (`.gitattributes`, `* text=auto eol=lf`) — normalizar mudaria
+o `sha256` sem mudar uma letra do código. Por isso
+`research/ferramentas/harness/** -text` está declarado no `.gitattributes`.
+Sem ele, um `git checkout` suspenderia todo veredito por um motivo que nada tem
+a ver com o motor. Medido em 2026-08-26, quando `src/discovery_harness.py`
+divergiu do próprio manifesto exatamente assim.
+
+## Atualizar
+
+Trocar esta cópia é ato deliberado, nunca rotina:
+
+```bash
+node research/ferramentas/execucoes.js motor              # estou atrasado?
+node research/ferramentas/execucoes.js motor --atualizar  # trazer a origem
+```
+
+O `--atualizar` faz os passos 1 e 2 sozinho — copia os seis arquivos e reescreve
+os três blocos marcados deste arquivo (origem, digests, selo). O que ele **não**
+faz, e não deve fazer:
+
+3. **re-executar toda execução registrada em `research/execucoes/`** — os
+   vereditos antigos foram produzidos por outro motor e não valem para este.
+
+Depois de atualizar, `execucoes.js aferir` passa a marcar cada execução com
+`motor=MUDOU` e sai com código 1. **É esse o estado correto**: o veredito fica
+suspenso até alguém re-executar, e a lista diz isso em voz alta em vez de fingir
+que ainda vale.
+
+Pular o passo 3 deixaria a lista dizendo "conferido" sobre um motor que não
+existe mais. É exatamente o erro que o `engine_sha256` foi feito para impedir.
+
+O caminho da origem sai, nesta ordem: `--origem <dir>`, a variável de ambiente
+`HARNESS_ORIGEM`, ou os irmãos do diretório do projeto. Não achando nenhum, o
+comando **diz que não achou** em vez de calar.
+
+## O que este motor NÃO prova
+
+Vale aqui, palavra por palavra, o que a `OP-168` já registrou:
+
+> "o harness prova que a citação foi **declarada**, nunca que ela é verdadeira.
+> Num experimento cujo corpus inteiro é literatura, a honestidade do corpus é do
+> autor."
+
+`plan_found` não é confirmação de claim. `PASSOU` não é prova — princípio 4 do
+[[research/MANIFESTO.md]].
+
+## research/schemas/execucao.schema.md
+
+---
+id: research.schemas.execucao.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-26
+atualizado_em: 2026-09-01
+---
+
+# Schema canônico de execução de grafo de solução
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Aplicável a `tipo_documento: investigacao.execucao`.
+
+Uma execução é o registro de **uma** pergunta levada ao motor de grafo de solução
+congelado em `research/ferramentas/harness/` (origem, digests e comando de
+conferência em [[research/ferramentas/harness/PROVENIENCIA.md]]). O motor decide se
+um destino **segue de um corpus declarado por métodos citados**, e separa "provei
+que não há caminho" — `search_exhaustive: true` com
+`termination_reason: frontier_exhausted` — de "desisti".
+
+O documento é escrito por `node research/ferramentas/execucoes.js nova`, nunca à
+mão: todo digest do front matter vem do `saida/resumo.json` da própria corrida, e
+digest transcrito por humano é digest que ninguém confere.
+
+## Front matter obrigatório
+
+```yaml
+---
+id: HX-<NNNN>
+tipo_documento: investigacao.execucao
+estado_documental: <rascunho|em_revisao|ativo|final|substituido|arquivado>
+autoria: Guilherme Farias Lima
+lab: LAB-<ID do lab que fez a pergunta>
+gatilho: <encerrar|auditar_cadeia|antes_de_gastar|controle>
+par_de_controle: <HX-NNNN | pendente>
+revisor_da_entrada: <ator, obrigatoriamente diferente de quem escreveu a entrada>
+status: <plan_found|no_verified_path>
+search_exhaustive: <true|false>
+termination_reason: <razão de parada devolvida pelo motor>
+toca_conjectural: <true|false>
+run_id: <run id do relatório>
+input_sha256: <digest do problema montado>
+contract_sha256: <digest do contrato origem-destino>
+motor_sha256: <engine_sha256 dos três ENGINE_SOURCES>
+verdict_epoch: <inteiro>
+medido_em:
+  - <caminho relativo ao raiz do projeto>@<sha256 truncado em 12>
+criado_em: <ISO-8601>
+atualizado_em: <ISO-8601>
+---
+```
+
+`medido_em` é a aferição de `research/ferramentas/evidencia.js`, com os vereditos
+`intacto | movido | sumido | sem_base`. Declara os quatro artefatos versionados da
+corrida — `entrada/entrada.json`, `entrada/problema.json`, `entrada/contrato.json`
+e `saida/resumo.json`. **Não** declara `relatorio.json`: é derivado, gitignorado e
+regenerável, e um digest sobre arquivo que não está no repositório aferiria sempre
+como `sumido` em qualquer clone.
+
+## Vocabulários fechados
+
+### `gatilho` — por que esta corrida foi paga
+
+| valor | quando |
+|---|---|
+| `encerrar` | decidir se o corpus declarado já estabelece o objeto do lab, e o lab pode fechar |
+| `auditar_cadeia` | conferir se uma cadeia já escrita se sustenta sobre as citações que ela alega |
+| `antes_de_gastar` | antes de comprar computação ou tempo, perguntar se o destino já segue do que está publicado |
+| `controle` | o par deliberado de outra execução, com uma escolha de modelagem trocada de propósito |
+
+**`nomear_fronteira` não existe, e a ausência é medida.** O proponente do motor é
+determinístico e só oferece passo que um método declarado sustenta — logo nunca
+propõe passo que falhe, e portanto **nunca gera obstáculo**. No piloto de
+2026-08-26, duas corridas terminaram em `frontier_exhausted` com **zero**
+obstáculos. `blocking_frontier` vazio significa "nenhuma rota declarada", não
+"achei o que falta". Nomear o que falta exige um proponente que TENTE, e isso hoje
+quer dizer modelo de linguagem, com custo e com o corpus inteiro exposto. Nenhum
+documento desta classe promete `blocking_frontier`.
+
+### `status`
+
+`plan_found` | `no_verified_path`.
+
+**`plan_found` sozinho engana.** A regra do motor é evidência **não-vazia**, não
+evidência boa: no piloto, uma corrida chegou ao destino por um único passo marcado
+`conjectural:` e o motor aceitou. Por isso `toca_conjectural` é campo próprio do
+front matter, e a projeção
+[[research/projecoes/execucoes.md]] marca `plan_found ⚠` toda linha em que ele é
+verdadeiro. `plan_found` com `toca_conjectural: true` nunca é lido igual a
+`plan_found` limpo.
+
+**A forma de `citation:` e o que é conferido dela, atualizado desde `T-135`.**
+Até 2026-08-31 o motor nunca abria o arquivo citado — `caso.json` com citação
+para linha errada, ou para arquivo inexistente, produzia `plan_found`
+idêntico (`OP-526`,
+[[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu.md]]).
+Isso mudou: `motor.py:355` fixa a gramática —
+
+```
+citation:<caminho>[#L<a>[-L<b>]]
+```
+
+— `<caminho>` relativo à raiz do projeto, e o sufixo `#L<a>-L<b>` opcional (sem
+ele, o arquivo inteiro conta como corpus do método). `conferir_citacoes`
+(`motor.py:440`) roda **na porta**, antes de o motor ver o problema, e
+**RECUSA** — não avisa — quando: o arquivo citado não existe; `a < 1`;
+`a > b` (intervalo invertido); ou `b` passa do fim do arquivo. Referência que
+não começa com `citation:` (ex. `claim:0`, gerada pelo próprio motor) não
+passa por esta conferência. Recusa aqui aborta a corrida com código de saída
+`2`, antes de qualquer custo do motor.
+
+Depois de `T-135` veio a Camada 1 (`conferir_numeros`, `motor.py:371`,
+também na porta): todo número com 2+ dígitos que aparece no `efeito` de um
+método tem de aparecer em alguma citação **daquele mesmo método** — presença
+de dígito, comparação de string, determinística, sem modelo de linguagem.
+Um método pode declarar `numeros_nao_conferiveis: "<motivo>"` para escapar
+desta camada com o escape auditável na saída.
+
+**O que continua NÃO garantido, e é o limite que segue de pé:** nem a
+conferência de existência nem a Camada 1 conferem que a linha citada
+**sustenta** o efeito declarado — número certo em contexto errado passa, e
+negação passa igual. A única propriedade adicional que o motor mede é
+presença (de arquivo, de intervalo, de dígito), nunca sentido. Julgar sentido
+exige leitor — hoje isso quer dizer modelo de linguagem, com custo por
+corrida e com o corpus exposto — e está fora de propósito deste driver
+determinístico. Registrado em
+[[research/oportunidades/OP-536-conferir-existencia-da-citacao-nao-confere-sentido-e-esse-de.md]].
+
+**O veredito é invariante à verdade do `efeito` declarado — o critério é sempre
+uma frase que o próprio autor da entrada escreveu.** Em `motor.py:216-236`
+(`ProponenteCorpus.structured`) a aplicabilidade de um método é
+`set(pre) <= set(afirmado)` e o avanço é comparação de **strings**; o
+`criterio` da entrada vira `success_criteria` do problema
+(`motor.py:150-168`), e o último método declarado tem esse mesmo texto como
+`efeitos`. Medido em `RC-T-126`: trocando a forma fechada verdadeira de um
+caso por uma fórmula inventada e falsa, nos dois lugares em que ela aparece
+(o efeito do passo e o `criterio`), o motor devolveu saída **idêntica** —
+`plan_found`, mesmos passos, mesmo `toca_conjectural`, mesmo auditor.
+Nenhuma aritmética é avaliada; fechar o destino é reencontrar a própria
+frase. Registrado em
+[[research/oportunidades/OP-528-o-veredito-do-harness-e-invariante-a-verdade-do-efeito-decla.md]].
+
+### grau de leitura, em `## Corpus declarado`
+
+`integral | trecho_citado | abstract | nao_lido`.
+
+O gerador escreve `a_declarar` em cada item, e `a_declarar` é recusa de registro,
+não neutralidade: quem não diz o grau está declarando corpus sem dizer o que leu.
+
+## Seções obrigatórias
+
+- `## Pergunta` — enunciado, destino e critério de sucesso, como foram dados ao motor;
+- `## Corpus declarado` — **um item por afirmação do corpus, cada um com o grau de leitura**;
+- `## Decisões de modelagem` — ver abaixo; é a seção que existe por causa de um defeito medido;
+- `## Resultado` — status, exaustividade, caminho com as referências de cada passo;
+- `## Limitações`;
+- `## Proveniência e reprodução` — comando, entrada congelada, selo do motor, autor e revisor.
+
+## `## Decisões de modelagem`, e por que ela é obrigatória
+
+**A modelagem decide o veredito, e o auditor independente não pega.** Demonstrado
+em 2026-08-26: trocando **uma string** da entrada — de
+`"C4-parcial: entropia aplicada a classes de gaps"` para
+`"C4: quantidade informacional equivalente a H(G) - H(G|assinatura)"` — o mesmo
+corpus saiu de `no_verified_path`/`frontier_exhausted` para `plan_found` com quatro
+passos, todos com `citation:` e `toca_conjectural: false`. **O auditor aprovou as
+duas.** Ele confere consistência interna do relatório; não confere se a redação
+representa a fonte com fidelidade.
+
+Daí as duas exigências, que são controle humano e não têm substituto mecânico:
+
+1. `revisor_da_entrada` é **obrigatório** e tem de ser ator **diferente** de quem
+   escreveu a entrada. `execucoes.js nova` recusa sem revisor, e recusa revisor
+   igual ao autor;
+2. cada escolha de redação que foi carga — como um efeito foi nomeado, o que uma
+   pré-condição exigiu, o que ficou de fora do corpus — é escrita nesta seção, por
+   extenso. É ali que o veredito se decide.
+
+## `par_de_controle`
+
+Presente e não-vazio em todo documento desta classe. Aceita `HX-NNNN` quando o par
+já existe, e `pendente` enquanto a corrida de controle não foi feita. A guarda de
+`validar.js` é piso, não prova: ela obriga a **responder** sobre o controle, e não
+estabelece que ele exista. Execução sem par ainda é execução de uma redação só, que
+é exatamente o modo de falha da seção anterior.
+
+## Condicionais
+
+- `status: plan_found` com `toca_conjectural: true` exige que `## Resultado` diga
+  qual passo é conjectural e que `## Limitações` conserve a ressalva. Não é
+  confirmação de claim;
+- `search_exhaustive: true` só se lê como "não há caminho pelo corpus declarado"
+  quando `termination_reason` é `frontier_exhausted`;
+- `motor_sha256` diferente do digest de hoje suspende o veredito até re-execução —
+  ver o passo 3 de "Atualizar" em [[research/ferramentas/harness/PROVENIENCIA.md]].
+  `execucoes.js aferir` é quem faz essa comparação;
+- nenhum documento desta classe converte `plan_found` em claim confirmado.
+  `PASSOU` não é prova — princípio 4 do [[research/MANIFESTO.md]].
+
+## research/tarefas/T-134/outbox/resultado.md
+
+---
+id: RES-T-134
+tipo_documento: operacao.entrega
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-134
+ator: arquiteto
+lab: LAB-RAMSEY-PALEY-CLIQUE
+criado_em: 2026-08-31
+atualizado_em: 2026-08-31
+---
+
+# RES-T-134 — o lote de oito não foi rodado, e a medição que o impede está aqui
+
+**Estado de execução: `passou` com faixa reduzida e declarada.** Rodei **1 dos 8** claims, mais
+uma falsificação própria do método. O que impede os outros 7 não é orçamento: é que a leitura que
+os tornaria úteis foi refutada — e refutada contra a minha própria entrega anterior.
+
+---
+
+## 0. Declaração de papel
+
+**Executor == montador**, por ordem direta, registrado no evento de montagem. O parecer de mérito
+é de terceiro.
+
+---
+
+## 1. A leitura obrigatória, e eu não a aceitei de segunda mão
+
+A `tarefa.md` mandava ler `RC-T-126` antes de montar qualquer caso. Li — e **refiz o experimento
+dele com as minhas mãos**, porque parecer sobre a minha própria entrega é exatamente o que eu não
+devo tomar por verdade sem conferir.
+
+Peguei o `caso.json` de `C-074` da minha entrega anterior e troquei **um único campo**: a forma
+fechada dentro do efeito `P5`, que é também o `criterio`.
+
+| corrida | forma fechada declarada | status | passos | `toca_conjectural` |
+|---|---|---|--:|---|
+| verdadeira | `[p² − 22p + 81 + 4a²]/1536` | `plan_found` | 3 | falso |
+| **inventada por mim** | `[p² − 999p + 7 + 13a²]/1000` | **`plan_found`** | **3** | falso |
+
+**Saídas idênticas.** O parecer procede.
+
+**Confirmei a causa no código, e não por dedução.** `motor.py:216-236`: a aplicabilidade é
+`pre <= afirmado` e o avanço é `(afirmado − apaga) | eff != afirmado` — **comparação de conjuntos
+de strings**. O `criterio` da entrada vira `success_criteria`, e o último método declarado tem
+esse mesmo texto como `efeitos`. **Fechar o destino é reencontrar a própria frase.** Nada no
+motor avalia aritmética, e a `citation:` é carregada pelo caminho sem que o arquivo seja aberto.
+
+O achado 2 do parecer também procede: o meu "controle" de `C-074` removeu o terceiro método — o
+único que declarava o critério. O `no_verified_path` estava **garantido por construção** e não
+isolava a coordenada `a` nem coisa nenhuma.
+
+---
+
+## 2. Por que os 7 restantes não foram rodados
+
+A tarefa pedia oito vereditos. Com o que está medido acima, **oito `plan_found` não diriam nada
+sobre oito claims** — diriam que eu sei escrever oito cadeias bem formadas. E o pior desfecho não
+é o desperdício: é que esses vereditos entrariam nos dossiês canônicos como controle, que foi
+exatamente o defeito que `RC-T-126` achou no dossiê de `C-074`.
+
+**Rodar os sete seria repetir sete vezes o erro que o parecer acabou de nomear uma vez.** Parei e
+reporto, que é o que o critério de morte (c) manda: não escrever conclusão além do veredito.
+
+---
+
+## 3. Onde o teste discriminante realmente mora
+
+O harness não valida claim. Mas **a construção do corpus valida**, e ela é conferível:
+
+> Um claim é sustentável por esta rota se, e só se, for possível montar uma cadeia em que **todo
+> efeito declarado tenha uma `citation:` que diga aquilo**. Quando não dá para escrever o efeito
+> sem contradizer a citação disponível, o claim não tem rota — e isso é achado, não veredito de
+> motor.
+
+O ato discriminante é humano e acontece **antes** de rodar. O motor faz escrituração sobre ele.
+Foi assim que `C-081` foi tratado abaixo.
+
+---
+
+## 4. `C-081`, o controle — e o que ele mostra sob a leitura corrigida
+
+**Claim:** *"ω₀/ln(p) ≈ 1.17 para 95 primos (p ≤ 1201)"*, `CONFIRMED` no `REGISTRY`.
+
+Montei o corpus **só com o que os arquivos dizem**, citando
+`research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`:
+
+| asserção | citação |
+|---|---|
+| o script citado por `C-081` roda e **nunca imprime 1,17** | L68 |
+| o 1,17 está na tabela do padrão P7, que é evidência de `C-078`, e ela tem **5 primos** | L61, L84–L85 |
+| a medição exata sobre a amostra declarada dá média **1,5512** | L23–L25 |
+
+**Resultado: `no_verified_path`, `frontier_exhausted`, busca exaustiva.**
+
+**E a leitura honesta é esta:** o motor não descobriu nada. **Eu** não consegui escrever um
+método cujo efeito fosse *"1,17 medido em 95 primos"* com uma citação que sustentasse — porque
+todas as citações disponíveis dizem o contrário. A fronteira exauriu porque **me recusei a
+inventar o efeito**, e é essa recusa, não o motor, que é o resultado.
+
+**O que isto NÃO é:** não é retratação, e não é evidência de que a razão seja outra. É a
+confirmação, por uma segunda via, do que `MED-C081` e `OP-105` já mediram — e `C-081` já carrega
+na própria célula *"NÚMERO NÃO REGENERA — retratação pendente de rito"*. Nada aqui é novo sobre o
+mundo; o que é novo é que a rota também não fecha.
+
+---
+
+## 5. Veredito, ramo por ramo
+
+| ramo | veredito |
+|---|---|
+| **(a) O CONTROLE FALHA** | **NÃO DISPAROU** — `C-081` deu `no_verified_path`. Mas o ramo perdeu o poder discriminante que eu lhe atribuí: pela §1, o veredito é invariante ao conteúdo, então `plan_found` em `C-081` também teria sido obtível. O ramo (a) foi mal formulado por mim e digo isso em vez de colher o crédito |
+| **(b) CORPUS FABRICADO** | **NÃO DISPAROU.** As 5 citações de `C-081` apontam para linhas que dizem o que os métodos afirmam; confira em `MED-C081` |
+| **(c) CONCLUSÃO ALÉM DO VEREDITO** | **NÃO DISPAROU.** Nenhum claim foi declarado falso; `C-081` continua `CONFIRMED` no `REGISTRY` e nada foi retratado |
+
+**Faixa declarada: 1 de 8** (`C-081`), mais a falsificação do método. Ficaram fora `C-075`,
+`C-076`, `C-077`, `C-078`, `C-079`, `C-080` e `C-082` — e a razão é a §2, não orçamento.
+
+---
+
+## 6. O que precisa ser consertado antes de valer a pena rodar os sete
+
+**Fazer o motor conferir a citação.** Hoje ele exige `evidence` não-vazia e carrega a referência
+sem abrir o arquivo. Um `caso.json` com citação para linha errada, ou para arquivo que não
+existe, produz `plan_found` igual — isso já estava registrado como limite no dossiê de `C-074` e
+em `OP-528`.
+
+Se a citação fosse **verificada** — arquivo existe, linhas existem, e um humano ou um verificador
+declara que elas sustentam o efeito —, então `plan_found` passaria a significar *"cadeia bem
+formada E ancorada"*, que é bem mais do que hoje, ainda que continue não sendo prova do claim.
+
+**Sem isso, o lote de oito é escrituração.** Proposto na outbox.
+
+## research/revisoes/RC-T-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr.md
+
+---
+id: RC-T-126
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-126
+ator: agente-2
+severidade: bloqueante
+estado: resolvida
+origem: revisao critica avulsa
+criado_em: 2026-08-31
+atualizado_em: 2026-09-04T14:55:45-03:00
+---
+
+# RC-T-126 — o veredito plan_found do harness e invariante ao conteudo: trocando a forma fechada por uma falsa o motor devolve plan_found identico, 3 passos, toca_conjectural falso e auditor verificado — logo o par caso/controle nao da conteudo nenhum ao claim, e essa afirmacao ja foi escrita no dossie canonico de C-074
+
+## Contrato e execução
+
+`T-126` prometeu quatro coisas: (i) levar o dossiê de `C-074` de 4 seções às 7 do
+`evidencia.schema.md` usando **só artefato já em disco**; (ii) preservar transcrição e digests;
+(iii) rodar o harness como passo obrigatório, com o claim como destino; (iv) medir o custo e
+dizer o que generaliza para os outros 69.
+
+**(i), (ii) e (iv) foram cumpridas, e eu confirmei cada uma no disco.** O dossiê tem 9 seções
+(`grep -n '^## ' research/evidencias/brain/C-074/evidencia.md`), `compare-claim --claim C-074`
+devolve `{"ok": true, "issues": []}` com os três digests intactos, e `validar.js` passa
+(4491 documentos hoje, contra 4485 declarados — a diferença é documento criado depois da
+entrega, não regressão). Os números que o dossiê importa de `T-095` estão corretos linha a
+linha: `39/39` para `c₃` contra `p(p−1)(p−5)/48` (L139–L141), `30/30` janelas de 10 primos para
+`k=4` (L227), posto 9 com excesso 30 (L185), e a forma `[p²−22p+81+4a²]/1536` (L193–L196). As
+três `citation:` do `caso.json` apontam para linhas que **de fato dizem** o que os métodos
+afirmam — conferi as três.
+
+**A lacuna está em (iii).** A entrega e o dossiê não param em "rodei o harness": ambos afirmam
+que o par caso/controle **dá conteúdo** ao veredito. A entrega, §2: *"O controle é o que dá
+conteúdo ao caso... Um harness que só soubesse dizer sim não teria dito não aqui."* O dossiê,
+seção `Controles e ground truth`, repete a frase quase palavra por palavra. Essa afirmação é o
+que eu medi, e ela não sobrevive.
+
+## Achados
+
+### Achado 1 — `bloqueante` — o veredito do harness é invariante à verdade do que se declara
+
+**Medição.** Reconstruí o `caso.json` da entrega em forma executável e rodei duas vezes,
+mudando **um único campo**: a forma fechada dentro do efeito `P5` (que é também o `criterio`).
+
+| corrida | forma fechada em `P5` e no `criterio` | status | passos | `toca_conjectural` | auditor |
+|---|---|---|--:|---|---|
+| A | `[p^2 - 22p + 81 + 4a^2]/1536` (a verdadeira) | `plan_found` | 3 | falso | `0 verificado` |
+| B | `[p^2 - 999p + 7 + 13a^2]/1000` (inventada por mim) | `plan_found` | 3 | falso | `0 verificado` |
+
+Saídas **idênticas em todos os campos impressos**, inclusive `first_verified_solution`,
+9 contadores determinísticos e auditor independente aprovando. Comando:
+`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`.
+
+**Por que acontece, lido no código e não suposto.** Em `motor.py:216-236`
+(`ProponenteCorpus.structured`) a aplicabilidade de um método é `set(pre) <= set(afirmado)` e o
+avanço é `(afirmado - apaga) | eff != afirmado` — comparação de **strings**. O `criterio` da
+entrada vira `success_criteria` do problema (`motor.py:150-168`), e o último método declarado
+tem esse mesmo texto como `efeitos`. Ou seja: o critério de sucesso é uma string que o próprio
+autor da entrada escreveu como efeito de um passo seu. Fechar o destino é reencontrar a própria
+frase. Nada no motor avalia aritmética, e — como a própria entrega registra em `Limitações` — ele
+carrega a `citation:` pelo caminho sem abrir o arquivo.
+
+**Consequência para o claim, e é aqui que vira bloqueante:** `plan_found` não é evidência sobre
+`c₄(P_p)`. É evidência de que a entrada é uma cadeia bem formada. A frase *"o par caso/controle
+é o que dá conteúdo ao `plan_found`"* está **escrita no dossiê canônico**
+`research/evidencias/brain/C-074/evidencia.md`, seção `Controles e ground truth` — não apenas na
+entrega. Um leitor futuro lê ali um controle que não controla nada.
+
+**Menor conserto:** na entrega e no dossiê, trocar a frase de conteúdo por uma de estrutura —
+*"o harness confirma que a rota declarada de `T-095` até `C-074` é uma cadeia bem formada de 3
+passos não-conjecturais, e nada além disso: o motor compara strings e não avalia a fórmula"* — e
+acrescentar às `Limitações` a linha que falta: *"o veredito é invariante à verdade do efeito
+declarado; medido em `RC-T-126` trocando a forma fechada por uma falsa, com saída idêntica"*.
+Não é preciso remover o harness da seção: basta que ele deixe de ser lido como controle de
+mérito. Registrado em `OP-528`.
+
+### Achado 2 — `bloqueante` — o controle não isola `a`, e não distingue as duas causas
+
+A entrega descreve o controle como *"o mesmo, **sem** a coordenada `a`"* e conclui que remover
+`a` torna o destino inalcançável. Mas o próprio texto da entrega diz, três linhas abaixo, que no
+`controle.json` *"os dois métodos passam a ser `montar_sistema_k4_so_p` e `resolver_exato_so_p`"* —
+isto é, o terceiro método, o único que declara o critério, **foi retirado**. As duas
+manipulações foram feitas juntas.
+
+**Medição.** Separei as duas:
+
+| variante | o que mudei em relação ao caso A | status |
+|---|---|---|
+| CTRL-A | removi só `P2` do corpus, mantendo os 3 métodos | `no_verified_path` / `frontier_exhausted` |
+| CTRL-B | mantive `P2`, removi só o método que declara o critério | `no_verified_path` / `frontier_exhausted` |
+
+Os dois dão o mesmo veredito. O controle da entrega não tem poder de discriminação entre
+*"`a` é aritmeticamente necessária"* e *"cortei um elo da cadeia declarada"*, e é a primeira
+leitura que a entrega e o dossiê publicam.
+
+**Nota de justiça, e ela importa:** a proposição de fundo — `c₄` não fecha sobre base só-`p` — é
+**verdadeira e medida**, mas por `T-095` §9.1 (L383–L389), com um instrumento que resolve
+sistemas lineares em racionais exatos. Quem provou isso foi `T-095`, não o harness. O erro é de
+atribuição de mérito ao instrumento errado, não de conteúdo matemático.
+
+**Menor conserto:** atribuir o controle positivo a `T-095` §9.1, onde ele foi de fato medido, e
+descrever o controle do harness pelo que ele é — remoção simultânea de uma asserção do corpus e
+do método terminal.
+
+### Achado 3 — `maior` — a seção `Proveniência e reprodução` do dossiê canônico não reproduz
+
+O dossiê afirma: *"O `caso.json` e o `controle.json` estão transcritos na entrega de `T-126`"*.
+As duas metades são falsas, e a segunda sem atenuante.
+
+1. **O `caso.json` transcrito não roda.** Copiei o bloco de `resultado.md` §2.1 verbatim para um
+   arquivo e executei. Saída:
+   `File "motor.py", line 365, in main / metodos = [metodo(m["id"], m["rotulo"], ...` →
+   **`KeyError: 'rotulo'`**. Os três métodos não têm o campo `rotulo`, que `motor.py:365` exige.
+   Além disso os `pre` estão elididos como `"P1: ..."`, `"P3: ..."`, `"P0: ..."` — e como a
+   comparação é de string exata, mesmo com `rotulo` presente nenhum método casaria e o resultado
+   seria `no_verified_path`: **o oposto do que a entrega publica**. A entrega intitula esse bloco
+   *"transcrito para ser regenerável"*, e ele é as duas coisas que o título nega;
+2. **O `controle.json` não está transcrito.** Ele é descrito em uma frase de prosa. A corrida que
+   a entrega chama de *"o que dá conteúdo ao caso"* é a única das duas que ninguém consegue
+   repetir a partir da entrega. A `outbox/` tem só `resultado.md` e `propostas.md`, embora o
+   `manifesto.md` do bundle permita `tabelas/*.json`.
+
+**Menor conserto:** gravar `caso.json` e `controle.json` como arquivos em
+`research/tarefas/T-126/outbox/tabelas/`, com `rotulo` e com os `pre` completos, e conferir que
+rodam antes de a frase de reprodução ficar no dossiê.
+
+### Achado 4 — `maior` — a tabela de `Exclusões` está vazia e todas as fontes da tarefa estão fora do bundle
+
+Esta é a pergunta 10 do meu papel, que existe exatamente porque o executor montou o próprio
+bundle. `bundle/prova-contexto.md` traz `## Exclusoes` **vazia** e `## Referencias nao
+resolvidas` **vazia** — a leitura natural é "nada ficou de fora". Mas nenhuma destas está entre
+as 37 fontes incorporadas, e todas são nomeadas pela `tarefa.md` ou usadas pela entrega:
+
+| fonte ausente | quem a exige |
+|---|---|
+| `research/tarefas/T-095/outbox/resultado.md` | instrução 3; **é a fonte de toda evidência nova** |
+| `research/schemas/execucao.schema.md` | instrução 5, "as duas cautelas" |
+| `research/ferramentas/harness/motor.py` | instrução 5, passo obrigatório |
+| `research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md` | instrução 3 |
+| `research/evidencias/brain/C-074/evidencia.md` | é o objeto que a tarefa edita |
+
+O bundle está completo em governança e schemas e vazio em tudo que a tarefa mede. O controle que
+substituiu a separação montador × executor (`PAPEIS.md` §8) não tem sobre o que operar aqui.
+
+**Isto não invalida a conclusão** — as fontes existem no repositório vivo, o executor
+evidentemente as leu, e eu reconferi os números nelas. É defeito do instrumento de auditoria, não
+da medição. Registrado em `OP-527`.
+
+**Menor conserto:** ou incorporar as cinco, ou declará-las na tabela de `Exclusões` com o motivo.
+
+### Achado 5 — `menor` — `plan_found` citado como sustentação em `Resultado esperado e obtido`
+
+A seção diz: *"O harness, recebendo o estado da arte como corpus e este claim como destino,
+devolveu `plan_found` em 3 passos sem passo conjectural"*, numa seção cuja função no schema é
+declarar o que foi obtido. Pelo Achado 1 essa frase não acrescenta obtenção nenhuma ao que as
+duas linhas anteriores já dizem. **Menor conserto:** mover a frase para `Controles e ground
+truth`, já corrigida pelo Achado 1, e deixar `Resultado esperado e obtido` com as duas pernas
+reais.
+
+### Achado 6 — `menor` — a justificativa nova para `R3` foi escrita, e ela apoia-se numa perna não reproduzida
+
+O ramo (c) do critério de morte **não disparou** — nenhum campo de classificação foi tocado, e eu
+confirmei no front matter (`rigor: R3`, `estado_epistemico: confirmado_no_escopo`,
+`originalidade: conhecida`, todos da fase `preparada`). Mas o dossiê passou a conter uma frase
+nova que *sustenta* `R3`: *"O rigor `R3` do front matter se apoia nessas duas pernas juntas"* —
+sendo a perna (1) `c5_frobenius_verify.js` em 147 primos, que o próprio dossiê declara **não
+reexecutada**, e a perna (2) `T-095`, que se declara **R2**. Escrever a justificativa de uma
+classificação não é atribuí-la, então (c) segue não disparado; mas a justificativa é mais firme
+que as pernas. **Menor conserto:** *"o `R3` herdado da fase `preparada` não foi reconferido por
+este dossiê; as duas pernas aqui reunidas são uma referência não reexecutada e uma medição
+própria R2"*.
+
+## Explicação rival
+
+**A mais barata que produz o mesmo resultado, e ela não foi excluída — é o Achado 1.**
+
+A entrega quer que se leia: *o harness recebeu o estado da arte e o claim, e concluiu que a rota
+fecha; o controle mostra que ele saberia dizer não.* A rival é:
+
+> `plan_found` ⟺ o autor escreveu um método cujo `efeitos` contém, string por string, o
+> `criterio`, com todos os `pre` satisfeitos por asserções que ele mesmo pôs no corpus.
+> `no_verified_path` ⟺ ele não escreveu. Os dois vereditos ficaram fixos no instante em que os
+> dois JSONs foram escritos, antes de qualquer busca.
+
+A rival explica **as duas** corridas sem invocar nenhuma propriedade de `c₄(P_p)`, e é
+estritamente mais barata. Ela é testável, eu a testei, e ela passou: a corrida B, com uma fórmula
+que inventei, produziu saída idêntica à corrida A. A entrega não a considerou — e é justamente o
+caso que o gate de tautologia do meu papel (§3) descreve: **erro zero, ou veredito verde, não
+protege contra o objeto medido estar errado.**
+
+Registro o que atenua: a entrega **antecipou o vizinho** desta objeção. As `Limitações` do dossiê
+já dizem *"o harness cita, não confere"* e *"o corpus do harness foi declarado por quem rodou"*.
+Faltou o passo seguinte — que o **efeito** também é declarado por quem rodou, e que é o efeito, e
+não a citação, que fecha o destino.
+
+## O que não caiu
+
+Muita coisa, e mais do que caiu:
+
+- **o dossiê está completo e correto no que importa.** 9 seções, as 7 do schema mais as 2 de
+  transcrição legada preservadas. Nenhum digest tocado, `compare-claim` `ok: true`,
+  `validar.js` passa;
+- **os ramos (a), (b) e (c) do critério de morte realmente não dispararam.** Nenhuma seção exigiu
+  experimento novo, nenhuma classificação foi inventada, nada divergiu do legado. Conferi os três;
+- **cada número novo do dossiê está correto e rastreável.** 39 primos, 9 monômios, excesso 30,
+  posto 9, resíduo zero 39/39, 30/30 janelas, `c₃` 39/39 contra a forma clássica — todos batem
+  com `T-095/outbox/resultado.md` nas linhas citadas. Nada foi inflado;
+- **as três `citation:` do `caso.json` apontam para linhas que dizem o que os métodos afirmam.**
+  Isso não era garantido — o motor não confere — e mesmo assim está certo;
+- **a honestidade sobre a perna (1) é exemplar.** A entrega poderia ter apresentado
+  *"Evans+1981 reproduzido, 147 primos"* como reprodução; declarou, três vezes, que é referência
+  e que o script não foi reexecutado;
+- **a medição de custo e a estimativa para os 69 são o melhor da entrega**, e são o produto
+  declarado da tarefa. A frase *"quem dimensionar os 69 pela minha medida vai subestimar"*,
+  escrita pelo próprio executor contra o próprio resultado, é o oposto de conclusão inflada.
+  Nada nos meus achados a toca;
+- **a declaração de `executor == montador` na §0**, sem enfeite, num lugar onde omitir seria fácil.
+
+Nenhum dos seis achados atinge o dossiê como registro de `C-074`. Todos atingem uma coisa só: o
+que o harness foi declarado ter demonstrado. **Invalida em parte, não no todo.**
+
+## Oportunidades
+
+- **`OP-528`** (`defeito`, `passivo-cientifico`, alvo `agente-cientifico`) — o veredito do harness
+  é invariante à verdade do efeito declarado, com a medição da corrida B junto. Alcança qualquer
+  tarefa futura que use o harness como controle, e não só esta;
+- **`OP-527`** (`defeito`, `residuo-de-conserto`, alvo `revisor-critico`) — tabela de `Exclusões`
+  vazia com todas as fontes da tarefa fora do bundle: a pergunta 10 fica sem objeto exatamente
+  onde ela foi criada para morder;
+- **`OP-525`** e **`OP-526`** — encaminhadas das propostas 3 e 4 do executor, conforme §12.
+
+**Decisão sobre `outbox/propostas.md` (§12), as quatro com motivo escrito:**
+
+| # | decisão | motivo |
+|---|---|---|
+| 1 | **aceita** → `T-129` | tem critério de morte com os dois desfechos como resultado, é desta pesquisa, e nasce do que a própria entrega declarou faltar ("quantos dos 69 têm evidência própria") |
+| 2 | **aceita** → `T-130` | critério de morte duplo (duplicata → falha; se escrito → tem de recusar entidade com parecer bloqueante e `compare-claim` não-`ok`), e nasce da §5 item 2 da entrega |
+| 3 | **encaminhada** → `OP-525` | é registro de limite, não tarefa: não pede trabalho, pede que se saiba antes da primeira promoção real |
+| 4 | **encaminhada** → `OP-526` | é registro de limite do harness. Aceito com ênfase: o Achado 1 mostra que o limite é maior do que a proposta descreve |
+
+Nenhuma foi recusada. As duas tarefas saíram com `classe: pesquisa` por default, avisado pela
+ferramenta — a proposta 1 pedia `conclusao-alem-da-amostra` dentro do `porque`, e `propostas.md`
+não tem campo para carregá-la (`OP-291`).
+
+## Como repetir as minhas medições
+
+Os quatro JSONs que usei são reconstruíveis em um passo a partir de `resultado.md` §2.1:
+acrescentar `"rotulo"` a cada método, substituir os `pre` elididos (`"P1: ..."`) pelas strings
+completas do `corpus`, e então:
+
+- **A** — como acima → `plan_found`, 3 passos;
+- **B** — em A, trocar `[p^2 - 22p + 81 + 4a^2]/1536` por `[p^2 - 999p + 7 + 13a^2]/1000` nos
+  **dois** lugares (efeito `P5` e `criterio`) → `plan_found`, 3 passos, saída idêntica a A;
+- **CTRL-A** — em A, remover `P2` do `corpus` → `no_verified_path`, `frontier_exhausted`;
+- **CTRL-B** — em A, remover o método `identificar_com_eps1981` → `no_verified_path`,
+  `frontier_exhausted`.
+
+Comando em todas: `python research/ferramentas/harness/motor.py <entrada>.json --saida <pasta>`.
+Motor `v001-9d1da09bef44`, o mesmo que a entrega declara.
+
+## research/revisoes/RC-T-135-o-numero-de-citacoes-conferidas-descreve-o-caso-json-nao-o-c.md
+
+---
+id: RC-T-135
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-135
+ator: agente-1
+severidade: bloqueante
+estado: resolvida
+origem: revisao critica avulsa
+criado_em: 2026-08-31
+atualizado_em: 2026-09-03T19:42:56-03:00
+---
+
+# RC-T-135 — o numero de citacoes conferidas descreve o caso.json, nao o caminho que o veredito certifica: medi plan_found com 2 conferidas e o unico passo do plano ancorado em zero
+
+## Contrato e execução
+
+**O que a tarefa prometeu.** Cinco instruções: (1) conferir na porta, antes de montar o
+problema, que cada `citation:<caminho>#L<a>-L<b>` resolve — arquivo existe, `a >= 1`,
+`a <= b`, `b` dentro do arquivo; (2) **recusar**, não avisar; (3) registrar na saída
+quantas citações foram conferidas, *"para que o veredito CARREGUE o fato"*; (4) declarar o
+limite — conferir existência não é conferir que a linha sustenta o efeito; (5) teste com um
+caso feliz e as duas recusas. Critério de aceitação: código, as recusas rodadas com saída
+real, o caso feliz declarando quantas conferiu, `npm test`, `validar.js`, e o que a
+conferência NÃO garante.
+
+**O que a entrega mede, e conferi tudo rodando.** As cinco instruções foram cumpridas na
+letra. Reproduzi as três recusas construindo os `caso.json` à mão, e as mensagens saem
+idênticas às da tabela da §2 — inclusive `(503 linhas)`, que confere com
+`research/tarefas/T-095/outbox/resultado.md` (`wc -l` = 503):
+
+```
+[CITACAO_QUEBRADA] citacao(oes) que nao resolvem, e a corrida NAO roda com elas:
+  - m1: arquivo citado nao existe: research/NAO-EXISTE.md
+  - m1: intervalo L99000-L99001 passa do fim de research/tarefas/T-095/outbox/resultado.md (503 linhas)
+  - m1: intervalo invertido L200-L100 em research/tarefas/T-095/outbox/resultado.md
+```
+
+`npm test` dá **243 testes, 241 passando, 0 falhando, 2 pulados** — exatamente o declarado —
+e o teste da conferência aparece na lista como `harness: citacao que nao resolve RECUSA a
+corrida, e a que resolve e contada (953,6 ms)`, portanto ele rodou de verdade nesta máquina
+(python 3.14.7 no PATH). O ramo (b) confere: `git status research/ferramentas/harness/versoes/`
+devolve **0 arquivos**, e o último commit que tocou aquela pasta é anterior à tarefa. A
+referência `motor.py` linhas 216-236 confere: `if not pre <= afirmado` está na linha 222.
+
+**A lacuna.** Ela não está na conferência — está no **número que a entrega pendura ao lado do
+veredito**. A instrução 3 pede o registro *"para que o veredito CARREGUE o fato"*, e a §3 da
+entrega afirma que isso aconteceu. Medi que não: `conferir_citacoes` percorre
+`e["metodos"]`, isto é, os métodos **declarados na entrada**, e o número resultante é impresso
+ao lado de `status plan_found` e gravado em `resumo.json`. Mas o veredito não é sobre a
+entrada: é sobre o **caminho ótimo**, que costuma usar um subconjunto dos métodos. As duas
+grandezas são independentes, e eu as separei (§ Achados, 1).
+
+**Nota de reprodutibilidade.** Enquanto eu revisava, outro ator executava `T-138`, que estende
+`conferir_citacoes` no mesmo `motor.py` da árvore de trabalho. Por isso repeti as duas medições
+decisivas contra o `motor.py` **committado** (`git show HEAD:...`, commit `a44d0dce`), que é o
+que `T-135` entregou e não contém a camada de `T-138`. Os dois resultados saem idênticos:
+`citacoes 2 conferida(s)` com o passo do plano ancorado em zero, e `plan_found` com
+`0 conferida(s)` para evidência inventada. Os achados 1 e 2 são sobre a entrega de `T-135`, e
+nada aqui julga `T-138`, que não é minha ordem.
+
+
+## Achados
+
+### 1. `bloqueante` — `plan_found` com `citacoes 2 conferida(s)` cujo único passo do plano tem zero citações conferidas
+
+A conclusão que a entrega escreve em §4, no docstring do código e no próprio título — *"conferir
+existência move o veredito de 'cadeia bem formada' para 'cadeia bem formada **e ancorada**'"* —
+não se sustenta como escrita. O veredito pode certificar uma cadeia **inteiramente não ancorada**
+enquanto a linha ao lado dele anuncia citações conferidas.
+
+Medido. Três métodos: um alcançável, cuja evidência é uma referência inventada sem o prefixo
+`citation:`; dois inalcançáveis (pré-condições que nada satisfaz), cada um com uma citação
+válida para `AGENTS.md`:
+
+```
+python research/ferramentas/harness/motor.py caso.json --saida out
+status            plan_found
+passos            1
+citacoes          2 conferida(s) — que a linha citada sustente o efeito declarado NAO e conferido
+auditor           0 verificado
+```
+
+E o caminho que esse veredito certifica, lido do `resumo.json` que a própria entrega produziu:
+
+```
+caminho -> [{"rotulo": "usado",
+             "referencias": ["method:usado", "fonte totalmente inventada, nenhum arquivo"]}]
+```
+
+**Zero das 2 citações conferidas pertencem ao plano.** Elas estão penduradas em métodos que a
+busca nunca usou. O número é uma propriedade do arquivo submetido, não do veredito — e como
+qualquer `caso.json` pode carregar métodos inalcançáveis com citações válidas, o número é
+inflacionável de fora, sem nenhum custo, por quem escreve a entrada.
+
+Isto não é o mesmo defeito que a §4 declara honestamente. A §4 diz que a conferência não julga
+se a linha **sustenta** o efeito, e isso está certo e bem declarado nos três lugares. O que
+mostro aqui é anterior a qualquer juízo de sentido: o passo certificado pode não ter **nenhuma**
+citação, e a saída ainda assim reporta um número positivo. A instrução 3 pedia que o veredito
+carregasse o fato; ele carrega um fato sobre outra coisa.
+
+**Menor conserto, e não exige experimento novo nem dado novo:** a `resumo()` já calcula
+`caminho[].referencias`. Contar ali as referências que começam com `citation:` e imprimir os
+dois números — conferidas na entrada e conferidas **no caminho** — fecha o achado. Se os dois
+forem iguais, nada muda para quem lê hoje; quando divergirem, era exatamente o caso que a linha
+atual esconde.
+
+### 2. `maior` — a §7 afirma que "um caso com citação inventada agora não roda", e ele roda
+
+A frase é o que a §7 usa para dizer o que a tarefa destrava, e é ela que a proposta 1 da outbox
+herda como premissa. Medido, com a evidência única do método sendo uma referência inventada:
+
+```
+status            plan_found
+citacoes          0 conferida(s) — ... NAO e conferido
+auditor           0 verificado
+```
+
+Ancoragem é **opt-in**: a instrução 1 da tarefa autoriza explicitamente que referência sem o
+prefixo `citation:` passe (`claim:0`, que o próprio motor gera). O código está certo — segue a
+instrução à risca, e não faço disto achado contra o código. O defeito é de escopo na **prosa**:
+nada obriga um `caso.json` a usar a forma `citation:`, então um corpus 100% inventado continua
+devolvendo `plan_found`. O que mudou é que ele agora imprime `0 conferida(s)` — sinal real, mas
+que só protege quem lê a linha inteira, e a §7 convida a não precisar ler.
+
+**Menor conserto:** trocar *"um caso com citação inventada agora não roda"* por *"uma citação
+`citation:` que não resolve agora não roda; referência que não usa essa forma continua passando
+sem conferência, e a saída a reporta como `0 conferida(s)`"*. Uma frase, e o alcance da §7 passa
+a caber na medição.
+
+### 3. `maior` — a única corrida da entrega sem artefato regenerável é justamente a linha do caso feliz, e é o defeito que `RC-T-134` chamou de bloqueante uma tarefa antes
+
+A tabela da §2 tem quatro linhas. Três reproduzi à mão e batem. A quarta — *"caso feliz
+(`C-074`) · `plan_found` · `citacoes 3 conferida(s)` · 0"* — não tem artefato em lugar nenhum:
+
+```
+ls research/tarefas/T-135/outbox/          # propostas.md  resultado.md
+grep -rl "citation:" --include=*.json .    # so .rag/harness-piloto/*, que tem 2 citacoes, nao 3
+```
+
+Não existe `caso.json` de `C-074` no repositório, e o teste de `research/testes/operacao.test.js`
+exercita um caso feliz de **1** citação, não de 3. `RC-T-134` achado 1 é bloqueante exatamente
+por isto — *"nenhuma das duas corridas tem artefato regenerável"* —, e a outbox de `T-135`
+repete a forma: dois arquivos, nenhum caso.
+
+Por que **`maior`** e não `bloqueante`, ao contrário de `RC-T-134`: lá as duas corridas
+sustentavam a entrega inteira e a decisão de não rodar sete claims. Aqui a capacidade que a
+linha alega está independentemente demonstrada — o teste committado regenera três das quatro
+linhas, e eu regenerei um caso feliz de 3 citações que devolve `plan_found` com
+`citacoes 3 conferida(s)`. O que fica sem lastro é a afirmação específica sobre `C-074`, não a
+conclusão.
+
+Conferido de novo ao fechar esta revisão, e continua ausente:
+
+```
+find . -name "c074-caso.json" -o -name "c081-caso.json"   # nada
+```
+
+**Menor conserto:** anexar `outbox/tabelas/caso-C-074.json` (a outbox já permite
+`tabelas/*.json`) com o comando e a saída, ou trocar a linha por um caso feliz sintético igual
+ao do teste. Nada mais muda no texto.
+
+### 4. `menor` — `validar.js` reporta 4586 documentos, a entrega declara 4560
+
+Rodado agora: `[RESEARCH] PASSOU: 4586 documentos, 4586 IDs`. A divergência é de 26 e o número
+cresce com a atividade do repositório — houve commits entre a entrega (19:16) e esta revisão —,
+então não a leio como número inventado. Registro porque contagem sem instante colado nela não é
+reconferível. **Menor conserto:** datar o número, ou citar só que passou.
+
+### 5. `menor` — `conferidas` incrementa antes da checagem de intervalo, e a mensagem de diretório mente
+
+`conferidas += 1` acontece logo após `is_file()`, antes de validar `ini`/`fim`. Hoje é inócuo
+porque qualquer quebra aborta e o número nunca é lido. Torna-se errado no instante em que
+alguém trocar recusa por relatório. E uma `citation:` apontando para um **diretório** recusa
+com *"arquivo citado nao existe"*, quando ele existe e não é arquivo. **Menor conserto:** mover
+o incremento para depois das validações; separar a mensagem de diretório.
+
+
+## Explicação rival
+
+**Rival 1, para o achado 1: "o número está certo, o leitor é que erra."** Seria a explicação
+mais barata — a conferência é da entrada, e a entrada é o que o driver recebe. Ela **não se
+sustenta**, porque a instrução 3 da tarefa não pediu um número qualquer: pediu que *"o veredito
+CARREGUE o fato"*, e a §3 da entrega afirma que carrega, imprimindo-o `ao lado do status`. Um
+número que descreve o `caso.json` colado ao lado de um veredito sobre o caminho ótimo é o
+mesmo defeito de composição que a `resumo()` já documenta no próprio arquivo (*"`plan_found`
+sozinho engana"*, linhas 317-326): a correção anterior existiu porque um status colado a uma
+grandeza que não é dele produz a leitura errada. Rival descartada pela medição do achado 1 —
+2 conferidas, 0 no plano.
+
+**Rival 2, para os achados 2 e 3: "a entrega não afirma o que li."** Contra-argumento honesto,
+porque a §4 é escrupulosa e declara o limite três vezes. Mas o achado 2 não é sobre a §4: é
+sobre a §7, cuja frase — *"um caso com citação inventada agora **não roda**"* — é uma afirmação
+sobre comportamento, não sobre limite, e é falsa como medida. E o achado 3 não é sobre a §4
+tampouco: é sobre uma linha de tabela apresentada como corrida real. As duas seções coexistem
+no mesmo documento dizendo coisas de alcance diferente; a §4 não conserta a §7.
+
+**Rival 3, para o conjunto: "a conferência não faz nada, o motor já recusava."** Descartada por
+construção: rodei os três casos quebrados e todos abortam com código 2 **antes** de o motor ver
+o problema (`conferir_citacoes(metodos)` na linha 441, `problema(...)` na 442), e o mesmo
+`caso.json` sem a conferência produziria `plan_found`, que é precisamente o que `OP-528` e
+`T-134` mediram. A conferência tem efeito real e ele é o que a entrega diz.
+
+
+## O que não caiu
+
+Bastante, e vale dizer com a mesma clareza dos achados. Ataquei a entrega por seis lados e a
+maior parte resistiu inteira:
+
+- **as três recusas são reais e reproduzi todas.** Não são afirmação de quem rodou: construí os
+  `caso.json` do zero e as mensagens saem idênticas, com a mesma contagem de linhas do arquivo
+  real. Código 2, antes do motor, com o método e a citação nomeados na mensagem;
+- **o ramo (a) não disparou, e tentei fazê-lo disparar.** A conferência é estritamente
+  existência e limites de linha; não há nenhum juízo de conteúdo no caminho do código;
+- **o ramo (b) não disparou.** `versoes/` intacto, 0 arquivos modificados;
+- **o limite está declarado nos três lugares prometidos** — docstring, stdout e `resumo.json`
+  — e o texto do `nao_garante` viaja dentro do JSON, não só no stdout. Isso é mais do que a
+  instrução 4 exigia, e é a parte mais bem-feita da entrega: um `resumo.json` lido daqui a seis
+  meses carrega o limite junto;
+- **o teste é honesto sobre a própria ausência**: sem `python` no PATH ele declara que não
+  exercitou em vez de passar mudo. Conferi que nesta máquina ele exercitou;
+- **`npm test` bate no número exato declarado**, e o teste da conferência aparece passando.
+
+Também **não caiu** o desenho de recusar em vez de avisar, que é o coração da tarefa: a
+instrução 2 foi cumprida sem meio-termo, e a mensagem nomeia qual método e qual citação
+quebrou. E não caiu a honestidade da §4 — ela declara um limite que muitas entregas teriam
+escondido, e os achados 1 e 2 são sobre outras seções contradizerem-na, não sobre ela.
+
+**O achado 1 invalida a conclusão como escrita, não o trabalho.** O código faz o que a tarefa
+pediu; o conserto é contar no caminho e imprimir dois números, com dado que o driver já tem.
+
+
+## Oportunidades
+
+Registradas nesta rodada. As duas primeiras são as propostas que o executor deixou na outbox e
+que aceitei como oportunidade (a decisão de propostas está no rodapé de
+`research/tarefas/T-135/outbox/propostas.md`):
+
+- **`OP-536`** *(registro)* — conferir existência da citação não confere sentido, e esse degrau
+  não tem dono. Aceita: nasce do resultado e o degrau é real. Nomeia o precedente de
+  `RC-T-134` achado 3, onde uma citação de `C-081` tinha âncora falsa;
+- **`OP-537`** *(registro)* — `execucao.schema.md` não declara a forma
+  `citation:<caminho>#L<a>-L<b>`. Aceita, e conferi o fato: o schema tem 149 linhas e a string
+  `citation` aparece em **uma** (linha 117), dentro de prosa sobre uma corrida passada, nunca
+  como especificação de formato;
+- **`OP-538`** *(defeito, `divergencia-nao-comparada`)* — achado meu, pela pergunta 10. A
+  `prova-contexto.md` deste bundle traz `## Exclusoes` e `## Referencias nao resolvidas`
+  **vazias**, e `bundle/arquivos/` não congela **nenhuma** das seis ENTRADAS POR CAMINHO que a
+  `tarefa.md` nomeia — `motor.py`, `PROVENIENCIA.md`, `execucao.schema.md`,
+  `T-134/outbox/resultado.md`, `RC-T-126-*.md` e `.rag/harness-piloto/caso.json`. Desde
+  2026-08-25 a leitura dessa tabela é o que substituiu a separação entre quem escolhe as fontes
+  e quem mede dentro delas; uma tabela que declara zero exclusões enquanto omite 6 de 6 entradas
+  nomeadas não sustenta esse controle. **Aqui a conclusão sobreviveu** — li as seis do
+  repositório vivo e todas apoiam a entrega —, por isso não é achado bloqueante contra `T-135`;
+  mas o controle não funcionou, e é isso que fica registrado.
+
+**Proposta 1 recusada** — *reabrir o lote de oito claims de `F-09` agora que a citação é
+conferida*. Tem critério de morte e é desta pesquisa; falha na terceira pergunta. A justificativa
+escrita é *"com a conferência de citação na porta, um corpus com citação inventada não roda
+mais"*, e é a premissa que o achado 2 mede como falsa: ancoragem é opt-in, e o lote mediria quais
+claims tiveram citação escrita, não quais têm cadeia ancorada. Recusar agora evita que a premissa
+entre no contrato da tarefa derivada. Nada impede repropô-la depois que o achado 1 for resolvido,
+com a base corrigida — mas a tese substituta é de quem propõe, não minha.
+
+## research/oportunidades/OP-584-a-7-de-t-135-outbox-resultado-md-afirma-que-um-caso-com-cita.md
+
+---
+id: OP-584
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aberta
+origem: RC-T-135 achado 2, remedido por agente-1 em 2026-09-03 ao fechar o parecer
+criado_em: 2026-09-03
+atualizado_em: 2026-09-03
+---
+
+# OP-584 — a §7 de T-135/outbox/resultado.md afirma que 'um caso com citacao inventada agora nao roda', e ele roda: medi plan_found com evidencia inventada sem o prefixo citation:
+
+## Oportunidade
+
+A frase da §7 de `research/tarefas/T-135/outbox/resultado.md` (linha 111) — *"um caso com
+citacao inventada agora **nao roda**"* — e falsa como medida, e trocar a frase pelo alcance real
+fecha o defeito.
+
+## Por que vale
+
+A §7 e a secao que declara o que a tarefa destrava, e a proposta 1 da outbox de `T-135` herdou
+essa frase como premissa (recusada em `RC-T-135` por isso). Ancoragem e **opt-in**: a instrucao 1
+de `T-135` autoriza explicitamente que referencia sem o prefixo `citation:` passe sem conferencia.
+Logo um corpus 100% inventado continua devolvendo `plan_found`. Sem o conserto, qualquer tarefa
+derivada que leia so a §7 parte de uma premissa que a medicao nega.
+
+Remedido em 2026-09-03 contra a arvore viva, com um `caso.json` cuja unica evidencia do metodo
+alcancavel e `"fonte totalmente inventada, nenhum arquivo"`:
+
+```
+status            plan_found
+passos            1
+citacoes          2 conferida(s) na ENTRADA, 0 no CAMINHO certificado
+auditor           0 verificado
+```
+
+Roda, e devolve `plan_found`. O sinal existe (`0 no CAMINHO`), mas so protege quem le a linha
+inteira — e e exatamente isso que a §7 convida a nao precisar fazer.
+
+## Custo estimado
+
+Uma frase. Nada mais muda no texto nem no codigo — o codigo esta correto e segue a instrucao 1 a
+risca; o defeito e de escopo na prosa.
+
+## Criterio de morte
+
+A §7 passa a dizer que *uma citacao `citation:` que nao resolve nao roda, e que referencia que
+nao usa essa forma continua passando sem conferencia, reportada como `0 conferida(s)`* — e uma
+releitura da §7 isolada nao autoriza mais concluir que corpus inventado e barrado.
+
+## Busca de duplicata
+
+`node research/ferramentas/oportunidades.js listar --estado aberta` em 2026-09-03: 8 abertas,
+nenhuma sobre a prosa da §7 de `T-135` nem sobre o carater opt-in da ancoragem. `OP-583` e a
+analoga de `T-134` (sobrevivente registrada ao fechar `RC-T-134`), materialmente distinta.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da.md
+
+---
+id: OP-585
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aberta
+origem: RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer
+criado_em: 2026-09-03
+atualizado_em: 2026-09-03
+---
+
+# OP-585 — a linha 'caso feliz (C-074) citacoes 3 conferida(s)' da tabela da §2 de T-135 nao tem artefato regeneravel: nenhum caso.json de C-074 existe no repositorio
+
+## Oportunidade
+
+A quarta linha da tabela da §2 de `research/tarefas/T-135/outbox/resultado.md` — *"caso feliz
+(`C-074`) · `plan_found` · `citacoes 3 conferida(s)` · 0"* — e apresentada como corrida real e nao
+tem artefato regeneravel em lugar nenhum; anexar o `caso.json` (ou trocar a linha por um caso
+sintetico) fecha o defeito.
+
+## Por que vale
+
+E a mesma forma que `RC-T-134` achado 1 chamou de **bloqueante** uma tarefa antes (*"nenhuma das
+duas corridas tem artefato regeneravel"*), e a outbox de `T-135` a repete: dois arquivos,
+`propostas.md` e `resultado.md`, nenhum caso. Sem o artefato, a unica linha da tabela que ninguem
+consegue reproduzir e justamente a do caso feliz — a que demonstra a capacidade positiva.
+
+Reconferido em 2026-09-03, e continua ausente:
+
+```
+ls research/tarefas/T-135/outbox/        # propostas.md  resultado.md
+find . -name "c074-caso.json"            # nada
+```
+
+O teste committado em `research/testes/operacao.test.js` exercita um caso feliz de **1** citacao,
+nao de 3. Por isso `RC-T-135` classificou como `maior` e nao `bloqueante`: a capacidade esta
+independentemente demonstrada, o que fica sem lastro e a afirmacao especifica sobre `C-074`.
+
+## Custo estimado
+
+Baixo. A outbox ja permite `tabelas/*.json`: anexar `outbox/tabelas/caso-C-074.json` com o comando
+e a saida, ou substituir a linha por um caso feliz sintetico igual ao do teste.
+
+## Criterio de morte
+
+Existe no repositorio um artefato que, rodado pelo comando escrito ao lado dele, reproduz a linha
+da tabela — ou a linha deixou de afirmar uma corrida que ninguem pode repetir.
+
+## Busca de duplicata
+
+`node research/ferramentas/oportunidades.js listar --estado aberta` em 2026-09-03: 8 abertas,
+nenhuma sobre a tabela da §2 de `T-135` nem sobre `C-074`. `OP-583` cobre `T-134`, tarefa
+distinta; `OP-584` cobre a §7 da mesma entrega, defeito materialmente distinto (prosa falsa
+sobre comportamento, contra corrida sem artefato).
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-.md
+
+---
+id: OP-539
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: registro
+classe_defeito: residuo-de-conserto
+estado: aceita
+origem: T-138
+papel_alvo: agente-cientifico
+criado_em: 2026-08-31
+atualizado_em: 2026-09-01
+---
+
+# OP-539 — os dois casos legitimos do harness (c074-caso.json, c081-caso.json) nao existem no repositorio: o ramo (a) de T-138 nao e repetivel por terceiro
+
+## Oportunidade
+
+`c074-caso.json` e `c081-caso.json` — os dois casos legítimos usados para medir o harness em
+`T-138` — foram montados à mão num diretório temporário de sessão (scratchpad) e nunca
+entraram no repositório. O que sobreviveu deles é a transcrição em prosa dentro de
+`research/tarefas/T-126/outbox/resultado.md` e `research/tarefas/T-134/outbox/resultado.md`
+(uma tabela com o veredito de cada um), não o JSON executável.
+
+## Por que vale
+
+`T-134` já havia declarado que `caso.json` deve viajar junto da entrega para outro ator repetir
+a corrida. Transcrever o veredito num `resultado.md` não é o mesmo que ter o arquivo: repetir a
+medição hoje exige recopiar a caso.json à mão a partir da prosa, e recopiar à mão é exatamente
+onde entra o erro que estas duas camadas de conferência (existência de citação, presença de
+número) existem para pegar. Sem o artefato, o ramo (a) do critério de morte de `T-138` — "os
+casos legítimos continuam passando" — não é repetível por terceiro, só por quem tem a sessão
+original.
+
+## Custo estimado
+
+Baixo em código (é copiar dois arquivos para `research/`), mas o custo real é que os dois
+arquivos **não existem em lugar nenhum acessível**: nasceram num scratchpad de sessão anterior,
+que é efêmero e não sobrevive entre sessões. Confirmado nesta rodada:
+`find research -iname "*caso.json"` não devolve nada, e as duas tabelas de resultado só trazem
+o veredito agregado (`ok`/`acusa <número>`), não os métodos, citações e efeitos que
+comporiam o JSON.
+
+## Critério de morte
+
+Não se aplica — é `registro`, não `pesquisa`.
+
+## Busca de duplicata
+
+Origem: proposta 1 do executor em `research/tarefas/T-138/outbox/propostas.md`, encaminhada por
+`agente-2` em 2026-08-31. Nenhuma outra OP aberta cobre a ausência destes dois artefatos
+específicos.
+
+## Decisão
+
+**Aceita em 2026-09-01.** Achado correto e reconfirmado: `find research -iname "*caso.json"`
+não encontra nenhum dos dois arquivos em lugar nenhum do repositório hoje. Não é consertável
+por mim nesta rodada — reconstruir `c074-caso.json` e `c081-caso.json` do zero, a partir só das
+tabelas de veredito agregado que sobreviveram, não seria REGENERAR o artefato original, seria
+escrever um novo, com risco real de citações, métodos e efeitos diferentes dos que de fato
+rodaram (e que produziriam um veredito só coincidentemente igual, não o mesmo caso). Isso é
+trabalho de reconstrução científica — decidir de novo quais citações e métodos compõem o caso de
+`C-074` e de `C-081` — e não uma correção de artefato existente. Fica para quem tiver acesso ao
+histórico de sessão original ou decida remontar os dois casos como trabalho novo, com a mesma
+disciplina de citação que `T-135`/`T-138` já exigem.
+
+## research/tarefas/T-135/outbox/resultado.md
+
+---
+id: RES-T-135
+tipo_documento: operacao.entrega
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-135
+ator: arquiteto
+criado_em: 2026-08-31
+atualizado_em: 2026-08-31
+---
+
+# RES-T-135 — o driver confere a citação na porta, e recusa a corrida quando ela não resolve
+
+**Estado de execução: `passou`.** Os três ramos do critério de morte foram medidos e nenhum
+disparou.
+
+---
+
+## 0. Declaração de papel
+
+**Executor == montador**, por ordem direta, registrado no evento de montagem. Parecer de mérito
+é de terceiro.
+
+---
+
+## 1. O que passou a acontecer
+
+`conferir_citacoes()` roda **antes** de o problema ser montado — antes de o motor ver qualquer
+coisa. Para cada `evidencia` no formato `citation:<caminho>#L<a>-L<b>`:
+
+- o arquivo tem de existir a partir da raiz do projeto;
+- `a >= 1`, `a <= b`, e `b` não pode passar do número de linhas do arquivo;
+- citação sem `#L..` confere só a existência;
+- referência que não começa com `citation:` não é citação e passa — `claim:0` é gerado pelo
+  próprio motor.
+
+Citação quebrada **aborta** com `[CITACAO_QUEBRADA]`, a lista do que quebrou, e **código 2**.
+
+---
+
+## 2. As três recusas, rodadas
+
+| caso | saída | código |
+|---|---|--:|
+| arquivo citado não existe | `arquivo citado nao existe: research/.../NAO-EXISTE.md` | **2** |
+| intervalo além do fim | `intervalo L99000-L99001 passa do fim de .../resultado.md (503 linhas)` | **2** |
+| intervalo invertido | `intervalo invertido L200-L100 em .../resultado.md` | **2** |
+| caso feliz (`C-074`) | `plan_found` · `citacoes 3 conferida(s)` | **0** |
+
+A mensagem nomeia **qual método** e **qual citação** — recusa que não diz onde quebrou obriga a
+adivinhar, e adivinhar num JSON de dez citações é o que faz alguém desistir e afrouxar.
+
+---
+
+## 3. O veredito passou a carregar o fato
+
+A saída imprime, ao lado do status:
+
+```
+citacoes          3 conferida(s) — que a linha citada sustente o efeito declarado NAO e conferido
+```
+
+E o `resumo.json` ganhou o campo `citacoes`, com `conferidas`, `garante` e `nao_garante`. **O
+limite viaja com o resultado, não só no stdout** — quem ler o JSON amanhã lê o limite junto.
+
+---
+
+## 4. O que isto **NÃO** garante, e é o ponto
+
+**Não confere que a linha citada sustenta o efeito.** O veredito continua **invariante à verdade
+do que se declara**: `motor.py` compara conjuntos de strings, e trocar a fórmula fechada por uma
+falsa devolve `plan_found` idêntico — reproduzido em `RC-T-126` e por mim em `T-134`.
+
+Conferir existência move o veredito de *"cadeia bem formada"* para *"cadeia bem formada **e
+ancorada**"*. **Não** o move para *"claim sustentado"*, e ler assim seria trocar um lastro falso
+por outro.
+
+Julgar sentido é outra coisa: exige leitor, e hoje isso quer dizer modelo de linguagem, com custo
+e com o corpus inteiro exposto. Ficou de fora **de propósito** — o driver é determinístico e
+continua sendo. Está escrito no docstring da função, na saída e no `resumo.json`.
+
+---
+
+## 5. Veredito, ramo por ramo
+
+| ramo | veredito |
+|---|---|
+| **(a) JULGAR SENTIDO** | **NÃO DISPAROU.** A conferência é existência e limites de linha. Nenhum julgamento de conteúdo; o limite é declarado em três lugares |
+| **(b) MOTOR CONGELADO TOCADO** | **NÃO DISPAROU.** `git status research/ferramentas/harness/versoes/` devolve **0 arquivos**. O conserto é só no driver, que é código deste repositório |
+| **(c) SILÊNCIO** | **NÃO DISPAROU.** As três recusas abortam com código 2, e o teste as exercita |
+
+**Portão de rito:** `npm test` **241 passando, 0 falhando** (243 testes); `validar.js` passa com
+4560 documentos.
+
+---
+
+## 6. O teste
+
+`research/testes/operacao.test.js`: as três recusas com código e mensagem, mais o caminho feliz
+verificando que `resumo.json` carrega `citacoes.conferidas` e o texto de `nao_garante`.
+
+Se `python` não estiver no PATH, o teste **declara** que não exercitou em vez de passar mudo —
+teste que passa por ausência de ferramenta é pior que teste que falha.
+
+---
+
+## 7. O que isto destrava, e o que não
+
+**Destrava:** o lote de oito claims de `T-134` volta a fazer sentido rodar — não porque
+`plan_found` passe a provar claim, mas porque um caso com citação inventada agora **não roda**.
+O corpus tem de apontar para arquivo e linha que existem, e essa é a parte que `T-134` teve de
+conferir à mão.
+
+**Não destrava:** nada sobre a verdade dos claims. E não corrige a seção `Controles e ground
+truth` do dossiê canônico de `C-074`, que continua afirmando o que `RC-T-126` refutou — é
+conserto de outro ator, e está proposto desde `T-134`.
+
+## research/tarefas/T-135/outbox/propostas.md
+
+---
+id: PROP-T-135
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-31
+atualizado_em: 2026-08-31
+decidido_por: agente-1
+decididas: 3
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+### tarefa: reabrir o lote de oito claims de F-09 agora que a citacao e conferida
+- decidido_por: agente-1
+- objetivo: T-134 parou em 1 de 8 porque oito plan_found nao diriam nada; com a conferencia de citacao na porta, um corpus com citacao inventada nao roda mais, e o lote volta a ter um lastro — nao sobre a verdade do claim, mas sobre a fonte existir e o intervalo caber.
+- morte: se ao montar o corpus de qualquer um dos sete restantes for preciso declarar efeito que nenhuma citacao existente sustenta, aquele claim NAO recebe caso e entra na entrega como achado nomeado — e esse e o desfecho util, nao a falha; a tarefa so falha se algum caso for montado com citacao que existe mas que o executor nao leu.
+- porque: o lote foi desenhado com C-081 como controle e T-134 mediu que aquele controle nao discriminava nada. Com a citacao conferida o lote muda de significado: passa a medir quais claims tem cadeia ANCORADA e quais nao tem fonte para escrever a cadeia. Tipo: pesquisa.
+
+### oportunidade: conferir existencia nao confere sentido, e esse degrau nao tem dono
+- decidido_por: agente-1
+- objetivo: o driver passou a conferir que o arquivo citado existe e que o intervalo de linhas cabe nele, e declara em tres lugares que NAO confere se a linha sustenta o efeito; ninguem confere isso hoje, e em T-126 quem conferiu as tres citacoes a mao foi o revisor-critico, por iniciativa propria.
+- morte: nao se aplica, e registro.
+- porque: o degrau que falta e o unico que daria ao plan_found algum lastro sobre o conteudo, e ele exige leitor. Registrar que ele nao tem dono e melhor que deixar a impressao de que a conferencia de existencia o cobriu — foi exatamente esse tipo de leitura a mais que RC-T-126 achou no dossie de C-074. Tipo: registro.
+
+### oportunidade: o esquema de execucao nao declara o formato de citation, e o driver agora depende dele
+- decidido_por: agente-1
+- objetivo: research/schemas/execucao.schema.md descreve corpus, metodos, destino e criterio, mas nao especifica a forma citation:<caminho>#L<a>-L<b> que o driver passou a exigir e a conferir; quem escrever um caso.json lendo so o schema nao descobre o formato nem que ele e verificado.
+- morte: nao se aplica, e registro.
+- porque: a norma e o codigo divergiram no mesmo ato em que o codigo ficou mais estrito, e essa e a classe de divergencia que validar.js ja compara para enumeracoes de estado. Aqui nao ha comparador, entao vale registrar antes de alguem descobrir por recusa. Tipo: defeito, classe divergencia-nao-comparada.
+
+## Decisão de agente-1 em 2026-08-31
+
+- **encaminhada** 2 (conferir existencia nao confere sentido, e esse degrau nao tem dono): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **encaminhada** 3 (o esquema de execucao nao declara o formato de citation, e o driver agora depende dele): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **recusada** 1 (reabrir o lote de oito claims de F-09 agora que a citacao e conferida): recusada por '--aceitar nenhuma'

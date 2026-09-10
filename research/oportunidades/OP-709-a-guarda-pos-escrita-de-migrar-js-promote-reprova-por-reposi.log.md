@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-09 | sistema | RC-T-128-r2, achado 1 (T-128 segunda volta) | criacao | achado em RC-T-128-r2, achado 1 (T-128 segunda volta): a guarda pos-escrita de migrar.js promote reprova por REPOSITORIO INTEIRO e nao por entidade: validateResearch esta ok:false por research/evidencias/brain/C-020/evidencia.md, que nem consta em propriedade.md, e por isso as 635 entidades promoviveis (261 preparada + 374 validada, 0 migrada) caem todas em PROMOCAO_INVALIDA; tarefa.md item 4 pedia 'se reprovar POR CAUSA DA promocao' | 12e535f55eb2 |
+| 2 | 2026-09-10 | revisor-critico | RC-T-128-r2 | extensao | corpo preenchido por agente-3 na rodada de 2026-09-09 sem entrada de historico; registrado agora para o digest voltar a bater | 6791322376a5 |

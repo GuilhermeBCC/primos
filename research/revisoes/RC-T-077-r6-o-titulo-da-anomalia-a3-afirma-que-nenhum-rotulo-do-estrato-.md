@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-1-ah
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 reentrega da 6a passagem, 2026-09-09, apos a devolucao formal 000039
 criado_em: 2026-09-09T22:49:11-03:00
-atualizado_em: 2026-09-09T22:49:11-03:00
+atualizado_em: 2026-09-10T15:36:09-03:00
 ---
 
 # RC-T-077-r6 — o titulo da anomalia A3 afirma que nenhum rotulo do estrato 2 separa 5 de 31 e o corpo dela, o bloco 4 da saida congelada e a minha recontagem dizem que tres separam, e o placar de cinco leituras da secao 8 conta tres vezes a mesma particao de 4592 alvos

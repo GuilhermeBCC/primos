@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-3-p
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 reentrega de 2026-09-08 apos a devolucao formal 000027
 criado_em: 2026-09-08T10:58:21-03:00
-atualizado_em: 2026-09-08T10:58:21-03:00
+atualizado_em: 2026-09-10T15:36:14-03:00
 ---
 
 # RC-T-077-r4 — a secao 8 enumera tres leituras da condicao 2 e omite as duas pre-registradas que reprovam: o 3,867e-2 rotulado como L reduzido pos-medicao e o mesmo conjunto de 4592 alvos do estrato 2, cuja estratificacao a propria entrega declara antes de medir

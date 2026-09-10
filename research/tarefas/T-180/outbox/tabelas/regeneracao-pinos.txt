@@ -1,0 +1,54 @@
+# Conferencia de pinagem apos a regeneracao (2026-09-10T14:31:53-03:00)
+# Diretorio: /c/Users/guilh/lean/t180-regen
+
+## sha256 (bytes brutos) no projeto regenerado
+8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88 *lean-toolchain
+bd6c41974554f24ded52b51647a347bcc31c1ad1bc3be2714fa7e0a973b70db3 *lakefile.toml
+6e6fc431ce5168a3cb1e277c729496776231937af8e3873870bb106e7a722d3b *lake-manifest.json
+7c441dd4d2a180f5f7fb8ae5caab6ccb8615efdba2f2135c77d8356ead96e206 *PrimosLeanPiloto/Basic.lean
+3b115d1cf6266c5a3acc100229091df50e9eb7c99bf3413878a74d336935ac24 *PrimosLeanPiloto.lean
+
+## sha256 (bytes brutos) na outbox
+8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88 *lean-toolchain
+bd6c41974554f24ded52b51647a347bcc31c1ad1bc3be2714fa7e0a973b70db3 *lakefile.toml
+6e6fc431ce5168a3cb1e277c729496776231937af8e3873870bb106e7a722d3b *lake-manifest.json
+7c441dd4d2a180f5f7fb8ae5caab6ccb8615efdba2f2135c77d8356ead96e206 *piloto.lean
+
+## revisao checada em cada pacote (git rev-parse HEAD)
+Cli ab3a82db9fea14cf0fd7f5a2de650f4b534640af
+LeanSearchClient ba67e212be1197b84c1f1f6299488a10a3002713
+Qq 507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3
+aesop 18889deb9e83ea7420ef51c160d6f88552e744e3
+batteries d54dddc581e08be364c278052863524bff7a99a9
+importGraph d8823026ac7ef130c253089d95685f9877b95323
+mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0
+plausible d9598f07b1bc701f1e3aae163d2681c1fd978793
+proofwidgets a8acbfd87375ff4abe14ce09db5b7664d383bc7f
+
+## revisoes gravadas em lake-manifest.json (name / rev)
+"rev":"85e3a25e006c35636f0e53b0e9296caca2685bc0"
+"name":"mathlib"
+"rev":"d9598f07b1bc701f1e3aae163d2681c1fd978793"
+"name":"plausible"
+"rev":"ba67e212be1197b84c1f1f6299488a10a3002713"
+"name":"LeanSearchClient"
+"rev":"d8823026ac7ef130c253089d95685f9877b95323"
+"name":"importGraph"
+"rev":"a8acbfd87375ff4abe14ce09db5b7664d383bc7f"
+"name":"proofwidgets"
+"rev":"18889deb9e83ea7420ef51c160d6f88552e744e3"
+"name":"aesop"
+"rev":"507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3"
+"name":"Qq"
+"rev":"d54dddc581e08be364c278052863524bff7a99a9"
+"name":"batteries"
+"rev":"ab3a82db9fea14cf0fd7f5a2de650f4b534640af"
+"name":"Cli"
+"name":"«primos-lean-piloto»"
+
+## toolchain ativa neste diretorio
+leanprover/lean4:v4.34.0-rc2 (overridden by '\\?\C:\Users\guilh\lean\t180-regen\lean-toolchain')
+Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Lake version 5.0.0-src+6a10ac8 (Lean version 4.34.0-rc2)
+
+rc_cache_get=0 rc_lake_build=0

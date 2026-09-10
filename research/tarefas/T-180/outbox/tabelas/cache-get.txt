@@ -1,0 +1,52 @@
+# Comando: /c/Users/guilh/.elan/bin/lake exe cache get
+# Diretorio: /c/Users/guilh/lean/t180-regen
+# Inicio: 2026-09-10T14:09:44-03:00
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '85e3a25e006c35636f0e53b0e9296caca2685bc0'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'd9598f07b1bc701f1e3aae163d2681c1fd978793'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ba67e212be1197b84c1f1f6299488a10a3002713'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'd8823026ac7ef130c253089d95685f9877b95323'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'a8acbfd87375ff4abe14ce09db5b7664d383bc7f'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '18889deb9e83ea7420ef51c160d6f88552e744e3'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'd54dddc581e08be364c278052863524bff7a99a9'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'ab3a82db9fea14cf0fd7f5a2de650f4b534640af'
+✔ [2/6] Built Cache.Cli (1.2s)
+✔ [3/6] Built Cache.Lean (1.3s)
+✔ [8/27] Built Cache.Infra (1.7s)
+✔ [9/27] Built Cache.Cli:c.o (2.0s)
+✔ [10/27] Built Cache.Lean:c.o (2.0s)
+✔ [11/27] Built Cache.Infra:c.o (588ms)
+✔ [12/27] Built Cache.IO (6.1s)
+✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (6.0s)
+✔ [14/27] Built Cache.IO:c.o (2.0s)
+✔ [15/27] Built Cache.Hashing (2.1s)
+✔ [16/27] Built Cache.Requests (3.5s)
+✔ [17/27] Built Cache.Hashing:c.o (3.5s)
+✔ [18/27] Built Cache.Marker (2.1s)
+✔ [19/27] Built Cache.Requests:c.o (3.2s)
+✔ [20/27] Built Cache.Query (2.3s)
+✔ [21/27] Built Cache.Marker:c.o (2.2s)
+✔ [22/27] Built Cache.Query:c.o (416ms)
+✔ [23/27] Built Cache.Warning (2.6s)
+✔ [24/27] Built Cache.Warning:c.o (2.6s)
+✔ [25/27] Built Cache.Main (2.7s)
+✔ [26/27] Built Cache.Main:c.o (974ms)
+✔ [27/27] Built cache:exe (3.0s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 8557 already-cached file(s) (190 already decompressed)
+No files to download
+Decompressed 8557 already-cached file(s)
+Completed successfully in 534899 ms!
+EXIT_CODE=0
+# Fim: 2026-09-10T14:26:25-03:00
+# Segundos de parede: 1001

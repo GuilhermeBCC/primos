@@ -1,0 +1,40 @@
+# Comando: /c/Users/guilh/.elan/bin/lake build
+# Diretorio: /c/Users/guilh/lean/t180-regen
+# Inicio: 2026-09-10T14:26:25-03:00
+⚠ [8763/8765] Built PrimosLeanPiloto.Basic (175s)
+warning: PrimosLeanPiloto/Basic.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Teorema trivial do piloto T-180: so verifica que o ambiente Lean 4 + Mathlib
+    compila e checa uma prova sem `sorry`. NAO e matematica de OP-697 (c3/Paley):
+    o contrato da T-180 e apenas o ambiente. -/
+theorem piloto : (2 : ℕ) + 2 = 4 := by norm_num`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PrimosLeanPiloto/Basic.lean:10:0: 'piloto' depends on axioms: [propext]
+warning: PrimosLeanPiloto/Basic.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `#print axioms piloto`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PrimosLeanPiloto/Basic.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [8764/8765] Built PrimosLeanPiloto (42s)
+Build completed successfully (8765 jobs).
+EXIT_CODE=0
+# Fim: 2026-09-10T14:31:53-03:00
+# Segundos de parede: 328

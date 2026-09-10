@@ -1,0 +1,50 @@
+== controle: corte 10^6 e 10^7 da tabela cumulativa == Fase 2 das duas saidas: OK ==
+
+== A. a tolerancia em unidades de desvio binomial (Achado 2) ==
+   f(10^6) = 6590/78498 = 0.083951     f(10^7) = 56109/664579 = 0.084428
+   diferenca = 0.000477     tolerancia = 0.010000     tolerancia/diferenca = 20.98
+   (i)  sigma de f(10^7) com a referencia tratada como constante: sqrt(f(1-f)/n7) = 0.000340
+        tolerancia = 29.4 sigma      diferenca observada = 1.40 sigma
+   (ii) sigma da DIFERENCA, amostras aninhadas (10^6 contido em 10^7): sqrt(f(1-f)(1/n6-1/n7)) = 0.000929
+        tolerancia = 10.8 sigma      diferenca observada = 0.51 sigma
+   deriva de 10 sigma(ii) = 0.009295: passaria pelo criterio
+
+== B. bandas disjuntas diferenciadas da tabela cumulativa (Achado 3) ==
+   banda                      primos  DIVERGEM    fracao   afastamento  sigma_banda   z
+   (0, 100000]                  9592       809  0.084341  +0.000390   0.002832  +0.14
+   (100000, 200000]             8392       690  0.082221  -0.001730   0.003027  -0.57
+   (200000, 500000]            23554      1957  0.083086  -0.000866   0.001807  -0.48
+   (500000, 1000000]           36960      3134  0.084794  +0.000843   0.001442  +0.58
+   (1000000, 2000000]          70435      5978  0.084873  +0.000921   0.001045  +0.88
+   (2000000, 3000000]          67883      5770  0.084999  +0.001048   0.001064  +0.98
+   (3000000, 5000000]         131697     11122  0.084451  +0.000500   0.000764  +0.65
+   (5000000, 7000000]         128135     10791  0.084216  +0.000265   0.000775  +0.34
+   (7000000, 10000000]        187931     15858  0.084382  +0.000431   0.000640  +0.67
+   afastamento maximo em banda disjunta: 0.001730 em (100000, 200000]; tolerancia/afastamento = 5.8
+   afastamento maximo nos cortes CUMULATIVOS: 0.000750; razao banda/cumulativo = 2.3
+   soma de z^2 nas 9 bandas contra f(10^6) = 3.66 (referencia de escala: 9 graus de liberdade)
+
+== C. a perturbacao por representante, na unidade do criterio (Achado 2) ==
+   nenhum-candidato/processados, cornacchia: 6589/78498 = 0.083938
+   nenhum-candidato/processados, eisenstein: 6478/78498 = 0.082524   (RC-T-091, linha 119)
+   deslocamento dessa COMPONENTE: 0.001414
+   DIVERGEM/processados com eisenstein: NAO MEDIDO. RC-T-091 linha 122 registra 1809 primos
+   com a_p de FAST diferente conforme o representante, e esses podem mover o balde 1;
+   supor balde 1 = 1 daria (6478+1)/78498 = 0.082537, que e suposicao e nao medida.
+
+== D. a taxa condicional de secao 6.3 (Achado 4) ==
+   10^6: nao-inertes = 78498 - 39265 - 2 - 1 = 39230;  nenhum-candidato/nao-inertes = 6589/39230 = 0.167958
+   10^7: nao-inertes = 664579 - 332383 - 2 - 1 = 332193;  nenhum-candidato/nao-inertes = 56108/332193 = 0.168902
+   pontos da taxa condicional: 2;  pontos da fracao bruta (cortes): 9
+
+== E. OP-152 contra as duas tabelas desta outbox (mudanca de mundo b) ==
+   10^6: OP-152 6589/78496 = 0.083941 | T-092 nenhum-candidato FAST 6589 (IGUAL), processados 78498, processados - den OP-152 = 2, guarda-pequeno 2
+   10^7: OP-152 56108/664577 = 0.084427 | T-092 nenhum-candidato FAST 56108 (IGUAL), processados 664579, processados - den OP-152 = 2, guarda-pequeno 2
+   10^8: OP-152 486644/5761453 = 0.084465 | sem tabela T-092 nesta escala
+   (hipotese de leitura, nao medida: o denominador de OP-152 exclui os 2 primos da guarda-pequeno;
+    m2_ec_psiE.cpp esta em Exclusoes do bundle, e a identidade da funcao nao e conferivel aqui)
+
+== F. tempo do instrumento congelado em p <= 10^6 (mudanca que toca secoes 3 e 7.5) ==
+   RES-T-091 50.8 s | RES-T-092 538.7 s | OP-436 (2026-09-01) 55.1 / 53.6 / 57.3 s, media 55.3 s
+   RES-T-092 / media OP-436 = 9.7    media OP-436 / RES-T-091 = 1.089
+   meia-amplitude das tres de OP-436 sobre a media: +-0.033 (razao, nao porcentagem)

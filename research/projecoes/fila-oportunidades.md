@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 705.
+Total: 709.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -139,6 +139,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-705 | `defeito` | aberta | — | Z-070 (promovido pelo zelador agente-1 em 2026-09-09); medicao em RC-T-100-r4 achado 1 (maior) | 2026-09-09 | [[research/oportunidades/OP-705-historico-de-arquivo-md-secao-1-isenta-outbox-de-tarefa-como]] |
 | OP-706 | `defeito` | aberta | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-706-motor-py-nao-tem-bloco-research-meta-e-nao-esta-em-proprieda]] |
 | OP-707 | `defeito` | aberta | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-707-rag-harness-piloto-caso-json-e-nomeado-como-entrada-por-cami]] |
+| OP-708 | `defeito` | aberta | — | T-077 (revisao critica RC-T-077-r6, sub-agente-1-ah) | 2026-09-09 | [[research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad]] |
+| OP-709 | `defeito` | aberta | — | RC-T-128-r2, achado 1 (T-128 segunda volta) | 2026-09-09 | [[research/oportunidades/OP-709-a-guarda-pos-escrita-de-migrar-js-promote-reprova-por-reposi]] |
+| OP-711 | `defeito` | aberta | — | RC-T-128-r2 achado 2 (T-128 segunda volta); declarado por RES-T-128 sec. 6.5 e pelas linhas 93-94 de bundle/prova-contexto.md | 2026-09-09 | [[research/oportunidades/OP-711-dependencia-estatica-fora-de-research-e-incongelavel-e-cai-o]] |
 
 ## Aceitas
 
@@ -749,4 +752,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
 | OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
 | OP-689 | `defeito` | encerrada | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
+| OP-710 | `defeito` | encerrada | — | RC-T-128-r2 (T-128 segunda volta), achado que o executor declarou em RES-T-128 sec. 6.5 e nao conseguiu registrar | 2026-09-09 | [[research/oportunidades/OP-710-executor-de-segunda-volta-nao-tem-canal-de-proposta-propor-j]] |
 

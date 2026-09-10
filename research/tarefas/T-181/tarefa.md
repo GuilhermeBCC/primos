@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-181
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: A tarefa FALHA se, ao fim, qualquer um destes for verdadeiro: 1. TESTE: `npm test` tem `fail` > 0, ou o total de testes nao e EXATAMENTE (total da base do passo 0) - 6. Referencia medida pelo planejador em 2026-09-10T15:10:44Z: tests 340 -> esperado 334; pass 338 -> 332; skipped 2 -> 2. 2. VALIDADOR: `node research/ferramentas/validar.js` tem erro alem dos da base do passo 0 (em 2026-09-10T15:07:49Z: 1 erro, `C-020`, de outro ator), ou aviso novo que a entrega nao atribua. 3. REFERENCIA VIVA: a busca literal por `ferramentas/harness` e por `execucoes.js` (via `research/ferramentas/busca-literal.js`, com controle positivo, no repo inteiro fora de `.git/`, `node_modules/`, `.rag/`, `.claude/worktrees/`, `obsidian/`, `fontes-legadas/`, `research/migracao/`, `research/linhagens/`) devolve linha fora da lista de excecoes historicas que a entrega nomeia arquivo por arquivo. Classes aceitas como historia: `research/tarefas/**` (tarefa.md, eventos, bundle, outbox), `research/revisoes/**`, `research/oportunidades/**`, `research/zeladoria/**`, `research/entregas/**`, `research/avaliacoes/**`, `research/rodadas/**`, `research/evidencias/brain/C-074/**`, `**/*.log.md`, `AGENTS.md`, `research/schemas/execucao.schema.md` depois de arquivado, e `research/ferramentas/validar.js` (por decisao deste contrato). Qualquer arquivo executavel (`.js`, `.py`, `.cjs`, `package.json`, `.gitignore`, `.claude/**` fora de worktrees) na lista, alem de `validar.js`, e falha. 4. IRREVERSIVEL: `git status --ignored --porcelain` depois perde alguma entrada `!!` da base alem de `research/ferramentas/harness/__pycache__/` e `research/ferramentas/harness/versoes/v001-9d1da09bef44/src/__pycache__/`; ou `.rag/harness-piloto/` deixou de existir. 5. NIVEL 3 E ARMADILHA: esta tarefa escreveu em algum arquivo de `ARQUIVOS_N3` (`research/ferramentas/catraca-normativa.js` linha 64) sem quorum de 3 linhagens registrado, ou escreveu em `research/ferramentas/busca-literal.js`. 6. DESTINO: `T-134`, `T-135`, `T-138` ou `T-166` nao esta em `cancelada` E a recusa da ferramenta nao esta registrada verbatim numa oportunidade aberta por esta tarefa; ou duas oportunidades foram encerradas com o mesmo motivo copiado (julgamento em lote); ou `T-127` ou `T-137` mudou de estado ou de contrato por esta tarefa.
 criado_em: 2026-09-10T15:17:34.623Z
-atualizado_em: 2026-09-10T18:04:41.157Z
+atualizado_em: 2026-09-10T19:08:45.756Z
 ---
 
 # T-181 — remover o harness de descoberta (ferramentas/harness e execucoes.js) e dar destino as tarefas, OPs, testes e referencias que dependiam dele

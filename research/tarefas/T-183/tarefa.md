@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-183
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se (1) o teste sintetico novo, rodado no passo 0 contra tarefas.js sem a mudanca, nao falhar com INVALID_TRANSITION em contexto_pendente -> bloqueada, ou se, com a mudanca, o ator que abriu em_revisao e bloqueou a tarefa sintetica nao conseguir leva-la de contexto_pendente a bloqueada com --oportunidade e evento com ator e motivo, ou conseguir sem --oportunidade, ou conseguir contexto_pendente -> cancelada direto; (2) npm test tiver algum fail, ou total diferente da base do passo 0 mais os testes novos; (3) validar.js acusar erro que nao esta na base do passo 0; (4) catraca-normativa.js conferir nao der PASSOU, ou o texto de qualquer das duas linhas ancoradas de tarefas.js (o require de catraca-normativa.js e a chamada exigirQuorumNivel3 em transitionTask) mudar; (5) LATERAIS do painel deixar de ser bloqueada e devolvida, ou o teste historia e fato de operacao.test.js ficar vermelho; (6) a tarefa chegar a concluida sem 3 linhagens distintas com papel entre executor, critico e integrador. Se a norma escrita disser que tarefa ja julgada so sai de contexto_pendente pela montagem, a saida (b) nao tem objeto e a entrega registra a citacao em vez do conserto
 criado_em: 2026-09-10T21:34:25.738Z
-atualizado_em: 2026-09-10T22:06:30.881Z
+atualizado_em: 2026-09-10T22:16:55.204Z
 ---
 
 # T-183 — dar a contexto_pendente a saida lateral bloqueada em tarefas.js (OP-714)

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: encerrada
 origem: T-181
 criado_em: 2026-09-10
 atualizado_em: 2026-09-10

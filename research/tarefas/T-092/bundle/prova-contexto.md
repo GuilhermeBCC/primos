@@ -1,14 +1,14 @@
 ---
-id: bundle:d9a8888d-92a3-4a97-82ea-3cad0f280be6:prova-contexto
+id: bundle:d10216ed-1491-4741-8140-d6847e04c235:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:d9a8888d-92a3-4a97-82ea-3cad0f280be6
+bundle_id: bundle:d10216ed-1491-4741-8140-d6847e04c235
 tarefa_sha256: ed2c31839e9dfe85f34a7ced4897a19c35f570a90c823e9c9630a556c6987c63
 tarefa_contrato_sha256: 986668988867e8c03408259cb086029377c04fc8ec6228ed8df9dd50de41f046
 manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: 2df9b23cee0105f851b0cdbf4939341bc02005692c26860f9e99aba23faa3137
+contexto_sha256: 2626d1b5e392118b47c005a81a758bf50557abb67285750ecd65a2d2bd2d3cf9
 ---
 
 # Prova de contexto
@@ -89,10 +89,10 @@ contexto_sha256: 2df9b23cee0105f851b0cdbf4939341bc02005692c26860f9e99aba23faa313
 |---|---|
 | tarefa.md | 1827 |
 | papel congelado | 28999 |
-| manifesto de montagem | 37475 |
-| instrucoes | 15226 |
+| manifesto de montagem | 38294 |
+| instrucoes | 16045 |
 | fontes congeladas | 523017 |
-| totalBytes comparado ao teto | 606544 |
+| totalBytes comparado ao teto | 608182 |
 
 ## Exclusoes
 
@@ -119,4 +119,4 @@ contexto_sha256: 2df9b23cee0105f851b0cdbf4939341bc02005692c26860f9e99aba23faa313
 | legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp | excluido pelo manifesto de 26/ago como fora de escopo (detrend LOGARITMICO, F-02); hoje nao existe em fontes-legadas/, que contem so as origens declaradas. Nao e lacuna desta volta — o detrend nunca foi objeto desta tarefa —, mas a ausencia fica registrada em vez de sumir |
 | legacy/brain/pesquisas/primos_curva_eliptica/LOG_PESQUISA.md | excluido pelo manifesto de 26/ago como uma das duas metades de OP-310; hoje nao existe nesse caminho em fontes-legadas/. OP-310 esta ENCERRADA e o argumento esta dentro dela e de OP-325, ambas congeladas neste bundle, entao o conteudo que importava nao se perdeu |
 
-Total comparado ao teto (`totalBytes`): 606544. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 608182. Limite: 1000000.

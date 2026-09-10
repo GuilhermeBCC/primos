@@ -176,10 +176,21 @@ Rodei `research/ferramentas/portao-precedencia.js buscar` sobre as tres raizes c
 numericas da tarefa (`0.083951`, `0,083951`, `0.084428`, `0,084428`, `6590`, `56109`,
 `664579`, `78498`) e zero para `compute_ap_fast`, `compute_ap`, `divergencia_ap`, `divap` e
 `m2_ec_detrended`. Os 11 se distribuem em `C-013` (3), `eisenstein` (3), `theta_EC` (1),
-`0.894` (1), `0,894` (1), `cornacchia` (1) e `MAX_P` (1) — todos na cerca ou incidentais. O
-de `MAX_P` cai em `REGISTRY.md:157`, dentro de uma formula LaTeX de maximo sobre caracteres,
-isto e, e artefato da normalizacao da ferramenta e nao mencao ao teto compilado; registro
-para nao contar como precedente.
+`0.894` (1), `0,894` (1), `cornacchia` (1) e `MAX_P` (1) — todos na cerca ou incidentais.
+
+**O de `MAX_P` e falso positivo, e medi o mecanismo em vez de supo-lo.** `normalizar()` de
+`portao-precedencia.js` devolve `"max p"` para `MAX_P` (o `_` cai na classe
+`[^\p{L}\p{N}]+ -> " "`), e a comparacao e `includes()`, isto e, **substring sem fronteira de
+token**. A linha `REGISTRY.md:157` (claim `C-111`) contem `\max\|\psi\|`, que normaliza para
+`"max psi"`, e `"max p"` e prefixo de `"max psi"`. Nao ha mencao ao teto compilado
+`MAX_P = 10^7` em nenhuma das tres raizes.
+
+Registro isto como **defeito da ferramenta**, nao so como ruido desta rodada: e a mesma
+anatomia que `OP-588` mede na camada 1 de `motor.py` — casamento por substring sem fronteira,
+que faz um termo curto passar contra fonte que fala de outra coisa. Aqui o erro e conservador
+(inventa hit, nao apaga hit), mas num portao de precedencia um falso positivo custa rodada de
+quem for conferi-lo. Nao abro oportunidade: o papel secao 10 me proibe de criar e a secao 9.5
+manda propor pela `outbox/`, que e ato da etapa 1. Fica aqui para nao morrer.
 
 **O limite deste negativo, escrito e nao subentendido:** ele vale para estas 20 grafias, nas
 3 raizes varridas, e **nao mais que isso**. Nao autoriza dizer "zero precedentes" nem "o tema

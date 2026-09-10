@@ -521,6 +521,69 @@ test("promover transfere as DUAS colunas e recusa nos quatro portoes", () => {
   }
 });
 
+// PORTAO 2 (`DOSSIE_DIVERGE`), a cobertura que faltava — OP-579, achado 2 de RC-T-128.
+//
+// O portao vive atras de `if (/^C-[0-9]+$/.test(entityId))`, e o caso acima so usa `TST-NNN`:
+// nenhuma daquelas entidades casa com o padrao, entao `comparePreparedClaim` nunca era chamada
+// de dentro de `promoteEntity` em teste — nem no vermelho nem no verde. Ate 2026-08-31 quem
+// exercitava a recusa era uma execucao ad-hoc contra `C-073` em producao; o dossie de `C-073`
+// foi consertado em 03/set e com ele desapareceu o unico caso que a demonstrava.
+//
+// Por isso este bloco atravessa o portao NAS DUAS DIRECOES. So a recusa nao bastaria: um portao
+// que recusa tudo tambem passa num teste que so mede recusa, e o caso convergente e o que prova
+// que `comparacao.aplicavel` chega a `true` e que o verde passa POR DENTRO da comparacao.
+test("portao 2 de promote: dossie que diverge do legado e recusado, e o convergente atravessa", () => {
+  const { promoteEntity } = require("../ferramentas/migrar.js");
+  const semear = (root) => {
+    fs.mkdirSync(path.join(root, "obsidian", "brain"), { recursive: true });
+    fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
+    // Mesma fixture do caso de preparacao logo abaixo: a COPIA vem da raiz legada real, e o
+    // destino fica em `obsidian/` para exercitar que a ferramenta resolve as duas raizes.
+    fs.copyFileSync(caminhoLegado(PROJECT_ROOT, "brain", "REGISTRY.md"), path.join(root, "obsidian", "brain", "REGISTRY.md"));
+    const ownership = path.join(root, "research", "migracao", "propriedade.md");
+    fs.writeFileSync(ownership, [
+      "---", "id: propriedade:test", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "criado_em: 2026-08-05", "atualizado_em: 2026-08-05", "---", "",
+      "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+      "|---|---|---|---|---|---|---|", "", "## Regras da tabela", "", "Teste.", "",
+    ].join(String.fromCharCode(10)), "utf8");
+    createHistory(ownership, { motivo: "fixture de teste do manifesto de propriedade, criada pelo proprio caso", papel: "arquiteto", origem: "nucleo.test.js", data: "2026-08-05", root });
+    // `prepareClaim` e quem grava os tres digests legados no dossie: sao eles que
+    // `comparePreparedClaim` confere. Escrever a linha a mao pularia o objeto do teste.
+    assert.equal(prepareClaim({ projectRoot: root, claimId: "C-046", statementType: "resultado_computacional", rigor: "R1", originality: "nao_avaliada", supportModes: ["evidencia_computacional"] }).ok, true);
+    return ownership;
+  };
+  const argsOk = { ator: "arquiteto", motivo: "causa declarada com mais de trinta caracteres para passar na guarda" };
+
+  // --- recusa: o REGISTRY deriva DEPOIS da preparacao, e `legado_registry_sha256` para de bater
+  const rootRuim = fs.mkdtempSync(path.join(os.tmpdir(), "promote-portao2-ruim-"));
+  try {
+    const ownership = semear(rootRuim);
+    fs.appendFileSync(path.join(rootRuim, "obsidian", "brain", "REGISTRY.md"), String.fromCharCode(10));
+    const antes = fs.readFileSync(ownership, "utf8");
+    assert.throws(() => promoteEntity({ ...argsOk, projectRoot: rootRuim, entityId: "C-046" }), (e) => e.code === "DOSSIE_DIVERGE" && /REGISTRY mudou/.test(e.message));
+    assert.equal(fs.readFileSync(ownership, "utf8"), antes,
+      "o portao 2 recusa ANTES de escrever: o ledger tem de sair byte a byte identico");
+  } finally {
+    fs.rmSync(rootRuim, { recursive: true, force: true });
+  }
+
+  // --- convergente: o portao e atravessado, e `aplicavel` prova que ele foi de fato consultado
+  const rootBom = fs.mkdtempSync(path.join(os.tmpdir(), "promote-portao2-bom-"));
+  try {
+    const ownership = semear(rootBom);
+    const feito = promoteEntity({ ...argsOk, projectRoot: rootBom, entityId: "C-046" });
+    assert.equal(feito.comparacao.aplicavel, true, "C-046 casa com ^C-[0-9]+$: o portao 2 TEM de ter sido consultado");
+    assert.equal(feito.comparacao.ok, true);
+    assert.deepEqual(feito.comparacao.issues, []);
+    const linha = fs.readFileSync(ownership, "utf8").split(String.fromCharCode(10)).find((l) => l.includes("C-046"));
+    assert.match(linha, /\| migrada \|/);
+    assert.match(linha, /\| research \|/);
+  } finally {
+    fs.rmSync(rootBom, { recursive: true, force: true });
+  }
+});
+
 test("preparacao de claim exige classificacao e compara shadow read sem mudar autoridade", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-migration-"));
   try {

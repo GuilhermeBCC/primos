@@ -1,0 +1,27 @@
+=== lake build INICIO ===
+⚠ [8706/8708] Built Primospiloto.Basic (390s)
+warning: Primospiloto/Basic.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: Primospiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before `/-- Teorema piloto trivial: verifica que o ambiente Lean 4 + Mathlib compila
+    um `import Mathlib` e fecha um objetivo com `norm_num`, sem `sorry`. -/
+theorem piloto : (2 : ℕ) + 2 = 4 := by norm_num`.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: Primospiloto/Basic.lean:1:1: * '-/':
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: Primospiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.
+Please, add a module doc-string before ``.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [8707/8708] Built Primospiloto (45s)
+Build completed successfully (8708 jobs).
+=== LAKE BUILD EXIT: 0 ===
+
+[exited with code 0]

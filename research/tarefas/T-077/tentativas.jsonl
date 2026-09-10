@@ -37,3 +37,4 @@
 {"ator":"sub-agente-1-ag","estado":"em_conformidade"}
 {"ator":"agente-2","estado":"resultado_entregue","recusa":true}
 {"ator":"agente-3","estado":"resultado_entregue","recusa":true}
+{"ator":"agente-1","estado":"resultado_entregue","recusa":true}

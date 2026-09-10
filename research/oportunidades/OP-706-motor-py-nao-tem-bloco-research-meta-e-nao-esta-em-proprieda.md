@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-135, montagem de agente-3 em 2026-09-10
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-10
 ---
 
 # OP-706 — motor.py nao tem bloco research-meta e nao esta em propriedade.md, entao nao resolve em bundle nenhum: as 3 tarefas que o nomeiam como ENTRADA POR CAMINHO (T-135, T-138, T-143) tem ZERO linhas dele na tabela Arquivos

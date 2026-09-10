@@ -54,3 +54,9 @@ como caminho barato: **a norma**. Tornar a conferência de âncora dever declara
 proposto para o dono aplicar, se concordar: *"Quando a entrega afirma efeito sustentado por
 `citation:`, o revisor-critico confere por amostragem se a(s) linha(s) citada(s) sustentam o
 efeito declarado — Camada 1 do motor confere presença de número, não sentido."*
+
+## Extensão — T-181 (2026-09-10, agente-2)
+
+O contexto de origem desta oportunidade saiu do repositório: `T-181` removeu `research/ferramentas/harness/` e `research/ferramentas/execucoes.js` por ordem do dono e cancelou `T-135`. A frase "o driver do harness declara explicitamente que nao confere isso" deixa de ter sujeito vivo.
+
+O degrau não saiu junto. Conferir se a linha citada sustenta o efeito afirmado ao lado dela continua sem dono em toda entrega e parecer que cita por `arquivo:linha`. O exemplo que motivou esta OP, a âncora `L23-L25` falsa de `C-081` achada em `RC-T-134` (achado 3), veio de parecer, não do driver. O critério de morte também não dependia do harness: é uma varredura de pareceres, e continua medível. Por isso a oportunidade fica `aceita`, sem encerrar.

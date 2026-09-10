@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-10
 ---
 
 # OP-585 — a linha 'caso feliz (C-074) citacoes 3 conferida(s)' da tabela da §2 de T-135 nao tem artefato regeneravel: nenhum caso.json de C-074 existe no repositorio

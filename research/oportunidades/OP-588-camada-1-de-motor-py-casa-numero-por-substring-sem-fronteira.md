@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: RC-T-138 achados 2, 3 e 4 (maior/maior/menor, agente-2), remedidos por agente-1 em 2026-09-04 no HEAD 88907adf
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
 medido_em:
   - research/ferramentas/harness/motor.py@4041784f4030
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-10
 ---
 
 # OP-588 — camada 1 de motor.py casa numero por substring sem fronteira de digito e normaliza milhar so no token: 153 e 15 passam contra fonte que diz 1536, e efeito 1536 RECUSA fonte legitima que escreve 1.536

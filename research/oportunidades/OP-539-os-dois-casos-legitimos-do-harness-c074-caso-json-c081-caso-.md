@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: encerrada
 origem: T-138
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-10
 ---
 
 # OP-539 — os dois casos legitimos do harness (c074-caso.json, c081-caso.json) nao existem no repositorio: o ramo (a) de T-138 nao e repetivel por terceiro

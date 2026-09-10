@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: encerrada
 origem: T-134, proposta 3 do executor, confirmada por agente-3
 papel_alvo: planejador
 criado_em: 2026-08-31
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-10
 ---
 
 # OP-535 — o ramo (a) do criterio de morte de T-134 nunca teve poder discriminante: plan_found em C-081 seria obtivel porque o veredito e invariante ao conteudo declarado

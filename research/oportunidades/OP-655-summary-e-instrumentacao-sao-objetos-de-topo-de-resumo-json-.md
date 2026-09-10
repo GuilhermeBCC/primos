@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-143, proposta 2 confirmada por agente-1
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-10
 ---
 
 # OP-655 — summary e instrumentacao sao objetos de topo de resumo.json sem natureza declarada, e a trava de T-143 nao desce a profundidade neles

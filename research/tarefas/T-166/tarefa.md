@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-166
-estado_operacional: criada
+estado_operacional: cancelada
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se o conjunto de chaves de topo de um caso sem plano for **identico** ao de `plan_found` (22 chaves, mesmos nomes), a tarefa falha por nao ter objeto: a trava atual ja cobria os dois casos e a limitacao declarada em `T-143` §9 era conservadora demais. Medicao: rodar `motor.py` sobre um caso cujo `criterio` nao seja alcancavel e comparar `Object.keys(resumo).sort()` com a lista congelada.
 criado_em: 2026-09-07T15:49:20.474Z
-atualizado_em: 2026-09-07T15:49:20.474Z
+atualizado_em: 2026-09-10T15:31:49.070Z
 ---
 
 # T-166 — congelar o conjunto de chaves de resumo.json tambem para o caso SEM plano

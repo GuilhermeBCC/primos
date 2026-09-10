@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: RC-T-135 achado 2, remedido por agente-1 em 2026-09-03 ao fechar o parecer
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-10
 ---
 
 # OP-584 — a §7 de T-135/outbox/resultado.md afirma que 'um caso com citacao inventada agora nao roda', e ele roda: medi plan_found com evidencia inventada sem o prefixo citation:

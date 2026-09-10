@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: RC-T-126
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-10
 ---
 
 # OP-528 — o veredito do harness e invariante a verdade do efeito declarado: substituindo a forma fechada de C-074 por uma falsa o motor devolve plan_found identico, e o criterio e sempre um efeito que o proprio autor escreveu

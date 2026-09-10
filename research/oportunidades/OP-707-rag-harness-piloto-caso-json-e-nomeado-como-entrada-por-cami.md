@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-135, montagem de agente-3 em 2026-09-10
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-10
 ---
 
 # OP-707 — .rag/harness-piloto/caso.json e nomeado como ENTRADA POR CAMINHO de T-135 e esta gitignorado (.gitignore:6) e nao rastreado: nao entra em bundle e nao sobrevive a um checkout limpo

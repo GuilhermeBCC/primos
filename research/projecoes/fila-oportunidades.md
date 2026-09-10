@@ -12,7 +12,7 @@ atualizado_em: 2026-09-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 715.
+Total: 717.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -141,6 +141,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-715 | `defeito` | aberta | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-715-a-exclusao-do-diretorio-harness-e-o-comentario-sobre-researc]] |
 | OP-716 | `defeito` | aberta | — | T-092 | 2026-09-10 | [[research/oportunidades/OP-716-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-qu]] |
 | OP-717 | `defeito` | aberta | — | RC-T-181 | 2026-09-10 | [[research/oportunidades/OP-717-npm-test-tem-veredito-diferente-conforme-o-shell-mesma-arvor]] |
+| OP-718 | `defeito` | aberta | — | T-175 (proposta 2 do executor, confirmada por agente-2) | 2026-09-10 | [[research/oportunidades/OP-718-36-dossies-preparados-estao-em-confirmado-no-escopo-com-rigo]] |
+| OP-719 | `pesquisa` | aberta | — | RC-T-175 (agente-2, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-719-t-182-o-criterio-de-morte-testa-se-np-cm-transition-cpp-repr]] |
 
 ## Aceitas
 

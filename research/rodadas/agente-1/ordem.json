@@ -1,55 +1,37 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-10T14:57:01.631Z",
-  "token": "cd1dc96b-860d-447f-822c-90c8846edfd8",
+  "servida_em": "2026-09-10T15:04:55.663Z",
+  "token": "98d25cd1-63d0-4317-8f1b-2d2a2d6c8ae3",
   "ordem": {
-    "tarefa": "T-077",
+    "tarefa": "T-123",
     "lab": null,
-    "titulo": "gerar subator para T-077, sem ator elegivel em 'em_conformidade'",
+    "titulo": "gerar subator para T-123, sem ator elegivel em 'em_conformidade'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-077",
+    "pasta": "research/tarefas/T-123",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-3, agente-1 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-1-ai --tarefa T-077 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-1-ai",
+    "porque": "agente-3, agente-1 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-1-aj --tarefa T-123 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-1-aj",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-653",
-        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
-        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
+        "id": "OP-679",
+        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
+        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-662",
-        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
-        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-686",
-        "arquivo": "research/oportunidades/OP-686-a-condicao-4-do-modelo-nulo-exige-a-palavra-pequena-e-nenhum.md",
-        "titulo": "a condicao 4 do modelo nulo exige a palavra pequena e nenhuma fonte define o limiar: em T-077 o mesmo criterio classifica 3,2e-4 como pequena e 3,867e-2 e 0,0415 como nao pequena, e o placar de duas contra tres que a entrega publica depende inteiramente desse corte nao declarado",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-708",
-        "arquivo": "research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad.md",
-        "titulo": "a varredura de completude de uma volta de conserto e ancorada na familia de defeito que a devolucao anterior nomeou, nao no documento: em T-077 o titulo da anomalia A3 nega o que o bloco 4 da propria saida congelada mede duas linhas abaixo, e a contradicao sobreviveu a 6 passagens do executor, 5 pareceres e 4 devolucoes formais sem ser nomeada uma vez",
+        "id": "OP-680",
+        "arquivo": "research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi.md",
+        "titulo": "restricao de ator escrita em prosa no motivo de um evento fica no ledger com cara de autoridade e nenhum codigo a le: o evento 000014 de T-123 diz que o executor nao pode ser agente-1, agente-1 executou, e nenhuma guarda reclamou",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
         "id": "OP-576",
         "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
         "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-579",
-        "arquivo": "research/oportunidades/OP-579-o-portao-2-de-migrar-js-promote-dossie-diverge-tem-cobertura.md",
-        "titulo": "o portao 2 de migrar.js promote (DOSSIE_DIVERGE) tem cobertura zero em teste: toda entidade da suite e TST-NNN e nao casa com ^C-[0-9]+$, entao o portao e pulado inclusive no caminho feliz",
         "porque": "papel_alvo declarado"
       },
       {
@@ -87,26 +69,44 @@
         "arquivo": "research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u.md",
         "titulo": "uma pasta em contexto_pronto espera indefinidamente por um unico ator elegivel e nada mede a espera: T-127 ficou 109.921 h e as duas unicas linhas de tentativas.jsonl nunca sao lidas por gatilho nenhum",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-632",
+        "arquivo": "research/oportunidades/OP-632-a-ausencia-de-freio-na-escada-de-despertar-js-e-desenho-de-v.md",
+        "titulo": "a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-639",
+        "arquivo": "research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md",
+        "titulo": "em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-645",
+        "arquivo": "research/oportunidades/OP-645-o-reescopo-de-op-452-reparou-o-front-matter-de-tarefa-md-e-d.md",
+        "titulo": "o reescopo de OP-452 reparou o front matter de tarefa.md e deixou o corpo ## Instrucoes truncado (356 B, tres fragmentos, costura no offset 248), em T-109 e possivelmente em T-089, T-105, T-106 e T-108",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 37,
-      "de": 49,
+      "quantas": 34,
+      "de": 46,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo diretor --estado aberta"
     }
   },
   "recusadas": [
     {
-      "id": "T-128",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
       "id": "T-180",
-      "motivo": "agente-1 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_merito; aguarda executor ou outro ator"
     },
     {
       "id": "T-077",
+      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_merito; aguarda executor ou outro ator"
+    },
+    {
+      "id": "T-123",
       "motivo": "agente-3, agente-1 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
     }
   ]

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-180
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-180
 criado_em: 2026-09-09T22:28:27-03:00
-atualizado_em: 2026-09-09T22:28:27-03:00
+atualizado_em: 2026-09-10T17:28:37-03:00
 ---
 
 # RC-T-180 — o ambiente fecha de verdade (axiomas [propext], sem sorryAx) e os seis digests batem, mas a receita de regeneracao em 3 passos nao repina: ela le o lean-toolchain do mathlib master em tempo de execucao e nunca manda copiar os tres arquivos de pinagem entregues, que a propria entrega declara necessarios

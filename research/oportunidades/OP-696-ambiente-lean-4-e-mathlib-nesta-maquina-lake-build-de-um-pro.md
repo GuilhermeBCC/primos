@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: encerrada
 origem: OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-10
 ---
 
 # OP-696 — ambiente Lean 4 e Mathlib nesta maquina: lake build de um projeto minimo passa ou nao passa, e sem isso nenhuma prova verificada por maquina e produzivel (fatia 1 de OP-691)

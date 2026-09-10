@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-123
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-123
 criado_em: 2026-09-09T16:31:13-03:00
-atualizado_em: 2026-09-09T16:31:13-03:00
+atualizado_em: 2026-09-10T09:35:16-03:00
 ---
 
 # RC-T-123-r3 — a errata do contexto chama de acrescimo puro uma substituicao que trocou o conteudo de 12 das 42 fontes congeladas, e o proprio executor da remontagem ja contara 12 derivas no evento 000019

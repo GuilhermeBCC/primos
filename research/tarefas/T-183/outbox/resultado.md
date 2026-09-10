@@ -121,7 +121,7 @@ devolve o `tarefas.js` da base.
 
 | medida | antes | depois |
 |---|---|---|
-| `npm test` | tests 334, pass 332, fail 0, skipped 2 [relato: inicio 21:39:24Z] | PENDENTE |
+| `npm test` | tests 334, pass 332, fail 0, skipped 2 [relato: inicio 21:39:24Z] | tests 335, pass 333, fail 0, skipped 2 [relato: 21:46:04Z a 21:47:46Z, exit 0] |
 | `validar.js` | PASSOU, 5838 documentos, 3 avisos [relato: 21:39:26Z] | PASSOU, 5848 documentos, 5 avisos [relato: 21:46:11Z] |
 | `catraca conferir` | PASSOU, 28 ancoras [relato: 21:39:30Z] | PASSOU, 28 ancoras [relato: 21:46:16Z] |
 

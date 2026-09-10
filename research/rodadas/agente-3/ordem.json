@@ -1,115 +1,104 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-10T12:49:00.510Z",
-  "token": "691a006b-9b9c-4fcb-bd6b-b9ad2744cd74",
+  "servida_em": "2026-09-10T14:57:04.171Z",
+  "token": "fce10ddf-144f-4946-99e9-036e5a47a097",
   "ordem": {
-    "tarefa": "T-128",
-    "titulo": "dar a migrar.js o comando que promove entidade de preparada para migrada, com os quatro portoes",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-128",
-    "estado_atual": "em_revisao",
+    "tarefa": "T-180",
+    "titulo": "ambiente Lean 4 e Mathlib nesta maquina: lake build de um projeto minimo passa ou nao passa, e sem isso nenhuma prova…",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-180",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-128-r2-promote-nao-promove-nada-no-repositorio-real-a-guarda-pos-es.md",
-        "severidade": "maior",
-        "ator": "agente-3"
-      }
-    ],
-    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-128-r2-promote-nao-promove-nada-no-repositorio-real-a-guarda-pos-es.md [maior], escrito por agente-3): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-583",
+        "arquivo": "research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re.md",
+        "titulo": "PARECER_AUSENTE conta pareceres em qualquer estado: tarefa reescopada e reexecutada satisfaz o portao com um parecer antigo ja resolvido, sem novo julgamento de merito",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-590",
+        "arquivo": "research/oportunidades/OP-590-montar-contexto-js-pina-fonte-md-em-crlf-e-guarda-a-copia-em.md",
+        "titulo": "montar-contexto.js pina fonte .md em CRLF e guarda a copia em LF: 2 dos 51 pinos de bundle/prova-contexto.md de T-120 nao conferem sobre os bytes que o proprio bundle armazena, e o conserto de OP-437 escopou fora as fontes .md",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-599",
+        "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+        "titulo": "instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-600",
+        "arquivo": "research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage.md",
+        "titulo": "o merge 0867f6fa ja integrou a classificacao das 547 linhagens junto com a entrega de T-133, e a decisao que OP-543 pede ao integrador ja foi tomada por omissao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-640",
+        "arquivo": "research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1.md",
+        "titulo": "digest de outbox/propostas.md publicado em RES-T-108 secao 13 (28baa5fe...1574d) nao confere hoje (da7f88f8...92bc43) porque propor.js confirmar escreveu decidido_por/decididas no mesmo arquivo depois da entrega; os outros 3 pinos da secao 13 conferem, entao o integrador ve divergencia sem poder distinguir adulteracao de anotacao do proprio fluxo",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-657",
+        "arquivo": "research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu.md",
+        "titulo": "git status --porcelain nao prova 'arquivo nao tocado' nesta maquina: o autocommit varre o trabalho em curso e derrota a prova do ramo (c) de T-143 e toda conferencia de rito feita por git status",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-679",
+        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
+        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-683",
+        "arquivo": "research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m.md",
+        "titulo": "T-100/outbox/resultado.md declara atualizado_em 2026-08-26 mas foi editado em 2026-09-01 e 2026-09-08 (26174 B -> 29097 B), e resultado.log.md tem uma unica entrada cujo digest_depois 3684aca30ecf e o da versao ANTERIOR ao conserto de 2026-09-08: quem reconstruir a versao corrente pelo historico recebe a pre-conserto",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-576",
+        "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
+        "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
       {
         "id": "OP-582",
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
         "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
-        "porque": "papel_alvo declarado"
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-586",
-        "arquivo": "research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu.md",
-        "titulo": "parecer nao grava autor: RC-T-066 voltou com parecer_autor null e a entrega atribuiu a RC-T-066 o ator errado",
-        "porque": "papel_alvo declarado"
+        "id": "OP-584",
+        "arquivo": "research/oportunidades/OP-584-a-7-de-t-135-outbox-resultado-md-afirma-que-um-caso-com-cita.md",
+        "titulo": "a §7 de T-135/outbox/resultado.md afirma que 'um caso com citacao inventada agora nao roda', e ele roda: medi plan_found com evidencia inventada sem o prefixo citation:",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-592",
-        "arquivo": "research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra.md",
-        "titulo": "fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-604",
-        "arquivo": "research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536.md",
-        "titulo": "o abort de grep -i -F tem tres assinaturas (134 pelo shell, 1536 por spawnSync com stderr vazio, 0 sob pipe) e OP-598 so registra a primeira",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-613",
-        "arquivo": "research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero.md",
-        "titulo": "a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-617",
-        "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
-        "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-624",
-        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
-        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-625",
-        "arquivo": "research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md",
-        "titulo": "atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-631",
-        "arquivo": "research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis.md",
-        "titulo": "achado contra o executor vira estado e achado contra o revisor vira prosa: 142 pareceres com ZERO retiradas contra 38 divergencias de executor registradas so em campo motivo, e por isso nao ha taxa de acerto do revisor nem fila para contestacao",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-652",
-        "arquivo": "research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com.md",
-        "titulo": "o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-665",
-        "arquivo": "research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad.md",
-        "titulo": "research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-673",
-        "arquivo": "research/oportunidades/OP-673-revisor-critico-sec-13-nomeia-duas-portas-o-achado-caiu-nao-.md",
-        "titulo": "revisor-critico sec. 13 nomeia duas portas ('o achado caiu' / 'nao procede') e nenhuma descreve o caso dominante: achado vivo, conserto NAO feito, alavanca ja consumida pela transicao para bloqueada com --oportunidade — quem le literalmente nao fecha, e e assim que se chega aos 103 de OP-566",
-        "porque": "papel_alvo declarado"
+        "id": "OP-585",
+        "arquivo": "research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da.md",
+        "titulo": "a linha 'caso feliz (C-074) citacoes 3 conferida(s)' da tabela da §2 de T-135 nao tem artefato regeneravel: nenhum caso.json de C-074 existe no repositorio",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 55,
-      "de": 67,
+      "quantas": 34,
+      "de": 46,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "lease_veredito_token": "ca645a93-caa4-4251-ac60-158d2e69de15",
-    "lease_veredito_expira_em": "2026-09-10T13:49:00.507Z"
+    "lease_veredito_token": "a219f702-c8c1-44bc-9b1d-9fd4b358978a",
+    "lease_veredito_expira_em": "2026-09-10T15:57:04.161Z"
   },
   "recusadas": [
     {
-      "id": "T-077",
-      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-123",
-      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+      "id": "T-128",
+      "motivo": "veredito em curso por agente-2 ate 2026-09-10T15:57:00.837Z; reservar nao julga, apenas impede trabalho duplicado"
     }
   ]
 }

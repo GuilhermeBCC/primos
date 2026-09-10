@@ -1,24 +1,18 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-10T19:05:33.066Z",
-  "token": "ceb90338-e514-4a9d-ba9f-26a0ac849a70",
+  "servida_em": "2026-09-10T20:05:22.206Z",
+  "token": "a65bcf4e-bc7e-444a-8c15-10f83f61ea65",
   "ordem": {
-    "tarefa": "T-181",
-    "titulo": "remover o harness de descoberta (ferramentas/harness e execucoes.js) e dar destino as tarefas, OPs, testes e referencias que dependiam dele",
+    "tarefa": "T-175",
+    "titulo": "Portao vermelho por C-020: alinhar estado_epistemico ao rigor do dossie preparado, ou elevar o rigor com reproducao…",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-181",
+    "pasta": "research/tarefas/T-175",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-1",
     "oportunidades": [
-      {
-        "id": "OP-715",
-        "arquivo": "research/oportunidades/OP-715-a-exclusao-do-diretorio-harness-e-o-comentario-sobre-researc.md",
-        "titulo": "a exclusao do diretorio harness e o comentario sobre research/execucoes/ no validador ficaram mortos com a remocao feita por T-181, e so podem sair numa edicao de nivel 3 que ja pague quorum",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-583",
         "arquivo": "research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re.md",
@@ -84,16 +78,22 @@
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
         "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-587",
+        "arquivo": "research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-.md",
+        "titulo": "motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 58,
-      "de": 70,
+      "quantas": 41,
+      "de": 53,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "lease_veredito_token": "6bd0a58b-92c4-4df4-a766-9c93bdf519d2",
-    "lease_veredito_expira_em": "2026-09-10T20:05:33.064Z"
+    "lease_veredito_token": "5729aad3-6519-48ee-bba9-29423fcde68a",
+    "lease_veredito_expira_em": "2026-09-10T21:05:22.202Z"
   },
   "recusadas": []
 }

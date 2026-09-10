@@ -9,7 +9,7 @@ tarefa_id: T-123
 rigor: R2
 estado_execucao: passou
 criado_em: 2026-08-29
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-10
 ---
 
 # RES-T-123 — o desempate decidiu 1 veredito em 28, e a grade onde ele decidiu empata em 68% dos sorteios do nulo
@@ -662,13 +662,18 @@ disco, os valores vem do commit `9248e251` (pai de `8ac45431`, *"T-123: remonta 
 a interface autorizada pelo diretor"*), lido com `git show`/`git ls-tree` passando programa e
 argumentos separados e SHA por extenso, sem `^` (papel, secao 6.5).
 
-**A contagem 42 -> 44 e um acrescimo puro, medido e nao inferido.** `diff` entre
+~~**A contagem 42 -> 44 e um acrescimo puro, medido e nao inferido.**~~ `diff` entre
 `git ls-tree -r --name-only 9248e251 -- .../bundle/arquivos` e o mesmo em `8ac45431`: **2
 adicionados, 0 removidos**. Os dois sao
 `research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de.md`
 e `research/tarefas/T-123/eventos/000014-tarefa-transicao.md` — exatamente os dois documentos da
 autorizacao que a secao 15.2 cita. Nenhuma das 42 fontes contra as quais esta entrega mediu saiu
 do bundle.
+
+> **RETIRADA em 2026-09-10 (secao 17).** `--name-only` compara **caminhos**, nao conteudo: o que
+> ele mede e *"nenhum caminho saiu, dois entraram"*, e isso continua certo. *"Acrescimo puro"* nao
+> esta: comparando por **blob** os mesmos dois commits, **12 dos 42 caminhos comuns trocaram de
+> conteudo** (tabela na secao 17.1). A frase fica riscada, nao apagada.
 
 ### 16.2 A divergencia com a devolucao, declarada porque a medicao a contraria (papel, secao 9.1)
 
@@ -753,6 +758,163 @@ o `bundle`, trocado na mesma rodada, com nenhum.
   tampouco;
 - **nao fecha `OP-679`.** O achado que ela mede e este, e quem a fecha nao sou eu;
 - **nao afirma que o bundle de 44 e equivalente ao de 42 para efeito de medicao.** Ele nao foi
-  usado para medir nada. O que esta medido e que ele **contem** as 42 fontes originais mais 2
-  documentos da autorizacao, e por isso a substituicao nao retirou base de nenhuma conclusao —
+  usado para medir nada. ~~O que esta medido e que ele **contem** as 42 fontes originais mais 2
+  documentos da autorizacao, e por isso a substituicao nao retirou base de nenhuma conclusao~~ —
   mas conferir qual bundle sustenta o que e do `revisor-critico`, nao meu.
+  - **RETIRADA em 2026-09-10 (secao 17).** Ele contem os 42 **caminhos**; so 30 guardam o mesmo
+    conteudo. E a substituicao **retirou**, sim, a base de uma afirmacao desta entrega: a frase de
+    `RES-T-120` que a secao 4.1 acusa nao existe mais na copia que o bundle carrega hoje (secao
+    17.2).
+
+## 17. ERRATA DATADA — 2026-09-10: as 42 fontes em comum sao os mesmos CAMINHOS, nao o mesmo CONTEUDO
+
+**Isto nao muda nenhum numero, nenhuma tabela, nenhum veredito e nenhuma conclusao das secoes
+0 a 13**, nem `outbox/tabelas/`, nem `outbox/codigo/`, nem o `bundle/`. Corrige duas frases da
+secao 16 que a devolucao por defeito formal do evento `000028` (`sub-agente-2-p`, 2026-09-10)
+refutou: a da 16.1 (*"acrescimo puro"*) e a da 16.5 (*"contem as 42 fontes originais [...] nao
+retirou base de nenhuma conclusao"*). As duas ficam **riscadas no lugar**, com nota, e nao
+apagadas (papel, secao 9.1).
+
+Escrita por `agente-1`, executor desta reentrega — o mesmo ator que remontou o bundle
+(eventos `000015`/`000016`). A secao 16 foi escrita por `agente-3`.
+
+### 17.1 A refutacao, reproduzida antes de editar (papel, secao 9.1)
+
+`A = 9248e2514e7c490d2f9432a835932f4625937f34` (bundle `52831421`, o que mediu) e
+`B = 8ac45431f9a1ce2b30e169c5b2d566c2934a99c6` (bundle `48d5466a`). `git rev-parse B~1` devolve
+`A`. O bundle em disco e `B`: `git status --porcelain -- research/tarefas/T-123/bundle` e
+`git diff B -- research/tarefas/T-123/bundle` saem **vazios**.
+
+Metodo: `git ls-tree -r <commit> -- research/tarefas/T-123/bundle/arquivos` nos dois commits,
+`join` pelo caminho, comparacao do campo de blob. Programa e argumentos separados, SHA por
+extenso, sem `^` (papel, secao 6.5).
+
+| medida | valor |
+|---|--:|
+| caminhos em `A` | 42 |
+| caminhos em `B` | 44 |
+| caminhos comuns | 42 |
+| so em `A` | 0 |
+| so em `B` | 2 (`OP-571`, evento `000014`) |
+| comuns com o **mesmo** blob | **30** |
+| comuns com blob **diferente** | **12** |
+
+Os 12, com o `diff` GNU de cada par normalizado `CRLF -> LF` (`git show A:<p> | tr -d '\r'`
+contra o mesmo em `B`, contando linhas `>` e `<`):
+
+| caminho sob `bundle/arquivos/` | blob `A` | blob `B` | linhas `A -> B` | `diff` (+/-) |
+|---|---|---|--:|--:|
+| `research/tarefas/T-120/outbox/resultado.md` | `20993cfe` | `5c6ce794` | 547 -> 1.175 | +668 / -40 |
+| `research/governanca/papeis/agente-cientifico.md` | `6cdf9ad9` | `95162b03` | 337 -> 485 | +152 / -4 |
+| `research/tarefas/T-120/outbox/codigo/medir-resolucao-horas.js` | `372c9489` | `8f2af459` | 831 -> 873 | +43 / -1 |
+| `research/migracao/MAPEAMENTO-LEGADO.md` | `425cd085` | `e75552e8` | 201 -> 222 | +22 / -1 |
+| `research/revisoes/RC-T-114-...` | `d73e6858` | `f7cc7f39` | 230 -> 251 | +21 / -0 |
+| `research/schemas/evento.schema.md` | `6951788b` | `220a3ba3` | 54 -> 68 | +16 / -2 |
+| `research/taxonomia/estados.md` | `40bf08b6` | `46bfa9a6` | 146 -> 160 | +16 / -2 |
+| `research/tarefas/T-116/outbox/resultado.md` | `cdf02b59` | `75baeb3d` | 798 -> 809 | +11 / -0 |
+| `research/governanca/protocolos/ciclo-tarefa.md` | `11cff91f` | `423343c9` | 122 -> 127 | +6 / -1 |
+| `research/governanca/PAPEIS.md` | `de1b223e` | `78a1d909` | 317 -> 320 | +5 / -2 |
+| `research/revisoes/RC-T-072-...` | `4c3425a8` | `07cd9e4f` | 301 -> 301 | +2 / -2 |
+| `research/revisoes/RC-T-106-...` | `31131f6a` | `b6262c6a` | 303 -> 303 | +2 / -2 |
+| **total** | | | | **+964 / -57** |
+
+**O total depende do instrumento, a contagem 12 nao.** O `diff` GNU da `+964 / -57`, o mesmo
+numero da devolucao. `git diff --numstat A B` sobre os mesmos 12 caminhos da `+966 / -59` com
+`--diff-algorithm=myers` e `+962 / -55` com `histogram`. O unico par que muda com o algoritmo e
+`RES-T-120` (`+670/-42`, `+666/-38`, `+668/-40`); os outros 11 dao o mesmo numero nos tres.
+
+**E o 12 ja estava escrito por mim.** O evento `000019` (`agente-1`, 2026-09-08) diz:
+*"examinando 12 derivas de fonte uma a uma antes de refrescar hash, das quais duas materiais:
+RES-T-120 secao 4.1 trocou de afirmacao [...] e os dois pareceres bloqueantes RC-T-106 e RC-T-072
+fecharam"*. Eu medi as 12 derivas na remontagem e **nao as levei para este documento** — a secao
+15, que e minha, registrou o `.js` com dois digests e o bundle com nenhum (`OP-679`). A secao 16
+tentou fechar esse buraco comparando nomes, e o numero que ja estava no ledger nao chegou a ela.
+
+### 17.2 O que cada deriva faz com esta entrega — medido por citacao
+
+Para cada um dos 12, procurei o nome da fonte nas linhas 1 a 631 deste arquivo (secoes 0 a 14,
+antes das erratas) e, onde ha citacao, comparei o trecho citado nas duas copias.
+
+**1 deriva RETIRA base de afirmacoes desta entrega — `RES-T-120` resultado.md.** Citado em 9
+linhas (49, 55, 118, 212, 215, 228, 242, 371, 459). A frase que a secao 4.1 atribui a
+`RES-T-120` — *"A 3 casas o empate se desfaz e o argmax vai para `W = 2d`"* — esta na linha 222
+da copia de `A`. Na copia em disco ela **nao existe mais** como afirmacao: `grep` por *"empate se
+desfaz"* acha so a linha 229 (tabela de errata que cita a frase como corrigida) e a 668 (nota que
+a cita); a linha 637 diz *"A 3 casas o empate nao se desfaz: ele encolhe de tres membros para
+dois"*. A fonte se corrigiu **depois** desta medicao, e a correcao concorda com a P4 falseada.
+
+Logo, contra o bundle **em disco**, ficam sem base: a acusacao da secao 4.1 (linhas 214-216 e
+228-230, *"A prosa ao lado deles diz que o empate se desfez. A tabela nega a frase."*), o eco dela
+na linha 370-371 (*"contradiz uma frase de `RES-T-120` 4.1"*) e a proposta da secao 12 (linha
+459). Contra o bundle que **mediu**, as tres eram verdadeiras.
+
+O que **nao** perde base: os numeros que esta entrega replica de `RES-T-120`. A tabela `P1`/`P2`
+com `505,0000` tres vezes e `608,8795` duas vezes esta nas duas copias, digito a digito (linhas
+218-219 em `A`, 632-633 em disco). As linhas 117-118 (*"identico a `RES-T-120` secao 4.1.
+**BATE**"*) e 242 (*"`608,8795` bate digito a digito"*) seguem valendo; so a coordenada mudou.
+
+Isto e o mesmo objeto do Achado 2 de `RC-T-123-r2`, que esta `aberta`. Eu registro a medicao; nao
+reescrevo a 4.1 e nao fecho o achado — reescrever a 4.1 e merito, e merito nao e meu.
+
+**1 deriva envelhece digest e coordenada, sem retirar base — `medir-resolucao-horas.js`.**
+Citado nas linhas 87-88 (`sha256` `9af0e70f...`, *"congelado no bundle"*, trechos 34-403 e
+413-444) e 597. `sha256` LF: `A` da
+`9af0e70f215419feb1a26db501fefe394cf9c83558daace334488dc0ed637108`; `B` e o disco dao
+`9d54ea673228ae0addae0d1589ee736db8164bee5e9ebf1b9f07e008b0d88769`. A diferenca e 6 linhas de
+comentario inseridas depois da 27 e a interface de modulo no fim (reentrega de T-120,
+`OP-482`). Os dois trechos que a secao 2 declara copiados **sobrevivem** byte a byte, deslocados:
+
+| trecho | em `A` | em disco | `sha256` LF (16 hex) |
+|---|---|---|---|
+| bloco herdado 1 | 34-403 | 40-409 | `5cdb633869a0bc3b` nos dois |
+| bloco herdado 2 | 413-444 | 419-450 | `261cc6f92f80d372` nos dois |
+
+Controle: as linhas 34-403 do exemplar novo dao `f1d659ce16577161`, diferente — a coordenada
+velha nao serve no arquivo novo. Entao a linha 88 descreve o exemplar do bundle `52831421`, nao o
+de hoje. E o Achado 2 de `RC-T-123-r3` (`aberta`, `menor`); registro, nao fecho.
+
+**2 derivas so trocam o estado — `RC-T-106` e `RC-T-072`.** `+2/-2` cada: `estado: aberta ->
+resolvida` e `atualizado_em`. Ja tratadas na secao 16.3.
+
+**2 derivas sao insercao pura fora do trecho citado.**
+
+- `RES-T-116` (`+11/-0`): uma secao 14 nova, que corrige a 7.4 no **segundo colocado**
+  (`S21`). Esta entrega cita as secoes 1.5, 3.1 e 3 (linhas 51, 104-105, 142, 160), nunca a 7.4;
+- `RC-T-114` (`+21/-0`): correcao datada de 2026-09-01 (`OP-479`) de um `0,5%` por fator `√3`.
+  Esta entrega cita `RC-T-114` uma vez (linha 115), pela reproducao do empate de `S20` sob `Q`,
+  nao pelo `0,5%`.
+
+Insercao pura (`-0`) nao altera nenhuma linha que ja existia.
+
+**6 derivas nao sao citadas.** `PAPEIS.md`, `agente-cientifico.md`, `ciclo-tarefa.md`,
+`MAPEAMENTO-LEGADO.md`, `evento.schema.md` e `estados.md`: zero ocorrencias nas linhas 1-631 (a
+unica de `agente-cientifico` e a linha 6, `gerado_por`, que e o nome do papel, nao o arquivo).
+**Nao medi** se o texto novo do papel (`+152/-4`) cria obrigacao que esta entrega, medida em
+2026-08-29, nao cumpre. Isso e conformidade contra um perfil posterior a medicao, e e do revisor.
+
+**Nenhuma das 12 alcanca `Q1`, `Q2` ou `Q3`.** A cadeia congelada
+(`research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`) esta entre os **30 com o mesmo
+blob**. E reexecutei hoje, em `research/tarefas/T-123`: `outbox/codigo/medir-empates-desempate.js`
+(`sha256` `b949f640...`) da `exit=0`, `stderr` 0 bytes, 265 linhas, `sha256` LF da saida
+`8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc`, e `diff` contra
+`outbox/tabelas/medicao.txt` sai **vazio**. `pre-registro.txt` segue `49441a2d...`. Ambiente:
+`node v26.7.0`, Windows, execucao unica, sem flags.
+
+### 17.3 Divergencias com a devolucao
+
+**Nenhuma nos fatos.** Reproduzi os 12 caminhos, a lista, o `+964 / -57` (com `diff` GNU), as
+547 -> 1.175 linhas de `RES-T-120`, a frase na linha 222 de `A` e as linhas 229 e 637 em disco.
+A unica nota e de instrumento: `git diff --numstat` da outro total (secao 17.1), e por isso o
+instrumento vai publicado ao lado do numero.
+
+### 17.4 O que esta errata NAO faz
+
+- **nao toca numero, tabela, veredito nem conclusao das secoes 0 a 13**, nem `outbox/tabelas/`,
+  nem `outbox/codigo/`, nem o `bundle/`. Nao reescreve a 4.1: ela fica como foi escrita,
+  verdadeira contra o bundle que mediu, e esta secao registra que ela nao tem base no bundle de
+  hoje;
+- **nao fecha parecer.** `RC-T-123-r2` (Achados 1 e 2) e `RC-T-123-r3` (Achados 1 e 2) seguem
+  como estao. Quem fecha parecer e o `revisor-critico`;
+- **nao fecha `OP-679` nem `OP-680`**;
+- **nao mede nada novo e nao sobe o rigor.** A reexecucao de 17.2 mostra determinismo, nao
+  corretude. A secao 9 continua valendo como escrita.

@@ -1,0 +1,33 @@
+ground truth pi(1e6) = 78498 (esperado 78498)
+ground truth pi(1e7) = 664579 (esperado 664579)
+
+(2a) pi(199) = 46
+     impares != 3 com q=1 mod 3 (ressonantes): 21
+     impares != 3 com q=2 mod 3 (nao-ressonantes): 23
+     sobram: [ 2, 3 ]
+     kronecker(-3/2) = -1  kronecker(-3/3) = 0
+
+(2b) Formulacao Precisa: 1/(q-1) em q=7 = 0.1667  tabela k=1 ress = 0.2246  razao = 1.348
+     1/(q+1) em q=5 = 0.1667  tabela k=1 non = 0.1629  razao = 0.977
+     vizinhos 191 ( -1 ) e 193 ( 1 ): formula da 1/(191+1) = 0.005208 e 1/(193-1) = 0.005208
+     clusters exigiriam f_pred(191)/f_pred(193) = 1.40/0.60 = 2.333
+
+(1) maior primo <= 1e7: 9999991  teto de Hasse N_p <= p+1+2sqrt(p) = 10006316.6
+    ress k=1: q=7 produto=7 <= Hasse multiplos<=teto=1429473
+    ress k=2: q=7,13 produto=91 <= Hasse multiplos<=teto=109959
+    ress k=3: q=7,13,19 produto=1729 <= Hasse multiplos<=teto=5787
+    ress k=4: q=7,13,19,31 produto=53599 <= Hasse multiplos<=teto=186
+    ress k=5: q=7,13,19,31,37 produto=1983163 <= Hasse multiplos<=teto=5
+    ress k=6: q=7,13,19,31,37,43 produto=85276009 > Hasse (impossivel) multiplos<=teto=0
+    non k=1: q=5 produto=5 <= Hasse multiplos<=teto=2001263
+    non k=2: q=5,11 produto=55 <= Hasse multiplos<=teto=181933
+    non k=3: q=5,11,17 produto=935 <= Hasse multiplos<=teto=10701
+    non k=4: q=5,11,17,23 produto=21505 <= Hasse multiplos<=teto=465
+    non k=5: q=5,11,17,23,29 produto=623645 <= Hasse multiplos<=teto=16
+    non k=6: q=5,11,17,23,29,41 produto=25569445 > Hasse (impossivel) multiplos<=teto=0
+
+    contagem k=4 non = 664579 x 0.000041 = 27.2
+    k=5 non esperado com 0.5/29 (RC-T-175): lambda=0.470  P(0)=exp(-lambda)=0.625
+    k=5 non esperado com 0.60/29 (excesso da Fase 2 sobre 1/q): lambda=0.564  P(0)=exp(-lambda)=0.569
+    k=5 non esperado com 1/30 (Formulacao Precisa, 1/(q+1)): lambda=0.908  P(0)=exp(-lambda)=0.403
+    contagem k=5 ress = 664579 x 0.000011 = 7.3

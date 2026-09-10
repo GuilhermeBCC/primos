@@ -48,36 +48,70 @@ como estavam. O `CONFIRMED` do legado não foi tocado e continua em `legado_stat
 
 **Por que `confirmado_no_escopo` não se sustenta aqui.** Para `hipotese_experimental` ele exige
 `R3` ou `R4` (`research/schemas/documento.schema.md`, condicionais normativas), e nada nesta fase
-reproduziu a evidência. O programa `np_cm_transition.cpp` não está no repositório desde a
-remoção de `legacy/` (commit `329f324e`, 2026-08-26) nem em `fontes-legadas/`. O que existe é a
-saída datada de 15/mai, que nenhuma tarefa reexecutou (`research/entregas/T-009-c-020.md`;
-`RC-T-032`, que conferiu a existência do fonte e declarou não o ter executado).
+reproduziu a evidência. O programa `np_cm_transition.cpp` saiu da árvore de trabalho na
+remoção de `legacy/` (commit `329f324e`, 2026-08-26) e não tem cópia em `fontes-legadas/`, mas
+continua no histórico git e é recuperável por
+`git show 5138c47a:legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp`
+(há uma segunda cópia em `legacy/labs/curvas_elipticas_schoof/codigo/` no mesmo commit). O que
+existe fora do histórico é a saída datada de 15/mai, que nenhuma tarefa reexecutou
+(`research/entregas/T-009-c-020.md`; `RC-T-032`, que conferiu a existência do fonte e declarou
+não o ter executado). `T-182` foi criada para recuperá-lo e reexecutá-lo.
 
 **Por que parcialmente.**
 
 - *Apoia uma parte.* A saída registra, para `y² = x³ + 7` e 664.579 primos até 10⁷, excesso
   de divisibilidade `1.40 ± 0.02` para `q` com `(-3/q) = +1` contra `0.60 ± 0.02` para
-  `(-3/q) = -1`, e `K_crit` dos ressonantes maior que o dos não-ressonantes por 1.
+  `(-3/q) = -1` (Fase 2). É a assimetria por primo: o **sujeito** do enunciado (a Lei do
+  Ressonador), não o que ele afirma dela ("governa SAT→UNSAT").
+- *Registrado pela saída, não apoiado: a transição SAT→UNSAT.* A saída dá `K_crit` dos
+  ressonantes maior que o dos não-ressonantes por 1, e os zeros que definem esse `K_crit` têm
+  explicação aritmética não excluída (`RC-T-175` achado 1). Supondo que `q₁…qₖ` são os `k`
+  menores primos de cada classe, como as listas de exemplo da saída sugerem (ela não diz): o
+  zero em `k = 6` é forçado pelo limite de Hasse, porque os produtos `85.276.009` e
+  `25.569.445` passam do teto `N_p ≤ p + 1 + 2√p ≈ 10.006.317` para `p ≤ 10⁷`; e o zero em
+  `k = 5` não-ressonante tem contagem esperada entre `0,47` e `0,91` (sobre
+  `664.579 × 0.000041 ≈ 27` primos em `k = 4`, com densidade condicional por `q = 29` de
+  `0,5/29`, `0,60/29` ou `1/30`), com
+  `P(0)` entre `0,40` e `0,63`. Sem reexecução em várias escalas não se separa transição de
+  exaustão amostral.
 - *Não apoia o verbo nem a unificação.* "Governa" afirma causalidade que correlação não
   autoriza (`RC-C-020` achado 3, de pé). A própria saída diz que o `K_crit` que ela mede e o de
   Jacobsthal (`≈ 0.43·π(B)²`, a Frente C) "são medidas de complexidade diferentes". E `OP-305`
   mediu 0 ocorrências de "Ressonador" e de "C-020" na pasta de pesquisa da Frente C.
-- *A saída não é consistente consigo mesma no número da transição.* O "Resultado-Chave" dá
-  `K_crit(R) = 5` e `K_crit(N) = 4`; a tabela de scaling dá `4` e `3` para B = 10M, que é a
-  mesma escala. Ela também declara "46 primos testados" contra 21 + 23 = 44 nos Dados Técnicos.
+- *A saída não é consistente consigo mesma.*
+  - No número da transição: o "Resultado-Chave" dá `K_crit(R) = 5` e `K_crit(N) = 4`; a tabela
+    de scaling dá `4` e `3` para B = 10M, que é a mesma escala dos Dados Técnicos.
+  - Na fórmula da Fase 2: a "Formulação Precisa" dá `frac(q | N_p) ≈ 1/(q−1)` para ressonante,
+    que em `q = 7` vale `1/6 ≈ 0,1667`, e a linha `k = 1` da Fase 3 dá `0.2246` (razão `1,35`);
+    no não-ressonante `q = 5`, `1/(q+1) = 0,1667` contra `0.1629`, que bate. A mesma fórmula
+    também não produz os dois clusters planos: em `q = 191` (não-ressonante) e `q = 193`
+    (ressonante) ela dá o mesmo valor, `1/192`, então excessos `0.60` e `1.40` exigiriam que
+    `f_pred` mudasse por um fator `2,33` entre os dois vizinhos.
+  - Não é inconsistência de contagem: os "46 primos testados" são `π(199) = 46`, e
+    `21 + 23 = 44` são os ímpares diferentes de 3; sobram `2` e `3`. O `3` a regra não
+    classifica (`(-3/3) = 0`, ramifica); o `2` fica fora do símbolo de Legendre e, pelo de
+    Kronecker, `(-3/2) = −1`, mas a própria saída não o conta entre os 23 não-ressonantes. O
+    defeito é afirmar "100% de concordância em 46 primos" contando dois que ela mesma não
+    classifica.
+
   Sem o fonte não se distingue definição diferente de erro; o teste que decide é reler ou
   reexecutar `np_cm_transition.cpp`.
 
-**Por que não `em_teste` nem `nao_testado`.** Nenhuma tarefa executa o programa, e o fonte não
-está no repositório: `em_teste` afirmaria um teste em curso que não existe. `nao_testado` é o
-menor conserto 2 de `RC-C-020`, escrito quando a evidência era a frase "3 frentes unificadas";
-depois que o achado 1 nomeou a saída, há medição declarada, só que não reproduzida. A tarefa
-não admite esse valor, e a escolha fica exposta ao `revisor-critico`.
+Os números deste bloco que não são leitura direta da saída vêm de
+`research/tarefas/T-175/outbox/codigo/medir-rc-t-175.js` (saída em
+`research/tarefas/T-175/outbox/tabelas/medir-rc-t-175.txt`).
+
+**Por que não `em_teste` nem `nao_testado`.** Quando esta classificação foi feita, nenhuma
+tarefa executava o programa: `em_teste` afirmaria um teste em curso que não existia. Quando
+`T-182` estiver executando, a pergunta pode ser refeita. `nao_testado` é o menor conserto 2 de
+`RC-C-020`, escrito quando a evidência era a frase "3 frentes unificadas"; depois que o achado 1
+nomeou a saída, há medição declarada, só que não reproduzida. A tarefa não admite esse valor, e
+a escolha fica exposta ao `revisor-critico`.
 
 **O que esta classificação não afirma.** O `R2` não foi reavaliado: é saída única, de uma
 configuração (uma curva), sem controle nem modelo nulo, e nunca reproduzida neste projeto.
-Subir o rigor exige reproduzir o programa, e o fonte teria de voltar ao repositório por rota
-própria.
+Subir o rigor exige reproduzir o programa, e o fonte teria de voltar à árvore de trabalho por
+rota própria.
 
 ## Limitações
 

@@ -33,15 +33,6 @@ const CASOS = [
     ],
   },
   {
-    id: "controles-veredito-harness",
-    papel: "zelador",
-    pergunta: "onde se explica por que redacao humana, corrida de controle e identidade congelada do motor limitam um veredito do grafo?",
-    requisitos: [
-      ["research/schemas/execucao.schema.md", "research/ferramentas/execucoes.js"],
-      ["research/ferramentas/harness/PROVENIENCIA.md"],
-    ],
-  },
-  {
     id: "projecao-e-motivo",
     papel: "revisor-integrador",
     pergunta: "se uma visao gerada divergir da fonte e um arquivo mudar sem explicar por que, quais duas regras devem ser consultadas?",

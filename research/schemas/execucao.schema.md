@@ -1,21 +1,23 @@
 ---
 id: research.schemas.execucao.v1
 tipo_documento: governanca.norma
-estado_documental: ativo
+estado_documental: arquivado
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-10
 ---
 
 # Schema canônico de execução de grafo de solução
 
 **Autor intelectual:** Guilherme Farias Lima
 
+> **Arquivado em 2026-09-10 por `T-181`.** O registro que este schema descreve deixou de ter produtor: o driver e a copia congelada do motor que o geravam foram removidos do repositorio por ordem do dono. O corpo abaixo fica como registro; os wikilinks para os arquivos removidos viraram caminho em codigo, sem outra mudanca, para nao acusar link morto.
+
 Aplicável a `tipo_documento: investigacao.execucao`.
 
 Uma execução é o registro de **uma** pergunta levada ao motor de grafo de solução
 congelado em `research/ferramentas/harness/` (origem, digests e comando de
-conferência em [[research/ferramentas/harness/PROVENIENCIA.md]]). O motor decide se
+conferência em `research/ferramentas/harness/PROVENIENCIA.md`). O motor decide se
 um destino **segue de um corpus declarado por métodos citados**, e separa "provei
 que não há caminho" — `search_exhaustive: true` com
 `termination_reason: frontier_exhausted` — de "desisti".
@@ -87,7 +89,7 @@ documento desta classe promete `blocking_frontier`.
 evidência boa: no piloto, uma corrida chegou ao destino por um único passo marcado
 `conjectural:` e o motor aceitou. Por isso `toca_conjectural` é campo próprio do
 front matter, e a projeção
-[[research/projecoes/execucoes.md]] marca `plan_found ⚠` toda linha em que ele é
+`research/projecoes/execucoes.md` marca `plan_found ⚠` toda linha em que ele é
 verdadeiro. `plan_found` com `toca_conjectural: true` nunca é lido igual a
 `plan_found` limpo.
 
@@ -194,7 +196,7 @@ estabelece que ele exista. Execução sem par ainda é execução de uma redaç�
 - `search_exhaustive: true` só se lê como "não há caminho pelo corpus declarado"
   quando `termination_reason` é `frontier_exhausted`;
 - `motor_sha256` diferente do digest de hoje suspende o veredito até re-execução —
-  ver o passo 3 de "Atualizar" em [[research/ferramentas/harness/PROVENIENCIA.md]].
+  ver o passo 3 de "Atualizar" em `research/ferramentas/harness/PROVENIENCIA.md`.
   `execucoes.js aferir` é quem faz essa comparação;
 - nenhum documento desta classe converte `plan_found` em claim confirmado.
   `PASSOU` não é prova — princípio 4 do [[research/MANIFESTO.md]].

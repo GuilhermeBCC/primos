@@ -55,9 +55,8 @@
 //     `node test/run.js` publicava a fila de teste por cima da fila real, e o repositorio
 //     passava a anunciar `Z-001 | AGENTS.md`, 1 aberta e 0 fechadas. Projecao divergente e
 //     DEFEITO pelo `MANIFESTO.md` §4, e o autocommit deste repositorio ja absorveu mudanca
-//     acidental como rotina duas vezes (`OP-113`, `OP-170`). O irmao `execucoes.js:437` ja
-//     recusava a mesma combinacao e cita este defeito pelo nome; aqui ela passa a ser recusada
-//     tambem.
+//     acidental como rotina duas vezes (`OP-113`, `OP-170`). Aqui essa combinacao passa a ser
+//     recusada.
 "use strict";
 
 const fs = require("node:fs");

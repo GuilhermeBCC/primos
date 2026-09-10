@@ -34,15 +34,6 @@ const TAREFAS = [
     ],
   },
   {
-    id: "limites-do-harness",
-    pergunta: "por que um veredito do grafo depende da modelagem humana e da identidade da versao congelada do motor?",
-    papel: "zelador",
-    fatos: [
-      { fonte: "research/schemas/execucao.schema.md", padrao: "A modelagem decide o veredito", grep: "A modelagem decide o veredito", subconsulta: "onde esta demonstrado que a modelagem decide o veredito e o auditor nao detecta a troca de redacao?" },
-      { fonte: "research/ferramentas/harness/PROVENIENCIA.md", padrao: "invalida todo veredito", grep: "invalida todo veredito", subconsulta: "onde esta definido que alterar os arquivos do motor invalida os vereditos registrados?" },
-    ],
-  },
-  {
     id: "projecao-e-historico",
     pergunta: "o que fazer quando uma projecao diverge da fonte e quando um arquivo muda sem registrar a razao?",
     papel: "revisor-integrador",

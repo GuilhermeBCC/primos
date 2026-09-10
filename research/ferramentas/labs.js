@@ -164,9 +164,7 @@ function semTarefaViva(options = {}) {
 // Trocar `\Z` por `$(?![\s\S])` conserta o casamento e abre outra armadilha: com a flag `m`
 // o grupo do corpo casa VAZIO, e a substituicao empilha o corpo novo dentro do cabecalho
 // antigo em vez de trocar (tres chamadas, tres copias). Achar o cabecalho e andar ate o
-// proximo `## ` nao tem sutileza nenhuma. `execucoes.js` chegou nesta mesma saida pelo mesmo
-// caminho (`fatiarSecao`/`comSecao`); a copia e deliberada, porque `execucoes.js` ja requer
-// ESTE arquivo e a volta fecharia um ciclo de require.
+// proximo `## ` nao tem sutileza nenhuma.
 function fatiarSecao(linhas, titulo) {
   const inicio = linhas.findIndex((l) => l.trim() === `## ${titulo}`);
   if (inicio === -1) return null;
@@ -228,7 +226,6 @@ function atualizar(slugLab, campos) {
   // Chamada que nao muda um byte nao e um evento. Sem esta guarda, repetir a mesma
   // atualizacao empilhava uma entrada de historico por chamada, descrevendo uma mudanca que
   // nao houve — e historico que registra nao-mudanca deixa de servir para achar a mudanca.
-  // Mesma guarda de `execucoes.js indexarLab`, pela mesma razao.
   if (texto === textoAnterior) return path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/");
 
   fs.writeFileSync(arquivo, texto, "utf8");

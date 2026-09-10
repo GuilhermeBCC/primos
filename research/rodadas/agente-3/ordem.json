@@ -1,16 +1,16 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-10T18:48:41.292Z",
-  "token": "428c2003-7b28-43cf-9655-c64867f9214c",
+  "servida_em": "2026-09-10T19:48:41.343Z",
+  "token": "b1701442-3bfd-4fd6-9a86-f59efdf80bcb",
   "ordem": {
-    "tarefa": "T-175",
-    "titulo": "Portao vermelho por C-020: alinhar estado_epistemico ao rigor do dossie preparado, ou elevar o rigor com reproducao…",
+    "tarefa": "T-125",
+    "titulo": "contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-175",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": null,
-    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
+    "pasta": "research/tarefas/T-125",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -87,16 +87,16 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 63,
-      "de": 75,
+      "quantas": 57,
+      "de": 69,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }
   },
   "recusadas": [
     {
-      "id": "T-181",
-      "motivo": "agente-3 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+      "id": "T-175",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
       "id": "T-077",

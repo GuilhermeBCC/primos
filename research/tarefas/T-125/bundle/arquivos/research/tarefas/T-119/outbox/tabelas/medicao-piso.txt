@@ -1,0 +1,409 @@
+# T-119 — saida bruta de varrer-piso-c1.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919
+(CONFERIDO contra o valor das Instrucoes secao 1 antes de qualquer conta; aborta se divergir)
+eixo varrido: pisos inteiros 5..30 — 26 valores, extremos inclusos
+piso publicado (RES-T-106 secao 1.4), aqui apenas um ponto do eixo: 10
+SEEDS = 200 (RES-T-116 pre-registro 1.8)
+
+**O NAO-DISPARO DO CRITERIO DE MORTE JA ERA SABIDO NA MONTAGEM E NAO E RESULTADO.**
+RC-T-116 achado 1 publica contagem(9) = 9, fora da faixa [13,15] do criterio, e 9 esta
+dentro da faixa varrida 5..30. O antecedente do criterio e falso ANTES desta medicao.
+Ver Instrucoes secao 2 e a secao 1 de resultado.md.
+
+## 0. GROUND TRUTH 1 — grade primaria: 68 celulas de T-114 + 14 celulas de C1
+
+Fonte: RES-T-106 secoes 3 e 4; RES-T-116 secao 2.1; medicao.txt secao 0.
+A grade primaria e do conjunto DEFINIDOR e NAO conta entre as 25 (Instrucoes secao 13).
+
+estados obtidos:    criada / criada / criada / contexto_pendente / contexto_pendente
+estados publicados: criada / criada / criada / contexto_pendente / contexto_pendente
+
+| W (d) | n obtido | n publicado | cob.med. | pub | A obtido | pub | Q obtido | pub | m | pub | medN | pub | C1(>=10) | pub |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|:-:|
+| 0.5 * | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 3.2 | 3.2 | 1.71 | 1.71 | 2 | 2 | 0 | 0 | ABAIXO | ABAIXO |
+| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 2.7 | 2.7 | 1.74 | 1.74 | 3 | 3 | 6 | 6 | ABAIXO | ABAIXO |
+| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 8.2 | 8.2 | 3.75 | 3.75 | 4 | 4 | 18 | 18 | ok | ok |
+| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 9.1 | 9.1 | 3.13 | 3.13 | 5 | 5 | 28 | 28 | ok | ok |
+| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 1.8 | 1.8 | 1.07 | 1.07 | 5 | 5 | 44 | 44 | ok | ok |
+| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 2 | 2 | 1.60 | 1.60 | 5 | 5 | 56 | 56 | ok | ok |
+| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 2.5 | 2.5 | 2.15 | 2.15 | 5 | 5 | 77 | 77 | ok | ok |
+
+**celulas conferidas: 82 | iguais: 82 | divergentes: 0**
+
+admissivel por C1 na grade primaria: {2, 3, 5, 7, 10} | argmax = 3 | segundo = 2 | os dois admissiveis: SIM (RES-T-106 secoes 3 e 4: C1 NAO muda a selecao aqui)
+
+## 0.1 GROUND TRUTH 2 — as 25 grades contra o conjunto DEFINIDOR
+
+Fonte: medicao.txt secao 1; RES-T-114 secao 2.2 — 21 instantes definidores, colisoes NENHUMA.
+
+grades: 25 | G1 6 | G2 5 | G3 26 | S1..S22 de 5 cada
+instantes definidores testados: 21 (publicado: 21)
+colisoes: NENHUMA (publicado: NENHUMA)
+G2 contido em G3: SIM
+
+**GT-2: CONFERE**
+
+## 0.2 GROUND TRUTH 3 — as 25 grades no piso 10, casa a casa contra RES-T-116 secao 3
+
+| grade | argmax | 2o | corte | admissiveis | forma | adm(a) | 2o adm(a) | adm(b) | theta | publicado theta |
+|---|--:|--:|--:|---|---|:-:|:-:|:-:|--:|--:|
+| G1 | 0.5 * | 1 | 0.5 | {0.5,1,2,3,5,7,10} | todos | SIM | SIM | SIM | 0.000 | 0.000 |
+| G2 | 3 | 2 | 2 | {2,3,5,7,10} | sufixo | SIM | SIM | SIM | 0.270 | 0.270 |
+| G3 | 1 | 2 | 2 | {2,3,5,7,10} | sufixo | NAO | SIM | NAO | 0.500 | 0.500 |
+| S1 | 2 | 3 | 1 | {1,2,3,5,7,10} | sufixo | SIM | SIM | SIM | 0.155 | 0.155 |
+| S2 | 2 | 3 | 1 | {1,2,3,5,7,10} | sufixo | SIM | SIM | SIM | 0.100 | 0.100 |
+| S3 | 3 | 2 | 1 | {1,2,3,5,7,10} | sufixo | SIM | SIM | SIM | 0.170 | 0.170 |
+| S4 | 3 | 2 | 1 | {1,2,3,5,7,10} | sufixo | SIM | SIM | SIM | 0.145 | 0.145 |
+| S5 | 3 | 0.5 * | 1 | {1,2,3,5,7,10} | sufixo | SIM | NAO | SIM | 0.180 | 0.180 |
+| S6 | 0.5 * | 3 | 1 | {1,2,3,5,7,10} | sufixo | NAO | SIM | NAO | 0.145 | 0.145 |
+| S7 | 0.5 * | 1 | 2 | {2,3,5,7,10} | sufixo | NAO | NAO | NAO | 0.315 | 0.315 |
+| S8 | 1 | 3 | 2 | {2,3,5,7,10} | sufixo | NAO | SIM | NAO | 0.310 | 0.310 |
+| S9 | 1 | 3 | 2 | {2,3,5,7,10} | sufixo | NAO | SIM | NAO | 0.280 | 0.280 |
+| S10 | 1 | 3 | 2 | {2,3,5,7,10} | sufixo | NAO | SIM | NAO | 0.260 | 0.260 |
+| S11 | 2 | 1 | 3 | {3,5,7,10} | sufixo | NAO | NAO | NAO | 0.470 | 0.470 |
+| S12 | 2 | 3 | 3 | {3,5,7,10} | sufixo | NAO | SIM | NAO | 0.465 | 0.465 |
+| S13 | 2 | 3 | 3 | {3,5,7,10} | sufixo | NAO | SIM | NAO | 0.450 | 0.450 |
+| S14 | 2 | 3 | 3 | {3,5,7,10} | sufixo | NAO | SIM | NAO | 0.440 | 0.440 |
+| S15 | 3 | 5 | 5 | {5,7,10} | sufixo | NAO | SIM | NAO | 0.620 | 0.620 |
+| S16 | 2 | 3 | 5 | {5,7,10} | sufixo | NAO | NAO | NAO | 0.620 | 0.620 |
+| S17 | 3 | 10 | 5 | {5,7,10} | sufixo | NAO | SIM | NAO | 0.585 | 0.585 |
+| S18 | 3 | 10 | 0.5 | {0.5,1,2,3,5,7,10} | todos | SIM | SIM | SIM | 0.000 | 0.000 |
+| S19 | 3 | 10 | 0.5 | {0.5,1,2,3,5,7,10} | todos | SIM | SIM | SIM | 0.000 | 0.000 |
+| S20 | 10 | 5 | 0.5 | {0.5,1,2,3,5,7,10} | todos | SIM | SIM | SIM | 0.000 | 0.000 |
+| S21 | 0.5 * | 10 | 0.5 | {0.5,1,2,3,5,7,10} | todos | SIM | SIM | SIM | 0.000 | 0.000 |
+| S22 | 0.5 * | 1 | 1 | {1,2,3,5,7,10} | sufixo | NAO | SIM | NAO | 0.140 | 0.140 |
+
+**celulas conferidas: 225 | iguais: 225 | divergentes: 0**
+
+| agregado no piso 10 | publicado | obtido | |
+|---|---|---|:-:|
+| argmax inadmissivel (a) | 14 de 25 | 14 de 25 | = |
+| segundo inadmissivel (a) | 4 de 25 | 4 de 25 | = |
+| argmax inadmissivel (b) | 14 de 25 | 14 de 25 | = |
+| grades degeneradas | 0 | 0 | = |
+| grades saturadas | 5 | 5 | = |
+| divergencia argmax cheio x arredondado | 0 de 25 | 0 de 25 | = |
+| mediana de n nao-decrescente em W | 25 de 25 | 25 de 25 | = |
+| conjunto admissivel e sufixo | 25 de 25 | 25 de 25 | = |
+| theta medio | 0.2648 | 0.2648 | = |
+| theta sigma | 0.2012 | 0.2012 | = |
+| f_obs | 0.5600 | 0.5600 | = |
+| delta | +0.2952 | +0.2952 | = |
+
+grades positivas no piso 10: G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22
+saturadas no piso 10: G1, S18, S19, S20, S21
+
+## 0.3 GROUND TRUTH 4 — os tres pontos de RC-T-116 achado 1
+
+Fonte: RC-T-116 achado 1, tabela `piso | grades positivas | quais`. Este e o unico
+precedente parcial da curva, e entra como GROUND TRUTH e nao como achado desta tarefa.
+
+| piso | publicado | obtido | quais (obtido) | conjuntos identicos |
+|--:|--:|--:|---|:-:|
+| 9 | 9 | 9 | S6, S7, S8, S9, S10, S12, S13, S14, S16 | SIM |
+| 10 | 14 | 14 | G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | SIM |
+| 11 | 15 | 15 | G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | SIM |
+
+**GT-4: CONFERE nos tres pontos, conjunto a conjunto**
+
+## 0.4 Veredito do ground truth
+
+| bloco | resultado |
+|---|:-:|
+| GT-1 grade primaria, 82 celulas | CONFERE |
+| GT-2 grades x conjunto definidor | CONFERE |
+| GT-3 as 25 grades no piso 10 | CONFERE |
+| GT-4 os tres pontos de RC-T-116 | CONFERE |
+
+Os quatro blocos conferem. So agora os numeros novos.
+
+## 1. Os 25 numeros que determinam a curva inteira
+
+N0 dedutivo: o argmax de A nao depende do piso; ele e reprovado em p sse
+mediana_t n(argmax) < p. Logo contagem_literal e a FUNCAO DE DISTRIBUICAO EMPIRICA
+ACUMULADA destes 25 numeros, e a curva literal esta inteiramente determinada por eles.
+A coluna medN(10d) e o MAXIMO de mediana_t n sobre os sete W (pela monotonia em W,
+verificada abaixo): a grade e degenerada em p sse medN(10d) < p.
+
+| grade | argmax A | mediana_t n(argmax) | medN(10d) = max_W | gargalo misto | A(argmax) | min_t s | m(argmax) |
+|---|--:|--:|--:|:-:|--:|--:|--:|
+| G1 | 0.5 * | 10 | 100.5 | nao | 7.6949 | 5.9 | 5 |
+| G2 | 3 | 29 | 80 | SIM | 124.0000 | 0.1 | 5 |
+| G3 | 1 | 9 | 87 | SIM | 505.0000 | 0.1 | 19 |
+| S1 | 2 | 20 | 80 | nao | 8.5833 | 1.2 | 5 |
+| S2 | 2 | 20 | 84 | nao | 4.0833 | 1.2 | 5 |
+| S3 | 3 | 33 | 88 | nao | 4.2759 | 2.9 | 5 |
+| S4 | 3 | 33 | 91 | nao | 4.0000 | 2.8 | 5 |
+| S5 | 3 | 32 | 93 | nao | 4.3571 | 1.4 | 5 |
+| S6 | 0.5 * | 4 | 93 | nao | 4.0000 | 1 | 5 |
+| S7 | 0.5 * | 3 | 93 | nao | 4.0000 | 1 | 4 |
+| S8 | 1 | 6 | 88 | SIM | 32.0000 | 0.1 | 5 |
+| S9 | 1 | 4 | 88 | SIM | 32.0000 | 0.1 | 4 |
+| S10 | 1 | 3 | 88 | SIM | 32.0000 | 0.1 | 3 |
+| S11 | 2 | 9 | 77 | SIM | 95.0000 | 0.1 | 5 |
+| S12 | 2 | 7 | 77 | nao | 95.0000 | 0.1 | 5 |
+| S13 | 2 | 4 | 77 | nao | 95.0000 | 0.1 | 4 |
+| S14 | 2 | 3 | 77 | nao | 95.0000 | 0.1 | 3 |
+| S15 | 3 | 9 | 76 | nao | 95.0000 | 0.1 | 5 |
+| S16 | 2 | 0 | 76 | nao | 482.0000 | 0.1 | 2 |
+| S17 | 3 | 9 | 76 | nao | 505.0000 | 0.1 | 5 |
+| S18 | 3 | 16 | 79 | nao | 505.0000 | 0.1 | 5 |
+| S19 | 3 | 17 | 86 | nao | 505.0000 | 0.1 | 5 |
+| S20 | 10 | 100 | 100 | nao | 1.8248 | 13.7 | 5 |
+| S21 | 0.5 * | 17 | 100 | nao | 6.3125 | 8 | 4 |
+| S22 | 0.5 * | 9 | 100 | nao | 5.5250 | 8 | 4 |
+
+mediana_t n(argmax) — min 0 | max 100 | distintos: 0, 3, 4, 6, 7, 9, 10, 16, 17, 20, 29, 32, 33, 100
+medN(10d) — min 76 | max 100.5
+grades com mediana_t n(argmax) = 9: G3, S11, S15, S17, S22 (RC-T-116 achado 1: G3, S11, S15, S17, S22 — REPRODUCAO)
+grades com gargalo misto: G2, G3, S8, S9, S10, S11 (RC-T-116 achado 4: 6 de 25 — REPRODUCAO)
+monotonia de mediana_t n em W (verificada, nao suposta): 25 de 25
+monotonia de n em W instante a instante: 25 de 25
+divergencia argmax cheio x arredondado (independente de p): 0 de 25
+divergencia SEGUNDO cheio x arredondado (independente de p): 1 de 25 — S21 (cheia 10 x arred. 5)
+ANOMALIA (papel, secao 7) — RES-T-116 secao 7.4 afirma "divergencia em 0 de 25 grades, no argmax
+E NO SEGUNDO". A saida bruta do proprio instrumento congelado a contradiz no segundo:
+bundle/arquivos/research/tarefas/T-116/outbox/tabelas/medicao.txt, linha 626 (bloco de S21),
+imprime `DIVERGENCIA cheia x arredondada no argmax: nao | no segundo: **SIM**`. O agregado da
+secao 4 daquele arquivo conta so o argmax (`r.m.argmax !== r.m.argmaxRound`), e esta certo; a
+prosa da 7.4 e que estende o 0 ao segundo. Nao alcanca esta curva — a contagem usa o argmax, e
+o segundo reportado aqui e sempre o de precisao cheia, GOVERNANTE (pre-registro 1.5).
+
+## 2. A CURVA — contagem de grades com argmax de A inadmissivel por C1_p
+
+Leitura (a), C1 puro, GOVERNANTE. Tres numeros por piso, com DENOMINADOR em toda linha:
+literal sobre as 25; degeneradas; nao-degenerada sobre as 25 - degeneradas (GOVERNA).
+`*` de W = 0,5d nao se aplica aqui: esta tabela nao tem coluna de W.
+
+| piso | literal | degen. | NAO-DEGENERADA (governa) | satur. | 2o inad. | janelas | episod. | garg.misto | theta med. | sigma | min | max | f_obs | delta | zeros por satur. | zeros por medicao |
+|--:|--:|--:|:-:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 5 | 7 de 25 | 0 | **7 de 25** | 11 | 1 de 25 | 7 | 4 | 2 | 0.1780 | 0.1814 | 0.000 | 0.510 | 0.2800 | +0.1020 | 11 | 0 |
+| 6 | 7 de 25 | 0 | **7 de 25** | 10 | 2 de 25 | 7 | 4 | 2 | 0.1852 | 0.1778 | 0.000 | 0.510 | 0.2800 | +0.0948 | 10 | 0 |
+| 7 | 8 de 25 | 0 | **8 de 25** | 10 | 2 de 25 | 8 | 3 | 3 | 0.1920 | 0.1792 | 0.000 | 0.510 | 0.3200 | +0.1280 | 10 | 0 |
+| 8 | 9 de 25 | 0 | **9 de 25** | 6 | 2 de 25 | 9 | 3 | 3 | 0.2218 | 0.1685 | 0.000 | 0.510 | 0.3600 | +0.1382 | 6 | 0 |
+| 9 | 9 de 25 | 0 | **9 de 25** | 6 | 2 de 25 | 9 | 3 | 3 | 0.2218 | 0.1685 | 0.000 | 0.510 | 0.3600 | +0.1382 | 6 | 0 |
+| 10 ** | 14 de 25 | 0 | **14 de 25** | 5 | 4 de 25 | 14 | 2 | 5 | 0.2648 | 0.2012 | 0.000 | 0.620 | 0.5600 | +0.2952 | 5 | 0 |
+| 11 | 15 de 25 | 0 | **15 de 25** | 4 | 4 de 25 | 15 | 2 | 5 | 0.2760 | 0.1941 | 0.000 | 0.620 | 0.6000 | +0.3240 | 4 | 0 |
+| 12 | 15 de 25 | 0 | **15 de 25** | 4 | 4 de 25 | 15 | 2 | 5 | 0.2760 | 0.1941 | 0.000 | 0.620 | 0.6000 | +0.3240 | 4 | 0 |
+| 13 | 15 de 25 | 0 | **15 de 25** | 4 | 4 de 25 | 15 | 2 | 5 | 0.2818 | 0.1926 | 0.000 | 0.620 | 0.6000 | +0.3182 | 4 | 0 |
+| 14 | 15 de 25 | 0 | **15 de 25** | 3 | 5 de 25 | 15 | 2 | 5 | 0.3114 | 0.1876 | 0.000 | 0.620 | 0.6000 | +0.2886 | 3 | 0 |
+| 15 | 15 de 25 | 0 | **15 de 25** | 3 | 5 de 25 | 15 | 2 | 5 | 0.3296 | 0.1770 | 0.000 | 0.620 | 0.6000 | +0.2704 | 3 | 0 |
+| 16 | 15 de 25 | 0 | **15 de 25** | 3 | 5 de 25 | 15 | 2 | 5 | 0.3296 | 0.1770 | 0.000 | 0.620 | 0.6000 | +0.2704 | 3 | 0 |
+| 17 | 16 de 25 | 0 | **16 de 25** | 3 | 5 de 25 | 16 | 2 | 5 | 0.3352 | 0.1805 | 0.000 | 0.620 | 0.6400 | +0.3048 | 3 | 0 |
+| 18 | 18 de 25 | 0 | **18 de 25** | 0 | 6 de 25 | 18 | 2 | 5 | 0.3828 | 0.1470 | 0.135 | 0.620 | 0.7200 | +0.3372 | 0 | 0 |
+| 19 | 18 de 25 | 0 | **18 de 25** | 0 | 7 de 25 | 18 | 2 | 5 | 0.3878 | 0.1513 | 0.135 | 0.620 | 0.7200 | +0.3322 | 0 | 0 |
+| 20 | 18 de 25 | 0 | **18 de 25** | 0 | 8 de 25 | 18 | 2 | 5 | 0.3950 | 0.1604 | 0.135 | 0.680 | 0.7200 | +0.3250 | 0 | 0 |
+| 21 | 20 de 25 | 0 | **20 de 25** | 0 | 8 de 25 | 20 | 3 | 5 | 0.4114 | 0.1555 | 0.135 | 0.680 | 0.8000 | +0.3886 | 0 | 0 |
+| 22 | 20 de 25 | 0 | **20 de 25** | 0 | 10 de 25 | 20 | 3 | 5 | 0.4230 | 0.1582 | 0.135 | 0.680 | 0.8000 | +0.3770 | 0 | 0 |
+| 23 | 20 de 25 | 0 | **20 de 25** | 0 | 10 de 25 | 20 | 3 | 5 | 0.4230 | 0.1582 | 0.135 | 0.680 | 0.8000 | +0.3770 | 0 | 0 |
+| 24 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0.4282 | 0.1565 | 0.135 | 0.680 | 0.8000 | +0.3718 | 0 | 0 |
+| 25 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0.4472 | 0.1508 | 0.135 | 0.680 | 0.8000 | +0.3528 | 0 | 0 |
+| 26 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0.4472 | 0.1508 | 0.135 | 0.680 | 0.8000 | +0.3528 | 0 | 0 |
+| 27 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0.4472 | 0.1508 | 0.135 | 0.680 | 0.8000 | +0.3528 | 0 | 0 |
+| 28 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0.4472 | 0.1508 | 0.135 | 0.680 | 0.8000 | +0.3528 | 0 | 0 |
+| 29 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0.4520 | 0.1533 | 0.135 | 0.680 | 0.8000 | +0.3480 | 0 | 0 |
+| 30 | 21 de 25 | 0 | **21 de 25** | 0 | 13 de 25 | 21 | 3 | 6 | 0.4734 | 0.1634 | 0.135 | 0.795 | 0.8400 | +0.3666 | 0 | 0 |
+
+`**` marca o piso 10, o valor publicado — um ponto do eixo, nao o eixo.
+
+### 2.1 Quais grades, piso a piso (leitura (a), nao-degeneradas)
+
+- piso 5: 7 de 25 — S6, S7, S9, S10, S13, S14, S16 | saturadas (11): G1, S1, S2, S3, S4, S5, S18, S19, S20, S21, S22
+- piso 6: 7 de 25 — S6, S7, S9, S10, S13, S14, S16 | saturadas (10): G1, S1, S2, S3, S4, S18, S19, S20, S21, S22
+- piso 7: 8 de 25 — S6, S7, S8, S9, S10, S13, S14, S16 | saturadas (10): G1, S1, S2, S3, S4, S18, S19, S20, S21, S22
+- piso 8: 9 de 25 — S6, S7, S8, S9, S10, S12, S13, S14, S16 | saturadas (6): G1, S18, S19, S20, S21, S22
+- piso 9: 9 de 25 — S6, S7, S8, S9, S10, S12, S13, S14, S16 | saturadas (6): G1, S18, S19, S20, S21, S22
+- piso 10: 14 de 25 — G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (5): G1, S18, S19, S20, S21
+- piso 11: 15 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (4): S18, S19, S20, S21
+- piso 12: 15 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (4): S18, S19, S20, S21
+- piso 13: 15 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (4): S18, S19, S20, S21
+- piso 14: 15 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (3): S19, S20, S21
+- piso 15: 15 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (3): S19, S20, S21
+- piso 16: 15 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 | saturadas (3): S19, S20, S21
+- piso 17: 16 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S22 | saturadas (3): S19, S20, S21
+- piso 18: 18 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 19: 18 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 20: 18 de 25 — G1, G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 21: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 22: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 23: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 24: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 25: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 26: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 27: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 28: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 29: 20 de 25 — G1, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+- piso 30: 21 de 25 — G1, G2, G3, S1, S2, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S21, S22
+
+### 2.1.1 Os SALTOS — onde a curva se move, e de quanto
+
+| passo p-1 -> p | contagem antes | depois | salto | grades que entram |
+|---|--:|--:|--:|---|
+| 6 -> 7 | 7 | 8 | +1 | S8 |
+| 7 -> 8 | 8 | 9 | +1 | S12 |
+| 9 -> 10 | 9 | 14 | +5 | G3, S11, S15, S17, S22 |
+| 10 -> 11 | 14 | 15 | +1 | G1 |
+| 16 -> 17 | 15 | 16 | +1 | S18 |
+| 17 -> 18 | 16 | 18 | +2 | S19, S21 |
+| 20 -> 21 | 18 | 20 | +2 | S1, S2 |
+| 29 -> 30 | 20 | 21 | +1 | G2 |
+
+MAIOR salto do eixo inteiro: **9 -> 10, de +5**. Segundo maior: 17 -> 18, de +2.
+passos sem movimento: 17 de 25. Maior plato: 8 passos, pisos 21..29.
+contagem no primeiro piso do eixo (p=5): 7 de 25 | no ultimo (p=30): 21 de 25 | amplitude total: 14
+
+### 2.2 Leitura (b) — C1_p mais a guarda m >= 3 — contra a leitura (a)
+
+| piso | (a) literal | (b) literal | (a) nao-deg. | (b) nao-deg. | conjuntos divergem |
+|--:|--:|--:|--:|--:|:-:|
+| 5 | 7 | 7 | 7 | 7 | nao |
+| 6 | 7 | 7 | 7 | 7 | nao |
+| 7 | 8 | 8 | 8 | 8 | nao |
+| 8 | 9 | 9 | 9 | 9 | nao |
+| 9 | 9 | 9 | 9 | 9 | nao |
+| 10 | 14 | 14 | 14 | 14 | nao |
+| 11 | 15 | 15 | 15 | 15 | nao |
+| 12 | 15 | 15 | 15 | 15 | nao |
+| 13 | 15 | 15 | 15 | 15 | nao |
+| 14 | 15 | 15 | 15 | 15 | nao |
+| 15 | 15 | 15 | 15 | 15 | nao |
+| 16 | 15 | 15 | 15 | 15 | nao |
+| 17 | 16 | 16 | 16 | 16 | nao |
+| 18 | 18 | 18 | 18 | 18 | nao |
+| 19 | 18 | 18 | 18 | 18 | nao |
+| 20 | 18 | 18 | 18 | 18 | nao |
+| 21 | 20 | 20 | 20 | 20 | nao |
+| 22 | 20 | 20 | 20 | 20 | nao |
+| 23 | 20 | 20 | 20 | 20 | nao |
+| 24 | 20 | 20 | 20 | 20 | nao |
+| 25 | 20 | 20 | 20 | 20 | nao |
+| 26 | 20 | 20 | 20 | 20 | nao |
+| 27 | 20 | 20 | 20 | 20 | nao |
+| 28 | 20 | 20 | 20 | 20 | nao |
+| 29 | 20 | 20 | 20 | 20 | nao |
+| 30 | 21 | 21 | 21 | 21 | nao |
+
+pisos em que (a) e (b) divergem: NENHUM dos 26
+
+### 2.3 Forma do conjunto admissivel ao longo do eixo
+
+| piso | contiguo | sufixo | prefixo |
+|--:|--:|--:|--:|
+| 5 | 25 de 25 | 25 de 25 | 11 de 25 |
+| 6 | 25 de 25 | 25 de 25 | 10 de 25 |
+| 7 | 25 de 25 | 25 de 25 | 10 de 25 |
+| 8 | 25 de 25 | 25 de 25 | 6 de 25 |
+| 9 | 25 de 25 | 25 de 25 | 6 de 25 |
+| 10 | 25 de 25 | 25 de 25 | 5 de 25 |
+| 11 | 25 de 25 | 25 de 25 | 4 de 25 |
+| 12 | 25 de 25 | 25 de 25 | 4 de 25 |
+| 13 | 25 de 25 | 25 de 25 | 4 de 25 |
+| 14 | 25 de 25 | 25 de 25 | 3 de 25 |
+| 15 | 25 de 25 | 25 de 25 | 3 de 25 |
+| 16 | 25 de 25 | 25 de 25 | 3 de 25 |
+| 17 | 25 de 25 | 25 de 25 | 3 de 25 |
+| 18 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 19 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 20 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 21 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 22 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 23 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 24 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 25 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 26 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 27 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 28 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 29 | 25 de 25 | 25 de 25 | 0 de 25 |
+| 30 | 25 de 25 | 25 de 25 | 0 de 25 |
+
+## 3. N0 — as propriedades dedutivas, VERIFICADAS no percurso
+
+- curva LITERAL nao-decrescente em p: **SIM** — predito pela montagem (Instrucoes secao 5), verificado aqui;
+- curva literal = EDF dos 25 numeros da secao 1, por percurso INDEPENDENTE: **26 de 26 pisos identicos**;
+- degeneradas = EDF dos 25 valores medN(10d), por percurso independente: **26 de 26 pisos identicos**;
+- fracao NAO-DEGENERADA monotona: **SIM (nao caiu em nenhum passo)** — a montagem declarou que ela NAO precisa ser monotona e que uma queda e consequencia da definicao, nao fenomeno;
+- monotonia de mediana_t n em W: **25 de 25** (nao suposta: recomputada nesta rodada);
+
+## 4. Cross-check de percurso — A (uma medicao, 26 derivacoes) contra B (26 medicoes)
+
+Instrucoes secao 8: "se voce em vez disso rodar medirGrade 26 vezes, os numeros tem de
+ser IDENTICOS; se nao forem, ha estado compartilhado e isso e anomalia". Rodei os DOIS.
+
+campos comparados: 26 pisos x 25 grades x 9 campos = 5850
+**divergentes: 0**
+percurso usado no resultado: **A** (governante). Tempo A = 87 ms (25 medicoes + 200 permutacoes por grade + 26 derivacoes); tempo B = 1044 ms (650 medicoes).
+
+## 5. N1 — theta por grade ao longo do eixo, e o que ele nao decide
+
+Permutacao identica a RES-T-116 pre-registro 1.8: dentro de cada instante os sete s(W,t)
+sao embaralhados ENTRE os W; n — e portanto C1 — permanece REAL. UM passe de
+25 x 200 permutacoes; a admissibilidade do argmax permutado em cada piso e so uma
+comparacao (Instrucoes secao 6). A permutacao NAO rodou 26 vezes.
+
+| grade | p=5 | p=8 | p=9 | p=10 | p=11 | p=14 | p=18 | p=22 | p=26 | p=30 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| G1 | 0.000 | 0.000 | 0.000 | 0.000 | 0.135 | 0.135 | 0.135 | 0.135 | 0.135 | 0.135 |
+| G2 | 0.270 | 0.270 | 0.270 | 0.270 | 0.270 | 0.270 | 0.445 | 0.445 | 0.445 | 0.595 |
+| G3 | 0.300 | 0.300 | 0.300 | 0.500 | 0.500 | 0.500 | 0.500 | 0.680 | 0.680 | 0.795 |
+| S1 | 0.000 | 0.155 | 0.155 | 0.155 | 0.155 | 0.300 | 0.300 | 0.460 | 0.460 | 0.460 |
+| S2 | 0.000 | 0.100 | 0.100 | 0.100 | 0.100 | 0.100 | 0.250 | 0.385 | 0.385 | 0.385 |
+| S3 | 0.000 | 0.170 | 0.170 | 0.170 | 0.170 | 0.170 | 0.310 | 0.470 | 0.470 | 0.470 |
+| S4 | 0.000 | 0.145 | 0.145 | 0.145 | 0.145 | 0.145 | 0.310 | 0.310 | 0.440 | 0.440 |
+| S5 | 0.000 | 0.180 | 0.180 | 0.180 | 0.180 | 0.330 | 0.330 | 0.330 | 0.485 | 0.485 |
+| S6 | 0.145 | 0.145 | 0.145 | 0.145 | 0.290 | 0.290 | 0.290 | 0.290 | 0.440 | 0.440 |
+| S7 | 0.155 | 0.155 | 0.155 | 0.315 | 0.315 | 0.315 | 0.315 | 0.315 | 0.485 | 0.485 |
+| S8 | 0.140 | 0.310 | 0.310 | 0.310 | 0.310 | 0.310 | 0.310 | 0.425 | 0.425 | 0.425 |
+| S9 | 0.280 | 0.280 | 0.280 | 0.280 | 0.280 | 0.280 | 0.430 | 0.430 | 0.430 | 0.545 |
+| S10 | 0.260 | 0.260 | 0.260 | 0.260 | 0.260 | 0.365 | 0.365 | 0.365 | 0.365 | 0.520 |
+| S11 | 0.315 | 0.315 | 0.315 | 0.470 | 0.470 | 0.470 | 0.470 | 0.470 | 0.470 | 0.590 |
+| S12 | 0.290 | 0.465 | 0.465 | 0.465 | 0.465 | 0.465 | 0.465 | 0.595 | 0.595 | 0.595 |
+| S13 | 0.450 | 0.450 | 0.450 | 0.450 | 0.450 | 0.450 | 0.450 | 0.575 | 0.575 | 0.575 |
+| S14 | 0.440 | 0.440 | 0.440 | 0.440 | 0.440 | 0.550 | 0.550 | 0.550 | 0.550 | 0.550 |
+| S15 | 0.510 | 0.510 | 0.510 | 0.620 | 0.620 | 0.620 | 0.620 | 0.620 | 0.620 | 0.620 |
+| S16 | 0.475 | 0.475 | 0.475 | 0.620 | 0.620 | 0.620 | 0.620 | 0.620 | 0.620 | 0.620 |
+| S17 | 0.420 | 0.420 | 0.420 | 0.585 | 0.585 | 0.585 | 0.585 | 0.585 | 0.585 | 0.585 |
+| S18 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.375 | 0.515 | 0.515 | 0.515 | 0.515 |
+| S19 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.545 | 0.545 | 0.545 | 0.545 |
+| S20 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.160 | 0.160 | 0.160 | 0.160 |
+| S21 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.160 | 0.160 | 0.160 | 0.160 |
+| S22 | 0.000 | 0.000 | 0.000 | 0.140 | 0.140 | 0.140 | 0.140 | 0.140 | 0.140 | 0.140 |
+
+(o eixo completo dos 26 pisos por grade esta em outbox/tabelas/theta_por_grade.csv)
+
+| piso | f_obs | theta medio | delta | |delta| >= 0,10 | zeros por saturacao | zeros por medicao |
+|--:|--:|--:|--:|:-:|--:|--:|
+| 5 | 0.2800 | 0.1780 | +0.1020 | LEGIVEL | 11 | 0 |
+| 6 | 0.2800 | 0.1852 | +0.0948 | indist. de zero | 10 | 0 |
+| 7 | 0.3200 | 0.1920 | +0.1280 | LEGIVEL | 10 | 0 |
+| 8 | 0.3600 | 0.2218 | +0.1382 | LEGIVEL | 6 | 0 |
+| 9 | 0.3600 | 0.2218 | +0.1382 | LEGIVEL | 6 | 0 |
+| 10 | 0.5600 | 0.2648 | +0.2952 | LEGIVEL | 5 | 0 |
+| 11 | 0.6000 | 0.2760 | +0.3240 | LEGIVEL | 4 | 0 |
+| 12 | 0.6000 | 0.2760 | +0.3240 | LEGIVEL | 4 | 0 |
+| 13 | 0.6000 | 0.2818 | +0.3182 | LEGIVEL | 4 | 0 |
+| 14 | 0.6000 | 0.3114 | +0.2886 | LEGIVEL | 3 | 0 |
+| 15 | 0.6000 | 0.3296 | +0.2704 | LEGIVEL | 3 | 0 |
+| 16 | 0.6000 | 0.3296 | +0.2704 | LEGIVEL | 3 | 0 |
+| 17 | 0.6400 | 0.3352 | +0.3048 | LEGIVEL | 3 | 0 |
+| 18 | 0.7200 | 0.3828 | +0.3372 | LEGIVEL | 0 | 0 |
+| 19 | 0.7200 | 0.3878 | +0.3322 | LEGIVEL | 0 | 0 |
+| 20 | 0.7200 | 0.3950 | +0.3250 | LEGIVEL | 0 | 0 |
+| 21 | 0.8000 | 0.4114 | +0.3886 | LEGIVEL | 0 | 0 |
+| 22 | 0.8000 | 0.4230 | +0.3770 | LEGIVEL | 0 | 0 |
+| 23 | 0.8000 | 0.4230 | +0.3770 | LEGIVEL | 0 | 0 |
+| 24 | 0.8000 | 0.4282 | +0.3718 | LEGIVEL | 0 | 0 |
+| 25 | 0.8000 | 0.4472 | +0.3528 | LEGIVEL | 0 | 0 |
+| 26 | 0.8000 | 0.4472 | +0.3528 | LEGIVEL | 0 | 0 |
+| 27 | 0.8000 | 0.4472 | +0.3528 | LEGIVEL | 0 | 0 |
+| 28 | 0.8000 | 0.4472 | +0.3528 | LEGIVEL | 0 | 0 |
+| 29 | 0.8000 | 0.4520 | +0.3480 | LEGIVEL | 0 | 0 |
+| 30 | 0.8400 | 0.4734 | +0.3666 | LEGIVEL | 0 | 0 |
+
+## 6. Artefatos tabulares gravados (allowlist de bundle/outbox/MANIFESTO.md)
+
+- `outbox/tabelas/curva_piso_c1.csv` — 26 linhas, uma por piso, com DENOMINADOR em toda linha;
+- `outbox/tabelas/grades_medianas.csv` — 25 linhas: os numeros que determinam a curva;
+- `outbox/tabelas/theta_por_grade.csv` — 25 x 26 thetas;
+- `outbox/tabelas/grade_x_piso.csv` — 650 linhas, o produto cartesiano completo.
+

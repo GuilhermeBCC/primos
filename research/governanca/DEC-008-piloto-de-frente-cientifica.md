@@ -137,7 +137,8 @@ que o fluxo sustenta ciência. Essas são escolhas abaixo, marcadas como juízo.
    (`--tarefa`, `DESPERTAR.md` §5.6), gerados pelos atores que o dono designar, um subator por
    etapa, com nomes distintos para execução, revisão e conformidade, e com as guardas de
    separação e lease mantidas. É a autorização única desta decisão para usar o modo vinculado sem
-   esgotamento por separação; não vale para nenhuma outra tarefa. T-050 é precedente do
+   esgotamento por separação; vale só para as tarefas nomeadas na §5, T-174 e T-175, e para
+   nenhuma outra. T-050 é precedente do
    mecanismo, não do gatilho: lá o modo vinculado fechou uma tarefa de prioridade 0 que a escada
    não alcançava, acionado por esgotamento; aqui o gatilho é esta decisão. A exceção fica anotada
    também em `DESPERTAR.md` §5.6, que é onde o ator lê a regra do `--tarefa`. A integração
@@ -188,11 +189,12 @@ Criadas em 2026-09-08 por ordem do dono, pelas ferramentas do projeto (`createTa
 | tarefa | papel nesta decisão | origem | atendimento |
 |---|---|---|---|
 | `T-174` | preparação: implementa o item 1 da §2 em `despertar.js`, cota de 12 rondas | esta decisão | dirigido, item 8 da §2 |
-| `T-175` | impedimento de ativação: leva o dossiê preparado C-020 ao estado que sua evidência sustenta, para o portão voltar a verde sem dispensa | OP-661, marcada `em_tarefa` | fila ordinária, como o item 6 da §2 diz; sem atendimento dirigido, ela espera na faixa `criada` como T-149 esperou |
+| `T-175` | impedimento de ativação: leva o dossiê preparado C-020 ao estado que sua evidência sustenta, para o portão voltar a verde sem dispensa | OP-661, marcada `em_tarefa` | dirigido, item 8 da §2, por decisão do dono em 2026-09-09: criada em 2026-09-08, ficou em `criada` sem receber ordem nem recusa enquanto o sistema rodou cerca de 11 rondas em outras tarefas, e o portão vermelho impede toda integração, inclusive a de T-174 |
 
 O item 6 vale como está: enquanto T-175 não for integrada e o portão continuar vermelho, T-174
 pode executar e ser revisada, mas não integra, e a ativação fica registrada como impedida.
-Dar atendimento dirigido a T-175 exigiria nova entrada nesta decisão; esta não o faz.
+A entrada 5 do histórico dizia que T-175 ficaria na fila ordinária; o dono reverteu em
+2026-09-09 pelo motivo da tabela, e a entrada 6 registra a reversão.
 
 ## 6. Como saber se falhou
 

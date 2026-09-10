@@ -297,10 +297,10 @@ e corrigiu três afirmações erradas de quem o instruiu. Nenhum dos dois carimb
    alvo, a recusa é o resultado da rodada — o subator não reserva outra tarefa;
 
    Uma exceção ao gatilho, não ao mecanismo, decidida pelo dono em 2026-09-08
-   ([[research/governanca/DEC-008-piloto-de-frente-cientifica.md]], item 8): a tarefa de
-   preparação do piloto, nomeada no histórico daquela decisão, recebe subatores vinculados por
-   ordem do dono, sem esperar esgotamento por separação. Vale só para essa tarefa; as guardas de
-   separação e lease continuam iguais;
+   ([[research/governanca/DEC-008-piloto-de-frente-cientifica.md]], item 8): as tarefas
+   nomeadas na §5 daquela decisão, hoje T-174 e T-175, recebem subatores vinculados por ordem
+   do dono, sem esperar esgotamento por separação. Vale só para elas; as guardas de separação e
+   lease continuam iguais;
 3. **O que você diz por escrito**: que recusar é resultado legítimo, e que transição terminal
    (`concluida`, `falhou`, `cancelada`) é irreversível no grafo;
 4. **Na sua linha final** (§8): diga que gerou subator, com que ator, e por qual barra.

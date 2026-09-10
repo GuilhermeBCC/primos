@@ -1,31 +1,49 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-10T01:51:58.137Z",
-  "token": "25e44f18-c3b5-4e3c-abc4-c02bb276eb2a",
+  "servida_em": "2026-09-10T12:11:17.705Z",
+  "token": "bd726e81-9ded-45f3-b0a4-2b382761e232",
   "ordem": {
-    "tarefa": "T-123",
+    "tarefa": "T-100",
     "lab": null,
-    "titulo": "gerar subator para T-123, sem ator elegivel em 'em_conformidade'",
+    "titulo": "gerar subator para T-100, sem ator elegivel em 'em_conformidade'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-123",
+    "pasta": "research/tarefas/T-100",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-2, agente-3, agente-1 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-p --tarefa T-123 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-2-p",
+    "porque": "agente-2, agente-3, agente-1 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-q --tarefa T-100 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-q",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-679",
-        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
-        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "id": "OP-623",
+        "arquivo": "research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md",
+        "titulo": "o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-680",
-        "arquivo": "research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi.md",
-        "titulo": "restricao de ator escrita em prosa no motivo de um evento fica no ledger com cara de autoridade e nenhum codigo a le: o evento 000014 de T-123 diz que o executor nao pode ser agente-1, agente-1 executou, e nenhuma guarda reclamou",
+        "id": "OP-683",
+        "arquivo": "research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m.md",
+        "titulo": "T-100/outbox/resultado.md declara atualizado_em 2026-08-26 mas foi editado em 2026-09-01 e 2026-09-08 (26174 B -> 29097 B), e resultado.log.md tem uma unica entrada cujo digest_depois 3684aca30ecf e o da versao ANTERIOR ao conserto de 2026-09-08: quem reconstruir a versao corrente pelo historico recebe a pre-conserto",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-684",
+        "arquivo": "research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-.md",
+        "titulo": "exclusao de bundle justificada por 'nao e fonte primaria' nao pergunta se o excluido e ALVO do mesmo conserto: T-100 excluiu tabelas/derivadas.txt e codigo/derivadas.py, e o rotulo 'serial(s)' que o achado 6 de RC-T-100 mandou corrigir continua na l.63 de derivadas.txt, que e a tabela de onde a secao 6.2 consertada foi transcrita",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-685",
+        "arquivo": "research/oportunidades/OP-685-op-358-esta-encerrada-e-o-defeito-voltou-por-outra-porta-o-d.md",
+        "titulo": "OP-358 esta encerrada e o defeito voltou por outra porta: o degrau resultado_entregue->em_revisao nao cria lease de veredito, entao dois criticos foram servidos a MESMA visita de T-100 e escreveram RC-T-100-r2 (agente-2, 09:14:10) e RC-T-100-r3 (agente-3, 09:16:01), 111 s de distancia, ambos severidade maior e ambos aberta, sem que nenhum soubesse do outro",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-705",
+        "arquivo": "research/oportunidades/OP-705-historico-de-arquivo-md-secao-1-isenta-outbox-de-tarefa-como.md",
+        "titulo": "historico-de-arquivo.md secao 1 isenta outbox de tarefa como 'imutavel por construcao' e a premissa e falsa (T-100/outbox/resultado.md editado em 09-01, 09-08 e 09-09), enquanto a secao 5 e citada como conformidade e validar.js:765 exclui outbox da listagem",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
@@ -59,12 +77,6 @@
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-623",
-        "arquivo": "research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou.md",
-        "titulo": "o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)",
-        "porque": "papel_alvo declarado"
-      },
-      {
         "id": "OP-627",
         "arquivo": "research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic.md",
         "titulo": "preparar C-020 colide com RC-C-020 achado 2: estado_epistemico e derivado do simbolo do REGISTRY e nao aceita flag, entao hipotese_experimental + confirmado_no_escopo + rigor<R3 nao tem entrada honesta",
@@ -75,23 +87,11 @@
         "arquivo": "research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u.md",
         "titulo": "uma pasta em contexto_pronto espera indefinidamente por um unico ator elegivel e nada mede a espera: T-127 ficou 109.921 h e as duas unicas linhas de tentativas.jsonl nunca sao lidas por gatilho nenhum",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-632",
-        "arquivo": "research/oportunidades/OP-632-a-ausencia-de-freio-na-escada-de-despertar-js-e-desenho-de-v.md",
-        "titulo": "a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-639",
-        "arquivo": "research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md",
-        "titulo": "em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 32,
-      "de": 44,
+      "quantas": 35,
+      "de": 47,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo diretor --estado aberta"
     }
@@ -99,6 +99,10 @@
   "recusadas": [
     {
       "id": "T-123",
+      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao, ator_merito; aguarda executor ou outro ator"
+    },
+    {
+      "id": "T-100",
       "motivo": "agente-2, agente-3, agente-1 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
     }
   ]

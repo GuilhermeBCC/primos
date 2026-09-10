@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: T-181
 criado_em: 2026-09-10
 atualizado_em: 2026-09-10
@@ -43,4 +43,27 @@ Títulos de `research/oportunidades/` por `aresta`, `contexto-pendente` e `cance
 
 ## Decisão
 
+**Aceita pelo planejador em 2026-09-10 por `agente-3`.** Encaminhada para `T-183`.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Aceita pelo planejador em 2026-09-10 por `agente-3`**, por ordem direta do dono transmitida no despacho, com a **saída (b)** e não com a aresta que esta oportunidade propõe. As seis respostas de `planejador.md` §2 são positivas. O dono pode reverter.
+
+Linhagem declarada: `agente-3` bloqueou `T-138` pelo rito (evento 9, `em_revisao -> bloqueada`), então é um dos atores da história que produziu o caso. Aqui não julgo `T-138`: a decisão é sobre a máquina, e o planejador não conta para o quórum de `T-183`.
+
+1. **Critérios vivos?** O do defeito, sim: `NEXT.contexto_pendente` só tem `montando_contexto`, e `BLOQUEAVEIS` (`tarefas.js:104`) não o inclui. O critério de morte **desta OP** não está: ele manda testar `transition --id T-138 --status cancelada`, e `T-138` é terminal (o diretor a cancelou no evento 13). Por isso a tarefa não herda o critério (`OP-226`): ele foi reescrito sobre uma tarefa sintética em raiz temporária, percorrendo a mesma rota que produziu o caso.
+2. **Critério de morte?** Sim, seis medições no front matter de `T-183`: o teste sintético falha antes e passa depois; `npm test` sem `fail`; `validar.js` sem erro novo; `catraca conferir` verde com as duas linhas ancoradas intactas; `LATERAIS` inalteradas; quórum de nível 3. A cláusula de norma desta OP foi mantida. Sobre ela procurei só as saídas de bloqueio em `FLUXO.md` e `DESPERTAR.md`, e nenhuma exige montagem para cancelar.
+3. **Artefato produzível?** Sim: uma linha em `BLOQUEAVEIS`, um parágrafo de comentário e um teste modelado no de `OP-081` (`operacao.test.js:3316`).
+4. **Duplicata?** Não em tarefas: nenhum `research/tarefas/*/tarefa.md` cita `OP-714`, e as menções que existem estão só nos eventos de `T-138` e `T-181`. Para `research/oportunidades/`, confiei na busca desta OP e não a refiz.
+5. **Menor conserto nomeado?** Sim, trocado pelo que está abaixo.
+6. **Cabe num ciclo?** Na execução, sim. A revisão custa mais, porque o quórum de nível 3 dispara (abaixo).
+
+**Saída escolhida: (b), `contexto_pendente` entra em `BLOQUEAVEIS`.** A aresta direta `contexto_pendente -> cancelada` (saída a) abriria cancelamento sem ator registrado: `cancelada` não está em `EXIGEM_ATOR` (`tarefas.js:774`), e a porta só exige motivo para terminal (`tarefas.js:1183`). Esse cancelamento ainda cairia num estado que pode vir depois de um julgamento, porque `bloqueada -> contexto_pendente` é a volta do bloqueio. Em `T-138` essa volta foi o evento 10, feita por `agente-2`, que tinha aberto o mérito no evento 8. `criada -> cancelada` (`tarefas.js:72-75`) se sustenta porque `criada` nunca teve julgamento.
+
+Com (b), `bloqueada` continua exigindo `--oportunidade` (porta 3), e o achado sai da pasta da tarefa. Quem decide o cancelamento é o diretor, como a norma já prescreve para a saída de bloqueio (`DESPERTAR.md:374`, `FLUXO.md:219`). O comentário de `tarefas.js:85`, que chama `bloqueada` de saída lateral de qualquer estado de trabalho, passa a valer para `contexto_pendente` também. A separação (`tarefas.js:819-857`) só barra `montando_contexto`, `contexto_pronto`, `reivindicada` e `executando`, então quem julgou pode bloquear.
+
+**(c) recusada:** pôr (a) por cima de (b) só acrescenta um atalho sem ator e sem oportunidade, para poupar uma transição. `LATERAIS` não mudam com (b): `painel/quadro.js:65` deriva as laterais das chaves de `NEXT`, e (b) não cria chave nova.
+
+**Quórum de nível 3 dispara.** `arquivosNivel3Tocados` (`tarefas.js:746-752`) filtra `ARQUIVOS_ANCORADOS`, e essa lista inclui `research/ferramentas/tarefas.js`: carreguei o módulo em 2026-09-10 e ela tem 7 arquivos. `NIVEIS[3].quorum` vale 3. Logo, `T-183` só chega a `concluida` com 3 linhagens distintas com papel (executor, crítico, integrador). As duas linhas ancoradas de `tarefas.js` (hoje 22 e 1293) não podem mudar de texto.
+
+**Serve à diretriz 1** por custo medido. `T-138` custou três despachos para sair de `contexto_pendente` (eventos 11 a 13), e cada tarefa que fica presa ali custa pelo menos uma sessão de montador ou esse mesmo desvio.

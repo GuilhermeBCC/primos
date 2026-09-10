@@ -1,0 +1,34 @@
+✖ OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada (437.3081ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.7443
+
+✖ failing tests:
+
+test at research\testes\operacao.test.js:3354:1
+✖ OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada (437.3081ms)
+  AssertionError [ERR_ASSERTION]: INVALID_TRANSITION: contexto_pendente -> bloqueada nao permitido.
+  + actual - expected
+  
+  + 'INVALID_TRANSITION'
+  - 'BLOQUEIO_SEM_ACHADO'
+  
+      at Object.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:3385:21)
+      at expectedException (node:assert:547:17)
+      at expectsError (node:assert:672:21)
+      at strict.rejects (node:assert:738:3)
+      at async TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:3383:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'INVALID_TRANSITION',
+    expected: 'BLOQUEIO_SEM_ACHADO',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

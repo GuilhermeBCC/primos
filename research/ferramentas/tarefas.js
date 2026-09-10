@@ -101,7 +101,22 @@ NEXT.em_revisao.add("cancelada");
 // --oportunidade") antes de a maquina a implementar: aqui o codigo alcanca a norma escrita,
 // nao o contrario. `bloqueada` continua exigindo `--oportunidade` (porta 3), entao o achado
 // do critico sai da pasta da tarefa em vez de morrer nela.
-const BLOQUEAVEIS = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
+//
+// `contexto_pendente` entrou por OP-714 (medido em T-138, achado em T-181, consertado em T-183,
+// 2026-09-10): era o unico estado de trabalho sem saida lateral, e e alcancavel por quem ja
+// julgou, porque `bloqueada -> contexto_pendente` e a volta depois de um bloqueio. A separacao
+// recusa `montando_contexto` a quem julgou (SEPARACAO_VIOLADA), entao o julgador ficava sem
+// porta nenhuma: em T-138 o ator que abriu `em_revisao` e depois a devolveu a
+// `contexto_pendente` nao conseguia tira-la, e sair custou tres despachos — uma montagem
+// formal sem bundle so para alcancar `bloqueada`, o bloqueio e o cancelamento pelo diretor.
+// Saida escolhida pelo planejador: (b), esta linha. NAO a (a), `contexto_pendente ->
+// cancelada` direta: `cancelada` nao esta em EXIGEM_ATOR, entao a aresta abriria cancelamento
+// sem ator registrado num estado que ja pode ter tido julgamento, e pularia a decisao que a
+// norma da ao diretor na saida do bloqueio (FLUXO.md §3-ter, DESPERTAR.md). `criada ->
+// cancelada` se justifica porque `criada` nunca teve julgamento; `contexto_pendente` pode ter.
+// Por aqui o bloqueio continua exigindo --oportunidade (porta 3) e cancelar segue sendo ato
+// do diretor a partir de `bloqueada`.
+const BLOQUEAVEIS = new Set(["contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
 for (const estado of BLOQUEAVEIS) NEXT[estado].add("bloqueada");
 // Sair do bloqueio: `contexto_pendente` remonta do zero apos a tarefa ser reescopada, e
 // `cancelada` e o caso em que ela foi decomposta e as filhas a substituem.

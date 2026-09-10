@@ -3346,6 +3346,62 @@ test("OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de ofer
   }
 });
 
+// OP-714 (medido em T-138, achado em T-181, consertado em T-183): `contexto_pendente` nao estava
+// em `BLOQUEAVEIS` e era o unico estado de trabalho sem saida lateral. Quem julgou a tarefa e a
+// ve voltar de `bloqueada` para `contexto_pendente` nao pode monta-la (SEPARACAO_VIOLADA) e nao
+// podia bloquea-la: T-138 custou tres despachos (eventos 11 a 13) para sair.
+// Reproduzido ANTES: `contexto_pendente -> bloqueada` dava INVALID_TRANSITION.
+test("OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  await entregar(root, "T-714", "Tarefa de teste da saida lateral de contexto_pendente", "exec-714");
+  await transitionTask(root, "T-714", "em_revisao", { reason: "abre o merito", ator: "critico-714" });
+  escreverOportunidade(oportunidades, "OP-7141", "aberta");
+  await transitionTask(root, "T-714", "bloqueada", { reason: "achado do merito", ator: "critico-714", oportunidade: "OP-7141" });
+
+  // A volta continua guardada, sem afrouxar: com OP-7141 aberta reabrir e recusado; encerrada, passa.
+  await assert.rejects(
+    () => transitionTask(root, "T-714", "contexto_pendente", { reason: "reescopo", ator: "diretor-714" }),
+    (e) => e.code === "BLOQUEIO_AINDA_ABERTO",
+  );
+  escreverOportunidade(oportunidades, "OP-7141", "encerrada");
+  await transitionTask(root, "T-714", "contexto_pendente", { reason: "OP-7141 encerrada, tarefa reescopada", ator: "diretor-714" });
+
+  // Montar continua vedado a quem julgou: era isto que deixava a tarefa sem saida.
+  await assert.rejects(
+    () => transitionTask(root, "T-714", "montando_contexto", { reason: "montar", ator: "critico-714" }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+  // A saida (a) NAO entrou: `cancelada` nao esta em EXIGEM_ATOR, e a aresta direta abriria
+  // cancelamento sem ator registrado num estado que ja teve julgamento.
+  await assert.rejects(
+    () => transitionTask(root, "T-714", "cancelada", { reason: "atalho", ator: "critico-714" }),
+    (e) => e.code === "INVALID_TRANSITION",
+  );
+  // Porta 3 continua valendo na aresta nova. ANTES da mudanca, aqui vinha INVALID_TRANSITION.
+  await assert.rejects(
+    () => transitionTask(root, "T-714", "bloqueada", { reason: "sem achado", ator: "critico-714" }),
+    (e) => { assert.equal(e.code, "BLOQUEIO_SEM_ACHADO", `${e.code}: ${e.message}`); return true; },
+  );
+  escreverOportunidade(oportunidades, "OP-7142", "aberta");
+  const motivo = "quem julgou nao pode montar; achado registrado em OP-7142";
+  const saida = await transitionTask(root, "T-714", "bloqueada", { reason: motivo, ator: "critico-714", oportunidade: "OP-7142" });
+  assert.equal(saida.state.status, "bloqueada");
+  assert.equal(saida.event.payload.estado_anterior, "contexto_pendente");
+  assert.equal(saida.event.payload.ator, "critico-714");
+  assert.equal(saida.event.payload.motivo, motivo);
+  assert.equal(saida.event.payload.oportunidade, "OP-7142");
+
+  // Como em OP-081: o despertar seguinte entrega a tarefa ao diretor e nao oferece montagem.
+  const r = await despertar({ root, ator: "diretor-715" });
+  assert.equal(r.ordem.tarefa, "T-714");
+  assert.equal(r.ordem.papel, "diretor");
+  // Cancelar continua ato do diretor a partir de `bloqueada`, com motivo.
+  await transitionTask(root, "T-714", "cancelada", { reason: "decisao do diretor: tarefa decomposta", ator: "diretor-715" });
+  assert.equal(readTask(root, "T-714").state.status, "cancelada");
+});
+
 test("OP-354: em_conformidade bloqueia defeito externo somente com oportunidade", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op354-"));
   const root = path.join(raiz, "tarefas");

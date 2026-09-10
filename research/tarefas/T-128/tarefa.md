@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-128
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: (a) DUPLICATA: se ja existir rota autorizada para a transicao em outra ferramenta e ela so nao estiver documentada, a tarefa FALHA por duplicata e registra ONDE a rota mora — escrever um segundo caminho para o mesmo ato seria criar o dual-write que a arquitetura proibe. (b) PORTAO FROUXO: se o comando escrito promover entidade cujo `compare-claim` nao devolva `ok`, ou que tenha parecer bloqueante aberto, ou que nao esteja em `preparada`/`validada`, ele e porta sem portao e a tarefa falha — a prova e um teste que TENTA cada um dos tres e espera recusa. (c) REGRESSAO: se `npm test` ou `node research/ferramentas/validar.js` passarem a falhar por causa desta mudanca, a tarefa falha.
 criado_em: 2026-08-31T21:26:29.282Z
-atualizado_em: 2026-09-10T01:16:45.892Z
+atualizado_em: 2026-09-10T01:28:50.822Z
 ---
 
 # T-128 — dar a migrar.js o comando que promove entidade de preparada para migrada, com os quatro portoes

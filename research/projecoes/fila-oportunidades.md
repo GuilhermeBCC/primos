@@ -12,7 +12,7 @@ atualizado_em: 2026-09-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 713.
+Total: 714.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -139,6 +139,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-713 | `defeito` | aberta | — | preflight de encerramento de sub-agente-2-q (rito de T-100) em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-713-preflight-avisa-que-op-709-mudou-fora-do-protocolo-e-nenhuma]] |
 | OP-714 | `defeito` | aberta | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-714-t-138-fica-presa-em-contexto-pendente-a-maquina-de-estados-n]] |
 | OP-715 | `defeito` | aberta | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-715-a-exclusao-do-diretorio-harness-e-o-comentario-sobre-researc]] |
+| OP-716 | `defeito` | aberta | — | T-092 | 2026-09-10 | [[research/oportunidades/OP-716-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-qu]] |
 
 ## Aceitas
 

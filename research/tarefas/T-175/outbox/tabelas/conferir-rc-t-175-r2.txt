@@ -1,0 +1,43 @@
+ground truth pi(1e6) = 78498 (esperado 78498)
+ground truth pi(1e7) = 664579 (esperado 664579)
+forca bruta: 9589 primos 7 < p <= 100000 iguais (4783 split), zero divergencias
+
+primos <= 1e7: 664579 (denominador das fracoes, como na saida); max N_p = 10006177; teto de Hasse em 9999991 = 10006316.6
+split com q nao-ressonante impar <= 199 dividindo N_p sem q^2: 0 (em 332193 primos split)
+
+Fase 3, q1..qk = k menores de cada classe
+k | R contagem frac saida razao | N contagem frac saida razao
+1 | 156863 0.2360 0.2246 0.952 | 96742 0.1456 0.1629 1.119
+2 | 20767 0.03125 0.0283 0.906 | 8384 0.01262 0.0147 1.165
+3 | 1958 0.002946 0.00257 0.872 | 498 0.0007493 0.00088 1.174
+4 | 125 0.0001881 0.000147 0.782 | 25 0.00003762 0.000041 1.090
+5 | 9 0.00001354 0.000011 0.812 | 0 0.000 0 -
+6 | 0 0.000 0 - | 0 0.000 0 -
+q <= 199 mais perto de 0.2246: q=7 0.2360; q=5 0.1456
+q <= 199 mais perto de 0.1629: q=5 0.1456; q=13 0.1212
+
+Fase 2, excesso = frac / f_pred
+R (21 q) f_pred=1/q: media 1.522 dp 0.036 min 1.485 max 1.652; |media - 1.40| / dp = 3.41
+R (21 q) f_pred=1/(q-1): media 1.485 dp 0.020 min 1.416 max 1.514; |media - 1.40| / dp = 4.20
+N (23 q) f_pred=1/q: media 0.529 dp 0.049 min 0.499 max 0.728; |media - 0.60| / dp = 1.46
+N (23 q) f_pred=1/(q-1): media 0.513 dp 0.018 min 0.496 max 0.582; |media - 0.60| / dp = 4.73
+
+zeros sem traco nenhum (so inertes podem ter q^2-livre; split exigiria o quadrado do produto)
+k=4 N: produto 21505, quadrado 462465025 > teto de Hasse
+k=4 N: primos p <= 1e7 com p = -1 mod 64515 (inertes com 21505 | p+1): 25; pela curva: 25
+k=5 N: candidatos inertes p = 623645m - 1 <= 1e7: 3741869 = 727 * 5147 composto, 7483739 = 19 * 307 * 1283 composto
+
+K_crit(R)/K_crit(N) lidos da tabela da Fase 3 da saida
+ate o primeiro zero: 5/4
+limiar t = 0.00001: 5/4
+limiar t = 0.000011: 5/4
+limiar t = 0.00002: 4/4
+limiar t = 0.000041: 4/4
+limiar t = 0.00005: 4/3
+limiar t = 0.0001: 4/3
+limiar t = 0.000147: 4/3
+limiar t = 0.0002: 3/3
+limiar t = 0.00088: 3/3
+limiar t = 0.001: 3/2
+faixa que da 4/3: 0.000041 < t <= 0.000147
+K_crit pela curva ate o primeiro zero: 5/4

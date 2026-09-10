@@ -59,28 +59,47 @@ não o ter executado). `T-182` foi criada para recuperá-lo e reexecutá-lo.
 
 **Por que parcialmente.**
 
-- *Apoia uma parte.* A saída registra, para `y² = x³ + 7` e 664.579 primos até 10⁷, excesso
-  de divisibilidade `1.40 ± 0.02` para `q` com `(-3/q) = +1` contra `0.60 ± 0.02` para
-  `(-3/q) = -1` (Fase 2). É a assimetria por primo: o **sujeito** do enunciado (a Lei do
-  Ressonador), não o que ele afirma dela ("governa SAT→UNSAT").
+- *Apoia uma parte: o sinal da assimetria, e não pela saída.* A saída registra, para
+  `y² = x³ + 7` e 664.579 primos até 10⁷, excesso de divisibilidade `1.40 ± 0.02` para `q` com
+  `(-3/q) = +1` contra `0.60 ± 0.02` para `(-3/q) = -1` (Fase 2). Os valores não são os da
+  curva: `#E(F_p)` exato nos mesmos 664.579 primos dá excesso médio `1.485` (dp `0.020` entre
+  os 21 `q`) e `0.513` (dp `0.018` entre os 23 `q`) com `f_pred = 1/(q−1)`, ou `1.522` e
+  `0.529` com `f_pred = 1/q`; e nenhum `q ≤ 199` tem as frações `0.2246` e `0.1629` da linha
+  `k = 1` da Fase 3 (as mais próximas são `0.2360` em `q = 7` e `0.1456` em `q = 5`), teste que
+  não depende de supor quais `q` o programa usou (`RC-T-175-r2` achado 1). O que se sustenta é
+  o **sinal**: ressonantes dividem `N_p` mais que não-ressonantes, como a estrutura CM prevê —
+  em primo split um `q` não-ressonante é inerte em `Z[ω]` e só divide `N_p` junto com `q²` (zero
+  exceções para os 23 `q` não-ressonantes ímpares até 199, nos 332.193 primos split até 10⁷).
+  É a assimetria por primo, o **sujeito** do enunciado (a Lei do Ressonador), não o que ele
+  afirma dela ("governa SAT→UNSAT"); e o apoio vem da conta exata, não da saída.
 - *Registrado pela saída, não apoiado: a transição SAT→UNSAT.* A saída dá `K_crit` dos
-  ressonantes maior que o dos não-ressonantes por 1, e os zeros que definem esse `K_crit` têm
-  explicação aritmética não excluída (`RC-T-175` achado 1). Supondo que `q₁…qₖ` são os `k`
+  ressonantes maior que o dos não-ressonantes por 1, e os zeros que definem esse `K_crit` não
+  são lei nem amostra: são aritmética desta curva nesta escala. Supondo que `q₁…qₖ` são os `k`
   menores primos de cada classe, como as listas de exemplo da saída sugerem (ela não diz): o
   zero em `k = 6` é forçado pelo limite de Hasse, porque os produtos `85.276.009` e
   `25.569.445` passam do teto `N_p ≤ p + 1 + 2√p ≈ 10.006.317` para `p ≤ 10⁷`; e o zero em
-  `k = 5` não-ressonante tem contagem esperada entre `0,47` e `0,91` (sobre
-  `664.579 × 0.000041 ≈ 27` primos em `k = 4`, com densidade condicional por `q = 29` de
-  `0,5/29`, `0,60/29` ou `1/30`), com
-  `P(0)` entre `0,40` e `0,63`. Sem reexecução em várias escalas não se separa transição de
-  exaustão amostral.
+  `k = 5` não-ressonante é exato: em primo split um `q` não-ressonante só divide `N_p` com
+  `q²`, o que para `k ≥ 4` passa do teto de Hasse (`21.505² = 462.465.025`); sobram os inertes,
+  com `N_p = p + 1` e `p ≡ −1 (mod 623.645)`, e os dois candidatos até 10⁷ são compostos
+  (`3.741.869 = 727 · 5.147`, `7.483.739 = 19 · 307 · 1.283`). Pela mesma conta, `k = 4`
+  não-ressonante tem exatamente 25 primos na curva, onde a saída dá `0.000041`, isto é, `≈ 27`
+  (`RC-T-175-r2` achado 2).
 - *Não apoia o verbo nem a unificação.* "Governa" afirma causalidade que correlação não
   autoriza (`RC-C-020` achado 3, de pé). A própria saída diz que o `K_crit` que ela mede e o de
   Jacobsthal (`≈ 0.43·π(B)²`, a Frente C) "são medidas de complexidade diferentes". E `OP-305`
   mediu 0 ocorrências de "Ressonador" e de "C-020" na pasta de pesquisa da Frente C.
-- *A saída não é consistente consigo mesma.*
+- *A saída não é consistente com a curva que declara, nem consigo mesma.*
+  - Com a curva: nas nove células não-nulas da Fase 3, supondo os `k` menores `q` de cada
+    classe, os valores diferem dos de `#E(F_p)` exato (os cinco ressonantes de 5 % a 22 % abaixo,
+    os quatro não-ressonantes de 9 % a 17 % acima), e só o padrão de zeros bate, `K_crit` `5/4`
+    inclusive. Nenhum denominador único concilia as duas contas: as razões saída/curva vão de
+    `0,78` a `1,17`. Ou o programa não calcula `#E(F_p)` desta curva, ou mede outra coisa sobre
+    outro conjunto sem dizer (`RC-T-175-r2` achado 1).
   - No número da transição: o "Resultado-Chave" dá `K_crit(R) = 5` e `K_crit(N) = 4`; a tabela
-    de scaling dá `4` e `3` para B = 10M, que é a mesma escala dos Dados Técnicos.
+    de scaling dá `4` e `3` para B = 10M, que é a mesma escala dos Dados Técnicos. A própria
+    tabela da Fase 3 dá os dois pares: `5/4` contando até o primeiro zero, `4/3` com qualquer
+    limiar de fração `t` em `0,000041 < t ≤ 0,000147`. É diferença de definição, legível na
+    saída congelada (`RC-T-175-r2` achado 3); o que a saída não diz é qual limiar a Fase 4 usou.
   - Na fórmula da Fase 2: a "Formulação Precisa" dá `frac(q | N_p) ≈ 1/(q−1)` para ressonante,
     que em `q = 7` vale `1/6 ≈ 0,1667`, e a linha `k = 1` da Fase 3 dá `0.2246` (razão `1,35`);
     no não-ressonante `q = 5`, `1/(q+1) = 0,1667` contra `0.1629`, que bate. A mesma fórmula
@@ -94,12 +113,19 @@ não o ter executado). `T-182` foi criada para recuperá-lo e reexecutá-lo.
     defeito é afirmar "100% de concordância em 46 primos" contando dois que ela mesma não
     classifica.
 
-  Sem o fonte não se distingue definição diferente de erro; o teste que decide é reler ou
-  reexecutar `np_cm_transition.cpp`.
+  O que só o fonte decide é o que o programa calculou — `#E(F_p)` desta curva com algum
+  defeito, ou outra grandeza —, qual limiar a Fase 4 usou e de onde vem a Formulação Precisa.
+  O teste é reler ou reexecutar `np_cm_transition.cpp` e comparar com a conta exata, não com a
+  saída de maio.
 
 Os números deste bloco que não são leitura direta da saída vêm de
 `research/tarefas/T-175/outbox/codigo/medir-rc-t-175.js` (saída em
-`research/tarefas/T-175/outbox/tabelas/medir-rc-t-175.txt`).
+`research/tarefas/T-175/outbox/tabelas/medir-rc-t-175.txt`). Os da curva exata vêm do script
+publicado em `RC-T-175-r2`, reexecutado em `T-175` com saída byte-idêntica à do parecer, e de
+`research/tarefas/T-175/outbox/codigo/conferir-rc-t-175-r2.js` (saída em
+`research/tarefas/T-175/outbox/tabelas/conferir-rc-t-175-r2.txt`), que calcula `#E(F_p)` por
+rota independente da do parecer (símbolo de resto sêxtico, sem ordem de ponto) e confere
+contra força bruta em todos os 9.589 primos `7 < p ≤ 10⁵`.
 
 **Por que não `em_teste` nem `nao_testado`.** Quando esta classificação foi feita, nenhuma
 tarefa executava o programa: `em_teste` afirmaria um teste em curso que não existia. Quando
@@ -111,7 +137,9 @@ a escolha fica exposta ao `revisor-critico`.
 **O que esta classificação não afirma.** O `R2` não foi reavaliado: é saída única, de uma
 configuração (uma curva), sem controle nem modelo nulo, e nunca reproduzida neste projeto.
 Subir o rigor exige reproduzir o programa, e o fonte teria de voltar à árvore de trabalho por
-rota própria.
+rota própria. A conta exata de `#E(F_p)` não é essa reprodução: ela não executa o programa,
+confere a saída contra a curva e sustenta o sinal por conta própria, e por isso não sobe o
+rigor do que a saída registra.
 
 ## Limitações
 

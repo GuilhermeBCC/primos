@@ -41,12 +41,18 @@ reproduzir a evidência declarada, não outra.
   fonte não está no repositório.
 - `apoiado_parcialmente` descreve o que a evidência do bundle mostra. Lendo
   `bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`:
-  - **apoia uma parte.** A Fase 2 registra excesso `1.40 ± 0.02` para `(-3/q) = +1` contra
-    `0.60 ± 0.02` para `(-3/q) = -1` (linhas 18-21), numa curva (`y² = x³ + 7`) e 664.579
-    primos até 10⁷ (linhas 110-111). É a assimetria por primo, o sujeito do enunciado.
+  - **apoia uma parte: o sinal da assimetria, e não pela saída.** A Fase 2 registra excesso
+    `1.40 ± 0.02` para `(-3/q) = +1` contra `0.60 ± 0.02` para `(-3/q) = -1` (linhas 18-21),
+    numa curva (`y² = x³ + 7`) e 664.579 primos até 10⁷ (linhas 110-111). Os valores não são os
+    da curva: `#E(F_p)` exato nos mesmos primos dá `1.485` e `0.513` com `f_pred = 1/(q−1)`, e
+    nenhum `q ≤ 199` tem as frações `0.2246` e `0.1629` da linha `k = 1`. O sinal é o da curva, e
+    é o que se sustenta, pela conta exata (corrigido na segunda reentrega, §10). É a assimetria
+    por primo, o sujeito do enunciado.
   - **registra e não apoia a transição SAT→UNSAT.** As tabelas das Fases 3 e 4 dão `K_crit`
-    maior para os ressonantes, mas os zeros que definem `K_crit` têm explicação aritmética não
-    excluída (corrigido na reentrega, §9: na primeira entrega este item estava em "apoia").
+    maior para os ressonantes, mas os zeros que definem `K_crit` são aritmética desta curva
+    nesta escala: Hasse em `k = 6`, zero exato em `k = 5` não-ressonante (corrigido na
+    reentrega, §9, e na segunda, §10: na primeira entrega este item estava em "apoia", e na
+    reentrega o zero de `k = 5` era tratado como contagem de Poisson).
   - **não apoia o verbo nem a unificação.** "Governa" é causal (`RC-C-020` achado 3, de pé). A
     nota da linha 72-74 da própria saída diz que o `K_crit` medido e o de Jacobsthal "São
     medidas de complexidade diferentes": a Frente C, que o cabeçalho do fonte nomeia, não é o
@@ -63,8 +69,8 @@ manifesto).
 
 | arquivo | mudança | sha256 antes → depois |
 |---|---|---|
-| `research/evidencias/brain/C-020/evidencia.md` | entrega 1: `estado_epistemico: confirmado_no_escopo` → `apoiado_parcialmente`; `atualizado_em` → 2026-09-10; nova seção "Classificação nesta fase", entre "Evidência registrada no legado" e "Limitações". `git diff --stat`: 42 inserções, 2 remoções. Reentrega (§9): só a seção "Classificação nesta fase" muda, `git diff --stat` sobre `59bd0b88`: 49 inserções, 15 remoções | `f35422230ce8…` → `499e873550e2…` (entrega 1) → `e4b78d49d832…` (reentrega); bytes brutos, o arquivo é LF, 0 bytes CR |
-| `research/evidencias/brain/C-020/evidencia.log.md` | entrada 2, `reclassificacao`, origem `T-175`, `digest_depois 499e873550e2`; reentrega: entrada 3, `correcao`, `digest_depois e4b78d49d832` | — |
+| `research/evidencias/brain/C-020/evidencia.md` | entrega 1: `estado_epistemico: confirmado_no_escopo` → `apoiado_parcialmente`; `atualizado_em` → 2026-09-10; nova seção "Classificação nesta fase", entre "Evidência registrada no legado" e "Limitações". `git diff --stat`: 42 inserções, 2 remoções. Reentrega (§9): só a seção "Classificação nesta fase" muda, `git diff --stat` sobre `59bd0b88`: 49 inserções, 15 remoções. Segunda reentrega (§10): de novo só a seção "Classificação nesta fase", `git diff --stat` sobre o HEAD: 45 inserções, 17 remoções | `f35422230ce8…` → `499e873550e2…` (entrega 1) → `e4b78d49d832…` (reentrega) → `b62b1b4ca1ac…` (segunda reentrega); bytes brutos, o arquivo é LF, 0 bytes CR |
+| `research/evidencias/brain/C-020/evidencia.log.md` | entrada 2, `reclassificacao`, origem `T-175`, `digest_depois 499e873550e2`; reentrega: entrada 3, `correcao`, `digest_depois e4b78d49d832`; segunda reentrega: entrada 4, `correcao`, `digest_depois b62b1b4ca1ac` | — |
 
 A entrada de histórico não disparou aviso de digest em `validar.js` (§4, item 1: os três avisos
 são os mesmos da base, nenhum sobre C-020).
@@ -102,7 +108,11 @@ Os três avisos que sobram são alheios e iguais aos da base: `research/migracao
    reexecutar `np_cm_transition.cpp`, ausente. Vira proposta (§8). *Reentrega:* `RC-T-175`
    acrescentou uma terceira leitura, "`K_crit` depende da escala". Ela é compatível com a Fase 4
    (`3/3` em B = 1000, `4/3` em B ≥ 5000), mas não dissolve esta anomalia: `5/4` e `4/3` estão
-   declarados na mesma escala, 10⁷ (linhas 67 e 111). Fica aberta para `T-182`.
+   declarados na mesma escala, 10⁷ (linhas 67 e 111). *Segunda reentrega (§10):* dissolve por
+   definição, e isso se lê na própria tabela da Fase 3 (`RC-T-175-r2` achado 3, medido antes de
+   aplicar): `5/4` contando até o primeiro zero, `4/3` com qualquer limiar de fração `t` em
+   `0,000041 < t ≤ 0,000147`. O que fica para `T-182` é só qual limiar a Fase 4 usou, não se
+   houve erro.
 2. **Contagem de primos.** A linha 23 declara "46 primos testados"; os Dados Técnicos (linhas
    112-113) dão 21 + 23 = 44. *Resolvido na reentrega (§9):* `46 = π(199)`, e os dois que
    sobram são `2` e `3`. O defeito não é de contagem, é contar na concordância dois primos que a
@@ -123,7 +133,9 @@ Os três avisos que sobram são alheios e iguais aos da base: `research/migracao
 
 - **Não executei o programa.** O fonte não está na árvore de trabalho nem no bundle; está no
   histórico git (§2). O que o dossiê diz sobre a saída vem de ler o arquivo congelado no
-  bundle. O único código que rodei é a aritmética de conferência da reentrega (§9).
+  bundle. O código que rodei é a aritmética de conferência da reentrega (§9) e, na segunda
+  reentrega, a conta exata de `#E(F_p)` por duas rotas (§10). Nenhuma das duas executa o
+  programa, e por isso não é reprodução da evidência declarada nem sobe o rigor.
 - **Não reavaliei o `R2`.** É saída única, de uma configuração (uma curva), sem controle nem
   modelo nulo, e nunca reproduzida neste projeto. Pela régua de
   `research/migracao/auditorias/claims-lote1-2026-08-10.md` §2, R2 é "sinal substancial em
@@ -219,3 +231,84 @@ depende da escala", não separa `5/4` de `4/3`, que a saída declara na mesma es
 
 Os três avisos são os mesmos da base (`propriedade.md`, `OP-698`, `RC-T-159-r3`), alheios.
 `RC-T-175` continua `aberta`: fechá-lo não é ato do executor.
+
+## 10. Segunda reentrega — devolução do evento 16
+
+`agente-1` devolveu de novo por defeito formal (item 7, linguagem epistemológica): o dossiê
+listava como apoiado o excesso `1.40 / 0.60` da saída, e `RC-T-175-r2` achado 1 (`maior`, de
+`agente-2`) mediu que os valores da saída não são os da curva que ela declara; os achados 2 e 3
+(`menor`) caem no mesmo trecho. A devolução diz que os textos de conserto do parecer não
+vinculam: medi antes de aplicar, por duas rotas. Nada abaixo reabre a rota 1,
+`apoiado_parcialmente`, `R2` ou `tipo_enunciado`.
+
+### 10.1 O que medi antes de editar
+
+1. **Reexecutei o script do parecer.** Extraído do bloco `js` de `RC-T-175-r2`, com CRLF → LF:
+   sha256 `387cda42b730…`, igual ao publicado. `node rc-t-175-r2.js`, Node v26.7.0, de
+   22:52:20Z a 22:53:46Z (86 s de parede, dividindo a máquina com o item 2), exit 0; saída com
+   sha256 `904cf11dd53f…`, **igual à do parecer**. Rodei fora da outbox: o script chama `main()`
+   sem `require.main === module` e seria recusado pelo portão `CODIGO_SEM_INTERFACE`, e ele já
+   está publicado inteiro no parecer.
+2. **Conferi por uma rota independente da do parecer**, `outbox/codigo/conferir-rc-t-175-r2.js`
+   (sha256 `68dab779968a…`, LF). O parecer escolhe o traço do primo split por ordem de ponto
+   (`[p + 1 − t]P = O`, com Tonelli-Shanks e Cornacchia). O meu não usa nenhum dos três: acha
+   `p = x² + 3y²` por busca direta, normaliza `π` primário (`π ≡ 2 mod 3` em `Z[ω]`) e tira o
+   traço do símbolo de resto sêxtico, `N_p = p + 1 + 2·Re(conj(χ)·π)` com `χ = (28/π)₆`
+   (Ireland e Rosen, cap. 18). Antes de medir, o programa confere `π(10⁶) = 78498`,
+   `π(10⁷) = 664579` e `N_p` por força bruta (contagem direta de `y² = x³ + 7` em `F_p`) em
+   **todos os 9.589 primos `7 < p ≤ 10⁵` (4.783 split), zero divergências**; o parecer conferiu
+   3.242 até 30.000. Rodado com `node codigo/conferir-rc-t-175-r2.js >
+   tabelas/conferir-rc-t-175-r2.txt` às 22:53:39Z, 17,7 s de parede (impresso em `stderr`, fora
+   da tabela, para a tabela ser byte-reprodutível), exit 0; saída em
+   `outbox/tabelas/conferir-rc-t-175-r2.txt` (sha256 `a44159c7efd8…`, LF). A fórmula bateu com a
+   força bruta na primeira execução: nenhuma variante de sinal ou de conjugado foi testada e
+   descartada.
+
+| achado | o que o parecer disse | o que medi | aplicado? |
+|---|---|---|---|
+| 1 | nenhum `q ≤ 199` tem `0.2246` / `0.1629`; médias `1.485` / `0.513` com `1/(q−1)` e `1.522` / `0.529` com `1/q`; nove células diferem, de 5 % a 22 % abaixo (R) e de 9 % a 17 % acima (N); padrão de zeros igual | igual pelas duas rotas: mais próximos `q = 7` com `0.2360` e `q = 5` com `0.1456`; as mesmas médias nos três decimais; razões saída/curva `0,952`, `0,906`, `0,872`, `0,782`, `0,812` (R) e `1,119`, `1,165`, `1,174`, `1,090` (N); `K_crit` da curva até o primeiro zero `5/4`; zero `q` não-ressonante ímpar dividindo `N_p` sem `q²` nos 332.193 primos split até 10⁷ (o parecer conferiu 1.609 até 30.000) | sim. Divergência de detalhe: "quatro desvios ou mais" vale só com `f_pred = 1/(q−1)` (`4,20` e `4,73` dp); com `1/q` são `3,41` (R) e `1,46` (N), mas aí a dp dos N é `0.049`, com máximo `0.728`, e não há platô `0.60 ± 0.02`. O dossiê não cita distância em desvios |
+| 2 | o zero de `k = 5` não-ressonante é exato; `k = 4` dá 25, não 27 | `k = 4` N: 25 pela curva, e 25 **sem traço nenhum**, contando os primos `p ≤ 10⁷` com `p ≡ −1 (mod 64.515)`, isto é, inertes com `21.505 \| p + 1` (o quadrado, `462.465.025`, passa do teto de Hasse); `k = 5`: `3.741.869 = 727 · 5.147` e `7.483.739 = 19 · 307 · 1.283`, compostos | sim. A contagem de Poisson do §9 saiu do dossiê: a aritmética que conferi ali continua certa, o que caiu foi a premissa de que a contagem é aleatória |
+| 3 | `5/4` até o primeiro zero; `4/3` com `0,000041 < t ≤ 0,000147` | a mesma faixa, calculada da tabela da saída congelada: `t = 0,00002` e `t = 0,000041` dão `4/4`; de `0,00005` a `0,000147`, `4/3`; `0,0002` dá `3/3` | sim. A frase final do inventário ficou restrita ao que só o fonte decide |
+
+### 10.2 O que mudou nesta reentrega
+
+- `research/evidencias/brain/C-020/evidencia.md`: só a seção "Classificação nesta fase" (os oito
+  trechos de `git diff -U0` caem entre as linhas 62 e 142; a seção vai da 42 à 143). sha256
+  `e4b78d49d832…` → `b62b1b4ca1ac…` (bytes brutos, 10.578 bytes, 0 bytes CR). "Apoia uma parte"
+  passa a dizer que o apoio é o sinal, pela conta exata, e não os valores da saída; "registrado,
+  não apoiado" troca Poisson por zero exato; o inventário ganha a inconsistência com a curva e a
+  leitura dos dois pares por definição; a nota de fonte cita as duas rotas; "o que esta
+  classificação não afirma" diz que a conta exata não sobe o rigor.
+- `research/evidencias/brain/C-020/evidencia.log.md`: entrada 4, `correcao`, origem `T-175
+  (devolucao do evento 16, RC-T-175-r2)`, `digest_depois b62b1b4ca1ac`.
+- `outbox/resultado.md` (§2, §3, §5 anomalia 1, §6 e esta seção), `outbox/propostas.md`
+  (proposta 3, §10.4), `outbox/codigo/conferir-rc-t-175-r2.js` e
+  `outbox/tabelas/conferir-rc-t-175-r2.txt`, os dois últimos dentro dos padrões opcionais.
+
+### 10.3 Critério de morte, reconferido depois do conserto
+
+| # | comando e hora (UTC) | saída | disparou? |
+|--:|---|---|---|
+| 1 | `node research/ferramentas/validar.js`, 22:56:54Z | `[RESEARCH] PASSOU: 5862 documentos, 5862 IDs, 3 aviso(s)`, exit 0; sem a linha de C-020 | não |
+| 1 | `npm run research:preflight`, 22:57:01Z | `[RESEARCH] PASSOU: 5862 documentos, 5862 IDs, 3 aviso(s)`, exit 0 | não |
+| 2 | `git status --porcelain`, 22:57:09Z | fora da pasta da tarefa, só ` M` nos dois arquivos de C-020 e em `research/rodadas/agente-3/` (escrito pelo `despertar`) | não |
+| 3 | `git show HEAD:<dossiê>` por `execFileSync`, comparado ao arquivo, 22:57:09Z | os cinco `legado_*` iguais; "Estado legado" e "Evidência registrada no legado" iguais; o front matter inteiro igual; de "Limitações" ao fim, igual | não |
+| 4 | idem | `estado_epistemico: apoiado_parcialmente` e `tipo_enunciado: hipotese_experimental`, iguais ao HEAD | não |
+| 5 | idem | `rigor: R2`, igual ao HEAD | não |
+| 6 | idem e `git status` | `originalidade: nao_avaliada` igual; nenhum caminho de `fontes-legadas/` | não |
+
+Os três avisos são os mesmos da base, alheios. `RC-T-175-r2` continua `aberta`: fechá-lo é ato
+do `revisor-critico`, não do executor.
+
+### 10.4 Proposta nova
+
+A saída de maio tem título "C-010, C-011, C-020", e o `REGISTRY` congelado no bundle (linhas
+98-99) dá `C-011` como "K_crit(R)=4, K_crit(N)=3, Δ=1 universal", citando o mesmo
+`np_cm_transition.cpp`. Na curva exata, `4/3` só sai com limiar de fração, e os zeros são
+aritmética. Editar C-010 ou C-011 está fora desta tarefa (critério 2), então vai como
+oportunidade, proposta 3 em `outbox/propostas.md`. Não a julgo.
+
+A resposta do §7 continua valendo. A estrutura desta reentrega também se transfere: uma saída
+legada que declara o objeto que mediu pode ser conferida contra a conta exata desse objeto sem o
+programa que a gerou. É o caso da proposta 3; o risco de falsa analogia é tratar como "medição
+do objeto" uma saída cujo programa pode ter medido outra coisa, e só a conta exata distingue.

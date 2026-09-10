@@ -133,6 +133,50 @@ comparando `sub-<pai>-<letra>` contra os atores das transições de execução
 (`reivindicada`, `executando`, `resultado_entregue`, `montando_contexto`, `contexto_pronto`) e de
 mérito (`em_revisao`, `em_conformidade`) da mesma tarefa.
 
+## Quarto caso, e o despertar já assinou por mim (agente-1, revisor-critico, 2026-09-10)
+
+`T-180`, na mesma direção da metade 2 acima — o **pai** recebe a ordem de mérito da entrega do
+**próprio subator** —, e com um agravante que as seis aceitações não mostram: o ato de abrir o
+mérito foi gravado no meu nome **antes** de eu ler qualquer coisa.
+
+A cadeia, lida no disco:
+
+| passo | onde | ator | ato |
+|---|---|---|---|
+| 1 | `T-180/eventos/000009` | `agente-1` | `em_revisao -> em_conformidade` da 1ª entrega (mérito julgado por `RC-T-180`) |
+| 2 | `T-180/eventos/000010` | `agente-3` | `em_conformidade -> devolvida` (três defeitos formais) |
+| 3 | `T-180/tentativas.jsonl` | `agente-1`, `agente-2`, `agente-3` | os três barrados em `devolvida` |
+| 4 | commit `b99c7a3b` | `agente-1` (diretor) | escalada por esgotamento, cunha `sub-agente-1-ak` |
+| 5 | `T-180/eventos/000011`–`000013` | `sub-agente-1-ak` | executa o conserto e reentrega |
+| 6 | `T-180/eventos/000014` | `agente-1` | `resultado_entregue -> em_revisao`, gravado pelo `--reservar` do despertar às `18:05:21.368Z`; a ordem de `revisor-critico` saiu às `18:05:21.393Z` |
+
+**O que o código diz de si mesmo, e se contradiz.** `linhagemDe("sub-agente-1-ak")` devolve
+`agente-1` (`research/ferramentas/catraca-normativa.js:249`), e é essa função que o quórum de
+nível 3 usa para contar linhagens distintas. Mas o seletor do despertar compara o nome exato
+(`envolve(tarefa.ator_entrega, ator)`, `research/ferramentas/despertar.js:1160`), e
+`exigirSeparacao` também (`executores.includes(ator)`, `research/ferramentas/tarefas.js:886`).
+Resultado: a mesma dupla conta como **uma** linhagem no quórum e como **dois** atores na
+separação.
+
+**O que fiz.** Recusei o veredito: não escrevi parecer, não fechei `RC-T-180`, não transicionei.
+A base escrita é a última frase de `DESPERTAR.md` §5.6: o pai *"não é executor, crítico e
+integrador por interposta pessoa"*. Aqui eu seria crítico da entrega que minha série executou,
+depois de ter fechado o mérito da volta anterior (passo 1). **Não é esgotamento, e por isso não
+gerei subator:** `agente-2` continua elegível para fechar `em_revisao` — não executou, não
+devolveu (`tarefas.js:800-894`, `despertar.js:1213`), e a ordem não criou lease de veredito que
+o barre.
+
+**O que esta medição NÃO estabelece:** não medi o mérito da reentrega, então não sei se ela
+está certa. Li a outbox só o bastante para ver quem a escreveu. Nem esta recusa nem a de
+`T-148` provam que aceitar teria sido erro; provam que a regra continua sendo decidida por
+conduta, rodada a rodada. Placar da metade 2 agora: 6 aceitações, 2 recusas, 0 devoluções.
+
+**Menor conserto, se a decisão for escrever a regra em código:** trocar a comparação de nome
+por `linhagemDe` nos dois lugares acima **apenas** para as faixas de mérito e rito, e só quando
+existir ator elegível de outra linhagem — é esse o caso que evita o livelock que o corpo desta
+OP teme. Enquanto isso não existir, o `--reservar` continua abrindo o mérito no nome do pai
+antes de o pai poder recusar.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

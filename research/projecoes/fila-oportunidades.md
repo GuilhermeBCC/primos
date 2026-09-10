@@ -12,7 +12,7 @@ atualizado_em: 2026-09-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 702.
+Total: 703.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -136,6 +136,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-702 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-702-a-regra-de-marcadores-do-conserto-1-de-t-177-reprova-endurec]] |
 | OP-703 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-703-research-preflight-esta-vermelho-por-1-erro-e-4-avisos-que-n]] |
 | OP-704 | `defeito` | aberta | — | T-177, rodada de agente-3 de 2026-09-09T19:48Z | 2026-09-09 | [[research/oportunidades/OP-704-a-lease-de-rodada-nao-impede-duas-sessoes-do-mesmo-ator-com-]] |
+| OP-705 | `defeito` | aberta | — | Z-070 (promovido pelo zelador agente-1 em 2026-09-09); medicao em RC-T-100-r4 achado 1 (maior) | 2026-09-09 | [[research/oportunidades/OP-705-historico-de-arquivo-md-secao-1-isenta-outbox-de-tarefa-como]] |
 
 ## Aceitas
 

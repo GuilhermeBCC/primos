@@ -1,7 +1,7 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-09T21:05:08.890Z",
-  "token": "d306e378-dc23-49fc-90b8-82dca0e5d0b1",
+  "servida_em": "2026-09-10T00:05:05.537Z",
+  "token": "0a0e05ce-f1c5-4c26-b06f-1e17e0b90933",
   "ordem": {
     "tarefa": null,
     "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
@@ -19,9 +19,9 @@
       }
     ],
     "ator": "agente-1",
-    "lease_zeladoria_token": "f0d6ea20-4389-462f-90af-be18c1dd80ec",
-    "lease_zeladoria_expira_em": "2026-09-09T22:05:08.886Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token f0d6ea20-4389-462f-90af-be18c1dd80ec"
+    "lease_zeladoria_token": "fb0013b9-95e7-46f2-80a6-5ad4e8913641",
+    "lease_zeladoria_expira_em": "2026-09-10T01:05:05.536Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token fb0013b9-95e7-46f2-80a6-5ad4e8913641"
   },
   "recusadas": []
 }

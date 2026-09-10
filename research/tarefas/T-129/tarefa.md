@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-129
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se mais da metade dos 69 tiver evidencia propria ja produzida, a estimativa de T-126 vale e a migracao e trabalho de redacao; se a maioria depender de reexecutar artefato legado nunca rodado nesta camada, entao completar dossie e trabalho de EXECUCAO e o plano da migracao muda de natureza — os dois desfechos sao resultado e nenhum e falha.
 criado_em: 2026-08-31T21:29:23.601Z
-atualizado_em: 2026-09-10T21:09:07.698Z
+atualizado_em: 2026-09-10T21:30:24.353Z
 ---
 
 # T-129 — contar quantos dos 69 dossies restantes tem evidencia propria ja produzida nesta camada, antes de dimensionar o resto…

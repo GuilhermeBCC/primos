@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: RC-T-091 (parecer de merito de T-091), medido por grep no fonte congelado do bundle
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-091/bundle/prova-contexto.md@4018baef3254
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-329 — m2_ec_fast.cpp:159 declara corn_ok e corn_fail e nunca os incrementa nem os imprime: o contador de falha cuja ausencia OP-288 registrou foi comecado e abandonado
@@ -104,4 +104,16 @@ Não é duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, bloqueada por razão real. Conferi de novo: `grep -n "corn_ok\|corn_fail"`
+em `m2_ec_fast.cpp` continua devolvendo só a linha `159`, em `fontes-legadas/brain/codigo/…` e
+no bundle congelado de `T-091` — o defeito segue de pé e a leitura do achado está correta.
+
+O conserto que o próprio achado descreve (remover as duas declarações mortas, ou ligá-las ao
+caminho de falha de `cornacchia`) exige editar `m2_ec_fast.cpp`, e as únicas cópias existentes
+do arquivo são: (1) `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp`
+— escrita reservada ao dono por `PAPEIS.md` §7 ("escrita em `legacy/`"); e (2) as cópias
+congeladas dentro de `research/tarefas/*/bundle/arquivos/legacy/…` — imutáveis por construção
+(`research/governanca/protocolos/historico-de-arquivo.md` §1, `bundle/` é isento e não se
+reescreve). Não existe hoje uma terceira cópia editável em `research/` fora de bundle. O
+achado é correto e o conserto de código é real, mas nenhuma superfície que este papel pode
+escrever contém o arquivo a corrigir.

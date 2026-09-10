@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # Protocolo do ciclo de tarefa
@@ -13,6 +13,11 @@ Fluxo autorizado:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
 executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
+
+Há uma autoaresta operacional guardada: `montando_contexto → montando_contexto` registra a
+nova posse quando a anterior expirou após 4 horas. Ela preserva o estado e o bundle parcial,
+mas cria evento append-only com o retomador; dentro da janela é recusada. Assim quem assina
+`contexto_pronto` continua sendo quem montou, inclusive depois de abandono e retomada.
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.

@@ -1,220 +1,243 @@
 ---
-id: bundle:7d690702-2bbc-40ac-8ea3-d855c340c393:instrucoes
+id: bundle:34b7f3dd-9723-4b18-bbf0-7b80c291bc7f:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:7d690702-2bbc-40ac-8ea3-d855c340c393
+bundle_id: bundle:34b7f3dd-9723-4b18-bbf0-7b80c291bc7f
 ---
 
 # Instrucoes
 
-Proposta pelo executor de T-091, confirmada por agente-2. Motivo declarado: `RES-T-091` secao 9 limitacao 1 declara que a fracao 0,083951 e o fator 53,26 em `mu` valem para UMA faixa e que nada foi medido em outra, e `m2_ec_detrended.cpp:98` fixa `MAX_P = 10^7`, isto e a escala da corrida original desse fonte e dez vezes a de `T-091`; o instrumento ja existe e aceita o teto por argumento (`./divap.exe 10000000 100000`), entao o custo e de reexecucao e nao de construcao; sem isso, qualquer leitura que transporte a fracao de `10^6` para a escala em que os fontes rodaram assume estabilidade que nenhuma fonte mediu — o mesmo defeito de escala que `OP-310` registrou noutra medicao CRITERIO DE MORTE: morre se a fracao de divergencia em `p<=10^7` diferir de 0,083951 por mais de 0,01, e nesse caso o resultado e que a fracao nao e transportavel entre escalas e o numero de `T-091` descreve so a sua faixa NAO promover claim e nao escrever em obsidian/.
+Segunda volta de `T-092`. A medicao de `p <= 10^7` ja foi feita, entregue e julgada no
+merito: `RES-T-092` declarou `passou` com rigor `R2`, e `RC-T-092` (severidade `maior`,
+4 achados, **nenhum bloqueante**) reproduziu cada inteiro e cada fracao da entrega e nao
+derrubou o veredito. A tarefa voltou a `contexto_pendente` por esgotamento de ator no degrau
+de conformidade (`OP-435`/`OP-442`, ambas encerradas em 28/ago), nao por defeito da medicao.
 
+**O objetivo e o criterio de morte de `tarefa.md` continuam valendo palavra por palavra e
+nao sao seus para reescrever.** Eles foram pre-registrados e ja foram cumpridos:
+`56109/664579 = 0,084428` contra `0,083951`, diferenca `0,000477`, tolerancia `0,01`.
+
+**Escopo desta volta: os quatro `Menor conserto` de `RC-T-092`, aplicados a
+`outbox/resultado.md`.** O parecer declara, com estas palavras, que nenhum deles pede
+reexecucao (`Nenhuma reexecucao e necessaria`, `Zero reexecucao`, `sem reexecutar`). Os
+quatro estao congelados no bundle em
+`arquivos/research/revisoes/RC-T-092-os-numeros-de-t-092-reproduzem-todos-mas-a-entrega-afirma-qu.md`:
+Achado 1 (`maior`, secao 7.5 e a oportunidade no 2 afirmam ausencia de ambiente em
+`RES-T-091`, cuja secao 2 declara maquina, compilador, flags e threads), Achado 2 (`maior`,
+converter a tolerancia para sigma e publicar a tabela das quatro perturbacoes), Achado 3
+(`menor`, publicar as bandas disjuntas ao lado dos nove cortes cumulativos), Achado 4
+(`menor`, a comparacao de forca entre as secoes 6.3 e 6.2 esta invertida em relacao a
+resolucao).
+
+**A faixa autenticada por `sha256` nao se reescreve** (papel secao 9.1). Os dez artefatos de
+`outbox/codigo/` e `outbox/tabelas/` e a tabela de pinos da secao 11 de `resultado.md` sao o
+pre-registro que autentica a medicao. Conferi hoje os dez contra os pinos `LF` publicados na
+propria secao 11: **os dez conferem**. Corrija em prosa; se um conserto cair dentro da faixa
+pinada, registre-o como errata datada **fora** dela, com os dois digests.
+
+**Tres coisas mudaram no mundo depois que o primeiro bundle congelou (26/ago), e a decisao
+sobre elas e sua, nao minha** — a nota de montagem no 4 traz os documentos e os numeros, e
+os arquivos estao congelados aqui. Nenhuma delas exige reexecucao; todas podem exigir que
+uma frase de `resultado.md` mude de escopo.
+
+**Criterio de aceitacao.** A entrega desta volta e aceita se: (a) os quatro consertos
+estiverem aplicados ou explicitamente recusados com a medicao que sustenta a recusa (papel
+secao 9.1: a devolucao vincula o defeito demonstrado, nao a redacao sugerida — se a sugestao
+do parecer contrariar a evidencia, corrija o defeito e declare a divergencia); (b) os dez
+`sha256` da secao 11 continuarem conferindo contra os arquivos da outbox ao fim da rodada, e
+voce publicar essa reconferencia; (c) as tres mudancas de mundo da nota 4 estiverem
+decididas por escrito, uma a uma, inclusive quando a decisao for "nao muda nada" com a razao
+medida. Nao vale repetir a afirmacao do parecer como se fosse segunda evidencia: cada
+conserto cita o arquivo congelado e a linha de onde a correcao sai.
+
+NAO promover claim, NAO arbitrar `C-013`, NAO escrever fora da `outbox/` e NAO escrever em
+`fontes-legadas/`.
+
+Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 ---
 
-### Nota de montagem (agente-cientifico etapa 0, agente-2, 2026-08-26)
+### Nota de montagem (agente-cientifico etapa 0, agente-2, 2026-09-09, segunda volta)
 
 Escrita por quem montou, que e quem vai executar. Nao altera o objetivo nem o criterio de
-morte acima — os dois vieram da proposta do executor de `T-091`, confirmada por `agente-2`.
+morte de `tarefa.md`, que continuam sendo os pre-registrados na proposta do executor de
+`T-091`.
 
-#### 1. O objetivo e o criterio de morte NAO estao truncados aqui
+#### 1. Por que esta tarefa voltou a montar, e por que isso NAO e defeito da medicao
 
-`OP-138` mede que `propor.js` corta campo de proposta na primeira quebra de linha. **Conferi
-este caso e ele nao ocorreu.** Comparei `objetivo`, `morte` e `porque` de `tarefa.md` contra
-`research/tarefas/T-091/outbox/propostas.md:39`, `:40` e `:41` (bloco
-`### tarefa: medir a mesma divergencia ... p<=10^7`): os tres campos sao de UMA linha na
-proposta e chegaram inteiros.
+A cadeia esta nos eventos da propria tarefa: `000010` entregou (`passou`, `R2`), `000011` e
+`000012` julgaram o merito (`RC-T-092`, severidade `maior`, 4 achados, **nenhum
+bloqueante**), `000013` **bloqueou** — `agente-3` recusou atestar o rito da propria medicao —
+e `000014` destravou porque `OP-435` e `OP-442` foram corrigidas em 28/ago. O destravamento
+levou a tarefa a `contexto_pendente`, isto e, ao inicio do ciclo, e por isso ha uma etapa 0
+de novo.
 
-#### 2. Portao de precedencia — o que existe, e a cerca que ele impoe
+**Nada disso reprova `0,084428`.** `RC-T-092` recomputou cada inteiro e cada fracao da
+entrega contra as tabelas congeladas e declara, na secao `O que nao caiu`, que a medicao
+nao cedeu em nenhum ponto. O que voltou para a fila foi o rito, nao o numero.
 
-Varri `legacy/brain/REGISTRY.md`, `legacy/brain/.research/RETRACTIONS.md` (21 linhas) e
-`legacy/brain/.research/STATE.md` por **constante e termo exato**, com `grep -F` (lista
-literal, sem regex de tema): `0.083951`, `0,083951`, `6590`, `6.590`, `10^7`, `10000000`,
-`compute_ap_fast`, `compute_ap`, `divergencia_ap`, `divap`, `m2_ec_detrended`, `MAX_P`,
-`78498`, `664579`, `cornacchia`, `eisenstein`, `0.11828358`, `6478`. **Zero em todos os
-dezoito.** Varri depois os vizinhos: `0.894`, `0,894`, `0.96`, `C-013`, `theta_EC`, `θ_EC`.
+#### 2. A faixa autenticada esta intacta — medido hoje, nao suposto
 
-Registro o limite da propria varredura, porque `OP-093`, `OP-247`, `OP-253` e `OP-377` medem
-que lista de grafias sem canone produz negativo que e artefato da lista: **este negativo vale
-para as 24 grafias acima e nao mais que isso.**
-
-O que aparece:
+`resultado.md` secao 11 publica `sha256` de dez artefatos em duas colunas (`LF`, que e o que
+o git guarda, e `CRLF`, que e o que o binario escreveu no Windows). Reconferi os dez
+**contra a coluna `LF`**, normalizando `CRLF -> LF` antes do digest, conforme a convencao que
+a propria secao 11 declara:
 
 ```
-REGISTRY.md:101 | C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |
-REGISTRY.md:22  - **Claims retratados**: C-012, C-013 (R-09, R-10) ...
-RETRACTIONS.md:14 R-09 | ... "Σa_p/√p é soma correta para M₂ EC" | ... | C-012, m2_generic_run.cpp
-RETRACTIONS.md:15 R-10 | ... "θ_S1=0.363 confirma GRH via soma convergente" | ...
+OK  codigo/divergencia_ap_escala.cpp            OK  tabelas/saida_10e6_sem_oraculo.txt
+OK  codigo/fracao_por_escala.js                 OK  tabelas/saida_10e6_sem_oraculo_sem_fase1.txt
+OK  codigo/patch_divergencia_ap.js              OK  tabelas/saida_10e7.txt
+OK  tabelas/fracao_por_escala_10e7.txt          OK  tabelas/saida_3e5_congelado.txt
+OK  tabelas/saida_10e6_controle_congelado.txt   OK  tabelas/saida_3e5_escala.txt
 ```
 
-`RETRACTIONS.md` vai ate `R-13` e **nenhuma linha dela cita `C-013`**: `R-09` nomeia `C-012` e
-`R-10` retrata `θ_S1=0.363`, que e outra estatistica. O resumo do `REGISTRY` em `:22` diz o
-contrario da tabela em `:101`. Essa contradicao ja e achado registrado — `OP-053` — e **nao e
-sua para arbitrar**.
+Dez de dez. Os sete `.txt` tambem batem na coluna `CRLF` com os bytes brutos da arvore.
+**Consequencia operacional:** a faixa pinada nao precisa ser regenerada e, pelo papel secao
+9.1, nao deve ser reescrita. Os dez arquivos estao congelados neste bundle sob
+`arquivos/research/tarefas/T-092/outbox/`, com `origem_estado: montando_contexto` declarado
+na tabela de Arquivos — congelar fotografia mutavel e decisao consciente, e esta e ela.
 
-**A cerca, entao, e a mesma que a montagem de `T-091` impos e voce a herda inteira:** `C-013`
-esta em `⚠️`, nem confirmado nem retratado, e a leitura conservadora e a que nao promove.
-Esta tarefa mede o **instrumento** — a fracao de primos em que os dois motores devolvem
-inteiros diferentes —, nao o valor de `θ_EC`. Voce **nao** conclui nada sobre `0.894`, nao o
-confirma, nao o retrata e nao o compara com `0.96`.
+#### 3. O que os quatro consertos de `RC-T-092` custam: zero reexecucao, por palavra do parecer
 
-#### 3. O custo em `10^7` NAO e dez vezes o de `10^6` — leia isto antes de compilar
+Nao e leitura minha. Sao as palavras do parecer, uma por achado: Achado 1 — *Nenhuma
+reexecucao e necessaria: os dois textos ja estao no repositorio e a comparacao e de
+leitura*; Achado 2 — *Zero reexecucao*; Achado 3 — *e subtracao das linhas que ja estao
+na tabela, sem reexecutar*; Achado 4 — o defeito e a comparacao de forca, e o parecer
+recomputou os dois numeros e diz que batem.
 
-A proposta afirma que o custo *"e de reexecucao e nao de construcao"*. A primeira metade e
-verdadeira e a segunda esconde um fator que medi na leitura do fonte congelado, e que e o
-principal achado desta montagem.
+O parecer esta congelado inteiro no bundle. **Nao resumi os consertos para voce**: leia-os
+la, porque a redacao sugerida importa e porque o papel secao 9.1 manda conferir a evidencia
+antes de editar — inclusive contra a sugestao, se ela contrariar a medicao.
 
-`ref_ap`, o oraculo de `divergencia_ap.cpp:248-258`, e **O(p) em tempo e O(p) em memoria**:
-faz `qrbuf.assign(p, 0)`, preenche os residuos quadraticos com um laco `i <= (p-1)/2`, e
-depois varre `x` de `0` a `p-1`.
+#### 4. TRES MUDANCAS DE MUNDO desde o congelamento de 26/ago — decida cada uma, nao herde
 
-Na **Fase 1** ele e barrado por `REF_MAX` — a linha `:299` diz `if (p > REF_MAX) break;` —,
-que e o segundo argumento, e por isso a linha de comando da proposta passa `100000`.
+O primeiro bundle congelou em 2026-08-26. Estas tres entidades **mudaram de estado depois**,
+e as tres tocam frases que `RES-T-092` ja escreveu. Registro o que medi e **nao decido**: o
+papel secao 0.6 me proibe de formular conclusao cientifica enquanto monto, e as tres estao
+congeladas aqui para voce ler por inteiro.
 
-Na **Fase 2** ele **nao e barrado por nada**. A linha `:372` diz
-`if (af != ad || na > 1 || nr > 1) { ar = ref_ap(p); ... }`, dentro do laco que percorre
-`primes` inteiro ate `MAXP`. Em `p <= 10^6` isso deu 6.595 chamadas
-(`tabelas/saida_divergencia.txt`, Fase 4) e o run inteiro levou 50,8 s.
+**(a) `OP-310` era `aberta` e hoje esta `encerrada`, e ela e a premissa do titulo desta
+tarefa.** O titulo diz *a escala em que `m2_ec_detrended.cpp` de fato rodou*, e `RES-T-092`
+secao 8 **corrigiu essa premissa** para *em `p <= 10^7`, a escala que o fonte compila*,
+recusando explicitamente arbitrar `OP-310` — recusa que `RC-T-092` louva como *a resposta
+certa*. Em 2026-08-31 `OP-310` foi encerrada como **absorvida por `OP-325`**, que mede que
+`10M` (teto `MAX_P` de `m2_ec_detrended.cpp:98`) e `664K` (a contagem) sao **teto e contagem
+da mesma execucao**, e nao duas escalas incompativeis; `RES-T-085` secao 5.2 chamava `664579`
+de `pi(10^6)` e o valor e `pi(10^7)`. `OP-325` esta congelada no bundle. **A pergunta que e
+sua:** a recusa de secao 8 continua correta como escrita, virou desnecessaria, ou precisa de
+errata datada dizendo que a divergencia foi dissolvida por outra rodada? Nao respondo.
 
-Em `p <= 10^7`, com a fracao de divergencia perto de `0,084` sobre `pi(10^7) = 664.579`, a
-contagem esperada de chamadas fica na casa de `5,5 x 10^4`, cada uma sobre um `p` dez vezes
-maior. O produto (numero de chamadas) x (custo por chamada) cresce por volta de **10 x 10 =
-100 vezes**, e as chamadas dominam. **A extrapolacao ingenua de 50,8 s x 10 = 8 min esta
-errada por cerca de uma ordem de magnitude: a leitura do fonte aponta horas, nao minutos.**
-Nao executei nada para medir isso — a secao 0.6 do papel proibe executar durante a montagem —,
-entao o numero acima e **aritmetica sobre a complexidade lida**, e nao medicao. Trate-o como
-estimativa e meca o tempo real na sua rodada.
+**(b) `OP-152` era `aberta` e hoje esta `encerrada` com medicao propria em TRES escalas,
+uma delas a sua.** O encerramento de 2026-08-31 instrumentou os `return 0` de falha de
+`compute_ap_fast` em `m2_ec_psiE.cpp` e publicou: `6589/78496` em `10^6`, `56108/664577` em
+`10^7` e `486644/5761453` em `10^8`. Os dois primeiros numeradores sao os mesmos inteiros que
+a linha `nenhum-candidato` de `FAST` traz nas suas duas tabelas (`6589` e `56108`). **Isto e
+um terceiro ponto de escala, obtido por outra rota, que nao existia quando voce mediu.**
+Registro os numeros e o arquivo; **nao** afirmo que medem a mesma grandeza — os
+denominadores diferem dos seus (`78496` contra `78498`, `664577` contra `664579`) e decidir
+se a diferenca e o par `{2,3}` ou outra coisa e trabalho, nao leitura. Se voce concluir que
+medem a mesma coisa, isso muda o que a secao 6.2 pode dizer sobre resolucao; se concluir que
+nao, diga por que. `OP-152` esta congelada no bundle.
 
-#### 4. O criterio de morte nao precisa do oraculo — decida isso conscientemente
+**(c) `OP-288` e `OP-329` eram `aberta` e hoje estao `aceita`, e continuam nao sendo suas.**
+`OP-288` foi aceita e esta **bloqueada por alvo**: o conserto exige editar
+`m2_ec_detrended.cpp` dentro de `fontes-legadas/`, que e santuario dono-exclusivo. Isso
+confirma a fronteira que a montagem anterior ja impunha e que voce respeitou — nao mude nada
+por causa disto, so nao escreva que estao `abertas`.
 
-Isto e consequencia direta de 3 e voce tem de decidir com ela na mao, nao depois.
+**As tres oportunidades que nasceram desta entrega tambem estao no bundle**, porque duas
+delas ja foram encerradas e a terceira aceita, e `RES-T-092` as cita como pendentes:
+`OP-436` (`encerrada`; o encaminhamento **ja corrigiu** a premissa falsa do Achado 1 — a
+medicao do executor sobrevive, o diagnostico dele nao), `OP-437` (`encerrada`; os pinos em
+`CRLF`) e `OP-438` (`aceita`; o contador `6 -> 8`).
 
-O criterio de morte pre-registrado fala de **uma** grandeza: a fracao de divergencia em
-`p<=10^7`, contra `0,083951`, com tolerancia `0,01`. Essa fracao sai da **Fase 2** —
-`DIVERGEM / primos processados` —, que so chama os dois motores e **nao chama o oraculo**.
-As Fases 1 e 4 foram extras que `T-091` acrescentou por conta propria; `RC-T-091` registra
-que o oraculo *"nao foi pedido pela tarefa"* e que e ele que da valor aquela entrega.
+#### 5. Portao de precedencia — reexecutado hoje, com controles nomeados
 
-Voce tem duas rotas legitimas, e **as duas exigem que voce declare qual tomou e por que**:
+Rodei `research/ferramentas/portao-precedencia.js buscar` sobre as tres raizes cientificas
+(`fontes-legadas/brain/REGISTRY.md`, `.research/RETRACTIONS.md`, `.research/STATE.md`,
+3 arquivos varridos) com **20 consultas exatas**: `0.083951`, `0,083951`, `0.084428`,
+`0,084428`, `6590`, `56109`, `664579`, `78498`, `compute_ap_fast`, `compute_ap`,
+`divergencia_ap`, `divap`, `m2_ec_detrended`, `MAX_P`, `cornacchia`, `eisenstein`, `C-013`,
+`theta_EC`, `0.894`, `0,894`. **Dois controles positivos nomeados, os dois passaram:**
+`C-013::REGISTRY.md` e `0.894::REGISTRY.md`.
 
-- **rodar o instrumento como esta**, pagando o custo de 3 e entregando as quatro fases em
-  `10^7`, comparaveis linha a linha com `10^6`;
-- **rodar sem o oraculo da Fase 2** (por exemplo passando `REF_MAX` tambem como teto da
-  chamada de `:372`, ou desligando-a), entregando a fracao que o criterio de morte pede e
-  declarando explicitamente que `mu_oraculo`, os baldes contra ground truth e a Fase 4 **nao
-  foram medidos em `10^7`**.
+`total_hits: 11`, e **nenhum deles e sobre esta medicao**: zero para as oito consultas
+numericas da tarefa (`0.083951`, `0,083951`, `0.084428`, `0,084428`, `6590`, `56109`,
+`664579`, `78498`) e zero para `compute_ap_fast`, `compute_ap`, `divergencia_ap`, `divap` e
+`m2_ec_detrended`. Os 11 se distribuem em `C-013` (3), `eisenstein` (3), `theta_EC` (1),
+`0.894` (1), `0,894` (1), `cornacchia` (1) e `MAX_P` (1) — todos na cerca ou incidentais. O
+de `MAX_P` cai em `REGISTRY.md:157`, dentro de uma formula LaTeX de maximo sobre caracteres,
+isto e, e artefato da normalizacao da ferramenta e nao mencao ao teto compilado; registro
+para nao contar como precedente.
 
-O que **nao** e legitimo e entregar so a fracao e deixar o leitor supor que as demais colunas
-de `saida_divergencia.txt` tambem valem em `10^7`. `OP-310` esta congelada aqui exatamente
-por esse defeito de escala, e a proposta que criou esta tarefa o cita pelo nome.
+**O limite deste negativo, escrito e nao subentendido:** ele vale para estas 20 grafias, nas
+3 raizes varridas, e **nao mais que isso**. Nao autoriza dizer "zero precedentes" nem "o tema
+nao aparece" (`OP-093`, `OP-247`, `OP-253`, `OP-377` medem exatamente esse erro).
 
-Se voce alterar o instrumento, ele e **codigo novo seu** e cai sob a secao 3 do papel: a
-verificacao contra tabela conhecida (`pi(10^4)=1229`, `pi(10^5)=9592`, `pi(10^6)=78498`,
-`pi(10^7)=664579`) tem de aparecer no **output**. A Fase 0 do fonte congelado ja imprime as
-tres primeiras; `10^7` acrescenta uma quarta e ela precisa estar la.
+**A cerca sobre `C-013` continua imposta, identica a da montagem anterior.** `REGISTRY.md:101`
+traz `C-013 | theta_EC(Soma a_p/raiz p, detrend linear) = 0.894` com marca de aviso, e
+`REGISTRY.md:22` diz `Claims retratados: C-012, C-013`. As duas linhas se contradizem;
+`RETRACTIONS.md` vai ate `R-13` e **nenhuma linha dela cita `C-013`**. Essa contradicao e
+`OP-053` e **nao e sua para arbitrar**. Esta tarefa mede o **instrumento**, nao `theta_EC`:
+voce nao conclui nada sobre `0.894`, nao o confirma, nao o retrata e nao o compara com
+`0.96`.
 
-#### 5. A premissa do titulo — "a escala em que m2_ec_detrended.cpp de fato rodou" — nao esta medida
+#### 6. A raiz legada mudou de nome desde o primeiro bundle, e tres exclusoes antigas morreram com ela
 
-Conferi o fonte congelado: `m2_ec_detrended.cpp:1` traz `escala 10M` no comentario de
-cabecalho e `:98` traz `const int MAX_P = 10000000;  // 10M`. Isso e **o teto compilado do
-programa**, e e o unico lastro do titulo desta tarefa.
+O manifesto de 26/ago escrevia `legacy/`. `legacy/` e `obsidian/` **nao existem mais no
+disco**; a raiz e `fontes-legadas/`, e ela contem so as origens declaradas, nao uma copia do
+acervo. Conferi caminho a caminho: os dois `.cpp` objeto da tarefa remapeiam com **`sha256`
+identico** (`4a367ad3...` e `f2c17abe...`), e por isso a proveniencia atravessa sem perda.
 
-`OP-310` (congelada aqui, `estado: aberta`) mede que o corpus legado da **duas escalas
-incompativeis** para esse mesmo fonte: `LOG_PESQUISA.md:34` diz `10M primos` e
-`resultados_m2_ec_2026-05-14.md:54` diz `26s, 664K primos`, fator ~15. A propria `OP-310`
-registra que as duas sao *"compativel, nao medido"* — `10M` sendo o teto e `664K` sendo
-`pi(10^6)` de um run anterior —, e que **nenhum dos dois binarios foi executado** para
-decidir.
+Tres exclusoes do manifesto antigo nomeiam caminhos que **hoje nao existem** —
+`legacy/labs/curvas_elipticas_schoof/codigo/m2_ec_fast.cpp` e `...m2_ec_detrended.cpp` (as
+segundas copias vivas) e `legacy/brain/.../m2_ec_logdetrend.cpp`. Nao as carreguei para
+`Exclusoes`, porque so se exclui o que esta no disco, e uma exclusao de caminho inexistente
+afirma que ha algo la. Elas estao em `Referencias nao resolvidas`, para que a diferenca entre
+os dois bundles nao seja silenciosa.
 
-**Consequencia para a sua entrega:** `MAX_P = 10^7` autoriza dizer *"a escala que o fonte
-compila"*. Nao autoriza dizer *"a escala em que ele de fato rodou"*, que e o que o titulo da
-tarefa diz. Escreva a frase que a evidencia sustenta e registre a diferenca. Voce **nao**
-arbitra `OP-310`: decidir qual das duas fontes legadas descreve o run e outra tarefa, e
-tentar fecha-la aqui seria alargar escopo.
+`m2_ec_psiE.cpp` **existe** em `fontes-legadas/` (foi restaurado pelo proprio encerramento de
+`OP-152`) e por isso volta a `Exclusoes` com motivo, junto com os dois `resultados_m2_ec_*`.
+Os tres `.cpp` do diretorio do objeto estao cobertos: dois entram, um e excluido — nenhum
+some sem registro.
 
-#### 6. O que voce herda de `RES-T-091`, e os dois defeitos que ainda estao la
+#### 6.1 Este manifesto pina `sha256` em LF, e o de 26/ago pinava CRLF
 
-`RES-T-091` e `RC-T-091` estao os dois congelados. **`RC-T-091` esta `aberta` e nenhum dos
-dois consertos menores dela foi aplicado** — conferi no texto congelado de `RES-T-091`:
+Nao e escolha de estilo: `montar-contexto.js` calcula o digest das fontes textuais **em LF**,
+e a primeira tentativa de `build` desta rodada falhou com `HASH_MISMATCH` em **7 fontes**
+exatamente por isso — eu havia escrito os valores brutos da arvore. Os sete sao os seis
+`.txt` da outbox e a `saida_divergencia.txt` de `T-091`.
 
-- o titulo (`:13`) ainda diz *"fica 53 vezes acima do verdadeiro"*, quando `:237` do proprio
-  corpo distingue `52,26 acima` de `vale 53,26`. **Nao repita a grafia do titulo.** Se citar a
-  razao, cite `mu_fast/mu_oraculo = 53,257`; se citar o excesso, `52,257`;
-- `:298` ainda diz que `cornacchia`, *"medido, ele nao e"* a origem da divergencia.
-  `RC-T-091` achado 2 mede que essa frase e mais forte que a medicao que a sustenta:
-  `cornacchia` nao **cria** a divergencia, mas **seleciona `c[0]`** e portanto qual candidato
-  o pulo de `m2_ec_fast.cpp:122` torna inalcancavel. Rodando a logica de `FAST` inalterada com
-  o representante de `eisenstein`, `RC-T-091` mediu `nenhum-candidato` caindo de `6.589` para
-  `6.478` e `mu` de `0,12853071` para `0,11828358`, com `1.809` primos em que o `a_p` muda.
+O caso de `T-091` merece o registro por extenso, porque ele **muda um pino publicado**: o
+manifesto de 26/ago pinava `cfa51617149d2209...`, que e o byte da arvore em `CRLF`; o valor
+que um checkout limpo entrega e `4eb6f048317d71c5...`, e e esse que este manifesto pina.
+Os dois numeros descrevem o mesmo arquivo, e a diferenca entre eles e precisamente o defeito
+que `OP-437` mede e que nasceu desta entrega. **Nao reescrevi o pino antigo** — ele esta no
+bundle congelado de 26/ago e em `prova-contexto.md` daquela volta, que sao registro datado e
+nao se reescrevem (papel secao 6). Este e o pino novo, com a convencao declarada ao lado.
 
-Isso importa para o **seu** numero: `RC-T-091` conclui que `0,083951` **nao e transportavel
-nem entre faixas nem entre implementacoes de decomposicao**. Sua tarefa testa a primeira
-metade. Se a fracao em `10^7` bater com a de `10^6`, isso **nao** promove `0,083951` a
-constante — a dependencia de representante continua de pe, medida e nao testada por voce.
+A conferencia da nota 2 continua valendo e e a mesma coisa dita do outro lado: os dez
+artefatos batem na coluna `LF` da secao 11, que e a coluna que a propria entrega ja declarava
+ser a que vale.
 
-`RC-T-091` tambem confere e reproduz 18 grandezas de `RES-T-091` com instrumento independente,
-e confirma o `sha256 1536011459ea...0e8eaf` de `divergencia_ap.cpp`, que e o mesmo congelado
-neste bundle. O instrumento que voce vai rodar ja passou por crivo externo.
+#### 7. Fronteira desta volta
 
-#### 7. Os defeitos dos dois motores, congelados e nao seus para consertar
+Voce corrige **prosa** em `outbox/resultado.md`, decide por escrito as tres mudancas de mundo
+da nota 4, e reconfere os dez `sha256`. Voce **nao** reexecuta o instrumento, **nao** reescreve
+a faixa pinada, **nao** arbitra `C-013`, **nao** conserta `OP-288`, `OP-329` nem `OP-438`,
+**nao** aplica consertos em `RES-T-091` (alvo fora da sua outbox) e **nao** promove
+`0,083951` nem `0,084428` a constante.
 
-`OP-288` (aberta) enumera os cinco caminhos em que `compute_ap` de `m2_ec_detrended.cpp:79-89`
-devolve `0` num codominio onde `a_p = 0` e a resposta certa do primo inerte. `OP-152` (aberta)
-mede a mesma anatomia do lado `compute_ap_fast`, em `m2_ec_psiE.cpp`. `OP-329` (aberta,
-observacao de `RC-T-091`) mede que `m2_ec_fast.cpp:159` declara `corn_ok` e `corn_fail` e
-**nunca os incrementa nem os imprime** — o contador de falha foi comecado e abandonado.
+Se algo que voce precisa nao estiver no bundle, o papel secao 9 manda devolver com
+ponto-alvo, e nao reabrir o repositorio.
 
-Os tres estao congelados como **contexto**, nao como trabalho: instrumentar para contar nao e
-instrumentar para corrigir, e consertar qualquer um deles mudaria o objeto que a comparacao
-com `10^6` exige que fique identico.
+## Equivalencias de caminhos legados
 
-#### 8. Modelo nulo — a decisao da secao 0.4 do papel, declarada e nao esquecida
-
-A secao 0.4 exige modelo nulo quando a tarefa propoe **estatistica candidata**. Esta nao
-propoe: o objeto e uma **contagem de discordancia entre duas implementacoes deterministicas**
-sobre um conjunto fixo de primos. Nao ha semente, nao ha realizacao, nao ha R2 a inflar, e nao
-existe replica de mesma densidade que reproduza o efeito — trocar os primos por outros numeros
-muda o objeto, nao o controla.
-
-O controle honesto ja esta pre-registrado no proprio criterio de morte: **a fracao sair da
-banda `0,083951 +/- 0,01` mata a hipotese de estabilidade em escala, e ISSO E O RESULTADO** —
-a fracao descreve so a faixa de `T-091`. Registro a decisao para que a ausencia nao se leia
-como esquecimento.
-
-#### 10. Uma exclusao que a primeira montagem desta rodada errou, e o conserto
-
-Registro porque o registro e o controle que a etapa 0 tem. A primeira passagem do `build`
-declarou `research/migracao/propriedade.md` nas DUAS tabelas — Arquivos, onde a ferramenta a
-pos sozinha por Wikilink normativo de `agente-cientifico.md`, e Exclusoes, onde eu a pus.
-Conferi o bundle produzido: `prova-contexto.md:42` a lista em Fontes incorporadas com
-193.463 B, isto e, **a linha de Arquivos venceu e a exclusao era falsa** — o bundle teria
-afirmado que excluiu o que congelou. E exatamente o defeito que `OP-175` mede noutro
-manifesto, e ele chegou a esta ordem por `papel_alvo` declarado.
-
-Consertei removendo a linha da tabela de Arquivos e reconstruindo o bundle. O digest que
-congela este bundle e o da SEGUNDA construcao; a primeira nao foi assinada e nao existe como
-contexto. `OP-175` continua aberta: nao a fechei, so nao a repeti aqui.
-
-#### 9. Fronteira desta tarefa
-
-Voce mede **uma** coisa: a fracao de primos `p <= 10^7` em que os dois motores de `a_p`
-devolvem inteiros diferentes, e se ela fica a menos de `0,01` de `0,083951`.
-
-Voce **nao** arbitra `C-013`, **nao** compara `0.894` com `0.96`, **nao** arbitra `OP-310`,
-**nao** conserta `OP-288`, `OP-152` nem `OP-329`, **nao** aplica os consertos menores de
-`RC-T-091` em `RES-T-091` (o alvo esta fora da sua outbox e a revisao e de outro ator), e
-**nao** promove `0,083951` a constante caso ela se confirme.
-
-Os dois `.cpp` de `legacy/labs/curvas_elipticas_schoof/codigo/` sao byte a byte identicos aos
-congelados (mesmos `sha256 4a367ad3...` e `f2c17abe...`, medidos com `sha256sum` sobre os
-quatro arquivos) e por isso ficam nas Exclusoes: congelar as duas copias seria dual-copy sem
-ganho, e a escolha nao muda resposta nenhuma. Nenhum dos dois aparece em
-`research/migracao/propriedade.md`, logo permanecem **legados**, e o caminho pedido esta em
-`legacy/`, que e onde a ausencia resolve (secao 0.1 do papel, `OP-025`).
-
-Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+- `legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp` -> `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp` (sha256 `4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e`)
+- `legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md` -> `fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md` (sha256 `3bcd27e773f61a61513d76a78b0ad639e151c5a6ae16daa219c0739edc8fd9c8`)
+- `obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp` -> `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp` (sha256 `56570a3d12a93bceb86aed18fa55b28c4e571b5872bdc17ca21465e583706d9f`)
 
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
 

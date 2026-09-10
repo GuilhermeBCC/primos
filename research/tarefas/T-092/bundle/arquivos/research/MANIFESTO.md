@@ -4,7 +4,7 @@ tipo_documento: governanca.constituicao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-29
 ---
 
 # Manifesto da Arquitetura Documental de Pesquisa

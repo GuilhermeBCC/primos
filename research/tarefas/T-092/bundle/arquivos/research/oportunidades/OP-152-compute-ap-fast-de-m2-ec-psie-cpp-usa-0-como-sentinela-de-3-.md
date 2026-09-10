@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: RC-T-056
 papel_alvo: agente-cientifico
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-152 — compute_ap_fast de m2_ec_psiE.cpp usa 0 como sentinela de 3 caminhos de falha num codominio onde a_p=0 e o valor legitimo dos primos inertes, e nenhum contador de falha aparece na saida
@@ -76,4 +76,4 @@ estatistico, e este achado e sobre sentinela de erro em codigo, superficie disti
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Restaurado fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp (arquivo so existia congelado em bundles antigos; copia verificada por sha256 identico a T-045/T-056/T-061/T-084/etc) e aplicado o conserto: contador g_ap_fail_count incrementado nos 3 return-0 de falha (nao no do primo inerte), impresso como linha SENTINELA na saida. Compilado e rodado: em 1e6/1e7/1e8 a falha NAO e zero -- 8,4% dos primos em todas as tres escalas (6589/78496, 56108/664577, 486644/5761453), contradizendo a suposicao do texto original de que provavelmente nao disparava a 1e8. Resultado negativo medido, registrado no proprio codigo e aqui.

@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-11T16:29:34.298Z",
-  "token": "6478d836-179a-493c-ae7b-94d5dd5372a8",
+  "servida_em": "2026-09-11T20:45:27.321Z",
+  "token": "89d89323-76a3-48c1-a546-b9892dfb2db8",
   "ordem": {
-    "tarefa": "T-136",
-    "titulo": "decidir o que fazer com o portao de hash_legado, que e o unico bloqueio real para excluir fontes-legadas",
+    "tarefa": "T-137",
+    "titulo": "corrigir a secao Controles e ground truth do dossie canonico de C-074",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-136",
+    "pasta": "research/tarefas/T-137",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",

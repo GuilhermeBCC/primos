@@ -1,13 +1,13 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-11T15:13:25.793Z",
-  "token": "6230f586-7af9-4ff3-8ce4-596f68d77499",
+  "servida_em": "2026-09-11T15:48:16.540Z",
+  "token": "05a7f9e7-dde5-4592-b828-bcee210a12c4",
   "ordem": {
-    "tarefa": "T-132",
-    "titulo": "promover C-074, que e a unica entidade hoje pronta para a primeira promocao real",
+    "tarefa": "T-136",
+    "titulo": "decidir o que fazer com o portao de hash_legado, que e o unico bloqueio real para excluir fontes-legadas",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-132",
+    "pasta": "research/tarefas/T-136",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
@@ -87,21 +87,13 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 68,
-      "de": 80,
+      "quantas": 60,
+      "de": 72,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }
   },
   "recusadas": [
-    {
-      "id": "T-175",
-      "motivo": "veredito em curso por agente-1 ate 2026-09-11T16:10:34.253Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-125",
-      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
     {
       "id": "T-077",
       "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
@@ -116,6 +108,10 @@
     },
     {
       "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
       "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
     },
     {

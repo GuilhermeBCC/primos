@@ -12,7 +12,7 @@ atualizado_em: 2026-09-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 719.
+Total: 720.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -144,6 +144,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-719 | `pesquisa` | aberta | — | RC-T-175 (agente-2, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-719-t-182-o-criterio-de-morte-testa-se-np-cm-transition-cpp-repr]] |
 | OP-720 | `pesquisa` | aberta | — | RC-T-175-r2 (agente-2, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-720-t-182-e-f-p-exato-de-y-2-x-3-7-nos-mesmos-664579-primos-nao-]] |
 | OP-721 | `defeito` | aberta | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |
+| OP-722 | `defeito` | aberta | — | RC-T-129 | 2026-09-10 | [[research/oportunidades/OP-722-gerar-indice-linhas-js-de-t-129-exclui-research-migracao-aud]] |
 
 ## Aceitas
 
@@ -285,7 +286,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
-| OP-714 | `defeito` | em_tarefa | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-714-t-138-fica-presa-em-contexto-pendente-a-maquina-de-estados-n]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -763,4 +763,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-706 | `defeito` | encerrada | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-706-motor-py-nao-tem-bloco-research-meta-e-nao-esta-em-proprieda]] |
 | OP-707 | `defeito` | encerrada | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-707-rag-harness-piloto-caso-json-e-nomeado-como-entrada-por-cami]] |
 | OP-710 | `defeito` | encerrada | — | RC-T-128-r2 (T-128 segunda volta), achado que o executor declarou em RES-T-128 sec. 6.5 e nao conseguiu registrar | 2026-09-09 | [[research/oportunidades/OP-710-executor-de-segunda-volta-nao-tem-canal-de-proposta-propor-j]] |
+| OP-714 | `defeito` | encerrada | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-714-t-138-fica-presa-em-contexto-pendente-a-maquina-de-estados-n]] |
 

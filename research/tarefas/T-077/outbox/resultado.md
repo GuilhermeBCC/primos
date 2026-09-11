@@ -7,7 +7,7 @@ gerado_por: agente-cientifico
 tarefa_id: T-077
 ator: agente-2
 criado_em: 2026-08-20
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-11
 ---
 
 # T-077 — resultado
@@ -428,6 +428,43 @@ restantes são registro datado com errata ao lado, citação de redação antiga
 "não pode reprovar" sobre a barra degenerada do `L` literal, ou a coluna "condição 2" da tabela de
 §8, coberta pela nota sob ela.
 
+> **Errata de 2026-09-11 (devolução formal `000057`, defeito 1): a afirmação de completude das
+> quatro linhas acima é falsa como escrita, e as duas varreduras publicadas nesta §0.6 mediram
+> muito menos do que a frase declara.** Registro datado fica onde está; a correção vai aqui ao
+> lado. Duas causas, medidas por mim nesta nona passagem antes de editar:
+>
+> 1. **A âncora é vocabulário, não propriedade — a anatomia que `OP-708` mede, repetida dentro da
+>    própria passagem que dizia tê-la evitado.** Rodando a regex do defeito 4 (linha 424) linha a
+>    linha, ela devolve **0** em cada uma das linhas 712, 791, 792 e 1141, que classificavam P2 (ou
+>    a consequência da classificação) **sem** a condição do corte, nas palavras *"não é pequeno"*,
+>    *"NÃO é estrutura"* e *"e só sob ela"*. As três estão consertadas nesta passagem.
+> 2. **Anomalia de instrumento, e esta não foi nomeada por ninguém antes (papel §7): as classes de
+>    caractere com acento das duas regexes publicadas casam zero linhas neste ambiente.** `grep`
+>    trata `[ãa]` como conjunto de **bytes**, e `ã` em UTF-8 são **dois** bytes (`0xC3 0xA3`); a
+>    classe casa esses bytes isolados, nunca a sequência — logo a grafia acentuada escapa e o padrão
+>    falha **em silêncio**, com saída `0` e `exit 1`, indistinguível de "não há ocorrência". Medido
+>    com `grep -c -E` sobre esta mesma cópia:
+>
+>    | padrão publicado | casa | mesma consulta por alternância | casa |
+>    |---|---|---|---|
+>    | `n[ãa]o satisfeita` | **0** | `(não\|nao) satisfeita` | **5** |
+>    | `nenhuma das tr[êe]s parti` | **0** | `(nenhuma das três\|nenhuma das tres) parti` | **1** |
+>    | `todo r[óo]tulo` | **0** | `todo (rótulo\|rotulo)` | **2** |
+>    | `r[óo]tulos? (estruturais\|do estrato)` | **0** | — | — |
+>    | `r[óo]tulos` | **6** | `(rótulos\|rotulos)` | **63** |
+>
+>    Ou seja: a varredura do defeito 3 leu **6 de 63** linhas que citam rótulos e nenhuma das
+>    grafias acentuadas; a do defeito 4 teve **duas** das suas seis alternativas mortas e perdeu as
+>    linhas 1066-1068 e 1091. O que salvou a segunda de ser vazia foi a alternativa `reprova`, que
+>    não tem acento. **A forma correta e regenerável é a alternância explícita**, e é ela que a
+>    varredura desta nona passagem usa — com controle positivo declarado, uma linha conhecida por
+>    classe de grafia, para que um padrão morto não volte a passar por ausência.
+>
+> **Nenhum número da medição mudou, nenhum artefato pinado foi tocado e o veredito `inconclusivo`
+> não se move:** as duas causas são do instrumento de varredura **documental** e do texto, não do
+> experimento. O lado de instrumento vira proposta de oportunidade em `outbox/propostas.md`
+> (papel §9.5); não crio oportunidade, proponho.
+
 **O que esta passagem não faz:** não rejulga o mérito, não fixa o corte, não promove nada e não
 registra oportunidade nova — tudo era alcançável dentro da outbox, e o lado do instrumento já é
 `OP-708`, `OP-653` e `OP-686` —, e não toca `outbox/codigo/analise.js` nem
@@ -435,6 +472,82 @@ registra oportunidade nova — tudo era alcançável dentro da outbox, e o lado 
 0, `node v26.7.0`): `diff` vazio contra a saída congelada, `grep -c FALHA` = **0**, e os `sha256`
 de `analise.js` (`8264a0f7…`), da saída (`67acced1…`) e de `propostas.md` (`e71765e6…`) batem com
 os publicados.
+
+### 0.7 Nona passagem, 2026-09-11 — devolução formal `000057`
+
+**O que mudou: cinco trechos de texto, todos na `outbox/`. Nenhum número, nenhum artefato
+pinado, nenhum parecer reclassificado, e o veredito segue `inconclusivo` (R2).** O evento
+`000057` (`sub-agente-1-an`) passou os itens 1, 2, 3, 4 e 6 da ordem de verificação e parou no
+item 5 com **dois defeitos formais**, ambos de texto e computáveis do que já está publicado.
+**Reconferi cada um por conta própria antes de editar (papel §9.1)**, sobre a mesma cópia que ele
+leu (`resultado.md` `sha256` `6b3117f5…`, zero `CR`, 1.327 linhas).
+
+| defeito | o que eu medi | onde consertei |
+|---|---|---|
+| 1 — texto corrente classificava P2 sem a condição do corte | rodei a regex publicada na linha 424 contra cada linha citada: `grep -c` devolve **0** nas linhas 712, 791, 792 e 1141, que diziam *"3,87 % não é pequeno"*, *"NÃO é estrutura"* e *"e só sob ela"* sem a condição que as linhas 1081-1085 declaram. A contradição de 1141 contra 1146-1148 é direta: o mesmo parágrafo diz que sob corte acima de `0,0415` a condição 2 é satisfeita **também** sob P2 | §5.3 (duas frases), §8 (a frase do `L` literal); errata datada em §0.6 |
+| 2 — §5.3 apresentava os 4.592 alvos como produto **só** da redução pós-medição | leitura do documento contra ele mesmo: §8 (parágrafo "De onde esse `3,87 %` vem") já registra que o **mesmo** conjunto sai do estrato 2 da estratificação **pré-registrada** de §1.1, sem reduzir `L`, e manda o leitor a §5.3 **antes** — onde a condição não estava | §5.3 (marcador da lista, e errata datada ao lado) |
+
+**Anomalia de instrumento achada nesta passagem, reportada antes de interpretar (papel §7): as
+classes de caractere com acento das varreduras publicadas em §0.6 casam zero linhas, e falham em
+silêncio.** `[ãa]` é um conjunto de **bytes**; `ã` em UTF-8 são **dois** bytes (`0xC3 0xA3`), que a
+classe nunca casa como sequência. O padrão então devolve `0` e `exit 1` — indistinguível de
+"não há ocorrência". Medido em §0.6, na errata: a varredura do defeito 3 leu **6 de 63** linhas
+que citam rótulos, e a do defeito 4 teve **duas** das suas seis alternativas mortas. Isto **não**
+toca o experimento: o instrumento afetado é a varredura **documental** de uma volta de conserto,
+e ele é a mesma doença que `OP-708` mede, agora com uma segunda causa mecânica ao lado da
+âncora-por-vocabulário. Proponho-a como oportunidade em `outbox/propostas.md` (papel §9.5);
+não a crio.
+
+**Varredura de completude desta passagem — por propriedade, com alternância explícita e controle
+positivo declarado.** A propriedade varrida não é o vocabulário desta devolução: é *toda
+classificação de `3,87 %`, `3,867e-2`, `0,0415` ou P2 como pequena ou não pequena, e toda
+consequência dela*.
+
+```
+grep -n -iE "(não|nao) (é|e) pequen|(não|nao) (é|e) estrutura|(não|nao) satisfeita|(só|so) sob ela|(número|numero) (comparável|comparavel)|(não|nao) barra|3,87 ?%|3,867e-2|0,0415" outbox/resultado.md
+```
+
+**74** linhas na cópia final, lidas uma a uma contra o parágrafo que declara o corte não fixado.
+Restrita à classificação e à sua consequência (sem citação numérica nua) são **7**, e **nenhuma
+delas é afirmação corrente sem condição**: as linhas **826** e **921** são o texto corrente
+consertado, e agora trazem a condição do corte **e** a inversão sob corte acima de `0,0415`; as
+linhas **439**, **440**, **487** e **1277** são citação da redação antiga **dentro** de errata ou
+de tabela de defeito datada; a linha **517** é a própria declaração de controles abaixo. **Controles
+positivos, um por classe de grafia, todos reencontrados** — `não satisfeita` (til) **6**,
+`só sob ela` (agudo) **4**, `três` (circunflexo) **67**, `rotulos` (sem acento) **8**, `3,867e-2`
+(numérica) **30**. Controle que não reaparecesse invalidaria o negativo; nenhum deu zero.
+
+As contagens acima são desta cópia **depois** de §0.7 existir — a seção varre o documento que a
+contém, e por isso ela mesma responde por parte dos hits (é o denominador correto, não o de antes
+de escrevê-la). A cópia tem **1.466** linhas e **zero** `CR` (`\r`), medido por contagem de bytes
+e não por `grep`: `grep -c $'\r'` dentro de substituição de comando devolveu **1.466** nesta
+máquina, um falso positivo em que o escape se perde e o padrão vazio casa toda linha — a mesma
+família de falha silenciosa que a errata de §0.6 mede, achada nesta passagem por conferir o número
+por uma segunda rota.
+
+**`OP-708` alcança esta ordem e eu a li: a instância que ela nomeia já estava fechada, e não a
+reabro.** O título de A3 hoje é *"os três rótulos do estrato 2 que separam nas 29 **também**
+separam 5 de 31"*, que concorda com o corpo da seção e com o bloco 4 da saída congelada
+(linhas 328-330, `separa_tambem_nas_36=true` para `E-rep`, `E-ordensStab` e `E-perfilLocalCanon`);
+foi corrigido na sétima passagem (devolução `000045`, defeito 1) e §6 registra a correção. O que
+permanece aberto em `OP-708` é o lado do **instrumento**, cujo `papel_alvo` é `revisor-critico` —
+não é ato meu.
+
+**O que esta passagem não faz:** não rejulga o mérito, não fixa o corte de "pequena" (`OP-686`),
+não reclassifica nem fecha parecer nenhum, não promove nada, não vincula o achado 2 de
+`RC-T-077-r8` (o revisor-crítico o mantém, e é mérito), e não toca `outbox/codigo/analise.js` nem
+`outbox/tabelas/saida_analise.txt`. Reexecutei `node outbox/codigo/analise.js` nesta volta
+(exit 0, `node v26.7.0`): `diff` **vazio** contra a saída congelada, `grep -c FALHA` = **0**,
+`ground_truth_ok=true` (saída linhas 16 e 377), e os `sha256` de `analise.js` (`8264a0f7…`) e da
+saída (`67acced1…`) seguem idênticos aos publicados em §0.1 e §0.6. **`propostas.md` mudou nesta
+passagem** e o seu `sha256` deixa de ser o `e71765e6…` que §0.6 publica: passa a
+`d22f80c0f95e53d44b4592a0ff7c8c53804c243bbb1874d77c6bbc9ca1df3a4c` (LF, zero `CR`, convenção de
+`.gitattributes`). A mudança é **uma** proposta acrescentada, a de número **8**, com a anomalia de
+instrumento acima; as sete anteriores e as duas seções de decisão ficam byte a byte onde estavam.
+Ela entra **não decidida**, e por isso a próxima revisão encontrará `PROPOSTAS_PENDENTES` e deve
+rodar `node research/ferramentas/propor.js confirmar --task-dir research/tarefas/T-077` antes de
+revisar — é a porta desenhada, não um defeito desta entrega. Incluí `- classe:` no bloco, que foi
+o motivo pelo qual a proposta 6 foi recusada em 2026-09-07.
 
 ---
 
@@ -709,9 +822,23 @@ união dos alvos separados por **ao menos um** rótulo estrutural não vazio é 
 118.755**, isto é **3,87 %**. Essa é a fração de alvos sorteados que também receberiam a
 sentença "algum rótulo estrutural o separa".
 
-**3,87 % não é pequeno**, e **a redução de `L` que produz esse número é decisão minha,
-pós-medição — não exigência do texto pré-registrado.** Declarado em 2026-09-07 (achado 3 de
-`RC-T-077`, `menor`), conferido contra a saída congelada antes de editar:
+**Sob o corte que a coluna de §8 usa — um valor entre `3,200e-4` e `3,867e-2`, que nenhuma fonte
+desta entrega fixa (`OP-686`) —, `3,87 %` não é pequeno; sob um corte acima de `0,0415` (o `0,05`
+que §8 oferece, por exemplo) ele sai "pequena" e esta classificação se inverte.** E **a redução de
+`L` que produz esse número é decisão minha, pós-medição — mas não é a única origem dele.**
+Declarado em 2026-09-07 (achado 3 de `RC-T-077`, `menor`), conferido contra a saída congelada
+antes de editar; condição do corte e condição de origem acrescentadas em 2026-09-11 (devolução
+formal `000057`, defeitos 1 e 2):
+
+> **Errata de 2026-09-11 (devolução formal `000057`, defeito 2):** a frase acima e o terceiro
+> marcador desta lista — "os `3,87 %` vêm de um `L` reduzido depois da medição" — apresentavam os
+> 4.592 alvos como produto **só** da redução pós-medição. Não são: o **mesmo** conjunto de 4.592,
+> elemento a elemento, sai também do estrato 2 da estratificação **pré-registrada** de §1.1, com
+> `n_real = 3` e sem reduzir `L` (§5.2, saída linha 248; `idênticos = true`). É o que a tabela de
+> §8 e o parágrafo "De onde esse `3,87 %` vem" já corrigem, e é para cá que esse parágrafo manda o
+> leitor **antes** — ele chegava a um texto sem esta condição. O que a errata corrige é a
+> **exclusividade** da origem, não a autoria da redução, que continua sendo minha e pós-medição.
+> **Nenhum número mudou e nenhum artefato pinado foi tocado.**
 
 - **sobre o `L` literal do pré-registro**, o passo 4 das `instrucoes.md` compara a fração de
   alvos nulos com contagem `≥ n_real` para o `L` **fixado antes de olhar** — os 104 rótulos,
@@ -729,8 +856,9 @@ pós-medição — não exigência do texto pré-registrado.** Declarado em 2026
   pode disparar por construção —, agora no lado do critério de **sucesso** em vez do de morte.
   Registro como oportunidade (§10), e é este defeito, e não a letra da regra, que justifica ter
   reduzido `L`;
-- **os 3,87 % vêm de um `L` reduzido depois da medição** — os 41 rótulos do estrato 2 sem os
-  dois injetivos, com `n_real` recomputado para 1 (linhas 313-316: `estrato 2 sem os vazios: 41
+- **os 3,87 % também saem de um `L` reduzido depois da medição** — *"também"*, e não *"só"*: a
+  errata acima e §8 registram que o mesmo conjunto de 4.592 sai da estratificação pré-registrada
+  de §1.1, sem reduzir `L`. São os 41 rótulos do estrato 2 sem os dois injetivos, com `n_real` recomputado para 1 (linhas 313-316: `estrato 2 sem os vazios: 41
   rotulos`, `alvos ... separados por AO MENOS UM rotulo estrutural nao vazio: 4592`,
   `fracao exata = 3.867e-2`). A redução é metodologicamente melhor que a regra original e
   empurra na direção **conservadora**, o oposto de conveniência — é o conteúdo de `OP-259`, que
@@ -788,11 +916,17 @@ sem E-nAvsNE | 528 | 4.446e-3 | alvo verdadeiro: true
 censo<=13 (21 rotulos) | 38 | 3.200e-4 | alvo verdadeiro: true
 ```
 
-Com as duas correções a frase que sustento é: **sobre o `L` reduzido, o rótulo estrutural
-achado NÃO é estrutura pelo agregado que a condição 4 manda comparar** — um em cada 26
-subconjuntos de tamanho 5 sorteados das 29 receberia *algum* separador estrutural —, **mas o
-agregado não mede a especificidade do achado**: um em cada 3.125 (`118.755/38`) receberia um
-separador tão específico quanto `E-ordensStab`, e é este o número comparável. A varredura
+Com as duas correções a frase que sustento é: **sob o corte que a coluna de §8 usa — entre
+`3,200e-4` e `3,867e-2`, que nenhuma fonte desta entrega fixa (`OP-686`) — e sobre o `L` reduzido,
+o rótulo estrutural achado não é estrutura pelo agregado que a condição 4 manda comparar** — um em
+cada 26 subconjuntos de tamanho 5 sorteados das 29 receberia *algum* separador estrutural —;
+**sob um corte acima de `0,0415` o mesmo agregado sai "pequena" e esta classificação se inverte**
+(§8, parágrafo sobre esse corte). **E o agregado não mede a especificidade do achado**: um em cada
+3.125 (`118.755/38`) receberia um separador tão específico quanto `E-ordensStab` — número que é a
+partição **P3**, **redução pós-medição** (§8, linha "união restrita a censo `≤ 13`"), e cuja adoção
+como a estatística que decide é o vício que §8 e o resumo executivo nomeiam: é o comparável em
+**especificidade**, não um comparável que o pré-registro autorize. Condição do corte e proveniência
+de P3 acrescentadas em 2026-09-11 (devolução formal `000057`, defeito 1). A varredura
 testou 41 rótulos estruturais contra um alvo fixo. O veredito permanece `inconclusivo` — o que
 esta correção derruba é a **perna estatística** da frase, não a conclusão, e nada aqui promove
 o achado: a razão de §5.3 e §8 para não promovê-lo (`max_exato = 33 = n_real`, limiar
@@ -1138,8 +1272,13 @@ origem do número, não a única — o **mesmo conjunto de 4.592 alvos** sai tam
 estratificação **pré-registrada** de §1.1, com `n_real = 3` e sem reduzir `L` (§5.2, saída linha
 248; medido por mim, `idênticos = true`). Dizer que os `3,87 %` são de origem pós-medição, e só
 disso, é o que a tabela de §8 acima corrige. Sobre o `L` literal — 104 rótulos, `n_real = 33` — a fração é `8,421e-6`,
-**pequena**, e a condição 4 do bundle **não dispara**; sob essa leitura, **e só sob ela**, as
-três condições de §1 seriam satisfeitas por `E-ordensStab`. **Corrigido em 2026-09-09 (devolução
+**pequena**, e a condição 4 do bundle **não dispara**; sob essa leitura as três condições de §1
+seriam satisfeitas por `E-ordensStab`. **Condição do corte acrescentada em 2026-09-11 (devolução
+formal `000057`, defeito 1):** a redação anterior escrevia aqui "**e só sob ela**", o que este mesmo
+parágrafo desmente duas frases abaixo — sob corte acima de `0,0415` a condição 2 é satisfeita
+**também** sob P2, logo o `L` literal não é a única leitura em que as três condições sairiam
+satisfeitas. A exclusividade vale **apenas** sob o corte que a coluna da tabela usa (entre
+`3,200e-4` e `3,867e-2`), que nenhuma fonte desta entrega fixa (`OP-686`). **Corrigido em 2026-09-09 (devolução
 formal `000033`, defeito 2):** a redação anterior tirava daqui uma consequência sobre *o*
 pré-registro, no singular, e o pré-registro tem duas leituras — sob a estratificação de §1.1,
 também pré-registrada, a condição 2 **não** é satisfeita **sob o corte que a coluna da tabela

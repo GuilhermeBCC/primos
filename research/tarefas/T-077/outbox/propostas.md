@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-11
 decidido_por: sub-agente-2-k
 decididas: 7
 ---
@@ -64,6 +64,13 @@ decididas: 7
 - tipo: defeito
 - porque: `npm run research:preflight` rodado em 2026-09-07 ao fim de T-077 devolve `[RESEARCH] FALHOU (1 erro(s))` com a linha `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`; o dossie declara `estado_epistemico: confirmado_no_escopo`, `rigor: R2` e `modo_sustentacao: evidencia_computacional`, e validar.js exige R3 ou R4 para essa combinacao, logo ou o rigor esta subdeclarado ou o estado epistemico esta sobredeclarado e um dos dois tem de ceder; NAO e defeito desta rodada nem desta tarefa: o arquivo foi criado e commitado em 2026-09-06 (commit cbb821fd), esta limpo na arvore de trabalho e T-077 nao toca research/evidencias/; registro em vez de consertar porque o contrato de despertar secao 6 manda registrar e nao consertar o que nao e meu, e porque enquanto o preflight estiver vermelho toda rodada seguinte herda um sinal que nao distingue defeito novo de defeito herdado; ha ainda dois AVISOS na mesma corrida, tambem alheios a esta tarefa: research/migracao/propriedade.md e research/revisoes/RC-T-159-r3-...md mudaram fora do protocolo (digest nao bate com a ultima entrada do historico); nota de escopo: OP-007 (estado em_tarefa) fala de C-020 mas mede outra coisa — claim confirmado no registro sem evidencia que o sustente —, e nao cobre a contradicao rigor/estado do dossie preparado; papel-alvo sugerido: curador
 - origem: T-077 (preflight de encerramento, 2026-09-07)
+
+### oportunidade: classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio, e foi isso que deixou a varredura de completude de T-077 ler 6 de 63 linhas
+
+- tipo: defeito
+- classe: instrumento-de-varredura
+- porque: varredura documental de volta de conserto e publicada como prova de completude, e em T-077 ela foi escrita com classes de caractere acentuadas — `n[aa]o` com til na primeira, `r[oo]tulos` com agudo, `tr[ee]s` com circunflexo. Em UTF-8 a vogal acentuada ocupa DOIS bytes (por exemplo o a-com-til e `0xC3 0xA3`) e a classe de caractere do grep casa UM byte, logo a grafia acentuada nunca casa e o padrao devolve `0` com `exit 1` — indistinguivel de "nao ha ocorrencia". Medido em `research/tarefas/T-077/outbox/resultado.md` (copia final, 1.458 linhas, zero CR), por `grep -c -E`: `r[oo]tulos` acentuado casa 6 e `(rotulos-com-agudo|rotulos)` casa 63, ou seja a varredura do defeito 3 leu 9,5 por cento das linhas que citam rotulos; `n[aa]o satisfeita` acentuado casa 0 e a alternancia explicita casa 5; `nenhuma das tr[ee]s parti` casa 0 e a alternancia casa 1; `todo r[oo]tulo` casa 0 e a alternancia casa 2. A varredura do defeito 4 teve DUAS das suas seis alternativas mortas e so nao saiu vazia porque a alternativa `reprova` nao tem acento. Achado na nona passagem de T-077 (devolucao formal `000057`), e nenhuma das 8 passagens, 9 pareceres e 7 devolucoes formais anteriores nomeou o mecanismo. E causa MECANICA distinta da que `OP-708` ja registra: OP-708 mede a ancora no vocabulario da devolucao anterior, esta mede que o padrao escrito estava estruturalmente incapaz de casar, e as duas somadas explicam por que a completude foi afirmada e era falsa. A mesma falha silenciosa reapareceu na conferencia de CR: `grep -c $'\r'` dentro de substituicao de comando devolveu 1.458 (toda linha) contra 0 bytes CR reais medidos em Python. Ao nao registrar, toda varredura futura em corpus portugues herda o idioma e publica negativo vazio como prova. Rotas, nenhuma exigindo medicao nova: (a) exigir alternancia explicita — `(nao-com-til|nao)` — em vez de classe de caractere, em toda regex publicada como prova de completude; (b) exigir CONTROLE POSITIVO declarado por classe de grafia, uma linha conhecida que a receita precisa reencontrar, do jeito que o portao de precedencia ja exige em `--controle TERMO::ARQUIVO`; controle que nao reaparece invalida o negativo e teria pego este defeito na hora; (c) conferir contagem sensivel por uma segunda rota que nao seja grep. Papel-alvo sugerido: revisor-critico, o mesmo de `OP-708`.
+- origem: T-077 (nona passagem, devolucao formal `000057`)
 
 ## Nota de agente-3 — a decisão anterior citava `T-001`, e isso era artefato de ferramenta
 

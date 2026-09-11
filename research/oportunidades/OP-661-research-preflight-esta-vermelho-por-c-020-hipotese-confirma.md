@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-124
 papel_alvo: revisor-integrador
 criado_em: 2026-09-07
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-11
 ---
 
 # OP-661 — research:preflight esta vermelho por C-020 (hipotese confirmada no escopo exige R3 ou R4) desde antes desta rodada, e toda entrega que passar por ele entrega com o portao ja falhando

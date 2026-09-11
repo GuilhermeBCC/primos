@@ -1,16 +1,16 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-10T22:48:44.297Z",
-  "token": "a1cb15e6-1f92-4f63-bb0e-82d77d6d3f41",
+  "servida_em": "2026-09-11T00:45:55.019Z",
+  "token": "009bef1a-55b0-4e2d-9f49-b502fc9820fc",
   "ordem": {
-    "tarefa": "T-175",
-    "titulo": "Portao vermelho por C-020: alinhar estado_epistemico ao rigor do dossie preparado, ou elevar o rigor com reproducao…",
+    "tarefa": "T-125",
+    "titulo": "contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-175",
+    "pasta": "research/tarefas/T-125",
     "estado_atual": "reivindicada",
     "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -87,12 +87,41 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 65,
-      "de": 77,
+      "quantas": 59,
+      "de": 71,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     },
-    "lease_token": "ff33b6a8-e203-4e83-9d4b-dd7895b1370e"
+    "lease_token": "e6def7cc-0df8-41bf-bf92-5fd35629ee87"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-077",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-175",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-133",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

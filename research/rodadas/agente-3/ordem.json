@@ -1,16 +1,16 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-11T00:45:55.019Z",
-  "token": "009bef1a-55b0-4e2d-9f49-b502fc9820fc",
+  "servida_em": "2026-09-11T15:13:25.793Z",
+  "token": "6230f586-7af9-4ff3-8ce4-596f68d77499",
   "ordem": {
-    "tarefa": "T-125",
-    "titulo": "contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e…",
+    "tarefa": "T-132",
+    "titulo": "promover C-074, que e a unica entidade hoje pronta para a primeira promocao real",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-125",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-132",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -87,20 +87,23 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 59,
-      "de": 71,
+      "quantas": 68,
+      "de": 80,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "lease_token": "e6def7cc-0df8-41bf-bf92-5fd35629ee87"
+    }
   },
   "recusadas": [
     {
-      "id": "T-077",
+      "id": "T-175",
+      "motivo": "veredito em curso por agente-1 ate 2026-09-11T16:10:34.253Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-125",
       "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
-      "id": "T-175",
+      "id": "T-077",
       "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {

@@ -1,0 +1,64 @@
+congelado: bundle\arquivos\research\evidencias\brain\C-074\evidencia.md
+  bytes brutos 10711, CR 199, LF 199
+  sha256 bytes brutos (CRLF do disco): 779bff69c03666189b8ec462d04be4c48378dfe0383a1416a1bd66e9de3f32b9
+  sha256 LF (convencao do papel, 6):  0cd9a83db018bfcee21fd7da566eac3a7360dde7a4d481adada4fc77cce111f2
+proposto: outbox\dossie\evidencia.md
+  bytes 11656, linhas 214
+  sha256 LF: 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa
+  sha256 CRLF (se o checkout converter): d74434f908a2cc4d08d89b3fd4e425793fa236a3926dc19e61f485b7b0842f55
+
+receita lexical: "conte[uú]do|plan_found|dizer sim|dizer n[aã]o|harness|motor|controle|sustent|necess[aá]ri" (flag i)
+  congelado: 29 linhas com hit: 13,72,99,105,108,109,113,114,116,117,123,124,128,130,131,136,139,140,141,142,151,152,172,175,176,189,191,192,193
+  /conte[uú]do/i no congelado: L142: já é conteúdo real (um harness que só sabe dizer sim não teria dito não aqui, e disse) — mas
+  /conte[uú]do/i no proposto:  nenhuma
+
+A — Controles, bullet de plan_found (L128-L130): aplicada (1 ocorrencia)
+B — Controles, frase de conteudo (L140-L143): aplicada (1 ocorrencia)
+C — Limitacoes, linha nova: aplicada (1 ocorrencia)
+OK   (b) front matter identico byte a byte
+OK   (d) legado_claim_sha256 identico (e15c00b1204dbc8e27c3bd1d5ed3863e5f1ef8d8b033b6bbae81aeeb87414e99)
+OK   (d) legado_evidencia_sha256 identico (77ea06a7cef9283f0a84cd89d987f66a8c45fc836512e9dd3d649bdda32d72b0)
+OK   (d) legado_registry_sha256 identico (c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26)
+OK   (c) bloco de afirmacao ^A-BRAIN-C-074 identico
+OK   (c) secao 'Enunciado-alvo' identica
+OK   (c) secao 'Escopo' identica
+OK   (c) secao 'Estado legado' identica
+OK   (c) secao 'Evidência registrada no legado' identica
+OK   (c) secao 'Evidências' identica
+OK   (c) secao 'Resultado esperado e obtido' identica
+OK   (c) secao 'Proveniência e reprodução' identica
+OK   secoes ## identicas em nome e ordem
+OK   criterio de morte: paragrafo 'Harness de descoberta, rodado em 2026-08-31' presente em Controles
+OK   criterio de morte: linha 'caso' da tabela presente em Controles
+OK   criterio de morte: linha 'controle' da tabela presente em Controles
+OK   frase de conteudo ausente de Controles: "conteúdo real"
+OK   frase de conteudo ausente de Controles: "só sabe dizer sim"
+OK   frase de conteudo ausente de Controles: "É o que torna este `plan_found` legível"
+OK   Limitacoes contem a linha de invariancia
+
+diff (- linha do congelado, + linha do proposto): 4 removidas, 19 acrescentadas
++ 130    linha de `T-095/outbox/resultado.md`. Isso diz que a rota declarada de `T-095` até este
++ 131    claim é uma cadeia bem formada de 3 passos não-conjecturais, e nada além disso: o motor
++ 132    compara as strings que o autor da entrada escreveu e não avalia a fórmula;
+- 130    linha de `T-095/outbox/resultado.md`. É o que torna este `plan_found` legível;
++ 143  cadeia como um todo (corpus + métodos declarados) é necessária ao veredito do harness, e isso
++ 144  é propriedade da entrada que o autor escreveu, não de `c₄(P_p)`: nem o caso nem o controle
++ 145  são controle de mérito sobre este claim (ver `Limitações`). Tampouco isolam `a`. A
++ 146  necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
+- 141  cadeia como um todo (corpus + métodos declarados) é necessária ao veredito do harness — o que
+- 142  já é conteúdo real (um harness que só sabe dizer sim não teria dito não aqui, e disse) — mas
+- 143  não isola `a`. A necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
++ 183  **Acrescentada em 2026-09-11 (`T-137`, conserto de `RC-T-126` achado 1):**
++ 184  
++ 185  - **o veredito do harness é invariante à verdade do efeito declarado.** O critério de
++ 186    sucesso é uma string que o autor da entrada também escreve como efeito do último método, e
++ 187    o motor fecha o destino ao reencontrá-la. Medido em `RC-T-126` (achado 1) no motor
++ 188    `v001-9d1da09bef44`, o desta corrida: trocando a forma fechada por uma falsa
++ 189    (`[p^2 - 999p + 7 + 13a^2]/1000`) no efeito e no critério, a saída foi idêntica à do caso.
++ 190    Em 2026-09-04 o motor da época já recusava essa troca pela conferência de números contra a
++ 191    citação, e ainda devolvia `plan_found` idêntico para a troca de um dígito (`4a^2` por
++ 192    `5a^2`) (`RC-T-126`, histórico, entrada 3). O motor saiu do repositório em 2026-09-10
++ 193    (`T-181`). Quem ler `plan_found` neste dossiê lê a boa formação da entrada, não a fórmula.
++ 194  
+
+TODAS AS CONFERENCIAS PASSARAM

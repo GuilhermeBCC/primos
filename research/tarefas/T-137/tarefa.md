@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-137
-estado_operacional: contexto_pendente
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: LAB-RAMSEY-PALEY-CLIQUE
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o conserto exigir remover o harness da secao, falha — o parecer e explicito em que basta ele deixar de ser lido como controle de merito; remover apagaria o registro de que a corrida aconteceu.
 criado_em: 2026-08-31T22:51:29.251Z
-atualizado_em: 2026-09-11T16:04:55.568Z
+atualizado_em: 2026-09-11T16:19:02.482Z
 ---
 
 # T-137 — corrigir a secao Controles e ground truth do dossie canonico de C-074

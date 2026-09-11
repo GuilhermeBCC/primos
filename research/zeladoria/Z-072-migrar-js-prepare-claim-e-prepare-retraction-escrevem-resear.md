@@ -3,9 +3,10 @@ id: Z-072
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/migrar.js
 origem: T-132 montagem, agente-3, 2026-09-11
+ator_fechamento: agente-2
 criado_em: 2026-09-11
 atualizado_em: 2026-09-11
 ---

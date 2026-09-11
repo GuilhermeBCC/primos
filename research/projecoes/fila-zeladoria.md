@@ -11,14 +11,14 @@ atualizado_em: 2026-09-11
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-072 | `research/ferramentas/migrar.js` | migrar.js prepare-claim e prepare-retraction escrevem research/migracao/propriedade.md sem appendHistory: desde cbb821fd (2026-09-06, 5 linhas C-043/C-092/C-093/C-094/C-112) validar.js avisa que propriedade.md mudou fora do protocolo |
+| — | — | *fila zerada* |
 
-## Fechadas: 71
+## Fechadas: 72
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -95,3 +95,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-069 | resolvida | — |
 | Z-070 | promovida | `OP-705` |
 | Z-071 | resolvida | — |
+| Z-072 | resolvida | — |

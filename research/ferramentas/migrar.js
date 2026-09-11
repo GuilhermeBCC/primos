@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-09-11
 "use strict";
 
 const crypto = require("node:crypto");
@@ -80,6 +80,22 @@ function insertOwnershipRecord(content, row) {
   return `${content.slice(0, index).trimEnd()}\n${row}\n${content.slice(index)}`;
 }
 
+// Toda escrita em `propriedade.md` tem entrada no `.log.md` companheiro, e nao so a de
+// `promote`. Medido em `Z-072`: `prepare-claim` gravou 5 linhas em 2026-09-06 (commit
+// cbb821fd) sem historico, e `validar.js` passou a avisar "mudou fora do protocolo" desde
+// entao. Chamado FORA do `try` que desfaz o dossie: la dentro, uma falha de historico
+// apagaria o dossie e deixaria a linha orfa no manifesto. Mesmo contrato de `promote`:
+// a escrita nao e desfeita, e a falha nao e silenciosa.
+function registrarHistoricoDoManifesto(ownershipPath, entrada) {
+  try {
+    appendHistory(ownershipPath, { tipo: "migracao", ...entrada });
+    return { gravado: true };
+  } catch (erro) {
+    process.stderr.write(`[HISTORICO_NAO_GRAVADO] ${entrada.origem}: linha gravada em propriedade.md, mas appendHistory falhou: ${erro.message}. A escrita NAO foi desfeita; validar.js reporta a deriva.\n`);
+    return { gravado: false, erro: erro.message };
+  }
+}
+
 function prepareClaim(options) {
   const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
   const claimId = String(options.claimId || "");
@@ -116,7 +132,12 @@ function prepareClaim(options) {
     try { fs.rmdirSync(path.dirname(destination)); } catch {}
     throw error;
   }
-  return comparePreparedClaim({ projectRoot, claimId });
+  const historico = registrarHistoricoDoManifesto(ownershipPath, {
+    motivo: `${claimId} registrado na fase preparada com destino ${relative}, a partir do claim legado e com classificacao explicita nos eixos canonicos`,
+    papel: "revisor-integrador",
+    origem: `migrar.js prepare-claim ${claimId}`,
+  });
+  return { ...comparePreparedClaim({ projectRoot, claimId }), historico };
 }
 
 // Retratacao e um claim: "X e falso" e afirmacao sobre o mundo, com autoria, data,
@@ -236,7 +257,13 @@ function prepareRetraction(options) {
     try { fs.rmdirSync(path.dirname(destination)); } catch { /* diretorio nao vazio */ }
     throw error;
   }
-  return { ok: true, retractionId, classe: options.classe, phase: "preparada", destination: relative, claimsAtingidos: alvos };
+  const historico = registrarHistoricoDoManifesto(ownershipPath, {
+    motivo: `${retractionId} registrada na fase preparada com destino ${relative}, classe ${options.classe} declarada pelo revisor`,
+    papel: "revisor-integrador",
+    origem: `migrar.js prepare-retraction ${retractionId}`,
+    data: at,
+  });
+  return { ok: true, retractionId, classe: options.classe, phase: "preparada", destination: relative, claimsAtingidos: alvos, historico };
 }
 
 // PROMOVER — o ato central da migracao, e o unico que nao tinha ferramenta.

@@ -1,27 +1,104 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-11T01:25:15.615Z",
-  "token": "7449ee81-d574-4989-878a-a108c15ac0b2",
+  "servida_em": "2026-09-11T15:13:11.236Z",
+  "token": "17b09a09-c63e-4568-9af9-42ac15e6b239",
   "ordem": {
-    "tarefa": null,
-    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/zeladoria",
-    "estado_atual": null,
+    "tarefa": "T-125",
+    "titulo": "contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e…",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-125",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
-    "itens": [
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "agente-2",
+    "oportunidades": [
       {
-        "id": "Z-071",
-        "alvo": "despertar.js",
-        "arquivo": "research/zeladoria/Z-071-a-segunda-chamada-de-despertar-depois-de-uma-porta-propostas.md"
+        "id": "OP-725",
+        "arquivo": "research/oportunidades/OP-725-a-correcao-ao-enunciado-de-op-522-nega-uma-contagem-que-t-11.md",
+        "titulo": "a 'Correcao ao enunciado' de OP-522 nega uma contagem que T-116 6.c ja publica: medicao.txt de T-116 imprime 2 pares (G1:W=0.5, S6:W=1) com medianaN exatamente 10 sobre os 175 pares (grade, W), e RES-T-125 secao 3.1 os replica por nome",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-583",
+        "arquivo": "research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re.md",
+        "titulo": "PARECER_AUSENTE conta pareceres em qualquer estado: tarefa reescopada e reexecutada satisfaz o portao com um parecer antigo ja resolvido, sem novo julgamento de merito",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-590",
+        "arquivo": "research/oportunidades/OP-590-montar-contexto-js-pina-fonte-md-em-crlf-e-guarda-a-copia-em.md",
+        "titulo": "montar-contexto.js pina fonte .md em CRLF e guarda a copia em LF: 2 dos 51 pinos de bundle/prova-contexto.md de T-120 nao conferem sobre os bytes que o proprio bundle armazena, e o conserto de OP-437 escopou fora as fontes .md",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-599",
+        "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+        "titulo": "instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-600",
+        "arquivo": "research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage.md",
+        "titulo": "o merge 0867f6fa ja integrou a classificacao das 547 linhagens junto com a entrega de T-133, e a decisao que OP-543 pede ao integrador ja foi tomada por omissao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-640",
+        "arquivo": "research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1.md",
+        "titulo": "digest de outbox/propostas.md publicado em RES-T-108 secao 13 (28baa5fe...1574d) nao confere hoje (da7f88f8...92bc43) porque propor.js confirmar escreveu decidido_por/decididas no mesmo arquivo depois da entrega; os outros 3 pinos da secao 13 conferem, entao o integrador ve divergencia sem poder distinguir adulteracao de anotacao do proprio fluxo",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-657",
+        "arquivo": "research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu.md",
+        "titulo": "git status --porcelain nao prova 'arquivo nao tocado' nesta maquina: o autocommit varre o trabalho em curso e derrota a prova do ramo (c) de T-143 e toda conferencia de rito feita por git status",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-679",
+        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
+        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-683",
+        "arquivo": "research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m.md",
+        "titulo": "T-100/outbox/resultado.md declara atualizado_em 2026-08-26 mas foi editado em 2026-09-01 e 2026-09-08 (26174 B -> 29097 B), e resultado.log.md tem uma unica entrada cujo digest_depois 3684aca30ecf e o da versao ANTERIOR ao conserto de 2026-09-08: quem reconstruir a versao corrente pelo historico recebe a pre-conserto",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-576",
+        "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
+        "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-582",
+        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
+        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-587",
+        "arquivo": "research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-.md",
+        "titulo": "motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "ator": "agente-2",
-    "lease_zeladoria_token": "b5d363fc-aced-4e8b-b282-331716b59499",
-    "lease_zeladoria_expira_em": "2026-09-11T02:25:15.611Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token b5d363fc-aced-4e8b-b282-331716b59499"
+    "oportunidades_omitidas": {
+      "quantas": 34,
+      "de": 46,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+    },
+    "lease_veredito_token": "f94b3e52-72c3-41ab-a8dc-3447bcecdac9",
+    "lease_veredito_expira_em": "2026-09-11T16:13:11.227Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-175",
+      "motivo": "veredito em curso por agente-1 ate 2026-09-11T16:10:34.253Z; reservar nao julga, apenas impede trabalho duplicado"
+    }
+  ]
 }

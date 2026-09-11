@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-125
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se nenhum par `(grade, W)` tiver `medianaN` exatamente igual a `10`, entao nenhum veredito esta a um evento de virar por essa via, a fragilidade de `C1` e so a de faixa que `RC-T-116` ja mediu, e a tarefa **falha** por medir uma fragilidade que nao existe na forma proposta.
 criado_em: 2026-08-31T20:31:17.672Z
-atualizado_em: 2026-09-11T01:16:21.257Z
+atualizado_em: 2026-09-11T15:15:29.903Z
 ---
 
 # T-125 — contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e…

@@ -1477,7 +1477,9 @@ async function despertar(options = {}) {
       if (codigo === "LOCK_BUSY") {
         const guardado = lerOrdemDaRodada(rodadaDir);
         const viva = (() => { try { return readLease(leaseDaRodada(rodadaDir)); } catch { return null; } })();
-        if (guardado && guardado.ordem) {
+        // Z-071: o vinculo de uma porta batida nao e ordem servida — devolve-lo como repeticao
+        // entregaria de novo a ordem que diz que nao reservou.
+        if (guardado && guardado.ordem && !guardado.reserva_pendente) {
           return {
             data: dataLocal(),
             ator,
@@ -1513,8 +1515,34 @@ async function despertar(options = {}) {
     if (rodadaLease) { try { releaseLease(leaseDaRodada(rodadaDir), rodadaLease.token); } catch { /* a lease expira sozinha */ } }
   };
 
-  let { ordem, recusadas } = selecionar(root, ator, options);
+  // Z-071: a chamada que segue uma porta batida (`reserva_recusada`) re-serve a MESMA tarefa, e
+  // nao a escada inteira. A porta devolve a ordem sem consumir a rodada para que o agente
+  // "resolva o que a porta pede, e reserve" — mas resolver a porta ja e agir naquela tarefa, no
+  // papel dela. Medido em 2026-09-10: `agente-1` recebeu `T-125 | revisor-critico` com
+  // PROPOSTAS_PENDENTES, confirmou as propostas, chamou `--reservar` de novo e recebeu
+  // `T-077 | diretor | escalada_esgotamento`, porque nesse intervalo a faixa de escalada passou
+  // a valer. Tomar a segunda seria encadear (secao 7); ele nao tomou, e a rodada ficou gravada
+  // com uma ordem que ninguem executou.
+  //
+  // O vinculo usa o modo de `--tarefa` do subator: sem substituto, sem zeladoria, papel
+  // derivado do estado atual. Se a tarefa nao produz mais ordem para este ator, a recusa e o
+  // resultado da rodada. Vale ate `expira_em`, contado da primeira porta e sem renovar.
+  let opcoesSelecao = options;
+  let vinculo = null;
+  if (rodadaLease && !options.tarefa) {
+    const guardado = lerOrdemDaRodada(rodadaDir);
+    const pendente = guardado && guardado.reserva_pendente;
+    if (pendente && pendente.tarefa && Date.parse(pendente.expira_em) > Date.now()) {
+      vinculo = pendente;
+      opcoesSelecao = { ...options, tarefa: pendente.tarefa };
+    }
+  }
+
+  let { ordem, recusadas } = selecionar(root, ator, opcoesSelecao);
   if (!ordem) {
+    if (vinculo) {
+      recusadas.push({ id: "rodada", motivo: `a chamada anterior de ${ator} bateu em ${vinculo.codigo} ao reservar ${vinculo.tarefa}; ate ${vinculo.expira_em} esta rodada re-serve somente essa tarefa, e ela nao produz mais ordem para este ator. Uma rodada, uma ordem: a rodada termina aqui (Z-071)` });
+    }
     // Nada servido: nao segure a rodada. Fila vazia agora nao pode impedir a proxima chamada de
     // pegar a tarefa que nascer daqui a um minuto.
     encerrarRodadaVazia();
@@ -1558,7 +1586,7 @@ async function despertar(options = {}) {
           ordem.reserva_recusada = { codigo, motivo: e.message };
           break;
         }
-        const proxima = selecionar(root, ator, { ...options, ignorarZeladoria: true });
+        const proxima = selecionar(root, ator, { ...opcoesSelecao, ignorarZeladoria: true });
         recusadas.push(...proxima.recusadas);
         ordem = proxima.ordem;
         continue;
@@ -1589,9 +1617,9 @@ async function despertar(options = {}) {
           // transicionar sobre uma lease ilegivel entrega ao ator um ato que tarefas.js vai
           // negar — custo de uma rodada. Defesa em profundidade: vale mesmo com a janela de
           // 0 byte de lease.js fechada.
-          if ((codigo === "LOCK_BUSY" || codigo === "LEASE_CORRUPT") && !options.tarefa) {
+          if ((codigo === "LOCK_BUSY" || codigo === "LEASE_CORRUPT") && !opcoesSelecao.tarefa) {
             perdidas.add(ordem.tarefa);
-            const proxima = selecionar(root, ator, { ...options, excluirTarefas: [...perdidas] });
+            const proxima = selecionar(root, ator, { ...opcoesSelecao, excluirTarefas: [...perdidas] });
             recusadas.push(...proxima.recusadas);
             ordem = proxima.ordem;
             continue;
@@ -1628,12 +1656,12 @@ async function despertar(options = {}) {
       // candidata: exclui apenas a pasta perdida e volta ao seletor, preservando a recusa.
       // Outras portas (PROPOSTAS_PENDENTES, separacao, bundle) continuam devolvendo a ordem
       // original com diagnostico, porque exigem uma acao nela e nao uma candidata diferente.
-      if (!new Set(["INVALID_TRANSITION", "MONTAGEM_AINDA_VIVA"]).has(codigo) || options.tarefa) {
+      if (!new Set(["INVALID_TRANSITION", "MONTAGEM_AINDA_VIVA"]).has(codigo) || opcoesSelecao.tarefa) {
         ordem.reserva_recusada = { codigo, estado_alvo: ordem.proximo_estado, motivo: e.message };
         break;
       }
       perdidas.add(ordem.tarefa);
-      const proxima = selecionar(root, ator, { ...options, excluirTarefas: [...perdidas] });
+      const proxima = selecionar(root, ator, { ...opcoesSelecao, excluirTarefas: [...perdidas] });
       recusadas.push(...proxima.recusadas);
       ordem = proxima.ordem;
     }
@@ -1647,6 +1675,23 @@ async function despertar(options = {}) {
     // proposta pendente e receberia de volta, identica, a ordem que ainda diz que nao reservou.
     // Medido pelo teste de Z-010, que e exatamente essa sequencia.
     if (ordem && ordem.reserva_recusada) {
+      // Z-071: nao consome a rodada, mas grava o vinculo — sem ele a proxima chamada reavalia
+      // a escada e pode servir outra tarefa a quem ja agiu nesta.
+      if (ordem.tarefa) {
+        const expiraEm = vinculo ? vinculo.expira_em : new Date(Date.now() + (options.rodadaTtlMs || RODADA_TTL_MS)).toISOString();
+        const gravou = gravarOrdemDaRodada(rodadaDir, {
+          ator,
+          servida_em: new Date().toISOString(),
+          reserva_pendente: { tarefa: ordem.tarefa, codigo: ordem.reserva_recusada.codigo, expira_em: expiraEm },
+          ordem,
+          recusadas,
+        });
+        if (gravou) {
+          ordem.reserva_recusada.proxima_chamada = `resolva o que a porta pede e chame --reservar de novo: ate ${expiraEm} a chamada de ${ator} re-serve somente ${ordem.tarefa}, nunca outra ordem (Z-071)`;
+        } else {
+          recusadas.push({ id: "rodada", motivo: `porta batida em ${ordem.tarefa} mas o vinculo nao foi gravado em rodadas/; a proxima chamada reavalia a escada e pode trazer outra ordem — se trouxer, nao a tome: esta rodada ja agiu em ${ordem.tarefa}` });
+        }
+      }
       encerrarRodadaVazia();
       return { data: dataLocal(), ator, ordem, recusadas };
     }
@@ -1654,6 +1699,7 @@ async function despertar(options = {}) {
       // A ordem servida passa a ter rastro. `tentativas.jsonl` grava recusa, nao servico —
       // ate aqui a ordem que um ator recebeu nao ficava escrita em lugar nenhum, e foi por
       // isso que a segunda ordem de T-078 so apareceu quando alguem foi procurar.
+      // Sobrescrever o registro tambem consome o vinculo de Z-071, que so vale ate a reserva.
       const gravou = gravarOrdemDaRodada(rodadaDir, { ator, servida_em: new Date().toISOString(), token: rodadaLease.token, ordem, recusadas });
       if (!gravou) recusadas.push({ id: "rodada", motivo: "ordem servida mas nao gravada em rodadas/; a lease ainda impede uma segunda, mas a repeticao idempotente nao tem o que devolver" });
       return {
@@ -1661,7 +1707,12 @@ async function despertar(options = {}) {
         ator,
         ordem,
         recusadas,
-        rodada: { repetida: false, expira_em: rodadaLease.expiresAt, como_encerrar: comoEncerrarRodada(rodadaDir, rodadaLease.token) },
+        rodada: {
+          repetida: false,
+          expira_em: rodadaLease.expiresAt,
+          como_encerrar: comoEncerrarRodada(rodadaDir, rodadaLease.token),
+          ...(vinculo ? { apos_porta: { tarefa: vinculo.tarefa, codigo: vinculo.codigo } } : {}),
+        },
       };
     }
     encerrarRodadaVazia();

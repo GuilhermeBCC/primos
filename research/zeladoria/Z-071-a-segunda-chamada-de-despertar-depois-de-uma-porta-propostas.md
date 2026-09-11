@@ -3,9 +3,10 @@ id: Z-071
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: despertar.js
 origem: despertar agente-1 2026-09-10, T-125
+ator_fechamento: agente-2
 criado_em: 2026-09-10
 atualizado_em: 2026-09-10
 ---

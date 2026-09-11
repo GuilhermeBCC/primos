@@ -5602,6 +5602,73 @@ test("Z-063: ordem que nao reservou nao consome a rodada", async (t) => {
   assert.equal(readTask(root, "T-762").state.status, "em_revisao");
 });
 
+// Z-071: a chamada que segue a porta reavaliava a escada inteira. Medido em 2026-09-10:
+// `agente-1` recebeu T-125 com PROPOSTAS_PENDENTES, confirmou as propostas — ja agindo como
+// revisor dela — e a segunda chamada trouxe T-077 (escalada) porque a faixa mudou no intervalo.
+// Aqui a faixa que aparece no intervalo e a zeladoria, que fica acima de tudo na escada.
+test("Z-071: depois de uma porta, a chamada seguinte re-serve a mesma tarefa, nao outra ordem", async (t) => {
+  const base = temporaryRoot(t);
+  const root = path.join(base, "research", "tarefas");
+  const { criar } = require("../ferramentas/zeladoria.js");
+  await entregar(root, "T-771", "Entrega com proposta pendente", "executor-a");
+  const td = path.join(root, "T-771");
+  iniciar(td);
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"),
+    ["", "### tarefa: proposta esquecida", "- morte: um criterio qualquer", ""].join(String.fromCharCode(10)));
+
+  const batida = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(batida.ordem.tarefa, "T-771");
+  assert.equal(batida.ordem.reserva_recusada.codigo, "PROPOSTAS_PENDENTES");
+  assert.match(batida.ordem.reserva_recusada.proxima_chamada, /somente T-771/);
+
+  // No intervalo, nasce trabalho acima na escada.
+  criar({ titulo: "corrigir texto operacional de teste", alvo: "research/ferramentas/despertar.js", origem: "Z-071", raiz: path.join(base, "research", "zeladoria"), saida: path.join(base, "fila.md") });
+  await confirmar(td, { ator: "critico-b", executor: "executor-a", aceitar: "nenhuma", root });
+
+  const depois = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(depois.ordem.tarefa, "T-771", "a segunda chamada e a mesma rodada: nao pode trazer a zeladoria");
+  assert.equal(depois.ordem.reserva_recusada, undefined);
+  assert.deepEqual(depois.rodada.apos_porta, { tarefa: "T-771", codigo: "PROPOSTAS_PENDENTES" });
+  assert.equal(readTask(root, "T-771").state.status, "em_revisao");
+
+  // CONTROLE: a zeladoria estava de fato acima — outro ator, sem vinculo, a recebe. Sem isto a
+  // asercao acima passaria contra um codigo em que a zeladoria nunca teria sido servida.
+  const outro = await despertar({ root, ator: "critico-c", reservar: true });
+  assert.equal(outro.ordem.papel, "zelador");
+
+  // O vinculo foi consumido pela reserva: a repeticao agora e a ordem servida, identica.
+  const repetida = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(repetida.rodada.repetida, true);
+  assert.deepEqual(repetida.ordem, depois.ordem);
+});
+
+// Z-071, o lado da recusa: se a tarefa vinculada nao produz mais ordem para este ator, a rodada
+// termina vazia — e nao cai na escada, que e o encadeamento que o vinculo existe para impedir.
+test("Z-071: tarefa vinculada que nao serve mais este ator encerra a rodada, sem outra ordem", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  await entregar(root, "T-772", "Entrega com proposta pendente", "executor-a");
+  await entregar(root, "T-773", "Outra entrega servivel", "executor-a");
+  const td = path.join(root, "T-772");
+  iniciar(td);
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"),
+    ["", "### tarefa: proposta esquecida", "- morte: um criterio qualquer", ""].join(String.fromCharCode(10)));
+
+  const batida = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(batida.ordem.tarefa, "T-772");
+  assert.equal(batida.ordem.reserva_recusada.codigo, "PROPOSTAS_PENDENTES");
+
+  // No intervalo outro ator leva a tarefa a um estado terminal.
+  await confirmar(td, { ator: "critico-b", executor: "executor-a", aceitar: "nenhuma", root });
+  await transitionTask(root, "T-772", "em_revisao", { ator: "critico-c" });
+  await transitionTask(root, "T-772", "cancelada", { ator: "critico-c", reason: "teste" });
+
+  const depois = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(depois.ordem, null, "a outra entrega nao pode ser servida na mesma rodada");
+  assert.ok(depois.recusadas.some((r) => r.id === "rodada" && /Z-071/.test(r.motivo)));
+  assert.equal(readTask(root, "T-773").state.status, "resultado_entregue");
+});
+
 // OP-358: estes degraus nao podem transicionar ao reservar, porque isso seria julgar. A
 // exclusao e uma lease de trabalho separada: duas agendas escolhem T-730, uma marca a visita
 // atomicamente e a outra segue para T-731 sem que o estado de nenhuma seja antecipado.

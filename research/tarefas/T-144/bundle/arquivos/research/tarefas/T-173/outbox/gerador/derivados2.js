@@ -1,0 +1,14 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const d = JSON.parse(fs.readFileSync(path.join(__dirname, "censo.json"), "utf8"));
+const distintos = [...new Set(d.resultados.map((x) => x.citado))];
+console.log("citacoes distintas:", distintos.length);
+console.log("distintas que sao basename nu (sem barra):", distintos.filter((x) => !x.includes("/")).length);
+console.log("distintas com caminho (com barra):", distintos.filter((x) => x.includes("/")).length);
+const irr = d.resultados.filter((x) => x.veredito === "ausente_irrecuperavel");
+const irrD = [...new Set(irr.map((x) => x.citado))];
+const ext = (s) => s.slice(s.lastIndexOf("."));
+const c1 = {}; for (const x of irr) c1[ext(x.citado)] = (c1[ext(x.citado)] || 0) + 1;
+const c2 = {}; for (const x of irrD) c2[ext(x)] = (c2[ext(x)] || 0) + 1;
+console.log("irrecuperaveis ocorrencias por extensao:", JSON.stringify(c1));
+console.log("irrecuperaveis distintas por extensao:", JSON.stringify(c2));

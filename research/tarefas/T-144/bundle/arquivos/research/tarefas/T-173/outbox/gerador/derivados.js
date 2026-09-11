@@ -1,0 +1,18 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const d = JSON.parse(fs.readFileSync(path.join(__dirname, "censo.json"), "utf8"));
+const r = d.resumo;
+const ausOcor = r.tally_ocorrencias.ausente_recuperavel_do_git + r.tally_ocorrencias.ausente_irrecuperavel;
+const ausDist = r.tally_distintas.ausente_recuperavel_do_git + r.tally_distintas.ausente_irrecuperavel;
+const claimsComCitacao = new Set(d.resultados.map((x) => x.claim)).size;
+const claimsComAusente = new Set(d.resultados.filter((x) => x.veredito !== "presente").map((x) => x.claim)).size;
+const claimsSoAusente = [...new Set(d.resultados.map((x) => x.claim))].filter((c) => d.resultados.filter((x) => x.claim === c).every((x) => x.veredito !== "presente")).length;
+console.log("ausentes (ocorrencias) =", ausOcor);
+console.log("ausentes (distintas)   =", ausDist);
+console.log("claims sustentados que citam ao menos um arquivo =", claimsComCitacao);
+console.log("claims sustentados com ao menos uma citacao ausente =", claimsComAusente);
+console.log("claims sustentados cujas citacoes sao TODAS ausentes =", claimsSoAusente);
+console.log("sustentados sem citacao de arquivo nenhuma =", r.sustentadas - claimsComCitacao);
+console.log("placar publicado por 329f324e para ponteiro vazio = 1");
+console.log("distintas apagadas por 329f324e (medido) =", 41);
+console.log("razao medido/placar =", 41 / 1);

@@ -1,0 +1,17 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const d = JSON.parse(fs.readFileSync(path.join(__dirname, "censo.json"), "utf8"));
+const ALVO = "329f324e6dfcb5764717776b7333c632aafa5da6";
+const rec = d.resultados.filter((r) => r.veredito === "ausente_recuperavel_do_git");
+const porCommit = {};
+for (const r of rec) porCommit[r.commit_recuperacao] = (porCommit[r.commit_recuperacao] || 0) + 1;
+const ordenado = Object.entries(porCommit).sort((a, b) => b[1] - a[1]);
+console.log("ocorrencias recuperaveis:", rec.length);
+console.log("commits distintos de recuperacao:", ordenado.length);
+console.log("top commits:");
+for (const [c, n] of ordenado.slice(0, 8)) console.log("  ", n, c.slice(0, 8));
+const em329 = rec.filter((r) => r.commit_recuperacao === ALVO);
+console.log("");
+console.log("ocorrencias cujo caminho foi APAGADO por 329f324e:", em329.length);
+console.log("distintas:", new Set(em329.map((r) => r.citado)).size);
+for (const r of em329) console.log("  ", r.claim, "|", r.citado, "->", r.caminho_recuperacao);

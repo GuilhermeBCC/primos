@@ -1,0 +1,848 @@
+{
+ "resumo": {
+  "registry": "fontes-legadas/brain/REGISTRY.md",
+  "linhas_de_claim_em_tabela_com_status": 80,
+  "linhas_de_claim_em_tabela_sem_status_excluidas": 13,
+  "ids_excluidos_sem_status": [
+   "R-01",
+   "R-02",
+   "R-03",
+   "R-04",
+   "R-05",
+   "R-06",
+   "R-07",
+   "R-08",
+   "R-09",
+   "R-10",
+   "R-11",
+   "R-12",
+   "R-13"
+  ],
+  "sustentadas": 72,
+  "linhas_desalinhadas_corrigidas_por_glifo": [
+   {
+    "id": "C-020",
+    "linha": 116,
+    "status": "✅"
+   },
+   {
+    "id": "C-082",
+    "linha": 131,
+    "status": "✅"
+   },
+   {
+    "id": "C-046",
+    "linha": 169,
+    "status": "❌ R-03"
+   }
+  ],
+  "citacoes_ocorrencias": 69,
+  "citacoes_distintas": 61,
+  "tally_ocorrencias": {
+   "presente": 12,
+   "ausente_recuperavel_do_git": 48,
+   "ausente_irrecuperavel": 9
+  },
+  "tally_distintas": {
+   "presente": 12,
+   "ausente_recuperavel_do_git": 41,
+   "ausente_irrecuperavel": 8
+  },
+  "citacoes_que_virariam_presente_se_claude_contasse": 0,
+  "presentes_so_em_copia_congelada": 2
+ },
+ "resultados": [
+  {
+   "claim": "C-001",
+   "linha": 89,
+   "citado": "prova_quarto_momento_2026-05-14.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md"
+   ],
+   "n_matches_arvore": 1,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-011",
+   "linha": 99,
+   "citado": "np_cm_transition.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-015",
+   "linha": 103,
+   "citado": "deep_generic.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/primos_curva_eliptica/deep_generic.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/primos_curva_eliptica/deep_generic.js",
+   "n_caminhos_no_historico": 4,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-017",
+   "linha": 105,
+   "citado": "zeros_LE_v11.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-002_motor_cm_zeros_secp256k1/zeros_LE_v11.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-002_motor_cm_zeros_secp256k1/zeros_LE_v11.cpp",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-019",
+   "linha": 107,
+   "citado": "schoof_bigint.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs/curvas_elipticas_schoof/codigo/schoof_bigint.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs/curvas_elipticas_schoof/codigo/schoof_bigint.py",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-108",
+   "linha": 110,
+   "citado": "labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+    "research/tarefas/T-021/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+    "research/tarefas/T-033/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+    "research/tarefas/T-043/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md"
+   ],
+   "n_matches_arvore": 5,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-020",
+   "linha": 116,
+   "citado": "brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "n_caminhos_no_historico": 3,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-020",
+   "linha": 116,
+   "citado": "np_cm_transition.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-020",
+   "linha": 116,
+   "citado": "brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md"
+   ],
+   "n_matches_arvore": 1,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-020",
+   "linha": 116,
+   "citado": "research/entregas/T-009-c-020.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "research/entregas/T-009-c-020.md",
+    "research/tarefas/T-127/bundle/arquivos/research/entregas/T-009-c-020.md"
+   ],
+   "n_matches_arvore": 2,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-074",
+   "linha": 123,
+   "citado": "c5_frobenius_verify.js",
+   "veredito": "presente",
+   "encontrado_em": [
+    "research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c5_frobenius_verify.js",
+    "research/tarefas/T-095/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c5_frobenius_verify.js"
+   ],
+   "n_matches_arvore": 2,
+   "so_copia_congelada": true,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-075",
+   "linha": 124,
+   "citado": "c5_final_verify.js",
+   "veredito": "presente",
+   "encontrado_em": [
+    "research/tarefas/T-095/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c5_final_verify.js"
+   ],
+   "n_matches_arvore": 1,
+   "so_copia_congelada": true,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-077",
+   "linha": 126,
+   "citado": "bbmc_decaimento.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/bbmc_decaimento.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/bbmc_decaimento.cpp",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-078",
+   "linha": 127,
+   "citado": "pattern_search.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/pattern_search.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/pattern_search.js",
+   "n_caminhos_no_historico": 4,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-079",
+   "linha": 128,
+   "citado": "dimensional_law.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/dimensional_law.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/dimensional_law.js",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-080",
+   "linha": 129,
+   "citado": "clique_poly_update.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/clique_poly_update.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/clique_poly_update.js",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-081",
+   "linha": 130,
+   "citado": "complexity_analysis.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/complexity_analysis.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/complexity_analysis.js",
+   "n_caminhos_no_historico": 4,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-081",
+   "linha": 130,
+   "citado": "pattern_search.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/pattern_search.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/pattern_search.js",
+   "n_caminhos_no_historico": 4,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-081",
+   "linha": 130,
+   "citado": "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md"
+   ],
+   "n_matches_arvore": 1,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-081",
+   "linha": 130,
+   "citado": "research/evidencias/omega-paley-exato.c",
+   "veredito": "presente",
+   "encontrado_em": [
+    "research/evidencias/omega-paley-exato.c"
+   ],
+   "n_matches_arvore": 1,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-082",
+   "linha": 131,
+   "citado": "src/e2e_excess_multiscale.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/e2e_excess_multiscale.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/e2e_excess_multiscale.js",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-083",
+   "linha": 132,
+   "citado": "docs/CONJECTURA_REPULSAO_FORMAL.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-084",
+   "linha": 133,
+   "citado": "docs/ANALISE_TEORICA_SOMA_M1.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/docs/ANALISE_TEORICA_SOMA_M1.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/docs/ANALISE_TEORICA_SOMA_M1.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-085",
+   "linha": 134,
+   "citado": "src/e2d_excess_huge_primes.js",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/e2d_excess_huge_primes.js",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/e2d_excess_huge_primes.js",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-086",
+   "linha": 135,
+   "citado": "src/r3_10_sat_fwl.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_paley_clique/src/r3_10_sat_fwl.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_paley_clique/src/r3_10_sat_fwl.py",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-087",
+   "linha": 136,
+   "citado": "generate_constructive.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/generate_constructive.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/generate_constructive.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-088",
+   "linha": 137,
+   "citado": "perfect_hash.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/perfect_hash.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/perfect_hash.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-088",
+   "linha": 137,
+   "citado": "perfect_hash_m8.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/src/perfect_hash_m8.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/src/perfect_hash_m8.py",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-089",
+   "linha": 138,
+   "citado": "fractal_wl_m8.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/fractal_wl_m8.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/fractal_wl_m8.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-095",
+   "linha": 139,
+   "citado": "proof_phase1_n8.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-095",
+   "linha": 139,
+   "citado": "proof_phase1_exhaustive.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-095",
+   "linha": 139,
+   "citado": "TEOREMA_COMPLETUDE.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-096",
+   "linha": 140,
+   "citado": "test_srg.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-096",
+   "linha": 140,
+   "citado": "TEOREMA_COMPLETUDE.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-097",
+   "linha": 141,
+   "citado": "TEOREMA_COMPLETUDE.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-097",
+   "linha": 141,
+   "citado": "algebraic_hierarchy.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-112",
+   "linha": 142,
+   "citado": "TEOREMA_COMPLETUDE.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-112",
+   "linha": 142,
+   "citado": "research/entregas/T-011-c-097.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "research/entregas/T-011-c-097.md",
+    "research/tarefas/T-127/bundle/arquivos/research/entregas/T-011-c-097.md"
+   ],
+   "n_matches_arvore": 2,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-098",
+   "linha": 143,
+   "citado": "find_cubic_threshold.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-098",
+   "linha": 143,
+   "citado": "verify_fast.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-098",
+   "linha": 143,
+   "citado": "TEOREMA_COMPLETUDE.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-099",
+   "linha": 144,
+   "citado": "verify_fast.py",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-099",
+   "linha": 144,
+   "citado": "TEOREMA_COMPLETUDE.md",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-030",
+   "linha": 150,
+   "citado": "test_simpson.exe",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-031",
+   "linha": 151,
+   "citado": "moeda.exe",
+   "veredito": "ausente_irrecuperavel",
+   "n_caminhos_no_historico": 0
+  },
+  {
+   "claim": "C-032",
+   "linha": 152,
+   "citado": "dispersao_v2.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/dispersao_v2.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/dispersao_v2.cpp",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-033",
+   "linha": 153,
+   "citado": "conexao_teorica.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/conexao_teorica.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/conexao_teorica.cpp",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-109",
+   "linha": 155,
+   "citado": "artigos/10_rh_primorial_obstructions/theorem1_proof.md",
+   "veredito": "presente",
+   "encontrado_em": [
+    "artigos/10_rh_primorial_obstructions/theorem1_proof.md",
+    "research/tarefas/T-042/bundle/arquivos/obsidian/artigos/10_rh_primorial_obstructions/theorem1_proof.md"
+   ],
+   "n_matches_arvore": 2,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-109",
+   "linha": 155,
+   "citado": "exp04_parseval_identity.js",
+   "veredito": "presente",
+   "encontrado_em": [
+    "artigos/10_rh_primorial_obstructions/experiments/exp04_parseval_identity.js"
+   ],
+   "n_matches_arvore": 1,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-109",
+   "linha": 155,
+   "citado": "artigos/10_.../literatura_17.md",
+   "observacao": "caminho elidido no proprio REGISTRY (contem ...), nao e caminho literal",
+   "veredito": "presente",
+   "encontrado_em": [
+    "artigos/10_rh_primorial_obstructions/literatura_17.md",
+    "research/tarefas/T-042/bundle/arquivos/obsidian/artigos/10_rh_primorial_obstructions/literatura_17.md"
+   ],
+   "n_matches_arvore": 2,
+   "so_copia_congelada": false,
+   "match_por_basename_apenas": false
+  },
+  {
+   "claim": "C-040",
+   "linha": 163,
+   "citado": "termometro_m2.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/termometro_m2.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/termometro_m2.cpp",
+   "n_caminhos_no_historico": 3,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-041",
+   "linha": 164,
+   "citado": "frente_a_nicolas.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/frente_a_nicolas.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/frente_a_nicolas.cpp",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-042",
+   "linha": 165,
+   "citado": "formula_650_zeros.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/formula_650_zeros.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/formula_650_zeros.cpp",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-043",
+   "linha": 166,
+   "citado": "auditoria_r_crivo.cpp",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/auditoria_r_crivo.cpp",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/auditoria_r_crivo.cpp",
+   "n_caminhos_no_historico": 3,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-060",
+   "linha": 182,
+   "citado": "n1_ck_vs_bits.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n1_ck_vs_bits.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n1_ck_vs_bits.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-060",
+   "linha": 182,
+   "citado": "n5_padic.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n5_padic.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n5_padic.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-061",
+   "linha": 183,
+   "citado": "n3_jacobian.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n3_jacobian.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n3_jacobian.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-062",
+   "linha": 184,
+   "citado": "schoof_256.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/schoof_256.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/schoof_256.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-064",
+   "linha": 186,
+   "citado": "n6_prime_structure.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n6_prime_structure.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n6_prime_structure.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-064",
+   "linha": 186,
+   "citado": "n9_spectral.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n9_spectral.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n9_spectral.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-068",
+   "linha": 195,
+   "citado": "validar_atkin_crt_claims_qpair64_r3_v1.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_claims_qpair64_r3_v1.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_claims_qpair64_r3_v1.py",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-070",
+   "linha": 197,
+   "citado": "validar_atkin_crt_qpair64_rank_kernel_v1.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_qpair64_rank_kernel_v1.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_qpair64_rank_kernel_v1.py",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-071",
+   "linha": 198,
+   "citado": "validar_atkin_crt_qpair64_base65_observada_v1.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_qpair64_base65_observada_v1.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_qpair64_base65_observada_v1.py",
+   "n_caminhos_no_historico": 2,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-072",
+   "linha": 204,
+   "citado": "23_espectral_gauss.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/experiments/23_espectral_gauss.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/experiments/23_espectral_gauss.py",
+   "n_caminhos_no_historico": 3,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-073",
+   "linha": 205,
+   "citado": "25_densidade_nula_3d.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/experiments/25_densidade_nula_3d.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/experiments/25_densidade_nula_3d.py",
+   "n_caminhos_no_historico": 3,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-090",
+   "linha": 206,
+   "citado": "generate_plots.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/generate_plots.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/generate_plots.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-091",
+   "linha": 207,
+   "citado": "06_central_binomial_factorization.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/06_central_binomial_factorization.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/06_central_binomial_factorization.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-100",
+   "linha": 211,
+   "citado": "20_coprime_eigenvector_weights.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/20_coprime_eigenvector_weights.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/20_coprime_eigenvector_weights.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  },
+  {
+   "claim": "C-101",
+   "linha": 212,
+   "citado": "22_coprime_spectral_structuring.py",
+   "veredito": "ausente_recuperavel_do_git",
+   "commit_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6",
+   "rev_recuperacao": "329f324e6dfcb5764717776b7333c632aafa5da6~1",
+   "caminho_recuperacao": "legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/22_coprime_spectral_structuring.py",
+   "comando": "git show 329f324e6dfcb5764717776b7333c632aafa5da6~1:legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/22_coprime_spectral_structuring.py",
+   "n_caminhos_no_historico": 5,
+   "match_por_basename_apenas": true
+  }
+ ]
+}

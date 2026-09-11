@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-136
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se a decisao for que a pasta fica, a tarefa entrega isso escrito e encerra — resultado legitimo, e melhor que a expectativa tacita de que migrar um dia a dispensa; se a decisao mudar a regra, a tarefa falha se a mudanca deixar qualquer proveniencia sem conferencia, porque afrouxar o portao para excluir a pasta seria trocar integridade por espaco em disco.
 criado_em: 2026-08-31T22:33:04.680Z
-atualizado_em: 2026-09-11T16:32:21.150Z
+atualizado_em: 2026-09-11T17:08:40.637Z
 ---
 
 # T-136 — decidir o que fazer com o portao de hash_legado, que e o unico bloqueio real para excluir fontes-legadas

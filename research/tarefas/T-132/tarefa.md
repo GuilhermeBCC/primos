@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-132
-estado_operacional: contexto_pendente
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se ao promover o validador reprovar e a escrita for desfeita por PROMOCAO_INVALIDA, a tarefa falha e entrega o erro — porque ai as regras plenas que voltam em migrada mordem algo que a leitura de T-126 nao previu, e isso e achado sobre TODAS as futuras promocoes e nao sobre C-074.
 criado_em: 2026-08-31T21:54:46.069Z
-atualizado_em: 2026-09-11T15:13:25.707Z
+atualizado_em: 2026-09-11T15:17:41.342Z
 ---
 
 # T-132 — promover C-074, que e a unica entidade hoje pronta para a primeira promocao real

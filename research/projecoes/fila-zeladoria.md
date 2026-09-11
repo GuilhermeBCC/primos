@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+criado_em: 2026-09-11
+atualizado_em: 2026-09-11
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-072 | `research/ferramentas/migrar.js` | migrar.js prepare-claim e prepare-retraction escrevem research/migracao/propriedade.md sem appendHistory: desde cbb821fd (2026-09-06, 5 linhas C-043/C-092/C-093/C-094/C-112) validar.js avisa que propriedade.md mudou fora do protocolo |
 
 ## Fechadas: 71
 

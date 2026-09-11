@@ -16,23 +16,76 @@ atualizado_em: 2026-09-10
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Se `T-182` reexecutar `np_cm_transition.cpp` como está no commit `5138c47a`, a saída sai igual à
+de 15/mai e o critério de morte de `T-182` passa. Mas passa reproduzindo o defeito da linha 82,
+não a curva. Com a linha 82 corrigida, o programa deve dar a contagem exata de `#E(F_p)` de
+`y² = x³ + 7`; se não der, há um segundo defeito.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Medido em `RC-T-175-r3` (parecer de mérito de `T-175`), lendo o fonte por
+`git show 5138c47a:legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp`
+(353 linhas, sha256 `4b31ed530ad6…`, igual à cópia de `legacy/labs/curvas_elipticas_schoof/codigo/`).
+Nada foi escrito em `fontes-legadas/`.
+
+- **O defeito.** `compute_ap` (linhas 61–86) monta os seis candidatos de traço
+  `{2s+t, −(2s+t), s+2t, −(s+2t), t−s, −(t−s)}` e a linha 82,
+  `if(i>0&&(c[i]==c[0]||c[i]==-c[0]))continue;`, pula sempre `c[1] = −c[0]`. Quando o traço
+  verdadeiro é `−(2s+t)`, nenhum outro candidato anula o ponto, a linha 85 devolve 0 e a linha 117
+  grava `N_p = p + 1`, o valor de primo inerte.
+- **O tamanho.** Porta fiel em Node, sobre os 664.579 primos até 10⁷: dos 332.193 primos split
+  (`p > 7`), o traço verdadeiro é `−(2s+t)` em 55.317 (16,65 %). O programa devolve 0 em 55.314
+  deles; nos outros 3, e em mais 2, devolve um candidato errado. Os demais 276.874 batem com a
+  contagem exata.
+- **A saída de maio é deste programa.** A porta reproduz:
+  - as doze células da Fase 3 (`k = 1`: `0,224641` e `0,162928`; a saída diz `0.2246` e `0.1629`);
+  - a tabela da Fase 4 inteira (`3/3` em `B = 1000`, `4/3` a partir de `5000`);
+  - as seis porcentagens e as três médias da Fase 5 (`6.8 19.3 37.4 26.1 8.6 1.8`;
+    `0.417 0.312 1.338`);
+  - o excesso ressonante da Fase 2, `1,404 ± 0,018`, contra `1.40 ± 0.02`.
+
+  O não-ressonante sai `0,631 ± 0,084`, entre `0,584` e `0,978`. O `0.60 ± 0.02` da saída é o platô
+  dos `q` grandes (`0,613` a `0,626` de `q = 41` a `59`), não a média.
+- **O que isso faz com `T-182`.** O critério de morte dela falha *"se a saída reexecutada não
+  reproduzir o excesso da Fase 2 (1.40 e 0.60 ± 0.02) ou se nenhum dos dois pares de K_crit … sair
+  do programa"*. O fonte como está reproduz os dois, e o critério passa. Passar prova proveniência,
+  a saída de maio saiu deste programa, e a porta já prova isso. Não devolve evidência a `C-020`.
+  `OP-720` previu o risco (*"um que passa está errado sobre ela"*); esta oportunidade nomeia a
+  linha e mede.
+
+O que se perde ao não fazer: `T-182` passa, e alguém lê o `passou` como confirmação dos números de
+maio, que são os do defeito.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo. A porta roda em cerca de 41 s em Node; compilar o fonte com a linha do cabeçalho
+(`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`) e comparar a saída leva
+minutos. O conserto é uma condição: pular só candidatos que repetem um já testado, não o oposto de
+`c[0]`. Onde o fonte entra no repositório é a decisão de admissão que a proposta de `T-182` já
+registra (`fontes-legadas/` tem protocolo próprio).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+A oportunidade cai se o fonte de `5138c47a`, compilado com a linha do cabeçalho, **não** der as
+frações da Fase 3 que a porta dá (`k = 1`: `0,224641` e `0,162928`, seis casas). Então a porta não
+é fiel e o diagnóstico cai. Cai também se, com a linha 82 corrigida, a saída **não** der a contagem
+exata na regra de denominador do fonte (`k = 1`: `0,236035` e `0,145570`); então o defeito não é
+só este.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Busquei `C-011|np_cm_transition` no conteúdo de `research/oportunidades/`: 23 arquivos. Pelos
+títulos, tratam desta saída `OP-718`, `OP-719` e `OP-720`:
+
+- `OP-720` pergunta, para `T-182`, se a reexecução bate com a contagem exata ou com a saída de
+  maio. O critério de morte dela inclui *"se o fonte mostrar que as Fases 2 e 3 medem outra
+  quantidade"*. Esta oportunidade responde com medição: mesma quantidade, conta com defeito. Tratar
+  `OP-720` como respondida é decisão de quem a tratar, não minha.
+- `OP-719` pergunta se `K_crit` depende de `B`.
+- `OP-718` conta dossiês pelo eixo rigor × estado.
+- `OP-723`, da mesma rodada, leva o achado aos claims irmãos `C-010` e `C-011`.
+
+Os corpos das outras vinte não foram lidos.
 
 ## Decisão
 

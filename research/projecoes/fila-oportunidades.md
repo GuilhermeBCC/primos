@@ -12,7 +12,7 @@ atualizado_em: 2026-09-11
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 726.
+Total: 727.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -151,6 +151,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-726 | `pesquisa` | aberta | — | RC-T-125 (revisor-critico agente-1) | 2026-09-10 | [[research/oportunidades/OP-726-t-185-precisa-contar-o-aninhamento-de-janelas-um-evento-que-]] |
 | OP-727 | `defeito` | aberta | — | T-077, rodada de sub-agente-1-am (revisor-critico, em_revisao), 2026-09-11 | 2026-09-11 | [[research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n]] |
 | OP-728 | `defeito` | aberta | — | T-140 | 2026-09-11 | [[research/oportunidades/OP-728-t-140-ficou-viva-depois-de-t-181-o-objeto-dela-e-a-camada-2-]] |
+| OP-729 | `defeito` | aberta | — | T-142 | 2026-09-11 | [[research/oportunidades/OP-729-t-142-nao-cabe-num-bundle-o-desenho-pede-n-77-fontes-para-10]] |
 
 ## Aceitas
 

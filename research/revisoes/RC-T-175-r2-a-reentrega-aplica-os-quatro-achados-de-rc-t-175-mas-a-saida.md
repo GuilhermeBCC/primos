@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-175
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-175
 criado_em: 2026-09-10T18:42:04-03:00
-atualizado_em: 2026-09-10T18:42:04-03:00
+atualizado_em: 2026-09-10T21:14:57-03:00
 ---
 
 # RC-T-175-r2 — a reentrega aplica os quatro achados de RC-T-175, mas a saida que o dossie lista como apoio nao reproduz a curva que declara: #E(F_p) exato nos mesmos 664.579 primos da excesso 1.485/0.513 e nao 1.40/0.60, e o zero de k=5 nao-ressonante e forcado pela aritmetica, nao amostral

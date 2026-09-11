@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-10
 atualizado_em: 2026-09-10
-decidido_por: agente-2
-decididas: 2
+decidido_por: sub-agente-1-al
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -46,6 +46,7 @@ decididas: 2
 - porque: MEDIDO em T-175, lendo o bundle. `research/taxonomia/estados.md` linha 30 diz que `confirmado_no_escopo` exige "escopo explicito e rigor compativel", sem restringir o tipo; `research/ferramentas/validar.js` so cobra rigor de `hipotese_experimental` (linhas 168-174) e prova de `conjectura_matematica` (175-181); e `prepare-claim` deriva o estado do simbolo do REGISTRY, sem flag (OP-627). A auditoria de 10/ago (`research/migracao/auditorias/claims-lote1-2026-08-10.md` secao 3) corrigiu C-010 de R3 para R2 por "664K primos numa configuracao"; a saida que o sustenta tem titulo "C-010, C-011, C-020" e e a mesma que T-175 achou inconsistente (dois pares de K_crit na mesma escala) e sem fonte no repositorio. O estado atual do dossie de C-010 nao foi lido: esta fora do bundle de T-175. OP-007 ja nomeou uma varredura parecida (com C-078) como decisao do dono, sem abrir oportunidade; busca de duplicata fora do bundle nao foi feita. Ganho: uma varredura do front matter de research/evidencias/brain/ mede quantos dossies estao nessa situacao, e o julgamento caso a caso decide quais sao so falta de guarda e quais sao merito. O que se perde ao nao fazer: claim com evidencia no teto de R2 circula como confirmado porque o tipo dele nao tem guarda, o mesmo caminho que OP-007 descreveu para `interpretacao`.
 
 ### oportunidade: a saida de 15/mai de np_cm_transition.cpp nao reproduz #E(F_p) exato de y^2 = x^3 + 7, e o titulo dela a liga tambem a C-010 e C-011, que o REGISTRY mantem CONFIRMED
+- decidido_por: sub-agente-1-al
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - papel-alvo: diretor
@@ -55,3 +56,7 @@ decididas: 2
 
 - **criada** `T-182` — reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit ele produz
 - **encaminhada** 2 (dossies preparados com confirmado_no_escopo e rigor ate R2 passam no validador quando o tipo nao tem condicional, e C-010 cita a mesma saida nao reproduzida de C-020): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+
+## Decisão de sub-agente-1-al em 2026-09-10
+
+- **encaminhada** 3 (a saida de 15/mai de np_cm_transition.cpp nao reproduz #E(F_p) exato de y^2 = x^3 + 7, e o titulo dela a liga tambem a C-010 e C-011, que o REGISTRY mantem CONFIRMED): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 720.
+Total: 722.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -145,6 +145,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-720 | `pesquisa` | aberta | — | RC-T-175-r2 (agente-2, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-720-t-182-e-f-p-exato-de-y-2-x-3-7-nos-mesmos-664579-primos-nao-]] |
 | OP-721 | `defeito` | aberta | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |
 | OP-722 | `defeito` | aberta | — | RC-T-129 | 2026-09-10 | [[research/oportunidades/OP-722-gerar-indice-linhas-js-de-t-129-exclui-research-migracao-aud]] |
+| OP-723 | `defeito` | aberta | — | T-175 (proposta 3 do executor agente-3, confirmada por sub-agente-1-al) | 2026-09-10 | [[research/oportunidades/OP-723-c-010-e-c-011-citam-a-saida-de-15-mai-de-np-cm-transition-cp]] |
+| OP-724 | `defeito` | aberta | — | RC-T-175-r3 (sub-agente-1-al, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-724-t-182-np-cm-transition-cpp-nunca-testa-o-traco-2s-t-linha-82]] |
 
 ## Aceitas
 

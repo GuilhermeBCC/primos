@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-14
-// atualizado_em: 2026-08-14
+// atualizado_em: 2026-09-11
 "use strict";
 
 // Recertificacao de procedencia apos edicao no legado.
@@ -50,6 +50,23 @@ const OWNERSHIP = path.join(PROJECT_ROOT, "research", "migracao", "propriedade.m
 const sha256 = (arquivo) => crypto.createHash("sha256").update(fs.readFileSync(arquivo)).digest("hex");
 const rel = (abs) => path.relative(PROJECT_ROOT, abs).split(path.sep).join("/");
 
+// Fases cujo digest esta ferramenta NAO regrava (Z-073, achado em RES-T-136 secao 3.3).
+//
+// Em `migrada` o `hash_legado` certifica os bytes que foram migrados, nao o arquivo de hoje.
+// As 89 linhas de `fontes-legadas/brain/REGISTRY.md` dividem um digest de arquivo inteiro:
+// sem esta guarda, editar o REGISTRY por causa de OUTRO claim regravaria o digest da entidade
+// migrada, e o portao de `propriedade.js` passaria a conferir o arquivo contra um ledger mantido
+// igual a ele por construcao. Pular deixa a divergencia onde ela e visivel — `validateOwnership`
+// acusa a linha migrada — e quem decide o que fazer com ela e a tarefa, nao a recertificacao.
+const FASES_NAO_RECERTIFICAVEIS = new Set(["migrada"]);
+
+function separarPorFase(linhas) {
+  const recertificaveis = [];
+  const puladas = [];
+  for (const r of linhas) (FASES_NAO_RECERTIFICAVEIS.has(r.fase) ? puladas : recertificaveis).push(r);
+  return { recertificaveis, puladas };
+}
+
 // Quais entidades declaram esta origem, e o que o digest delas diz hoje.
 function afetadas(origemRel) {
   const alvo = String(origemRel).split(path.sep).join("/");
@@ -58,11 +75,13 @@ function afetadas(origemRel) {
   const agora = sha256(abs);
   const { records } = parseOwnershipFile(OWNERSHIP);
   const linhas = records.filter((r) => String(r.origem_legada || "").split(path.sep).join("/") === alvo);
+  const { recertificaveis, puladas } = separarPorFase(linhas);
   return {
     digestAgora: agora,
     total: linhas.length,
-    divergentes: linhas.filter((r) => String(r.hash_legado || "") !== agora),
-    dossies: dossiesDivergentes(linhas, agora),
+    divergentes: recertificaveis.filter((r) => String(r.hash_legado || "") !== agora),
+    dossies: dossiesDivergentes(recertificaveis, agora),
+    puladas: puladas.map((r) => ({ entidade: r.entidade, fase: r.fase, diverge: String(r.hash_legado || "") !== agora })),
     porFase: linhas.reduce((acc, r) => ({ ...acc, [r.fase]: (acc[r.fase] || 0) + 1 }), {}),
   };
 }
@@ -163,11 +182,16 @@ function main(argv) {
   console.log(`  entidades      : ${r.total} (${Object.entries(r.porFase).map(([f, n]) => `${f} ${n}`).join(", ")})`);
   console.log(`  divergentes    : ${r.divergentes.length} no ledger, ${r.dossies.length} dossie(s)`);
   console.log(`  regravadas     : ${r.regravadas} no ledger, ${r.dossies_regravados} dossie(s)`);
+  const divergemPuladas = r.puladas.filter((p) => p.diverge);
+  console.log(`  puladas (fase) : ${r.puladas.length} em ${[...FASES_NAO_RECERTIFICAVEIS].join(", ")}, ${divergemPuladas.length} divergindo`);
+  if (divergemPuladas.length) {
+    console.log(`  ATENCAO: o portao vai acusar ${divergemPuladas.map((p) => p.entidade).join(", ")} — o digest certifica o migrado, nao o arquivo de hoje`);
+  }
   if (r.mensagem) console.log(`  ${r.mensagem}`);
   return 0;
 }
 
-module.exports = { afetadas, recertificar };
+module.exports = { FASES_NAO_RECERTIFICAVEIS, afetadas, recertificar, separarPorFase };
 if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (error) { process.stderr.write(`[ERRO] ${error.message}\n`); process.exitCode = 1; }

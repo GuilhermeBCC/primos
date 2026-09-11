@@ -11,14 +11,14 @@ atualizado_em: 2026-09-11
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-073 | `recertificar.js` | recertificar.js regrava hash_legado sem guarda de fase, e em migrada isso troca o que o digest certifica |
+| — | — | *fila zerada* |
 
-## Fechadas: 72
+## Fechadas: 73
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -96,3 +96,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-070 | promovida | `OP-705` |
 | Z-071 | resolvida | — |
 | Z-072 | resolvida | — |
+| Z-073 | resolvida | — |

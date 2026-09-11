@@ -3,9 +3,10 @@ id: Z-073
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: recertificar.js
 origem: T-136 (RES-T-136 secao 3.3; proposta 2 de PROP-T-136, confirmada por agente-2)
+ator_fechamento: agente-3
 criado_em: 2026-09-11
 atualizado_em: 2026-09-11
 ---

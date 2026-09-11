@@ -29,6 +29,7 @@ const { historyExistsAfterBriefRetry } = require("../ferramentas/validar.js");
 const { buscar: buscarPrecedencia, normalizar: normalizarPrecedencia } = require("../ferramentas/portao-precedencia.js");
 const { extrairDeclaracaoJs, listarDeclaracoesJs } = require("../ferramentas/extrair-declaracao-js.js");
 const { PHASES, validateOwnership } = require("../ferramentas/propriedade.js");
+const { FASES_NAO_RECERTIFICAVEIS, separarPorFase } = require("../ferramentas/recertificar.js");
 const { avaliarCandidata: avaliarCandidataT101, parseCandidate: parseCandidateT101 } = require("../tarefas/T-101/outbox/codigo/gate-tautologia-cli.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -5129,6 +5130,23 @@ test("OP-412: evidencia movida barra a triagem, e recertificar destrava", () => 
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+// Z-073 (RES-T-136 secao 3.3). `recertificar` regravava `hash_legado` de toda linha da origem
+// editada sem ler a fase; em `migrada` isso troca o que o digest certifica — dos bytes migrados
+// para o arquivo de hoje. A guarda separa antes de calcular divergentes e dossies.
+test("Z-073: recertificar nunca regrava linha em migrada, e conta as que pulou", () => {
+  assert(FASES_NAO_RECERTIFICAVEIS.has("migrada"));
+  for (const fase of FASES_NAO_RECERTIFICAVEIS) assert(PHASES.has(fase), `fase ${fase} precisa existir no ledger`);
+  const linhas = [
+    { entidade: "C-1", fase: "preparada" },
+    { entidade: "C-2", fase: "validada" },
+    { entidade: "C-3", fase: "migrada" },
+    { entidade: "C-4", fase: "legado" },
+  ];
+  const { recertificaveis, puladas } = separarPorFase(linhas);
+  assert.deepEqual(recertificaveis.map((r) => r.entidade), ["C-1", "C-2", "C-4"]);
+  assert.deepEqual(puladas.map((r) => r.entidade), ["C-3"]);
 });
 
 // Z-006 (migrado de OP-422). O portao lia so o ultimo bloqueio com `.reverse().find`, entao uma

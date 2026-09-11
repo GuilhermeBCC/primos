@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-09-11
-decidido_por: sub-agente-2-k
-decididas: 7
+decidido_por: sub-agente-1-ao
+decididas: 8
 ---
 
 # Propostas desta tarefa
@@ -66,6 +66,7 @@ decididas: 7
 - origem: T-077 (preflight de encerramento, 2026-09-07)
 
 ### oportunidade: classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio, e foi isso que deixou a varredura de completude de T-077 ler 6 de 63 linhas
+- decidido_por: sub-agente-1-ao
 
 - tipo: defeito
 - classe: instrumento-de-varredura
@@ -93,3 +94,7 @@ registrada abaixo; nenhuma outra foi criada. Defeito registrado como oportunidad
 
 - **recusada** 6 (a condicao 4 do modelo nulo nao pode reprovar quando n_real e inflado por rotulos circulares): proposta de defeito sem '- classe:'; acrescente ao bloco uma linha como '- classe: nao-classificada' e confirme novamente
 - **recusada** 7 (preflight falha por dossie C-020 preparado em 06/set com estado confirmado_no_escopo e rigor R2): nao selecionada pelo revisor
+
+## Decisão de sub-agente-1-ao em 2026-09-11
+
+- **encaminhada** 8 (classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio, e foi isso que deixou a varredura de completude de T-077 ler 6 de 63 linhas): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe instrumento-de-varredura'

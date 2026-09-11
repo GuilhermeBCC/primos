@@ -1,0 +1,129 @@
+{
+  "ator": "sub-agente-1-ao",
+  "servida_em": "2026-09-11T23:08:49.927Z",
+  "token": "5146e507-0e6b-4292-9b3e-7b5f41ebc894",
+  "ordem": {
+    "tarefa": "T-077",
+    "titulo": "o que separa a familia A da familia B nao esta medido",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-077",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-077-r2-a-frase-que-sustenta-o-veredito-negativo-repousa-num-agregad.md",
+        "severidade": "maior",
+        "ator": "sub-agente-2-k",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-077-r3-a-secao-8-ainda-afirma-que-a-condicao-2-barra-e-ordensstab-e.md",
+        "severidade": "maior",
+        "ator": "sub-agente-3-m",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-077-r5-a-secao-5-3-mantem-viva-e-sem-errata-a-afirmacao-de-tres-lei.md",
+        "severidade": "maior",
+        "ator": "sub-agente-1-af",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-077-r7-a-razao-publicada-do-inconclusivo-depende-do-corte-de-pequen.md",
+        "severidade": "maior",
+        "ator": "sub-agente-2-r",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-077-r8-a-varredura-da-8a-passagem-declara-que-nao-sobrou-afirmacao-.md",
+        "severidade": "maior",
+        "ator": "sub-agente-3-r",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-077-r2-a-frase-que-sustenta-o-veredito-negativo-repousa-num-agregad.md, research/revisoes/RC-T-077-r3-a-secao-8-ainda-afirma-que-a-condicao-2-barra-e-ordensstab-e.md, research/revisoes/RC-T-077-r5-a-secao-5-3-mantem-viva-e-sem-errata-a-afirmacao-de-tres-lei.md, research/revisoes/RC-T-077-r7-a-razao-publicada-do-inconclusivo-depende-do-corte-de-pequen.md, research/revisoes/RC-T-077-r8-a-varredura-da-8a-passagem-declara-que-nao-sobrou-afirmacao-.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "ator": "sub-agente-1-ao",
+    "oportunidades": [
+      {
+        "id": "OP-653",
+        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
+        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-662",
+        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
+        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-686",
+        "arquivo": "research/oportunidades/OP-686-a-condicao-4-do-modelo-nulo-exige-a-palavra-pequena-e-nenhum.md",
+        "titulo": "a condicao 4 do modelo nulo exige a palavra pequena e nenhuma fonte define o limiar: em T-077 o mesmo criterio classifica 3,2e-4 como pequena e 3,867e-2 e 0,0415 como nao pequena, e o placar de duas contra tres que a entrega publica depende inteiramente desse corte nao declarado",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-708",
+        "arquivo": "research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad.md",
+        "titulo": "a varredura de completude de uma volta de conserto e ancorada na familia de defeito que a devolucao anterior nomeou, nao no documento: em T-077 o titulo da anomalia A3 nega o que o bloco 4 da propria saida congelada mede duas linhas abaixo, e a contradicao sobreviveu a 6 passagens do executor, 5 pareceres e 4 devolucoes formais sem ser nomeada uma vez",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-727",
+        "arquivo": "research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n.md",
+        "titulo": "RC-T-077-r8 declara que resolveu RC-T-077-r2 e RC-T-077-r5 na propria rodada, e os dois seguem estado aberta no disco, sem entrada de resolucao no historico .log.md: o revisao-critica.js resolver nao foi executado, e quem ler a lista de pareceres abertos de T-077 pelo corpo de r8 contara dois a menos",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-730",
+        "arquivo": "research/oportunidades/OP-730-classe-de-caractere-com-acento-em-regex-de-varredura-casa-ze.md",
+        "titulo": "classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio: em T-077/outbox/resultado.md o padrao com classe acentuada casa 8 linhas contra 68 da alternancia explicita, e 'nao satisfeita' com classe acentuada casa 0 contra 6",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-582",
+        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
+        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-586",
+        "arquivo": "research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu.md",
+        "titulo": "parecer nao grava autor: RC-T-066 voltou com parecer_autor null e a entrega atribuiu a RC-T-066 o ator errado",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-592",
+        "arquivo": "research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra.md",
+        "titulo": "fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-604",
+        "arquivo": "research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536.md",
+        "titulo": "o abort de grep -i -F tem tres assinaturas (134 pelo shell, 1536 por spawnSync com stderr vazio, 0 sob pipe) e OP-598 so registra a primeira",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-613",
+        "arquivo": "research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero.md",
+        "titulo": "a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-617",
+        "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
+        "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
+        "porque": "papel_alvo declarado"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 47,
+      "de": 59,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+    }
+  },
+  "recusadas": []
+}

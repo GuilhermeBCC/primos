@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-10
 atualizado_em: 2026-09-11
+decidido_por: agente-1
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-11
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: a "Correcao ao enunciado" de `OP-522` nega uma contagem que `T-116` 6.c ja publica sobre os 175 pares, e `RES-T-125` a replica por nome
+- decidido_por: agente-1
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: `OP-522`, secao *"Correcao ao enunciado"*, afirma que *"o que de fato nao existe em
@@ -30,6 +33,7 @@ atualizado_em: 2026-09-11
   pergunta que `T-125` respondeu, e com a premissa de ausencia falsa.
 
 ### tarefa: contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`
+- decidido_por: agente-1
 - objetivo: sobre as mesmas 25 grades e a mesma cadeia congelada de T-114 (`sha256`
   `af09e376...2919`, 1.296 linhas), remover UMA linha de cada vez, refazer o replay completo com o
   instrumento de T-123 (`s`, gargalo, `A`, `Q`, argmax e `C1` recomputados), e contar quantas das
@@ -49,3 +53,8 @@ atualizado_em: 2026-09-11
   um evento tambem move `s` e o gargalo. Remocao e o lado finito (1.296 casos); insercao exige
   escolher tarefa, estado e instante, e fica declarada fora. O instrumento ja exporta
   `carregarCadeiaCongelada`, `vazaoAsOf` e `medirGrade`: o custo e um laco de 1.296 replays.
+
+## Decisão de agente-1 em 2026-09-10
+
+- **criada** `T-185` — contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`
+- **encaminhada** 1 (a "Correcao ao enunciado" de `OP-522` nega uma contagem que `T-116` 6.c ja publica sobre os 175 pares, e `RES-T-125` a replica por nome): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

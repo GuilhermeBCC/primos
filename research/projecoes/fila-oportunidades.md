@@ -12,7 +12,7 @@ atualizado_em: 2026-09-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 722.
+Total: 724.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -147,6 +147,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-722 | `defeito` | aberta | — | RC-T-129 | 2026-09-10 | [[research/oportunidades/OP-722-gerar-indice-linhas-js-de-t-129-exclui-research-migracao-aud]] |
 | OP-723 | `defeito` | aberta | — | T-175 (proposta 3 do executor agente-3, confirmada por sub-agente-1-al) | 2026-09-10 | [[research/oportunidades/OP-723-c-010-e-c-011-citam-a-saida-de-15-mai-de-np-cm-transition-cp]] |
 | OP-724 | `defeito` | aberta | — | RC-T-175-r3 (sub-agente-1-al, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-724-t-182-np-cm-transition-cpp-nunca-testa-o-traco-2s-t-linha-82]] |
+| OP-725 | `defeito` | aberta | — | T-125 (proposta 1 do executor, confirmada por agente-1) | 2026-09-10 | [[research/oportunidades/OP-725-a-correcao-ao-enunciado-de-op-522-nega-uma-contagem-que-t-11]] |
+| OP-726 | `pesquisa` | aberta | — | RC-T-125 (revisor-critico agente-1) | 2026-09-10 | [[research/oportunidades/OP-726-t-185-precisa-contar-o-aninhamento-de-janelas-um-evento-que-]] |
 
 ## Aceitas
 

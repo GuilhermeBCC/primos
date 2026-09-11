@@ -127,7 +127,9 @@ no harness abaixo, que `a` é medida como aritmeticamente necessária** (`RC-T-1
 
 - `plan_found` **sozinho engana** — a regra do motor é evidência *não-vazia*, não evidência
   boa. Aqui `toca_conjectural` é **falso**: nenhum dos 3 passos é conjectural, e cada um cita
-  linha de `T-095/outbox/resultado.md`. É o que torna este `plan_found` legível;
+  linha de `T-095/outbox/resultado.md`. Isso diz que a rota declarada de `T-095` até este
+  claim é uma cadeia bem formada de 3 passos não-conjecturais, e nada além disso: o motor
+  compara as strings que o autor da entrada escreveu e não avalia a fórmula;
 - o controle terminou com `blocking_frontier` **vazio**, e isso **não** significa "achei o que
   falta". O proponente é determinístico e nunca gera obstáculo. Significa: nenhuma rota
   declarada fechou o destino quando se removem, na mesma manipulação, a asserção `P2` do
@@ -138,9 +140,10 @@ remoções — CTRL-A (só `P2` fora do corpus, os 3 métodos mantidos) e CTRL-B
 o método terminal removido) — e as duas, isoladas, já bastam para `no_verified_path` /
 `frontier_exhausted`. O controle acima, que remove as duas coisas juntas, não discrimina
 *"`a` é aritmeticamente necessária"* de *"cortei um elo da cadeia declarada"*. Ele mede que a
-cadeia como um todo (corpus + métodos declarados) é necessária ao veredito do harness — o que
-já é conteúdo real (um harness que só sabe dizer sim não teria dito não aqui, e disse) — mas
-não isola `a`. A necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
+cadeia como um todo (corpus + métodos declarados) é necessária ao veredito do harness, e isso
+é propriedade da entrada que o autor escreveu, não de `c₄(P_p)`: nem o caso nem o controle
+são controle de mérito sobre este claim (ver `Limitações`). Tampouco isolam `a`. A
+necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
 
 ## Resultado esperado e obtido
 
@@ -176,6 +179,18 @@ Equivalente em fase `preparada`: não é autoritativo e não altera o claim lega
   relativo a esse corpus, e a mesma dependência vale para o `plan_found` do caso;
 - **executor == montador nesta tarefa** (`T-126`), contra `DESPERTAR.md` §1. Registrado no
   evento de montagem. O parecer de mérito continua sendo de terceiro.
+
+**Acrescentada em 2026-09-11 (`T-137`, conserto de `RC-T-126` achado 1):**
+
+- **o veredito do harness é invariante à verdade do efeito declarado.** O critério de
+  sucesso é uma string que o autor da entrada também escreve como efeito do último método, e
+  o motor fecha o destino ao reencontrá-la. Medido em `RC-T-126` (achado 1) no motor
+  `v001-9d1da09bef44`, o desta corrida: trocando a forma fechada por uma falsa
+  (`[p^2 - 999p + 7 + 13a^2]/1000`) no efeito e no critério, a saída foi idêntica à do caso.
+  Em 2026-09-04 o motor da época já recusava essa troca pela conferência de números contra a
+  citação, e ainda devolvia `plan_found` idêntico para a troca de um dígito (`4a^2` por
+  `5a^2`) (`RC-T-126`, histórico, entrada 3). O motor saiu do repositório em 2026-09-10
+  (`T-181`). Quem ler `plan_found` neste dossiê lê a boa formação da entrada, não a fórmula.
 
 ## Proveniência e reprodução
 

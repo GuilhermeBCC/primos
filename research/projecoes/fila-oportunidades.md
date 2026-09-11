@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+criado_em: 2026-09-11
+atualizado_em: 2026-09-11
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 724.
+Total: 725.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -149,6 +149,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-724 | `defeito` | aberta | — | RC-T-175-r3 (sub-agente-1-al, revisor-critico) | 2026-09-10 | [[research/oportunidades/OP-724-t-182-np-cm-transition-cpp-nunca-testa-o-traco-2s-t-linha-82]] |
 | OP-725 | `defeito` | aberta | — | T-125 (proposta 1 do executor, confirmada por agente-1) | 2026-09-10 | [[research/oportunidades/OP-725-a-correcao-ao-enunciado-de-op-522-nega-uma-contagem-que-t-11]] |
 | OP-726 | `pesquisa` | aberta | — | RC-T-125 (revisor-critico agente-1) | 2026-09-10 | [[research/oportunidades/OP-726-t-185-precisa-contar-o-aninhamento-de-janelas-um-evento-que-]] |
+| OP-727 | `defeito` | aberta | — | T-077, rodada de sub-agente-1-am (revisor-critico, em_revisao), 2026-09-11 | 2026-09-11 | [[research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n]] |
 
 ## Aceitas
 
@@ -286,7 +287,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-577 | `defeito` | em_tarefa | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-581 | `defeito` | em_tarefa | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
-| OP-661 | `defeito` | em_tarefa | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
@@ -312,6 +312,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-602 | `defeito` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
 | OP-626 | `defeito` | sem_desfecho | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
 | OP-651 | `defeito` | sem_desfecho | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
+| OP-661 | `defeito` | sem_desfecho | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-669 | `defeito` | sem_desfecho | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
 
 ## Recusadas

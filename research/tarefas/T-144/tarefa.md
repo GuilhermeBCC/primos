@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-144
-estado_operacional: reivindicada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se a decisao for recuperar do git, a tarefa falha se algum arquivo recuperado nao bater com o digest que o registro declarava, porque ai o que se recupera nao e o que foi citado; se a decisao for nao recuperar, a tarefa entrega isso escrito e as celulas de Evidencia afetadas passam a dizer que o artefato vive so no historico — e isso e desfecho legitimo, nao fracasso.
 criado_em: 2026-09-01T00:52:25.839Z
-atualizado_em: 2026-09-14T22:47:18.287Z
+atualizado_em: 2026-09-14T22:58:58.263Z
 ---
 
 # T-144 — decidir o destino dos artefatos de codigo que sairam com legacy e nao estao em fontes-legadas

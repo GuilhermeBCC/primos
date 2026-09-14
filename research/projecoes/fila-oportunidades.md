@@ -12,7 +12,7 @@ atualizado_em: 2026-09-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 728.
+Total: 729.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -143,6 +143,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-728 | `defeito` | aberta | — | T-140 | 2026-09-11 | [[research/oportunidades/OP-728-t-140-ficou-viva-depois-de-t-181-o-objeto-dela-e-a-camada-2-]] |
 | OP-729 | `defeito` | aberta | — | T-142 | 2026-09-11 | [[research/oportunidades/OP-729-t-142-nao-cabe-num-bundle-o-desenho-pede-n-77-fontes-para-10]] |
 | OP-730 | `defeito` | aberta | — | T-077 (nona passagem, devolucao formal 000057; proposta 8 encaminhada por sub-agente-1-ao) | 2026-09-11 | [[research/oportunidades/OP-730-classe-de-caractere-com-acento-em-regex-de-varredura-casa-ze]] |
+| OP-731 | `defeito` | aberta | — | T-144 | 2026-09-14 | [[research/oportunidades/OP-731-outbox-codigo-de-agente-cientifico-nao-aceita-md-e-artefato-]] |
 
 ## Aceitas
 

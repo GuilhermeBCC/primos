@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: sem_desfecho
 origem: Z-047
 papel_alvo: diretor
 criado_em: 2026-09-03
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-14
 ---
 
 # OP-581 — degrau 13 sem freio serve T-080 por 35 rodadas e os degraus de lab nunca sao alcancados; mais contador compartilhado entre degraus 7 e 8, porque que promete cadeia falsa em 9 de 13, e dois filtros nao herdados por pareceresQueTravam

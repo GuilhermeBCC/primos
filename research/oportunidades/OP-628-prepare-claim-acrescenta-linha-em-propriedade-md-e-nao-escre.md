@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-127
 papel_alvo: agente-cientifico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-14
 ---
 
 # OP-628 — prepare-claim acrescenta linha em propriedade.md e nao escreve a entrada de propriedade.log.md: todo executor que preparar claim deixa o aviso 'mudou fora do protocolo' e nao pode consertar

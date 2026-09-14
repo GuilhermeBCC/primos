@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-148 (proposta 2 do executor, confirmada e estendida por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-14
 ---
 
 # OP-594 — os dois sha256 que OP-591 publica como pino dos geradores nao reproduzem: nenhum dos 11.816 arquivos rastreados do repositorio tem digest dd93150e60c09ac0 nem aa90d070883d600a

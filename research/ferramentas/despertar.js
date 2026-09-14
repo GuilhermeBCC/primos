@@ -307,27 +307,8 @@ const FAIXAS_DE_EXECUCAO = new Set(["criada", "contexto_pendente", "montando_con
 // dia civil -03:00 — medido em T-131, que teve dois pareceres datados `2026-08-31`, um as
 // 22:38Z (antes da entrega) e outro as 02:40Z do dia seguinte (depois, so que o campo sem hora
 // nao distingue os dois). `atualizado_em`/`criado_em` continuam compatibilidade com o acervo
-// antigo (Z-026); isto e a leitura que os torna exatos em vez de so conservadores. Cacheado por
-// processo porque o mesmo parecer pode ser consultado para varias tarefas na mesma rodada.
-const INSTANTE_REAL_CACHE = new Map();
-function instanteRealDoParecer(baseRepo, arquivoRelativo) {
-  const chave = `${baseRepo}\u0000${arquivoRelativo}`;
-  if (INSTANTE_REAL_CACHE.has(chave)) return INSTANTE_REAL_CACHE.get(chave);
-  let instante = null;
-  try {
-    const r = spawnSync("git", ["-C", baseRepo, "log", "-1", "--format=%aI", "--", arquivoRelativo], { encoding: "utf8" });
-    if (r.status === 0) {
-      const linha = String(r.stdout || "").trim();
-      const parsed = linha ? Date.parse(linha) : NaN;
-      if (Number.isFinite(parsed)) instante = parsed;
-    }
-  } catch {
-    // git indisponivel ou arquivo fora de um repositorio (fixtures de teste em tmpdir): cai no
-    // fallback conservador do chamador, que e o comportamento de hoje.
-  }
-  INSTANTE_REAL_CACHE.set(chave, instante);
-  return instante;
-}
+// antigo (Z-026); a consulta distingue os instantes quando ha registro git.
+// A consulta agora vive em revisao-critica.js, compartilhada com tarefas.js (OP-583).
 
 // Expirar NAO rouba: a tarefa volta a ser oferecida, o dono original continua elegivel, e
 // nenhum trabalho e apagado — o bundle parcial fica onde esta.
@@ -1232,15 +1213,15 @@ function selecionar(root, ator, options = {}) {
       // que o parecer existia. O ato que falta nao e revisar: e FECHAR a revisao.
       const raizPareceres = path.resolve(PROJECT_ROOT, root, "..");
       const jaEscritos = papel === "revisor-critico"
-        ? pareceresEm(raizPareceres, tarefa.id).filter((p) => p.estado === "aberta")
+        ? pareceresEm(raizPareceres, tarefa.id).filter((p) => p.estado === "aberta" && p.corpo_escrito)
         : [];
       // OP-244: existencia nao e vigencia. Medido em T-046 (2026-08-20) e reproduzido em
       // T-050/T-052/T-059 (OP-384, 2026-08-25): o parecer pode ser ANTERIOR ao reescopo que
       // trocou o objeto da tarefa, e "nao refaca a revisao" manda o ator afirmar merito
       // julgado sobre uma entrega que o parecer nunca viu. Comparamos com a entrada mais
       // recente em `resultado_entregue` (o evento que marca a entrega que pede parecer). Sem
-      // data no parecer ou sem evento de entrada, tratamos como vigente — nao inventamos
-      // staleness que a evidencia nao sustenta.
+      // evento de entrada, preservamos a compatibilidade; com entrega, data invalida nao
+      // demonstra vigencia e nao pode instruir o ator a dispensar a revisao (OP-583).
       let entradaResultadoEntregue = null;
       if (papel === "revisor-critico") {
         for (const evento of readEvents(dirTarefa)) {
@@ -1263,14 +1244,7 @@ function selecionar(root, ator, options = {}) {
       // fonte que distingue os dois lados sem depender de granularidade de dia; so cai na janela
       // conservadora do dia inteiro quando o arquivo nao esta versionado (fixtures de teste).
       const vigenciaDoParecer = (p) => {
-        if (entradaResultadoEntregue === null) return true;
-        const bruto = String(p.atualizado_em || p.criado_em || "").trim();
-        const data = Date.parse(bruto);
-        if (!Number.isFinite(data)) return true;
-        const semHora = /^\d{4}-\d{2}-\d{2}$/.test(bruto);
-        if (!semHora) return data >= entradaResultadoEntregue;
-        const real = instanteRealDoParecer(path.dirname(raizPareceres), p.arquivo);
-        return (real ?? data + 24 * 60 * 60 * 1000 - 1) >= entradaResultadoEntregue;
+        return require("./revisao-critica").parecerVigente(p, entradaResultadoEntregue, path.dirname(raizPareceres));
       };
       const pareceresVigentes = jaEscritos.filter(vigenciaDoParecer);
       const pareceresDesatualizados = jaEscritos.filter((p) => !vigenciaDoParecer(p));

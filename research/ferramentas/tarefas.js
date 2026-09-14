@@ -1283,14 +1283,19 @@ async function transitionTask(root, id, status, options = {}) {
     // A separacao de atores responde 'quem', e respondia bem. Nao respondia 'o que foi feito',
     // e para os degraus de julgamento a resposta tem de ser um artefato.
     if (status === "em_conformidade" || status === "concluida") {
-      const { pareceresEm } = require("./revisao-critica.js");
+      const { pareceresEm, parecerVigente, ultimaEntrega } = require("./revisao-critica.js");
       const pareceres = pareceresEm(path.resolve(raizAbsoluta(root), ".."), id);
 
       // Porta 4 — merito aprovado sem parecer. `em_conformidade` AFIRMA que o merito foi
       // julgado; sem artefato a afirmacao nao tem lastro, e o que nao esta escrito ninguem
       // contesta. So `em_conformidade` exige: `concluida` vem depois e ja herda a exigencia.
-      if (status === "em_conformidade" && !pareceres.length) {
+      if (status === "em_conformidade" && !pareceres.some((p) => p.corpo_escrito)) {
         throw taskError("PARECER_AUSENTE", `Nenhum parecer 'avaliacao.revisao_critica' com alvo_entidade ${id}. Passar a em_conformidade sem parecer e declarar merito julgado sem julgar: escreva o parecer com 'node research/ferramentas/revisao-critica.js criar --alvo ${id} --severidade bloqueante|maior|menor --titulo "<o que foi medido>"' antes de transicionar.`);
+      }
+
+      if (status === "em_conformidade" && !pareceres.some((p) =>
+        p.corpo_escrito && p.estado !== "retirada" && parecerVigente(p, ultimaEntrega(current.events), path.resolve(raizAbsoluta(root), "../..")))) {
+        throw taskError("PARECER_DESATUALIZADO", `${id}: nenhum parecer vigente para a ultima entrega; emita o julgamento desta entrega antes de transicionar.`);
       }
 
       // Porta 5 — encerrar por cima do bloqueio. Mesma regra que `validar.js` ja aplica a

@@ -9,7 +9,7 @@ estado: aberta
 origem: Z-070 (promovido pelo zelador agente-1 em 2026-09-09); medicao em RC-T-100-r4 achado 1 (maior)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-14
 ---
 
 # OP-705 — historico-de-arquivo.md secao 1 isenta outbox de tarefa como 'imutavel por construcao' e a premissa e falsa (T-100/outbox/resultado.md editado em 09-01, 09-08 e 09-09), enquanto a secao 5 e citada como conformidade e validar.js:765 exclui outbox da listagem
@@ -66,5 +66,31 @@ os titulos abertos de `research/oportunidades/` por `outbox`, `historico`, `pare
 `isencao`: nenhum incide sobre a premissa da secao 1 nem sobre o alcance declarado da secao 5.
 
 ## Decisão
+
+### Proposta preparada em 2026-09-14 — ainda não integrada
+
+Escolha proposta: corrigir a descrição da cobertura, mantendo a isenção de pareamento.
+Texto para substituir o item que agrupa `bundle/`, `lease/` e `outbox/` na seção 1:
+
+> `bundle/`, `lease/` e `outbox/` dentro de tarefas têm contratos próprios de ciclo de vida.
+> O bundle congelado é verificado por hashes; leases são renováveis e expiráveis; a outbox
+> pode mudar durante a execução e após devolução. A isenção de histórico companheiro não
+> afirma que todas essas pastas sejam imutáveis, nem dispensa a revisão dos artefatos.
+
+Texto para acrescentar à seção 5:
+
+> A detecção de divergência de histórico pelo preflight abrange os documentos listados
+> pelo validador, com as exclusões da seção 1. Em particular, não verifica o pareamento
+> e os digests de históricos dentro de outbox de tarefa. Preflight aprovado não comprova
+> que esses arquivos ficaram inalterados; sua proveniência deve ser conferida no rito
+> da entrega contra os artefatos e eventos pertinentes.
+
+Base conferida por `rg -n 'outbox' research/ferramentas/validar.js` e
+`rg -n 'outbox_sha256|outbox_markdown_sha256' research/ferramentas/tarefas.js`:
+há exclusão da outbox na listagem e fotografias em eventos de devolução, não uma
+garantia geral de imutabilidade. A proposta inclui leases porque renovação também
+contradiz a justificativa coletiva original. Não altera enums, ferramentas ou o gate.
+Integração pendente de revisão de mérito e conformidade por atores distintos conforme
+`PAPEIS.md` §7; não encerrar OP-705 pela existência desta proposta.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

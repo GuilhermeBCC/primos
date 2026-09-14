@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-108
 papel_alvo: zelador
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-14
 ---
 
 # OP-636 — npm run research:preflight falha desde 2026-09-06T11:16Z por C-020, que nasceu confirmado_no_escopo com rigor R2 (validador exige R3/R4), e o mesmo commit cbb821fd deixou research/migracao/propriedade.md com digest fora do protocolo de historico

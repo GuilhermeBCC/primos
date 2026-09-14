@@ -13,7 +13,7 @@ const path = require("node:path");
 const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { findRetiredDatabaseArtifacts } = require("./artefatos-aposentados");
-const { bloqueios } = require("./revisao-critica");
+const { bloqueios, bloqueiosDoAlvo } = require("./revisao-critica");
 const { readEntries: readHistoryEntries } = require("./historico");
 // T-176 — a catraca do nivel 3 do esquema de quorum graduado de `DEC-010`. Ate esta linha
 // existir, `grep -n "AGENTS" research/ferramentas/validar.js` devolvia 3 ocorrencias, TODAS
@@ -595,8 +595,8 @@ function validateCriticalReviews(projectRoot, issues) {
   if (!abertos.size) return;
   for (const record of registros) {
     if (record.fase !== "migrada") continue;
-    const pareceres = abertos.get(record.entidade);
-    if (!pareceres) continue;
+    const pareceres = bloqueiosDoAlvo(abertos, record.entidade);
+    if (!pareceres.length) continue;
     issues.push(`research/migracao/propriedade.md:${record.line}: ${record.entidade} em fase ${record.fase} com parecer bloqueante aberto: ${pareceres.map((p) => p.arquivo).join(", ")}`);
   }
 }

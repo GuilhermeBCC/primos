@@ -16,7 +16,7 @@ const { agoraLocal, dataLocal, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, ownershipByEntity, sha256File, validateOwnership } = require("./propriedade");
 const { caminhoLegado, relativoLegado } = require("../../lib/legado");
 const { appendHistory } = require("./historico");
-const { bloqueios } = require("./revisao-critica");
+const { bloqueios, bloqueiosDoAlvo } = require("./revisao-critica");
 const { createHistory } = require("./historico");
 const { STATEMENT_TYPES, SUPPORT_MODES } = require("./validar");
 
@@ -312,7 +312,7 @@ function promoteEntity(options) {
   if (!destino || !fs.existsSync(path.resolve(projectRoot, destino))) {
     throw migrationError("DESTINO_AUSENTE", entityId + " declara destino '" + destino + "' que nao existe em disco.");
   }
-  const travas = bloqueios(projectRoot).get(entityId) || [];
+  const travas = bloqueiosDoAlvo(bloqueios(projectRoot), entityId);
   if (travas.length) {
     throw migrationError("PARECER_BLOQUEANTE_ABERTO", entityId + " tem parecer bloqueante aberto: " + travas.map((t) => t.arquivo).join(", ") + ". Resolva o parecer antes de transferir autoridade.");
   }

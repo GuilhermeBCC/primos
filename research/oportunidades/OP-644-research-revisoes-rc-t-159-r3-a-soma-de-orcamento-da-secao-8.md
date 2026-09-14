@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058)
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-14
 ---
 
 # OP-644 — research/revisoes/RC-T-159-r3-a-soma-de-orcamento-da-secao-8-tem-seis-segundos-parede-e-so.md mudou fora do protocolo de historico e validar.js acusa deriva de digest desde 6dfedbc4, uma segunda instancia da mesma classe que OP-636 registrou para propriedade.md

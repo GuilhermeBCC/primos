@@ -18,6 +18,7 @@
 // falha enquanto durar. Nao e aviso: e porta.
 
 const fs = require("node:fs");
+const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 const { agoraLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { appendHistory, createHistory } = require("./historico");
@@ -27,6 +28,14 @@ const DIRETORIO = path.join(PROJECT_ROOT, "research", "revisoes");
 const SEVERIDADES = new Set(["bloqueante", "maior", "menor"]);
 const ESTADOS = new Set(["aberta", "resolvida", "retirada"]);
 const SECOES_PARECER = ["Contrato e execução", "Achados", "Explicação rival", "O que não caiu", "Oportunidades"];
+
+// OP-700: titulo e comentarios do gabarito nao sao julgamento emitido.
+// Nao julga merito nem exige tamanho minimo: prosa curta continua admissivel.
+function parecerTemCorpo(body) {
+  return String(body || "").replace(/<!--[\s\S]*?-->/g, "")
+    .split(/\r?\n/).filter((linha) => !/^\s*#{1,6}(?:\s|$)/.test(linha) && !/^\s*(?:---+|\*\*\*+)\s*$/.test(linha))
+    .join("\n").trim().length > 0;
+}
 
 const slug = (texto, tamanho = 60) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, tamanho);
@@ -47,6 +56,7 @@ function varrerPareceres(raiz, base) {
     achados.push({
       id: meta.id, alvo, estado: meta.estado, severidade: meta.severidade, ator: meta.ator,
       criado_em: meta.criado_em ?? null, atualizado_em: meta.atualizado_em ?? null,
+      corpo_escrito: parecerTemCorpo(parsed.body),
       arquivo: path.relative(base, arquivo).split(path.sep).join("/"),
     });
   }
@@ -106,6 +116,30 @@ function bloqueios(projectRoot = PROJECT_ROOT) {
     abertos.get(p.alvo).push({ id: p.id, arquivo: p.arquivo });
   }
   return abertos;
+}
+
+// OP-580: consulta comum aos portoes; preserva a indexacao sem expandir faixas.
+function bloqueiosDoAlvo(indice, id) {
+  return [...indice].flatMap(([alvo, pareceres]) => alvoCobre(alvo, id) ? pareceres : []);
+}
+
+// OP-583: a mesma regra serve a orientacao e a transicao efetiva.
+function parecerVigente(p, entrega, baseRepo) {
+  if (entrega === null) return true;
+  const bruto = String(p.atualizado_em || p.criado_em || "").trim();
+  const data = Date.parse(bruto);
+  if (!Number.isFinite(data)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(bruto)) return data >= entrega;
+  // Compatibilidade com pareceres legados sem hora (OP-559).
+  const r = spawnSync("git", ["-C", baseRepo, "log", "-1", "--format=%aI", "--", p.arquivo], { encoding: "utf8" });
+  const real = r.status === 0 ? Date.parse(String(r.stdout || "").trim()) : NaN;
+  return (Number.isFinite(real) ? real : data + 86400000 - 1) >= entrega;
+}
+
+function ultimaEntrega(eventos) {
+  const instantes = eventos.filter((e) => e.type === "tarefa.transicao" && e.payload?.estado_destino === "resultado_entregue")
+    .map((e) => Date.parse(e.at)).filter(Number.isFinite);
+  return instantes.length ? Math.max(...instantes) : null;
 }
 
 // Fechar o parecer, que ate 2026-08-21 nao tinha lever nenhuma.
@@ -292,4 +326,4 @@ if (require.main === module) {
   catch (error) { console.error(`[REVISAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, conferirCriacao, criar, encerrar, pareceresDe, pareceresEm };
+module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, bloqueiosDoAlvo, conferirCriacao, criar, encerrar, pareceresDe, pareceresEm, parecerVigente, ultimaEntrega };

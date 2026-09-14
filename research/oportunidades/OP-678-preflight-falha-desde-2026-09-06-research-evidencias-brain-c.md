@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight
 papel_alvo: zelador
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-14
 ---
 
 # OP-678 — preflight FALHA desde 2026-09-06: research/evidencias/brain/C-020/evidencia.md nasceu com estado_epistemico confirmado_no_escopo e rigor R2, e validar.js exige R3 ou R4

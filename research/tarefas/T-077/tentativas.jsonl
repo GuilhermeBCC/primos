@@ -62,3 +62,5 @@
 {"ator":"agente-3","estado":"resultado_entregue","recusa":true}
 {"ator":"agente-1","estado":"resultado_entregue","recusa":true}
 {"ator":"agente-2","estado":"em_revisao","recusa":true}
+{"ator":"agente-3","estado":"em_revisao","recusa":true}
+{"ator":"agente-1","estado":"em_revisao","recusa":true}

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-177
 papel_alvo: revisor-critico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-14
 ---
 # OP-700 — parecer que e so o gabarito vazio satisfaz o portao PARECER_AUSENTE e o despertar manda transicionar sobre ele: RC-T-177 tem 35 linhas, corpo inteiro sao os comentarios HTML do template, e a ordem servida dizia nao refaca a revisao o que falta e transicionar
 

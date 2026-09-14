@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-11
-atualizado_em: 2026-09-11
+criado_em: 2026-09-14
+atualizado_em: 2026-09-14
 ---
 
 # Fila de oportunidades — projeção
@@ -27,17 +27,13 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
 | OP-576 | `defeito` | aberta | — | T-089 (etapa 0 de agente-cientifico, montagem parada em 2026-09-03) | 2026-09-03 | [[research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-]] |
 | OP-578 | `defeito` | aberta | — | T-141 (rito, revisor-integrador agente-1, ao atestar conformidade) | 2026-09-03 | [[research/oportunidades/OP-578-os-dois-achados-menores-de-rc-t-141-r2-ficam-abertos-com-t-1]] |
-| OP-580 | `defeito` | aberta | — | RC-T-128 achado 3, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor]] |
 | OP-582 | `defeito` | aberta | — | T-080 / RC-T-080-r2, faixa 7 servida a agente-3 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-]] |
-| OP-583 | `defeito` | aberta | — | T-134, ao fechar RC-T-134 | 2026-09-03 | [[research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re]] |
 | OP-586 | `defeito` | aberta | — | T-066 / RC-T-066 | 2026-09-03 | [[research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu]] |
 | OP-587 | `defeito` | aberta | — | T-120, evento 000025, reentrega de agente-2 em 2026-09-04 | 2026-09-03 | [[research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-]] |
 | OP-589 | `defeito` | aberta | — | T-076 / RC-T-076 achado 1, faixa 7 servida a agente-3 em 2026-09-04 | 2026-09-04 | [[research/oportunidades/OP-589-o-log-md-de-900-264-b-do-lab-sato-tate-vertical-cliques-font]] |
 | OP-590 | `defeito` | aberta | — | T-120, rito de conformidade por sub-agente-2-f | 2026-09-04 | [[research/oportunidades/OP-590-montar-contexto-js-pina-fonte-md-em-crlf-e-guarda-a-copia-em]] |
 | OP-592 | `defeito` | aberta | — | RC-T-120-r6, ao remedir os 51 pinos do bundle de T-120 pelo lado vivo em 2026-09-04 | 2026-09-04 | [[research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra]] |
 | OP-593 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u]] |
-| OP-594 | `defeito` | aberta | — | T-148 (proposta 2 do executor, confirmada e estendida por agente-1) | 2026-09-04 | [[research/oportunidades/OP-594-os-dois-sha256-que-op-591-publica-como-pino-dos-geradores-na]] |
-| OP-595 | `defeito` | aberta | — | T-148 (proposta 3 do executor, confirmada e ampliada por agente-1) | 2026-09-04 | [[research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c]] |
 | OP-596 | `defeito` | aberta | — | T-148 (proposta 4 do executor, confirmada e resolvida em RC por agente-1) | 2026-09-04 | [[research/oportunidades/OP-596-o-criterio-de-morte-1-de-op-591-tem-duas-leituras-e-a-litera]] |
 | OP-597 | `pesquisa` | aberta | — | T-148 (proposta 5 do executor, confirmada por caminho proprio por agente-1) | 2026-09-04 | [[research/oportunidades/OP-597-metade-do-controle-discriminante-de-op-591-e-vazia-p-placar-]] |
 | OP-599 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12]] |
@@ -65,7 +61,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-624 | `defeito` | aberta | — | T-148, rodada de agente-3 em 2026-09-06T13:15:49Z | 2026-09-06 | [[research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente]] |
 | OP-625 | `defeito` | aberta | — | T-148, rodada de agente-3 em 2026-09-06T13:48Z | 2026-09-06 | [[research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi]] |
 | OP-627 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic]] |
-| OP-628 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-628-prepare-claim-acrescenta-linha-em-propriedade-md-e-nao-escre]] |
 | OP-629 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-629-migrar-js-nao-tem-porta-de-retirada-dossie-escrito-por-prepa]] |
 | OP-630 | `defeito` | aberta | — | T-159 | 2026-09-06 | [[research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u]] |
 | OP-631 | `defeito` | aberta | — | dono | 2026-09-06 | [[research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis]] |
@@ -73,7 +68,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-633 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-633-o-corpo-instrucoes-de-t-108-tarefa-md-continua-sendo-emenda-]] |
 | OP-634 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-634-o-bundle-de-t-108-congelou-enumeracao-mutantes-py-de-t-083-m]] |
 | OP-635 | `pesquisa` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-635-razao-de-custo-2-22-entre-duas-execucoes-do-mesmo-programa-d]] |
-| OP-636 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
 | OP-637 | `defeito` | aberta | — | RC-T-108 | 2026-09-06 | [[research/oportunidades/OP-637-res-t-083-secao-7-2-afirma-que-a-taxa-crescente-de-t7-e-ao-c]] |
 | OP-638 | `defeito` | aberta | — | RC-T-108 | 2026-09-06 | [[research/oportunidades/OP-638-t-108-foi-formulada-como-descoberta-contra-uma-pergunta-cuja]] |
 | OP-639 | `defeito` | aberta | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
@@ -81,7 +75,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-641 | `defeito` | aberta | — | T-159 / RC-T-159, faixa 7 servida a agente-3 em 2026-09-06 | 2026-09-06 | [[research/oportunidades/OP-641-op-195-foi-encerrada-em-2026-08-24-como-sintoma-absorvido-e-]] |
 | OP-642 | `pesquisa` | aberta | — | T-105 | 2026-09-06 | [[research/oportunidades/OP-642-fila-parada-tambem-reporta-so-o-topo-de-um-ranking-ordena-pa]] |
 | OP-643 | `defeito` | aberta | — | T-105 (via Z-057, roteado errado por oportunidades.js) | 2026-09-07 | [[research/oportunidades/OP-643-o-controle-shuffle-nao-separa-a-multiplicidade-da-varredura-]] |
-| OP-644 | `defeito` | aberta | — | preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058) | 2026-09-07 | [[research/oportunidades/OP-644-research-revisoes-rc-t-159-r3-a-soma-de-orcamento-da-secao-8]] |
 | OP-645 | `defeito` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-645-o-reescopo-de-op-452-reparou-o-front-matter-de-tarefa-md-e-d]] |
 | OP-646 | `defeito` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-646-o-criterio-de-morte-de-t-109-tem-duas-leituras-e-a-literal-n]] |
 | OP-647 | `pesquisa` | aberta | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-647-suporte-dif-nunca-foi-medido-para-o-catalogo-inteiro-nos-cin]] |
@@ -110,7 +103,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-674 | `defeito` | aberta | — | RC-T-173, achado registrado como oportunidade pelo revisor-critico em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-674-vocabulario-do-censo-de-citacoes-chama-de-presente-o-arquivo]] |
 | OP-676 | `defeito` | aberta | — | RC-T-112-r4 achado 1, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg]] |
 | OP-677 | `defeito` | aberta | — | RC-T-112-r4 achado 2, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-]] |
-| OP-678 | `defeito` | aberta | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
 | OP-679 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren]] |
 | OP-680 | `defeito` | aberta | — | T-123 | 2026-09-08 | [[research/oportunidades/OP-680-restricao-de-ator-escrita-em-prosa-no-motivo-de-um-evento-fi]] |
 | OP-682 | `defeito` | aberta | — | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a]] |
@@ -126,7 +118,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-697 | `pesquisa` | aberta | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 2 de 2 (c3 sozinho) | 2026-09-09 | [[research/oportunidades/OP-697-c3-do-grafo-de-paley-em-lean-4-com-zero-sorry-e-tipo-que-nom]] |
 | OP-698 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-698-claim-lease-de-tarefa-desaparece-sem-transicao-correspondent]] |
 | OP-699 | `defeito` | aberta | — | T-177, ordem de merito servida a agente-3 em 2026-09-09T19:48Z | 2026-09-09 | [[research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore]] |
-| OP-700 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-700-parecer-que-e-so-o-gabarito-vazio-satisfaz-o-portao-parecer-]] |
 | OP-701 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
 | OP-702 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-702-a-regra-de-marcadores-do-conserto-1-de-t-177-reprova-endurec]] |
 | OP-703 | `defeito` | aberta | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-703-research-preflight-esta-vermelho-por-1-erro-e-4-avisos-que-n]] |
@@ -136,7 +127,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-709 | `defeito` | aberta | — | RC-T-128-r2, achado 1 (T-128 segunda volta) | 2026-09-09 | [[research/oportunidades/OP-709-a-guarda-pos-escrita-de-migrar-js-promote-reprova-por-reposi]] |
 | OP-711 | `defeito` | aberta | — | RC-T-128-r2 achado 2 (T-128 segunda volta); declarado por RES-T-128 sec. 6.5 e pelas linhas 93-94 de bundle/prova-contexto.md | 2026-09-09 | [[research/oportunidades/OP-711-dependencia-estatica-fora-de-research-e-incongelavel-e-cai-o]] |
 | OP-712 | `defeito` | aberta | — | RC-T-100-r2 achados 1 e 2, conferidos por sub-agente-2-q (revisor-integrador) na conformidade de T-100 em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-712-t-100-vai-a-estado-terminal-com-os-achados-1-maior-h1-l-13-a]] |
-| OP-713 | `defeito` | aberta | — | preflight de encerramento de sub-agente-2-q (rito de T-100) em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-713-preflight-avisa-que-op-709-mudou-fora-do-protocolo-e-nenhuma]] |
 | OP-715 | `defeito` | aberta | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-715-a-exclusao-do-diretorio-harness-e-o-comentario-sobre-researc]] |
 | OP-716 | `defeito` | aberta | — | T-092 | 2026-09-10 | [[research/oportunidades/OP-716-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-qu]] |
 | OP-717 | `defeito` | aberta | — | RC-T-181 | 2026-09-10 | [[research/oportunidades/OP-717-npm-test-tem-veredito-diferente-conforme-o-shell-mesma-arvor]] |
@@ -759,17 +749,27 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-564 | `defeito` | encerrada | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
 | OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 | OP-579 | `defeito` | encerrada | — | RC-T-128 achado 2, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-579-o-portao-2-de-migrar-js-promote-dossie-diverge-tem-cobertura]] |
+| OP-580 | `defeito` | encerrada | — | RC-T-128 achado 3, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor]] |
+| OP-583 | `defeito` | encerrada | — | T-134, ao fechar RC-T-134 | 2026-09-03 | [[research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re]] |
 | OP-584 | `defeito` | encerrada | — | RC-T-135 achado 2, remedido por agente-1 em 2026-09-03 ao fechar o parecer | 2026-09-03 | [[research/oportunidades/OP-584-a-7-de-t-135-outbox-resultado-md-afirma-que-um-caso-com-cita]] |
 | OP-585 | `defeito` | encerrada | — | RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer | 2026-09-03 | [[research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da]] |
 | OP-588 | `defeito` | encerrada | **movida** | RC-T-138 achados 2, 3 e 4 (maior/maior/menor, agente-2), remedidos por agente-1 em 2026-09-04 no HEAD 88907adf | 2026-09-04 | [[research/oportunidades/OP-588-camada-1-de-motor-py-casa-numero-por-substring-sem-fronteira]] |
+| OP-594 | `defeito` | encerrada | — | T-148 (proposta 2 do executor, confirmada e estendida por agente-1) | 2026-09-04 | [[research/oportunidades/OP-594-os-dois-sha256-que-op-591-publica-como-pino-dos-geradores-na]] |
+| OP-595 | `defeito` | encerrada | — | T-148 (proposta 3 do executor, confirmada e ampliada por agente-1) | 2026-09-04 | [[research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c]] |
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
+| OP-628 | `defeito` | encerrada | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-628-prepare-claim-acrescenta-linha-em-propriedade-md-e-nao-escre]] |
+| OP-636 | `defeito` | encerrada | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
+| OP-644 | `defeito` | encerrada | — | preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058) | 2026-09-07 | [[research/oportunidades/OP-644-research-revisoes-rc-t-159-r3-a-soma-de-orcamento-da-secao-8]] |
 | OP-655 | `registro` | encerrada | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
 | OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
+| OP-678 | `defeito` | encerrada | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
 | OP-689 | `defeito` | encerrada | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 | OP-696 | `defeito` | encerrada | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente) | 2026-09-09 | [[research/oportunidades/OP-696-ambiente-lean-4-e-mathlib-nesta-maquina-lake-build-de-um-pro]] |
+| OP-700 | `defeito` | encerrada | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-700-parecer-que-e-so-o-gabarito-vazio-satisfaz-o-portao-parecer-]] |
 | OP-706 | `defeito` | encerrada | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-706-motor-py-nao-tem-bloco-research-meta-e-nao-esta-em-proprieda]] |
 | OP-707 | `defeito` | encerrada | — | T-135, montagem de agente-3 em 2026-09-10 | 2026-09-09 | [[research/oportunidades/OP-707-rag-harness-piloto-caso-json-e-nomeado-como-entrada-por-cami]] |
 | OP-710 | `defeito` | encerrada | — | RC-T-128-r2 (T-128 segunda volta), achado que o executor declarou em RES-T-128 sec. 6.5 e nao conseguiu registrar | 2026-09-09 | [[research/oportunidades/OP-710-executor-de-segunda-volta-nao-tem-canal-de-proposta-propor-j]] |
+| OP-713 | `defeito` | encerrada | — | preflight de encerramento de sub-agente-2-q (rito de T-100) em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-713-preflight-avisa-que-op-709-mudou-fora-do-protocolo-e-nenhuma]] |
 | OP-714 | `defeito` | encerrada | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-714-t-138-fica-presa-em-contexto-pendente-a-maquina-de-estados-n]] |
 

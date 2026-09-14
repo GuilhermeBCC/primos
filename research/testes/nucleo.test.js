@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-04
+// atualizado_em: 2026-09-14
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -485,6 +485,19 @@ test("promover transfere as DUAS colunas e recusa nos quatro portoes", () => {
     createHistory(rcPath, { motivo: "parecer de teste para exercitar o portao 3 de promocao", papel: "arquiteto", origem: "nucleo.test.js", root });
     assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-001" }), (e) => e.code === "PARECER_BLOQUEANTE_ABERTO");
 
+    // OP-580: a faixa precisa bloquear tanto a promocao quanto o backstop.
+    const parecerExato = fs.readFileSync(rcPath, "utf8");
+    fs.writeFileSync(rcPath, parecerExato.replace("alvo_entidade: TST-001", "alvo_entidade: TST-000..TST-002"));
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-001" }), (e) => e.code === "PARECER_BLOQUEANTE_ABERTO");
+    escrever([linha("TST-001", "research", "migrada", dossie("TST-001"))]);
+    assert(validateResearch(root).issues.some((i) => i.includes("TST-001 em fase migrada com parecer bloqueante aberto")));
+    for (const alvoFora of ["TST-002..TST-003", "C-000..C-002"]) {
+      fs.writeFileSync(rcPath, parecerExato.replace("alvo_entidade: TST-001", "alvo_entidade: " + alvoFora));
+      assert(!validateResearch(root).issues.some((i) => i.includes("TST-001 em fase migrada com parecer bloqueante aberto")));
+    }
+    escrever([linha("TST-001", "obsidian", "preparada", dossie("TST-001"))]);
+    fs.writeFileSync(rcPath, parecerExato.replace("alvo_entidade: TST-001", "alvo_entidade: TST-000..TST-002"));
+
     // --- caminho feliz, com o parecer resolvido: AS DUAS colunas mudam juntas
     fs.writeFileSync(path.join(revisoes, "RC-TST-001-teste.md"),
       fs.readFileSync(path.join(revisoes, "RC-TST-001-teste.md"), "utf8").replace("estado: aberta", "estado: resolvida"), "utf8");
@@ -604,7 +617,17 @@ test("preparacao de claim exige classificacao e compara shadow read sem mudar au
     });
     const prepared = prepareClaim({ projectRoot: root, claimId: "C-046", statementType: "resultado_computacional", rigor: "R1", originality: "nao_avaliada", supportModes: ["evidencia_computacional"] });
     assert.equal(prepared.ok, true);
-    assert.equal(validateResearch(root).ok, true);
+    // OP-628: ok sozinho nao acusa deriva de historico, que e aviso.
+    const validation = validateResearch(root);
+    assert.equal(validation.ok, true);
+    assert.deepEqual(validation.warnings, []);
+    const { readEntries } = require("../ferramentas/historico");
+    const entries = readEntries(path.join(root, "research", "migracao", "propriedade.log.md"));
+    assert.equal(entries.length, 2);
+    assert.equal(entries.at(-1)[3], "migrar.js prepare-claim C-046");
+    assert.equal(entries.at(-1)[6], require("node:crypto").createHash("sha256")
+      .update(fs.readFileSync(path.join(root, "research", "migracao", "propriedade.md")))
+      .digest("hex").slice(0, 12));
     const ownership = fs.readFileSync(path.join(root, "research", "migracao", "propriedade.md"), "utf8");
     assert.match(ownership, /\| C-046 \| obsidian \| research\/evidencias\/brain\/C-046\/evidencia\.md \| preparada \|/);
     fs.appendFileSync(path.join(root, "obsidian", "brain", "REGISTRY.md"), "\n");

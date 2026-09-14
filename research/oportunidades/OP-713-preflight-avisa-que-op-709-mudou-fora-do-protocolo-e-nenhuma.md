@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: preflight de encerramento de sub-agente-2-q (rito de T-100) em 2026-09-10
 papel_alvo: curador
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-14
 ---
 
 # OP-713 — preflight avisa que OP-709 mudou fora do protocolo e nenhuma oportunidade o carrega: o arquivo vivo tem sha256 6791322376a5 e o log tem uma unica entrada, a de criacao de 2026-09-09, com digest_depois 12e535f55eb2; OP-703 lista os outros quatro avisos e nao este

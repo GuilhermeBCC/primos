@@ -1,7 +1,7 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-11T23:25:05.190Z",
-  "token": "cd0bd804-b852-4dd5-8a0e-515a313ed816",
+  "servida_em": "2026-09-14T22:47:17.482Z",
+  "token": "64d9092b-25be-447e-a110-7ff347bf3fcb",
   "ordem": {
     "tarefa": "T-145",
     "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
@@ -10,7 +10,8 @@
     "pasta": "research/tarefas/T-145",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "retomada_montagem_em": "2026-09-14T22:47:16.759Z",
+    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -29,18 +30,6 @@
         "id": "OP-593",
         "arquivo": "research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u.md",
         "titulo": "C-090 esta CONFIRMED em R3 por evidencia_computacional, e o unico artefato que ele cita (generate_plots.py) nao existe no repositorio; os geradores de OP-591 regeneram o resultado e podem consertar o claim em vez de competir com ele",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-594",
-        "arquivo": "research/oportunidades/OP-594-os-dois-sha256-que-op-591-publica-como-pino-dos-geradores-na.md",
-        "titulo": "os dois sha256 que OP-591 publica como pino dos geradores nao reproduzem: nenhum dos 11.816 arquivos rastreados do repositorio tem digest dd93150e60c09ac0 nem aa90d070883d600a",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-595",
-        "arquivo": "research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c.md",
-        "titulo": "a Busca de duplicata de OP-591 nega precedencia que existe: C-090 cobre o caso k=2 no REGISTRY legado, e artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex secao 5 ja traz a mesma medicao E a derivacao de Perron",
         "porque": "papel_alvo declarado"
       },
       {
@@ -84,11 +73,23 @@
         "arquivo": "research/oportunidades/OP-608-rag-piloto-js-e-indexar-corpus-js-so-tem-rebuild-completo-o-.md",
         "titulo": "rag-piloto.js e indexar-corpus.js so tem rebuild completo: o indice nasce desatualizado e nao ha caminho incremental",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-609",
+        "arquivo": "research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js.md",
+        "titulo": "montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-610",
+        "arquivo": "research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus.md",
+        "titulo": "a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 61,
-      "de": 73,
+      "quantas": 57,
+      "de": 69,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }

@@ -106,11 +106,14 @@ test("OP-109: auditoria computacional nao esconde gerador ausente", () => {
 // Um parecer minimo, no formato que `revisao-critica.js` grava. As portas 4 e 5 de
 // `transitionTask` leem `alvo_entidade`, `estado` e `severidade`; o resto e cerimonia.
 // Escrito na pasta VARRIDA — a mae da raiz das tarefas —, que e onde a porta procura.
-function escreverParecer(raizVarrida, alvo, { severidade = "menor", estado = "aberta", ator = null } = {}) {
+function escreverParecer(raizVarrida, alvo, { severidade = "menor", estado = "aberta", ator = null, vazio = false } = {}) {
   const destino = path.join(raizVarrida, "revisoes");
   fs.mkdirSync(destino, { recursive: true });
   const arquivo = path.join(destino, `RC-${alvo}-${severidade}.md`);
-  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: ${severidade}\nestado: ${estado}\n${ator ? `ator: ${ator}\n` : ""}---\n\n# Parecer de teste\n`);
+  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: ${severidade}\nestado: ${estado}\natualizado_em: ${new Date().toISOString()}\n${ator ? `ator: ${ator}\n` : ""}---\n\n# Parecer de teste\n`);
+  fs.appendFileSync(arquivo, vazio
+    ? "\n## Contrato e execução\n<!-- preencher o contrato -->\n## Achados\n<!-- preencher os achados -->\n## Explicação rival\n<!-- preencher -->\n## O que não caiu\n<!-- preencher -->\n## Oportunidades\n<!-- preencher -->\n"
+    : "\n## Achados\nA verificacao do artefato desta fixture sustenta o julgamento no escopo do teste.\n");
   return arquivo;
 }
 
@@ -2538,6 +2541,10 @@ test("portas 4 e 5: em_conformidade exige parecer, e parecer bloqueante barra o 
 
     // Porta 5 — parecer bloqueante aberto barra o degrau mesmo existindo. Merito reprovado
     // nao e merito julgado a favor, e a saida para ele e `bloqueada`, nao `em_conformidade`.
+    const vazio = escreverParecer(raiz, "T-950", { vazio: true });
+    await assert.rejects(() => transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b", dryRun: true }),
+      (e) => e.code === "PARECER_AUSENTE");
+    fs.unlinkSync(vazio);
     const bloqueante = escreverParecer(raiz, "T-950", { severidade: "bloqueante" });
     await assert.rejects(
       () => transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b" }),
@@ -2546,6 +2553,19 @@ test("portas 4 e 5: em_conformidade exige parecer, e parecer bloqueante barra o 
 
     // Resolver o parecer abre o degrau. Levantar o bloqueio e fecha-lo, nao contorna-lo.
     fs.writeFileSync(bloqueante, fs.readFileSync(bloqueante, "utf8").replace("estado: aberta", "estado: resolvida"));
+    // OP-583: existir e estar resolvido nao autentica uma entrega posterior.
+    const parecerResolvido = fs.readFileSync(bloqueante, "utf8");
+    for (const estado of ["resolvida", "aberta"]) {
+      fs.writeFileSync(bloqueante, parecerResolvido.replace("estado: resolvida", "estado: " + estado)
+        .replace(/^atualizado_em:.*$/m, "atualizado_em: 2000-01-01T00:00:00Z"));
+      await assert.rejects(() => transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b", dryRun: true }),
+        (e) => e.code === "PARECER_DESATUALIZADO");
+    }
+    const parecerNovo = parecerResolvido.replace(/^atualizado_em:.*$/m, "atualizado_em: " + new Date().toISOString());
+    fs.writeFileSync(bloqueante, parecerNovo.replace("estado: resolvida", "estado: retirada"));
+    await assert.rejects(() => transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b", dryRun: true }),
+      (e) => e.code === "PARECER_DESATUALIZADO");
+    fs.writeFileSync(bloqueante, parecerNovo);
     await transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b" });
 
     // E um parecer bloqueante que aparece DEPOIS ainda barra o terminal — foi exatamente a
@@ -3168,9 +3188,9 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     );
 
     // Criterio de morte de OP-077: a segunda volta fecha com atores validos, sem
-    // QUORUM_INSUFICIENTE nem SEPARACAO_VIOLADA. O parecer 'maior' da primeira volta ainda
-    // conta para a porta 4 (PARECER_AUSENTE exige so que exista algum parecer).
+    // QUORUM_INSUFICIENTE nem SEPARACAO_VIOLADA, com parecer da nova entrega (OP-583).
     await transitionTask(root, "T-977", "em_revisao", { reason: "segunda revisao, formal corrigido", ator: "critico-977-b" });
+    escreverParecer(raiz, "T-977", { ator: "critico-977-b" });
     await transitionTask(root, "T-977", "em_conformidade", { reason: "merito ja julgado, formal ok agora", ator: "integrador-977-b" });
     await transitionTask(root, "T-977", "concluida", { reason: "rito e merito atestados", ator: "fechador-977" });
     assert.equal(readTask(root, "T-977").state.status, "concluida");
@@ -4258,6 +4278,7 @@ test("devolucao por defeito formal: a segunda volta nao deixa o executor se pass
     await transitionTask(root, "T-970", "executando", { claimToken: volta.claimLease.token });
     await transitionTask(root, "T-970", "resultado_entregue", { reason: "conserto entregue", claimToken: volta.claimLease.token, ator: "agente-a" });
     await transitionTask(root, "T-970", "em_revisao", { reason: "segunda revisao", ator: "agente-b" });
+    escreverParecer(raiz, "T-970", { ator: "agente-b" });
     await transitionTask(root, "T-970", "em_conformidade", { reason: "merito ok de novo", ator: "agente-b" });
     await assert.rejects(
       () => transitionTask(root, "T-970", "devolvida", { reason: "eu mesmo me devolvo", ator: "agente-a" }),
@@ -4294,6 +4315,10 @@ test("OP-139: a ordem nomeia parecer ja escrito, autor e transicao pendente", as
     // estava em `resultado_entregue` com RC-T-040 emitido, e tres atores seguidos recebiam
     // "entrega aguardando parecer de merito" — a fila oferecia trabalho feito, e as tres
     // agendas paravam na mesma entrega sem saber que o parecer existia.
+    escreverParecer(raiz, "T-980", { severidade: "maior", ator: "agente-autor", vazio: true });
+    const gabarito = selecionar(root, "agente-b");
+    assert.doesNotMatch(gabarito.ordem.porque, /nao refaca|JA ESCRITO/);
+    assert.equal(gabarito.ordem.parecer_ja_escrito, undefined);
     escreverParecer(raiz, "T-980", { severidade: "maior", ator: "agente-autor" });
     const depois = selecionar(root, "agente-b");
     assert.equal(depois.ordem.tarefa, "T-980");
@@ -4542,6 +4567,7 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
 
     // Conserto em QUALQUER arquivo da outbox libera, nao so no resultado: o discriminante e
     // o digest da outbox inteira, escolha de OP-155 secao "Risco conhecido".
+    escreverParecer(raiz, "T-960", { ator: "critico-B" });
     await transitionTask(root, "T-960", "em_conformidade", { reason: "merito rejulgado", ator: "critico-B" });
     await transitionTask(root, "T-960", "devolvida", { reason: "segundo defeito formal", ator: "integrador-C" });
     const t2 = await transitionTask(root, "T-960", "reivindicada", { reason: "retomando de novo", ator: "exec-A", claimTtlMs: 600_000 });

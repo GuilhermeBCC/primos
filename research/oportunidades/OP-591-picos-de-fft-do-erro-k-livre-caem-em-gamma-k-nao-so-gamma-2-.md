@@ -112,6 +112,28 @@ A tarefa derivada **falha** se qualquer um destes ocorrer:
 
 ## Busca de duplicata
 
+### Errata de alcance da busca — 2026-09-14 (OP-595)
+
+A afirmação histórica abaixo de que nenhum `C-ID` cobre `gamma/2` está incorreta.
+`rg -n 'C-090' fontes-legadas/brain/REGISTRY.md` localiza a linha de `C-090`, que
+nomeia FFT do resíduo squarefree normalizado por `x^{-1/4}` e frequências `gamma/2`
+pela estrutura `zeta(s)/zeta(2s)`. O caso `k=2` desta proposta deve ser lido como
+validação numérica do objeto já registrado em `C-090`, não como objeto sem precedente.
+
+Também existe o documento interno
+`artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex`.
+[LIDO — seção “Flutuações Analíticas, FFT e Zeros de Riemann”, incluindo seus testes
+nulos], por `Get-Content <caminho> | Select-Object -Skip 303 -First 51`: a seção
+apresenta `s = rho_n/2`, a normalização `E(e^u)e^{-u/4}`, alvos `gamma_n/2`, uma
+tabela de picos de FFT e a atribuição da relação à fórmula de Perron como direção
+conhecida. A omissão no índice não demonstra ausência no acervo.
+
+Esta errata registra a existência e a sobreposição dos enunciados, sem atestar a
+correção da derivação, dos testes nulos ou do rigor de `C-090` (questão de `OP-593`).
+A dependência em `k` é uma pergunta distinta; esta leitura restrita não demonstra
+ausência de outros precedentes internos ou externos para ela. Nenhuma originalidade
+é decidida por esta correção. O texto anterior fica abaixo como registro histórico.
+
 - `research/artigos/INDEX.md` **nao existe neste checkout** (a pasta `research/artigos/` nao esta
   no repositorio; o `INDEX.md` de artigos vive em `artigos/INDEX.md`, na raiz, e nao cita `gamma/2`).
 - `SRC-BRAIN-REGISTRY.md` e `SRC-BRAIN-RETRACTIONS.md`: **nenhum `C-ID` cobre os picos em
@@ -149,6 +171,21 @@ A tarefa derivada **falha** se qualquer um destes ocorrer:
   contra a tese desta oportunidade.
 
 ## Decisão
+
+### Errata de proveniência — 2026-09-14 (OP-594)
+
+Os prefixos `dd93150e60c09ac0` e `aa90d070883d600a` publicados acima não
+autenticam os geradores indicados. Permanecem como registro do erro. A medição por
+`Get-FileHash <caminho> -Algorithm SHA256`, sobre os bytes brutos de cada arquivo
+no disco, sem normalizar quebras de linha, produz:
+
+| arquivo em `research/labs/unificacao-fine-structure-alpha/codigo/` | SHA-256 completo | prefixo de 16 dígitos |
+|---|---|---|
+| `espectro-squarefree-gamma-meio.py` | `fc92f775afdff1afcd43e134570fddef337bc027d0c8c0757f29374243f3e479` | `fc92f775afdff1af` |
+| `espectro-k-livre-gamma-sobre-k.py` | `63e2758debf21e03896deaff58da946eb12878b623ff900518b4b106a8cbc1e1` | `63e2758debf21e03` |
+
+Esta errata corrige somente os pinos de proveniência; não reexecuta experimentos,
+não decide a hipótese nem altera o critério de morte desta oportunidade.
 
 **Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-148`.
 

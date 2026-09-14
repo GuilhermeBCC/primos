@@ -9,7 +9,7 @@ estado: aberta
 origem: T-170, rodada de conformidade de agente-3 em 2026-09-07T18:53-03:00
 papel_alvo: revisor-critico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-14
 ---
 
 # OP-665 — research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio
@@ -83,6 +83,16 @@ rigor R3/R4) e nao este.
 Limite declarado: busquei por termo no titulo das oportunidades abertas, nao no corpo delas.
 
 ## Decisão
+
+### Reabertura em 2026-09-14
+
+O encerramento desta rodada foi prematuro: a clarificação do protocolo foi escrita por
+um único ator, sem revisão de mérito e conformidade por atores distintos. Lendo
+`research/governanca/PAPEIS.md` §7 e esta oportunidade junto de OP-705, a alteração é
+de nível 2. A clarificação foi retirada da norma; o histórico conserva os dois atos.
+A instância de `anexo` continua corrigida, mas a decisão restante aguarda o rito.
+Proposta a revisar: usar `extensao` tanto para preencher corpo quanto para acrescentar
+registro operacional, distinguindo os atos pelo `motivo`, sem criar tipo novo.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 

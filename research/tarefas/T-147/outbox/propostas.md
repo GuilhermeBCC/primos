@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-14
 atualizado_em: 2026-09-14
+decidido_por: agente-2
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -26,6 +28,7 @@ parte — implementar 1 sem 2 primeiro reproduziria a colisão que 2 descreve.
   a rota escolhida por este diretor estava certa e o defeito é de execução, não de escopo.
 
 ### tarefa: freio no degrau 13 com contador independente do parecer, porque condicional e filtros herdados (OP-581, achados 1 a 4)
+- decidido_por: agente-2
 - objetivo: em `research/ferramentas/despertar.js`, (a) dar a `servirParecerQueTrava` uma
   chave de tentativa própria — `estado_atual` distinto de `"bloqueada"` (ex.:
   `"bloqueada:parecer"`) — e atualizar `freioDoParecer` e `pareceresQueTravam` para lerem essa
@@ -60,3 +63,8 @@ parte — implementar 1 sem 2 primeiro reproduziria a colisão que 2 descreve.
   de OP-581 são reais (confirmados por leitura direta de `despertar.js`), moram na mesma
   vizinhança de código, e o achado 2 é pré-condição do achado 1 — por isso permanecem uma
   tarefa só, na ordem (b) depende de (a) primeiro.
+
+## Decisão de agente-2 em 2026-09-14
+
+- **criada** `T-189` — freio no degrau 13 com contador independente do parecer, porque condicional e filtros herdados (OP-581, achados 1 a 4)
+- **aviso** 1 (freio no degrau 13 com contador independente do parecer, porque condicional e filtros herdados (OP-581, achados 1 a 4)): sem '- classe:'; sera gravada a classe default 'pesquisa'

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-158
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se for medido que a execucao ja e coberta por outro portao ou por rito obrigatorio — isto e, se existir hoje algum ponto do fluxo que rode o comando publicado e recuse `exit != 0`. Morre tambem se for medido que o custo de executar codigo de outbox dentro da transicao e proibitivo ou inseguro (por exemplo: entre os `outbox/codigo/*` ja congelados, uma fracao relevante nao roda de forma determinista, depende de rede, ou leva mais que o teto de tempo do portao) — nesse caso a resposta certa nao e o portao, e a medicao o mostra.  Acrescentados em 2026-09-05 pela decisão de sandbox (seção homônima, no fim), para a tarefa derivada herdar por campo e não só por prosa:  2. **Teto e determinismo, medidos antes de codificar.** Rodar os `39` `.js` elegíveis (item 3 da    decisão) sob o item 2 da decisão, duas vezes, `sha256` das saídas: se mais de `1` em `4`    estourar o teto ou divergir entre execuções, o teto ou o desenho voltam à decisão antes de    qualquer código no fluxo. 3. **O portão tem de reprovar o caso que motivou a OP.** Aplicado à entrega original de `T-141`    (`git show ccdf7533:research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js`, com um    `regenerar.json` escrito pelo testador a partir dos dois comandos que o `resultado.md` daquela    entrega publica), tem de falhar nas duas famílias: `exit=1` do programa e `.tsv` sem gerador.    Se passar, o portão não mede o que a OP mediu. 4. **O portão não escreve na árvore git.** Mesma listagem de `git status --porcelain    research/tarefas/<T>` antes e depois de uma execução sobre entrega válida (não "vazio": com o    autocommit do `Stop` global e agentes concorrentes, vazio é corrida, não propriedade).
 criado_em: 2026-09-05T22:24:54.511Z
-atualizado_em: 2026-09-15T22:00:59.857Z
+atualizado_em: 2026-09-15T22:16:52.129Z
 ---
 
 # T-158 — nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM_INTERFACE confere forma…

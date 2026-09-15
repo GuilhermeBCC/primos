@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-154
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se, promovidos, o teste do runner nao reproduzir o veredito do criterio de morte 1 de T-151 (alvo no top 10) contra um indice regenerado do zero, ou se a suite existente quebrar.
 criado_em: 2026-09-05T03:58:38.109Z
-atualizado_em: 2026-09-15T16:26:47.622Z
+atualizado_em: 2026-09-15T16:51:48.789Z
 ---
 
 # T-154 — promover `indexar-corpus.js`, `buscar-corpus.js` e `hibrido.js` a ferramentas do fluxo, com teste no runner

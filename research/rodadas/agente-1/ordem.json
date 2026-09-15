@@ -1,13 +1,13 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-15T14:05:43.948Z",
-  "token": "a0ad7517-0598-41f2-a6ba-1008a3d4f72e",
+  "servida_em": "2026-09-15T15:05:34.791Z",
+  "token": "36cda8f7-179e-4206-b0f4-81baa3abd4ff",
   "ordem": {
-    "tarefa": "T-149",
-    "titulo": "medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede",
+    "tarefa": "T-145",
+    "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-149",
+    "pasta": "research/tarefas/T-145",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
@@ -92,8 +92,8 @@
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "lease_veredito_token": "7578f50e-2aa1-446d-8afc-b719a35fed98",
-    "lease_veredito_expira_em": "2026-09-15T15:05:43.943Z"
+    "lease_veredito_token": "c2764da2-89ce-4acd-9cc1-76f2d743b700",
+    "lease_veredito_expira_em": "2026-09-15T16:05:34.780Z"
   },
   "recusadas": []
 }

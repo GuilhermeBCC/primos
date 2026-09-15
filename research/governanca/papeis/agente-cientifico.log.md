@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/papeis/agente-cientifico.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-15
 ---
 
 # Histórico — agente-cientifico.md
@@ -43,3 +43,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 25 | 2026-09-01 | executor | OP-367, conserto real em 2026-09-01 | correcao | OP-367: bundle podia omitir em silencio fonte existente no disco (retrospectiva-20 e -21/ago sumiram das tres tabelas de prova-contexto sem exclusao registrada) | a931f9eb011c |
 | 26 | 2026-09-01 | executor | OP-447, conserto real em 2026-09-01 | correcao | OP-447: acrescenta na secao 3 (ground truth) exigencia de declarar, ao lado do ancoramento contra grandeza antiga, se existe perturbacao que mova a grandeza nova e deixe o ancoramento fixo, apos medir em RC-T-107 que 21 de 21 celulas conferindo A=max/min nao exercita nenhum argumento de Q=P75/P25 | 012a4b6d542d |
 | 27 | 2026-09-01 | executor | OP-451, conserto real em 2026-09-01 | correcao | OP-451: acrescenta na secao 0.3 exigencia de que toda linha de Referencias nao resolvidas que afirme ausencia sobre arquivo ja hasheado pela montagem cite a secao buscada ou a contagem, apos T-113 declarar indisponivel um dado que estava no mesmo arquivo transcrito | 1926a3d00a02 |
+| 28 | 2026-09-15 | executor | T-156 | extensao | busca-literal.js (research:buscar, ja exercitada por npm test) nao era nomeada entre crases em nenhum papel, entao montar-contexto.js:528 (ferramentasDoPapel) nunca a incluia no bundle e o agente que acordava dentro de um bundle continuava sem ela ao alcance; acrescentada como ferramenta canonica de busca literal na secao 0.2, com o motivo do bug -iF/SIGABRT que ela fecha (OP-598) | 13c56b98548f |

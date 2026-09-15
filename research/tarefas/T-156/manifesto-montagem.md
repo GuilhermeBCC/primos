@@ -1,5 +1,5 @@
 ---
-id: montagem:T-156:9691b5f8-9e60-4f5f-8066-b37e404c5655
+id: montagem:T-156:7330877d-e862-4563-8184-9ab3f0d62e2b
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-09-15
@@ -8,7 +8,7 @@ autoria: Guilherme Farias Lima
 gerado_por: zelador
 tarefa_id: T-156
 papel: zelador
-tarefa_sha256: 0417f60bef17cf55582a85caa81bd2180e12e8780dd721d73c58addd65d0ab79
+tarefa_sha256: e579bc1e1ad8be0944d0d9592a43079e25228863e3b18211ee5cd551d5fc09b4
 tarefa_contrato_sha256: 8f546fc730f27aaa365cb3ea476883f7d5c9ecfaa054b1ecfd8c6d936c0c8f45
 outbox: [resultado.md]
 outbox_opcional: []

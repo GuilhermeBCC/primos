@@ -1,14 +1,14 @@
 ---
-id: bundle:8a6d6f76-6ad9-4d71-b120-71fccdae21b2:prova-contexto
+id: bundle:446c303f-6907-470d-a8c9-b13ca5dd4973:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: zelador
-bundle_id: bundle:8a6d6f76-6ad9-4d71-b120-71fccdae21b2
-tarefa_sha256: 0417f60bef17cf55582a85caa81bd2180e12e8780dd721d73c58addd65d0ab79
+bundle_id: bundle:446c303f-6907-470d-a8c9-b13ca5dd4973
+tarefa_sha256: e579bc1e1ad8be0944d0d9592a43079e25228863e3b18211ee5cd551d5fc09b4
 tarefa_contrato_sha256: 8f546fc730f27aaa365cb3ea476883f7d5c9ecfaa054b1ecfd8c6d936c0c8f45
 manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: 2c62f8885a925d19990d763a8b458d50782a9967884162d86903c32ab3243494
+contexto_sha256: 5032869176a8334233bbf2d2cfced237fac74b60294e52774f45e912d70a3979
 ---
 
 # Prova de contexto
@@ -59,12 +59,12 @@ contexto_sha256: 2c62f8885a925d19990d763a8b458d50782a9967884162d86903c32ab324349
 
 | componente | bytes |
 |---|---|
-| tarefa.md | 2665 |
+| tarefa.md | 2676 |
 | papel congelado | 10329 |
 | manifesto de montagem | 9540 |
 | instrucoes | 1688 |
 | fontes congeladas | 480949 |
-| totalBytes comparado ao teto | 505171 |
+| totalBytes comparado ao teto | 505182 |
 
 ## Exclusoes
 
@@ -76,4 +76,4 @@ contexto_sha256: 2c62f8885a925d19990d763a8b458d50782a9967884162d86903c32ab324349
 | referencia | motivo |
 |---|---|
 
-Total comparado ao teto (`totalBytes`): 505171. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 505182. Limite: 1000000.

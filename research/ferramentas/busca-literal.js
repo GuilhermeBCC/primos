@@ -156,6 +156,19 @@ function partirLinha(linha) {
 // regex em que todo metacaractere foi escapado casa exatamente a cadeia original. Foi a rota
 // que OP-598 mediu como sa (`grep -c -i -E 'Perron'` -> 1, exit 0).
 function auditarGrep(argv) {
+  // OP-604: argv direto nao interpreta shell; uma linha textual pode esconder
+  // o status do produtor. Nao emitir correcao executavel que preserve esse pipe.
+  if (!Array.isArray(argv)) {
+    let aspa = null, escapado = false;
+    for (const ch of String(argv)) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\" && aspa !== "'") { escapado = true; continue; }
+      if (aspa) { if (ch === aspa) aspa = null; continue; }
+      if (ch === "'" || ch === '"') { aspa = ch; continue; }
+      if (ch === "|") return { seguro: false, aborta: false, pipeline: true,
+        motivo: "pipeline pode mascarar falha do produtor (OP-604); execute a busca diretamente e confira seu status antes de filtrar a saida", correcao: null };
+    }
+  }
   const args = Array.isArray(argv) ? argv.map(String) : partirLinha(argv);
   const inicio = args[0] === "grep" || args[0] === "egrep" || args[0] === "fgrep" ? 1 : 0;
   const flags = { ignoraCaso: args[0] === "fgrep" ? false : false, literal: args[0] === "fgrep" };
@@ -196,6 +209,27 @@ function auditarGrep(argv) {
   }
 
   const aborta = flags.ignoraCaso && flags.literal;
+  // OP-730: nao inferir locale do shell a partir do ambiente deste auditor.
+  // Inspecionar somente padroes, nunca nomes de arquivos, e nao o modo literal.
+  const expressoes = padroesE.map((p) => typeof p === "number" ? args[p]
+    : p.curtaGrudada ? args[p.i].slice(p.k + 1)
+      : args[p.i].slice(args[p.i].indexOf("=") + 1));
+  if (!expressoes.length && soltos.length) expressoes.push(args[soltos[0]]);
+  const classeMultibyte = (texto) => {
+    let classe = false, escapado = false;
+    for (const ch of String(texto || "")) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\") { escapado = true; continue; }
+      if (ch === "[") classe = true;
+      else if (ch === "]") classe = false;
+      else if (classe && ch.codePointAt(0) > 127) return true;
+    }
+    return false;
+  };
+  if (!flags.literal && expressoes.some(classeMultibyte)) return {
+    seguro: false, aborta: false, depende_locale: true, flags, correcao: null,
+    motivo: "classe acentuada depende do locale (OP-730); em C pode perder grafias UTF-8. Use alternancia explicita e controles das grafias; o auditor nao verificou o locale de execucao.",
+  };
   if (!aborta) return { seguro: true, aborta: false, motivo: "nao combina -i com -F", correcao: null, flags };
 
   // quais argumentos sao PADRAO? `-e X` explicito vence; sem nenhum `-e`, o primeiro solto e.

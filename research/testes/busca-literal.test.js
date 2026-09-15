@@ -512,6 +512,80 @@ test("[contrato] sinalDe reconhece as tres assinaturas do abort e nao inventa si
   for (const status of [0, 1, 2, 255]) assert.equal(vivo.sinalDe(status, null), null, `status ${status} nao e sinal`);
 });
 
+test("OP-604: classificador recusa abort mesmo sem stderr; status mascarado nao prova sinal", () => {
+  for (const [status, signal] of [[134, null], [1536, null], [null, "SIGABRT"]]) {
+    assert.throws(() => vivo.conferirProcesso({ status, signal, stderr: "", stdout: "" }, "fixture OP-604"),
+      (e) => e.code === "BUSCA_ABORTOU" && /SIGABRT/.test(e.message));
+  }
+  assert.throws(() => vivo.conferirProcesso({ status: 2, signal: null, stderr: "", stdout: "" }, "fixture OP-604"),
+    (e) => e.code === "MOTOR_FALHOU");
+  // O ultimo processo do pipeline apaga a informacao: nao inventar recuperacao dela.
+  assert.equal(vivo.sinalDe(0, null), null);
+  assert.equal(vivo.conferirProcesso({ status: 0, signal: null, stderr: "", stdout: "0\n" }, "pipeline mascarado"), "0\n");
+});
+
+test("OP-604: auditor recusa pipeline antes que o shell mascare o status", () => {
+  for (const linha of ["grep -iF Perron f | head", "grep -iF Perron f|wc -l", "grep -E Perron f | wc -l", "grep -E Perron f || echo 0"]) {
+    const r = vivo.auditarGrep(linha);
+    assert.equal(r.seguro, false, linha);
+    assert.equal(r.pipeline, true, linha);
+    assert.equal(r.correcao, null, "nao devolver receita que ainda execute o pipeline");
+  }
+  for (const linha of ["grep -E 'a|b' f", 'grep -E "a|b" f', "grep -E a\\|b f"]) {
+    assert.equal(vivo.auditarGrep(linha).seguro, true, linha);
+  }
+  assert.equal(vivo.auditarGrep(["grep", "-E", "a|b", "f"]).seguro, true);
+  const cli = spawnSync(process.execPath, [path.join(__dirname, "../ferramentas/busca-literal.js"),
+    "auditar", "--comando", "grep -iF Perron f|wc -l"], { encoding: "utf8" });
+  assert.ifError(cli.error);
+  assert.equal(cli.status, 2);
+  assert.equal(JSON.parse(cli.stdout).pipeline, true);
+});
+
+test("OP-730: classes acentuadas dependem do locale, alternancia preserva as duas grafias", (t) => {
+  const versao = spawnSync("grep", ["--version"], { encoding: "utf8" });
+  if (versao.error?.code === "ENOENT") { t.skip("grep ausente do PATH"); return; }
+  assert.ifError(versao.error);
+  assert.equal(versao.status, 0);
+  for (const [classe, alternancia, input] of [
+    ["n[aã]o", "(nao|não)", "nao\nnão\n"],
+    ["r[oó]tulos", "(rotulos|rótulos)", "rotulos\nrótulos\n"],
+    ["tr[eê]s", "(tres|três)", "tres\ntrês\n"],
+    ["a[cç]ao", "(acao|açao)", "acao\naçao\n"],
+  ]) {
+    for (const locale of ["C", "C.UTF-8"]) {
+      const medir = (padrao) => {
+        const r = spawnSync("grep", ["-c", "-E", padrao], {
+          input, encoding: "utf8", env: { ...process.env, LC_ALL: locale },
+        });
+        assert.ifError(r.error);
+        assert.equal(r.status, 0, `${locale}: ${r.stderr}`);
+        assert.equal(r.stderr, "", "locale precisa estar disponivel sem aviso");
+        return Number(r.stdout.trim());
+      };
+      assert.equal(medir(alternancia), 2, `${locale}: ${alternancia}`);
+      assert.equal(medir(classe), locale === "C" ? 1 : 2, `${locale}: ${classe}`);
+    }
+  }
+});
+
+test("OP-730: auditor nao aprova classes multibyte sem verificar locale", () => {
+  for (const args of [
+    ["grep", "-E", "n[aã]o", "f"], ["grep", "-e", "r[oó]tulos", "f"],
+    ["grep", "-Eetr[eê]s", "f"], ["grep", "--regexp=a[cç]ao", "f"],
+    ["grep", "-E", "-e", "ascii", "-e", "n[aã]o", "f"],
+  ]) {
+    const r = vivo.auditarGrep(args);
+    assert.equal(r.seguro, false, JSON.stringify(args));
+    assert.equal(r.depende_locale, true);
+    assert.equal(r.correcao, null);
+  }
+  for (const args of [
+    ["grep", "-E", "(nao|não)", "f"], ["grep", "-F", "n[aã]o", "f"],
+    ["grep", "-E", "ascii", "n[aã]o.md"], ["grep", "-E", "\\[ã]", "f"],
+  ]) assert.equal(vivo.auditarGrep(args).seguro, true, JSON.stringify(args));
+});
+
 test("[contrato] os dois motores devolvem o mesmo conjunto de ocorrencias", (t) => {
   if (!temMotorRg()) { t.skip("so ha o motor node nesta maquina; nao ha paridade a medir"); return; }
   const arquivo = escrever("paridade.txt", [

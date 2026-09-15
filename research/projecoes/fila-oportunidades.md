@@ -36,7 +36,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-599 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12]] |
 | OP-600 | `registro` | aberta | — | T-133 | 2026-09-04 | [[research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage]] |
 | OP-601 | `defeito` | aberta | — | Z-050, medido em T-148 e varrido sobre as 106 tarefas com bundle | 2026-09-04 | [[research/oportunidades/OP-601-nada-confere-o-pino-bundle-id-contra-o-bundle-no-disco-4-de-]] |
-| OP-604 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 4 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536]] |
 | OP-605 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 5 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-605-quantas-afirmacoes-de-ausencia-do-acervo-dependem-de-i-com-f]] |
 | OP-606 | `defeito` | aberta | — | T-150 (RC-T-150, parecer de merito bloqueante, agente-1) | 2026-09-04 | [[research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar]] |
 | OP-608 | `defeito` | aberta | — | T-151 (proposta 3, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-608-rag-piloto-js-e-indexar-corpus-js-so-tem-rebuild-completo-o-]] |
@@ -52,7 +51,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-623 | `defeito` | aberta | — | RC-T-100 achados 3 a 6, reverificados por agente-2 em 2026-09-05 ao fechar o parecer | 2026-09-05 | [[research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou]] |
 | OP-624 | `defeito` | aberta | — | T-148, rodada de agente-3 em 2026-09-06T13:15:49Z | 2026-09-06 | [[research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente]] |
 | OP-625 | `defeito` | aberta | — | T-148, rodada de agente-3 em 2026-09-06T13:48Z | 2026-09-06 | [[research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi]] |
-| OP-627 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic]] |
 | OP-629 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-629-migrar-js-nao-tem-porta-de-retirada-dossie-escrito-por-prepa]] |
 | OP-630 | `defeito` | aberta | — | T-159 | 2026-09-06 | [[research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u]] |
 | OP-631 | `defeito` | aberta | — | dono | 2026-09-06 | [[research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis]] |
@@ -137,7 +135,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-732 | `defeito` | aberta | — | RC-T-144 | 2026-09-14 | [[research/oportunidades/OP-732-instrucoes-md-autoriza-e-recomenda-reexecutar-git-show-cat-f]] |
 | OP-733 | `defeito` | aberta | — | T-147, papel revisor-critico, ator agente-2, RC-T-147 | 2026-09-14 | [[research/oportunidades/OP-733-t-189-nasceu-classe-pesquisa-e-prioridade-3-porque-a-propost]] |
 | OP-734 | `defeito` | aberta | — | T-077, evento research/tarefas/T-077/eventos/000060-tarefa-transicao.md (resultado_entregue, 9a passagem, ator agente-2, 2026-09-11T22:39:50.308Z) | 2026-09-15 | [[research/oportunidades/OP-734-t-077-evento-000060-declara-sha256-790c23db-para-outbox-resu]] |
-| OP-735 | `defeito` | aberta | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
 | OP-736 | `pesquisa` | aberta | — | T-155 | 2026-09-15 | [[research/oportunidades/OP-736-criterio-de-morte-2-de-t-155-nenhuma-entidade-migrada-aponta]] |
 | OP-737 | `defeito` | aberta | — | T-155 | 2026-09-15 | [[research/oportunidades/OP-737-622-chunks-do-corpus-indexado-hoje-sao-duplicata-pre-existen]] |
 | OP-738 | `defeito` | aberta | — | T-155, RC-T-155 | 2026-09-15 | [[research/oportunidades/OP-738-deduplicarchunks-t-155-descarta-o-sobrevivente-escolhido-por]] |
@@ -758,12 +755,14 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-595 | `defeito` | encerrada | — | T-148 (proposta 3 do executor, confirmada e ampliada por agente-1) | 2026-09-04 | [[research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c]] |
 | OP-596 | `defeito` | encerrada | — | T-148 (proposta 4 do executor, confirmada e resolvida em RC por agente-1) | 2026-09-04 | [[research/oportunidades/OP-596-o-criterio-de-morte-1-de-op-591-tem-duas-leituras-e-a-litera]] |
 | OP-603 | `defeito` | encerrada | — | T-150 (parecer de merito, agente-1) — proposta 3 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-603-benchmark-busca-contexto-js-chama-spawnsync-rg-e-nao-ha-bina]] |
+| OP-604 | `defeito` | encerrada | — | T-150 (parecer de merito, agente-1) — proposta 4 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536]] |
 | OP-607 | `defeito` | encerrada | — | T-150 (RC-T-150, Achado 2, reproduzido por agente-3 no degrau 7) | 2026-09-05 | [[research/oportunidades/OP-607-auditargrep-de-busca-literal-js-responde-seguro-true-para-co]] |
 | OP-612 | `defeito` | encerrada | — | T-152 (proposta 4 do executor, confirmada por agente-3; corte reproduzido por busca binaria propria em 341 cabe / 342 estoura) | 2026-09-05 | [[research/oportunidades/OP-612-lista-de-arquivos-em-spawnsync-estoura-o-limite-de-32767-car]] |
 | OP-614 | `defeito` | encerrada | — | T-152 (parecer de merito RC-T-152, agente-3, achado proprio) | 2026-09-05 | [[research/oportunidades/OP-614-a-correcao-emitida-por-auditargrep-deixa-de-ser-busca-litera]] |
 | OP-615 | `defeito` | encerrada | — | T-152 (parecer de merito RC-T-152, agente-3, achado proprio) | 2026-09-05 | [[research/oportunidades/OP-615-a-guarda-motor-divergiu-e-unidirecional-e-a-rota-que-a-propr]] |
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
+| OP-627 | `defeito` | encerrada | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic]] |
 | OP-628 | `defeito` | encerrada | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-628-prepare-claim-acrescenta-linha-em-propriedade-md-e-nao-escre]] |
 | OP-636 | `defeito` | encerrada | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
 | OP-644 | `defeito` | encerrada | — | preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058) | 2026-09-07 | [[research/oportunidades/OP-644-research-revisoes-rc-t-159-r3-a-soma-de-orcamento-da-secao-8]] |
@@ -780,4 +779,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-713 | `defeito` | encerrada | — | preflight de encerramento de sub-agente-2-q (rito de T-100) em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-713-preflight-avisa-que-op-709-mudou-fora-do-protocolo-e-nenhuma]] |
 | OP-714 | `defeito` | encerrada | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-714-t-138-fica-presa-em-contexto-pendente-a-maquina-de-estados-n]] |
 | OP-717 | `defeito` | encerrada | — | RC-T-181 | 2026-09-10 | [[research/oportunidades/OP-717-npm-test-tem-veredito-diferente-conforme-o-shell-mesma-arvor]] |
+| OP-735 | `defeito` | encerrada | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
 

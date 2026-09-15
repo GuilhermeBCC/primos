@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-15
@@ -67,3 +67,16 @@ mesmo controle: so os 4 hits desta propria OP. Zero duplicata antes desta.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Correção operacional — 2026-09-15
+
+A redação atual é intencional: a OP-615 separou controle de funcionamento do
+instrumento de prova de ausência. Não se restaura a promessa antiga para satisfazer
+o teste. Em `research/testes/painel.test.js`, a regressão agora exige controle
+positivo aprovado, `atesta_ausencia: false` e a ressalva textual
+`NAO atestado de ausencia`, mantendo as verificações do termo, arquivo e corpus.
+
+`node --test research/testes/painel.test.js`: 36 testes aprovados, zero falhas e
+zero skips. O artefato de correção é esse teste de integração da rota `/api/busca`;
+o contrato do motor não foi alterado nesta correção. A relação com OP-615 é de
+consumidor desatualizado, não de uma nova equivalência entre motores.

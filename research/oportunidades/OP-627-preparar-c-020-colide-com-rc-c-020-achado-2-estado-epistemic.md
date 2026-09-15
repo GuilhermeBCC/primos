@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-127
 papel_alvo: diretor
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-15
 ---
 
 # OP-627 — preparar C-020 colide com RC-C-020 achado 2: estado_epistemico e derivado do simbolo do REGISTRY e nao aceita flag, entao hipotese_experimental + confirmado_no_escopo + rigor<R3 nao tem entrada honesta
@@ -60,3 +60,31 @@ condicao de encerramento **foi atingida** em 2026-09-06 e que a medicao foi feit
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Absorção pela T-175 — conferência de 2026-09-15
+
+O impasse específico de C-020 foi tratado pela T-175, não por mudança silenciosa
+de tipo ou inflação de rigor. Lendo a seção `Classificação nesta fase` do dossiê,
+a classificação preparada passou a `apoiado_parcialmente`, mantendo
+`hipotese_experimental`, `R2` e o `legado_status: CONFIRMED` histórico. A solução
+separa classificação do dossiê preparado de autoridade do registro legado;
+não exige declarar aqui que o claim foi retratado.
+
+Rastro de revisão: `RC-T-175-r3`, seção `O que não caiu`, registra que essa rota
+sobreviveu ao mérito; `T-175/eventos/000022-tarefa-transicao.md` registra a
+conformidade e conclusão, sem promover nem retratar o claim. Esta conferência
+administrativa não emite novo parecer de mérito nem encerra os achados menores.
+
+Verificação regenerável: `node -e 'const fs=require("node:fs"),c=require("node:crypto");
+const p="research/evidencias/brain/C-020/evidencia.md";const b=fs.readFileSync(p);
+console.log(b.toString().split("---")[1]);console.log(c.createHash("sha256").update(b).digest("hex"));'`
+produziu `b62b1b4ca1ac1d03e0a2b846047bb64819a9a32e9ae1b36b084f2b2d80ed99eb`,
+mesmo prefixo da entrada 4 do histórico e da entrega aceita no evento 22.
+`npm run research:preflight` passou, sem erro de C-020 (6069 documentos,
+dois avisos de histórico de outras revisões).
+
+Limite: `migrar.js` continua derivando o estado inicial do símbolo legado;
+nenhuma flag nova foi adicionada. O que foi absorvido é a impossibilidade
+registrada nesta OP de C-020 ter dossiê classificado sem violar o parecer.
+Não se declara resolvida a API genérica de reclassificação, a retirada de
+dossiês da OP-629, nem o mérito remanescente do claim.

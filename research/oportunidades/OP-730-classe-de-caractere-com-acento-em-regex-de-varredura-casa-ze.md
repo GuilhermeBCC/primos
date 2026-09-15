@@ -88,3 +88,33 @@ completude. Divergencia declarada: a proposta original pedia
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Correção do diagnóstico — 2026-09-15
+
+A afirmação universal da seção `Mecanismo` precisa de qualificação: a classe
+opera como bytes no locale `C` testado, mas reconhece os caracteres multibyte
+nos locales UTF-8 testados. A medição histórica acima não registra o locale;
+não se pode atribuir retrospectivamente uma configuração que não foi guardada.
+
+Reprodução persistida: teste `OP-730: classes acentuadas dependem do locale,
+alternancia preserva as duas grafias`, em `research/testes/busca-literal.test.js`.
+Ele invoca `grep -c -E` diretamente, com `LC_ALL` no ambiente do filho, sobre
+dois registros conhecidos por caso, cobrindo `ã`, `ó`, `ê`, `ç`. Para cada uma
+das quatro classes: locale `C` dá 1 linha contra 2 da alternância; `C.UTF-8`
+dá 2 contra 2. São contagens de linhas, não ocorrências nem densidades.
+
+Comando da suíte nesta máquina (não altera o PATH global):
+
+```powershell
+node -e 'const {spawnSync}=require("node:child_process"); const env={...process.env}; const key=Object.keys(env).find(k=>k.toLowerCase()==="path"); env[key]="C:/Program Files/Git/usr/bin;"+env[key]; const r=spawnSync(process.execPath,["--test","research/testes/busca-literal.test.js"],{env,stdio:"inherit"}); process.exit(r.status??1);'
+```
+
+Resultado: 26 testes, 24 aprovados, dois skips de outros casos por abort de grep
+não reproduzido, zero falhas. O teste OP-730 passou sem skip, com GNU grep 3.0.
+
+O critério de morte original tem resultado diferente conforme o locale:
+a igualdade pedida ocorre em UTF-8, mas o defeito continua reproduzível em `C`.
+Por isso esta OP permanece aberta para a prevenção do negativo parcial sob
+locale inadequado, não para proibir classes acentuadas universalmente. A
+regressão não corrige nem revalida a varredura histórica da T-077; não se
+alterou sua outbox, seu bundle ou qualquer norma nesta rodada.

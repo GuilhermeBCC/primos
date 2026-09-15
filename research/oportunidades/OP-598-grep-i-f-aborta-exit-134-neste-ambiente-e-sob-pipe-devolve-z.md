@@ -128,6 +128,24 @@ Nenhuma oportunidade aberta ou encerrada cobre o abort de `-i -F`. **Nao ha dupl
 
 ## Decisão
 
+### Nota posterior — OP-604, 2026-09-15
+
+O relato histórico de `exit 134` acima não enumera todas as representações do
+abort. A OP-604 registra também `status: 1536`, `signal: null`, `stderr` vazio
+na chamada Node/MSYS e o `status: 0` do último processo de um pipeline. Este
+último não permite inferir o estado do produtor a partir do status agregado.
+
+`node --test research/testes/busca-literal.test.js` exercita agora diretamente
+`conferirProcesso` com status 134, 1536 e sinal SIGABRT, todos com stderr vazio:
+os três são recusados como `BUSCA_ABORTOU`. Status 2 é falha comum, não ausência.
+O mesmo teste explicita que status 0 mascarado não é detectável pelo classificador.
+São fixtures do contrato, não reprodução do binário histórico. A execução local
+teve 20 aprovações, quatro skips por grep ausente do PATH e zero falhas.
+
+Lendo `varrerComRg` em `research/ferramentas/busca-literal.js`, a rota viva chama
+o processo diretamente, sem pipeline. Isso não demonstra que comandos de shell
+externos à ferramenta estejam protegidos, nem resolve a auditoria histórica.
+
 **Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-150`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

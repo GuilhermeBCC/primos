@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-150 (parecer de merito, agente-1) — proposta 4 do executor, confirmada
 papel_alvo: revisor-critico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-15
 ---
 
 # OP-604 — o abort de grep -i -F tem tres assinaturas (134 pelo shell, 1536 por spawnSync com stderr vazio, 0 sob pipe) e OP-598 so registra a primeira
@@ -80,4 +80,43 @@ assinaturas. **Nao ha duplicata.**
 
 ## Decisão
 
+### Verificação parcial — 2026-09-15
+
+Acrescentada à OP-598 a distinção das assinaturas e seu limite. O teste
+`OP-604: classificador recusa abort mesmo sem stderr; status mascarado nao prova sinal`
+em `research/testes/busca-literal.test.js` verifica a recusa de 134, 1536 e SIGABRT
+com stderr vazio, e distingue status 2 de um negativo legítimo.
+`node --test research/testes/busca-literal.test.js`: 20 aprovados, quatro skips
+por grep ausente do PATH, zero falhas.
+
+**Permanece aberta.** O terceiro critério não pode ser satisfeito classificando
+apenas o status agregado 0 do pipeline: a informação do produtor já se perdeu.
+O teste registra esse limite, em vez de chamar a terceira forma de detectada.
+Falta comprovar a prevenção na rota de shell relevante ou revisar explicitamente
+esse requisito; os fixtures não reproduzem as condições históricas do binário.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Conclusão operacional posterior — 2026-09-15
+
+O terceiro caminho passa a ser prevenido **antes** da execução: `auditarGrep`
+recusa pipe fora de aspas em linha textual, inclusive sem espaços e `||`, com
+`seguro: false`, sem receita de correção que conserve o pipeline. A CLI sai com 2.
+Pipe literal em argumento direto ou dentro de aspas não é confundido com shell.
+Isso complementa, não substitui, a classificação de 134/1536/SIGABRT na chamada
+direta. Não se afirma recuperar status já perdido, nem fiscalizar comandos que
+não passaram pelo auditor. O parser continua sendo de linhas simples, não um
+interpretador completo de shell.
+
+`node --test --test-name-pattern OP-604 research/testes/busca-literal.test.js`:
+dois testes aprovados, nenhum skip, incluindo a CLI recusando o pipeline de
+`grep -iF Perron f|wc -l`. A suíte de busca completa após a guarda teve 21
+aprovações, quatro skips por grep fora do PATH e zero falhas.
+
+Também foi executada a suíte com `C:/Program Files/Git/usr/bin` acrescentado
+apenas ao ambiente do processo filho, usando `spawnSync` de Node: GNU grep 3.0
+não abortou nos dois casos externos (`status: 0`, sinal null), que foram
+explicitamente marcados como skips por premissa não reproduzida. Esse resultado
+não apaga a medição histórica e não é usado para alegar que o bug do binário foi
+consertado. O encerramento se apoia na classificação e prevenção verificadas,
+mais a extensão documental da OP-598; não encerra a auditoria histórica OP-605.

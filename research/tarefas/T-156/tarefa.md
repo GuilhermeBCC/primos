@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-156
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: zelador
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se, depois da mudanca, `montar-contexto.js plan` de uma tarefa de `agente-cientifico` **nao** listar `research/ferramentas/busca-literal.js` em `Fontes incorporadas`, o mecanismo nao e esse e a premissa da proposta cai. Falha tambem se a inclusao estourar o teto de contexto de alguma tarefa que hoje monta dentro do limite — 34.499 B a mais por bundle nao e gratis.
 criado_em: 2026-09-05T13:36:29.005Z
-atualizado_em: 2026-09-05T13:36:29.005Z
+atualizado_em: 2026-09-15T18:26:52.802Z
 ---
 
 # T-156 — nomear `busca-literal.js` no arquivo do papel para que os bundles a entreguem

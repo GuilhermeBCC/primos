@@ -1157,7 +1157,10 @@ test("servidor: /api/busca so devolve ZERO com atestado de controle positivo", a
   assert.ok(zero.controle_positivo.termo, "o atestado nomeia o termo de controle");
   assert.ok(zero.controle_positivo.arquivo, "e o arquivo onde ele foi reencontrado");
   assert.ok(zero.arquivos_varridos > 0, "e quantos arquivos foram varridos");
-  assert.match(zero.conclusao, /COM controle positivo/);
+  // OP-615/735: controle valida o instrumento, nao equivalencia entre matchers.
+  assert.equal(zero.controle_positivo.atesta_ausencia, false);
+  assert.match(zero.conclusao, /Controle positivo/);
+  assert.match(zero.conclusao, /NAO atestado de ausencia/);
 
   // Com hits, o atestado NAO existe: se o motor achou algo, ele estava ligado, e reter o
   // controle seria pagar uma varredura a mais para provar o que os hits ja provam.

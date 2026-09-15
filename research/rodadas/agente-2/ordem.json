@@ -1,16 +1,16 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-15T19:25:34.037Z",
-  "token": "51ff431d-17fd-4be0-ab39-4f6e9c6e01e3",
+  "servida_em": "2026-09-15T20:25:34.377Z",
+  "token": "2a0df4e0-0546-4f58-9b73-4ba3b46803fe",
   "ordem": {
-    "tarefa": "T-156",
-    "titulo": "nomear `busca-literal.js` no arquivo do papel para que os bundles a entreguem",
+    "tarefa": "T-157",
+    "titulo": "escrever de onde vem a autoridade para uma tarefa escrever fora da outbox",
     "papel": "zelador",
     "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/tarefas/T-156",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "pasta": "research/tarefas/T-157",
+    "estado_atual": "criada",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -56,27 +56,9 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-605",
-        "arquivo": "research/oportunidades/OP-605-quantas-afirmacoes-de-ausencia-do-acervo-dependem-de-i-com-f.md",
-        "titulo": "quantas afirmacoes de ausencia do acervo dependem de -i com -F: o numero continua desconhecido depois de T-150 (denominador medido foi o bundle, nao o acervo)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-606",
-        "arquivo": "research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar.md",
-        "titulo": "reconferir o hit do motor com um segundo matcher e descartar em silencio o que ele nao casa produz ausencia atestada falsa: 5 casos medidos em busca-literal.js de T-150",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-609",
         "arquivo": "research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js.md",
         "titulo": "montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-616",
-        "arquivo": "research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o.md",
-        "titulo": "conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -84,175 +66,37 @@
         "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
         "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-618",
+        "arquivo": "research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-.md",
+        "titulo": "T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-619",
+        "arquivo": "research/oportunidades/OP-619-parecer-maior-e-menor-nao-tem-carregador-bloqueios-filtra-se.md",
+        "titulo": "parecer 'maior' e 'menor' nao tem carregador: bloqueios() filtra severidade bloqueante e e o unico leitor de projetar.js, retrospectiva.js e despertar.js, entao a linha 'registra e segue' de revisor-critico.md:160 autoriza fechar tarefa contra um residuo que nao aparece em lugar nenhum",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-624",
+        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
+        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 44,
-      "de": 56,
+      "quantas": 32,
+      "de": 44,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo zelador --estado aberta"
     },
-    "lease_zeladoria_token": "c17a2610-5d65-4e3a-8ca2-d05103df263f",
-    "lease_zeladoria_expira_em": "2026-09-15T20:25:34.036Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token c17a2610-5d65-4e3a-8ca2-d05103df263f"
+    "lease_zeladoria_token": "d0d1406b-07fd-415b-bbe6-eb2f4b7f4910",
+    "lease_zeladoria_expira_em": "2026-09-15T21:25:34.375Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token d0d1406b-07fd-415b-bbe6-eb2f4b7f4910"
   },
   "recusadas": [
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-076",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-092",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-119",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-153",
-      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-076",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-092",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-119",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-153",
-      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-076",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-092",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-119",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-153",
-      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
-    },
     {
       "id": "RC-T-155",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-157
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: zelador
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se, escrita a clausula, um executor ainda puder justificar escrita fora da outbox **sem** que o caminho esteja no `objetivo` e no manifesto — isto e, se a clausula nao estreitar nada —, ela e enfeite e cai. Falha tambem se a rota escolhida (papel `zelador`) tornar impossivel executar uma tarefa que precise ao mesmo tempo de medicao cientifica e de instalar ferramenta, que e exatamente a forma de T-152.
 criado_em: 2026-09-05T13:36:29.025Z
-atualizado_em: 2026-09-05T13:36:29.025Z
+atualizado_em: 2026-09-15T20:32:47.553Z
 ---
 
 # T-157 — escrever de onde vem a autoridade para uma tarefa escrever fora da outbox

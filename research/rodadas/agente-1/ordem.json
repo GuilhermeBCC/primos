@@ -1,7 +1,7 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-15T16:05:40.246Z",
-  "token": "3a97aa09-8d24-476f-a9a2-8b7e6719e648",
+  "servida_em": "2026-09-15T18:05:35.644Z",
+  "token": "eeb66ef9-fbd1-4405-b978-5764d5900028",
   "ordem": {
     "tarefa": "T-154",
     "titulo": "promover `indexar-corpus.js`, `buscar-corpus.js` e `hibrido.js` a ferramentas do fluxo, com teste no runner",
@@ -10,6 +10,7 @@
     "pasta": "research/tarefas/T-154",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
+    "lease_veredito_token": "09879673-e901-4e73-ad84-7121575d32a0",
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-1",
     "oportunidades": [
@@ -91,9 +92,7 @@
       "de": 55,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
-    },
-    "lease_veredito_token": "0019dfe2-b21b-4f80-9486-a67d49024571",
-    "lease_veredito_expira_em": "2026-09-15T17:05:40.239Z"
+    }
   },
   "recusadas": []
 }

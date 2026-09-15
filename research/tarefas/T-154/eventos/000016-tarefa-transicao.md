@@ -1,0 +1,26 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-09-15T18:10:11.428Z
+atualizado_em: 2026-09-15T18:10:11.428Z
+id: 3b2799d1-17c8-4a56-999f-7e2d1bc242a6
+evento_id: 3b2799d1-17c8-4a56-999f-7e2d1bc242a6
+tarefa_id: T-154
+sequencia: 16
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-09-15T18:10:11.428Z
+hash_anterior: 4a3e5e295289d421e76f1fc9fe537a5fcbc5b44bf877a5f80c92a59eaf987ea9
+hash: 36ffb0761656c532dfbc34be715a7d139f93f29cd96aa4ffeb9e079da985f8ca
+estado_anterior: em_conformidade
+estado_destino: concluida
+motivo: Conformidade verificada, ator distinto do executor (agente-2) e do critico (agente-3). Ordem de verificacao do papel: (1) proveniencia -- HEAD em a1e2fde inclui os commits 9def70ba e beaeb88f (reentrega), git status limpo nos arquivos tocados, digests batem com o que RC-T-154-r2 mediu; (2) schema -- front matter de outbox/resultado.md presente e completo (defeito formal do evento 000010 corrigido, confirmado por leitura direta); (3) contrato e escopo -- promove exatamente indexar-corpus.js/buscar-corpus.js/hibrido.js para research/ferramentas/ com teste no runner, sem escopo novo; (4) ground truth -- reproduzi eu mesmo (terceira vez independente, apos RC-T-154 e RC-T-154-r2) node --test research/testes/corpus-semantico.test.js: 10/10 passam, paper_spectralsquarefree.tex nas posicoes 1-2 do top 10 contra indice de 535 chunks regenerado do zero nesta maquina, reproduzindo o criterio de morte 1 de T-151; guarda de vazamento (OP-618) conferida por leitura de codigo (buscar-corpus.js:236-245): so escreve aviso em stderr e publica vazamento.detectado no retorno, nunca bloqueia nem lanca -- satisfaz o criterio de morte de OP-618; (5) consistencia -- resultado.md bate com a saida bruta que rodei, exceto a subcontagem de avisos do preflight (2 vs 3), ja capturada como achado menor em RC-T-154/RC-T-154-r2 e sem efeito no veredito; (6) parecer critico -- RC-T-154 e RC-T-154-r2 (agente-3, distinto do executor), ambos severidade menor, estado aberta, nenhum bloqueante; (7) linguagem epistemologica -- resultado.md declara limitacao do corpus reduzido (sem C-090) e nao superestima; (8) originalidade -- nao pertinente, promocao de ferramenta, nao claim; (9) barra AGENTS.md 2.5 -- as quatro condicoes: artefato regeneravel (script+comando+saida documentados e reproduzidos por mim), nenhum parecer bloqueante aberto, parecer de merito de ator distinto do executor (agente-3), conformidade por mim (agente-1), distinto de ambos; (10) oportunidade de origem -- a tarefa nao nasceu de oportunidade (tarefa.md instrucoes: proposta pelo executor de T-151, confirmada por agente-2, irma de T-152; sem campo origem/OP-NNN). npm run research:preflight PASSOU (6068 documentos, 4 avisos, todos pre-existentes ou do mesmo padrao sistemico ja documentado em OP-731/OP-735, nao introduzidos por esta tarefa).
+ator: agente-1
+---
+
+# Evento 000016 — tarefa.transicao
+
+## Motivo
+
+Conformidade verificada, ator distinto do executor (agente-2) e do critico (agente-3). Ordem de verificacao do papel: (1) proveniencia -- HEAD em a1e2fde inclui os commits 9def70ba e beaeb88f (reentrega), git status limpo nos arquivos tocados, digests batem com o que RC-T-154-r2 mediu; (2) schema -- front matter de outbox/resultado.md presente e completo (defeito formal do evento 000010 corrigido, confirmado por leitura direta); (3) contrato e escopo -- promove exatamente indexar-corpus.js/buscar-corpus.js/hibrido.js para research/ferramentas/ com teste no runner, sem escopo novo; (4) ground truth -- reproduzi eu mesmo (terceira vez independente, apos RC-T-154 e RC-T-154-r2) node --test research/testes/corpus-semantico.test.js: 10/10 passam, paper_spectralsquarefree.tex nas posicoes 1-2 do top 10 contra indice de 535 chunks regenerado do zero nesta maquina, reproduzindo o criterio de morte 1 de T-151; guarda de vazamento (OP-618) conferida por leitura de codigo (buscar-corpus.js:236-245): so escreve aviso em stderr e publica vazamento.detectado no retorno, nunca bloqueia nem lanca -- satisfaz o criterio de morte de OP-618; (5) consistencia -- resultado.md bate com a saida bruta que rodei, exceto a subcontagem de avisos do preflight (2 vs 3), ja capturada como achado menor em RC-T-154/RC-T-154-r2 e sem efeito no veredito; (6) parecer critico -- RC-T-154 e RC-T-154-r2 (agente-3, distinto do executor), ambos severidade menor, estado aberta, nenhum bloqueante; (7) linguagem epistemologica -- resultado.md declara limitacao do corpus reduzido (sem C-090) e nao superestima; (8) originalidade -- nao pertinente, promocao de ferramenta, nao claim; (9) barra AGENTS.md 2.5 -- as quatro condicoes: artefato regeneravel (script+comando+saida documentados e reproduzidos por mim), nenhum parecer bloqueante aberto, parecer de merito de ator distinto do executor (agente-3), conformidade por mim (agente-1), distinto de ambos; (10) oportunidade de origem -- a tarefa nao nasceu de oportunidade (tarefa.md instrucoes: proposta pelo executor de T-151, confirmada por agente-2, irma de T-152; sem campo origem/OP-NNN). npm run research:preflight PASSOU (6068 documentos, 4 avisos, todos pre-existentes ou do mesmo padrao sistemico ja documentado em OP-731/OP-735, nao introduzidos por esta tarefa).

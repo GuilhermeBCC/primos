@@ -1,3 +1,16 @@
+---
+id: T-154:resultado
+tipo_documento: operacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-154
+papel: agente-cientifico
+ator: agente-2
+estado_execucao: passou
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
+---
+
 # Resultado — T-154
 
 ## Classificação

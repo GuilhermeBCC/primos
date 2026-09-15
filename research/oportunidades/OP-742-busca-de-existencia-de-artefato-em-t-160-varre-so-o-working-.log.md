@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-.md
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
+---
+
+# Histórico — OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-15 | sistema | T-160 | criacao | achado em T-160: busca de existencia de artefato em T-160 varre so o working tree e nunca git history: C-083 e C-044 tem artefato recuperavel em 329f324e^ e a entrega declarou os dois claims sem evidencia localizavel | 180ac230978c |
+| 2 | 2026-09-15 | revisor-critico | T-160 | extensao | corpo do documento preenchido apos a criacao: oportunidade e medicao (comandos git show/ls-tree), por-que-vale, custo, criterio de morte e busca de duplicata contra OP-576 | bfe9f55ca405 |

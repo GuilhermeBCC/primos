@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-160
-estado_operacional: resultado_entregue
+estado_operacional: falhou
 papel: agente-cientifico
 classe: migracao
 prioridade: 3
 criterio_de_morte: se a busca por caminho e por termo exato nao achar nenhum dos dois artefatos em `fontes-legadas/` nem no restante do repositorio, a tarefa nao produz classificacao — entrega o negativo com as consultas registradas e devolve os dois claims para decisao do dono.
 criado_em: 2026-09-06T14:54:08.821Z
-atualizado_em: 2026-09-15T23:29:33.068Z
+atualizado_em: 2026-09-15T23:58:15.719Z
 ---
 
 # T-160 — derivar tipo, rigor e modo para C-044 e C-083 a partir dos artefatos que hoje faltam

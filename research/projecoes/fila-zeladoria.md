@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-11
-atualizado_em: 2026-09-11
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-074 | `docs/CONJECTURA_REPULSAO_FORMAL.md` | busca de existencia de artefato em T-160 varre so o working tree e nunca git history: C-083 (docs/CONJECTURA_REPULSAO_FORMAL.md) e os tres artefatos de C-044 estao recuperaveis em 329f324e^ e a entrega declarou os dois claims sem evidencia localizavel |
 
 ## Fechadas: 73
 

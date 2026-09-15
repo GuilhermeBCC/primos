@@ -1,18 +1,30 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-15T15:05:34.791Z",
-  "token": "36cda8f7-179e-4206-b0f4-81baa3abd4ff",
+  "servida_em": "2026-09-15T16:05:40.246Z",
+  "token": "3a97aa09-8d24-476f-a9a2-8b7e6719e648",
   "ordem": {
-    "tarefa": "T-145",
-    "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
+    "tarefa": "T-154",
+    "titulo": "promover `indexar-corpus.js`, `buscar-corpus.js` e `hibrido.js` a ferramentas do fluxo, com teste no runner",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-145",
+    "pasta": "research/tarefas/T-154",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-1",
     "oportunidades": [
+      {
+        "id": "OP-618",
+        "arquivo": "research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-.md",
+        "titulo": "T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-735",
+        "arquivo": "research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc.md",
+        "titulo": "painel.test.js espera /COM controle positivo/ no texto de conclusao de busca-literal.js, mas a mensagem atual diz so 'instrumento operacional, NAO atestado de ausencia' -- pre-existente, achado ao rodar npm test para T-154",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-599",
         "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
@@ -72,28 +84,16 @@
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
         "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-587",
-        "arquivo": "research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-.md",
-        "titulo": "motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-589",
-        "arquivo": "research/oportunidades/OP-589-o-log-md-de-900-264-b-do-lab-sato-tate-vertical-cliques-font.md",
-        "titulo": "o LOG.md de 900.264 B do lab sato_tate_vertical_cliques, fonte que OP-257 e RC-T-076 nomeiam como o corpus nao lido, nao existe mais em lugar nenhum do repositorio depois da migracao obsidian -> fontes-legadas",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 32,
-      "de": 44,
+      "quantas": 43,
+      "de": 55,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "lease_veredito_token": "c2764da2-89ce-4acd-9cc1-76f2d743b700",
-    "lease_veredito_expira_em": "2026-09-15T16:05:34.780Z"
+    "lease_veredito_token": "0019dfe2-b21b-4f80-9486-a67d49024571",
+    "lease_veredito_expira_em": "2026-09-15T17:05:40.239Z"
   },
   "recusadas": []
 }

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 732.
+Total: 733.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -137,6 +137,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-732 | `defeito` | aberta | — | RC-T-144 | 2026-09-14 | [[research/oportunidades/OP-732-instrucoes-md-autoriza-e-recomenda-reexecutar-git-show-cat-f]] |
 | OP-733 | `defeito` | aberta | — | T-147, papel revisor-critico, ator agente-2, RC-T-147 | 2026-09-14 | [[research/oportunidades/OP-733-t-189-nasceu-classe-pesquisa-e-prioridade-3-porque-a-propost]] |
 | OP-734 | `defeito` | aberta | — | T-077, evento research/tarefas/T-077/eventos/000060-tarefa-transicao.md (resultado_entregue, 9a passagem, ator agente-2, 2026-09-11T22:39:50.308Z) | 2026-09-15 | [[research/oportunidades/OP-734-t-077-evento-000060-declara-sha256-790c23db-para-outbox-resu]] |
+| OP-735 | `defeito` | aberta | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
 
 ## Aceitas
 

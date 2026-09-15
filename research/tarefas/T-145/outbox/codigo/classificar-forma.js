@@ -138,8 +138,17 @@ function parseRegistry(content, options = {}) {
 // --- fim da transcricao de registry-parser.js -----------------------------------------
 
 // --- classificador de forma (novo nesta tarefa) ----------------------------------------
+// k/k exige numerador==denominador -- um "1/4" dentro de expoente ($x^{-1/4}$) tambem casa
+// \d\/\d cru sem essa checagem (achado em auditar-forma.js, C-090; ver comentario la).
+function ehRazaoKK(texto) {
+  const m = String(texto).match(/\b(\d[\d.,]*)\s*\/\s*(\d[\d.,]*)\b/);
+  if (!m) return false;
+  const norm = (s) => Number(s.replace(/\./g, "").replace(",", "."));
+  const a = norm(m[1]);
+  const b = norm(m[2]);
+  return Number.isFinite(a) && Number.isFinite(b) && a === b;
+}
 const RE_CONTAGEM = [
-  /\b\d[\d.,]*\s*\/\s*\d[\d.,]*\b/, // "26/26", "33/33 zeros"
   /colis(?:[aã]o|[oõ]es)\w*\s*(?:=|zero\b)/i, // "colisao zero", "colisões=0"
   /\b0\s*(?:violaç|falha)/i, // "0 violações", "0 falhas"
   /\bmismatches?\s*=\s*0\b/i,
@@ -164,6 +173,7 @@ const RE_LIMIAR = [
 
 function classificarForma(claim) {
   const texto = String(claim || "");
+  if (ehRazaoKK(texto)) return { forma: "contagem", regra: "contagem: k/k (numerador==denominador)" };
   for (const re of RE_CONTAGEM) if (re.test(texto)) return { forma: "contagem", regra: `contagem: casou ${re}` };
   for (const re of RE_IGUALDADE) if (re.test(texto)) return { forma: "igualdade", regra: `igualdade: casou ${re}` };
   for (const re of RE_LIMIAR) if (re.test(texto)) return { forma: "limiar", regra: `limiar: casou ${re}` };

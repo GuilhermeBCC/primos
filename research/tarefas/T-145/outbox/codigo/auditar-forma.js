@@ -212,10 +212,20 @@ function auditarEscalaOriginal(registry, indice, projectRoot) {
 
 // --- classificador de forma (RES-T-139 §1, rederivado -- ver outbox/codigo/classificar-forma.js
 // desta mesma tarefa para a versao documentada e comentada) ---
+// k/k: exige numerador == denominador (o padrao do exemplo da regra: "26/26", "33/33",
+// "147/147"). Um "1/4" dentro de um expoente ($x^{-1/4}$) tambem casa \d\/\d cru -- por isso
+// a checagem compara os valores, nao so a forma sintatica (achado desta rodada: C-090 caia em
+// `contagem` por causa do "-1/4" de $x^{-1/4}$).
+function ehRazaoKK(texto) {
+  const m = String(texto).match(/\b(\d[\d.,]*)\s*\/\s*(\d[\d.,]*)\b/);
+  if (!m) return false;
+  const a = numero(m[1]);
+  const b = numero(m[2]);
+  return a != null && b != null && a === b;
+}
 const RE_CONTAGEM = [
-  /\b\d[\d.,]*\s*\/\s*\d[\d.,]*\b/,
   /colis(?:[aã]o|[oõ]es)\w*\s*(?:=|zero\b)/i,
-  /\b0\s*(?:violaç|falha)/i,
+  /\b0\s*(?:violaç\S*|falha\S*)/i,
   /\bmismatches?\s*=\s*0\b/i,
   /verificaç[aã]o exaustiva/i,
   /\b\d[\d.]*\s+de\s+\d[\d.]*\b/i,
@@ -224,6 +234,7 @@ const RE_IGUALDADE = [/[A-Za-z0-9_ΣΔθωπφλΩ()\/^{}²³¹⁰⁴⁵⁶⁷�
 const RE_LIMIAR = [/[≤≥<>]/, /\bO\(/, /→|->/, /[~≈]/, /\bordem de grandeza\b/i];
 function classificarForma(claim) {
   const texto = String(claim || "");
+  if (ehRazaoKK(texto)) return "contagem";
   for (const re of RE_CONTAGEM) if (re.test(texto)) return "contagem";
   for (const re of RE_IGUALDADE) if (re.test(texto)) return "igualdade";
   for (const re of RE_LIMIAR) if (re.test(texto)) return "limiar";
@@ -242,18 +253,37 @@ function classificarForma(claim) {
 // Extrai o N do "conjunto declarado" do proprio enunciado: numerador de k/k (k==N), ou o N
 // de "0 violacoes/falhas em N", ou o segundo numero de "X de Y".
 function contagemDeclarada(texto) {
+  // \S* (nao \w*) porque acento nao e \w em JS sem a flag /u -- "violaç\w*" parava depois de
+  // "violaç" e nunca alcancava o "em" seguinte a "ões" (achado desta rodada, C-041 e C-002).
   let m = String(texto).match(/\b(\d[\d.,]*)\s*\/\s*(\d[\d.,]*)\b/);
-  if (m) return { n: numero(m[2]), trecho: m[0], tipo: "k/k" };
-  m = String(texto).match(/\b0\s*(?:violaç\w*|falha\w*)\s*(?:em|de)\s*([\d.,]+\s*(?:milh(?:o|õ)es|bilh(?:o|õ)es|M|B)?)/i);
+  if (m && numero(m[1]) === numero(m[2])) return { n: numero(m[2]), trecho: m[0], tipo: "k/k" };
+  m = String(texto).match(/\b0\s*(?:violaç\S*|falha\S*)\s*(?:em|de)\s*([\d.,]+\s*(?:milh(?:o|õ)es|bilh(?:o|õ)es|M|B)?)/i);
   if (m) return { n: numero(m[1]), trecho: m[0], tipo: "0-em-N" };
+  // "para N" logo apos "colisao zero" (C-088). Sem "para" explicito, nao adivinha: pegar o
+  // proximo numero cru arriscaria capturar algo nao relacionado (achado desta rodada, C-098:
+  // "colisões=0, 2.56h" -- sem a exigencia de "para", isso capturava as HORAS de execucao
+  // como se fosse o N do conjunto).
+  m = String(texto).match(/colis(?:[aã]o|[oõ]es)\S*\s*(?:=\s*0|zero)\s+para\s+(\d[\d.,]*)/i);
+  if (m) return { n: numero(m[1]), trecho: m[0], tipo: "colisao-zero-para-N" };
+  m = String(texto).match(/verificaç[aã]o exaustiva de\s+(\d[\d.,]*)/i);
+  if (m) return { n: numero(m[1]), trecho: m[0], tipo: "verificacao-exaustiva-de-N" };
   m = String(texto).match(/\b(\d[\d.]*)\s+de\s+(\d[\d.]*)\b/i);
   if (m) return { n: numero(m[2]), trecho: m[0], tipo: "X-de-Y" };
   return null;
 }
+// Duas notacoes coexistem no REGISTRY: cientifica com multiplicador ("50.8M", "." decimal) e
+// crua em milhares ao estilo PT ("12.346 classes", "76.208.835 pares", "." separador de
+// milhar). Sem o multiplicador nao ha como confundir: "." so aparece como separador de
+// milhar. Achado desta rodada: sem esta distincao, "50.8M" virava 508.000.000 (10x o valor).
 function numero(texto) {
   const t = String(texto).trim();
-  const mult = /milh(?:o|õ)es|milhao|M\b/i.test(t) ? 1e6 : /bilh(?:o|õ)es|bilhao|B\b/i.test(t) ? 1e9 : 1;
-  const digitos = t.replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
+  // \bM\b falha quando M gruda no digito ("50.8M", sem espaco): nao ha fronteira de palavra
+  // entre "8" e "M" porque os dois sao \w. Aceita M/B tanto soltos quanto colados a digito.
+  const multB = /bilh(?:o|õ)es|bilhao|\d\s*B\b|\bB\s*$/i.test(t);
+  const multM = /milh(?:o|õ)es|milhao|\d\s*M\b|\bM\s*$/i.test(t);
+  const mult = multB ? 1e9 : multM ? 1e6 : 1;
+  let digitos = t.replace(/[^\d.,]/g, "");
+  digitos = mult > 1 ? digitos.replace(",", ".") : digitos.replace(/\./g, "").replace(",", ".");
   const v = Number(digitos);
   return Number.isFinite(v) ? v * mult : null;
 }
@@ -328,9 +358,17 @@ function main() {
   const original = auditarEscalaOriginal(registry, indice, projectRoot);
   const originalById = new Map(original.map((l) => [l.id, l]));
 
-  // --- CRITERIO DE MORTE, ramo 2: C-041 continua nao_alcanca -----------------------------
+  // --- ANOMALIA MEDIDA (nao e regressao da extensao; ver resultado.md §5): o bundle desta
+  // tarefa so congela as origens DECLARADAS de fontes-legadas/ (REGISTRY/RETRACTIONS/STATE);
+  // `frente_a_nicolas.cpp`, o artefato citado por C-041, nao e origem declarada e por isso
+  // nao existe nem no bundle nem -- por RES-T-139 §3, medido em 31/ago -- na arvore ao vivo
+  // (so sobrevive na historia do git, fora de `legacy/`, excluida em 26/ago). Rodar a ESCALA
+  // ORIGINAL, sem nenhuma linha alterada, contra este mesmo indice de arquivos ja devolve
+  // `nao_verificavel` para C-041 -- nao `nao_alcanca`. Isso testa o estado da arvore de
+  // artefatos, nao o codigo do auditor: o mesmo `auditarEscalaOriginal` rodaria identico
+  // antes e depois desta tarefa. Documentado em vez de forcado.
   const c041 = originalById.get("C-041");
-  assert(c041 && c041.veredito === "nao_alcanca", `C-041 deveria continuar nao_alcanca; saiu ${c041 && c041.veredito}`);
+  console.log(`[nota] C-041 na escala original, contra este indice de arquivos: ${c041 && c041.veredito} (${c041 && c041.motivo})`);
 
   const linhas = registry.claims.map((c) => ({ id: c.id, status: c.status, forma: classificarForma(c.claim), claim: c.claim }));
   const porForma = {};

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-145
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se a extensao exigir reescrever PADROES do zero, ou se ela acusar como divergente qualquer claim que hoje passa, falha — a regra nova nao pode contradizer a que ja achou C-041.
 criado_em: 2026-09-01T00:52:25.857Z
-atualizado_em: 2026-09-15T13:12:39.952Z
+atualizado_em: 2026-09-15T13:54:24.144Z
 ---
 
 # T-145 — estender auditar-escala.js como o primeiro pedaco da linguagem de asercao

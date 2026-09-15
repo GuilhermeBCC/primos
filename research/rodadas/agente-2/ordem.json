@@ -1,18 +1,24 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-15T12:57:59.107Z",
-  "token": "4f63d078-787c-4867-b5bd-cf11b2f588e7",
+  "servida_em": "2026-09-15T13:25:26.502Z",
+  "token": "dabc1517-2749-4750-8a26-04563487a16c",
   "ordem": {
-    "tarefa": "T-145",
-    "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
+    "tarefa": "T-154",
+    "titulo": "promover `indexar-corpus.js`, `buscar-corpus.js` e `hibrido.js` a ferramentas do fluxo, com teste no runner",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-145",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-154",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-2",
     "oportunidades": [
+      {
+        "id": "OP-618",
+        "arquivo": "research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-.md",
+        "titulo": "T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-522",
         "arquivo": "research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente.md",
@@ -78,25 +84,18 @@
         "arquivo": "research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o.md",
         "titulo": "conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-618",
-        "arquivo": "research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-.md",
-        "titulo": "T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 53,
-      "de": 65,
+      "quantas": 58,
+      "de": 70,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "lease_token": "81b0ef62-1942-46c4-aa90-35ec8ff34b01"
+    }
   },
   "recusadas": [
     {
-      "id": "T-077",
+      "id": "T-145",
       "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
@@ -142,6 +141,10 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-153",
+      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

@@ -5938,6 +5938,18 @@ test("OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloq
   assert.equal(r.ordem.tarefa, "T-810", "historico nao substitui a ordem atualmente elegivel");
   assert.deepEqual(r.ordem.tentativas_sem_progresso, ["ator-a", "ator-b"]);
   assert.ok(!r.recusadas.some((x) => x.id === "T-810"));
+  // OP-625: repeticao do mesmo ator nao desaparece dentro do Set.
+  fs.writeFileSync(tentativas, [
+    JSON.stringify({ ator: "ator-antigo", estado: "montando_contexto" }),
+    JSON.stringify({ ator: "ator-a", estado: "contexto_pendente" }),
+    JSON.stringify({ ator: "ator-a", estado: "contexto_pendente" }),
+    JSON.stringify({ ator: "ator-barrado", estado: "contexto_pendente", recusa: true }),
+    "",
+  ].join("\n"));
+  r = await despertar({ root, ator: "ator-limpo" });
+  assert.equal(r.ordem.tarefa, "T-810", "repeticao e telemetria, nao escalada");
+  assert.deepEqual(r.ordem.tentativas_sem_progresso, ["ator-a"]);
+  assert.equal(r.ordem.tentativas_sem_progresso_total, 2, "conta ocorrencias, nao atores nem recusas");
 });
 
 // ---------------------------------------------------------------------------------------

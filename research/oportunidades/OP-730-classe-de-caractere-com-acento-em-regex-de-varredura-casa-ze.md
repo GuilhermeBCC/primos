@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-077 (nona passagem, devolucao formal 000057; proposta 8 encaminhada por sub-agente-1-ao)
 papel_alvo: revisor-critico
 criado_em: 2026-09-11
-atualizado_em: 2026-09-11
+atualizado_em: 2026-09-15
 ---
 
 # OP-730 — classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio: em T-077/outbox/resultado.md o padrao com classe acentuada casa 8 linhas contra 68 da alternancia explicita, e 'nao satisfeita' com classe acentuada casa 0 contra 6
@@ -118,3 +118,25 @@ Por isso esta OP permanece aberta para a prevenção do negativo parcial sob
 locale inadequado, não para proibir classes acentuadas universalmente. A
 regressão não corrige nem revalida a varredura histórica da T-077; não se
 alterou sua outbox, seu bundle ou qualquer norma nesta rodada.
+
+## Prevenção operacional posterior — 2026-09-15
+
+`auditarGrep` agora inspeciona os padrões de regex e recusa classes multibyte
+quando não verificou o locale de execução (`seguro: false`,
+`depende_locale: true`). Não presume que o ambiente do auditor seja o ambiente
+do comando auditado. A resposta orienta alternância explícita e controle das
+grafias, sem gerar uma transformação automática que pudesse mudar a regex.
+
+O teste `OP-730: auditor nao aprova classes multibyte sem verificar locale`
+exercita as quatro grafias do achado, padrão posicional, `-e` separado e
+grudado, `--regexp=` e múltiplos padrões. Controles preservam alternância,
+busca `-F`, nome de arquivo acentuado e colchete literal escapado.
+Pelo comando de suíte com PATH do filho documentado acima: 27 testes,
+25 aprovados, dois skips de abort não reproduzido e zero falhas.
+
+Encerramento do defeito operacional: as receitas nomeadas não recebem mais
+aprovação silenciosa do auditor e há regressão para a diferença entre os
+locales. Não é proibição normativa de regex, garantia sobre qualquer dialeto
+de shell, nem fiscalização de comandos que não passam pelo auditor.
+A medição histórica da T-077 permanece datada e não foi reemitida; esta
+correção não declara que aquela varredura foi completa.

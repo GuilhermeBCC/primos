@@ -1204,8 +1204,11 @@ function selecionar(root, ator, options = {}) {
       // fazia uma tarefa legal sair apenas como escalada de diretor. O esgotamento acima e
       // a rota que prova falta de ator; este contador continua visivel na ordem para
       // diagnostico, mas nao vence uma aresta atualmente servivel.
-      const bateram = atoresQueBateram(dirTarefa, tarefa.status);
-      const tentativasSemProgresso = bateram.size >= ATORES_ANTES_DE_ESCALAR ? [...bateram] : [];
+      const ocorrencias = tentativasDaVisitaCorrente(dirTarefa, tarefa.status).filter((t) => !t.recusa);
+      const bateram = new Set(ocorrencias.map((t) => t.ator));
+      // OP-625: um ator servido duas vezes tambem precisa aparecer na telemetria.
+      // Isto nao altera a elegibilidade nem o muro de escalada.
+      const tentativasSemProgresso = ocorrencias.length >= ATORES_ANTES_DE_ESCALAR ? [...bateram] : [];
 
       const papel = faixa.papel(tarefa);
       // Parecer JA ESCRITO muda o que a ordem pede. Medido em 2026-08-15 (OP-083): `T-040`
@@ -1262,7 +1265,10 @@ function selecionar(root, ator, options = {}) {
           ...(retomadaMontagemExpirada ? { retomada_montagem_em: new Date(agora).toISOString() } : {}),
           ...(leaseVeredito ? { lease_veredito_token: leaseVeredito.token } : {}),
           ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}), ...(pareceresDesatualizados.includes(p) ? { anterior_a_esta_entrega: true } : {}) })) } : {}),
-          ...(tentativasSemProgresso.length ? { tentativas_sem_progresso: tentativasSemProgresso } : {}),
+          ...(tentativasSemProgresso.length ? {
+            tentativas_sem_progresso: tentativasSemProgresso,
+            tentativas_sem_progresso_total: ocorrencias.length,
+          } : {}),
           porque: pareceresVigentes.length
             ? `parecer de merito JA ESCRITO (${pareceresVigentes.map((p) => `${p.arquivo} [${p.severidade}]${p.ator ? `, escrito por ${p.ator}` : ""}`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
             : pareceresDesatualizados.length

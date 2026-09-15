@@ -125,3 +125,31 @@ nao ha sobreposicao com nenhuma das duas.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Correção de telemetria — 2026-09-15
+
+O seletor agora usa a quantidade de ocorrências não recusadas do segmento
+para decidir exibir a telemetria. `tentativas_sem_progresso` preserva a lista
+de atores distintos, e `tentativas_sem_progresso_total` informa a quantidade
+de ordens registradas. Assim duas ocorrências do mesmo ator já ficam visíveis.
+Não se altera o muro nem se infere que a pessoa recusou a ordem ou ficou ociosa.
+
+Regressão em `research/testes/operacao.test.js`, no caso
+`OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloqueia`:
+duas linhas de um ator, uma recusa de outro e uma linha anterior de outro estado
+resultam em lista de um ator e total 2; a tarefa continua servível, sem escalada.
+`node --test --test-name-pattern 'telemetria conta somente' research/testes/operacao.test.js`
+passou (um teste, zero falhas e skips).
+
+A varredura abaixo encontrou 16 tarefas com repetição no último segmento,
+portanto o fenômeno não é exclusivo da T-148. O segmento é o proxy atual,
+não a visita demarcada por eventos; a correção dessa fronteira continua na OP-667.
+
+```powershell
+node -e 'const fs=require("node:fs"),p=require("node:path");let casos=[];for(const id of fs.readdirSync("research/tarefas")){const f=p.join("research/tarefas",id,"tentativas.jsonl");if(!fs.existsSync(f))continue;let estado=null,visita=[];for(const l of fs.readFileSync(f,"utf8").split(/\r?\n/).filter(Boolean)){let t;try{t=JSON.parse(l)}catch{continue}if(t.estado!==estado){estado=t.estado;visita=[]}visita.push(t)}const c={};for(const t of visita)if(!t.recusa)c[t.ator]=(c[t.ator]||0)+1;const repetidos=Object.entries(c).filter(([,n])=>n>=2);if(repetidos.length)casos.push({id,estado,repetidos})}console.log(JSON.stringify({quantidade:casos.length,casos},null,2));'
+```
+
+**Permanece aberta para a outra metade:** a recusa voluntária por norma após
+receber a ordem ainda não tem registro próprio neste conserto. Não se deve
+transformar contagem em escalada automática sem distinguir essa recusa de
+trabalho em andamento. Nada foi apagado de `tentativas.jsonl` do acervo.

@@ -130,7 +130,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-727 | `defeito` | aberta | — | T-077, rodada de sub-agente-1-am (revisor-critico, em_revisao), 2026-09-11 | 2026-09-11 | [[research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n]] |
 | OP-728 | `defeito` | aberta | — | T-140 | 2026-09-11 | [[research/oportunidades/OP-728-t-140-ficou-viva-depois-de-t-181-o-objeto-dela-e-a-camada-2-]] |
 | OP-729 | `defeito` | aberta | — | T-142 | 2026-09-11 | [[research/oportunidades/OP-729-t-142-nao-cabe-num-bundle-o-desenho-pede-n-77-fontes-para-10]] |
-| OP-730 | `defeito` | aberta | — | T-077 (nona passagem, devolucao formal 000057; proposta 8 encaminhada por sub-agente-1-ao) | 2026-09-11 | [[research/oportunidades/OP-730-classe-de-caractere-com-acento-em-regex-de-varredura-casa-ze]] |
 | OP-731 | `defeito` | aberta | — | T-144 | 2026-09-14 | [[research/oportunidades/OP-731-outbox-codigo-de-agente-cientifico-nao-aceita-md-e-artefato-]] |
 | OP-732 | `defeito` | aberta | — | RC-T-144 | 2026-09-14 | [[research/oportunidades/OP-732-instrucoes-md-autoriza-e-recomenda-reexecutar-git-show-cat-f]] |
 | OP-733 | `defeito` | aberta | — | T-147, papel revisor-critico, ator agente-2, RC-T-147 | 2026-09-14 | [[research/oportunidades/OP-733-t-189-nasceu-classe-pesquisa-e-prioridade-3-porque-a-propost]] |
@@ -779,5 +778,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-713 | `defeito` | encerrada | — | preflight de encerramento de sub-agente-2-q (rito de T-100) em 2026-09-10 | 2026-09-10 | [[research/oportunidades/OP-713-preflight-avisa-que-op-709-mudou-fora-do-protocolo-e-nenhuma]] |
 | OP-714 | `defeito` | encerrada | — | T-181 | 2026-09-10 | [[research/oportunidades/OP-714-t-138-fica-presa-em-contexto-pendente-a-maquina-de-estados-n]] |
 | OP-717 | `defeito` | encerrada | — | RC-T-181 | 2026-09-10 | [[research/oportunidades/OP-717-npm-test-tem-veredito-diferente-conforme-o-shell-mesma-arvor]] |
+| OP-730 | `defeito` | encerrada | — | T-077 (nona passagem, devolucao formal 000057; proposta 8 encaminhada por sub-agente-1-ao) | 2026-09-11 | [[research/oportunidades/OP-730-classe-de-caractere-com-acento-em-regex-de-varredura-casa-ze]] |
 | OP-735 | `defeito` | encerrada | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
 

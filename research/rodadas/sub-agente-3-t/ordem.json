@@ -1,0 +1,99 @@
+{
+  "ator": "sub-agente-3-t",
+  "servida_em": "2026-09-15T12:58:10.804Z",
+  "token": "fb707288-5f79-4349-90e4-c55e6d5963dc",
+  "ordem": {
+    "tarefa": "T-077",
+    "titulo": "o que separa a familia A da familia B nao esta medido",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-077",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "sub-agente-3-t",
+    "oportunidades": [
+      {
+        "id": "OP-653",
+        "arquivo": "research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md",
+        "titulo": "a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-662",
+        "arquivo": "research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md",
+        "titulo": "o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-686",
+        "arquivo": "research/oportunidades/OP-686-a-condicao-4-do-modelo-nulo-exige-a-palavra-pequena-e-nenhum.md",
+        "titulo": "a condicao 4 do modelo nulo exige a palavra pequena e nenhuma fonte define o limiar: em T-077 o mesmo criterio classifica 3,2e-4 como pequena e 3,867e-2 e 0,0415 como nao pequena, e o placar de duas contra tres que a entrega publica depende inteiramente desse corte nao declarado",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-708",
+        "arquivo": "research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad.md",
+        "titulo": "a varredura de completude de uma volta de conserto e ancorada na familia de defeito que a devolucao anterior nomeou, nao no documento: em T-077 o titulo da anomalia A3 nega o que o bloco 4 da propria saida congelada mede duas linhas abaixo, e a contradicao sobreviveu a 6 passagens do executor, 5 pareceres e 4 devolucoes formais sem ser nomeada uma vez",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-727",
+        "arquivo": "research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n.md",
+        "titulo": "RC-T-077-r8 declara que resolveu RC-T-077-r2 e RC-T-077-r5 na propria rodada, e os dois seguem estado aberta no disco, sem entrada de resolucao no historico .log.md: o revisao-critica.js resolver nao foi executado, e quem ler a lista de pareceres abertos de T-077 pelo corpo de r8 contara dois a menos",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-730",
+        "arquivo": "research/oportunidades/OP-730-classe-de-caractere-com-acento-em-regex-de-varredura-casa-ze.md",
+        "titulo": "classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio: em T-077/outbox/resultado.md o padrao com classe acentuada casa 8 linhas contra 68 da alternancia explicita, e 'nao satisfeita' com classe acentuada casa 0 contra 6",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-599",
+        "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+        "titulo": "instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-600",
+        "arquivo": "research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage.md",
+        "titulo": "o merge 0867f6fa ja integrou a classificacao das 547 linhagens junto com a entrega de T-133, e a decisao que OP-543 pede ao integrador ja foi tomada por omissao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-640",
+        "arquivo": "research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1.md",
+        "titulo": "digest de outbox/propostas.md publicado em RES-T-108 secao 13 (28baa5fe...1574d) nao confere hoje (da7f88f8...92bc43) porque propor.js confirmar escreveu decidido_por/decididas no mesmo arquivo depois da entrega; os outros 3 pinos da secao 13 conferem, entao o integrador ve divergencia sem poder distinguir adulteracao de anotacao do proprio fluxo",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-657",
+        "arquivo": "research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu.md",
+        "titulo": "git status --porcelain nao prova 'arquivo nao tocado' nesta maquina: o autocommit varre o trabalho em curso e derrota a prova do ramo (c) de T-143 e toda conferencia de rito feita por git status",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-679",
+        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
+        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-683",
+        "arquivo": "research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m.md",
+        "titulo": "T-100/outbox/resultado.md declara atualizado_em 2026-08-26 mas foi editado em 2026-09-01 e 2026-09-08 (26174 B -> 29097 B), e resultado.log.md tem uma unica entrada cujo digest_depois 3684aca30ecf e o da versao ANTERIOR ao conserto de 2026-09-08: quem reconstruir a versao corrente pelo historico recebe a pre-conserto",
+        "porque": "papel_alvo declarado"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 34,
+      "de": 46,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+    },
+    "lease_veredito_token": "dd7e85a2-a74d-4d5e-9382-81faa206d24a",
+    "lease_veredito_expira_em": "2026-09-15T13:58:10.801Z"
+  },
+  "recusadas": []
+}

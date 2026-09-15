@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-066 / RC-T-066
 papel_alvo: revisor-critico
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-15
 ---
 
 # OP-586 — parecer nao grava autor: RC-T-066 voltou com parecer_autor null e a entrega atribuiu a RC-T-066 o ator errado
@@ -70,5 +70,20 @@ Buscado `parecer_autor` e `ator` em `research/oportunidades/` e nos titulos aber
 quem os assinou. Nenhuma duplicata encontrada.
 
 ## Decisão
+
+### Tratamento explícito da ausência — 2026-09-15
+
+Adotada a alternativa (ii) descrita no custo: a ordem de `servirParecerQueTrava`
+agora antepõe `AUTOR DESCONHECIDO` quando falta o ator, declara que a condição
+de autoria da §13 não pode ser conferida e exige reconciliar a proveniência antes
+de invocar permissão para fechar parecer próprio. Também proíbe inferir autoria
+da pessoa que citou o parecer ou bloqueou a tarefa, distinção que originou o caso.
+
+`node --test --test-name-pattern 'Z-045: parecer que trava' research/testes/operacao.test.js`
+passou sem skips: a fixture com autor conhecido não recebe o aviso; removido o
+campo, a ordem mantém `parecer_autor: null` e publica o impedimento na justificativa.
+Não foi feito backfill, não se afirma que a contagem histórica de autores ausentes
+zerou e não foi corrigida a atribuição histórica na outbox de T-066. O encerramento
+é pelo tratamento explícito previsto em (ii), não por reconstrução dessa autoria.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

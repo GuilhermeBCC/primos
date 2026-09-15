@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: RC-T-181
 papel_alvo: planejador
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-14
 ---
 
 # OP-717 — npm test tem veredito diferente conforme o shell: mesma arvore da 334/332/0/2 no Git Bash e 334/328/1/5 no PowerShell, porque busca-literal.test.js:289 falha com ENOENT quando grep nao esta no PATH em vez de pular
@@ -41,5 +41,28 @@ Se `npm test` no PowerShell desta máquina, sem `grep` no PATH, der `fail 0` na 
 Busquei no corpo de `research/oportunidades/` (sem `.log.md`) `ENOENT`, `grep` perto de `PATH`, `grep ausente` e `sem grep`. Achei 12 arquivos, e nenhum trata `busca-literal.test.js` sem `grep`. O mais próximo é `OP-603`: `benchmark-busca-contexto.js` chama `spawnSync("rg")` e não há binário. É a mesma forma, com outra ferramenta e outro arquivo. `OP-598` e `OP-604` tratam do abort de `grep -i -F` quando o binário existe, e não da ausência dele.
 
 ## Decisão
+
+### Correção operacional — 2026-09-14
+
+`node --test --test-name-pattern 'com -e grudado' research/testes/busca-literal.test.js`
+reproduziu a falha antes da edição: `status null`, esperado `0`.
+A correção separa o teste puro dos argumentos do teste de integração com `grep`:
+o primeiro continua executado sem o binário; o segundo usa `t.skip` exclusivamente
+para `error.code === 'ENOENT'`. Outros erros de processo continuam reprovando.
+Os dois testes de abort do mesmo arquivo também passam a declarar a premissa
+ausente como skip, em vez de sucesso artificial quando o abort não reproduz.
+
+`node --test research/testes/busca-literal.test.js` no PowerShell, sem `grep` no
+PATH: 17 testes, 14 passaram, 3 skips por ausência do binário, zero falhas.
+Repetição por `spawnSync(process.execPath, ['--test',
+'research/testes/busca-literal.test.js'], {env, stdio:'inherit'})`, com
+`C:/Program Files/Git/usr/bin` anteposto apenas ao PATH do processo filho:
+17 testes, 15 passaram, 2 skips porque o abort histórico não reproduz, zero falhas;
+a integração de `-e` grudado executou e passou.
+
+Busca de relacionadas: `rg -l 'ENOENT|grep ausente|sem grep'
+research/oportunidades -g 'OP-*.md' -g '!*.log.md'`. `OP-603` permanece distinta:
+trata da disponibilidade de `rg` no benchmark, não do teste com `grep`. Nenhuma
+outra oportunidade é encerrada por esta mudança.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

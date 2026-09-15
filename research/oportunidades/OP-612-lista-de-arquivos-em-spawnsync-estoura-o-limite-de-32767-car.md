@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-152 (proposta 4 do executor, confirmada por agente-3; corte reproduzido por busca binaria propria em 341 cabe / 342 estoura)
 papel_alvo: zelador
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-14
 ---
 
 # OP-612 — lista de arquivos em spawnSync estoura o limite de 32767 caracteres do Windows e vira erro que um chamador descuidado le como zero: corte medido em 342 arquivos
@@ -79,4 +79,48 @@ nenhum e o tamanho de argv. `OP-603` cita `spawnSync("rg")` mas por `ENOENT`, na
 
 ## Decisão
 
+### Auditoria dos candidatos do fluxo — 2026-09-14
+
+Comando de localização:
+`rg -a -n 'spawnSync|execFileSync|child_process' research/ferramentas -g '*.js'`.
+A opção `-a` é necessária aqui porque `busca-literal.js` contém byte NUL e a
+busca textual padrão interrompe a apresentação de suas linhas como arquivo binário.
+Leitura dos chamadores por `Get-Content`:
+
+| ponto | situação lida no código atual |
+|---|---|
+| `benchmark-busca-contexto.js`, `medirCaso` | passa `...corpus` inteiro a `executar('rg', ...)`; não loteia |
+| `benchmark-contexto-ponta-a-ponta.js`, `estrategiaGrep` | passa `...corpus` inteiro por fato a `executar('rg', ...)`; não loteia |
+| `busca-literal.js`, `varrerComRg` | chama `lotesDeArquivos` antes dos processos; é o ponto já corrigido |
+| `rag-piloto.js`, `portao-precedencia.js` | a busca acima não encontra chamada/importação dessas APIs nesses arquivos; não demonstra ausência em dependências transitivas |
+| `montar-contexto.js`, `revisao-critica.js` | as chamadas Git localizadas recebem um caminho de fonte/parecer, não a lista do corpus |
+
+Assim, o ramo 1 do critério de morte não autoriza encerrar esta OP: há pelo menos
+dois outros chamadores diretos sem loteamento. Esta é evidência de leitura, não
+reprodução de estouro nesses benchmarks. Falta corrigir ambos, preservar a ordem
+e o conjunto de resultados no corpus pequeno e testar uma lista que exceda o teto
+no Windows, sem exigir Ollama para testar a rota literal. Os placares históricos
+dos benchmarks não foram reemitidos nem validados nesta auditoria.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Correção e regressões — 2026-09-14
+
+`benchmark-busca-contexto.js` e `benchmark-contexto-ponta-a-ponta.js` agora chamam
+`rg-em-lotes.js`; no segundo, tanto a rota literal quanto a híbrida usam a mesma
+proteção. O resultado publica a quantidade de lotes. O custo inclui os argumentos
+fixos e uma estimativa conservadora de aspas/escapes; argumento individual grande
+demais é recusado. Lista vazia não invoca o processo. Falha em qualquer lote lança
+erro, sem devolver a saída parcial acumulada.
+
+`node --test --test-name-pattern 'OP-612' research/testes/busca-literal.test.js`:
+dois testes aprovados, zero falhas e zero skips. O primeiro compara byte a byte
+com o `rg` direto no corpus pequeno, incluindo espaços em nomes e limite de duas
+ocorrências por arquivo; também verifica todos os arquivos de um corpus sintético
+de 320 nomes cuja linha excede 32767 caracteres. O segundo verifica corpus vazio,
+argumento individual excessivo, ENOENT e falha no segundo lote.
+
+A comparação pequena inicialmente reprovou a ordenação introduzida no helper:
+o `rg` preserva a ordem dos argumentos de arquivo explícitos. A correção preserva
+essa ordem, e a comparação passou. Não se alteram nem se reemitem os placares
+históricos dependentes de Ollama; esta regressão mede a rota de busca isoladamente.

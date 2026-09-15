@@ -13,9 +13,9 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
 const { performance } = require("node:perf_hooks");
 const { buscar, listarArquivos } = require("./rag-piloto.js");
+const { rgEmLotes } = require("./rg-em-lotes.js");
 const { localizar, localizarComCatalogoPapeis, localizarHierarquico } = require("./rag-orquestrador-local.js");
 
 const RAIZ = path.resolve(__dirname, "../..");
@@ -73,12 +73,6 @@ const TAREFAS = [
 
 const normalizarArquivo = (v) => String(v).replace(/\\/g, "/").replace(/^\.\//, "").replace(/^(ferramentas|governanca|schemas|taxonomia)\//, "research/$1/");
 const mediana = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
-
-function executar(programa, args, statusUm = false) {
-  const r = spawnSync(programa, args, { cwd: RAIZ, encoding: "utf8", windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
-  if (r.status !== 0 && !(statusUm && r.status === 1)) throw new Error(`${programa} saiu com ${r.status}: ${r.stderr || r.stdout}`);
-  return r.stdout || "";
-}
 
 function trecho(ponteiro, margem = 0) {
   const linhas = fs.readFileSync(path.join(RAIZ, ponteiro.arquivo), "utf8").replace(/\r\n/g, "\n").split("\n");
@@ -143,7 +137,8 @@ async function estrategiaRag(tarefa, modo) {
 }
 
 async function estrategiaGrep(tarefa, corpus) {
-  const corrida = await medir(async () => tarefa.fatos.map((fato) => executar("rg", ["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "-e", fato.grep, ...corpus], true)));
+  let lotes = 0;
+  const corrida = await medir(async () => { lotes = 0; return tarefa.fatos.map((fato) => { const r = rgEmLotes(["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "-e", fato.grep], corpus, { cwd: RAIZ }); lotes += r.lotes; return r.saida; }); });
   const fragmentos = [];
   for (const saida of corrida.valor) {
     for (const linha of saida.split(/\r?\n/).filter(Boolean)) {
@@ -152,7 +147,7 @@ async function estrategiaGrep(tarefa, corpus) {
     }
   }
   const bytes = corrida.valor.reduce((n, s) => n + Buffer.byteLength(s, "utf8"), 0);
-  return avaliar(tarefa, fragmentos, { latencia_mediana_ms: corrida.latencia_mediana_ms, chamadas: tarefa.fatos.length, arquivos_abertos: 0, bytes_busca: bytes, bytes_fontes: 0, bytes_total: bytes });
+  return avaliar(tarefa, fragmentos, { latencia_mediana_ms: corrida.latencia_mediana_ms, chamadas: tarefa.fatos.length, lotes_do_motor: lotes, arquivos_abertos: 0, bytes_busca: bytes, bytes_fontes: 0, bytes_total: bytes });
 }
 
 async function estrategiaHibrida(tarefa) {
@@ -161,8 +156,8 @@ async function estrategiaHibrida(tarefa) {
     for (const fato of tarefa.fatos) {
       const rag = await buscar({ consulta: fato.subconsulta, papel: null, top: TOP });
       const arquivos = [...new Set(rag.resultados.map((p) => p.arquivo))];
-      const grep = executar("rg", ["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "-e", fato.grep, ...arquivos], true);
-      itens.push({ rag, grep });
+      const r = rgEmLotes(["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "-e", fato.grep], arquivos, { cwd: RAIZ });
+      itens.push({ rag, grep: r.saida, lotes: r.lotes });
     }
     return itens;
   });
@@ -178,6 +173,7 @@ async function estrategiaHibrida(tarefa) {
   return avaliar(tarefa, fragmentos, {
     latencia_mediana_ms: corrida.latencia_mediana_ms,
     chamadas: tarefa.fatos.length * 2,
+    lotes_do_motor: corrida.valor.reduce((n, x) => n + x.lotes, 0),
     arquivos_abertos: 0,
     bytes_busca: bytesRag + bytesGrep,
     bytes_fontes: 0,

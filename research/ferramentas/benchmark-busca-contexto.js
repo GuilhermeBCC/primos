@@ -16,6 +16,7 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { performance } = require("node:perf_hooks");
 const { listarArquivos } = require("./rag-piloto.js");
+const { rgEmLotes } = require("./rg-em-lotes.js");
 
 const RAIZ = path.resolve(__dirname, "../..");
 const RAG = path.join(RAIZ, "research", "ferramentas", "rag-piloto.js");
@@ -174,16 +175,18 @@ function medir(acao, extrairArquivos, esperados) {
 }
 
 function medirCaso(caso, corpus) {
+  let lotes = 0;
   return {
     id: caso.id,
     pergunta: caso.pergunta,
     papel: caso.papel,
     esperados: caso.esperados,
     grep: medir(
-      () => executar("rg", ["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "--max-count", "2", "-e", caso.grep, ...corpus], true),
+      () => { const r = rgEmLotes(["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "--max-count", "2", "-e", caso.grep], corpus, { cwd: RAIZ }); lotes = r.lotes; return r.saida; },
       arquivosGrep,
       caso.esperados,
     ),
+    lotes_do_motor_grep: lotes,
     rag_local: medir(
       () => executar(process.execPath, [RAG, "buscar", "--papel", caso.papel, "--consulta", caso.pergunta, "--top", String(TOP)]),
       arquivosRag,

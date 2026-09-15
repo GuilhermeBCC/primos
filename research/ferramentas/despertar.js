@@ -861,7 +861,7 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
 }
 
 function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }) {
-  return {
+  const resultado = {
     ordem: {
       tarefa: tarefa.id,
       lab: tarefa.lab || null,
@@ -879,6 +879,8 @@ function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }
     },
     recusadas,
   };
+  if (!autor) resultado.ordem.porque = "AUTOR DESCONHECIDO: o parecer nao informa ator; a condicao de autoria de revisor-critico §13 nao pode ser conferida. Nao presuma autoria pela pessoa que citou ou bloqueou a tarefa; reconcilie a proveniencia antes de invocar permissao de fechar parecer proprio. " + resultado.ordem.porque;
+  return resultado;
 }
 
 function servirEscalada(root, ator, recusadas, m) {

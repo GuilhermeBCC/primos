@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-152 (parecer de merito RC-T-152, agente-3, achado proprio)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-15
 ---
 
 # OP-615 — a guarda MOTOR_DIVERGIU e unidirecional e a rota que a propria mensagem de erro recomenda (--motor node) devolve os cinco fixtures de OP-606 como zero atestado
@@ -106,5 +106,29 @@ alcanca: o sentido inverso da divergencia e o motor que a mensagem de erro recom
 parser de argv; `OP-611` e a varredura do padrao no acervo. **Nao ha duplicata.**
 
 ## Decisão
+
+### Correção do alcance do atestado — 2026-09-15
+
+Adotada a saída de explicitar o limite, sem comparar motores em toda busca e sem
+retirar a rota Node. `buscar` agora publica `semantica_matcher` e
+`paridade_bidirecional_aferida: false`. O controle positivo mantém `passou`
+como estado de execução, mas declara `atesta_ausencia: false` e seu escopo:
+funcionamento do instrumento no controle, não equivalência dos matchers.
+A conclusão de todo zero diz “NAO atestado de ausencia” e explica que o contador
+não mede linhas omitidas pelo motor. Assim, nem seguir a sugestão de trocar para
+Node produz mais a afirmação de ausência anteriormente emitida.
+
+Esta correção **não torna os motores equivalentes**, não altera os hits e não
+afirma que a divergência inversa foi medida em produção. A ressalva vale também
+para consultas ASCII, pois `i` sobre `İ` e `caf\\w` sobre `café` mostram que olhar
+somente os caracteres da consulta não seria suficiente. Não há segunda passada
+acrescentada, nem dependência externa nova para Node.
+
+`node --test research/testes/busca-literal.test.js`: 23 testes, 19 aprovados,
+zero falhas e quatro skips por ausência de grep. As duas regressões OP-615
+executaram sem skip: os cinco fixtures de OP-606 mais `\\d`/`٩` e `caf\\w`/`café`
+continuam retornando zero em Node, mas não atestam ausência; no sentido inverso,
+`i`/`İ` retorna um hit em Node e zero em rg, com a limitação explícita no zero.
+O comportamento numérico divergente é preservado e declarado, não mascarado.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

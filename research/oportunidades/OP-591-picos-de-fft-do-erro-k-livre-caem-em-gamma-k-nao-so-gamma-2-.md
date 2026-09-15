@@ -97,6 +97,34 @@ O que resta e **rito, nao computacao**: um parecer de merito e o desfecho do lab
 
 ## Critério de morte
 
+### Errata de interpretação — 2026-09-14 (OP-596)
+
+O ramo 1 abaixo usa a **leitura A**, já decidida na seção “Decisão sobre a
+ambiguidade do ramo 1” de
+[[research/revisoes/RC-T-148-a-exclusao-em-bloco-de-artigos-escondeu-o-precedente-que-con.md]].
+Esta nota transporta a decisão existente para o lugar do texto ambíguo; não escolhe
+um critério novo depois dos resultados. O texto histórico permanece abaixo.
+
+“Casar” significa atribuir cada pico a **um único divisor**, dentre `j = 2, 3, 4`:
+para cada divisor, tomar o alvo `gamma_n/j` mais próximo; aceitar somente erro
+absoluto **menor que** `0,15` largura de lóbulo; dentre os aceitos, escolher o de
+menor erro absoluto. Em empate exato, prevalece o primeiro divisor na ordem
+`2, 3, 4`, como no laço do gerador. Não significa contar todo divisor dentro da
+tolerância. Assim, o ramo 1 falha se o placar atribuído a `/2` for pelo menos um
+ou se o atribuído a `/3` for menor que quatro.
+
+Verificação: `python research/tarefas/T-148/outbox/codigo/tolerancia-e-desempate.py`
+reconta os picos publicados do baseline `N = 10^9` e produz, em `k=3`,
+`A(/2,/3,/4) = (0,6,0)` contra `B(/2,/3,/4) = (1,6,0)` na tolerância declarada.
+É recontagem dos picos arredondados da saída existente, não nova execução do crivo.
+A inspeção por `Get-Content research/labs/unificacao-fine-structure-alpha/codigo/espectro-k-livre-gamma-sobre-k.py`
+confirma a comparação estrita e a ordem do laço.
+
+Isso resolve a ambiguidade, **não** a falta de poder do controle. O redesenho por
+exclusividade ou mudança de tolerância continua em `OP-597`, já dedicada a essa
+questão; não é aplicado retroativamente aqui. Esta nota não aprova a hipótese,
+não encerra o lab e não altera o estado `sem_desfecho` desta oportunidade.
+
 A tarefa derivada **falha** se qualquer um destes ocorrer:
 
 1. Rodando `espectro-k-livre-gamma-sobre-k.py` em `N = 10^9`, o placar de `k=3` deixar de separar:

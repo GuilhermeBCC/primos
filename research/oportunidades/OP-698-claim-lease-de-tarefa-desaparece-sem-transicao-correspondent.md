@@ -46,4 +46,45 @@ Falha se a tarefa derivada nao exibir, por comando com hora em UTC, uma reproduc
 
 ## Decisão
 
+### Verificação da hipótese do catch — 2026-09-15
+
+`node --test --test-name-pattern 'OP-571: reentrega depois' research/testes/operacao.test.js`
+passou, com diagnóstico em `2026-09-15T12:42:51.362Z`: uma transição
+`executando -> resultado_entregue` rejeitada por `CODIGO_SEM_INTERFACE` preservou
+`lease/lease.md` byte a byte e manteve seis eventos. Foram acrescentadas as duas
+asserções à regressão; o teste só opera sua árvore temporária.
+
+Leitura por `Get-Content research/ferramentas/tarefas.js` e localização por
+`rg -n 'claimed|claimToken|acquireLease' research/ferramentas/tarefas.js`:
+`claimed` começa nulo e só recebe aquisição quando o destino é `reivindicada`.
+A entrega exige a claim existente, sem preencher essa variável. Portanto, o
+`catch` condicionado a `claimed` não remove a claim nesse cenário reproduzido.
+
+Esta medição descarta a hipótese específica para o código atual; não explica
+o desaparecimento histórico em T-177, não prova que nunca houve outro caminho
+e não justifica um conserto especulativo. A oportunidade permanece aberta até
+haver reprodução da perda, conforme seu critério. Nenhuma lease real foi tocada.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Conferência da janela histórica — 2026-09-15
+
+`git show d6effc94:research/tarefas/T-177/lease/lease.md` identifica owner
+`agente-1`, criação `2026-09-09T18:58:51.200Z` e expiração
+`2026-09-09T22:58:51.200Z`. `git show 1ad00bdd --stat` registra a remoção no
+commit de `2026-09-09T19:27:49Z`, portanto antes dessa expiração nominal.
+Isso distingue esta perda da lease anteriormente expirada, tratada em OP-695;
+não autoriza encerrar as duas como duplicatas. O timestamp do commit delimita
+o registro da remoção, não identifica o instante nem o processo que a executou.
+
+`git diff d6effc94 1ad00bdd -- research/tarefas/T-177/eventos research/tarefas/T-177/tentativas.jsonl`
+não apresenta diferença. `git show d6effc94:research/ferramentas/tarefas.js`,
+inspecionado nos usos de `claimed`, mostra a mesma restrição da implementação
+atual: aquisição nessa variável somente no destino `reivindicada`.
+Logo a hipótese de rejeição de entrega não ganha suporte na versão histórica.
+
+`git show 1ad00bdd:research/ferramentas/lease.js`, na função `releaseLease`,
+mostra validação de token seguida da remoção, sem registro do chamador. Esses
+artefatos Git não permitem atribuir a remoção a essa função, a outro processo
+ou a uma operação manual. Falta uma reprodução ou evidência de execução que
+identifique a chamada; nenhuma dessas alternativas é declarada causa.

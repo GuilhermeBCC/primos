@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-120, rito de conformidade por sub-agente-2-f
 papel_alvo: revisor-integrador
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-15
 ---
 
 # OP-590 — montar-contexto.js pina fonte .md em CRLF e guarda a copia em LF: 2 dos 51 pinos de bundle/prova-contexto.md de T-120 nao conferem sobre os bytes que o proprio bundle armazena, e o conserto de OP-437 escopou fora as fontes .md
@@ -96,5 +96,26 @@ nenhuma aberta cobre isto. As vizinhas, e por que sao outro eixo:
   entre plano e build: divergencia por **mudanca no tempo**, nao por fim de linha.
 
 ## Decisão
+
+### Revalidação da montagem atual — 2026-09-15
+
+`node --test --test-name-pattern 'OP-590' research/testes/operacao.test.js`
+passou sem skips. A regressão monta um bundle novo com fonte Markdown contendo
+CRLF, confere o SHA-256 de **todas as duas fontes da fixture** contra os digests
+retornados e publicados na prova e compara a fonte CRLF com a cópia congelada
+byte a byte. Não é um censo de bundles históricos.
+
+Leitura de `textFile` e da escrita de `bundle/arquivos` em
+`research/ferramentas/montar-contexto.js`: Markdown UTF-8 usa os bytes originais
+como `content`; a gravação recebe esse Buffer, sem conversão de fim de linha.
+A prova atual publica `raw_sha256` e `frozen_sha256` separadamente. Portanto, o
+cenário de entrada CRLF nomeado no critério não produz a divergência na montagem
+atual, sem precisar ampliar normalização ou alterar fontes científicas.
+
+O teste injeta os bytes CRLF diretamente; não modifica `core.autocrlf` nem afirma
+ter testado todas as configurações Git. O dado relevante para o montador é a fonte
+no disco, efetivamente CRLF nesta regressão. A divergência histórica de T-120
+permanece documentada com os dois digests na tabela acima; o bundle não foi
+reescrito e não se afirma que seus pinos antigos passaram a conferir.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

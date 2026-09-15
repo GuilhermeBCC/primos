@@ -162,6 +162,37 @@ test("[defeito] o resultado publica quantas linhas o matcher local nao confirmou
   }
 });
 
+test("OP-615: zero no Node declara semantica e nao atesta ausencia nos sete fixtures Unicode", () => {
+  const extras = [
+    { arquivo: "615-d.txt", corpus: ["cabecalho", "٩"], termo: "\\d", regex: true },
+    { arquivo: "615-w.txt", corpus: ["cabecalho", "café"], termo: "caf\\w", regex: true },
+  ];
+  for (const f of [...FIXTURES_606, ...extras]) {
+    escrever(f.arquivo, f.corpus);
+    const r = vivo.buscar({ termos: [f.termo], arquivos: [f.arquivo], fixo: !f.regex, ignorarCaso: true, motor: "node", projectRoot: TMP });
+    assert.equal(r.total_hits, 0);
+    assert.equal(r.controle_positivo.passou, true);
+    assert.equal(r.controle_positivo.atesta_ausencia, false);
+    assert.equal(r.paridade_bidirecional_aferida, false);
+    assert.match(r.semantica_matcher, /JavaScript/);
+    assert.match(r.conclusao, /NAO atestado de ausencia/);
+  }
+});
+
+test("OP-615: zero do rg tambem declara a divergencia inversa nao aferida", (t) => {
+  if (!temMotorRg()) { t.skip("sem rg para medir divergencia inversa"); return; }
+  escrever("615-inverso.txt", ["cabecalho", "İ"]);
+  const consulta = { termos: ["i"], arquivos: ["615-inverso.txt"], ignorarCaso: true, projectRoot: TMP };
+  assert.equal(vivo.buscar({ ...consulta, motor: "node" }).total_hits, 1);
+  const r = vivo.buscar({ ...consulta, motor: "rg" });
+  assert.equal(r.total_hits, 0);
+  assert.equal(r.linhas_divergentes, 0);
+  assert.equal(r.controle_positivo.atesta_ausencia, false);
+  assert.equal(r.paridade_bidirecional_aferida, false);
+  assert.match(r.semantica_matcher, /inversa nao aferida/);
+  assert.match(r.conclusao, /NAO atestado de ausencia/);
+});
+
 test("[defeito] corpus grande demais para uma linha de comando e varrido em lotes, nao vira erro", (t) => {
   if (!temMotorRg()) { t.skip("sem motor externo nao ha linha de comando a estourar"); return; }
   const antigo = exigirCongelado(t);
@@ -229,6 +260,69 @@ test("[defeito] RC-T-152 achado 4: a flag u de regexDe esta presa — as grafias
 
 // -------------------------------------------------------------- OP-607, as cinco grafias
 
+test("OP-614: flags longas consomem seu valor e fgrep vira grep -E", () => {
+  for (const flag of ["--context", "--max-count", "--after-context", "--before-context", "--label", "--devices", "--directories", "--binary-files", "--include", "--exclude", "--exclude-from", "--exclude-dir"]) {
+    const a = ["grep", flag, "2", "-iF", "a.b", "alvo.txt"];
+    assert.deepEqual(vivo.auditarGrep(a).correcao, ["grep", flag, "2", "-iE", "a\\.b", "alvo.txt"]);
+    assert.equal(vivo.auditarGrep(["grep", flag, "2", "-iE", "a.b", "alvo.txt"]).seguro, true);
+  }
+  for (const prefixo of [[], ["-C1"], ["--context=1"], ["--color"], ["--color=never"]]) {
+    assert.deepEqual(vivo.auditarGrep(["grep", ...prefixo, "-iF", "a.b", "alvo.txt"]).correcao, ["grep", ...prefixo, "-iE", "a\\.b", "alvo.txt"]);
+  }
+  assert.deepEqual(vivo.auditarGrep(["fgrep", "-i", "a.b", "alvo.txt"]).correcao, ["grep", "-E", "-i", "a\\.b", "alvo.txt"]);
+  assert.deepEqual(vivo.auditarGrep(["fgrep", "-i", "-ea.b", "alvo.txt"]).correcao, ["grep", "-E", "-i", "-ea\\.b", "alvo.txt"]);
+  assert.deepEqual(vivo.auditarGrep(["grep", "--regexp", "a.b", "--context", "2", "-iF", "alvo.txt"]).correcao, ["grep", "--regexp", "a\\.b", "--context", "2", "-iE", "alvo.txt"]);
+});
+
+test("OP-614: correcao executada nao casa axb ao buscar a.b", (t) => {
+  const versao = spawnSync("grep", ["--version"], { encoding: "utf8", windowsHide: true });
+  if (versao.error?.code === "ENOENT") { t.skip("grep ausente do PATH"); return; }
+  assert.equal(versao.status, 0);
+  escrever("614.txt", ["axb"]);
+  for (const args of [["grep", "--context", "1", "-iF"], ["grep", "--max-count", "2", "-iF"], ["grep", "--after-context", "2", "-iF"], ["fgrep", "-i"]]) {
+    const c = vivo.auditarGrep([...args, "a.b", "614.txt"]).correcao;
+    const r = spawnSync(c[0], c.slice(1), { cwd: TMP, encoding: "utf8", windowsHide: true });
+    assert.equal(r.status, 1, JSON.stringify(c));
+    assert.equal(r.stdout, "");
+  }
+});
+
+test("OP-612: lotes dos benchmarks preservam saida e ordem do rg, inclusive nomes com espacos", (t) => {
+  const { rgEmLotes } = require("../ferramentas/rg-em-lotes.js");
+  const sonda = spawnSync("rg", ["--version"], { encoding: "utf8", windowsHide: true });
+  if (sonda.error?.code === "ENOENT") { t.skip("rg binario indisponivel"); return; }
+  assert.equal(sonda.status, 0);
+  const nomes = ["612-z.txt", "612-a com espaco.txt", "612-m.txt"];
+  for (const nome of nomes) escrever(nome, ["Perron um", "Perron dois", "Perron tres"]);
+  const args = ["-n", "-i", "--no-heading", "--color", "never", "--sort", "path", "--max-count", "2", "-e", "perron"];
+  const direto = spawnSync("rg", [...args, ...nomes], { cwd: TMP, encoding: "utf8", windowsHide: true });
+  assert.equal(direto.status, 0);
+  const r = rgEmLotes(args, nomes, { cwd: TMP, limite: 260 });
+  assert.ok(r.lotes > 1);
+  assert.equal(r.saida, direto.stdout);
+  const grandes = [];
+  for (let i = 0; i < 320; i++) {
+    const nome = `612-${i.toString().padStart(3, "0")}-${"x".repeat(100)}.txt`;
+    escrever(nome, ["Perron um"]); grandes.push(nome);
+  }
+  assert.ok(grandes.join(" ").length > 32767);
+  const grande = rgEmLotes(args, grandes, { cwd: TMP });
+  assert.ok(grande.lotes > 1);
+  assert.equal(grande.saida.trim().split(/\r?\n/).length, grandes.length);
+  for (const nome of grandes) assert.ok(grande.saida.includes(`${nome}:1:Perron um`));
+});
+
+test("OP-612: vazio nao invoca motor, argumento excessivo e falha parcial nao viram resultado", () => {
+  const { rgEmLotes } = require("../ferramentas/rg-em-lotes.js");
+  const nunca = () => { throw new Error("nao deveria executar"); };
+  assert.deepEqual(rgEmLotes([], [], { executar: nunca }), { saida: "", lotes: 0 });
+  assert.throws(() => rgEmLotes([], ["x".repeat(16000)], { executar: nunca }), /argumento individual/);
+  assert.throws(() => rgEmLotes([], ["a"], { executar: () => ({ status: null, error: { code: "ENOENT" } }) }), /ENOENT/);
+  let chamadas = 0;
+  assert.throws(() => rgEmLotes([], ["a".repeat(40), "b".repeat(40)], { limite: 150, executar: () => ++chamadas === 1 ? { status: 0, stdout: "hit\n" } : { status: 2, stderr: "falhou" } }), /falhou/);
+  assert.equal(chamadas, 2);
+});
+
 const GRUDADAS = [
   ["grep", "-C1", "-iF", "Perron", "alvo.txt"],
   ["grep", "-A3", "-iF", "Perron", "alvo.txt"],
@@ -270,12 +364,14 @@ test("[contrato] OP-607: o conserto nao trocou falha aberta por falha fechada", 
   t.diagnostic("5 comandos sanos aceitos, 5 perigosos recusados");
 });
 
-test("[contrato] o comando recusado aborta de verdade, e a correcao emitida roda", () => {
+test("[contrato] o comando recusado aborta de verdade, e a correcao emitida roda", (t) => {
   const alvo = path.join(TMP, "alvo.txt");
   fs.writeFileSync(alvo, "o operador de Perron-Frobenius\n", "utf8");
   const ruim = spawnSync("grep", ["-C1", "-iF", "Perron", "alvo.txt"], { cwd: TMP, encoding: "utf8", windowsHide: true });
+  if (ruim.error?.code === "ENOENT") { t.skip("OP-717: grep ausente do PATH; execucao externa nao aferida"); return; }
+  assert.ifError(ruim.error);
   const morreu = ruim.signal === "SIGABRT" || ruim.status === 134 || ruim.status === 1536;
-  if (!morreu) { assert.ok(true, `PREMISSA CAIU: grep -C1 -iF saiu com status ${ruim.status}; o abort nao reproduz nesta maquina`); return; }
+  if (!morreu) { t.skip(`PREMISSA CAIU: grep -C1 -iF saiu com status ${ruim.status}; o abort nao reproduz nesta maquina`); return; }
 
   const a = vivo.auditarGrep(["grep", "-c", "-iF", "Perron", "alvo.txt"]);
   assert.equal(a.seguro, false);
@@ -300,11 +396,17 @@ test("[defeito] RC-T-150 achado 3: com -e grudado o escape cai no PADRAO, nao no
     assert.deepEqual(velho.correcao, ["grep", "-iE", "-ePerron", "paper\\.tex"], "a versao congelada escapava o nome do arquivo — status 2, No such file or directory");
   }
 
+});
+
+// OP-717: a verificacao pura acima roda mesmo sem grep; so esta integracao depende do binario.
+test("[contrato] RC-T-150: correcao de -e grudado executa no grep", (t) => {
   // E a correcao emitida tem de EXECUTAR: um `paper\.tex` sai com status 2 e arquivo inexistente.
   const arq = "grudado.txt";
   fs.writeFileSync(path.join(TMP, arq), "custo em C++ e Perron\n", "utf8");
   const c = vivo.auditarGrep(["grep", "-c", "-iF", "-eC++", arq]);
   const r = spawnSync(c.correcao[0], c.correcao.slice(1), { cwd: TMP, encoding: "utf8", windowsHide: true });
+  if (r.error?.code === "ENOENT") { t.skip("OP-717: grep ausente do PATH; execucao externa nao aferida"); return; }
+  assert.ifError(r.error);
   assert.equal(r.status, 0, `correcao nao executou: status ${r.status}, stderr ${JSON.stringify((r.stderr || "").slice(0, 160))}`);
   assert.equal(Number((r.stdout || "").trim()), 1);
 });
@@ -392,12 +494,14 @@ test("[defeito] RC-T-150 achado 6: resolverMotor nao sonda a cada chamada", (t) 
 
 // --------------------------------------------------------------- contrato herdado de T-150
 
-test("[contrato] processo que aborta vira erro, nunca lista vazia", () => {
+test("[contrato] processo que aborta vira erro, nunca lista vazia", (t) => {
   const alvo = path.join(TMP, "abort.txt");
   fs.writeFileSync(alvo, "o operador de Perron-Frobenius\n", "utf8");
   const r = spawnSync("grep", ["-c", "-i", "-F", "Perron", alvo], { encoding: "utf8", windowsHide: true });
+  if (r.error?.code === "ENOENT") { t.skip("OP-717: grep ausente do PATH; execucao externa nao aferida"); return; }
+  assert.ifError(r.error);
   const morreu = r.signal === "SIGABRT" || r.status === 134 || r.status === 1536;
-  if (!morreu) { assert.ok(true, `PREMISSA CAIU: grep -c -i -F saiu com status ${r.status}, sinal ${r.signal}`); return; }
+  if (!morreu) { t.skip(`PREMISSA CAIU: grep -c -i -F saiu com status ${r.status}, sinal ${r.signal}`); return; }
   assert.throws(() => vivo.conferirProcesso(r, "grep sob teste"), (e) => e.code === "BUSCA_ABORTOU");
 });
 

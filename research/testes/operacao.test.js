@@ -293,6 +293,25 @@ test("montagem publica bundle completo; OP-104: totalBytes tem decomposicao unic
   const persisted = fs.readdirSync(bundle, { recursive: true }).filter((name) => String(name).endsWith(".json")); assert.deepEqual(persisted, []);
 });
 
+test("OP-590: bundle novo preserva fonte Markdown CRLF e todos os pinos conferem", async (t) => {
+  const f = await fixture(t);
+  const antigo = hashFile(f.migrated);
+  fs.writeFileSync(f.migrated, "# Migrado\r\n\r\nFonte científica em CRLF.\r\n");
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8").replace(antigo, hashFile(f.migrated)));
+  const r = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const bundle = path.join(f.taskDir, "bundle");
+  const proof = fs.readFileSync(path.join(bundle, "prova-contexto.md"), "utf8");
+  for (const source of r.sources) {
+    const bytes = fs.readFileSync(path.join(bundle, "arquivos", source.path));
+    assert.equal(sha256(bytes), source.sha256);
+    assert.equal(sha256(bytes), source.frozenSha256);
+    const linha = proof.split(/\r?\n/).find((l) => l.startsWith("| ") && l.includes(`| ${source.path} |`));
+    assert.ok(linha);
+    assert.ok(linha.includes(source.sha256));
+  }
+  assert.deepEqual(fs.readFileSync(path.join(bundle, "arquivos", "fontes", "migrado.md")), fs.readFileSync(f.migrated));
+});
+
 test("OP-534/OP-538/OP-542: ENTRADAS POR CAMINHO nao congelada aparece na prova de contexto, e coberta nao aparece", async (t) => {
   // Antes deste conserto, tres tarefas reais (T-131, T-133, T-135) tiveram `prova-contexto.md`
   // declarando `Exclusoes`/`Referencias nao resolvidas` VAZIAS enquanto omitiam entradas que a
@@ -1643,6 +1662,13 @@ test("Z-045: parecer que trava tarefa bloqueada e servido ao critico, com o coma
   assert.equal(r.ordem.parecer_id, "RC-T-961");
   assert.match(r.ordem.parecer, /RC-T-961/);
   assert.equal(r.ordem.parecer_autor, "critico-autor", "a ordem diz quem escreveu o parecer");
+  assert.doesNotMatch(r.ordem.porque, /AUTOR DESCONHECIDO/);
+  const arquivo586 = path.join(revisoes, "RC-T-961-a.md");
+  fs.writeFileSync(arquivo586, fs.readFileSync(arquivo586, "utf8").replace("ator: critico-autor\n", ""));
+  const semAutor586 = await despertar({ root, ator: "critico-outro" });
+  assert.equal(semAutor586.ordem.parecer_autor, null);
+  assert.match(semAutor586.ordem.porque, /AUTOR DESCONHECIDO/);
+  assert.match(semAutor586.ordem.porque, /§13 nao pode ser conferida/);
   // Criterio (c) de OP-566: o comando servido tem de ser o que a ferramenta aceita.
   assert.match(r.ordem.porque, /revisao-critica\.js resolver --arquivo .* --ator critico-livre --motivo/);
   assert.match(r.ordem.porque, /retirar --arquivo .* --motivo/);
@@ -2956,10 +2982,21 @@ test("OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM
   // (a) Primeira entrega: sem devolucao no historico, `codigoAnterior` fica vazio e o portao
   // roda cheio, igual antes de OP-571. Regressao negativa: nao pode deixar de barrar.
   fs.writeFileSync(js, semInterface);
+  const leaseAntes698 = fs.readFileSync(path.join(dir, "lease", "lease.md"));
+  const eventosAntes698 = readTask(root, id).events.length;
+  for (const reason of ["teste-de-porta", "teste de porta", " TESTE DE PORTA. "]) {
+    await assert.rejects(() => transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason }), (e) => e.code === "ENTREGA_SEM_RELATO");
+    assert.deepEqual(fs.readFileSync(path.join(dir, "lease", "lease.md")), leaseAntes698);
+    assert.equal(readTask(root, id).events.length, eventosAntes698);
+  }
   await assert.rejects(
     () => transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "primeira entrega" }),
     (e) => e.code === "CODIGO_SEM_INTERFACE" && /exportar/.test(e.message),
   );
+  // OP-698: falhar na entrega nao pode remover a claim que o executor ja detinha.
+  assert.deepEqual(fs.readFileSync(path.join(dir, "lease", "lease.md")), leaseAntes698);
+  assert.equal(readTask(root, id).events.length, eventosAntes698);
+  t.diagnostic(`OP-698 ${new Date().toISOString()}: CODIGO_SEM_INTERFACE preservou lease byte a byte e ${eventosAntes698} eventos`);
 
   // A entrega original PRECISA ter interface para existir: e o unico jeito de a tarefa chegar
   // a `devolvida` pela rota normal, ja que o portao roda cheio em toda primeira entrega.

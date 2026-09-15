@@ -1172,6 +1172,10 @@ async function transitionTask(root, id, status, options = {}) {
       }
     }
     if (status === "contexto_pronto") validateBundleReady(directory, id);
+    // OP-587: uma sonda de porta nao e entrega; use --dry-run para conferir sem gravar.
+    if (status === "resultado_entregue" && /^teste[\s-]+de[\s-]+porta[.!]?$/i.test(String(options.reason || "").trim())) {
+      throw taskError("ENTREGA_SEM_RELATO", "Motivo 'teste de porta' nao descreve entrega. Use --dry-run para sondar e informe o que mudou para efetivar a entrega.");
+    }
     if (status === "reivindicada") {
       if (options.dryRun) {
         const ativa = leaseAtiva(directory);

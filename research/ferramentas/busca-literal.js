@@ -125,6 +125,8 @@ function lerUtf8(arquivo) {
 
 const LONGAS_IGNORA_CASO = new Set(["--ignore-case", "-y"]);
 const LONGAS_LITERAL = new Set(["--fixed-strings"]);
+// OP-614: --color/--colour tem valor OPCIONAL com '=', nao consome o proximo token.
+const LONGAS_COM_VALOR = new Set(["--context", "--after-context", "--before-context", "--max-count", "--regexp", "--file", "--devices", "--directories", "--binary-files", "--label", "--include", "--exclude", "--exclude-from", "--exclude-dir"]);
 // Flags curtas do GNU grep que CONSOMEM o proximo argumento. Sem esta lista, `grep -m 2 -F x`
 // leria `2` como padrao e a correcao escaparia o arquivo errado.
 const CURTAS_COM_VALOR = new Set(["e", "f", "m", "A", "B", "C", "d", "D", "--"]);
@@ -170,6 +172,7 @@ function auditarGrep(argv) {
       if (LONGAS_LITERAL.has(nome)) { flags.literal = true; posicaoF.push({ i, tipo: "longa" }); }
       if (nome === "--regexp") { if (valor === null) padroesE.push(i + 1); else padroesE.push({ i, embutido: true }); }
       if (nome === "--file") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (--file): a correcao teria de reescrever o arquivo de padroes, e isso nao e inequivoco", correcao: null, flags };
+      if (valor === null && LONGAS_COM_VALOR.has(nome)) i += 1;
       continue;
     }
     // grupo de flags curtas, possivelmente fundido: -icF, -Fi, -niF...
@@ -219,6 +222,8 @@ function auditarGrep(argv) {
     if (palavra === undefined) continue;
     corrigido[i] = `${palavra.slice(0, k + 1)}${escaparRegex(palavra.slice(k + 1))}`;
   }
+  // So inserir depois de usar os indices originais dos padroes.
+  if (args[0] === "fgrep") corrigido.splice(0, 1, "grep", "-E");
 
   return {
     seguro: false, aborta: true, flags,
@@ -486,7 +491,7 @@ function buscar({
     const reteste = motor.nome === "node"
       ? varrerComNode({ termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits
       : varrerComRg(motor, { termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits;
-    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0 };
+    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0, atesta_ausencia: false, escopo: "funcionamento do instrumento no controle; nao mede equivalencia entre matchers" };
     if (!atestado.passou) throw erro("CONTROLE_FALHOU", `controle positivo '${c.termo}' nao reapareceu em ${c.arquivo} com o motor ${motor.nome}: o instrumento nao esta lendo o corpus, e o zero NAO vale como ausencia`);
     if (ilegiveis.length && !permitirIlegiveis) throw erro("CORPUS_ILEGIVEL", `${ilegiveis.length} arquivo(s) nao decodificam como UTF-8 e nao foram lidos (${ilegiveis.slice(0, 3).join(", ")}). Zero sobre corpus parcialmente ilegivel nao e ausencia; passe permitirIlegiveis para assumir o limite por escrito.`);
   }
@@ -494,6 +499,10 @@ function buscar({
 
   return {
     motor: motor.nome, motor_versao: motor.versao, motor_porque: motor.porque,
+    semantica_matcher: motor.nome === "node"
+      ? (fixo ? "JavaScript includes; ignorarCaso usa toLowerCase" : "JavaScript RegExp; nao equivale a regex Unicode do ripgrep")
+      : "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+    paridade_bidirecional_aferida: false,
     consultas, modo: fixo ? "literal" : "regex", ignorar_caso: Boolean(ignorarCaso),
     raizes, arquivos_declarados: arquivos, arquivos_varridos: corpus.length,
     arquivos_ilegiveis: ilegiveis,
@@ -509,7 +518,7 @@ function buscar({
     controle_positivo: atestado,
     conclusao: hits.length
       ? `${hits.length} ocorrencia(s) para as consultas declaradas em ${corpus.length} arquivo(s)`
-      : `zero ocorrencias para as consultas declaradas em ${corpus.length} arquivo(s), COM controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo} pelo motor ${motor.nome}, e 0 linha descartada por divergencia de matcher. Isto e ausencia PARA ESTAS CONSULTAS E ESTE CORPUS — nao prova ausencia do tema, nem cobre outra grafia`,
+      : `zero ocorrencias devolvidas pelo motor ${motor.nome} para estas consultas em ${corpus.length} arquivo(s). Controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo}: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor.`,
   };
 }
 

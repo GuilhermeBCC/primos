@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-150 (parecer de merito, agente-1) — proposta 3 do executor, confirmada
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-14
 ---
 
 # OP-603 — benchmark-busca-contexto.js chama spawnSync("rg") e nao ha binario rg nesta maquina: executar() lanca com status null (ENOENT)
@@ -79,5 +79,27 @@ cobertura da busca semantica (0,7% do repositorio), objeto vizinho e distinto. *
 duplicata.**
 
 ## Decisão
+
+### Revalidação local — 2026-09-14
+
+O primeiro critério de morte foi satisfeito no ambiente atual. Comando executado:
+
+```powershell
+node -e 'const {spawnSync}=require("node:child_process");const r=spawnSync("rg",["--version"],{encoding:"utf8",windowsHide:true});console.log(JSON.stringify({status:r.status,error:r.error?.code,stdout:r.stdout,stderr:r.stderr}));'
+Get-Command rg | Select-Object CommandType,Source
+```
+
+A sonda Node devolveu `status: 0`, sem erro, `stderr` vazio e
+`ripgrep 15.2.0 (rev e89fff89ac)`. A resolução do PowerShell devolveu
+`CommandType: Application` e o executável
+`C:/Users/guilh/AppData/Local/OpenAI/Codex/bin/116cfc4fd47f015a/rg.exe`.
+Portanto, aqui a chamada direta de Node não depende da função de shell que
+motivou o relato de T-150. O registro histórico acima continua válido para o
+ambiente em que foi medido; não é reescrito como diagnóstico falso.
+
+Encerramento limitado à indisponibilidade local descrita neste item, pela
+condição 1 que ele próprio fixou. Não houve alteração de código, reexecução
+dos benchmarks dependentes de Ollama nem validação de seus placares antigos.
+Também não se afirma portabilidade para uma máquina futura sem `rg` no PATH.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

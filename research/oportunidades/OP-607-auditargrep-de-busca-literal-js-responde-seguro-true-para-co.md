@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-150 (RC-T-150, Achado 2, reproduzido por agente-3 no degrau 7)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-14
 ---
 
 # OP-607 — auditarGrep de busca-literal.js responde seguro:true para comandos grep que abortam: 5 grafias medidas, porque flag de valor grudado (-C1, -A3, -B2, -m2) faz pular o argumento seguinte
@@ -122,5 +122,26 @@ Vizinhos da mesma familia, e nenhum e este mecanismo:
 **Nao ha duplicata.**
 
 ## Decisão
+
+### Revalidação do conserto existente — 2026-09-14
+
+Absorvida pela correção promovida em `T-152`. A leitura de
+[[research/revisoes/RC-T-152-os-dois-bloqueantes-de-rc-t-150-estao-consertados-e-a-promoc.md]],
+seção “O que não caiu”, item 1, registra a conferência independente da OP-607
+e dos controles de comandos válidos. Não se emite novo parecer de mérito aqui.
+
+Verificação atual:
+`node --test --test-name-pattern 'OP-607|RC-T-150 achado 3' research/testes/busca-literal.test.js`
+produziu quatro testes aprovados, zero falhas e zero skips. O teste das flags
+grudadas cobre as cinco grafias desta oportunidade; o teste de contrato mantém
+cinco comandos sanos aceitos e cinco perigosos recusados. Os outros dois
+conferem o escape de `-ePADRAO` e a separação de argumentos com aspas.
+`rg -a -n 'consumiu|valorGrudado|a.length - 1' research/ferramentas/busca-literal.js`
+localiza o consumo do próximo argumento condicionado a `!grudado`.
+
+O primeiro critério de morte está satisfeito para a implementação viva:
+as cinco grafias já são recusadas. Não se altera o código histórico congelado,
+nem se encerra OP-606/OP-611: a varredura geral do padrão de refiltro continua
+pendente e é distinta deste parser. Esta baixa não autoriza nova promoção.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

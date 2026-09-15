@@ -82,4 +82,38 @@ migracao, objeto diferente. Nao encontrei duplicata.
 
 ## Decisão
 
+### Censo e prevenção parcial — 2026-09-15
+
+Censo regenerável (Node, executado na raiz):
+
+```js
+const fs = require('fs'), path = require('path');
+const { readEvents } = require('./research/ferramentas/tarefas.js');
+const entregas = fs.readdirSync('research/tarefas').filter(n => /^T-\d+$/.test(n))
+  .flatMap(id => readEvents(path.join('research/tarefas', id))
+    .filter(e => e.type === 'tarefa.transicao' && e.payload.estado_destino === 'resultado_entregue')
+    .map(e => ({ id, seq: e.seq, motivo: e.payload.motivo || '' })));
+console.log({ total: entregas.length,
+  ate20: entregas.filter(e => e.motivo.length <= 20).length,
+  de21a80: entregas.filter(e => e.motivo.length > 20 && e.motivo.length <= 80).length,
+  acima80: entregas.filter(e => e.motivo.length > 80).length,
+  curtas: entregas.filter(e => e.motivo.length <= 20) });
+```
+
+Resultado: 218 entregas; duas até 20 caracteres, zero de 21 a 80 e 216 acima de
+80. As duas curtas são `T-081`, seq 12, `teste de porta`, e `T-120`, seq 25,
+`teste-de-porta`, ambas com 14 caracteres. Portanto, T-120 não é caso único;
+comprimento, sozinho, não julga a qualidade dos outros 216 relatos.
+
+Instalada prevenção estreita em `tarefas.js`: essas formas de placeholder são
+recusadas com `ENTREGA_SEM_RELATO`, orientando a usar `--dry-run` para sondar.
+`node --test --test-name-pattern 'OP-571: reentrega depois' research/testes/operacao.test.js`
+passou: três variantes recusadas sem alterar lease nem eventos, e a entrega com
+relato real continua possível. Não foi imposto comprimento arbitrário ao restante.
+
+**Ainda aberta:** isso não cria a porta append-only de errata pedida no item 2,
+nem corrige os dois registros históricos. A prevenção não é motivo suficiente
+para encerrar esta oportunidade; falta definir e implementar o ato de correção
+sem falsificar uma nova entrega ou reescrever eventos anteriores.
+
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

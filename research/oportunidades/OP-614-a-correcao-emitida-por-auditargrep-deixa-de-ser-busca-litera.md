@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-152 (parecer de merito RC-T-152, agente-3, achado proprio)
 papel_alvo: zelador
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-14
 ---
 
 # OP-614 — a correcao emitida por auditarGrep deixa de ser busca literal quando a flag longa traz valor separado (--context 1, --max-count 2, --after-context 2) e e identica a entrada para fgrep: 3 grafias medidas
@@ -93,5 +93,26 @@ de `RC-T-150` e o ancestral do mecanismo, mas foi escrito e fechado sobre a graf
 **Nao ha duplicata.**
 
 ## Decisão
+
+### Correção operacional — 2026-09-14
+
+A sonda Node chamando `auditarGrep` reproduziu as duas metades antes da edição:
+`--context 1 -iF a.b` preservava `a.b` sem escape, e `fgrep -i a.b` continuava
+chamando `fgrep`. O parser vivo agora consome valores separados das opções longas
+com argumento obrigatório, mantendo o valor fora dos candidatos a padrão.
+`fgrep` é substituído por `grep -E` depois do escape, sem deslocar os índices
+usados para localizar os padrões. A função continua pura, sem executar processos.
+
+A ajuda local (`C:/Program Files/Git/usr/bin/grep.exe --help`) declara
+`--color[=WHEN]` opcional: ao contrário da sugestão de custo acima, `--color` e
+`--colour` sem `=` não consomem o próximo argumento. O teste preserva esse caso.
+
+Verificação: `node --test research/testes/busca-literal.test.js`, em processo filho
+com `C:/Program Files/Git/usr/bin` anteposto ao PATH, terminou com 21 testes,
+19 aprovados, zero falhas e dois skips porque o abort histórico não reproduz.
+As regressões OP-614 verificam valores separados e embutidos, controles já
+corretos, comandos sanos, `--regexp` explícito e `fgrep`. A execução das correções
+das três grafias originais e de `fgrep` sobre corpus `axb`, pesquisando `a.b`,
+produziu status 1 e saída vazia em todos os casos: não houve falso positivo.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

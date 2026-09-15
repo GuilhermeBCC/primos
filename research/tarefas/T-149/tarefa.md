@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-149
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se o expoente ajustado para `k=2` cair fora de `[0,20; 0,30]` (previsto 0,25) com intervalo de confianca que exclua `0,25`, ou se o expoente de `k=3` nao for menor que o de `k=2` — isto e, se a ordenacao prevista `1/(2k)` decrescente em `k` nao aparecer.
 criado_em: 2026-09-04T19:15:08.421Z
-atualizado_em: 2026-09-15T01:32:47.780Z
+atualizado_em: 2026-09-15T14:10:46.954Z
 ---
 
 # T-149 — medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede

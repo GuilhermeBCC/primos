@@ -1,13 +1,13 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-15T19:48:40.500Z",
-  "token": "f40840b5-a8da-4633-b137-4b50b64f5679",
+  "servida_em": "2026-09-15T20:48:34.565Z",
+  "token": "2287da1f-ef54-4fa0-9419-80c78514fe25",
   "ordem": {
-    "tarefa": "T-156",
-    "titulo": "nomear `busca-literal.js` no arquivo do papel para que os bundles a entreguem",
+    "tarefa": "T-157",
+    "titulo": "escrever de onde vem a autoridade para uma tarefa escrever fora da outbox",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-156",
+    "pasta": "research/tarefas/T-157",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
@@ -87,8 +87,8 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 47,
-      "de": 59,
+      "quantas": 40,
+      "de": 52,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     }

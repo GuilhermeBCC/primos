@@ -12,7 +12,7 @@ atualizado_em: 2026-09-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 736.
+Total: 737.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -137,6 +137,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-736 | `pesquisa` | aberta | — | T-155 | 2026-09-15 | [[research/oportunidades/OP-736-criterio-de-morte-2-de-t-155-nenhuma-entidade-migrada-aponta]] |
 | OP-737 | `defeito` | aberta | — | T-155 | 2026-09-15 | [[research/oportunidades/OP-737-622-chunks-do-corpus-indexado-hoje-sao-duplicata-pre-existen]] |
 | OP-738 | `defeito` | aberta | — | T-155, RC-T-155 | 2026-09-15 | [[research/oportunidades/OP-738-deduplicarchunks-t-155-descarta-o-sobrevivente-escolhido-por]] |
+| OP-739 | `defeito` | aberta | — | T-157 (RC-T-157, achado 1) | 2026-09-15 | [[research/oportunidades/OP-739-a-condicao-2-da-clausula-9-7-proposta-em-t-157-nao-e-satisfe]] |
 
 ## Aceitas
 

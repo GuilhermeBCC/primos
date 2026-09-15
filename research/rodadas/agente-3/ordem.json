@@ -1,18 +1,30 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-15T13:48:55.477Z",
-  "token": "8665ec58-11ab-4c6e-8848-2b4d0b6d07a7",
+  "servida_em": "2026-09-15T14:48:53.711Z",
+  "token": "05f11bbe-6080-438e-b245-1b06f2dd236a",
   "ordem": {
-    "tarefa": "T-145",
-    "titulo": "estender auditar-escala.js como o primeiro pedaco da linguagem de asercao",
+    "tarefa": "T-154",
+    "titulo": "promover `indexar-corpus.js`, `buscar-corpus.js` e `hibrido.js` a ferramentas do fluxo, com teste no runner",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-145",
+    "pasta": "research/tarefas/T-154",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-618",
+        "arquivo": "research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-.md",
+        "titulo": "T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-735",
+        "arquivo": "research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc.md",
+        "titulo": "painel.test.js espera /COM controle positivo/ no texto de conclusao de busca-literal.js, mas a mensagem atual diz so 'instrumento operacional, NAO atestado de ausencia' -- pre-existente, achado ao rodar npm test para T-154",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-582",
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
@@ -72,23 +84,11 @@
         "arquivo": "research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad.md",
         "titulo": "research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-673",
-        "arquivo": "research/oportunidades/OP-673-revisor-critico-sec-13-nomeia-duas-portas-o-achado-caiu-nao-.md",
-        "titulo": "revisor-critico sec. 13 nomeia duas portas ('o achado caiu' / 'nao procede') e nenhuma descreve o caso dominante: achado vivo, conserto NAO feito, alavanca ja consumida pela transicao para bloqueada com --oportunidade — quem le literalmente nao fecha, e e assim que se chega aos 103 de OP-566",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-684",
-        "arquivo": "research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-.md",
-        "titulo": "exclusao de bundle justificada por 'nao e fonte primaria' nao pergunta se o excluido e ALVO do mesmo conserto: T-100 excluiu tabelas/derivadas.txt e codigo/derivadas.py, e o rotulo 'serial(s)' que o achado 6 de RC-T-100 mandou corrigir continua na l.63 de derivadas.txt, que e a tabela de onde a secao 6.2 consertada foi transcrita",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 41,
-      "de": 53,
+      "quantas": 48,
+      "de": 60,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     }

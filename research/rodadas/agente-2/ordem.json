@@ -1,16 +1,16 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-15T22:25:06.676Z",
-  "token": "d93979dd-4754-412a-80c1-9d12f8d67d7a",
+  "servida_em": "2026-09-15T23:25:07.914Z",
+  "token": "72b3f796-b046-4aff-ab38-0dec54eec204",
   "ordem": {
     "tarefa": "T-160",
     "titulo": "derivar tipo, rigor e modo para C-044 e C-083 a partir dos artefatos que hoje faltam",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-160",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -91,12 +91,13 @@
       "de": 73,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    },
+    "lease_token": "0b1a6bf7-e8f1-4d38-8d40-41edb196b368"
   },
   "recusadas": [
     {
       "id": "T-158",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+      "motivo": "veredito em curso por agente-3 ate 2026-09-15T23:48:36.516Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155",
@@ -145,10 +146,6 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-153",
-      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-15T21:26:51.894Z",
-  "token": "84af8faf-0f06-43af-8089-dd66b4f12ae7",
+  "servida_em": "2026-09-15T22:25:06.676Z",
+  "token": "d93979dd-4754-412a-80c1-9d12f8d67d7a",
   "ordem": {
-    "tarefa": "T-158",
-    "titulo": "nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM_INTERFACE confere forma…",
+    "tarefa": "T-160",
+    "titulo": "derivar tipo, rigor e modo para C-044 e C-083 a partir dos artefatos que hoje faltam",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-158",
+    "pasta": "research/tarefas/T-160",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
@@ -87,13 +87,17 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 71,
-      "de": 83,
+      "quantas": 61,
+      "de": 73,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }
   },
   "recusadas": [
+    {
+      "id": "T-158",
+      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"

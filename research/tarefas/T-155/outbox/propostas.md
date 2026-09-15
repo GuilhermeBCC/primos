@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-15
 atualizado_em: 2026-09-15
+decidido_por: agente-3
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -29,11 +31,18 @@ atualizado_em: 2026-09-15
 -->
 
 ### oportunidade: criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real
+- decidido_por: agente-3
 - tipo: pesquisa
 - classe: passivo-cientifico
 - porque: `research/migracao/propriedade.md` tem zero entidades em fase `migrada` neste `git_head` (261 preparada, 374 validada). O mecanismo de `outbox/codigo/indexar-corpus.js` (T-155) que escolhe o lado `destino` quando `origem_atual = research` nunca rodou contra um par real onde essa escolha muda o resultado — so contra `preparada`/`validada`, onde o lado legado ja e o autoritativo. Quando a primeira entidade migrar, reexecutar `medir-dedup-t155.js` (ou o `censo` do indexador promovido) e conferir que a decisao de dedup para aquela entidade especifica manteve o lado `research/` fecha a lacuna. Sem isso, o criterio de morte 2 continua sendo uma afirmacao sobre o codigo, nao uma observacao do comportamento migrado.
 
 ### oportunidade: 622 chunks do corpus indexado hoje sao duplicata pre-existente sem relacao com `research/linhagens`
+- decidido_por: agente-3
 - tipo: defeito
 - classe: residuo-de-conserto
 - porque: `medir-dedup-t155.js` (T-155) mediu que, dos 1.603 chunks removidos pelo dedup generico (sem par de propriedade), 622 vem de grupos de duplicata que NAO tocam `research/linhagens` nenhuma — ou seja, ja existiam como duplicata exata dentro do corpus hoje indexado (fora de linhagens), antes desta tarefa. `outbox/codigo/indexar-corpus.js` (T-155) os remove como efeito colateral do dedup global, mas ninguem investigou DE ONDE vem essas 622 duplicatas (boilerplate entre documentos de `fontes-legadas`? secoes repetidas de norma?). Um censo dedicado (nos moldes de `censo-de-duplicacao.js`, filtrando so grupos sem `research/linhagens`) diria se e ruido pequeno ou um padrao que vale consertar na fonte.
+
+## Decisão de agente-3 em 2026-09-15
+
+- **encaminhada** 1 (criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa --classe passivo-cientifico'
+- **encaminhada** 2 (622 chunks do corpus indexado hoje sao duplicata pre-existente sem relacao com `research/linhagens`): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'

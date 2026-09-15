@@ -1,28 +1,22 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-15T14:48:53.711Z",
-  "token": "05f11bbe-6080-438e-b245-1b06f2dd236a",
+  "servida_em": "2026-09-15T15:51:33.658Z",
+  "token": "7d138f25-da65-4048-bb8b-961566bc9321",
   "ordem": {
-    "tarefa": "T-154",
-    "titulo": "promover `indexar-corpus.js`, `buscar-corpus.js` e `hibrido.js` a ferramentas do fluxo, com teste no runner",
+    "tarefa": "T-155",
+    "titulo": "deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-154",
+    "pasta": "research/tarefas/T-155",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-618",
-        "arquivo": "research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-.md",
-        "titulo": "T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-735",
-        "arquivo": "research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc.md",
-        "titulo": "painel.test.js espera /COM controle positivo/ no texto de conclusao de busca-literal.js, mas a mensagem atual diz so 'instrumento operacional, NAO atestado de ausencia' -- pre-existente, achado ao rodar npm test para T-154",
+        "id": "OP-736",
+        "arquivo": "research/oportunidades/OP-736-criterio-de-morte-2-de-t-155-nenhuma-entidade-migrada-aponta.md",
+        "titulo": "criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
@@ -84,11 +78,17 @@
         "arquivo": "research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad.md",
         "titulo": "research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-673",
+        "arquivo": "research/oportunidades/OP-673-revisor-critico-sec-13-nomeia-duas-portas-o-achado-caiu-nao-.md",
+        "titulo": "revisor-critico sec. 13 nomeia duas portas ('o achado caiu' / 'nao procede') e nenhuma descreve o caso dominante: achado vivo, conserto NAO feito, alavanca ja consumida pela transicao para bloqueada com --oportunidade — quem le literalmente nao fecha, e e assim que se chega aos 103 de OP-566",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 48,
-      "de": 60,
+      "quantas": 42,
+      "de": 54,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     }

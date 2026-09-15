@@ -65,3 +65,5 @@
 {"ator":"agente-3","estado":"em_revisao","recusa":true}
 {"ator":"agente-1","estado":"em_revisao","recusa":true}
 {"ator":"sub-agente-1-ap","estado":"em_revisao"}
+{"ator":"agente-3","estado":"em_conformidade","recusa":true}
+{"ator":"agente-1","estado":"em_conformidade","recusa":true}

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-153
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: revisor-integrador
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se, escrita a clausula, a varredura de `paper_spectralsquarefree.tex` §5 por `Perron` feita SOB a norma nova ainda puder produzir zero linhas sem que nada no rito acuse — isto e, se a norma nao alterar o que um revisor consegue cobrar —, a clausula e enfeite e cai.
 criado_em: 2026-09-05T02:53:12.728Z
-atualizado_em: 2026-09-05T02:53:12.728Z
+atualizado_em: 2026-09-15T01:07:40.652Z
 ---
 
 # T-153 — acrescentar a `AGENTS.md` §2.10 a clausula de varredura que produz ausencia

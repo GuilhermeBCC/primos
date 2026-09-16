@@ -11,14 +11,14 @@ atualizado_em: 2026-09-15
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-074 | `docs/CONJECTURA_REPULSAO_FORMAL.md` | busca de existencia de artefato em T-160 varre so o working tree e nunca git history: C-083 (docs/CONJECTURA_REPULSAO_FORMAL.md) e os tres artefatos de C-044 estao recuperaveis em 329f324e^ e a entrega declarou os dois claims sem evidencia localizavel |
+| — | — | *fila zerada* |
 
-## Fechadas: 73
+## Fechadas: 75
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -97,3 +97,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-071 | resolvida | — |
 | Z-072 | resolvida | — |
 | Z-073 | resolvida | — |
+| Z-074 | promovida | `OP-743` |
+| Z-075 | promovida | `OP-743` |

@@ -3,9 +3,11 @@ id: Z-074
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: docs/CONJECTURA_REPULSAO_FORMAL.md
 origem: T-160
+ator_fechamento: agente-1
+op: OP-743
 criado_em: 2026-09-15
 atualizado_em: 2026-09-15
 ---

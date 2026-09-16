@@ -1,13 +1,13 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-16T12:48:41.824Z",
-  "token": "2826feb2-4921-40f4-bd94-f4f99c8149ba",
+  "servida_em": "2026-09-16T22:54:34.958Z",
+  "token": "6e434f90-9b75-4329-b7a3-16acab99197f",
   "ordem": {
-    "tarefa": "T-165",
-    "titulo": "repetir a comparacao de forma de T-112 na grade secundaria de 21 instantes, onde a fracao colapsada e diferente e o…",
+    "tarefa": "T-168",
+    "titulo": "fechar a forma da deriva de `m25` em `A` contra a constante de estatistica de ordem, sobre a grade inteira e nao so…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-165",
+    "pasta": "research/tarefas/T-168",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
@@ -87,13 +87,17 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 61,
-      "de": 73,
+      "quantas": 62,
+      "de": 74,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }
   },
   "recusadas": [
+    {
+      "id": "T-165",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"

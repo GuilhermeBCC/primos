@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-16
 atualizado_em: 2026-09-16
+decidido_por: agente-2
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,7 @@ atualizado_em: 2026-09-16
 -->
 
 ### oportunidade: `regressaoLinear` coage `null` para `0` quando ajusta serie com posicoes nulas, produzindo inclinacao espuria em vez de null
+- decidido_por: agente-2
 - tipo: defeito
 - classe: residuo-de-conserto
 - porque: medido em `outbox/codigo/medir-m25-25-grades.js` (T-168): quando `m25(W)` e `null`
@@ -42,3 +45,7 @@ atualizado_em: 2026-09-16
   tinha. O que se perde em nao registrar: a proxima ocorrencia so aparece se alguem notar por
   acaso, como `sd===0 -> 1e-14` (`OP-659`) so apareceu porque alguem publicou a celula
   inteira em vez de um resumo.
+
+## Decisão de agente-2 em 2026-09-16
+
+- **encaminhada** 1 (`regressaoLinear` coage `null` para `0` quando ajusta serie com posicoes nulas, produzindo inclinacao espuria em vez de null): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'

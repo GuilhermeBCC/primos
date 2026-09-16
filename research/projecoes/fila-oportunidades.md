@@ -139,7 +139,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-739 | `defeito` | aberta | — | T-157 (RC-T-157, achado 1) | 2026-09-15 | [[research/oportunidades/OP-739-a-condicao-2-da-clausula-9-7-proposta-em-t-157-nao-e-satisfe]] |
 | OP-741 | `defeito` | aberta | — | T-153, montagem de contexto por agente-1 em 2026-09-15T01:07:31.189Z | 2026-09-15 | [[research/oportunidades/OP-741-bundle-de-t-153-monta-sem-o-anexo-com-a-redacao-pronta-de-ag]] |
 | OP-742 | `defeito` | aberta | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
-| OP-744 | `defeito` | aberta | — | npm run research:preflight rodado por agente-3 no rito de conformidade de T-158, 2026-09-16 | 2026-09-15 | [[research/oportunidades/OP-744-preflight-avisa-que-rc-t-158-mudou-fora-do-protocolo-arquivo]] |
 
 ## Aceitas
 
@@ -786,4 +785,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-735 | `defeito` | encerrada | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
 | OP-740 | `defeito` | encerrada | — | medido em T-158 (medir-determinismo.js, outbox/tabelas/determinismo-2026-09-15.json) e revisado em RC-T-158 | 2026-09-15 | [[research/oportunidades/OP-740-t-119-varrer-piso-c1-js-diverge-entre-execucoes-com-contagem]] |
 | OP-743 | `defeito` | encerrada | — | Z-074, Z-075 | 2026-09-15 | [[research/oportunidades/OP-743-t-160-busca-de-existencia-de-artefato-varre-so-o-working-tre]] |
+| OP-744 | `defeito` | encerrada | — | npm run research:preflight rodado por agente-3 no rito de conformidade de T-158, 2026-09-16 | 2026-09-15 | [[research/oportunidades/OP-744-preflight-avisa-que-rc-t-158-mudou-fora-do-protocolo-arquivo]] |
 

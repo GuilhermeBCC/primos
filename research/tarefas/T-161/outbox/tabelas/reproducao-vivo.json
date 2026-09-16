@@ -1,0 +1,86 @@
+{
+ "resumo": {
+  "motor": "vivo",
+  "rodadas": 8,
+  "tarefa_fixture": "T-999",
+  "maior_corrida_da_mesma_ordem": 8,
+  "rodadas_com_reserva_recusada": 8,
+  "primeira_escalada_na_rodada": null,
+  "papel_na_escalada": null,
+  "tipo_ordem_na_escalada": null
+ },
+ "linhas": [
+  {
+   "i": 1,
+   "ator": "rep-vivo-001",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 2,
+   "ator": "rep-vivo-002",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 3,
+   "ator": "rep-vivo-003",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 4,
+   "ator": "rep-vivo-004",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 5,
+   "ator": "rep-vivo-005",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 6,
+   "ator": "rep-vivo-006",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 7,
+   "ator": "rep-vivo-007",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 8,
+   "ator": "rep-vivo-008",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  }
+ ]
+}

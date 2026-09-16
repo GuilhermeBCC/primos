@@ -1,0 +1,703 @@
+{
+ "resumo": {
+  "motor": "freio",
+  "root": "C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh/6bb4e1e1-5e53-4052-b6b4-979732dc7fd5/scratchpad/T-161-medicao/research-depois/tarefas",
+  "rodadas": 40,
+  "segundos_parede": 18.885,
+  "segundos_por_rodada": 0.472,
+  "ordens_distintas": 40,
+  "maior_corrida_da_mesma_ordem": 1,
+  "ordem_mais_servida": [
+   "T-158 | revisor-integrador | em_conformidade",
+   1
+  ],
+  "rodadas_com_degrau_abaixo_da_execucao": 1,
+  "rodadas_sem_ordem": 0,
+  "rodadas_que_alcancaram_lab": 0,
+  "rodadas_com_reserva_recusada": 0,
+  "distribuicao": [
+   {
+    "ordem": "T-158 | revisor-integrador | em_conformidade",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-162 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-162 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-163 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-163 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-164 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-164 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-165 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-165 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-168 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-168 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-169 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-169 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-171 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-171 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-172 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-172 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-174 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-174 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-178 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-178 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-179 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-179 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-182 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-182 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-184 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-184 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-185 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-185 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-186 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-186 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-187 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-187 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-188 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-188 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-189 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-189 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-190 | agente-cientifico | contexto_pendente",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-190 | agente-cientifico | montando_contexto",
+    "rodadas": 1
+   },
+   {
+    "ordem": "T-080 | diretor | bloqueada",
+    "rodadas": 1
+   }
+  ]
+ },
+ "linhas": [
+  {
+   "i": 1,
+   "ator": "depois-001",
+   "tarefa": "T-158",
+   "lab": null,
+   "papel": "revisor-integrador",
+   "estado": "em_conformidade",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM",
+   "recusadas": 0
+  },
+  {
+   "i": 2,
+   "ator": "depois-002",
+   "tarefa": "T-162",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "refazer a varredura de T-105 com horas() em 3 casas e medir quantas das 14 trave",
+   "recusadas": 3
+  },
+  {
+   "i": 3,
+   "ator": "depois-003",
+   "tarefa": "T-162",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "refazer a varredura de T-105 com horas() em 3 casas e medir quantas das 14 trave",
+   "recusadas": 3
+  },
+  {
+   "i": 4,
+   "ator": "depois-004",
+   "tarefa": "T-163",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "varredura completa dos oito pontos sob a forma MEDIANA, para fechar o que RES-T-",
+   "recusadas": 4
+  },
+  {
+   "i": 5,
+   "ator": "depois-005",
+   "tarefa": "T-163",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "varredura completa dos oito pontos sob a forma MEDIANA, para fechar o que RES-T-",
+   "recusadas": 4
+  },
+  {
+   "i": 6,
+   "ator": "depois-006",
+   "tarefa": "T-164",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir a resolucao do denominador de Q sob a forma mediana, que RES-T-112 secao 7",
+   "recusadas": 5
+  },
+  {
+   "i": 7,
+   "ator": "depois-007",
+   "tarefa": "T-164",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir a resolucao do denominador de Q sob a forma mediana, que RES-T-112 secao 7",
+   "recusadas": 5
+  },
+  {
+   "i": 8,
+   "ator": "depois-008",
+   "tarefa": "T-165",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "repetir a comparacao de forma de T-112 na grade secundaria de 21 instantes, onde",
+   "recusadas": 6
+  },
+  {
+   "i": 9,
+   "ator": "depois-009",
+   "tarefa": "T-165",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "repetir a comparacao de forma de T-112 na grade secundaria de 21 instantes, onde",
+   "recusadas": 6
+  },
+  {
+   "i": 10,
+   "ator": "depois-010",
+   "tarefa": "T-168",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "fechar a forma da deriva de `m25` em `A` contra a constante de estatistica de or",
+   "recusadas": 7
+  },
+  {
+   "i": 11,
+   "ator": "depois-011",
+   "tarefa": "T-168",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "fechar a forma da deriva de `m25` em `A` contra a constante de estatistica de or",
+   "recusadas": 7
+  },
+  {
+   "i": 12,
+   "ator": "depois-012",
+   "tarefa": "T-169",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, a",
+   "recusadas": 8
+  },
+  {
+   "i": 13,
+   "ator": "depois-013",
+   "tarefa": "T-169",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, a",
+   "recusadas": 8
+  },
+  {
+   "i": 14,
+   "ator": "depois-014",
+   "tarefa": "T-171",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "par norma-vs-codigo para a lista de estados de oportunidade",
+   "recusadas": 9
+  },
+  {
+   "i": 15,
+   "ator": "depois-015",
+   "tarefa": "T-171",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "par norma-vs-codigo para a lista de estados de oportunidade",
+   "recusadas": 9
+  },
+  {
+   "i": 16,
+   "ator": "depois-016",
+   "tarefa": "T-172",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
+   "recusadas": 10
+  },
+  {
+   "i": 17,
+   "ator": "depois-017",
+   "tarefa": "T-172",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
+   "recusadas": 10
+  },
+  {
+   "i": 18,
+   "ator": "depois-018",
+   "tarefa": "T-174",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado gl",
+   "recusadas": 11
+  },
+  {
+   "i": 19,
+   "ator": "depois-019",
+   "tarefa": "T-174",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado gl",
+   "recusadas": 11
+  },
+  {
+   "i": 20,
+   "ator": "depois-020",
+   "tarefa": "T-178",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "o gate de tautologia confere p nao-primo e nao confere se o teorema provado e o ",
+   "recusadas": 12
+  },
+  {
+   "i": 21,
+   "ator": "depois-021",
+   "tarefa": "T-178",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "o gate de tautologia confere p nao-primo e nao confere se o teorema provado e o ",
+   "recusadas": 12
+  },
+  {
+   "i": 22,
+   "ator": "depois-022",
+   "tarefa": "T-179",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote g",
+   "recusadas": 13
+  },
+  {
+   "i": 23,
+   "ator": "depois-023",
+   "tarefa": "T-179",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote g",
+   "recusadas": 13
+  },
+  {
+   "i": 24,
+   "ator": "depois-024",
+   "tarefa": "T-182",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e d",
+   "recusadas": 14
+  },
+  {
+   "i": 25,
+   "ator": "depois-025",
+   "tarefa": "T-182",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e d",
+   "recusadas": 14
+  },
+  {
+   "i": 26,
+   "ator": "depois-026",
+   "tarefa": "T-184",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventar",
+   "recusadas": 15
+  },
+  {
+   "i": 27,
+   "ator": "depois-027",
+   "tarefa": "T-184",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventar",
+   "recusadas": 15
+  },
+  {
+   "i": 28,
+   "ator": "depois-028",
+   "tarefa": "T-185",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invert",
+   "recusadas": 16
+  },
+  {
+   "i": 29,
+   "ator": "depois-029",
+   "tarefa": "T-185",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invert",
+   "recusadas": 16
+  },
+  {
+   "i": 30,
+   "ator": "depois-030",
+   "tarefa": "T-186",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+   "recusadas": 17
+  },
+  {
+   "i": 31,
+   "ator": "depois-031",
+   "tarefa": "T-186",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+   "recusadas": 17
+  },
+  {
+   "i": 32,
+   "ator": "depois-032",
+   "tarefa": "T-187",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "corrigir a secao Resultado esperado e obtido do dossie de C-074 (RC-T-126 achado",
+   "recusadas": 18
+  },
+  {
+   "i": 33,
+   "ator": "depois-033",
+   "tarefa": "T-187",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "corrigir a secao Resultado esperado e obtido do dossie de C-074 (RC-T-126 achado",
+   "recusadas": 18
+  },
+  {
+   "i": 34,
+   "ator": "depois-034",
+   "tarefa": "T-188",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074",
+   "recusadas": 19
+  },
+  {
+   "i": 35,
+   "ator": "depois-035",
+   "tarefa": "T-188",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074",
+   "recusadas": 19
+  },
+  {
+   "i": 36,
+   "ator": "depois-036",
+   "tarefa": "T-189",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "freio no degrau 13 com contador independente do parecer, porque condicional e fi",
+   "recusadas": 20
+  },
+  {
+   "i": 37,
+   "ator": "depois-037",
+   "tarefa": "T-189",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "freio no degrau 13 com contador independente do parecer, porque condicional e fi",
+   "recusadas": 20
+  },
+  {
+   "i": 38,
+   "ator": "depois-038",
+   "tarefa": "T-190",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "contexto_pendente",
+   "proximo": "contexto_pendente",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "resolver se o expoente de amplitude k-livre de k=3/k=4 converge para 1/(2k) em N",
+   "recusadas": 21
+  },
+  {
+   "i": 39,
+   "ator": "depois-039",
+   "tarefa": "T-190",
+   "lab": null,
+   "papel": "agente-cientifico",
+   "estado": "montando_contexto",
+   "proximo": "montando_contexto",
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "resolver se o expoente de amplitude k-livre de k=3/k=4 converge para 1/(2k) em N",
+   "recusadas": 21
+  },
+  {
+   "i": 40,
+   "ator": "depois-040",
+   "tarefa": "T-080",
+   "lab": null,
+   "papel": "diretor",
+   "estado": "bloqueada",
+   "proximo": null,
+   "tipo_ordem": null,
+   "reserva_recusada": null,
+   "titulo": "decompor ou reescopar T-080, bloqueada por OP-396 (aceita) com OP-278 ainda acei",
+   "recusadas": 22
+  }
+ ]
+}

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: npm run research:preflight rodado por agente-3 no rito de conformidade de T-158, 2026-09-16
 papel_alvo: curador
 criado_em: 2026-09-15
@@ -63,3 +63,25 @@ arquivos (`OP-385`, quatro avisos de 2026-09-10, `OP-709`) e não nomeiam `RC-T-
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Reconciliação comprovada — 2026-09-15
+
+A versão da entrada 1 foi reconstruída: é o molde vazio emitido por
+`revisao-critica.js`, com cabeçalho e título idênticos ao parecer atual.
+Comando de leitura e cálculo, sem escrita:
+
+```powershell
+node -e 'const fs=require("node:fs"),c=require("node:crypto");const p="research/revisoes/RC-T-158-portao-regeneracao-aceita-item-cujo-produz-declarado-nunca-f.md";const s=fs.readFileSync(p,"utf8");const secoes=["Contrato e execução","Achados","Explicação rival","O que não caiu","Oportunidades"];const notas=["o que a entidade promete afirmar, o que o artefato de fato mede, e a lacuna","um item por achado, com severidade e MENOR conserto","a alternativa mais barata que produziria o mesmo resultado, e se foi excluída","o que sobreviveu à tentativa de refutação; obrigatório, mesmo que seja pouco","efeitos laterais, defeitos, registros ou perguntas reveladas pela crítica; encaminhe pelo protocolo de oportunidades"];const molde=s.slice(0,s.indexOf("## Contrato e execução"))+secoes.map((x,i)=>"## "+x+"\n\n<!-- "+notas[i]+" -->").join("\n\n")+"\n";const hash=x=>c.createHash("sha256").update(x).digest("hex");console.log(JSON.stringify({molde:hash(molde),vivo:hash(s)}));'
+```
+
+SHA-256 do molde: `67e84eacd3e3c8c3771cd59955a5ab78fa30e225381fb7b278fe143746979fa0`;
+do corpo preenchido: `1ba36683a51181970237c08a9ad2c426dcdd627c7b73ba3350b84bab8b80305d`.
+`git diff f2ea9b97 -- research/revisoes/RC-T-158-portao-regeneracao-aceita-item-cujo-produz-declarado-nunca-f.md`
+retornou vazio. Logo a diferença identificada é o preenchimento das seções,
+não uma edição posterior ao primeiro commit. Isso não comprova identidade
+do autor da edição nem atesta o mérito do parecer.
+
+Acrescentada apenas a entrada 2 do histórico do parecer, explicando por que
+o molde foi preenchido e declarando o caráter retrospectivo da reconciliação.
+Corpo e entrada 1 preservados. `npm run research:preflight` passou e não
+emitiu mais o aviso de RC-T-158; os três avisos restantes são de outros alvos.

@@ -1,0 +1,86 @@
+{
+ "resumo": {
+  "motor": "freio",
+  "rodadas": 8,
+  "tarefa_fixture": "T-999",
+  "maior_corrida_da_mesma_ordem": 6,
+  "rodadas_com_reserva_recusada": 2,
+  "primeira_escalada_na_rodada": 3,
+  "papel_na_escalada": "diretor",
+  "tipo_ordem_na_escalada": "escalada_esgotamento"
+ },
+ "linhas": [
+  {
+   "i": 1,
+   "ator": "rep-freio-001",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 2,
+   "ator": "rep-freio-002",
+   "tarefa": "T-999",
+   "papel": "revisor-critico",
+   "estado": "resultado_entregue",
+   "tipo_ordem": null,
+   "reserva_recusada": "PROPOSTAS_PENDENTES"
+  },
+  {
+   "i": 3,
+   "ator": "rep-freio-003",
+   "tarefa": "T-999",
+   "papel": "diretor",
+   "estado": "resultado_entregue",
+   "tipo_ordem": "escalada_esgotamento",
+   "reserva_recusada": null
+  },
+  {
+   "i": 4,
+   "ator": "rep-freio-004",
+   "tarefa": "T-999",
+   "papel": "diretor",
+   "estado": "resultado_entregue",
+   "tipo_ordem": "escalada_esgotamento",
+   "reserva_recusada": null
+  },
+  {
+   "i": 5,
+   "ator": "rep-freio-005",
+   "tarefa": "T-999",
+   "papel": "diretor",
+   "estado": "resultado_entregue",
+   "tipo_ordem": "escalada_esgotamento",
+   "reserva_recusada": null
+  },
+  {
+   "i": 6,
+   "ator": "rep-freio-006",
+   "tarefa": "T-999",
+   "papel": "diretor",
+   "estado": "resultado_entregue",
+   "tipo_ordem": "escalada_esgotamento",
+   "reserva_recusada": null
+  },
+  {
+   "i": 7,
+   "ator": "rep-freio-007",
+   "tarefa": "T-999",
+   "papel": "diretor",
+   "estado": "resultado_entregue",
+   "tipo_ordem": "escalada_esgotamento",
+   "reserva_recusada": null
+  },
+  {
+   "i": 8,
+   "ator": "rep-freio-008",
+   "tarefa": "T-999",
+   "papel": "diretor",
+   "estado": "resultado_entregue",
+   "tipo_ordem": "escalada_esgotamento",
+   "reserva_recusada": null
+  }
+ ]
+}

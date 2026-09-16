@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-10T23:00:27-03:00 | revisor-critico | T-077 reentrega da 8a passagem, 2026-09-10, apos a devolucao formal 000051 | criacao | parecer RC-T-077-r8 criado para T-077 por sub-agente-3-r | e07bdfaebd34 |
+| 2 | 2026-09-15 | arquiteto | OP-744 | extensao | Reconciliacao da mesma causa de OP-744: reconstruir molde vazio com cabecalho e titulo atuais reproduz e07bdfaebd34 da entrada 1. As secoes foram preenchidas para registrar a revisao da oitava reentrega, incluindo frases sem condicao de corte e a alegacao de completude da varredura; faltou registrar esse preenchimento. Corpo atual 62aa2232ce75 preservado e diff contra da089bce vazio. Entrada retrospectiva, sem atribuir autoria da edicao nem julgar ou fechar achados. | 62aa2232ce75 |

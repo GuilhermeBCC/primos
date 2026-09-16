@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+criado_em: 2026-09-16
+atualizado_em: 2026-09-16
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 743.
+Total: 744.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -140,6 +140,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-741 | `defeito` | aberta | — | T-153, montagem de contexto por agente-1 em 2026-09-15T01:07:31.189Z | 2026-09-15 | [[research/oportunidades/OP-741-bundle-de-t-153-monta-sem-o-anexo-com-a-redacao-pronta-de-ag]] |
 | OP-742 | `defeito` | aberta | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-745 | `defeito` | aberta | — | revisao-critica de T-161 (RC-T-161), rodadas-antes.json e rodadas-depois.json | 2026-09-15 | [[research/oportunidades/OP-745-t-161-segundos-parede-de-medir-rodadas-js-varia-190x-entre-m]] |
+| OP-746 | `defeito` | aberta | — | T-162 | 2026-09-16 | [[research/oportunidades/OP-746-horas-a-1-casa-esconde-travessias-reais-em-vez-de-so-fabrica]] |
 
 ## Aceitas
 

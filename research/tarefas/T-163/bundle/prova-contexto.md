@@ -1,14 +1,14 @@
 ---
-id: bundle:62d04ed9-9fed-4c85-bc36-844071bf8066:prova-contexto
+id: bundle:768c853e-8163-4c30-9f99-0506b8dc80f9:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:62d04ed9-9fed-4c85-bc36-844071bf8066
+bundle_id: bundle:768c853e-8163-4c30-9f99-0506b8dc80f9
 tarefa_sha256: 53541863b11081408ea3941095da369f3625e5571b41acaec276b0ef854637e9
 tarefa_contrato_sha256: 98348921b09a59038f908320f1acc299e912f1c4c0761d8f71e146a00c838f25
 manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: 2978a2d81e8ff8f985c68f4d154c36c07945d6fc415c5bba2969767fadb32a05
+contexto_sha256: 3df0e5a3a50d97f723292e6587dbd119eab8a45e063815dd0f470e69658ba41a
 ---
 
 # Prova de contexto
@@ -70,6 +70,13 @@ contexto_sha256: 2978a2d81e8ff8f985c68f4d154c36c07945d6fc415c5bba2969767fadb32a0
 | T-114.outbox.cadeia-congelada | research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv | research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv | research | concluida | af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 | utf-8 | af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 | 57505 | af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 | 57505 | c37ace36 | 2026-08-26 |
 | T-106.outbox.replay | research/tarefas/T-106/outbox/codigo/replay.js | research/tarefas/T-106/outbox/codigo/replay.js | research | bloqueada | dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a | utf-8 | dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a | 7260 | dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a | 7260 | 3f891c89 | 2026-08-24 |
 | RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | research |  | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | utf-8 | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | 18718 | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | 18718 | 069b97f6 | 2026-09-04 |
+| RETRO-2026-08-12 | research/projecoes/retrospectiva-2026-08-12.md | research/projecoes/retrospectiva-2026-08-12.md | research |  | b4e6bec0c6724711716bf525ddcc3a76656db6d9117fbe121bdf06f2e497a8be | utf-8 | b4e6bec0c6724711716bf525ddcc3a76656db6d9117fbe121bdf06f2e497a8be | 2093 | b4e6bec0c6724711716bf525ddcc3a76656db6d9117fbe121bdf06f2e497a8be | 2093 | 50f9cc8c | 2026-08-12 |
+| RETRO-2026-08-13 | research/projecoes/retrospectiva-2026-08-13.md | research/projecoes/retrospectiva-2026-08-13.md | research |  | 51efbaf3a9bcf8e38b0e29d411da6218f34ed2bec5ff44db4ee7bf2037d22ad4 | utf-8 | 51efbaf3a9bcf8e38b0e29d411da6218f34ed2bec5ff44db4ee7bf2037d22ad4 | 2869 | 51efbaf3a9bcf8e38b0e29d411da6218f34ed2bec5ff44db4ee7bf2037d22ad4 | 2869 | 938aba52 | 2026-08-13 |
+| RETRO-2026-08-14 | research/projecoes/retrospectiva-2026-08-14.md | research/projecoes/retrospectiva-2026-08-14.md | research |  | df9ccbf5a0921e08d22adb6a0f764718bc1da14093a0c8624ee104835ae5c2b2 | utf-8 | df9ccbf5a0921e08d22adb6a0f764718bc1da14093a0c8624ee104835ae5c2b2 | 4041 | df9ccbf5a0921e08d22adb6a0f764718bc1da14093a0c8624ee104835ae5c2b2 | 4041 | fbd58ef0 | 2026-08-14 |
+| RETRO-2026-08-15 | research/projecoes/retrospectiva-2026-08-15.md | research/projecoes/retrospectiva-2026-08-15.md | research |  | 9ac13587c28374e2e010ff2e743ff62650f1749e374155d1fb5c166a301f5060 | utf-8 | 9ac13587c28374e2e010ff2e743ff62650f1749e374155d1fb5c166a301f5060 | 4141 | 9ac13587c28374e2e010ff2e743ff62650f1749e374155d1fb5c166a301f5060 | 4141 | 6f3ddbf2 | 2026-08-15 |
+| RETRO-2026-08-16 | research/projecoes/retrospectiva-2026-08-16.md | research/projecoes/retrospectiva-2026-08-16.md | research |  | 3f31ee732028e9a9c4a2dfad386a8167d961c6e5547124e90b12fed4de1acec0 | utf-8 | 3f31ee732028e9a9c4a2dfad386a8167d961c6e5547124e90b12fed4de1acec0 | 4518 | 3f31ee732028e9a9c4a2dfad386a8167d961c6e5547124e90b12fed4de1acec0 | 4518 | d49d47c4 | 2026-08-16 |
+| RETRO-2026-08-18 | research/projecoes/retrospectiva-2026-08-18.md | research/projecoes/retrospectiva-2026-08-18.md | research |  | 2ccf173d33c256359894e81cfbdd54879fe91c338c140dadeb0b28e25a9a009f | utf-8 | 2ccf173d33c256359894e81cfbdd54879fe91c338c140dadeb0b28e25a9a009f | 4296 | 2ccf173d33c256359894e81cfbdd54879fe91c338c140dadeb0b28e25a9a009f | 4296 | 49e4da05 | 2026-08-18 |
+| RETRO-2026-08-19 | research/projecoes/retrospectiva-2026-08-19.md | research/projecoes/retrospectiva-2026-08-19.md | research |  | 06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f | utf-8 | 06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f | 4287 | 06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f | 4287 | c3d7a200 | 2026-08-19 |
 
 ## Contabilidade do teto
 
@@ -77,10 +84,10 @@ contexto_sha256: 2978a2d81e8ff8f985c68f4d154c36c07945d6fc415c5bba2969767fadb32a0
 |---|---|
 | tarefa.md | 2513 |
 | papel congelado | 29491 |
-| manifesto de montagem | 24410 |
+| manifesto de montagem | 24382 |
 | instrucoes | 8125 |
-| fontes congeladas | 794082 |
-| totalBytes comparado ao teto | 858621 |
+| fontes congeladas | 820327 |
+| totalBytes comparado ao teto | 884838 |
 
 ## Exclusoes
 
@@ -92,24 +99,10 @@ contexto_sha256: 2978a2d81e8ff8f985c68f4d154c36c07945d6fc415c5bba2969767fadb32a0
 | research/tarefas/*/eventos/ e research/tarefas/*/lease/ | historico operacional das tarefas ancestrais; nao e insumo cientifico |
 | research/projecoes/retrospectiva-*.md (todas as datas exceto 12,13,14,15,16,18,19 de agosto de 2026) | serie do mesmo padrao de nome presente no disco (ha tambem 08-20, 08-21, 08-25, 08-26, 08-27 e varias de setembro); as Instrucoes pedem exatamente as sete datas que `RES-T-105`/`RES-T-072` fixaram como pontos — as demais nao sao ponto desta varredura e ficam de fora em bloco |
 | research/oportunidades/OP-*.md (exceto OP-648 e OP-650) | as demais oportunidades da ordem de despertar (OP-522, OP-578, OP-593, OP-597, OP-605, OP-606, OP-608, OP-609, OP-610, OP-611, OP-616, OP-622) sao roteamento de fila para o papel, nao insumo desta medicao; nao acrescentam contexto ao objetivo desta tarefa |
-| research/projecoes/retrospectiva-2026-08-12.md | propriedade nao resolvida |
-| research/projecoes/retrospectiva-2026-08-13.md | propriedade nao resolvida |
-| research/projecoes/retrospectiva-2026-08-14.md | propriedade nao resolvida |
-| research/projecoes/retrospectiva-2026-08-15.md | propriedade nao resolvida |
-| research/projecoes/retrospectiva-2026-08-16.md | propriedade nao resolvida |
-| research/projecoes/retrospectiva-2026-08-18.md | propriedade nao resolvida |
-| research/projecoes/retrospectiva-2026-08-19.md | propriedade nao resolvida |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-| SRC-RETRO-2026-08-12 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-12.md |
-| SRC-RETRO-2026-08-13 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-13.md |
-| SRC-RETRO-2026-08-14 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-14.md |
-| SRC-RETRO-2026-08-15 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-15.md |
-| SRC-RETRO-2026-08-16 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-16.md |
-| SRC-RETRO-2026-08-18 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-18.md |
-| SRC-RETRO-2026-08-19 | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/projecoes/retrospectiva-2026-08-19.md |
 
-Total comparado ao teto (`totalBytes`): 858621. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 884838. Limite: 1000000.

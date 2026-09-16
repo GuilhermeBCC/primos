@@ -169,13 +169,13 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | T-114.outbox.cadeia-congelada | research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv | af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 | a cadeia congelada que o instrumento le por `cadeiasDoCsv`; 1.296 linhas, 57.505 B, 114 tarefas; o programa aborta se o `sha256` divergir |  |
 | T-106.outbox.replay | research/tarefas/T-106/outbox/codigo/replay.js | dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a | o ancestral do instrumento: `vazaoAsOf`/`mediana`/`horas`/`GRADE_W` copiados verbatim para `varredura-estados.js`, conferido por extrator canonico. MUTAVEL | bloqueada |
 | RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | parecer bloqueante contra `replay.js`, hoje `resolvida`; entra porque a fonte esta no bundle e parecer sem alvo fica nao-avaliavel (`OP-133`) |  |
-| SRC-RETRO-2026-08-12 | research/projecoes/retrospectiva-2026-08-12.md | b4e6bec0c6724711716bf525ddcc3a76656db6d9117fbe121bdf06f2e497a8be | uma das sete tabelas "Vazao" que as Instrucoes exigem para reproduzir o ground truth dos nove estados em 15/ago no `T` corrigido |  |
-| SRC-RETRO-2026-08-13 | research/projecoes/retrospectiva-2026-08-13.md | 51efbaf3a9bcf8e38b0e29d411da6218f34ed2bec5ff44db4ee7bf2037d22ad4 | idem, ponto de 13/ago |  |
-| SRC-RETRO-2026-08-14 | research/projecoes/retrospectiva-2026-08-14.md | df9ccbf5a0921e08d22adb6a0f764718bc1da14093a0c8624ee104835ae5c2b2 | idem, ponto de 14/ago |  |
-| SRC-RETRO-2026-08-15 | research/projecoes/retrospectiva-2026-08-15.md | 9ac13587c28374e2e010ff2e743ff62650f1749e374155d1fb5c166a301f5060 | idem, ponto de 15/ago — a tabela contra a qual o `T` corrigido `2026-08-15T16:16:00Z` deve bater 9/9 |  |
-| SRC-RETRO-2026-08-16 | research/projecoes/retrospectiva-2026-08-16.md | 3f31ee732028e9a9c4a2dfad386a8167d961c6e5547124e90b12fed4de1acec0 | idem, ponto de 16/ago |  |
-| SRC-RETRO-2026-08-18 | research/projecoes/retrospectiva-2026-08-18.md | 2ccf173d33c256359894e81cfbdd54879fe91c338c140dadeb0b28e25a9a009f | idem, ponto de 18/ago |  |
-| SRC-RETRO-2026-08-19 | research/projecoes/retrospectiva-2026-08-19.md | 06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f | idem, ponto de 19/ago |  |
+| RETRO-2026-08-12 | research/projecoes/retrospectiva-2026-08-12.md | b4e6bec0c6724711716bf525ddcc3a76656db6d9117fbe121bdf06f2e497a8be | uma das sete tabelas "Vazao" que as Instrucoes exigem para reproduzir o ground truth dos nove estados em 15/ago no `T` corrigido |  |
+| RETRO-2026-08-13 | research/projecoes/retrospectiva-2026-08-13.md | 51efbaf3a9bcf8e38b0e29d411da6218f34ed2bec5ff44db4ee7bf2037d22ad4 | idem, ponto de 13/ago |  |
+| RETRO-2026-08-14 | research/projecoes/retrospectiva-2026-08-14.md | df9ccbf5a0921e08d22adb6a0f764718bc1da14093a0c8624ee104835ae5c2b2 | idem, ponto de 14/ago |  |
+| RETRO-2026-08-15 | research/projecoes/retrospectiva-2026-08-15.md | 9ac13587c28374e2e010ff2e743ff62650f1749e374155d1fb5c166a301f5060 | idem, ponto de 15/ago — a tabela contra a qual o `T` corrigido `2026-08-15T16:16:00Z` deve bater 9/9 |  |
+| RETRO-2026-08-16 | research/projecoes/retrospectiva-2026-08-16.md | 3f31ee732028e9a9c4a2dfad386a8167d961c6e5547124e90b12fed4de1acec0 | idem, ponto de 16/ago |  |
+| RETRO-2026-08-18 | research/projecoes/retrospectiva-2026-08-18.md | 2ccf173d33c256359894e81cfbdd54879fe91c338c140dadeb0b28e25a9a009f | idem, ponto de 18/ago |  |
+| RETRO-2026-08-19 | research/projecoes/retrospectiva-2026-08-19.md | 06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f | idem, ponto de 19/ago |  |
 
 ## Exclusoes
 

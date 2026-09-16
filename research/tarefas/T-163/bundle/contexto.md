@@ -1,10 +1,10 @@
 ---
-id: bundle:62d04ed9-9fed-4c85-bc36-844071bf8066:contexto
+id: bundle:768c853e-8163-4c30-9f99-0506b8dc80f9:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:62d04ed9-9fed-4c85-bc36-844071bf8066
+bundle_id: bundle:768c853e-8163-4c30-9f99-0506b8dc80f9
 ---
 
 # Contexto — T-163
@@ -11615,3 +11615,708 @@ Decididas as tres, por `agente-1`, antes de abrir o parecer.
   **`OP-373`**. `propostas.md` a registra como *"recusada: nao selecionada pelo revisor"*;
   **esse carimbo esta errado** e a causa e do `propor.js`, medida em `OP-374`. Fica aqui a
   correcao de registro: a proposta 3 foi aceita e encaminhada, nao recusada.
+
+## research/projecoes/retrospectiva-2026-08-12.md
+
+---
+id: RETRO-2026-08-12
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
+---
+
+# Retrospectiva do fluxo — 2026-08-12
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.
+
+## Tarefas
+
+- total: **34**
+- `cancelada`: 12
+- `concluida`: 8
+- `criada`: 14
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 0 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 0 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **16**
+- oportunidades: 21, abertas 1, marcadas para lab 0
+- pareceres bloqueantes: **3**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **20**, mediana de **8.5h** e **5** transições da criação ao fim
+- gargalo: **`criada`** com 193.5h somadas em 34 passagens
+- viva parada há mais tempo: **T-021** em `criada` há 0.1h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 193.5h | 34 | 5.7h |
+| `bloqueada` | 14.3h | 12 | 1.2h |
+| `montando_contexto` | 8.8h | 20 | 0.4h |
+| `resultado_entregue` | 1.3h | 8 | 0.2h |
+| `contexto_pendente` | 0.4h | 20 | 0h |
+| `reivindicada` | 0.1h | 8 | 0h |
+| `contexto_pronto` | 0h | 8 | 0h |
+| `executando` | 0h | 8 | 0h |
+| `em_revisao` | 0h | 8 | 0h |
+
+## Achados
+
+### alta — dono: quem consegue produzir o artefato
+
+3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
+
+### media — dono: diretor
+
+16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
+
+## research/projecoes/retrospectiva-2026-08-13.md
+
+---
+id: RETRO-2026-08-13
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-13
+atualizado_em: 2026-08-13
+---
+
+# Retrospectiva do fluxo — 2026-08-13
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.
+
+## Tarefas
+
+- total: **34**
+- `cancelada`: 12
+- `concluida`: 8
+- `contexto_pronto`: 1
+- `criada`: 12
+- `falhou`: 1
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 1 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 1 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **16**
+- oportunidades: 28, abertas 5, marcadas para lab 0
+- pareceres bloqueantes: **3**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Defeitos vivos, por classe
+
+> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
+> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
+> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
+> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+
+| classe | vivos |
+|---|--:|
+| `divergencia-nao-comparada` | 7 |
+| `conclusao-alem-da-amostra` | 1 |
+| `passivo-cientifico` | 1 |
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **21**, mediana de **8.5h** e **5** transições da criação ao fim
+- gargalo: **`criada`** com 543.9h somadas em 34 passagens
+- viva parada há mais tempo: **T-021** em `criada` há 26.9h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 543.9h | 34 | 16h |
+| `resultado_entregue` | 22.4h | 9 | 2.5h |
+| `bloqueada` | 14.5h | 13 | 1.1h |
+| `montando_contexto` | 8.9h | 23 | 0.4h |
+| `contexto_pronto` | 0.7h | 10 | 0.1h |
+| `contexto_pendente` | 0.5h | 23 | 0h |
+| `reivindicada` | 0.2h | 9 | 0h |
+| `em_revisao` | 0.2h | 9 | 0h |
+| `executando` | 0.1h | 9 | 0h |
+
+## Achados
+
+### alta — dono: quem formula a tarefa
+
+1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+
+### alta — dono: quem consegue produzir o artefato
+
+3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
+
+### media — dono: diretor
+
+16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
+
+## research/projecoes/retrospectiva-2026-08-14.md
+
+---
+id: RETRO-2026-08-14
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# Retrospectiva do fluxo — 2026-08-14
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
+> `## Pulso da pesquisa`, o fim que o fluxo serve.
+
+## Pulso da pesquisa
+
+> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
+> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
+> é hipótese **não testada**, nunca hipótese que caiu.
+
+- período: de **2026-08-13** (pulso anterior) até **2026-08-14**
+- **hipóteses testadas: 1** — T-033 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte)
+- tarefas terminais no período, por classe: `migracao` 11, `pesquisa` 2 — fonte: campo `classe` de `tarefa.md`
+- movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
+- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
+- oportunidades de pesquisa: abertas **1** (idade mediana 3 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
+
+<!-- pulso hipoteses_testadas=1 periodo=2026-08-13..2026-08-14 -->
+
+## Tarefas
+
+- total: **41**
+- `cancelada`: 19
+- `concluida`: 13
+- `contexto_pronto`: 1
+- `criada`: 7
+- `falhou`: 1
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 1 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 1 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **16**
+- oportunidades: 52, abertas 14, marcadas para lab 0
+- pareceres bloqueantes: **4**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Defeitos vivos, por classe
+
+> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
+> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
+> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
+> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+
+| classe | vivos |
+|---|--:|
+| `divergencia-nao-comparada` | 14 |
+| `conclusao-alem-da-amostra` | 2 |
+| `passivo-cientifico` | 1 |
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **33**, mediana de **25.5h** e **5** transições da criação ao fim
+- gargalo: **`criada`** com 785h somadas em 41 passagens
+- viva parada há mais tempo: **T-035** em `criada` há 0.9h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 785h | 41 | 19.1h |
+| `resultado_entregue` | 33.5h | 14 | 2.4h |
+| `bloqueada` | 14.5h | 20 | 0.7h |
+| `montando_contexto` | 9.3h | 35 | 0.3h |
+| `contexto_pronto` | 2.7h | 15 | 0.2h |
+| `em_conformidade` | 2.6h | 5 | 0.5h |
+| `reivindicada` | 2.3h | 14 | 0.2h |
+| `contexto_pendente` | 1h | 35 | 0h |
+| `em_revisao` | 0.9h | 14 | 0.1h |
+| `executando` | 0.4h | 14 | 0h |
+
+## Achados
+
+### alta — dono: quem formula a tarefa
+
+1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+
+### alta — dono: quem consegue produzir o artefato
+
+4 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
+
+### media — dono: diretor
+
+16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
+
+## research/projecoes/retrospectiva-2026-08-15.md
+
+---
+id: RETRO-2026-08-15
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Retrospectiva do fluxo — 2026-08-15
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
+> `## Pulso da pesquisa`, o fim que o fluxo serve.
+
+## Pulso da pesquisa
+
+> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
+> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
+> é hipótese **não testada**, nunca hipótese que caiu.
+
+- período: de **2026-08-14** (pulso anterior) até **2026-08-15**
+- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- contestadas, fora da conta: T-033 (`concluida`, bloqueante aberto) — resposta em disputa não é resposta
+- tarefas terminais no período, por classe: `migracao` 15, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
+- movimentos de fase/estado epistemológico: **3** lote(s) no período + **7** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
+- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
+- oportunidades de pesquisa: abertas **3** (idade mediana 1 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
+
+<!-- pulso hipoteses_testadas=0 periodo=2026-08-14..2026-08-15 -->
+
+## Tarefas
+
+- total: **41**
+- `cancelada`: 19
+- `concluida`: 17
+- `contexto_pronto`: 1
+- `em_revisao`: 3
+- `falhou`: 1
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 1 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 1 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **2**
+- oportunidades: 84, abertas 36, marcadas para lab 0
+- pareceres bloqueantes: **5**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Defeitos vivos, por classe
+
+> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
+> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
+> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
+> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+
+| classe | vivos |
+|---|--:|
+| `divergencia-nao-comparada` | 20 |
+| `conclusao-alem-da-amostra` | 4 |
+| `residuo-de-conserto` | 4 |
+| `passivo-cientifico` | 2 |
+| `regressao` | 1 |
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **37**, mediana de **24.3h** e **5** transições da criação ao fim
+- gargalo: **`criada`** com 808h somadas em 41 passagens
+- viva parada há mais tempo: **T-034** em `em_revisao` há 12.4h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 808h | 41 | 19.7h |
+| `contexto_pronto` | 54.8h | 22 | 2.5h |
+| `resultado_entregue` | 38.4h | 21 | 1.8h |
+| `em_revisao` | 19.6h | 21 | 0.9h |
+| `bloqueada` | 14.5h | 20 | 0.7h |
+| `montando_contexto` | 12.5h | 42 | 0.3h |
+| `em_conformidade` | 5.8h | 9 | 0.6h |
+| `reivindicada` | 2.7h | 21 | 0.1h |
+| `contexto_pendente` | 1.2h | 42 | 0h |
+| `executando` | 1.2h | 21 | 0.1h |
+
+## Achados
+
+### alta — dono: quem formula a tarefa
+
+1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+
+### alta — dono: quem consegue produzir o artefato
+
+5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
+
+## research/projecoes/retrospectiva-2026-08-16.md
+
+---
+id: RETRO-2026-08-16
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Retrospectiva do fluxo — 2026-08-16
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
+> `## Pulso da pesquisa`, o fim que o fluxo serve.
+
+## Pulso da pesquisa
+
+> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
+> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
+> é hipótese **não testada**, nunca hipótese que caiu.
+
+- período: de **2026-08-15** (pulso anterior) até **2026-08-16**
+- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- tarefas terminais no período, por classe: `migracao` 6 — fonte: campo `classe` de `tarefa.md`
+- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
+- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
+- oportunidades de pesquisa: abertas **8** (idade mediana 2 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
+
+<!-- pulso hipoteses_testadas=0 periodo=2026-08-15..2026-08-16 -->
+
+## Tarefas
+
+- total: **52**
+- `bloqueada`: 1
+- `cancelada`: 20
+- `concluida`: 18
+- `contexto_pronto`: 3
+- `criada`: 7
+- `em_conformidade`: 1
+- `falhou`: 1
+- `reivindicada`: 1
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 1 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 1 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **2**
+- oportunidades: 113, abertas 35, marcadas para lab 2
+- pareceres bloqueantes: **5**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Defeitos vivos, por classe
+
+> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
+> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
+> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
+> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+
+| classe | vivos |
+|---|--:|
+| `divergencia-nao-comparada` | 20 |
+| `conclusao-alem-da-amostra` | 5 |
+| `residuo-de-conserto` | 5 |
+| `passivo-cientifico` | 2 |
+| `regressao` | 1 |
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **39**, mediana de **23h** e **9** transições da criação ao fim
+- gargalo: **`criada`** com 975h somadas em 52 passagens
+- viva parada há mais tempo: **T-045** em `criada` há 21.3h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 975h | 52 | 18.7h |
+| `contexto_pronto` | 95.5h | 26 | 3.7h |
+| `em_revisao` | 56.2h | 23 | 2.4h |
+| `resultado_entregue` | 50.1h | 23 | 2.2h |
+| `bloqueada` | 14.9h | 21 | 0.7h |
+| `montando_contexto` | 12.8h | 46 | 0.3h |
+| `em_conformidade` | 6.6h | 12 | 0.6h |
+| `reivindicada` | 2.8h | 23 | 0.1h |
+| `contexto_pendente` | 1.9h | 46 | 0h |
+| `executando` | 1.4h | 22 | 0.1h |
+
+## Achados
+
+### alta — dono: quem formula a tarefa
+
+1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+
+### alta — dono: quem consegue produzir o artefato
+
+5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
+
+### baixa — dono: curador
+
+2 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
+
+### alta — dono: planejador
+
+Dois pulsos consecutivos com ZERO hipotese testada (ate 2026-08-16). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.
+
+## research/projecoes/retrospectiva-2026-08-18.md
+
+---
+id: RETRO-2026-08-18
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Retrospectiva do fluxo — 2026-08-18
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
+> `## Pulso da pesquisa`, o fim que o fluxo serve.
+
+## Pulso da pesquisa
+
+> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
+> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
+> é hipótese **não testada**, nunca hipótese que caiu.
+
+- período: de **2026-08-16** (pulso anterior) até **2026-08-18**
+- **hipóteses testadas: 6** — T-034 (`concluida`), T-042 (`concluida`), T-043 (`concluida`), T-044 (`concluida`), T-054 (`concluida`), T-060 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- tarefas terminais no período, por classe: `pesquisa` 6, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
+- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
+- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
+- oportunidades de pesquisa: abertas **11** (idade mediana 4 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
+
+<!-- pulso hipoteses_testadas=6 periodo=2026-08-16..2026-08-18 -->
+
+## Tarefas
+
+- total: **64**
+- `bloqueada`: 8
+- `cancelada`: 20
+- `concluida`: 25
+- `contexto_pendente`: 6
+- `criada`: 3
+- `em_revisao`: 1
+- `falhou`: 1
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 1 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 1 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **2**
+- oportunidades: 168, abertas 86, marcadas para lab 3
+- pareceres bloqueantes: **5**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Defeitos vivos, por classe
+
+> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
+> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
+> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
+> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+
+| classe | vivos |
+|---|--:|
+| `divergencia-nao-comparada` | 44 |
+| `residuo-de-conserto` | 13 |
+| `passivo-cientifico` | 11 |
+| `conclusao-alem-da-amostra` | 10 |
+| `regressao` | 2 |
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **46**, mediana de **25.5h** e **9** transições da criação ao fim
+- gargalo: **`criada`** com 1339.6h somadas em 64 passagens
+- viva parada há mais tempo: **T-040** em `bloqueada` há 49.7h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 1339.6h | 64 | 20.9h |
+| `bloqueada` | 232h | 28 | 8.3h |
+| `contexto_pronto` | 122.2h | 32 | 3.8h |
+| `contexto_pendente` | 97.4h | 62 | 1.6h |
+| `resultado_entregue` | 62.9h | 38 | 1.7h |
+| `em_revisao` | 59.9h | 37 | 1.6h |
+| `em_conformidade` | 34.4h | 23 | 1.5h |
+| `montando_contexto` | 31.8h | 56 | 0.6h |
+| `reivindicada` | 6.3h | 32 | 0.2h |
+| `executando` | 2h | 32 | 0.1h |
+
+## Achados
+
+### alta — dono: quem formula a tarefa
+
+1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+
+### alta — dono: quem consegue produzir o artefato
+
+5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
+
+### baixa — dono: curador
+
+3 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
+
+## research/projecoes/retrospectiva-2026-08-19.md
+
+---
+id: RETRO-2026-08-19
+tipo_documento: avaliacao.retrospectiva
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# Retrospectiva do fluxo — 2026-08-19
+
+> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
+> `## Pulso da pesquisa`, o fim que o fluxo serve.
+
+## Pulso da pesquisa
+
+> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
+> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
+> é hipótese **não testada**, nunca hipótese que caiu.
+
+- período: de **2026-08-18** (pulso anterior) até **2026-08-19**
+- **hipóteses testadas: 4** — T-054 (`concluida`), T-060 (`concluida`), T-063 (`concluida`), T-065 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- tarefas terminais no período, por classe: `pesquisa` 4, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
+- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
+- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
+- oportunidades de pesquisa: abertas **12** (idade mediana 4 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
+
+<!-- pulso hipoteses_testadas=4 periodo=2026-08-18..2026-08-19 -->
+
+## Tarefas
+
+- total: **68**
+- `bloqueada`: 8
+- `cancelada`: 20
+- `concluida`: 27
+- `contexto_pendente`: 10
+- `contexto_pronto`: 1
+- `em_conformidade`: 1
+- `falhou`: 1
+
+## Falhas — e a distinção que importa
+
+| | |
+|---|--:|
+| falhas totais | 1 |
+| **morreram pelo próprio critério** (resultado) | **0** |
+| morreram sem chegar a testar (formulação) | 1 |
+| não absorvidas pelo lab | 0 |
+
+## Labs e fila
+
+- labs: 18, abertos 13, sem objeto **2**
+- oportunidades: 195, abertas 112, marcadas para lab 3
+- pareceres bloqueantes: **7**
+- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+
+## Defeitos vivos, por classe
+
+> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
+> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
+> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
+> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+
+| classe | vivos |
+|---|--:|
+| `divergencia-nao-comparada` | 59 |
+| `residuo-de-conserto` | 17 |
+| `conclusao-alem-da-amostra` | 12 |
+| `passivo-cientifico` | 12 |
+| `regressao` | 2 |
+
+## Vazão — o fluxo está andando?
+
+> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
+> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
+> parada agora mede **o que está preso**. São perguntas diferentes.
+
+- concluídas: **48**, mediana de **24.9h** e **9** transições da criação ao fim
+- gargalo: **`criada`** com 1353.2h somadas em 68 passagens
+- viva parada há mais tempo: **T-040** em `bloqueada` há 62.5h
+
+| estado | espera acumulada | passagens | média |
+|---|--:|--:|--:|
+| `criada` | 1353.2h | 68 | 19.9h |
+| `bloqueada` | 314.6h | 31 | 10.1h |
+| `contexto_pendente` | 222.4h | 72 | 3.1h |
+| `contexto_pronto` | 125.3h | 38 | 3.3h |
+| `resultado_entregue` | 66.6h | 43 | 1.5h |
+| `em_revisao` | 61.4h | 42 | 1.5h |
+| `em_conformidade` | 36.5h | 26 | 1.4h |
+| `montando_contexto` | 32.8h | 62 | 0.5h |
+| `reivindicada` | 12h | 37 | 0.3h |
+| `executando` | 2h | 37 | 0.1h |
+
+## Achados
+
+### alta — dono: quem formula a tarefa
+
+1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+
+### alta — dono: quem consegue produzir o artefato
+
+7 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038, T-055, T-067. Trabalho a jusante segue se apoiando no que esta contestado.
+
+### baixa — dono: curador
+
+3 oportunidade(s) marcada(s) para virar lab e ainda sem lab.

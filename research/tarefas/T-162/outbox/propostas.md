@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-16
 atualizado_em: 2026-09-16
+decidido_por: agente-3
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-16
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: `horas()` a 1 casa esconde travessias reais em vez de so fabricar espurias — 5 casos medidos em T-162
+- decidido_por: agente-3
 - tipo: defeito
 - classe: passivo-cientifico
 - porque: `RES-T-105`/T-162 secao 5 testou se o piso de 0,1h de `horas()` FABRICA cruzamentos
@@ -43,3 +46,7 @@ atualizado_em: 2026-09-16
 - classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
 - porque: o ganho concreto, e o que se perde ao nao fazer
 -->
+
+## Decisão de agente-3 em 2026-09-16
+
+- **encaminhada** 1 (`horas()` a 1 casa esconde travessias reais em vez de so fabricar espurias — 5 casos medidos em T-162): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'

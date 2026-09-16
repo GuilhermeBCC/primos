@@ -1,22 +1,24 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-16T11:48:44.066Z",
-  "reserva_pendente": {
-    "tarefa": "T-162",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-16T12:18:44.066Z"
-  },
+  "servida_em": "2026-09-16T11:51:50.900Z",
+  "token": "fc2f2059-1719-48dc-a2b3-af9468589ec7",
   "ordem": {
     "tarefa": "T-162",
     "titulo": "refazer a varredura de T-105 com horas() em 3 casas e medir quantas das 14 travessias sobrevivem",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-162",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-746",
+        "arquivo": "research/oportunidades/OP-746-horas-a-1-casa-esconde-travessias-reais-em-vez-de-so-fabrica.md",
+        "titulo": "horas() a 1 casa esconde travessias reais em vez de so fabricar espurias - 5 casos medidos em T-162",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-582",
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
@@ -82,30 +84,14 @@
         "arquivo": "research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-.md",
         "titulo": "exclusao de bundle justificada por 'nao e fonte primaria' nao pergunta se o excluido e ALVO do mesmo conserto: T-100 excluiu tabelas/derivadas.txt e codigo/derivadas.py, e o rotulo 'serial(s)' que o achado 6 de RC-T-100 mandou corrigir continua na l.63 de derivadas.txt, que e a tabela de onde a secao 6.2 consertada foi transcrita",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-699",
-        "arquivo": "research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore.md",
-        "titulo": "tarefa.md de T-177 exclui agente-3 do rito por escrito ('atores distintos entre si, distintos de voce e distintos de agente-3') e o despertar serviu a agente-3 a ordem de revisor-critico assim mesmo: exclusao nomeada no criterio de aceitacao e prosa que nenhum portao le",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 40,
-      "de": 52,
+      "quantas": 41,
+      "de": 53,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
-    },
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-162/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-162 --ator <voce>' antes de revisar."
     }
   },
-  "recusadas": [
-    {
-      "id": "T-162",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-162/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-162 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

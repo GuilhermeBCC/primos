@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-165
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se a fracao de instantes com mediana no piso ficar ABAIXO de 25% em todos os sete W, o mecanismo que RES-T-112 secao 5.1 mede — colapso acima do ponto de ruptura de Q — nao tem instancia nesta grade, e a tarefa falha por nao poder testar a hipotese que a motiva; nesse caso o que fica medido e que os 40% da grade primaria sao propriedade daqueles cinco instantes e nao da forma.
 criado_em: 2026-09-07T12:49:33.050Z
-atualizado_em: 2026-09-07T12:49:33.050Z
+atualizado_em: 2026-09-16T22:50:21.442Z
 ---
 
 # T-165 — repetir a comparacao de forma de T-112 na grade secundaria de 21 instantes, onde a fracao colapsada e diferente e o…

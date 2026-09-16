@@ -1,16 +1,16 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-16T11:41:34.447Z",
-  "token": "60c922e0-ccf5-4590-a321-710c1ea8eb1c",
+  "servida_em": "2026-09-16T12:25:16.456Z",
+  "token": "86e46b94-af5a-44e5-8690-a44de155078a",
   "ordem": {
-    "tarefa": "T-162",
-    "titulo": "refazer a varredura de T-105 com horas() em 3 casas e medir quantas das 14 travessias sobrevivem",
+    "tarefa": "T-164",
+    "titulo": "medir a resolucao do denominador de Q sob a forma mediana, que RES-T-112 secao 7.1 mede como limite do instrumento e…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-162",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-164",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -87,12 +87,11 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 62,
-      "de": 74,
+      "quantas": 63,
+      "de": 75,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "lease_token": "abb57460-cf45-4e6d-82dc-35b2c5f943a8"
+    }
   },
   "recusadas": [
     {
@@ -142,6 +141,10 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-163",
+      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

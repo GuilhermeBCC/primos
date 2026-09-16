@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-164
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se, com o denominador desarredondado, o argmax de Q permanecer em 10d E os quatro postos de m >= 5 continuarem [4,3,2,1], entao o limite de resolucao que RES-T-112 secao 7.1 levanta nao move nenhuma conclusao daquela entrega e a tarefa falha por nao acrescentar decisao — o aviso fica como nota de precisao e nao como fragilidade.
 criado_em: 2026-09-07T12:49:33.038Z
-atualizado_em: 2026-09-07T12:49:33.038Z
+atualizado_em: 2026-09-16T12:35:08.561Z
 ---
 
 # T-164 — medir a resolucao do denominador de Q sob a forma mediana, que RES-T-112 secao 7.1 mede como limite do instrumento e…

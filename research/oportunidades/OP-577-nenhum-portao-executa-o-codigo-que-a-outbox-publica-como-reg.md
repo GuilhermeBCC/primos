@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-141 (PROP-T-141 n.4, confirmada por agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-03
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-15
 ---
 
 # OP-577 — nenhum portao executa o codigo que a outbox publica como regeneravel: CODIGO_SEM_INTERFACE confere forma (module.exports e require.main) e nao que o programa roda, e T-141 atravessou em_revisao e em_conformidade com o comando publicado abortando em exit=1

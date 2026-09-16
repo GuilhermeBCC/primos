@@ -224,6 +224,15 @@ test("[defeito] OP-618: consulta com termo do gabarito nao sinalizava nada na ve
   assert.deepEqual(rVivo.vazamento.termos, ["gamma/2"]);
   assert.equal(rVivo.vazamento.permitido, false);
 
+  // OP-618: o criterio cobre QUALQUER termo, inclusive quando o uso e deliberado.
+  for (const termo of vivoBuscar.PROIBIDO_NA_CONSULTA) {
+    const r = await ctx.tmpBuscar.buscar({ consulta: `consulta ${termo}`, top: 1,
+      prefixo: "corpus", permitirGabarito: true });
+    assert.equal(r.vazamento.detectado, true, termo);
+    assert.ok(r.vazamento.termos.includes(termo), termo);
+    assert.equal(r.vazamento.permitido, true, "a permissao nao apaga o sinal");
+  }
+
   if (ctx.tmpCongelado) {
     const rCongelado = await ctx.tmpCongelado.buscar({ consulta, top: 3, prefixo: "corpus" });
     // O DEFEITO: a versao que T-151 deixou na outbox nao tinha ONDE publicar isto -- o campo

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-151 volta 4 (RC-T-151-r2), medido por sub-agente-1-s
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-15
 ---
 
 # OP-618 — T-154 promove buscar-corpus.js sem a guarda de vazamento do gabarito: ela vive so em calibrar-e-testar.js, que T-154 nao promove, e o criterio de morte de T-154 nao a exige
@@ -43,3 +43,30 @@ Varri `research/oportunidades/` por `OP-605` a `OP-617` e `research/zeladoria/`.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Verificação da absorção pela T-154 — 2026-09-15
+
+Lendo `research/ferramentas/buscar-corpus.js`, a ferramenta promovida contém
+`PROIBIDO_NA_CONSULTA`, `detectarVazamento` e o campo de retorno `vazamento`.
+A opção `permitirGabarito` suprime o aviso em stderr, mas conserva o sinal
+no resultado. A escolha só-anota preserva consultas deliberadas, sem bloqueá-las.
+
+Rastro do rito: `RC-T-154`, seção `O que não caiu`, atesta especificamente
+as sete grafias e o atendimento ao critério desta OP; o evento
+`research/tarefas/T-154/eventos/000016-tarefa-transicao.md` conclui a tarefa
+com conformidade de ator distinto. Os achados menores sobre a contagem
+histórica de avisos de preflight não são encerrados por esta conferência.
+
+A regressão em `research/testes/corpus-semantico.test.js` foi ampliada para
+consultar **cada** termo da lista com `permitirGabarito: true`, exigindo
+`detectado: true`, presença do termo no retorno e `permitido: true`.
+O caso original com `gamma/2` sem permissão continua exigindo sinalização;
+o controle de consulta sem gabarito permanece separado. Não foi alterado
+o código promovido nem a outbox da T-154 nesta verificação.
+
+`node --test research/testes/corpus-semantico.test.js`: 10 testes aprovados,
+zero falhas e zero skips, índice reduzido reconstruído com 56 arquivos e
+535 chunks. As sete consultas adicionais terminaram e conservaram o sinal
+mesmo com permissão; o controle positivo também continuou retornando resultados.
+Essa medição sustenta o encerramento por absorção na T-154, sem alegar
+cobertura de corpus maior que o testado.

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 741.
+Total: 742.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -45,7 +45,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-613 | `defeito` | aberta | — | T-152 (proposta 5 do executor, confirmada por agente-3; mutante reexecutado por caminho proprio nesta rodada) | 2026-09-05 | [[research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero]] |
 | OP-616 | `defeito` | aberta | — | T-151, voltas 2 e 3 | 2026-09-05 | [[research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o]] |
 | OP-617 | `defeito` | aberta | — | T-151, evento 000016 (sub-agente-1-s) e a rodada de sub-agente-3-h que recusou o degrau de merito | 2026-09-05 | [[research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg]] |
-| OP-618 | `defeito` | aberta | — | T-151 volta 4 (RC-T-151-r2), medido por sub-agente-1-s | 2026-09-05 | [[research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-]] |
 | OP-619 | `defeito` | aberta | — | Z-052 (promovida por agente-1 na fila de zeladoria, 2026-09-05); medido em RC-T-151-r2 por sub-agente-1-s na volta 4 de T-151 | 2026-09-05 | [[research/oportunidades/OP-619-parecer-maior-e-menor-nao-tem-carregador-bloqueios-filtra-se]] |
 | OP-622 | `defeito` | aberta | — | T-120 / RC-T-120-r7 | 2026-09-05 | [[research/oportunidades/OP-622-constante-de-conferencia-exportada-e-nunca-lida-atravessa-5-]] |
 | OP-623 | `defeito` | aberta | — | RC-T-100 achados 3 a 6, reverificados por agente-2 em 2026-09-05 ao fechar o parecer | 2026-09-05 | [[research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou]] |
@@ -138,10 +137,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-737 | `defeito` | aberta | — | T-155 | 2026-09-15 | [[research/oportunidades/OP-737-622-chunks-do-corpus-indexado-hoje-sao-duplicata-pre-existen]] |
 | OP-738 | `defeito` | aberta | — | T-155, RC-T-155 | 2026-09-15 | [[research/oportunidades/OP-738-deduplicarchunks-t-155-descarta-o-sobrevivente-escolhido-por]] |
 | OP-739 | `defeito` | aberta | — | T-157 (RC-T-157, achado 1) | 2026-09-15 | [[research/oportunidades/OP-739-a-condicao-2-da-clausula-9-7-proposta-em-t-157-nao-e-satisfe]] |
-| OP-740 | `defeito` | aberta | — | medido em T-158 (medir-determinismo.js, outbox/tabelas/determinismo-2026-09-15.json) e revisado em RC-T-158 | 2026-09-15 | [[research/oportunidades/OP-740-t-119-varrer-piso-c1-js-diverge-entre-execucoes-com-contagem]] |
 | OP-741 | `defeito` | aberta | — | T-153, montagem de contexto por agente-1 em 2026-09-15T01:07:31.189Z | 2026-09-15 | [[research/oportunidades/OP-741-bundle-de-t-153-monta-sem-o-anexo-com-a-redacao-pronta-de-ag]] |
 | OP-742 | `defeito` | aberta | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
-| OP-743 | `defeito` | aberta | — | Z-074, Z-075 | 2026-09-15 | [[research/oportunidades/OP-743-t-160-busca-de-existencia-de-artefato-varre-so-o-working-tre]] |
+| OP-744 | `defeito` | aberta | — | npm run research:preflight rodado por agente-3 no rito de conformidade de T-158, 2026-09-16 | 2026-09-15 | [[research/oportunidades/OP-744-preflight-avisa-que-rc-t-158-mudou-fora-do-protocolo-arquivo]] |
 
 ## Aceitas
 
@@ -276,7 +274,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-573 | `registro` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-573-fontes-legadas-tem-704-arquivos-e-547-origens-declaradas-157]] |
 | OP-574 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-574-o-registry-nao-declara-sha256-de-artefato-nenhum-e-o-ramo-a-]] |
 | OP-575 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-575-o-inventario-congelado-de-t-141-conta-3693-caminhos-sob-lega]] |
-| OP-577 | `defeito` | em_tarefa | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
@@ -299,6 +296,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-105 | `registro` | sem_desfecho | **movida** | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | 2026-08-15 | [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem]] |
 | OP-119 | `defeito` | sem_desfecho | **movida** | adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto | 2026-08-16 | [[research/oportunidades/OP-119-rota-22-prova-lim-omega-c-2n-n-pi-n-3-2-mas-o-item-7-do-prop]] |
 | OP-121 | `registro` | sem_desfecho | **movida** | secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119) | 2026-08-16 | [[research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo]] |
+| OP-577 | `defeito` | sem_desfecho | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-581 | `defeito` | sem_desfecho | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-591 | `pesquisa` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
 | OP-602 | `defeito` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
@@ -764,6 +762,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-612 | `defeito` | encerrada | — | T-152 (proposta 4 do executor, confirmada por agente-3; corte reproduzido por busca binaria propria em 341 cabe / 342 estoura) | 2026-09-05 | [[research/oportunidades/OP-612-lista-de-arquivos-em-spawnsync-estoura-o-limite-de-32767-car]] |
 | OP-614 | `defeito` | encerrada | — | T-152 (parecer de merito RC-T-152, agente-3, achado proprio) | 2026-09-05 | [[research/oportunidades/OP-614-a-correcao-emitida-por-auditargrep-deixa-de-ser-busca-litera]] |
 | OP-615 | `defeito` | encerrada | — | T-152 (parecer de merito RC-T-152, agente-3, achado proprio) | 2026-09-05 | [[research/oportunidades/OP-615-a-guarda-motor-divergiu-e-unidirecional-e-a-rota-que-a-propr]] |
+| OP-618 | `defeito` | encerrada | — | T-151 volta 4 (RC-T-151-r2), medido por sub-agente-1-s | 2026-09-05 | [[research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-]] |
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 | OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
 | OP-627 | `defeito` | encerrada | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic]] |
@@ -785,4 +784,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-717 | `defeito` | encerrada | — | RC-T-181 | 2026-09-10 | [[research/oportunidades/OP-717-npm-test-tem-veredito-diferente-conforme-o-shell-mesma-arvor]] |
 | OP-730 | `defeito` | encerrada | — | T-077 (nona passagem, devolucao formal 000057; proposta 8 encaminhada por sub-agente-1-ao) | 2026-09-11 | [[research/oportunidades/OP-730-classe-de-caractere-com-acento-em-regex-de-varredura-casa-ze]] |
 | OP-735 | `defeito` | encerrada | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
+| OP-740 | `defeito` | encerrada | — | medido em T-158 (medir-determinismo.js, outbox/tabelas/determinismo-2026-09-15.json) e revisado em RC-T-158 | 2026-09-15 | [[research/oportunidades/OP-740-t-119-varrer-piso-c1-js-diverge-entre-execucoes-com-contagem]] |
+| OP-743 | `defeito` | encerrada | — | Z-074, Z-075 | 2026-09-15 | [[research/oportunidades/OP-743-t-160-busca-de-existencia-de-artefato-varre-so-o-working-tre]] |
 

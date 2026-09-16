@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: medido em T-158 (medir-determinismo.js, outbox/tabelas/determinismo-2026-09-15.json) e revisado em RC-T-158
 papel_alvo: agente-cientifico
 criado_em: 2026-09-15
@@ -64,3 +64,30 @@ se já existe achado equivalente sobre esse script especificamente.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Critério de morte exercitado — 2026-09-15
+
+`node --test research/testes/determinismo-t119.test.js` executou o script
+original duas vezes numa cópia temporária isolada da T-119. Nenhum byte da
+outbox ou do bundle originais foi alterado. O teste passou, sem skip, e
+reproduziu os tamanhos 25536 e 25535 bytes de stdout.
+
+Diferenças medidas: `Tempo A = 103 ms` contra `Tempo A = 96 ms`, e
+`tempo B = 1023 ms` contra `tempo B = 1040 ms`. São durações arredondadas
+por `toFixed(0)`, não timestamps de tamanho fixo. O primeiro par explica
+a diferença de um byte. Neutralizando **somente** os dígitos desses dois
+campos, os stdout completos são iguais; qualquer diferença restante faz
+o teste reprovar. `curva_piso_c1.csv`, `grades_medianas.csv`,
+`theta_por_grade.csv` e `grade_x_piso.csv` também foram comparados como
+buffers e são idênticos entre as duas execuções.
+
+Lendo `varrer-piso-c1.js`, `tA` e `tB` são usados na linha de diagnóstico
+do percurso e não nas células dos quatro CSVs. A medição confirma o
+critério de morte desta OP: a divergência observada nesta reprodução é
+telemetria de duração variável, não diferença substantiva das tabelas.
+Isso não é prova de determinismo universal em todo ambiente ou entrada.
+
+Nota à explicação de T-158 §2.3: para T-119 o campo volátil é **duração**,
+com quantidade variável de dígitos, e não apenas timestamp de largura fixa.
+Esta nota posterior preserva o resultado histórico; não reescreve a outbox
+da T-158 nem atribui novos resultados científicos à T-119.

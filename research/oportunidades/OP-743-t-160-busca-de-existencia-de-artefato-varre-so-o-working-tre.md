@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: Z-074, Z-075
 papel_alvo: diretor
 criado_em: 2026-09-15
@@ -60,3 +60,19 @@ antes desta abertura — se já existir OP equivalente, o planejador funde na de
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Errata e consolidação — 2026-09-15
+
+Este registro duplica a OP-742 (T-160, C-083/C-044, busca sem histórico Git).
+O destino citável e os limites de restauração exigidos aqui foram preservados
+na seção `Consolidação da OP-743` da OP-742, que permanece aberta.
+
+A afirmação de exclusividade de `91101954` acima não se sustenta: `git show`
+com o caminho **completo** `329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md`
+funcionou, com o mesmo SHA-256 da cópia em `91101954:obsidian/...`.
+O comando de medição, tamanho e hash estão registrados na OP-742.
+A falha do caminho curto `329f324e^:docs/...` não refuta o caminho completo.
+
+Encerra-se a duplicata administrativa, não o defeito de busca nem a
+recuperação/classificação dos claims. Nenhum artefato foi restaurado, nenhuma
+outbox foi alterada e nenhuma conclusão de mérito foi emitida nesta consolidação.

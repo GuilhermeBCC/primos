@@ -89,3 +89,32 @@ já previa e nomeava esta recorrência caso T-160 não adicionasse busca em git 
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Consolidação da OP-743 — 2026-09-15
+
+OP-743 registra a mesma tarefa, claims e causa (busca limitada ao working tree)
+e declara que não verificou a fila por duplicata antes de abrir. Seu escopo
+fica absorvido aqui, incluindo o requisito de **destino citável vigente para
+C-083**, a decisão de destino dos artefatos de C-044 e a consulta ao histórico
+antes de declarar ausência. Recuperar bytes não autoriza restaurar diretórios
+aposentados nem classificar mérito sem o rito da tarefa. A OP-742 permanece aberta.
+
+**Errata da divergência entre os registros.** O título/corpo da OP-743 afirma
+que a cópia só existe em `91101954` e não em `329f324e^`. O comando que ela
+relata como falho usa `docs/CONJECTURA_REPULSAO_FORMAL.md`, não o caminho
+completo `legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md`
+nomeado nesta OP. A comparação dos caminhos completos deu duas cópias
+byte-idênticas: 14299 bytes e SHA-256
+`c7f9aa6ea6e5e73f2a0a83a709a65a1c5d98b4e42d4d9d1cff66135133ea6cd5`.
+O caminho curto falhou com status 128. Comando regenerável, só leitura:
+
+```powershell
+node -e 'const {spawnSync}=require("node:child_process"),c=require("node:crypto");for(const ref of ["329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md","91101954:obsidian/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md","329f324e^:docs/CONJECTURA_REPULSAO_FORMAL.md"]){const r=spawnSync("git",["show",ref]);console.log(JSON.stringify({ref,status:r.status,bytes:r.stdout.length,sha256:r.status===0?c.createHash("sha256").update(r.stdout).digest("hex"):null,stderr:r.stderr.toString()}));}'
+```
+
+`git ls-tree -r --name-only '329f324e^' | Select-String
+'entropia_salto_quadratico|horizonte_eventos_primos|obj_5_fisica_termodinamica/README'`
+localizou os três caminhos de C-044: sob `legacy/brain/codigo/shared/algoritmos/em_validacao_3/`
+(`entropia_salto_quadratico.js`) e `legacy/brain/objetivos/obj_5_fisica_termodinamica/`
+(`README.md` e `analises/horizonte_eventos_primos.md`). Essa enumeração prova
+presença na árvore Git, não execução ou suficiência científica dos artefatos.

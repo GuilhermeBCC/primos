@@ -1,0 +1,27 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-09-16T12:07:51.251Z
+atualizado_em: 2026-09-16T12:07:51.251Z
+id: 1d0e6a9a-7e3a-4998-a4ea-990eb4d17923
+evento_id: 1d0e6a9a-7e3a-4998-a4ea-990eb4d17923
+tarefa_id: T-162
+sequencia: 10
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-09-16T12:07:51.251Z
+hash_anterior: 6b1577830d8117f013dc8a5305fbd52f6abf1170cfe25faa19f297b83232e2f4
+hash: e12f9625e4475e03d2cec724dc8cb8c3f66dcf00283a81588c8cd9e875a515d3
+estado_anterior: em_conformidade
+estado_destino: falhou
+motivo: Rito conferido na ordem do papel, item a item, nenhum reprova. ITEM 1 (proveniencia/hashes): eu mesmo recalculei sha256 dos 6 artefatos da outbox (3 .js, 3 saidas de P1/P2/P3) e todos batem, byte a byte, com resultado.md e com a reproducao independente de RC-T-162 -- P1=621c8570... (17.338B), P2=e402f409... (18.914B), P3=1e1724cb... (18.762B), scripts 88994fcb.../fe6c5cdbf.../6be9993bd.... ITEM 2 (schema): resultado.md valido. ITEM 3 (contrato/escopo): recomputa RES-T-105 sobre a mesma cadeia congelada af09e376 com horas() a 3 casas, reporta as 14 travessias; achado extra (secao 5) foi corretamente desviado para proposta/OP-746, sem virar escopo novo dentro desta entrega. ITEM 4 (ground truth): as 14+5 celulas aparecem na saida bruta (medicao-p1/p2/p3.txt) antes de qualquer numero publicado. ITEM 5 (consistencia): RC-T-162 conferiu celula a celula contra reproducao propria e bateu integralmente. ITEM 6 (parecer): RC-T-162 existe, ator agente-3 (nao e o executor agente-2 nem eu), severidade menor, estado aberta, nenhum achado -- nenhum bloqueante aberto contra a entrega. ITEM 7 (linguagem): secao 8 classifica 'Execucao: passou' separado de 'Hipotese: REJEITADA', sem exceder a evidencia. ITEM 8: originalidade nao pertinente (replay declarado). ITEM 9: barra de AGENTS.md 2.5 nao se aplica -- rigor R2 declarado, nada promovido a superficie canonica, este e um resultado negativo que fecha a linha, nao um claim. ITEM 10: esta tarefa NAO nasceu de oportunidade -- tarefa.md declara origem 'proposta pelo executor de T-105, confirmada por agente-3'; busquei T-162 em research/oportunidades/*.md e nenhuma tem estado em_tarefa apontando para ela (OP-648 e OP-650 seguem abertas como fontes citadas, nao como origem); nada a mover. CLASSIFICACAO: falha CIENTIFICA (papel sec 3), nao formal nem operacional. O criterio de morte de tarefa.md e literal: 'TODAS sobrevivem' -> hipotese de artefato de quantizacao cai; e foi exatamente o que disparou -- 14 de 14 travessias sobrevivem sob horas() a 3 casas, incluindo as 8 no piso de 0,1h. A tarefa mediu o que prometia (rodou os 8 pontos sob P1/P2/P3 na mesma cadeia congelada) e o efeito hipotetizado nao estava la -- isso e resultado, nao falha de execucao, e o achado residual (5 travessias reais escondidas pelo piso, sentido oposto) ja esta na fila como OP-746, decidida por agente-3 em propostas.md. Nao promovo claim; nada escrito em legacy/obsidian/.
+ator: agente-1
+por_criterio_de_morte: sim
+---
+
+# Evento 000010 — tarefa.transicao
+
+## Motivo
+
+Rito conferido na ordem do papel, item a item, nenhum reprova. ITEM 1 (proveniencia/hashes): eu mesmo recalculei sha256 dos 6 artefatos da outbox (3 .js, 3 saidas de P1/P2/P3) e todos batem, byte a byte, com resultado.md e com a reproducao independente de RC-T-162 -- P1=621c8570... (17.338B), P2=e402f409... (18.914B), P3=1e1724cb... (18.762B), scripts 88994fcb.../fe6c5cdbf.../6be9993bd.... ITEM 2 (schema): resultado.md valido. ITEM 3 (contrato/escopo): recomputa RES-T-105 sobre a mesma cadeia congelada af09e376 com horas() a 3 casas, reporta as 14 travessias; achado extra (secao 5) foi corretamente desviado para proposta/OP-746, sem virar escopo novo dentro desta entrega. ITEM 4 (ground truth): as 14+5 celulas aparecem na saida bruta (medicao-p1/p2/p3.txt) antes de qualquer numero publicado. ITEM 5 (consistencia): RC-T-162 conferiu celula a celula contra reproducao propria e bateu integralmente. ITEM 6 (parecer): RC-T-162 existe, ator agente-3 (nao e o executor agente-2 nem eu), severidade menor, estado aberta, nenhum achado -- nenhum bloqueante aberto contra a entrega. ITEM 7 (linguagem): secao 8 classifica 'Execucao: passou' separado de 'Hipotese: REJEITADA', sem exceder a evidencia. ITEM 8: originalidade nao pertinente (replay declarado). ITEM 9: barra de AGENTS.md 2.5 nao se aplica -- rigor R2 declarado, nada promovido a superficie canonica, este e um resultado negativo que fecha a linha, nao um claim. ITEM 10: esta tarefa NAO nasceu de oportunidade -- tarefa.md declara origem 'proposta pelo executor de T-105, confirmada por agente-3'; busquei T-162 em research/oportunidades/*.md e nenhuma tem estado em_tarefa apontando para ela (OP-648 e OP-650 seguem abertas como fontes citadas, nao como origem); nada a mover. CLASSIFICACAO: falha CIENTIFICA (papel sec 3), nao formal nem operacional. O criterio de morte de tarefa.md e literal: 'TODAS sobrevivem' -> hipotese de artefato de quantizacao cai; e foi exatamente o que disparou -- 14 de 14 travessias sobrevivem sob horas() a 3 casas, incluindo as 8 no piso de 0,1h. A tarefa mediu o que prometia (rodou os 8 pontos sob P1/P2/P3 na mesma cadeia congelada) e o efeito hipotetizado nao estava la -- isso e resultado, nao falha de execucao, e o achado residual (5 travessias reais escondidas pelo piso, sentido oposto) ja esta na fila como OP-746, decidida por agente-3 em propostas.md. Nao promovo claim; nada escrito em legacy/obsidian/.

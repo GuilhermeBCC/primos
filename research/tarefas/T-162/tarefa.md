@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-162
-estado_operacional: em_conformidade
+estado_operacional: falhou
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se as 14 travessias nao-top-1 sobreviverem TODAS sob 3 casas, a resolucao nao era a causa e a hipotese de artefato de quantizacao cai; se ZERO sobreviverem, a varredura de T-105 media o piso do instrumento e nao o fluxo, e o resultado dela tem de ser retratado. Qualquer um dos dois extremos e resposta; o que faz a tarefa falhar e nao conseguir rodar os oito pontos sob as duas resolucoes com a mesma entrada congelada.
 criado_em: 2026-09-07T02:56:10.975Z
-atualizado_em: 2026-09-16T11:57:05.038Z
+atualizado_em: 2026-09-16T12:07:51.251Z
 ---
 
 # T-162 — refazer a varredura de T-105 com horas() em 3 casas e medir quantas das 14 travessias sobrevivem

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-16
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 744.
+Total: 745.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -141,6 +141,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-742 | `defeito` | aberta | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-745 | `defeito` | aberta | — | revisao-critica de T-161 (RC-T-161), rodadas-antes.json e rodadas-depois.json | 2026-09-15 | [[research/oportunidades/OP-745-t-161-segundos-parede-de-medir-rodadas-js-varia-190x-entre-m]] |
 | OP-746 | `defeito` | aberta | — | T-162 | 2026-09-16 | [[research/oportunidades/OP-746-horas-a-1-casa-esconde-travessias-reais-em-vez-de-so-fabrica]] |
+| OP-747 | `defeito` | aberta | — | T-165, lease expirou 12:58-16:58Z (EXECUCAO_CLAIM_TTL_MS=4h), agente-3 tentou renovar as 22:50 e falhou (LEASE_EXPIRED), lease.js acquire reaped e agente-2 pegou o token novo as 22:49 e entregou as 22:50 sem reexecutar (evento 000007), conferindo sha256 dos artefatos ja escritos por agente-3 em vez de recomputar | 2026-09-16 | [[research/oportunidades/OP-747-claim-lease-de-executando-resultado-entregue-reap-sem-checar]] |
 
 ## Aceitas
 

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-163
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se sob mediana o conjunto que cruza for identico a `{top-1}` nos oito pontos, entao o resultado de T-105 e propriedade da FORMA e nao do fluxo, e a tarefa reporta isso como veredito. A tarefa falha se nao conseguir rodar os oito pontos sob mediana com a mesma cadeia congelada e o mesmo ground truth de `criada`.
 criado_em: 2026-09-07T02:56:10.997Z
-atualizado_em: 2026-09-07T02:56:10.997Z
+atualizado_em: 2026-09-16T11:41:08.228Z
 ---
 
 # T-163 — varredura completa dos oito pontos sob a forma MEDIANA, para fechar o que RES-T-105 declarou nao ter medido

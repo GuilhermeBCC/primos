@@ -1,16 +1,16 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-16T01:25:15.388Z",
-  "token": "3fadca3f-058f-4a7c-988e-de7eeebbe9ca",
+  "servida_em": "2026-09-16T11:41:34.447Z",
+  "token": "60c922e0-ccf5-4590-a321-710c1ea8eb1c",
   "ordem": {
     "tarefa": "T-162",
     "titulo": "refazer a varredura de T-105 com horas() em 3 casas e medir quantas das 14 travessias sobrevivem",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-162",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -91,13 +91,10 @@
       "de": 74,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    },
+    "lease_token": "abb57460-cf45-4e6d-82dc-35b2c5f943a8"
   },
   "recusadas": [
-    {
-      "id": "T-161",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
     {
       "id": "RC-T-155",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"

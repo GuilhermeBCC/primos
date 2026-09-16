@@ -1,0 +1,320 @@
+# T-105 — varredura de todos os estados nos oito pontos de RES-T-047 secao 4
+
+## 0.1 Proveniencia da entrada e do instrumento
+cadeia congelada .......... bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv
+  sha256 conferido ........ af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919
+  bytes ................... 57505
+  linhas .................. 1296
+  tarefas ................. 114
+  primeiro evento ......... 2026-08-11T20:57:50.063Z
+  ultimo evento ........... 2026-08-26T14:05:36.457Z
+replay.js (instrumento) ... bundle/arquivos/research/tarefas/T-106/outbox/codigo/replay.js
+  sha256 conferido ........ dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a
+
+## 0.2 Copia verbatim do instrumento, pelo extrator canonico
+(research/ferramentas/extrair-declaracao-js.js, congelado no bundle)
+  vazaoAsOf: bytes 2980 x 2980 — IDENTICOS
+  mediana: bytes 187 x 187 — IDENTICOS
+  horas = bytes 56 x 60 — DIVERGENTES
+  GRADE_W = bytes 41 x 41 — IDENTICOS
+
+## 1. Ground truth — o estado `criada` nos oito pontos
+
+### 1.1 Contra RES-T-047 secao 4 (horas / passagens / media_horas)
+
+| ponto | T | pub horas | obt horas | pub pass | obt pass | pub media | obt media | confere |
+|---|---|--:|--:|--:|--:|--:|--:|---|
+| 2026-08-12 | 2026-08-12T22:31:00Z | 193.5 | 193.425 | 34 | 34 | 5.7 | 5.689 | X.X |
+| 2026-08-13 | 2026-08-14T01:21:00Z | 543.9 | 543.946 | 34 | 34 | 16 | 15.998 | X.X |
+| 2026-08-14 | 2026-08-14T23:46:00Z | 785 | 784.96 | 41 | 41 | 19.1 | 19.145 | X.X |
+| 2026-08-15 | 2026-08-15T04:15:00Z | 808 | 807.96 | 41 | 41 | 19.7 | 19.706 | X.X |
+| 2026-08-16 | 2026-08-16T13:56:00Z | 975 | 974.963 | 52 | 52 | 18.7 | 18.749 | X.X |
+| 2026-08-18 | 2026-08-18T15:16:00Z | 1339.6 | 1339.589 | 64 | 64 | 20.9 | 20.931 | X.X |
+| 2026-08-19 | 2026-08-19T03:45:00Z | 1353.2 | 1353.15 | 68 | 68 | 19.9 | 19.899 | X.X |
+| 2026-08-19 (vivo) | 2026-08-19T23:21:00Z | 1359.2 | 1359.156 | 71 | 71 | 19.1 | 19.143 | X.X |
+
+celulas conferidas: 24 — iguais: 8 — divergentes: 16
+
+### 1.2 Contra RES-T-072 secao 6 (media_recente_horas em W=2d, n, r) — so `criada`
+
+| ponto | pub rec2d | obt rec2d | pub n | obt n | pub r | obt r | criada e top-1? | confere |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| 2026-08-12 | 9.6 | 9.644 | 20 | 20 | 1.68 | 1.7 | sim | X.X |
+| 2026-08-13 | 10.1 | 10.064 | 22 | 22 | 0.63 | 0.63 | sim | X.. |
+| 2026-08-14 | 41.8 | 41.841 | 14 | 14 | 2.19 | 2.19 | sim | X.. |
+| 2026-08-15 | 32 | 31.956 | 19 | 19 | 1.62 | 1.62 | sim | X.. |
+| 2026-08-16 | 26.9 | 26.912 | 22 | 22 | 1.44 | 1.44 | sim | X.. |
+| 2026-08-18 | 27.4 | 27.409 | 16 | 16 | 1.31 | 1.31 | sim | X.. |
+| 2026-08-19 | 20.7 | 20.734 | 18 | 18 | 1.04 | 1.04 | sim | X.. |
+| 2026-08-19 (vivo) | 14.8 | 14.761 | 18 | 18 | 0.77 | 0.77 | sim | X.. |
+
+celulas conferidas: 24 — iguais: 15 — divergentes: 9
+`criada` e o top-1 por soma vitalicia em 8 dos 8 pontos
+
+## 2. Varredura — todos os estados, nos oito pontos, limiar de producao
+(W = 2d, r >= 1.5, n >= 5; r = media_recente_horas / media_horas do MESMO estado)
+
+### 2026-08-12  —  T = 2026-08-12T22:31:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 193.425 | 34 | 5.689 | 20 | 9.644 | 1.7 | **SIM** | TOP-1 |
+| bloqueada | 14.264 | 12 | 1.189 | 12 | 1.189 | 1 | nao |  |
+| montando_contexto | 8.802 | 20 | 0.44 | 20 | 0.44 | 1 | nao |  |
+| resultado_entregue | 1.278 | 8 | 0.16 | 8 | 0.16 | 1 | nao |  |
+| contexto_pendente | 0.385 | 20 | 0.019 | 20 | 0.019 | 1 | nao |  |
+| reivindicada | 0.112 | 8 | 0.014 | 8 | 0.014 | 1 | nao |  |
+| executando | 0.003 | 8 | 0 | 8 | 0 | — | nao |  |
+| contexto_pronto | 0 | 8 | 0 | 8 | 0 | — | nao |  |
+| em_revisao | 0 | 8 | 0 | 8 | 0 | — | nao |  |
+
+conjunto que cruza: {criada}  —  top-1: criada  —  o top-1 cruza? sim
+
+### 2026-08-13  —  T = 2026-08-14T01:21:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 543.946 | 34 | 15.998 | 22 | 10.064 | 0.63 | nao | TOP-1 |
+| resultado_entregue | 22.424 | 9 | 2.492 | 9 | 2.492 | 1 | nao |  |
+| bloqueada | 14.465 | 13 | 1.113 | 13 | 1.113 | 1 | nao |  |
+| montando_contexto | 8.898 | 23 | 0.387 | 23 | 0.387 | 1 | nao |  |
+| contexto_pronto | 0.735 | 10 | 0.073 | 9 | 0.008 | 0.11 | nao |  |
+| contexto_pendente | 0.5 | 23 | 0.022 | 23 | 0.022 | 1 | nao |  |
+| em_revisao | 0.191 | 9 | 0.021 | 9 | 0.021 | 1 | nao |  |
+| reivindicada | 0.181 | 9 | 0.02 | 9 | 0.02 | 1 | nao |  |
+| executando | 0.076 | 9 | 0.008 | 9 | 0.008 | 1 | nao |  |
+
+conjunto que cruza: {vazio}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-14  —  T = 2026-08-14T23:46:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 784.96 | 41 | 19.145 | 14 | 41.841 | 2.19 | **SIM** | TOP-1 |
+| resultado_entregue | 33.482 | 14 | 2.392 | 6 | 5.367 | 2.24 | **SIM** |  |
+| bloqueada | 14.465 | 20 | 0.723 | 8 | 0.025 | 0.03 | nao |  |
+| montando_contexto | 9.253 | 35 | 0.264 | 15 | 0.03 | 0.11 | nao |  |
+| contexto_pronto | 2.67 | 15 | 0.178 | 6 | 0.43 | 2.42 | **SIM** |  |
+| em_conformidade | 2.569 | 5 | 0.514 | 5 | 0.514 | 1 | nao |  |
+| reivindicada | 2.312 | 14 | 0.165 | 6 | 0.367 | 2.22 | **SIM** |  |
+| contexto_pendente | 1.033 | 35 | 0.03 | 15 | 0.043 | 1.43 | nao |  |
+| em_revisao | 0.9 | 14 | 0.064 | 6 | 0.15 | 2.34 | **SIM** |  |
+| executando | 0.413 | 14 | 0.03 | 6 | 0.068 | 2.27 | **SIM** |  |
+
+conjunto que cruza: {criada, resultado_entregue, contexto_pronto, reivindicada, em_revisao, executando}  —  top-1: criada  —  o top-1 cruza? sim
+
+### 2026-08-15  —  T = 2026-08-15T04:15:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 807.96 | 41 | 19.706 | 19 | 31.956 | 1.62 | **SIM** | TOP-1 |
+| resultado_entregue | 37.25 | 15 | 2.483 | 7 | 5.139 | 2.07 | **SIM** |  |
+| bloqueada | 14.465 | 20 | 0.723 | 7 | 0 | 0 | nao |  |
+| montando_contexto | 12.428 | 41 | 0.303 | 19 | 0.189 | 0.62 | nao |  |
+| contexto_pronto | 7.772 | 21 | 0.37 | 6 | 0.441 | 1.19 | nao |  |
+| em_conformidade | 2.569 | 5 | 0.514 | 5 | 0.514 | 1 | nao |  |
+| reivindicada | 2.329 | 15 | 0.155 | 6 | 0.358 | 2.31 | **SIM** |  |
+| em_revisao | 1.265 | 15 | 0.084 | 6 | 0.15 | 1.79 | **SIM** |  |
+| contexto_pendente | 1.185 | 41 | 0.029 | 19 | 0.041 | 1.41 | nao |  |
+| executando | 0.702 | 15 | 0.047 | 6 | 0.104 | 2.21 | **SIM** |  |
+
+conjunto que cruza: {criada, resultado_entregue, reivindicada, em_revisao, executando}  —  top-1: criada  —  o top-1 cruza? sim
+
+### 2026-08-16  —  T = 2026-08-16T13:56:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 974.963 | 52 | 18.749 | 22 | 26.912 | 1.44 | nao | TOP-1 |
+| contexto_pronto | 95.54 | 26 | 3.675 | 12 | 5.917 | 1.61 | **SIM** |  |
+| em_revisao | 56.21 | 23 | 2.444 | 13 | 4.309 | 1.76 | **SIM** |  |
+| resultado_entregue | 50.147 | 23 | 2.18 | 12 | 1.529 | 0.7 | nao |  |
+| bloqueada | 14.861 | 21 | 0.708 | 7 | 0 | 0 | nao |  |
+| montando_contexto | 12.802 | 46 | 0.278 | 22 | 0.174 | 0.63 | nao |  |
+| em_conformidade | 6.627 | 12 | 0.552 | 10 | 0.622 | 1.13 | nao |  |
+| reivindicada | 2.803 | 23 | 0.122 | 11 | 0.048 | 0.39 | nao |  |
+| contexto_pendente | 1.856 | 46 | 0.04 | 22 | 0.059 | 1.48 | nao |  |
+| executando | 1.374 | 22 | 0.062 | 11 | 0.102 | 1.65 | **SIM** |  |
+
+conjunto que cruza: {contexto_pronto, em_revisao, executando}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-18  —  T = 2026-08-18T15:16:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 1339.589 | 64 | 20.931 | 16 | 27.409 | 1.31 | nao | TOP-1 |
+| bloqueada | 232.016 | 28 | 8.286 | 0 | — | — | nao |  |
+| contexto_pronto | 122.237 | 32 | 3.82 | 9 | 5.572 | 1.46 | nao |  |
+| contexto_pendente | 97.417 | 62 | 1.571 | 10 | 0.099 | 0.06 | nao |  |
+| resultado_entregue | 62.941 | 38 | 1.656 | 14 | 0.836 | 0.5 | nao |  |
+| em_revisao | 59.919 | 37 | 1.619 | 13 | 0.284 | 0.18 | nao |  |
+| em_conformidade | 34.426 | 23 | 1.497 | 12 | 2.351 | 1.57 | **SIM** |  |
+| montando_contexto | 31.841 | 56 | 0.569 | 10 | 1.904 | 3.35 | **SIM** |  |
+| reivindicada | 6.257 | 32 | 0.196 | 9 | 0.371 | 1.89 | **SIM** |  |
+| executando | 1.952 | 32 | 0.061 | 9 | 0.064 | 1.05 | nao |  |
+
+conjunto que cruza: {em_conformidade, montando_contexto, reivindicada}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-19  —  T = 2026-08-19T03:45:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 1353.15 | 68 | 19.899 | 18 | 20.734 | 1.04 | nao | TOP-1 |
+| bloqueada | 312.154 | 31 | 10.069 | 3 | 23.71 | 2.35 | nao |  |
+| contexto_pendente | 219.35 | 71 | 3.089 | 12 | 4.064 | 1.32 | nao |  |
+| contexto_pronto | 125.287 | 37 | 3.386 | 10 | 0.6 | 0.18 | nao |  |
+| resultado_entregue | 66.584 | 43 | 1.548 | 13 | 0.661 | 0.43 | nao |  |
+| em_revisao | 61.417 | 42 | 1.462 | 12 | 0.308 | 0.21 | nao |  |
+| em_conformidade | 36.197 | 26 | 1.392 | 8 | 0.784 | 0.56 | nao |  |
+| montando_contexto | 32.56 | 61 | 0.534 | 13 | 1.509 | 2.83 | **SIM** |  |
+| reivindicada | 11.975 | 37 | 0.324 | 10 | 0.821 | 2.53 | **SIM** |  |
+| executando | 1.964 | 37 | 0.053 | 10 | 0.058 | 1.09 | nao |  |
+
+conjunto que cruza: {montando_contexto, reivindicada}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-19 (vivo)  —  T = 2026-08-19T23:21:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 1359.156 | 71 | 19.143 | 18 | 14.761 | 0.77 | nao | TOP-1 |
+| contexto_pendente | 475.641 | 82 | 5.801 | 17 | 8.303 | 1.43 | nao |  |
+| bloqueada | 406.706 | 35 | 11.62 | 12 | 30.44 | 2.62 | **SIM** |  |
+| contexto_pronto | 135.058 | 42 | 3.216 | 14 | 1.114 | 0.35 | nao |  |
+| resultado_entregue | 71.371 | 49 | 1.457 | 19 | 0.704 | 0.48 | nao |  |
+| em_revisao | 63.386 | 48 | 1.321 | 18 | 0.315 | 0.24 | nao |  |
+| em_conformidade | 48.541 | 29 | 1.674 | 11 | 1.719 | 1.03 | nao |  |
+| montando_contexto | 33.31 | 67 | 0.497 | 17 | 0.107 | 0.22 | nao |  |
+| reivindicada | 12.923 | 42 | 0.308 | 15 | 0.611 | 1.98 | **SIM** |  |
+| executando | 1.981 | 42 | 0.047 | 15 | 0.04 | 0.85 | nao |  |
+
+conjunto que cruza: {bloqueada, reivindicada}  —  top-1: criada  —  o top-1 cruza? nao
+
+## 3. Criterio de morte
+
+Pre-registrado em tarefa.md: "Se o conjunto de estados que cruza o limiar for identico ao
+top-1 nos oito pontos, a varredura nao acrescenta informacao e a tarefa falhou."
+
+| ponto | conjunto que cruza | tamanho | top-1 | conjunto == {top-1}? |
+|---|---|--:|---|---|
+| 2026-08-12 | {criada} | 1 | criada | SIM |
+| 2026-08-13 | {vazio} | 0 | criada | NAO |
+| 2026-08-14 | {criada, resultado_entregue, contexto_pronto, reivindicada, em_revisao, executando} | 6 | criada | NAO |
+| 2026-08-15 | {criada, resultado_entregue, reivindicada, em_revisao, executando} | 5 | criada | NAO |
+| 2026-08-16 | {contexto_pronto, em_revisao, executando} | 3 | criada | NAO |
+| 2026-08-18 | {em_conformidade, montando_contexto, reivindicada} | 3 | criada | NAO |
+| 2026-08-19 | {montando_contexto, reivindicada} | 2 | criada | NAO |
+| 2026-08-19 (vivo) | {bloqueada, reivindicada} | 2 | criada | NAO |
+
+pontos em que o conjunto e identico ao top-1: 1 de 8
+veredito do criterio de morte: NAO FALHOU (a varredura acrescenta informacao em pelo menos um ponto)
+
+Contagem auxiliar, que o criterio nao pede mas a leitura exige:
+  pontos com conjunto VAZIO ......................... 1 (2026-08-13)
+  pontos em que o TOP-1 nao cruza mas outro cruza ... 4 (2026-08-16, 2026-08-18, 2026-08-19, 2026-08-19 (vivo))
+  pontos em que so o top-1 cruza .................... 1 (2026-08-12)
+  estados NAO-top-1 que cruzam, por ponto ........... 0 / 0 / 5 / 4 / 3 / 3 / 2 / 2  (soma 19)
+  estados distintos invisiveis ao alarme atual ...... {resultado_entregue, contexto_pronto, reivindicada, em_revisao, executando, em_conformidade, montando_contexto, bloqueada}
+
+## 4. Controle shuffle — 30 seeds, sobre a varredura inteira
+
+Embaralha QUAL `dt` pertence a cada instante de fechamento, DENTRO de cada estado,
+preservando a marginal dos `dt` e o conjunto de instantes. Mede `k` = quantos estados
+cruzam o limiar naquele ponto. Mesmo controle de RES-T-072 secao 7, agora sobre a lista
+inteira de estados em vez de so o top-1.
+
+| ponto | k real | media k shuffle | sigma | min | max | k real acima das 30? |
+|---|--:|--:|--:|--:|--:|---|
+| 2026-08-12 | 1 | 1.00 | 0.00 | 1 | 1 | nao |
+| 2026-08-13 | 0 | 0.00 | 0.00 | 0 | 0 | nao |
+| 2026-08-14 | 6 | 2.00 | 1.15 | 0 | 4 | SIM |
+| 2026-08-15 | 5 | 1.47 | 0.96 | 0 | 4 | SIM |
+| 2026-08-16 | 3 | 1.33 | 0.94 | 0 | 3 | nao |
+| 2026-08-18 | 3 | 1.23 | 0.96 | 0 | 4 | nao |
+| 2026-08-19 | 2 | 1.70 | 1.35 | 0 | 4 | nao |
+| 2026-08-19 (vivo) | 2 | 1.33 | 0.94 | 0 | 3 | nao |
+
+M = 30 realizacoes; percentil extremo resolvivel = 1 - 1/30 = p96.7.
+Nada aqui sustenta afirmacao a p99.
+
+### 4.1 Distribuicao bruta de k por ponto (as 30 realizacoes)
+  2026-08-12          k=1:30
+  2026-08-13          k=0:30
+  2026-08-14          k=0:3  k=1:8  k=2:8  k=3:8  k=4:3
+  2026-08-15          k=0:3  k=1:15  k=2:9  k=3:1  k=4:2
+  2026-08-16          k=0:7  k=1:9  k=2:11  k=3:3
+  2026-08-18          k=0:7  k=1:12  k=2:9  k=3:1  k=4:1
+  2026-08-19          k=0:6  k=1:10  k=2:6  k=3:3  k=4:5
+  2026-08-19 (vivo)   k=0:6  k=1:12  k=2:8  k=3:4
+
+## 5. Deteccao automatica de anomalia
+
+### 5.1 Razao explosiva por denominador pequeno
+(estados que cruzam com media_horas <= 1h: a razao pode ser artefato do piso de 0,1h de horas())
+  2026-08-14: contexto_pronto media_horas=0.178 rec2d=0.43 r=2.42 n=6
+  2026-08-14: reivindicada media_horas=0.165 rec2d=0.367 r=2.22 n=6
+  2026-08-14: em_revisao media_horas=0.064 rec2d=0.15 r=2.34 n=6
+  2026-08-14: executando media_horas=0.03 rec2d=0.068 r=2.27 n=6
+  2026-08-15: reivindicada media_horas=0.155 rec2d=0.358 r=2.31 n=6
+  2026-08-15: em_revisao media_horas=0.084 rec2d=0.15 r=1.79 n=6
+  2026-08-15: executando media_horas=0.047 rec2d=0.104 r=2.21 n=6
+  2026-08-16: executando media_horas=0.062 rec2d=0.102 r=1.65 n=11
+  2026-08-18: montando_contexto media_horas=0.569 rec2d=1.904 r=3.35 n=10
+  2026-08-18: reivindicada media_horas=0.196 rec2d=0.371 r=1.89 n=9
+  2026-08-19: montando_contexto media_horas=0.534 rec2d=1.509 r=2.83 n=13
+  2026-08-19: reivindicada media_horas=0.324 rec2d=0.821 r=2.53 n=10
+  2026-08-19 (vivo): reivindicada media_horas=0.308 rec2d=0.611 r=1.98 n=15
+
+### 5.2 Identidade do top-1 ao longo dos oito pontos
+  sequencia: criada / criada / criada / criada / criada / criada / criada / criada
+  trocas dentro dos oito pontos: 0
+
+### 5.3 Estados presentes por ponto
+  2026-08-12          9 estados: criada, bloqueada, montando_contexto, resultado_entregue, contexto_pendente, reivindicada, executando, contexto_pronto, em_revisao
+  2026-08-13          9 estados: criada, resultado_entregue, bloqueada, montando_contexto, contexto_pronto, contexto_pendente, em_revisao, reivindicada, executando
+  2026-08-14          10 estados: criada, resultado_entregue, bloqueada, montando_contexto, contexto_pronto, em_conformidade, reivindicada, contexto_pendente, em_revisao, executando
+  2026-08-15          10 estados: criada, resultado_entregue, bloqueada, montando_contexto, contexto_pronto, em_conformidade, reivindicada, em_revisao, contexto_pendente, executando
+  2026-08-16          10 estados: criada, contexto_pronto, em_revisao, resultado_entregue, bloqueada, montando_contexto, em_conformidade, reivindicada, contexto_pendente, executando
+  2026-08-18          10 estados: criada, bloqueada, contexto_pronto, contexto_pendente, resultado_entregue, em_revisao, em_conformidade, montando_contexto, reivindicada, executando
+  2026-08-19          10 estados: criada, bloqueada, contexto_pendente, contexto_pronto, resultado_entregue, em_revisao, em_conformidade, montando_contexto, reivindicada, executando
+  2026-08-19 (vivo)   10 estados: criada, contexto_pendente, bloqueada, contexto_pronto, resultado_entregue, em_revisao, em_conformidade, montando_contexto, reivindicada, executando
+
+### 5.4 Forma da grandeza (RC-T-072 achado 1): media contra mediana, so nos estados que cruzam
+| ponto | estado | rec2d media | rec2d mediana | r(media) | r(mediana) | cruza sob mediana? |
+|---|---|--:|--:|--:|--:|---|
+| 2026-08-12 | criada | 9.644 | 8.544 | 1.7 | 1.5 | sim |
+| 2026-08-14 | criada | 41.841 | 48.397 | 2.19 | 2.53 | sim |
+| 2026-08-14 | resultado_entregue | 5.367 | 0.732 | 2.24 | 0.31 | nao |
+| 2026-08-14 | contexto_pronto | 0.43 | 0.22 | 2.42 | 1.24 | nao |
+| 2026-08-14 | reivindicada | 0.367 | 0.074 | 2.22 | 0.45 | nao |
+| 2026-08-14 | em_revisao | 0.15 | 0.158 | 2.34 | 2.47 | sim |
+| 2026-08-14 | executando | 0.068 | 0.072 | 2.27 | 2.4 | sim |
+| 2026-08-15 | criada | 31.956 | 43.346 | 1.62 | 2.2 | sim |
+| 2026-08-15 | resultado_entregue | 5.139 | 1.154 | 2.07 | 0.46 | nao |
+| 2026-08-15 | reivindicada | 0.358 | 0.067 | 2.31 | 0.43 | nao |
+| 2026-08-15 | em_revisao | 0.15 | 0.158 | 1.79 | 1.88 | sim |
+| 2026-08-15 | executando | 0.104 | 0.079 | 2.21 | 1.68 | sim |
+| 2026-08-16 | contexto_pronto | 5.917 | 5.094 | 1.61 | 1.39 | nao |
+| 2026-08-16 | em_revisao | 4.309 | 0.168 | 1.76 | 0.07 | nao |
+| 2026-08-16 | executando | 0.102 | 0.08 | 1.65 | 1.29 | nao |
+| 2026-08-18 | em_conformidade | 2.351 | 1.109 | 1.57 | 0.74 | nao |
+| 2026-08-18 | montando_contexto | 1.904 | 0.069 | 3.35 | 0.12 | nao |
+| 2026-08-18 | reivindicada | 0.371 | 0.163 | 1.89 | 0.83 | nao |
+| 2026-08-19 | montando_contexto | 1.509 | 0.11 | 2.83 | 0.21 | nao |
+| 2026-08-19 | reivindicada | 0.821 | 0.171 | 2.53 | 0.53 | nao |
+| 2026-08-19 (vivo) | bloqueada | 30.44 | 24.892 | 2.62 | 2.14 | sim |
+| 2026-08-19 (vivo) | reivindicada | 0.611 | 0.174 | 1.98 | 0.56 | nao |
+
+### 5.5 `criada` (o top-1) sob as duas formas, nos oito pontos
+Existe para que a leitura de 8.2 do resultado nao dependa de extrapolacao: se RC-T-072
+achado 1 for resolvido a favor da mediana, e este `r` que decide se o top-1 passa a cruzar
+nos pontos em que hoje nao cruza.
+| ponto | media_h | rec2d media | r(media) | rec2d mediana | r(mediana) | cruza(media) | cruza(mediana) |
+|---|--:|--:|--:|--:|--:|---|---|
+| 2026-08-12 | 5.689 | 9.644 | 1.7 | 8.544 | 1.5 | SIM | SIM |
+| 2026-08-13 | 15.998 | 10.064 | 0.63 | 8.544 | 0.53 | nao | nao |
+| 2026-08-14 | 19.145 | 41.841 | 2.19 | 48.397 | 2.53 | SIM | SIM |
+| 2026-08-15 | 19.706 | 31.956 | 1.62 | 43.346 | 2.2 | SIM | SIM |
+| 2026-08-16 | 18.749 | 26.912 | 1.44 | 30.888 | 1.65 | nao | SIM |
+| 2026-08-18 | 20.931 | 27.409 | 1.31 | 28.888 | 1.38 | nao | nao |
+| 2026-08-19 | 19.899 | 20.734 | 1.04 | 16.539 | 0.83 | nao | nao |
+| 2026-08-19 (vivo) | 19.143 | 14.761 | 0.77 | 6.905 | 0.36 | nao | nao |
+

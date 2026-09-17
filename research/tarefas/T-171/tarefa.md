@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-171
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se, depois de instalado, uma divergencia deliberada plantada em uma das tres listas NAO fizer `validar.js` reprovar; ou se o par reprovar a arvore intacta.
 criado_em: 2026-09-07T21:05:21.462Z
-atualizado_em: 2026-09-07T21:05:21.462Z
+atualizado_em: 2026-09-17T18:40:06.053Z
 ---
 
 # T-171 — par norma-vs-codigo para a lista de estados de oportunidade

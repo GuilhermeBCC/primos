@@ -755,6 +755,33 @@ function validateNormVsCode(projectRoot, issues) {
       if (papel && !papeisReais.has(papel.trim()) && !papeisAposentados.has(papel.trim())) issues.push(`research/tarefas/${dir}/tarefa.md: papel '${papel.trim()}' nao tem arquivo em governanca/papeis/`);
     }
   }
+
+  // Par 6 — o enum de `estado` de OPORTUNIDADE no schema contra OPPORTUNITY_STATES (a copia
+  // de codigo que valida cada arquivo, em `validateOpportunity`) e contra STATES de
+  // `oportunidades.js` (a lista que a CLI usa para criar e mutar oportunidades). Os Pares 1-5
+  // ja cobriam estado de tarefa, papeis e classe; nenhum cobria estado de OPORTUNIDADE, e foi
+  // exatamente essa ausencia que deixou `DEC-006` secao 4 contar "4 pontos" enquanto o
+  // inventario de `T-170` achava dezoito superficies, sem nada acusar a divergencia (`T-171`).
+  const schemaOportunidade = ler("research/schemas/oportunidade.schema.md");
+  if (schemaOportunidade) {
+    const enumEstado = enumeracaoDe(schemaOportunidade, "estado:");
+    if (enumEstado) {
+      const { STATES: estadosCodigoOportunidades } = require("./oportunidades.js");
+      const naNorma = new Set(enumEstado);
+      const todos = new Set([...naNorma, ...OPPORTUNITY_STATES, ...estadosCodigoOportunidades]);
+      for (const estado of todos) {
+        const emNorma = naNorma.has(estado);
+        const emValidar = OPPORTUNITY_STATES.has(estado);
+        const emOportunidades = estadosCodigoOportunidades.has(estado);
+        if (emNorma && emValidar && emOportunidades) continue;
+        const ausenteDe = [];
+        if (!emNorma) ausenteDe.push("schema (research/schemas/oportunidade.schema.md)");
+        if (!emValidar) ausenteDe.push("OPPORTUNITY_STATES (validar.js)");
+        if (!emOportunidades) ausenteDe.push("STATES (oportunidades.js)");
+        issues.push(`estado de oportunidade '${estado}' ausente de: ${ausenteDe.join(", ")}`);
+      }
+    }
+  }
 }
 
 function validateResearch(projectRoot) {

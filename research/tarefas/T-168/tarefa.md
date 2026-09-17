@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-168
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se, sobre as 25 grades, os intervalos das inclinacoes medidas dos `W` com `m = 4` e dos com `m = 5` **se sobrepuserem**, ou se a mediana do desvio absoluto contra a constante prevista passar de `0,02` (o dobro do maior desvio medido em `S19`, que foi `0,0159` em `W = 1`), entao a coincidencia de `S19` nao generaliza, a forma fechada nao esta estabelecida, e a tarefa **falha** — e o registro dessa falha e o argumento de que a linearidade e propriedade da grade e nao da maquinaria.
 criado_em: 2026-09-07T18:26:21.228Z
-atualizado_em: 2026-09-16T23:31:04.941Z
+atualizado_em: 2026-09-17T16:17:22.721Z
 ---
 
 # T-168 — fechar a forma da deriva de `m25` em `A` contra a constante de estatistica de ordem, sobre a grade inteira e nao so…

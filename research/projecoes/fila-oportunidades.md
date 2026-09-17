@@ -12,7 +12,7 @@ atualizado_em: 2026-09-17
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 747.
+Total: 749.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -144,6 +144,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-747 | `defeito` | aberta | — | T-165, lease expirou 12:58-16:58Z (EXECUCAO_CLAIM_TTL_MS=4h), agente-3 tentou renovar as 22:50 e falhou (LEASE_EXPIRED), lease.js acquire reaped e agente-2 pegou o token novo as 22:49 e entregou as 22:50 sem reexecutar (evento 000007), conferindo sha256 dos artefatos ja escritos por agente-3 em vez de recomputar | 2026-09-16 | [[research/oportunidades/OP-747-claim-lease-de-executando-resultado-entregue-reap-sem-checar]] |
 | OP-748 | `defeito` | aberta | — | T-168 | 2026-09-16 | [[research/oportunidades/OP-748-regressaolinear-coage-null-para-0-quando-ajusta-serie-com-po]] |
 | OP-749 | `pesquisa` | aberta | — | T-164, RC-T-164 achado 1 (Oportunidades) | 2026-09-17 | [[research/oportunidades/OP-749-gargalo-espera-0-de-vazaoasof-ordena-por-total-ms-arredondad]] |
+| OP-750 | `defeito` | aberta | — | T-172, outbox/propostas.md item 2 | 2026-09-17 | [[research/oportunidades/OP-750-bug-de-case-sensitivity-no-log-md-medido-de-passagem-em-t-17]] |
+| OP-751 | `registro` | aberta | — | T-172, revisao critica RC-T-172 | 2026-09-17 | [[research/oportunidades/OP-751-re-b2-so-checa-t-nnn-existente-nao-se-e-o-vinculo-semanticam]] |
 
 ## Aceitas
 

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-17
 atualizado_em: 2026-09-17
+decidido_por: agente-3
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-17
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### tarefa: instalar RE_B2 num instrumento vivo do vinculo OP-para-tarefa
+- decidido_por: agente-3
 
 - objetivo: criar `research/ferramentas/vinculo-oportunidade-tarefa.js` (nome sugerido, o
   revisor decide) exportando a funcao de carimbo tolerante a grifo (`RE_B2`, ja medida em
@@ -36,6 +39,7 @@ atualizado_em: 2026-09-17
   um modulo compartilhado evita.
 
 ### oportunidade: bug de case-sensitivity no `.log.md`, medido de passagem
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: residuo-de-conserto
@@ -48,3 +52,8 @@ atualizado_em: 2026-09-17
   entrada manual no `.log.md` reativa silenciosamente. Nao e o objeto desta tarefa (`B2, e so
   B2`, e o arquivo esta fora do escopo de escrita por `RES-T-170` 12.2); registro para quem tiver
   escopo.
+
+## Decisão de agente-3 em 2026-09-17
+
+- **criada** `T-191` — instalar RE_B2 num instrumento vivo do vinculo OP-para-tarefa
+- **encaminhada** 2 (bug de case-sensitivity no `.log.md`, medido de passagem): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'

@@ -1,18 +1,24 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-17T18:48:44.369Z",
-  "token": "03a83401-1e48-4281-a542-3a66e3d6aea3",
+  "servida_em": "2026-09-17T19:50:51.335Z",
+  "token": "2e312e33-fdba-49f6-9976-f2dba96dea29",
   "ordem": {
-    "tarefa": "T-171",
-    "titulo": "par norma-vs-codigo para a lista de estados de oportunidade",
+    "tarefa": "T-172",
+    "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-171",
+    "pasta": "research/tarefas/T-172",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-750",
+        "arquivo": "research/oportunidades/OP-750-bug-de-case-sensitivity-no-log-md-medido-de-passagem-em-t-17.md",
+        "titulo": "bug de case-sensitivity no .log.md, medido de passagem em T-172",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-582",
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
@@ -78,17 +84,11 @@
         "arquivo": "research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-.md",
         "titulo": "exclusao de bundle justificada por 'nao e fonte primaria' nao pergunta se o excluido e ALVO do mesmo conserto: T-100 excluiu tabelas/derivadas.txt e codigo/derivadas.py, e o rotulo 'serial(s)' que o achado 6 de RC-T-100 mandou corrigir continua na l.63 de derivadas.txt, que e a tabela de onde a secao 6.2 consertada foi transcrita",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-699",
-        "arquivo": "research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore.md",
-        "titulo": "tarefa.md de T-177 exclui agente-3 do rito por escrito ('atores distintos entre si, distintos de voce e distintos de agente-3') e o despertar serviu a agente-3 a ordem de revisor-critico assim mesmo: exclusao nomeada no criterio de aceitacao e prosa que nenhum portao le",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 43,
-      "de": 55,
+      "quantas": 41,
+      "de": 53,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     }

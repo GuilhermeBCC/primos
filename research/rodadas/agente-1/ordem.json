@@ -1,18 +1,24 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-17T19:05:27.454Z",
-  "token": "9f58196e-45d1-4910-afcd-f66678ee6c5d",
+  "servida_em": "2026-09-17T20:05:35.543Z",
+  "token": "361a909a-3426-47dd-a832-02b6d6ee45fd",
   "ordem": {
-    "tarefa": "T-171",
-    "titulo": "par norma-vs-codigo para a lista de estados de oportunidade",
+    "tarefa": "T-172",
+    "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-171",
+    "pasta": "research/tarefas/T-172",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-1",
     "oportunidades": [
+      {
+        "id": "OP-750",
+        "arquivo": "research/oportunidades/OP-750-bug-de-case-sensitivity-no-log-md-medido-de-passagem-em-t-17.md",
+        "titulo": "bug de case-sensitivity no .log.md, medido de passagem em T-172",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-599",
         "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
@@ -78,22 +84,16 @@
         "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
         "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-587",
-        "arquivo": "research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-.md",
-        "titulo": "motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 38,
-      "de": 50,
+      "quantas": 35,
+      "de": 47,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "lease_veredito_token": "e98de829-9627-47ed-80d7-ce679246f485",
-    "lease_veredito_expira_em": "2026-09-17T20:05:27.449Z"
+    "lease_veredito_token": "6049adfd-63ff-467e-a23d-3ac050785a81",
+    "lease_veredito_expira_em": "2026-09-17T21:05:35.539Z"
   },
   "recusadas": []
 }

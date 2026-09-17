@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-172
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se o alcance medido depois do conserto for menor que 29 de 29 nos pares hoje conhecidos, ou se a regex nova casar tarefa inexistente em qualquer documento do acervo.
 criado_em: 2026-09-07T21:05:21.481Z
-atualizado_em: 2026-09-17T19:56:01.840Z
+atualizado_em: 2026-09-17T20:10:42.913Z
 ---
 
 # T-172 — conserto zero do vinculo OP-para-tarefa (B2, e so B2)

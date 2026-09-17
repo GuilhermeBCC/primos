@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-169
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o `argmin` de `f19` cair em `k` diferente em dois ou mais dos quatro conjuntos, ou se o desvio-padrao de `f19` entre os quatro conjuntos no degrau de maior desvio for maior que a profundidade `0,0075` que `RES-T-121` sec. 3.1 mede, entao mais conjuntos **nao** localizam o minimo de `f19` e a tarefa **falha** — e o registro dessa falha e o argumento de que o problema nao e o numero de conjuntos e sim o numero de seeds por conjunto.
 criado_em: 2026-09-07T18:26:21.258Z
-atualizado_em: 2026-09-07T18:26:21.258Z
+atualizado_em: 2026-09-16T23:56:52.263Z
 ---
 
 # T-169 — medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos…

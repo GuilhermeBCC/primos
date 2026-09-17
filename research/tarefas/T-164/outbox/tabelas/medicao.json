@@ -1,0 +1,252 @@
+{
+  "gt1_cadeia_eventos": {
+    "sha256_obtido": "9366cc84dbbc6210081f7bc01d463b70e0b3bc6710d1bb6ffc6371331b17f8bd",
+    "sha256_esperado": "9366cc84dbbc6210081f7bc01d463b70e0b3bc6710d1bb6ffc6371331b17f8bd",
+    "bate": true,
+    "nLinhas": 101,
+    "nEventos": 836
+  },
+  "gt2_reproducao_tabela_original": [
+    {
+      "w": 3,
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_obtida": [
+        3.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      "serie_esperada": [
+        3.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      "bate": true
+    },
+    {
+      "w": 5,
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_obtida": [
+        7.8,
+        1.8,
+        1.6,
+        0.1,
+        0.1
+      ],
+      "serie_esperada": [
+        7.8,
+        1.8,
+        1.6,
+        0.1,
+        0.1
+      ],
+      "bate": true
+    },
+    {
+      "w": 7,
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_obtida": [
+        10.2,
+        5.3,
+        2.3,
+        0.1,
+        0.1
+      ],
+      "serie_esperada": [
+        10.2,
+        5.3,
+        2.3,
+        0.1,
+        0.1
+      ],
+      "bate": true
+    },
+    {
+      "w": 10,
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_obtida": [
+        8.5,
+        5.4,
+        5.7,
+        0.1,
+        0.1
+      ],
+      "serie_esperada": [
+        8.5,
+        5.4,
+        5.7,
+        0.1,
+        0.1
+      ],
+      "bate": true
+    }
+  ],
+  "gt3_copia_aditiva_bate_com_original": {
+    "falhas": 0,
+    "total_conferido": 20
+  },
+  "resultado_por_w": {
+    "3": {
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_arredondada_ref": [
+        3.9,
+        0.9,
+        0.9,
+        0.1,
+        0.1
+      ],
+      "serie_exata_horas": [
+        3.923973888888889,
+        0.9009545833333333,
+        0.9072011111111111,
+        0.123325,
+        0.08211972222222222
+      ],
+      "p25_exato": 0.123325,
+      "p75_exato": 0.9072011111111111,
+      "Q_exato": 7.3561817239903595,
+      "p25_ref": 0.1,
+      "p75_ref": 0.9,
+      "Q_ref": 9
+    },
+    "5": {
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_arredondada_ref": [
+        7.8,
+        1.8,
+        1.6,
+        0.1,
+        0.1
+      ],
+      "serie_exata_horas": [
+        7.837749583333333,
+        1.8082958333333334,
+        1.5982694444444445,
+        0.1344452777777778,
+        0.1468848611111111
+      ],
+      "p25_exato": 0.1468848611111111,
+      "p75_exato": 1.8082958333333334,
+      "Q_exato": 12.310974865990087,
+      "p25_ref": 0.1,
+      "p75_ref": 1.8,
+      "Q_ref": 18
+    },
+    "7": {
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_arredondada_ref": [
+        10.2,
+        5.3,
+        2.3,
+        0.1,
+        0.1
+      ],
+      "serie_exata_horas": [
+        10.214149027777777,
+        5.280706944444445,
+        2.325582916666667,
+        0.12777,
+        0.13387736111111112
+      ],
+      "p25_exato": 0.13387736111111112,
+      "p75_exato": 5.280706944444445,
+      "Q_exato": 39.4443608733947,
+      "p25_ref": 0.1,
+      "p75_ref": 5.3,
+      "Q_ref": 53
+    },
+    "10": {
+      "gargalo_por_instante": [
+        "criada",
+        "criada",
+        "criada",
+        "contexto_pendente",
+        "contexto_pendente"
+      ],
+      "serie_arredondada_ref": [
+        8.5,
+        5.4,
+        5.7,
+        0.1,
+        0.1
+      ],
+      "serie_exata_horas": [
+        8.544498888888889,
+        5.388402777777777,
+        5.6821625,
+        0.09864527777777778,
+        0.09788916666666667
+      ],
+      "p25_exato": 0.09864527777777778,
+      "p75_exato": 5.6821625,
+      "Q_exato": 57.60197171120991,
+      "p25_ref": 0.1,
+      "p75_ref": 5.7,
+      "Q_ref": 57
+    }
+  },
+  "Q_exato_por_w": {
+    "3": 7.3561817239903595,
+    "5": 12.310974865990087,
+    "7": 39.4443608733947,
+    "10": 57.60197171120991
+  },
+  "postos_exatos": {
+    "3": 4,
+    "5": 3,
+    "7": 2,
+    "10": 1
+  },
+  "vetor_de_postos_exato": "4,3,2,1",
+  "vetor_de_postos_referencia": "4,3,2,1",
+  "postos_preservados": true,
+  "argmax_exato": "10d",
+  "argmax_referencia": "10d",
+  "argmax_preservado": true,
+  "criterio_de_morte_disparou": true
+}

@@ -601,6 +601,48 @@ function ultimoBloqueio(tarefasRoot, tarefaId) {
     && evento.payload?.estado_destino === "bloqueada") || null;
 }
 
+// DEC-008 §2 item 2 / T-174 E1: onde a frente e declarada. Formato minimo que o seletor le --
+// front matter com `tarefa: T-NNN` e `lab: LAB-...`, mais campos livres que o seletor ignora
+// (pergunta, evidencia, atores elegiveis: sao para leitura humana, nao para a maquina de
+// selecao). Resolvido contra `root` pela MESMA convencao de `congelamentoPesquisaAtivo` logo
+// abaixo -- subindo de `research/tarefas` para `research/` -- para que um root de teste isole
+// a fixture sem tocar `research/governanca/` viva. So o dono escreve este arquivo (governanca
+// protegida); esta funcao nunca cria nem edita, so le.
+//
+// Ausencia do arquivo e o comportamento anterior: nenhuma frente, nenhum aviso -- e o caso
+// comum enquanto o piloto nao roda. Arquivo ILEGIVEL (front matter malformado, encoding
+// quebrado) tambem vira "sem frente", mas com aviso em `console.error`: diferente da
+// ausencia, um arquivo presente e quebrado e um erro de quem escreveu (so o dono), e
+// silencia-lo esconderia esse erro do proximo `despertar`. Tarefa ausente ou mal-formada no
+// front matter cai no mesmo "sem frente" silencioso -- o chamador confere existencia na raiz
+// contra o inventario que ja tem em maos.
+function frenteAdmitida(root) {
+  const arquivo = path.join(path.dirname(path.resolve(PROJECT_ROOT, root)), "governanca", "piloto-frente-admitida.md");
+  if (!fs.existsSync(arquivo)) return null;
+  let metadata;
+  try {
+    ({ metadata } = parseMarkdownFile(arquivo));
+  } catch (erro) {
+    console.error(`[DESPERTAR] piloto-frente-admitida.md ilegivel, seguindo sem frente: ${erro.message}`);
+    return null;
+  }
+  const tarefa = String(metadata?.tarefa || "").trim();
+  if (!/^T-\d+$/.test(tarefa)) return null;
+  const lab = metadata?.lab ? String(metadata.lab).trim() : null;
+  return { tarefa, lab };
+}
+
+// E2 bullet 4 (T-174): rastro exato de rondas servidas a frente, para o DEC-008 §2 item 3 nao
+// depender so da heuristica de `contar-rondas.js`. Vive DENTRO do diretorio da tarefa da
+// frente -- nunca um arquivo fora dele, que e a restricao "nada de estado global" do item 1 e
+// do criterio de morte 7 desta tarefa.
+function registrarPiloto(dir, registro) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.appendFileSync(path.join(dir, "piloto.jsonl"), `${JSON.stringify({ ...registro, hora: new Date().toISOString() })}\n`, "utf8");
+  } catch { /* telemetria: nunca deve impedir a ordem de sair */ }
+}
+
 function congelamentoPesquisaAtivo(tarefasRoot) {
   const base = path.join(path.dirname(path.resolve(PROJECT_ROOT, tarefasRoot)), "oportunidades");
   if (!fs.existsSync(base)) return false;
@@ -809,6 +851,85 @@ function servirBloqueada(root, ator, recusadas, { tarefa: b, causa, freio = null
   };
 }
 
+// DEC-008 §2 item 1 / T-174 E2: a etapa elegivel da frente, servida antes de TODAS as faixas.
+// Devolve `null` quando a frente nao tem etapa elegivel para este ator -- e ai o chamador
+// registra a recusa e segue para a escada atual, sem nenhuma alteracao nela (nem nesta
+// funcao nem em `selecionar`: nao ha contador de vez nem alternancia, so a mesma regra
+// aplicada de novo a cada despertar).
+//
+// Nao ha ramo proprio para os nove estados do array `PRIORIDADE`: a chamada recursiva a
+// `selecionar` com `tarefa` fixo reaproveita a MESMA filtragem que o modo vinculado de
+// subator ja faz -- separacao, lease, esgotamento, congelamento, parecer ja escrito --, sem
+// duplicar nenhuma guarda. Bloqueio e terminal ganham ramo proprio porque o modo vinculado
+// devolve `ordem: null` para os dois, pelo comentario que fica logo antes do bloco
+// `if (tarefaAlvo) {...}` mais abaixo ("nao procura substituto, lab, bloqueio ou
+// oportunidade") -- exatamente a insuficiencia que a revisao adversarial da proposta mediu
+// nos achados B2 e M1.
+function servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, options) {
+  const dirFrente = path.resolve(PROJECT_ROOT, root, tarefaFrente.id);
+
+  if (TERMINAL.has(tarefaFrente.status)) {
+    if (!frente.lab) {
+      registrarRecusa(dirFrente, ator, tarefaFrente.status);
+      recusadas.push({ id: tarefaFrente.id, motivo: `frente terminal em '${tarefaFrente.status}' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel` });
+      return null;
+    }
+    const lab = lerLabs().find((l) => l.id === frente.lab);
+    if (!lab) {
+      registrarRecusa(dirFrente, ator, tarefaFrente.status);
+      recusadas.push({ id: frente.lab, motivo: `lab '${frente.lab}' da frente nao encontrado; sem etapa elegivel` });
+      return null;
+    }
+    const ordem = {
+      tarefa: tarefaFrente.id,
+      lab: lab.id,
+      titulo: `dirigir ${lab.id}: decisao de continuidade do piloto de frente cientifica (${tarefaFrente.id} terminal)`,
+      papel: "diretor",
+      arquivo_do_papel: arquivoDePapel("diretor"),
+      pasta: path.dirname(lab.arquivo),
+      estado_atual: lab.estado_lab,
+      proximo_estado: null,
+      frente: true,
+      // Servida "mesmo que o lab tenha outras tarefas vivas" (E2): ao contrario da faixa
+      // generica de lab orfao, esta nao passa por `semTarefaViva` -- a frente e servida pela
+      // decisao de continuidade do piloto, nao pela ausencia de outro trabalho no lab.
+      porque: `${tarefaFrente.id}, tarefa da frente admitida, terminou em '${tarefaFrente.status}'; esta e a decisao de continuidade do piloto (DEC-008 §2 item 1), servida antes de todas as faixas enquanto o arquivo da frente existir`,
+      ator,
+    };
+    registrarPiloto(dirFrente, { ator, estado: tarefaFrente.status, papel: ordem.papel });
+    return { ordem, recusadas };
+  }
+
+  if (tarefaFrente.status === "bloqueada") {
+    // `mapaPareceres` omitido (null): a frente bloqueada e caso raro dentro de uma rodada, e
+    // `bloqueadasElegiveis`/`causaDoBloqueio` ja tem o caminho de leitura direta para quando
+    // nao ha mapa pronto (comentario acima de `causaDoBloqueio`). Nao vale hoisting so por
+    // isto: a escada normal continua com sua propria varredura preguicosa, sem mudanca.
+    const elegiveis = bloqueadasElegiveis(root, ator, [tarefaFrente], recusadas);
+    if (!elegiveis.length) {
+      // `bloqueadasElegiveis` ja registrou o motivo em `recusadas` (ator produziu o proprio
+      // bloqueio, ou OP-378). Falta so a persistencia em tentativas.jsonl, que ela nao faz.
+      registrarRecusa(dirFrente, ator, tarefaFrente.status);
+      return null;
+    }
+    const resultado = servirBloqueada(root, ator, recusadas, elegiveis[0]);
+    resultado.ordem.frente = true;
+    registrarPiloto(dirFrente, { ator, estado: tarefaFrente.status, papel: resultado.ordem.papel });
+    return resultado;
+  }
+
+  const resultado = selecionar(root, ator, { ...options, tarefa: tarefaFrente.id });
+  if (!resultado.ordem) {
+    for (const r of resultado.recusadas) if (!recusadas.includes(r)) recusadas.push(r);
+    registrarRecusa(dirFrente, ator, tarefaFrente.status);
+    return null;
+  }
+  resultado.ordem.frente = true;
+  registrarPiloto(dirFrente, { ator, estado: resultado.ordem.estado_atual, papel: resultado.ordem.papel });
+  for (const r of resultado.recusadas) if (!recusadas.includes(r)) recusadas.push(r);
+  return { ordem: resultado.ordem, recusadas };
+}
+
 // Z-045 (OP-566, ordem do dono em 2026-09-02): o degrau que faltava.
 //
 // Medido: 14 das 18 tarefas em `bloqueada` estao presas por parecer de merito `bloqueante` ainda
@@ -955,6 +1076,22 @@ function selecionar(root, ator, options = {}) {
   // cunhagem. Alvo inexistente falha como diagnostico, sem cair silenciosamente na fila geral.
   if (tarefaAlvo && !todas.length) {
     return { ordem: null, recusadas: [{ id: tarefaAlvo, motivo: "tarefa vinculada ao subator nao existe nesta raiz" }] };
+  }
+
+  // DEC-008 §2 item 1 / T-174: a etapa elegivel da frente admitida vem antes de TUDO,
+  // inclusive da zeladoria -- excecao unica registrada em `DESPERTAR.md` §4. Fora do modo
+  // vinculado de subator (`tarefaAlvo`): esse modo ja serve uma tarefa fixa por outro motivo
+  // (esgotamento, DESPERTAR.md §5.6), e a chamada recursiva que `servirEtapaDaFrente` faz
+  // usaria o mesmo mecanismo para outra tarefa -- as duas nao se combinam nesta decisao.
+  // `todas`, nao `inventario`: uma frente cuja tarefa acabou de perder uma corrida de
+  // reserva (OP-112, `excluirTarefas`) nao deve ser re-oferecida na mesma chamada.
+  if (!tarefaAlvo) {
+    const frente = frenteAdmitida(root);
+    const tarefaFrente = frente && todas.find((t) => t.id === frente.tarefa);
+    if (tarefaFrente) {
+      const servida = servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, options);
+      if (servida) return servida;
+    }
   }
 
   // ZELADORIA, e ela vem ANTES de tudo — inclusive de entrega esperando revisao. A posicao
@@ -1728,4 +1865,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, RODADA_TTL_MS, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, diretorioDaRodada, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, RODADA_TTL_MS, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, diretorioDaRodada, frenteAdmitida, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };

@@ -52,6 +52,18 @@ function carregarCadeiaCongeladaLocal() {
   return { cadeias: [...porId.values()], sha, bytes: Buffer.byteLength(corpo), linhas: corpo.trim().split("\n").length };
 }
 
+/* ------------------------------- interface ------------------------------- */
+// Para quem quiser reproduzir ou estender esta medicao a outra estatistica de `quatro()`
+// (fneg, m25, med25 — ver Instrucoes sec. 11 desta entrega): o carregador de CSV proprio (que
+// contorna o path.resolve de COD-T-124, ver o comentario no topo deste arquivo) e as duas
+// constantes de proveniencia. `main()` fica sob a guarda: importar este arquivo NAO dispara a
+// medicao nem escreve em stdout.
+module.exports = {
+  carregarCadeiaCongeladaLocal, sha256,
+  COD_T124_PATH, CADEIA_CSV, SHA_COD_T124, SHA_CADEIA, PROFUNDIDADE_RES_T121_SEC31,
+  main,
+};
+
 function main() {
   const out = [];
   out.push("# T-169 — saida bruta de medir-f19-quatro-conjuntos.js");
@@ -180,4 +192,4 @@ function main() {
   console.log(out.join("\n"));
 }
 
-main();
+if (require.main === module) main();

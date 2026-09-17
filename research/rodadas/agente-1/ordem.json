@@ -1,16 +1,17 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-17T17:05:25.555Z",
-  "token": "48c894ef-6054-4fab-97c6-bafeb9b5460d",
+  "servida_em": "2026-09-17T18:05:26.547Z",
+  "token": "54509e1e-26a9-412a-b7d4-400e58dd3779",
   "ordem": {
-    "tarefa": "T-163",
-    "titulo": "varredura completa dos oito pontos sob a forma MEDIANA, para fechar o que RES-T-105 declarou nao ter medido",
+    "tarefa": "T-169",
+    "titulo": "medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-163",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-169",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "retomada_montagem_em": "2026-09-17T18:05:25.998Z",
+    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -91,8 +92,7 @@
       "de": 75,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "lease_token": "a6068d67-b78f-4783-8d5f-be0f5a78446c"
+    }
   },
   "recusadas": [
     {

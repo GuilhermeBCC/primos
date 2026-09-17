@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-17T18:25:24.323Z",
-  "token": "d501e2ae-8724-4e0f-b3e5-477c402411ca",
+  "servida_em": "2026-09-17T19:25:16.536Z",
+  "token": "bb4d4696-02db-40e0-994f-15aff2a5911d",
   "ordem": {
-    "tarefa": "T-171",
-    "titulo": "par norma-vs-codigo para a lista de estados de oportunidade",
+    "tarefa": "T-172",
+    "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-171",
+    "pasta": "research/tarefas/T-172",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
@@ -87,8 +87,8 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 73,
-      "de": 85,
+      "quantas": 63,
+      "de": 75,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }

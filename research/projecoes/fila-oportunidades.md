@@ -12,7 +12,7 @@ atualizado_em: 2026-09-17
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 750.
+Total: 751.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -147,6 +147,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-750 | `defeito` | aberta | — | T-172, outbox/propostas.md item 2 | 2026-09-17 | [[research/oportunidades/OP-750-bug-de-case-sensitivity-no-log-md-medido-de-passagem-em-t-17]] |
 | OP-751 | `registro` | aberta | — | T-172, revisao critica RC-T-172 | 2026-09-17 | [[research/oportunidades/OP-751-re-b2-so-checa-t-nnn-existente-nao-se-e-o-vinculo-semanticam]] |
 | OP-752 | `defeito` | aberta | — | T-172, revisao de integracao (agente-1) | 2026-09-17 | [[research/oportunidades/OP-752-re-b2-ja-casa-vinculo-semanticamente-errado-no-acervo-de-hoj]] |
+| OP-753 | `defeito` | aberta | — | T-178 (montagem por agente-2) | 2026-09-17 | [[research/oportunidades/OP-753-montar-contexto-js-plan-so-segue-wikilink-e-t-178-nomeia-rev]] |
 
 ## Aceitas
 

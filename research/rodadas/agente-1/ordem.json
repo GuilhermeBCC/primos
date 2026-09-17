@@ -1,99 +1,135 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-17T20:05:35.543Z",
-  "token": "361a909a-3426-47dd-a832-02b6d6ee45fd",
+  "servida_em": "2026-09-17T23:36:09.858Z",
+  "token": "992a00e4-f530-4e0f-ad70-f1d8ae369242",
   "ordem": {
-    "tarefa": "T-172",
-    "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-172",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-169",
+    "titulo": "medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos…",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-169",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-750",
-        "arquivo": "research/oportunidades/OP-750-bug-de-case-sensitivity-no-log-md-medido-de-passagem-em-t-17.md",
-        "titulo": "bug de case-sensitivity no .log.md, medido de passagem em T-172",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-599",
-        "arquivo": "research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
-        "titulo": "instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao",
+        "id": "OP-522",
+        "arquivo": "research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente.md",
+        "titulo": "ninguem contou quantos pares (grade, W) tem medianaN exatamente no piso 10 de C1, onde um evento decide a admissibilidade",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-600",
-        "arquivo": "research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage.md",
-        "titulo": "o merge 0867f6fa ja integrou a classificacao das 547 linhagens junto com a entrega de T-133, e a decisao que OP-543 pede ao integrador ja foi tomada por omissao",
+        "id": "OP-578",
+        "arquivo": "research/oportunidades/OP-578-os-dois-achados-menores-de-rc-t-141-r2-ficam-abertos-com-t-1.md",
+        "titulo": "os dois achados menores de RC-T-141-r2 ficam abertos com T-141 concluida e perdem rota: o 1.582 da secao 3 e 1.584 pela aspa que a propria entrega documenta, e a ambiguidade e 19 de 43 por arquivo e nao 20 de 44 por token",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-640",
-        "arquivo": "research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1.md",
-        "titulo": "digest de outbox/propostas.md publicado em RES-T-108 secao 13 (28baa5fe...1574d) nao confere hoje (da7f88f8...92bc43) porque propor.js confirmar escreveu decidido_por/decididas no mesmo arquivo depois da entrega; os outros 3 pinos da secao 13 conferem, entao o integrador ve divergencia sem poder distinguir adulteracao de anotacao do proprio fluxo",
+        "id": "OP-593",
+        "arquivo": "research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u.md",
+        "titulo": "C-090 esta CONFIRMED em R3 por evidencia_computacional, e o unico artefato que ele cita (generate_plots.py) nao existe no repositorio; os geradores de OP-591 regeneram o resultado e podem consertar o claim em vez de competir com ele",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-657",
-        "arquivo": "research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu.md",
-        "titulo": "git status --porcelain nao prova 'arquivo nao tocado' nesta maquina: o autocommit varre o trabalho em curso e derrota a prova do ramo (c) de T-143 e toda conferencia de rito feita por git status",
+        "id": "OP-597",
+        "arquivo": "research/oportunidades/OP-597-metade-do-controle-discriminante-de-op-591-e-vazia-p-placar-.md",
+        "titulo": "metade do controle discriminante de OP-591 e vazia: P(placar de /2 igual a zero em k=3) = 0,64 sob o nulo, medido por Monte Carlo de 400.000 sorteios e por integracao analitica da medida de atribuicao",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-679",
-        "arquivo": "research/oportunidades/OP-679-nenhuma-guarda-confere-que-entrega-remontada-continue-coeren.md",
-        "titulo": "nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro",
+        "id": "OP-605",
+        "arquivo": "research/oportunidades/OP-605-quantas-afirmacoes-de-ausencia-do-acervo-dependem-de-i-com-f.md",
+        "titulo": "quantas afirmacoes de ausencia do acervo dependem de -i com -F: o numero continua desconhecido depois de T-150 (denominador medido foi o bundle, nao o acervo)",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-683",
-        "arquivo": "research/oportunidades/OP-683-t-100-outbox-resultado-md-declara-atualizado-em-2026-08-26-m.md",
-        "titulo": "T-100/outbox/resultado.md declara atualizado_em 2026-08-26 mas foi editado em 2026-09-01 e 2026-09-08 (26174 B -> 29097 B), e resultado.log.md tem uma unica entrada cujo digest_depois 3684aca30ecf e o da versao ANTERIOR ao conserto de 2026-09-08: quem reconstruir a versao corrente pelo historico recebe a pre-conserto",
+        "id": "OP-606",
+        "arquivo": "research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar.md",
+        "titulo": "reconferir o hit do motor com um segundo matcher e descartar em silencio o que ele nao casa produz ausencia atestada falsa: 5 casos medidos em busca-literal.js de T-150",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-727",
-        "arquivo": "research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n.md",
-        "titulo": "RC-T-077-r8 declara que resolveu RC-T-077-r2 e RC-T-077-r5 na propria rodada, e os dois seguem estado aberta no disco, sem entrada de resolucao no historico .log.md: o revisao-critica.js resolver nao foi executado, e quem ler a lista de pareceres abertos de T-077 pelo corpo de r8 contara dois a menos",
+        "id": "OP-608",
+        "arquivo": "research/oportunidades/OP-608-rag-piloto-js-e-indexar-corpus-js-so-tem-rebuild-completo-o-.md",
+        "titulo": "rag-piloto.js e indexar-corpus.js so tem rebuild completo: o indice nasce desatualizado e nao ha caminho incremental",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-734",
-        "arquivo": "research/oportunidades/OP-734-t-077-evento-000060-declara-sha256-790c23db-para-outbox-resu.md",
-        "titulo": "T-077 evento 000060 declara sha256 790c23db para outbox/resultado.md apos a 9a passagem e o arquivo commitado tem sha256 4616be6a, divergencia que nenhuma ferramenta nem parecer confere",
+        "id": "OP-609",
+        "arquivo": "research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js.md",
+        "titulo": "montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-741",
-        "arquivo": "research/oportunidades/OP-741-bundle-de-t-153-monta-sem-o-anexo-com-a-redacao-pronta-de-ag.md",
-        "titulo": "bundle de T-153 monta sem o anexo com a redacao pronta de AGENTS.md par.2.10 que as proprias instrucoes da tarefa citam como 'anexo abaixo', texto que so existe em T-150/outbox/propostas.md e nunca foi copiado para o bundle nem para tarefa.md",
+        "id": "OP-610",
+        "arquivo": "research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus.md",
+        "titulo": "a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-576",
-        "arquivo": "research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md",
-        "titulo": "a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-611",
+        "arquivo": "research/oportunidades/OP-611-o-padrao-refiltrar-saida-de-motor-externo-por-matcher-propri.md",
+        "titulo": "o padrao 'refiltrar saida de motor externo por matcher proprio' nao foi varrido no repositorio: e o ramo 3 do criterio de morte de OP-606 e continua sem medicao",
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-582",
-        "arquivo": "research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md",
-        "titulo": "faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-616",
+        "arquivo": "research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o.md",
+        "titulo": "conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-622",
+        "arquivo": "research/oportunidades/OP-622-constante-de-conferencia-exportada-e-nunca-lida-atravessa-5-.md",
+        "titulo": "constante de conferencia exportada e nunca lida atravessa 5 reentregas e 3 pareceres sem ser notada: COM_PISO_RESOLUCAO (as 11 grades transcritas de RES-T-116 sec 7.1) e declarada como dado de entrada de uma predicao em medir-resolucao-horas.js:256, exportada em :864, e lida por nenhum caminho de codigo; o teste de mecanismo de P-A que ela existia para servir nunca foi escrito",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 35,
-      "de": 47,
+      "quantas": 66,
+      "de": 78,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     },
-    "lease_veredito_token": "6049adfd-63ff-467e-a23d-3ac050785a81",
-    "lease_veredito_expira_em": "2026-09-17T21:05:35.539Z"
+    "lease_token": "2bcc010f-9b8a-4296-8a81-f057a4d8c57b"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-072",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-082",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-105",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-140",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-150",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-153",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

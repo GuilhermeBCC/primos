@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-17T19:25:16.536Z",
-  "token": "bb4d4696-02db-40e0-994f-15aff2a5911d",
+  "servida_em": "2026-09-17T23:36:10.731Z",
+  "token": "6bf994e8-81b1-49e5-b509-ee273826d2ae",
   "ordem": {
-    "tarefa": "T-172",
-    "titulo": "conserto zero do vinculo OP-para-tarefa (B2, e so B2)",
+    "tarefa": "T-178",
+    "titulo": "o gate de tautologia confere p nao-primo e nao confere se o teorema provado e o enunciado oficial do problema mirado…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-172",
+    "pasta": "research/tarefas/T-178",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
@@ -87,8 +87,8 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 63,
-      "de": 75,
+      "quantas": 68,
+      "de": 80,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     }
@@ -145,6 +145,62 @@
     {
       "id": "T-169",
       "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-174",
+      "motivo": "reserva de 'contexto_pendente' recusada (INVALID_TRANSITION): contexto_pendente -> contexto_pendente nao permitido."
+    },
+    {
+      "id": "T-169",
+      "motivo": "lease viva ate 2026-09-18T00:36:09.836Z (owner agente-1)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-076",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-092",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-104",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-119",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-124",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-127",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-139",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-142",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

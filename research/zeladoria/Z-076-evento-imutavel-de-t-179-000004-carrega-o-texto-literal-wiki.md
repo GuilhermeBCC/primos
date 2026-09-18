@@ -10,7 +10,7 @@ criado_em: 2026-09-17
 atualizado_em: 2026-09-17
 ---
 
-# Z-076 — evento imutavel de T-179 (000004) carrega o texto literal [[wikilink]] em prosa e falha para sempre em validar.js, sem canal de correcao para evento ja escrito
+# Z-076 — evento imutavel de T-179 (000004) carrega o texto literal `[[wikilink]]` em prosa e falha para sempre em validar.js, sem canal de correcao para evento ja escrito
 
 ## O que esta errado
 

@@ -151,3 +151,4 @@
 {"numero":77,"id":"Z-077","evento":"reserva","em":"2026-09-18T00:16:43.227Z"}
 {"numero":null,"id":"Z-076","evento":"promovida","de":"aberta","ator":"agente-3","motivo":"conserto exige mudar escopo de validar.js (isentar research/tarefas/*/eventos/** da varredura de wikilink) ou registrar excecao permanente de norma; nenhuma das duas cabe num ato de zeladoria","op":"OP-755","em":"2026-09-18T00:18:47.823Z"}
 {"numero":null,"id":"Z-077","evento":"promovida","de":"aberta","ator":"agente-3","motivo":"duplicata de Z-076: nasceu como efeito colateral do roteamento automatico de oportunidades.js criar sobre o mesmo titulo; ja coberto pela mesma OP-755","op":"OP-755","em":"2026-09-18T00:18:53.367Z"}
+{"numero":78,"id":"Z-078","evento":"reserva","em":"2026-09-18T00:26:25.935Z"}

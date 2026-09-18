@@ -11,12 +11,12 @@ atualizado_em: 2026-09-17
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-078 | `despertar.js` | os ramos bloqueada e terminal de servirEtapaDaFrente (despertar.js) nao respeitam congelamentoPesquisaAtivo (OP-378) |
 
 ## Fechadas: 77
 

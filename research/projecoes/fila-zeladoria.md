@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+criado_em: 2026-09-17
+atualizado_em: 2026-09-17
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-076 | `validar.js` | evento imutavel de T-179 (000004) carrega o texto literal [[wikilink]] em prosa e falha para sempre em validar.js, sem canal de correcao para evento ja escrito |
 
 ## Fechadas: 75
 

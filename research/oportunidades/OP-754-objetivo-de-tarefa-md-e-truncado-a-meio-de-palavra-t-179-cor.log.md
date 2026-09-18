@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor.md
+criado_em: 2026-09-17
+atualizado_em: 2026-09-17
+---
+
+# Histórico — OP-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-17 | sistema | T-179 (montagem por agente-1) | criacao | achado em T-179 (montagem por agente-1): objetivo de tarefa.md e truncado a meio de palavra: T-179 corta o enunciado falseavel em 'a pa', a ferramenta que gerou a tarefa perde o resto da medicao | 7a5c097ee6cd |
+| 2 | 2026-09-17 | agente-1 | T-179 (montagem) | correcao | corpo preenchido pelo criador logo apos oportunidades.js criar (a ferramenta nao aceita corpo por flag e pede preenchimento manual antes da triagem): Oportunidade, Por que vale, Custo estimado, Criterio de morte e Busca de duplicata, com a linha exata (planejar.js:371) que faz o corte cego em 400 caracteres | 8357288881ed |

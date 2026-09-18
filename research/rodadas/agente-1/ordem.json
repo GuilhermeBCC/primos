@@ -1,16 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-17T23:36:09.858Z",
-  "token": "992a00e4-f530-4e0f-ad70-f1d8ae369242",
+  "servida_em": "2026-09-18T00:05:01.764Z",
+  "token": "f4e363f6-f57e-4657-aebd-9bf88ff3c3bd",
   "ordem": {
-    "tarefa": "T-169",
-    "titulo": "medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos…",
+    "tarefa": "T-179",
+    "titulo": "nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote git, sem hash ancorado, sem deposito…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-169",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-179",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -87,14 +87,17 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 66,
-      "de": 78,
+      "quantas": 67,
+      "de": 79,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "lease_token": "2bcc010f-9b8a-4296-8a81-f057a4d8c57b"
+    }
   },
   "recusadas": [
+    {
+      "id": "T-169",
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
@@ -130,6 +133,10 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-174",
+      "motivo": "montagem em curso por agente-3 desde 2026-09-18T00:04:01.808Z; agente-1 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

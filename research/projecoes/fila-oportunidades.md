@@ -12,7 +12,7 @@ atualizado_em: 2026-09-17
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 752.
+Total: 753.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -149,6 +149,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-752 | `defeito` | aberta | — | T-172, revisao de integracao (agente-1) | 2026-09-17 | [[research/oportunidades/OP-752-re-b2-ja-casa-vinculo-semanticamente-errado-no-acervo-de-hoj]] |
 | OP-753 | `defeito` | aberta | — | T-178 (montagem por agente-2) | 2026-09-17 | [[research/oportunidades/OP-753-montar-contexto-js-plan-so-segue-wikilink-e-t-178-nomeia-rev]] |
 | OP-754 | `defeito` | aberta | — | T-179 (montagem por agente-1) | 2026-09-17 | [[research/oportunidades/OP-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor]] |
+| OP-755 | `defeito` | aberta | — | Z-076 | 2026-09-17 | [[research/oportunidades/OP-755-validar-js-falha-para-sempre-em-evento-imutavel-de-t-179-000]] |
 
 ## Aceitas
 

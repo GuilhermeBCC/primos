@@ -11,15 +11,14 @@ atualizado_em: 2026-09-17
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-076 | `validar.js` | evento imutavel de T-179 (000004) carrega o texto literal `[[wikilink]]` em prosa e falha para sempre em validar.js, sem canal de correcao para evento ja escrito |
-| Z-077 | `validar.js` | validar.js falha para sempre em evento imutavel de T-179 (000004) por conter o texto literal [[wikilink]] em prosa, sem excecao de escopo para eventos historicos |
+| — | — | *fila zerada* |
 
-## Fechadas: 75
+## Fechadas: 77
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -100,3 +99,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-073 | resolvida | — |
 | Z-074 | promovida | `OP-743` |
 | Z-075 | promovida | `OP-743` |
+| Z-076 | promovida | `OP-755` |
+| Z-077 | promovida | `OP-755` |

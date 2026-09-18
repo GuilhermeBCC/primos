@@ -3,9 +3,11 @@ id: Z-076
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: validar.js
 origem: T-179 (montagem por agente-1)
+ator_fechamento: agente-3
+op: OP-755
 criado_em: 2026-09-17
 atualizado_em: 2026-09-17
 ---

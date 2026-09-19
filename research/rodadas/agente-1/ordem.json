@@ -1,142 +1,27 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-18T00:05:01.764Z",
-  "token": "f4e363f6-f57e-4657-aebd-9bf88ff3c3bd",
+  "servida_em": "2026-09-19T15:38:25.290Z",
+  "token": "582b338c-6b2a-46c4-bd96-19c2afd24185",
   "ordem": {
-    "tarefa": "T-179",
-    "titulo": "nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote git, sem hash ancorado, sem deposito…",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-179",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
-    "ator": "agente-1",
-    "oportunidades": [
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-522",
-        "arquivo": "research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente.md",
-        "titulo": "ninguem contou quantos pares (grade, W) tem medianaN exatamente no piso 10 de C1, onde um evento decide a admissibilidade",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-578",
-        "arquivo": "research/oportunidades/OP-578-os-dois-achados-menores-de-rc-t-141-r2-ficam-abertos-com-t-1.md",
-        "titulo": "os dois achados menores de RC-T-141-r2 ficam abertos com T-141 concluida e perdem rota: o 1.582 da secao 3 e 1.584 pela aspa que a propria entrega documenta, e a ambiguidade e 19 de 43 por arquivo e nao 20 de 44 por token",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-593",
-        "arquivo": "research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u.md",
-        "titulo": "C-090 esta CONFIRMED em R3 por evidencia_computacional, e o unico artefato que ele cita (generate_plots.py) nao existe no repositorio; os geradores de OP-591 regeneram o resultado e podem consertar o claim em vez de competir com ele",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-597",
-        "arquivo": "research/oportunidades/OP-597-metade-do-controle-discriminante-de-op-591-e-vazia-p-placar-.md",
-        "titulo": "metade do controle discriminante de OP-591 e vazia: P(placar de /2 igual a zero em k=3) = 0,64 sob o nulo, medido por Monte Carlo de 400.000 sorteios e por integracao analitica da medida de atribuicao",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-605",
-        "arquivo": "research/oportunidades/OP-605-quantas-afirmacoes-de-ausencia-do-acervo-dependem-de-i-com-f.md",
-        "titulo": "quantas afirmacoes de ausencia do acervo dependem de -i com -F: o numero continua desconhecido depois de T-150 (denominador medido foi o bundle, nao o acervo)",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-606",
-        "arquivo": "research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar.md",
-        "titulo": "reconferir o hit do motor com um segundo matcher e descartar em silencio o que ele nao casa produz ausencia atestada falsa: 5 casos medidos em busca-literal.js de T-150",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-608",
-        "arquivo": "research/oportunidades/OP-608-rag-piloto-js-e-indexar-corpus-js-so-tem-rebuild-completo-o-.md",
-        "titulo": "rag-piloto.js e indexar-corpus.js so tem rebuild completo: o indice nasce desatualizado e nao ha caminho incremental",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-609",
-        "arquivo": "research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js.md",
-        "titulo": "montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-610",
-        "arquivo": "research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus.md",
-        "titulo": "a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-611",
-        "arquivo": "research/oportunidades/OP-611-o-padrao-refiltrar-saida-de-motor-externo-por-matcher-propri.md",
-        "titulo": "o padrao 'refiltrar saida de motor externo por matcher proprio' nao foi varrido no repositorio: e o ramo 3 do criterio de morte de OP-606 e continua sem medicao",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-616",
-        "arquivo": "research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o.md",
-        "titulo": "conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-622",
-        "arquivo": "research/oportunidades/OP-622-constante-de-conferencia-exportada-e-nunca-lida-atravessa-5-.md",
-        "titulo": "constante de conferencia exportada e nunca lida atravessa 5 reentregas e 3 pareceres sem ser notada: COM_PISO_RESOLUCAO (as 11 grades transcritas de RES-T-116 sec 7.1) e declarada como dado de entrada de uma predicao em medir-resolucao-horas.js:256, exportada em :864, e lida por nenhum caminho de codigo; o teste de mecanismo de P-A que ela existia para servir nunca foi escrito",
-        "porque": "papel_alvo declarado"
+        "id": "Z-078",
+        "alvo": "despertar.js",
+        "arquivo": "research/zeladoria/Z-078-os-ramos-bloqueada-e-terminal-de-serviretapadafrente-despert.md"
       }
     ],
-    "oportunidades_omitidas": {
-      "quantas": 67,
-      "de": 79,
-      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    "ator": "agente-1",
+    "lease_zeladoria_token": "641da048-41a6-4f5a-a092-db34f0b174a0",
+    "lease_zeladoria_expira_em": "2026-09-19T16:38:25.287Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 641da048-41a6-4f5a-a092-db34f0b174a0"
   },
-  "recusadas": [
-    {
-      "id": "T-169",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-072",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-082",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-105",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-140",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-150",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-153",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-174",
-      "motivo": "montagem em curso por agente-3 desde 2026-09-18T00:04:01.808Z; agente-1 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
-    }
-  ]
+  "recusadas": []
 }

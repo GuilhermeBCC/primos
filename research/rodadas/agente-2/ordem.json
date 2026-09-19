@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-18T00:26:36.139Z",
-  "token": "a8d25a03-a20e-4dd0-9510-640e0162abf5",
+  "servida_em": "2026-09-19T15:38:42.549Z",
+  "token": "2d22ce7d-60d5-4c8e-b571-7de66f7bf441",
   "ordem": {
-    "tarefa": "T-174",
-    "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global",
+    "tarefa": "T-169",
+    "titulo": "medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos…",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-174",
+    "pasta": "research/tarefas/T-169",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
@@ -87,11 +87,16 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 50,
-      "de": 62,
+      "quantas": 42,
+      "de": 54,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-1.; seguindo para a proxima faixa"
+    }
+  ]
 }

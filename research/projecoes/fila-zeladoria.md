@@ -3,22 +3,22 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-17
-atualizado_em: 2026-09-17
+criado_em: 2026-09-19
+atualizado_em: 2026-09-19
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-078 | `despertar.js` | os ramos bloqueada e terminal de servirEtapaDaFrente (despertar.js) nao respeitam congelamentoPesquisaAtivo (OP-378) |
+| — | — | *fila zerada* |
 
-## Fechadas: 77
+## Fechadas: 78
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -101,3 +101,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-075 | promovida | `OP-743` |
 | Z-076 | promovida | `OP-755` |
 | Z-077 | promovida | `OP-755` |
+| Z-078 | promovida | `OP-756` |

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-182
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a saida reexecutada nao reproduzir o excesso de divisibilidade da Fase 2 (1.40 e 0.60, cada um dentro de mais ou menos 0.02, para os mesmos q ate 199) ou se nenhum dos dois pares de K_crit da saida de 15/mai sair do programa; nos dois casos a saida de maio nao e saida deste programa, e o dossie de C-020 perde a unica evidencia que cita
 criado_em: 2026-09-10T19:29:55.303Z
-atualizado_em: 2026-09-10T19:29:55.303Z
+atualizado_em: 2026-09-19T15:48:10.208Z
 ---
 
 # T-182 — reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit…

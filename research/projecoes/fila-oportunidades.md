@@ -12,7 +12,7 @@ atualizado_em: 2026-09-19
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 754.
+Total: 755.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -151,6 +151,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-754 | `defeito` | aberta | — | T-179 (montagem por agente-1) | 2026-09-17 | [[research/oportunidades/OP-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor]] |
 | OP-755 | `defeito` | aberta | — | Z-076 | 2026-09-17 | [[research/oportunidades/OP-755-validar-js-falha-para-sempre-em-evento-imutavel-de-t-179-000]] |
 | OP-756 | `defeito` | aberta | — | Z-078 (zeladoria, agente-1); T-174 outbox/resultado.md 'Interacao com congelamentoPesquisaAtivo nao testada' e propostas.md confirmada por agente-2 | 2026-09-19 | [[research/oportunidades/OP-756-decidir-se-a-frente-admitida-dec-008-fura-o-congelamento-de-]] |
+| OP-757 | `defeito` | aberta | — | T-174 devolvida por agente-1 em 2026-09-19 | 2026-09-19 | [[research/oportunidades/OP-757-criterio-de-morte-item-2-de-t-174-todo-teste-novo-de-e3-repr]] |
 
 ## Aceitas
 

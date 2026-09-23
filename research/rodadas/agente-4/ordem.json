@@ -1,0 +1,20 @@
+{
+  "ator": "agente-4",
+  "servida_em": "2026-09-23T23:54:12.828Z",
+  "token": "db3796f5-b762-43c7-a687-745f28d3ac06",
+  "ordem": {
+    "tarefa": "T-184",
+    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-184",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "agente-4",
+    "oportunidades": [],
+    "lease_veredito_token": "d9e8149d-9c92-44c5-a64c-066d705948b0",
+    "lease_veredito_expira_em": "2026-09-24T00:54:12.824Z"
+  },
+  "recusadas": []
+}

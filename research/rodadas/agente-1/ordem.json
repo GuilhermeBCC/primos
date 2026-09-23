@@ -1,97 +1,31 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-23T19:15:21.749Z",
-  "token": "a31ce1ed-c232-4532-9e2a-e38afc673044",
+  "servida_em": "2026-09-23T23:52:50.218Z",
+  "token": "dd649243-5207-429a-938f-d166802e176b",
   "ordem": {
-    "tarefa": "T-184",
-    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-184",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "tarefa": "T-182",
+    "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit…",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-182",
+    "estado_atual": "executando",
+    "proximo_estado": null,
+    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
     "ator": "agente-1",
-    "oportunidades": [
-      {
-        "id": "OP-624",
-        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
-        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-625",
-        "arquivo": "research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md",
-        "titulo": "atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-652",
-        "arquivo": "research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com.md",
-        "titulo": "o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-665",
-        "arquivo": "research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad.md",
-        "titulo": "research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-699",
-        "arquivo": "research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore.md",
-        "titulo": "tarefa.md de T-177 exclui agente-3 do rito por escrito ('atores distintos entre si, distintos de voce e distintos de agente-3') e o despertar serviu a agente-3 a ordem de revisor-critico assim mesmo: exclusao nomeada no criterio de aceitacao e prosa que nenhum portao le",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-704",
-        "arquivo": "research/oportunidades/OP-704-a-lease-de-rodada-nao-impede-duas-sessoes-do-mesmo-ator-com-.md",
-        "titulo": "a lease de rodada nao impede duas sessoes do MESMO ator: com a lease de agente-3 viva desde 19:48:26Z, uma segunda sessao de agente-3 criou RC-T-177 as 19:50:46Z de 2026-09-09, e T-177 tem agora DOIS pareceres de merito abertos da mesma linhagem para a mesma visita",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-757",
-        "arquivo": "research/oportunidades/OP-757-criterio-de-morte-item-2-de-t-174-todo-teste-novo-de-e3-repr.md",
-        "titulo": "criterio de morte item 2 de T-174 (todo teste novo de E3 reprova sem o conserto) contradiz E3.7 e E3.8, que exigem saida identica ao codigo anterior; E3.4 tambem passa dos dois lados, e o parecer RC-T-174 aceitou o argumento estrutural sem medir",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-646",
-        "arquivo": "research/oportunidades/OP-646-o-criterio-de-morte-de-t-109-tem-duas-leituras-e-a-literal-n.md",
-        "titulo": "o criterio de morte de T-109 tem duas leituras e a literal nao pode disparar: E10 falsifica o antecedente por medicao congelada antes de a tarefa comecar, mesma anatomia de OP-292 e OP-596",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-647",
-        "arquivo": "research/oportunidades/OP-647-suporte-dif-nunca-foi-medido-para-o-catalogo-inteiro-nos-cin.md",
-        "titulo": "suporte_dif nunca foi medido para o catalogo inteiro nos cinco primos: p=7 e p=11 sao os primos com a MENOR populacao nao terminante, entao |classe I|=15 e o maximo possivel e C4, E6 e E10 nem seriam classificados em p=2",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-649",
-        "arquivo": "research/oportunidades/OP-649-o-conserto-de-op-437-cobriu-so-a-montagem-executor-e-revisor.md",
-        "titulo": "o conserto de OP-437 cobriu so a montagem: executor e revisor ainda pinam sha256 sobre a arvore CRLF, e os dois pinos de T-148 nao conferem contra o blob LF que gitattributes declara",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-664",
-        "arquivo": "research/oportunidades/OP-664-varredura-de-inventario-de-superficie-varia-grafia-e-nao-var.md",
-        "titulo": "varredura de inventario de superficie varia grafia e nao varia raiz: as 7 grafias de T-170 usaram as MESMAS 4 raizes, e FUNCIONAMENTO.md:139-141 e research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14-15 ficaram com a maquina de oportunidades de cinco estados",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-668",
-        "arquivo": "research/oportunidades/OP-668-pai-que-detem-a-montagem-de-t-078-cunhou-dois-subatores-para.md",
-        "titulo": "pai que detem a montagem de T-078 cunhou dois subatores para a mesma tarefa e o despertar recusou os dois por concorrencia: 2 rodadas consumidas sem transicao",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      }
-    ],
-    "oportunidades_omitidas": {
-      "quantas": 15,
-      "de": 27,
-      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
-    }
+    "oportunidades": []
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-185",
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-184",
+      "motivo": "agente-1 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+    },
+    {
+      "id": "T-174",
+      "motivo": "agente-1 devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto"
+    }
+  ]
 }

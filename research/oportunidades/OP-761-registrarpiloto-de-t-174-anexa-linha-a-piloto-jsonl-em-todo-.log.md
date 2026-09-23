@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md
+criado_em: 2026-09-23
+atualizado_em: 2026-09-23
+---
+
+# Histórico — OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-23 | sistema | RC-T-174-r2 (agente-2, 2026-09-23) | criacao | achado em RC-T-174-r2 (agente-2, 2026-09-23): registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata | 8c9fa02630ae |

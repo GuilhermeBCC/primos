@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-153, montagem de contexto por agente-1 em 2026-09-15T01:07:31.189Z
 papel_alvo: revisor-integrador
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-741 — bundle de T-153 monta sem o anexo com a redacao pronta de AGENTS.md par.2.10 que as proprias instrucoes da tarefa citam como 'anexo abaixo', texto que so existe em T-150/outbox/propostas.md e nunca foi copiado para o bundle nem para tarefa.md
@@ -56,5 +56,11 @@ Busquei `anexo` e `redacao proposta` em `research/oportunidades/` (listagem por
 em outro lugar do fluxo — mas é de `T-032`, tarefa distinta.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-153` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-153` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-153`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-153` estiver viva.** Quem concluir a reentrega encerra esta OP. O conserto aqui é remontar o bundle de `T-153` incluindo o anexo de `T-150/outbox/propostas.md`.
+
+Seis perguntas: (1) vivo pela leitura: `tarefa.md` de `T-153` cita um anexo abaixo que não existe; (2) morte observável; (3) o texto existe em `T-150/outbox/propostas.md`; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

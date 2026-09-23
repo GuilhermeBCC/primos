@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-185
-estado_operacional: contexto_pronto
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se nenhuma das 1.296 remocoes de um unico evento inverter nenhum dos 50 vereditos, a fragilidade de uma unidade medida por `RES-T-125` nao se realiza por remocao de evento real, e a tarefa falha.
 criado_em: 2026-09-11T01:06:22.422Z
-atualizado_em: 2026-09-23T19:01:40.258Z
+atualizado_em: 2026-09-23T19:03:11.896Z
 ---
 
 # T-185 — contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`

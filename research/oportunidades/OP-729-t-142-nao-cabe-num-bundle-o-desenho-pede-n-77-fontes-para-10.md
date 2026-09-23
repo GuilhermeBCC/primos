@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-142
 papel_alvo: diretor
 criado_em: 2026-09-11
-atualizado_em: 2026-09-11
+atualizado_em: 2026-09-23
 ---
 
 # OP-729 — T-142 nao cabe num bundle: o desenho pede n=77 fontes para +-10 pontos a 95% e o teto de 1.000.000 bytes comporta 68; e o split 52/44 que ela quer estreitar tem denominador errado (RC-T-133 achado 4)
@@ -134,5 +134,11 @@ parcial deixado ali faria o próximo `plan` falhar ao gravar, porque a ferrament
 sobrescrever.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto é a decisão de escopo do `diretor` sobre `T-142` (decompor por fatia ou reduzir n), que está `bloqueada` por esta OP. As duas saídas estão na §Custo, e a OP recusa escolher com razão (escolher seria desenhar a tarefa na etapa 0). `aceita` não trava `BLOQUEIO_AINDA_ABERTO`. **Não criar tarefa derivada enquanto `T-142` estiver viva.**
+
+Seis perguntas: (1) vivo pela leitura: `plan` com 77 fontes mediu 1.062.699 B contra o teto de 1.000.000; não reexecutei; (2) morte observável; (3) —; (4) sem duplicata; (5) saídas nomeadas; (6) é uma decisão.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

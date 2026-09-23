@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-080 / RC-T-080-r2, faixa 7 servida a agente-3 em 2026-09-03
 papel_alvo: revisor-critico
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-23
 ---
 
 # OP-582 — faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava
@@ -75,5 +75,11 @@ como veredito da entrega atual. Nenhuma delas mede a **ausencia de porta** para 
 conserto enfileirado. `OP-396` e `OP-397` sao os achados de merito de `T-080`, nao de fluxo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**. É a canônica do defeito "a faixa 7 tem duas portas e o caso comum (achado vivo, conserto migrado para oportunidade, tarefa bloqueada) não cabe em nenhuma". `OP-673` (recusada por duplicata nesta rodada) mede o mesmo caso em `RC-T-124` e traz o protocolo de varredura de quatro classes. Quem executar deve usar esse protocolo como primeira etapa, porque ele decide a morte desta OP (pelo menos 3 pareceres de roteamento).
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável por varredura de pareceres `resolvida`; (3) pareceres existem; (4) canônica; `OP-673` e `OP-641` foram recusadas como duplicatas; (5) duas saídas nomeadas (terceira porta ou linha de norma); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

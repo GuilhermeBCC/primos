@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-140
 papel_alvo: diretor
 criado_em: 2026-09-11
-atualizado_em: 2026-09-11
+atualizado_em: 2026-09-23
 ---
 
 # OP-728 — T-140 ficou viva depois de T-181: o objeto dela e a camada 2 da conferencia de citacao do harness removido, e o inventario de destino de T-181 (criterio 6: T-134, T-135, T-138, T-166) nao a nomeia
@@ -76,5 +76,11 @@ cita a camada 2 como consumidora futura da camada 1), `OP-588` (encerrada; idem)
 `T-140`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto é um ato do `diretor` sobre `T-140`, que está `bloqueada` por esta OP: cancelar (`bloqueada -> cancelada`) ou reescopar. Não é trabalho de execução. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`. **Não criar tarefa derivada enquanto `T-140` estiver viva.**
+
+Seis perguntas: (1) vivo: `T-181` está `concluida` (`grep estado_operacional`) e a OP mediu por `ls` a ausência de `motor.py` e de `execucoes.js`; (2) morte observável (existir consumidor vivo de conferência de citação); (3) —; (4) sem duplicata: `OP-602` está `sem_desfecho` e só descrevia `T-140`; (5) as duas saídas estão nomeadas na §Custo; (6) é uma transição.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

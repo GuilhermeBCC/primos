@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-155, RC-T-155
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-738 — deduplicarChunks (T-155) descarta o sobrevivente escolhido por fase quando um terceiro duplicata coincidente aparece no mesmo grupo: 279 grupos e 583 decisoes ja divergem no corpus atual
@@ -73,5 +73,13 @@ pré-existente sem relação com `research/linhagens`. Nenhuma das duas cobre a 
 decisão de fase e o dedup genérico que este achado mede.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O defeito está no código da entrega de `T-155` (`outbox/codigo/indexar-corpus.js`); `grep -n deduplicar research/ferramentas/*.js` mostra que ele **não** foi promovido para `research/ferramentas/`, e `T-155` está `bloqueada` por esta OP (evento 000009). O conserto é a reentrega de `T-155` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter). Uma tarefa separada duplicaria `T-155`.
+
+Seis perguntas: (1) critério vivo — lendo `RC-T-155` e esta OP, a divergência foi medida por `T-155/outbox/codigo/medir-dedup-t155.js`, que não reexecutei; (2) morte presente e observável; (3) artefato existe; (4) sem duplicata (`OP-737` trata dos 622 chunks pré-existentes, outro defeito); (5) conserto nomeado na §Custo; (6) cabe num ciclo.
+
+`aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). Então o `diretor` pode reescopar `T-155`. Quem concluir a reentrega encerra esta OP.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-179 (etapa 1, agente-1)
 papel_alvo: diretor
 criado_em: 2026-09-23
@@ -84,5 +84,11 @@ texto literal de wikilink em evento). Busca por nome de arquivo, não por corpo:
 só no corpo não foi coberto.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-179` está `bloqueada` por esta OP, e o conserto é decisão do `diretor` (reescopo de papel ou classe) ou autorização do dono para instalar software e mandar dados para fora (saída (a) da §Custo). O ramo 3 do critério de morte já exige que a autorização venha do dono e não de agente. O planejador não cria tarefa que dependa de rede sem essa autorização. `aceita` não trava `BLOQUEIO_AINDA_ABERTO`. **Não criar tarefa derivada enquanto `T-179` estiver viva.**
+
+Seis perguntas: (1) vivo: a OP cita `which ots` vazio, medido pelo planejador em `OP-694`; (2) morte observável; (3) o instrumento não existe na máquina. É exatamente o que a OP diz; (4) sem duplicata: `OP-754` é outro defeito de `T-179` (objetivo truncado); (5) saídas nomeadas; (6) —.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

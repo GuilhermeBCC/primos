@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-150 (RC-T-150, parecer de merito bloqueante, agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-606 — reconferir o hit do motor com um segundo matcher e descartar em silencio o que ele nao casa produz ausencia atestada falsa: 5 casos medidos em busca-literal.js de T-150
@@ -91,5 +91,11 @@ mesma familia — varredura que erra e ninguem compara — e nenhum e este mecan
 Nenhuma cobre "o motor achou e o pos-filtro descartou". **Nao ha duplicata.**
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o conserto local já está feito.** `research/ferramentas/busca-literal.js` tem a guarda 4 (`OP-606`, linhas 405-411 por `grep -a -n` com o padrão `OP-606` ou `diverg`), que conta as linhas divergentes e lança `MOTOR_DIVERGIU` em vez de descartá-las sem aviso. Ela foi promovida por `T-152` (`concluida`), e `T-152/outbox/resultado.md` §2.1 registra 5 de 5 casos reproduzidos antes do conserto. Os ramos 1 e 2 do critério de morte eram sobre esse ponto. O ramo 3, a varredura do padrão no repositório, continua sem medição e é o objeto de `OP-611`, que segue viva.
+
+`T-150` está `bloqueada` por esta OP. Com a recusa a causa cai, e `T-150` passa ao `diretor` no degrau 8 da escada (causa já caiu). A errata do placar 12/12 de `T-150` é `OP-613`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

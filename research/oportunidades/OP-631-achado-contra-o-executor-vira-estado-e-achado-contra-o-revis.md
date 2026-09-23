@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: dono
 destino: tarefa
 papel_alvo: revisor-critico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-631 — achado contra o executor vira estado e achado contra o revisor vira prosa: 142 pareceres com ZERO retiradas contra 38 divergencias de executor registradas so em campo motivo, e por isso nao ha taxa de acerto do revisor nem fila para contestacao
@@ -155,5 +155,9 @@ Buscado com `rg` (nunca `grep -i -F`, por `OP-598`):
   o criterio de morte 1 e um numero e nao uma interpretacao.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duas respostas negativas (perguntas 5 e 6).** (5) A seção `Custo estimado` está vazia e nenhum conserto é nomeado. O enunciado descreve uma assimetria de modelo de dados e o ramo 3 da própria morte avisa contra criar rito novo, mas nada diz qual é o menor ato. Como está, vira tarefa exploratória cara. (6) Sem conserto nomeado não há como dizer que cabe num ciclo. Pode voltar como `aberta` com o conserto e o custo preenchidos.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

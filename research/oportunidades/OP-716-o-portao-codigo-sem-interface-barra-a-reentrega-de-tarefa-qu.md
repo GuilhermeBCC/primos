@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: T-092
 papel_alvo: diretor
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-716 — o portao CODIGO_SEM_INTERFACE barra a reentrega de tarefa que voltou por bloqueio e nao por devolvida: a isencao de OP-571 so le a fotografia gravada em devolvida, e T-092 nao entrega sem reescrever fracao_por_escala.js e patch_divergencia_ap.js, cujos sha256 estao pinados em RES-T-092 secao 11
@@ -80,5 +80,9 @@ Nenhuma cobre a volta por bloqueio. Esta é o caminho que `OP-571` deixou de for
 dela.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-194`.
+
+Seis perguntas: (1) vivo: o último evento de `T-092` (`bloqueada`, ator `agente-2`) registra a recusa `CODIGO_SEM_INTERFACE`, e `grep -n CODIGO_SEM_INTERFACE research/ferramentas/tarefas.js` mostra a isenção de `OP-571` ancorada na devolução (linhas 228-240 e 313-320); (2) morte reescrita no escopo do conserto (teste antes e depois, sem isentar byte novo); (3) artefato existe; (4) sem duplicata: `OP-571` está `encerrada` e cobriu só `devolvida`; nenhuma tarefa cita `OP-716`; (5) conserto nomeado na §Custo; (6) cabe num ciclo. Quórum de nível 3 declarado porque `tarefas.js` está em `ARQUIVOS_ANCORADOS`. Classe 1: `T-092` está bloqueada por esta OP.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

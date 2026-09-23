@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-141 (rito, revisor-integrador agente-1, ao atestar conformidade)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-23
 ---
 
 # OP-578 — os dois achados menores de RC-T-141-r2 ficam abertos com T-141 concluida e perdem rota: o 1.582 da secao 3 e 1.584 pela aspa que a propria entrega documenta, e a ambiguidade e 19 de 43 por arquivo e nao 20 de 44 por token
@@ -92,5 +92,9 @@ e ator-alvo diferente — ela acusa a tabela `Contagens` da fonte de subcontar 3
 esta acusa o parser da outbox de subcontar 1582 contra 1584. Nenhuma menciona o achado 2.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: instância de `OP-619`, e o conserto não muda decisão.** A própria OP afirma que os dois achados se corrigem sem que nenhuma contagem de decisão de `T-141` mude. `T-141` está `concluida` (`grep estado_operacional`), e a outbox concluída é final. Corrigir `1.582` para `1.584` e declarar uma base custa um ciclo de execução e dois de revisão para um texto que nenhuma decisão lê. Os dois achados continuam registrados em `RC-T-141-r2`. A questão de desenho (parecer não bloqueante sem rota depois de `concluida`) segue em `OP-619`, que recebeu esta instância como evidência.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

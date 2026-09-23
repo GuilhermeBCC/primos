@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: em_tarefa
 origem: T-160
 papel_alvo: diretor
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-742 — busca de existencia de artefato em T-160 varre so o working tree e nunca git history: C-083 e C-044 tem artefato recuperavel em 329f324e^ e a entrega declarou os dois claims sem evidencia localizavel
@@ -87,6 +87,15 @@ que falta, em vez de listar mais dois arquivos. Ver também `RC-T-127` achado 1,
 já previa e nomeava esta recorrência caso T-160 não adicionasse busca em git history.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-193`.
+
+1. **Critérios vivos?** Sim. Rodei `git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md | wc -l` (212) e `git ls-tree -r --name-only 329f324e^ | grep -E ...` (os três de C-044). A evidência sustenta a oportunidade e não decide os campos por si.
+2. **Critério de morte?** O da OP mede a própria OP (se os artefatos não existissem); reescrevi no escopo da tarefa derivada: bytes recuperados com `sha256`, campo sem linha citada, escrita fora da outbox.
+3. **Artefato?** Existe no histórico git (comandos acima).
+4. **Duplicata?** `OP-743` está `encerrada` como duplicata desta (histórico dela, entrada 3). `T-160` está `falhou` (`grep estado_operacional`), não há reentrega. Nenhuma tarefa cita `OP-742` (grep em `research/tarefas/*/tarefa.md`).
+5. **Menor conserto?** Sim para a parte imediata (ler e derivar). A parte estrutural (busca de existência olhar o histórico git) **fica fora**: a OP só a nomeia como custo médio, sem conserto definido.
+6. **Cabe num ciclo?** A parte imediata sim; por isso fatiei.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 

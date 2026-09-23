@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-089 (etapa 0 de agente-cientifico, montagem parada em 2026-09-03)
 papel_alvo: diretor
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-23
 ---
 
 # OP-576 — a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente
@@ -164,5 +164,11 @@ Nenhuma duplicata, e uma sobreposicao declarada com `T-141`. Este e o unico regi
 o eixo **codigo executado por tarefa viva**, e traz a correcao de `1` para `5` acima.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-089` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-089` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-089`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-089` estiver viva.** Quem concluir a reentrega encerra esta OP. `T-127` também cita esta OP no último bloqueio.
+
+Seis perguntas: (1) vivo pela leitura da OP; não reexecutei o `ls` dos arquivos de código; (2) a morte é observável (existe ou não o caminho com o `sha256` do bundle produtor); (3) os bytes estão no git e em bundles, segundo a §Custo; (4) sem duplicata viva: `OP-573` está `aceita` e conta os não-declarados, e `OP-414` está `encerrada`; (5) o conserto é uma decisão de escopo do `diretor`: restaurar para onde. Por isso não crio tarefa de execução antes dessa decisão; (6) —.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

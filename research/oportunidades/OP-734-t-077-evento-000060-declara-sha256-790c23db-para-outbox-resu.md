@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-077, evento research/tarefas/T-077/eventos/000060-tarefa-transicao.md (resultado_entregue, 9a passagem, ator agente-2, 2026-09-11T22:39:50.308Z)
 papel_alvo: revisor-integrador
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-734 — T-077 evento 000060 declara sha256 790c23db para outbox/resultado.md apos a 9a passagem e o arquivo commitado tem sha256 4616be6a, divergencia que nenhuma ferramenta nem parecer confere
@@ -81,5 +81,11 @@ posterior conhecido que o reescreva, e o digest já nasceu errado na própria de
 — não há reescrita legítima do fluxo que explique a diferença aqui.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-077` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-077` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-077`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-077` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura da OP, cujo autor refez `sha256sum` sobre o disco e sobre `git show 6c6e575e:...`; não reexecutei; (2) morte observável; (3) artefato existe; (4) sem duplicata: outras OPs sobre `T-077` (`OP-653`, `OP-662`, `OP-686`, `OP-708`, `OP-727`) tratam de outros achados; (5) conserto nomeado: nota datada com o hash real, porque o evento não se reescreve; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

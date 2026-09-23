@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-124
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-663 — RES-T-124 sec. 10 e 15 atribuem o mergulho ao argmax sem que nenhum dos dois antecedentes esteja medido: o piso de deteccao de Q1 e 21,6% da amplitude na primaria contra uma feature de 3,65% em f19, e f19 reprova a regra dos dois conjuntos (argmin k=3 em D1, k=2 em D2)
@@ -90,5 +90,11 @@ que valeria para `T-114`, `T-117`, `T-121` e `T-124`. Essa e a generalizacao do 
 e o conserto da conclusao de **uma** entrega, e nao depende dela.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-124` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-124` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-124`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-124` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura: os dois antecedentes não medidos saem das tabelas publicadas em `medicao.txt`; (2) morte observável e com as duas saídas nomeadas; (3) dado publicado; (4) sem duplicata: `OP-672` corrige um número desta mesma OP (menor passo contra passo mínimo) e deve ir junto na mesma reentrega; `OP-658`, `OP-659`, `OP-660` e `OP-673` tratam de outros pontos de `T-124`; (5) conserto nomeado, sem experimento novo; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

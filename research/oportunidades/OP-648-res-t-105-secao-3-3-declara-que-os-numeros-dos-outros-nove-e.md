@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-105 / RC-T-105 achado 1 (bloqueante, agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-648 — RES-T-105 secao 3.3 declara que os numeros dos outros nove estados nunca foram publicados por ninguem, e as sete projecoes congeladas do proprio bundle os publicam: conferidas, 30 de 204 celulas divergem e o T de 15/ago esta 12h01 adiantado (9/30 celulas no instante declarado contra 30/30 em 2026-08-15T16:16Z)
@@ -83,5 +83,11 @@ codigo oferece a um parecer bloqueante em `em_revisao` e `bloqueada --oportunida
 (`tarefas.js`, comentario de `BLOQUEAVEIS`), e sem este registro a medicao morreria na pasta.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-105` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-105` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-105`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-105` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura da OP: 30 de 204 células medidas pelo autor, não reexecutei; (2) morte observável (`varredura-estados.js` com o `T` corrigido); (3) o dado está no bundle de `T-105`; (4) sem duplicata: `OP-643` e `OP-650` são outros achados sobre `RES-T-105`; (5) conserto de duas linhas nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

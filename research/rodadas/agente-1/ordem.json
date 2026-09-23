@@ -1,16 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-23T18:54:03.986Z",
-  "token": "445ae2bf-9689-44bd-a757-97adcd2e35dd",
+  "servida_em": "2026-09-23T19:02:32.706Z",
+  "token": "67c111c6-4f46-47a5-8d63-a2feaa7352ee",
   "ordem": {
     "tarefa": "T-185",
     "titulo": "contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-185",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -91,12 +91,21 @@
       "de": 80,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    },
+    "lease_token": "c68df93a-395f-4333-b9a3-388aed18ef53"
   },
   "recusadas": [
     {
       "id": "T-174",
-      "motivo": "lease viva ate 2026-09-23T22:51:40.533Z (owner agente-3)"
+      "motivo": "agente-1 devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto"
+    },
+    {
+      "id": "T-184",
+      "motivo": "lease viva ate 2026-09-23T23:00:42.790Z (owner agente-2)"
+    },
+    {
+      "id": "T-182",
+      "motivo": "lease viva ate 2026-09-23T23:00:50.714Z (owner agente-3)"
     },
     {
       "id": "RC-T-155",
@@ -137,14 +146,6 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-182",
-      "motivo": "bundle montado e assinado por agente-3; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-184",
-      "motivo": "montagem em curso por agente-2 desde 2026-09-23T18:52:48.544Z; agente-1 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

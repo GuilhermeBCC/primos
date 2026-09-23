@@ -1,0 +1,24 @@
+---
+id: T-194
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-194
+estado_operacional: criada
+papel: agente-cientifico
+classe: plataforma
+prioridade: 1
+criterio_de_morte: a tarefa falha se (1) o teste sintetico novo, rodado no passo 0 contra tarefas.js sem a mudanca, nao reproduzir CODIGO_SEM_INTERFACE numa reentrega que volta por bloqueada com .js byte-identico ao do ultimo resultado_entregue; (2) com a mudanca, a mesma reentrega nao passar, ou um .js NOVO ou ALTERADO sem interface passar numa reentrega (a isencao nao pode cobrir byte que nao foi entregue antes), ou a primeira entrega de qualquer tarefa pular o portao; (3) npm test tiver algum fail, ou total diferente da base do passo 0 mais os testes novos; (4) validar.js acusar erro que nao esta na base do passo 0; (5) catraca-normativa.js conferir nao der PASSOU, ou mudar o texto das duas linhas ancoradas de tarefas.js (o require de ./catraca-normativa.js e a chamada exigirQuorumNivel3 em transitionTask); (6) a tarefa chegar a concluida sem 3 linhagens distintas com papel entre executor, critico e integrador
+criado_em: 2026-09-23T19:08:45.430Z
+atualizado_em: 2026-09-23T19:08:45.430Z
+---
+
+# T-194 — isencao de CODIGO_SEM_INTERFACE pela fotografia do ultimo resultado_entregue em tarefas.js (OP-716)
+
+## Objetivo
+
+Fazer o portao CODIGO_SEM_INTERFACE de tarefas.js isentar, numa reentrega que volta por bloqueio, o .js byte-identico ao do ultimo resultado_entregue da mesma tarefa, com teste sintetico que falha antes e passa depois e sem isentar .js novo ou alterado (OP-716).
+
+## Instrucoes
+
+Origem research/oportunidades/OP-716-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-qu.md (defeito, achado em T-092, que esta bloqueada por ela). Triada e aceita por planejador-g1 em 2026-09-23; respostas na secao Decisao da OP. DEFEITO. A isencao de OP-571 no portao CODIGO_SEM_INTERFACE (research/ferramentas/tarefas.js, comentario perto da linha 228 e manifestoCodigoOutbox perto da linha 313) so conhece a fotografia de outbox/codigo gravada no evento de devolvida. Tarefa que volta a executando por bloqueio nao tem essa fotografia, e o portao exige interface de .js ja entregue e pinado por sha256. Caso real T-092: fracao_por_escala.js e patch_divergencia_ap.js, pinados em RES-T-092 secao 11 (ultimo evento de T-092, bloqueada, motivo). CONSERTO NOMEADO PELA OP: a fotografia de referencia passa a ser a de outbox/codigo no ULTIMO resultado_entregue da tarefa (qualquer que seja o caminho de volta), e nao so a de devolvida. Se o ultimo resultado_entregue nao gravou fotografia (evento anterior a OP-571), o executor decide entre (a) gravar a fotografia tambem no evento de resultado_entregue daqui para a frente e (b) outra fonte que nao exija ler prosa; ler sha256 de resultado.md esta fora. O QUE FAZER. (0) Passo 0: git status de tarefas.js e research/testes/operacao.test.js; base de npm test; base de node research/ferramentas/validar.js; node research/ferramentas/catraca-normativa.js conferir. Escrever o teste e roda-lo SEM a mudanca, registrando a falha. (1) Conserto e comentario citando OP-716. (2) Teste em raiz temporaria com tarefa sintetica: entrega com .js sem interface, bloqueio, volta, reentrega com o mesmo byte passa; com byte alterado, nao passa. (3) Declarar se T-092 passaria a reentregar, sem tocar T-092. QUORUM DE NIVEL 3: tarefas.js esta em ARQUIVOS_ANCORADOS de catraca-normativa.js; conferir com node research/ferramentas/catraca-normativa.js quorum --id desta tarefa. NAO FACA. Nao tocar T-092 nem sua outbox. Nao afrouxar o portao para primeira entrega. Nao editar norma, validar.js, catraca-normativa.js nem EXIGEM_ATOR. Nao usar grep -i -F junto. NAO promover claim. CRITERIO DE MORTE: a tarefa falha se (1) o teste sintetico novo, rodado no passo 0 contra tarefas.js sem a mudanca, nao reproduzir CODIGO_SEM_INTERFACE numa reentrega que volta por bloqueada com .js byte-identico ao do ultimo resultado_entregue; (2) com a mudanca, a mesma reentrega nao passar, ou um .js NOVO ou ALTERADO sem interface passar numa reentrega (a isencao nao pode cobrir byte que nao foi entregue antes), ou a primeira entrega de qualquer tarefa pular o portao; (3) npm test tiver algum fail, ou total diferente da base do passo 0 mais os testes novos; (4) validar.js acusar erro que nao esta na base do passo 0; (5) catraca-normativa.js conferir nao der PASSOU, ou mudar o texto das duas linhas ancoradas de tarefas.js (o require de ./catraca-normativa.js e a chamada exigirQuorumNivel3 em transitionTask); (6) a tarefa chegar a concluida sem 3 linhagens distintas com papel entre executor, critico e integrador Criterio de aceitacao: teste falha antes e passa depois, suite e validador sem regressao, e a entrega declara o que mediu, o que nao mediu e o limite do que afirma.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-178 (montagem por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-17
-atualizado_em: 2026-09-17
+atualizado_em: 2026-09-23
 ---
 
 # OP-753 — montar-contexto.js plan so segue wikilink, e T-178 nomeia revisao-critica.md por caminho em crase no objetivo: o arquivo fica fora do bundle sem entrar em Exclusoes
@@ -77,5 +77,11 @@ fora de ENTRADAS POR CAMINHO". Se for duplicata de algo fora deste conjunto, o p
 funde.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**. Há duas partes. (a) `T-178`, `bloqueada` por esta OP, não depende do conserto de ferramenta: o reescopo pelo `diretor` pode nomear o caminho em `ENTRADAS POR CAMINHO`, que `montar-contexto.js` já confere (`entradasNaoCongeladas`, segundo a própria OP). `aceita` não trava `BLOQUEIO_AINDA_ABERTO`. (b) O conserto de ferramenta (caminho entre crases no corpo, fora de wikilink, fica fora do bundle **e** fora de Exclusões, contra `agente-cientifico.md` §0.3) é real e tem critério de morte observável. Espera vaga.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável sobre cópia do manifesto de `T-178`; (3) ferramenta existe; (4) sem duplicata: `OP-534`, `OP-538` e `OP-542` cobriram só a seção estruturada; (5) conserto aproximado nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

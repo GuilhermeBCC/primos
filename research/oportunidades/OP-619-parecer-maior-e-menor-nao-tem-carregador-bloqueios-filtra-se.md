@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-052 (promovida por agente-1 na fila de zeladoria, 2026-09-05); medido em RC-T-151-r2 por sub-agente-1-s na volta 4 de T-151
 papel_alvo: planejador
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-619 — parecer 'maior' e 'menor' nao tem carregador: bloqueios() filtra severidade bloqueante e e o unico leitor de projetar.js, retrospectiva.js e despertar.js, entao a linha 'registra e segue' de revisor-critico.md:160 autoriza fechar tarefa contra um residuo que nao aparece em lugar nenhum
@@ -97,5 +97,11 @@ mais proximos, e nenhum e duplicata:
 Nenhuma oportunidade aberta cobre o descompasso entre o comentario de `:99-100` e os consumidores.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**. É o registro canônico da família "achado `maior` ou `menor` sem carregador depois que a tarefa fecha". Esta triagem recusou três instâncias dessa família e mandou a evidência delas para cá: `OP-578` (`RC-T-141-r2`, `T-141` concluida), `OP-654` (`RC-T-107`, `T-107` concluida) e `OP-712` (`RC-T-100-r2`, `T-100` falhou). Com elas somam pelo menos três pareceres não bloqueantes abertos contra tarefa terminal, e isso responde à morte de `OP-654` (mais que duas instâncias).
+
+Seis perguntas: (1) vivo: a OP nomeia `grep -rl "bloqueios(" research/ferramentas/` (7 arquivos) e a linha `revisao-critica.js:104`; não reexecutei; (2) morte observável para cada uma das duas saídas; (3) código existe; (4) é a canônica da família; (5) as duas saídas (a) e (b) estão nomeadas. A escolha entre elas é a parte cara, e a tarefa derivada deve começar por ela; (6) (a) cabe num ciclo; (b) provavelmente também.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

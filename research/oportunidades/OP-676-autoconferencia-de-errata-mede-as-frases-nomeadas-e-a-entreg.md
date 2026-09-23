@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-T-112-r4 achado 1, medido por agente-2 em 2026-09-08
 papel_alvo: agente-cientifico
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-676 — autoconferencia de errata mede as frases nomeadas e a entrega le o resultado como classe varrida: errata-r4.js certifica 10/10 com as tres frases de ineditismo em zero ocorrencias e duas afirmacoes de ausencia da mesma classe seguem de pe nas secoes 2.2 e 10.3 de RES-T-112
@@ -78,5 +78,11 @@ do revisor — outro lado do ciclo. **`OP-656`** cobre exclusao de fonte justifi
 e a anatomia da r2 e nao esta. Nao encontrei duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-112` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-112` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-112`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-112` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura: a OP nomeia o `grep -nE` que falsifica; não reexecutei; (2) morte observável sobre três entregas nomeadas; (3) `errata-r4.js` existe na outbox de `T-112`; (4) sem duplicata: `OP-677` e `OP-656` são outros achados de `T-112`; (5) conserto nomeado (vocabulário de ausência mais largo no corpo da entrega); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

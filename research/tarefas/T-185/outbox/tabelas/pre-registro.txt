@@ -1,0 +1,100 @@
+PRE-REGISTRO T-185 — congelado ANTES do primeiro numero de remocao
+executor: agente-1 (etapa 1 do papel agente-cientifico), 2026-09-23
+hipotese e autoria: a pergunta e a linhagem sao de Guilherme Farias Lima; este texto so fixa a medicao.
+
+0. O QUE EU JA VI (instrucoes sec. 0 e 7)
+- Eu escrevi RC-T-125 (parecer menor, aberto), confirmei a proposta que criou T-185 e abri OP-726.
+- Ja li: o conjunto de kappa = 1 de RES-T-125 (G1, S11, S15, S17, S22, os mesmos em A, Q e
+  intersecao); G3:1d a kappa = 2; S15:3/S16:3/S17:3 giram no mesmo instante 16 de W = 3d; a leitura
+  (nao medicao) de RES-T-125 4.2 de que um evento so em n nao leva G3 a 10; o caso S22:0,5d / G3:1d
+  que compartilham o 9 do instante 25 (OP-726); o empate A(1d)=A(2d)=A(3d)=505 em G3 decidido por C3
+  [relato: RES-T-123 sec. 3.3 e RC-T-125, lidos no bundle].
+- Fonte do 1.296: `wc -l` da cadeia congelada do bundle nesta sessao; o programa reconfere.
+- Nada disso foi medido por remocao de evento. Trato tudo como hipotese a medir.
+
+1. HIPOTESE
+Se uma unica linha da cadeia congelada for removida e o replay completo refeito, entao ao menos uma
+das 1.296 remocoes inverte ao menos um dos 50 vereditos (25 grades x POS_A, POS_Q), porque 5 vereditos
+estao a uma unidade de contagem de celula do piso de C1 (RES-T-125) e um evento real move n, s e o
+gargalo de todos os instantes posteriores a ele.
+
+2. PREDICAO
+Ao rodar as 1.296 remocoes, espera-se >= 1 remocao que inverte algum veredito. Nao prevejo quais
+grades; a comparacao com o conjunto de kappa = 1 e feita sem hipotese de inclusao (sec. 4.6).
+
+3. CRITERIO DE SUCESSO
+Apoiada (execucao passou) se >= 1 das 1.296 remocoes inverter >= 1 dos 50 vereditos na leitura
+governante (sec. 4.3), com os cinco controles da sec. 5 conferindo.
+
+4. CRITERIO DE MORTE (literal de tarefa.md)
+se nenhuma das 1.296 remocoes de um unico evento inverter nenhum dos 50 vereditos, a fragilidade de
+uma unidade medida por `RES-T-125` nao se realiza por remocao de evento real, e a tarefa falha.
+Se disparar: entrego em resultado_entregue e declaro; a transicao terminal e do revisor-critico.
+
+5. RIGOR PRETENDIDO
+R2: contagem exata, deterministica, sobre uma cadeia congelada, com ground truth de 82 celulas e dois
+controles de laco. Nao generaliza para outra cadeia nem para insercao de evento (fora do escopo).
+
+6. RESOLUCOES DAS AMBIGUIDADES (instrucoes sec. 4)
+
+6.1 O que remover uma linha faz, por classe de posicao na cadeia COMPLETA da tarefa.
+  Leitura do codigo de vazaoAsOf: passagem i tem estado (i==0 ? "criada" : ev[i].destino), duracao
+  ev[i+1].at - ev[i].at, e entra em rec(W) sse o FIM ev[i+1].at cai em (T-W, T]. Passagem aberta
+  (estado final nao terminal) entra em total_ms/passagens (escolha do gargalo), NUNCA em rec, logo
+  nunca em n nem em s.
+  - UNICA (tarefa de 1 linha): a tarefa some. Nao tinha passagem fechada; perde a passagem aberta
+    "criada". Direcao: n e s do estado fixo nao mudam; so a escolha do gargalo pode mudar (e com
+    ela n e s lidos).
+  - PRIMEIRA (k >= 2): some a passagem "criada" (ev0->ev1). ev1 vira indice 0: a passagem que era
+    do estado destino(ev1) (ev1->ev2) passa a ser rotulada "criada". Se k = 2, a tarefa vira de 1
+    evento: status "criada" aberto. Direcao em n de um estado fixo: "criada" pode perder uma
+    (fim ev1) e ganhar uma (fim ev2), logo +1, 0 ou -1; destino(ev1) so perde.
+  - MEIO: passagens i-1 e i fundem numa passagem do estado de i-1, com fim ev[i+1]. Estado de i-1
+    perde o fim ev[i] e ganha o fim ev[i+1]: +1, 0 ou -1 por janela. destino(ev[i]) so perde.
+  - ULTIMA (k >= 2): some a passagem fechada que terminava nela; o status final vira destino(ev[k-2])
+    (ou "criada"), podendo trocar terminal <-> nao terminal e criar/remover passagem aberta. Em n de
+    estado fixo: so perde.
+  - Em qualquer classe, o gargalo pode trocar, e a troca muda n e s lidos em qualquer direcao.
+  - A classe e pela posicao na cadeia completa. Num instante T anterior as linhas seguintes, uma
+    linha de MEIO pode ser a ultima da cadeia filtrada; o replay ja trata isso, e a tabela por classe
+    e so um rotulo de estrato.
+  Publico: remocoes e inversoes por classe; e, por classe, os sinais de delta-n observados (em estado
+  fixo e no gargalo lido) para conferir as direcoes acima no dado.
+
+6.2 Linhas que nao afetam instante nenhum: RODO O REPLAY COMPLETO DAS 1.296, sem pulo. O controle de
+  efeito nulo e: toda remocao de linha com at > maior instante das 25 grades tem de dar saida
+  identica a base (conferido por comparacao completa de n, s, gargalo, argmax e vereditos).
+
+6.3 Veredito e inversao.
+  - POS_X(grade) = o argmax de X (A ou Q, forma cheia, ordenarPor do instrumento = C3) existe e NAO
+    e admissivel por C1. Governa a leitura NAO-DEGENERADA de RES-T-125 (a grade tambem precisa ter
+    ao menos um W admissivel); ao lado publico a LITERAL (nomesPOS do instrumento) e a GUARDA
+    (nao (c1 e guarda), nomesPOSguarda). posCom de T-125 e a forma de referencia.
+  - Inverter = pertinencia da grade a POS_X difere da base, em qualquer direcao.
+  - 50 vereditos = 25 x {POS_A, POS_Q}. A intersecao POS_A e POS_Q vai ao lado, FORA dos 50.
+
+6.4 Caminhos: FLAGS INDEPENDENTES por (remocao, grade, estatistica) invertida, sem caminho unico:
+  (a) argmax mudou (W diferente, incluindo virar null);
+  (b) C1 do argmax mudou (C1 no W que e argmax na remocao difere do C1 desse mesmo W na base);
+  (c) gargalo mudou em algum instante da grade;
+  e os que o objetivo nao nomeia: (d) degenerada mudou; (e) saturada mudou; (f) Q infinito ou nulo
+  apareceu/sumiu em algum W; (g) conjunto admissivel mudou. Tambem publico, como classificacao
+  descritiva e nao causal, o mecanismo imediato: "troca de argmax" se (a), senao "C1 do argmax" se
+  (b), senao "degeneracao" se (d); (c) e sempre coluna a parte.
+
+6.5 OP-726: para cada remocao que inverte, listo os (grade, W, instante) com n ou s mudado. E conto,
+  sobre as 1.296, as remocoes que mudam n em mais de um W da mesma grade no mesmo instante — o
+  criterio de morte de OP-726 — so para dizer se disparou; nao decido o destino da OP.
+
+6.6 Comparacao com RES-T-125: por estatistica X, INV_X = grades cuja pertinencia a POS_X inverte com
+  ao menos uma remocao. K1 = {G1, S11, S15, S17, S22}. Publico INV_X inter K1, INV_X - K1, K1 - INV_X,
+  por nome. Sem hipotese de inclusao em nenhum sentido. Nao interpreto coincidencia como nao-casual;
+  se interpretar, publico a probabilidade sob nulo explicito.
+
+7. CONTROLES (instrucoes sec. 5 e 6)
+  C-1 sha256 da cadeia e 1.296 linhas; C-2 verificarGroundTruth 82/82 sobre a cadeia inteira;
+  C-3 base POS_A = 14, POS_Q = 14, intersecao = 12 por nome; C-4 cadeia reconstruida sem remocao pelo
+  MESMO caminho do laco = base em 25 x 7 n e s (e gargalos); C-5 efeito nulo (6.2).
+  Falhou qualquer um: nenhum numero vale.
+  Shuffle, jitter e binning nao se aplicam (contagem, nao medida de dependencia). Sem seeds.
+  Resolucao: 1 casa (FATOR_S = FATOR_ORDEM = 10), via I.passagem(cadeias, 10, 10).

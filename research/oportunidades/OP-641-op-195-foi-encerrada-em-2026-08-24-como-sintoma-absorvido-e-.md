@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-159 / RC-T-159, faixa 7 servida a agente-3 em 2026-09-06
 papel_alvo: curador
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-641 — OP-195 foi encerrada em 2026-08-24 como sintoma absorvido e o defeito esta vivo: parecer bloqueante de conserto textual continua sem saida, medido em T-159 treze dias depois
@@ -95,5 +95,9 @@ Buscado em `oportunidades.js listar --estado aberta` (59 itens) e por `grep` nos
 Nenhuma delas afirma que `OP-195` foi encerrada sobre premissa falsa.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-582` em substância.** O defeito vivo que esta OP mede em `T-159` é o mesmo: um parecer bloqueante com achado vivo e conserto textual não tem saída honesta, só `bloqueada`. `OP-582` é a canônica e está `aceita`. O resto desta OP, a correção do registro de `OP-195` (encerrada em 2026-08-24), é de fila e não pede tarefa. Fica registrado aqui que o encerramento de `OP-195` foi contestado por esta medição, e quem executar `OP-582` confere o artefato que aquela triagem nomeou.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: T-124
 papel_alvo: revisor-critico
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-673 — revisor-critico sec. 13 nomeia duas portas ('o achado caiu' / 'nao procede') e nenhuma descreve o caso dominante: achado vivo, conserto NAO feito, alavanca ja consumida pela transicao para bloqueada com --oportunidade — quem le literalmente nao fecha, e e assim que se chega aos 103 de OP-566
@@ -87,5 +87,9 @@ nascido depois dele. As demais de `T-124` (`OP-658`, `OP-659`, `OP-660`, `OP-661
 parecer.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-582`.** As duas medem o mesmo caso: `revisor-critico.md` §13 e `DESPERTAR.md` §4 dão à faixa 7 duas portas (`resolver`, `retirar`), e o caso de achado vivo com conserto migrado para oportunidade e tarefa em `bloqueada` não cabe em nenhuma. `OP-582` é anterior (`T-080`). A evidência desta, a medição em `RC-T-124` e a varredura em quatro classes como critério de morte, foi citada na decisão de `OP-582` como primeira etapa da tarefa derivada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

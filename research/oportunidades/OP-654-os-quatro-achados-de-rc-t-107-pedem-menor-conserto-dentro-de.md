@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-112 (merito, revisor-critico agente-3, ao confirmar propostas)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-654 — os quatro achados de RC-T-107 pedem menor conserto DENTRO de RES-T-107, que esta concluida e imutavel: segunda instancia da mesma anatomia de OP-578 (T-141), que e instancia e nao caso geral
@@ -84,5 +84,9 @@ Buscada em `research/oportunidades/` a partir do ponteiro que a propria proposta
 a que a proposta pedia, e declaro o limite em vez de afirmar cobertura.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-619` na parte de desenho, e a parte de caso é conserto em entrega concluída.** A OP se declara segunda instância da anatomia de `OP-578` e deixa a decisão de desenho explicitamente fora de si. Essa decisão é o objeto de `OP-619`. A morte desta OP pedia mais de duas instâncias: esta triagem registrou três em `OP-619` (`RC-T-141-r2`, `RC-T-107`, `RC-T-100-r2`), então o padrão fica documentado lá. Os quatro achados de `RC-T-107` seguem no parecer.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

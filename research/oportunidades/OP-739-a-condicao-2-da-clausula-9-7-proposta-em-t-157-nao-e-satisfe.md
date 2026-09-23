@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-157 (RC-T-157, achado 1)
 papel_alvo: diretor
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-739 — a condicao 2 da clausula 9.7 proposta em T-157 nao e satisfeita por nenhum dos quatro caminhos que T-152 promoveu, e e estruturalmente inatingivel para arquivo novo
@@ -56,5 +56,13 @@ Busquei por `9.7`, `ampliação nomeada` e `condição 2` em `research/oportunid
 com a entrega de `T-157` em 2026-09-15. Sem duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O objeto é a redação da cláusula `§9.7` **proposta** em `T-157/outbox/resultado.md`, ainda não promovida. `T-157` está `bloqueada` por esta OP (evento 000009), e o conserto é a reentrega de `T-157` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter). As duas saídas (a) e (b) estão nomeadas na §Custo.
+
+Seis perguntas: (1) critério vivo, pela leitura de `RC-T-157` achado 1; (2) morte observável: testar a redação nova contra o `manifesto-montagem.md` real de `T-152`; (3) artefato existe (`T-152`, `T-157`); (4) sem duplicata. `OP-609` é a causa de dois dos quatro caminhos estarem em referências não resolvidas e segue como está; (5) conserto nomeado em duas opções; (6) cabe num ciclo.
+
+`aceita` libera o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

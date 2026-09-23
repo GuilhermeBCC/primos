@@ -1,0 +1,16 @@
+linha 6: rota texto A[] Q[S11- S9+ S10+] | remocoes.csv A[] Q[S11- S9+ S10+] — IGUAL
+linha 301: rota texto A[G3- S9- S10-] Q[S11- S9+] | remocoes.csv A[G3- S9- S10-] Q[S11- S9+] — IGUAL
+linha 374: rota texto A[G3- S8- S9- S10-] Q[S6- S7- S11- S9+] | remocoes.csv A[G3- S8- S9- S10-] Q[S6- S7- S11- S9+] — IGUAL
+linha 426: rota texto A[S5+] Q[S5- S8-] | remocoes.csv A[S5+] Q[S5- S8-] — IGUAL
+linha 427: rota texto A[] Q[S5- S7- S8- S2+] | remocoes.csv A[] Q[S5- S7- S8- S2+] — IGUAL
+linha 473: rota texto A[S5+] Q[S1- S5-] | remocoes.csv A[S5+] Q[S1- S5-] — IGUAL
+linha 508: rota texto A[S1+ S2+ S3+] Q[S5- S8- S2+] | remocoes.csv A[S1+ S2+ S3+] Q[S5- S8- S2+] — IGUAL
+linha 732: rota texto A[G3- S9- S10- S3+ S4+ S5+] Q[G2+ S4+ S9+] | remocoes.csv A[G3- S9- S10- S3+ S4+ S5+] Q[G2+ S4+ S9+] — IGUAL
+linha 814: rota texto A[G1+] Q[G1+] | remocoes.csv A[G1+] Q[G1+] — IGUAL
+linha 1136: rota texto A[S6-] Q[S6- S7- S8-] | remocoes.csv A[S6-] Q[S6- S7- S8-] — IGUAL
+linha 1138: rota texto A[G3-] Q[] | remocoes.csv A[G3-] Q[] — IGUAL
+linha 1286: rota texto A[G1+] Q[G1+] | remocoes.csv A[G1+] Q[G1+] — IGUAL
+linha 1: rota texto A[] Q[] | remocoes.csv A[] Q[] — IGUAL
+linha 100: rota texto A[] Q[] | remocoes.csv A[] Q[] — IGUAL
+linha 1296: rota texto A[] Q[] | remocoes.csv A[] Q[] — IGUAL
+rota texto x remocoes.csv: 15 iguais, 0 divergentes

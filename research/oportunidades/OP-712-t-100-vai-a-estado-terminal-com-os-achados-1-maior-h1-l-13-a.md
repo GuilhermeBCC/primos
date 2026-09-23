@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: RC-T-100-r2 achados 1 e 2, conferidos por sub-agente-2-q (revisor-integrador) na conformidade de T-100 em 2026-09-10
 papel_alvo: diretor
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-712 — T-100 vai a estado terminal com os achados 1 (maior: H1 l.13 atribui 1,61x a alavanca, contra a secao 6.2 que o chama de numero de maquina em 2,11 nucleos) e 2 (menor: 17,6% dividido pelo teto de parede 9,16x e casado com o teto de CPU 7,49x) de RC-T-100-r2 abertos e sem rota, e a outbox fica final
@@ -68,5 +68,9 @@ exemplo dos dois criticos duplicados). `grep RC-T-100-r2` em `research/oportunid
 Nenhuma carrega os achados 1 e 2 de `RC-T-100-r2`.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: decisão escrita de não consertar a outbox, como a própria morte exige ("silêncio não é decisão").** `T-100` está `falhou` (`grep estado_operacional`), e a outbox final não volta ao executor. Os dois achados (1 `maior`, 2 `menor`) seguem publicados em `RC-T-100-r2`, que é onde um leitor de `T-100` os encontra. Uma errata por tarefa nova sobre uma tarefa que falhou pelo próprio critério de morte gastaria três atores para corrigir a leitura de um resultado que o fluxo já declarou negativo. A questão de rota fica em `OP-619`, que recebeu esta instância.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -1,0 +1,141 @@
+PRE-REGISTRO T-125 — congelado ANTES do primeiro numero desta tarefa
+executor: agente-3 (o mesmo ator que montou o bundle, etapa 0 do papel)
+data: 2026-09-11 (UTC)
+bundle: bundle:b1574f0d-4eb6-4b76-ab11-604cda78d790
+digest: sha256 deste arquivo com LF, publicado em resultado.md e no stdout do contador
+
+====================================================================
+0. O QUE EU JA VI — contaminacao declarada (Instrucoes secao 0 e 7)
+====================================================================
+
+Montei o bundle e li, antes de escrever isto:
+
+- T-116 medicao.txt linha 726 (6.c): 2 pares com medianaN EXATAMENTE 10 — G1:W=0.5, S6:W=1;
+- RES-T-116 7.3: G1:W=0,5d tem n = 43/28/0/2/8/12 (6 instantes, mediana 10);
+- RC-T-116 achado 1 e T-119 medicao-piso.txt secao 0.3: POS_A por nome no piso 9 (9 grades),
+  10 (14) e 11 (15);
+- T-119 medicao-piso.txt secao 1: a mediana_t n do ARGMAX DE A nas 25 grades (G1 10; G3, S11,
+  S15, S17, S22 9; S8 6; S12 7; S6, S9, S13 4; S7, S10, S14 3; S16 0; as demais >= 16) e
+  medN(10d) >= 76 em toda grade;
+- RES-T-118 secao 3: POS_Q (14) e intersecao (12) por nome; 3.2-3.4: argmax_Q de S1, S5, S9, S10
+  e das 12 da intersecao;
+- T-116 medicao.txt 6.b: vetores n de 11 pares com n = 0 (entre eles G3:W=2, 26 instantes).
+
+NAO vi: os vetores n por instante das celulas-argmax (salvo G1:W=0,5), a medianaN do argmax de Q
+nas grades fora da intersecao, nem nenhuma contagem de "celulas a um degrau".
+
+Consequencia: a predicao P1 (replicacao de 6.c) e derivavel por consulta e vale ~zero como
+aposta. O criterio de morte literal ja esta refutado pelo publicado (2 != 0); ele so pode
+disparar se a minha replicacao CONTRADISSER RES-T-116 7.3, e essa contradicao seria achado de
+instrumento, nao morte da hipotese. Reporto o criterio literalmente e nao o reescrevo.
+
+====================================================================
+1. HIPOTESE, PREDICOES, CRITERIOS, RIGOR
+====================================================================
+
+HIPOTESE. Se C1 compara uma mediana de contagens pequenas (inteira com numero impar de
+instantes, meio-inteira com par) contra o piso inteiro 10, entao ha celulas (grade, W) a UMA
+unidade de contagem do piso, e parte dos vereditos de POS_A e POS_Q vira quando uma unica
+dessas celulas cruza o piso; PORQUE em W pequenos a mediana_t n do argmax cai perto de 10
+(T-119 secao 1 publica 6 argmax de A em 9 ou 10).
+
+PREDICOES (escritas antes de rodar; P1 contaminada):
+P1 (contaminada, peso ~0): Q1 = 2 pares, G1:W=0,5 e S6:W=1.
+P2 (derivada das definicoes, secao 3.3 abaixo): a UNICA via por que uma celula cruzando o piso
+    muda um veredito e ela ser a celula do argmax (de A para POS_A, de Q para POS_Q). A segunda
+    via teorica — tornar a grade degenerada — e impossivel com um degrau, porque exige reprovar
+    o W = 10d e medN(10d) >= 76 (T-119). Falseada se algum veredito mudar por celula que nao e
+    argmax.
+P3 (pode errar): G3 NAO vira POS_A -> negativo com UMA unidade. Razao aritmetica, feita antes de
+    ver o vetor: G3 tem 26 instantes (par); mediana 9 = (s12 + s13)/2 com s12 + s13 = 18; cada
+    unidade de contagem move a soma dos dois centrais em no maximo 1; admitir exige soma >= 20;
+    logo kappa >= 2. Se o contador der kappa = 1 para a celula-argmax de G3, a minha leitura de
+    mediana() esta errada.
+P4 (pode errar): o conjunto de grades cujo veredito de A vira com UMA unidade e {G1} (entrando em
+    POS_A) uniao um subconjunto de {S11, S15, S17, S22} (saindo de POS_A); nao contem G3.
+P5 (pode errar): o predicado do criterio de morte ("medianaN exatamente 10") NAO e necessario
+    nem suficiente para "a uma unidade de virar": ha celulas com medianaN != 10 e kappa = 1 e/ou
+    celulas com medianaN = 10 e kappa >= 2. Falseada se o conjunto {kappa = 1} coincidir com
+    {medianaN = 10} nas 175.
+
+CRITERIO DE SUCESSO: apoiada se pelo menos 1 veredito de POS_A ou POS_Q mudar quando uma unica
+celula com kappa = 1 cruza o piso.
+
+CRITERIO DE MORTE (literal, da tarefa, nao reescrito): "se nenhum par (grade, W) tiver medianaN
+exatamente igual a 10, entao nenhum veredito esta a um evento de virar por essa via, a
+fragilidade de C1 e so a de faixa que RC-T-116 ja mediu, e a tarefa falha por medir uma
+fragilidade que nao existe na forma proposta." Reportado literalmente, com a contagem de Q1.
+Se disparar, entrego em resultado_entregue e declaro; nao levo a tarefa a falhou.
+
+RIGOR PRETENDIDO: R2. Replay determinista sobre UMA cadeia congelada, ground truth no stdout,
+duas rotas independentes para kappa (formula fechada e forca bruta). Nao sobe: nao ha segunda
+realizacao do processo nem implementacao independente por outro ator.
+
+====================================================================
+2. AS QUATRO RESOLUCOES DA SECAO 3 DAS INSTRUCOES
+====================================================================
+
+3.1 — O QUE E UM DEGRAU. Unidade = +1 ou -1 em UM valor n(W,t) de UM instante t (n' >= 0).
+  Por celula publico:
+  - k = numero de instantes da grade (paridade decide inteiro x meio-inteiro);
+  - delta+ = maior aumento de medianaN alcancavel com UMA unidade (+1 em um n_t);
+    delta- = maior queda com UMA unidade (-1 em um n_t com n_t >= 1). Valores possiveis 0, 0,5
+    ou 1; 0 significa que o empate no centro bloqueia aquela direcao com uma unidade;
+  - alcance de UM valor: [min, max] de medianaN mudando um unico n_t para qualquer inteiro >= 0.
+    Diz se uma direcao e impossivel com um so valor, qualquer que seja a mudanca;
+  - KAPPA = numero minimo de unidades (norma L1 da mudanca no vetor n da celula, n' >= 0) para o
+    veredito de C1 daquela celula inverter. Direcao unica por celula: admitida -> so pode cair;
+    reprovada -> so pode subir. "A um degrau do piso" = kappa = 1.
+  - distancia ao piso "em degraus" = kappa (unidades de contagem). Nao divido |medianaN - 10|
+    por um degrau fixo: o degrau muda com o proprio movimento.
+  Duas rotas para kappa: (i) formula fechada sobre as estatisticas de ordem; (ii) forca bruta
+  sobre todas as mudancas de 1 e de 2 unidades. As duas tem de concordar em {kappa = 1} e
+  {kappa = 2} celula a celula; divergencia invalida kappa.
+
+3.2 — EVENTO x CELULA. Governa o objetivo: a unidade e a celula cruzando o piso. Um evento da
+  cadeia entra em n de todo instante cuja janela o contem e tambem move s (e portanto A, Q e o
+  argmax). Nada disso e medido. O contrafactual vira SO o veredito c1 da celula, com A, Q, s e
+  argmax fixos. kappa conta unidades de n numa celula, nao eventos da cadeia.
+
+3.3 — O QUE E "MUDAR UM VEREDITO". Definicoes: POS_A(grade) = argmax de A reprovado por C1
+  (RES-T-116 1.4 e 3.1); POS_Q idem com Q (RES-T-118 1.3), argmax sobre os W com Q finito
+  (borda 1 e 2 de RES-T-118 1.5). O argmax nao depende de c1 (ordenarPor ordena os 7 W sem ler
+  c1). Vias enumeradas:
+  (V1) a celula virada e a celula-argmax: o veredito inverte;
+  (V2) a celula virada torna a grade degenerada (C1 reprova os 7 W): pela leitura
+       nao-degenerada, que governa em RES-T-116 1.6 e RES-T-118 1.5 borda 3, a grade deixa de
+       contar; exige virar o ultimo W admitido;
+  (V3) saturada: nao e via propria — grade saturada tem argmax admitido e so sai disso por V1.
+  (V4) a guarda m >= 3 (leitura b) nao depende de n no contrafactual (so de s), logo nao e via;
+       reporto a leitura (b) ao lado, a (a) C1 puro governa.
+  Recomputo POS_A, POS_Q e a intersecao literalmente (nomesPOS do instrumento) e na leitura
+  nao-degenerada, e publico a mudanca separada por A, Q e intersecao.
+
+3.4 — "COINCIDE COM AS 5 DE MARGEM 9". O conjunto de RC-T-116 foi definido por medianaN do
+  argmax de A = 9 exatamente (unidade inteira). Comparo POR NOME, e de dois jeitos declarados
+  agora: (a) contra o conjunto de grades cujo veredito de A (e, em separado, de Q) vira com uma
+  celula de kappa = 1 — e a comparacao que a tarefa pede; (b) contra o conjunto medianaN do
+  argmax = 9 recomputado por mim, para separar "mesma grandeza" de "mesmas grades". Para G3
+  (26 instantes, par) margem 9 NAO e um degrau (P3). Intersecao e as duas diferencas, por nome,
+  contra {G3, S11, S15, S17, S22} e contra {G3}.
+
+====================================================================
+3. CONTROLES E NULO
+====================================================================
+
+Esta tarefa conta; nao mede dependencia. Shuffle, jitter e binning (papel secao 4) nao se
+aplicam. Declaro agora que NAO interpreto a sobreposicao de Q3 como nao-casual: a sobreposicao
+esperada e estrutural (as duas definicoes leem a mesma medianaN da mesma celula-argmax), e um
+nulo de conjuntos sorteados testaria uma pergunta que ninguem fez. Publico so a contagem.
+
+====================================================================
+4. GROUND TRUTH (papel secao 3) — no stdout, antes de qualquer numero novo
+====================================================================
+
+1. sha256 da cadeia congelada = af09e376...2919 (o instrumento aborta se divergir);
+2. verificarGroundTruth: 82 de 82 celulas;
+3. POS_A = 14 por nome (RES-T-116 3.1); POS_Q = 14 e intersecao = 12 por nome (RES-T-118 3);
+4. cross-check do piso: POS_A com piso 9, 10, 11 = 9, 14, 15 grades por nome (T-119 0.3);
+5. sha256 da copia do instrumento = b949f640...8cd8b4.
+Falhou qualquer um: nenhum numero vale. O ancoramento confere A, Q e C1 como estavam; NAO
+confere a definicao de degrau nem o contrafactual (OP-447) — isso fica dito ao lado.

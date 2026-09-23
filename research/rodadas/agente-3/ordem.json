@@ -1,22 +1,34 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-23T18:51:24.006Z",
-  "token": "40fe98c9-0737-4687-bfb3-e7a4fe39b591",
+  "servida_em": "2026-09-23T19:00:06.140Z",
+  "token": "0e03c4f1-c823-4e4c-97f7-ac56dcc60fe2",
   "ordem": {
-    "tarefa": "T-174",
-    "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global",
+    "tarefa": "T-182",
+    "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-174",
+    "pasta": "research/tarefas/T-182",
     "estado_atual": "reivindicada",
     "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-757",
-        "arquivo": "research/oportunidades/OP-757-criterio-de-morte-item-2-de-t-174-todo-teste-novo-de-e3-repr.md",
-        "titulo": "criterio de morte item 2 de T-174 (todo teste novo de E3 reprova sem o conserto) contradiz E3.7 e E3.8, que exigem saida identica ao codigo anterior; E3.4 tambem passa dos dois lados, e o parecer RC-T-174 aceitou o argumento estrutural sem medir",
+        "id": "OP-719",
+        "arquivo": "research/oportunidades/OP-719-t-182-o-criterio-de-morte-testa-se-np-cm-transition-cpp-repr.md",
+        "titulo": "T-182: o criterio de morte testa se np_cm_transition.cpp reproduz os numeros de 15/mai, nao se K_crit depende de B; k=6 e impossivel por Hasse para p ate 10^7 nas duas classes e a contagem esperada em k=5 nao-ressonante e menor que 1, entao reproduzir 5/4 ou 4/3 nao separa transicao de exaustao amostral",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-720",
+        "arquivo": "research/oportunidades/OP-720-t-182-e-f-p-exato-de-y-2-x-3-7-nos-mesmos-664579-primos-nao-.md",
+        "titulo": "T-182: #E(F_p) exato de y^2 = x^3 + 7 nos mesmos 664579 primos nao reproduz os numeros de 15/mai (excesso da Fase 2 1.485/0.513, nenhum q ate 199 com as fracoes 0.2246 e 0.1629 da linha k=1), entao o criterio de morte de T-182 so passa se o programa errar a curva",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-724",
+        "arquivo": "research/oportunidades/OP-724-t-182-np-cm-transition-cpp-nunca-testa-o-traco-2s-t-linha-82.md",
+        "titulo": "T-182: np_cm_transition.cpp nunca testa o traco -(2s+t) (linha 82) e devolve a_p = 0 em 55314 dos 332193 primos split ate 1e7; a porta fiel reproduz a saida de 15/mai celula a celula, entao reexecutar o fonte como esta passa no criterio de morte de T-182 reproduzindo o defeito",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
@@ -72,27 +84,60 @@
         "arquivo": "research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus.md",
         "titulo": "a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-611",
-        "arquivo": "research/oportunidades/OP-611-o-padrao-refiltrar-saida-de-motor-externo-por-matcher-propri.md",
-        "titulo": "o padrao 'refiltrar saida de motor externo por matcher proprio' nao foi varrido no repositorio: e o ramo 3 do criterio de morte de OP-606 e continua sem medicao",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-616",
-        "arquivo": "research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o.md",
-        "titulo": "conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 87,
-      "de": 99,
+      "quantas": 68,
+      "de": 80,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     },
-    "lease_token": "f33a7ac9-802b-47b8-b514-d1b11d64c5ce"
+    "lease_token": "fcc336fa-b42d-4f92-80e0-0f633a5af614"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-174",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-133",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

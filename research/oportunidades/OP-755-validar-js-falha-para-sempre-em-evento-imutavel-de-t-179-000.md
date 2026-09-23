@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: Z-076
 criado_em: 2026-09-17
-atualizado_em: 2026-09-17
+atualizado_em: 2026-09-23
 ---
 
 # OP-755 — validar.js falha para sempre em evento imutavel de T-179 (000004) por conter o texto literal `[[wikilink]]` em prosa, sem excecao de escopo para eventos historicos
@@ -70,5 +70,18 @@ título, que foi roteada de volta para a zeladoria por nomear `validar.js`) são
 sobre este achado. Nenhuma OP preexistente cobria o tema.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-192`.
+
+As seis perguntas de `planejador.md` §2, cada uma com o comando que rodei em 2026-09-23:
+
+1. **Critérios vivos?** Sim. `npm run research:preflight` saiu com exit 1 e `[RESEARCH] FALHOU (5 erro(s))`, os cinco sobre o texto literal de exemplo em `T-179/eventos/000004`, neste `.log.md` (duas linhas), `Z-076.log.md` e `Z-077.log.md`. Nada na evidência escrita já satisfaz o sucesso. Sem modelo nulo.
+2. **Critério de morte?** Sim, mas o da OP mistura sucesso e falha do conserto; reescrevi no escopo da tarefa (teste que falha antes e passa depois, sem regressão em `.md` comum, base de `validar.js` e `npm test`, âncoras da catraca, quórum de nível 3).
+3. **Artefato produzível?** Sim: `research/ferramentas/validar.js` (`validateLinksAndBlocks`, `maskMarkdownCode`) e testes de wikilink em `research/testes/nucleo.test.js` (grep `Wikilink nao resolvido`, linhas 671-701).
+4. **Duplicata?** Não. `grep -rl "OP-755|Z-076|Z-077" research/tarefas/*/tarefa.md` devolveu vazio; `Z-076` e `Z-077` estão `promovida` para esta OP (`grep ^estado:`); `OP-754` é outro defeito (truncagem do objetivo em `planejar.js`).
+5. **Menor conserto nomeado?** Sim: exclusão de caminho na verificação de wikilink para `research/tarefas/*/eventos/**` e `*.log.md`. Custo medido por `grep -rno` sobre `research`: em `*.log.md` há 5 wikilinks, 1 real (em `OP-001-120-causas-raiz.log.md:13`, resolve hoje) e 4 literais; em eventos, 2, ambos literais. A tarefa declara que o link real deixa de ser conferido.
+6. **Cabe num ciclo?** Sim: uma exclusão e um teste. `validar.js` está em `ARQUIVOS_N3` (`catraca-normativa.js`), então o quórum de nível 3 foi declarado na tarefa.
+
+Classe 1 do §4 (defeito que bloqueia): o portão reprova toda integração enquanto isto estiver aberto.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

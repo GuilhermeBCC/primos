@@ -1,7 +1,7 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-23T23:53:05.173Z",
-  "token": "c06ca298-c439-49c5-a0b7-5625cd7134ea",
+  "servida_em": "2026-09-23T23:54:33.568Z",
+  "token": "6ad47efc-f615-4162-89cc-a49b4e0793a1",
   "ordem": {
     "tarefa": "T-185",
     "titulo": "contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`",
@@ -9,10 +9,21 @@
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-185",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-3",
-    "oportunidades": []
+    "oportunidades": [],
+    "lease_veredito_token": "24394363-ff71-4c46-8e0a-671b7961ce3f",
+    "lease_veredito_expira_em": "2026-09-24T00:54:33.564Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-184",
+      "motivo": "veredito em curso por agente-4 ate 2026-09-24T00:54:12.824Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-174",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    }
+  ]
 }

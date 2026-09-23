@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-174
 ator: agente-2
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-174/outbox/resultado.md
 criado_em: 2026-09-17T21:32:32-03:00
-atualizado_em: 2026-09-17T21:32:32-03:00
+atualizado_em: 2026-09-23T20:54:44-03:00
 ---
 
 # RC-T-174 — entrega sustenta o objetivo; E3.2-E3.6 nao foram literalmente reexecutados contra o codigo anterior

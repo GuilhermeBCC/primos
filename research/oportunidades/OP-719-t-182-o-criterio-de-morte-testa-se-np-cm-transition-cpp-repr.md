@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: RC-T-175 (agente-2, revisor-critico)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-719 — T-182: o criterio de morte testa se np_cm_transition.cpp reproduz os numeros de 15/mai, nao se K_crit depende de B; k=6 e impossivel por Hasse para p ate 10^7 nas duas classes e a contagem esperada em k=5 nao-ressonante e menor que 1, entao reproduzir 5/4 ou 4/3 nao separa transicao de exaustao amostral
@@ -63,5 +63,11 @@ citam `C-020` (`OP-007`, `OP-627`, `OP-636`, `OP-661`, `OP-678`) tratam de estad
 não do que o programa mede. Nenhuma duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa enquanto `T-182` estiver viva.** `T-182` está `executando` (`grep estado_operacional`) com o critério de morte "reproduzir o excesso da Fase 2 e um dos pares de `K_crit` de 15/mai". Mudar o contrato de uma tarefa em execução não é ato do planejador. O lugar desta OP é o julgamento de mérito da entrega de `T-182`: o `revisor-critico` que a julgar precisa ler `OP-724`, `OP-719` e `OP-723` antes de aceitar uma reprodução como sucesso, porque reproduzir os números de maio pode ser reproduzir o defeito da linha 82. A pergunta própria desta OP (`K_crit` constante ou crescente em `B`, com a observação de Hasse sobre `k = 6`) é pesquisa legítima com morte em três escalas. Ela vira tarefa depois que `T-182` concluir e o programa estiver corrigido, porque medir `K_crit` com o programa defeituoso é pesquisa sobre base contestada.
+
+Seis perguntas: (1) vivo; (2) morte observável; (3) programa recuperado por `T-182`; (4) sem duplicata; (5) medição nomeada; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-155
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-737 — 622 chunks do corpus indexado hoje sao duplicata pre-existente sem relacao com research/linhagens
@@ -51,5 +51,9 @@ encontrou achado prévio equivalente — o fato só apareceu com a medição de 
 nesta tarefa.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: censo sem consumidor.** Os 622 chunks duplicados pré-existentes estão no índice RAG, e nenhum portão nem tarefa viva do fluxo depende desse índice (mesma razão da recusa de `OP-608` nesta rodada). A morte mede se o censo consegue atribuir origem, não se a duplicação causa dano. O defeito de `deduplicarChunks` que afeta `T-155` é `OP-738` (`aceita`). Reabrir se um consumidor passar a depender do índice.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

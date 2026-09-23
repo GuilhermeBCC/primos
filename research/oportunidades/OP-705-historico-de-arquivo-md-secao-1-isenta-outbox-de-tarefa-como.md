@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: Z-070 (promovido pelo zelador agente-1 em 2026-09-09); medicao em RC-T-100-r4 achado 1 (maior)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-14
+atualizado_em: 2026-09-23
 ---
 
 # OP-705 — historico-de-arquivo.md secao 1 isenta outbox de tarefa como 'imutavel por construcao' e a premissa e falsa (T-100/outbox/resultado.md editado em 09-01, 09-08 e 09-09), enquanto a secao 5 e citada como conformidade e validar.js:765 exclui outbox da listagem
@@ -66,6 +66,12 @@ os titulos abertos de `research/oportunidades/` por `outbox`, `historico`, `pare
 `isencao`: nenhum incide sobre a premissa da secao 1 nem sobre o alcance declarado da secao 5.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É a canônica de "outbox editada depois da entrega sem histórico, e a norma diz que é imutável". Absorve a parte geral de `OP-683`. A morte aceita as duas saídas (a ferramenta passa a cobrir, ou o texto declara que não cobre), então a tarefa derivada começa pela decisão. Outras decisões desta rodada dependem dela: a rota de errata de `OP-637` (seção datada em outbox concluída) está nesta mesma fronteira. Se a saída tocar `validar.js`, a tarefa derivada terá quórum de nível 3 (`ARQUIVOS_N3`).
+
+Seis perguntas: (1) vivo pela leitura: `T-100/outbox/resultado.md` editado em 09-01, 09-08 e 09-09; (2) morte observável; (3) —; (4) canônica; (5) duas saídas nomeadas; (6) cabe.
 
 ### Proposta preparada em 2026-09-14 — ainda não integrada
 

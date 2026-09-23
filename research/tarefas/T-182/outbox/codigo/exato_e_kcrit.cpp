@@ -147,7 +147,7 @@ int main(int argc,char**argv){
   long dOX=0,dFX=0,dOX0=0,split=0,brut=0,brutDiv=0,hasse=0; i64 maxN=0;
   for(size_t i=0;i<n;i++){ i64 p=pr[i];
     NO[i]=p+1-ap_orig(p); NF[i]=p+1-ap_fix(p); NX[i]=N_exato(p);
-    if(p%3==1&&p>7){split++; if(NO[i]!=NX[i]){dOX++; if(NO[i]==p+1)dOX0++;} if(NF[i]!=NX[i])dFX++;}
+    if(p%3==1&&p>7){split++; if(NO[i]!=NX[i]){dOX++; if(NO[i]==p+1)dOX0++;} if(NF[i]!=NX[i]){dFX++; printf("F!=X: p=%lld N_F=%lld N_X=%lld | N_O=%lld\n",p,NF[i],NX[i],NO[i]);}}
     if(p!=2&&p!=3&&p!=7){ double h=2*sqrt((double)p); if(fabs((double)(NX[i]-(p+1)))>h)hasse++; }
     if(NX[i]>maxN)maxN=NX[i];
     if(p<=BRUTO && p!=2&&p!=3&&p!=7){brut++; if(N_bruto(p)!=NX[i])brutDiv++;}

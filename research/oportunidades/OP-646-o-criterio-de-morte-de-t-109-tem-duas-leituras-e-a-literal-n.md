@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-109
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-646 — o criterio de morte de T-109 tem duas leituras e a literal nao pode disparar: E10 falsifica o antecedente por medicao congelada antes de a tarefa comecar, mesma anatomia de OP-292 e OP-596
@@ -77,5 +77,9 @@ mesma anatomia — nenhum dos dois e sobre `T-109`. Encaminhada por `propor.js c
 proposta 2 de `RES-T-109`.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: tarefa concluída, e a lição já é norma.** `T-109` está `concluida` (`grep estado_operacional`), e reescopar o critério de uma tarefa concluída não tem objeto. A anatomia (critério cujo antecedente já era falso por medição congelada antes de a tarefa começar) é a pergunta 1 de `planejador.md` §2 ("se a evidência já torna impossível a morte no domínio declarado, devolva para reformulação"), e a própria OP a liga a `OP-292` (`aceita`) e `OP-596` (`encerrada`). Não há trabalho novo que não seja a leitura de quem planeja.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

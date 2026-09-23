@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-123
 papel_alvo: revisor-integrador
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-679 — nenhuma guarda confere que entrega REMONTADA continue coerente com o bundle que ela declara aceitar: RES-T-123 secao 0 aceita bundle:52831421/dcc680e2/42 arquivos e a pasta tem bundle:48d5466a/a1829399/44, com o id novo ausente do documento inteiro
@@ -85,5 +85,9 @@ escrito. `OP-101` e `OP-175` sao de montagem/manifesto e nao tocam a secao de ac
 resultado. **Nenhuma duplicata.**
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-601`.** As duas medem que o `bundle_id` declarado em `outbox/resultado.md` nunca é comparado com o `bundle/manifesto.md` no disco. `OP-601` mede a família (4 de 14 entregas, 3 de 16 congelamentos) e está `aceita` nesta rodada com a guarda na mesma porta (`validateDeliveryReady`). `RES-T-123` é mais um caso da contagem dela, o da remontagem.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

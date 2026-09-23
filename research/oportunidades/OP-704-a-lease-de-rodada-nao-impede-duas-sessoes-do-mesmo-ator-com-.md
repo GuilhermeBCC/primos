@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-177, rodada de agente-3 de 2026-09-09T19:48Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-704 — a lease de rodada nao impede duas sessoes do MESMO ator: com a lease de agente-3 viva desde 19:48:26Z, uma segunda sessao de agente-3 criou RC-T-177 as 19:50:46Z de 2026-09-09, e T-177 tem agora DOIS pareceres de merito abertos da mesma linhagem para a mesma visita
@@ -85,5 +85,9 @@ demonstrado por comando.
 sessoes do mesmo ator sob lease viva.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-690`.** Mesmo defeito: duas sessões do mesmo ator trabalham o mesmo degrau em paralelo e nenhuma ferramenta de escrita confere. Esta OP propõe um conserto diferente (exigir a lease de rodada em `revisao-critica.js criar`). Ele e o ramo 3 do critério de morte desta (invocação legítima sem lease continua funcionando) foram levados para a decisão de `OP-690`, onde a tarefa derivada escolhe entre os dois.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

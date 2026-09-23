@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-177
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-698 — Claim lease de tarefa desaparece sem transicao correspondente
@@ -45,6 +45,12 @@ Falha se a tarefa derivada nao exibir, por comando com hora em UTC, uma reproduc
 `grep -rln "lease" research/oportunidades/*.md` devolve 104 arquivos (a palavra e comum na fila). Cruzando com `grep -lEi "desapare|sumi|ausente|perdid"` sobram 5 (OP-029, OP-030, OP-077, OP-099, OP-112); pelos titulos tratam de executor morto deixando tarefa orfa, despertar/reservar, aresta de devolucao, ordem de destravar e agendas concorrentes — li os titulos, nao os corpos. Nenhuma OP encontrada sobre o ARQUIVO da claim sumir sem transicao.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Outro defeito, vizinho de `OP-695`: a lease some sem evento. Hoje o `git status` do início desta sessão mostra ` D research/tarefas/T-174/lease/lease.md` e ` D research/rodadas/agente-3/lease/lease.md`, exemplos vivos de lease apagada que a tarefa derivada deve olhar antes de reproduzir. A memória do projeto registra um hook de autocommit (`git add -A` a cada turno) como suspeito a descartar ou confirmar.
+
+Seis perguntas: (1) vivo; (2) morte exige reprodução por comando; (3) —; (4) sem duplicata; (5) conserto não nomeado, e a morte proíbe consertar sem reproduzir antes, o que é o certo aqui; (6) cabe se a reprodução vier primeiro.
 
 ### Verificação da hipótese do catch — 2026-09-15
 

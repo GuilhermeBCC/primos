@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-148, rodada de agente-3 em 2026-09-06T13:48Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-625 — atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas
@@ -123,6 +123,12 @@ subator contra a direcao do ato. **Este registro e o mecanismo que fez a rodada 
 nao ha sobreposicao com nenhuma das duas.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A morte pede primeiro varrer `tentativas.jsonl` com a mesma segmentação de visita. Se a tarefa derivada mudar essa segmentação, precisa coordenar com `OP-667` (`aceita` nesta rodada, fronteira de visita pelo evento de entrada), porque as duas mexem no mesmo contador.
+
+Seis perguntas: (1) vivo pela leitura: `despertar.js:462-466`; (2) morte observável; (3) ledger existe; (4) sem duplicata; `OP-667` é vizinha, não a mesma; (5) conserto a nomear depois da varredura, com o aviso de `OP-514`; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 

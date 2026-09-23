@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: RC-T-129
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-722 — gerar-indice-linhas.js de T-129 exclui research/migracao/auditorias/ como 'ledger e inventario', mas auditoria pode registrar execucao (stv-s1-preparada L26: parecer reproduziu medicoes); RES-T-129 sec. 11 propoe reusar o gerador em outra populacao e o ponto cego vai junto
@@ -48,5 +48,9 @@ conserto é só cosmético.
 só esta OP e o histórico dela. Nenhuma duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o ponto cego só custa se o gerador for reusado, e ninguém o reusou.** `gerar-indice-linhas.js` vive em `research/tarefas/T-129/fontes/` e `T-129` está `concluida`. A OP depende de a §11 de `RES-T-129` virar tarefa. Consertar a classe do gerador antes de existir o reuso é trabalho sem consumidor. Quem formular o reuso (outra população) deve incluir esta correção no contrato. Esta OP fica como a referência para isso.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

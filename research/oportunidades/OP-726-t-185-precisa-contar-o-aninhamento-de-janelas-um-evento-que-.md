@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: RC-T-125 (revisor-critico agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-726 — T-185 precisa contar o aninhamento de janelas: um evento que entra em n(0,5d, t) entra em todo n(W', t) com W' >= 0,5d, e em G3 o instante 25 que vira S22 (W=0,5d) e tambem um dos tres 9 centrais de G3:1
@@ -53,5 +53,11 @@ janelas. `RC-T-107` achado 1 (fora do bundle de `T-125`) trata grades que compar
 instantes, que e o acoplamento entre grades, nao entre janelas.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-185` está `resultado_entregue` (`grep estado_operacional`), e a pergunta desta OP (o aninhamento de janelas se realiza no replay de `T-185`?) é assunto do julgamento de mérito dessa entrega. O `revisor-critico` de `T-185` deve lê-la. Se `T-185` concluir sem responder, esta OP volta à fila. **Não criar tarefa derivada enquanto `T-185` estiver viva.**
+
+Seis perguntas: (1) vivo pela leitura: condição monótona em `W` em `vazaoAsOf`, linha 99; (2) morte observável no replay; (3) —; (4) sem duplicata; (5) medição nomeada; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

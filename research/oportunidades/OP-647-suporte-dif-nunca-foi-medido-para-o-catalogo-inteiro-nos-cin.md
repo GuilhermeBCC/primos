@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-109
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-647 — suporte_dif nunca foi medido para o catalogo inteiro nos cinco primos: p=7 e p=11 sao os primos com a MENOR populacao nao terminante, entao |classe I|=15 e o maximo possivel e C4, E6 e E10 nem seriam classificados em p=2
@@ -68,5 +68,11 @@ sobre `E10` isoladamente (`OP-379`, `RC-T-086-r2`). Nenhuma oportunidade aberta 
 medicao. Encaminhada por `propor.js confirmar`; proposta 3 de `RES-T-109`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**. Espera vaga. Pesquisa sem artefato (classe 4): pede rodar o catálogo de mutantes em `p = 2, 3, 5`. A morte é observável: a partição não muda. `T-109` está `concluida`, e o resultado corrige ou autoriza a leitura dela.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável; (3) instrumento existe em `T-083`, execução a produzir; (4) sem duplicata; (5) medição nomeada; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

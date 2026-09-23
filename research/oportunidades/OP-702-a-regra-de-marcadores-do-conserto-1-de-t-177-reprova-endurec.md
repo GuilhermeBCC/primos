@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-177
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 # OP-702 — a regra de marcadores do conserto 1 de T-177 reprova ENDURECIMENTO da norma: 4 de 4 linhas que tornam AGENTS.md 2.5 mais dura foram reprovadas pela catraca, e o controle neutro sem marcador passou na mesma janela
 
@@ -95,5 +95,11 @@ qualquer dos nove contornos de `T-177` — a regressão se mede rodando
 - não achei oportunidade aberta sobre endurecimento barrado. Registro nova.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A catraca reprova endurecer `AGENTS.md` §2.5, e a própria §2.5 diz que acrescentar condição segue o rito normal: as duas coisas se contradizem hoje. A regressão dos nove contornos de `T-177` já é o controle.
+
+Seis perguntas: (1) vivo pela leitura: 4 de 4 linhas de endurecimento reprovadas; (2) morte observável nas duas direções; (3) `contornos.js` existe; (4) sem duplicata; (5) conserto nomeado (direção, não palavra) ou limite declarado; (6) cabe. `catraca-normativa.js` está em `ARQUIVOS_N3`: a tarefa derivada terá quórum de nível 3.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

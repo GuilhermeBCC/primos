@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: dono
 destino: tarefa
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-593 — C-090 esta CONFIRMED em R3 por evidencia_computacional, e o unico artefato que ele cita (generate_plots.py) nao existe no repositorio; os geradores de OP-591 regeneram o resultado e podem consertar o claim em vez de competir com ele
@@ -121,5 +121,9 @@ A tarefa derivada **falha** se:
   reconferir a medicao central em vez de aceita-la: e um comando so.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: perguntas 1 e 3 negativas hoje.** (1) A premissa mudou depois de 2026-09-04: `generate_plots.py` foi recuperado por `T-144` e está em `research/tarefas/T-144/outbox/codigo/generate_plots.py` (`ls`). `T-144/outbox/resultado.md` (linhas 273-277) diz que ele é o artefato que esta OP pede e deixa aberto se isso a resolve. Falta só o dossiê de `C-090` apontar para ele, e isso é ato do integrador na migração, não tarefa de execução. (3) A verificação que sobraria, rodar o gerador e conferir os picos em `γ/2`, precisa de Python com `numpy` e `scipy`, e hoje não há: `python` resolve para o atalho da Microsoft Store e `py --version` falha com `Unable to create process using 'C:\Python313\python.exe'`. A varredura dos dossiês com artefato ausente já foi feita por `T-173` e `T-144` (39 recuperáveis). Precisão medida depois, na mesma rodada: existe `C:/Users/guilh/AppData/Local/Programs/Python/Python311/python.exe`, mas `import numpy,scipy` falha com `ModuleNotFoundError: No module named 'numpy'`. Falta o pacote, não o interpretador. **Reabrir** quando houver runtime Python, com o escopo reduzido a rodar `T-144/outbox/codigo/generate_plots.py` e comparar os picos contra `γ_k/2`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

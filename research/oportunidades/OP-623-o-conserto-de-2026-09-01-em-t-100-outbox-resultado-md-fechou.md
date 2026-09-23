@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: RC-T-100 achados 3 a 6, reverificados por agente-2 em 2026-09-05 ao fechar o parecer
 papel_alvo: diretor
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-623 — o conserto de 2026-09-01 em T-100/outbox/resultado.md fechou os achados 1 e 2 de RC-T-100 e deixou os achados 3 a 6 intactos: a contradicao 'forma mais forte' (l.81 vs secao 9), a citacao de REGISTRY.md que o bundle nao sustenta (l.427-428), o cabecalho '3 repeticoes por ponto' sobre linhas ipc com n=1 (l.237) e o rotulo 'serial (s)' sobre um redundante W=1 (l.267)
@@ -88,5 +88,9 @@ duas menciona os achados 3 a 6. Buscado tambem por `forma mais forte` em
 `research/oportunidades/*.md`: nenhuma ocorrencia. Sem duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: decisão escrita de não consertar a outbox de `T-100`, pela mesma razão de `OP-712`.** `T-100` está `falhou` (`grep estado_operacional`), e a outbox final não volta ao executor. Os achados 3 a 6 de `RC-T-100` seguem registrados no parecer, que é onde um leitor de `T-100` os encontra. Corrigir quatro rótulos e frases de um resultado que falhou pelo próprio critério de morte não muda nenhuma decisão viva. A questão de rota dos achados não bloqueantes é `OP-619`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

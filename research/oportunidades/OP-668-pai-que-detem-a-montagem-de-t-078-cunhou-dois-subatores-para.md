@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-078
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-668 — pai que detem a montagem de T-078 cunhou dois subatores para a mesma tarefa e o despertar recusou os dois por concorrencia: 2 rodadas consumidas sem transicao
@@ -66,5 +66,11 @@ que mede montagem **abandonada**, nao cunhagem de subator contra montagem **viva
 pai. Nada sobre alocacao de `subator` pelo dono da faixa.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga.
+
+Seis perguntas: (1) vivo pela leitura: 2 rodadas consumidas em `T-078`; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado (avisar o pai no momento de alocar o nome); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

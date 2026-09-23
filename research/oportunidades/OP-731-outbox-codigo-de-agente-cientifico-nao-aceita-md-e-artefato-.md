@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-144
 papel_alvo: diretor
 criado_em: 2026-09-14
-atualizado_em: 2026-09-14
+atualizado_em: 2026-09-23
 ---
 
 # OP-731 — outbox/codigo de agente-cientifico nao aceita .md, e artefato recuperavel .md fica sem onde publicar bytes verificados (3 casos em T-144)
@@ -68,5 +68,11 @@ oportunidades já registradas do repositório em busca de duplicata — fora do 
 fora do que esta etapa autoriza a olhar.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É vizinha de `OP-716` (tarefa `T-194`, isenção de `CODIGO_SEM_INTERFACE` por byte já entregue). O ramo (B) desta, `.js` recuperado e não autoral barrado por falta de interface, pode ser resolvido pelo mesmo mecanismo ou precisar de isenção por origem. A tarefa derivada deve esperar `T-194` para não mexer no mesmo portão em paralelo.
+
+Seis perguntas: (1) vivo pela leitura: 10 casos em `T-144`; (2) morte observável com os arquivos reais; (3) casos existem; (4) sem duplicata, vizinha de `OP-716`; (5) dois portões nomeados; (6) cabe depois de `T-194`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

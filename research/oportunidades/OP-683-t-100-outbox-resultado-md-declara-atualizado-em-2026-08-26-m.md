@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: RC-T-100-r2, revisao de merito de T-100 por agente-2 em 2026-09-09
 papel_alvo: revisor-integrador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-683 — T-100/outbox/resultado.md declara atualizado_em 2026-08-26 mas foi editado em 2026-09-01 e 2026-09-08 (26174 B -> 29097 B), e resultado.log.md tem uma unica entrada cujo digest_depois 3684aca30ecf e o da versao ANTERIOR ao conserto de 2026-09-08: quem reconstruir a versao corrente pelo historico recebe a pre-conserto
@@ -98,5 +98,9 @@ Buscado em `research/oportunidades/*.md` por `historico append-only`, `digest_de
 Nenhuma cobre a exclusao de `outbox` da varredura de digest, que e o achado desta.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o caso é de tarefa terminal e a parte geral é de `OP-705`.** `T-100` está `falhou`. A data declarada e o histórico parado em `3684aca30ecf` são sintomas de outbox editada sem histórico, e o ramo 3 da morte (a exclusão de `outbox` em `validar.js`, declarada ou não) é exatamente o objeto de `OP-705`, `aceita` nesta rodada. Consertar o front matter e o `.log.md` de `T-100` sozinho não fecha o buraco que produziu o sintoma.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

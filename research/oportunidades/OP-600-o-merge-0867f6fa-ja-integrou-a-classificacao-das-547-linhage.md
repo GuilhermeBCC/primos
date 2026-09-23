@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-133
 papel_alvo: revisor-integrador
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-600 — o merge 0867f6fa ja integrou a classificacao das 547 linhagens junto com a entrega de T-133, e a decisao que OP-543 pede ao integrador ja foi tomada por omissao
@@ -75,5 +75,11 @@ registra que o merge já ocorreu e que a decisão pedida não foi tomada. `OP-54
 são de mérito e montagem de T-133, não de integração.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa**: é `registro` e corrige-se pelo rito do artefato afetado (`protocolos/oportunidades.md` §2). O ato é do `revisor-integrador` (`papel_alvo`): declarar em `OP-543` que a decisão que ela pede já foi tomada por omissão no merge `0867f6fa`, e escrever a divergência que o merge não declarou. `T-133` está `bloqueada` por `OP-541` (`aceita`), e esse registro serve ao `diretor` que a reescopar.
+
+Seis perguntas: (1) vivo pela leitura; não reexecutei `git merge-base`; (2) morte observável (ancestralidade de `0867f6fa`); (3) —; (4) sem duplicata; (5) ato nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

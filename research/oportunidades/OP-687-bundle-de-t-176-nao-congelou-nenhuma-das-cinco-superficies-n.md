@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-176
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-687 — bundle de T-176 nao congelou nenhuma das cinco superficies normativas que a tarefa manda ler (AGENTS.md, escalada-ao-dono.md, DEC-005, DEC-009, DEC-010) e a tabela de Exclusoes do prova-contexto ficou vazia, entao a omissao nao aparece onde a pergunta 10 do revisor-critico a procura
@@ -35,5 +35,9 @@ Falha se, depois da entrega, um bundle novo montado para uma tarefa que cite AGE
 Busquei em research/oportunidades por "prova-contexto", "exclusoes" e "montar-contexto" na data de 2026-09-09. Nao achei achado que medisse ausencia de fonte NAO declarada como exclusao; OP-027 (bundle de T-032 omitiu pareceres) e o vizinho mais proximo e trata de pareceres, nao de superficie normativa.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-753` em substância.** As duas medem o mesmo defeito de `montar-contexto.js`: uma fonte que a tarefa nomeia no corpo fica fora do bundle **e** fora da tabela de Exclusões, e a omissão some onde o revisor a procura. `OP-753` (`aceita` nesta rodada) tem o mecanismo nomeado (caminho fora de wikilink não é seguido) e um critério de morte sobre uma cópia do manifesto. Os cinco documentos normativos de `T-176` entram lá como segundo caso. Se parte da omissão vier da recusa de `AGENTS.md` fora de `research/`, isso é `OP-609`, também aceita.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

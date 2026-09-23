@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-123
 papel_alvo: diretor
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-680 — restricao de ator escrita em prosa no motivo de um evento fica no ledger com cara de autoridade e nenhum codigo a le: o evento 000014 de T-123 diz que o executor nao pode ser agente-1, agente-1 executou, e nenhuma guarda reclamou
@@ -91,5 +91,9 @@ que so existe em prosa. As mais proximas, e nenhuma e esta:
 **Nenhuma duplicata.**
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-699` em substância.** As duas medem que uma restrição de ator escrita em prosa (no `--reason` de um evento, aqui; em `tarefa.md`, lá) entra no registro com cara de autoridade e nenhum código a lê. `OP-699` (`aceita` nesta rodada) propõe o campo determinístico que resolve as duas. O evento 000014 de `T-123` fica como segundo caso para a varredura dela.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

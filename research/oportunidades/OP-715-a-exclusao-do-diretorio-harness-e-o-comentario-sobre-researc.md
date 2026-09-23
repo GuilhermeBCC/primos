@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-181
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-715 — a exclusao do diretorio harness e o comentario sobre research/execucoes/ no validador ficaram mortos com a remocao feita por T-181, e so podem sair numa edicao de nivel 3 que ja pague quorum
@@ -34,5 +34,11 @@ Se `find research -type d -name harness -not -path '*/bundle/*'` devolver algum 
 Busca no corpo de `research/oportunidades/` por `validar.js:46x`, `excluded ... harness` e `"harness"`: achou só `OP-683` (aberta), cujo objeto é a exclusão de `outbox` na varredura de digest, e não a de `harness`. Ela cita a mesma linha, então os dois consertos podem ir juntos, mas são achados distintos.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. O próprio achado diz que a remoção só se paga dentro de uma edição de nível 3 de `validar.js` que já pague quórum. Quem planejar a próxima tarefa que edite `validar.js` deve incluir esta remoção no contrato dela. `T-192` (de `OP-755`) já foi criada nesta rodada com escopo fechado e **não** a inclui.
+
+Seis perguntas: (1) vivo: a morte é o `find` que a OP rodou em 2026-09-10; não reexecutei; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado (remover exclusão e comentário mortos); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

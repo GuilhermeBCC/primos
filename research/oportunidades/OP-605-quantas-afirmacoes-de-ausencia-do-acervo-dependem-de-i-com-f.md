@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-150 (parecer de merito, agente-1) — proposta 5 do executor, confirmada
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-605 — quantas afirmacoes de ausencia do acervo dependem de -i com -F: o numero continua desconhecido depois de T-150 (denominador medido foi o bundle, nao o acervo)
@@ -81,5 +81,11 @@ que ele exista. **Nao ha duplicata**; esta oportunidade e o registro autonomo do
 deixou como nota interna.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É a canônica da varredura do acervo por afirmações de ausência produzidas com `-i` e `-F` juntos, e absorve a parte geral de `OP-599` (recusada nesta rodada). A morte já exige separar uso de menção, e é isso que torna o número decidível.
+
+Seis perguntas: (1) vivo; (2) morte observável com três ramos; (3) acervo existe; (4) canônica; (5) medição nomeada; (6) o custo é de montagem; a tarefa deve declarar o corpus por raiz, não por arquivo, para caber.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

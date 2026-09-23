@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: recusada
 origem: T-170, rodada de conformidade de agente-3 em 2026-09-07T18:53-03:00
 papel_alvo: revisor-critico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-14
+atualizado_em: 2026-09-23
 ---
 
 # OP-665 — research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio
@@ -83,6 +83,10 @@ rigor R3/R4) e nao este.
 Limite declarado: busquei por termo no titulo das oportunidades abertas, nao no corpo delas.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a premissa não reproduz hoje.** `npm run research:preflight`, rodado nesta rodada (2026-09-23), sai com 5 erros, e todos são `Wikilink nao resolvido` (os de `OP-755`, tarefa `T-192`). Nenhum é `tipo_mudanca invalido`. `grep -n "tipo_mudanca\|anexo"` sobre `research/revisoes/RC-T-170*.log.md` não acha mais a etiqueta `anexo`. O portão vermelho que a OP mede já foi resolvido por outro caminho, e a decisão de schema (tipo novo em `HISTORY_CHANGE_TYPES`) não tem mais caso que a peça.
 
 ### Reabertura em 2026-09-14
 

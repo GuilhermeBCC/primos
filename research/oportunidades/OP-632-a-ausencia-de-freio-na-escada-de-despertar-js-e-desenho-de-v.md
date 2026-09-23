@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-053 (promovida pelo zelador agente-2 em 2026-09-06; medicao em T-159/outbox/codigo/medir-rodadas.js)
 papel_alvo: diretor
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-632 — a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar
@@ -134,5 +134,11 @@ Nenhuma oportunidade aberta ou em tarefa tem por objeto as faixas 2 (`escalada_e
   deve reconferir a medicao central em vez de herda-la.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É decisão de desenho do `diretor` sobre a escada de `despertar.js`, e a morte pede reproduzir as três corridas no motor vivo antes. A tarefa derivada deve ser só a reprodução mais a proposta, sem implementação, para caber num ciclo.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com três ramos; (3) motor existe; (4) vizinha de `OP-626`, e a própria morte declara quando vira duplicata dela; (5) conserto a decidir; (6) cabe se fatiada em reprodução e proposta.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 2 de 2 (c3 sozinho)
 papel_alvo: planejador
 artefato: ausente
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-697 — c3 do grafo de Paley em Lean 4 com zero sorry e tipo que nomeia o corpo finito e o grafo: piloto minimo de prova verificada por maquina na base da escada de Paley (fatia 2 de OP-691)
@@ -84,5 +84,11 @@ Zero tarefas citam Lean ou Mathlib. Vizinhas vivas do gate de tautologia — `OP
 enunciado. `OP-693` (`T-178`) é o gate de enunciado no rito: complementar, não duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-198`.
+
+Seis perguntas: (1) vivo: o bloqueio de dependência caiu, porque `OP-696` está `encerrada` pelo artefato `T-180/outbox/resultado.md` (`lake build` com `EXIT_CODE=0`, linha 32; sem `sorryAx`, linha 47). `ls ~/.elan/bin` mostra `lean.exe`, `lake.exe` e `elan.exe` (fora do `PATH` do shell). Nada na evidência escrita decide `c3` em Lean; (2) morte: a da OP separa morte por dependência (caiu), por custo (três rodadas) e achado de hipótese (não morte); a da tarefa é a cláusula de falha da OP (`sorry`, tipo sem corpo finito e grafo, tentativa de `c4`) mais a citação da fórmula; (3) artefato: o ambiente existe; a fórmula tem de ser achada nas fontes do lab, porque `lab.md:25` só registra que ela existe (`sed -n 25p`); (4) sem duplicata: nenhuma tarefa cita Lean além de `T-180` (ambiente); (5) menor ato nomeado: `c3` só; (6) **fatiada**: esta tarefa é uma rodada, com saída informativa na falha. As rodadas 2 e 3, se vierem, são decisão do planejador depois.
+
+Classe 3 do §4 (pesquisa com artefato pronto). É a pesquisa que `DEC-011` lição 1 pede, e a base da escada de Paley. `artefato: ausente` no front matter ficou velho com o encerramento de `OP-696`, e não o mudei: é campo de quem escreveu a OP.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

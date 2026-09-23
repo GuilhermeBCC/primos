@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-T-128-r2, achado 1 (T-128 segunda volta)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-709 — a guarda pos-escrita de migrar.js promote reprova por REPOSITORIO INTEIRO e nao por entidade: validateResearch esta ok:false por research/evidencias/brain/C-020/evidencia.md, que nem consta em propriedade.md, e por isso as 635 entidades promoviveis (261 preparada + 374 validada, 0 migrada) caem todas em PROMOCAO_INVALIDA; tarefa.md item 4 pedia 'se reprovar POR CAUSA DA promocao'
@@ -82,5 +82,11 @@ Buscado antes de registrar:
   da guarda.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A saída (a) da morte é uma decisão de política do dono (promover com o repositório vermelho é aceitável?), e a tarefa derivada deve levá-la a ele antes de mudar a guarda. Observação desta triagem: hoje o repositório está vermelho por outra causa (os 5 erros de `OP-755`, `npm run research:preflight`), o que confirma que a guarda por repositório inteiro barra promoção por motivo alheio à entidade.
+
+Seis perguntas: (1) vivo: `validateResearch` está `ok:false` hoje (preflight); (2) morte observável com teste `TST-003`; (3) código existe; (4) sem duplicata; (5) conserto nomeado (atribuição de causa por entidade); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

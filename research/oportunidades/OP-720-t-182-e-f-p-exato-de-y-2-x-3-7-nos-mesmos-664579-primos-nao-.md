@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: RC-T-175-r2 (agente-2, revisor-critico)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-720 — T-182: #E(F_p) exato de y^2 = x^3 + 7 nos mesmos 664579 primos nao reproduz os numeros de 15/mai (excesso da Fase 2 1.485/0.513, nenhum q ate 199 com as fracoes 0.2246 e 0.1629 da linha k=1), entao o criterio de morte de T-182 so passa se o programa errar a curva
@@ -65,5 +65,9 @@ pergunta se `K_crit` depende de `B` — outra pergunta, contra a saída de maio,
 Nenhuma duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-724`.** As duas afirmam que o critério de morte de `T-182` só passa se o programa errar a curva, porque a saída de 15/mai não é `#E(F_p)` de `y² = x³ + 7`. `OP-720` (de `RC-T-175-r2`) mede a discrepância; `OP-724` (de `RC-T-175-r3`) nomeia o mecanismo (linha 82) e o conserto, e a morte dela testa as duas coisas. A tabela de contagem exata desta OP é a premissa de `OP-724`, e as duas vão juntas ao julgamento de mérito de `T-182`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

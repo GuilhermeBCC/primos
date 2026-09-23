@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-177, ordem de merito servida a agente-3 em 2026-09-09T19:48Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-699 — tarefa.md de T-177 exclui agente-3 do rito por escrito ('atores distintos entre si, distintos de voce e distintos de agente-3') e o despertar serviu a agente-3 a ordem de revisor-critico assim mesmo: exclusao nomeada no criterio de aceitacao e prosa que nenhum portao le
@@ -84,5 +84,11 @@ Dois comandos, rodados em 2026-09-09:
 Nao encontrada duplicata. `OP-652` e a vizinha mais proxima e esta tratada acima.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Toca a separação de atores. O campo `atores_excluidos` é determinístico e evita a comparação de prosa que `OP-652` mediu como cara. A morte já protege tarefas sem o campo.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com três ramos; (3) código existe; (4) sem duplicata: `OP-652` mede o custo da alternativa em prosa; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

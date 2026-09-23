@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: RC-T-173, achado registrado como oportunidade pelo revisor-critico em 2026-09-08
 papel_alvo: planejador
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-674 — vocabulario do censo de citacoes chama de presente o arquivo que so existe como copia congelada de bundle
@@ -64,5 +64,9 @@ antes desta oportunidade existir. Nao encontrei registro previo do vocabulario d
 censo de citacoes.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duas instâncias num censo concluído, e a distinção não muda decisão viva.** `T-173` está `concluida`, e a própria OP conta 2 citações que mudariam de `presente` para o quarto veredito. `T-144` já recuperou o código que o censo apontava (39 recuperáveis), então a distinção entre "presente vivo" e "presente só em cópia congelada" não altera nenhum encaminhamento. O vocabulário fica como está até o censo ser refeito. Quem refizer deve ler esta OP e decidir o quarto veredito ali.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

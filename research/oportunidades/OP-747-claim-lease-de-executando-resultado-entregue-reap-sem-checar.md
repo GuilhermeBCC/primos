@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: T-165, lease expirou 12:58-16:58Z (EXECUCAO_CLAIM_TTL_MS=4h), agente-3 tentou renovar as 22:50 e falhou (LEASE_EXPIRED), lease.js acquire reaped e agente-2 pegou o token novo as 22:49 e entregou as 22:50 sem reexecutar (evento 000007), conferindo sha256 dos artefatos ja escritos por agente-3 em vez de recomputar
 criado_em: 2026-09-16
-atualizado_em: 2026-09-16
+atualizado_em: 2026-09-23
 ---
 
 # OP-747 — claim lease de executando/resultado_entregue reap sem checar continuidade do ator que reivindicou: T-165 mudou de agente-3 para agente-2 sem violar guarda nenhuma
@@ -76,5 +76,9 @@ abandonada expira em 4 horas") ou de lease de veredito (`lease_veredito_token`).
 e sobre precedencia de claim cientifico, nao de achado de processo/ferramenta.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-695`.** As duas medem que uma lease de execução expirada é retomada por outro ator sem que nada confira se o primeiro ainda trabalha ou se o `owner` é quem reivindicou. `T-177` é o caso de `OP-695`, `T-165` o desta. `OP-695` é anterior. A conferência desta, de que `renderLease` (`lease.js`) grava só `token`, `owner`, `criada_em` e `expira_em`, fica como evidência para a tarefa derivada de `OP-695`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

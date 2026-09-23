@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-10 | sistema | RC-T-125 (revisor-critico agente-1) | criacao | achado em RC-T-125 (revisor-critico agente-1): T-185 precisa contar o aninhamento de janelas: um evento que entra em n(0,5d, t) entra em todo n(W', t) com W' >= 0,5d, e em G3 o instante 25 que vira S22 (W=0,5d) e tambem um dos tres 9 centrais de G3:1 | ba10afdade4c |
 | 2 | 2026-09-10 | revisor-critico | RC-T-125 | extensao | corpo preenchido por agente-1: aninhamento em W de vazaoAsOf e o caso S22/G3:1d no instante 25, medido com o instrumento de T-123 | 0c83a665db11 |
+| 3 | 2026-09-23 | planejador | triagem por planejador-g1, ordem do dono 2026-09-23 | reclassificacao | triada por planejador-g1; aceita pelo planejador: aninhamento de janelas e assunto do julgamento de T-185 em curso | 1684daf02084 |

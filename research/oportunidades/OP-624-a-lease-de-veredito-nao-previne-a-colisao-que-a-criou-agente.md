@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-148, rodada de agente-3 em 2026-09-06T13:15:49Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-624 — a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer
@@ -104,5 +104,11 @@ contra a direcao do ato. Registrei ali, por `gravar-medicao`, a varredura que o 
 dela pedia; nao ha sobreposicao com este registro.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É a canônica do defeito "a lease de veredito nasce no degrau e no ator errados". `OP-685` foi recusada como duplicata e traz o teste do par assimétrico (um ator entra por `resultado_entregue -> em_revisao`, outro por `em_revisao -> em_conformidade`), que a tarefa derivada deve incluir, porque o teste existente passou verde enquanto o defeito acontecia em `T-100`.
+
+Seis perguntas: (1) vivo pela leitura: `despertar.js:1419-1429`; (2) morte observável por varredura; (3) —; (4) canônica; (5) conserto nomeado (adquirir a lease na abertura da visita, por quem abre); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

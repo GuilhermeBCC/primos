@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-151 (proposta 3, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-608 — rag-piloto.js e indexar-corpus.js so tem rebuild completo: o indice nasce desatualizado e nao ha caminho incremental
@@ -35,5 +35,9 @@ Falha se, depois do conserto, reindexar um repositorio com **1 arquivo alterado*
 Proposta 3 da outbox de `T-151`, confirmada por `agente-2` em 2026-09-05. `OP-602` trata da **cobertura** do indice, nao da sua atualizacao — objeto distinto. Nao foi feita varredura da fila inteira de oportunidades abertas por este revisor; declarado como nao reconferido.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: melhoria sem consumidor bloqueado.** Rebuild incremental do índice RAG é recurso novo, não conserto. Nenhuma tarefa viva nem portão do fluxo depende do índice estar atualizado, e a OP não nomeia dano medido de o índice nascer desatualizado. O custo é de engenharia, e o critério de 5% do tempo de rebuild mede desempenho, não correção. Reabrir se um consumidor do fluxo passar a depender do índice.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

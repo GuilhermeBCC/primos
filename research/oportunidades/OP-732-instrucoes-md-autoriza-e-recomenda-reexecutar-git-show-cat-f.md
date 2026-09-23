@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: RC-T-144
 papel_alvo: agente-cientifico
 criado_em: 2026-09-14
-atualizado_em: 2026-09-14
+atualizado_em: 2026-09-23
 ---
 
 # OP-732 — instrucoes.md autoriza e recomenda reexecutar git show/cat-file (M1 leitura 2) mas prova-contexto.md do mesmo bundle proibe abrir o git e manda devolver a tarefa, sem excecao para quando o proprio criterio de morte exige digest do git (T-144)
@@ -63,5 +63,11 @@ oportunidade aberta cobrindo esta contradição especificamente. Não é o mesmo
 pode consultar o git.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. O conserto é no texto-padrão que gera a tabela de Exclusões de `prova-contexto.md`, não em `T-144` (`concluida`). Ganhou peso nesta rodada: `OP-742` (tarefa `T-193`) depende de ler o histórico do git, e um bundle que proíba abrir o git contradiria o contrato dela.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável sobre o gabarito; (3) gabarito existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

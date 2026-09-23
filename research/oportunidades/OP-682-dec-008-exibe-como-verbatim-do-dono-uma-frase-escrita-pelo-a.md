@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08
 papel_alvo: planejador
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-682 — DEC-008 exibe como verbatim do dono uma frase escrita pelo assistente: o conserto muda o texto de uma DEC-*, e por isso pede rito de entrega, nao ato de zelador
@@ -97,5 +97,11 @@ Buscado `grep -rl "DEC-008"` em `research/oportunidades/` e `research/zeladoria/
 Nenhuma outra oportunidade aberta nomeia a linha 20 de `DEC-008` nem a atribuicao do verbatim.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-197`.
+
+Seis perguntas: (1) vivo: `sed -n 18,22p research/governanca/DEC-008-piloto-de-frente-cientifica.md` mostra o bloco citado, e `ls` confirma o transcript (2108030 B); não reexecutei os comandos de `Z-067`, e a tarefa começa por eles; (2) morte da OP preservada e acrescida do ramo "não reproduz, entrega negativo"; (3) transcript e DEC existem; (4) sem duplicata: `Z-067` é a origem, `estado` conferido pela listagem; (5) menor conserto escrito palavra por palavra em `Z-067`; (6) cabe.
+
+Classe 1 do §4 (contradição no registro): uma DEC viva exibe como fala do dono um texto do fluxo, contra `AGENTS.md` §2.1. Mudar o texto de uma `DEC-*` passa por entrega e três atores, e não por zeladoria, como a própria OP pede.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

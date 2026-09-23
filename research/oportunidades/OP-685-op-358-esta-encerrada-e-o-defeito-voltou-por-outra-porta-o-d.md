@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: recusada
 origem: RC-T-100-r2 (agente-2) e RC-T-100-r3 (agente-3), ambos criados em 2026-09-09 contra a mesma visita de T-100 em em_revisao
 papel_alvo: diretor
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-685 — OP-358 esta encerrada e o defeito voltou por outra porta: o degrau resultado_entregue->em_revisao nao cria lease de veredito, entao dois criticos foram servidos a MESMA visita de T-100 e escreveram RC-T-100-r2 (agente-2, 09:14:10) e RC-T-100-r3 (agente-3, 09:16:01), 111 s de distancia, ambos severidade maior e ambos aberta, sem que nenhum soubesse do outro
@@ -120,5 +120,9 @@ Buscado em `research/oportunidades/*.md` por `dois pareceres`, `segundo parecer`
   visita.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-624`.** As duas medem a mesma raiz: a lease de veredito não é adquirida por quem abre `em_revisao` (`resultado_entregue -> em_revisao`), só por quem é servido no degrau seguinte. Por isso dois críticos julgam a mesma visita, como `RC-T-100-r2` e `RC-T-100-r3` a 111 s um do outro. `OP-624` é anterior (`T-148`). O teste do par assimétrico desta OP foi citado na decisão de `OP-624` como obrigatório na tarefa derivada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-164, RC-T-164 achado 1 (Oportunidades)
 criado_em: 2026-09-17
-atualizado_em: 2026-09-17
+atualizado_em: 2026-09-23
 ---
 
 # OP-749 — gargalo (espera[0]) de vazaoAsOf ordena por total_ms arredondado a 0,1h, mesmo piso que T-164 mediu para P25/P75 — a escolha do estado-gargalo em si pode trocar sob o piso
@@ -61,5 +61,9 @@ gargalo sob arredondamento; RES-T-112 seção 7.1 e T-164 tratam do denominador 
 leitura posterior a essa seleção, não a seleção em si.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-746` no conserto.** As duas medem o piso de 0,1 h de `horas()`: `OP-746` sobre a travessia de `RAZAO_MIN`, esta sobre a escolha do estado-gargalo em `vazaoAsOf`. O conserto de `OP-746` (`aceita` nesta rodada: `horas()` a 3 casas no instrumento de produção) remove o mesmo piso da ordenação. `T-164` está `falhou`. A pergunta desta (o gargalo troca sob o piso?) pode entrar como segundo controle na tarefa derivada de `OP-746`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

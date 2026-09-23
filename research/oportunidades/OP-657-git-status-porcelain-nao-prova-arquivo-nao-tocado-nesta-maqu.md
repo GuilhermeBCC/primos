@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-143, proposta 5 confirmada por agente-1
 papel_alvo: revisor-integrador
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-657 — git status --porcelain nao prova 'arquivo nao tocado' nesta maquina: o autocommit varre o trabalho em curso e derrota a prova do ramo (c) de T-143 e toda conferencia de rito feita por git status
@@ -91,5 +91,11 @@ Limite da busca: consultas por substring sobre o corpo dos `.md` de `research/op
 existir registro que nomeie isto com outras palavras, esta e duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. O autocommit que esta OP nomeia existe: a memória operacional do projeto registra um hook Stop que faz `git add -A` a cada turno, e o `git log` desta sessão mostra commits `autocommit: 2026-09-23 ...`. A tarefa derivada troca a prova por `sha256` contra valor congelado onde o rito usa `git status --porcelain`, e a morte mede com um autocommit forçado.
+
+Seis perguntas: (1) vivo: `git log --oneline -5` mostra os autocommits; (2) morte observável nas duas direções; (3) —; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-670 — a subfaixa falhou/cancelada de DEC-006 secao 6b perdeu o unico caso vivo com o encerramento de OP-018 e ficou sem portador: nenhuma oportunidade forca a decisao e nenhum canal a carrega
@@ -153,5 +153,11 @@ de zeladoria (`Z-001` a `Z-064`, 21:02:20). Nenhum portador.
   ausencia de portador. Que ela produza rotulo errado no futuro e previsao, nao medicao.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa**: a pergunta que ela carrega (o que fazer com a oportunidade cuja tarefa terminou `falhou` ou `cancelada`, `DEC-006` §6b) é decisão do dono, e esta OP, `aceita`, passa a ser o portador vivo que a morte dela diz faltar. Ganhou caso nesta rodada: várias OPs ficaram `aceita` com o conserto na reentrega de uma tarefa `bloqueada` (`OP-576`, `OP-648`, `OP-663`, `OP-676`, `OP-734`, `OP-738`, `OP-739`, `OP-741`), e, se o `diretor` cancelar uma dessas tarefas, a OP fica sem destino pela mesma lacuna. Registrei `aceita` e não `em_tarefa` justamente para que voltem à fila nesse caso.
+
+Seis perguntas: (1) vivo: `DEC-006` §6b a declara aberta; (2) morte observável (portador com dono ou decisão); (3) —; (4) sem duplicata; `OP-018` está `encerrada`; (5) o ato é a decisão do dono; (6) —.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

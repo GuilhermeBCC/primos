@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: aceita
 origem: T-177
 papel_alvo: diretor
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-695 — a lease de execucao expirou com a sessao do dono ainda viva e o despertar serviu T-177 a um segundo ator: agente-1 e agente-2 escreveram a MESMA outbox entre 18:58Z e 19:19Z de 2026-09-09, com sobrescrita medida de dois arquivos
@@ -118,5 +118,11 @@ nem `research/zeladoria/`. O resultado e **"zero duplicatas para estas quatro co
 raiz"**, nao "nao existe precedente".
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É a canônica de "lease de execução expira com o executor vivo e outro ator a retoma". `OP-747` foi recusada como duplicata: mede o mesmo buraco em `T-165` (a reaquisição não confere continuidade do `owner`) e confere que `renderLease` não grava vínculo com o evento. A morte desta já protege o caso legítimo de retomar execução realmente abandonada.
+
+Seis perguntas: (1) vivo pela leitura: sobrescrita medida entre 18:58Z e 19:19Z; (2) morte observável com três ramos; (3) código existe; (4) canônica; (5) conserto a nomear pela tarefa, com a restrição do ramo 3; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

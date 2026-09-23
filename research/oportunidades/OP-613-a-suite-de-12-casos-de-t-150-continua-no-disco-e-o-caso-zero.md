@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-152 (proposta 5 do executor, confirmada por agente-3; mutante reexecutado por caminho proprio nesta rodada)
 papel_alvo: revisor-critico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-613 — a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada
@@ -78,5 +78,11 @@ esta oportunidade existe justamente porque o achado 5 nao tinha onde morar depoi
 fechar.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. A errata do placar 12/12 cai na outbox de `T-150`, e a morte desta OP proíbe outra tarefa escrever lá (ramo 3). `T-150` está `bloqueada` e a causa dela (`OP-606`) foi recusada nesta rodada, então ela vai ao `diretor` no degrau 8. Se for reaberta, a errata vai na reentrega. Se for cancelada, esta OP volta à fila. **Não criar tarefa derivada enquanto `T-150` estiver viva.**
+
+Seis perguntas: (1) vivo pela leitura: o mutante tira 10/12; (2) morte observável; (3) suíte existe; (4) sem duplicata; (5) conserto nomeado (errata em duas colunas); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

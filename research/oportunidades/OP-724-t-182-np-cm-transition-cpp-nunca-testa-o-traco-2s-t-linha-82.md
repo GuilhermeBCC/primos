@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: RC-T-175-r3 (sub-agente-1-al, revisor-critico)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-724 — T-182: np_cm_transition.cpp nunca testa o traco -(2s+t) (linha 82) e devolve a_p = 0 em 55314 dos 332193 primos split ate 1e7; a porta fiel reproduz a saida de 15/mai celula a celula, entao reexecutar o fonte como esta passa no criterio de morte de T-182 reproduzindo o defeito
@@ -88,5 +88,11 @@ títulos, tratam desta saída `OP-718`, `OP-719` e `OP-720`:
 Os corpos das outras vinte não foram lidos.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova enquanto `T-182` estiver viva. `T-182` está `executando` (`grep estado_operacional`) com o critério de morte "reproduzir o excesso da Fase 2 e um dos pares de `K_crit` de 15/mai". Mudar o contrato de uma tarefa em execução não é ato do planejador. O lugar desta OP é o julgamento de mérito da entrega de `T-182`: o `revisor-critico` que a julgar precisa ler `OP-724`, `OP-719` e `OP-723` antes de aceitar uma reprodução como sucesso, porque reproduzir os números de maio pode ser reproduzir o defeito da linha 82. Esta é a canônica do diagnóstico (o traço `-(2s+t)` nunca é testado na linha 82, com `a_p = 0` em 55.314 de 332.193 primos split até 10⁷). `OP-720` foi recusada como duplicata dela. Se `T-182` concluir sem tratar o diagnóstico, esta OP volta a ser candidata a tarefa própria (corrigir a linha 82 e conferir contra a contagem exata).
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com frações de seis casas; (3) o fonte está no git (`5138c47a`); (4) canônica; absorve `OP-720`; (5) conserto nomeado (linha 82); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

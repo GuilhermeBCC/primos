@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: revisao-critica de T-161 (RC-T-161), rodadas-antes.json e rodadas-depois.json
 papel_alvo: agente-cientifico
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-745 — T-161: segundos_parede de medir-rodadas.js varia ~190x entre motor vivo (0.099s/40) e motor freio (18.885s/40) sem o caveat de ruido de maquina (OP-440) que a propria entrega aplicou ao tempo da suite
@@ -60,5 +60,9 @@ nenhuma que já cubra especificamente a tabela de 40 rodadas do freio (a única 
 `OP-440`, cobre o tempo da suíte de T-161, que a própria entrega já tratou).
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a precaução já é norma, e o caso é de tarefa concluída.** `planejador.md` §5 já manda declarar máquina quiescente e desconfiar de tempo de parede entre sessões (`OP-440`, fator `4,4916x` medido). A variação de `segundos_parede` que esta OP mede é mais uma instância. `T-161` está `concluida`. A morte desta OP vigia citações futuras, e isso não é trabalho de tarefa: é leitura de revisor, que já tem a norma para cobrar.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

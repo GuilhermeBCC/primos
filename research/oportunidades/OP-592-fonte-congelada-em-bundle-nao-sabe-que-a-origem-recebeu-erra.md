@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-120-r6, ao remedir os 51 pinos do bundle de T-120 pelo lado vivo em 2026-09-04
 papel_alvo: revisor-critico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-592 — fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira
@@ -101,5 +101,11 @@ Buscado em `research/oportunidades/` por `errata`, `bundle` e `congelad` nos tit
 Nenhuma oportunidade aberta ou encerrada pergunta se fonte **dentro** do bundle deixou de valer.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A tarefa derivada começa pela varredura dos bundles de tarefas não terminais (digest declarado contra o blob de `HEAD`), e a morte dela decide se o aviso vale.
+
+Seis perguntas: (1) vivo pela leitura: tabela `8ba37eec` contra `b6ee8cf2`; (2) morte observável; (3) bundles existem; (4) sem duplicata: `OP-507` está `encerrada`; (5) conserto a decidir depois da medição; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

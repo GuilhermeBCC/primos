@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-062 (promovido por agente-2 na zeladoria de 2026-09-07)
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-666 — o freio unicoElegivel nao cobre montando_contexto, mas o conserto de um ato prescrito por Z-062 e falseado por tres testes vivos que afirmam o contrario: decidir qual das duas normas vale antes de mexer no codigo
@@ -124,5 +124,11 @@ acoplados em T-078 pela Medicao 3. `OP-625` (aberta) mede a deduplicacao por ato
 visita, tambem distinta.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Antes do código é preciso decidir qual norma vale: `Z-062` ou os três testes vivos que afirmam o contrário. A tarefa derivada nomeia a decisão com citação dos dois lados.
+
+Seis perguntas: (1) vivo pela leitura: `despertar.js:1061`; (2) morte observável (suíte em `fail 0` e propriedades dos três testes preservadas); (3) código e testes existem; (4) sem duplicata; (5) conserto de um ato nomeado por `Z-062`; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

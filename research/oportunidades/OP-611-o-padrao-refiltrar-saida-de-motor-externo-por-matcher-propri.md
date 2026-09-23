@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-152 (proposta 3 do executor, confirmada por agente-3 no parecer de merito)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-611 — o padrao 'refiltrar saida de motor externo por matcher proprio' nao foi varrido no repositorio: e o ramo 3 do criterio de morte de OP-606 e continua sem medicao
@@ -74,5 +74,11 @@ duplicata; esta oportunidade e o ramo 3 de `OP-606` promovido a trabalho proprio
 `OP-606` prescreve.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Carrega o ramo 3 do critério de morte de `OP-606` (recusada nesta rodada porque o conserto local já foi promovido por `T-152`): a varredura do padrão "refiltrar saída de motor externo por matcher próprio" no repositório.
+
+Seis perguntas: (1) vivo: `T-152` declarou em `resultado.md` §6 item 3 que não varreu; (2) morte observável; (3) código existe; (4) sem duplicata; (5) medição nomeada; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: Z-078 (zeladoria, agente-1); T-174 outbox/resultado.md 'Interacao com congelamentoPesquisaAtivo nao testada' e propostas.md confirmada por agente-2
 papel_alvo: diretor
 criado_em: 2026-09-19
-atualizado_em: 2026-09-19
+atualizado_em: 2026-09-23
 ---
 
 # OP-756 — decidir se a frente admitida (DEC-008) fura o congelamento de pesquisa OP-378: ramos terminal e bloqueada de servirEtapaDaFrente em despertar.js ignoram congelamentoPesquisaAtivo
@@ -52,5 +52,9 @@ e `OP-441` tratam do portão de congelamento em outros pontos de `despertar.js`,
 da frente (que nasceu em `T-174`, depois delas).
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a divergência não tem efeito hoje.** `congelamentoPesquisaAtivo` (`despertar.js:646`) só devolve verdadeiro se `OP-378` estiver `aberta`, e `OP-378` está `encerrada` (`grep -m1 "^estado:"`). Com o congelamento desligado, os três ramos de `servirEtapaDaFrente` se comportam igual, leiam o predicado ou não. A morte desta OP prevê exatamente isso ("morre se `OP-378` for retirada em definitivo"). Reabrir se o congelamento voltar a existir, e aí a decisão é do `diretor` ou do dono.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: dono
 destino: tarefa
 papel_alvo: revisor-integrador
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-599 — instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao
@@ -128,5 +128,9 @@ Buscado com `rg` (nunca com `grep -i -F`, pelo motivo obvio):
   concluidas afetadas e o entregavel principal e nao foi produzido aqui.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o caso fechou e a parte geral é de `OP-605`.** `T-120` está `falhou` (`grep estado_operacional`), e a própria OP mediu que 21 dos 22 zeros sobrevivem refeitos sem `grep`: nenhuma conclusão viva depende da errata. O entregável que a OP chama de mais importante, contar quantas afirmações de ausência do acervo dependem de `-i` com `-F`, é o objeto de `OP-605`, `aceita` nesta rodada. O defeito de ferramenta é de `OP-598` (`em_tarefa`).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

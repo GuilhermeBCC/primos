@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-172, revisao de integracao (agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-17
-atualizado_em: 2026-09-17
+atualizado_em: 2026-09-23
 ---
 
 # OP-752 — RE_B2 ja casa vinculo semanticamente errado no acervo de hoje: OP-751 cita 'Tarefa derivada: T-050' como exemplo ilustrativo (fora da secao Decisao) e RE_B2 le isso como carimbo real
@@ -59,5 +59,11 @@ instrumento de novo contra o acervo já com `OP-751` presente. Nenhuma outra opo
 ou fechada nomeia `OP-751`, `T-050` ou este par especificamente.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa própria**: o conserto pertence a `T-191` (`criada`, título "instalar RE_B2 num instrumento vivo do vínculo OP-para-tarefa"), que vai instalar exatamente a regex que esta OP mede casando um exemplo como vínculo. Quem montar `T-191` deve incluir esta OP no bundle e restringir `RE_B2` à seção `## Decisão`, e a morte desta OP vira controle negativo da entrega. Se `T-191` concluir sem isso, esta OP volta à fila. **Não criar tarefa derivada enquanto `T-191` estiver viva.** `OP-751` (hipótese do mesmo defeito) foi recusada como absorvida por esta, que traz a instância medida.
+
+Seis perguntas: (1) vivo: `RE_B2` (`T-172/outbox/codigo`, linha 46) casa "tarefa derivada:" em qualquer seção; (2) morte observável; (3) —; (4) canônica; absorve `OP-751`; (5) conserto nomeado (restringir à seção Decisão); (6) cabe dentro de `T-191`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

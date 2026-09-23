@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-151, voltas 2 e 3
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-616 — conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'
@@ -75,5 +75,9 @@ calibracao da abstencao, ja roteada a `OP-610`; este item e outro objeto (proces
 ferramenta). Nao encontrei duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-619` em substância.** O defeito é o mesmo da família canônica: achado não bloqueante com conserto redigido e sem rota que o leve à outbox. Esta OP acrescenta o caso de o executor recusar aplicar. `OP-619` (`aceita`) decide se `maior` e `menor` ganham carregador, e essa decisão tem de dizer quem aplica. O caso de `T-151` fica registrado aqui como evidência para quem a executar.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-065, triado por zelador agente-1 em 2026-09-07
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-671 — schema linha 47 exige artefato em 'encerrada' e validar.js nao verifica: 218 das 398 encerradas nao tem o rastro do ato, entao a guarda simetrica a de sem_desfecho reprova mais da metade do acervo
@@ -139,5 +139,11 @@ vale guarda propria — o candidato barato seria `validar.js` recusar item de ze
 matter contradiz o ultimo ato do proprio ledger.
 
 ## Decisao
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A OP depende de uma decisão de escopo que ela mesma remete ao dono (a linha 47 do schema pede o rastro do ato ou uma citação solta no corpo?). Com 218 de 398 `encerrada` sem rastro, a guarda instalada direto reprovaria mais da metade do acervo. A tarefa derivada começa por essa decisão e pelo passivo, não pela guarda.
+
+Seis perguntas: (1) vivo pela leitura: `validar.js:296-329`; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto condicionado à decisão; (6) cabe se fatiada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

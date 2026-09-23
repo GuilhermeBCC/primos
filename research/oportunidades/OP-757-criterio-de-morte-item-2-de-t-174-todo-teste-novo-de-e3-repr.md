@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-174 devolvida por agente-1 em 2026-09-19
 papel_alvo: revisor-critico
 criado_em: 2026-09-19
-atualizado_em: 2026-09-19
+atualizado_em: 2026-09-23
 ---
 
 # OP-757 — criterio de morte item 2 de T-174 (todo teste novo de E3 reprova sem o conserto) contradiz E3.7 e E3.8, que exigem saida identica ao codigo anterior; E3.4 tambem passa dos dois lados, e o parecer RC-T-174 aceitou o argumento estrutural sem medir
@@ -35,5 +35,11 @@ Falha se, em amostra das próximas 5 tarefas com critério "teste reprova sem o 
 Não conferida exaustivamente nesta rodada (rodada de conformidade); a triagem deve buscar "sem o conserto" e "passa dos dois lados" em `research/oportunidades`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova para o caso: `T-174` está `em_revisao` (`grep estado_operacional`), e o critério 2 dela, que contradiz os testes de paridade E3.7 e E3.8, e o E3.4, que passa nos dois lados, são assunto do julgamento que está em curso. O `revisor-critico` ou o integrador de `T-174` deve ler esta OP. A parte geral, revisor medir contra a base antes de aceitar "reprova sem o conserto", fica na fila à espera de vaga, com a morte por amostra de 5 tarefas.
+
+Seis perguntas: (1) vivo pela leitura: E3.4 passa na base `31a9b3fc`, medido 2026-09-19T16:06:50Z; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

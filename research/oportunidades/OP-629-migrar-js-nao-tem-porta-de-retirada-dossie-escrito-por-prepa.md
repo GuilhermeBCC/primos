@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-127
 papel_alvo: agente-cientifico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-629 — migrar.js nao tem porta de retirada: dossie escrito por prepare-claim so se desfaz apagando diretorio e editando propriedade.md a mao, os dois fora da outbox do executor
@@ -59,5 +59,11 @@ Buscado `unprepare`, `retirar` e `remover` sobre `research/ferramentas/migrar.js
 fila aberta. A ferramenta nao tem a porta e nenhuma oportunidade aberta a pedia.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga.
+
+Seis perguntas: (1) vivo pela leitura: `migrar.js` expõe `prepare-claim`, `prepare-retraction`, `compare-claim` e `promote`, e nenhuma retirada; (2) morte observável (`validar.js` e o digest de `propriedade.md` voltam ao estado anterior); (3) código existe; (4) sem duplicata; (5) conserto nomeado (`unprepare-claim`); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-068 (T-176)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-690 — duas sessoes do mesmo ator trabalham a MESMA ordem servida pela guarda Z-063 e a segunda sobrescreve a entrega da primeira: despertar.js devolve ordem identica por desenho, e o caminho de escrita (revisao-critica.js criar e appendHistory) nao e idempotente nem atomico
@@ -73,5 +73,11 @@ dela, nao uma repeticao — dai `classe: residuo-de-conserto`. Buscado `-r2` / `
 oportunidade aberta encontrada sobre sobrescrita de parecer ou concorrencia de sessoes do mesmo ator.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É a canônica de "duas sessões do mesmo ator na mesma ordem". `OP-704` foi recusada como duplicata e propõe outro conserto (exigir a lease de rodada em `revisao-critica.js criar`). A tarefa derivada escolhe entre escrita idempotente e atômica (esta OP) e lease exigida na ferramenta (`OP-704`), e o critério de morte de `OP-704` (o dono chamando a ferramenta à mão sem lease continua funcionando) entra junto. Memória operacional do projeto registra o mesmo incidente em `T-170`.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com duas invocações concorrentes; (3) código existe; (4) canônica; (5) dois consertos nomeados; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

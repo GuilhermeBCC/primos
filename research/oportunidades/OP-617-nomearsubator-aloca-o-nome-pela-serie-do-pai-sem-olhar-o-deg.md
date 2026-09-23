@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-151, evento 000016 (sub-agente-1-s) e a rodada de sub-agente-3-h que recusou o degrau de merito
 papel_alvo: revisor-critico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-617 — nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA
@@ -178,5 +178,11 @@ OP teme. Enquanto isso não existir, o `--reservar` continua abrindo o mérito n
 antes de o pai poder recusar.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Toca a separação de atores, que é a condição 4 da barra (`AGENTS.md` §2.5). A morte pede varrer o ledger antes de propor regra.
+
+Seis perguntas: (1) vivo pela leitura: `tarefas.js:752` compara ator por string exata; (2) morte observável e mecânica; (3) ledger existe; (4) sem duplicata; (5) conserto a decidir depois da varredura; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

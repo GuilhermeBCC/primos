@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-176
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-688 — a allowlist de bundle/outbox/MANIFESTO.md nao cobre pre-registro.md embora o papel do agente-cientifico 9.1 mande congelar um e preservar os bytes dele, e validateDeliveryReady nao rejeita arquivo extra: medido em T-176
@@ -35,5 +35,11 @@ Falha se, depois da entrega, gravar um arquivo nao declarado na allowlist da out
 Busquei em research/oportunidades por "allowlist", "outbox" e "pre-registro" em 2026-09-09. Nao achei achado que ligue a allowlist da outbox a regra 9.1 de preservacao de bytes. O achado da metade tecnica (validateDeliveryReady nao rejeita extra) e de agente-1 em T-176 outbox/resultado.md secao 7.3, e nao estava registrado como oportunidade.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Duas normas em choque (`agente-cientifico` §9.1 manda congelar o pré-registro; a allowlist não o declara) mais uma porta que não recusa arquivo extra. A tarefa derivada decide as duas juntas, porque consertar só a allowlist deixaria a porta frouxa.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com arquivo não declarado; (3) código existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

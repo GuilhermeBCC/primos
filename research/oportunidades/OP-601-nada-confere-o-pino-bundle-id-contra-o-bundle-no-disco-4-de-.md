@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: Z-050, medido em T-148 e varrido sobre as 106 tarefas com bundle
 papel_alvo: planejador
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-601 — nada confere o pino bundle_id contra o bundle no disco: 4 de 14 outbox/resultado.md e 3 de 16 motivos de congelamento nomeiam bundle inexistente, e fechar o portao exige decidir antes se o pino e obrigatorio (so 14 de 106 bundles o declaram)
@@ -113,5 +113,11 @@ divergem: `T-046`, `T-049`, `T-052`, `T-067`, `T-103`, `T-148`).
 - `Z-050` e a origem, e esta sendo promovido para ca no mesmo ato.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A OP é endereçada ao planejador e pede decidir primeiro se o pino `bundle_id` é obrigatório (14 de 106 bundles o declaram). Essa decisão é a primeira etapa da tarefa derivada, e a guarda vem depois. O critério de morte já protege as 100 tarefas sem divergência.
+
+Seis perguntas: (1) vivo pela leitura: 4 de 14 e 3 de 16; (2) morte observável com caso construído; (3) —; (4) sem duplicata; (5) conserto nomeado (convenção do campo e guarda); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

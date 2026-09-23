@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-162
 criado_em: 2026-09-16
-atualizado_em: 2026-09-16
+atualizado_em: 2026-09-23
 ---
 
 # OP-746 — horas() a 1 casa esconde travessias reais em vez de so fabricar espurias - 5 casos medidos em T-162
@@ -76,5 +76,11 @@ piso" que P2 de `T-162` mede. Nao ha oportunidade aberta citando `retrospectiva.
 mecanismo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Afeta o instrumento de produção (`retrospectiva.js`), não só o de `T-162`, e a morte mede exatamente essa transferência.
+
+Seis perguntas: (1) vivo pela leitura: 5 casos em `RES-T-162` §5; (2) morte observável sobre o instrumento vivo; (3) cadeia congelada existe; (4) sem duplicata; `OP-749` trata de outro arredondamento (`total_ms`); (5) conserto nomeado (3 casas); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

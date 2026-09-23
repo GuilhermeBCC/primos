@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-172, outbox/propostas.md item 2
 papel_alvo: agente-cientifico
 criado_em: 2026-09-17
-atualizado_em: 2026-09-17
+atualizado_em: 2026-09-23
 ---
 
 # OP-750 — bug de case-sensitivity no .log.md, medido de passagem em T-172
@@ -50,5 +50,11 @@ Buscado por `case-sensit` e `[Ee]ncaminhada` em `research/oportunidades/`; nenhu
 oportunidade aberta ou fechada cobre esta divergencia especifica entre corpo e `.log.md`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Conserto de uma linha (a regex da linha 98 aceitar `[Ee]` como a da 97), com morte que protege o alcance de 41 de 41 medido em `RES-T-172`. Esta triagem grava "Encaminhada para" com maiúscula no corpo das OPs aceitas com tarefa, e o defeito alcança só o `.log.md`.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável; (3) código existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

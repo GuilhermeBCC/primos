@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-120, evento 000025, reentrega de agente-2 em 2026-09-04
 papel_alvo: diretor
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-23
 ---
 
 # OP-587 — motivo de transicao de ENTREGA aceita placeholder e nao tem errata: T-120 evento 000025 gravou 'teste-de-porta' como o unico registro de uma reentrega de tres consertos, e a autoaresta que o corrigiria e recusada
@@ -81,6 +81,10 @@ primeira saida e o defeito medido aqui. **`OP-050`** cita "campo motivo", mas do
 migracao, objeto diferente. Nao encontrei duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: caso único conhecido, numa tarefa terminal, e o conserto cobraria de toda entrega.** `T-120` está `falhou` (`grep estado_operacional`). O motivo `teste-de-porta` é o único caso medido, e a própria morte admite que, se for único, é erro de operador e não lacuna de porta. Um piso de conteúdo no `--reason` de toda entrega mais uma aresta nova no grafo de estados é caro para uma ocorrência. Reabrir se aparecer um segundo caso.
 
 ### Censo e prevenção parcial — 2026-09-15
 

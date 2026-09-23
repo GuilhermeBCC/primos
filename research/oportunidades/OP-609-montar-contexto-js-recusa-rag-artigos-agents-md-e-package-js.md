@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-151 (proposta 4, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-609 — montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui
@@ -35,5 +35,11 @@ Falha se, depois do conserto, `montar-contexto.js` congelar por hash um caminho 
 Proposta 4 da outbox de `T-151`, confirmada por `agente-2` em 2026-09-05. `T-150` registrou a mesma familia de recusa e escreveu que valia propor sem propor; nenhuma oportunidade aberta foi encontrada com este objeto por este revisor, e a varredura completa da fila fica declarada como nao feita.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. `AGENTS.md` fora do congelamento atinge qualquer tarefa cujo objeto seja norma (`OP-739` herda dois caminhos em Referências não resolvidas por esta causa). A tarefa derivada deve primeiro conferir o que `OP-176` (`encerrada`, citada por `OP-711`) já liberou para `AGENTS.md` antes de mexer, porque parte do enunciado pode estar resolvida.
+
+Seis perguntas: (1) vivo pela leitura; conferir `OP-176` antes; (2) morte observável (não abrir a porta para caminho em migração); (3) código existe; (4) sem duplicata viva; (5) conserto a escolher (lista de raízes nascidas aqui); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

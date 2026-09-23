@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: T-151 (proposta 5, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-610 — a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir
@@ -35,5 +35,9 @@ Falha se o hibrido **nao** superar `rg` guiado em fatos-oraculo recuperados sobr
 Proposta 5 da outbox de `T-151`, confirmada por `agente-2` em 2026-09-05. Objeto distinto de `OP-602` (cobertura) e de `OP-598` (bug da busca literal); e a medicao que `T-151` declara em `## 8` nao ter feito.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: pesquisa sobre ferramenta sem consumidor no fluxo.** A vantagem do híbrido RAG+grep sobre corpus científico é pergunta de engenharia de busca, e nenhum portão nem tarefa viva depende do índice RAG (mesma razão das recusas de `OP-608` e `OP-737` nesta rodada). A montagem de contexto do fluxo usa `montar-contexto.js`, não o índice. Reabrir se o fluxo passar a montar bundle pelo RAG.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

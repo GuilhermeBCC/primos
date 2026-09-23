@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: RC-T-100-r3, rito de merito de T-100 em 2026-09-09
 papel_alvo: revisor-critico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-684 — exclusao de bundle justificada por 'nao e fonte primaria' nao pergunta se o excluido e ALVO do mesmo conserto: T-100 excluiu tabelas/derivadas.txt e codigo/derivadas.py, e o rotulo 'serial(s)' que o achado 6 de RC-T-100 mandou corrigir continua na l.63 de derivadas.txt, que e a tabela de onde a secao 6.2 consertada foi transcrita
@@ -129,5 +129,9 @@ Buscado em `research/oportunidades/*.md` (excluindo `.log.md`):
 Sem duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o caso é de tarefa terminal e a regra geral é da família de `OP-656`.** `T-100` está `falhou` (`grep estado_operacional`), e os ramos 1 e 2 da morte pedem editar a outbox final dela, que não volta ao executor. O ramo 3, perguntar na exclusão se o arquivo excluído é alvo do mesmo conserto, é uma variante do defeito que `OP-656` (`aceita` nesta rodada) mede: a justificativa de exclusão não é conferida contra o que a entrega usa ou corrige. Quem executar `OP-656` pode incluir este eixo.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

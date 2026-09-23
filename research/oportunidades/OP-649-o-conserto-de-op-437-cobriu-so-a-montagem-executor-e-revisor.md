@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-059 via T-148/RC-T-148-r6
 papel_alvo: planejador
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-649 — o conserto de OP-437 cobriu so a montagem: executor e revisor ainda pinam sha256 sobre a arvore CRLF, e os dois pinos de T-148 nao conferem contra o blob LF que gitattributes declara
@@ -89,5 +89,11 @@ Duas tocam o mesmo defeito e **nenhuma o cobre**:
   de esta ficar registrada com a outra nomeada em vez de fundida por um zelador.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A morte é observável num checkout limpo. `OP-437` está `encerrada`, e esta OP mostra que o conserto dela só cobriu a montagem.
+
+Seis perguntas: (1) vivo pela leitura: os dois pinos de `T-148` não conferem contra o blob LF; (2) morte observável; (3) —; (4) sem duplicata viva; (5) conserto nomeado (pinar sobre o blob LF também no executor e no revisor); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

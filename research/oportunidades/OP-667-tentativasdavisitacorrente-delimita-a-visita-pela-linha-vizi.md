@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-061 (promovido por agente-2 na zeladoria de 2026-09-07)
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-667 — tentativasDaVisitaCorrente delimita a visita pela linha vizinha de outro estado, nao pelo evento de entrada: T-078 conta 3 visitas e 13 dias como uma, e os dois consertos possiveis exigem decidir o que fazer com as tentativas ja gravadas sem carimbo
@@ -93,5 +93,11 @@ segue em `barrados` e o freio de OP-666 nao morde. Consertar este primeiro desar
 OP-666 continua valendo como guarda do caso geral.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Coordenar com `OP-625` (mesmo contador de visita).
+
+Seis perguntas: (1) vivo pela leitura: `despertar.js:433-445`; (2) morte observável sobre `T-078`; (3) ledger existe; (4) sem duplicata; (5) duas rotas, a decidir junto do passivo sem carimbo; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

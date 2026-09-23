@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-155
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-09-23
 ---
 
 # OP-736 — criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real
@@ -53,5 +53,9 @@ distintos: `OP-531` (promoção a `migrada` sem degrau no fluxo) e `OP-417` (fas
 fase, não da lacuna de teste do critério de morte de T-155.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a condição de disparo não existe.** A OP só tem objeto quando a primeira entidade de `propriedade.md` chegar à fase `migrada`, e hoje nenhuma chegou: `AGENTS.md` §4 registra as 630 entre `legado`, `preparada` e `validada`, e `OP-709` mede 0 `migrada`. Além disso `T-155` está `bloqueada` e o índice que ela mede não foi promovido. Reabrir no dia da primeira migração.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

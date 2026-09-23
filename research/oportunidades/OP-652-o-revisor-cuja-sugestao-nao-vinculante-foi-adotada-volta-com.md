@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-148, 7a entrega, parecer RC-T-148-r7 (agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-652 — o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse
@@ -86,5 +86,11 @@ atacam o mesmo ponto cego — `exigirSeparacao` so ve transicao —, e quem for 
 querer junta-las.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A morte pede primeiro varrer o ledger. Vizinha de `OP-699` (exclusão declarada em campo), que dá o mecanismo para registrar o autor da sugestão adotada.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável; (3) ledger existe; (4) sem duplicata; (5) conserto a decidir depois da varredura; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

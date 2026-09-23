@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-120 / RC-T-120-r7
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-05
+atualizado_em: 2026-09-23
 ---
 
 # OP-622 — constante de conferencia exportada e nunca lida atravessa 5 reentregas e 3 pareceres sem ser notada: COM_PISO_RESOLUCAO (as 11 grades transcritas de RES-T-116 sec 7.1) e declarada como dado de entrada de uma predicao em medir-resolucao-horas.js:256, exportada em :864, e lida por nenhum caminho de codigo; o teste de mecanismo de P-A que ela existia para servir nunca foi escrito
@@ -105,3 +105,9 @@ base composta (`OP-181`), contabilidade de recusa e de declaração de oportunid
 **Nada encontrado que cubra o objeto desta.** Registro o limite da busca em vez de escondê-lo:
 a varredura por regex cobre o corpo de todas as oportunidades, mas os termos são meus — uma
 duplicata escrita com vocabulário que eu não previ passaria por ela.
+
+## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o único caso conhecido está numa tarefa que falhou, e o detector proposto não tem segundo caso.** `T-120` está `falhou` (`grep estado_operacional`), então a constante morta em `medir-resolucao-horas.js` não sustenta nada vivo. A própria morte admite que um detector para uma ocorrência só custa mais do que previne. Uma varredura de identificador exportado e nunca lido em todas as outboxes é ferramenta nova de custo incerto (a morte já prevê falso positivo acima de 50%). Reabrir se aparecer um segundo caso numa entrega viva.

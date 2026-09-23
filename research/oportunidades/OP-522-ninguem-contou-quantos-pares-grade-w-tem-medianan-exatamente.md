@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-123
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-23
 ---
 
 # OP-522 — ninguem contou quantos pares (grade, W) tem medianaN exatamente no piso 10 de C1, onde um evento decide a admissibilidade
@@ -58,5 +58,9 @@ devolve a contagem agregada. Nenhuma das duas conta os pares `(grade, W)` no pis
 **Sobreposicao declarada:** `T-125`, criada no mesmo ato de confirmacao desta entrega, e a
 forma acionavel deste mesmo achado; esta oportunidade e o enunciado, `T-125` e a medicao.
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a pergunta já está respondida por artefato publicado.** `research/tarefas/T-116/outbox/tabelas/medicao.txt` linha 726, bloco `6.c`, imprime "pares (grade, W) com mediana de n EXATAMENTE no piso 10: **2** — G1:W=0.5, S6:W=1" (conferido por `grep -n "EXATAMENTE no piso"`). `RES-T-125` §3.1 replica os dois pares por nome, segundo `OP-725`. A morte desta OP ("nenhum par no piso") também está decidida: há 2. A seção "Correção ao enunciado" deste documento, que negava existir contagem sobre todos os pares, está errada. É o que `OP-725` mediu, e fica corrigida por esta nota.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

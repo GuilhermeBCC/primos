@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-170 (parecer de merito de T-170, agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-664 — varredura de inventario de superficie varia grafia e nao varia raiz: as 7 grafias de T-170 usaram as MESMAS 4 raizes, e FUNCIONAMENTO.md:139-141 e research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14-15 ficaram com a maquina de oportunidades de cinco estados
@@ -91,5 +91,11 @@ proxima — cobertura por **tipo de arquivo** (`.md` contra nao-`.md`) — e ain
 eixo: aqui o tipo estava certo e a **raiz** estava errada. Nenhuma das tres teria pego este caso.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. As duas superfícies paradas que ela achou (`FUNCIONAMENTO.md:139-141` e `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14-15`, com a máquina de oportunidades de cinco estados) são texto desatualizado e podem sair por zeladoria sem esperar a tarefa de método.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com superfície plantada; (3) —; (4) sem duplicata; (5) conserto nomeado (variar raiz); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

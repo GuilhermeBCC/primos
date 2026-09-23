@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-183
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-721 — bloqueada e cancelada ficam fora de EXIGEM_ATOR: de qualquer estado de trabalho se bloqueia e cancela sem --ator, e cancelar ser ato do diretor e so norma (medido em RC-T-183)
@@ -61,5 +61,11 @@ executor e juizes, nao sobre identidade em `bloqueada`/`cancelada`; o corpo dele
 so OP-714, que e a origem do argumento.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Evento de transição com `ator: null` fere a separação de atores, que é a condição 4 da barra. `tarefas.js` está em `ARQUIVOS_ANCORADOS`, então a tarefa derivada terá quórum de nível 3. Os testes `OP-081` e `OP-714` de `operacao.test.js` já estão na morte como controle.
+
+Seis perguntas: (1) vivo pela leitura: `tarefas.js:789` e `:1204`; (2) morte observável; (3) código existe; (4) sem duplicata; (5) conserto nomeado (incluir em `EXIGEM_ATOR`); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-076 / RC-T-076 achado 1, faixa 7 servida a agente-3 em 2026-09-04
 papel_alvo: diretor
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-589 — o LOG.md de 900.264 B do lab sato_tate_vertical_cliques, fonte que OP-257 e RC-T-076 nomeiam como o corpus nao lido, nao existe mais em lugar nenhum do repositorio depois da migracao obsidian -> fontes-legadas
@@ -89,5 +89,11 @@ aberta. Conferidas as vizinhas por leitura:
 Nenhuma delas mede a órfandade de fonte citada por parecer.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A tarefa derivada é a varredura de citações órfãs sob `legacy/` e `obsidian/` em `research/revisoes/` e `research/oportunidades/`. O remédio de caso (uma linha em `OP-257` dizendo que a saída "ler o corpo" morreu) é ato de registro e pode ir junto. Família de `OP-576` (perdas da exclusão de `legacy/`), mas com outro objeto (documento, não código).
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

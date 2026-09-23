@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-125 (proposta 1 do executor, confirmada por agente-1)
 papel_alvo: curador
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-725 — a 'Correcao ao enunciado' de OP-522 nega uma contagem que T-116 6.c ja publica: medicao.txt de T-116 imprime 2 pares (G1:W=0.5, S6:W=1) com medianaN exatamente 10 sobre os 175 pares (grade, W), e RES-T-125 secao 3.1 os replica por nome
@@ -50,5 +50,9 @@ Buscado em `research/oportunidades/` por `Correcao ao enunciado` e `nao existe e
 fonte`: so `OP-522` tem o texto. Nenhuma oportunidade anterior aponta o defeito.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o conserto era de registro e foi feito na decisão de `OP-522`.** A OP pede corrigir a "Correção ao enunciado" de `OP-522`, que negava uma contagem já publicada. A decisão de `OP-522` (recusada nesta rodada) cita a linha 726 de `T-116/outbox/tabelas/medicao.txt` (`grep -n "EXATAMENTE no piso"`) com os 2 pares e declara a correção errada. Não sobra trabalho de tarefa.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

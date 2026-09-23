@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-175 (proposta 2 do executor, confirmada por agente-2)
 papel_alvo: diretor
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-718 — 36 dossies preparados estao em confirmado_no_escopo com rigor R1 ou R2 (31 R2, 5 R1) e passam no validador porque o tipo deles nao tem condicional; a saida de C-020 se intitula 'C-010, C-011, C-020' e C-010 e C-011 estao entre os 36
@@ -75,5 +75,11 @@ tem condicional e já foi consertado em `T-175`. `OP-007` nomeou uma varredura p
 `prepare-claim`, que é a causa, não a contagem. Nenhuma duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É decisão de norma antes de conserto: `R2` é compatível com `confirmado_no_escopo` para tipos sem condicional? A morte já prevê a saída em que só sobram os 5 `R1`. A tarefa derivada começa pela recontagem e pela pergunta de norma, e o conserto de `validar.js` (nível 3) vem depois.
+
+Seis perguntas: (1) vivo pela leitura: 36 (31 `R2`, 5 `R1`); (2) morte observável; (3) dossiês existem; (4) sem duplicata; `OP-723` toca `C-010` e `C-011`, que estão entre os 36, por outro motivo; (5) conserto condicionado à norma; (6) cabe se fatiada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

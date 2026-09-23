@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-175 (proposta 3 do executor agente-3, confirmada por sub-agente-1-al)
 papel_alvo: diretor
 criado_em: 2026-09-10
-atualizado_em: 2026-09-10
+atualizado_em: 2026-09-23
 ---
 
 # OP-723 — C-010 e C-011 citam a saida de 15/mai de np_cm_transition.cpp, que o defeito da linha 82 do fonte reproduz celula a celula e que nao e #E(F_p) de y^2 = x^3 + 7; na curva exata o Delta = 1 'universal' de C-011 depende do limiar 0.001 e vira 0 a partir de B = 11225609
@@ -83,5 +83,11 @@ corpos das outras vinte não foram lidos. `OP-724`, aberta na mesma rodada, leva
 linha 82 a `T-182`, não aos claims irmãos.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa enquanto `T-182` estiver viva.** É evidência que contradiz dois claims `CONFIRMED` (`C-010`, `C-011`), então é classe 1 do §4. Mas o insumo que decide (o programa corrigido e a contagem exata por uma segunda rota, ramo (c) da morte) é o que `T-182` e `OP-724` produzem. Criar agora duplicaria a compilação e a execução em voo. Quando `T-182` concluir, esta OP é a primeira candidata desta família. A tarefa derivada será de **investigação**: medir se os números sustentam os claims. Retratar é da barra de `AGENTS.md` §2.5, não do planejador.
+
+Seis perguntas: (1) vivo pela leitura: `Δ = 1` vira 0 a partir de `B = 11225609`; (2) morte observável com três ramos; (3) depende de `T-182`; (4) sem duplicata; (5) medição nomeada; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

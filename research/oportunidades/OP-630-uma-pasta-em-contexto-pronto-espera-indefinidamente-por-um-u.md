@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-159
 papel_alvo: diretor
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-630 — uma pasta em contexto_pronto espera indefinidamente por um unico ator elegivel e nada mede a espera: T-127 ficou 109.921 h e as duas unicas linhas de tentativas.jsonl nunca sao lidas por gatilho nenhum
@@ -47,5 +47,11 @@ Buscado em `research/oportunidades/` e `research/zeladoria/` por `contexto_pront
 <!-- o que foi buscado, e o que foi encontrado -->
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. A morte manda medir primeiro se `contexto_pronto` é a faixa de maior espera, e isso decide se há defeito de faixa.
+
+Seis perguntas: (1) vivo pela leitura: `T-127` com 109.921 h; (2) morte observável; (3) eventos existem; (4) vizinha de `OP-632` (freio da escada), mas com outro objeto (espera em faixa singleton sem gatilho); (5) conserto a decidir depois da medição; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

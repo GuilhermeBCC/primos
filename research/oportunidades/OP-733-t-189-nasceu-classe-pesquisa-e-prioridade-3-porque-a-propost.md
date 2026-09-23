@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-147, papel revisor-critico, ator agente-2, RC-T-147
 papel_alvo: diretor
 criado_em: 2026-09-14
-atualizado_em: 2026-09-14
+atualizado_em: 2026-09-23
 ---
 
 # OP-733 — T-189 nasceu classe pesquisa e prioridade 3 porque a proposta em T-147/outbox/propostas.md nao declarou -classe nem -prioridade, e o default de propor.js confirmar apagou a urgencia de plataforma/prioridade-0 herdada de T-147
@@ -73,5 +73,11 @@ Nenhuma oportunidade aberta cobre "aviso emitido e ninguém agiu" para uma taref
 Nova.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O caso é um ato do `diretor` sobre `T-189` (`criada`): corrigir `classe` e `prioridade` para as herdadas de `T-147`, ou escrever por que não. A morte desta OP é exatamente isso. A parte de ferramenta (`propor.js confirmar` usar o default de `createTask` quando a proposta omite `-classe` e `-prioridade`) fica na fila à espera de vaga.
+
+Seis perguntas: (1) vivo pela leitura: `T-189` com `classe: pesquisa` e `prioridade: 3`; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

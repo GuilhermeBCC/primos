@@ -1,4 +1,9 @@
 GROUND TRUTH: pi(1e6)=78498 (tabela 78498) OK; pi(LIM=10000000)=664579 (tabela 664579) OK
+F!=X: p=181 N_F=156 N_X=208 | N_O=156
+F!=X: p=11833 N_F=11712 N_X=11956 | N_O=11712
+F!=X: p=12721 N_F=12900 N_X=12513 | N_O=12513
+F!=X: p=28807 N_F=28548 N_X=29068 | N_O=28548
+F!=X: p=3381727 N_F=3378319 N_X=3385137 | N_O=3378319
 CONFERENCIA (X) contra forca bruta: 17981 primos p<=200000 (sem 2,3,7), divergencias=0; fora de Hasse=0; ambiguos=0; resolvidos por forca bruta apos 40 pontos=2 (maior p=181); max N_p=10006177
 SPLIT p>7: 332193; (O)!=(X): 55319, dos quais (O) devolveu N_p=p+1: 55314; (F)!=(X): 5
 

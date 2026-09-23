@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: em_tarefa
 origem: T-177
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 # OP-701 — o quorum de nivel 3 de tarefas.js e dispensavel por duas rotas medidas e o codigo afirma o contrario: fs.utimesSync rebobina o mtime e o portao fica mudo (exit=0), e devolucao+reexecucao reabre a janela e esquece as edicoes de nivel 3 da rodada anterior
 
@@ -117,5 +117,11 @@ Nenhuma cobre o sinal de `mtime`. O defeito nasce em `T-177`, que é a entrega q
 cobrança; não podia existir antes. Registro nova.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-196`.
+
+Seis perguntas: (1) vivo: `grep -n "function arquivosNivel3Tocados\|function exigirQuorumNivel3" -A12 research/ferramentas/tarefas.js` mostra a decisão por `mtimeMs > desde` e a janela a partir de `ultimaTransicaoPara(eventos, "executando")` (linhas 761-787), as duas premissas das rotas A e B; (2) morte reescrita no escopo do conserto, com teste antes e depois para cada rota; (3) código existe; (4) sem duplicata: nenhuma tarefa cita `OP-701` (`grep -l` sobre `research/tarefas/*/tarefa.md` achou só `T-183` e `T-194`, que citam `exigirQuorumNivel3` como âncora a preservar); `OP-639` é outra rota de terminal sem quórum; (5) conserto nomeado nas duas metades da §Custo; (6) cabe num ciclo.
+
+Prioridade: é o portão que dá quórum de três atores às tarefas que tocam a superfície de `AGENTS.md` §2.5, inclusive `T-192` e `T-194`, criadas nesta rodada. A rota B alcança qualquer tarefa devolvida, sem adversário nenhum.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

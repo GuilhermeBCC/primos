@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-148 (proposta 5 do executor, confirmada por caminho proprio por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-23
 ---
 
 # OP-597 — metade do controle discriminante de OP-591 e vazia: P(placar de /2 igual a zero em k=3) = 0,64 sob o nulo, medido por Monte Carlo de 400.000 sorteios e por integracao analitica da medida de atribuicao
@@ -78,5 +78,11 @@ um passeio aleatorio, cujo erro vai como `sqrt(x)`, nao `x^{1/4}`). `OP-596` e c
 trata de qual regra de casamento vale, nao do poder dela.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**. Espera vaga. É desenho de controle com nulo medido: `P(placar /2 = 0) = 0,64`, acima de qualquer limiar de vacuidade razoável, e a morte já fixa `P(observado) <= 0,05` para o controle novo. A tarefa derivada congela esse limiar antes de rodar. Os geradores de `T-148` são `.py`, e hoje o único Python da máquina (3.11) não tem `numpy` (medido nesta rodada). A tarefa declara o runtime ou refaz o Monte Carlo noutra linguagem.
+
+Seis perguntas: (1) vivo: o controle atual é vácuo pelo próprio nulo; (2) morte observável com limiar; (3) geradores existem, runtime a declarar; (4) sem duplicata: `OP-591` está `sem_desfecho`; (5) medição nomeada; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -1,28 +1,22 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-23T18:51:16.396Z",
-  "token": "4cf8cf84-091e-4732-8838-97c191f7315a",
+  "servida_em": "2026-09-23T18:54:03.986Z",
+  "token": "445ae2bf-9689-44bd-a757-97adcd2e35dd",
   "ordem": {
-    "tarefa": "T-179",
-    "titulo": "nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote git, sem hash ancorado, sem deposito…",
+    "tarefa": "T-185",
+    "titulo": "contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-179",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-185",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-754",
-        "arquivo": "research/oportunidades/OP-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor.md",
-        "titulo": "objetivo de tarefa.md e truncado a meio de palavra: T-179 corta o enunciado falseavel em 'a pa', a ferramenta que gerou a tarefa perde o resto da medicao",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-755",
-        "arquivo": "research/oportunidades/OP-755-validar-js-falha-para-sempre-em-evento-imutavel-de-t-179-000.md",
-        "titulo": "validar.js falha para sempre em evento imutavel de T-179 (000004) por conter o texto literal `[[wikilink]]` em prosa, sem excecao de escopo para eventos historicos",
+        "id": "OP-726",
+        "arquivo": "research/oportunidades/OP-726-t-185-precisa-contar-o-aninhamento-de-janelas-um-evento-que-.md",
+        "titulo": "T-185 precisa contar o aninhamento de janelas: um evento que entra em n(0,5d, t) entra em todo n(W', t) com W' >= 0,5d, e em G3 o instante 25 que vira S22 (W=0,5d) e tambem um dos tres 9 centrais de G3:1",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
@@ -84,20 +78,25 @@
         "arquivo": "research/oportunidades/OP-611-o-padrao-refiltrar-saida-de-motor-externo-por-matcher-propri.md",
         "titulo": "o padrao 'refiltrar saida de motor externo por matcher proprio' nao foi varrido no repositorio: e o ramo 3 do criterio de morte de OP-606 e continua sem medicao",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-616",
+        "arquivo": "research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o.md",
+        "titulo": "conserto de UMA FRASE pedido por parecer trava duas voltas: o critico nao escreve na outbox e o executor recusa aplicar por ser 'de merito'",
+        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 69,
-      "de": 81,
+      "quantas": 68,
+      "de": 80,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "lease_token": "83f04a71-84ba-46d5-852b-5af70cf8d221"
+    }
   },
   "recusadas": [
     {
       "id": "T-174",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_devolucao; aguarda executor ou outro ator"
+      "motivo": "lease viva ate 2026-09-23T22:51:40.533Z (owner agente-3)"
     },
     {
       "id": "RC-T-155",
@@ -132,8 +131,20 @@
       "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
     },
     {
+      "id": "T-179",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-182",
+      "motivo": "bundle montado e assinado por agente-3; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-184",
+      "motivo": "montagem em curso por agente-2 desde 2026-09-23T18:52:48.544Z; agente-1 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

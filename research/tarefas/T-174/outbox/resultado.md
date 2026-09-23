@@ -54,6 +54,16 @@ Commit-base: `31a9b3fc` (2026-09-15), a última versão de `despertar.js` anteri
 tarefa — conferido com
 `git show 31a9b3fc:research/ferramentas/despertar.js | grep -c frenteAdmitida` = 0.
 
+**Base única desde a reentrega de 2026-09-23.** A versão anterior deste resultado e o
+`COMMIT_BASE` do arquivo de teste usavam também `c6a45914`, que **não** é base limpa:
+`git diff 31a9b3fc c6a45914 -- research/ferramentas/despertar.js` devolve exatamente uma linha
+trocada, o import com `TERMINAL` desta tarefa, varrido pelo autocommit de 2026-09-17 20:42
+(`OP-657`). Hoje `31a9b3fc` é a única base citada, aqui, no teste (`COMMIT_BASE = "31a9b3fc"`)
+e no script dos dois lados (§6). O diff abaixo continua sendo o de
+`git diff 31a9b3fc -- research/ferramentas/despertar.js` (índice `0f3de4ae..2ac23993`,
+reconferido em 2026-09-23: `git hash-object research/ferramentas/despertar.js` começa por
+`2ac23993`); a reentrega não tocou em `despertar.js`.
+
 ```diff
 diff --git a/research/ferramentas/despertar.js b/research/ferramentas/despertar.js
 index 0f3de4ae..2ac23993 100644
@@ -252,10 +262,17 @@ index 6e3b324d..8b6af6a9 100644
    // `fontes-legadas/`, e o unico teste sem substituto se pula sozinho dizendo por que.
 ```
 
-`research/testes/frente-cientifica.test.js` é arquivo novo (315 linhas), com os oito testes de
-E3. Não reproduzido aqui por extenso — está no working tree, sha256 e conteúdo integral
-conferíveis por `git diff --no-index /dev/null research/testes/frente-cientifica.test.js` ou
-lendo o arquivo diretamente.
+`research/testes/frente-cientifica.test.js` é arquivo novo, com os oito testes de E3. Na
+reentrega de 2026-09-23 tem 296 linhas (`wc -l < research/testes/frente-cientifica.test.js`)
+e `sha256` `b14b8ac4e82810bb9215d87522ae8b8610c408e5690d0b141dbeba374c7f8da6`
+(convenção LF: `tr -d '\r' < research/testes/frente-cientifica.test.js | sha256sum`). A versão
+anterior deste resultado dizia "315 linhas" [relato: texto da versão anterior deste arquivo],
+sem comando; a versão do teste antes do reforço tinha 275
+(`git show 3634010e~1:research/testes/frente-cientifica.test.js | wc -l`) — o número antigo
+era errado e fica corrigido aqui. O reforço de 2026-09-23 (§6) entrou no histórico pelo autocommit `3634010e`
+(`git diff 3634010e~1 3634010e --stat -- research/testes/frente-cientifica.test.js`: 25
+inserções, 4 remoções), varrido por outra sessão no meio desta rodada — mesma anatomia de
+`OP-657`; o conteúdo é o desta reentrega.
 
 ## 4. Funções tocadas (linha no commit-base `31a9b3fc`)
 
@@ -275,77 +292,128 @@ morte item 6.
 ## 5. `npm test` antes e depois
 
 **Antes desta tarefa** (linha de base registrada no `criterio_de_morte`, medida em
-2026-09-08T13:55:17Z): `tests 319 / pass 317 / fail 0 / skipped 2`, saída 0.
+2026-09-08T13:55:17Z): `tests 319 / pass 317 / fail 0 / skipped 2`, saída 0
+[relato: `tarefa.md`, `criterio_de_morte` item 1].
 
-**Agora**, com o conserto (comando `npm test`, `2026-09-18T00:08:55.797Z`, ~86,5s):
+**Primeira entrega** (comando `npm test`, `2026-09-18T00:08:55.797Z`): `tests 368 / pass 365 /
+fail 0 / skipped 3`, saída 0 [relato: versão anterior deste arquivo; a saída bruta não foi
+publicada na outbox].
+
+**Reentrega, com o conserto e o teste reforçado** (comando `npm test`, início
+`2026-09-23T18:54:27Z`, fim `2026-09-23T18:55:22Z`), saída integral do resumo em
+`outbox/tabelas/npm-test-2026-09-23.txt`:
 
 ```
 tests 368
-pass 365
+pass 360
 fail 0
 cancelled 0
-skipped 3
+skipped 8
 todo 0
 ```
 
-Saída do processo: `0`. A diferença de contagem em relação à linha de base (368 vs 319) é
-esperada e não é efeito desta entrega: esta árvore é compartilhada por três agendas
-autônomas, e outras tarefas (T-169, T-179, entre outras) adicionaram testes nos 10 dias entre
-a medição da linha de base e esta rodada — `git log --oneline -- research/testes/` no período
-confirma commits de outros atores. O que o critério de morte item 1 exige — `fail` acima de 0,
-ou saída diferente de 0 — não ocorre: `fail=0`, saída `0`.
+Saída do processo: `0`. Os 8 `skipped` são todos de ambiente e nenhum é de
+`frente-cientifica.test.js` — seis por Ollama ou `rg` indisponíveis nesta rodada, dois por
+arquivos que só existiam em `legacy/`; a lista nominal está na tabela. A diferença de `skipped`
+contra a primeira entrega (3 → 8) é, portanto, do ambiente desta sessão, não do código. A
+diferença de `tests` contra a linha de base (368 contra 319) vem de testes que outras tarefas
+acrescentaram à árvore compartilhada desde 2026-09-08 [juizo: não recontado por tarefa nesta
+rodada]. O item 1 do critério de morte — `fail` acima de 0 ou saída diferente de 0 — não
+dispara: `fail 0`, saída `0`.
 
 ## 6. Os oito testes de E3, com e sem o conserto
 
-Arquivo: `research/testes/frente-cientifica.test.js` (registrado em `test/run.js`). Comando:
-`node --test research/testes/frente-cientifica.test.js`.
+Arquivo: `research/testes/frente-cientifica.test.js` (registrado em `test/run.js`). Script que
+roda os dois lados e gera a tabela: `outbox/codigo/dois-lados.js`
+(`node research/tarefas/T-174/outbox/codigo/dois-lados.js 31a9b3fc`). O lado **sem** conserto é
+uma cópia de `research/ferramentas`, `research/testes`, `lib` e `package.json` em pasta
+temporária, com `despertar.js` trocado por
+`git show 31a9b3fc:research/ferramentas/despertar.js` lido por `execFileSync`, sem shell; o
+script aborta se a base contiver `frenteAdmitida`. `GIT_DIR` aponta para o repositório real,
+para que o `git show` interno de E3.7/E3.8 funcione na cópia — o que resolve a ressalva do
+evento 000010 de que os dois falhavam na cópia do revisor só por faltar repositório.
 
-**Com o conserto** (`2026-09-18T00:08:35.238Z`):
+### 6.1 Medição que motivou o reforço (teste como entregue em 2026-09-17)
+
+Rodada desta reentrega em `2026-09-23T18:52:44.024Z`, antes de editar o teste, com o mesmo
+mecanismo de cópia e a base `31a9b3fc`: **E3.1, E3.2, E3.5 e E3.6 reprovam; E3.3, E3.4, E3.7 e
+E3.8 passam sem o conserto.** A afirmação da primeira entrega — de que E3.2–E3.6 "só podem
+passar chamando um caminho que depende" de `frenteAdmitida` — era falsa para E3.3 e E3.4, e
+fica retirada.
+
+**Divergência com o evento 000010, declarada:** o revisor mediu, em 2026-09-19T16:06:50Z, que
+**E3.3 reprovava** sem o conserto e só E3.4 passava. Na minha medição E3.3 passou sem o
+conserto. O mecanismo é o mesmo de E3.4: com a tarefa ordinária na faixa mais baixa (`criada`),
+a escada antiga visitava a frente em `reivindicada` antes de chegar à ordinária e gravava a
+mesma recusa por lease viva que o assert conferia. Não reproduzi a leitura do revisor e não sei
+de onde veio a diferença [hipotese: temporização da lease de 5 min na fixture]; o conserto
+abaixo torna a questão irrelevante para o teste, porque E3.3 agora reprova sem o conserto por
+construção do cenário.
+
+### 6.2 O que mudou no teste
+
+- **E3.3 e E3.4**: a tarefa ordinária passa a ficar em `em_conformidade`, faixa **acima** da
+  faixa da frente (`reivindicada`, `montando_contexto`). A escada antiga serve a ordinária sem
+  nunca olhar a frente; só a regra "frente primeiro" produz a recusa da frente naquela chamada.
+  O assert que discrimina é o da recusa (`lease viva` em E3.3, `montagem em curso` mais a linha
+  em `tentativas.jsonl` em E3.4). Os dois ganharam também assert de que a ordinária é servida
+  e de que `piloto.jsonl` **não** existe (nenhuma ordem servida à frente) — este último passa
+  dos dois lados e está ali como invariante, não como discriminante;
+- **E3.7 e E3.8**: `prepararComparacao` agora aborta quando o `despertar.js` "novo" é idêntico
+  ao da base, quando o novo não contém `function frenteAdmitida(` ou quando a base contém
+  `frenteAdmitida` — a regra do papel §6.5 ("gerador de antes/depois aborta quando as duas
+  versões são idênticas"). Antes disso os dois comparavam o código consigo mesmo na árvore sem
+  conserto e passavam por construção;
+- `COMMIT_BASE` passa de `c6a45914` para `31a9b3fc` (§3).
+
+A sugestão não vinculante do revisor (assert sobre `piloto.jsonl` em E3.4) foi medida e **não**
+discrimina sozinha: sem o conserto não existe código que escreva `piloto.jsonl`, e com o
+conserto E3.4 não serve ordem à frente, então o arquivo é ausente dos dois lados. Ficou como
+invariante; o discriminante é o cenário de faixa.
+
+### 6.3 Saída dos dois lados, depois do reforço
+
+`outbox/tabelas/e3-dois-lados-2026-09-23.txt`, gerada pelo script acima:
 
 ```
-✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (375.988ms)
-✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (312.5007ms)
-✔ T-174 E3.3: frente sob lease viva nao e duplicada (158.9745ms)
-✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (168.1806ms)
-✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (126.072ms)
-✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (790.1493ms)
-✔ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (1339.68ms)
-✔ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (1291.218ms)
-tests 8, pass 8, fail 0
+## COM o conserto (despertar.js do disco)
+hora=2026-09-23T18:58:22.404Z comando="node --test research/testes/frente-cientifica.test.js" exit=0
+PASSA   T-174 E3.1 ... PASSA   T-174 E3.8
+total: pass=8 fail=0
+
+## SEM o conserto (despertar.js de 31a9b3fc via git show)
+hora=2026-09-23T18:58:28.056Z comando="node --test research/testes/frente-cientifica.test.js" exit=1
+REPROVA T-174 E3.1 -- a frente em 'criada' vence manutencao em faixa muito mais alta da escada
+REPROVA T-174 E3.2 -- Expected values to be strictly equal:
+REPROVA T-174 E3.3 -- 'a frente foi avaliada primeiro e recusada por lease viva'
+REPROVA T-174 E3.4 -- The expression evaluated to a falsy value:
+REPROVA T-174 E3.5 -- Expected values to be strictly equal:
+REPROVA T-174 E3.6 -- Expected values to be strictly equal:
+REPROVA T-174 E3.7 -- 'despertar.js atual e identico ao de 31a9b3fc: a comparacao antes/depois nao mede nada'
+REPROVA T-174 E3.8 -- 'despertar.js atual e identico ao de 31a9b3fc: a comparacao antes/depois nao mede nada'
+total: pass=0 fail=8
 ```
 
-**Sem o conserto**: os testes E3.7 e E3.8 comparam DIRETAMENTE, dentro de si mesmos, o código
-do commit-base `c6a45914` (sem `frenteAdmitida`) contra o arquivo atual em disco — ver
-`prepararComparacao()` no próprio arquivo de teste, que copia `research/ferramentas/` para uma
-pasta temporária, sobrescreve `despertar.js` com `git show c6a45914:...` numa das cópias, e
-`require()` as duas. Passam nos dois lados por definição (são o próprio invariante "sem
-frente, nada muda"), então não "reprovariam sem o conserto" no sentido do item 2 do critério —
-e não deveriam: são a prova de regressão zero, não a prova de que a funcionalidade existe.
+(Linha `COM` resumida aqui; a tabela traz as oito linhas.) A falha de E3.4 sem o conserto é o
+`assert.ok` da recusa `montagem em curso por montador-9041`: a escada antiga serviu `T-9042`
+sem avaliar `T-9041`.
 
-Para E3.1–E3.6 (que dependem da funcionalidade nova existir), a reprovação sem o conserto foi
-verificada por um script equivalente rodando o cenário de E3.1 contra `despertar.js` do
-commit-base, com o mesmo mecanismo de cópia-e-substituição (`2026-09-18T00:08:47.313Z`):
+### 6.4 Como isto se concilia com o item 2 do critério de morte
 
-```
-## SEM o conserto (codigo anterior, commit-base c6a45914)
-ordem.tarefa = T-9002   ordem.estado_atual = em_conformidade
--> serve a MANUTENCAO primeiro (T-9002, em_conformidade): a frente T-9001 fica na faixa
-   'criada', a ultima da escada. Teste E3.1 REPROVARIA aqui.
+O item 2 exige que **todo** teste novo de E3 reprove sem o conserto. Depois do reforço, os oito
+reprovam (tabela acima), então o item 2 **não dispara**. Mas a reprovação de E3.7 e E3.8 é de
+natureza diferente e fica declarada por escrito:
 
-## COM o conserto (codigo atual)
-ordem.tarefa = T-9001   ordem.estado_atual = criada   ordem.frente = true
--> serve a FRENTE primeiro (T-9001, criada), antes da manutencao em em_conformidade.
-   Teste E3.1 PASSA.
-```
+- E3.1–E3.6 reprovam porque o **comportamento** novo não existe na base;
+- E3.7 e E3.8 são testes de **paridade**: o que eles afirmam ("sem frente, nada muda"; "modo
+  `--tarefa` não muda") é verdadeiro na base também, e tem de ser. Eles reprovam sem o conserto
+  porque o **instrumento** de comparação recusa comparar a base consigo mesma — não porque o
+  comportamento de paridade falte. Isto discrimina "a comparação antes/depois mede duas
+  versões diferentes" e não discrimina mais do que isso.
 
-Os demais (E3.2–E3.6) não foram individualmente re-executados contra o commit-base como
-scripts separados — não há necessidade estrutural: `frenteAdmitida` não existe em nenhuma
-forma no commit-base (`grep -c frenteAdmitida` = 0), e cada um desses cinco testes só pode
-passar chamando um caminho que depende dela (a frente sendo priorizada, ou o ramo
-`bloqueada`/terminal de `servirEtapaDaFrente`, que também não existe). A ausência da função é
-prova estrutural suficiente de que o código anterior não pode produzir o comportamento que
-E3.2–E3.6 verificam; E3.1 foi escolhido como representante executável porque é o cenário mais
-simples de reproduzir sem a função nova.
+O conflito entre o texto do item 2 e a natureza de E3.7/E3.8 é o objeto de `OP-757` (aberta,
+`papel_alvo: revisor-critico`); esta entrega não o resolve nem edita o critério — só declara
+qual leitura foi aplicada e o que cada reprovação mede.
 
 ## 7. O que não foi coberto
 
@@ -399,3 +467,21 @@ segue sem integrar). Enquanto o portão estiver vermelho, nenhuma integração a
 a desta tarefa de plataforma — a entrega fica como rascunho revisado (`resultado_entregue`),
 aguardando o rito normal de revisão crítica e conformidade por atores distintos, e a ativação
 do item 1 do DEC-008 fica registrada como impedida até T-175 resolver o portão.
+
+## 10. Reentrega de 2026-09-23 — conserto da devolução 000010
+
+Executor: `agente-3`, o mesmo da primeira entrega. Pedidos do evento 000010 e o que foi feito
+com cada um, medidos antes de aplicar (papel §9.1):
+
+| pedido | feito | onde |
+|---|---|---|
+| saída real, com comando e hora, dos oito testes contra `despertar.js` de `31a9b3fc`, base por `git show` | script `outbox/codigo/dois-lados.js`, saída em `outbox/tabelas/e3-dois-lados-2026-09-23.txt` | §6.3 |
+| corrigir a afirmação sobre E3.2–E3.6 conforme a medição | retirada; a medição pré-reforço dá E3.3 e E3.4 passando sem o conserto | §6.1 |
+| E3.4 (e E3.7/E3.8): reforçar para discriminar ou declarar que não discrimina | E3.3 e E3.4 reforçados por cenário de faixa; E3.7/E3.8 ganharam o aborto de §6.5; a natureza da reprovação de E3.7/E3.8 fica declarada | §6.2, §6.4 |
+| unificar a base num só commit | `31a9b3fc` em resultado, teste e script | §3 |
+
+Arquivos tocados nesta reentrega: `research/testes/frente-cientifica.test.js` (E3.3, E3.4,
+`prepararComparacao`, `COMMIT_BASE`, `atualizado_em`) e a outbox (`resultado.md`,
+`codigo/dois-lados.js`, `tabelas/e3-dois-lados-2026-09-23.txt`,
+`tabelas/npm-test-2026-09-23.txt`). `despertar.js` e `test/run.js` não mudaram. O parecer
+`RC-T-174` (menor, aberto) e `OP-757` não foram tocados: ambos são de outro papel.

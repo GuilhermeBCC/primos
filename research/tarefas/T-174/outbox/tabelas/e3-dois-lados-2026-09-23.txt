@@ -1,0 +1,26 @@
+# T-174 E3 dos dois lados — base 31a9b3fc
+
+## COM o conserto (despertar.js do disco)
+hora=2026-09-23T18:58:22.404Z comando="node --test research/testes/frente-cientifica.test.js" exit=0
+PASSA   T-174 E3.1
+PASSA   T-174 E3.2
+PASSA   T-174 E3.3
+PASSA   T-174 E3.4
+PASSA   T-174 E3.5
+PASSA   T-174 E3.6
+PASSA   T-174 E3.7
+PASSA   T-174 E3.8
+total: pass=8 fail=0
+
+## SEM o conserto (despertar.js de 31a9b3fc via git show)
+hora=2026-09-23T18:58:28.056Z comando="node --test research/testes/frente-cientifica.test.js" exit=1
+REPROVA T-174 E3.1 -- a frente em 'criada' vence manutencao em faixa muito mais alta da escada
+REPROVA T-174 E3.2 -- Expected values to be strictly equal:
+REPROVA T-174 E3.3 -- 'a frente foi avaliada primeiro e recusada por lease viva'
+REPROVA T-174 E3.4 -- The expression evaluated to a falsy value:
+REPROVA T-174 E3.5 -- Expected values to be strictly equal:
+REPROVA T-174 E3.6 -- Expected values to be strictly equal:
+REPROVA T-174 E3.7 -- 'despertar.js atual e identico ao de 31a9b3fc: a comparacao antes/depois nao mede nada'
+REPROVA T-174 E3.8 -- 'despertar.js atual e identico ao de 31a9b3fc: a comparacao antes/depois nao mede nada'
+total: pass=0 fail=8
+

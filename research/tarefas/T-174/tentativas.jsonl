@@ -1,3 +1,4 @@
 {"ator":"agente-1","estado":"montando_contexto","recusa":true}
 {"ator":"agente-3","estado":"em_conformidade","recusa":true}
 {"ator":"agente-1","estado":"em_conformidade"}
+{"ator":"agente-1","estado":"devolvida","recusa":true}

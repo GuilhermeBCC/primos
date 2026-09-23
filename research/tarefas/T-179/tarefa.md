@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-179
-estado_operacional: contexto_pronto
+estado_operacional: reivindicada
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: 1. **Morre por refutação:** existe âncora externa que a medição acima não achou — um depósito,    um remote, um carimbo. Quem a exibir encerra a oportunidade apontando-a; 2. **A tarefa derivada falha** se a âncora **divulgar conteúdo** — é violação de `DEC-011`, e a    providência é remover a âncora antes de qualquer outra coisa; 3. **A tarefa derivada falha** se a âncora for autoatestada apenas — tag local, arquivo com data,    remote do próprio dono sem carimbo de terceiro. O teste é um só: **um terceiro consegue    verificar a data sem este disco?** Se não, não é prova de existência; 4. **A tarefa derivada falha** se não entregar o comando de verificação com a saída, para o `HEAD`    carimbado, no artefato regenerável.
 criado_em: 2026-09-09T19:15:51.032Z
-atualizado_em: 2026-09-18T00:12:02.560Z
+atualizado_em: 2026-09-23T18:51:16.368Z
 ---
 
 # T-179 — nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote git, sem hash ancorado, sem deposito…

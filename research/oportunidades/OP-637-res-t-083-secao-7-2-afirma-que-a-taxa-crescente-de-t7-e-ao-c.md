@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-108
 papel_alvo: agente-cientifico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-637 — RES-T-083 secao 7.2 afirma que a taxa crescente de T7 e ao contrario de todos os outros, e T-108 mediu cinco contraexemplos (V6, T5, C3, E4, E8) na tabela que ela mesma reproduziu celula a celula: a fonte esta concluida e integrada e a clausula universal precisa de errata
@@ -74,5 +74,11 @@ soma resposta errada com nao terminou) — e **nenhum dos dois toca a secao 7.2 
 universal**. `RC-T-083` esta `resolvida`. Nao ha duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É evidência que contradiz uma cláusula publicada numa entrega concluída (`research/tarefas/T-083/outbox/resultado.md:425`, conferido por `grep -n "ao contrário de todos"`), então vem antes de pesquisa nova. A tarefa derivada decide a rota da errata. O precedente é a seção datada acrescentada a `RES-T-116` (§14, segundo `OP-592`), e essa premissa de outbox mutável é contestada em `OP-705`. A tarefa só relê a tabela da §5 e não reexecuta nada.
+
+Seis perguntas: (1) vivo: a cláusula está na linha 425; (2) morte observável (reler a tabela da §5); (3) tabela publicada; (4) sem duplicata; (5) conserto nomeado (errata da cláusula universal); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

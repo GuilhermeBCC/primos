@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-077 (parecer RC-T-077-r3, 2026-09-07)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-662 — o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais
@@ -104,5 +104,11 @@ diferente:
 Nenhuma oportunidade aberta cobre o fato medido aqui.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto cai dentro da entrega de `T-077`, que está `bloqueada` e viva (`grep estado_operacional`). Vai na reentrega depois do reescopo pelo `diretor`. Uma tarefa separada duplicaria `T-077`. **Não criar tarefa derivada enquanto `T-077` estiver viva.** Quem concluir a reentrega encerra esta OP. O conserto é trocar a coordenada `232` por `233` e o prefixo `legacy/` pela raiz durável, na entrega.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável (abrir a cópia congelada, linha 232); (3) artefato existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

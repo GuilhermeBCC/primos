@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-124
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-658 — tarefa.md de T-124 atribui a RES-T-117 sec. 5 uma tabela por W e por degrau que ela nao tem: a sec. 5 tabula os quatro regimes num unico degrau (A* = 40 h) e a tabela por degrau e a de MED-T-121 sec. 7
@@ -61,5 +61,11 @@ sao a mesma **classe** (briefing apontando para artefato que nao contem o que el
 nao a mesma ocorrencia.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga. O objeto da tarefa derivada é a conferência de ponteiros `<DOC> secao N` do campo `Instrucoes` contra o cabeçalho real. A morte exige reencontrar as três ocorrências conhecidas (`OP-124`, `OP-175`, esta). A correção do ponteiro em `T-124` em si não pede tarefa: `tarefa.md` é contrato e o reescopo de `T-124` pelo `diretor` pode corrigi-lo.
+
+Seis perguntas: (1) vivo; (2) morte observável com controle positivo de três casos; (3) tarefas fechadas existem; (4) sem duplicata viva; (5) conserto nomeado (conferência automática); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-124
 papel_alvo: agente-cientifico
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-672 — RC-T-124 e OP-663 dizem 'menor passo' e RES-T-124 sec. 12.1b publica 'passo minimo' com outro valor (0,0848 contra 0,0540 em fneg2): o piso de Q1 e o menor passo que CHEGA a uma posicao INTERIOR, e sem essa definicao o conserto de OP-663 bate numa contradicao aparente
@@ -91,5 +91,9 @@ Registro tambem a vizinhanca com a oportunidade proposta e nao criada na secao O
 for criada, esta definicao e exatamente o que ela precisaria fixar antes de medir.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: complemento de `OP-663`, não item próprio.** Ela define a quantidade ("menor passo que chega a posição interior") que o conserto de `OP-663` precisa para não bater em dois números com o mesmo nome. A decisão de `OP-663` (`aceita` nesta rodada, conserto na reentrega de `T-124`) já registra que esta OP vai junto. Duas entradas para o mesmo conserto dividiriam a atenção de quem reentrega. O conteúdo técnico fica aqui e é citado lá.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

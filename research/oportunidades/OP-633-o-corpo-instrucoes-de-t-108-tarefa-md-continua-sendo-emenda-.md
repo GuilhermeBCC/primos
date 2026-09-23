@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-108
 papel_alvo: zelador
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-633 — o corpo ## Instrucoes de T-108/tarefa.md continua sendo emenda de tres fragmentos truncados no primeiro newline (83 B de 643 no campo porque, 87% perdido); o reparo de 2026-08-31 so restaurou objetivo e criterio_de_morte do front matter, e nada mede quantas outras tarefa.md do acervo tem o mesmo corte
@@ -73,5 +73,11 @@ mandaram fazer foi aplicado e reconferido byte a byte na montagem de 2026-09-06 
 `f4bfaccb...a48cca`, igual). Nenhuma das duas nomeia o corpo `## Instrucoes`. Nao ha duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. É a canônica do defeito do corpo `## Instrucoes` truncado que o reparo de `OP-452` não cobriu. `OP-645` foi recusada como duplicata e traz a lista de suspeitas (`T-109`, `T-089`, `T-105`, `T-106`, `T-108`). Dessas, `T-089`, `T-105` e `T-106` estão `bloqueada` (`grep estado_operacional`): o `diretor` que as reescopar pode restaurar o corpo no mesmo ato, e a tarefa derivada daqui fica com a varredura do acervo.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável; (3) propostas de origem congeladas existem; (4) canônica; (5) conserto nomeado (varrer contra a proposta de origem e restaurar); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-105 (via Z-057, roteado errado por oportunidades.js)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-643 — o controle shuffle nao separa a multiplicidade da varredura de estados de RES-T-105, e o resultado registrou isso como artefato
@@ -80,5 +80,11 @@ oportunidade: ele foi registrado como `Z-058` na zeladoria, porque o conserto mu
 `research/ferramentas/oportunidades.js`, que e ferramenta do fluxo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto cai dentro da entrega de `T-105`, que está `bloqueada` e viva (`grep estado_operacional`). Vai na reentrega depois do reescopo pelo `diretor`. Uma tarefa separada duplicaria `T-105`. **Não criar tarefa derivada enquanto `T-105` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável com `M >= 1000`; (3) a cadeia congelada e `varredura-estados.js` estão na outbox de `T-105`; (4) sem duplicata; `OP-648` e `OP-650` são outros achados da mesma entrega; (5) conserto nomeado (mais seeds sobre o mesmo controle); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: Z-055 (RC-T-108)
 papel_alvo: diretor
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-639 — em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida
@@ -79,5 +79,11 @@ titulos, e lido o corpo das tres candidatas. Nenhuma cobre esta aresta:
   nao a guarda de `tarefas.js`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. Fechar tarefa em terminal com um único juiz contradiz a barra de separação de atores. O conserto toca `tarefas.js`, que está em `ARQUIVOS_ANCORADOS` (`catraca-normativa.js`), então a tarefa derivada terá quórum de nível 3 e não pode mudar as linhas ancoradas.
+
+Seis perguntas: (1) vivo pela leitura: `--dry-run` com `ok: true` citado na OP; (2) morte observável pelo mesmo `--dry-run`; (3) código existe; (4) sem duplicata: `OP-701` trata de outra rota de dispensa de quórum; (5) conserto nomeado (incluir `falhou` na guarda); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-108, conferencia de proveniencia do revisor-integrador agente-1
 papel_alvo: revisor-integrador
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-640 — digest de outbox/propostas.md publicado em RES-T-108 secao 13 (28baa5fe...1574d) nao confere hoje (da7f88f8...92bc43) porque propor.js confirmar escreveu decidido_por/decididas no mesmo arquivo depois da entrega; os outros 3 pinos da secao 13 conferem, entao o integrador ve divergencia sem poder distinguir adulteracao de anotacao do proprio fluxo
@@ -77,5 +77,11 @@ distinta: la o digest diverge por normalizacao de fim de linha na montagem, aqui
 posterior no arquivo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. `propor.js confirmar` reescreve `outbox/propostas.md` depois da entrega, e o integrador não consegue distinguir isso de adulteração. A morte pede primeiro a varredura das entregas que publicam o digest de `propostas.md`.
+
+Seis perguntas: (1) vivo pela leitura: `28baa5fe` publicado contra `da7f88f8` hoje; (2) morte observável; (3) entregas existem; (4) sem duplicata; `OP-734` é outro caso de hash divergente, sem relação de causa; (5) conserto a nomear depois da varredura (a OP é de medição primeiro); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

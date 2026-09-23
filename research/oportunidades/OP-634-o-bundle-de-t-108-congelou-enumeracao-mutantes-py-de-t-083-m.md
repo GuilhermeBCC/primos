@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-108
 papel_alvo: agente-cientifico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-23
 ---
 
 # OP-634 — o bundle de T-108 congelou enumeracao-mutantes.py de T-083 mas excluiu em bloco as duas sondas que a etapa [2] dele le por caminho, e etapa_afericao_cruzada() faz return False no primeiro arquivo ausente, derrubando junto a premissa de 301.500 comparacoes que nao dependia de arquivo nenhum
@@ -75,5 +75,9 @@ mais proximo, mas trata de omissao de **fonte de leitura humana**, nao de entrad
 de um programa congelado no mesmo bundle. Nao ha duplicata.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o caso fechou, e a regra geral é da família de `OP-753`.** `T-108` está `falhou` e `T-083` `concluida` (`grep estado_operacional`): nenhuma execução viva depende da etapa `[2]` de `enumeracao-mutantes.py`. A parte geral é "fonte lida por caminho, fora do bundle e fora de Exclusões". É a mesma lacuna de `montar-contexto.js` que `OP-753` (`aceita` nesta rodada) mede para caminhos citados fora de wikilink, e uma regra de bundle para instrumentos deve nascer junto daquele conserto, não numa segunda fila. Separar as duas metades do instrumento de `T-083` não muda decisão nenhuma hoje.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

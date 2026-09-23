@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-109
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-645 — o reescopo de OP-452 reparou o front matter de tarefa.md e deixou o corpo ## Instrucoes truncado (356 B, tres fragmentos, costura no offset 248), em T-109 e possivelmente em T-089, T-105, T-106 e T-108
@@ -69,5 +69,9 @@ Encaminhada por `propor.js confirmar --task-dir research/tarefas/T-109 --ator ag
 --aceitar 1,2,3`; proposta 1 de `RES-T-109`.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: duplicata de `OP-633`.** Mesmo defeito, mesma causa: o reparo de `OP-452` restaurou o front matter e deixou o corpo `## Instrucoes` truncado pelo parser anterior a `88c1e76`. `OP-633` é anterior e já pede a varredura do acervo. A lista de suspeitas desta (`T-109`, `T-089`, `T-105`, `T-106`, `T-108`) e o offset 248 medido em `T-109` foram citados na decisão de `OP-633`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

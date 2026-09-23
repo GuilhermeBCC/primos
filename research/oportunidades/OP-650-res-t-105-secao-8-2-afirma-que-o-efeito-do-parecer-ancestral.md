@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-105 / RC-T-105 achado 2 (maior, agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-650 — RES-T-105 secao 8.2 afirma que o efeito do parecer ancestral esta medido e mede so 1 dos 2 achados que nomeia: media_horas_fechadas e computado em varredura-estados.js:124 e nunca lido, e sob o denominador simetrico o conjunto que cruza muda em 4 dos 8 pontos
@@ -118,5 +118,11 @@ forma mediana) e `OP-445` (artefato de outbox de tarefa bloqueada e incongelavel
 `media_horas_fechadas`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto cai dentro da entrega de `T-105`, que está `bloqueada` e viva (`grep estado_operacional`). Vai na reentrega depois do reescopo pelo `diretor`. Uma tarefa separada duplicaria `T-105`. **Não criar tarefa derivada enquanto `T-105` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura: `varredura-estados.js:124` computa `media_horas_fechadas` e não a lê; (2) morte observável; (3) código existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

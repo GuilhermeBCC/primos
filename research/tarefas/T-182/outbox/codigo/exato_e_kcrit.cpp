@@ -2,7 +2,8 @@
 //   (O) compute_ap do fonte original (linhas 29-86 copiadas verbatim de np_cm_transition.cpp, sha256 4b31ed53...)
 //   (F) a mesma funcao com a linha 82 consertada (igual a np_cm_transition_fix82.cpp)
 //   (X) calculo independente: p = x^2 + 3y^2 por busca direta, seis tracos {+-2x, +-(x+3y), +-(x-3y)},
-//       filtrados por [p+1-t]P = O em ate 40 pontos distintos ate sobrar um; forca bruta (soma de Legendre) para p <= BRUTO.
+//       filtrados por [p+1-t]P = O em ate 40 pontos distintos ate sobrar um (se sobrar mais de um, forca bruta);
+//       conferido contra forca bruta (soma de Legendre) para todo p <= BRUTO.
 // Saida: conferencias, Fase 2 e Fase 3 na regra de denominador do fonte (p > q), e K_crit por B em duas definicoes.
 // Primos 2, 3, 7 (ma reducao) recebem N_p = p + 1 nas tres variantes, como o fonte faz.
 // g++ -O3 -march=native -std=c++17 -o exato exato_e_kcrit.cpp -lm ; ./exato [LIM] [BRUTO]
@@ -111,6 +112,8 @@ static i64 sqrt_mod(i64 a,i64 p){ // Tonelli-Shanks; -1 se nao-residuo
   return r;
 }
 static long ambiguos=0;
+i64 N_bruto(i64 p);
+static long fallback=0; static i64 fallback_max=0;
 i64 N_exato(i64 p){
   if(p==2||p==3||p==7) return p+1;
   if(p%3==2) return p+1;
@@ -125,7 +128,7 @@ i64 N_exato(i64 p){
     Pt P={x0,yv,false}; usados++;
     vector<i64> k; for(i64 t:c) if(smul(p+1-t,P,p).inf) k.push_back(t); c=k;
   }
-  if(c.size()!=1){ambiguos++; fprintf(stderr,"ambiguo/vazio p=%lld (%zu)\n",p,c.size()); return -1;}
+  if(c.size()!=1){ if(c.size()>1 && p<=1000000){ fallback++; if(p>fallback_max)fallback_max=p; return N_bruto(p);} ambiguos++; fprintf(stderr,"ambiguo/vazio p=%lld (%zu)\n",p,c.size()); return -1;}
   return p+1-c[0];
 }
 i64 N_bruto(i64 p){ // #E(F_p) = 1 + sum_x (1 + (x^3+7 / p)) contado por tabela de quadrados
@@ -149,7 +152,7 @@ int main(int argc,char**argv){
     if(NX[i]>maxN)maxN=NX[i];
     if(p<=BRUTO && p!=2&&p!=3&&p!=7){brut++; if(N_bruto(p)!=NX[i])brutDiv++;}
   }
-  printf("CONFERENCIA (X) contra forca bruta: %ld primos p<=%lld (sem 2,3,7), divergencias=%ld; fora de Hasse=%ld; ambiguos=%ld; max N_p=%lld\n",brut,BRUTO,brutDiv,hasse,ambiguos,maxN);
+  printf("CONFERENCIA (X) contra forca bruta: %ld primos p<=%lld (sem 2,3,7), divergencias=%ld; fora de Hasse=%ld; ambiguos=%ld; resolvidos por forca bruta apos 40 pontos=%ld (maior p=%lld); max N_p=%lld\n",brut,BRUTO,brutDiv,hasse,ambiguos,fallback,fallback_max,maxN);
   printf("SPLIT p>7: %ld; (O)!=(X): %ld, dos quais (O) devolveu N_p=p+1: %ld; (F)!=(X): %ld\n",split,dOX,dOX0,dFX);
   vector<int> qs; for(int p:pr) if(p<=199) qs.push_back(p);
   auto leg=[&](int q){ i64 a=((-3)%q+q)%q; if(a==0)return 0; i64 v=powmod(a,(q-1)/2,q); return v==1?1:-1; };
@@ -163,7 +166,7 @@ int main(int argc,char**argv){
       printf("  q=%d leg=%d cont=%ld tot=%ld frac=%.6f exc=%.4f\n",q,l,c,t,f,e);
       if(q>3){ if(l==1){sR+=e;sR2+=e*e;nR++;} else {sN+=e;sN2+=e*e;nN++;} } }
     printf("  MEDIA exc ress (n=%d) = %.4f dp=%.4f | nao-ress (n=%d) = %.4f dp=%.4f\n",nR,sR/nR,sqrt((sR2-sR*sR/nR)/(nR-1)),nN,sN/nN,sqrt((sN2-sN*sN/nN)/(nN-1)));
-    long Bs[]={1000,5000,10000,100000,1000000,10000000}; 
+    long Bs[]={1000,5000,10000,50000,100000,500000,1000000,2000000,5000000,10000000}; 
     for(long B:Bs){ if(B>LIM)continue;
       printf("  B=%ld Fase3 (denominador por classe: primos q_k<p<=B):\n",B);
       int k0R=-1,k0N=-1,ktR=-1,ktN=-1;
@@ -173,7 +176,7 @@ int main(int argc,char**argv){
         double fr=(double)cr/tr, fn=(double)cn/tn;
         if(B==1000000||B==10000000||B==1000) printf("    k=%d R %ld/%ld=%.6f  N %ld/%ld=%.6f\n",k,cr,tr,fr,cn,tn,fn);
         if(cr==0&&k0R<0)k0R=k; if(cn==0&&k0N<0)k0N=k; if(fr<0.001&&ktR<0)ktR=k; if(fn<0.001&&ktN<0)ktN=k; }
-      printf("    KCRIT B=%ld  limiar<0.001 (def. do fonte): R=%d N=%d | primeiro zero: R=%d N=%d\n",B,ktR,ktN,k0R,k0N);
+      printf("    KCRIT B=%ld  limiar<0.001 (def. do fonte): R=%d N=%d | primeiro zero: R=%d N=%d | maior k com contagem>0: R=%d N=%d\n",B,ktR,ktN,k0R,k0N,k0R-1,k0N-1);
     }
   }
   return 0;

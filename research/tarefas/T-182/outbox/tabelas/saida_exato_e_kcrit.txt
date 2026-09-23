@@ -1,0 +1,285 @@
+GROUND TRUTH: pi(1e6)=78498 (tabela 78498) OK; pi(LIM=10000000)=664579 (tabela 664579) OK
+CONFERENCIA (X) contra forca bruta: 17981 primos p<=200000 (sem 2,3,7), divergencias=0; fora de Hasse=0; ambiguos=0; resolvidos por forca bruta apos 40 pontos=2 (maior p=181); max N_p=10006177
+SPLIT p>7: 332193; (O)!=(X): 55319, dos quais (O) devolveu N_p=p+1: 55314; (F)!=(X): 5
+
+=== O(original) ===
+Fase2 (denominador: primos p>q, p<=LIM; excesso = frac/(1/(q-1)) se ress, frac/(1/(q+1)) se nao-ress)
+  q=2 leg=1 cont=479955 tot=664578 frac=0.722195 exc=0.7222
+  q=3 leg=0 cont=470607 tot=664577 frac=0.708130 exc=2.8325
+  q=5 leg=-1 cont=108278 tot=664576 frac=0.162928 exc=0.9776
+  q=7 leg=1 cont=149291 tot=664575 frac=0.224641 exc=1.3478
+  q=11 leg=-1 cont=41149 tot=664574 frac=0.061918 exc=0.7430
+  q=13 leg=1 cont=76331 tot=664573 frac=0.114857 exc=1.3783
+  q=17 leg=-1 cont=25315 tot=664572 frac=0.038092 exc=0.6857
+  q=19 leg=1 cont=51360 tot=664571 frac=0.077283 exc=1.3911
+  q=23 leg=-1 cont=18165 tot=664570 frac=0.027333 exc=0.6560
+  q=29 leg=-1 cont=14164 tot=664569 frac=0.021313 exc=0.6394
+  q=31 leg=1 cont=31018 tot=664568 frac=0.046674 exc=1.4002
+  q=37 leg=1 cont=25934 tot=664567 frac=0.039024 exc=1.4049
+  q=41 leg=-1 cont=9910 tot=664566 frac=0.014912 exc=0.6263
+  q=43 leg=1 cont=22213 tot=664565 frac=0.033425 exc=1.4038
+  q=47 leg=-1 cont=8581 tot=664564 frac=0.012912 exc=0.6198
+  q=53 leg=-1 cont=7570 tot=664563 frac=0.011391 exc=0.6151
+  q=59 leg=-1 cont=6794 tot=664562 frac=0.010223 exc=0.6134
+  q=61 leg=1 cont=15717 tot=664561 frac=0.023650 exc=1.4190
+  q=67 leg=1 cont=14125 tot=664560 frac=0.021255 exc=1.4028
+  q=71 leg=-1 cont=5548 tot=664559 frac=0.008348 exc=0.6011
+  q=73 leg=1 cont=13038 tot=664558 frac=0.019619 exc=1.4126
+  q=79 leg=1 cont=11974 tot=664557 frac=0.018018 exc=1.4054
+  q=83 leg=-1 cont=4756 tot=664556 frac=0.007157 exc=0.6012
+  q=89 leg=-1 cont=4393 tot=664555 frac=0.006610 exc=0.5949
+  q=97 leg=1 cont=9798 tot=664554 frac=0.014744 exc=1.4154
+  q=101 leg=-1 cont=3903 tot=664553 frac=0.005873 exc=0.5991
+  q=103 leg=1 cont=9156 tot=664552 frac=0.013778 exc=1.4053
+  q=107 leg=-1 cont=3660 tot=664551 frac=0.005507 exc=0.5948
+  q=109 leg=1 cont=8582 tot=664550 frac=0.012914 exc=1.3947
+  q=113 leg=-1 cont=3527 tot=664549 frac=0.005307 exc=0.6050
+  q=127 leg=1 cont=7371 tot=664548 frac=0.011092 exc=1.3976
+  q=131 leg=-1 cont=2992 tot=664547 frac=0.004502 exc=0.5943
+  q=137 leg=-1 cont=2860 tot=664546 frac=0.004304 exc=0.5939
+  q=139 leg=1 cont=6896 tot=664545 frac=0.010377 exc=1.4320
+  q=149 leg=-1 cont=2634 tot=664544 frac=0.003964 exc=0.5945
+  q=151 leg=1 cont=6243 tot=664543 frac=0.009394 exc=1.4092
+  q=157 leg=1 cont=6006 tot=664542 frac=0.009038 exc=1.4099
+  q=163 leg=1 cont=5830 tot=664541 frac=0.008773 exc=1.4212
+  q=167 leg=-1 cont=2330 tot=664540 frac=0.003506 exc=0.5890
+  q=173 leg=-1 cont=2251 tot=664539 frac=0.003387 exc=0.5894
+  q=179 leg=-1 cont=2156 tot=664538 frac=0.003244 exc=0.5840
+  q=181 leg=1 cont=5194 tot=664537 frac=0.007816 exc=1.4069
+  q=191 leg=-1 cont=2081 tot=664536 frac=0.003132 exc=0.6012
+  q=193 leg=1 cont=4961 tot=664535 frac=0.007465 exc=1.4334
+  q=197 leg=-1 cont=1969 tot=664534 frac=0.002963 exc=0.5867
+  q=199 leg=1 cont=4699 tot=664533 frac=0.007071 exc=1.4001
+  MEDIA exc ress (n=21) = 1.4044 dp=0.0181 | nao-ress (n=23) = 0.6307 dp=0.0841
+  B=1000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 37/164=0.225610  N 23/165=0.139394
+    k=2 R 3/162=0.018519  N 2/163=0.012270
+    k=3 R 0/160=0.000000  N 0/161=0.000000
+    k=4 R 0/157=0.000000  N 0/159=0.000000
+    k=5 R 0/156=0.000000  N 0/158=0.000000
+    k=6 R 0/154=0.000000  N 0/155=0.000000
+    k=7 R 0/150=0.000000  N 0/153=0.000000
+    k=8 R 0/149=0.000000  N 0/152=0.000000
+    KCRIT B=1000  limiar<0.001 (def. do fonte): R=3 N=3 | primeiro zero: R=3 N=3 | maior k com contagem>0: R=2 N=2
+  B=5000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=5000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=3 | maior k com contagem>0: R=3 N=2
+  B=10000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=10000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=3 | maior k com contagem>0: R=3 N=2
+  B=50000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=50000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=4 | maior k com contagem>0: R=3 N=3
+  B=100000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=100000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=4 | maior k com contagem>0: R=3 N=3
+  B=500000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=500000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=5 | maior k com contagem>0: R=4 N=4
+  B=1000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 17655/78494=0.224922  N 12803/78495=0.163106
+    k=2 R 2220/78492=0.028283  N 1155/78493=0.014715
+    k=3 R 206/78490=0.002625  N 68/78491=0.000866
+    k=4 R 15/78487=0.000191  N 2/78489=0.000025
+    k=5 R 0/78486=0.000000  N 0/78488=0.000000
+    k=6 R 0/78484=0.000000  N 0/78485=0.000000
+    k=7 R 0/78480=0.000000  N 0/78483=0.000000
+    k=8 R 0/78479=0.000000  N 0/78482=0.000000
+    KCRIT B=1000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=5 | maior k com contagem>0: R=4 N=4
+  B=2000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=2000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+  B=5000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=5000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+  B=10000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 149291/664575=0.224641  N 108278/664576=0.162928
+    k=2 R 18824/664573=0.028325  N 9754/664574=0.014677
+    k=3 R 1705/664571=0.002566  N 584/664572=0.000879
+    k=4 R 98/664568=0.000147  N 27/664570=0.000041
+    k=5 R 7/664567=0.000011  N 0/664569=0.000000
+    k=6 R 0/664565=0.000000  N 0/664566=0.000000
+    k=7 R 0/664561=0.000000  N 0/664564=0.000000
+    k=8 R 0/664560=0.000000  N 0/664563=0.000000
+    KCRIT B=10000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+
+=== F(fix82) ===
+Fase2 (denominador: primos p>q, p<=LIM; excesso = frac/(1/(q-1)) se ress, frac/(1/(q+1)) se nao-ress)
+  q=2 leg=1 cont=443113 tot=664578 frac=0.666758 exc=0.6668
+  q=3 leg=0 cont=498477 tot=664577 frac=0.750067 exc=3.0003
+  q=5 leg=-1 cont=96743 tot=664576 frac=0.145571 exc=0.8734
+  q=7 leg=1 cont=156862 tot=664575 frac=0.236034 exc=1.4162
+  q=11 leg=-1 cont=36036 tot=664574 frac=0.054224 exc=0.6507
+  q=13 leg=1 cont=80572 tot=664573 frac=0.121239 exc=1.4549
+  q=17 leg=-1 cont=22011 tot=664572 frac=0.033121 exc=0.5962
+  q=19 leg=1 cont=54276 tot=664571 frac=0.081671 exc=1.4701
+  q=23 leg=-1 cont=15716 tot=664570 frac=0.023648 exc=0.5676
+  q=29 leg=-1 cont=12280 tot=664569 frac=0.018478 exc=0.5543
+  q=31 leg=1 cont=32911 tot=664568 frac=0.049522 exc=1.4857
+  q=37 leg=1 cont=27389 tot=664567 frac=0.041213 exc=1.4837
+  q=41 leg=-1 cont=8520 tot=664566 frac=0.012820 exc=0.5385
+  q=43 leg=1 cont=23446 tot=664565 frac=0.035280 exc=1.4818
+  q=47 leg=-1 cont=7394 tot=664564 frac=0.011126 exc=0.5341
+  q=53 leg=-1 cont=6520 tot=664563 frac=0.009811 exc=0.5298
+  q=59 leg=-1 cont=5843 tot=664562 frac=0.008792 exc=0.5275
+  q=61 leg=1 cont=16565 tot=664561 frac=0.024926 exc=1.4956
+  q=67 leg=1 cont=14953 tot=664560 frac=0.022501 exc=1.4850
+  q=71 leg=-1 cont=4794 tot=664559 frac=0.007214 exc=0.5194
+  q=73 leg=1 cont=13843 tot=664558 frac=0.020830 exc=1.4998
+  q=79 leg=1 cont=12604 tot=664557 frac=0.018966 exc=1.4793
+  q=83 leg=-1 cont=4113 tot=664556 frac=0.006189 exc=0.5199
+  q=89 leg=-1 cont=3839 tot=664555 frac=0.005777 exc=0.5199
+  q=97 leg=1 cont=10360 tot=664554 frac=0.015589 exc=1.4966
+  q=101 leg=-1 cont=3347 tot=664553 frac=0.005036 exc=0.5137
+  q=103 leg=1 cont=9701 tot=664552 frac=0.014598 exc=1.4890
+  q=107 leg=-1 cont=3150 tot=664551 frac=0.004740 exc=0.5119
+  q=109 leg=1 cont=9182 tot=664550 frac=0.013817 exc=1.4922
+  q=113 leg=-1 cont=3020 tot=664549 frac=0.004544 exc=0.5181
+  q=127 leg=1 cont=7768 tot=664548 frac=0.011689 exc=1.4728
+  q=131 leg=-1 cont=2543 tot=664547 frac=0.003827 exc=0.5051
+  q=137 leg=-1 cont=2482 tot=664546 frac=0.003735 exc=0.5154
+  q=139 leg=1 cont=7289 tot=664545 frac=0.010968 exc=1.5136
+  q=149 leg=-1 cont=2252 tot=664544 frac=0.003389 exc=0.5083
+  q=151 leg=1 cont=6617 tot=664543 frac=0.009957 exc=1.4936
+  q=157 leg=1 cont=6376 tot=664542 frac=0.009595 exc=1.4968
+  q=163 leg=1 cont=6129 tot=664541 frac=0.009223 exc=1.4941
+  q=167 leg=-1 cont=2002 tot=664540 frac=0.003013 exc=0.5061
+  q=173 leg=-1 cont=1930 tot=664539 frac=0.002904 exc=0.5053
+  q=179 leg=-1 cont=1851 tot=664538 frac=0.002785 exc=0.5014
+  q=181 leg=1 cont=5525 tot=664537 frac=0.008314 exc=1.4965
+  q=191 leg=-1 cont=1793 tot=664536 frac=0.002698 exc=0.5180
+  q=193 leg=1 cont=5210 tot=664535 frac=0.007840 exc=1.5053
+  q=197 leg=-1 cont=1707 tot=664534 frac=0.002569 exc=0.5086
+  q=199 leg=1 cont=5008 tot=664533 frac=0.007536 exc=1.4922
+  MEDIA exc ress (n=21) = 1.4855 dp=0.0204 | nao-ress (n=23) = 0.5454 dp=0.0793
+  B=1000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 39/164=0.237805  N 23/165=0.139394
+    k=2 R 4/162=0.024691  N 1/163=0.006135
+    k=3 R 0/160=0.000000  N 0/161=0.000000
+    k=4 R 0/157=0.000000  N 0/159=0.000000
+    k=5 R 0/156=0.000000  N 0/158=0.000000
+    k=6 R 0/154=0.000000  N 0/155=0.000000
+    k=7 R 0/150=0.000000  N 0/153=0.000000
+    k=8 R 0/149=0.000000  N 0/152=0.000000
+    KCRIT B=1000  limiar<0.001 (def. do fonte): R=3 N=3 | primeiro zero: R=3 N=3 | maior k com contagem>0: R=2 N=2
+  B=5000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=5000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=3 | maior k com contagem>0: R=3 N=2
+  B=10000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=10000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=3 | maior k com contagem>0: R=3 N=2
+  B=50000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=50000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=4 | maior k com contagem>0: R=3 N=3
+  B=100000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=100000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=4 | maior k com contagem>0: R=4 N=3
+  B=500000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=500000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=5 | maior k com contagem>0: R=4 N=4
+  B=1000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 18536/78494=0.236145  N 11453/78495=0.145907
+    k=2 R 2455/78492=0.031277  N 987/78493=0.012574
+    k=3 R 239/78490=0.003045  N 57/78491=0.000726
+    k=4 R 20/78487=0.000255  N 2/78489=0.000025
+    k=5 R 0/78486=0.000000  N 0/78488=0.000000
+    k=6 R 0/78484=0.000000  N 0/78485=0.000000
+    k=7 R 0/78480=0.000000  N 0/78483=0.000000
+    k=8 R 0/78479=0.000000  N 0/78482=0.000000
+    KCRIT B=1000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=5 | maior k com contagem>0: R=4 N=4
+  B=2000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=2000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+  B=5000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=5000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+  B=10000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 156862/664575=0.236034  N 96743/664576=0.145571
+    k=2 R 20767/664573=0.031249  N 8384/664574=0.012616
+    k=3 R 1958/664571=0.002946  N 498/664572=0.000749
+    k=4 R 125/664568=0.000188  N 25/664570=0.000038
+    k=5 R 9/664567=0.000014  N 0/664569=0.000000
+    k=6 R 0/664565=0.000000  N 0/664566=0.000000
+    k=7 R 0/664561=0.000000  N 0/664564=0.000000
+    k=8 R 0/664560=0.000000  N 0/664563=0.000000
+    KCRIT B=10000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+
+=== X(exato) ===
+Fase2 (denominador: primos p>q, p<=LIM; excesso = frac/(1/(q-1)) se ress, frac/(1/(q+1)) se nao-ress)
+  q=2 leg=1 cont=443112 tot=664578 frac=0.666757 exc=0.6668
+  q=3 leg=0 cont=498475 tot=664577 frac=0.750064 exc=3.0003
+  q=5 leg=-1 cont=96742 tot=664576 frac=0.145570 exc=0.8734
+  q=7 leg=1 cont=156863 tot=664575 frac=0.236035 exc=1.4162
+  q=11 leg=-1 cont=36036 tot=664574 frac=0.054224 exc=0.6507
+  q=13 leg=1 cont=80572 tot=664573 frac=0.121239 exc=1.4549
+  q=17 leg=-1 cont=22011 tot=664572 frac=0.033121 exc=0.5962
+  q=19 leg=1 cont=54276 tot=664571 frac=0.081671 exc=1.4701
+  q=23 leg=-1 cont=15716 tot=664570 frac=0.023648 exc=0.5676
+  q=29 leg=-1 cont=12280 tot=664569 frac=0.018478 exc=0.5543
+  q=31 leg=1 cont=32911 tot=664568 frac=0.049522 exc=1.4857
+  q=37 leg=1 cont=27389 tot=664567 frac=0.041213 exc=1.4837
+  q=41 leg=-1 cont=8520 tot=664566 frac=0.012820 exc=0.5385
+  q=43 leg=1 cont=23447 tot=664565 frac=0.035282 exc=1.4818
+  q=47 leg=-1 cont=7394 tot=664564 frac=0.011126 exc=0.5341
+  q=53 leg=-1 cont=6520 tot=664563 frac=0.009811 exc=0.5298
+  q=59 leg=-1 cont=5843 tot=664562 frac=0.008792 exc=0.5275
+  q=61 leg=1 cont=16564 tot=664561 frac=0.024925 exc=1.4955
+  q=67 leg=1 cont=14953 tot=664560 frac=0.022501 exc=1.4850
+  q=71 leg=-1 cont=4794 tot=664559 frac=0.007214 exc=0.5194
+  q=73 leg=1 cont=13843 tot=664558 frac=0.020830 exc=1.4998
+  q=79 leg=1 cont=12604 tot=664557 frac=0.018966 exc=1.4793
+  q=83 leg=-1 cont=4113 tot=664556 frac=0.006189 exc=0.5199
+  q=89 leg=-1 cont=3839 tot=664555 frac=0.005777 exc=0.5199
+  q=97 leg=1 cont=10361 tot=664554 frac=0.015591 exc=1.4967
+  q=101 leg=-1 cont=3347 tot=664553 frac=0.005036 exc=0.5137
+  q=103 leg=1 cont=9701 tot=664552 frac=0.014598 exc=1.4890
+  q=107 leg=-1 cont=3150 tot=664551 frac=0.004740 exc=0.5119
+  q=109 leg=1 cont=9182 tot=664550 frac=0.013817 exc=1.4922
+  q=113 leg=-1 cont=3020 tot=664549 frac=0.004544 exc=0.5181
+  q=127 leg=1 cont=7768 tot=664548 frac=0.011689 exc=1.4728
+  q=131 leg=-1 cont=2543 tot=664547 frac=0.003827 exc=0.5051
+  q=137 leg=-1 cont=2482 tot=664546 frac=0.003735 exc=0.5154
+  q=139 leg=1 cont=7289 tot=664545 frac=0.010968 exc=1.5136
+  q=149 leg=-1 cont=2252 tot=664544 frac=0.003389 exc=0.5083
+  q=151 leg=1 cont=6617 tot=664543 frac=0.009957 exc=1.4936
+  q=157 leg=1 cont=6376 tot=664542 frac=0.009595 exc=1.4968
+  q=163 leg=1 cont=6129 tot=664541 frac=0.009223 exc=1.4941
+  q=167 leg=-1 cont=2002 tot=664540 frac=0.003013 exc=0.5061
+  q=173 leg=-1 cont=1930 tot=664539 frac=0.002904 exc=0.5053
+  q=179 leg=-1 cont=1851 tot=664538 frac=0.002785 exc=0.5014
+  q=181 leg=1 cont=5525 tot=664537 frac=0.008314 exc=1.4965
+  q=191 leg=-1 cont=1793 tot=664536 frac=0.002698 exc=0.5180
+  q=193 leg=1 cont=5210 tot=664535 frac=0.007840 exc=1.5053
+  q=197 leg=-1 cont=1707 tot=664534 frac=0.002569 exc=0.5086
+  q=199 leg=1 cont=5008 tot=664533 frac=0.007536 exc=1.4922
+  MEDIA exc ress (n=21) = 1.4855 dp=0.0204 | nao-ress (n=23) = 0.5454 dp=0.0793
+  B=1000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 39/164=0.237805  N 23/165=0.139394
+    k=2 R 4/162=0.024691  N 1/163=0.006135
+    k=3 R 0/160=0.000000  N 0/161=0.000000
+    k=4 R 0/157=0.000000  N 0/159=0.000000
+    k=5 R 0/156=0.000000  N 0/158=0.000000
+    k=6 R 0/154=0.000000  N 0/155=0.000000
+    k=7 R 0/150=0.000000  N 0/153=0.000000
+    k=8 R 0/149=0.000000  N 0/152=0.000000
+    KCRIT B=1000  limiar<0.001 (def. do fonte): R=3 N=3 | primeiro zero: R=3 N=3 | maior k com contagem>0: R=2 N=2
+  B=5000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=5000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=3 | maior k com contagem>0: R=3 N=2
+  B=10000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=10000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=3 | maior k com contagem>0: R=3 N=2
+  B=50000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=50000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=4 N=4 | maior k com contagem>0: R=3 N=3
+  B=100000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=100000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=4 | maior k com contagem>0: R=4 N=3
+  B=500000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=500000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=5 | maior k com contagem>0: R=4 N=4
+  B=1000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 18537/78494=0.236158  N 11452/78495=0.145895
+    k=2 R 2455/78492=0.031277  N 987/78493=0.012574
+    k=3 R 239/78490=0.003045  N 57/78491=0.000726
+    k=4 R 20/78487=0.000255  N 2/78489=0.000025
+    k=5 R 0/78486=0.000000  N 0/78488=0.000000
+    k=6 R 0/78484=0.000000  N 0/78485=0.000000
+    k=7 R 0/78480=0.000000  N 0/78483=0.000000
+    k=8 R 0/78479=0.000000  N 0/78482=0.000000
+    KCRIT B=1000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=5 N=5 | maior k com contagem>0: R=4 N=4
+  B=2000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=2000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+  B=5000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    KCRIT B=5000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4
+  B=10000000 Fase3 (denominador por classe: primos q_k<p<=B):
+    k=1 R 156863/664575=0.236035  N 96742/664576=0.145570
+    k=2 R 20767/664573=0.031249  N 8384/664574=0.012616
+    k=3 R 1958/664571=0.002946  N 498/664572=0.000749
+    k=4 R 125/664568=0.000188  N 25/664570=0.000038
+    k=5 R 9/664567=0.000014  N 0/664569=0.000000
+    k=6 R 0/664565=0.000000  N 0/664566=0.000000
+    k=7 R 0/664561=0.000000  N 0/664564=0.000000
+    k=8 R 0/664560=0.000000  N 0/664563=0.000000
+    KCRIT B=10000000  limiar<0.001 (def. do fonte): R=4 N=3 | primeiro zero: R=6 N=5 | maior k com contagem>0: R=5 N=4

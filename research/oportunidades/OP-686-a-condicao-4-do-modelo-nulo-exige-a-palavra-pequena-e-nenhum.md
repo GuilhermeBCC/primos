@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-077 (revisao critica RC-T-077-r5, sub-agente-1-af)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 medido_em:
   - research/tarefas/T-077/bundle/instrucoes.md@linha 152
   - research/tarefas/T-077/outbox/tabelas/saida_analise.txt@67acced16292
@@ -107,5 +107,9 @@ Busquei antes de criar, e registro o que achei e por que nao serve:
   devolve so `OP-382`, que e sobre comparador de igualdade em verificacao Kummer. Nao serve.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: evidência movida desde a medição, e o conteúdo já está num parecer aberto.** `planejar.js` recusa na triagem de máquina: `research/tarefas/T-077/bundle/instrucoes.md` mudou depois do `medido_em` da OP (`node research/ferramentas/planejar.js --ator planejador-g1`, lista `recusadas`). Além disso, o corte não declarado de "pequena" é o objeto de `RC-T-077-r7` (`estado: aberta`, `severidade: maior`, título "a razão publicada do inconclusivo depende do corte de pequen..."), que fica com a reentrega de `T-077`. Para voltar: reler e rodar `oportunidades.js gravar-medicao --id OP-686`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

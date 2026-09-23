@@ -362,4 +362,6 @@ function main() {
   if (!todosOk) process.exitCode = 1;
 }
 
-main();
+module.exports = { semLinha, vereditos, posCom, main };
+
+if (require.main === module) main();

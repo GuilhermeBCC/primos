@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica RC-T-077-r6, sub-agente-1-ah)
 papel_alvo: revisor-critico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-09-23
 ---
 
 # OP-708 — a varredura de completude de uma volta de conserto e ancorada na familia de defeito que a devolucao anterior nomeou, nao no documento: em T-077 o titulo da anomalia A3 nega o que o bloco 4 da propria saida congelada mede duas linhas abaixo, e a contradicao sobreviveu a 6 passagens do executor, 5 pareceres e 4 devolucoes formais sem ser nomeada uma vez
@@ -78,3 +78,11 @@ Quatro candidatas, e nenhuma cobre isto:
 - **`OP-653`**, **`OP-686`** e **`OP-662`** — as três de `T-077`, todas sobre o **instrumento da
   condição 2** e sobre a coordenada de `R-13`. São exatamente a família que a varredura já
   cobre, e é o contraste que esta oportunidade usa, não a duplicata dela.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga. `T-077` é o caso: 9 pareceres (`ls research/revisoes | grep RC-T-077`), 6 com `estado: aberta` e `severidade: maior` (`grep ^estado:` e `^severidade:`). O custo que esta OP descreve já foi pago várias vezes.
+
+Seis perguntas: (1) vivo; (2) morte observável sobre as voltas no ledger; (3) ledger existe; (4) sem duplicata; (5) rota (a) nomeada; (6) cabe se a tarefa medir antes de propor.

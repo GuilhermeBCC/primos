@@ -29,11 +29,12 @@ const pos = (p, campo) => p.res.filter((r) => {
   if (I.GRADE_W.every((x) => !r.m.porW[x].c1)) return false;
   return !r.m.porW[w].c1;
 }).map((r) => r.nome);
+function main(ks) {
 const base = I.passagem(parse(txt), 10, 10);
 const bA = pos(base, "argmaxA"); const bQ = pos(base, "argmaxQ");
 const csv = fs.readFileSync(path.resolve(__dirname, "..", "tabelas", "remocoes.csv"), "utf8").trim().split("\n").slice(1).map((l) => l.split(","));
 let ok = 0; let dif = 0;
-for (const k of process.argv.slice(2).map(Number)) {
+for (const k of ks) {
   const p = I.passagem(parse(txt.filter((_, i) => i !== k - 1)), 10, 10);
   const A = pos(p, "argmaxA"); const Q = pos(p, "argmaxQ");
   const inv = (b, n) => [...b.filter((x) => !n.includes(x)).map((g) => `${g}-`), ...n.filter((x) => !b.includes(x)).map((g) => `${g}+`)].join(" ");
@@ -43,3 +44,8 @@ for (const k of process.argv.slice(2).map(Number)) {
   console.log(`linha ${k}: rota texto A[${inv(bA, A)}] Q[${inv(bQ, Q)}] | remocoes.csv A[${row[11]}] Q[${row[12]}] — ${iguais ? "IGUAL" : "DIVERGE"}`);
 }
 console.log(`rota texto x remocoes.csv: ${ok} iguais, ${dif} divergentes`);
+}
+
+module.exports = { parse, pos, main };
+
+if (require.main === module) main(process.argv.slice(2).map(Number));

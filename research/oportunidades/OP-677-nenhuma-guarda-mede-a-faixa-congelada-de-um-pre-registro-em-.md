@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-112-r4 achado 2, medido por agente-2 em 2026-09-08
 papel_alvo: agente-cientifico
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-09-23
 ---
 
 # OP-677 — nenhuma guarda mede a faixa congelada de um pre-registro: em RES-T-112 ela era 9.016 B sha 17fdc654 identica em r1, r2 e r3 e virou 0faf90fd na r4 por um byte de atualizado_em na linha 10, enquanto a entrega atesta que a primeira linha alterada e a 220
@@ -83,5 +83,11 @@ congelada em bundle que nao sabe da errata da origem, que e a direcao oposta. Na
 duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga. A errata pontual de `RES-T-112` §16 vai na reentrega de `T-112` (bloqueada). A tarefa derivada desta OP recomputa a faixa congelada nas quatro entregas nomeadas antes de propor guarda, como a morte exige.
+
+Seis perguntas: (1) vivo pela leitura: `17fdc654` para `0faf90fd`; (2) morte observável; (3) entregas existem; (4) sem duplicata; (5) conserto condicional nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -1222,4 +1222,4 @@ Q: INV_Q = {G1, G2, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11} (13); K1 = {G1
 
 ## 8. BENCHMARK (informativo, nao portao)
 
-parede 47.1 s | CPU somada 47.3 s | CPU/parede 1.006 | processo unico, sem threads
+parede 46.2 s | CPU somada 46.8 s | CPU/parede 1.014 | processo unico, sem threads

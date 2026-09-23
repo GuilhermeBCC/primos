@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-112-r2 achado 1 (T-112 r2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-656 — exclusao de fonte justificada por 'esta resumido nas Instrucoes' nao confere que o resumo carregue o que a entrega vai citar: T-112 excluiu RC-T-072 assim e depois citou dela 0,020h, numero que ela nao publica (mede 0,05h) e que inverte a conclusao da frase
@@ -83,5 +83,11 @@ proveniência de citação. Declaro que não busquei a fila inteira por leitura,
 termos.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga. A errata pontual de `RES-T-112` já é pedida por `RC-T-112-r2` achado 1 e cai na reentrega de `T-112` (bloqueada). A tarefa derivada desta OP é **só a varredura** das exclusões justificadas por resumo, e a morte dela já diz o que fazer se a contagem der 1.
+
+Seis perguntas: (1) vivo; (2) morte observável; (3) `prova-contexto.md` das entregas existe; (4) sem duplicata; (5) duas rotas nomeadas, condicionadas à contagem; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

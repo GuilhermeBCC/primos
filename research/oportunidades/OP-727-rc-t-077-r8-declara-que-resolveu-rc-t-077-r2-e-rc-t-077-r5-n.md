@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-077, rodada de sub-agente-1-am (revisor-critico, em_revisao), 2026-09-11
 papel_alvo: revisor-integrador
 criado_em: 2026-09-11
-atualizado_em: 2026-09-11
+atualizado_em: 2026-09-23
 ---
 
 # OP-727 — RC-T-077-r8 declara que resolveu RC-T-077-r2 e RC-T-077-r5 na propria rodada, e os dois seguem estado aberta no disco, sem entrada de resolucao no historico .log.md: o revisao-critica.js resolver nao foi executado, e quem ler a lista de pareceres abertos de T-077 pelo corpo de r8 contara dois a menos
@@ -58,5 +58,11 @@ a divergencia e de redacao e o conserto e so a errata no parecer.
 `OP-586` (parecer nao grava autor) e vizinha na classe, mas trata de outro campo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O caso é um ato de `revisor-critico`: conferir `RC-T-077-r2` e `RC-T-077-r5` (ambos `estado: aberta`, `severidade: maior`, por `grep`) contra a entrega viva de `T-077` e rodar `revisao-critica.js resolver` com motivo, ou deixá-los abertos. Isso cabe no próximo julgamento de mérito da reentrega de `T-077` (bloqueada). O mecanismo (conferir corpo contra estado) é da família de `OP-619`, que ficou `aceita` nesta rodada. **Não criar tarefa derivada enquanto `T-077` estiver viva.**
+
+Seis perguntas: (1) vivo pela leitura: `grep -E "^(estado|ator|severidade):"` citado na OP; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

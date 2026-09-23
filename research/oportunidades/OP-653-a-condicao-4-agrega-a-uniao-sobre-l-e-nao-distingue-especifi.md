@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica, sub-agente-2-k)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 medido_em:
   - research/tarefas/T-077/outbox/codigo/analise.js@8264a0f791d8
   - research/tarefas/T-077/outbox/tabelas/saida_analise.txt@67acced16292
@@ -101,5 +101,11 @@ Buscado em `research/oportunidades/` por `E-nAvsNE`, `condicao 4`, `modelo nulo`
 Não encontrei oportunidade que meça a composição da união por rótulo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga.
+
+Seis perguntas: (1) vivo pela leitura: 4157 de 4592 alvos da união vêm de um rótulo; (2) morte observável sobre as três varreduras nomeadas (`T-050`, `T-053`, `T-077`); (3) entregas existem; (4) sem duplicata: `OP-686`, sobre o limiar de "pequena", foi recusada nesta rodada por evidência movida; (5) conserto nomeado (fração restrita por especificidade); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

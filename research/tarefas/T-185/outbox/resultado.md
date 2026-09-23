@@ -61,7 +61,7 @@ conferido pelo programa antes de qualquer conta (aborta se divergir). Resumo:
   `sha256` `b949f6409d00ed36e1f2f3ad0aff5d2b794a2b9d3a2572cc819e698ab98cd8b4` (`sha256sum` da
   copia), conferido pelo contador antes de rodar.
 - `outbox/codigo/contar-remocoes-evento.js` (novo; `sha256` LF
-  `851238ba975dfd7fca2d4c4b986cf0da11995e93801de77d19c9141aebc814c8`) so reconstroi `cadeias`
+  `6d7d4f08bbbf2a71bf86791e90e951725578b341890298ec01bf9fecbff4f6ee`) so reconstroi `cadeias`
   sem uma linha (`semLinha`) e compara saidas de `I.passagem(cadeias, 10, 10)`. Nenhuma funcao do
   nucleo foi reescrita. `posCom` e copia de `contar-piso-c1.js` de `T-125`: o programa extrai as
   duas declaracoes com `extrair-declaracao-js.js` do bundle e imprime **IDENTICO** (397 B).
@@ -215,7 +215,7 @@ sorteado, entao nao ha seeds. Resolucao unica: 1 casa.
 
 ## 7. Benchmark (informativo)
 
-Parede 47,1 s, CPU somada 47,3 s, razao 1,006, processo unico (medicao.txt sec. 8). A linha de
+Parede 46,2 s, CPU somada 46,8 s, razao 1,014, processo unico (medicao.txt sec. 8 da corrida publicada; a corrida anterior, identica nas secoes 0 a 7 por `diff`, deu 47,1 s / 47,3 s / 1,006). Estado da maquina nao medido: outras agendas dividem os nucleos (OP-440), e a razao perto de 1 so diz que o processo nao esperou CPU. A linha de
 benchmark varia entre corridas: o `sha256` de `medicao.txt` nao e reproduzivel byte a byte; as
 secoes 0 a 7 sao.
 
@@ -243,6 +243,19 @@ um laco de replays (47 s aqui). Risco de falsa analogia: alto — aqui o piso de
 `horas()` e o empate de `A` em `G3` sao especificos desta cadeia. Transferencia gera hipotese, nao
 prova.
 
-## 11. Propostas
+## 11. Errata estrutural antes da entrega
+
+A primeira corrida usou versoes dos dois programas sem `module.exports` e sem `require.main ===
+module`; o portao `CODIGO_SEM_INTERFACE` de `tarefas.js` recusou a entrega. Acrescentei so a
+interface (nenhuma linha de calculo mudou) e rodei de novo: `diff` de `medicao.txt` difere so na
+linha de benchmark; `cmp` de `remocoes.csv` e `inversoes.csv` e da saida de `conferir-rota-texto.js`
+contra a primeira corrida: identicos. Digests LF publicados: `contar-remocoes-evento.js`
+`6d7d4f08...f4f6ee`, `conferir-rota-texto.js` `ef51ce02...b993` (completo:
+`ef51ce020dfb7dbb1ec0f31a8512aa65c524da91ac84332b692d6e6a052371fe`), `medicao.txt`
+`0f7889b093e3dddb7a7d1eeebbf57d2db64c98c315108e4b909af0714a27b993`, `remocoes.csv`
+`df40f9dad4c7c761e06179092d91bd0b5a1714a20d8e66ed712772212ff9374b`, `inversoes.csv`
+`9bd7539c5a755a85f949cbafd5860ef609701a2fe59bd6b2340991befbc9d136`.
+
+## 12. Propostas
 
 Nenhuma proposta nesta entrega.

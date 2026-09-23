@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-124
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-660 — fneg2 e fneg(7) x fneg(10) coincidem nos 20 pontos medidos e ninguem sabe se a independencia entre W = 7 e W = 10 e real ou so nao resolvida em n = 4.000
@@ -59,5 +59,9 @@ em `f19` — variancia, nao dependencia entre `W` — e nenhum mede o excesso co
 marginais.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: pesquisa sobre base contestada (`planejador.md` §4, classe 1 antes).** A estatística `fneg2` e os 20 pontos vêm de `RES-T-124`, e `T-124` está `bloqueada` por `OP-663`, cujos achados contestam a leitura da mesma escada (`aceita` nesta rodada, conserto na reentrega de `T-124`). Medir dependência entre `W = 7` e `W = 10` antes de a entrega-base fechar é pesquisa sobre base contestada. Reabrir depois que `T-124` concluir.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

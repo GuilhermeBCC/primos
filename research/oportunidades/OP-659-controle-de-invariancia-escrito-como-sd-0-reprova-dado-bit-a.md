@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: T-124
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-09-23
 ---
 
 # OP-659 — controle de invariancia escrito como sd === 0 reprova dado bit a bit correto: em 5 de 7 W o sd entre 20 blocos identicos deu 5,3e-15 a 1,4e-14 por 1 ulp da media, e a forma exata e contar valores distintos
@@ -57,5 +57,9 @@ resultado alem deste arquivo. A fila de `--papel-alvo agente-cientifico --estado
 em 2026-09-07 (30 abertas) tambem nao traz nada sobre forma de controle de invariancia.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a correção pontual já foi feita e não há segunda ocorrência conhecida.** A OP registra que `RES-T-124` já corrigiu o controle, e a morte dela diz que, sem outra ocorrência, a correção pontual bastou. Uma varredura de pré-registros mais uma regra de norma para uma armadilha vista uma vez custam mais do que previnem. A lição técnica (contar valores distintos, não comparar `sd` com zero) fica registrada neste documento, que é onde uma busca por `sd === 0` a encontra. Reabrir se aparecer a segunda ocorrência.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

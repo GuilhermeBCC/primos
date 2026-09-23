@@ -1,105 +1,91 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-23T19:10:37.633Z",
-  "token": "22dca580-f09c-4854-acbb-2dff9ced551f",
+  "servida_em": "2026-09-23T23:56:12.391Z",
+  "token": "27d2fbd6-658c-4120-b506-bcf5f0dadd7b",
   "ordem": {
-    "tarefa": "T-174",
-    "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-174",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-174-entrega-sustenta-o-objetivo-e3-2-e3-6-nao-foram-literalmente.md",
-        "severidade": "menor",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-174-entrega-sustenta-o-objetivo-e3-2-e3-6-nao-foram-literalmente.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
-    "ator": "agente-2",
-    "oportunidades": [
-      {
-        "id": "OP-757",
-        "arquivo": "research/oportunidades/OP-757-criterio-de-morte-item-2-de-t-174-todo-teste-novo-de-e3-repr.md",
-        "titulo": "criterio de morte item 2 de T-174 (todo teste novo de E3 reprova sem o conserto) contradiz E3.7 e E3.8, que exigem saida identica ao codigo anterior; E3.4 tambem passa dos dois lados, e o parecer RC-T-174 aceitou o argumento estrutural sem medir",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-592",
-        "arquivo": "research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra.md",
-        "titulo": "fonte congelada em bundle nao sabe que a origem recebeu errata depois da montagem: a copia de RES-T-116 no bundle de T-120 para na secao 13 (798 linhas) e a origem viva ganhou a secao 14 em 2026-08-29, que corrige a secao 7.4 que a copia congelada ainda afirma inteira",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-613",
-        "arquivo": "research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero.md",
-        "titulo": "a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-617",
-        "arquivo": "research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg.md",
-        "titulo": "nomearSubator aloca o nome pela serie do PAI sem olhar o degrau que o subator vai assinar: a linhagem do EXECUTOR passa a separacao de codigo e nenhuma norma diz se ela desqualifica no lado que ACEITA",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-624",
-        "arquivo": "research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente.md",
-        "titulo": "a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-625",
-        "arquivo": "research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi.md",
-        "titulo": "atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-652",
-        "arquivo": "research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com.md",
-        "titulo": "o revisor cuja sugestao nao vinculante foi adotada volta como critico da entrega que a adotou: em T-148 agente-3 escreveu RC-T-148-r6 achado 1, agente-2 adotou a aritmetica proposta na 7a volta, e o despertar serviu a agente-3 a ordem de merito dessa mesma volta sem que nenhuma guarda percebesse",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-665",
-        "arquivo": "research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad.md",
-        "titulo": "research:preflight vermelho por tipo_mudanca 'anexo' na entrada 4 de RC-T-170...log.md: nao esta em HISTORY_CHANGE_TYPES (validar.js:248-250, que aceita criacao|correcao|extensao|reclassificacao|retratacao|consolidacao|migracao|remocao), e o registro operacional de um parecer nao tem tipo proprio",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-684",
-        "arquivo": "research/oportunidades/OP-684-exclusao-de-bundle-justificada-por-nao-e-fonte-primaria-nao-.md",
-        "titulo": "exclusao de bundle justificada por 'nao e fonte primaria' nao pergunta se o excluido e ALVO do mesmo conserto: T-100 excluiu tabelas/derivadas.txt e codigo/derivadas.py, e o rotulo 'serial(s)' que o achado 6 de RC-T-100 mandou corrigir continua na l.63 de derivadas.txt, que e a tabela de onde a secao 6.2 consertada foi transcrita",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-699",
-        "arquivo": "research/oportunidades/OP-699-tarefa-md-de-t-177-exclui-agente-3-do-rito-por-escrito-atore.md",
-        "titulo": "tarefa.md de T-177 exclui agente-3 do rito por escrito ('atores distintos entre si, distintos de voce e distintos de agente-3') e o despertar serviu a agente-3 a ordem de revisor-critico assim mesmo: exclusao nomeada no criterio de aceitacao e prosa que nenhum portao le",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-704",
-        "arquivo": "research/oportunidades/OP-704-a-lease-de-rodada-nao-impede-duas-sessoes-do-mesmo-ator-com-.md",
-        "titulo": "a lease de rodada nao impede duas sessoes do MESMO ator: com a lease de agente-3 viva desde 19:48:26Z, uma segunda sessao de agente-3 criou RC-T-177 as 19:50:46Z de 2026-09-09, e T-177 tem agora DOIS pareceres de merito abertos da mesma linhagem para a mesma visita",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-708",
-        "arquivo": "research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad.md",
-        "titulo": "a varredura de completude de uma volta de conserto e ancorada na familia de defeito que a devolucao anterior nomeou, nao no documento: em T-077 o titulo da anomalia A3 nega o que o bloco 4 da propria saida congelada mede duas linhas abaixo, e a contradicao sobreviveu a 6 passagens do executor, 5 pareceres e 4 devolucoes formais sem ser nomeada uma vez",
-        "porque": "papel_alvo declarado"
-      }
-    ],
-    "oportunidades_omitidas": {
-      "quantas": 41,
-      "de": 53,
-      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
-    }
+    "tarefa": "T-150",
+    "lab": null,
+    "titulo": "reabrir, cancelar ou decompor T-150, bloqueada por OP-606 ja recusada",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-150",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-606",
+    "estado_da_oportunidade": "recusada",
+    "bloqueio_caiu": true,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-606 esta recusada: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou",
+    "ator": "agente-2"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-174",
+      "motivo": "agente-2 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+    },
+    {
+      "id": "T-184",
+      "motivo": "veredito em curso por agente-4 ate 2026-09-24T00:54:12.824Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-185",
+      "motivo": "veredito em curso por agente-3 ate 2026-09-24T00:54:33.564Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-182",
+      "motivo": "lease viva ate 2026-09-24T03:53:24.474Z (owner agente-1)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-076",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-092",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-104",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-119",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-124",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-127",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-139",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-142",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-178",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    }
+  ]
 }

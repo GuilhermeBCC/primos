@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-17
-// atualizado_em: 2026-09-17
+// atualizado_em: 2026-09-23
 "use strict";
 
 // T-174 (DEC-008 §2 item 1): "frente primeiro se elegivel" em despertar.js. Cada teste aqui
@@ -137,15 +137,25 @@ test("T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um cr
   assert.equal(comoCritico.ordem.frente, true);
 });
 
+// E3.3 e E3.4 poem uma tarefa ordinaria em `em_conformidade`, faixa ACIMA da faixa da frente
+// (`reivindicada`, `montando_contexto`). Motivo, medido na devolucao de 2026-09-19 (evento
+// 000010) e reconferido em 2026-09-23: com a ordinaria em `criada` (a ultima faixa), a escada
+// antiga ja visitava a frente antes de servir a ordinaria e gravava a MESMA recusa, e o teste
+// passava sem o conserto. Com a ordinaria numa faixa acima, a escada antiga serve a ordinaria
+// sem nunca olhar a frente; so a regra "frente primeiro" produz a recusa da frente nesta chamada.
 test("T-174 E3.3: frente sob lease viva nao e duplicada", async (t) => {
   const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
   await criarFrenteTask(root, "T-9031");
   await avancarTarefa(root, "T-9031", "reivindicada", { executor: "exec-9031" });
+  await createTask(root, { id: "T-9032", title: "Manutencao ordinaria", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
+  await avancarTarefa(root, "T-9032", "em_conformidade");
   escreverFrente(raiz, { tarefa: "T-9031" });
 
   const r = await despertar({ root, ator: "outro-9031" });
   assert.notEqual(r.ordem?.tarefa, "T-9031", "lease de execucao viva impede uma segunda ordem sobre a mesma tarefa");
-  assert.ok(r.recusadas.some((x) => x.id === "T-9031" && /lease viva/.test(x.motivo)));
+  assert.equal(r.ordem?.tarefa, "T-9032", "sem etapa elegivel na frente, a fila ordinaria segue");
+  assert.ok(r.recusadas.some((x) => x.id === "T-9031" && /lease viva/.test(x.motivo)), "a frente foi avaliada primeiro e recusada por lease viva");
+  assert.equal(fs.existsSync(path.join(root, "T-9031", "piloto.jsonl")), false, "nenhuma ordem servida a frente: sem linha de piloto");
 });
 
 test("T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje", async (t) => {
@@ -158,6 +168,7 @@ test("T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila
   await transitionTask(root, "T-9041", "montando_contexto", { ator: "montador-9041" });
   escreverFrente(raiz, { tarefa: "T-9041" });
   await createTask(root, { id: "T-9042", title: "Manutencao ordinaria", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
+  await avancarTarefa(root, "T-9042", "em_conformidade");
 
   const r = await despertar({ root, ator: "outro-9041" });
   assert.notEqual(r.ordem?.tarefa, "T-9041", "a montagem de T-9041 pertence a montador-9041; outro-9041 nao tem etapa elegivel nela");
@@ -166,6 +177,7 @@ test("T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila
 
   const tentativas = fs.readFileSync(path.join(root, "T-9041", "tentativas.jsonl"), "utf8");
   assert.match(tentativas, /"ator":"outro-9041","estado":"montando_contexto","recusa":true/, "a recusa da frente fica persistida no tentativas.jsonl DELA, nao so na resposta");
+  assert.equal(fs.existsSync(path.join(root, "T-9041", "piloto.jsonl")), false, "nenhuma ordem servida a frente: sem linha de piloto");
 });
 
 test("T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio", async (t) => {
@@ -221,10 +233,12 @@ test("T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra t
   assert.equal(r.ordem.frente, true);
 });
 
-// Commit imediatamente anterior a este conserto (sem `frenteAdmitida` em despertar.js),
+// Commit-base unico da entrega: a ultima versao de despertar.js anterior a T-174 (2026-09-15),
 // medido com `git log --oneline -- research/ferramentas/despertar.js` e conferido por
 // `git show <sha>:research/ferramentas/despertar.js | grep -c frenteAdmitida` == 0.
-const COMMIT_BASE = "c6a45914";
+// Ate 2026-09-23 esta linha dizia `c6a45914`, que NAO e base limpa: o autocommit de
+// 2026-09-17 20:42 ja tinha varrido o import de `TERMINAL` desta tarefa (evento 000010, OP-657).
+const COMMIT_BASE = "31a9b3fc";
 
 // Prepara duas copias completas de `research/ferramentas`: uma com o `despertar.js` de ANTES
 // deste conserto (lido do commit-base por `git show`), outra com o arquivo atual. As duas
@@ -239,6 +253,13 @@ function prepararComparacao(t) {
   const commitBase = spawnSync("git", ["show", `${COMMIT_BASE}:research/ferramentas/despertar.js`], { cwd: PROJECT_ROOT, encoding: "utf8" });
   assert.equal(commitBase.status, 0, `git show ${COMMIT_BASE}:research/ferramentas/despertar.js precisa funcionar neste checkout`);
   fs.writeFileSync(path.join(antigoDir, "despertar.js"), commitBase.stdout);
+  // Gerador de antes/depois aborta quando as duas versoes sao identicas (papel
+  // agente-cientifico §6.5): sem isto, E3.7 e E3.8 comparariam o codigo consigo mesmo e
+  // passariam por construcao -- que e exatamente o que acontece na arvore sem o conserto.
+  const atual = fs.readFileSync(path.join(novoDir, "despertar.js"), "utf8");
+  assert.notEqual(atual, commitBase.stdout, `despertar.js atual e identico ao de ${COMMIT_BASE}: a comparacao antes/depois nao mede nada`);
+  assert.match(atual, /function frenteAdmitida\(/, "o lado 'novo' tem de conter o conserto de T-174");
+  assert.doesNotMatch(commitBase.stdout, /frenteAdmitida/, `o lado 'antigo' (${COMMIT_BASE}) nao pode conter o conserto`);
   // UMA raiz de dados so, compartilhada pelas duas copias de codigo: `root` e sempre absoluto
   // (`raizAbsoluta`/`path.resolve` o preservam), entao a fixture nao precisa existir duas
   // vezes so para que os dois `despertar.js` a leiam -- e a comparacao fica livre do ruido de

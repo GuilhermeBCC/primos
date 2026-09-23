@@ -1,20 +1,38 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-23T23:54:12.828Z",
-  "token": "db3796f5-b762-43c7-a687-745f28d3ac06",
+  "servida_em": "2026-09-23T23:57:17.950Z",
+  "token": "d26ae489-13a7-466b-b602-23d32ec83b0a",
   "ordem": {
-    "tarefa": "T-184",
-    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
+    "tarefa": "T-174",
+    "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-184",
+    "pasta": "research/tarefas/T-174",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-4",
-    "oportunidades": [],
-    "lease_veredito_token": "d9e8149d-9c92-44c5-a64c-066d705948b0",
-    "lease_veredito_expira_em": "2026-09-24T00:54:12.824Z"
+    "oportunidades": [
+      {
+        "id": "OP-761",
+        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
+        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "lease_veredito_token": "50bbfed4-947e-4e3b-a3ac-3916019f4a32",
+    "lease_veredito_expira_em": "2026-09-24T00:57:17.944Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-184",
+      "motivo": "agente-4 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_devolucao; aguarda executor ou outro ator"
+    }
+  ]
 }

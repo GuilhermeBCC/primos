@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-194
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se (1) o teste sintetico novo, rodado no passo 0 contra tarefas.js sem a mudanca, nao reproduzir CODIGO_SEM_INTERFACE numa reentrega que volta por bloqueada com .js byte-identico ao do ultimo resultado_entregue; (2) com a mudanca, a mesma reentrega nao passar, ou um .js NOVO ou ALTERADO sem interface passar numa reentrega (a isencao nao pode cobrir byte que nao foi entregue antes), ou a primeira entrega de qualquer tarefa pular o portao; (3) npm test tiver algum fail, ou total diferente da base do passo 0 mais os testes novos; (4) validar.js acusar erro que nao esta na base do passo 0; (5) catraca-normativa.js conferir nao der PASSOU, ou mudar o texto das duas linhas ancoradas de tarefas.js (o require de ./catraca-normativa.js e a chamada exigirQuorumNivel3 em transitionTask); (6) a tarefa chegar a concluida sem 3 linhagens distintas com papel entre executor, critico e integrador
 criado_em: 2026-09-23T19:08:45.430Z
-atualizado_em: 2026-09-24T21:07:02.649Z
+atualizado_em: 2026-09-24T21:11:37.332Z
 ---
 
 # T-194 — isencao de CODIGO_SEM_INTERFACE pela fotografia do ultimo resultado_entregue em tarefas.js (OP-716)

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-186
 ator: codex-ator-d
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-186, parecer de merito independente
 criado_em: 2026-09-24T17:58:49-03:00
-atualizado_em: 2026-09-24T17:58:49-03:00
+atualizado_em: 2026-09-24T18:11:14-03:00
 ---
 
 # RC-T-186 — Regra escrita do ledger conflita com obrigatoriedade proposta

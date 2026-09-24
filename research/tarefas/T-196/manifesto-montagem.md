@@ -64,11 +64,28 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| OP-701 | research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot.md | 555c90dadf37fc9abc26699afd50eb6fec4b65889eedf4bb2214b6ffaca9a467 | oportunidade de origem, com as medicoes das rotas A e B e o conserto nomeado |  |
+| research.ferramentas.tarefas | research/ferramentas/tarefas.js | 1d67471db90dfbe9baf30436a3f00e8cccc71ac2b7917ef91a11569a5ecd092f | fotografia antes da mudanca; objeto do conserto |  |
+| research.ferramentas.catraca-normativa | research/ferramentas/catraca-normativa.js | 265e38393141d655696948c7f588351d8ed949ec2264cc2cb435709d174916a6 | ARQUIVOS_ANCORADOS, linhagensDaTarefa, noEscopo e ancoras de tarefas.js; somente leitura |  |
+| research.testes.catraca-normativa | research/testes/catraca-normativa.test.js | 38562545c8be8da4a35545aade92e7654242cae90e5b5bf22d2dfb3077051c39 | arquivo de teste de quorum onde os testes novos das rotas A e B entram |  |
+| research.tarefas.T-177.demo-quorum-cli | research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js | 482c499ce235ed460f69adfec60a8a859d1d5980040de1dea6650a6d82fe48bd | driver de ciclo de vida sintetico e CASO A de nao-regressao citado pela OP-701; T-177 concluida |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/testes/operacao.test.js | 405525 bytes (wc -c); somado as fontes (plan: 541489 bytes antes das linhas manuais) estouraria o teto de 1000000; contem os dois testes T-177 do quorum, que continuam rodando na suite e entram no criterio 4 pela contagem; os testes novos vao para catraca-normativa.test.js |
+| test/run.js | runner fora de research/ (OP-771); so lista os arquivos de teste, e catraca-normativa.test.js ja esta na lista (lido na montagem); nao e objeto do conserto |
+| research/ferramentas/validar.js | a tarefa manda roda-lo (criterio 5) e nao edita-lo; codigo nao e fonte do conserto |
+| research/ferramentas/metadata.js | dependencia estatica de tarefas.js (parser de front matter); fora da cobranca de quorum |
+| research/ferramentas/lease.js | dependencia estatica de tarefas.js; fora da cobranca de quorum |
+| research/ferramentas/papeis.js | dependencia estatica de tarefas.js; fora da cobranca de quorum |
+| research/ferramentas/propor.js | dependencia estatica de tarefas.js; fora da cobranca de quorum |
+| research/ferramentas/montar-contexto.js | dependencia estatica de tarefas.js; fora da cobranca de quorum |
+| research/ferramentas/revisao-critica.js | dependencia estatica de tarefas.js; fora da cobranca de quorum |
+| research/tarefas/T-177/outbox/ (demais arquivos) | so demo-quorum-cli.js e reusado; resultado.md e as outras sondas de T-177 medem a catraca, nao o sinal de mtime; a medicao das rotas esta transcrita na OP-701 |
+| research/revisoes/RC-T-177-r2*.md | parecer que originou a OP-701; a OP transcreve as medicoes das duas rotas com hora UTC |
+| research/tarefas/T-192/, research/tarefas/T-194/ | tarefas de nivel 3 citadas pela OP como protegidas; nao sao tocadas por este conserto |
 
 ## Referencias nao resolvidas
 

@@ -1,40 +1,26 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-24T00:04:03.541Z",
-  "token": "68253d27-67e4-4246-9d80-ed7d563cc711",
+  "servida_em": "2026-09-24T00:05:03.176Z",
+  "token": "a4f6d6f7-6327-457a-a361-ae1033082549",
   "ordem": {
-    "tarefa": "T-184",
-    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-184",
-    "estado_atual": "em_conformidade",
+    "tarefa": "T-182",
+    "lab": null,
+    "titulo": "gerar subator para T-182, sem ator elegivel em 'resultado_entregue'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-182",
+    "estado_atual": "resultado_entregue",
     "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-3, agente-1 estao barrados por separacao em 'resultado_entregue' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-u --tarefa T-182 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-3-u",
     "ator": "agente-3",
-    "oportunidades": [
-      {
-        "id": "OP-762",
-        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
-        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      }
-    ],
-    "lease_veredito_token": "cbc754be-349b-47c0-876a-2b9a0c44f869",
-    "lease_veredito_expira_em": "2026-09-24T01:04:03.536Z"
+    "oportunidades": []
   },
   "recusadas": [
     {
       "id": "T-182",
-      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-174",
-      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-185",
-      "motivo": "agente-3 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+      "motivo": "agente-3, agente-1 foram barrados por separacao em 'resultado_entregue': sem ator elegivel (esgotamento)"
     }
   ]
 }

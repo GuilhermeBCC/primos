@@ -1,13 +1,13 @@
 ---
-id: lease:fed700ec-1fbb-4501-a76d-bfa93bba7882
+id: lease:f27c7d62-ce44-441b-90f0-6fb5e2f53f83
 tipo_documento: operacao.lease
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 gerado_por: sistema-operacional
-token: fed700ec-1fbb-4501-a76d-bfa93bba7882
-owner: agente-3
-criada_em: 2026-09-24T00:14:56.347Z
-expira_em: 2026-09-24T01:14:56.347Z
+token: f27c7d62-ce44-441b-90f0-6fb5e2f53f83
+owner: agente-4
+criada_em: 2026-09-24T00:17:02.771Z
+expira_em: 2026-09-24T00:47:02.771Z
 ---
 
 # Lease operacional

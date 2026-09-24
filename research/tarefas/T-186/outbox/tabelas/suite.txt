@@ -1,0 +1,53 @@
+# T-186 — suite completa (node test/run.js) na copia isolada: git archive de HEAD 5bae0982788cd5f33d4591e7dee95e5fa9436ce4
+# comando de extracao: grep -E '^ℹ (tests|pass|fail|cancelled|skipped)' e grep '^✖ ' (sem tempo), sobre a saida integral de cada corrida
+
+## controle
+ℹ tests 369
+ℹ pass 358
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+
+## tratamento
+ℹ tests 369
+ℹ pass 358
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+
+## tratamento2
+ℹ tests 370
+ℹ pass 359
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+
+## diff de estados controle x tratamento (propriedade corrigido, nucleo congelado)
+(nenhuma diferenca)
+
+## diff de estados controle x tratamento2 (propriedade corrigido + nucleo corrigido)
+152a153
+> ✔ T-186: origem_legada e hash_legado sao obrigatorios em toda fase
+
+## nucleo corrigido isolado (node --test research/testes/nucleo.test.js)
+(a) propriedade CONGELADO:
+ℹ tests 24
+ℹ pass 22
+ℹ fail 2
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e
+✖ T-186: origem_legada e hash_legado sao obrigatorios em toda fase
+  AssertionError [ERR_ASSERTION]: Missing expected exception: legado com origem='' hash='' tinha de reprovar
+(b) propriedade CORRIGIDO:
+ℹ tests 24
+ℹ pass 23
+ℹ fail 1
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e

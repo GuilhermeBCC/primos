@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-186
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: a tarefa FALHA se alguma das linhas reais de research/migracao/propriedade.md reprovar sob a regra nova (seria sinal de que existe linha legitima sem as colunas e a regra esta errada), ou se um teste novo com linha preparada, validada ou migrada sem as duas colunas passar sem que propriedade.js tenha mudado (seria sinal de que o teste nao exercita o portao).
 criado_em: 2026-09-11T16:28:45.437Z
-atualizado_em: 2026-09-11T16:28:45.437Z
+atualizado_em: 2026-09-24T00:00:18.878Z
 ---
 
 # T-186 — exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase

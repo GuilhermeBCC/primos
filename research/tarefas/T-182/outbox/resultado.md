@@ -344,7 +344,7 @@ A claim lease de `agente-3` expirou às 23:00:50Z com as §§0–10 acima escrit
 
 | arquivo | sha256 (LF) |
 |---|---|
-| `codigo/fase2_mediana_cauda.js` | `96a4e5c38e6c7400eb45435fd89f2e30ffebebd142110b24a6ec312cd9df5df1` |
+| `codigo/fase2_mediana_cauda.js` | `0ed750a723b2c2311879f6d68ee09886332e0ccadef33de12e523350e878c2cc` |
 | `tabelas/fase2_mediana_cauda_original.json` | `c7080536313ae195d676cf903f442b8ef10e59b3c3be0675aa58111027b347bd` |
 
 O estado de execução da §0 fica como está: **critério de morte disparado (cláusula 1, por

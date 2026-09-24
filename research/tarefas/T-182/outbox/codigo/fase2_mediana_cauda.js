@@ -3,12 +3,25 @@
 "use strict";
 const fs = require("fs");
 const { lerFase2, estat } = require("./fase2_resumo.js");
-const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
-const rows = lerFase2(fs.readFileSync(process.argv[2], "utf8"));
-const out = {};
-for (const [nome, leg] of [["ressonante", 1], ["nao_ressonante", -1]]) {
-  const todos = rows.filter((r) => r.q > 3 && r.leg === leg).map((r) => r.exc);
-  const cauda = rows.filter((r) => r.q >= 41 && r.leg === leg).map((r) => r.exc);
-  out[nome] = { mediana_q_maior_3: med(todos), n_q_maior_3: todos.length, q_maior_igual_41: estat(cauda) };
+
+function mediana(a) {
+  const s = [...a].sort((x, y) => x - y), n = s.length;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
 }
-console.log(JSON.stringify(out, null, 1));
+
+function medianaECauda(txt, qMin = 41) {
+  const rows = lerFase2(txt);
+  const out = {};
+  for (const [nome, leg] of [["ressonante", 1], ["nao_ressonante", -1]]) {
+    const todos = rows.filter((r) => r.q > 3 && r.leg === leg).map((r) => r.exc);
+    const cauda = rows.filter((r) => r.q >= qMin && r.leg === leg).map((r) => r.exc);
+    out[nome] = { mediana_q_maior_3: mediana(todos), n_q_maior_3: todos.length, q_maior_igual_41: estat(cauda) };
+  }
+  return out;
+}
+
+module.exports = { mediana, medianaECauda };
+
+if (require.main === module) {
+  console.log(JSON.stringify(medianaECauda(fs.readFileSync(process.argv[2], "utf8")), null, 1));
+}

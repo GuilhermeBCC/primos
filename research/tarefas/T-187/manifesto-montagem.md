@@ -58,7 +58,7 @@ CRITERIOS DE ACEITACAO, todos de medicao:
    salvo `atualizado_em` se o executor decidir move-lo, declarado. Se o conserto exigir mudar
    `rigor`, `estado_epistemico` ou `originalidade`, a tarefa falha por criterio de morte.
 4. Fora do escopo, NAO editado: `Proveniencia e reproducao` (paragrafo do harness e objeto de
-   `T-188`, em estado `criada`), `Evidencias`, `Enunciado-alvo`, o bloco `^A-BRAIN-C-074`,
+   `T-188`, viva: passou de `criada` a `contexto_pendente` por `agente-3` durante esta montagem, evento 000002), `Evidencias`, `Enunciado-alvo`, o bloco `^A-BRAIN-C-074`,
    `Estado legado`, `Evidencia registrada no legado`. Frase medida em 1 fora das duas secoes
    do objetivo vira proposta em `propostas.md` com criterio de morte, ou justificativa escrita.
 5. Verificacao mecanica por script em `outbox/codigo/`, lendo somente o bundle: diff linha a
@@ -120,11 +120,37 @@ CRITERIOS DE ACEITACAO, todos de medicao:
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| EVD-A-BRAIN-C-074 | research/evidencias/brain/C-074/evidencia.md | 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa | objeto do conserto: dossie da fase preparada, nao autoritativo; o enunciado autoritativo segue no REGISTRY do nucleo |  |
+| research.historico.evidencias-brain-c-074-evidencia | research/evidencias/brain/C-074/evidencia.log.md | ed25bd6cbcb8f94704467afabcdc4ea3328b22cf6fd0c80a00e71a16f7becede | historico do objeto: entrada 8 registra a integracao de T-137 em 11/set |  |
+| RC-T-126 | research/revisoes/RC-T-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr.md | 82b9a33c684f0391b3682f8b0b476a2dd178a5a2f55b1238d25bc37fedf8a089 | parecer cujos achados 5 e 6 sao o objeto; redige o menor conserto de cada um |  |
+| research.historico.revisoes-rc-t-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr | research/revisoes/RC-T-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr.log.md | 4b0056cb2af1db9fbf5bfaba3ae31e249571e89fbd8b5b183ba4349614975a92 | resolucao do parecer em 04/set |  |
+| RC-T-137 | research/revisoes/RC-T-137-o-conserto-de-controles-sustenta-se-e-o-criterio-de-morte-na.md | 9fe34a879e736b4cab4377ee7bd485e9cdad7633e1332081fc876f0bc5559ad9 | parecer aberto (menor) sobre T-137 que aceitou esta tarefa e mede a contradicao interna do dossie ate T-187 e T-188 |  |
+| RES-T-137 | research/tarefas/T-137/outbox/resultado.md | f71e44fee18dfd7f59fe930a1441d77b769d840427d7c9afd31ea2c014ed8a6b | medicao das frases fora do escopo de T-137 (origem das linhas citadas no objetivo); T-137 concluida |  |
+| PROP-T-137 | research/tarefas/T-137/outbox/propostas.md | 182613180023b85cf37dff24d6a31722c3138126fda4970e14f2fe948c9ec499 | proposta que originou esta tarefa e a vizinha T-188; T-137 concluida |  |
+| RES-T-095 | research/tarefas/T-095/outbox/resultado.md | b09f55723f1b52bd499448654a01fa096ecce083ee85fe69446553426285f6cf | perna (2): rigor alcancado declarado pela propria entrega; T-095 concluida |  |
+| OP-240 | research/oportunidades/OP-240-duas-fontes-legadas-enunciam-c4-p-p-e-discordam-a-do-preprin.md | 992b018cf35b9e35b611dac29e27697aa4864e039ae6e7ea117031c80ecf2cda | perna (1): o que se sabe da fonte legada citada pela celula Evidencia |  |
+| OP-675 | research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr.md | b595ed5a2208a06e4e8b76310d897a52807855d931f4a0e29831c949640c1a52 | perna (1): c5_frobenius_verify.js citado para c4; encerrada como duplicata de OP-240 |  |
+| T-188 | research/tarefas/T-188/tarefa.md | eadf3d1e8e9a5693c986f5ffa99d6c3654231b4593f05594864506bb40b8eb5e | tarefa vizinha que edita o mesmo dossie (Proveniencia); delimita o que nao e deste conserto |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-137/outbox/dossie/evidencia.md | identico byte a byte ao dossie vivo incorporado (sha256 78fbf07cc346... nos dois, medido por sha256sum na montagem) |
+| research/tarefas/T-137/outbox/codigo/ | script de verificacao de T-137; o executor escreve o proprio, e a receita esta descrita em RES-T-137 |
+| research/tarefas/T-137/bundle/ | bundle de T-137; as fontes relevantes a este conserto foram reincorporadas aqui nas versoes vivas |
+| research/tarefas/T-095/outbox/ (exceto resultado.md) | o conserto nao toca numero algum do dossie; so o rigor declarado em resultado.md importa |
+| research/tarefas/T-126/ | T-126 cancelada; a secao Resultado esperado e obtido que ela escreveu esta no dossie vivo incorporado |
+| research/tarefas/T-181/outbox/resultado.md | remocao do motor em 10/set: ja registrada nas Limitacoes do dossie vivo; relevante a T-188, nao a este conserto |
+| research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md | proveniencia da transcricao; o conserto nao toca transcricao nem os tres digests legados |
+| research/oportunidades/OP-240-duas-fontes-legadas-enunciam-c4-p-p-e-discordam-a-do-preprin.log.md | historico da OP; o corpo incorporado basta |
+| research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que.md | mesma familia de OP-240 (grafia de c4 no legado); objeto e o legado, nao a redacao de R3 |
+| research/oportunidades/OP-352-a-grafia-de-c-4-em-formula-c5-frobenius-md-linha-169-reprova.md | idem OP-246 |
+| research/revisoes/RC-T-134-os-dois-unicos-resultados-empiricos-da-entrega-nao-tem-caso-.md | reprodutibilidade da corrida do harness: questao de Proveniencia (T-188), fora do objetivo |
+| research/revisoes/RC-T-135-o-numero-de-citacoes-conferidas-descreve-o-caso-json-nao-o-c.md | objeto e tabela de T-135 sobre caso.json, nao o dossie |
+| research/revisoes/RC-T-053-*, RC-T-074-*, RC-T-075-*, RC-T-128-*, RC-T-129-*, RC-T-138-*, RC-T-139-*, RC-T-173-*, RC-PROP-LINGUAGEM-ASERCAO-* | citam C-074 no corpo (grep -l C-074 na montagem); nenhum trata da secao Resultado esperado e obtido nem da justificativa de R3 pelo titulo |
+| research/oportunidades/OP-247-*, OP-525-*, OP-526-*, OP-527-*, OP-528-*, OP-535-*, OP-536-*, OP-539-*, OP-544-*, OP-556-*, OP-557-*, OP-585-*, OP-588-*, OP-674-*, OP-706-*, OP-707-*, OP-709-* | citam C-074 (grep -l C-074 na montagem); objetos sao harness, portao de precedencia, validar.js ou migrar.js, nao as duas frases deste conserto |
+| research/oportunidades/OP-761-*, OP-763-* | chegaram na ordem por papel_alvo agente-cientifico; lidas pelo titulo: piloto.jsonl de T-174 e np_cm_transition.cpp de T-182, sem relacao com C-074 |
 
 ## Referencias nao resolvidas
 

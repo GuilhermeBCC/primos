@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-184
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 3
 criterio_de_morte: a tarefa falha se atribuir programa a claim por proximidade de nome ou de pasta sem citar a linha do fonte que imprime a grandeza da celula; e falha se, somados os localizados aos 28 `B` de RES-T-129, o total cruzar 35 e a entrega nao disser que o ramo 2 do criterio de morte de T-129 passa a disparar sob essa leitura.
 criado_em: 2026-09-10T23:56:17.588Z
-atualizado_em: 2026-09-24T00:03:46.546Z
+atualizado_em: 2026-09-24T00:18:23.517Z
 ---
 
 # T-184 — para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…

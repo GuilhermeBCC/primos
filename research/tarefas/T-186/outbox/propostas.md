@@ -27,3 +27,19 @@ atualizado_em: 2026-09-23
 - classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
 - porque: o ganho concreto, e o que se perde ao nao fazer
 -->
+
+### tarefa: instalar em research/ferramentas/propriedade.js e research/testes/nucleo.test.js as copias corrigidas de T-186
+- objetivo: depois de instalar `outbox/codigo/propriedade-corrigido.js` (sha256 LF 39582dbecae2770dbff5374eda50b3549bb8de31572bd6fc6e27ba7f8145c7ce) e `outbox/codigo/nucleo-corrigido.test.js` (sha256 LF 584175069fec173a28bec67f049f61f34c58430a1c4e3d1166b5c2abf6b69a47), cada um com a linha `id:` devolvida ao original e o comentario de instalacao removido, `npm run research:preflight` passa sem issue de `propriedade.md` e a suite muda de estado em exatamente um teste (o novo `T-186: ...`, que passa a existir e passar).
+- morte: falha se o preflight acusar qualquer linha de `research/migracao/propriedade.md` com "obrigatorios em toda fase", ou se algum teste alem do novo mudar de estado contra a corrida de controle do mesmo commit.
+- classe: plataforma
+- porque: RES-T-186 mediu tudo em copia isolada; o papel `agente-cientifico` nao escreve fora da outbox, entao a instalacao e ato de outro ator.
+
+### oportunidade: montar-contexto.js build congela bundle com linha de Arquivos fora de research/ movida em silencio para Referencias nao resolvidas
+- tipo: defeito
+- classe: nao-classificada
+- porque: na montagem de T-186 a linha `test/run.js` (entidade `test.run`) declarada em `## Arquivos` nao entrou em `bundle/arquivos/`; `prova-contexto.md` a lista como "propriedade nao resolvida" e o `build` terminou com `totalBytes 884543` sem erro. O papel ([relato: agente-cientifico secao 0.5]) diz que referencia nao resolvida bloqueia a montagem. Aqui o custo foi baixo (o runner so e executado, na copia isolada), mas o mesmo caminho deixaria fora do bundle, sem falha, uma fonte que o executor precisasse ler. Perde-se, ao nao olhar: fonte declarada que some do bundle sem parar o build.
+
+### oportunidade: a suite em HEAD 5bae0982 tem 3 testes reprovando numa copia limpa, independentes de propriedade.js
+- tipo: defeito
+- classe: regressao
+- porque: `node test/run.js` numa copia `git archive` de `5bae0982788cd5f33d4591e7dee95e5fa9436ce4` deu (saida de `node test/run.js`, transcrita em `outbox/tabelas/suite.txt`, secao controle) 369 testes, 358 pass, 3 fail, 8 skipped: `T-174 E3.7`, `T-174 E3.8` e `OP-755`. As tres reprovam igual no controle e no tratamento, entao nao sao desta tarefa. Pode ser trabalho em curso de T-174/T-192 commitado pela metade pelo autocommit; se for, a oportunidade se resolve quando elas fecharem. Perde-se, ao nao olhar: suite vermelha em HEAD mascara a proxima regressao real.

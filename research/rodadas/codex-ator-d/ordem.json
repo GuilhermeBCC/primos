@@ -1,30 +1,18 @@
 {
   "ator": "codex-ator-d",
-  "servida_em": "2026-09-24T20:57:17.881Z",
-  "token": "62bd6395-f11b-4297-9f6f-56a86bf65bf5",
+  "servida_em": "2026-09-24T21:03:52.689Z",
+  "token": "d99f49bd-a977-4c2d-9e03-8c5418979f3d",
   "ordem": {
-    "tarefa": "T-186",
-    "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+    "tarefa": "T-194",
+    "titulo": "isencao de CODIGO_SEM_INTERFACE pela fotografia do ultimo resultado_entregue em tarefas.js (OP-716)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-186",
+    "pasta": "research/tarefas/T-194",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "codex-ator-d",
     "oportunidades": [
-      {
-        "id": "OP-771",
-        "arquivo": "research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo.md",
-        "titulo": "montar-contexto.js build congela bundle com linha de Arquivos fora de research/ (test/run.js em T-186) movida em silencio para Referencias nao resolvidas, sem falhar",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-772",
-        "arquivo": "research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-.md",
-        "titulo": "T-199: instalar o gate de T-186 contradiz a regra escrita em research/migracao/propriedade.md (Regras da tabela: Hash legado so 'quando Origem legada for informada'); a regra tem de mudar junto",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-762",
         "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
@@ -38,18 +26,33 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-768",
-        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
-        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-769",
         "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
         "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-773",
+        "arquivo": "research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md",
+        "titulo": "T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "c1cd3b76-8883-4a7f-bda3-85e91a58dd7a",
+    "lease_veredito_expira_em": "2026-09-24T22:03:52.683Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
+    },
+    {
+      "id": "T-188",
+      "motivo": "veredito em curso por agente-1 ate 2026-09-24T22:03:42.593Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-186",
+      "motivo": "codex-ator-d julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+    }
+  ]
 }

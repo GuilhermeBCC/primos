@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md
+criado_em: 2026-09-24
+atualizado_em: 2026-09-24
+---
+
+# Histórico — OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-24 | sistema | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | criacao | achado em T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4: T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo | a6f79763d2e8 |
+| 2 | 2026-09-24 | revisor-critico | T-194 | extensao | corpo preenchido por agente-4 a partir da proposta 1 de T-194 e da secao 5 de resultado.md, com os fatos de T-092 reconferidos por grep na arvore viva; criterio de morte deixado sem declarar porque e do proponente | 74d27dbc3e7d |

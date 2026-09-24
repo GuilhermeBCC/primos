@@ -1,13 +1,13 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-09-24T20:51:32.370Z",
-  "token": "8ca7dcf0-89c6-42fb-8624-3ff3b7e1cfde",
+  "servida_em": "2026-09-24T21:03:49.864Z",
+  "token": "a0affa04-b6fe-4d29-9b46-623d1f30eb9a",
   "ordem": {
-    "tarefa": "T-187",
-    "titulo": "corrigir a secao Resultado esperado e obtido do dossie de C-074 (RC-T-126 achados 5 e 6)",
+    "tarefa": "T-194",
+    "titulo": "isencao de CODIGO_SEM_INTERFACE pela fotografia do ultimo resultado_entregue em tarefas.js (OP-716)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-187",
+    "pasta": "research/tarefas/T-194",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
@@ -24,8 +24,25 @@
         "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
         "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-769",
+        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
+        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-773",
+        "arquivo": "research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md",
+        "titulo": "T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
+    }
+  ]
 }

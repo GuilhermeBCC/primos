@@ -204,12 +204,21 @@ Fonte: [[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]. SHA-256 do arq
 conta `c₃..c₆` por bitset, `codigo-ajuste.js` monta e resolve o sistema em racionais exatos, e
 `dados-contagens.csv` mais `saida-bruta.txt` são a saída bruta contra a qual conferir.
 
-**Como regenerar a corrida do harness.** O `caso.json` e o `controle.json` estão transcritos na
-entrega de `T-126` (`outbox/resultado.md`), e o comando é
-`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`. Motor versionado em
-`research/ferramentas/harness/`, versão `v001-9d1da09bef44`, com proveniência declarada em
-`research/ferramentas/harness/PROVENIENCIA.md`. A saída do motor é gitignorada por ser
-regenerável.
+**A corrida do harness: o que foi feito, e por que não se regenera mais.** A corrida aconteceu
+em 2026-08-31, para este dossiê (`T-126`), no motor `research/ferramentas/harness/motor.py`,
+versão `v001-9d1da09bef44`, com o comando
+`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`, uma vez para o caso e
+uma para o controle (`T-126`, `outbox/resultado.md` §2.1 e §4); os vereditos estão na tabela de
+`Controles e ground truth`. Ela **não é mais regenerável**, por duas razões independentes. (1) O
+motor, a versão `v001-9d1da09bef44` e `PROVENIENCIA.md` saíram do repositório em 2026-09-10 com
+todo `research/ferramentas/harness/` (`T-181`, `outbox/resultado.md` §3, que registra a remoção
+arquivo a arquivo; commit `535525b4`), junto com a regra do `.gitignore` sobre
+`research/execucoes/**/relatorio.json`. (2) Antes disso a entrada já não estava completa no
+repositório: o `caso.json` transcrito em `T-126` (`outbox/resultado.md` §2.1) tem os `pre`
+elididos e não tem o campo `rotulo` que o motor exigia, e não rodou como está (`RC-T-126`,
+achado 3; histórico do parecer, entrada 3, em 2026-09-04); o `controle.json` só é descrito em
+prosa, e a `outbox/` de `T-126` não guarda nenhum dos dois como arquivo. O que resta da corrida é
+este registro — data, versão, comando e os vereditos transcritos —, não uma reprodução.
 
 **O que o shadow read confere.** `node research/ferramentas/migrar.js compare-claim --claim C-074`
 compara os três digests legados deste front matter contra a linha viva do `REGISTRY`. Nenhum dos

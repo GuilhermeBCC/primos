@@ -156,3 +156,4 @@
 {"numero":79,"id":"Z-079","evento":"reserva","em":"2026-09-24T01:43:22.826Z"}
 {"numero":null,"id":"Z-079","evento":"resolvida","de":"aberta","ator":"codex-ator-b","motivo":"Item roteado como defeito de despertar.js, mas o limite totalBytes pertence ao contrato de montagem da T-189; o comando montar-contexto.js build o mediu e codex-ator-a ja bloqueou T-189 no evento 000004 com OP-764 para decomposicao pelo diretor. Nenhum conserto em despertar.js e indicado. A duplicata OP-765 criada nesta triagem foi encerrada em favor de OP-764.","op":null,"em":"2026-09-24T01:46:01.042Z"}
 {"numero":80,"id":"Z-080","evento":"reserva","em":"2026-09-24T20:56:28.074Z"}
+{"numero":81,"id":"Z-081","evento":"reserva","em":"2026-09-24T21:01:53.224Z"}

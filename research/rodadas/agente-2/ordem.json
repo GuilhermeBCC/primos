@@ -1,43 +1,27 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-24T20:55:24.119Z",
-  "token": "98bad94c-5d60-4c76-b71f-d637bf1e9d85",
+  "servida_em": "2026-09-24T20:59:03.011Z",
+  "token": "117bcb5e-12b7-4b84-9c2e-6ea2d05c965b",
   "ordem": {
-    "tarefa": "T-188",
-    "titulo": "corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-188",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
-    "ator": "agente-2",
-    "oportunidades": [
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-767",
-        "arquivo": "research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert.md",
-        "titulo": "T-188: subator alocado por escalada foi recusado pelo despertar com --tarefa",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-762",
-        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
-        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-766",
-        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
-        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-769",
-        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
-        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "Z-080",
+        "alvo": "propriedade.js",
+        "arquivo": "research/zeladoria/Z-080-suite-em-head-5bae0982-reprova-3-testes-numa-copia-limpa-t-1.md"
       }
-    ]
+    ],
+    "ator": "agente-2",
+    "lease_zeladoria_token": "b80ee40b-d152-437a-8fdc-066995e8110c",
+    "lease_zeladoria_expira_em": "2026-09-24T21:59:03.002Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token b80ee40b-d152-437a-8fdc-066995e8110c"
   },
   "recusadas": []
 }

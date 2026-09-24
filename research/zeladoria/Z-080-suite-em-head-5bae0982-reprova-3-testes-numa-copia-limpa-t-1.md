@@ -19,3 +19,5 @@ atualizado_em: 2026-09-24
 ## O menor conserto
 
 Rodar `node test/run.js` no HEAD atual: se os 3 ainda reprovarem, atribuir cada um a tarefa dona (T-174 para E3.7/E3.8, ver OP-757; o teste de OP-755 parece acrescentado sem o codigo testado, OP-755 esta encerrada) e resolver ou promover; se ja passarem, resolver citando a corrida.
+
+Medicao de agente-4 em 2026-09-24: `node --test --test-reporter=tap research/testes/nucleo.test.js` numa copia `git archive` de `25981ca2` deu 23 tests, 23 pass, 0 fail — o teste de `OP-755` (que esta em `nucleo.test.js`) ja passa ali; `T-174 E3.7`/`E3.8` (em outro arquivo de teste) nao foram rodados.

@@ -151,15 +151,18 @@ necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
 forma fechada polinomial em `(p, a)` para `c₄(P_p)` normalizado (EPS1981).
 
 **Obtido:** a forma foi **recuperada por ajuste exato** sobre contagem própria, com resíduo
-zero em 39/39 primos, e coincide termo a termo com a esperada. O harness, recebendo o estado da
-arte como corpus e este claim como destino, devolveu `plan_found` em 3 passos sem passo
-conjectural.
+zero em 39/39 primos, e coincide termo a termo com a esperada. A corrida do harness de
+2026-08-31 não entra aqui como obtenção: ela está registrada em `Controles e ground truth`, e o
+veredito dela não depende da fórmula (ver `Limitações`).
 
 **O que isto NÃO é.** Não é descoberta e não é novidade: `k=4` é resultado conhecido desde
 1981, e `T-095` declara textualmente que para `k=4` a corrida é *"validação numérica de
 `C-074`, e não descoberta"*. Não é prova: é reprodução numérica exata em domínio finito mais
-referência à demonstração publicada. O rigor `R3` do front matter se apoia nessas duas pernas
-juntas, não em nenhuma delas sozinha.
+referência à demonstração publicada. O `R3` do front matter não foi reconferido por este
+dossiê. As duas pernas aqui reunidas são uma referência não reexecutada — a célula legada, que
+declara EPS1981 reproduzido por `c5_frobenius_verify.js` em 147 primos, sem que o script tenha
+sido reexecutado aqui nem o artigo de 1981 esteja entre as fontes deste dossiê — e uma medição
+própria R2 (`T-095`, 39 primos).
 
 ## Limitações
 

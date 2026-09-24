@@ -38,8 +38,7 @@ const ORIGEM_FIXTURE = "fontes-legadas/fixture-origem.md";
 function origemLegadaDeFixture(root) {
   const alvo = path.join(root, ...ORIGEM_FIXTURE.split("/"));
   fs.mkdirSync(path.dirname(alvo), { recursive: true });
-  fs.writeFileSync(alvo, "origem legada de fixture
-", "utf8");
+  fs.writeFileSync(alvo, "origem legada de fixture\n", "utf8");
   const hash = require("node:crypto").createHash("sha256").update(fs.readFileSync(alvo)).digest("hex");
   return { origem: ORIGEM_FIXTURE, hash };
 }
@@ -144,8 +143,7 @@ test("T-186: origem_legada e hash_legado sao obrigatorios em toda fase", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-t186-"));
   try {
     fs.mkdirSync(path.join(root, "research"), { recursive: true });
-    fs.writeFileSync(path.join(root, "research", "alvo.md"), "destino
-");
+    fs.writeFileSync(path.join(root, "research", "alvo.md"), "destino\n");
     const { origem, hash } = origemLegadaDeFixture(root);
     const fases = [["legado", "obsidian", ""], ["preparada", "obsidian", "research/alvo.md"],
       ["validada", "obsidian", "research/alvo.md"], ["migrada", "research", "research/alvo.md"]];
@@ -153,8 +151,7 @@ test("T-186: origem_legada e hash_legado sao obrigatorios em toda fase", () => {
       "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
       "|---|---|---|---|---|---|---|",
       `| X-1 | ${origemAtual} | ${destino} | ${fase} | ${o} | ${h} | 2026-09-23 |`,
-    ].join("
-"));
+    ].join("\n"));
     for (const [fase, origemAtual, destino] of fases) {
       // controle positivo: com as duas colunas, e a origem batendo, a linha passa
       assert.doesNotThrow(() => validateOwnership(manifesto(fase, origemAtual, destino, origem, hash), root), fase);

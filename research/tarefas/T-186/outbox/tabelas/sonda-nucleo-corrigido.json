@@ -1,0 +1,42 @@
+[
+  {
+    "fixture": "nucleo.test.js:258 TST-PROVA",
+    "fase": "preparada",
+    "filtro_do_teste": 0,
+    "issues_de_propriedade": [
+      "<raiz>\\research\\migracao\\propriedade.md:12: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+    ]
+  },
+  {
+    "fixture": "nucleo.test.js:258 TST-PROVA",
+    "fase": "validada",
+    "filtro_do_teste": 0,
+    "issues_de_propriedade": [
+      "<raiz>\\research\\migracao\\propriedade.md:12: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase validada)"
+    ]
+  },
+  {
+    "fixture": "nucleo.test.js:258 TST-PROVA",
+    "fase": "migrada",
+    "filtro_do_teste": 2,
+    "issues_de_propriedade": [
+      "<raiz>\\research\\migracao\\propriedade.md:12: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase migrada)"
+    ]
+  },
+  {
+    "fixture": "nucleo.test.js:316 C-999",
+    "fase": "validada",
+    "filtro_do_teste": 0,
+    "issues_de_propriedade": [
+      "<raiz>\\research\\migracao\\propriedade.md:12: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase validada)"
+    ]
+  },
+  {
+    "fixture": "nucleo.test.js:316 C-999",
+    "fase": "migrada",
+    "filtro_do_teste": 0,
+    "issues_de_propriedade": [
+      "<raiz>\\research\\migracao\\propriedade.md:12: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase migrada)"
+    ]
+  }
+]

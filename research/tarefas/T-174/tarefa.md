@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-174
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: A tarefa **falha** se qualquer um destes disparar, cada um medido com comando e hora na entrega: 1. `npm test` não voltar verde depois do conserto. A linha de base desta árvore, medida em 2026-09-08T13:55:17Z, é `tests 319 / pass 317 / fail 0 / skipped 2`, saída 0; qualquer `fail` acima de 0, ou saída diferente de 0, reprova; 2. qualquer teste novo de E3 **não** reprovar na árvore sem o conserto: teste que passa dos dois lados não trava nada, e a entrega tem de mostrar as duas saídas; 3. com o arquivo da frente ausente, a saída de `selecionar` nas fixtures diferir, por igualdade estrutural, da saída do código anterior nas mesmas fixtures; 4. em fixture com a frente em `criada` e uma tarefa de manutenção em `em_conformidade`, a frente não ser servida; 5. em fixture com a frente em `bloqueada` com causa viva, o `diretor` não ser servido, ou, com a frente terminal, o lab não ser servido ao `diretor`; 6. a entrega alterar qualquer arquivo em `research/governanca/`, criar `piloto-frente-admitida.md`, ou mudar o array `PRIORIDADE` ou a linha 0 da zeladoria; 7. a implementação introduzir contador de vez, alternância ou qualquer estado persistido fora do diretório da tarefa da frente; 8. as rondas desta tarefa, contadas pela heurística de `node research/avaliacoes/fluxo-ciencia-2026-09-07/contar-rondas.js` aplicada aos eventos dela, passarem de 12, que é a cota de preparação do item 4 de DEC-008: nesse caso o piloto encerra como não viabilizado e a tarefa falha.
 criado_em: 2026-09-08T14:02:46.909Z
-atualizado_em: 2026-09-23T23:54:51.962Z
+atualizado_em: 2026-09-24T00:14:10.600Z
 ---
 
 # T-174 — Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global

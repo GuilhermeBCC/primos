@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-184
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: research/tarefas/T-184/outbox/resultado.md
 criado_em: 2026-09-23T16:20:18-03:00
-atualizado_em: 2026-09-23T16:20:18-03:00
+atualizado_em: 2026-09-23T21:02:50-03:00
 ---
 
 # RC-T-184 — RES-T-184 diz que so os 7 indecidiveis decidem o ramo 2 de T-129, mas C-066 (sem-grandeza) tambem o decide: seu artefato e o mesmo v58_kangaroo_glv.cu que T-129 contou em B para C-065

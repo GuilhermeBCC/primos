@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-23T21:00:58-03:00 | revisor-critico | revisao-critica de RES-T-185 | criacao | parecer RC-T-185 criado para T-185 por agente-3 | dd2b88373c84 |
+| 2 | 2026-09-23 | revisor-critico | revisao-critica de RES-T-185 | correcao | corpo do parecer escrito por agente-3: reproducao byte a byte, rota por texto nas 1296 remocoes, dois achados menores (piso 0,1 em 94 de 145 pares de A; margem nao publicada), rivais medidas | 0b19dc020708 |

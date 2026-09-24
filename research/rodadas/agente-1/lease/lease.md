@@ -1,13 +1,13 @@
 ---
-id: lease:24394363-ff71-4c46-8e0a-671b7961ce3f
+id: lease:69a51404-c8f3-4e77-ac6c-92193e6f272a
 tipo_documento: operacao.lease
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 gerado_por: sistema-operacional
-token: 24394363-ff71-4c46-8e0a-671b7961ce3f
-owner: agente-3
-criada_em: 2026-09-23T23:54:33.564Z
-expira_em: 2026-09-24T00:54:33.564Z
+token: 69a51404-c8f3-4e77-ac6c-92193e6f272a
+owner: agente-1
+criada_em: 2026-09-24T00:01:19.525Z
+expira_em: 2026-09-24T00:31:19.525Z
 ---
 
 # Lease operacional

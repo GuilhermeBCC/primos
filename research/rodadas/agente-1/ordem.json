@@ -1,31 +1,33 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-23T23:52:50.218Z",
-  "token": "dd649243-5207-429a-938f-d166802e176b",
+  "servida_em": "2026-09-24T00:01:20.976Z",
+  "token": "69a51404-c8f3-4e77-ac6c-92193e6f272a",
   "ordem": {
-    "tarefa": "T-182",
-    "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit…",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-182",
-    "estado_atual": "executando",
-    "proximo_estado": null,
-    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
+    "tarefa": "T-184",
+    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-184",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-184-res-t-184-diz-que-so-os-7-indecidiveis-decidem-o-ramo-2-de-t.md",
+        "severidade": "maior",
+        "ator": "agente-1",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-184-res-t-184-diz-que-so-os-7-indecidiveis-decidem-o-ramo-2-de-t.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-1",
-    "oportunidades": []
+    "oportunidades": [
+      {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-185",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-184",
-      "motivo": "agente-1 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
-    },
-    {
-      "id": "T-174",
-      "motivo": "agente-1 devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

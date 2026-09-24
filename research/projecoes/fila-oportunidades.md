@@ -12,7 +12,7 @@ atualizado_em: 2026-09-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 761.
+Total: 766.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,6 +28,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-761 | `defeito` | aberta | — | RC-T-174-r2 (agente-2, 2026-09-23) | 2026-09-23 | [[research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-]] |
 | OP-762 | `defeito` | aberta | — | T-174 (despertar de agente-4, 2026-09-23T23:57Z) | 2026-09-23 | [[research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com]] |
 | OP-763 | `defeito` | aberta | — | T-182 (proposta 2 do executor, confirmada por sub-agente-3-u, revisor-critico) | 2026-09-23 | [[research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li]] |
+| OP-764 | `defeito` | aberta | — | T-189 | 2026-09-23 | [[research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su]] |
+| OP-766 | `defeito` | aberta | — | T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento | 2026-09-23 | [[research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig]] |
+| OP-767 | `defeito` | aberta | — | rodada codex-ator-d de T-188: npm run research:despertar -- --ator sub-codex-ator-d-a --tarefa T-188 --reservar retornou --tarefa e exclusivo do subator alocado por uma ordem de esgotamento; sem transicao | 2026-09-23 | [[research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert]] |
+| OP-768 | `defeito` | aberta | — | T-193 | 2026-09-23 | [[research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w]] |
 
 ## Aceitas
 
@@ -249,7 +253,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-701 | `defeito` | em_tarefa | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
 | OP-716 | `defeito` | em_tarefa | — | T-092 | 2026-09-10 | [[research/oportunidades/OP-716-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-qu]] |
 | OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
-| OP-755 | `defeito` | em_tarefa | — | Z-076 | 2026-09-17 | [[research/oportunidades/OP-755-validar-js-falha-para-sempre-em-evento-imutavel-de-t-179-000]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -805,4 +808,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-740 | `defeito` | encerrada | — | medido em T-158 (medir-determinismo.js, outbox/tabelas/determinismo-2026-09-15.json) e revisado em RC-T-158 | 2026-09-15 | [[research/oportunidades/OP-740-t-119-varrer-piso-c1-js-diverge-entre-execucoes-com-contagem]] |
 | OP-743 | `defeito` | encerrada | — | Z-074, Z-075 | 2026-09-15 | [[research/oportunidades/OP-743-t-160-busca-de-existencia-de-artefato-varre-so-o-working-tre]] |
 | OP-744 | `defeito` | encerrada | — | npm run research:preflight rodado por agente-3 no rito de conformidade de T-158, 2026-09-16 | 2026-09-15 | [[research/oportunidades/OP-744-preflight-avisa-que-rc-t-158-mudou-fora-do-protocolo-arquivo]] |
+| OP-755 | `defeito` | encerrada | — | Z-076 | 2026-09-17 | [[research/oportunidades/OP-755-validar-js-falha-para-sempre-em-evento-imutavel-de-t-179-000]] |
+| OP-765 | `defeito` | encerrada | — | Z-079, T-189, tentativa de montar contexto em 2026-09-23 | 2026-09-23 | [[research/oportunidades/OP-765-t-189-decompor-a-tarefa-para-caber-no-teto-totalbytes-da-mon]] |
 

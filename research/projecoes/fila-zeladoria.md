@@ -3,8 +3,8 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-19
-atualizado_em: 2026-09-19
+criado_em: 2026-09-23
+atualizado_em: 2026-09-23
 ---
 
 # Fila de zeladoria
@@ -18,7 +18,7 @@ atualizado_em: 2026-09-19
 |---|---|---|
 | — | — | *fila zerada* |
 
-## Fechadas: 78
+## Fechadas: 79
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -102,3 +102,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-076 | promovida | `OP-755` |
 | Z-077 | promovida | `OP-755` |
 | Z-078 | promovida | `OP-756` |
+| Z-079 | resolvida | — |

@@ -1,0 +1,53 @@
+---
+id: OP-768
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aberta
+origem: T-193
+papel_alvo: diretor
+criado_em: 2026-09-23
+atualizado_em: 2026-09-23
+---
+
+# OP-768 — T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle
+
+## Oportunidade
+
+`Get-Content research/tarefas/T-193/tarefa.md` mostra que o objetivo exige ler quatro
+artefatos históricos por `git show 329f324e^:<caminho>` e que a instrução proíbe gravar
+cópias no working tree. `Get-Content research/governanca/papeis/agente-cientifico.md`
+mostra que, depois do congelamento, o executor só pode ler o bundle. `node
+research/ferramentas/montar-contexto.js plan --task-dir research/tarefas/T-193
+--project-root . --entities C-083,C-044` gerou manifesto com fontes vivas e sem os quatro
+blobs históricos. Incluí-los no bundle gravaria cópias na árvore de trabalho; deixá-los
+fora exigiria leitura externa após o congelamento. As duas rotas violam uma instrução da
+tarefa ou do papel.
+
+## Por que vale
+
+O diretor pode decompor ou reescopar a tarefa, explicitando como uma fonte histórica
+entrará no contexto congelado sem contrariar a proibição de cópia. Sem essa decisão, uma
+entrega de campos pareceria validada apesar de ter usado fonte fora do bundle.
+
+## Custo estimado
+
+Reescopo curto, seguido de nova montagem. O custo depende de decidir se a proibição
+alcança as cópias geradas dentro do bundle ou só a restauração nos caminhos originais.
+
+## Critério de morte
+
+A rota derivada falha se ainda exigir `git show` de fonte não congelada durante a etapa 1,
+ou se gravar os quatro artefatos no working tree contra a instrução da tarefa.
+
+## Busca de duplicata
+
+`rg -n 'C-083|C-044' research/migracao/propriedade.md` não encontrou linha dessas
+entidades. A busca de duplicata específica para este conflito ainda não foi exaustiva;
+OP-766 trata de outro bundle cujo corpus e ambiente de teste faltam.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

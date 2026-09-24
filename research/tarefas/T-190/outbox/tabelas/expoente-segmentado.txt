@@ -1,0 +1,39 @@
+ground truth pi(10000)=1229: OK
+ground truth k=3 Q(10^4,10^5,10^6)=[8319, 83190, 831910]: OK
+ground truth k=4 Q(10^4,10^5,10^6)=[9240, 92395, 923939]: OK
+N=100000000 grid=212750 recorte=[2153772,100000000]
+  N=100000000 k=3 terco      largura_u= 1.00  a=+0.1933  R2=0.5895  n_janelas=  12  IC95=[-0.0088,0.3665] (SE_boot=0.1318, 3 blocos, 2000 reamostras)
+RESULT N=100000000 k=3 width=1.000000 Q(N)=83190727 a=0.19330721 r2=0.58950791 n_janelas=12 ci=(np.float64(-0.008767257212612381), np.float64(0.3664508899335445), np.float64(0.13176341381802134), 3, 2000) segundos=0.49
+  N=100000000 k=3 terco      largura_u= 1.28  a=+0.2225  R2=0.6816  n_janelas=   8  IC95=[-0.0665,0.7210] (SE_boot=0.1968, 3 blocos, 2000 reamostras)
+RESULT N=100000000 k=3 width=1.279325 Q(N)=83190727 a=0.22253612 r2=0.68158913 n_janelas=8 ci=(np.float64(-0.06652705308266205), np.float64(0.7210270600312395), np.float64(0.19678439548835275), 3, 2000) segundos=0.56
+  N=100000000 k=4 terco      largura_u= 1.00  a=+0.0617  R2=0.2350  n_janelas=  12  IC95=[-0.1252,0.2155] (SE_boot=0.0562, 3 blocos, 2000 reamostras)
+RESULT N=100000000 k=4 width=1.000000 Q(N)=92393839 a=0.06166704 r2=0.23500960 n_janelas=12 ci=(np.float64(-0.1252397083133136), np.float64(0.21545055452995696), np.float64(0.05624288022454283), 3, 2000) segundos=0.51
+  N=100000000 k=4 terco      largura_u= 1.28  a=+0.0740  R2=0.3409  n_janelas=   8  IC95=[-0.2016,0.2996] (SE_boot=0.0808, 3 blocos, 2000 reamostras)
+RESULT N=100000000 k=4 width=1.279325 Q(N)=92393839 a=0.07403812 r2=0.34094111 n_janelas=8 ci=(np.float64(-0.20155088469910815), np.float64(0.29957609341034186), np.float64(0.08079305850460954), 3, 2000) segundos=0.59
+N=1000000000 grid=224275 recorte=[9996838,1000000000]
+  N=1000000000 k=3 terco     largura_u= 1.00  a=+0.1380  R2=0.6782  n_janelas=  15  IC95=[-0.0388,0.2807] (SE_boot=0.0724, 4 blocos, 2000 reamostras)
+RESULT N=1000000000 k=3 width=1.000000 Q(N)=831907372 a=0.13801126 r2=0.67822171 n_janelas=15 ci=(np.float64(-0.03880720696212631), np.float64(0.28071424724114846), np.float64(0.07235974374822272), 4, 2000) segundos=4.35
+  N=1000000000 k=3 terco     largura_u= 1.50  a=+0.1437  R2=0.7402  n_janelas=   9  IC95=[-0.1570,0.2747] (SE_boot=0.0852, 3 blocos, 2000 reamostras)
+RESULT N=1000000000 k=3 width=1.500000 Q(N)=831907372 a=0.14370142 r2=0.74015581 n_janelas=9 ci=(np.float64(-0.15695462161502408), np.float64(0.2747450606343653), np.float64(0.08515098163102626), 3, 2000) segundos=4.44
+  N=1000000000 k=3 terco     largura_u= 1.54  a=+0.1380  R2=0.7338  n_janelas=   8  IC95=[-0.1303,0.2428] (SE_boot=0.0917, 3 blocos, 2000 reamostras)
+RESULT N=1000000000 k=3 width=1.535168 Q(N)=831907372 a=0.13801380 r2=0.73384905 n_janelas=8 ci=(np.float64(-0.13025914657047047), np.float64(0.2428299035990949), np.float64(0.09174385500006052), 3, 2000) segundos=4.52
+  N=1000000000 k=4 terco     largura_u= 1.00  a=+0.0681  R2=0.4170  n_janelas=  15  IC95=[-0.0471,0.1055] (SE_boot=0.0501, 4 blocos, 2000 reamostras)
+RESULT N=1000000000 k=4 width=1.000000 Q(N)=923938406 a=0.06806182 r2=0.41701408 n_janelas=15 ci=(np.float64(-0.04710546003131677), np.float64(0.10553412874251096), np.float64(0.050079338979677944), 4, 2000) segundos=4.56
+  N=1000000000 k=4 terco     largura_u= 1.50  a=+0.0690  R2=0.6097  n_janelas=   9  IC95=[0.0548,0.2475] (SE_boot=0.0390, 3 blocos, 2000 reamostras)
+RESULT N=1000000000 k=4 width=1.500000 Q(N)=923938406 a=0.06898322 r2=0.60974618 n_janelas=9 ci=(np.float64(0.054807763326926065), np.float64(0.24749539888719216), np.float64(0.03899072451859289), 3, 2000) segundos=4.68
+  N=1000000000 k=4 terco     largura_u= 1.54  a=+0.0602  R2=0.5148  n_janelas=   8  IC95=[-0.0496,0.0931] (SE_boot=0.0317, 3 blocos, 2000 reamostras)
+RESULT N=1000000000 k=4 width=1.535168 Q(N)=923938406 a=0.06023788 r2=0.51480409 n_janelas=8 ci=(np.float64(-0.049567982251088945), np.float64(0.09308389361125403), np.float64(0.031743221081302654), 3, 2000) segundos=4.82
+N=2000000000 grid=226921 recorte=[15868739,2000000000]
+  N=2000000000 k=3 terco     largura_u= 1.00  a=+0.1654  R2=0.8380  n_janelas=  16  IC95=[0.0799,0.2925] (SE_boot=0.0458, 4 blocos, 2000 reamostras)
+RESULT N=2000000000 k=3 width=1.000000 Q(N)=1663814752 a=0.16537905 r2=0.83797011 n_janelas=16 ci=(np.float64(0.07988969786281291), np.float64(0.2924841398256096), np.float64(0.04582050119870695), 4, 2000) segundos=8.95
+  N=2000000000 k=3 terco     largura_u= 1.50  a=+0.1603  R2=0.9568  n_janelas=   9  IC95=[0.1058,0.2418] (SE_boot=0.0239, 3 blocos, 2000 reamostras)
+RESULT N=2000000000 k=3 width=1.500000 Q(N)=1663814752 a=0.16034683 r2=0.95681295 n_janelas=9 ci=(np.float64(0.10583022700076386), np.float64(0.24175539901635237), np.float64(0.02386713720355886), 3, 2000) segundos=9.06
+  N=2000000000 k=3 terco     largura_u= 1.61  a=+0.1870  R2=0.9628  n_janelas=   8  IC95=[0.0974,0.4178] (SE_boot=0.0515, 3 blocos, 2000 reamostras)
+RESULT N=2000000000 k=3 width=1.612184 Q(N)=1663814752 a=0.18703926 r2=0.96282197 n_janelas=8 ci=(np.float64(0.09738122826224306), np.float64(0.41778003500399374), np.float64(0.05145040201714828), 3, 2000) segundos=9.21
+  N=2000000000 k=4 terco     largura_u= 1.00  a=+0.0961  R2=0.6255  n_janelas=  16  IC95=[-0.0032,0.1727] (SE_boot=0.0447, 4 blocos, 2000 reamostras)
+RESULT N=2000000000 k=4 width=1.000000 Q(N)=1847876805 a=0.09611030 r2=0.62546992 n_janelas=16 ci=(np.float64(-0.003240147252886392), np.float64(0.17268409415822872), np.float64(0.04468682082140639), 4, 2000) segundos=8.66
+  N=2000000000 k=4 terco     largura_u= 1.50  a=+0.0841  R2=0.7451  n_janelas=   9  IC95=[-0.0383,0.2126] (SE_boot=0.0398, 3 blocos, 2000 reamostras)
+RESULT N=2000000000 k=4 width=1.500000 Q(N)=1847876805 a=0.08414694 r2=0.74506270 n_janelas=9 ci=(np.float64(-0.03829373188468413), np.float64(0.21261006403681126), np.float64(0.039827660047328205), 3, 2000) segundos=8.83
+  N=2000000000 k=4 terco     largura_u= 1.61  a=+0.0634  R2=0.7310  n_janelas=   8  IC95=[-0.1821,0.1481] (SE_boot=0.0526, 3 blocos, 2000 reamostras)
+RESULT N=2000000000 k=4 width=1.612184 Q(N)=1847876805 a=0.06344911 r2=0.73097893 n_janelas=8 ci=(np.float64(-0.18205613015754496), np.float64(0.14812008542098146), np.float64(0.05261380821497992), 3, 2000) segundos=8.96
+TOTAL segundos=28.83

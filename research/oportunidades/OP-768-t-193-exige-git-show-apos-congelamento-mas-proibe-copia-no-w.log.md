@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md
+criado_em: 2026-09-23
+atualizado_em: 2026-09-23
+---
+
+# Histórico — OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-23 | sistema | T-193 | criacao | achado em T-193: T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle | 002618ec4c62 |
+| 2 | 2026-09-23 | agente-cientifico | T-193 | correcao | Documentar comandos e conflito entre fonte historica obrigatoria, proibicao de copia e isolamento do bundle que impede executar T-193 | 786c1dd9c7d2 |

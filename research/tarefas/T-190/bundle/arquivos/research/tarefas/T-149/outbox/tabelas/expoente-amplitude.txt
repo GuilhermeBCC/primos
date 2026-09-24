@@ -1,0 +1,39 @@
+=== T-149: expoente de amplitude do erro k-livre ===
+N=1e+08  X_MIN=1e+03  NUM_X=262144  numpy=2.4.4  python=3.14.7
+
+--- Ground truth (crivo de primos) ---
+pi(10000): esperado 1229, obtido 1229, OK
+
+grid: 212750 pontos inteiros unicos entre 999 e 100000000
+
+--- k=2 (previsao 1/(2k) = 0.2500) ---
+  ground truth densidade k-livre: esperado 1/zeta(2)=0.607927102  obtido=0.607926940  dif=-1.62e-07
+  k=2 real                   largura_u= 1.00  a=+0.2255  R2=0.9524  n_janelas=  43  IC95=[0.2020,0.2516] (SE_boot=0.0129, 10 blocos, 2000 reamostras)
+  k=2 real                   largura_u= 1.50  a=+0.2290  R2=0.9751  n_janelas=  27  IC95=[0.2001,0.2491] (SE_boot=0.0149, 6 blocos, 2000 reamostras)
+  k=2 real                   largura_u= 2.00  a=+0.2295  R2=0.9849  n_janelas=  20  IC95=[0.1975,0.2650] (SE_boot=0.0159, 5 blocos, 2000 reamostras)
+
+--- k=3 (previsao 1/(2k) = 0.1667) ---
+  ground truth densidade k-livre: esperado 1/zeta(3)=0.831907373  obtido=0.831907270  dif=-1.03e-07
+  k=3 real                   largura_u= 1.00  a=+0.0958  R2=0.7938  n_janelas=  43  IC95=[0.0621,0.1302] (SE_boot=0.0158, 10 blocos, 2000 reamostras)
+  k=3 real                   largura_u= 1.50  a=+0.0924  R2=0.8174  n_janelas=  27  IC95=[0.0413,0.1455] (SE_boot=0.0261, 6 blocos, 2000 reamostras)
+  k=3 real                   largura_u= 2.00  a=+0.0963  R2=0.8844  n_janelas=  20  IC95=[0.0408,0.1480] (SE_boot=0.0240, 5 blocos, 2000 reamostras)
+
+--- k=4 (previsao 1/(2k) = 0.1250) ---
+  ground truth densidade k-livre: esperado 1/zeta(4)=0.923938403  obtido=0.923938390  dif=-1.29e-08
+  k=4 real                   largura_u= 1.00  a=+0.0249  R2=0.3600  n_janelas=  43  IC95=[0.0115,0.0382] (SE_boot=0.0064, 10 blocos, 2000 reamostras)
+  k=4 real                   largura_u= 1.50  a=+0.0244  R2=0.5083  n_janelas=  27  IC95=[0.0115,0.0360] (SE_boot=0.0067, 6 blocos, 2000 reamostras)
+  k=4 real                   largura_u= 2.00  a=+0.0265  R2=0.7263  n_janelas=  20  IC95=[0.0142,0.0410] (SE_boot=0.0077, 5 blocos, 2000 reamostras)
+
+--- Controle do metodo: Bernoulli independente, densidade 1/zeta(2), total NAO fixado (teoria: a=0,5000) ---
+  densidade obtida do controle: 0.607916 (alvo 0.607927); total NAO fixado, diferenca final Q(N)-N*p = -1112.2
+  controle bernoulli         largura_u= 1.00  a=+0.4591  R2=0.9210  n_janelas=  43  IC95=[0.3603,0.5583] (SE_boot=0.0468, 10 blocos, 2000 reamostras)
+  controle bernoulli         largura_u= 1.50  a=+0.4428  R2=0.9403  n_janelas=  27  IC95=[0.3440,0.5446] (SE_boot=0.0614, 6 blocos, 2000 reamostras)
+  controle bernoulli         largura_u= 2.00  a=+0.4422  R2=0.9563  n_janelas=  20  IC95=[0.3493,0.5334] (SE_boot=0.0630, 5 blocos, 2000 reamostras)
+
+--- Robustez de posicao: metade inicial vs metade final do dominio log(x), k=2 e k=3, largura=1.5 ---
+  k=2 metade_inicial         largura_u= 1.50  a=+0.2254  R2=0.8955  n_janelas=  12  IC95=[0.0568,0.2634] (SE_boot=0.0320, 3 blocos, 2000 reamostras)
+  k=2 metade_final           largura_u= 1.50  a=+0.2614  R2=0.9253  n_janelas=  12  IC95=[-0.0421,0.3886] (SE_boot=0.0634, 3 blocos, 2000 reamostras)
+  k=3 metade_inicial         largura_u= 1.50  a=+0.0099  R2=0.0252  n_janelas=  12  IC95=[-0.1116,0.0918] (SE_boot=0.0287, 3 blocos, 2000 reamostras)
+  k=3 metade_final           largura_u= 1.50  a=+0.1422  R2=0.7296  n_janelas=  12  IC95=[-0.0266,0.2641] (SE_boot=0.0428, 3 blocos, 2000 reamostras)
+
+5.1s total

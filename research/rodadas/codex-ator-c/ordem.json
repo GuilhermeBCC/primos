@@ -1,0 +1,44 @@
+{
+  "ator": "codex-ator-c",
+  "servida_em": "2026-09-24T01:52:08.468Z",
+  "token": "6939727d-e43a-41d3-9ec3-edbc26788d0d",
+  "ordem": {
+    "tarefa": "T-190",
+    "titulo": "resolver se o expoente de amplitude k-livre de k=3/k=4 converge para 1/(2k) em N maior, ou se o dominio inteiro de…",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-190",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "ator": "codex-ator-c",
+    "oportunidades": [
+      {
+        "id": "OP-761",
+        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
+        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-763",
+        "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
+        "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-764",
+        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
+        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-766",
+        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
+        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "lease_token": "5f12d40f-4d46-4207-9be0-81dad0112a90"
+  },
+  "recusadas": []
+}

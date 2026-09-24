@@ -1,0 +1,31 @@
+=== T-149: convergencia do expoente por dominio (exploratorio, pos-hoc) ===
+N=1e+08  X_MIN=1e+03
+
+--- k=2 (previsao 1/(2k) = 0.2500) ---
+  k=2 dominio_completo       largura_u= 1.50  a=+0.2290  R2=0.9751  n_janelas=  27  IC95=[0.2001,0.2491] (SE_boot=0.0149, 6 blocos, 2000 reamostras)
+  k=2 metade_final           largura_u= 1.50  a=+0.2614  R2=0.9253  n_janelas=  12  IC95=[-0.0421,0.3886] (SE_boot=0.0634, 3 blocos, 2000 reamostras)
+  k=2 terco_final            largura_u= 1.28  a=+0.2841  R2=0.6680  n_janelas=   8  IC95=[-0.0753,0.6207] (SE_boot=0.2355, 3 blocos, 2000 reamostras)
+
+--- k=3 (previsao 1/(2k) = 0.1667) ---
+  k=3 dominio_completo       largura_u= 1.50  a=+0.0924  R2=0.8174  n_janelas=  27  IC95=[0.0413,0.1455] (SE_boot=0.0261, 6 blocos, 2000 reamostras)
+  k=3 metade_final           largura_u= 1.50  a=+0.1422  R2=0.7296  n_janelas=  12  IC95=[-0.0266,0.2641] (SE_boot=0.0428, 3 blocos, 2000 reamostras)
+  k=3 terco_final            largura_u= 1.28  a=+0.2225  R2=0.6816  n_janelas=   8  IC95=[-0.0665,0.7210] (SE_boot=0.1968, 3 blocos, 2000 reamostras)
+
+--- k=4 (previsao 1/(2k) = 0.1250) ---
+  k=4 dominio_completo       largura_u= 1.50  a=+0.0244  R2=0.5083  n_janelas=  27  IC95=[0.0115,0.0360] (SE_boot=0.0067, 6 blocos, 2000 reamostras)
+  k=4 metade_final           largura_u= 1.50  a=+0.0543  R2=0.5861  n_janelas=  12  IC95=[-0.0100,0.0568] (SE_boot=0.0133, 3 blocos, 2000 reamostras)
+  k=4 terco_final            largura_u= 1.28  a=+0.0740  R2=0.3409  n_janelas=   8  IC95=[-0.2016,0.2996] (SE_boot=0.0808, 3 blocos, 2000 reamostras)
+
+--- Tabela-resumo (para o resultado.md) ---
+ k  recorte           decadas_u         a      R2  n_jan   IC95_lo   IC95_hi   previsto
+ 2  dominio_completo     11.514    0.2290  0.9751     27    0.2001    0.2491     0.2500
+ 2  metade_final          5.757    0.2614  0.9253     12   -0.0421    0.3886     0.2500
+ 2  terco_final           3.838    0.2841  0.6680      8   -0.0753    0.6207     0.2500
+ 3  dominio_completo     11.514    0.0924  0.8174     27    0.0413    0.1455     0.1667
+ 3  metade_final          5.757    0.1422  0.7296     12   -0.0266    0.2641     0.1667
+ 3  terco_final           3.838    0.2225  0.6816      8   -0.0665    0.7210     0.1667
+ 4  dominio_completo     11.514    0.0244  0.5083     27    0.0115    0.0360     0.1250
+ 4  metade_final          5.757    0.0543  0.5861     12   -0.0100    0.0568     0.1250
+ 4  terco_final           3.838    0.0740  0.3409      8   -0.2016    0.2996     0.1250
+
+2.2s total

@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-187
-estado_operacional: reivindicada
+estado_operacional: executando
 papel: agente-cientifico
 lab: LAB-RAMSEY-PALEY-CLIQUE
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o conserto exigir mudar rigor, estado_epistemico ou originalidade no front matter, falha: reclassificar e ato do revisor-integrador pela barra de AGENTS.md 2.5, nao conserto de redacao
 criado_em: 2026-09-11T20:45:19.845Z
-atualizado_em: 2026-09-24T00:18:57.793Z
+atualizado_em: 2026-09-24T00:19:03.045Z
 ---
 
 # T-187 — corrigir a secao Resultado esperado e obtido do dossie de C-074 (RC-T-126 achados 5 e 6)

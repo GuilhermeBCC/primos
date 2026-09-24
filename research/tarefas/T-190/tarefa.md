@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-190
-estado_operacional: criada
+estado_operacional: concluida
 papel: agente-cientifico
 lab: LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, dobrando N outra vez a partir do N maior usado aqui, o expoente medido no recorte final NAO continuar subindo em direcao a 1/(2k) (dentro do erro padrao do bootstrap) — isto e, se a subida documentada em T-149 estancar ou reverter em vez de continuar convergindo
 criado_em: 2026-09-15T01:25:38.986Z
-atualizado_em: 2026-09-15T01:25:38.986Z
+atualizado_em: 2026-09-24T01:56:11.377Z
 ---
 
 # T-190 — resolver se o expoente de amplitude k-livre de k=3/k=4 converge para 1/(2k) em N maior, ou se o dominio inteiro de…

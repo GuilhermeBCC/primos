@@ -11,15 +11,14 @@ atualizado_em: 2026-09-24
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-080 | `propriedade.js` | suite em HEAD 5bae0982 reprova 3 testes numa copia limpa (T-174 E3.7, T-174 E3.8, OP-755), independentes de propriedade.js |
 | Z-081 | `propor.js` | T-186: propor.js confirmar como critico nao entra na separacao; apos corrida em em_revisao o despertar serviu revisor-integrador ao mesmo ator que confirmou as propostas e registrou a OP que sustenta o parecer |
 
-## Fechadas: 79
+## Fechadas: 80
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -104,3 +103,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-077 | promovida | `OP-755` |
 | Z-078 | promovida | `OP-756` |
 | Z-079 | resolvida | — |
+| Z-080 | resolvida | — |

@@ -3,9 +3,10 @@ id: Z-080
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: propriedade.js
 origem: T-186 (proposta 3 do executor agente-2, confirmada por agente-4)
+ator_fechamento: agente-2
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
 ---

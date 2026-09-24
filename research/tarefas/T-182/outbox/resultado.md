@@ -301,3 +301,52 @@ saíram do executável em modo texto do Windows (CRLF); os códigos já estão e
 
 `np_cm_transition_fix82.cpp` é o original com três linhas de cabeçalho `research-meta` no topo
 e a linha 82 (85 na cópia) trocada. `diff` contra o original mostra só essas duas mudanças.
+
+## 11. Retomada por `agente-1` (2026-09-23T23:53Z) — conferência e dois itens medidos
+
+A claim lease de `agente-3` expirou às 23:00:50Z com as §§0–10 acima escritas e sem transição
+(`cat lease/lease.md`; o `despertar` de `agente-1` serviu a ordem como *execução abandonada*).
+`agente-1` readquiriu a lease (`lease.js acquire --owner agente-1`, token `8db632c8…`) e
+**não reescreveu** as §§0–10: autoria do texto acima é da execução de `agente-3`; o que segue
+é de `agente-1`, e é a única coisa que `agente-1` afirma.
+
+**Conferência por reexecução, fora do repositório** (diretório de rascunho próprio):
+
+- os 12 `sha256` da §10 recalculados com `tr -d '\r' < f | sha256sum` conferem todos;
+- `sha256sum np_cm_transition.cpp` da cópia congelada (`bundle/arquivos/research/tarefas/T-144/outbox/codigo/`) = `4b31ed53…`;
+- recompilados com as mesmas linhas da §2 e reexecutados: `diff` (após `tr -d '\r'`) de
+  `saida_original_5138c47a.txt` e `saida_fix82.txt` difere **só** nas duas linhas de tempo
+  (`Tempo:` e `Tempo total:`; aqui 30.0s e 34.0s, máquina disputada); `bruto_cinco_primos.txt`
+  e `saida_exato_e_kcrit.txt` (`./exato.exe 10000000 200000`, `real 3m39.569s`) saem idênticos;
+- `fase2_resumo.js` e `limiares_kcrit.js` rodados sobre a saída reexecutada reproduzem
+  `fase2_resumo_original.json`, `fase2_resumo_fix82.json` e `limiares_kcrit_original.txt`
+  byte a byte (após `tr -d '\r'`).
+
+**Dois itens que a §3 e a §7 deixaram em juízo/não medidos**, agora por
+`node codigo/fase2_mediana_cauda.js tabelas/saida_original_5138c47a.txt` (saída em
+`tabelas/fase2_mediana_cauda_original.json`):
+
+| classe | mediana (q > 3) | n | média q ≥ 41 | dp | min | max | n |
+|---|---|---|---|---|---|---|---|
+| ressonante | 1.405 | 21 | 1.4106 | 0.0111 | 1.395 | 1.433 | 16 |
+| não-ressonante | 0.601 | 23 | 0.6002 | 0.0117 | 0.584 | 0.626 | 18 |
+
+- A mediana não-ressonante `0.601` substitui o *"perto de 0.60 [juízo]"* da §3 por número com
+  comando. **Não muda a leitura pré-registrada**: o critério foi lido pela média (`0.6307`), e
+  trocar de estatística depois do resultado seria reescrever o critério. Continua disparado
+  pela cláusula 1 na leitura por média.
+- A média com `q ≥ 41` fica em `0.6002` (dentro de `0.60 ± 0.02`). Isso é o teste que a
+  anomalia 1 (§6) pedia para separar *"resumo dos q grandes"* de *"outro programa"*, e ele
+  aponta para o primeiro: o `0.60` de maio descreve a cauda, não a média de todos os `q`.
+- Correção de citação na §6, anomalia 1: `OP-724` (no bundle, linhas 47–48) diz que os
+  valores individuais de `q = 41` a `59` ficam entre `0,613` e `0,626`, não que *a média* com
+  `q ≥ 41` caia nessa faixa. A média medida é `0.6002`, porque os `q > 59` descem até `0.584`.
+
+| arquivo | sha256 (LF) |
+|---|---|
+| `codigo/fase2_mediana_cauda.js` | `96a4e5c38e6c7400eb45435fd89f2e30ffebebd142110b24a6ec312cd9df5df1` |
+| `tabelas/fase2_mediana_cauda_original.json` | `c7080536313ae195d676cf903f442b8ef10e59b3c3be0675aa58111027b347bd` |
+
+O estado de execução da §0 fica como está: **critério de morte disparado (cláusula 1, por
+média)**, entregue em `resultado_entregue` para que o `revisor-critico` decida a transição
+terminal.

@@ -1,91 +1,26 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-23T23:56:12.391Z",
-  "token": "27d2fbd6-658c-4120-b506-bcf5f0dadd7b",
+  "servida_em": "2026-09-23T23:57:33.766Z",
+  "token": "32f352f5-f722-4a03-876b-57054e820402",
   "ordem": {
-    "tarefa": "T-150",
-    "lab": null,
-    "titulo": "reabrir, cancelar ou decompor T-150, bloqueada por OP-606 ja recusada",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-150",
-    "estado_atual": "bloqueada",
-    "proximo_estado": null,
-    "oportunidade": "OP-606",
-    "estado_da_oportunidade": "recusada",
-    "bloqueio_caiu": true,
-    "causas_anteriores_abertas": [],
-    "causas_anteriores_vivas": [],
-    "pareceres_bloqueantes": [],
-    "pareceres_sem_critico_elegivel": [],
-    "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-606 esta recusada: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou",
-    "ator": "agente-2"
+    "tarefa": "T-184",
+    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-184",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "ator": "agente-2",
+    "oportunidades": [
+      {
+        "id": "OP-761",
+        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
+        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "porque": "papel_alvo declarado"
+      }
+    ],
+    "lease_token": "24d14528-a57a-4008-9934-db509fda6685"
   },
-  "recusadas": [
-    {
-      "id": "T-174",
-      "motivo": "agente-2 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
-    },
-    {
-      "id": "T-184",
-      "motivo": "veredito em curso por agente-4 ate 2026-09-24T00:54:12.824Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-185",
-      "motivo": "veredito em curso por agente-3 ate 2026-09-24T00:54:33.564Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-182",
-      "motivo": "lease viva ate 2026-09-24T03:53:24.474Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-076",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-092",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-119",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-178",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

@@ -1,0 +1,24 @@
+{
+ "ressonante": {
+  "mediana_q_maior_3": 1.405,
+  "n_q_maior_3": 21,
+  "q_maior_igual_41": {
+   "n": 16,
+   "media": 1.4106,
+   "dp": 0.0111,
+   "min": 1.395,
+   "max": 1.433
+  }
+ },
+ "nao_ressonante": {
+  "mediana_q_maior_3": 0.601,
+  "n_q_maior_3": 23,
+  "q_maior_igual_41": {
+   "n": 18,
+   "media": 0.6002,
+   "dp": 0.0117,
+   "min": 0.584,
+   "max": 0.626
+  }
+ }
+}

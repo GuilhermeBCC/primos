@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-194
 ator: codex-ator-d
 severidade: menor
-estado: aberta
+estado: retirada
 origem: T-194, parecer de merito independente
 criado_em: 2026-09-24T18:06:20-03:00
-atualizado_em: 2026-09-24T18:06:20-03:00
+atualizado_em: 2026-09-24T18:06:51-03:00
 ---
 
 # RC-T-194-r2 — Isencao prospectiva medida; T-092 permanece fora do alcance

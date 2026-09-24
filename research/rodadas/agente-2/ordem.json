@@ -1,7 +1,7 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-24T20:59:03.011Z",
-  "token": "117bcb5e-12b7-4b84-9c2e-6ea2d05c965b",
+  "servida_em": "2026-09-24T21:07:27.518Z",
+  "token": "b29f7092-4173-4472-b123-e277cef9faa9",
   "ordem": {
     "tarefa": null,
     "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
@@ -13,15 +13,15 @@
     "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
     "itens": [
       {
-        "id": "Z-080",
-        "alvo": "propriedade.js",
-        "arquivo": "research/zeladoria/Z-080-suite-em-head-5bae0982-reprova-3-testes-numa-copia-limpa-t-1.md"
+        "id": "Z-081",
+        "alvo": "propor.js",
+        "arquivo": "research/zeladoria/Z-081-t-186-propor-js-confirmar-como-critico-nao-entra-na-separaca.md"
       }
     ],
     "ator": "agente-2",
-    "lease_zeladoria_token": "b80ee40b-d152-437a-8fdc-066995e8110c",
-    "lease_zeladoria_expira_em": "2026-09-24T21:59:03.002Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token b80ee40b-d152-437a-8fdc-066995e8110c"
+    "lease_zeladoria_token": "a1cfb69f-df68-46a3-b7d8-73ce00885c00",
+    "lease_zeladoria_expira_em": "2026-09-24T22:07:27.513Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token a1cfb69f-df68-46a3-b7d8-73ce00885c00"
   },
   "recusadas": []
 }

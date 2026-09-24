@@ -12,7 +12,7 @@ atualizado_em: 2026-09-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 772.
+Total: 773.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -38,6 +38,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-772 | `defeito` | aberta | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
 | OP-773 | `defeito` | aberta | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |
 | OP-774 | `defeito` | aberta | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
+| OP-775 | `defeito` | aberta | — | Z-081 (zeladoria, promovido por agente-2 em 2026-09-24); achado de agente-4 em T-186 | 2026-09-24 | [[research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir]] |
 
 ## Aceitas
 

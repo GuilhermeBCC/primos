@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-196
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se, medido por comando com saida colada e hora em UTC: (1) no passo 0, contra tarefas.js SEM a mudanca, os dois testes novos nao reproduzirem as duas rotas (A: edicao real em arquivo de ARQUIVOS_ANCORADOS com mtime rebobinado por fs.utimesSync fecha em concluida com uma linhagem e exit 0; B: edicao de nivel 3 na rodada 1, devolucao, reexecucao sem retocar, fecha em concluida com uma linhagem e exit 0); (2) com a mudanca, qualquer das duas rotas ainda fechar com uma linhagem; (3) tarefa que nao toca arquivo ancorado passar a ser cobrada; (4) npm test tiver algum fail, ou total diferente da base do passo 0 mais os testes novos; (5) validar.js acusar erro que nao esta na base do passo 0; (6) catraca-normativa.js conferir nao der PASSOU, ou mudar o texto das duas linhas ancoradas de tarefas.js (o require de ./catraca-normativa.js e a chamada exigirQuorumNivel3 em transitionTask); (7) o comentario de tarefas.js continuar afirmando que o sinal nao erra para o lado de dispensar sem as duas rotas fechadas; (8) a tarefa chegar a concluida sem 3 linhagens distintas com papel entre executor, critico e integrador
 criado_em: 2026-09-23T19:15:42.033Z
-atualizado_em: 2026-09-23T19:15:42.033Z
+atualizado_em: 2026-09-24T21:08:35.452Z
 ---
 
 # T-196 — fechar as duas rotas que dispensam o quorum de nivel 3 em tarefas.js (OP-701)

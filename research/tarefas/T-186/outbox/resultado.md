@@ -211,10 +211,9 @@ passa um registro com colunas vazias **e** fase desconhecida, cuja asercao procu
 `fase desconhecida '...'` na mensagem agregada — o corrigido acrescenta uma issue e a asercao
 continua valendo.
 
-### 5. Escritores do ledger
+### 5. Caminhos de escrita no `migrar.js` congelado
 
-Lendo o `migrar.js` congelado (`grep -n "ownershipPath\|const row\|celulas\["`), ha tres escritas em
-`propriedade.md`:
+Lendo **somente** o `migrar.js` congelado (`grep -n "ownershipPath\|const row\|celulas\["`), ha tres caminhos de escrita em `propriedade.md` **nesse arquivo**:
 
 - `:128` (`prepare-claim`) e `:253` (`prepare-retraction`) inserem linha com
   `${registryRel} | ${registryHash}`, onde `registryRel` vem de `relativoLegado` (:108, :225) e
@@ -224,7 +223,7 @@ Lendo o `migrar.js` congelado (`grep -n "ownershipPath\|const row\|celulas\["`),
   arquivo anterior (`atomicWrite(ownershipPath, antes)`). As colunas de proveniencia atravessam a
   promocao intactas.
 
-Nenhum caminho do `migrar.js` congelado grava coluna vazia. Uma consequencia a registrar, de leitura:
+Nenhum desses caminhos do `migrar.js` congelado grava coluna vazia. Isto nao e inventario de todos os escritores do ledger. `preparar-linhagem.js` e `recertificar.js` nao entraram no bundle e nao foram conferidos nesta execucao; OP-774 registra a checagem pendente para a instalacao. Uma consequencia a registrar, de leitura:
 `prepare-claim` (:111) e `prepare-retraction` (:233) chamam `validateOwnership` sobre o ledger
 **inteiro** antes de escrever. Com a regra nova, uma unica linha sem as colunas em qualquer lugar do
 ledger faz toda preparacao recusar. Isso ja valia para qualquer outra issue do portao; hoje o ledger
@@ -232,13 +231,13 @@ tem 0 linhas assim (criterio 1).
 
 ### 6. Fase `legado`
 
-Medido: 0 linhas `legado` no ledger (criterio 1). No codigo congelado, `legado` se distingue so por
+Medido: 0 linhas `legado` no ledger (criterio 1). No `propriedade.js` congelado, `legado` se distingue por
 (a) `destino` opcional (:128–133) e (b) deriva de hash vira aviso (:143–144). Nenhuma das duas
-conflita com exigir as colunas: uma linha `legado` e, por definicao, uma declaracao sobre a origem
-legada, e a fixture de `operacao.test.js` que usa `legado` ja declara as duas. A tabela do
+conflita **no codigo testado** com exigir as colunas: a fixture de `operacao.test.js` que usa `legado` ja declara as duas. A tabela do
 criterio 3 mostra que a linha `legado` com as duas continua ACEITA e sem destino. Entidade
-**ausente** do ledger continua legada por ausencia — a regra nova so alcanca linha declarada. Nao
-achei conflito; nao ha escopo a decidir.
+**ausente** do ledger continua legada por ausencia — a regra nova so alcanca linha declarada.
+
+Ha, porem, uma divergencia com a **regra escrita** da copia congelada de `research/migracao/propriedade.md`, secao `## Regras da tabela`, linha 712: *"`Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada"*. A condicao admite uma linha declarada sem `Origem legada`, enquanto o gate proposto a recusa em toda fase. O comando `Select-String -Path research/tarefas/T-186/bundle/arquivos/research/migracao/propriedade.md -Pattern 'Hash legado.*quando'` localiza essa frase; as fixtures `sem as duas` em `outbox/tabelas/fixtures.json` demonstram o veredito contrario do gate corrigido. Esta execucao nao resolveu a divergencia normativa: OP-772 a encaminha para a instalacao T-199, que precisa alinhar a regra escrita e o portao. A conclusao acima sobre ausencia de conflito se limita aos dois ramos do codigo congelado, nao a tabela de propriedade nem ao escopo de sua alteracao.
 
 ### 7. Limite declarado
 

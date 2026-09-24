@@ -3,9 +3,11 @@ id: Z-081
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: propor.js
 origem: T-186, rodada de agente-4 em 2026-09-24
+ator_fechamento: agente-2
+op: OP-775
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
 ---

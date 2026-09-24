@@ -22,6 +22,73 @@ Proposta pelo executor de T-137, confirmada por agente-2. Motivo declarado: T-13
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
+ACRESCIMO DA MONTAGEM (agente-3, 2026-09-24). Nada abaixo e conclusao; sao fatos medidos na
+montagem, com o comando, e os passos que a entrega tem de medir antes de escrever o conserto.
+
+AUTORIDADE. O executor NAO escreve em `research/evidencias/` nem em nenhum `.log.md`: entrega
+em `outbox/dossie/evidencia.md` a versao integral proposta do dossie, e quem aplica e o
+`revisor-integrador`. Nada aqui promove `C-074`: fase `preparada`, `rigor`, `estado_epistemico`
+e `originalidade` nao mudam.
+
+FATOS DA MONTAGEM (fora do bundle, portanto transcritos aqui com o comando):
+(i) o dossie vivo congelado e o `78fbf07cc346...` (`sha256sum`, bytes brutos, 2026-09-24),
+identico ao digest da entrada 8 do `evidencia.log.md` (T-137 integrada). Os numeros de linha do
+objetivo (L189-L194) sao do dossie anterior `779bff69c036`; no congelado, `grep -n "Como
+regenerar a corrida do harness"` da L204, e o paragrafo vai ate L209. Nao use numero de linha do
+objetivo como endereco.
+(ii) `ls research/ferramentas/harness` em 2026-09-24 sai com "No such file or directory". O
+commit que removeu o diretorio e `535525b4f7e01339469171fcc537f8b6b975f627`, datado 2026-09-10
+12:54:09 -0300 (`git show --stat --format='%H %ad' 535525b4 -- research/ferramentas/harness`:
+10 arquivos, incluindo `motor.py`, `PROVENIENCIA.md` e `versoes/v001-9d1da09bef44/`, 9171
+delecoes). O registro em prosa da remocao esta em `T-181/outbox/resultado.md` secao 3, no bundle.
+(iii) `T-187` (irma, mesma proposta de T-137) esta viva: `executando` por `agente-1` em
+2026-09-24, e entrega tambem uma versao INTEGRAL do mesmo dossie, editando `Resultado esperado e
+obtido`. As duas nao se aplicam por copia uma depois da outra.
+
+CRITERIOS DE ACEITACAO, todos de medicao:
+
+1. Localizar no dossie congelado, por conteudo, o paragrafo `Como regenerar a corrida do
+   harness` e publicar numero de linha e texto. Separar cada afirmacao dele e medir cada uma
+   contra as fontes do bundle: (a) "`caso.json` e `controle.json` transcritos na entrega de
+   T-126" contra `T-126/outbox/resultado.md` secao 2.1, `RC-T-126` achado 3 e a entrada 3 do log
+   do parecer; (b) o comando `python .../motor.py <caso>.json --saida <pasta>`; (c) "motor
+   versionado em ... versao v001-9d1da09bef44"; (d) `PROVENIENCIA.md`; (e) "saida gitignorada por
+   ser regeneravel" contra `T-181` secao 3 (`.gitignore`). Para cada uma: vale hoje, valia em
+   2026-08-31, ou nunca valeu. Nao assuma que a leitura de T-137 ainda descreve o texto.
+2. Medir tambem, em QUALQUER secao, outras frases que apontem para caminho removido por `T-181`
+   ou afirmem que a corrida do harness e regeneravel (por exemplo a linha do motor em `Controles
+   e ground truth` e a citacao de `execucao.schema.md`). Publicar a receita (termos e
+   ferramenta; use `busca-literal.js` com controle positivo, nao `grep -i -F`) e tentar refutar
+   o zero lendo integralmente `Proveniencia e reproducao`. Essas frases NAO sao editadas: viram
+   proposta em `propostas.md` com criterio de morte, ou justificativa escrita de por que nao.
+3. Conserto, e so ele: reescrever o paragrafo para dizer que a corrida aconteceu, quando, com
+   que versao do motor e com que comando, que ela deixou de ser regeneravel e por que, e onde a
+   remocao esta registrada. Toda afirmacao nova tem de ter fonte no bundle ou num fato (i)-(iii)
+   acima, citado como fato da montagem. Nao afirme que caso/controle estao transcritos de forma
+   executavel se a medicao do item 1 disser o contrario.
+4. Criterio de morte, medido e nao declarado: depois do conserto, o paragrafo contem a data
+   `2026-08-31`, a versao `v001-9d1da09bef44` e o comando usado. Faltando qualquer um, a tarefa
+   falha por criterio de morte.
+5. Verificacao mecanica por script em `outbox/codigo/`, lendo somente o bundle: diff linha a
+   linha congelado x proposto publicado em `resultado.md`; tudo fora do paragrafo identico byte
+   a byte (front matter, bloco `^A-BRAIN-C-074`, todas as outras secoes e paragrafos), salvo
+   `atualizado_em` se o executor decidir move-lo, declarado; `sha256` com LF do congelado e do
+   proposto; checagem do item 4 no proposto. O script tem de discriminar: publique ao menos uma
+   mutacao que ele reprova (por exemplo, o proposto sem a versao).
+6. Para o integrador, em `resultado.md`: o `sha256` do dossie congelado como pre-condicao; o
+   texto antigo e o novo do paragrafo, isolados, para que o conserto possa ser reaplicado por
+   paragrafo se `T-187` for integrada antes (fato iii) — nesse caso a pre-condicao por copia
+   falha e o integrador confere que o paragrafo antigo continua identico no vivo antes de
+   trocar; e a linha proposta para `evidencia.log.md` (papel, origem `T-188`, `tipo_mudanca`,
+   motivo), sem `digest_depois`.
+7. Separacao, declarada: `agente-3`, que monta esta tarefa, aplicou `T-137` como
+   `revisor-integrador` (log do dossie, entrada 8; evento de T-137 `em_conformidade ->
+   concluida`) — o executor de T-137 propos esta tarefa — e julgou o merito de `T-181` (abriu e
+   fechou `em_revisao`). Nao julgou `T-188`; o codigo aceitou a entrada em `montando_contexto`.
+   O parecer de merito desta entrega tem de vir de terceiro.
+8. Nao e trabalho de novidade: o portao de precedencia (papel, 0.2) nao se aplica e nao foi
+   rodado.
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -64,11 +131,39 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| EVD-A-BRAIN-C-074 | research/evidencias/brain/C-074/evidencia.md | 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa | objeto do conserto: dossie da fase preparada, nao autoritativo; o enunciado autoritativo segue no REGISTRY do nucleo |  |
+| research.historico.evidencias-brain-c-074-evidencia | research/evidencias/brain/C-074/evidencia.log.md | ed25bd6cbcb8f94704467afabcdc4ea3328b22cf6fd0c80a00e71a16f7becede | historico do objeto: entrada 6 (T-126 escreveu a secao Proveniencia), entrada 8 (T-137 integrada em 2026-09-11, digest 78fbf07cc346) |  |
+| artefato:research/tarefas/T-181/outbox/resultado.md | research/tarefas/T-181/outbox/resultado.md | 8b7bb2d87583489600cdeaae5019e8baab3a1217b8f7a72efdd8f084b96cf30c | remocao do motor, de PROVENIENCIA.md e da regra do .gitignore em 2026-09-10 (secao 3); lista o dossie de C-074 como excecao historica (secao 5) (T-181 concluida) |  |
+| RES-T-126 | research/tarefas/T-126/outbox/resultado.md | 2f9740d638b74f79859d1855743d3703ee7dc8708f3759c28c0d41772970a980 | entrega que escreveu o paragrafo; secao 2.1 e a transcricao do caso.json que o paragrafo cita (T-126 cancelada) |  |
+| RC-T-126 | research/revisoes/RC-T-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr.md | 82b9a33c684f0391b3682f8b0b476a2dd178a5a2f55b1238d25bc37fedf8a089 | achado 3 mede o paragrafo: caso.json transcrito nao roda, controle.json nao transcrito |  |
+| research.historico.revisoes-rc-t-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr | research/revisoes/RC-T-126-o-veredito-plan-found-do-harness-e-invariante-ao-conteudo-tr.log.md | 4b0056cb2af1db9fbf5bfaba3ae31e249571e89fbd8b5b183ba4349614975a92 | entrada 3 (2026-09-04): caso.json transcrito ainda nao roda como esta; controle.json sem transcricao |  |
+| artefato:research/tarefas/T-137/outbox/resultado.md | research/tarefas/T-137/outbox/resultado.md | f71e44fee18dfd7f59fe930a1441d77b769d840427d7c9afd31ea2c014ed8a6b | medicao que originou esta tarefa (tabela da linha L189-L194) e receita lexical ja usada sobre o dossie (T-137 concluida) |  |
+| artefato:research/tarefas/T-137/outbox/propostas.md | research/tarefas/T-137/outbox/propostas.md | 182613180023b85cf37dff24d6a31722c3138126fda4970e14f2fe948c9ec499 | proposta que criou T-188 e a irma T-187; delimita o que e de cada uma (T-137 concluida) |  |
+| OP-539 | research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-.md | 2357df102273f0f698bf2b6f862b93df9eae44a96d0f75874480b22b12304eaf | caso.json de C-074 fora do repositorio; encerrada por T-181 |  |
+| research.historico.oportunidades-op-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso- | research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-.log.md | fc070e871d1d3d35a2540a3b7406bbe8e587c3663e113a52f972d1262e81aa01 | motivo do encerramento por T-181 |  |
+| research.schemas.execucao.v1 | research/schemas/execucao.schema.md | b9eb0107d2ab0f9e74273b804b1792cf78afb7275a342d499c45295efcec7723 | schema citado pelo dossie; arquivado por T-181, com o motivo |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/ferramentas/harness/ | ausente do disco (`ls research/ferramentas/harness` em 2026-09-24: "No such file or directory"); removido por T-181, commit 535525b4 (`git show --stat 535525b4 -- research/ferramentas/harness`: 10 arquivos, 9171 delecoes); o conserto e textual e nao reexecuta o motor |
+| research/tarefas/T-187/ | tarefa irma, viva (executando por agente-1 em 2026-09-24, lease ate 2026-09-25T00:45Z), edita a secao Resultado esperado e obtido do mesmo dossie; fotografia mutavel, nao congelada; o conflito de aplicacao esta descrito nas Instrucoes |
+| research/tarefas/T-095/outbox/ | o conserto nao toca numero algum nem o paragrafo da perna 2; RC-T-126 ja reconferiu esses numeros |
+| research/tarefas/T-126/bundle/ | bundle de quem escreveu o dossie; o objeto e o dossie vivo e a entrega de T-126, ja incorporados |
+| research/tarefas/T-138/ | introduziu a conferencia de numeros citada no log de RC-T-126; o fato relevante esta no log congelado e o motor foi removido |
+| research/tarefas/T-134/ | cancelada por T-181; rodava motor.py contra outro nucleo, nao este dossie |
+| research/revisoes/RC-T-134-os-dois-unicos-resultados-empiricos-da-entrega-nao-tem-caso-.md | mede caso.json ausente em T-134 (cancelada); para C-074 a mesma lacuna esta medida por RC-T-126 achado 3 e OP-539, incorporados |
+| research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md | proveniencia da transcricao legada; o paragrafo da linhagem (L197 do dossie) nao e objeto do conserto |
+| research/oportunidades/OP-527-a-tabela-de-exclusoes-da-prova-contexto-de-t-126-esta-vazia-.md | aceita, carrega achados 3 e 4 de RC-T-126 segundo o log do parecer, mas o objeto dela e a prova-contexto de T-126 e a pergunta 10 do revisor-critico, nao a redacao do dossie |
+| research/oportunidades/OP-528-o-veredito-do-harness-e-invariante-a-verdade-do-efeito-decla.md | encerrada por T-181; objeto e a invariancia do veredito, ja consertada em Limitacoes por T-137 |
+| research/oportunidades/OP-247-o-portao-de-precedencia-da-montagem-mede-simbolo-e-a-colisao.md | listada pelo cruzamento; portao de precedencia, nao a secao Proveniencia |
+| research/oportunidades/OP-544-avaliar-uma-asercao-sem-publicar-poder-discriminante-recria-.md | listada pelo cruzamento; objeto e outro avaliador |
+| research/oportunidades/OP-556-o-achado-2-de-rc-t-126-ficou-sem-oportunidade-propria-o-cont.md | listada pelo cruzamento; conserto do achado 2 ja aplicado em Controles (log entrada 7) |
+| research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da.md | listada pelo cruzamento; linha de tabela de T-135, encerrada por T-181 |
+| research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr.md | listada pelo cruzamento; objeto e a citacao do script legado no enunciado, nao a Proveniencia |
+| research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md | chegou pela ordem por papel_alvo; objeto e piloto.jsonl de T-174, sem relacao com este dossie |
+| research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md | chegou pela ordem por papel_alvo; objeto e np_cm_transition.cpp de T-182, sem relacao com este dossie |
 
 ## Referencias nao resolvidas
 

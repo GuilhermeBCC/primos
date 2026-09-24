@@ -1,7 +1,7 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-24T20:45:59.151Z",
-  "token": "7f3c9ce6-8a41-4f74-adfd-005fa6e4533f",
+  "servida_em": "2026-09-24T20:49:41.017Z",
+  "token": "94f3b1ae-88ef-426f-8cd8-5a69e68acbff",
   "ordem": {
     "tarefa": "T-188",
     "lab": "LAB-RAMSEY-PALEY-CLIQUE",
@@ -12,8 +12,8 @@
     "estado_atual": "montando_contexto",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a estao barrados por separacao em 'montando_contexto' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-4-a --tarefa T-188 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-4-a",
+    "porque": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a, sub-agente-4-a estao barrados por separacao em 'montando_contexto' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-4-b --tarefa T-188 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-4-b",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -65,7 +65,7 @@
     },
     {
       "id": "T-188",
-      "motivo": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a foram barrados por separacao em 'montando_contexto': sem ator elegivel (esgotamento)"
+      "motivo": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a, sub-agente-4-a foram barrados por separacao em 'montando_contexto': sem ator elegivel (esgotamento)"
     }
   ]
 }

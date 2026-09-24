@@ -29,7 +29,7 @@ atualizado_em: 2026-09-23
 -->
 
 ### tarefa: instalar em research/ferramentas/propriedade.js e research/testes/nucleo.test.js as copias corrigidas de T-186
-- objetivo: depois de instalar `outbox/codigo/propriedade-corrigido.js` (sha256 LF 39582dbecae2770dbff5374eda50b3549bb8de31572bd6fc6e27ba7f8145c7ce) e `outbox/codigo/nucleo-corrigido.test.js` (sha256 LF 584175069fec173a28bec67f049f61f34c58430a1c4e3d1166b5c2abf6b69a47), cada um com a linha `id:` devolvida ao original e o comentario de instalacao removido, `npm run research:preflight` passa sem issue de `propriedade.md` e a suite muda de estado em exatamente um teste (o novo `T-186: ...`, que passa a existir e passar).
+- objetivo: depois de instalar `outbox/codigo/propriedade-corrigido.js` (sha256 LF 39582dbecae2770dbff5374eda50b3549bb8de31572bd6fc6e27ba7f8145c7ce) e `outbox/codigo/nucleo-corrigido.test.js` (sha256 LF 940e07d5558a08c98618796a996290aadd93af8d357dad0d5bb9c225f39fcb7b), cada um com a linha `id:` devolvida ao original e o comentario de instalacao removido, `npm run research:preflight` passa sem issue de `propriedade.md` e a suite muda de estado em exatamente um teste (o novo `T-186: ...`, que passa a existir e passar).
 - morte: falha se o preflight acusar qualquer linha de `research/migracao/propriedade.md` com "obrigatorios em toda fase", ou se algum teste alem do novo mudar de estado contra a corrida de controle do mesmo commit.
 - classe: plataforma
 - porque: RES-T-186 mediu tudo em copia isolada; o papel `agente-cientifico` nao escreve fora da outbox, entao a instalacao e ato de outro ator.

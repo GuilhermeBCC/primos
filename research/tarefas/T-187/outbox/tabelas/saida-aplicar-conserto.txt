@@ -1,0 +1,56 @@
+congelado: sha256 bruto 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa (pino da montagem 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa: confere)
+congelado: sha256 LF 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa; CRLF presentes: 0
+
+## medicao 1 — receita /plan_found|\bR3\b|\brigor\b|\bR2\b/ sobre todas as linhas do congelado
+L11 [front matter] rigor: R3
+L75 [Evidências] **(2) Evidência computacional própria — `T-095`, concluída, R2.** Contagem exata de `c₄(P_p)`
+L123 [Controles e ground truth] | caso | com `a`, 3 métodos (inclui o terminal que declara o critério) | **`plan_found`** | `first_verified_solution` | 3 | **não** | 0 |
+L128 [Controles e ground truth] - `plan_found` **sozinho engana** — a regra do motor é evidência *não-vazia*, não evidência
+L155 [Resultado esperado e obtido] arte como corpus e este claim como destino, devolveu `plan_found` em 3 passos sem passo
+L161 [Resultado esperado e obtido] referência à demonstração publicada. O rigor `R3` do front matter se apoia nessas duas pernas
+L179 [Limitações]   relativo a esse corpus, e a mesma dependência vale para o `plan_found` do caso;
+L191 [Limitações]   citação, e ainda devolvia `plan_found` idêntico para a troca de um dígito (`4a^2` por
+L193 [Limitações]   (`T-181`). Quem ler `plan_found` neste dossiê lê a boa formação da entrada, não a fórmula.
+
+relacoes.cita do front matter: 1 entrada(s): - '[[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]'
+'Evans' ou '1981' em relacoes.cita: nao
+RES-T-095 'Rigor alcan*': L21 **Rigor alcançado: R2.** Medição própria, exata, reproduzível por terceiro a partir do
+
+## conserto — ocorrencias do trecho do achado 5: 1; do achado 6: 1 (cada uma tem de ser 1)
+
+## diff — congelado L154-L162 (9 linhas) -> proposto L154-L165 (12 linhas); total 215 -> 218
+- L154 zero em 39/39 primos, e coincide termo a termo com a esperada. O harness, recebendo o estado da
+- L155 arte como corpus e este claim como destino, devolveu `plan_found` em 3 passos sem passo
+- L156 conjectural.
+- L157 
+- L158 **O que isto NÃO é.** Não é descoberta e não é novidade: `k=4` é resultado conhecido desde
+- L159 1981, e `T-095` declara textualmente que para `k=4` a corrida é *"validação numérica de
+- L160 `C-074`, e não descoberta"*. Não é prova: é reprodução numérica exata em domínio finito mais
+- L161 referência à demonstração publicada. O rigor `R3` do front matter se apoia nessas duas pernas
+- L162 juntas, não em nenhuma delas sozinha.
++ L154 zero em 39/39 primos, e coincide termo a termo com a esperada. A corrida do harness de
++ L155 2026-08-31 não entra aqui como obtenção: ela está registrada em `Controles e ground truth`, e o
++ L156 veredito dela não depende da fórmula (ver `Limitações`).
++ L157 
++ L158 **O que isto NÃO é.** Não é descoberta e não é novidade: `k=4` é resultado conhecido desde
++ L159 1981, e `T-095` declara textualmente que para `k=4` a corrida é *"validação numérica de
++ L160 `C-074`, e não descoberta"*. Não é prova: é reprodução numérica exata em domínio finito mais
++ L161 referência à demonstração publicada. O `R3` do front matter não foi reconferido por este
++ L162 dossiê. As duas pernas aqui reunidas são uma referência não reexecutada — a célula legada, que
++ L163 declara EPS1981 reproduzido por `c5_frobenius_verify.js` em 147 primos, sem que o script tenha
++ L164 sido reexecutado aqui nem o artigo de 1981 esteja entre as fontes deste dossiê — e uma medição
++ L165 própria R2 (`T-095`, 39 primos).
+
+## conferencias sobre o proposto: OK
+
+## mutacoes (cada uma tem de FALHAR)
+rigor R3 -> R2 no front matter: FALHA (front matter difere)
+1 caractere em Proveniencia: FALHA (secao 'Proveniência e reprodução' difere)
+1 caractere em Controles: FALHA (secao 'Controles e ground truth' difere)
+frase do achado 5 restaurada: FALHA (Resultado ainda le plan_found como obtido)
+frase do achado 6 restaurada: FALHA (Resultado ainda apoia R3 nas duas pernas)
+perna R2 apagada da frase nova: FALHA (frase de R3 nao diz medicao propria R2)
+1 caractere em Limitacoes: FALHA (secao 'Limitações' difere)
+mutacoes que escaparam: 0 de 7
+
+proposto: sha256 LF 8ef04f1a3af81a5c77de820ed0a4df9d4e1f2cff3a96b164b36bb4f3553fbf42; CRLF: 0; bytes 11995

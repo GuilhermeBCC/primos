@@ -50,10 +50,20 @@ Scripts (todos em `outbox/codigo/`, sha256 LF):
 |---|---|---|
 | `propriedade-corrigido.js` | `39582dbecae2770dbff5374eda50b3549bb8de31572bd6fc6e27ba7f8145c7ce` | o objeto |
 | `medir-t186.js` | `a9f885b99aa21e175461b77d81c8b402373a810bd17686884fd49f1aa45b8b81` | criterios 1, 2, 3 |
-| `sonda-fixtures-nucleo.js` | `a44e012a001f6ecc7df81f7a3a608efa33c4dd7c2af43a04d472acf3eaf61093` | criterio 4 (refutar o "nada quebrou") |
-| `nucleo-corrigido.test.js` | `584175069fec173a28bec67f049f61f34c58430a1c4e3d1166b5c2abf6b69a47` | fixtures corrigidas + teste novo |
+| `sonda-fixtures-nucleo.js` | `59c2c749d3a10c50736e334f4c71181df6db0c681c864b92d9663a5e68e72ea8` | criterio 4 (refutar o "nada quebrou") |
+| `nucleo-corrigido.test.js` | `940e07d5558a08c98618796a996290aadd93af8d357dad0d5bb9c225f39fcb7b` | fixtures corrigidas + teste novo |
 
 (sha256 por `tr -d '\r' < f | sha256sum`.)
+
+Nota de reentrega na mesma execucao: o portao `CODIGO_SEM_INTERFACE` recusou a primeira tentativa
+de entrega porque `nucleo-corrigido.test.js` e `sonda-fixtures-nucleo.js` nao exportavam nada. Os
+dois ganharam `module.exports` (o helper de fixture; `tstProva`/`c999`, com a execucao sob
+`require.main`). Depois disso a sonda regenerou saida identica a `sonda-nucleo-corrigido.json`
+(`diff`), e `node --test` do nucleo corrigido com o gate corrigido deu de novo 24 tests, 23 pass,
+1 fail (`OP-755`). Os `sha256` acima sao os posteriores; as corridas completas da suite foram feitas
+com a versao anterior do nucleo corrigido, que difere so pelas linhas finais de export. A execucao
+tambem foi interrompida por limite de uso da API: a claim lease expirou e foi readquirida por
+`lease.js acquire` depois de o `despertar` servir a mesma ordem como execucao abandonada.
 
 ## O que mudou no codigo
 

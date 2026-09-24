@@ -165,4 +165,6 @@ function main() {
   process.exit(falhas.length || escaparam ? 1 : 0);
 }
 
-main();
+module.exports = { conferir, secoes, main, ANTES_5, DEPOIS_5, ANTES_6, DEPOIS_6 };
+
+if (require.main === module) main();

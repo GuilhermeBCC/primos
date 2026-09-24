@@ -175,3 +175,18 @@ module.exports = {
   sha256File,
   validateOwnership,
 };
+
+// T-186: bloco exigido pelo portao da outbox (`require.main`). Nao muda nada para quem importa
+// o modulo. Uso: node propriedade-corrigido.js <propriedade.md> <raiz do projeto>
+if (require.main === module) {
+  const [manifesto, raiz] = process.argv.slice(2);
+  if (!manifesto || !raiz) { console.error("uso: <propriedade.md> <raiz do projeto>"); process.exit(2); }
+  const warnings = [];
+  try {
+    const m = validateOwnership(parseOwnershipFile(manifesto), raiz, { warnings });
+    console.log(JSON.stringify({ ok: true, linhas: m.records.length, warnings }, null, 2));
+  } catch (error) {
+    console.log(JSON.stringify({ ok: false, issues: error.issues || [error.message], warnings }, null, 2));
+    process.exit(1);
+  }
+}

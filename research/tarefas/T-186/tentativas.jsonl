@@ -2,3 +2,4 @@
 {"ator":"agente-4","estado":"executando"}
 {"ator":"agente-1","estado":"executando"}
 {"ator":"agente-2","estado":"executando"}
+{"ator":"agente-2","estado":"resultado_entregue","recusa":true}

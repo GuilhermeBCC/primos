@@ -1,0 +1,62 @@
+{
+  "congelado": {
+    "sha256_bruto": "78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa",
+    "sha256_lf": "78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa",
+    "cr": 0,
+    "linhas": 215
+  },
+  "proposto": {
+    "sha256_bruto": "24d9e8692cf8e0a60319a0b15917ef2f6b321bab5c3d989b8cbb8eb5ef0e6e9f",
+    "sha256_lf": "24d9e8692cf8e0a60319a0b15917ef2f6b321bab5c3d989b8cbb8eb5ef0e6e9f",
+    "cr": 0,
+    "linhas": 224
+  },
+  "checagem_real": {
+    "falhas": [],
+    "criterio": {
+      "data": true,
+      "versao": true,
+      "comando": true
+    },
+    "antigo": {
+      "ini": 204,
+      "fim": 209
+    },
+    "novo": {
+      "ini": 204,
+      "fim": 218
+    }
+  },
+  "mutacoes": {
+    "sem_versao": "REPROVA",
+    "sem_versao_uma_ocorrencia": "APROVA",
+    "sem_data": "REPROVA",
+    "sem_comando": "REPROVA",
+    "toca_front_matter": "REPROVA",
+    "toca_limitacoes": "REPROVA",
+    "toca_controles": "REPROVA"
+  },
+  "diff": [
+    "-L204: **Como regenerar a corrida do harness.** O `caso.json` e o `controle.json` estão transcritos na",
+    "-L205: entrega de `T-126` (`outbox/resultado.md`), e o comando é",
+    "-L206: `python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`. Motor versionado em",
+    "-L207: `research/ferramentas/harness/`, versão `v001-9d1da09bef44`, com proveniência declarada em",
+    "-L208: `research/ferramentas/harness/PROVENIENCIA.md`. A saída do motor é gitignorada por ser",
+    "-L209: regenerável.",
+    "+L204: **A corrida do harness: o que foi feito, e por que não se regenera mais.** A corrida aconteceu",
+    "+L205: em 2026-08-31, para este dossiê (`T-126`), no motor `research/ferramentas/harness/motor.py`,",
+    "+L206: versão `v001-9d1da09bef44`, com o comando",
+    "+L207: `python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`, uma vez para o caso e",
+    "+L208: uma para o controle (`T-126`, `outbox/resultado.md` §2.1 e §4); os vereditos estão na tabela de",
+    "+L209: `Controles e ground truth`. Ela **não é mais regenerável**, por duas razões independentes. (1) O",
+    "+L210: motor, a versão `v001-9d1da09bef44` e `PROVENIENCIA.md` saíram do repositório em 2026-09-10 com",
+    "+L211: todo `research/ferramentas/harness/` (`T-181`, `outbox/resultado.md` §3, que registra a remoção",
+    "+L212: arquivo a arquivo; commit `535525b4`), junto com a regra do `.gitignore` sobre",
+    "+L213: `research/execucoes/**/relatorio.json`. (2) Antes disso a entrada já não estava completa no",
+    "+L214: repositório: o `caso.json` transcrito em `T-126` (`outbox/resultado.md` §2.1) tem os `pre`",
+    "+L215: elididos e não tem o campo `rotulo` que o motor exigia, e não rodou como está (`RC-T-126`,",
+    "+L216: achado 3; histórico do parecer, entrada 3, em 2026-09-04); o `controle.json` só é descrito em",
+    "+L217: prosa, e a `outbox/` de `T-126` não guarda nenhum dos dois como arquivo. O que resta da corrida é",
+    "+L218: este registro — data, versão, comando e os vereditos transcritos —, não uma reprodução."
+  ]
+}

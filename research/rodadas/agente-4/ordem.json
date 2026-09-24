@@ -1,71 +1,57 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-24T20:49:41.017Z",
-  "token": "94f3b1ae-88ef-426f-8cd8-5a69e68acbff",
+  "servida_em": "2026-09-24T20:54:12.044Z",
+  "reserva_pendente": {
+    "tarefa": "T-186",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-09-24T21:24:12.044Z"
+  },
   "ordem": {
-    "tarefa": "T-188",
-    "lab": "LAB-RAMSEY-PALEY-CLIQUE",
-    "titulo": "gerar subator para T-188, sem ator elegivel em 'montando_contexto'",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-188",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": null,
-    "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a, sub-agente-4-a estao barrados por separacao em 'montando_contexto' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-4-b --tarefa T-188 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-4-b",
+    "tarefa": "T-186",
+    "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-186",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-4",
     "oportunidades": [
       {
-        "id": "OP-767",
-        "arquivo": "research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert.md",
-        "titulo": "T-188: subator alocado por escalada foi recusado pelo despertar com --tarefa",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-764",
-        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
-        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
-        "porque": "papel_alvo declarado"
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-766",
         "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
         "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
-        "porque": "papel_alvo declarado"
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-768",
         "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
         "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
-        "porque": "papel_alvo declarado"
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-769",
+        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
+        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "3 proposta(s) sem decisao em research/tarefas/T-186/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-186 --ator <voce>' antes de revisar."
+    }
   },
   "recusadas": [
     {
       "id": "T-186",
-      "motivo": "lease viva ate 2026-09-25T00:45:31.970Z (owner agente-2)"
-    },
-    {
-      "id": "T-187",
-      "motivo": "lease viva ate 2026-09-25T00:45:33.887Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-188",
-      "motivo": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a, sub-agente-4-a foram barrados por separacao em 'montando_contexto': sem ator elegivel (esgotamento)"
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 3 proposta(s) sem decisao em research/tarefas/T-186/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-186 --ator <voce>' antes de revisar."
     }
   ]
 }

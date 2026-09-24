@@ -1,0 +1,153 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev f08e57bec0)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "ferramentas/harness",
+    "motor.py",
+    "PROVENIENCIA",
+    "execucao.schema",
+    "regener",
+    "gitignor",
+    "caso.json",
+    "controle.json",
+    "v001-9d1da09bef44"
+  ],
+  "modo": "literal",
+  "ignorar_caso": false,
+  "raizes": [],
+  "arquivos_declarados": [
+    "research/evidencias/brain/C-074/evidencia.md"
+  ],
+  "arquivos_varridos": 1,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "regener",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 95,
+      "trecho": "Isto é o teorema EPS1981 **recuperado termo a termo**. Artefatos regeneráveis em"
+    },
+    {
+      "termo": "regener",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 97,
+      "trecho": "`dados-contagens.csv`, `saida-bruta.txt` e `como-regenerar.md`."
+    },
+    {
+      "termo": "ferramentas/harness",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 117,
+      "trecho": "`research/ferramentas/harness/motor.py`, versão `v001-9d1da09bef44`. Corpus = estado da arte"
+    },
+    {
+      "termo": "motor.py",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 117,
+      "trecho": "`research/ferramentas/harness/motor.py`, versão `v001-9d1da09bef44`. Corpus = estado da arte"
+    },
+    {
+      "termo": "v001-9d1da09bef44",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 117,
+      "trecho": "`research/ferramentas/harness/motor.py`, versão `v001-9d1da09bef44`. Corpus = estado da arte"
+    },
+    {
+      "termo": "execucao.schema",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 126,
+      "trecho": "**Como ler isto, e os dois limites que `research/schemas/execucao.schema.md` obriga a declarar:**"
+    },
+    {
+      "termo": "v001-9d1da09bef44",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 188,
+      "trecho": "`v001-9d1da09bef44`, o desta corrida: trocando a forma fechada por uma falsa"
+    },
+    {
+      "termo": "regener",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 199,
+      "trecho": "**Como regenerar a evidência computacional (perna 2).** Tudo em"
+    },
+    {
+      "termo": "regener",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 200,
+      "trecho": "`research/tarefas/T-095/outbox/`: `como-regenerar.md` traz o passo a passo; `codigo-contagem.cpp`"
+    },
+    {
+      "termo": "caso.json",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 204,
+      "trecho": "**Como regenerar a corrida do harness.** O `caso.json` e o `controle.json` estão transcritos na"
+    },
+    {
+      "termo": "controle.json",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 204,
+      "trecho": "**Como regenerar a corrida do harness.** O `caso.json` e o `controle.json` estão transcritos na"
+    },
+    {
+      "termo": "regener",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 204,
+      "trecho": "**Como regenerar a corrida do harness.** O `caso.json` e o `controle.json` estão transcritos na"
+    },
+    {
+      "termo": "ferramentas/harness",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 206,
+      "trecho": "`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`. Motor versionado em"
+    },
+    {
+      "termo": "motor.py",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 206,
+      "trecho": "`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`. Motor versionado em"
+    },
+    {
+      "termo": "ferramentas/harness",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 207,
+      "trecho": "`research/ferramentas/harness/`, versão `v001-9d1da09bef44`, com proveniência declarada em"
+    },
+    {
+      "termo": "v001-9d1da09bef44",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 207,
+      "trecho": "`research/ferramentas/harness/`, versão `v001-9d1da09bef44`, com proveniência declarada em"
+    },
+    {
+      "termo": "ferramentas/harness",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 208,
+      "trecho": "`research/ferramentas/harness/PROVENIENCIA.md`. A saída do motor é gitignorada por ser"
+    },
+    {
+      "termo": "gitignor",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 208,
+      "trecho": "`research/ferramentas/harness/PROVENIENCIA.md`. A saída do motor é gitignorada por ser"
+    },
+    {
+      "termo": "PROVENIENCIA",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 208,
+      "trecho": "`research/ferramentas/harness/PROVENIENCIA.md`. A saída do motor é gitignorada por ser"
+    },
+    {
+      "termo": "regener",
+      "arquivo": "research/evidencias/brain/C-074/evidencia.md",
+      "linha": 209,
+      "trecho": "regenerável."
+    }
+  ],
+  "total_hits": 20,
+  "controle_positivo": null,
+  "conclusao": "20 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+}

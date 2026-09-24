@@ -1,21 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-24T20:45:20.727Z",
-  "token": "bd355eaf-ffd8-46ee-8eee-b9ee1562bb4f",
+  "servida_em": "2026-09-24T20:50:34.436Z",
+  "token": "d2a83649-27d5-4342-b118-609335fc14ee",
   "ordem": {
-    "tarefa": "T-186",
-    "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+    "tarefa": "T-194",
+    "titulo": "isencao de CODIGO_SEM_INTERFACE pela fotografia do ultimo resultado_entregue em tarefas.js (OP-716)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-186",
-    "estado_atual": "executando",
-    "proximo_estado": null,
-    "tentativas_sem_progresso": [
-      "agente-3",
-      "agente-4"
-    ],
-    "tentativas_sem_progresso_total": 2,
-    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
+    "pasta": "research/tarefas/T-194",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -29,6 +24,12 @@
         "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
         "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-764",
@@ -50,5 +51,54 @@
       }
     ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-187",
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-186",
+      "motivo": "lease viva ate 2026-09-25T00:45:31.970Z (owner agente-2)"
+    },
+    {
+      "id": "T-188",
+      "motivo": "lease viva ate 2026-09-25T00:49:08.013Z (owner agente-3)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-072",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-082",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-105",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-140",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-153",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-179",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

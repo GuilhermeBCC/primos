@@ -51,3 +51,16 @@
 ℹ pass 23
 ℹ fail 1
 ✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e
+
+## final (2026-09-24): propriedade-corrigido.js com bloco require.main (sha256 9459d71ed9632a566a36eb736f616c29c229667592b70301daf1cfecff787989) + saida de gerar-nucleo-corrigido.js (584175069fec...)
+ℹ tests 370
+ℹ pass 359
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+diff de estados controle x final:
+152a153
+> ✔ T-186: origem_legada e hash_legado sao obrigatorios em toda fase

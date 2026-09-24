@@ -48,27 +48,35 @@ Scripts (todos em `outbox/codigo/`, sha256 LF):
 
 | script | sha256 | o que mede |
 |---|---|---|
-| `propriedade-corrigido.js` | `39582dbecae2770dbff5374eda50b3549bb8de31572bd6fc6e27ba7f8145c7ce` | o objeto |
+| `propriedade-corrigido.js` | `9459d71ed9632a566a36eb736f616c29c229667592b70301daf1cfecff787989` | o objeto |
 | `medir-t186.js` | `a9f885b99aa21e175461b77d81c8b402373a810bd17686884fd49f1aa45b8b81` | criterios 1, 2, 3 |
 | `sonda-fixtures-nucleo.js` | `59c2c749d3a10c50736e334f4c71181df6db0c681c864b92d9663a5e68e72ea8` | criterio 4 (refutar o "nada quebrou") |
-| `nucleo-corrigido.test.js` | `940e07d5558a08c98618796a996290aadd93af8d357dad0d5bb9c225f39fcb7b` | fixtures corrigidas + teste novo |
+| `gerar-nucleo-corrigido.js` | `64a1e5eb52de50c4b383ffa32b625d1b510a8f2cea57492d58e1bf9f4e0df5d5` | gera o `nucleo.test.js` corrigido (fixtures + teste novo); saida sem `--instalar`: sha256 `584175069fec173a28bec67f049f61f34c58430a1c4e3d1166b5c2abf6b69a47`, a mesma usada nas corridas |
 
 (sha256 por `tr -d '\r' < f | sha256sum`.)
 
-Nota de reentrega na mesma execucao: o portao `CODIGO_SEM_INTERFACE` recusou a primeira tentativa
-de entrega porque `nucleo-corrigido.test.js` e `sonda-fixtures-nucleo.js` nao exportavam nada. Os
-dois ganharam `module.exports` (o helper de fixture; `tstProva`/`c999`, com a execucao sob
-`require.main`). Depois disso a sonda regenerou saida identica a `sonda-nucleo-corrigido.json`
-(`diff`), e `node --test` do nucleo corrigido com o gate corrigido deu de novo 24 tests, 23 pass,
-1 fail (`OP-755`). Os `sha256` acima sao os posteriores; as corridas completas da suite foram feitas
-com a versao anterior do nucleo corrigido, que difere so pelas linhas finais de export. A execucao
+Nota de reentrega na mesma execucao: o portao `CODIGO_SEM_INTERFACE` recusou duas tentativas de
+entrega. `sonda-fixtures-nucleo.js` passou a exportar `tstProva`/`c999` com a execucao sob
+`require.main`, e regenerou saida identica a `sonda-nucleo-corrigido.json` (`diff`). Um arquivo de
+teste nao cabe no portao (chama `test()` no topo), entao a copia `nucleo-corrigido.test.js` saiu da
+outbox e deu lugar a `gerar-nucleo-corrigido.js`, que aplica as mesmas trocas ao `nucleo.test.js`
+congelado. A saida do gerador e **byte a byte** a versao usada nas corridas (`diff` contra ela, sem
+as linhas de export acrescentadas entre as tentativas: sem diferenca; sha256
+`584175069fec…`). Com essa versao, `node --test` do nucleo e do gate corrigido deu 24 tests, 23
+pass, 1 fail (`OP-755`). Onde o texto abaixo diz `nucleo-corrigido.test.js`, leia "a saida de
+`gerar-nucleo-corrigido.js`". Pelo mesmo portao, `propriedade-corrigido.js` ganhou no fim um bloco
+`if (require.main === module)` (CLI `<propriedade.md> <raiz>` que imprime ok/issues), que nao muda a
+interface importada; quem instala pode manter ou retirar. Com esses bytes finais (`9459d71e…`),
+`medir-t186.js fixtures` saiu identico ao `fixtures.json` anterior, `ledger` deu 0/0 issues e
+0 novas, e a suite completa repetiu o tratamento 2 (370 tests, 359 pass, 3 fail, 8 skipped; um
+unico estado novo, o teste `T-186`) — secao "final" de `outbox/tabelas/suite.txt`. A execucao
 tambem foi interrompida por limite de uso da API: a claim lease expirou e foi readquirida por
 `lease.js acquire` depois de o `despertar` servir a mesma ordem como execucao abandonada.
 
 ## O que mudou no codigo
 
 `git diff --no-index bundle/arquivos/research/ferramentas/propriedade.js outbox/codigo/propriedade-corrigido.js`:
-fora do cabecalho, **um bloco**. A paridade
+fora do cabecalho e do bloco `require.main` final (nota acima), **um bloco**. A paridade
 
 ```js
 if (Boolean(record.origem_legada) !== Boolean(record.hash_legado)) { issues.push(`... devem ser declarados juntos`); }

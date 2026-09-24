@@ -1,16 +1,21 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-24T00:15:25.656Z",
-  "token": "91c94211-d8a0-4366-9bc3-bfd5993ae627",
+  "servida_em": "2026-09-24T20:45:20.727Z",
+  "token": "bd355eaf-ffd8-46ee-8eee-b9ee1562bb4f",
   "ordem": {
-    "tarefa": "T-187",
-    "titulo": "corrigir a secao Resultado esperado e obtido do dossie de C-074 (RC-T-126 achados 5 e 6)",
+    "tarefa": "T-186",
+    "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-187",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "pasta": "research/tarefas/T-186",
+    "estado_atual": "executando",
+    "proximo_estado": null,
+    "tentativas_sem_progresso": [
+      "agente-3",
+      "agente-4"
+    ],
+    "tentativas_sem_progresso_total": 2,
+    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -24,61 +29,26 @@
         "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
         "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-764",
+        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
+        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-766",
+        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
+        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-768",
+        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
+        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
-  "recusadas": [
-    {
-      "id": "T-192",
-      "motivo": "veredito em curso por agente-3 ate 2026-09-24T01:14:56.347Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-185",
-      "motivo": "veredito em curso por agente-4 ate 2026-09-24T01:14:50.505Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-184",
-      "motivo": "agente-1 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
-    },
-    {
-      "id": "T-186",
-      "motivo": "lease viva ate 2026-09-24T04:06:44.007Z (owner agente-2)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-072",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-082",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-105",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-140",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-153",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-179",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    }
-  ]
+  "recusadas": []
 }

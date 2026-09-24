@@ -18,9 +18,10 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-const copia = path.resolve(process.argv[2] || "");
-const { validateResearch } = require(path.join(copia, "research", "ferramentas", "validar.js"));
-const { createHistory } = require(path.join(copia, "research", "ferramentas", "historico.js"));
+// A copia isolada vem do argumento; quem importa o modulo pode trocar por COPIA_ISOLADA.
+const copia = () => path.resolve(process.env.COPIA_ISOLADA || process.argv[2] || "");
+const validateResearch = (root) => require(path.join(copia(), "research", "ferramentas", "validar.js")).validateResearch(root);
+const createHistory = (...a) => require(path.join(copia(), "research", "ferramentas", "historico.js")).createHistory(...a);
 
 const CAB = ["---", "id: MIG-PROPRIEDADE", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
   "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "",
@@ -61,7 +62,11 @@ function c999(fase) {
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 }
 
-const saida = [];
-for (const fase of ["preparada", "validada", "migrada"]) saida.push(tstProva(fase));
-for (const fase of ["validada", "migrada"]) saida.push(c999(fase));
-console.log(JSON.stringify(saida, null, 2));
+module.exports = { tstProva, c999 };
+
+if (require.main === module) {
+  const saida = [];
+  for (const fase of ["preparada", "validada", "migrada"]) saida.push(tstProva(fase));
+  for (const fase of ["validada", "migrada"]) saida.push(c999(fase));
+  console.log(JSON.stringify(saida, null, 2));
+}

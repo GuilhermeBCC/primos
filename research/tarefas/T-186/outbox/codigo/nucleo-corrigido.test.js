@@ -819,3 +819,6 @@ test("caminho GRAVADO aponta para a raiz duravel; caminho LIDO aponta para a rai
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+// Interface reutilizavel (portao CODIGO_SEM_INTERFACE da outbox): o helper de fixture de T-186.
+module.exports = { ORIGEM_FIXTURE, origemLegadaDeFixture };

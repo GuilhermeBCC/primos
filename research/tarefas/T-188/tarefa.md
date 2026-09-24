@@ -11,7 +11,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o conserto apagar o registro de que a corrida de 2026-08-31 aconteceu (versao v001-9d1da09bef44, data e comando usado), falha, pela mesma razao do criterio de morte de T-137: remover apagaria o registro de que a corrida aconteceu
 criado_em: 2026-09-11T20:45:19.861Z
-atualizado_em: 2026-09-24T00:18:29.160Z
+atualizado_em: 2026-09-24T20:45:57.750Z
 ---
 
 # T-188 — corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074

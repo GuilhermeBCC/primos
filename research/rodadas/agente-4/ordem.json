@@ -1,46 +1,55 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-24T00:19:05.957Z",
-  "token": "25edd94a-9132-4419-a122-1e25f8ce2244",
+  "servida_em": "2026-09-24T20:45:59.151Z",
+  "token": "7f3c9ce6-8a41-4f74-adfd-005fa6e4533f",
   "ordem": {
-    "tarefa": "T-189",
-    "titulo": "freio no degrau 13 com contador independente do parecer, porque condicional e filtros herdados (OP-581, achados 1 a 4)",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-189",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "tarefa": "T-188",
+    "lab": "LAB-RAMSEY-PALEY-CLIQUE",
+    "titulo": "gerar subator para T-188, sem ator elegivel em 'montando_contexto'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-188",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a estao barrados por separacao em 'montando_contexto' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-4-a --tarefa T-188 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-4-a",
     "ator": "agente-4",
     "oportunidades": [
       {
-        "id": "OP-761",
-        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
-        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "id": "OP-767",
+        "arquivo": "research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert.md",
+        "titulo": "T-188: subator alocado por escalada foi recusado pelo despertar com --tarefa",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-764",
+        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
+        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-763",
-        "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
-        "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
+        "id": "OP-766",
+        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
+        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-768",
+        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
+        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
+        "porque": "papel_alvo declarado"
       }
     ]
   },
   "recusadas": [
     {
       "id": "T-186",
-      "motivo": "lease viva ate 2026-09-24T04:06:44.007Z (owner agente-2)"
+      "motivo": "lease viva ate 2026-09-25T00:45:31.970Z (owner agente-2)"
     },
     {
       "id": "T-187",
-      "motivo": "lease viva ate 2026-09-24T04:19:03.042Z (owner agente-1)"
+      "motivo": "lease viva ate 2026-09-25T00:45:33.887Z (owner agente-1)"
     },
     {
       "id": "RC-T-155",
@@ -56,7 +65,7 @@
     },
     {
       "id": "T-188",
-      "motivo": "montagem em curso por agente-3 desde 2026-09-24T00:18:29.160Z; agente-4 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
+      "motivo": "agente-4, agente-1, codex-ator-a, codex-ator-b, codex-ator-c, codex-ator-d, agente-5, sub-agente-5-a foram barrados por separacao em 'montando_contexto': sem ator elegivel (esgotamento)"
     }
   ]
 }

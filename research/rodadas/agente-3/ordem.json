@@ -1,18 +1,25 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-24T00:18:13.875Z",
-  "token": "591e3ec9-67c9-474e-a32e-c090fe4372b7",
+  "servida_em": "2026-09-24T20:45:58.834Z",
+  "token": "0afd51df-cbf3-42dc-8163-24fe0c03a351",
   "ordem": {
     "tarefa": "T-188",
     "titulo": "corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-188",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "retomada_montagem_em": "2026-09-24T20:45:57.750Z",
+    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-767",
+        "arquivo": "research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert.md",
+        "titulo": "T-188: subator alocado por escalada foi recusado pelo despertar com --tarefa",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-761",
         "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
@@ -24,17 +31,35 @@
         "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
         "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-764",
+        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
+        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-766",
+        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
+        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-768",
+        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
+        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
   "recusadas": [
     {
-      "id": "T-184",
-      "motivo": "veredito em curso por agente-4 ate 2026-09-24T01:17:04.264Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "T-186",
+      "motivo": "lease viva ate 2026-09-25T00:45:31.970Z (owner agente-2)"
     },
     {
-      "id": "T-186",
-      "motivo": "lease viva ate 2026-09-24T04:06:44.007Z (owner agente-2)"
+      "id": "T-187",
+      "motivo": "lease viva ate 2026-09-25T00:45:33.887Z (owner agente-1)"
     },
     {
       "id": "RC-T-155",
@@ -75,10 +100,6 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-187",
-      "motivo": "montagem em curso por agente-1 desde 2026-09-24T00:16:06.977Z; agente-3 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

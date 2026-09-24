@@ -1,0 +1,39 @@
+{
+  "ator": "sub-agente-3-u",
+  "servida_em": "2026-09-24T00:05:32.865Z",
+  "reserva_pendente": {
+    "tarefa": "T-182",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-09-24T00:35:32.865Z"
+  },
+  "ordem": {
+    "tarefa": "T-182",
+    "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit…",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-182",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "ator": "sub-agente-3-u",
+    "oportunidades": [
+      {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-182/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-182 --ator <voce>' antes de revisar."
+    }
+  },
+  "recusadas": [
+    {
+      "id": "T-182",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-182/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-182 --ator <voce>' antes de revisar."
+    }
+  ]
+}

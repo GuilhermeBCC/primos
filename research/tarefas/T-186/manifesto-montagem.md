@@ -49,7 +49,7 @@ as duas colunas reprova so por causa da mudanca.
 - `research/migracao/propriedade.log.md` — historico do ledger, para explicar qualquer diferenca de contagem
   contra os 635 de `RES-T-136`;
 - `research/testes/nucleo.test.js` — contem as duas fixtures com colunas vazias citadas pela proposta
-  (linhas 258 e 316 no instante da montagem, `grep -n "preparada | *||migrada | *|" research/testes/*.js` → `nucleo.test.js:258` e `nucleo.test.js:316`) e o caso `validateOwnership` da linha 119;
+  (linhas 258 e 316 no instante da montagem, busca de linha de tabela com as duas colunas vazias em `research/testes/*.js` → so `nucleo.test.js:258` e `nucleo.test.js:316`) e o caso `validateOwnership` da linha 119;
 - `research/testes/operacao.test.js` — contem a fixture de propriedade de `montar-contexto` (~linha 258),
   o caso `OP-417` (~linha 4481, registro com `origem_legada: ""` e `hash_legado: ""` que espera erro de fase)
   e os testes de `recertificar`/`Z-073`;

@@ -705,6 +705,39 @@ test("OP-120 e OP-465: wikilink em codigo literal nao e resolvido", () => {
   }
 });
 
+// OP-755 (T-192): evento de tarefa e historico `.log.md` sao append-only. Um wikilink quebrado
+// ali nao tem canal de correcao — reescrever o arquivo e proibido —, e em 2026-09-23 isso deixou
+// o preflight vermelho para sempre com 5 falso-positivos. A isencao vale so para esses dois
+// portadores: o mesmo link quebrado em documento comum continua acusado.
+test("OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "wiki-append-only-"));
+  try {
+    const cabecalho = (id, tipo) => [
+      "---", `id: ${id}`, `tipo_documento: ${tipo}`, "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "criado_em: 2026-09-23", "atualizado_em: 2026-09-23", "---", "",
+    ];
+    const escrever = (rel, linhas) => {
+      const alvo = path.join(root, ...rel.split("/"));
+      fs.mkdirSync(path.dirname(alvo), { recursive: true });
+      fs.writeFileSync(alvo, linhas.join("\n"));
+    };
+    escrever("research/comum.md", [...cabecalho("DOC-COMUM", "governanca.protocolo"),
+      "Link real: [[nao-existe-comum]].", ""]);
+    escrever("research/tarefas/T-999/eventos/000001-tarefa-criada.md", [...cabecalho("EV-999-1", "operacao.evento"),
+      "Motivo cita [[nao-existe-evento]] sem crase.", ""]);
+    escrever("research/oportunidades/OP-999-teste.log.md", [...cabecalho("HIST-OP-999", "governanca.historico"),
+      "Motivo cita [[nao-existe-log]] sem crase.", ""]);
+    const acusados = validateResearch(root).issues
+      .filter((issue) => issue.includes("Wikilink nao resolvido"))
+      .map((issue) => issue.match(/\[\[.*?\]\]/)[0])
+      .sort();
+    assert.deepEqual(acusados, ["[[nao-existe-comum]]"],
+      "so o documento comum pode ser acusado: " + JSON.stringify(acusados));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 // A armadilha de sequenciamento, medida por revisao adversarial em 2026-08-26: `relativoLegado`
 // devolvia `legacy/...` enquanto a pasta existisse, e `migrar.js` grava esse valor em
 // `origem_legada` no manifesto. Um `prepare-claim` rodado ANTES da exclusao plantava linha que

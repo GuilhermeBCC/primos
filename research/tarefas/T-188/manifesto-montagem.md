@@ -1,17 +1,17 @@
 ---
-id: montagem:T-188:876db7e9-b7ea-4bd1-8060-5e318c5cbc32
+id: montagem:T-188:c542e8de-3a89-4025-a2d6-0419f6746a54
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
-criado_em: 2026-09-23
-atualizado_em: 2026-09-23
+criado_em: 2026-09-24
+atualizado_em: 2026-09-24
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-188
 papel: agente-cientifico
-tarefa_sha256: eadf3d1e8e9a5693c986f5ffa99d6c3654231b4593f05594864506bb40b8eb5e
+tarefa_sha256: ad2d2329c3acb446c07d62fed28ad255a1f851c12893cb9187ac23ec1383d160
 tarefa_contrato_sha256: 22c7e10bd368a7ef1220336b9b9f1759ceb06af56737f56c801786f0c35f84e6
-outbox: [resultado.md]
-outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
+outbox: [resultado.md, propostas.md, dossie/evidencia.md]
+outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
 ---
 
 # Plano automático de contexto — T-188

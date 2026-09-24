@@ -233,6 +233,13 @@ function validateDeliveryReady(directory, id, options = {}) {
   // `options.codigoAnterior` vem vazio sempre que isto NAO e reentrega (primeira entrega) ou a
   // devolucao gravada e anterior a esta guarda: nesses casos nao ha o que comparar e o portao
   // roda cheio, sem excecao, para TODO arquivo.
+  //
+  // OP-716 (T-194): `devolvida` nao e o unico caminho de volta. Tarefa que volta por BLOQUEIO
+  // (T-092: `em_conformidade -> bloqueada -> contexto_pendente`) nao tinha fotografia nenhuma e
+  // o portao rodava cheio sobre `.js` que ela mesma ja tinha entregue. Por isso a fotografia
+  // passou a ser gravada tambem em `resultado_entregue`, e quem chama passa aqui a do ULTIMO
+  // `resultado_entregue` quando nao ha devolucao pendente (`fotografiaDeReferencia`). Primeira
+  // entrega continua sem fotografia; `resultado_entregue` gravado antes de OP-716 tambem.
   const codigoAnterior = parsePares(options.codigoAnterior);
   const codigo = path.join(directory, "outbox", "codigo");
   if (fs.existsSync(codigo)) {
@@ -315,7 +322,8 @@ function parsePares(fotografia) {
 // `devolvida`, e o que permite ao portao saber QUAL `.js` e byte-identico ao que esta MESMA
 // tarefa ja tinha na ultima vez que entrou em `resultado_entregue` — so esse pode pular a
 // exigencia de interface. Gravada no evento de `devolvida` (a fotografia mais recente antes da
-// reentrega), igual `manifestoMarkdownOutbox`.
+// reentrega), igual `manifestoMarkdownOutbox`, e desde OP-716 tambem no de `resultado_entregue`
+// (o que ali esta passou pelo portao ou herdou a isencao), para a volta por bloqueio.
 function manifestoCodigoOutbox(directory) {
   const base = path.join(directory, "outbox", "codigo");
   if (!fs.existsSync(base)) return "";
@@ -360,6 +368,23 @@ function devolucaoPendente(eventos) {
     if (destino === "resultado_entregue") return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
   }
   return null;
+}
+
+// OP-716: a fotografia de `outbox/codigo` contra a qual a reentrega e comparada. Com devolucao
+// pendente, e a dela (OP-571, a mais recente). Sem devolucao pendente -- a volta foi por
+// bloqueio ou qualquer outro caminho --, e a do ULTIMO `resultado_entregue`, e so dele: se esse
+// evento nao gravou fotografia (anterior a OP-716), nao se procura outra mais antiga, porque o
+// que esta pinado e o que a tarefa entregou por ultimo. Sem `resultado_entregue` anterior
+// (primeira entrega) devolve vazio e o portao roda cheio.
+function fotografiaDeReferencia(eventos, devolucao) {
+  if (devolucao?.payload?.outbox_codigo_sha256) return devolucao.payload.outbox_codigo_sha256;
+  for (let i = eventos.length - 1; i >= 0; i -= 1) {
+    const evento = eventos[i];
+    if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === "resultado_entregue") {
+      return evento.payload.outbox_codigo_sha256 || "";
+    }
+  }
+  return "";
 }
 
 // Mesma ancora de `raizAbsoluta`, um nivel acima: `research/tarefas` -> `research/oportunidades`.
@@ -1198,7 +1223,11 @@ async function transitionTask(root, id, status, options = {}) {
     const devolucaoAntesDaEntrega = status === "resultado_entregue" && previous === "executando"
       ? devolucaoPendente(current.events)
       : null;
-    if (status === "resultado_entregue") validateDeliveryReady(directory, id, { codigoAnterior: devolucaoAntesDaEntrega?.payload?.outbox_codigo_sha256 });
+    // OP-716: sem devolucao pendente, a referencia e a fotografia do ultimo `resultado_entregue`.
+    const codigoAnterior = status === "resultado_entregue" && previous === "executando"
+      ? fotografiaDeReferencia(current.events, devolucaoAntesDaEntrega)
+      : "";
+    if (status === "resultado_entregue") validateDeliveryReady(directory, id, { codigoAnterior });
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
     // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
     // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
@@ -1329,7 +1358,8 @@ async function transitionTask(root, id, status, options = {}) {
     // `"[object Object]"` no round-trip -- o hash recalculado divergiria do gravado e TODA
     // devolucao sem `.js` em outbox/codigo (a maioria) passaria a responder EVENT_CHAIN_CORRUPT.
     // Omitir a chave quando nao ha nada a comparar evita a linha vazia por completo.
-    const outboxCodigoSha256 = status === "devolvida" ? manifestoCodigoOutbox(directory) : "";
+    // OP-716: tambem em `resultado_entregue`, para a reentrega que volta sem passar por `devolvida`.
+    const outboxCodigoSha256 = status === "devolvida" || status === "resultado_entregue" ? manifestoCodigoOutbox(directory) : "";
     const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;

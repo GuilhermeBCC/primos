@@ -3042,6 +3042,90 @@ test("OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM
   assert.equal(hashFile(js), sha256(Buffer.from(semInterface)), "o .js sem interface saiu intocado da reentrega");
 });
 
+// OP-716 (T-194): a isencao de OP-571 acima so conhecia a fotografia gravada em `devolvida`.
+// Tarefa que volta a `executando` por BLOQUEIO (caso real: T-092, `em_conformidade -> bloqueada
+// -> contexto_pendente`) nao passa por `devolvida`, e o portao rodava cheio sobre `.js` que a
+// propria tarefa ja tinha entregue e pinado por sha256. A fotografia de referencia passa a ser
+// tambem a do ULTIMO `resultado_entregue`, gravada agora nesse evento. Ordem das asercoes: as que
+// barram primeiro, e a que passa por ultimo -- rodado contra `tarefas.js` sem o conserto, o teste
+// cai exatamente na reentrega byte-identica, com CODIGO_SEM_INTERFACE.
+test("OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao do ultimo resultado_entregue", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-716", dir = path.join(root, id);
+  await entregar(root, id, "reentrega depois de bloqueio sobre codigo congelado", "exec-A", { somenteContexto: true });
+  fs.mkdirSync(path.join(dir, "outbox", "codigo"), { recursive: true });
+  const js = path.join(dir, "outbox", "codigo", "medir.js");
+  const novo = path.join(dir, "outbox", "codigo", "novo.js");
+  const comInterface = "function medir() { return 1; }\nmodule.exports = { medir };\nif (require.main === module) medir();\n";
+  const semInterface = "function medir() { return 1; }\nmedir();\n";
+  const resultado = path.join(dir, "outbox", "resultado.md");
+
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: "exec-A" });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+
+  // (1) Primeira entrega: nao ha `resultado_entregue` anterior, entao nao ha fotografia e o
+  // portao roda cheio. Regressao negativa: o conserto nao pode abrir a primeira entrega.
+  fs.writeFileSync(js, semInterface);
+  await assert.rejects(
+    () => transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "primeira entrega sem interface" }),
+    (e) => e.code === "CODIGO_SEM_INTERFACE" && /exportar/.test(e.message),
+  );
+
+  // A rota ate um `resultado_entregue` com `.js` sem interface e a mesma de OP-571: entrega com
+  // interface, e o byte historico escrito antes de `devolvida` (proxy do codigo anterior ao
+  // portao, justificado no teste de OP-571). A reentrega depois da devolucao e o
+  // `resultado_entregue` cuja fotografia a volta por bloqueio vai precisar.
+  fs.writeFileSync(js, comInterface);
+  await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "entrega original, com interface" });
+  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: "critico-B" });
+  escreverParecer(raiz, id, { severidade: "maior" });
+  await transitionTask(root, id, "em_conformidade", { reason: "merito julgado", ator: "critico-B" });
+  fs.writeFileSync(js, semInterface);
+  await transitionTask(root, id, "devolvida", { reason: "defeito de texto: total errado em resultado.md", ator: "integrador-C" });
+  const t1 = await transitionTask(root, id, "reivindicada", { reason: "retomando", ator: "exec-A", claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: t1.claimLease.token });
+  fs.writeFileSync(resultado, "resultado com o total corrigido");
+  await transitionTask(root, id, "resultado_entregue", { reason: "reentrega: so o texto foi consertado", claimToken: t1.claimLease.token, ator: "exec-A" });
+
+  // A volta por BLOQUEIO, e nao por `devolvida` -- o caminho que OP-571 deixou de fora.
+  await transitionTask(root, id, "em_revisao", { reason: "segunda revisao", ator: "critico-B" });
+  await transitionTask(root, id, "bloqueada", { reason: "rito sem ator elegivel", ator: "critico-B", oportunidade: "OP-716" });
+  await transitionTask(root, id, "contexto_pendente", { reason: "bloqueio caiu", ator: "diretor-D" });
+  await transitionTask(root, id, "montando_contexto", { ator: "exec-A" });
+  await transitionTask(root, id, "contexto_pronto", { ator: "exec-A" });
+  const t2 = await transitionTask(root, id, "reivindicada", { reason: "retomando depois do bloqueio", ator: "exec-A", claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: t2.claimLease.token });
+  fs.writeFileSync(resultado, "resultado da terceira volta");
+
+  // (3, sonda) Primeiro o caso que o conserto abre, por --dry-run (que exerce o mesmo portao sem
+  // gravar): e AQUI que `tarefas.js` sem o conserto cai, com CODIGO_SEM_INTERFACE em medir.js.
+  fs.writeFileSync(js, semInterface);
+  const sonda = await transitionTask(root, id, "resultado_entregue", { reason: "sonda da reentrega byte-identica", claimToken: t2.claimLease.token, ator: "exec-A", dryRun: true });
+  assert.equal(sonda.ok, true);
+
+  // (2a) `.js` ALTERADO desde o ultimo `resultado_entregue`: o sha256 nao bate, nao ha isencao.
+  fs.writeFileSync(js, "function medir() { return 2; }\nmedir();\n");
+  await assert.rejects(
+    () => transitionTask(root, id, "resultado_entregue", { reason: "reentrega com .js alterado", claimToken: t2.claimLease.token, ator: "exec-A" }),
+    (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message),
+  );
+  // (2b) `.js` NOVO, que nenhum `resultado_entregue` desta tarefa fotografou: portao cheio.
+  fs.writeFileSync(js, semInterface);
+  fs.writeFileSync(novo, "function outro() {}\noutro();\n");
+  await assert.rejects(
+    () => transitionTask(root, id, "resultado_entregue", { reason: "reentrega com .js novo sem interface", claimToken: t2.claimLease.token, ator: "exec-A" }),
+    (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message),
+  );
+  fs.unlinkSync(novo);
+
+  // (3) O `.js` BYTE-IDENTICO ao do ultimo `resultado_entregue` passa sem ser reescrito.
+  const entrega = await transitionTask(root, id, "resultado_entregue", { reason: "reentrega depois do bloqueio, .js intocado", claimToken: t2.claimLease.token, ator: "exec-A" });
+  assert.equal(readTask(root, id).state.status, "resultado_entregue");
+  assert.equal(hashFile(js), sha256(Buffer.from(semInterface)), "o .js sem interface saiu intocado da reentrega");
+  // A fotografia e gravada no proprio `resultado_entregue` e sobrevive ao round-trip pelo disco.
+  assert.equal(entrega.event.payload.outbox_codigo_sha256, `medir.js=${sha256(Buffer.from(semInterface))}`);
+  assert.equal(readTask(root, id).events.at(-1).payload.outbox_codigo_sha256, entrega.event.payload.outbox_codigo_sha256);
+});
+
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {
   const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-recorte-"));

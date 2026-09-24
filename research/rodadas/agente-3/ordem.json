@@ -1,41 +1,26 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-24T20:45:58.834Z",
-  "token": "0afd51df-cbf3-42dc-8163-24fe0c03a351",
+  "servida_em": "2026-09-24T20:54:43.604Z",
+  "reserva_pendente": {
+    "tarefa": "T-186",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-09-24T21:24:43.604Z"
+  },
   "ordem": {
-    "tarefa": "T-188",
-    "titulo": "corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-188",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "retomada_montagem_em": "2026-09-24T20:45:57.750Z",
-    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
+    "tarefa": "T-186",
+    "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-186",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-767",
-        "arquivo": "research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert.md",
-        "titulo": "T-188: subator alocado por escalada foi recusado pelo despertar com --tarefa",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-761",
-        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
-        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-763",
-        "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
-        "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-764",
-        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
-        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -49,57 +34,24 @@
         "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
         "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-769",
+        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
+        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "3 proposta(s) sem decisao em research/tarefas/T-186/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-186 --ator <voce>' antes de revisar."
+    }
   },
   "recusadas": [
     {
       "id": "T-186",
-      "motivo": "lease viva ate 2026-09-25T00:45:31.970Z (owner agente-2)"
-    },
-    {
-      "id": "T-187",
-      "motivo": "lease viva ate 2026-09-25T00:45:33.887Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-080",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-089",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-112",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-132",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-133",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-155",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-157",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 3 proposta(s) sem decisao em research/tarefas/T-186/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-186 --ator <voce>' antes de revisar."
     }
   ]
 }

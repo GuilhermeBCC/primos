@@ -1,18 +1,14 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-24T20:54:06.787Z",
-  "reserva_pendente": {
-    "tarefa": "T-188",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-24T21:24:06.787Z"
-  },
+  "servida_em": "2026-09-24T20:55:24.119Z",
+  "token": "98bad94c-5d60-4c76-b71f-d637bf1e9d85",
   "ordem": {
     "tarefa": "T-188",
     "titulo": "corrigir o paragrafo Como regenerar a corrida do harness do dossie de C-074",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-188",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-2",
@@ -41,21 +37,7 @@
         "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-188/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-188 --ator <voce>' antes de revisar."
-    }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-186",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-188",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-188/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-188 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

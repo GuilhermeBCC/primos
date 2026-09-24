@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-23
-atualizado_em: 2026-09-23
+criado_em: 2026-09-24
+atualizado_em: 2026-09-24
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-080 | `propriedade.js` | suite em HEAD 5bae0982 reprova 3 testes numa copia limpa (T-174 E3.7, T-174 E3.8, OP-755), independentes de propriedade.js |
 
 ## Fechadas: 79
 

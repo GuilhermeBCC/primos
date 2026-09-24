@@ -1,7 +1,7 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-23T23:57:17.950Z",
-  "token": "d26ae489-13a7-466b-b602-23d32ec83b0a",
+  "servida_em": "2026-09-24T00:10:19.079Z",
+  "token": "4a9bebaf-9bb5-49f1-a4c9-5cd791e881fb",
   "ordem": {
     "tarefa": "T-174",
     "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global",
@@ -10,6 +10,11 @@
     "pasta": "research/tarefas/T-174",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
+    "tentativas_sem_progresso": [
+      "agente-4",
+      "agente-1"
+    ],
+    "tentativas_sem_progresso_total": 2,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-4",
     "oportunidades": [
@@ -20,19 +25,20 @@
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
         "id": "OP-692",
         "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
         "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "50bbfed4-947e-4e3b-a3ac-3916019f4a32",
-    "lease_veredito_expira_em": "2026-09-24T00:57:17.944Z"
+    "lease_veredito_token": "1e816191-4559-4a51-bcbf-5c9255327b0d",
+    "lease_veredito_expira_em": "2026-09-24T01:10:19.076Z"
   },
-  "recusadas": [
-    {
-      "id": "T-184",
-      "motivo": "agente-4 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_devolucao; aguarda executor ou outro ator"
-    }
-  ]
+  "recusadas": []
 }

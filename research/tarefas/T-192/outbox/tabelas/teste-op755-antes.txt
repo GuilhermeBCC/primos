@@ -1,0 +1,35 @@
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e (208.0822ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.8107
+
+✖ failing tests:
+
+test at research\testes\nucleo.test.js:712:1
+✖ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e (208.0822ms)
+  AssertionError [ERR_ASSERTION]: so o documento comum pode ser acusado: ["[[nao-existe-comum]]","[[nao-existe-evento]]","[[nao-existe-log]]"]
+  + actual - expected
+  
+    [
+      '[[nao-existe-comum]]',
+  +   '[[nao-existe-evento]]',
+  +   '[[nao-existe-log]]'
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\nucleo.test.js:734:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[[nao-existe-comum]]', '[[nao-existe-evento]]', '[[nao-existe-log]]' ],
+    expected: [ '[[nao-existe-comum]]' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

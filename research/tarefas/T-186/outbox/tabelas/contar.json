@@ -1,0 +1,40 @@
+{
+  "ledger_sha256": "00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6",
+  "cabecalho": [
+    "entidade",
+    "origem_atual",
+    "destino",
+    "fase",
+    "origem_legada",
+    "hash_legado",
+    "atualizado_em",
+    "line"
+  ],
+  "linhas_de_dados": 635,
+  "com_alguma_das_duas_colunas": 635,
+  "com_origem_e_hash": 635,
+  "com_so_uma": 0,
+  "origens_distintas": 547,
+  "hashes_distintos": 537,
+  "origens_citadas_por_mais_de_uma_linha": 1,
+  "linhas_nessas_origens": 89,
+  "por_fase": {
+    "preparada": {
+      "linhas": 261,
+      "com_origem_e_hash": 261,
+      "sem_nenhuma": 0
+    },
+    "validada": {
+      "linhas": 374,
+      "com_origem_e_hash": 374,
+      "sem_nenhuma": 0
+    }
+  },
+  "origens_por_raiz": {
+    "fontes-legadas": 547
+  },
+  "origens_por_extensao": {
+    ".md": 547
+  },
+  "sem_nenhuma_das_duas": 0
+}

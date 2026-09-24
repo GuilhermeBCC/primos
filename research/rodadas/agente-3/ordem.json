@@ -1,26 +1,45 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-24T00:05:03.176Z",
-  "token": "a4f6d6f7-6327-457a-a361-ae1033082549",
+  "servida_em": "2026-09-24T00:10:11.138Z",
+  "token": "beed98f1-0707-4d17-858c-b74bf83fcb34",
   "ordem": {
-    "tarefa": "T-182",
+    "tarefa": "T-174",
     "lab": null,
-    "titulo": "gerar subator para T-182, sem ator elegivel em 'resultado_entregue'",
+    "titulo": "gerar subator para T-174, sem ator elegivel em 'em_conformidade'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-182",
-    "estado_atual": "resultado_entregue",
+    "pasta": "research/tarefas/T-174",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-3, agente-1 estao barrados por separacao em 'resultado_entregue' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-u --tarefa T-182 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-3-u",
+    "porque": "agente-2, agente-3 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-v --tarefa T-174 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-3-v",
     "ator": "agente-3",
-    "oportunidades": []
+    "oportunidades": [
+      {
+        "id": "OP-761",
+        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
+        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
   "recusadas": [
     {
-      "id": "T-182",
-      "motivo": "agente-3, agente-1 foram barrados por separacao em 'resultado_entregue': sem ator elegivel (esgotamento)"
+      "id": "T-174",
+      "motivo": "agente-2, agente-3 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
     }
   ]
 }

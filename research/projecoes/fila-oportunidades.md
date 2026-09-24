@@ -12,7 +12,7 @@ atualizado_em: 2026-09-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 760.
+Total: 761.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -27,6 +27,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-692 | `pesquisa` | aberta | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-761 | `defeito` | aberta | — | RC-T-174-r2 (agente-2, 2026-09-23) | 2026-09-23 | [[research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-]] |
 | OP-762 | `defeito` | aberta | — | T-174 (despertar de agente-4, 2026-09-23T23:57Z) | 2026-09-23 | [[research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com]] |
+| OP-763 | `defeito` | aberta | — | T-182 (proposta 2 do executor, confirmada por sub-agente-3-u, revisor-critico) | 2026-09-23 | [[research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li]] |
 
 ## Aceitas
 

@@ -527,6 +527,14 @@ function validateLinksAndBlocks(files, projectRoot, issues, isentos) {
   }
   for (const [file, parsed] of parsedFiles) {
     const label = path.relative(projectRoot, file).replace(/\\/g, "/");
+    // OP-755 (T-192): arquivo append-only nao tem canal de correcao. Evento de tarefa
+    // (research/tarefas/*/eventos/**) e historico `.log.md` nao se reescrevem, entao um wikilink
+    // quebrado gravado ali deixava o preflight vermelho para sempre — medido em 2026-09-23:
+    // 5 erros, todos o texto literal de exemplo da sintaxe, sem crase, em T-179/eventos/000004,
+    // OP-755.log.md (2), Z-076.log.md e Z-077.log.md. So a RESOLUCAO de wikilink e pulada; a
+    // varredura de block ID duplicado acima continua valendo para eles. Custo declarado: o unico
+    // wikilink real medido em `.log.md` (OP-001-120-causas-raiz.log.md) deixa de ser conferido.
+    if (label.endsWith(".log.md") || /^research\/tarefas\/[^/]+\/eventos\//.test(label)) continue;
     const bodyWithCodeMasked = maskMarkdownCode(parsed.body);
     for (const match of bodyWithCodeMasked.matchAll(/\[\[([^\]|#]+)?(?:#(\^[^\]|]+|[^\]|]+))?(?:\|[^\]]+)?\]\]/g)) {
       const [, rawTarget = "", anchor = ""] = match;

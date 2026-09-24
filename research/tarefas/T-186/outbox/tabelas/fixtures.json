@@ -1,0 +1,139 @@
+{
+  "linhas": [
+    {
+      "fase": "legado",
+      "combo": "as duas (controle positivo)",
+      "congelado": "ACEITA",
+      "corrigido": "ACEITA",
+      "issues_congelado": "",
+      "issues_corrigido": ""
+    },
+    {
+      "fase": "legado",
+      "combo": "sem as duas",
+      "congelado": "ACEITA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "",
+      "issues_corrigido": "fixture:3: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase legado)"
+    },
+    {
+      "fase": "legado",
+      "combo": "so origem_legada",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase legado)"
+    },
+    {
+      "fase": "legado",
+      "combo": "so hash_legado",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: origem_legada ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase legado)"
+    },
+    {
+      "fase": "preparada",
+      "combo": "as duas (controle positivo)",
+      "congelado": "ACEITA",
+      "corrigido": "ACEITA",
+      "issues_congelado": "",
+      "issues_corrigido": ""
+    },
+    {
+      "fase": "preparada",
+      "combo": "sem as duas",
+      "congelado": "ACEITA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "",
+      "issues_corrigido": "fixture:3: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+    },
+    {
+      "fase": "preparada",
+      "combo": "so origem_legada",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+    },
+    {
+      "fase": "preparada",
+      "combo": "so hash_legado",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: origem_legada ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+    },
+    {
+      "fase": "validada",
+      "combo": "as duas (controle positivo)",
+      "congelado": "ACEITA",
+      "corrigido": "ACEITA",
+      "issues_congelado": "",
+      "issues_corrigido": ""
+    },
+    {
+      "fase": "validada",
+      "combo": "sem as duas",
+      "congelado": "ACEITA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "",
+      "issues_corrigido": "fixture:3: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase validada)"
+    },
+    {
+      "fase": "validada",
+      "combo": "so origem_legada",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase validada)"
+    },
+    {
+      "fase": "validada",
+      "combo": "so hash_legado",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: origem_legada ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase validada)"
+    },
+    {
+      "fase": "migrada",
+      "combo": "as duas (controle positivo)",
+      "congelado": "ACEITA",
+      "corrigido": "ACEITA",
+      "issues_congelado": "",
+      "issues_corrigido": ""
+    },
+    {
+      "fase": "migrada",
+      "combo": "sem as duas",
+      "congelado": "ACEITA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "",
+      "issues_corrigido": "fixture:3: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase migrada)"
+    },
+    {
+      "fase": "migrada",
+      "combo": "so origem_legada",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase migrada)"
+    },
+    {
+      "fase": "migrada",
+      "combo": "so hash_legado",
+      "congelado": "RECUSA",
+      "corrigido": "RECUSA",
+      "issues_congelado": "fixture:3: origem_legada e hash_legado devem ser declarados juntos",
+      "issues_corrigido": "fixture:3: origem_legada ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase migrada)"
+    }
+  ],
+  "ramo2": {
+    "casos": 3,
+    "aceitos_pelo_congelado": 3,
+    "recusados_pelo_corrigido": 3,
+    "teste_exercita_o_portao": true
+  },
+  "controles_positivos_aceitos_nos_dois": true
+}

@@ -1,39 +1,31 @@
 {
   "ator": "sub-agente-3-u",
-  "servida_em": "2026-09-24T00:05:32.865Z",
-  "reserva_pendente": {
-    "tarefa": "T-182",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-24T00:35:32.865Z"
-  },
+  "servida_em": "2026-09-24T00:07:08.554Z",
+  "token": "89faf3c8-7b6c-4c59-8e15-33be7d1b851e",
   "ordem": {
     "tarefa": "T-182",
     "titulo": "reexecutar np_cm_transition.cpp de C-020 a partir do fonte recuperado do git e dizer qual das duas tabelas de K_crit…",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-182",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "sub-agente-3-u",
     "oportunidades": [
+      {
+        "id": "OP-763",
+        "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
+        "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-762",
         "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
         "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-182/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-182 --ator <voce>' antes de revisar."
-    }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-182",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-182/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-182 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

@@ -1,26 +1,25 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-24T00:05:29.083Z",
-  "token": "45d4fba5-3fe4-46e3-a1f8-cf1271abc159",
+  "servida_em": "2026-09-24T00:10:06.415Z",
+  "token": "18d5c510-ae44-4efd-9660-76c29e207623",
   "ordem": {
-    "tarefa": "T-182",
-    "lab": null,
-    "titulo": "gerar subator para T-182, sem ator elegivel em 'resultado_entregue'",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-182",
-    "estado_atual": "resultado_entregue",
-    "proximo_estado": null,
-    "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-3, agente-1 estao barrados por separacao em 'resultado_entregue' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-1-aq --tarefa T-182 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-1-aq",
+    "tarefa": "T-192",
+    "titulo": "isentar eventos e .log.md da verificacao de wikilink em validar.js (OP-755)",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-192",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-1",
-    "oportunidades": []
+    "oportunidades": [
+      {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-182",
-      "motivo": "agente-3, agente-1 foram barrados por separacao em 'resultado_entregue': sem ator elegivel (esgotamento)"
-    }
-  ]
+  "recusadas": []
 }

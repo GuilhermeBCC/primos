@@ -1,29 +1,40 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-23T23:54:33.568Z",
-  "token": "6ad47efc-f615-4162-89cc-a49b4e0793a1",
+  "servida_em": "2026-09-24T00:04:03.541Z",
+  "token": "68253d27-67e4-4246-9d80-ed7d563cc711",
   "ordem": {
-    "tarefa": "T-185",
-    "titulo": "contar em EVENTOS da cadeia congelada quantas remocoes de um unico evento invertem algum veredito de `POS_A` ou `POS_Q`",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-185",
-    "estado_atual": "em_revisao",
+    "tarefa": "T-184",
+    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-184",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-3",
-    "oportunidades": [],
-    "lease_veredito_token": "24394363-ff71-4c46-8e0a-671b7961ce3f",
-    "lease_veredito_expira_em": "2026-09-24T00:54:33.564Z"
+    "oportunidades": [
+      {
+        "id": "OP-762",
+        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
+        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "lease_veredito_token": "cbc754be-349b-47c0-876a-2b9a0c44f869",
+    "lease_veredito_expira_em": "2026-09-24T01:04:03.536Z"
   },
   "recusadas": [
     {
-      "id": "T-184",
-      "motivo": "veredito em curso por agente-4 ate 2026-09-24T00:54:12.824Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "T-182",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
       "id": "T-174",
       "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-185",
+      "motivo": "agente-3 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
     }
   ]
 }

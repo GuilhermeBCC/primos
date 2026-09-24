@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-192
-estado_operacional: contexto_pronto
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se (1) com o conserto, node research/ferramentas/validar.js ainda acusar 'Wikilink nao resolvido' em research/tarefas/T-179/eventos/000004-tarefa-transicao.md, em OP-755...log.md, em Z-076...log.md ou em Z-077...log.md; (2) o teste novo em research/testes/nucleo.test.js, rodado no passo 0 contra validar.js SEM o conserto, nao falhar; ou, com o conserto, um wikilink quebrado em documento comum (.md que nao e .log.md nem evento) deixar de ser acusado, ou um wikilink quebrado dentro de evento ou .log.md continuar sendo acusado; (3) validar.js acusar erro que nao esta na base do passo 0; (4) npm test tiver algum fail, ou total diferente da base do passo 0 mais os testes novos; (5) catraca-normativa.js conferir nao der PASSOU, ou mudar o texto de qualquer das duas linhas ancoradas de validar.js (o require de ./catraca-normativa e a chamada conferirCatraca(projectRoot, issues)); (6) a tarefa chegar a concluida sem 3 linhagens distintas com papel entre executor, critico e integrador (validar.js esta em ARQUIVOS_N3)
 criado_em: 2026-09-23T19:02:28.546Z
-atualizado_em: 2026-09-24T00:03:12.226Z
+atualizado_em: 2026-09-24T00:04:39.015Z
 ---
 
 # T-192 — isentar eventos e .log.md da verificacao de wikilink em validar.js (OP-755)

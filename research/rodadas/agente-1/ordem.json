@@ -1,33 +1,44 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-24T00:01:20.976Z",
-  "token": "69a51404-c8f3-4e77-ac6c-92193e6f272a",
+  "servida_em": "2026-09-24T00:04:52.218Z",
+  "token": "be3141f9-a6f0-4dc1-8f2b-4427d88ca70e",
   "ordem": {
-    "tarefa": "T-184",
-    "titulo": "para os 15 claims de T-129 sem artefato nomeado na celula, localizar no inventario do pai o programa que produziu o…",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-184",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-184-res-t-184-diz-que-so-os-7-indecidiveis-decidem-o-ramo-2-de-t.md",
-        "severidade": "maior",
-        "ator": "agente-1",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-184-res-t-184-diz-que-so-os-7-indecidiveis-decidem-o-ramo-2-de-t.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "tarefa": "T-174",
+    "titulo": "Implementar DEC-008 — frente primeiro se elegivel em despertar.js, sem estado global",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-174",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-1",
     "oportunidades": [
+      {
+        "id": "OP-761",
+        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
+        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-762",
         "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
         "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "34f74e36-e48e-4bac-8b12-5d49ff4a2c98",
+    "lease_veredito_expira_em": "2026-09-24T01:04:52.212Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-182",
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    }
+  ]
 }

@@ -1,18 +1,14 @@
 {
   "ator": "codex-ator-d",
-  "servida_em": "2026-09-25T02:06:29.756Z",
-  "reserva_pendente": {
-    "tarefa": "T-201",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T02:36:29.756Z"
-  },
+  "servida_em": "2026-09-25T02:06:46.618Z",
+  "token": "658bd242-ba57-4a99-8997-2e6b0a1c64ed",
   "ordem": {
     "tarefa": "T-201",
     "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-201",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "codex-ator-d",
@@ -47,17 +43,7 @@
         "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-201/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-201 --ator <voce>' antes de revisar."
-    }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-201",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-201/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-201 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

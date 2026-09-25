@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
+decidido_por: codex-ator-d
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,11 @@ atualizado_em: 2026-09-24
 -->
 
 ### oportunidade: piloto.jsonl conta ordem reservada, nao ronda de DEC-008 item 3 (ordem servida que resultou em pelo menos um evento); reserva de veredito sem transicao grava linha antes de haver evento
+- decidido_por: codex-ator-d
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: DEC-008 secao 2 item 3 define ronda como ordem servida que resultou em ao menos um evento na tarefa; depois de T-201, piloto.jsonl grava uma linha por ordem da frente reservada (testes T-201 M1-M3), inclusive no degrau de veredito, onde reservar nao transiciona e a linha nasce antes de qualquer evento. Quem contar linhas como rondas conta tambem a visita de veredito abandonada. Nao medido em fixture (leitura do laco de --reservar de despertar.js); o conserto possivel e cruzar piloto.jsonl com eventos/ na contagem, ou gravar na transicao. Perde-se, sem isso, a exatidao que E2 bullet 4 de T-174 prometeu.
+
+## Decisão de codex-ator-d em 2026-09-24
+
+- **encaminhada** 1 (piloto.jsonl conta ordem reservada, nao ronda de DEC-008 item 3 (ordem servida que resultou em pelo menos um evento); reserva de veredito sem transicao grava linha antes de haver evento): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

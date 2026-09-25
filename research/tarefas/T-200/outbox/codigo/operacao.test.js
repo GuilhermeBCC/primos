@@ -5,6 +5,7 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
 // atualizado_em: 2026-09-24
+function registerTests() {
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -6282,3 +6283,7 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "diretor" });
   assert.equal(readTask(root, "T-952").state.status, "concluida");
 });
+
+}
+module.exports = { registerTests };
+if (require.main === module) registerTests();

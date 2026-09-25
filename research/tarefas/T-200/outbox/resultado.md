@@ -1,7 +1,7 @@
 ---
 id: RES-T-200
 tipo_documento: operacao.entrega
-estado_documental: em_revisao
+estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-200
@@ -24,4 +24,27 @@ atualizado_em: 2026-09-24
 
 ## Execução e resultado
 
-Pendente de medição.
+**Estado de execução: `passou`; rigor alcançado: R2 para as portas ensaiadas.** Isso significa que os testes descritos abaixo passaram, não que o código já foi instalado ou que o quórum de nível 3 foi cumprido. A cópia corrigida está em `outbox/codigo/tarefas.js`; `outbox/codigo/operacao.test.js` traz uma fixture antiga ajustada para o terceiro ator e o teste novo T-200. Os IDs de cabeçalho das cópias são próprios da outbox; ao instalar, o integrador deve manter os IDs originais dos arquivos de destino.
+
+`node research/tarefas/T-200/outbox/codigo/ensaio-tarefas.js` compilou os dois módulos com o mesmo caminho de resolução de dependências e criou tarefas em duas raízes temporárias separadas. O digest SHA-256 em bytes da cópia congelada de `tarefas.js` foi `c5e9933edffaeedf8b2544732f9abadb97cc6dbaa709bcce7670e9d055d43cf4`, e o da cópia corrigida foi `d14b2a350d1c84fcda62587d0a74d3f68ad9b4971a0956681f98a661f5466c5a`; o comando recalcula ambos. Cada célula abaixo é o resultado de uma chamada, não uma contagem populacional:
+
+| sonda | congelada | corrigida |
+|---|---|---|
+| `contexto_pendente → bloqueada`, `--oportunidade`, sem ator, `dryRun` | `ok` | `ATOR_OBRIGATORIO` |
+| mesma aresta, ator fornecido | `ok` | `ok` |
+| `criada → cancelada`, motivo, sem ator, `dryRun` | `ok` | `ATOR_OBRIGATORIO` |
+| `em_revisao → falhou`, ator que abriu revisão, `--por-criterio-de-morte`, `dryRun` | `ok` | `QUORUM_INSUFICIENTE` |
+| guarda de `falhou` com terceiro ator | `ok` | `ok` |
+| guarda de `bloqueada` com juiz já barrado para execução | `ok` | `ok` |
+
+O ensaio usa `Module._compile` para testar a cópia de outbox contra as dependências do repositório, sem alterar `research/ferramentas/tarefas.js`. O teste da transição `falhou` é uma transição real em `dryRun` sobre tarefa temporária que percorreu montagem, reivindicação, execução, entrega e abertura de revisão. O terceiro ator foi sondado diretamente na função de separação; não houve parecer crítico escrito por ele nesse ensaio.
+
+**Controle dos testes existentes.** `npm test` sem hook retornou `tests 373`, `pass 361`, `fail 0`, `skipped 12`. O primeiro `npm test` com a cópia corrigida e o teste antigo inalterado produziu **uma** falha: `operacao.test.js` esperava que o mesmo `critico-b` fechasse `T-700` em `falhou` (saída guardada em `outbox/tabelas/operacao-antes-ajueste.txt`). Isso era exatamente a conduta que T-200 proíbe. A cópia dos testes conserva a verificação de `FALHA_SEM_RASTRO`, agora com `integrador-c`, e acrescenta a recusa `QUORUM_INSUFICIENTE` para `critico-b`.
+
+`node --require ./research/tarefas/T-200/outbox/codigo/usar-copia.js --test --test-name-pattern="T-200|OP-081|OP-714|proposta sem decisao" research/testes/operacao.test.js` passou **4/4** testes focados. `NODE_OPTIONS='--require ./research/tarefas/T-200/outbox/codigo/usar-copia.js' npm test` passou **365 de 377** testes, **zero** falhas, **12** pulados; saída integral em `outbox/tabelas/npm-test-copia.txt`. As contagens são de testes da suíte, geradas por `test/run.js` via `npm test`; a diferença de quatro testes entre os dois processos reflete a suíte que o hook carregou e não é usada como medida de cobertura do conserto. O último `npm run research:preflight` após as mudanças retornou `[RESEARCH] PASSOU: 6610 documentos, 6610 IDs` — contagem de documentos e IDs validada por `research/ferramentas/validar.js`.
+
+## Limites e integração
+
+O código vivo não foi alterado nesta etapa. A instalação de `tarefas.js` é ato do revisor-integrador, depois do parecer crítico e da verificação da catraca de nível 3. `NEXT` e as rotas de T-196 permanecem idênticos na cópia, conferido por `git diff --no-index` entre o fonte congelado e `outbox/codigo/tarefas.js`: as diferenças funcionais são a exigência de identidade antes do retorno para saídas laterais e a inclusão de `falhou` na condição do quórum.
+
+**A estrutura abstrata se aplica a outra frente? Sim.** Saídas laterais devem registrar identidade sem herdar recusas de separação que causariam bloqueio operacional; estados terminais devem testar o quórum de quem participou da decisão. A frente candidata é outra transição terminal do mesmo grafo. Custo: uma inspeção de arestas, uma fixture temporária e a suíte; risco de falsa analogia: algumas saídas terminais podem ter regra deliberadamente diferente e exigem decisão própria.

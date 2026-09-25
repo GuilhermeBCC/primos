@@ -1,0 +1,38 @@
+
+> primos@1.0.0 test
+> node test/run.js
+
+[suite] `legacy/` ausente: 3 arquivo(s) cujo objeto de teste vive la nao foram executados:
+  - legacy/labs/_governanca/tests/lease-lock.test.js
+  - legacy/labs/_governanca/tests/ledger-operacional.test.js
+  - legacy/labs/_governanca/tests/template_contract.test.js
+✔ [defeito] OP-606: divergencia entre motor e matcher local vira MOTOR_DIVERGIU, nunca zero atestado (6776.9407ms)
+✔ [defeito] o resultado publica quantas linhas o matcher local nao confirmou (42.89ms)
+✔ OP-615: zero no Node declara semantica e nao atesta ausencia nos sete fixtures Unicode (24.7587ms)
+✔ OP-615: zero do rg tambem declara a divergencia inversa nao aferida (114.8173ms)
+✔ [defeito] corpus grande demais para uma linha de comando e varrido em lotes, nao vira erro (1096.4784ms)
+✔ [defeito] RC-T-152 achado 4: a flag u de regexDe esta presa — as grafias \p{...} que so ela compila casam (27.2185ms)
+✔ OP-614: flags longas consomem seu valor e fgrep vira grep -E (1.6264ms)
+﹣ OP-614: correcao executada nao casa axb ao buscar a.b (6.1593ms) # grep ausente do PATH
+✔ OP-612: lotes dos benchmarks preservam saida e ordem do rg, inclusive nomes com espacos (1349.2787ms)
+✔ OP-612: vazio nao invoca motor, argumento excessivo e falha parcial nao viram resultado (0.7751ms)
+✔ [defeito] OP-607: flag curta com valor grudado nao esconde mais a conjuncao que aborta (0.737ms)
+✔ [contrato] OP-607: o conserto nao trocou falha aberta por falha fechada (0.3231ms)
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+﹣ [contrato] o comando recusado aborta de verdade, e a correcao emitida roda (4.264ms) # OP-717: grep ausente do PATH; execucao externa nao aferida
+✔ [defeito] RC-T-150 achado 3: com -e grudado o escape cai no PADRAO, nao no nome do arquivo (0.2639ms)
+﹣ [contrato] RC-T-150: correcao de -e grudado executa no grep (5.5265ms) # OP-717: grep ausente do PATH; execucao externa nao aferida
+✔ [defeito] RC-T-150 achado 3: a linha de comando e partida respeitando aspas (0.6356ms)
+✔ [anti-trapaca] o atestado do zero nao pode ser fabricado (9.3396ms)
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+✔ [contrato] corpus que nao sustenta atestado recusa o zero em vez de publica-lo (9.779ms)
+✔ [defeito] RC-T-150 achado 6: resolverMotor nao sonda a cada chamada (401.362ms)
+﹣ [contrato] processo que aborta vira erro, nunca lista vazia (5.7464ms) # OP-717: grep ausente do PATH; execucao externa nao aferida
+✔ [contrato] sinalDe reconhece as tres assinaturas do abort e nao inventa sinal (0.1429ms)
+✔ OP-604: classificador recusa abort mesmo sem stderr; status mascarado nao prova sinal (0.3176ms)
+✔ OP-604: auditor recusa pipeline antes que o shell mascare o status (436.0194ms)
+﹣ OP-730: classes acentuadas dependem do locale, alternancia preserva as duas grafias (8.7792ms) # grep ausente do PATH
+✔ OP-730: auditor nao aprova classes multibyte sem verificar locale (0.2488ms)
+✔ [contrato] os dois motores devolvem o mesmo conjunto de ocorrencias (348.1001ms)
+✔ [contrato] regressao de OP-598: o trecho declarado ausente e reencontrado, com o motor nomeado (885.7682ms)
+ℹ corpus veio de: ANEXO A do bundle de T-150

@@ -71,7 +71,7 @@ async function probe(api) {
     return { semAtor, comAtor, cancelada, falhouDryRun, falhouJuiz, falhouTerceiro, bloqueioJuiz };
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-(async () => {
+async function main() {
   const original = await probe(load(frozenFile));
   const corrigida = await probe(load(fixedFile));
   const expected = {
@@ -83,4 +83,6 @@ async function probe(api) {
   const sha = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
   console.log(JSON.stringify({ original_sha256: sha(frozenFile), corrigida_sha256: sha(fixedFile), ...observed, esperado: expected, passou: ok }, null, 2));
   if (!ok) process.exitCode = 1;
-})().catch(e => { console.error(e); process.exitCode = 1; });
+}
+module.exports = { main, probe };
+if (require.main === module) main().catch(e => { console.error(e); process.exitCode = 1; });

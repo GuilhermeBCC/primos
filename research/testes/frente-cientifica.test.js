@@ -366,3 +366,42 @@ test("T-201 M3: reserva da frente que perde a corrida nao grava linha em piloto.
   assert.equal(r.ordem.tarefa, "T-9132", "o perdedor segue para a fila ordinaria");
   assert.deepEqual(linhasPiloto(root, "T-9131"), [], "reserva perdida nao e ronda servida");
 });
+
+// T-202 (OP-767): `nomearSubator` cunha `sub-<pai>-<sufixo>` para QUALQUER pai, e a guarda de
+// `--tarefa` em `despertar()` aceitava so `^sub-agente-`. Medido em T-188: a ordem de escalada
+// de `codex-ator-d` nomeou `sub-codex-ator-d-a`, e o despertar vinculado desse subator foi
+// recusado por "--tarefa e exclusivo do subator" antes de qualquer guarda de lease ou estado.
+// A fixture repete o caminho de escalada de OP-552 (operacao.test.js) com um pai `codex-*`.
+test("T-202 S1: subator cunhado para pai codex-* reserva com --tarefa a tarefa da escalada", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await createTask(root, { id: "T-9201", title: "tarefa em degrau de veredito esgotado", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
+  await avancarTarefa(root, "T-9201", "em_conformidade", { executor: "executor-9201", critico: "critico-9201" });
+  fs.writeFileSync(path.join(root, "T-9201", "tentativas.jsonl"), [
+    JSON.stringify({ ator: "codex-ator-d", estado: "em_conformidade", recusa: true }),
+    JSON.stringify({ ator: "codex-ator-c", estado: "em_conformidade", recusa: true }),
+    "",
+  ].join("\n"));
+
+  const pai = await despertar({ root, ator: "codex-ator-d", reservar: true });
+  assert.equal(pai.ordem.tarefa, "T-9201");
+  assert.equal(pai.ordem.tipo_ordem, "escalada_esgotamento");
+  assert.equal(pai.ordem.subator, "sub-codex-ator-d-a", "nomearSubator cunha sub-<pai>-<sufixo> para pai codex-*");
+
+  const filho = await despertar({ root, ator: pai.ordem.subator, tarefa: "T-9201", reservar: true });
+  assert.ok(filho.ordem, "o subator alocado pela ordem de escalada chega as guardas de lease e estado e recebe a tarefa");
+  assert.equal(filho.ordem.tarefa, "T-9201");
+});
+
+test("T-202 S2: --tarefa continua recusado para ator comum e para nome que nomearSubator nao produz", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await createTask(root, { id: "T-9202", title: "tarefa alvo", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
+  await transitionTask(root, "T-9202", "contexto_pendente");
+  for (const ator of ["codex-ator-d", "agente-1", "agente-5", "planejador-g1", "sub-", "sub-sub-agente-1-a-a", "sub-agente-1-", "sub-agente-1-a1"]) {
+    await assert.rejects(despertar({ root, ator, tarefa: "T-9202" }), /--tarefa e exclusivo do subator/, `'${ator}' nao pode usar --tarefa`);
+  }
+  // Os nomes que nomearSubator produz — sufixo bijetivo de uma ou mais letras — passam.
+  for (const ator of ["sub-agente-3-a", "sub-agente-1-ad", "sub-codex-ator-d-a", "sub-codex-ator-b-zz"]) {
+    const r = await despertar({ root, ator, tarefa: "T-9202" });
+    assert.equal(r.ordem && r.ordem.tarefa, "T-9202", `'${ator}' e forma de subator e chega a selecao`);
+  }
+});

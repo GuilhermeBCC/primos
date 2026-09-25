@@ -17,6 +17,7 @@ const copia = path.join(__dirname, "tarefas.js");
 const teste = path.resolve(__dirname, "../../../../../research/testes/operacao.test.js");
 const testeCopia = path.join(__dirname, "operacao.test.js");
 const original = Module._extensions[".js"];
+function instalar() {
 Module._extensions[".js"] = function carregar(module, filename) {
   const resolved = path.resolve(filename);
   if (resolved === alvo || resolved === teste) {
@@ -25,3 +26,6 @@ Module._extensions[".js"] = function carregar(module, filename) {
     original(module, filename);
   }
 };
+}
+module.exports = { instalar };
+if (require.main === module || process.env.T200_USE_COPY === "1") instalar();

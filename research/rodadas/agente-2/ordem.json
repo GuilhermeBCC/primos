@@ -1,20 +1,16 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T02:06:37.354Z",
-  "reserva_pendente": {
-    "tarefa": "T-201",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T02:36:37.354Z"
-  },
+  "servida_em": "2026-09-25T02:07:02.776Z",
+  "token": "0246bf1c-6051-4f03-847d-cc51a46c913c",
   "ordem": {
     "tarefa": "T-201",
     "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-201",
-    "estado_atual": "resultado_entregue",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "estado_atual": "em_revisao",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -48,16 +44,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-201/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-201 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "9f8f789f-db18-45ce-af17-2d3a68fedc20",
+    "lease_veredito_expira_em": "2026-09-25T03:07:02.768Z"
   },
-  "recusadas": [
-    {
-      "id": "T-201",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-201/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-201 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

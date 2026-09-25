@@ -1,13 +1,13 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-25T01:55:54.711Z",
-  "token": "d6fade1d-f363-4b08-92ae-fa3b970aed10",
+  "servida_em": "2026-09-25T02:06:43.421Z",
+  "token": "3dd7f19e-9c45-40ec-aceb-0a4b7d3d7d49",
   "ordem": {
-    "tarefa": "T-201",
-    "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
+    "tarefa": "T-202",
+    "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-201",
+    "pasta": "research/tarefas/T-202",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
@@ -42,13 +42,27 @@
         "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
         "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-779",
+        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
+        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
   "recusadas": [
     {
+      "id": "T-201",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
       "id": "T-196",
-      "motivo": "veredito em curso por agente-2 ate 2026-09-25T02:51:08.065Z; reservar nao julga, apenas impede trabalho duplicado"
+      "motivo": "agente-3 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+    },
+    {
+      "id": "T-200",
+      "motivo": "lease viva ate 2026-09-25T05:56:19.990Z (owner codex-ator-b)"
     },
     {
       "id": "T-198",
@@ -93,10 +107,6 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-200",
-      "motivo": "montagem em curso por codex-ator-b desde 2026-09-25T01:54:08.855Z; agente-3 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

@@ -1,22 +1,30 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T12:19:41.690Z",
-  "reserva_pendente": {
-    "tarefa": "T-208",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T12:49:41.690Z"
-  },
+  "servida_em": "2026-09-25T12:21:00.890Z",
+  "token": "410e1192-4bad-4998-8532-d90cb89f0722",
   "ordem": {
     "tarefa": "T-208",
     "titulo": "a lease de veredito de em_revisao nasce com quem desperta depois, e nao com quem abre a visita por resultado_entregue -> em_revisao (OP-624, OP-777)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-208",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-2",
     "oportunidades": [
+      {
+        "id": "OP-787",
+        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
+        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-788",
+        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
+        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-692",
         "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
@@ -41,21 +49,7 @@
         "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-208/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-208 --ator <voce>' antes de revisar."
-    }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-202",
-      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_merito; aguarda executor ou outro ator"
-    },
-    {
-      "id": "T-208",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-208/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-208 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

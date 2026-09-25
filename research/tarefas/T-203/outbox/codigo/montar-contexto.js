@@ -369,11 +369,16 @@ function resolveSources(spec, projectRoot, ownership) {
   // nao resolve, o bundle sairia dizendo "congelei" sem ter congelado — o build falha nomeando
   // a linha. `Referencias nao resolvidas` do manifesto continua existindo para o que a
   // montagem declarou nao congelar, e aquilo nao derruba nada.
+  //
+  // Excecao preservada de proposito: outbox MUTAVEL sem `origem_estado` continua virando
+  // Exclusao + referencia nao resolvida sem derrubar o build (`fatal = false`), porque a suite
+  // viva fixa esse contrato (operacao.test.js, caso OP-336/OP-445/OP-448/OP-458, que falhou
+  // quando T-203 tornou o caso fatal). Mudar esse contrato e decisao fora do escopo de T-203.
   const linhasIrresolvidas = [];
-  const recusar = (entidade, caminho, motivo, motivoExclusao) => {
+  const recusar = (entidade, caminho, motivo, motivoExclusao, fatal = true) => {
     unresolved.push({ referencia: entidade, motivo });
     exclusions.push({ caminho, motivo: motivoExclusao });
-    linhasIrresolvidas.push({ entidade, caminho, motivo });
+    if (fatal) linhasIrresolvidas.push({ entidade, caminho, motivo });
   };
   for (const item of spec.files) {
     const entity = item.entidade?.trim(), requested = validRelative(item.caminho, "arquivo de contexto");
@@ -383,7 +388,7 @@ function resolveSources(spec, projectRoot, ownership) {
     const outboxCandidate = owner || framework ? null : artefatoOutboxConcluida(projectRoot, requested);
     const declaredState = String(item.origem_estado || "").trim();
     if (outboxCandidate?.mutable && declaredState !== outboxCandidate.producerState) {
-      recusar(entity, requested, `outbox mutavel em ${outboxCandidate.producerState}; declare origem_estado=${outboxCandidate.producerState} na linha do arquivo para congelar conscientemente`, declaredState ? `origem_estado diverge: declarado ${declaredState}, atual ${outboxCandidate.producerState}` : `origem_estado ausente; atual ${outboxCandidate.producerState}`);
+      recusar(entity, requested, `outbox mutavel em ${outboxCandidate.producerState}; declare origem_estado=${outboxCandidate.producerState} na linha do arquivo para congelar conscientemente`, declaredState ? `origem_estado diverge: declarado ${declaredState}, atual ${outboxCandidate.producerState}` : `origem_estado ausente; atual ${outboxCandidate.producerState}`, false);
       continue;
     }
     const outboxArtifact = outboxCandidate;

@@ -10,18 +10,18 @@
 # {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
 # {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
 # {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
-✔ antes: test/run.js nascido no repositorio (152.5425ms)
-✔ antes: AGENTS.md nascido no repositorio (183.232ms)
-✔ antes: package.json nascido no repositorio (102.2807ms)
-✔ antes: lib/legado.js nascido no repositorio (151.8164ms)
-✔ antes: artigos/x/preprint.md nascido no repositorio (140.0206ms)
-✔ antes: guarda research-sem-linha-e-sem-id (110.8721ms)
-✔ antes: guarda destino-registrado-fora-de-research (207.7718ms)
-✔ antes: guarda legado-nao-declarado (91.5797ms)
-✔ antes: guarda git-interno (88.525ms)
-✔ antes: guarda node-modules (131.5929ms)
-✔ antes: guarda raiz-inexistente (101.933ms)
-✔ antes: referencia declarada a mao nao derruba o build (103.0587ms)
+✔ antes: test/run.js nascido no repositorio (183.5881ms)
+✔ antes: AGENTS.md nascido no repositorio (139.6804ms)
+✔ antes: package.json nascido no repositorio (96.0291ms)
+✔ antes: lib/legado.js nascido no repositorio (121.1153ms)
+✔ antes: artigos/x/preprint.md nascido no repositorio (110.9608ms)
+✔ antes: guarda research-sem-linha-e-sem-id (110.7136ms)
+✔ antes: guarda destino-registrado-fora-de-research (115.3777ms)
+✔ antes: guarda legado-nao-declarado (96.0278ms)
+✔ antes: guarda git-interno (104.1289ms)
+✔ antes: guarda node-modules (85.6362ms)
+✔ antes: guarda raiz-inexistente (92.4954ms)
+✔ antes: referencia declarada a mao nao derruba o build (125.2299ms)
 ℹ tests 12
 ℹ suites 0
 ℹ pass 12
@@ -29,4 +29,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1693.1101
+ℹ duration_ms 1487.2992

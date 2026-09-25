@@ -199,3 +199,13 @@ Candidatas: `catraca-normativa.js:250` colapsa linhagem com `replace(/^sub-/, ""
 notas da montagem, nao medido aqui); qualquer outra leitura de nome de subator. Custo: um teste
 de propriedade por par alocador/guarda, minutos. Risco de falsa analogia: a catraca nao e
 guarda de admissao, e colapsar linhagem pode ter semantica diferente de reconhecer forma.
+
+## Errata e reentrega de 2026-09-25 — domínio do pai
+
+O evento de devolução `000010` e `RC-T-202` apontaram que a equivalência anunciada no título e no comentário da cópia era falsa: `nomearSubator` aceitava `agente_1`, gerava `sub-agente_1-a` e a guarda o recusava. **Reproduzido antes da edição** com `node -e` compilando `outbox/codigo/despertar.js` no caminho do módulo e chamando `nomearSubator("research/tarefas/nao-existe", "agente_1")` mais `ehNomeDeSubator`: `{"gerado":"sub-agente_1-a","aceito":false}`. A medição do crítico procede. O teste de 120000 nomes da §"O que foi medido" usou apenas pais da classe `[a-z0-9-]`; seu zero de recusas não podia sustentar a palavra “todo” fora desse denominador. A faixa prévia acima permanece como registro histórico, não como conclusão atual.
+
+**Conserto na cópia de outbox:** `nomearSubator` agora devolve `null` quando o pai não é string da forma `[a-z0-9][a-z0-9-]*` ou começa por `sub-` (sem distinção de maiúsculas). O predicado `ehNomeDeSubator` continua com a forma que já era testada. O domínio declarado é, portanto, **pais válidos da forma indicada**, não qualquer texto não vazio. Isto preserva `codex-ator-d` e os atores alfanuméricos com hífen, mas restringe deliberadamente a cunhagem para `agente_1`, nomes com ponto, espaço ou barra e pais que já são subatores. O comentário do código foi corrigido para nomear o domínio.
+
+`node research/tarefas/T-202/outbox/codigo/contrato-nomes.js > research/tarefas/T-202/outbox/tabelas/reentrega-contrato.json` gera a tabela do ensaio sobre a cópia: `codex-ator-d → sub-codex-ator-d-a → aceito`, `agente_1 → null`; os três atores comuns amostrados foram recusados. Cada linha é um pai ou ator nomeado, não amostra exaustiva de todos os textos. `T202_USE_COPY=1` com `node --require ./research/tarefas/T-202/outbox/codigo/usar-copia.js --test --test-name-pattern="T-202" research/testes/frente-cientifica.test.js` passou **2 de 2** testes (S1 e S2), exercendo a cópia corrigida sem instalá-la no módulo vivo. Os dois arquivos de código novos exportam uma interface e guardam a entrada executável sob `require.main === module`.
+
+**Limite remanescente:** a guarda ainda é sintática e não prova que houve ordem de escalada para o nome apresentado; isso já está declarado acima. Esta reentrega corrige a contradição entre alocador e guarda no domínio agora explícito, sem ampliar `--tarefa` a ator comum.

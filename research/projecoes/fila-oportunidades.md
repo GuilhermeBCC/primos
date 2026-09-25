@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 784.
+Total: 786.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,6 +28,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-784 | `registro` | aberta | — | T-198 | 2026-09-25 | [[research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic]] |
 | OP-785 | `defeito` | aberta | — | T-198 | 2026-09-25 | [[research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a]] |
 | OP-786 | `defeito` | aberta | — | T-202 (proposta do executor, confirmada por agente-4) | 2026-09-25 | [[research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece]] |
+| OP-787 | `defeito` | aberta | — | T-208 (proposta 1 do executor, confirmada por agente-2) | 2026-09-25 | [[research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt]] |
+| OP-788 | `defeito` | aberta | — | T-208 (proposta 2 do executor, confirmada por agente-2) | 2026-09-25 | [[research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con]] |
 
 ## Aceitas
 

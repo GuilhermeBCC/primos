@@ -1,34 +1,22 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T02:07:02.776Z",
-  "token": "0246bf1c-6051-4f03-847d-cc51a46c913c",
+  "servida_em": "2026-09-25T02:12:34.646Z",
+  "token": "cb890df8-9112-41a6-94e7-69ebca2eb858",
   "ordem": {
-    "tarefa": "T-201",
-    "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
+    "tarefa": "T-200",
+    "titulo": "fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-201",
+    "pasta": "research/tarefas/T-200",
     "estado_atual": "em_revisao",
-    "proximo_estado": null,
-    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-2",
     "oportunidades": [
-      {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
       {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-777",
-        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
-        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -38,14 +26,30 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
+        "id": "OP-779",
+        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
+        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
         "id": "OP-780",
         "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
         "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-781",
+        "arquivo": "research/oportunidades/OP-781-piloto-jsonl-conta-reserva-sem-evento-como-ronda-servida-na-.md",
+        "titulo": "piloto.jsonl conta reserva sem evento como ronda servida na frente cientifica",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-782",
+        "arquivo": "research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p.md",
+        "titulo": "Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "9f8f789f-db18-45ce-af17-2d3a68fedc20",
-    "lease_veredito_expira_em": "2026-09-25T03:07:02.768Z"
+    ]
   },
   "recusadas": []
 }

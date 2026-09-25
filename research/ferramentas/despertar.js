@@ -576,6 +576,18 @@ function nomearSubator(root, pai) {
   }
 }
 
+// T-202 (OP-767): a forma exata do nome que `nomearSubator` cunha — `sub-<pai>-<sufixo>`, com
+// pai nao vazio que nao comeca por `sub-` (profundidade 1) e sufixo bijetivo de letras
+// (`sufixoDeIndice`). A guarda de `--tarefa` de `despertar()` testava `^sub-agente-` e recusava
+// todo subator de pai que nao se chama `agente-*`: medido em T-188, a escalada de
+// `codex-ator-d` alocou `sub-codex-ator-d-a` e o despertar vinculado dele foi recusado antes de
+// qualquer guarda de lease ou estado. Guarda e alocador passam a ler a mesma forma; ator comum
+// (sem prefixo `sub-`) continua fora.
+const RX_NOME_DE_SUBATOR = /^sub-(?!sub-)[a-z0-9][a-z0-9-]*-[a-z]+$/i;
+function ehNomeDeSubator(ator) {
+  return RX_NOME_DE_SUBATOR.test(String(ator || ""));
+}
+
 // Quantas horas paradas valem um degrau de prioridade. Sem isto, prioridade nao ordena a
 // fila: ela apenas troca quem passa fome. Com a cota de migracao e prioridade fixa, um lote
 // de linhagem em prioridade alta nunca mais seria atendido enquanto houvesse pesquisa viva —
@@ -1590,7 +1602,7 @@ async function despertar(options = {}) {
   const root = options.root || RAIZ_TAREFAS;
   const ator = String(options.ator || "").trim();
   if (!ator) throw new Error("--ator obrigatorio: sem identidade o fluxo nao consegue separar quem executa de quem revisa.");
-  if (options.tarefa && !/^sub-agente-[a-z0-9-]+$/i.test(ator)) {
+  if (options.tarefa && !ehNomeDeSubator(ator)) {
     throw new Error("--tarefa e exclusivo do subator alocado por uma ordem de esgotamento; atores comuns seguem a prioridade global");
   }
 
@@ -1889,4 +1901,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, RODADA_TTL_MS, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, diretorioDaRodada, frenteAdmitida, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, RODADA_TTL_MS, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, diretorioDaRodada, ehNomeDeSubator, frenteAdmitida, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };

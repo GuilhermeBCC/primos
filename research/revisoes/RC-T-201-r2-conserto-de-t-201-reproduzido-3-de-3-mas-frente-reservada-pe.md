@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-201
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-201, parecer de merito de agente-2 (lease de veredito 9f8f789f)
 criado_em: 2026-09-24T23:10:10-03:00
-atualizado_em: 2026-09-24T23:10:10-03:00
+atualizado_em: 2026-09-25T03:46:44-03:00
 ---
 
 # RC-T-201-r2 — conserto de T-201 reproduzido 3 de 3, mas frente reservada pelo vinculo Z-071 apos porta deixa de gravar linha (antes 1, depois 0)

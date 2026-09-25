@@ -1,40 +1,83 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-25T01:50:19.281Z",
-  "token": "c695613a-9ea1-4138-9a71-d2d9af84b4dd",
+  "servida_em": "2026-09-25T06:45:16.647Z",
+  "token": "6eca4b77-1ced-4d97-98c5-d7ec559b68c2",
   "ordem": {
-    "tarefa": "T-198",
-    "titulo": "provar em Lean 4 sobre Mathlib a formula de c3 do grafo de Paley, primeira rodada (OP-697)",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-198",
-    "estado_atual": "executando",
+    "tarefa": "T-201",
+    "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-201",
+    "estado_atual": "em_revisao",
     "proximo_estado": null,
-    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-201-contador-de-reservas-ainda-nao-mede-rondas-com-evento.md",
+        "severidade": "maior",
+        "ator": "codex-ator-d",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-201-r2-conserto-de-t-201-reproduzido-3-de-3-mas-frente-reservada-pe.md",
+        "severidade": "maior",
+        "ator": "agente-2",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-201-contador-de-reservas-ainda-nao-mede-rondas-com-evento.md, research/revisoes/RC-T-201-r2-conserto-de-t-201-reproduzido-3-de-3-mas-frente-reservada-pe.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-778",
-        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
-        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
-        "porque": "papel_alvo declarado"
+        "id": "OP-782",
+        "arquivo": "research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p.md",
+        "titulo": "Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-777",
+        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
+        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-778",
+        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
+        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-780",
+        "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
+        "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-781",
+        "arquivo": "research/oportunidades/OP-781-piloto-jsonl-conta-reserva-sem-evento-como-ronda-servida-na-.md",
+        "titulo": "piloto.jsonl conta reserva sem evento como ronda servida na frente cientifica",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-783",
+        "arquivo": "research/oportunidades/OP-783-conserto-de-t-200-e-parcial-barra-o-juiz-de-merito-em-em-rev.md",
+        "titulo": "Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "2c00951d-140a-42c5-ae4e-d6648cd24f9a",
+    "lease_veredito_expira_em": "2026-09-25T07:45:16.641Z"
   },
-  "recusadas": [
-    {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
-    },
-    {
-      "id": "T-196",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

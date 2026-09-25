@@ -90,9 +90,11 @@ conserto (medicao 2, S1) e nenhum ator sem prefixo `sub-` e aceito (medicao 2, S
   comum, e ator comum (sem prefixo `sub-`) continua recusado; mas a guarda nao prova que o nome
   veio de uma ordem de esgotamento. Conferir contra a ordem exigiria registro de alocacao que
   nao existe; nao proposto como oportunidade porque nao medi nenhum abuso dessa folga.
-- **Nomes de pai com caracteres fora de `[a-z0-9-]`** (ex.: `_`, `.`) seriam cunhados por
+- ~~**Nomes de pai com caracteres fora de `[a-z0-9-]`** (ex.: `_`, `.`) seriam cunhados por
   `nomearSubator` e recusados pela guarda nova (tambem eram pela antiga). Nenhum ator do quadro
-  lido na montagem tem esse formato; nao medido no ledger inteiro.
+  lido na montagem tem esse formato; nao medido no ledger inteiro.~~ **Superado na reentrega**
+  (secao abaixo): este limite era a contradicao que a devolucao `000010` mediu, e o alocador
+  passou a recusar esses pais.
 - **Medicao 3 tocou a raiz real de tarefas em leitura**: `nomearSubator("research/tarefas", …)`
   varre `eventos/` e `tentativas.jsonl` de todas as tarefas; a saida `primeiro_real:
   "sub-codex-ator-d-a"` e leitura do ledger vivo fora do bundle e nao sustenta conclusao desta

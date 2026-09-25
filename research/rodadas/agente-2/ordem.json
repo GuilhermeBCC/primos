@@ -1,54 +1,22 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T06:44:26.544Z",
-  "token": "ecea542d-2bb0-424a-97b9-f30570246ed4",
+  "servida_em": "2026-09-25T06:47:36.844Z",
+  "token": "d7f0e046-29e0-4a4b-b99e-82913df589b6",
   "ordem": {
-    "tarefa": "T-201",
-    "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
+    "tarefa": "T-198",
+    "titulo": "provar em Lean 4 sobre Mathlib a formula de c3 do grafo de Paley, primeira rodada (OP-697)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-201",
+    "pasta": "research/tarefas/T-198",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-201-contador-de-reservas-ainda-nao-mede-rondas-com-evento.md",
-        "severidade": "maior",
-        "ator": "codex-ator-d",
-        "anterior_a_esta_entrega": true
-      },
-      {
-        "arquivo": "research/revisoes/RC-T-201-r2-conserto-de-t-201-reproduzido-3-de-3-mas-frente-reservada-pe.md",
-        "severidade": "maior",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-201-contador-de-reservas-ainda-nao-mede-rondas-com-evento.md, research/revisoes/RC-T-201-r2-conserto-de-t-201-reproduzido-3-de-3-mas-frente-reservada-pe.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-2",
     "oportunidades": [
-      {
-        "id": "OP-782",
-        "arquivo": "research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p.md",
-        "titulo": "Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
       {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-777",
-        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
-        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -75,7 +43,14 @@
         "titulo": "Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "12316353-5947-4bb2-a5ba-87659e239bd5",
+    "lease_veredito_expira_em": "2026-09-25T07:47:36.841Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-201",
+      "motivo": "agente-2 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+    }
+  ]
 }

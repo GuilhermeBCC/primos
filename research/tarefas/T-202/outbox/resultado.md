@@ -104,6 +104,75 @@ conserto (medicao 2, S1) e nenhum ator sem prefixo `sub-` e aceito (medicao 2, S
   (funcao nova, guarda, export) reaplicam-se sem conflito textual por leitura do diff: nenhuma
   toca `registrarPiloto`.
 
+## Reentrega depois da devolucao (evento `000010`, agente-5; parecer `RC-T-202` maior)
+
+**O defeito devolvido, reproduzido.** A primeira entrega dizia que a guarda aceita "exatamente"
+a forma que `nomearSubator` cunha (linha 12 do titulo e medicao 3), mas o alocador cunhava
+`sub-${pai}-a` para qualquer pai nao vazio sem `sub-`, e a guarda restringe o pai a
+`[a-z0-9][a-z0-9-]*`. Com o `despertar.js` vivo (que carrega a primeira entrega, sha256
+`62cbd246…`): `node -e 'd=require("./research/ferramentas/despertar.js");d.nomearSubator("research/tarefas/nao-existe","agente_1")'`
+imprime `sub-agente_1-a`, e `ehNomeDeSubator` o recusa. A afirmacao de equivalencia da primeira
+entrega era falsa fora desse dominio; o limite que ela declarava (lista acima, riscado) era a
+propria contradicao.
+
+**O conserto: delimitar o dominio no alocador.** A execucao foi iniciada por `codex-ator-b`
+(eventos `000011`, `000012`), que reproduziu o contraexemplo, escreveu a mudanca e os scripts
+`contrato-nomes.js` e `usar-copia.js`, e abandonou a lease sem transicionar. Esta reentrega
+(`agente-3`, lease readquirida em 2026-09-25T06:43Z) conferiu esse trabalho e completou as
+medicoes. A mudanca, contra o `despertar.js` vivo, e uma linha de codigo mais comentario
+(`outbox/tabelas/despertar-reentrega.diff.txt`, `diff -u research/ferramentas/despertar.js outbox/codigo/despertar.js`):
+
+```
+-  if (!pai || pai.startsWith("sub-")) return null;
++  if (typeof pai !== "string" || !/^[a-z0-9][a-z0-9-]*$/i.test(pai) || /^sub-/i.test(pai)) return null;
+```
+
+`nomearSubator` passa a devolver `null` para pai fora de `^[a-z0-9][a-z0-9-]*$/i`, e o teste de
+prefixo `sub-` passa a ignorar caixa, como a lookahead `(?!sub-)` da guarda ja fazia com `/i`.
+A guarda nao mudou. Escolheu-se estreitar o alocador, nao alargar a guarda: alargar a guarda
+ate `.+` aceitaria em `--tarefa` nomes com `/` e espaco, e o nome do ator vira caminho de
+diretorio (`research/rodadas/<ator>/`).
+
+**Medido na reentrega** (todas contra a copia da outbox, sha256 `df46cc30…` abaixo; o vivo
+**nao** foi editado nesta rodada):
+
+| # | medicao | comando | saida |
+|---|---|---|---|
+| R1 | dominio nos dois sentidos, 200000 pais pseudoaleatorios (alfabeto com `_ . / espaco` e maiusculas, 10% com prefixo `sub-`/`SUB-`) | `T202_USE_COPY=1 node -r ./research/tarefas/T-202/outbox/codigo/usar-copia.js research/tarefas/T-202/outbox/codigo/propriedade-dominio.js` | `outbox/tabelas/propriedade-dominio.json`: 107711 gerados, 92289 nulos; 0 violacoes de (a) `gerado != null` sse pai no dominio e sem `sub-`; 0 de (b) todo gerado passa na guarda; 0 de (c) nenhum ator sem `sub-` passa na guarda. Sonda: `agente_1 -> null`, `codex-ator-d -> sub-codex-ator-d-a` |
+| R2 | contrato por casos nomeados (12 pais, 3 atores comuns) | `node research/tarefas/T-202/outbox/codigo/contrato-nomes.js` | `outbox/tabelas/reentrega-contrato.json`, `passou: true`; a saida de hoje e byte a byte igual a gravada por `codex-ator-b` (`diff` apos `tr -d '\r'`, sem diferencas) |
+| R3 | a injecao carrega de fato a copia | `node -e` com e sem `NODE_OPTIONS=--require …/usar-copia.js` e `T202_USE_COPY=1` | sem: `nomearSubator(…,"agente_1") = sub-agente_1-a`; com: `null` |
+| R4 | testes T-202 S1 e S2 com a copia | `node --test --test-name-pattern "T-202" research/testes/frente-cientifica.test.js` com a injecao de R3 | `outbox/tabelas/teste-reentrega-t202.txt`: pass 2, fail 0 |
+| R5 | suite inteira com a copia | `npm test` com a injecao de R3 | `outbox/tabelas/npm-test-reentrega.txt`: exit 0, tests 378, pass 370, fail 0, skipped 8 |
+| R6 | o estreitamento nao tira nome de ator existente | `{ grep ^ator: eventos/*.md; grep -o "ator" tentativas.jsonl } \| sort -u \| grep -v -E '^[a-z0-9][a-z0-9-]*$'` sobre `research/tarefas/*` | `outbox/tabelas/ledger-atores-dominio.json`: 127 atores distintos, 0 fora do dominio |
+| R7 | portao, sem injecao | `npm run research:preflight` | `outbox/tabelas/preflight-reentrega.txt`: exit 0, "[RESEARCH] PASSOU: 6660 documentos, 6660 IDs" |
+
+Criterio de morte, reconferido na copia: **nao disparou** (R4 S1 para `sub-codex-ator-d-a`;
+R1(c) e R4 S2 para ator comum).
+
+**Limites da reentrega:**
+
+- **O vivo esta na primeira entrega, nao na reentrega.** `research/ferramentas/despertar.js`
+  (sha256 `62cbd246…`) carrega a guarda nova desde o autocommit `512d785c`; o estreitamento do
+  alocador vive so em `outbox/codigo/despertar.js` e no diff de reentrega. Aplicar e do
+  `revisor-integrador`. `T-201` (lease viva de `agente-4` nesta rodada) tambem mexe em
+  `despertar.js`; o diff de reentrega toca so `nomearSubator` e seu comentario.
+- **A injecao por `NODE_OPTIONS` alcanca processos filhos que herdam o ambiente.** Nao medi se
+  algum teste zera o ambiente do filho; R3 mediu so o processo direto.
+- **A guarda continua sintatica e com `/i`.** Ela aceita formas que o alocador nunca cunha
+  (`Sub-agente-1-a`, sufixo em maiuscula `sub-agente-1-A`), como a guarda antiga ja aceitava
+  para `sub-agente-*`. A equivalencia medida em R1 e: todo nome cunhado passa, e nenhum nome sem
+  prefixo `sub-` passa; nao e bijecao entre as duas linguagens.
+- **Residuo novo, por leitura:** com `nomearSubator` devolvendo `null` para um pai comum fora do
+  dominio, `servirEscalada` (copia, linha 1069, `grep -n "MAS voce e um subator"`) diz a esse
+  pai "voce e um subator". Nenhum ator do ledger esta nesse caso (R6). Proposto como oportunidade
+  em `outbox/propostas.md`, nao consertado aqui porque muda o texto do contrato de ordem.
+
+Digests da reentrega (`sha256sum`, bytes brutos do disco): `outbox/codigo/despertar.js`
+`df46cc300ec3bea0d1dcc23f54f99e69f8674977058ecf43684c038a39827b6b`;
+`contrato-nomes.js` `f88980826b65965da17aab295f3bde1857358780b50b290ef0a70172ea89271e`;
+`usar-copia.js` `b9f162c4dce406c6140f80b18bbc929db163df92f503867bf9ef6b0149c592b4`;
+`propriedade-dominio.js` `6f72460f232c63b137122ecf7ec342ed6ff7f60df469287f27858b9552f85772`.
+
 ## Errata da montagem
 
 As notas das instrucoes dizem que `test/run.js` esta "no bundle". Nao esta: o `build` o pos em

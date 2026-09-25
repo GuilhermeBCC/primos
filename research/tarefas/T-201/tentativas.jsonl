@@ -3,3 +3,5 @@
 {"ator":"agente-5","estado":"em_conformidade"}
 {"ator":"agente-4","estado":"executando"}
 {"ator":"agente-1","estado":"em_revisao"}
+{"ator":"agente-2","estado":"em_conformidade","recusa":true}
+{"ator":"agente-1","estado":"em_conformidade","recusa":true}

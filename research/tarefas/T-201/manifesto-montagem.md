@@ -20,6 +20,13 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 
 Oportunidade de origem: research/oportunidades/OP-761-*.md (medida por agente-2 numa copia da arvore, 2026-09-23). Entradas: research/ferramentas/despertar.js (registrarPiloto, linha 639; chamadas em 899, 917 e 928 por grep em 2026-09-24), a frente de DEC-008 e o teste de fixture de frente em research/testes/. Saidas: copia corrigida e teste de fixture na outbox, com as tres medicoes (sem --reservar; --reservar duas vezes; reserva que perde a corrida) antes e depois. As duas saidas que a OP nomeia valem: gravar so quando reservado, ou gravar `reservada: true|false` e o relatorio de rondas filtrar; declare qual e por que. NAO fazer: nao apagar nem reescrever linhas ja gravadas em piloto.jsonl de tarefa real (sao historico da cota de DEC-008); nao mexer em registrarRecusa. NAO promover claim, nao classificar, nao escrever em legacy/ nem em fontes-legadas/ (a barra e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador). Criterio de aceitacao: a entrega declara o que mediu (com comando e saida), o que nao mediu, e o limite do que afirma; npm test e npm run research:preflight rodados depois da mudanca, com a saida registrada.
 
+Notas da montagem (agente-3, 2026-09-25, etapa 0; fatos com o comando que os produziu, nenhuma conclusao sobre o conserto):
+- consumidor de piloto.jsonl: `git grep -n "piloto.jsonl"` fora de T-201/OP-761 acha escrita so em research/ferramentas/despertar.js:642 e asserts de ausencia em research/testes/frente-cientifica.test.js:158 e :180; nenhum codigo le o arquivo. O "relatorio de rondas de DEC-008 item 3" do criterio de morte nao existe como ferramenta; DEC-008 item 3 (no bundle) define ronda, e contar-rondas.js (no bundle) e a aproximacao declarada que nao le piloto.jsonl. Declare na entrega que regra de contagem voce usou para "linha contavel como ronda servida" (se escolher o campo reservada, a regra tem de ser escrita e testada, porque nao ha relatorio que filtre).
+- `ls research/governanca/piloto-frente-admitida.md` e `ls research/tarefas/*/piloto.jsonl` nao acham nada em 2026-09-25, e `git log --all -- research/governanca/piloto-frente-admitida.md` vem vazio: nao ha frente admitida nem linha real de piloto.jsonl a preservar hoje. A proibicao de reescrever linhas reais continua valendo.
+- concorrencia: T-202 (estado criada em 2026-09-25) tambem edita research/ferramentas/despertar.js (guarda de --tarefa, nomearSubator). No passo 0 confira sha256 de despertar.js e frente-cientifica.test.js contra este manifesto e `git status` dos dois; se mudaram, a copia do bundle deixa de ser a base e isso se registra antes de aplicar.
+- a correcao se aplica no arquivo vivo (a tarefa e de plataforma e o criterio pede npm test depois da mudanca); a outbox guarda a copia corrigida e o teste, conforme as Saidas.
+- medicao "reserva que perde a corrida": OP-761 declara que nao foi medida (leitura do codigo). Reproduza-a antes do conserto, ou declare por que nao foi possivel.
+
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 ## Arquivos
@@ -64,11 +71,28 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| OP-761 | research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md | b05846948798c3b0b6a95506f9410f92226c38356c6e7e0b27068a794ebd2f98 | oportunidade de origem, com as duas medicoes de agente-2 e as duas saidas de conserto |  |
+| research.ferramentas.despertar | research/ferramentas/despertar.js | a784c05c1d09594ddbe66be0540caa1e83dafc508a8c2bfb925671bfca1c90cf | fotografia antes da mudanca; objeto do conserto (registrarPiloto, servirEtapaDaFrente, laco de --reservar) |  |
+| research.testes.frente-cientifica | research/testes/frente-cientifica.test.js | b14b8ac4e82810bb9215d87522ae8b8610c408e5690d0b141dbeba374c7f8da6 | teste de fixture de frente onde as tres medicoes entram |  |
+| DEC-008 | research/governanca/DEC-008-piloto-de-frente-cientifica.md | 4f1fa3fecbcb264fa10f17b4a6c4f443e87d8c1618870ee46bb1252bc9890839 | define ronda (secao 2 item 3) e as cotas que a contagem inflada consumiria |  |
+| research.avaliacoes.contar-rondas | research/avaliacoes/fluxo-ciencia-2026-09-07/contar-rondas.js | 74cdff32796e5ceef82cb18983b20845f258ae6d27ca8ab120bbb0aac80d4998 | aproximacao de referencia citada por DEC-008 item 3; somente leitura |  |
+| T-174 | research/tarefas/T-174/tarefa.md | 27cb406cd926e999f03a115fee0f95caf3cccade5949f1e4d27060a3c6061691 | tarefa que criou registrarPiloto (E2 bullet 4); T-174 concluida |  |
+| T-174.resultado | research/tarefas/T-174/outbox/resultado.md | 3ff86402abbc6e5ae2a988df434495692dc6b73267ef1011a793ea777cc86eaf | entrega que introduziu registrarPiloto e os testes de frente; T-174 concluida |  |
+| RC-T-174-r2 | research/revisoes/RC-T-174-r2-reentrega-de-t-174-reproduzida-8-de-8-reprovam-sem-o-consert.md | 3f488c8f574e094cc689020d81cabb4fcd3f03cf207f19b06366c2a81d9d1fbb | parecer que originou OP-761 (achado 1) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/testes/operacao.test.js | ~405 KB; estouraria o teto somado as fontes; nao testa piloto.jsonl (git grep acima); continua rodando em npm test e entra na contagem de base |
+| test/run.js | runner; so lista arquivos de teste e ja inclui research/testes/frente-cientifica.test.js (lido na montagem, linha 29) |
+| research/ferramentas/tarefas.js, lease.js, metadata.js, papeis.js e demais dependencias estaticas de despertar.js | nao sao objeto do conserto; a reserva atomica e chamada, nao alterada |
+| research/tarefas/T-174/bundle/, manifesto-montagem.md, eventos/ | copias e ledger da tarefa que criou o codigo; a entrega (resultado.md) e o parecer RC-T-174-r2 ja estao no bundle |
+| research/revisoes/RC-T-174*.md exceto RC-T-174-r2 | pareceres anteriores sobre outros achados de T-174; OP-761 nasceu so do r2 |
+| research/tarefas/T-202/ | outra tarefa sobre despertar.js (guarda de --tarefa); citada nas notas so pelo risco de edicao concorrente |
+| research/tarefas/T-186, T-187, T-188 (manifestos e prova-contexto) | so citam OP-761 como oportunidade trazida pela ordem; nao contem medicao nova |
+| research/rodadas/*/ordem.json e research/projecoes/fila-oportunidades.md | estado de fila e projecao gerada; so citam OP-761 |
+| research/oportunidades/OP-778, OP-780, OP-692, OP-775, OP-777 | chegaram na ordem de agente-3 (papel_alvo ou mencao de ferramenta); tratam de quorum, propor.js e lease de veredito, nao de registrarPiloto |
 
 ## Referencias nao resolvidas
 

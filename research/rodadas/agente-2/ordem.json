@@ -1,7 +1,7 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T01:56:19.740Z",
-  "token": "8afb815d-b270-4011-b800-cc1990d6b5d7",
+  "servida_em": "2026-09-25T01:57:32.350Z",
+  "token": "cfbb90ac-d237-4dff-9de9-32bd30c31f30",
   "ordem": {
     "tarefa": "T-196",
     "titulo": "fechar as duas rotas que dispensam o quorum de nivel 3 em tarefas.js (OP-701)",
@@ -17,6 +17,10 @@
         "ator": "agente-3"
       }
     ],
+    "tentativas_sem_progresso": [
+      "agente-2"
+    ],
+    "tentativas_sem_progresso_total": 3,
     "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-196-t-196-fecha-as-rotas-a-e-b-como-afirma-a-metade-janela-da-pr.md [menor], escrito por agente-3): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
     "ator": "agente-2",
     "oportunidades": [
@@ -45,8 +49,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "8cf8510a-6bd9-4894-beca-755d3b6345b9",
-    "lease_veredito_expira_em": "2026-09-25T02:56:19.735Z"
+    "lease_veredito_token": "f3f9d007-34df-41ae-9d35-7ddd2a77c995",
+    "lease_veredito_expira_em": "2026-09-25T02:57:32.344Z"
   },
   "recusadas": []
 }

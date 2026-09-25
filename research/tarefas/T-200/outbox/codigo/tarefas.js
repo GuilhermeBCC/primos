@@ -871,6 +871,11 @@ const EXIGEM_ATOR = new Set(["montando_contexto", "contexto_pronto", "reivindica
 // o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao registrada em
 // research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
 function exigirSeparacao(eventos, status, ator, previous) {
+  // Bloqueio e cancelamento precisam de autoria, mas continuam saidas laterais
+  // para quem esta barrado pela separacao de papeis.
+  if ((status === "bloqueada" || status === "cancelada") && !String(ator || "").trim()) {
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator para registrar quem tomou a decisao.`);
+  }
   if (!EXIGEM_ATOR.has(status)) return;
   if (!String(ator || "").trim()) {
     throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre executor, critico e integrador.`);
@@ -966,10 +971,10 @@ function exigirSeparacao(eventos, status, ator, previous) {
   if (executores.includes(ator)) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
   }
-  // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
+  // Fechamentos e devolucao exigem ator distinto do juiz de merito. `em_conformidade` e o critico FECHANDO o proprio
   // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
   // move-la, que foi o que a primeira versao desta regra fez.
-  if ((status === "concluida" || status === "devolvida") && juizesDeMerito.includes(ator)) {
+  if ((status === "concluida" || status === "devolvida" || status === "falhou") && juizesDeMerito.includes(ator)) {
     throw taskError("QUORUM_INSUFICIENTE", `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
   }
   // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao

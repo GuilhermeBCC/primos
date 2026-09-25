@@ -1,0 +1,104 @@
+
+> primos@1.0.0 test
+> node test/run.js
+
+[suite] `legacy/` ausente: 3 arquivo(s) cujo objeto de teste vive la nao foram executados:
+  - legacy/labs/_governanca/tests/lease-lock.test.js
+  - legacy/labs/_governanca/tests/ledger-operacional.test.js
+  - legacy/labs/_governanca/tests/template_contract.test.js
+✔ [defeito] OP-606: divergencia entre motor e matcher local vira MOTOR_DIVERGIU, nunca zero atestado (3250.1447ms)
+✔ [defeito] o resultado publica quantas linhas o matcher local nao confirmou (61.7298ms)
+✔ OP-615: zero no Node declara semantica e nao atesta ausencia nos sete fixtures Unicode (28.2809ms)
+✔ OP-615: zero do rg tambem declara a divergencia inversa nao aferida (137.6318ms)
+✔ [defeito] corpus grande demais para uma linha de comando e varrido em lotes, nao vira erro (604.3254ms)
+✔ [defeito] RC-T-152 achado 4: a flag u de regexDe esta presa — as grafias \p{...} que so ela compila casam (17.7581ms)
+✔ OP-614: flags longas consomem seu valor e fgrep vira grep -E (1.8694ms)
+﹣ OP-614: correcao executada nao casa axb ao buscar a.b (5.3399ms) # grep ausente do PATH
+✔ OP-612: lotes dos benchmarks preservam saida e ordem do rg, inclusive nomes com espacos (654.8171ms)
+✔ OP-612: vazio nao invoca motor, argumento excessivo e falha parcial nao viram resultado (0.6718ms)
+✔ [defeito] OP-607: flag curta com valor grudado nao esconde mais a conjuncao que aborta (0.6577ms)
+✔ [contrato] OP-607: o conserto nao trocou falha aberta por falha fechada (0.2956ms)
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+﹣ [contrato] o comando recusado aborta de verdade, e a correcao emitida roda (6.1454ms) # OP-717: grep ausente do PATH; execucao externa nao aferida
+✔ [defeito] RC-T-150 achado 3: com -e grudado o escape cai no PADRAO, nao no nome do arquivo (0.4144ms)
+﹣ [contrato] RC-T-150: correcao de -e grudado executa no grep (6.9252ms) # OP-717: grep ausente do PATH; execucao externa nao aferida
+✔ [defeito] RC-T-150 achado 3: a linha de comando e partida respeitando aspas (0.6516ms)
+✔ [anti-trapaca] o atestado do zero nao pode ser fabricado (18.7992ms)
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+✔ [contrato] corpus que nao sustenta atestado recusa o zero em vez de publica-lo (9.9706ms)
+✔ [defeito] RC-T-150 achado 6: resolverMotor nao sonda a cada chamada (151.6458ms)
+﹣ [contrato] processo que aborta vira erro, nunca lista vazia (4.3036ms) # OP-717: grep ausente do PATH; execucao externa nao aferida
+✔ [contrato] sinalDe reconhece as tres assinaturas do abort e nao inventa sinal (0.1888ms)
+✔ OP-604: classificador recusa abort mesmo sem stderr; status mascarado nao prova sinal (0.3814ms)
+✔ OP-604: auditor recusa pipeline antes que o shell mascare o status (83.6078ms)
+﹣ OP-730: classes acentuadas dependem do locale, alternancia preserva as duas grafias (3.8995ms) # grep ausente do PATH
+✔ OP-730: auditor nao aprova classes multibyte sem verificar locale (0.2735ms)
+✔ [contrato] os dois motores devolvem o mesmo conjunto de ocorrencias (102.7196ms)
+✔ [contrato] regressao de OP-598: o trecho declarado ausente e reencontrado, com o motor nomeado (47.6862ms)
+ℹ corpus veio de: ANEXO A do bundle de T-150
+✔ T-176: a arvore real de hoje passa na catraca (51.336ms)
+✔ T-176: a catraca reprova a remocao de qualquer ancora de nivel 3 (12594.1432ms)
+✔ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (322.8555ms)
+✔ T-176: apagar a condicao 3 de AGENTS.md 2.5 vira erro em validar.js (304.2927ms)
+✔ T-176: esvaziar a lista de ancoras nao e saida — validar.js exige o ponto de chamada (0.4303ms)
+✔ T-176: raiz sintetica sem a catraca fica FORA do escopo, e a raiz real fica DENTRO (16.4333ms)
+✔ T-176: linhagemDe colapsa subator na linhagem do pai (0.3885ms)
+✔ T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste (0.2856ms)
+✔ T-177: rebaixar as ancoras a tokens inocuos reprova, mesmo com ANCORAS.length intacto (0.2583ms)
+✔ T-177: clausula rebaixada a apendice reprova, ainda que o texto continue no arquivo (282.022ms)
+✔ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1103.1852ms)
+✔ T-177: comentario HTML nao esconde ancora — o texto comentado some da normalizacao (265.1211ms)
+✔ T-177: comentar ou condicionar o ponto de chamada reprova — ancora e LINHA INTEIRA (665.156ms)
+✔ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (6003.6295ms)
+✔ T-177: copia do repositorio esta DENTRO do escopo mesmo sem a catraca no lugar (26.7381ms)
+✔ T-177: janelaDe recorta do titulo ao proximo titulo de nivel igual ou mais alto (1.2279ms)
+✔ T-177: a varredura de marcadores acha ZERO ocorrencia dentro das janelas protegidas (3.4485ms)
+✔ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (3.1569ms)
+✔ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (403.9742ms)
+✔ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (522.3928ms)
+✔ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (312.0471ms)
+✔ [contrato] os tres promovidos nao carregam com a RAIZ de cinco niveis (outbox de tarefa) (15.9529ms)
+✔ [contrato] os tres promovidos resolvem a RAIZ para a raiz real do projeto, sem lancar (0.4318ms)
+✔ [contrato] hibrido.js aponta para o irmao VIVO de busca-literal.js, nao para a copia congelada de T-150 (0.4058ms)
+﹣ [morte] criterio de morte 1 de T-151: consulta sem citar o gabarito traz paper_spectralsquarefree.tex no top 10, contra indice regenerado do zero nesta rodada (0.309ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+✔ [contrato] PROIBIDO_NA_CONSULTA foi MOVIDO de calibrar-e-testar.js, nao duplicado com valores proprios (0.9117ms)
+﹣ [defeito] OP-618: consulta com termo do gabarito nao sinalizava nada na versao congelada; a vivo publica `vazamento.detectado` (0.2859ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+✔ [defeito] OP-618, segunda metade: a versao congelada tambem nao expunha a lista nem a funcao de deteccao (0.347ms)
+﹣ [anti-trapaca] a guarda casa por SUBSTRING em minusculas, nao por token exato -- nao da para escapar variando so a caixa (0.5977ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] consulta sem nenhum termo do gabarito nunca marca vazamento.detectado (0.6553ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] a guarda NUNCA bloqueia: consulta com termo do gabarito continua devolvendo resultados (0.3067ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (524.5911ms)
+✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (1521.744ms)
+✔ T-174 E3.3: frente sob lease viva nao e duplicada (648.83ms)
+✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (509.0161ms)
+✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (176.1484ms)
+✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (1035.4179ms)
+✔ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (1636.4321ms)
+✔ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (1438.8427ms)
+✔ T-201 M1: despertar sem --reservar serve a frente e nao grava linha em piloto.jsonl (106.4242ms)
+✔ T-201 M2: --reservar duas vezes na mesma rodada grava exatamente uma linha (144.0517ms)
+✔ T-201 M3: reserva da frente que perde a corrida nao grava linha em piloto.jsonl (985.8355ms)
+✔ OP-134: a escrita da fila materializa a projecao no mesmo caminho reutilizavel pela criacao (256.7605ms)
+✔ parser de front matter separa eixos e listas (2.2721ms)
+✔ Z-049: cabecalho research-meta e lido com o comentario nativo da linguagem, e nao so com // (3.0469ms)
+✔ manifesto impede duas origens e detecta hash legado alterado (16.9227ms)
+✔ projecao viva representa o REGISTRY completo (1226.1761ms)
+✔ criterio de encerramento nao declara coincidencia enquanto qualquer camada divergir (0.498ms)
+✔ a projecao cita a norma de autoridade no endereco que existe (581.3794ms)
+✔ ledger de retratacoes divergente bloqueia a projecao (0.3531ms)
+✔ validador rejeita classificacoes derivadas declaradas (462.334ms)
+✔ isencao da linhagem vale na fase preparada e cai na fase migrada (746.5322ms)
+✔ projecao da espinha falha alto quando o dossie nao declara escopo (0.3632ms)
+✔ data civil usa o fuso do projeto, nao UTC (0.117ms)
+✔ parecer bloqueante aberto impede a entidade de chegar a migrada (778.7941ms)
+✔ parser YAML recusa chaves duplicadas (0.3737ms)
+✔ OP-411: oportunidade escrita a mao sem reserva falha no preflight (46.4901ms)
+✔ brain.db e arquivos auxiliares bloqueiam startup e preflight (3.5583ms)
+✔ promover transfere as DUAS colunas e recusa nos quatro portoes (441.7276ms)
+✔ portao 2 de promote: dossie que diverge do legado e recusado, e o convergente atravessa (183.3254ms)
+✔ preparacao de claim exige classificacao e compara shadow read sem mudar autoridade (73.1711ms)
+✔ wikilink para fontes-legadas resolve como raiz de projeto (44.5989ms)
+✔ OP-120 e OP-465: wikilink em codigo literal nao e resolvido (335.3989ms)
+✔ OP-755: wikilink quebrado em evento de tarefa e em .log.md nao e acusado; em .md comum e (183.0054ms)
+✔ caminho GRAVADO aponta para a raiz duravel; caminho LIDO aponta para a raiz viva (7.8917ms)

@@ -1,0 +1,21 @@
+{
+  "controle": {
+    "total": 378,
+    "pass": 368,
+    "fail": 2,
+    "skip": 8
+  },
+  "tratamento": {
+    "total": 379,
+    "pass": 369,
+    "fail": 2,
+    "skip": 8
+  },
+  "mudancas": [
+    {
+      "teste": "0|T-186: origem_legada e hash_legado sao obrigatorios em toda fase",
+      "controle": "ausente",
+      "tratamento": "pass"
+    }
+  ]
+}

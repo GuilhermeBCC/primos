@@ -1,0 +1,29 @@
+dossie congelado sha256 bruto = b5b864eb3e8602aba517ef98db09e44f757d5fdea77d19755b7e7d6f91e63b79
+dossie congelado sha256 LF    = b5b864eb3e8602aba517ef98db09e44f757d5fdea77d19755b7e7d6f91e63b79
+bytes CR no congelado         = 0
+OP-675: lido em 2026-09-08 12:58:36 UTC; cabecalho citado = "c₅: VERIFY T₅ = Σ_{x ∈ F_p\\{0,1}} χ(x) × a_x² + (p-3)"
+cabecalho declara c5? true (prefixo "c₅:")
+REGISTRY L123: | C-074 | Fórmula fechada c₄(P_p) via Somas de Jacobi: polinomial em (p, u) onde p=a²+b² | ✅ | Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos | 23/mai |
+ocorrencias da ancora = 1
+verificacao do proposto: PASSOU
+mutacao "troca 1 caractere da transcricao legada (147 -> 148 em L64)": texto_alterado=true reprovada=true ["secao fora do escopo alterada: ## Evidência registrada no legado","transcricao da celula legada alterada ou ausente"]
+mutacao "remove a ressalva (Evidencias volta ao congelado)": texto_alterado=true reprovada=true ["Evidencias nao cita verbatim o cabecalho lido em OP-675","Evidencias nao qualifica a divergencia c4/c5"]
+mutacao "ressalva sem o cabecalho verbatim": texto_alterado=true reprovada=true ["Evidencias nao cita verbatim o cabecalho lido em OP-675","Evidencias tem mudanca alem da ressalva"]
+mutacao "altera front matter (rigor)": texto_alterado=true reprovada=true ["front matter alterado"]
+mutacao "altera Limitacoes": texto_alterado=true reprovada=true ["secao fora do escopo alterada: ## Limitações"]
+mutacoes reprovadas = 5 de 5
+proposto sha256 bruto = 4a3ee567591298424d4715895142aeeb85c51ec6bd82b89bf6dcd881b169ec58 (sem CR: LF = bruto)
+diff: congelado L75..L74 (0 linhas removidas) -> proposto L75..L86 (12 linhas inseridas)
++ L75: **Ressalva sobre o script citado (`T-207`, 2026-09-25).** Na leitura registrada em `OP-675`
++ L76: (feita em `2026-09-08 12:58:36` UTC e **não reconferida por este dossiê**), o cabeçalho de
++ L77: `c5_frobenius_verify.js` declara
++ L78: `c₅: VERIFY T₅ = Σ_{x ∈ F_p\{0,1}} χ(x) × a_x² + (p-3)` — uma verificação de `c₅`, quantidade que
++ L79: `Escopo` deixa fora deste claim; o trecho lido não menciona `c₄`. A transcrição da célula legada, em `Evidência registrada no
++ L80: legado`, fica como está: o que esta ressalva registra é que a perna (1) é a declaração do legado
++ L81: de que EPS1981 foi reproduzido, apontada para um arquivo cujo cabeçalho nomeia outra quantidade.
++ L82: O que o script efetivamente computa não foi medido aqui; ele não é origem declarada em
++ L83: `fontes-legadas/` (montagem de `T-207`) e não foi lido nem reexecutado por este dossiê. A
++ L84: ressalva não muda `rigor`, `estado_epistemico`, `originalidade` nem a fase, e não toca a perna
++ L85: (2), que é independente da (1).
++ L86: 
+c5_frobenius_verify.js no proposto: L64, L71, L77, L175, L188

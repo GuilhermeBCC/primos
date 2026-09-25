@@ -1,18 +1,14 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-09-25T12:24:30.662Z",
-  "reserva_pendente": {
-    "tarefa": "T-205",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T12:54:30.662Z"
-  },
+  "servida_em": "2026-09-25T12:25:01.671Z",
+  "token": "6ee25d07-1cb1-4a5f-9297-eb1789a546e5",
   "ordem": {
     "tarefa": "T-205",
     "titulo": "antes de instalar T-199: conferir os escritores de propriedade.md contra o gate de T-186 e redigir a regra da tabela que muda junto (OP-772, OP-774)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-205",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-5",
@@ -41,17 +37,7 @@
         "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-205/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-205 --ator <voce>' antes de revisar."
-    }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-205",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-205/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-205 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

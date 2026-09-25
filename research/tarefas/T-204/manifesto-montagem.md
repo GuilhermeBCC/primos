@@ -22,6 +22,8 @@ Oportunidade de origem: research/oportunidades/OP-770-*.md (reproduzida por agen
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
+Nota da montagem (agente-4, 2026-09-25): a copia de busca-literal.js congelada em T-188 (T-188 concluida, portanto imutavel) tem o mesmo sha256 da ferramenta viva (31ed901c..., por sha256sum dos dois arquivos no instante da montagem, 37479 bytes cada por wc -c); lendo o codigo, o comportamento vem de `PROJECT_ROOT = path.resolve(__dirname, "..", "..")` (linha 85) usado como default de `projectRoot` em `buscar` (linha 496), e nao de divergencia entre as copias. A reproducao de OP-770 roda da raiz do repositorio com o comando literal da OP, que le research/tarefas/T-188/bundle/arquivos/research/ferramentas/busca-literal.js e research/tarefas/T-188/bundle/arquivos/research/evidencias/brain/C-074/evidencia.md; ambos estao congelados abaixo. O teste existente research/testes/busca-literal.test.js entra congelado; ele requer ../ferramentas/rg-em-lotes.js (linha 291), tambem congelado. package.json, test/run.js e AGENTS.md ficam fora (fora de research/ sem linha em propriedade.md): npm test e npm run research:preflight sao EXECUTADOS, nao lidos. Escreva o teste novo como arquivo proprio em outbox/codigo/ (node:test) apontando para a copia corrigida da outbox; a medicao antes/depois do criterio de morte pode usar copia temporaria da ferramenta em diretorio proprio da execucao, simulando a posicao de bundle.
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -64,11 +66,23 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| OP-770 | research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo.md | 4618b651d59747b5cb3426fde6ca765dbbc1effd010be4f36467db93263511e0 | oportunidade de origem da tarefa |  |
+| caso:T-188:busca-literal | research/tarefas/T-188/bundle/arquivos/research/ferramentas/busca-literal.js | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | caso real de OP-770 (copia congelada, tarefa produtora concluida) |  |
+| caso:T-188:C-074-evidencia | research/tarefas/T-188/bundle/arquivos/research/evidencias/brain/C-074/evidencia.md | 78fbf07cc346f35ad98f4767844d0908324bc31d65f5444c8bf4d821fe55baaa | arquivo-alvo do comando de reproducao de OP-770 |  |
+| research.testes.busca-literal | research/testes/busca-literal.test.js | 4fa03a9b536e18e7f7262e6005499c7f4cc3098f3659fc35fb836b2d4a0e44b2 | testes existentes da ferramenta alvo |  |
+| research.ferramentas.rg-em-lotes | research/ferramentas/rg-em-lotes.js | 90a93981bb5ea1c26588ded741c7feb07589239c4489e1eef616d3fc4b26e0a5 | dependencia de busca-literal.test.js (require linha 291) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| package.json | fora de research/ e sem linha em propriedade.md; so executado via npm test |
+| test/run.js | fora de research/ e sem linha em propriedade.md; executado via npm test, nao lido |
+| AGENTS.md | fora de research/ e sem linha em propriedade.md; nao e entrada do conserto |
+| research/testes/*.test.js (demais) | suite executada por npm test como regressao, nao lida; nenhuma e objeto do conserto |
+| research/ferramentas/portao-precedencia.js | citado so como origem da guarda de caminho (comentario linha 92); nao e objeto do conserto |
+| research/tarefas/T-188/bundle/** (demais) | do bundle-caso so entram a copia da ferramenta e o arquivo do comando da OP |
+| research/oportunidades/OP-*.md (demais, inclusive OP-784..OP-788 trazidas pela ordem do despertar) | lidas pelo titulo na ordem: tratam de escalada/subator, lease de veredito, formula de c3 e escrita em T-198; nenhuma trata de resolucao de caminho em busca-literal.js |
 
 ## Referencias nao resolvidas
 

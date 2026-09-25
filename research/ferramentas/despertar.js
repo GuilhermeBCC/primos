@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-09-24
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -636,6 +636,25 @@ function frenteAdmitida(root) {
 // depender so da heuristica de `contar-rondas.js`. Vive DENTRO do diretorio da tarefa da
 // frente -- nunca um arquivo fora dele, que e a restricao "nada de estado global" do item 1 e
 // do criterio de morte 7 desta tarefa.
+//
+// T-201 (OP-761): a linha so e gravada quando a ordem da frente foi RESERVADA. Ate 2026-09-25
+// ela era gravada em `servirEtapaDaFrente`, na SELECAO: `despertar` sem `--reservar` (consulta,
+// sem transicao nem lease) e a reserva que perdia a corrida para outra agenda (OP-112,
+// `excluirTarefas`) viravam ronda servida -- medido pelos testes T-201 M1 e M3 de
+// frente-cientifica.test.js, que falham contra o codigo anterior. Agora a selecao so ANOTA o
+// registro, fora do JSON da ordem, e `despertar` o grava depois do laco de reserva, se a ordem
+// final e a mesma ordem da frente e nao traz `reserva_recusada`.
+const pilotoPendente = new WeakMap();
+
+function anotarPiloto(ordem, dir, registro) {
+  pilotoPendente.set(ordem, { dir, registro });
+}
+
+function gravarPilotoSeReservada(ordem) {
+  const pendente = ordem && !ordem.reserva_recusada ? pilotoPendente.get(ordem) : null;
+  if (pendente) registrarPiloto(pendente.dir, pendente.registro);
+}
+
 function registrarPiloto(dir, registro) {
   try {
     fs.mkdirSync(dir, { recursive: true });
@@ -896,7 +915,7 @@ function servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, option
       porque: `${tarefaFrente.id}, tarefa da frente admitida, terminou em '${tarefaFrente.status}'; esta e a decisao de continuidade do piloto (DEC-008 §2 item 1), servida antes de todas as faixas enquanto o arquivo da frente existir`,
       ator,
     };
-    registrarPiloto(dirFrente, { ator, estado: tarefaFrente.status, papel: ordem.papel });
+    anotarPiloto(ordem, dirFrente, { ator, estado: tarefaFrente.status, papel: ordem.papel });
     return { ordem, recusadas };
   }
 
@@ -914,7 +933,7 @@ function servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, option
     }
     const resultado = servirBloqueada(root, ator, recusadas, elegiveis[0]);
     resultado.ordem.frente = true;
-    registrarPiloto(dirFrente, { ator, estado: tarefaFrente.status, papel: resultado.ordem.papel });
+    anotarPiloto(resultado.ordem, dirFrente, { ator, estado: tarefaFrente.status, papel: resultado.ordem.papel });
     return resultado;
   }
 
@@ -925,7 +944,7 @@ function servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, option
     return null;
   }
   resultado.ordem.frente = true;
-  registrarPiloto(dirFrente, { ator, estado: resultado.ordem.estado_atual, papel: resultado.ordem.papel });
+  anotarPiloto(resultado.ordem, dirFrente, { ator, estado: resultado.ordem.estado_atual, papel: resultado.ordem.papel });
   for (const r of resultado.recusadas) if (!recusadas.includes(r)) recusadas.push(r);
   return { ordem: resultado.ordem, recusadas };
 }
@@ -1786,6 +1805,11 @@ async function despertar(options = {}) {
     }
   }
   recusadas.push(...avisosDaRodada);
+  // T-201 (OP-761): so aqui a ordem da frente vira ronda servida -- com `--reservar`, depois do
+  // laco, e so se a reserva nao foi recusada. A ordem que perdeu a corrida foi trocada por
+  // `proxima.ordem` no laco e nao e mais a chave anotada; a rodada repetida retorna antes de
+  // selecionar e nao passa por aqui.
+  if (options.reservar) gravarPilotoSeReservada(ordem);
   if (rodadaLease) {
     // Ordem que NAO reservou nao consome a rodada. `DESPERTAR.md` secao 2 manda, para uma porta
     // batida no `--reservar`, que "o agente recebe a ordem sem reserva, resolve o que a porta

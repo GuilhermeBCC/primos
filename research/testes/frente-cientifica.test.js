@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-17
-// atualizado_em: 2026-09-23
+// atualizado_em: 2026-09-24
 "use strict";
 
 // T-174 (DEC-008 §2 item 1): "frente primeiro se elegivel" em despertar.js. Cada teste aqui
@@ -293,4 +293,76 @@ test("T-174 E3.8: modo --tarefa de subator continua com saida identica a anterio
   assert.equal(depois.ordem.tarefa, "T-9081", "o modo vinculado serve a tarefa nomeada, nunca a frente");
   assert.deepEqual(depois.ordem, antes.ordem, "o modo vinculado de subator nao muda com esta tarefa");
   assert.deepEqual(depois.recusadas, antes.recusadas);
+});
+
+// T-201 (OP-761): `piloto.jsonl` so recebe linha quando a ordem da frente foi RESERVADA. A
+// linha e a fonte de rondas servidas de DEC-008 §2 item 3; uma consulta sem `--reservar`, ou
+// uma reserva que perdeu a corrida para outra agenda, nao serviu ronda nenhuma. Regra de
+// contagem usada aqui (nao ha relatorio que leia o arquivo): cada linha de `piloto.jsonl` e uma
+// ronda servida.
+function linhasPiloto(root, id) {
+  const arquivo = path.join(root, id, "piloto.jsonl");
+  if (!fs.existsSync(arquivo)) return [];
+  return fs.readFileSync(arquivo, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+}
+
+test("T-201 M1: despertar sem --reservar serve a frente e nao grava linha em piloto.jsonl", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  await criarFrenteTask(root, "T-9111");
+  escreverFrente(raiz, { tarefa: "T-9111" });
+
+  const r = await despertar({ root, ator: "consulta-9111" });
+  assert.equal(r.ordem.tarefa, "T-9111", "a consulta ve a frente");
+  assert.equal(r.ordem.frente, true);
+  assert.deepEqual(linhasPiloto(root, "T-9111"), [], "consulta sem reserva nao e ronda servida");
+});
+
+test("T-201 M2: --reservar duas vezes na mesma rodada grava exatamente uma linha", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  await criarFrenteTask(root, "T-9121");
+  escreverFrente(raiz, { tarefa: "T-9121" });
+
+  const primeira = await despertar({ root, ator: "reserva-9121", reservar: true });
+  assert.equal(primeira.ordem.tarefa, "T-9121");
+  assert.equal(primeira.ordem.estado_atual, "contexto_pendente", "a reserva transicionou a frente");
+  const segunda = await despertar({ root, ator: "reserva-9121", reservar: true });
+  assert.equal(segunda.rodada.repetida, true, "a segunda chamada e a mesma rodada");
+  const linhas = linhasPiloto(root, "T-9121");
+  assert.equal(linhas.length, 1, "rodada repetida nao conta duas vezes");
+  assert.equal(linhas[0].ator, "reserva-9121");
+  assert.equal(linhas[0].estado, "criada", "o estado gravado continua sendo o estado em que a frente foi servida");
+  assert.equal(linhas[0].papel, "agente-cientifico");
+});
+
+test("T-201 M3: reserva da frente que perde a corrida nao grava linha em piloto.jsonl", async (t) => {
+  const raiz = temporaryRoot(t);
+  // Copia isolada de research/ferramentas (o mesmo truque de E3.6): o `transitionTask` que o
+  // `despertar.js` da copia desestrutura na carga e trocado ANTES de exigi-lo, por um que
+  // simula outra agenda movendo a frente entre `selecionar` e a reserva. A transicao original
+  // entao falha com INVALID_TRANSITION, o laco de `--reservar` exclui a frente (OP-112) e serve
+  // a tarefa ordinaria.
+  const ferramentas = path.join(raiz, "research", "ferramentas");
+  fs.cpSync(path.join(PROJECT_ROOT, "research", "ferramentas"), ferramentas, { recursive: true });
+  const tarefasCopia = require(path.join(ferramentas, "tarefas.js"));
+  const original = tarefasCopia.transitionTask;
+  const root = path.join(raiz, "research", "tarefas");
+  let rival = 0;
+  tarefasCopia.transitionTask = async (r, id, status, opts) => {
+    if (id === "T-9131" && rival === 0) {
+      rival += 1;
+      await original(r, id, status, { reason: "agenda rival reservou primeiro (fixture)", ator: "rival-9131" });
+    }
+    return original(r, id, status, opts);
+  };
+  const { despertar: despertarCorrida } = require(path.join(ferramentas, "despertar.js"));
+
+  await tarefasCopia.createTask(root, { id: "T-9131", title: "Tarefa da frente", role: "agente-cientifico", objective: "medir X sob o piloto", instructions: "siga o bundle", morte: "falha se X nao for medido" });
+  await tarefasCopia.createTask(root, { id: "T-9132", title: "Manutencao ordinaria", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
+  escreverFrente(raiz, { tarefa: "T-9131" });
+
+  const r = await despertarCorrida({ root, ator: "perdedor-9131", reservar: true });
+  assert.equal(rival, 1, "a corrida foi simulada");
+  assert.ok(r.recusadas.some((x) => x.id === "T-9131" && /INVALID_TRANSITION/.test(x.motivo)), "a reserva da frente perdeu por compare-and-swap");
+  assert.equal(r.ordem.tarefa, "T-9132", "o perdedor segue para a fila ordinaria");
+  assert.deepEqual(linhasPiloto(root, "T-9131"), [], "reserva perdida nao e ronda servida");
 });

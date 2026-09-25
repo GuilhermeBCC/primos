@@ -1,47 +1,46 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-09-24T21:29:49.716Z",
-  "token": "713a858c-4a99-4b14-92e9-f52c6cbbc296",
+  "servida_em": "2026-09-25T02:02:48.149Z",
+  "token": "fe3dc404-f63a-48d7-8147-89844cfd179e",
   "ordem": {
-    "tarefa": "T-195",
-    "titulo": "decidir os 7 indecidiveis de RES-T-184 lendo o fonte inteiro dos candidatos que o indice ja nomeou",
+    "tarefa": "T-196",
+    "titulo": "fechar as duas rotas que dispensam o quorum de nivel 3 em tarefas.js (OP-701)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-195",
+    "pasta": "research/tarefas/T-196",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "proximo_estado": null,
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-196-t-196-fecha-as-rotas-a-e-b-como-afirma-a-metade-janela-da-pr.md",
+        "severidade": "menor",
+        "ator": "agente-3"
+      }
+    ],
+    "tentativas_sem_progresso": [
+      "agente-2"
+    ],
+    "tentativas_sem_progresso_total": 4,
+    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-196-t-196-fecha-as-rotas-a-e-b-como-afirma-a-metade-janela-da-pr.md [menor], escrito por agente-3): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
     "ator": "agente-5",
     "oportunidades": [
       {
-        "id": "OP-762",
-        "arquivo": "research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com.md",
-        "titulo": "T-174 em em_conformidade e servida ao revisor-integrador com portao vermelho por causa alheia (OP-755): DEC-008 item 6 proibe concluida, e bloqueada so sai por contexto_pendente, que forcaria reexecucao de entrega ja julgada; o porque da ordem nao nomeia a saida 'rascunho revisado sem transicao'",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-778",
+        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
+        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-766",
-        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
-        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-779",
+        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
+        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-769",
-        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
-        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-773",
-        "arquivo": "research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md",
-        "titulo": "T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-774",
-        "arquivo": "research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-.md",
-        "titulo": "T-199: RES-T-186 secao 5 e a exclusao do bundle dizem que so migrar.js escreve em propriedade.md, mas preparar-linhagem.js:353 e recertificar.js:132 tambem escrevem; por leitura ambos gravam as duas colunas, mas a instalacao nao conferiu",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-780",
+        "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
+        "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
+        "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
         "id": "OP-775",
@@ -49,7 +48,9 @@
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "baf66f36-5601-464e-b40a-4ecab8a7fb35",
+    "lease_veredito_expira_em": "2026-09-25T03:02:48.135Z"
   },
   "recusadas": []
 }

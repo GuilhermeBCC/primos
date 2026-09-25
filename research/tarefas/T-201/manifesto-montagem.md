@@ -84,9 +84,18 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 
 | caminho | motivo |
 |---|---|
-| research/testes/operacao.test.js | ~405 KB; estouraria o teto somado as fontes; nao testa piloto.jsonl (git grep acima); continua rodando em npm test e entra na contagem de base |
+| research/testes/operacao.test.js | 405525 bytes (wc -c); estouraria o teto somado as fontes; nao testa piloto.jsonl (git grep acima); continua rodando em npm test e entra na contagem de base |
 | test/run.js | runner; so lista arquivos de teste e ja inclui research/testes/frente-cientifica.test.js (lido na montagem, linha 29) |
-| research/ferramentas/tarefas.js, lease.js, metadata.js, papeis.js e demais dependencias estaticas de despertar.js | nao sao objeto do conserto; a reserva atomica e chamada, nao alterada |
+| research/ferramentas/tarefas.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/revisao-critica.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/metadata.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/planejar.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/labs.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/zeladoria.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/papeis.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/lease.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/propor.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
+| research/ferramentas/montar-contexto.js | dependencia estatica de despertar.js ou de frente-cientifica.test.js; chamada, nao alterada pelo conserto |
 | research/tarefas/T-174/bundle/, manifesto-montagem.md, eventos/ | copias e ledger da tarefa que criou o codigo; a entrega (resultado.md) e o parecer RC-T-174-r2 ja estao no bundle |
 | research/revisoes/RC-T-174*.md exceto RC-T-174-r2 | pareceres anteriores sobre outros achados de T-174; OP-761 nasceu so do r2 |
 | research/tarefas/T-202/ | outra tarefa sobre despertar.js (guarda de --tarefa); citada nas notas so pelo risco de edicao concorrente |

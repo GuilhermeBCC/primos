@@ -168,3 +168,6 @@
 {"numero":85,"id":"Z-085","evento":"reserva","em":"2026-09-25T12:26:36.486Z"}
 {"numero":86,"id":"Z-086","evento":"reserva","em":"2026-09-25T12:26:47.331Z"}
 {"numero":87,"id":"Z-087","evento":"reserva","em":"2026-09-25T12:26:47.441Z"}
+{"numero":null,"id":"Z-085","evento":"promovida","de":"aberta","ator":"codex-ator-b","motivo":"Janela de concorrencia na entrega T-208 requer escolha de exclusao mutua e teste intercalado; OP-790 preserva o julgamento fora da zeladoria","op":"OP-790","em":"2026-09-25T12:29:40.546Z"}
+{"numero":null,"id":"Z-086","evento":"resolvida","de":"aberta","ator":"codex-ator-b","motivo":"preparar-linhagem.js aplicar agora compara celulas de entidade, destino, origem e hash com o documento antes de qualquer copia ou registro","op":null,"em":"2026-09-25T12:29:41.747Z"}
+{"numero":null,"id":"Z-087","evento":"resolvida","de":"aberta","ator":"codex-ator-b","motivo":"recertificar.js rejeita hash legado vazio ou malformado antes de substituir o valor na linha","op":null,"em":"2026-09-25T12:29:42.977Z"}

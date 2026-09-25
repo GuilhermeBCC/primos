@@ -3,9 +3,11 @@ id: Z-085
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: despertar.js
 origem: T-208 (RC-T-208 maior e RC-T-208-r2 menor, abertos; conformidade de agente-3)
+ator_fechamento: codex-ator-b
+op: OP-790
 criado_em: 2026-09-25
 atualizado_em: 2026-09-25
 ---

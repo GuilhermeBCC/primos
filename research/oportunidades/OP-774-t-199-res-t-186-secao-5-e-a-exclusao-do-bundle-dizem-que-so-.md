@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: em_tarefa
+estado: sem_desfecho
 origem: revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-774 — T-199: RES-T-186 secao 5 e a exclusao do bundle dizem que so migrar.js escreve em propriedade.md, mas preparar-linhagem.js:353 e recertificar.js:132 tambem escrevem; por leitura ambos gravam as duas colunas, mas a instalacao nao conferiu

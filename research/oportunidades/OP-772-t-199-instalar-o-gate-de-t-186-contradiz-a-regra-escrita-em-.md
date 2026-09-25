@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: RC-T-186 (agente-4)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-772 — T-199: instalar o gate de T-186 contradiz a regra escrita em research/migracao/propriedade.md (Regras da tabela: Hash legado so 'quando Origem legada for informada'); a regra tem de mudar junto

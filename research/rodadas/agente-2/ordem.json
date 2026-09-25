@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T12:25:16.236Z",
-  "token": "ab71a55d-8b7b-4c37-b6f4-28907b3a4d49",
+  "servida_em": "2026-09-25T12:28:48.396Z",
+  "token": "fb2cd6c2-0b15-43e4-bdf2-0ef6e6075914",
   "ordem": {
-    "tarefa": "T-205",
-    "titulo": "antes de instalar T-199: conferir os escritores de propriedade.md contra o gate de T-186 e redigir a regra da tabela que muda junto (OP-772, OP-774)",
+    "tarefa": "T-203",
+    "titulo": "montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-205",
+    "pasta": "research/tarefas/T-203",
     "estado_atual": "em_revisao",
     "proximo_estado": null,
     "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
@@ -36,15 +36,25 @@
         "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
         "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-789",
+        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
+        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "a28ddf88-78ba-4eeb-9937-d29b3da3be5d",
-    "lease_veredito_expira_em": "2026-09-25T13:25:16.231Z"
+    "lease_veredito_token": "b8be538f-7d27-4115-871f-8e1d7cf7ca8e",
+    "lease_veredito_expira_em": "2026-09-25T13:28:48.393Z"
   },
   "recusadas": [
     {
-      "id": "T-208",
-      "motivo": "veredito em curso por agente-3 ate 2026-09-25T13:24:36.712Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por codex-ator-b.; seguindo para a proxima faixa"
+    },
+    {
+      "id": "T-205",
+      "motivo": "veredito em curso por agente-4 ate 2026-09-25T13:28:19.565Z; reservar nao julga, apenas impede trabalho duplicado"
     }
   ]
 }

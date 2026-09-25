@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 788.
+Total: 789.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -32,6 +32,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-788 | `defeito` | aberta | — | T-208 (proposta 2 do executor, confirmada por agente-2) | 2026-09-25 | [[research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con]] |
 | OP-789 | `defeito` | aberta | — | T-204 (etapa 0 por agente-4, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3]] |
 | OP-790 | `defeito` | aberta | — | Z-085; RC-T-208 e RC-T-208-r2 | 2026-09-25 | [[research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit]] |
+| OP-791 | `defeito` | aberta | — | T-203 (parecer de merito de agente-2) | 2026-09-25 | [[research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma]] |
 
 ## Aceitas
 
@@ -263,8 +264,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-769 | `defeito` | em_tarefa | — | T-187 proposta 1 confirmada por agente-5 | 2026-09-24 | [[research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
-| OP-772 | `defeito` | em_tarefa | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
-| OP-774 | `defeito` | em_tarefa | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -293,6 +292,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-661 | `defeito` | sem_desfecho | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-669 | `defeito` | sem_desfecho | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
 | OP-701 | `defeito` | sem_desfecho | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
+| OP-772 | `defeito` | sem_desfecho | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
+| OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
 
 ## Recusadas
 

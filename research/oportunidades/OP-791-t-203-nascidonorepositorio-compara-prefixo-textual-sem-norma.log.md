@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md
+criado_em: 2026-09-25
+atualizado_em: 2026-09-25
+---
+
+# Histórico — OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-25 | sistema | T-203 (parecer de merito de agente-2) | criacao | achado em T-203 (parecer de merito de agente-2): T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b) | 620a5435fd88 |

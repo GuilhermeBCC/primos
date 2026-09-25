@@ -11,16 +11,14 @@ atualizado_em: 2026-09-25
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 3.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-085 | `despertar.js` | copia de despertar.js de T-208 abre em_revisao (transitionTask) e so depois adquire a lease de veredito: entre as duas operacoes um segundo despertar --reservar pode pegar a marca e a ordem de merito; o teste de T-208 e serial e nao exercita essa janela nem o ramo catch |
-| Z-086 | `preparar-linhagem.js` | preparar-linhagem.js aplicar grava no ledger a linha do pendente sem conferir as colunas Origem legada e Hash legado (T-205 C2x-origem) |
-| Z-087 | `recertificar.js` | recertificar.js sobre linha com Hash legado vazio prefixa o digest antes do primeiro pipe e a entidade some do ledger com os dois gates passando (T-205 C3x) |
+| — | — | *fila zerada* |
 
-## Fechadas: 84
+## Fechadas: 87
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -110,3 +108,6 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-082 | resolvida | — |
 | Z-083 | promovida | `OP-777` |
 | Z-084 | promovida | `OP-783` |
+| Z-085 | promovida | `OP-790` |
+| Z-086 | resolvida | — |
+| Z-087 | resolvida | — |

@@ -1,13 +1,13 @@
 ---
-id: lease:4178e3ea-0cb8-4bf0-9b88-301d3605ca7a
+id: lease:f853c766-e24b-451a-aa39-eea73c84ee25
 tipo_documento: operacao.lease
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 gerado_por: sistema-operacional
-token: 4178e3ea-0cb8-4bf0-9b88-301d3605ca7a
+token: f853c766-e24b-451a-aa39-eea73c84ee25
 owner: codex-ator-b
-criada_em: 2026-09-25T12:27:19.070Z
-expira_em: 2026-09-25T12:57:19.070Z
+criada_em: 2026-09-25T12:30:36.223Z
+expira_em: 2026-09-25T13:00:36.223Z
 ---
 
 # Lease operacional

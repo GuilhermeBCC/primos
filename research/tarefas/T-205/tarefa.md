@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-205
-estado_operacional: contexto_pendente
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se a outbox nao trouxer, com comando e saida, a rodada de preparar-linhagem.js e de recertificar.js sobre fixture contra o gate corrigido de T-186; ou se a redacao proposta para `## Regras da tabela` ainda admitir linha sem `Origem legada` ou sem `Hash legado`; ou se, no instante da entrega, `grep -n "quando .Origem legada. for informada" research/migracao/propriedade.md` nao achar a linha (ja reescrita por outro caminho, e a tarefa perdeu objeto).
 criado_em: 2026-09-25T01:45:49.474Z
-atualizado_em: 2026-09-25T06:54:15.714Z
+atualizado_em: 2026-09-25T06:54:32.096Z
 ---
 
 # T-205 — antes de instalar T-199: conferir os escritores de propriedade.md contra o gate de T-186 e redigir a regra da tabela que muda junto (OP-772, OP-774)

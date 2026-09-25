@@ -1,36 +1,18 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T12:21:00.890Z",
-  "token": "410e1192-4bad-4998-8532-d90cb89f0722",
+  "servida_em": "2026-09-25T12:25:16.236Z",
+  "token": "ab71a55d-8b7b-4c37-b6f4-28907b3a4d49",
   "ordem": {
-    "tarefa": "T-208",
-    "titulo": "a lease de veredito de em_revisao nasce com quem desperta depois, e nao com quem abre a visita por resultado_entregue -> em_revisao (OP-624, OP-777)",
+    "tarefa": "T-205",
+    "titulo": "antes de instalar T-199: conferir os escritores de propriedade.md contra o gate de T-186 e redigir a regra da tabela que muda junto (OP-772, OP-774)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-208",
+    "pasta": "research/tarefas/T-205",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-2",
     "oportunidades": [
-      {
-        "id": "OP-787",
-        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
-        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-788",
-        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
-        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
       {
         "id": "OP-784",
         "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
@@ -44,12 +26,25 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "id": "OP-787",
+        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
+        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-788",
+        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
+        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "a28ddf88-78ba-4eeb-9937-d29b3da3be5d",
+    "lease_veredito_expira_em": "2026-09-25T13:25:16.231Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-208",
+      "motivo": "veredito em curso por agente-3 ate 2026-09-25T13:24:36.712Z; reservar nao julga, apenas impede trabalho duplicado"
+    }
+  ]
 }

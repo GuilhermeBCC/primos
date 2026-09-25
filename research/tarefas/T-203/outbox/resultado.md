@@ -136,7 +136,7 @@ nao reconstitui o que aquela montagem deixou de pedir (isso continua com `OP-766
    `operacao.test.js:2768`, *"OP-336 OP-445 OP-448 OP-458: outbox mutavel exige estado
    declarado..."*, com `CONTEXT_UNRESOLVED` lancado de `montar-contexto.js:425` — a pilha e
    tambem a prova de que a pre-carga substituiu o fonte vivo dentro da suite.
-4. `npm run research:preflight`: `[RESEARCH] PASSOU: 6701 documentos, 6701 IDs`, com o vivo e
+4. `npm run research:preflight`: `[RESEARCH] PASSOU: 6708 documentos, 6708 IDs` na rodada final (6701 numa rodada anterior da mesma sessao; o acervo cresce por outros atores), com o vivo e
    com a pre-carga.
 
 ## 6. O que nao medi, e o limite do que afirmo
@@ -169,3 +169,14 @@ recusar o complemento como "sem registro" confunde fora-do-escopo com irregular*
 `validar.js`/`propriedade.js` na conferencia de Wikilinks para a raiz (OP-176 menciona o mesmo
 vao em outros consumidores) e `planContext` (secao 6). Custo: uma leitura de cada consumidor e um
 teste por porta. Transferencia gera hipotese, nao prova.
+
+## 9. Nota de reentrega da interface
+
+A primeira tentativa de `resultado_entregue` foi recusada por `CODIGO_SEM_INTERFACE`
+(`montar-contexto-t203.test.js` sem `require.main === module`). Os dois arquivos auxiliares
+passaram a exportar interface (`registrarTestes`, `instalar`) com o main protegido, e todas as
+medicoes das secoes 4 e 5 foram **rodadas de novo** depois da mudanca, com os mesmos
+resultados (12/12, 12/12, seis linhas reais, `npm test` 378/370/0/8). `sha256` finais:
+`montar-contexto-t203.test.js` `be12318a939e677de59ab00336fffcdd2fee0ab8e3f58da7bb4c77d3cac09398`,
+`substituir-modulo.js` `b047dbceb347bcf1ce76a50ad0d99e1e89efea5c2cbd19927e67e1d9ca787198`,
+`montar-contexto.js` inalterado (`d13caca1...`).

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: encerrada
 origem: Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08
 papel_alvo: planejador
 criado_em: 2026-09-08
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-682 — DEC-008 exibe como verbatim do dono uma frase escrita pelo assistente: o conserto muda o texto de uma DEC-*, e por isso pede rito de entrega, nao ato de zelador

@@ -58,8 +58,8 @@ Digests (sha256 com CRLF→LF, `tr -d '\r' < f | sha256sum`; os três arquivos j
 |---|---|
 | `bundle/arquivos/research/ferramentas/planejar.js` (antes) | `52fcc87b30e17699ce557a66f89fcb223e09626b2d1f3170f7bb9b0d64e0d4f2` |
 | `outbox/codigo/planejar.js` (depois) | `1a02b5eb1f3e9e501833ab8fc60312b44918f7d692d08824504cc8e2ba1ee367` |
-| `outbox/codigo/planejar-t206.test.js` | `8a015d11865b4ad939aedc803b1c9ae3312669198876baf09f22e8156b35000e` |
-| `outbox/codigo/precarga-t206.js` | `0f73febd4984d6c787321a0c5a9cd3e2711d25c6bb31074d735c4de5cff15423` |
+| `outbox/codigo/planejar-t206.test.js` | `69c50130333623a2d6c831858942b2248a5dc845f421ec837fc91a4a701a24a4` |
+| `outbox/codigo/precarga-t206.js` | `8a24bae457c9d5532d583c972846c6cfb15d4a0c5dd5fc2c4e066b160246f4c0` |
 
 ## 3. O que foi medido
 
@@ -97,8 +97,8 @@ Z-033 (linhas 340 e 342), Z-038 (341) e Z-060 (343), por `grep -n "Z-0[36]"` e `
 em `npm-test-depois.txt`.
 
 Parâmetros da bateria (por `grep -n` em `planejar-t206.test.js`): sementes `lcg(206)` e
-`lcg(754)` (linhas 79 e 110), laço `k < 3000` (81), espaço em `pos = 395 … 405` (97), comprimento
-`401 + floor(rand·800)` (112), laço `k < 2000` (111). As contagens 3000, 11, 397 e 1613 são as
+`lcg(754)` (linhas 83 e 114), laço `k < 3000` (85), espaço em `pos = 395 … 405` (101), comprimento
+`401 + floor(rand·800)` (116), laço `k < 2000` (115). As contagens 3000, 11, 397 e 1613 são as
 linhas 2–4 impressas pelo próprio teste em `teste-depois.txt`.
 
 **Preflight.** `npm run research:preflight` depois da entrega:
@@ -135,3 +135,12 @@ congelado; custo de testar pequeno (mesma bateria). Risco de falsa analogia: ali
 linha pode ser intencional (resumo), e não medi se alguma tarefa perdeu informação por isso.
 Não abri proposta em `propostas.md`; fica registrado aqui para o revisor decidir se vale
 oportunidade.
+
+## 7. Nota de reentrega da interface (mesma rodada)
+
+A primeira tentativa de `resultado_entregue` foi recusada com `CODIGO_SEM_INTERFACE`
+(`planejar-t206.test.js` sem `module.exports`). Os casos passaram a ser registrados só sob
+`if (require.main === module)`, com `module.exports = { antigo, carregar, conferirCorte, secao }`;
+`precarga-t206.js` ganhou `module.exports = { COPIA, DESTINO }` e um principal que imprime o
+mapeamento. As duas execuções do teste e o `npm test` com pré-carga foram **refeitos depois** da
+mudança, e as tabelas em `outbox/tabelas/` são dessa segunda rodada (mesmos totais).

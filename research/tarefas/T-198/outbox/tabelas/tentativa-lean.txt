@@ -1,0 +1,16 @@
+Attempt.lean:17:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+F : Type u_1
+inst✝² : Field F
+inst✝¹ : Fintype F
+inst✝ : DecidableEq F
+hq : Fintype.card F % 4 = 1
+a b : F
+hab : (paleyGraph F).Adj a b
+⊢ {x | (paleyGraph F).Adj a x ∧ (paleyGraph F).Adj b x}.card = (Fintype.card F - 5) / 4
+Attempt.lean:24:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+F : Type u_1
+inst✝² : Field F
+inst✝¹ : Fintype F
+inst✝ : DecidableEq F
+hq : Fintype.card F % 4 = 1
+⊢ 48 * ((paleyGraph F).cliqueFinset 3).card = Fintype.card F * (Fintype.card F - 1) * (Fintype.card F - 5)

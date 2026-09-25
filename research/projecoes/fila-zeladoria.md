@@ -11,14 +11,14 @@ atualizado_em: 2026-09-24
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-084 | `tarefas.js` | Copia de tarefas.js de T-200 barra o critico em em_revisao->falhou, mas REGRA_CRITERIO_MORTE de montar-contexto.js (linha 504, pinada pelo teste OP-362) manda todo executor deixar o revisor-critico praticar falhou --por-criterio-de-morte: instalar reabre a divergencia norma x maquina de OP-362 |
+| — | — | *fila zerada* |
 
-## Fechadas: 83
+## Fechadas: 84
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -107,3 +107,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-081 | promovida | `OP-775` |
 | Z-082 | resolvida | — |
 | Z-083 | promovida | `OP-777` |
+| Z-084 | promovida | `OP-783` |

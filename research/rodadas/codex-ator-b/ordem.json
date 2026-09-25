@@ -1,16 +1,16 @@
 {
   "ator": "codex-ator-b",
-  "servida_em": "2026-09-25T01:53:10.098Z",
-  "token": "e59f7bec-bddf-4874-8a0f-80009275ddc5",
+  "servida_em": "2026-09-25T02:33:22.250Z",
+  "token": "9c705ba7-86f7-4647-b6e9-de08a609b899",
   "ordem": {
-    "tarefa": "T-200",
-    "titulo": "fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)",
+    "tarefa": "T-202",
+    "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-200",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "pasta": "research/tarefas/T-202",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
     "ator": "codex-ator-b",
     "oportunidades": [
       {
@@ -20,33 +20,55 @@
         "porque": "papel_alvo declarado"
       },
       {
+        "id": "OP-780",
+        "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
+        "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-782",
+        "arquivo": "research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p.md",
+        "titulo": "Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-777",
+        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
+        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-779",
+        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
+        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-781",
+        "arquivo": "research/oportunidades/OP-781-piloto-jsonl-conta-reserva-sem-evento-como-ronda-servida-na-.md",
+        "titulo": "piloto.jsonl conta reserva sem evento como ronda servida na frente cientifica",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-783",
+        "arquivo": "research/oportunidades/OP-783-conserto-de-t-200-e-parcial-barra-o-juiz-de-merito-em-em-rev.md",
+        "titulo": "Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_token": "50fad976-06f5-4d2b-ab8a-09160c9a06fc"
   },
-  "recusadas": [
-    {
-      "id": "T-196",
-      "motivo": "veredito em curso por agente-2 ate 2026-09-25T02:51:08.065Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-198",
-      "motivo": "lease viva ate 2026-09-25T05:50:46.225Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e codex-ator-b nao pode reivindicar contexto escolhido por outro"
-    }
-  ]
+  "recusadas": []
 }

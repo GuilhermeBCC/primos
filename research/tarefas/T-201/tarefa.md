@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-201
-estado_operacional: devolvida
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, depois do conserto, `despertar` sem `--reservar` numa fixture com frente elegivel ainda produzir uma linha que o relatorio de rondas de DEC-008 item 3 conte como servida, ou se uma reserva que perdeu a corrida produzir essa linha, ou se `--reservar` repetido passar a contar duas vezes.
 criado_em: 2026-09-25T01:45:49.262Z
-atualizado_em: 2026-09-25T02:15:41.062Z
+atualizado_em: 2026-09-25T02:17:20.858Z
 ---
 
 # T-201 — registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)

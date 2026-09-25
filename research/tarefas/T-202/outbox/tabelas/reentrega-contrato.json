@@ -1,0 +1,79 @@
+{
+  "itens": [
+    {
+      "pai": "agente-1",
+      "gerado": "sub-agente-1-a",
+      "aceito": true
+    },
+    {
+      "pai": "codex-ator-d",
+      "gerado": "sub-codex-ator-d-a",
+      "aceito": true
+    },
+    {
+      "pai": "PLANEJADOR-G1",
+      "gerado": "sub-PLANEJADOR-G1-a",
+      "aceito": true
+    },
+    {
+      "pai": "agente_1",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "agente.1",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "agente 1",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "sub-agente-1-a",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "SUB-agente-1-a",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "1",
+      "gerado": "sub-1-a",
+      "aceito": true
+    },
+    {
+      "pai": "a-",
+      "gerado": "sub-a--a",
+      "aceito": true
+    },
+    {
+      "pai": "a/b",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "",
+      "gerado": null,
+      "aceito": null
+    }
+  ],
+  "atorComum": [
+    {
+      "ator": "codex-ator-d",
+      "aceito": false
+    },
+    {
+      "ator": "agente-1",
+      "aceito": false
+    },
+    {
+      "ator": "planejador-g1",
+      "aceito": false
+    }
+  ],
+  "passou": true
+}

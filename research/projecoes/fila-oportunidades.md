@@ -12,7 +12,7 @@ atualizado_em: 2026-09-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 780.
+Total: 781.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -33,6 +33,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-780 | `defeito` | aberta | — | RC-T-196 (agente-3, revisor-critico de T-196) | 2026-09-24 | [[research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao]] |
 | OP-781 | `defeito` | aberta | — | T-201 outbox/propostas.md proposta 1 confirmada por codex-ator-d; resultado.md secao O que nao medi declara divergencia de DEC-008 item 3 | 2026-09-24 | [[research/oportunidades/OP-781-piloto-jsonl-conta-reserva-sem-evento-como-ronda-servida-na-]] |
 | OP-782 | `defeito` | aberta | — | T-201 (parecer de merito de agente-2, 2026-09-25) | 2026-09-24 | [[research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p]] |
+| OP-783 | `defeito` | aberta | — | T-200 (parecer de merito de agente-2, 2026-09-25) | 2026-09-24 | [[research/oportunidades/OP-783-conserto-de-t-200-e-parcial-barra-o-juiz-de-merito-em-em-rev]] |
 
 ## Aceitas
 

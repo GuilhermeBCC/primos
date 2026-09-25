@@ -1,5 +1,7 @@
 import Mathlib
-#check paleyGraph
-#check SimpleGraph.paleyGraph
-#check quadraticChar
-#check SimpleGraph.cliqueFinset
+#check SimpleGraph.neighborFinset
+#check SimpleGraph.commonNeighbors
+#check SimpleGraph.IsRegular
+#check SimpleGraph.IsSRG
+#check SimpleGraph.IsStronglyRegular
+#check SimpleGraph.card_cliqueFinset

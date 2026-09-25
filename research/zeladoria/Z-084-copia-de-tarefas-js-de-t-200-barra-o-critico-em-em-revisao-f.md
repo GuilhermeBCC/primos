@@ -3,9 +3,11 @@ id: Z-084
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: tarefas.js
 origem: T-200 (parecer de agente-2)
+ator_fechamento: codex-ator-d
+op: OP-783
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
 ---

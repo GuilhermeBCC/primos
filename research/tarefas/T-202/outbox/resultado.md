@@ -1,0 +1,130 @@
+---
+id: T-202-resultado
+tipo_documento: investigacao.resultado
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-202
+ator: agente-3
+criado_em: 2026-09-25
+atualizado_em: 2026-09-25
+---
+
+# T-202 — resultado: a guarda de `--tarefa` passa a aceitar exatamente a forma que `nomearSubator` cunha (OP-767)
+
+**Estado de execucao: `passou`**, no sentido estrito do papel: o teste de fixture que reproduz
+OP-767 falhou contra o `despertar.js` do bundle com a recusa exata do criterio de morte, e passa
+depois do conserto; o teste de nao-abertura a ator comum passa depois. `passou` nao e claim;
+quem julga merito e o `revisor-critico`. Rigor: R2 (fixture deterministica, antes/depois no
+mesmo arquivo de teste, mais uma varredura de propriedade sobre 120000 nomes).
+
+## Hipotese pre-registrada (escrita antes do conserto)
+
+- **Hipotese:** se a guarda de `--tarefa` em `despertar()` aceitar a forma `sub-<pai>-<sufixo>`
+  que `nomearSubator` produz (pai nao vazio sem prefixo `sub-`, sufixo de letras), entao o
+  subator `sub-codex-ator-d-a` alocado por uma ordem de esgotamento chega as guardas de lease e
+  estado, porque a unica barreira anterior era o literal `^sub-agente-` da regex.
+- **Predicao:** a fixture S1 falha antes com `--tarefa e exclusivo do subator` e passa depois;
+  S2 (ator comum recusado) passa depois; `npm test` sem falhas.
+- **Criterio de morte (da tarefa):** falha se, na fixture, a ordem de esgotamento que nomeia
+  `sub-codex-ator-d-a` ainda produzir a recusa antes de qualquer guarda de lease ou estado; ou
+  se um ator comum (sem prefixo `sub-`) passar a ser aceito com `--tarefa`.
+
+## O conserto
+
+Diff contra a copia congelada do bundle: `outbox/tabelas/despertar.diff.txt` (gerado por
+`diff -u bundle/arquivos/research/ferramentas/despertar.js research/ferramentas/despertar.js`).
+Copia integral corrigida: `outbox/codigo/despertar.js`.
+
+- nova funcao `ehNomeDeSubator(ator)`, logo abaixo de `nomearSubator`, com
+  `RX_NOME_DE_SUBATOR = /^sub-(?!sub-)[a-z0-9][a-z0-9-]*-[a-z]+$/i`; exportada;
+- a guarda de `despertar()` troca `/^sub-agente-[a-z0-9-]+$/i.test(ator)` por
+  `ehNomeDeSubator(ator)`. A mensagem de recusa ficou identica (o teste existente em
+  `operacao.test.js:5978` casa por ela).
+
+**Forma escolhida e por que.** A instrucao oferecia duas: aceitar a forma que `nomearSubator`
+produz, ou conferir o nome contra a ordem de esgotamento que o alocou. Escolhi a primeira.
+A segunda exigiria um registro persistente de "nomes alocados" que hoje nao existe (a ordem do
+pai vive em `research/rodadas/<pai>/ordem.json`, sobrescrita a cada rodada), e as fixturas
+existentes citadas nas notas da montagem (`operacao.test.js` 1808, 5968, 5972, 5987) usam
+`sub-agente-*` com `--tarefa` sem ordem de esgotamento previa — a segunda forma quebraria essas
+fixturas ou exigiria reescreve-las, e a tarefa pede o menor conserto. A escolhida nao muda o
+comportamento para nenhum nome que a regex antiga aceitava e que `nomearSubator` produz.
+
+**Estreitamento colateral declarado.** A regex antiga aceitava tambem nomes que `nomearSubator`
+nunca produz, como `sub-agente-1-` (sufixo vazio) e `sub-agente-1-a1` (sufixo com digito); a
+nova os recusa. Nenhum dos testes existentes usa essas formas (`npm test` abaixo, 0 falhas).
+
+## O que foi medido
+
+| # | medicao | comando | saida |
+|---|---|---|---|
+| 1 | defeito reproduzido antes do conserto | `node --test --test-name-pattern "T-202" research/testes/frente-cientifica.test.js` com o `despertar.js` do bundle (sha256 na nota de digest abaixo) | `outbox/tabelas/teste-antes.txt`: pass 0, fail 2. S1 falhou em `despertar.js:1594` com `--tarefa e exclusivo do subator alocado por uma ordem de esgotamento`, **depois** de as tres assercoes da ordem do pai passarem (`tarefa T-9201`, `tipo_ordem escalada_esgotamento`, `subator sub-codex-ator-d-a`). S2 falhou em `sub-agente-1-` (a regex antiga aceitava) |
+| 2 | depois do conserto | mesmo comando | `outbox/tabelas/teste-depois.txt`: pass 2, fail 0 |
+| 3 | propriedade: todo nome que o alocador produz passa na guarda | `node <scratchpad>/agente-3-T-202/prop.js` (reimplementa `sufixoDeIndice` byte a byte da funcao do bundle e chama `ehNomeDeSubator` exportado) | `outbox/tabelas/propriedade-nomes.json`: 120000 nomes (6 pais × indices 0..19999, sufixos `a`..`acof`), 0 recusados; `nomearSubator(root, "sub-codex-ator-d-a") === null` |
+| 4 | suite inteira | `npm test` | `outbox/tabelas/npm-test.txt`: tests 378, pass 370, fail 0, skipped 8 (os 8 pulados sao a suite de `rag-piloto`, que declara "Ollama nao alcancavel"). 378 = 376 da base [relato: motivo da transicao `resultado_entregue` de T-201, "npm test 376 tests 0 fail", lido por `cat research/tarefas/T-201/eventos/*.md`] + os 2 testes novos |
+| 5 | portao | `npm run research:preflight` | `outbox/tabelas/preflight.txt`: exit 0, "[RESEARCH] PASSOU: 6628 documentos, 6628 IDs" |
+
+Teste novo: `outbox/tabelas/frente-cientifica.test.diff.txt` (`diff -u` contra a copia do
+bundle). Entregue como diff em `tabelas/` porque em T-201 a copia de arquivo de teste em
+`codigo/` foi recusada por `CODIGO_SEM_INTERFACE` (nota da montagem). Os testes:
+
+- **S1** — fixture de escalada no molde de OP-552 com pai `codex-ator-d`: tarefa levada a
+  `em_conformidade` por `avancarTarefa`, duas recusas sintetizadas em `tentativas.jsonl`
+  (`codex-ator-d`, `codex-ator-c`), `despertar({ator: "codex-ator-d", reservar: true})` devolve
+  `escalada_esgotamento` com `subator: "sub-codex-ator-d-a"`, e `despertar({ator: subator,
+  tarefa, reservar: true})` devolve ordem para a mesma tarefa;
+- **S2** — com `--tarefa`, recusa `codex-ator-d`, `agente-1`, `agente-5`, `planejador-g1`,
+  `sub-`, `sub-sub-agente-1-a-a`, `sub-agente-1-`, `sub-agente-1-a1`; aceita e chega a selecao
+  `sub-agente-3-a`, `sub-agente-1-ad`, `sub-codex-ator-d-a`, `sub-codex-ator-b-zz`.
+
+Critério de morte: **nao disparou** — a recusa nao aparece para `sub-codex-ator-d-a` depois do
+conserto (medicao 2, S1) e nenhum ator sem prefixo `sub-` e aceito (medicao 2, S2).
+
+## O que nao foi medido, e o limite do que se afirma
+
+- **Nao reexecutei a rodada real de T-188.** A fixture reproduz o caminho, nao o incidente; o
+  estado de T-188 hoje nao foi conferido (fora do bundle).
+- **A guarda continua sintatica, como era.** Qualquer ator que se apresente com nome de forma
+  `sub-<x>-<letras>` usa `--tarefa` sem ter sido alocado por ordem alguma — isso ja valia para
+  `sub-agente-*` antes, e agora vale para todo pai. A tarefa pedia nao abrir `--tarefa` a ator
+  comum, e ator comum (sem prefixo `sub-`) continua recusado; mas a guarda nao prova que o nome
+  veio de uma ordem de esgotamento. Conferir contra a ordem exigiria registro de alocacao que
+  nao existe; nao proposto como oportunidade porque nao medi nenhum abuso dessa folga.
+- **Nomes de pai com caracteres fora de `[a-z0-9-]`** (ex.: `_`, `.`) seriam cunhados por
+  `nomearSubator` e recusados pela guarda nova (tambem eram pela antiga). Nenhum ator do quadro
+  lido na montagem tem esse formato; nao medido no ledger inteiro.
+- **Medicao 3 tocou a raiz real de tarefas em leitura**: `nomearSubator("research/tarefas", …)`
+  varre `eventos/` e `tentativas.jsonl` de todas as tarefas; a saida `primeiro_real:
+  "sub-codex-ator-d-a"` e leitura do ledger vivo fora do bundle e nao sustenta conclusao desta
+  entrega — declarada aqui para nao passar por medicao congelada.
+- **Base do diff**: a copia de `despertar.js` do bundle ja contem o conserto de T-201 (em
+  `em_revisao` na montagem). Se T-201 for devolvida e o arquivo revertido, estas tres mudancas
+  (funcao nova, guarda, export) reaplicam-se sem conflito textual por leitura do diff: nenhuma
+  toca `registrarPiloto`.
+
+## Errata da montagem
+
+As notas das instrucoes dizem que `test/run.js` esta "no bundle". Nao esta: o `build` o pos em
+`Referencias nao resolvidas` ("entidade ausente do manifesto de propriedade e caminho fora de
+legacy/ ou obsidian/", `bundle/prova-contexto.md` linhas 94 e 100). Isso nao muda a conclusao:
+`npm test` roda `frente-cientifica.test.js` (medicao 4 contou os 2 testes novos no total 378).
+Nota de digest: `115a8451e8213cc882d2b295930f4b4e3359f2b2a886f60ad4e8b4b66b8087e9` e o sha256
+de `despertar.js` antes (bundle); depois do conserto, `sha256sum research/ferramentas/despertar.js`
+da `62cbd246e9f7020e277a2f58431700654043123f08b73424dc66eb8d65142b39` e o do teste
+`fcdd6dccf25d71846bb37c135e6619c32f33f8b6795d6b8f00f858c14d5c4479` (bytes brutos do disco).
+
+## Oportunidades trazidas pela ordem
+
+Lidas pelo titulo na ordem: OP-778, OP-780, OP-692, OP-775, OP-777, OP-779. Nenhuma trata a
+guarda de `--tarefa` nem `nomearSubator`; excluidas do bundle com motivo. Nada a propor sobre
+elas nesta tarefa.
+
+## Transferencia
+
+**A estrutura abstrata deste resultado se aplica a outra frente?** Sim, como hipotese: "um
+alocador gera identificadores por uma regra, e uma guarda noutro ponto do codigo os reconhece
+por outra regra escrita a mao" — o conserto e fazer guarda e alocador lerem a mesma definicao.
+Candidatas: `catraca-normativa.js:250` colapsa linhagem com `replace(/^sub-/, "")` (lido nas
+notas da montagem, nao medido aqui); qualquer outra leitura de nome de subator. Custo: um teste
+de propriedade por par alocador/guarda, minutos. Risco de falsa analogia: a catraca nao e
+guarda de admissao, e colapsar linhagem pode ter semantica diferente de reconhecer forma.

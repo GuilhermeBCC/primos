@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-177
 papel_alvo: agente-cientifico
 criado_em: 2026-09-09
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 # OP-701 — o quorum de nivel 3 de tarefas.js e dispensavel por duas rotas medidas e o codigo afirma o contrario: fs.utimesSync rebobina o mtime e o portao fica mudo (exit=0), e devolucao+reexecucao reabre a janela e esquece as edicoes de nivel 3 da rodada anterior
 

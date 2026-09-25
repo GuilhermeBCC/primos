@@ -1,0 +1,19 @@
+$ PLANEJAR_ALVO=depois node --test research/tarefas/T-206/outbox/codigo/planejar-t206.test.js
+# abaixo-do-limite: 3000 casos identicos
+# acima-do-limite (espaco em 395..405): 11 casos com corte em fronteira e marca
+# caso real OP-694: antes termina " em 2026-09-09, a pa"; depois mantem 397 de 1613, termina "ido em 2026-09-09, a"
+✔ abaixo do limite: 3000 textos de 0..400 caracteres (com quebras) saem identicos a expressao antiga (15.9331ms)
+✔ acima do limite: espaco posto deliberadamente em 395..405 — corte em fronteira de palavra e com marca (0.5361ms)
+✔ acima do limite: 2000 textos aleatorios de 401..1200 caracteres — todos em fronteira e com marca, prefixo <= 400 quando ha espaco ate 400 (66.4076ms)
+✔ sem espaco nenhum depois de 400 nem antes: nao corta (texto inteiro), nunca quebra palavra (0.2111ms)
+✔ caso real: OP-694 (congelada no bundle) reproduz o 'a pa' de T-179 pela expressao antiga, e a nova corta em fronteira com marca (1.0782ms)
+✔ ponta a ponta: criar() grava em tarefa.md o objetivo com marca acima do limite, e identico ao antigo abaixo (55.5978ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.2245
+exit=0

@@ -14,22 +14,24 @@ atualizado_em: 2026-09-25T09:30:45-03:00
 
 # RC-T-203-r2 — nascidoNoRepositorio decide raiz por prefixo textual: './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md (criterio de morte b dispara)
 
+Revisor: `agente-2` (`revisor-critico`, lease de veredito `b8be538f`). Executor: `agente-1`. **Duplicata de [[research/revisoes/RC-T-203-nascidonorepositorio-compara-grafia-crua-research-e-research.md]]** (`agente-3`, gravado 58 s antes deste, lido depois de criar este com `ls research/revisoes/RC-T-203*`): mesmo achado, medido de forma independente. Este parecer fica como reproducao independente e e **retirado** no mesmo ato para nao duplicar o bloqueio; o achado vivo e RC-T-203.
+
 ## Contrato e execução
 
-<!-- o que a entidade promete afirmar, o que o artefato de fato mede, e a lacuna -->
+Criterio de morte (b) de `tarefa.md`: falha se `build` congelar por hash caminho em migracao sem linha em `propriedade.md`. A entrega (secao 4.3) declara que (b) nao disparou nos casos testados, todos em grafia canonica. Copia julgada: `outbox/codigo/montar-contexto.js` sha256 `d13caca1...`; base viva e bundle `c0b00150...` (`sha256sum`, rodado nesta revisao).
 
 ## Achados
 
-<!-- um item por achado, com severidade e MENOR conserto -->
+**Bloqueante (reproducao do A1 de RC-T-203).** Comando: `T203_VERSAO=<antes|depois> T203_TMP=<scratchpad>/agente-2-T-203/fix node <scratchpad>/agente-2-T-203/ataque.js research/tarefas/T-203/outbox/codigo/montar-contexto-t203.test.js` (usa `montarRaiz`/`build` da propria entrega; arquivo criado na grafia canonica, pedido na grafia disfarcada). Depois: `./research/notas/fantasma.md`, `Research/notas/fantasma.md`, `./fontes-legadas/x.md`, `Fontes-Legadas/x.md`, `.GIT/config` -> exit 0, 0 nao resolvidas, congelados com origem `repositorio`; `research/./notas/fantasma.md` -> exit 1 `CONTEXT_UNRESOLVED`. Antes: os seis exit 0, nenhum congelado. Acrescenta a RC-T-203 so o caso `.GIT/config` (a lista `RAIZES_NAO_CONGELAVEIS` tambem compara crua). Menor conserto: o de RC-T-203 (normalizar e comparar sem caixa ou pelo caminho resolvido). Registrado como `OP-791`.
 
 ## Explicação rival
 
-<!-- a alternativa mais barata que produziria o mesmo resultado, e se foi excluída -->
+A mesma de RC-T-203: os 12 casos testam a comparacao de strings na grafia que a regra conhece, nao a identidade do arquivo no disco.
 
 ## O que não caiu
 
-<!-- o que sobreviveu à tentativa de refutação; obrigatório, mesmo que seja pouco -->
+A reproducao do defeito original (vivo nao congela `test/run.js` etc.) e a fatalidade da linha irresolvida na grafia canonica; ver RC-T-203.
 
 ## Oportunidades
 
-<!-- efeitos laterais, defeitos, registros ou perguntas reveladas pela crítica; encaminhe pelo protocolo de oportunidades -->
+`OP-791` (papel_alvo `agente-cientifico`), com o script de ataque como criterio de morte do conserto.

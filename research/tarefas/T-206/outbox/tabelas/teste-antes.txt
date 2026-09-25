@@ -1,0 +1,114 @@
+$ PLANEJAR_ALVO=antes node --test research/tarefas/T-206/outbox/codigo/planejar-t206.test.js
+# abaixo-do-limite: 3000 casos identicos
+✔ abaixo do limite: 3000 textos de 0..400 caracteres (com quebras) saem identicos a expressao antiga (16.3128ms)
+✖ acima do limite: espaco posto deliberadamente em 395..405 — corte em fronteira de palavra e com marca (1.0028ms)
+✖ acima do limite: 2000 textos aleatorios de 401..1200 caracteres — todos em fronteira e com marca, prefixo <= 400 quando ha espaco ate 400 (0.6474ms)
+✖ sem espaco nenhum depois de 400 nem antes: nao corta (texto inteiro), nunca quebra palavra (0.5551ms)
+✖ caso real: OP-694 (congelada no bundle) reproduz o 'a pa' de T-179 pela expressao antiga, e a nova corta em fronteira com marca (0.9796ms)
+✖ ponta a ponta: criar() grava em tarefa.md o objetivo com marca acima do limite, e identico ao antigo abaixo (69.0723ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.2661
+
+✖ failing tests:
+
+test at research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:95:1
+✖ acima do limite: espaco posto deliberadamente em 395..405 — corte em fronteira de palavra e com marca (1.0028ms)
+  AssertionError [ERR_ASSERTION]: sem marcador de corte: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx yyyy"
+      at conferirCorte (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:70:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:101:21)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -1,
+    expected: -1,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:109:1
+✖ acima do limite: 2000 textos aleatorios de 401..1200 caracteres — todos em fronteira e com marca, prefixo <= 400 quando ha espaco ate 400 (0.6474ms)
+  AssertionError [ERR_ASSERTION]: sem marcador de corte: "_0d p e0u2 íõ 1 cv4` x0byédáq7ljm5e.1 mc (h8l8 m;6é2 ,epj- 5 f13fív 7uékl:kí5p6a"
+      at conferirCorte (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:70:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:116:21)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -1,
+    expected: -1,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:122:1
+✖ sem espaco nenhum depois de 400 nem antes: nao corta (texto inteiro), nunca quebra palavra (0.5551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+  - 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:125:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz',
+    expected: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:128:1
+✖ caso real: OP-694 (congelada no bundle) reproduz o 'a pa' de T-179 pela expressao antiga, e a nova corta em fronteira com marca (0.9796ms)
+  AssertionError [ERR_ASSERTION]: sem marcador de corte: "ceiro consiga verificar sem acesso a esta máquina.  **Medido em 2026-09-09, a pa"
+      at conferirCorte (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:70:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:138:19)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -1,
+    expected: -1,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:156:1
+✖ ponta a ponta: criar() grava em tarefa.md o objetivo com marca acima do limite, e identico ao antigo abaixo (69.0723ms)
+  AssertionError [ERR_ASSERTION]: sem marcador de corte: "palavra palavra palavra palavra palavra palavra palavra palavra palavra fronteir"
+      at conferirCorte (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:70:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-206\outbox\codigo\planejar-t206.test.js:162:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -1,
+    expected: -1,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+exit=1

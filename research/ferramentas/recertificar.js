@@ -124,7 +124,7 @@ function recertificar(origemRel, { motivo, ator, seco = false }) {
     for (const registro of r.divergentes) {
       const i = registro.line - 1;
       const antes = linhas[i];
-      if (!antes || !antes.includes(registro.hash_legado)) {
+      if (!/^[0-9a-f]{64}$/.test(registro.hash_legado) || !antes || !antes.includes(registro.hash_legado)) {
         throw new Error(`linha ${registro.line} (${registro.entidade}) nao contem o hash declarado — nada foi escrito`);
       }
       linhas[i] = antes.replace(registro.hash_legado, r.digestAgora);

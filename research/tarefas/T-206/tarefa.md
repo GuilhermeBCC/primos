@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-206
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: falha se, depois do conserto, uma tarefa nova criada de oportunidade com `## Oportunidade` acima de 400 caracteres ainda produzir `## Objetivo` sem marcador de corte ou cortado no meio de uma palavra, ou se uma oportunidade abaixo do limite produzir objetivo diferente do de hoje.
 criado_em: 2026-09-25T01:45:49.538Z
-atualizado_em: 2026-09-25T12:26:45.220Z
+atualizado_em: 2026-09-25T12:28:32.512Z
 ---
 
 # T-206 — planejar.js grava o objetivo da tarefa cortado a 400 caracteres no meio da palavra e sem marcador (OP-754)

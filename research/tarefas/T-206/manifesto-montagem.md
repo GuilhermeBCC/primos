@@ -83,7 +83,10 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 |---|---|
 | research/ferramentas/retrospectiva.js | require tardio dentro de planejar() (linha 290), nao de criar(); 83241 bytes por wc -c; fora do objeto do conserto. Executado por npm test, nao lido |
 | research/ferramentas/revisao-critica.js | require tardio dentro de planejar() (linha 291), nao de criar(); fora do objeto do conserto |
-| research/ferramentas/lease.js, catraca-normativa.js, propor.js (e demais dependencias transitivas de tarefas.js) | dependencias transitivas de tarefas.js, fora do objeto do conserto; executadas pelos testes, nao lidas |
+| research/ferramentas/lease.js | dependencia estatica de tarefas.js, fora do objeto do conserto (criar em planejar.js); executada pelos testes, nao lida |
+| research/ferramentas/catraca-normativa.js | dependencia estatica de tarefas.js, fora do objeto do conserto (criar em planejar.js); executada pelos testes, nao lida |
+| research/ferramentas/propor.js | dependencia estatica de tarefas.js, fora do objeto do conserto (criar em planejar.js); executada pelos testes, nao lida |
+| research/ferramentas/montar-contexto.js | dependencia estatica de tarefas.js, fora do objeto do conserto (criar em planejar.js); executada pelos testes, nao lida |
 | research/tarefas/*/tarefa.md (demais tarefas criadas por planejar.js) | historico: a tarefa proibe reescrever objetivos ja criados; so T-179 entra como caso medido |
 | research/testes/*.test.js (demais) e test/* | suite executada por npm test como regressao, nao lida |
 | package.json, test/run.js, AGENTS.md | fora de research/ e sem linha em propriedade.md (OP-609/OP-771); npm test e preflight sao executados, nao lidos |

@@ -1,78 +1,38 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-25T12:21:07.096Z",
-  "token": "4046b373-75cb-419f-adea-a36511d7540b",
+  "servida_em": "2026-09-25T12:28:19.568Z",
+  "token": "f910fabe-20ac-4eba-9707-23a238bcc7bb",
   "ordem": {
-    "tarefa": "T-204",
-    "titulo": "busca-literal.js: CORPUS_VAZIO nomeia a raiz contra a qual resolveu --em e --arquivo (OP-770)",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-204",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "tarefa": "T-205",
+    "titulo": "antes de instalar T-199: conferir os escritores de propriedade.md contra o gate de T-186 e redigir a regra da tabela que muda junto (OP-772, OP-774)",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-205",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-4",
     "oportunidades": [
-      {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-787",
-        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
-        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
-        "porque": "papel_alvo declarado"
-      },
       {
         "id": "OP-788",
         "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
         "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-784",
-        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
-        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-785",
-        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
-        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
+        "id": "OP-789",
+        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
+        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "4795790b-ccfe-47ae-a1a2-8a5011881027",
+    "lease_veredito_expira_em": "2026-09-25T13:28:19.565Z"
   },
   "recusadas": [
     {
-      "id": "T-208",
-      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-203",
-      "motivo": "lease viva ate 2026-09-25T16:20:09.170Z (owner agente-1)"
-    },
-    {
-      "id": "T-205",
-      "motivo": "lease viva ate 2026-09-25T16:20:18.475Z (owner agente-3)"
-    },
-    {
-      "id": "T-202",
-      "motivo": "agente-4 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao; aguarda executor ou outro ator"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por codex-ator-b.; seguindo para a proxima faixa"
     }
   ]
 }

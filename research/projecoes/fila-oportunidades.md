@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 787.
+Total: 788.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -31,6 +31,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-787 | `defeito` | aberta | — | T-208 (proposta 1 do executor, confirmada por agente-2) | 2026-09-25 | [[research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt]] |
 | OP-788 | `defeito` | aberta | — | T-208 (proposta 2 do executor, confirmada por agente-2) | 2026-09-25 | [[research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con]] |
 | OP-789 | `defeito` | aberta | — | T-204 (etapa 0 por agente-4, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3]] |
+| OP-790 | `defeito` | aberta | — | Z-085; RC-T-208 e RC-T-208-r2 | 2026-09-25 | [[research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit]] |
 
 ## Aceitas
 

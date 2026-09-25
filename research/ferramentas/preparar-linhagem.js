@@ -425,7 +425,12 @@ function aplicar({ outbox, ator }) {
     // o cabecalho do documento so carrega 16 hex (`digest.slice(0, 16)`), e comparar 64 bits com
     // `startsWith` era reverificacao de fachada — 2^-64 de colisao e melhor que nada, mas os 256
     // bits ja estavam ali, parseados por esta mesma ferramenta, e nunca eram olhados (OP-040).
-    const digestPleno = (r.linha.match(/\b([0-9a-f]{64})\b/) || [])[1];
+    const celulas = r.linha.split("|").slice(1, -1).map((c) => c.trim());
+    if (celulas.length !== 7 || celulas[0] !== r.entidade || celulas[2] !== r.destinoCanonico ||
+        celulas[4] !== origemDecl || !/^[0-9a-f]{64}$/.test(celulas[5])) {
+      throw new Error(`${r.entidade}: linha de propriedade do pendente diverge da entidade, destino, origem ou hash declarados`);
+    }
+    const digestPleno = celulas[5];
     if (!origemDecl || !digestDecl) throw new Error(`${r.entidade}: documento preparado nao declara origem e digest — nao integravel`);
     const origemAbs = path.join(PROJECT_ROOT, origemDecl);
     if (!fs.existsSync(origemAbs)) throw new Error(`${r.entidade}: origem legada declarada nao existe (${origemDecl})`);

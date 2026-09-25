@@ -1,18 +1,36 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-25T06:45:08.618Z",
-  "token": "47421d63-4ec6-4e5a-9b3e-5461c74a9b12",
+  "servida_em": "2026-09-25T06:50:24.243Z",
+  "reserva_pendente": {
+    "tarefa": "T-202",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-09-25T07:20:24.243Z"
+  },
   "ordem": {
-    "tarefa": "T-198",
-    "titulo": "provar em Lean 4 sobre Mathlib a formula de c3 do grafo de Paley, primeira rodada (OP-697)",
+    "tarefa": "T-202",
+    "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-198",
-    "estado_atual": "em_revisao",
+    "pasta": "research/tarefas/T-202",
+    "estado_atual": "resultado_entregue",
     "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-202-a-guarda-nao-aceita-todo-nome-que-nomearsubator-produz.md",
+        "severidade": "maior",
+        "ator": "codex-ator-d",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-202-a-guarda-nao-aceita-todo-nome-que-nomearsubator-produz.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-4",
     "oportunidades": [
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
       {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
@@ -20,9 +38,21 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
+        "id": "OP-777",
+        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
+        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
         "id": "OP-778",
         "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
         "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-779",
+        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
+        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -38,12 +68,40 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
+        "id": "OP-782",
+        "arquivo": "research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p.md",
+        "titulo": "Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
         "id": "OP-783",
         "arquivo": "research/oportunidades/OP-783-conserto-de-t-200-e-parcial-barra-o-juiz-de-merito-em-em-rev.md",
         "titulo": "Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-784",
+        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
+        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-785",
+        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
+        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-202/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-202 --ator <voce>' antes de revisar."
+    }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-202",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-202/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-202 --ator <voce>' antes de revisar."
+    }
+  ]
 }

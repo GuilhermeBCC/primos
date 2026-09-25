@@ -3,3 +3,8 @@
 {"versao":"antes","despertar_sha256":"a784c05c1d09594ddbe66be0540caa1e83dafc508a8c2bfb925671bfca1c90cf"}
 {"versao":"antes","frente_na_ordem_2":null,"estado_final":"em_revisao","linhas_apos_porta":1,"linhas_apos_reserva_bem_sucedida":1}
 ## VERSAO=depois node --test vinculo.test.js
+{"versao":"depois","despertar_sha256":"115a8451e8213cc882d2b295930f4b4e3359f2b2a886f60ad4e8b4b66b8087e9"}
+{"versao":"depois","frente_na_ordem_2":null,"estado_final":"em_revisao","linhas_apos_porta":0,"linhas_apos_reserva_bem_sucedida":0}
+## VERSAO=viva node --test vinculo.test.js
+{"versao":"viva","despertar_sha256":"62cbd246e9f7020e277a2f58431700654043123f08b73424dc66eb8d65142b39"}
+{"versao":"viva","frente_na_ordem_2":null,"estado_final":"em_revisao","linhas_apos_porta":0,"linhas_apos_reserva_bem_sucedida":0}

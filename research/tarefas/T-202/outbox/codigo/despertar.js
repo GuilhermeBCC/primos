@@ -570,7 +570,7 @@ function subatoresConhecidos(root) {
 function nomearSubator(root, pai) {
   // O dominio do alocador e o mesmo dominio de pais que a guarda consegue reconhecer.
   // Nomes fora dele nao sao identidades serviveis em --tarefa.
-  if (typeof pai !== "string" || !/^[a-z0-9][a-z0-9-]*$/i.test(pai) || /^sub-/i.test(pai)) return null;
+  if (typeof pai !== "string" || !/^[a-z0-9][a-z0-9-]*$/i.test(pai) || /^sub(?:-|$)/i.test(pai)) return null;
   const usados = subatoresConhecidos(root);
   for (let i = 0; ; i += 1) {
     const nome = `sub-${pai}-${sufixoDeIndice(i)}`;
@@ -579,7 +579,7 @@ function nomearSubator(root, pai) {
 }
 
 // T-202 (OP-767): a forma exata do nome que `nomearSubator` cunha — `sub-<pai>-<sufixo>`, com
-// pai em [a-z0-9][a-z0-9-]* que nao comeca por `sub-` (profundidade 1) e sufixo bijetivo de letras
+// pai em [a-z0-9][a-z0-9-]* que nao e `sub` nem comeca por `sub-` (profundidade 1) e sufixo bijetivo de letras
 // (`sufixoDeIndice`). A guarda de `--tarefa` de `despertar()` testava `^sub-agente-` e recusava
 // todo subator de pai que nao se chama `agente-*`: medido em T-188, a escalada de
 // `codex-ator-d` alocou `sub-codex-ator-d-a` e o despertar vinculado dele foi recusado antes de

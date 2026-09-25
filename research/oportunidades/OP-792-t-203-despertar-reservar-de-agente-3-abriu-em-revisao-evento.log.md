@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento.md
+criado_em: 2026-09-25
+atualizado_em: 2026-09-25
+---
+
+# Histórico — OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-25 | sistema | T-203 em_revisao (agente-3) | criacao | achado em T-203 em_revisao (agente-3): T-203: despertar --reservar de agente-3 abriu em_revisao (evento 000009, 12:28:05.159Z) sem lease_veredito_token na ordem; 43 s depois a mesma visita foi servida a agente-2 com lease de veredito (12:28:48.393Z), e os dois escreveram parecer bloqueante duplicado (RC-T-203, RC-T-203-r2) com T-208 ja concluida | 322334c7e815 |
+| 2 | 2026-09-25 | revisor-critico | T-203 | correcao | corpo preenchido: medicoes da colisao em T-203 (ordem sem token, lease de agente-2 43 s depois, pareceres duplicados) e criterio de morte | e1d936658ef4 |

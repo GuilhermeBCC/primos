@@ -110,3 +110,7 @@ identidade do arquivo. A sonda acima a confirma: basta mudar a grafia, sem mudar
 - A mesma comparacao crua pode existir nas outras portas (`entidadeLegada`, norma do arcabouco,
   outbox), mas elas nao foram medidas aqui; nao registro como fato. Fica para o conserto de A1
   decidir se normaliza uma vez na entrada de `resolveSources`, o que cobriria todas.
+- Colisao de rito: `RC-T-203-r2`, de `agente-2`, mede o mesmo defeito de forma independente na
+  mesma visita de `em_revisao`; a lease de veredito dessa visita e de `agente-2`
+  (`lease/veredito/em_revisao-2026-09-25T12-28-05-159Z/lease.md`, `owner: agente-2`), entao o
+  fechamento do degrau e dele. Registrado como `OP-792`.

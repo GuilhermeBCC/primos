@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-203
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: retirada
 origem: T-203 em_revisao (agente-2)
 criado_em: 2026-09-25T09:30:45-03:00
-atualizado_em: 2026-09-25T09:30:45-03:00
+atualizado_em: 2026-09-25T09:31:25-03:00
 ---
 
 # RC-T-203-r2 — nascidoNoRepositorio decide raiz por prefixo textual: './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md (criterio de morte b dispara)

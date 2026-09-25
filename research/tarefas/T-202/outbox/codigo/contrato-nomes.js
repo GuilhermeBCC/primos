@@ -22,12 +22,13 @@ function carregar() {
 }
 function verificar() {
   const d = carregar(), root = "research/tarefas/nao-existe";
-  const pais = ["agente-1", "codex-ator-d", "PLANEJADOR-G1", "agente_1", "agente.1", "agente 1", "sub-agente-1-a", "SUB-agente-1-a", "1", "a-", "a/b", ""];
+  const pais = ["agente-1", "codex-ator-d", "PLANEJADOR-G1", "agente_1", "agente.1", "agente 1", "sub", "SUB", "Sub", "sub-agente-1-a", "SUB-agente-1-a", "1", "a-", "a/b", ""];
   const itens = pais.map(pai => { const gerado = d.nomearSubator(root, pai); return { pai, gerado, aceito: gerado ? d.ehNomeDeSubator(gerado) : null }; });
   const atorComum = ["codex-ator-d", "agente-1", "planejador-g1"].map(ator => ({ ator, aceito: d.ehNomeDeSubator(ator) }));
   const ok = itens.every(x => !x.gerado || x.aceito === true) && atorComum.every(x => !x.aceito)
     && itens.find(x => x.pai === "codex-ator-d").gerado === "sub-codex-ator-d-a"
-    && itens.find(x => x.pai === "agente_1").gerado === null;
+    && itens.find(x => x.pai === "agente_1").gerado === null
+    && ["sub", "SUB", "Sub"].every(pai => itens.find(x => x.pai === pai).gerado === null);
   return { itens, atorComum, passou: ok };
 }
 module.exports = { verificar };

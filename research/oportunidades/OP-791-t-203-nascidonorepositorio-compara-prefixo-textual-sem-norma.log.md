@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-25 | sistema | T-203 (parecer de merito de agente-2) | criacao | achado em T-203 (parecer de merito de agente-2): T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b) | 620a5435fd88 |
+| 2 | 2026-09-25 | revisor-critico | T-203 | correcao | corpo preenchido pelo revisor-critico agente-2 com a medicao do script de ataque e o criterio de morte do conserto | 147157d4dd6d |

@@ -22,6 +22,25 @@ Oportunidade de origem: research/oportunidades/OP-769-*.md (proposta 1 de T-187,
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
+ACRESCIMO DA MONTAGEM (agente-3, 2026-09-25). Nada abaixo e conclusao; sao fatos de montagem com o comando que os produziu, e os passos que a entrega tem de medir.
+
+AUTORIDADE. O executor NAO escreve em `research/evidencias/` nem em nenhum `.log.md`: entrega em `outbox/dossie/evidencia.md` a versao integral proposta do dossie, e em `resultado.md` a linha proposta para `evidencia.log.md` (papel, origem `T-207`, `tipo_mudanca`, motivo, sem `digest_depois`). Quem aplica e o `revisor-integrador`. `C-074` continua em fase `preparada` (linha 131 de `research/migracao/propriedade.md`, `grep -n C-074`); `rigor`, `estado_epistemico` e `originalidade` nao mudam.
+
+OBJETO VIVO. O dossie congelado aqui tem `sha256` bruto `b5b864eb3e86...` (`sha256sum` na montagem), posterior a `T-187` (entrada 9 do log) e a `T-188` (entrada 10). Os numeros de linha citados no objetivo (64, 71, 163, 176) foram medidos em 2026-09-24 por `grep -n c5_frobenius`; reconfira-os por conteudo no congelado, nao confie no endereco.
+
+PREMISSA DAS INSTRUCOES QUE NAO SE SUSTENTA NO DISCO. As instrucoes mandam ler "o cabecalho do script na sua origem declarada em fontes-legadas/". Na montagem, `find fontes-legadas -name "c5_frobenius*"` devolveu zero linhas e `find fontes-legadas -path "*ramsey_paley*"` tambem zero: o script NAO e origem declarada e nao existe em `fontes-legadas/`. Existem copias congeladas nos bundles de `T-075` e `T-095` (ambas concluidas; mesmo `sha256` bruto `511ce91881b6...` por `sha256sum`, igual ao do blob `git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/src/c5_frobenius_verify.js`, sendo `329f324e` o commit que excluiu `legacy/`), mas o `build` recusou a copia de `T-075` como referencia nao resolvida ("entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/"): o portao de propriedade aceita outbox de tarefa concluida, nao bundle. A copia NAO esta neste bundle. A leitura do cabecalho disponivel no bundle e a datada de `OP-675` (2026-09-08 12:58:36 UTC, citada verbatim ali). A entrega NAO pode apresentar leitura propria do cabecalho: cita a de `OP-675` como tal (quem leu, quando, e que nao foi reconferida nesta tarefa), declara a lacuna, e decide, dizendo por que, se isso satisfaz o criterio de morte ("se o cabecalho lido nao declarar c5"). Se julgar que nao satisfaz, devolve ou bloqueia pelo rito, sem ler fora do bundle. O vao (script citado por celula canonica do REGISTRY fora de `fontes-legadas/`; copia congelada inalcancavel pelo portao) e candidato a `propostas.md`.
+
+CRITERIOS DE ACEITACAO, todos de medicao:
+
+1. Citar verbatim a leitura do cabecalho registrada em `OP-675`, com o comando que extraiu a citacao do arquivo congelado. Se essa leitura NAO declarar `c5`, a premissa cai: registre isso como resultado pelo criterio de morte, sem editar o dossie.
+2. Localizar, por conteudo, toda ocorrencia de `c5_frobenius_verify.js` no dossie congelado, com numero de linha e secao. Tentar refutar o conjunto lendo integralmente a secao `Evidencias` (pode haver mencao ao script sem o nome do arquivo, por exemplo "o script citado").
+3. Conserto, e so ele: qualificar na secao `Evidencias`, onde a perna (1) cita o script, que o cabecalho declara uma verificacao de `c5` (T5 por tracos de Frobenius), nao de `c4`. Nao inferir do nome nem do cabecalho o que o script efetivamente computa alem do que o texto diz; se quiser afirmar mais, meca e declare o comando.
+4. Criterio de morte, medido e nao declarado: a secao `Evidencia registrada no legado` (transcricao da celula) e o front matter identicos byte a byte ao congelado (salvo `atualizado_em`, se movido, declarado); ocorrencias fora de `Evidencias` (`Resultado esperado e obtido`, `Limitacoes`) nao editadas por esta tarefa, ou, se a entrega julgar que precisam da mesma ressalva, isso vira proposta em `propostas.md` com criterio de morte.
+5. Verificacao mecanica por script em `outbox/codigo/`, lendo somente o bundle: diff congelado x proposto publicado em `resultado.md`, com `sha256` (LF, declarado) dos dois e as secoes fora do escopo identicas. O script tem de discriminar: publique ao menos uma mutacao que ele reprova (por exemplo, alterar um caractere da transcricao legada).
+6. Para o integrador, em `resultado.md`: o `sha256` bruto do dossie congelado como pre-condicao de aplicacao.
+7. `npm test` e `npm run research:preflight` rodados depois da mudanca, com a saida registrada (sao execucao, nao leitura fora do bundle).
+8. Separacao, declarada: `agente-3`, que monta e executa, nao julgou `T-187` nem `T-207` (lido nos eventos de `T-207`: so `agente-3` transicionou, para `contexto_pendente` e `montando_contexto`). Nao e trabalho de novidade: o portao de precedencia nao se aplica e nao foi rodado.
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -64,11 +83,34 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| EVD-A-BRAIN-C-074 | research/evidencias/brain/C-074/evidencia.md | b5b864eb3e8602aba517ef98db09e44f757d5fdea77d19755b7e7d6f91e63b79 | objeto do conserto: dossie da fase preparada, nao autoritativo; o enunciado autoritativo segue no REGISTRY do nucleo (linha 123) |  |
+| research.historico.evidencias-brain-c-074-evidencia | research/evidencias/brain/C-074/evidencia.log.md | 666fd0907a2f6da37de25473f9639a29d4038398249ee67dcd13948ecc84d15e | historico do objeto: entradas 9 (T-187) e 10 (T-188) explicam o digest vivo; formato da linha proposta |  |
+| OP-769 | research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md | 486c2a3b6e61316a84ecc8377b4dfc0fb04dd4125165a2ab47aeee219de50aa7 | oportunidade de origem |  |
+| OP-675 | research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr.md | b595ed5a2208a06e4e8b76310d897a52807855d931f4a0e29831c949640c1a52 | leitura datada do cabecalho (2026-09-08), citada nas instrucoes |  |
+| OP-240 | research/oportunidades/OP-240-duas-fontes-legadas-enunciam-c4-p-p-e-discordam-a-do-preprin.md | 992b018cf35b9e35b611dac29e27697aa4864e039ae6e7ea117031c80ecf2cda | registro anterior do ponteiro REGISTRY -> c5_frobenius_verify.js (OP-675 e duplicata dela) |  |
+| RC-T-187 | research/revisoes/RC-T-187-conserto-de-resultado-esperado-e-obtido-atende-aos-dois-acha.md | 5a2ba346dbcfda43d91f8bca1d759252ce98a35e180413889e2e7207a254d1a6 | parecer (menor, aberto) sobre T-187 que encaminhou a proposta 1 como OP-769 |  |
+| RES-T-187 | research/tarefas/T-187/outbox/resultado.md | 892436a7ff43a63eb7a7f8525ba21a34bcedadeabfe793a4c3218e278aba47f7 | entrega que mediu as ocorrencias e deixou Evidencias sem a ressalva; T-187 concluida |  |
+| PROP-T-187 | research/tarefas/T-187/outbox/propostas.md | 847e2f815f23f730ebb5534dd3308cb160aadc4b0fe4900275c72dfe5e2f92da | proposta 1, origem de OP-769 e desta tarefa; T-187 concluida |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| fontes-legadas/**/c5_frobenius_verify.js | inexistente: find fontes-legadas -name "c5_frobenius*" devolveu zero linhas na montagem; o script nao e origem declarada |
+| research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c5_frobenius_verify.js | copia congelada (sha256 511ce91881b6..., igual ao blob git 329f324e^); o build recusou como propriedade nao resolvida (bundle de tarefa nao e fonte aceita pelo portao). A leitura do cabecalho entra so pela OP-675 |
+| research/revisoes/RC-T-173-o-mecanismo-atribuido-ao-placar-de-329f324e-e-inferencia-nao.md | cita o mesmo cabecalho lido no mesmo instante (12:58:36) que OP-675; nao e leitura independente |
+| research/tarefas/T-095/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c5_frobenius_verify.js | mesmo sha256 da copia de T-075; mesma recusa do portao |
+| research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c4_corrected.js, c4_formula.js, docs/FORMULA_C5_FROBENIUS.md; T-095/bundle/.../c5_final_verify.js | vizinhos do script; o objeto e o cabecalho de c5_frobenius_verify.js, nao o que os outros scripts computam nem a grafia de c4 no legado (OP-240/OP-246/OP-352) |
+| research/tarefas/T-075/outbox/, research/tarefas/T-095/outbox/ | a ressalva nao toca numero algum; o dossie congelado ja resume T-095 na perna (2) |
+| research/tarefas/T-187/outbox/dossie/evidencia.md, codigo/, tabelas/ | versao anterior do dossie (antes de T-188); o vivo incorporado ja contem o conserto de T-187 (entrada 9 do log) |
+| research/tarefas/T-188/ | conserto vizinho ja integrado (entrada 10 do log); o paragrafo de Proveniencia que ela trocou esta no dossie vivo incorporado |
+| research/tarefas/T-132/ | promocao de C-074, bloqueada; a tarefa proibe mexer nela |
+| research/linhagens/src/SRC-BRAIN-REGISTRY-*.md | proveniencia da transcricao; o conserto nao toca transcricao nem digests legados |
+| research/oportunidades/OP-240-*.log.md, OP-675-*.log.md, OP-769-*.log.md | historicos das OPs; os corpos incorporados bastam |
+| research/oportunidades/OP-246-*, OP-352-* | grafia de c4 em FORMULA_C5_FROBENIUS.md:169; objeto e o legado, nao a ressalva sobre o cabecalho do script |
+| research/oportunidades/OP-784..OP-791 (trazidas pela ordem do despertar) | lidas pelo titulo na ordem: c3 de sato-tate, outbox de T-198, subator de T-202, lease de veredito de T-208, T-204 e T-203; nenhuma trata do dossie de C-074 |
+| research/revisoes/RC-T-* que citam C-074 (exceto RC-T-187) | pareceres de tarefas anteriores sobre outras secoes do dossie; nenhum trata do cabecalho do script na secao Evidencias |
+| package.json, test/run.js, AGENTS.md | fora de research/ e sem linha em propriedade.md; npm test e preflight sao executados, nao lidos |
 
 ## Referencias nao resolvidas
 

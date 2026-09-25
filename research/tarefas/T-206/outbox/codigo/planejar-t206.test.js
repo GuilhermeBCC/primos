@@ -40,6 +40,10 @@ function carregar() {
   return m.exports;
 }
 const planejar = carregar();
+// Casos registrados so quando o arquivo e o principal (node --test o executa como principal);
+// quem so importa as funcoes auxiliares nao dispara a bateria.
+const registros = [];
+const caso = (nome, fn) => registros.push([nome, fn]);
 
 // A expressao antiga, verbatim da linha 371 congelada: e o "hoje" contra o qual o abaixo-do-limite se mede.
 const antigo = (op) => (op.oportunidade || op.titulo).split(/\r?\n/).join(" ").slice(0, 400);
@@ -75,7 +79,7 @@ function conferirCorte(objetivo, op) {
   return mantido;
 }
 
-test("abaixo do limite: 3000 textos de 0..400 caracteres (com quebras) saem identicos a expressao antiga", () => {
+caso("abaixo do limite: 3000 textos de 0..400 caracteres (com quebras) saem identicos a expressao antiga", () => {
   const rand = lcg(206);
   let n = 0;
   for (let k = 0; k < 3000; k += 1) {
@@ -92,7 +96,7 @@ test("abaixo do limite: 3000 textos de 0..400 caracteres (com quebras) saem iden
   console.log(`# abaixo-do-limite: ${n} casos identicos`);
 });
 
-test("acima do limite: espaco posto deliberadamente em 395..405 — corte em fronteira de palavra e com marca", () => {
+caso("acima do limite: espaco posto deliberadamente em 395..405 — corte em fronteira de palavra e com marca", () => {
   let n = 0;
   for (let pos = 395; pos <= 405; pos += 1) {
     const palavra = "x".repeat(pos) + " " + "y".repeat(60);
@@ -106,7 +110,7 @@ test("acima do limite: espaco posto deliberadamente em 395..405 — corte em fro
   console.log(`# acima-do-limite (espaco em 395..405): ${n} casos com corte em fronteira e marca`);
 });
 
-test("acima do limite: 2000 textos aleatorios de 401..1200 caracteres — todos em fronteira e com marca, prefixo <= 400 quando ha espaco ate 400", () => {
+caso("acima do limite: 2000 textos aleatorios de 401..1200 caracteres — todos em fronteira e com marca, prefixo <= 400 quando ha espaco ate 400", () => {
   const rand = lcg(754);
   for (let k = 0; k < 2000; k += 1) {
     const op = { oportunidade: textoAleatorio(rand, 401 + Math.floor(rand() * 800)), titulo: "t", caminho: "research/oportunidades/OP-998-x.md" };
@@ -119,13 +123,13 @@ test("acima do limite: 2000 textos aleatorios de 401..1200 caracteres — todos 
   }
 });
 
-test("sem espaco nenhum depois de 400 nem antes: nao corta (texto inteiro), nunca quebra palavra", () => {
+caso("sem espaco nenhum depois de 400 nem antes: nao corta (texto inteiro), nunca quebra palavra", () => {
   const op = { oportunidade: "z".repeat(700), titulo: "t" };
   const objetivo = planejar.objetivoDaOportunidade ? planejar.objetivoDaOportunidade(op) : antigo(op);
   assert.equal(objetivo, "z".repeat(700));
 });
 
-test("caso real: OP-694 (congelada no bundle) reproduz o 'a pa' de T-179 pela expressao antiga, e a nova corta em fronteira com marca", () => {
+caso("caso real: OP-694 (congelada no bundle) reproduz o 'a pa' de T-179 pela expressao antiga, e a nova corta em fronteira com marca", () => {
   const arquivos = path.join(TAREFA, "bundle", "arquivos", "research");
   const opArq = fs.readdirSync(path.join(arquivos, "oportunidades")).find((f) => /^OP-694-.*(?<!\.log)\.md$/.test(f));
   const corpo = fs.readFileSync(path.join(arquivos, "oportunidades", opArq), "utf8");
@@ -153,7 +157,7 @@ async function criarEmRaiz(oportunidade, id) {
   return { raiz, op, objetivo, md };
 }
 
-test("ponta a ponta: criar() grava em tarefa.md o objetivo com marca acima do limite, e identico ao antigo abaixo", async () => {
+caso("ponta a ponta: criar() grava em tarefa.md o objetivo com marca acima do limite, e identico ao antigo abaixo", async () => {
   const longo = ("palavra ".repeat(49) + "fronteiraaaa").trim() + " continuacao que o executor precisa saber que existe";
   const curto = "uma frase falseavel\ncom duas linhas";
   const a = await criarEmRaiz(longo, "OP-994");
@@ -167,3 +171,9 @@ test("ponta a ponta: criar() grava em tarefa.md o objetivo com marca acima do li
     fs.rmSync(b.raiz, { recursive: true, force: true });
   }
 });
+
+module.exports = { antigo, carregar, conferirCorte, secao };
+
+if (require.main === module) {
+  for (const [nome, fn] of registros) test(nome, fn);
+}

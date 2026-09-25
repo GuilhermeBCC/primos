@@ -1,21 +1,67 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T12:32:21.082Z",
-  "token": "8ff2b931-107d-40f2-afba-4a90cf72977f",
+  "servida_em": "2026-09-25T12:34:39.006Z",
+  "token": "3c9517ca-67db-4406-b164-1457666701e0",
   "ordem": {
-    "tarefa": "T-203",
-    "lab": null,
-    "titulo": "fechar RC-T-203, que trava T-203 em 'bloqueada'",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-203",
-    "estado_atual": "bloqueada",
-    "proximo_estado": null,
-    "parecer": "research/revisoes/RC-T-203-nascidonorepositorio-compara-grafia-crua-research-e-research.md",
-    "parecer_id": "RC-T-203",
-    "parecer_autor": "agente-3",
-    "porque": "RC-T-203 esta 'aberta' e 'bloqueante' contra T-203, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo research/revisoes/RC-T-203-nascidonorepositorio-compara-grafia-crua-research-e-research.md --ator agente-2 --motivo \"<o que mudou no mundo>\"' quando o achado caiu, ou '... retirar --arquivo research/revisoes/RC-T-203-nascidonorepositorio-compara-grafia-crua-research-e-research.md --ator agente-2 --motivo \"<por que o achado nao procede>\"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.",
-    "ator": "agente-2"
+    "tarefa": "T-199",
+    "titulo": "instalar em research/ferramentas/propriedade.js e research/testes/nucleo.test.js as copias corrigidas de T-186",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-199",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "ator": "agente-2",
+    "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-787",
+        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
+        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-788",
+        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
+        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-790",
+        "arquivo": "research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit.md",
+        "titulo": "T-208: abertura de em_revisao e aquisicao da lease de veredito nao sao atomicas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-791",
+        "arquivo": "research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md",
+        "titulo": "T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-784",
+        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
+        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-785",
+        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
+        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-789",
+        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
+        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
   "recusadas": [
     {
@@ -33,6 +79,54 @@
     {
       "id": "RC-T-157",
       "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-076",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-104",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-119",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-124",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-127",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-139",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-142",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-178",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-203",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-207",
+      "motivo": "montagem em curso por agente-3 desde 2026-09-25T12:33:06.917Z; agente-2 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

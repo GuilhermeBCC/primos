@@ -85,7 +85,11 @@ o mesmo hash citado no parecer), a tarefa foi a `bloqueada` com `--oportunidade 
 `research/claims/C-1.md`, deu `depois` exit 1 para a grafia canonica e **exit 0 com o arquivo
 congelado, origem `repositorio`** para `./research/claims/C-1.md` e `Research/claims/C-1.md`;
 `antes` exit 0 sem congelar nas tres. `resolver` seria falso (nada mudou no mundo) e `retirar`
-seria falso (o achado procede); o parecer ficou aberto, e a propria mensagem do portao
+seria falso (o achado procede), e `agente-4` nao o fechou. Em paralelo, e sem que a reserva de
+`agente-4` o impedisse, `agente-2` fechou o mesmo parecer por `resolver` as 09:33:56-03:00 com
+motivo declarado de ROTEAMENTO (achado de pe, alavanca migrada para `OP-791`) — entrada 4 de
+`RC-T-203-...log.md`, lida com `tail -2`. Sao duas leituras opostas da mesma porta no mesmo minuto,
+que e o defeito desta OP; e a mesma faixa foi servida a dois atores ao mesmo tempo. A propria mensagem do portao
 `PARECER_BLOQUEANTE_ABERTO` (`research/ferramentas/tarefas.js:1380`) manda resolver *depois de
 enactar o menor conserto*. A reabertura para o conserto nao depende do parecer: o portao de saida
 de `bloqueada` (`tarefas.js:1211-1235`) so confere a oportunidade `OP-791`.

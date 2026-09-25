@@ -28,3 +28,9 @@ Module.prototype._compile = function (content, filename) {
   }
   return original.call(this, content, filename);
 };
+
+module.exports = { COPIA, DESTINO };
+
+if (require.main === module) {
+  process.stdout.write(`${DESTINO} <- ${COPIA}\n`);
+}

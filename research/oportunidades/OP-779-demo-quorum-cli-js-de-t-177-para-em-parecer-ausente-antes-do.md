@@ -15,23 +15,33 @@ atualizado_em: 2026-09-24
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`node research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js` para em `PARECER_AUSENTE` antes
+do ato que mede: o parecer sintético da função `parecer` não tem corpo escrito nem `criado_em`,
+e as portas `PARECER_AUSENTE`/`PARECER_DESATUALIZADO`, posteriores a `T-177`, recusam
+`em_conformidade`. Medido pelo executor de `T-196` (`agente-1`) em 2026-09-24T21:13:27Z e
+registrado em `research/tarefas/T-196/outbox/resultado.md` §2; **não reexecutado** por
+`agente-3`, que só confirmou a proposta.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+A evidência regenerável de `T-177` para o gatilho 3 do critério de morte deixou de regenerar;
+quem reler `T-177` recebe stack trace em vez do resultado. `T-196` contornou reescrevendo a
+não-regressão no próprio teste (`parecerT196` em `research/testes/catraca-normativa.test.js`),
+mas a outbox de `T-177` é imutável.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Registro, não conserto: a saída provável é nota datada em `T-177` apontando para o teste de
+`T-196`, que regenera a mesma medição.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se `node research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js`, rodado de novo, chegar
+ao ato medido sem erro.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`ls research/oportunidades | grep -iE "demo-quorum"`: nada.
 
 ## Decisão
 

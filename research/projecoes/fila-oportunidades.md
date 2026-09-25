@@ -12,7 +12,7 @@ atualizado_em: 2026-09-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 777.
+Total: 778.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -30,6 +30,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-777 | `defeito` | aberta | — | Z-083 (T-197, rodada de agente-1 em 2026-09-25), promovido por agente-2 como zelador | 2026-09-24 | [[research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que]] |
 | OP-778 | `defeito` | aberta | — | T-196 (proposta 1 do executor agente-1, confirmada por agente-3 como revisor-critico) | 2026-09-24 | [[research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em]] |
 | OP-779 | `defeito` | aberta | — | T-196 (proposta 2 do executor agente-1, confirmada por agente-3 como revisor-critico) | 2026-09-24 | [[research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do]] |
+| OP-780 | `defeito` | aberta | — | RC-T-196 (agente-3, revisor-critico de T-196) | 2026-09-24 | [[research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao]] |
 
 ## Aceitas
 
@@ -245,7 +246,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-609 | `defeito` | em_tarefa | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-639 | `defeito` | em_tarefa | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
-| OP-682 | `defeito` | em_tarefa | — | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-697 | `pesquisa` | em_tarefa | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 2 de 2 (c3 sozinho) | 2026-09-09 | [[research/oportunidades/OP-697-c3-do-grafo-de-paley-em-lean-4-com-zero-sorry-e-tipo-que-nom]] |
@@ -803,6 +803,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-655 | `registro` | encerrada | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
 | OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
 | OP-678 | `defeito` | encerrada | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
+| OP-682 | `defeito` | encerrada | — | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a]] |
 | OP-689 | `defeito` | encerrada | — | T-176 | 2026-09-09 | [[research/oportunidades/OP-689-a-catraca-de-nivel-3-de-t-176-reprova-apenas-delecao-literal]] |
 | OP-696 | `defeito` | encerrada | — | OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 1 de 2 (ambiente) | 2026-09-09 | [[research/oportunidades/OP-696-ambiente-lean-4-e-mathlib-nesta-maquina-lake-build-de-um-pro]] |
 | OP-700 | `defeito` | encerrada | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-700-parecer-que-e-so-o-gabarito-vazio-satisfaz-o-portao-parecer-]] |

@@ -1,83 +1,23 @@
 {
   "ator": "codex-ator-b",
-  "servida_em": "2026-09-24T21:17:35.122Z",
-  "token": "5f2b9dcc-cef3-4e63-95b3-d25dbaff37a9",
+  "servida_em": "2026-09-25T01:53:10.098Z",
+  "token": "e59f7bec-bddf-4874-8a0f-80009275ddc5",
   "ordem": {
-    "tarefa": "T-195",
-    "titulo": "decidir os 7 indecidiveis de RES-T-184 lendo o fonte inteiro dos candidatos que o indice ja nomeou",
+    "tarefa": "T-200",
+    "titulo": "fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-195",
+    "pasta": "research/tarefas/T-200",
     "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "codex-ator-b",
     "oportunidades": [
       {
-        "id": "OP-761",
-        "arquivo": "research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-.md",
-        "titulo": "registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata",
+        "id": "OP-778",
+        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
+        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-763",
-        "arquivo": "research/oportunidades/OP-763-t-182-np-cm-transition-cpp-tem-um-segundo-defeito-alem-da-li.md",
-        "titulo": "T-182: np_cm_transition.cpp tem um segundo defeito alem da linha 82: compute_ap testa um unico ponto e devolve o primeiro candidato que o anula, errado em 5 primos split ate 1e7 mesmo com a linha 82 consertada (p = 181, 11833, 12721, 28807, 3381727)",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-769",
-        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
-        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-771",
-        "arquivo": "research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo.md",
-        "titulo": "montar-contexto.js build congela bundle com linha de Arquivos fora de research/ (test/run.js em T-186) movida em silencio para Referencias nao resolvidas, sem falhar",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-772",
-        "arquivo": "research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-.md",
-        "titulo": "T-199: instalar o gate de T-186 contradiz a regra escrita em research/migracao/propriedade.md (Regras da tabela: Hash legado so 'quando Origem legada for informada'); a regra tem de mudar junto",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-764",
-        "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
-        "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-766",
-        "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
-        "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-768",
-        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
-        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-770",
-        "arquivo": "research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo.md",
-        "titulo": "busca-literal.js copiado para um bundle resolve --em e --arquivo contra a raiz da copia, nao contra o cwd, e sai com CORPUS_VAZIO sem dizer qual raiz usou",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-773",
-        "arquivo": "research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md",
-        "titulo": "T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-774",
-        "arquivo": "research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-.md",
-        "titulo": "T-199: RES-T-186 secao 5 e a exclusao do bundle dizem que so migrar.js escreve em propriedade.md, mas preparar-linhagem.js:353 e recertificar.js:132 tambem escrevem; por leitura ambos gravam as duas colunas, mas a instalacao nao conferiu",
-        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-775",
@@ -90,11 +30,11 @@
   "recusadas": [
     {
       "id": "T-196",
-      "motivo": "lease viva ate 2026-09-25T01:10:30.507Z (owner agente-1)"
+      "motivo": "veredito em curso por agente-2 ate 2026-09-25T02:51:08.065Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
-      "id": "T-197",
-      "motivo": "lease viva ate 2026-09-25T01:15:15.546Z (owner agente-2)"
+      "id": "T-198",
+      "motivo": "lease viva ate 2026-09-25T05:50:46.225Z (owner agente-1)"
     },
     {
       "id": "RC-T-155",

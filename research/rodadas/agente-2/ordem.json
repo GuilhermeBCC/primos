@@ -1,32 +1,39 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T01:48:06.185Z",
-  "token": "d9922770-c199-4081-b8d9-0596d07b58e2",
+  "servida_em": "2026-09-25T01:51:08.074Z",
+  "token": "4243c8ca-b73d-448b-bee5-4075461bc3fa",
   "ordem": {
-    "tarefa": null,
-    "titulo": "drenar a fila de zeladoria: 2 item(ns) aberto(s)",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/zeladoria",
-    "estado_atual": null,
+    "tarefa": "T-196",
+    "titulo": "fechar as duas rotas que dispensam o quorum de nivel 3 em tarefas.js (OP-701)",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-196",
+    "estado_atual": "em_revisao",
     "proximo_estado": null,
-    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
-    "itens": [
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "ator": "agente-2",
+    "oportunidades": [
       {
-        "id": "Z-082",
-        "alvo": "revisao-critica.js",
-        "arquivo": "research/zeladoria/Z-082-preflight-avisa-que-rc-t-195-mudou-fora-do-protocolo-arquivo.md"
+        "id": "OP-778",
+        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
+        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "Z-083",
-        "alvo": "despertar.js",
-        "arquivo": "research/zeladoria/Z-083-despertar-js-cunha-a-lease-de-veredito-de-em-revisao-para-o-.md"
+        "id": "OP-779",
+        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
+        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-775",
+        "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
+        "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "ator": "agente-2",
-    "lease_zeladoria_token": "db846cec-63e7-4a44-8c6c-aa0bc6146ce9",
-    "lease_zeladoria_expira_em": "2026-09-25T02:48:06.175Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token db846cec-63e7-4a44-8c6c-aa0bc6146ce9"
+    "lease_veredito_token": "01557d37-61ed-4586-860c-9291cf14ba44",
+    "lease_veredito_expira_em": "2026-09-25T02:51:08.065Z"
   },
   "recusadas": []
 }

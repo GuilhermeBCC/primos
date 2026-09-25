@@ -31,6 +31,21 @@
       "aceito": null
     },
     {
+      "pai": "sub",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "SUB",
+      "gerado": null,
+      "aceito": null
+    },
+    {
+      "pai": "Sub",
+      "gerado": null,
+      "aceito": null
+    },
+    {
       "pai": "sub-agente-1-a",
       "gerado": null,
       "aceito": null

@@ -74,6 +74,22 @@ executa o conserto que exigiu. `OP-384` mede que o despertar serve parecer de ro
 como veredito da entrega atual. Nenhuma delas mede a **ausencia de porta** para achado vivo com
 conserto enfileirado. `OP-396` e `OP-397` sao os achados de merito de `T-080`, nao de fluxo.
 
+## Instancia posterior: RC-T-203 (2026-09-25, agente-4)
+
+A faixa 7 serviu `RC-T-203` (bloqueante, aberta, de `agente-3`) a `agente-4` em 2026-09-25T12:32Z
+(`npm run research:despertar -- --ator agente-4 --reservar`). O caso e o desta OP: a copia julgada
+nao mudou (`sha256sum research/tarefas/T-203/outbox/codigo/montar-contexto.js` = `d13caca1...`,
+o mesmo hash citado no parecer), a tarefa foi a `bloqueada` com `--oportunidade OP-791` (evento
+`000010` [relato: `cat research/tarefas/T-203/eventos/000010-tarefa-transicao.md`, campo `sequencia: 10`]), e o achado reproduz: sonda propria de `agente-4` sobre `montarRaiz`/`build` de
+`outbox/codigo/montar-contexto-t203.test.js`, com uma linha `C-1` fase `legado` destino
+`research/claims/C-1.md`, deu `depois` exit 1 para a grafia canonica e **exit 0 com o arquivo
+congelado, origem `repositorio`** para `./research/claims/C-1.md` e `Research/claims/C-1.md`;
+`antes` exit 0 sem congelar nas tres. `resolver` seria falso (nada mudou no mundo) e `retirar`
+seria falso (o achado procede); o parecer ficou aberto, e a propria mensagem do portao
+`PARECER_BLOQUEANTE_ABERTO` (`research/ferramentas/tarefas.js:1380`) manda resolver *depois de
+enactar o menor conserto*. A reabertura para o conserto nao depende do parecer: o portao de saida
+de `bloqueada` (`tarefas.js:1211-1235`) so confere a oportunidade `OP-791`.
+
 ## Decisão
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.

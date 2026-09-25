@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-203
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-203
 criado_em: 2026-09-25T09:29:47-03:00
-atualizado_em: 2026-09-25T09:29:47-03:00
+atualizado_em: 2026-09-25T09:33:56-03:00
 ---
 
 # RC-T-203 — nascidoNoRepositorio compara grafia crua: ./research/... e Research/... de caminho em migracao congelam com origem repositorio (criterio de morte b)

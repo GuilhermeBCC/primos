@@ -1,7 +1,7 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T01:51:08.074Z",
-  "token": "4243c8ca-b73d-448b-bee5-4075461bc3fa",
+  "servida_em": "2026-09-25T01:56:19.740Z",
+  "token": "8afb815d-b270-4011-b800-cc1990d6b5d7",
   "ordem": {
     "tarefa": "T-196",
     "titulo": "fechar as duas rotas que dispensam o quorum de nivel 3 em tarefas.js (OP-701)",
@@ -10,7 +10,14 @@
     "pasta": "research/tarefas/T-196",
     "estado_atual": "em_revisao",
     "proximo_estado": null,
-    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-196-t-196-fecha-as-rotas-a-e-b-como-afirma-a-metade-janela-da-pr.md",
+        "severidade": "menor",
+        "ator": "agente-3"
+      }
+    ],
+    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-196-t-196-fecha-as-rotas-a-e-b-como-afirma-a-metade-janela-da-pr.md [menor], escrito por agente-3): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -26,14 +33,20 @@
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
+        "id": "OP-780",
+        "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
+        "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "01557d37-61ed-4586-860c-9291cf14ba44",
-    "lease_veredito_expira_em": "2026-09-25T02:51:08.065Z"
+    "lease_veredito_token": "8cf8510a-6bd9-4894-beca-755d3b6345b9",
+    "lease_veredito_expira_em": "2026-09-25T02:56:19.735Z"
   },
   "recusadas": []
 }

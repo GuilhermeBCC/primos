@@ -1,14 +1,14 @@
 ---
-id: bundle:33a0b459-b342-449b-a51b-f8561d9fb92b:prova-contexto
+id: bundle:284ec6db-81b3-45f9-9a55-8fd648a04cd2:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:33a0b459-b342-449b-a51b-f8561d9fb92b
+bundle_id: bundle:284ec6db-81b3-45f9-9a55-8fd648a04cd2
 tarefa_sha256: 41e92c42f4be277f370b1fe42e55219f7570e2ff33fb7d5fbd2dde0df426d060
 tarefa_contrato_sha256: 8be91a35aadf1acd6c2f3fb24251c199664f38432ac58cfd03fd52a81f873982
 manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: e7f97913f91af7f90bd5096f36da85aec97cd94a96de880fd8a0728617b580e9
+contexto_sha256: fc295599380ac8173adbfe06e6222f49a3f89316ecbd80c7fa8b65804a80b2a5
 ---
 
 # Prova de contexto
@@ -31,10 +31,10 @@ contexto_sha256: e7f97913f91af7f90bd5096f36da85aec97cd94a96de880fd8a0728617b580e
 |---|---|
 | tarefa.md | 2674 |
 | papel congelado | 29491 |
-| manifesto de montagem | 8246 |
+| manifesto de montagem | 8102 |
 | instrucoes | 1493 |
 | fontes congeladas | 775490 |
-| totalBytes comparado ao teto | 817394 |
+| totalBytes comparado ao teto | 817250 |
 
 ## Exclusoes
 
@@ -65,12 +65,10 @@ contexto_sha256: e7f97913f91af7f90bd5096f36da85aec97cd94a96de880fd8a0728617b580e
 | research/ferramentas/projetar.js | dependencia de runtime/teste omitida pelo teto; execucao usa o repositorio no ambiente de teste, nao integra conclusao documental |
 | research/ferramentas/zeladoria.js | dependencia de runtime/teste omitida pelo teto; execucao usa o repositorio no ambiente de teste, nao integra conclusao documental |
 | research/ferramentas/painel/quadro.js | dependencia de runtime/teste omitida pelo teto; execucao usa o repositorio no ambiente de teste, nao integra conclusao documental |
-| package.json | propriedade nao resolvida |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-| package-json | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: package.json |
 
-Total comparado ao teto (`totalBytes`): 817394. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 817250. Limite: 1000000.

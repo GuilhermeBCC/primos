@@ -1,37 +1,102 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-25T01:49:52.094Z",
-  "token": "990f6d85-9c1d-4d8c-959d-595ecd860c8e",
+  "servida_em": "2026-09-25T01:55:54.711Z",
+  "token": "d6fade1d-f363-4b08-92ae-fa3b970aed10",
   "ordem": {
-    "tarefa": "T-196",
-    "titulo": "fechar as duas rotas que dispensam o quorum de nivel 3 em tarefas.js (OP-701)",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-196",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "tarefa": "T-201",
+    "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-201",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
     "oportunidades": [
       {
         "id": "OP-778",
         "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
         "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-779",
-        "arquivo": "research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do.md",
-        "titulo": "demo-quorum-cli.js de T-177 para em PARECER_AUSENTE antes do ato medido: o CASO A de nao-regressao citado pela OP-701 nao regenera mais (medido pelo executor de T-196 em 2026-09-24T21:13:27Z)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "id": "OP-780",
+        "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
+        "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-692",
+        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
+        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-777",
+        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
+        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-196",
+      "motivo": "veredito em curso por agente-2 ate 2026-09-25T02:51:08.065Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-198",
+      "motivo": "lease viva ate 2026-09-25T05:50:46.225Z (owner agente-1)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-133",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-200",
+      "motivo": "montagem em curso por codex-ator-b desde 2026-09-25T01:54:08.855Z; agente-3 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
+    }
+  ]
 }

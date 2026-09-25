@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-200
-estado_operacional: montando_contexto
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, depois do conserto e numa raiz temporaria, `tarefas.js transition --status bloqueada --oportunidade OP-NNN` ou `--status cancelada --reason X` sem `--ator` ainda passar; ou se `--dry-run --status falhou` pelo ator que abriu `em_revisao` ainda devolver ok; ou se um ator barrado por separacao perder a saida `bloqueada` (testes OP-081 e OP-714 de operacao.test.js vermelhos); ou se `npm test` tiver fail que a corrida de controle no mesmo commit nao tem.
 criado_em: 2026-09-25T01:45:49.185Z
-atualizado_em: 2026-09-25T01:54:08.855Z
+atualizado_em: 2026-09-25T01:56:19.995Z
 ---
 
 # T-200 — fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)

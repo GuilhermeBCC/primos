@@ -1,0 +1,25 @@
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+ℹ corpus veio de: ANEXO A do bundle de T-150
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (185.8996ms)
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (123.0947ms)
+ℹ OP-698 2026-09-25T07:05:06.112Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+ℹ tests 378
+ℹ suites 0
+ℹ pass 368
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 52311.3322
+✖ failing tests:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (185.8996ms)
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (123.0947ms)
+✖ failing tests:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (185.8996ms)
+  AssertionError [ERR_ASSERTION]: git show 31a9b3fc:research/ferramentas/despertar.js precisa funcionar neste checkout
+  128 !== 0
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (123.0947ms)
+  AssertionError [ERR_ASSERTION]: git show 31a9b3fc:research/ferramentas/despertar.js precisa funcionar neste checkout
+  128 !== 0

@@ -78,6 +78,7 @@ function build(caso) {
   return { ...r, saida, congelado };
 }
 
+function registrarTestes() {
 const NASCIDOS = [
   { entidade: "test.run", caminho: "test/run.js", conteudo: "console.log('runner sintetico');\n" },
   { entidade: "AGENTS", caminho: "AGENTS.md", conteudo: "# AGENTS sintetico\n" },
@@ -142,3 +143,8 @@ test(`${VERSAO}: referencia declarada a mao nao derruba o build`, () => {
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.saida.unresolvedReferences.length, 1);
 });
+}
+
+module.exports = { montarRaiz, build, registrarTestes };
+
+if (require.main === module) registrarTestes();

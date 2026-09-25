@@ -171,6 +171,8 @@ function main(copia, arquivos) {
   return saida;
 }
 
+module.exports = { main };
+
 if (require.main === module) {
   const [copia, arquivos] = process.argv.slice(2);
   if (!copia || !arquivos) { console.error("uso: node medir-t205.js <raiz da copia> <bundle/arquivos>"); process.exit(2); }

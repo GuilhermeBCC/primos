@@ -1,0 +1,21 @@
+﹣ OP-612: lotes dos benchmarks preservam saida e ordem do rg, inclusive nomes com espacos (5.2186ms) # rg binario indisponivel
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+ℹ corpus veio de: ANEXO A do bundle de T-150
+﹣ [morte] criterio de morte 1 de T-151: consulta sem citar o gabarito traz paper_spectralsquarefree.tex no top 10, contra indice regenerado do zero nesta rodada (0.3306ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [defeito] OP-618: consulta com termo do gabarito nao sinalizava nada na versao congelada; a vivo publica `vazamento.detectado` (0.3262ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [anti-trapaca] a guarda casa por SUBSTRING em minusculas, nao por token exato -- nao da para escapar variando so a caixa (0.2549ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] consulta sem nenhum termo do gabarito nunca marca vazamento.detectado (0.2445ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] a guarda NUNCA bloqueia: consulta com termo do gabarito continua devolvendo resultados (0.2082ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+ℹ OP-698 2026-09-25T12:21:21.640Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+﹣ frontend nao contem escrita nem segunda fonte estatica do grafo (0.2492ms) # legacy/index.html e o visualizador do vault legado, nao o frontend vivo (public/index.html): sai com a pasta
+﹣ CLI retorna codigo diferente de zero para Registry invalido (0.1357ms) # scripts/validate_registry.js so existe em legacy/ e nao e origem declarada: sai com a pasta
+ℹ tests 378
+ℹ suites 0
+ℹ pass 370
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 63596.0872

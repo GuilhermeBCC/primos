@@ -1,0 +1,18 @@
+{
+  "comando": "T202_USE_COPY=1 node -r <outbox>/codigo/usar-copia.js prop2.js",
+  "pais": 200000,
+  "gerados": 107711,
+  "nulos": 92289,
+  "violacoes_a": 0,
+  "violacoes_b": 0,
+  "violacoes_c": 0,
+  "exemplos": {
+    "a": [],
+    "b": [],
+    "c": []
+  },
+  "sonda": {
+    "agente_1": null,
+    "codex": "sub-codex-ator-d-a"
+  }
+}

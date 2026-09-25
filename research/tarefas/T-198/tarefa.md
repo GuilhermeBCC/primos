@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-198
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se: (1) o .lean entregue contiver sorry, ou a verificacao de axiomas (#print axioms do teorema) listar sorryAx, ou lake build nao terminar com codigo de saida 0 no ambiente regenerado de T-180; (2) o tipo do teorema nao nomear um corpo finito generico (FiniteField, com a condicao de cardinalidade declarada) e o grafo de Paley com adjacencia pelo caractere quadratico, isto e, se compilar so como identidade em inteiros; (3) a formula de c3 enunciada nao for transcrita, com linha citada, de fonte do lab research/labs/sato-tate-vertical-cliques/; (4) a entrega tentar c4 ou qualquer clique maior. Se o enunciado exigido pelo Lean revelar hipotese que o claim de c3 nao declara, isso NAO e morte: a entrega registra a hipotese e abre oportunidade de registro contra o claim
 criado_em: 2026-09-23T19:22:18.397Z
-atualizado_em: 2026-09-25T06:44:30.624Z
+atualizado_em: 2026-09-25T06:45:08.598Z
 ---
 
 # T-198 — provar em Lean 4 sobre Mathlib a formula de c3 do grafo de Paley, primeira rodada (OP-697)

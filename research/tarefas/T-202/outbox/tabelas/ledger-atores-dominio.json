@@ -1,0 +1,1 @@
+{"comando":"{ cat research/tarefas/*/eventos/*.md | grep -h '^ator: ' | sed 's/^ator: //'; cat research/tarefas/*/tentativas.jsonl | grep -o '\"ator\":\"[^\"]*\"' | sed ...; } | tr -d '\r' | sort -u | grep -v -E '^[a-z0-9][a-z0-9-]*$'","medido_em":"2026-09-25T06:44:58Z","atores_distintos":127,"fora_do_dominio":0}

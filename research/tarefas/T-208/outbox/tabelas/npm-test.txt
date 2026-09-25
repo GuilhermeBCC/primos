@@ -1,0 +1,28 @@
+vivo  ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+vivo  ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+vivo  ℹ corpus veio de: ANEXO A do bundle de T-150
+vivo  ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+vivo  ℹ OP-698 2026-09-25T07:02:11.302Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+vivo  ℹ tests 378
+vivo  ℹ suites 0
+vivo  ℹ pass 370
+vivo  ℹ fail 0
+vivo  ℹ cancelled 0
+vivo  ℹ skipped 8
+vivo  ℹ todo 0
+vivo  ℹ duration_ms 58534.8356
+vivo  exit=0
+copia ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+copia ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+copia ℹ corpus veio de: ANEXO A do bundle de T-150
+copia ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+copia ℹ OP-698 2026-09-25T07:01:02.486Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+copia ℹ tests 378
+copia ℹ suites 0
+copia ℹ pass 370
+copia ℹ fail 0
+copia ℹ cancelled 0
+copia ℹ skipped 8
+copia ℹ todo 0
+copia ℹ duration_ms 57727.8506
+copia exit=0

@@ -1,33 +1,79 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-25T06:54:08.096Z",
-  "token": "4d58c887-0fc5-4da4-9bba-02914e95fd7a",
+  "servida_em": "2026-09-25T06:55:43.434Z",
+  "token": "0621bb8f-13ac-4924-a07b-d11feabba249",
   "ordem": {
-    "tarefa": "T-202",
-    "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-202",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-203",
+    "titulo": "montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-203",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-1",
     "oportunidades": [
       {
         "id": "OP-786",
         "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
         "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "id": "OP-784",
+        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
+        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-785",
+        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
+        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "35edc587-7a69-40e8-8298-6d0ab49131a4",
-    "lease_veredito_expira_em": "2026-09-25T07:54:08.086Z"
+    "lease_token": "54146c6e-d655-4bfb-bb28-e0c837a51702"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-202",
+      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_devolucao; aguarda executor ou outro ator"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-072",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-082",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-105",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-140",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-153",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-179",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

@@ -1,0 +1,384 @@
+{
+  "copia": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia",
+  "cenarios": [
+    {
+      "nome": "C0 controle: ledger da copia intacto",
+      "passos": {},
+      "linhas_novas_ou_alteradas": [],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C5a controle: SRC-BRAIN-REGISTRY sem Hash legado (a mao)",
+      "passos": {
+        "linha_original": "| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-25T00:00:00-03:00 |"
+      },
+      "linhas_novas_ou_alteradas": [
+        "| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | fontes-legadas/brain/REGISTRY.md |  | 2026-08-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:71: hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+          ]
+        },
+        "vigente": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:71: origem_legada e hash_legado devem ser declarados juntos"
+          ]
+        }
+      }
+    },
+    {
+      "nome": "C5b controle: SRC-BRAIN-REGISTRY sem Origem legada e sem Hash legado (a mao)",
+      "passos": {
+        "linha_original": "| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-25T00:00:00-03:00 |"
+      },
+      "linhas_novas_ou_alteradas": [
+        "| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada |  |  | 2026-08-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:71: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+          ]
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C1 preparar-linhagem canonico (sem --destino)",
+      "passos": {
+        "run": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFA --lista fontes-legadas/fixture-t205/l1.jsonl --data 2026-09-25 --ator agente-3",
+          "status": 0,
+          "stdout": "1 documentos preparados em research/linhagens/tfa/\n1 com declaracao de estado transcrita\n1 entidades registradas em propriedade.md como 'preparada'",
+          "stderr": ""
+        }
+      },
+      "linhas_novas_ou_alteradas": [
+        "| TFA-A | obsidian | research/linhagens/tfa/TFA-a.md | preparada | fontes-legadas/fixture-t205/a.md | d98d7d067c1a2cabc6e520136afc0162c5426dbb0072c60229bbf17dc98996f7 | 2026-09-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 636,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 636,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C1x-vazio preparar-linhagem canonico, caminho vazio",
+      "passos": {
+        "run": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFB --lista fontes-legadas/fixture-t205/l2.jsonl --data 2026-09-25 --ator agente-3",
+          "status": 1,
+          "stdout": "",
+          "stderr": "[LINHAGEM] EISDIR: illegal operation on a directory, read"
+        }
+      },
+      "linhas_novas_ou_alteradas": [],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C1x-inexistente preparar-linhagem canonico, origem inexistente",
+      "passos": {
+        "run": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFC --lista fontes-legadas/fixture-t205/l3.jsonl --data 2026-09-25 --ator agente-3",
+          "status": 1,
+          "stdout": "",
+          "stderr": "[LINHAGEM] ENOENT: no such file or directory, open 'C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\fontes-legadas\\fixture-t205\\nao-existe.md'"
+        }
+      },
+      "linhas_novas_ou_alteradas": [],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C1x-sem-caminho preparar-linhagem canonico, item sem a chave caminho",
+      "passos": {
+        "run": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFD --lista fontes-legadas/fixture-t205/l4.jsonl --data 2026-09-25 --ator agente-3",
+          "status": 1,
+          "stdout": "",
+          "stderr": "[LINHAGEM] Cannot read properties of undefined (reading 'split')"
+        }
+      },
+      "linhas_novas_ou_alteradas": [],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C2 preparar-linhagem --destino + aplicar",
+      "passos": {
+        "prep": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFE --lista fontes-legadas/fixture-t205/l5.jsonl --data 2026-09-25 --ator agente-3 --destino fixture-t205-outbox/linhagens",
+          "status": 0,
+          "stdout": "1 documentos preparados em fixture-t205-outbox/linhagens/tfe (outbox)\n1 com declaracao de estado transcrita\npedido de integracao em fixture-t205-outbox/propriedade-pendente.md — propriedade.md NAO foi tocado\no integrador aplica com: node research/ferramentas/preparar-linhagem.js aplicar --outbox fixture-t205-outbox --ator <ele>",
+          "stderr": ""
+        },
+        "pendente": [
+          "| TFE-B | research/linhagens/tfe/TFE-b.md | ¦ TFE-B ¦ obsidian ¦ research/linhagens/tfe/TFE-b.md ¦ preparada ¦ fontes-legadas/fixture-t205/b.md ¦ c5e36aab37bc98e9248e8237fd1e7dd506a91d0192d95bf3c53322b2f18d29a3 ¦ 2026-09-25T00:00:00-03:00 ¦ |"
+        ],
+        "apl": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js aplicar --outbox fixture-t205-outbox --ator agente-3",
+          "status": 0,
+          "stdout": "1 entidade(s) integradas por agente-3: TFE-B\npropriedade.md atualizado na fase 'preparada'",
+          "stderr": ""
+        }
+      },
+      "linhas_novas_ou_alteradas": [
+        "| TFE-B | obsidian | research/linhagens/tfe/TFE-b.md | preparada | fontes-legadas/fixture-t205/b.md | c5e36aab37bc98e9248e8237fd1e7dd506a91d0192d95bf3c53322b2f18d29a3 | 2026-09-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 636,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 636,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C2x-origem aplicar com pendente sem Origem legada",
+      "passos": {
+        "prep": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFF --lista fontes-legadas/fixture-t205/l-origem.jsonl --data 2026-09-25 --ator agente-3 --destino fixture-t205-outbox/linhagens",
+          "status": 0,
+          "stdout": "1 documentos preparados em fixture-t205-outbox/linhagens/tff (outbox)\n1 com declaracao de estado transcrita\npedido de integracao em fixture-t205-outbox/propriedade-pendente.md — propriedade.md NAO foi tocado\no integrador aplica com: node research/ferramentas/preparar-linhagem.js aplicar --outbox fixture-t205-outbox --ator <ele>",
+          "stderr": ""
+        },
+        "pendente_original": "| TFF-C | research/linhagens/tff/TFF-c.md | ¦ TFF-C ¦ obsidian ¦ research/linhagens/tff/TFF-c.md ¦ preparada ¦ fontes-legadas/fixture-t205/c.md ¦ a7e37ce255e1a8135ab18c0f6da2389f3b89ea35fa4f374bec9dea633864e52f ¦ 2026-09-25T00:00:00-03:00 ¦ |",
+        "pendente_adulterado": "| TFF-C | research/linhagens/tff/TFF-c.md | ¦ TFF-C ¦ obsidian ¦ research/linhagens/tff/TFF-c.md ¦ preparada ¦ ¦ a7e37ce255e1a8135ab18c0f6da2389f3b89ea35fa4f374bec9dea633864e52f ¦ 2026-09-25T00:00:00-03:00 ¦ |",
+        "celula_esvaziada": "fontes-legadas/fixture-t205/c.md",
+        "apl": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js aplicar --outbox fixture-t205-outbox --ator agente-3",
+          "status": 0,
+          "stdout": "1 entidade(s) integradas por agente-3: TFF-C\npropriedade.md atualizado na fase 'preparada'",
+          "stderr": ""
+        }
+      },
+      "linhas_novas_ou_alteradas": [
+        "| TFF-C | obsidian | research/linhagens/tff/TFF-c.md | preparada | | a7e37ce255e1a8135ab18c0f6da2389f3b89ea35fa4f374bec9dea633864e52f | 2026-09-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:706: origem_legada ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase preparada)"
+          ]
+        },
+        "vigente": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:706: origem_legada e hash_legado devem ser declarados juntos"
+          ]
+        }
+      }
+    },
+    {
+      "nome": "C2x-hash aplicar com pendente sem Hash legado (digest pleno some da linha)",
+      "passos": {
+        "prep": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js --prefixo TFG --lista fontes-legadas/fixture-t205/l-hash.jsonl --data 2026-09-25 --ator agente-3 --destino fixture-t205-outbox/linhagens",
+          "status": 0,
+          "stdout": "1 documentos preparados em fixture-t205-outbox/linhagens/tfg (outbox)\n1 com declaracao de estado transcrita\npedido de integracao em fixture-t205-outbox/propriedade-pendente.md — propriedade.md NAO foi tocado\no integrador aplica com: node research/ferramentas/preparar-linhagem.js aplicar --outbox fixture-t205-outbox --ator <ele>",
+          "stderr": ""
+        },
+        "pendente_original": "| TFG-D | research/linhagens/tfg/TFG-d.md | ¦ TFG-D ¦ obsidian ¦ research/linhagens/tfg/TFG-d.md ¦ preparada ¦ fontes-legadas/fixture-t205/d.md ¦ 5d8917953b88ac94313e064972f89d8c0a162f2ab15a1d32eb1f10a5bb82b92c ¦ 2026-09-25T00:00:00-03:00 ¦ |",
+        "pendente_adulterado": "| TFG-D | research/linhagens/tfg/TFG-d.md | ¦ TFG-D ¦ obsidian ¦ research/linhagens/tfg/TFG-d.md ¦ preparada ¦ fontes-legadas/fixture-t205/d.md ¦ ¦ 2026-09-25T00:00:00-03:00 ¦ |",
+        "celula_esvaziada": "5d8917953b88ac94313e064972f89d8c0a162f2ab15a1d32eb1f10a5bb82b92c",
+        "apl": {
+          "cmd": "node research/ferramentas/preparar-linhagem.js aplicar --outbox fixture-t205-outbox --ator agente-3",
+          "status": 1,
+          "stdout": "",
+          "stderr": "[LINHAGEM] TFG-D: a linha de propriedade do pendente nao carrega digest de 64 hex — sem ele a reverificacao seria so o prefixo de 16, e prefixo nao certifica."
+        }
+      },
+      "linhas_novas_ou_alteradas": [],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C3-antes origem mudada, sem recertificar (controle)",
+      "passos": {},
+      "linhas_novas_ou_alteradas": [],
+      "gate": {
+        "corrigido": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:74: origem legada mudou depois do hash registrado"
+          ]
+        },
+        "vigente": {
+          "ok": false,
+          "issues": [
+            "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-3-T-205\\copia\\research\\migracao\\propriedade.md:74: origem legada mudou depois do hash registrado"
+          ]
+        }
+      }
+    },
+    {
+      "nome": "C3 recertificar apos mudanca da origem",
+      "passos": {
+        "run": {
+          "cmd": "node research/ferramentas/recertificar.js fontes-legadas/brain/ROADMAP.md --motivo fixture T-205 --ator agente-3",
+          "status": 0,
+          "stdout": "fontes-legadas/brain/ROADMAP.md\n  digest de hoje : 860d15a239572f50…\n  entidades      : 1 (preparada 1)\n  divergentes    : 1 no ledger, 0 dossie(s)\n  regravadas     : 1 no ledger, 0 dossie(s)\n  puladas (fase) : 0 em migrada, 0 divergindo",
+          "stderr": ""
+        }
+      },
+      "linhas_novas_ou_alteradas": [
+        "| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | fontes-legadas/brain/ROADMAP.md | 860d15a239572f500f4aa35b5eb5008ab2e48aa610279ce12f1d14220e450c8c | 2026-08-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 635,
+          "issues": []
+        }
+      }
+    },
+    {
+      "nome": "C3x recertificar linha com Hash legado vazio",
+      "passos": {
+        "linha_original": "| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | fontes-legadas/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-25T00:00:00-03:00 |",
+        "linha_sem_hash": "| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | fontes-legadas/brain/ROADMAP.md |  | 2026-08-25T00:00:00-03:00 |",
+        "run": {
+          "cmd": "node research/ferramentas/recertificar.js fontes-legadas/brain/ROADMAP.md --motivo fixture T-205 --ator agente-3",
+          "status": 0,
+          "stdout": "fontes-legadas/brain/ROADMAP.md\n  digest de hoje : 860d15a239572f50…\n  entidades      : 1 (preparada 1)\n  divergentes    : 1 no ledger, 0 dossie(s)\n  regravadas     : 1 no ledger, 0 dossie(s)\n  puladas (fase) : 0 em migrada, 0 divergindo",
+          "stderr": ""
+        }
+      },
+      "linhas_novas_ou_alteradas": [
+        "860d15a239572f500f4aa35b5eb5008ab2e48aa610279ce12f1d14220e450c8c| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | fontes-legadas/brain/ROADMAP.md |  | 2026-08-25T00:00:00-03:00 |"
+      ],
+      "gate": {
+        "corrigido": {
+          "ok": true,
+          "linhas": 634,
+          "issues": []
+        },
+        "vigente": {
+          "ok": true,
+          "linhas": 634,
+          "issues": []
+        }
+      }
+    }
+  ],
+  "hashes": [
+    {
+      "rel": "research/ferramentas/preparar-linhagem.js",
+      "bruto_igual": true,
+      "lf_igual": true,
+      "bundle": "9baca4444d105db8",
+      "copia": "9baca4444d105db8"
+    },
+    {
+      "rel": "research/ferramentas/recertificar.js",
+      "bruto_igual": true,
+      "lf_igual": true,
+      "bundle": "f7a987335032022c",
+      "copia": "f7a987335032022c"
+    },
+    {
+      "rel": "research/ferramentas/propriedade.js",
+      "bruto_igual": true,
+      "lf_igual": true,
+      "bundle": "e57af4eb63c69eea",
+      "copia": "e57af4eb63c69eea"
+    },
+    {
+      "rel": "research/migracao/propriedade.md",
+      "bruto_igual": true,
+      "lf_igual": true,
+      "bundle": "00803c02c0673bac",
+      "copia": "00803c02c0673bac"
+    },
+    {
+      "rel": "research/migracao/propriedade.log.md",
+      "bruto_igual": true,
+      "lf_igual": true,
+      "bundle": "056aed601f64348a",
+      "copia": "056aed601f64348a"
+    }
+  ],
+  "restaurado": {
+    "ledger": true,
+    "roadmap": true
+  }
+}

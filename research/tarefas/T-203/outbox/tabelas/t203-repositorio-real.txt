@@ -1,0 +1,6 @@
+{"caso":"T-186","versao":"antes","exit":0,"stderr":"","unresolved":[{"referencia":"test.run","motivo":"entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: test/run.js"}],"sources":[],"congelados":["test/run.js:ausente"],"totalBytes":30345}
+{"caso":"T-186","versao":"depois","exit":0,"stderr":"","unresolved":[],"sources":["test/run.js=repositorio=255aa2396cd1"],"congelados":["test/run.js:congelado"],"totalBytes":36705}
+{"caso":"T-191","versao":"antes","exit":0,"stderr":"","unresolved":[{"referencia":"package","motivo":"entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: package.json"}],"sources":[],"congelados":["package.json:ausente"],"totalBytes":30345}
+{"caso":"T-191","versao":"depois","exit":0,"stderr":"","unresolved":[],"sources":["package.json=repositorio=689dadb9e128"],"congelados":["package.json:congelado"],"totalBytes":34350}
+{"caso":"OP-176","versao":"antes","exit":0,"stderr":"","unresolved":[{"referencia":"AGENTS","motivo":"entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: AGENTS.md"}],"sources":[],"congelados":["AGENTS.md:ausente"],"totalBytes":30341}
+{"caso":"OP-176","versao":"depois","exit":0,"stderr":"","unresolved":[],"sources":["AGENTS.md=repositorio=30ca75a3b7fd"],"congelados":["AGENTS.md:congelado"],"totalBytes":47835}

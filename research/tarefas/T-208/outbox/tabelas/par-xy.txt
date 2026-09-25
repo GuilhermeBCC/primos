@@ -1,0 +1,5 @@
+# sonda do par X/Y: node research/tarefas/T-208/outbox/codigo/sonda-par-xy.js (mesma fixture entregar de lease-abertura.test.js), 2026-09-25
+# vivo:
+{"copia":false,"estado":"em_revisao","x_token":false,"y_tarefa":"T-880","y_papel":"revisor-critico","y_token":true,"owner":"critico-y"}
+# copia (T208_USE_COPY=1 node --require ./research/tarefas/T-208/outbox/codigo/usar-copia.js research/tarefas/T-208/outbox/codigo/sonda-par-xy.js):
+{"copia":true,"estado":"em_revisao","x_token":true,"y_tarefa":null,"y_papel":"diretor","y_token":false,"owner":"critico-x"}

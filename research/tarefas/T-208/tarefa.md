@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-208
-estado_operacional: contexto_pendente
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, numa fixture com a copia corrigida, a visita de em_revisao aberta por `despertar --reservar` de um ator X ficar sem pasta de lease de veredito com owner X, ou se um ator Y que desperte com --reservar durante essa visita receber ordem de merito dela ou conseguir fecha-la; ou se algum teste de research/testes/ que passa com despertar.js vivo falhar com a copia.
 criado_em: 2026-09-25T06:54:07.366Z
-atualizado_em: 2026-09-25T06:55:35.239Z
+atualizado_em: 2026-09-25T07:04:54.335Z
 ---
 
 # T-208 — a lease de veredito de em_revisao nasce com quem desperta depois, e nao com quem abre a visita por resultado_entregue -> em_revisao (OP-624, OP-777)

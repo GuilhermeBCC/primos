@@ -1,0 +1,31 @@
+diff --git a/research/ferramentas/despertar.js b/research/tarefas/T-208/outbox/codigo/despertar.js
+index c28e06d5..03def324 100644
+--- a/research/ferramentas/despertar.js
++++ b/research/tarefas/T-208/outbox/codigo/despertar.js
+@@ -1797,6 +1797,26 @@ async function despertar(options = {}) {
+       });
+       ordem.estado_atual = r.state.status;
+       if (r.claimLease) ordem.lease_token = r.claimLease.token;
++      // T-208 (OP-624, OP-685, OP-777): a aresta resultado_entregue -> em_revisao abre uma visita
++      // de veredito, e ate aqui nenhuma lease nascia nela -- o bloco acima so cunha quando a
++      // ordem JA chega em estado de veredito, entao quem despertava depois recebia a marca e a
++      // ordem de merito da visita que outro ator abriu. A lease nasce agora com quem abriu,
++      // no endereco da visita nova (estado + updatedAt do evento que a abriu).
++      if (ESTADOS_DE_VEREDITO.has(r.state.status) && ordem.tipo_ordem !== "escalada_esgotamento") {
++        try {
++          const lease = await acquireLease(diretorioLeaseVeredito(path.resolve(PROJECT_ROOT, root, ordem.tarefa), r.state.status, r.state.updatedAt), {
++            owner: ator,
++            waitMs: 0,
++            ttlMs: options.ttlMs || VEREDITO_TTL_MS,
++          });
++          ordem.lease_veredito_token = lease.token;
++          ordem.lease_veredito_expira_em = lease.expiresAt;
++        } catch (e) {
++          // A transicao ja aconteceu e nao se desfaz; a ordem sai sem token e diz por que.
++          // Quem segura a marca e outro ator, e a porta de tarefas.js exige o token dele.
++          recusadas.push({ id: ordem.tarefa, motivo: `marca de veredito da visita aberta recusada (${e.code || "ERRO_NA_LEASE_DE_VEREDITO"}): ${e.message}` });
++        }
++      }
+       break;
+     } catch (e) {
+       const codigo = e.code || "ERRO_NA_TRANSICAO";

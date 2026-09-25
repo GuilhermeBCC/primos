@@ -1,0 +1,32 @@
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["test/run.js=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["AGENTS.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["package.json=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["lib/legado.js=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["artigos/x/preprint.md=repositorio"]}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":0,"stderr":"","unresolved":1,"origens":[]}
+✔ depois: test/run.js nascido no repositorio (165.9844ms)
+✔ depois: AGENTS.md nascido no repositorio (180.1204ms)
+✔ depois: package.json nascido no repositorio (130.7598ms)
+✔ depois: lib/legado.js nascido no repositorio (139.813ms)
+✔ depois: artigos/x/preprint.md nascido no repositorio (144.2948ms)
+✔ depois: guarda research-sem-linha-e-sem-id (82.7779ms)
+✔ depois: guarda destino-registrado-fora-de-research (79.9814ms)
+✔ depois: guarda legado-nao-declarado (88.4244ms)
+✔ depois: guarda git-interno (78.5581ms)
+✔ depois: guarda node-modules (71.3266ms)
+✔ depois: guarda raiz-inexistente (70.0635ms)
+✔ depois: referencia declarada a mao nao derruba o build (123.742ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1502.0242

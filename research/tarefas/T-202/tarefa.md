@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-202
-estado_operacional: devolvida
+estado_operacional: reivindicada
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, numa fixture, uma ordem de esgotamento que nomeie o subator `sub-codex-ator-d-a` ainda produzir, para esse nome e tarefa, a recusa '--tarefa e exclusivo do subator' antes de qualquer guarda de lease ou estado; ou se um ator comum (sem prefixo `sub-`) passar a ser aceito com `--tarefa`.
 criado_em: 2026-09-25T01:45:49.318Z
-atualizado_em: 2026-09-25T12:43:45.459Z
+atualizado_em: 2026-09-25T12:44:26.479Z
 ---
 
 # T-202 — a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)

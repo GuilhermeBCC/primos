@@ -8,7 +8,7 @@ estado: aceita
 origem: RC-T-175 (agente-2, revisor-critico)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-719 — T-182: o criterio de morte testa se np_cm_transition.cpp reproduz os numeros de 15/mai, nao se K_crit depende de B; k=6 e impossivel por Hasse para p ate 10^7 nas duas classes e a contagem esperada em k=5 nao-ressonante e menor que 1, entao reproduzir 5/4 ou 4/3 nao separa transicao de exaustao amostral
@@ -63,6 +63,8 @@ citam `C-020` (`OP-007`, `OP-627`, `OP-636`, `OP-661`, `OP-678`) tratam de estad
 não do que o programa mede. Nenhuma duplicata.
 
 ## Decisão
+
+**Nota do planejador em 2026-09-24 (`planejador-g1`): respondida por `T-182`, encerramento pendente.** `research/tarefas/T-182/outbox/resultado.md` §4.5, *"`K_crit` em várias escalas de B (`OP-719`)"*, mede `K_crit` de B = 1000 a 10⁷ nas três variantes (`grep -n "OP-719" research/tarefas/T-182/outbox/resultado.md` → linhas 196, 214, 223): pela regra do fonte, `4/3` constante de 5000 a 10⁷ (a morte desta OP atingida para essa definição); pela regra do *"Resultado-Chave"*, `K_crit` cresce com B e a leitura de exaustão sobrevive. `T-182` terminou `falhou` por outra cláusula (evento 000009), o que não apaga a medição. Sem tarefa nova; o encerramento, com a outbox como artefato, é do `revisor-integrador`.
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-193
 papel_alvo: diretor
 criado_em: 2026-09-23
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-768 — T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle
@@ -49,5 +49,11 @@ entidades. A busca de duplicata específica para este conflito ainda não foi ex
 OP-766 trata de outro bundle cujo corpus e ambiente de teste faltam.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa nova**: o objetivo de `T-193` exige `git show` depois do congelamento e proibe copia no working tree, e o conserto é **reescopo de `T-193`** pelo `diretor` (`papel_alvo` desta oportunidade). `T-193` está `bloqueada` (`listTasks` em 2026-09-24); criar outra tarefa para o mesmo objeto duplicaria tarefa viva. Esta oportunidade continua sendo a causa do bloqueio de `T-193` e por isso **não** é recusada: recusar derrubaria a causa sem que nada tivesse mudado.
+
+Seis perguntas: (1) vivo; (2) morte observável, escrita no escopo da tarefa reescopada; (3) —; (4) sem duplicata viva além da própria `T-193`; (5) ato nomeado (reescopo); (6) cabe depois de fatiada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

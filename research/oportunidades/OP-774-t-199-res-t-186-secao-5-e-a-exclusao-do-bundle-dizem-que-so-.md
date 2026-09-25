@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: em_tarefa
 origem: revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
@@ -34,5 +34,9 @@ Falha (a oportunidade cai) se, numa copia isolada, rodar `preparar-linhagem.js` 
 `grep -n -iE "preparar-linhagem|recertificar|escritor"` no parecer `RC-T-186-regra-escrita-do-ledger-conflita-com-obrigatoriedade-propost.md`: nenhuma ocorrencia. `ls research/oportunidades | grep OP-77`: OP-770..773, nenhuma sobre escritores do ledger. OP-772 trata do conflito com a regra escrita em `propriedade.md`, outro objeto. Achado de `agente-3` em rodada de `revisor-critico` que colidiu: o parecer de merito de T-186 ja tinha sido emitido por `codex-ator-d`, entao o achado vem como oportunidade, nao como parecer.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-205`.
+
+Agrupada com `OP-772`. Premissa reconferida: `grep -nE "writeFileSync|atomicWrite" research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js` → `recertificar.js:132` e `preparar-linhagem.js:353` escrevem em `OWNERSHIP` (2026-09-24). A OP diz, por leitura, que ambos preenchem as duas colunas; a tarefa mede.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: RC-T-186 (agente-4)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
@@ -35,5 +35,9 @@ Falha se, no instante da instalacao, `grep -n "quando .Origem legada. for inform
 `grep -rn -i "hash_legado|hash legado" research/oportunidades/*.md` nao foi rodado exaustivamente; a busca feita foi `grep -rn -i "hash legado"` em `research/migracao/propriedade.md`, `research/governanca/*.md`, `research/schemas/*.md` e `research/MANIFESTO.md`, que so achou as linhas 712-713 do ledger.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-205`.
+
+Agrupada com `OP-774`: as duas são precondição da instalação de `T-199` (`criada`, que não as cobre — lido o objetivo). Premissa reconferida: `grep -n "Hash legado" research/migracao/propriedade.md` → linha 712, 2026-09-24. Classe 1: norma escrita e portão em contradição.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

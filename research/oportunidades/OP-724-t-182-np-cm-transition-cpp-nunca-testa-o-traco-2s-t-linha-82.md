@@ -9,7 +9,7 @@ estado: aceita
 origem: RC-T-175-r3 (sub-agente-1-al, revisor-critico)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-724 — T-182: np_cm_transition.cpp nunca testa o traco -(2s+t) (linha 82) e devolve a_p = 0 em 55314 dos 332193 primos split ate 1e7; a porta fiel reproduz a saida de 15/mai celula a celula, entao reexecutar o fonte como esta passa no criterio de morte de T-182 reproduzindo o defeito
@@ -88,6 +88,8 @@ títulos, tratam desta saída `OP-718`, `OP-719` e `OP-720`:
 Os corpos das outras vinte não foram lidos.
 
 ## Decisão
+
+**Nota do planejador em 2026-09-24 (`planejador-g1`): respondida por `T-182`, encerramento pendente.** `research/tarefas/T-182/outbox/resultado.md` §4.3, *"A linha 82 contra o que `OP-724` afirma"*, confirma a leitura (candidato `−(2s+t)` nunca testado), reproduz `55314` zeros e mede o segundo defeito que esta OP deixou condicional (`(F)!=(X): 5`, linhas 155-164 por `grep -n "OP-724" research/tarefas/T-182/outbox/resultado.md`). O segundo defeito virou `OP-763`, recusada nesta rodada para reformulação porque a evidência de `T-182` já decide o contrato dela. Sem tarefa nova; o encerramento é do `revisor-integrador`.
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

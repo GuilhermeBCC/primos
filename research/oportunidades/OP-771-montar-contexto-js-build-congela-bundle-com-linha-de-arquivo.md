@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: T-186 (proposta 2 do executor agente-2, confirmada por agente-4)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
@@ -35,5 +35,9 @@ Falha se, reproduzindo uma montagem com uma linha `## Arquivos` apontando para `
 `grep -li "nao resolvid" research/oportunidades/OP-*.md | xargs grep -li build` achou OP-113, OP-120, OP-141, OP-197, OP-372, OP-414; OP-141 e a mais proxima (mesma anatomia, conserto em `metadata.js` para ferramentas com `// research-meta`) e esta encerrada; nenhuma cobre caminho fora de `research/`. OP-753 (plan ignora caminho em crase) e vizinha, nao duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-203`.
+
+Agrupada com `OP-609`. Seis perguntas: (1) vivo por leitura, mesma linha 358; (2) morte observável, inclusive o ramo que a derruba se o build já recusar; (3) código existe; (4) sem duplicata — `OP-141` é da mesma anatomia e está encerrada, `OP-753` é vizinha (plan); (5) conserto nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

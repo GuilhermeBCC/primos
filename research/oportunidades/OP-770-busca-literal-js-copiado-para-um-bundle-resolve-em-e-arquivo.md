@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24)
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
@@ -34,5 +34,9 @@ Se, apos o conserto, o mesmo comando da raiz do repositorio contra a copia do bu
 `ls research/oportunidades | grep -i busca-literal` achou so OP-607 (auditar-grep responde seguro=true), outro defeito. `grep -rl CORPUS_VAZIO research/oportunidades` nao achou nada antes desta.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-204`.
+
+Seis perguntas: (1) vivo — a mensagem da linha 508 de `busca-literal.js` lista os caminhos pedidos e não a raiz (`grep -a -n CORPUS_VAZIO`, 2026-09-24); (2) morte observável; (3) código existe; (4) sem duplicata (`OP-607` é outro defeito); (5) conserto nomeado; (6) cabe. Classe 2.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

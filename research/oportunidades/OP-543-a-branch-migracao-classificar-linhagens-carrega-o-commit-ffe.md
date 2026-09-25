@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: recusada
 origem: T-133
 papel_alvo: revisor-integrador
 criado_em: 2026-08-31
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-24
 ---
 
 # OP-543 — a branch migracao/classificar-linhagens carrega o commit ffed4303 que classifica 547 linhagens, posterior a entrega de T-133 e anterior a revisao do achado que o motiva
@@ -71,6 +71,10 @@ que fecham não aplicados — parente no tema *"o texto afirma um estado que o a
 tem"*, mas de outra tarefa e outro artefato. Nenhuma duplicata encontrada.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-24 por `planejador-g1`**. O dono pode reverter.
+
+**Motivo: a premissa não reproduz mais.** A OP pede ao integrador decidir se o commit `ffed4303` da branch `migracao/classificar-linhagens` entra junto ou separado da entrega de `T-133`. `git merge-base --is-ancestor ffed4303 HEAD` e `git merge-base --is-ancestor 0867f6fa HEAD` saem ambos com código 0 (rodados por `planejador-g1` em 2026-09-24): os dois já estão em `main`, integrados juntos. É o que `OP-600` (`aceita`, registro) mediu em 2026-09-04; o que sobra — declarar por escrito a divergência que o merge não declarou — está em `OP-600`, e não aqui.
 
 **Aceita em 2026-09-01.** Achado correto e reconfirmado nesta rodada: `git log --oneline
 migracao/classificar-linhagens` continua mostrando `ffed4303` depois de `3c7686f1` (T-133), e

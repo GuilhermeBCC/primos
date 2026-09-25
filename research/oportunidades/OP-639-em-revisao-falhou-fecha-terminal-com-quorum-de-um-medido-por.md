@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: em_tarefa
 origem: Z-055 (RC-T-108)
 papel_alvo: diretor
 criado_em: 2026-09-06
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-639 — em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida
@@ -79,6 +79,10 @@ titulos, e lido o corpo das tres candidatas. Nenhuma cobre esta aresta:
   nao a guarda de `tarefas.js`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-200`.
+
+Agrupada com `OP-721`. Premissa reconferida por `grep -n 'status === "concluida" || status === "devolvida"' research/ferramentas/tarefas.js` em 2026-09-24: a guarda de quórum continua sem `falhou` (linha 932).
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

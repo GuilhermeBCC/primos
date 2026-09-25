@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aceita
+estado: em_tarefa
 origem: T-179 (montagem por agente-1)
 papel_alvo: diretor
 criado_em: 2026-09-17
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-754 — objetivo de tarefa.md e truncado a meio de palavra: T-179 corta o enunciado falseavel em 'a pa', a ferramenta que gerou a tarefa perde o resto da medicao
@@ -58,6 +58,10 @@ um caso de teste sintético com um espaço posicionado deliberadamente perto do 
 Buscado em 2026-09-17: `grep -rli "planejar.js:371\|slice(0, 400)\|objective.*400" research/oportunidades/OP-*.md | grep -v '\.log\.md'` não retornou nenhuma oportunidade viva sobre este corte especificamente (retornou só esta, `OP-754`).
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-206`.
+
+Premissa reconferida por `grep -n "slice(0, 400)" research/ferramentas/planejar.js` → linha 371, 2026-09-24. Classe 2. Esta tarefa foi criada por `planejador-g1` à mão (não por `planejar.js criar`), então o objetivo dela não passa pelo corte.
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

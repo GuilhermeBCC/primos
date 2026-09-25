@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: recusada
 origem: T-148, rodada de agente-3 em 2026-09-06T13:48Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-625 — atoresQueBateram deduplica por ator, entao o mesmo ator servido N vezes na mesma visita nunca alcanca ATORES_ANTES_DE_ESCALAR=2: agente-3 recebeu a MESMA ordem de merito de T-148 duas vezes, recusou a primeira, e tentativas_sem_progresso nao apareceu em nenhuma das duas
@@ -123,6 +123,10 @@ subator contra a direcao do ato. **Este registro e o mecanismo que fez a rodada 
 nao ha sobreposicao com nenhuma das duas.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-09-24 por `planejador-g1`**. O dono pode reverter.
+
+**Motivo: a condição que a própria OP declarou como morte foi atingida.** O enunciado diz: *"se `tentativas_sem_progresso` passar a contar linhas da visita corrente … este achado morre"*. Hoje `research/ferramentas/despertar.js` (bloco com o comentário `// OP-625`, `grep -n "OP-625" research/ferramentas/despertar.js` → linha 1346) calcula `ocorrencias.length >= ATORES_ANTES_DE_ESCALAR` sobre as linhas da visita, e não mais `bateram.size`; `git log -S"OP-625: um ator servido" -- research/ferramentas/despertar.js` aponta `31a9b3fc` (2026-09-15), com o teste `// OP-625: repeticao do mesmo ator nao desaparece dentro do Set` em `research/testes/operacao.test.js`. Conferido por leitura e `grep`, não por execução do teste. A metade 1 do achado (recusa por norma sem marca legível) não entra na morte declarada; se alguém a medir viva, registra como oportunidade nova. `OP-667` segue `aceita` para a fronteira de visita.
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

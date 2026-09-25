@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: T-187 proposta 1 confirmada por agente-5
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
@@ -51,5 +51,9 @@ distinção e foi confirmada por `propor.js confirmar --task-dir
 research/tarefas/T-187 --ator agente-5 --aceitar 1`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-207`.
+
+Seis perguntas: (1) vivo — `grep -n c5_frobenius research/evidencias/brain/C-074/evidencia.md` acha 64/71/163/176 e `grep -n -i cabeçalho` não acha ressalva (2026-09-24); (2) morte observável; (3) dossiê existe; (4) sem duplicata (`OP-675`/`OP-240` tratam do ponteiro, encerradas); (5) conserto nomeado; (6) cabe. Classe 2, e antecede a promoção de `C-074` (`T-132`).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

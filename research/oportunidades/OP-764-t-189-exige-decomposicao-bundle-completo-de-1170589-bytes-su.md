@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-189
 papel_alvo: diretor
 criado_em: 2026-09-23
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-764 — T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes
@@ -35,5 +35,11 @@ Uma tarefa derivada falha na montagem se o `totalBytes` do seu manifesto complet
 O despacho desta rodada trouxe OP-581, OP-566 e Z-047 como antecedentes da T-189. O achado aqui é o limite medido da montagem, não um novo defeito do código do despachante. A criação inicial com o título que citava `despertar.js` foi roteada automaticamente para Z-079; esta OP registra especificamente o bloqueio da tarefa para permitir a transição exigida pelo fluxo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa nova**: a medicao de `CONTEXT_TOO_LARGE` (1170589 contra 1000000 bytes) e o obstaculo de montagem de `T-189`, e o conserto é **reescopo de `T-189`** pelo `diretor` (`papel_alvo` desta oportunidade). `T-189` está `bloqueada` (`listTasks` em 2026-09-24); criar outra tarefa para o mesmo objeto duplicaria tarefa viva. Esta oportunidade continua sendo a causa do bloqueio de `T-189` e por isso **não** é recusada: recusar derrubaria a causa sem que nada tivesse mudado.
+
+Seis perguntas: (1) vivo; (2) morte observável, escrita no escopo da tarefa reescopada; (3) —; (4) sem duplicata viva além da própria `T-189`; (5) ato nomeado (reescopo); (6) cabe depois de fatiada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

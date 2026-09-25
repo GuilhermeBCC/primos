@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: em_tarefa
 origem: T-183
 criado_em: 2026-09-10
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-721 — bloqueada e cancelada ficam fora de EXIGEM_ATOR: de qualquer estado de trabalho se bloqueia e cancela sem --ator, e cancelar ser ato do diretor e so norma (medido em RC-T-183)
@@ -61,6 +61,10 @@ executor e juizes, nao sobre identidade em `bloqueada`/`cancelada`; o corpo dele
 so OP-714, que e a origem do argumento.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-200`.
+
+Agrupada com `OP-639` (mesmo arquivo, mesma família: transição sem o ator que a separação exige). Premissa reconferida por `grep -n EXIGEM_ATOR research/ferramentas/tarefas.js` em 2026-09-24: `bloqueada` e `cancelada` continuam fora do conjunto (linha 814).
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: RC-T-174-r2 (agente-2, 2026-09-23)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-23
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-761 — registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata
@@ -42,5 +42,9 @@ A tarefa derivada falha se, depois do conserto, `despertar` sem `--reservar` num
 `grep -ril "piloto.jsonl" research/oportunidades` e `grep -il registrarPiloto research/oportunidades/*.md` só acham esta própria OP (rodado em 2026-09-23). Não há duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-201`.
+
+Seis perguntas: (1) vivo — as chamadas de `registrarPiloto` seguem em `despertar.js` 899/917/928 (`grep -n registrarPiloto`, 2026-09-24); (2) morte observável em fixture; (3) código existe; (4) sem duplicata (`grep -l registrarPiloto research/oportunidades/*.md` só acha esta); (5) conserto nomeado, duas saídas; (6) cabe. Classe 1: a contagem inflada pode encerrar o piloto de `DEC-008` por engano.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

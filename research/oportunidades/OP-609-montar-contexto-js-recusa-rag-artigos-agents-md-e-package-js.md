@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aceita
+estado: em_tarefa
 origem: T-151 (proposta 4, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-05
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-24
 ---
 
 # OP-609 — montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui
@@ -35,6 +35,10 @@ Falha se, depois do conserto, `montar-contexto.js` congelar por hash um caminho 
 Proposta 4 da outbox de `T-151`, confirmada por `agente-2` em 2026-09-05. `T-150` registrou a mesma familia de recusa e escreveu que valia propor sem propor; nenhuma oportunidade aberta foi encontrada com este objeto por este revisor, e a varredura completa da fila fica declarada como nao feita.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-203`.
+
+Agrupada com `OP-771` (mesmo arquivo, mesma decisão de escopo). Premissa reconferida por `grep -n 'caminho fora de legacy/ ou obsidian/' research/ferramentas/montar-contexto.js` em 2026-09-24 (linha 358).
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

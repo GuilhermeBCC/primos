@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4
 papel_alvo: diretor
 criado_em: 2026-09-24
@@ -57,5 +57,11 @@ proposta (agente-4) nao escreve criterio em nome de quem propos.
 anterior ao conserto.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa**: o resíduo é real (conferido pela própria OP com `grep -l "^outbox_codigo_sha256:" research/tarefas/T-092/eventos/*.md | wc -l` → `0` de 21 eventos), mas duas das seis perguntas estão abertas — não há critério de morte do proponente e o conserto depende de uma **escolha de desenho** (fonte da fotografia para cadeia anterior ao conserto de `OP-716`: blob do commit do evento 000010, ou via única de regravação) que é do `diretor` (`papel_alvo`). `T-194` (`em_conformidade`) é a tarefa do conserto-mãe e não pode ser reaberta daqui.
+
+**Critério de morte proposto para a tarefa derivada**, no escopo do conserto e não da medição: *falha se, depois do conserto, `tarefas.js transition --status resultado_entregue` numa cópia isolada de `T-092` ainda devolver `CODIGO_SEM_INTERFACE` sem que nenhum arquivo de `outbox/codigo/` tenha mudado desde o evento 000010, ou se a mesma guarda deixar de recusar uma cópia em que `outbox/codigo/` mudou.* Quem escolher a opção declara qual das duas fontes da fotografia a tarefa usa.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

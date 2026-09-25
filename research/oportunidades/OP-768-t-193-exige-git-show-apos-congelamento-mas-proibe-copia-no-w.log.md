@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-23 | sistema | T-193 | criacao | achado em T-193: T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle | 002618ec4c62 |
 | 2 | 2026-09-23 | agente-cientifico | T-193 | correcao | Documentar comandos e conflito entre fonte historica obrigatoria, proibicao de copia e isolamento do bundle que impede executar T-193 | 786c1dd9c7d2 |
+| 3 | 2026-09-24 | planejador | triagem por planejador-g1, ordem do dono 2026-09-24 | reclassificacao | triada por planejador-g1; aceita sem tarefa: o conserto e reescopo de T-193 (viva, bloqueada) pelo diretor; tarefa nova duplicaria T-193 | e5189257e421 |

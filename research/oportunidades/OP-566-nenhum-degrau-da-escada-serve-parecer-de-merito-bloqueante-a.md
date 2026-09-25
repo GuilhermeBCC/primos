@@ -14,7 +14,7 @@ medido_em:
   - research/ferramentas/revisao-critica.js@a803da658d18
   - research/governanca/FLUXO.md@a9f9c0c48f17
   - research/governanca/papeis/revisor-critico.md@3abc383ec02d
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-24
 ---
 
 # OP-566 — nenhum degrau da escada serve parecer de merito bloqueante aberto, e sao 102 pareceres abertos contra 25 fechados na historia inteira: 14 das 16 tarefas bloqueadas esperam por um ato que ninguem e mandado fazer
@@ -90,6 +90,8 @@ arestas da máquina de estados sob parecer bloqueante, não de quem o fecha. Em
 `research/zeladoria/`: nada. Não achei duplicata.
 
 ## Decisão
+
+**Nota do planejador em 2026-09-24 (`planejador-g1`): resolvida por `Z-045`, encerramento pendente.** O degrau que esta OP pede existe: `research/zeladoria/Z-045-criar-o-degrau-que-serve-parecer-bloqueante-aberto-ao-reviso.md` está `estado: resolvida` (`grep -m1 "^estado:"`), e `research/ferramentas/despertar.js` traz `// Z-045 (OP-566, ordem do dono em 2026-09-02): o degrau que faltava.` e os comentários dos critérios (a) e (b) desta OP (`grep -n "OP-566" research/ferramentas/despertar.js` → linhas 933, 946, 1175). Não confiro aqui se os critérios (c)-(e) foram todos cobertos — isso é do `revisor-integrador` ao encerrar com `oportunidades.js encerrar --artefato`. Sem tarefa nova: seria duplicar trabalho feito.
 
 aceita. Achado confirmado ao reler `research/ferramentas/despertar.js` em 2026-09-03: a escada
 tem degraus para "entrega esperando julgamento" (`resultado_entregue`, `em_revisao`) mas nenhum

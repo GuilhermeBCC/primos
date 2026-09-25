@@ -1,56 +1,23 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-25T06:51:34.443Z",
-  "token": "00f0fb24-217b-4f49-a0f3-7cf6abd9cfd0",
+  "servida_em": "2026-09-25T06:54:15.738Z",
+  "token": "1d3275c1-185b-4be2-95e8-202d48bb268e",
   "ordem": {
-    "tarefa": "T-201",
-    "lab": null,
-    "titulo": "gerar subator para T-201, sem ator elegivel em 'em_conformidade'",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-201",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-2, agente-1, agente-3, agente-4 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-v --tarefa T-201 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-3-v",
+    "tarefa": "T-205",
+    "titulo": "antes de instalar T-199: conferir os escritores de propriedade.md contra o gate de T-186 e redigir a regra da tabela que muda junto (OP-772, OP-774)",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-205",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-782",
-        "arquivo": "research/oportunidades/OP-782-depois-de-t-201-frente-reservada-na-chamada-seguinte-a-uma-p.md",
-        "titulo": "Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-775",
-        "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
-        "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-781",
-        "arquivo": "research/oportunidades/OP-781-piloto-jsonl-conta-reserva-sem-evento-como-ronda-servida-na-.md",
-        "titulo": "piloto.jsonl conta reserva sem evento como ronda servida na frente cientifica",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-783",
-        "arquivo": "research/oportunidades/OP-783-conserto-de-t-200-e-parcial-barra-o-juiz-de-merito-em-em-rev.md",
-        "titulo": "Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-777",
-        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
-        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
-        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-784",
@@ -63,19 +30,57 @@
         "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
         "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
   "recusadas": [
     {
-      "id": "T-201",
-      "motivo": "agente-2, agente-1, agente-3, agente-4 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+      "id": "T-202",
+      "motivo": "veredito em curso por agente-1 ate 2026-09-25T07:54:08.086Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-133",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-203",
+      "motivo": "bundle montado e assinado por agente-1; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

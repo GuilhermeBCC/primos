@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: encerrada
 origem: RC-T-174-r2 (agente-2, 2026-09-23)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-23
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-761 — registrarPiloto de T-174 anexa linha a piloto.jsonl em todo despertar que seleciona a frente, inclusive sem --reservar: uma consulta sem reserva vira ronda servida e infla a contagem de DEC-008 item 3 que o arquivo existe para tornar exata

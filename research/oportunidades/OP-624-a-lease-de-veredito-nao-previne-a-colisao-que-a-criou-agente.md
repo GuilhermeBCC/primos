@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: em_tarefa
 origem: T-148, rodada de agente-3 em 2026-09-06T13:15:49Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-25
 ---
 
 # OP-624 — a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer
@@ -103,7 +103,29 @@ errado desde o primeiro dia.
 contra a direcao do ato. Registrei ali, por `gravar-medicao`, a varredura que o criterio de morte
 dela pedia; nao ha sobreposicao com este registro.
 
+## Evidência nova (2026-09-25, fundida de `OP-777` por `planejador-g1`)
+
+`OP-777` era duplicata declarada desta oportunidade e foi recusada; a evidência dela, mais a que o planejador mediu, entra aqui, na linha canônica (protocolo de oportunidades §7).
+
+| visita de `em_revisao` | abriu (evento) | lease de veredito (owner, via git) | pareceres de mérito escritos na visita | fechou `em_revisao` |
+|---|---|---|---|---|
+| `T-196`, 000008, 01:49:52Z | `agente-3` | `agente-2`, criada 01:51:08.065Z | `RC-T-196` (`agente-3`) | `agente-5`, 000009, 02:03:48Z, motivo cita o RC de `agente-3` |
+| `T-197`, 000008, 01:44:34Z | `agente-3` | `agente-1`, criada 01:46:05.208Z | `RC-T-197` (`agente-3`) | `agente-3`, 000009, 01:48:03Z |
+| `T-200`, 000008, 02:12:34Z | `agente-2` | não recuperável | `RC-T-200` (`codex-ator-d`); `OP-783` tem origem "parecer de merito de agente-2" | `codex-ator-d`, 000009, 02:29:32Z |
+| `T-201`, 000008, 02:06:46Z | `codex-ator-d` | não recuperável | `RC-T-201` (`codex-ator-d`, 02:08:25Z) **e** `RC-T-201-r2` (`agente-2`, 02:10:10Z) | `agente-2`, 000009, 02:11:28Z |
+| `T-201`, 000014, 06:44:26Z | `agente-2` | não recuperável | `RC-T-201-r3` (`agente-2`, 06:46:01Z) **e** `RC-T-201-r4` (`agente-1`, 06:46:19Z) | `agente-1`, 000015, 06:47:30Z |
+
+Comandos (rodados por `planejador-g1` em 2026-09-25): abertura e fechamento por `grep -hE '^(criado_em|ator|estado_anterior):' research/tarefas/T-{196,197,200,201}/eventos/0000{08,09,14,15}*.md`; owner da lease por `git log --all --diff-filter=A --format=%h -- research/tarefas/<T>/lease/veredito/em_revisao-<visita>` seguido de `git show <commit>:<caminho>/lease.md | grep -E 'owner|criada_em'` — para `T-200` e as duas visitas de `T-201` **nenhum commit** adicionou o `lease.md` (a lease nasceu e foi liberada entre dois autocommits) e a pasta está vazia no disco (`ls research/tarefas/T-201/lease/veredito/em_revisao-*/`), então o owner ali **não foi medido**; pareceres por `grep -hE '^(ator|criado_em):' research/revisoes/RC-T-{196,197,200,201}*.md` (sem `.log.md`), horários convertidos de -03:00 para Z.
+
+Leitura: nas 5 visitas de `em_revisao` das últimas horas, o ator que abriu não fechou em 4 (`T-196`, `T-200`, `T-201` ×2); nas 2 em que o owner da lease é recuperável pelo git, ele é **outro** ator que não o que abriu (`T-196`, `T-197`); e em `T-201` houve **dois pareceres de mérito na mesma visita, duas vezes** — o trabalho duplicado que a lease existe para impedir. O critério de morte desta OP (*"T-148 o único caso"*) está refutado pela tabela. A causa segue sendo leitura, não medição: `research/ferramentas/despertar.js:1752` só cunha a lease quando `ordem.estado_atual` **já** está em `ESTADOS_DE_VEREDITO`, e a transição que abre `em_revisao` (`despertar.js:1792`) não cunha nenhuma. O que **não** foi medido: por que `agente-5` fechou `T-196` com a lease em nome de `agente-2`, e por que `agente-3` fechou `T-197` com a lease em nome de `agente-1` (liberação antecipada é a hipótese, não conferida).
+
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** Encaminhada para `T-208`.
+
+Classe 1 da ordem do papel: nas últimas horas o defeito fez o ator que abriu `em_revisao` perder o degrau em 4 de 5 visitas e produziu parecer de mérito duplicado duas vezes em `T-201` (tabela em *Evidência nova*). Nenhuma tarefa viva cobre o conserto: `tarefas.js list` filtrado para estados não terminais e `grep -il "lease de veredito\|leaseVeredito\|OP-624" research/tarefas/T-19*/tarefa.md research/tarefas/T-20*/tarefa.md` (2026-09-25) não acham tarefa com este objeto. Quórum de nível 3 não se aplica a `despertar.js` (fora de `ARQUIVOS_N3`, `catraca-normativa.js:64-71`, e sem âncora); aplica-se se o conserto tocar `tarefas.js`, que está em `ARQUIVOS_ANCORADOS` — dito no contrato.
+
+Seis perguntas: (1) vivo — o critério de morte desta OP está refutado pela tabela nova; (2) morte reescrita no escopo do conserto; (3) fixture produzível; (4) canônica, absorvendo `OP-685` e `OP-777`; (5) conserto nomeado (cunhar a lease na abertura, em nome de quem abre); (6) cabe — TTL fica fora, só medido.
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

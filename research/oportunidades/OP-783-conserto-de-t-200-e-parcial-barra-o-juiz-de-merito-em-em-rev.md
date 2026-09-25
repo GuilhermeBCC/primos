@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-200 (parecer de merito de agente-2, 2026-09-25)
 papel_alvo: diretor
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-783 — Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)
@@ -48,5 +48,11 @@ A tarefa derivada falha se, depois dela, numa raiz temporaria, o ator que abriu 
 `grep -l REGRA_CRITERIO_MORTE research/oportunidades/*.md`: so esta. `grep -l -E "em_revisao ?-> ?cancelada" research/oportunidades/*.md`: `OP-195` (encerrada), que lista a aresta num inventario de saidas do integrador, nao a quorum. `OP-362` (encerrada) e o precedente da classe (a), nao duplicata. `Z-084`: duplicata operacional declarada acima.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** O dono pode reverter.
+
+Aceita, **sem tarefa nesta rodada** (a ordem desta rodada autorizou uma única tarefa, dada a `OP-624`). É **classe 1**: `T-200` está `bloqueada` por esta OP (`grep -h '^motivo:' research/tarefas/T-200/eventos/000010*` → *"Rito de integracao impedido por defeito externo a outbox, OP-783"*), então vai à frente da fila na próxima rodada. O conserto não está inteiro nomeado (pergunta 5): quem pratica `falhou` por critério de morte e se `em_revisao -> cancelada` continua existindo são escolhas de desenho do `diretor` (`papel_alvo`), e a tarefa deve nascer com elas feitas ou como reescopo de `T-200`. `tarefas.js` está em `ARQUIVOS_ANCORADOS` (quórum de nível 3); `montar-contexto.js` não carrega âncora (`grep -a -o 'arquivo: "[^"]*"' research/ferramentas/catraca-normativa.js | sort | uniq -c`).
+
+Seis perguntas: (1) vivo, medido por sonda; (2) morte observável; (3) —; (4) `Z-084` é duplicata operacional declarada, não OP; (5) parcial — escolha de desenho; (6) cabe depois da escolha.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

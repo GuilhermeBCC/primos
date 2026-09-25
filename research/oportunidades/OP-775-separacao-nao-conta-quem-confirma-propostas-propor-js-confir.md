@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: Z-081 (zeladoria, promovido por agente-2 em 2026-09-24); achado de agente-4 em T-186
 papel_alvo: diretor
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-775 — Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer
@@ -35,5 +35,11 @@ Falha se, com o conserto, algum roundtrip legitimo da suite de `research/testes/
 `grep -ril 'propor.js confirmar|confirmacao-propostas' research/oportunidades/` achou OP-138, OP-142, OP-150, OP-212 (formato e gravacao de propostas) e OP-167, OP-185 e o agrupamento OP-241-356 (citacao incidental, pelo titulo); nenhuma trata de separacao. Z-071 (resolvida) trata de re-servir a mesma tarefa apos `PROPOSTAS_PENDENTES`, nao de impedir outro ator de reservar.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** O dono pode reverter.
+
+Aceita, **sem tarefa nesta rodada**. Defeito real (separação de juízes de mérito, condições 3 e 4 de `AGENTS.md` §2.5), com critério de morte observável em fixture, mas a própria OP diz que a segunda parte do conserto é escolha de desenho (reter a vaga de `em_revisao` para quem confirma) e que muda a definição operacional de juiz de mérito em `DESPERTAR.md` §1: é do `diretor` (`papel_alvo`). O conserto toca `tarefas.js` (`exigirSeparacao`), que está em `ARQUIVOS_ANCORADOS` — quórum de nível 3 no fechamento. A violação medida ficou em ordem servida, não em transição gravada (grep da própria OP), então não bloqueia tarefa viva.
+
+Seis perguntas: (1) vivo por leitura + grep; (2) morte observável; (3) —; (4) sem duplicata; (5) metade nomeada, metade escolha; (6) cabe se a escolha vier feita.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

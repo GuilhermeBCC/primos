@@ -29,8 +29,8 @@ passa na guarda"* [relato: `outbox/resultado.md`, tabela R1, e `propriedade-domi
 Lacuna: a guarda `RX_NOME_DE_SUBATOR = /^sub-(?!sub-)[a-z0-9][a-z0-9-]*-[a-z]+$/i` recusa pai
 que **seja** `sub` (qualquer caixa), porque o lookahead `(?!sub-)` ve o `sub-` do sufixo; o
 alocador so recusa pai que **comece** por `sub-`. A afirmacao de dominio igual e falsa num ponto,
-e R1 nao o amostra (o gerador de `propriedade-dominio.js`, linhas 18-30, sorteia 1-10 caracteres
-de um alfabeto de 45 (`node -e` sobre a string `ALF`) e prefixa `sub-`/`SUB-`; o gerador nao tem caso nomeado para `sub`; se a amostra o sorteou, nao foi medido por mim).
+e R1 relata 0 violacoes, logo nao sorteou esse ponto (o gerador de `propriedade-dominio.js`, linhas 18-30, sorteia 1-10 caracteres
+de um alfabeto de 45 (`node -e` sobre a string `ALF`) e prefixa `sub-`/`SUB-`; o gerador nao tem caso nomeado para `sub`).
 
 ## Achados
 

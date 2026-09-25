@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-202
 ator: codex-ator-d
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-202
 criado_em: 2026-09-24T23:19:49-03:00
-atualizado_em: 2026-09-24T23:19:49-03:00
+atualizado_em: 2026-09-25T03:53:32-03:00
 ---
 
 # RC-T-202 — A guarda nao aceita todo nome que nomearSubator produz

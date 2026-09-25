@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: RC-T-197 (revisor-critico agente-3, 2026-09-25); conferido por sed -n 20,32p research/governanca/DEC-008-piloto-de-frente-cientifica.md e por r1.js/r3.js sobre o transcript c262a384 (3 entradas role user de texto nao-meta entre 12:30 e 13:40 de 2026-09-08; a de 12:42:30 fala do piloto e nao foi lida inteira)
 papel_alvo: planejador
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-776 — DEC-008: com a citacao trocada pelo verbatim do dono (T-197), a frase 'Os parametros do piloto sao escolha do dono' e 'Esta e a fonte da decisao, e e a unica' ficam sem fala do dono exibida que as sustente; o unico verbatim e 'escreva a decisao do piloto nas normas'
@@ -58,5 +58,11 @@ lista como fora de escopo a linha 26 (item 1 da lista fechada); não trata a fra
 (`grep -n "escolha do dono" research/oportunidades/OP-682-*.md` → vazio).
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** O dono pode reverter.
+
+Aceita, **sem tarefa nesta rodada**, classe 5 (`registro`). A medição é barata e mecânica (ler três entradas `role: user` do transcript citado e dizer se alguma fixa parâmetro do piloto), e o critério de morte é observável. O que é caro é a consequência: se nenhuma fixar, uma frase de `DEC-008` muda, e mudar DEC viva passa pelo rito que `OP-681` ainda não decidiu. A tarefa derivada **só mede e registra**; não edita `DEC-008`. Ler o que o dono escreveu é medição; decidir o que ele quis é item 4 da lista fechada de `escalada-ao-dono.md` §1 e fica com ele.
+
+Seis perguntas: (1) vivo — a própria OP corrigiu a afirmação da origem para o que foi medido; (2) morte observável; (3) transcript existe (`r3.js` do scratchpad de `agente-3-T-197` o leu); (4) `OP-682` cobre outra linha; (5) medição nomeada, edição depende de rito; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-T-196 (agente-3, revisor-critico de T-196)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-780 — A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes
@@ -46,5 +46,11 @@ se passar a exigir fotografia em tarefa antiga.
 `ls research/oportunidades | grep -iE "janela.*primeira|janelanivel3"`: nada.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** O dono pode reverter.
+
+Aceita, **sem tarefa nesta rodada**. Classe 2: teste que falta para uma metade de conserto já instalado (mutação medida em `RC-T-196` achado 1: `pass 3 fail 0` com a janela revertida). Conserto nomeado (um teste de rota B com eventos de entrada sem `ancorados_sha256`), barato, e pode ir na mesma tarefa que `OP-778` — os dois tocam `arquivosNivel3Tocados`/`janelaNivel3` e o mesmo arquivo de teste; o planejador que criar a tarefa decide se junta.
+
+Seis perguntas: (1) vivo, medido; (2) morte observável; (3) —; (4) sem duplicata; (5) nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-196 (proposta 1 do executor agente-1, confirmada por agente-3 como revisor-critico)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-778 — Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)
@@ -50,5 +50,11 @@ ser cobrada.
 nada. `OP-701` cobre as rotas A e B, não esta.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** O dono pode reverter.
+
+Aceita, **sem tarefa nesta rodada**, espera vaga. Rota residual do portão de nível 3 medida por sonda (`SONDA-778 exit=0 estado=concluida linhagens=1`, `RC-T-196` achado 2), conserto nomeado (fotografia `ancorados_sha256` também na entrada em `montando_contexto`) e critério de morte observável. Hoje só a conduta fecha a rota; não bloqueia tarefa viva. O conserto toca `tarefas.js` (em `ARQUIVOS_ANCORADOS`, quórum de nível 3). A tarefa derivada deve medir o custo declarado — falso positivo por edição de outra tarefa na janela mais longa.
+
+Seis perguntas: (1) vivo, medido; (2) morte observável; (3) sonda existe; (4) `OP-701` cobre A e B, não esta; (5) nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

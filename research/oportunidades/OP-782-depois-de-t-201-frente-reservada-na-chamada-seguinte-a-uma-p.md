@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: aceita
 origem: T-201 (parecer de merito de agente-2, 2026-09-25)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-782 — Depois de T-201, frente reservada na chamada seguinte a uma porta (vinculo Z-071, ex. PROPOSTAS_PENDENTES) nao grava linha em piloto.jsonl: selecionar com tarefa fixa pula o bloco da frente e anotarPiloto nunca roda (fixture: antes 1 linha, depois 0)
@@ -64,5 +64,11 @@ sobrecontagem) e OP-781 (reserva de veredito sem evento, tambem sobrecontagem). 
 subcontagem no caminho do vinculo de Z-071.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** O dono pode reverter.
+
+Aceita, **sem tarefa nesta rodada**. Subcontagem medida em fixture (`antes 1 linha, depois 0`, `RC-T-201-r2`), conserto nomeado com a ressalva de subator (DEC-008 item 8) já escrita. Efeito na árvore viva é zero enquanto não houver frente admitida (`ls research/governanca/piloto-frente-admitida.md` → ausente, citado pela OP), por isso não passa à frente do que bloqueia. Deve sair na **mesma tarefa** que `OP-781`: as duas mexem em quando `piloto.jsonl` grava (uma sobrecontagem, outra subcontagem) e um conserto isolado pode desfazer o outro.
+
+Seis perguntas: (1) vivo, medido; (2) morte observável; (3) fixture existe; (4) distinta de `OP-761`/`OP-781`; (5) nomeado; (6) cabe junto com `OP-781`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

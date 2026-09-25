@@ -1,0 +1,5 @@
+2026-09-25T06:42:32Z
+## VERSAO=antes node --test vinculo.test.js
+{"versao":"antes","despertar_sha256":"a784c05c1d09594ddbe66be0540caa1e83dafc508a8c2bfb925671bfca1c90cf"}
+{"versao":"antes","frente_na_ordem_2":null,"estado_final":"em_revisao","linhas_apos_porta":1,"linhas_apos_reserva_bem_sucedida":1}
+## VERSAO=depois node --test vinculo.test.js

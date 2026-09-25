@@ -1,16 +1,16 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-25T02:16:39.740Z",
-  "token": "13df0d64-5656-411d-a262-2a53af599ca0",
+  "servida_em": "2026-09-25T06:42:12.021Z",
+  "token": "bc651848-8cd3-4cb7-82df-d37b4e478ba7",
   "ordem": {
     "tarefa": "T-201",
     "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-201",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "estado_atual": "executando",
+    "proximo_estado": null,
+    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -54,14 +54,14 @@
         "arquivo": "research/oportunidades/OP-781-piloto-jsonl-conta-reserva-sem-evento-como-ronda-servida-na-.md",
         "titulo": "piloto.jsonl conta reserva sem evento como ronda servida na frente cientifica",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-783",
+        "arquivo": "research/oportunidades/OP-783-conserto-de-t-200-e-parcial-barra-o-juiz-de-merito-em-em-rev.md",
+        "titulo": "Conserto de T-200 e parcial: barra o juiz de merito em em_revisao->falhou, mas (a) a regra REGRA_CRITERIO_MORTE do briefing manda o executor deixar o revisor-critico praticar falhou, e a copia o recusa com QUORUM_INSUFICIENTE; (b) o mesmo juiz fecha em_revisao->cancelada, terminal, sozinho (sonda: ok antes e depois)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_token": "795e63ba-51ff-4c53-956e-0550f18b7d65"
+    ]
   },
-  "recusadas": [
-    {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por codex-ator-d.; seguindo para a proxima faixa"
-    }
-  ]
+  "recusadas": []
 }

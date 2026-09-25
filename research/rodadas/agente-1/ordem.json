@@ -1,18 +1,24 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-25T01:46:05.223Z",
-  "token": "1d33a214-35da-4993-97b8-4fee23218390",
+  "servida_em": "2026-09-25T01:48:16.868Z",
+  "token": "9dd0a428-122b-44db-ba4c-6fc418f07306",
   "ordem": {
     "tarefa": "T-197",
     "titulo": "trocar em DEC-008 a citacao atribuida ao dono pelo verbatim real (OP-682)",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
     "pasta": "research/tarefas/T-197",
-    "estado_atual": "em_revisao",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-1",
     "oportunidades": [
+      {
+        "id": "OP-776",
+        "arquivo": "research/oportunidades/OP-776-dec-008-com-a-citacao-trocada-pelo-verbatim-do-dono-t-197-a-.md",
+        "titulo": "DEC-008: com a citacao trocada pelo verbatim do dono (T-197), a frase 'Os parametros do piloto sao escolha do dono' e 'Esta e a fonte da decisao, e e a unica' ficam sem fala do dono exibida que as sustente; o unico verbatim e 'escreva a decisao do piloto nas normas'",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-775",
         "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
@@ -20,17 +26,17 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "89ab3a50-8ec8-4f60-91e5-f7dfaa7f1042",
-    "lease_veredito_expira_em": "2026-09-25T02:46:05.208Z"
+    "lease_veredito_token": "d22eab9b-1704-407c-98df-fb3a973b19d0",
+    "lease_veredito_expira_em": "2026-09-25T02:48:16.859Z"
   },
   "recusadas": [
     {
-      "id": "T-196",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
     },
     {
-      "id": "T-195",
-      "motivo": "veredito em curso por agente-2 ate 2026-09-25T02:44:49.152Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "T-196",
+      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     }
   ]
 }

@@ -15,6 +15,7 @@
 // (b) todo nome cunhado passa em ehNomeDeSubator
 // (c) nenhum ator sem prefixo sub- passa em ehNomeDeSubator
 const path = require("node:path");
+function verificar() {
 const d = require(path.resolve(__dirname, "../../../../../research/ferramentas/despertar.js"));
 const root = "research/tarefas/nao-existe";
 const ALF = "abcdefghijklmnopqrstuvwxyzABCZ0123456789-_./ ";
@@ -33,5 +34,8 @@ for (let k = 0; k < 200000; k++) {
   if (!/^sub-/i.test(pai) && d.ehNomeDeSubator(pai)) violC.push(pai);
 }
 const sonda = { agente_1: d.nomearSubator(root, "agente_1"), codex: d.nomearSubator(root, "codex-ator-d") };
-console.log(JSON.stringify({ comando: "T202_USE_COPY=1 node -r <outbox>/codigo/usar-copia.js prop2.js", pais: n, gerados, nulos,
-  violacoes_a: violA.length, violacoes_b: violB.length, violacoes_c: violC.length, exemplos: { a: violA.slice(0, 5), b: violB.slice(0, 5), c: violC.slice(0, 5) }, sonda }, null, 2));
+return { comando: "T202_USE_COPY=1 node -r ./research/tarefas/T-202/outbox/codigo/usar-copia.js research/tarefas/T-202/outbox/codigo/propriedade-dominio.js", pais: n, gerados, nulos,
+  violacoes_a: violA.length, violacoes_b: violB.length, violacoes_c: violC.length, exemplos: { a: violA.slice(0, 5), b: violB.slice(0, 5), c: violC.slice(0, 5) }, sonda };
+}
+module.exports = { verificar };
+if (require.main === module) { const r = verificar(); console.log(JSON.stringify(r, null, 2)); if (r.violacoes_a || r.violacoes_b || r.violacoes_c) process.exitCode = 1; }

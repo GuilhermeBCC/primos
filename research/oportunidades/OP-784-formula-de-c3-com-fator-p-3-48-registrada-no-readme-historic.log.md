@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-25 | sistema | T-198 | criacao | achado em T-198: Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta | 39361c5eff23 |
+| 2 | 2026-09-25 | revisor-critico | T-198 | correcao | corpo preenchido a partir da proposta 1 de T-198 confirmada pelo revisor-critico | 2245ac813d4b |

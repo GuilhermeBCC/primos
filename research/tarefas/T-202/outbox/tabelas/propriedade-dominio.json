@@ -1,5 +1,5 @@
 {
-  "comando": "T202_USE_COPY=1 node -r <outbox>/codigo/usar-copia.js prop2.js",
+  "comando": "T202_USE_COPY=1 node -r ./research/tarefas/T-202/outbox/codigo/usar-copia.js research/tarefas/T-202/outbox/codigo/propriedade-dominio.js",
   "pais": 200000,
   "gerados": 107711,
   "nulos": 92289,

@@ -171,7 +171,7 @@ Digests da reentrega (`sha256sum`, bytes brutos do disco): `outbox/codigo/desper
 `df46cc300ec3bea0d1dcc23f54f99e69f8674977058ecf43684c038a39827b6b`;
 `contrato-nomes.js` `f88980826b65965da17aab295f3bde1857358780b50b290ef0a70172ea89271e`;
 `usar-copia.js` `b9f162c4dce406c6140f80b18bbc929db163df92f503867bf9ef6b0149c592b4`;
-`propriedade-dominio.js` `6f72460f232c63b137122ecf7ec342ed6ff7f60df469287f27858b9552f85772`.
+`propriedade-dominio.js` `641f504a6250f0cbfb3b6f61d79ed4951673871777e10cf70dda307c921d4a2f`.
 
 ## Errata da montagem
 

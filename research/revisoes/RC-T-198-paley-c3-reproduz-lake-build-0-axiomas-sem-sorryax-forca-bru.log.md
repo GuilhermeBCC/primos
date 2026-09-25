@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-25T03:47:33-03:00 | revisor-critico | T-198 | criacao | parecer RC-T-198 criado para T-198 por agente-4 | 3ab6925e4cea |
+| 2 | 2026-09-25 | revisor-critico | T-198 | correcao | corpo do parecer de merito de T-198 preenchido por agente-4 apos reproduzir o build (regenerar-c3.sh, rc 0) e o contador verifica-c3.js | 217722252b13 |

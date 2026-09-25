@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-25 | sistema | T-198 | criacao | achado em T-198: T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco) | d4f94a85ac6f |
+| 2 | 2026-09-25 | revisor-critico | T-198 | correcao | corpo preenchido a partir da proposta 2 de T-198, com a medicao do revisor de que .lean-work existe e verifica-c3.js mudou apos a entrega | 2f84abacef0e |

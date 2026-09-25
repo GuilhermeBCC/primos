@@ -1,20 +1,23 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-24T20:54:43.604Z",
-  "reserva_pendente": {
-    "tarefa": "T-186",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-24T21:24:43.604Z"
-  },
+  "servida_em": "2026-09-25T01:42:58.504Z",
+  "token": "f58f0d5e-b95d-4f69-8f98-21477b3eacba",
   "ordem": {
-    "tarefa": "T-186",
-    "titulo": "exigir origem_legada e hash_legado em toda linha de propriedade.md, em toda fase",
+    "tarefa": "T-195",
+    "titulo": "decidir os 7 indecidiveis de RES-T-184 lendo o fonte inteiro dos candidatos que o indice ja nomeou",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-186",
-    "estado_atual": "resultado_entregue",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "pasta": "research/tarefas/T-195",
+    "estado_atual": "em_revisao",
+    "proximo_estado": null,
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-195-fonte-integral-sustenta-duas-localizacoes-com-marca-de-domin.md",
+        "severidade": "menor",
+        "ator": "agente-5"
+      }
+    ],
+    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-195-fonte-integral-sustenta-duas-localizacoes-com-marca-de-domin.md [menor], escrito por agente-5): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -30,28 +33,32 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-768",
-        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
-        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-769",
         "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
         "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-773",
+        "arquivo": "research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md",
+        "titulo": "T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-774",
+        "arquivo": "research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-.md",
+        "titulo": "T-199: RES-T-186 secao 5 e a exclusao do bundle dizem que so migrar.js escreve em propriedade.md, mas preparar-linhagem.js:353 e recertificar.js:132 tambem escrevem; por leitura ambos gravam as duas colunas, mas a instalacao nao conferiu",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-775",
+        "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
+        "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "3 proposta(s) sem decisao em research/tarefas/T-186/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-186 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "47d7b5e3-afd2-4d43-923b-3533cf7dd4ea",
+    "lease_veredito_expira_em": "2026-09-25T02:42:58.489Z"
   },
-  "recusadas": [
-    {
-      "id": "T-186",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 3 proposta(s) sem decisao em research/tarefas/T-186/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-186 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

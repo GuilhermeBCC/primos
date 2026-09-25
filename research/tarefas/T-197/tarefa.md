@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-197
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se, depois da edicao: (1) o bloco de citacao de research/governanca/DEC-008-piloto-de-frente-cientifica.md (hoje linha 20) continuar exibindo como fala do dono texto que nao aparece em entrada role: user do transcript ~/.claude/projects/C--Users-guilh-projects-javascript-primos/c262a384-2ab0-4673-9556-b6a368101409.jsonl, conferido por comando cuja saida vai colada na entrega; (2) qualquer byte de DEC-008 fora do trecho da citacao e do paragrafo que a enquadra mudar, em particular os parametros do piloto e a secao 8 (conferir por diff); (3) a troca nao ficar registrada no DEC-008.log.md com o motivo e a medicao; (4) no passo 0 a medicao de Z-067 nao reproduzir, isto e, existir entrada role: user anterior a 2026-09-08T13:28:16.761Z com a frase citada: nesse caso a tarefa entrega o negativo e nao edita nada
 criado_em: 2026-09-23T19:17:22.720Z
-atualizado_em: 2026-09-24T21:15:15.548Z
+atualizado_em: 2026-09-25T01:44:09.802Z
 ---
 
 # T-197 — trocar em DEC-008 a citacao atribuida ao dono pelo verbatim real (OP-682)

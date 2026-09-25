@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-25 | sistema | T-202 (proposta do executor, confirmada por agente-4) | criacao | achado em T-202 (proposta do executor, confirmada por agente-4): depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai | d248e115d893 |
+| 2 | 2026-09-25 | revisor-critico | T-202 | correcao | corpo preenchido a partir da proposta do executor de T-202 confirmada por agente-4 | f0b998d2bf3b |

@@ -1,23 +1,16 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-25T01:42:58.504Z",
-  "token": "f58f0d5e-b95d-4f69-8f98-21477b3eacba",
+  "servida_em": "2026-09-25T01:44:34.949Z",
+  "token": "f8ea2588-6fd7-4153-9988-1f1de09a9b44",
   "ordem": {
-    "tarefa": "T-195",
-    "titulo": "decidir os 7 indecidiveis de RES-T-184 lendo o fonte inteiro dos candidatos que o indice ja nomeou",
+    "tarefa": "T-197",
+    "titulo": "trocar em DEC-008 a citacao atribuida ao dono pelo verbatim real (OP-682)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-195",
+    "pasta": "research/tarefas/T-197",
     "estado_atual": "em_revisao",
-    "proximo_estado": null,
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-195-fonte-integral-sustenta-duas-localizacoes-com-marca-de-domin.md",
-        "severidade": "menor",
-        "ator": "agente-5"
-      }
-    ],
-    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-195-fonte-integral-sustenta-duas-localizacoes-com-marca-de-domin.md [menor], escrito por agente-5): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -56,9 +49,7 @@
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "47d7b5e3-afd2-4d43-923b-3533cf7dd4ea",
-    "lease_veredito_expira_em": "2026-09-25T02:42:58.489Z"
+    ]
   },
   "recusadas": []
 }

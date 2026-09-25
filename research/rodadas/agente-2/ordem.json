@@ -1,19 +1,15 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-25T06:49:50.542Z",
-  "reserva_pendente": {
-    "tarefa": "T-202",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T07:19:50.542Z"
-  },
+  "servida_em": "2026-09-25T06:51:12.223Z",
+  "token": "55e1ca2a-806e-4165-87b7-b8f10fe6efee",
   "ordem": {
     "tarefa": "T-202",
     "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-202",
-    "estado_atual": "resultado_entregue",
-    "proximo_estado": "em_revisao",
+    "estado_atual": "em_revisao",
+    "proximo_estado": null,
     "parecer_ja_escrito": [
       {
         "arquivo": "research/revisoes/RC-T-202-a-guarda-nao-aceita-todo-nome-que-nomearsubator-produz.md",
@@ -25,6 +21,12 @@
     "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-202-a-guarda-nao-aceita-todo-nome-que-nomearsubator-produz.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-2",
     "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-692",
         "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
@@ -92,16 +94,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-202/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-202 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "d8b1ed81-44ad-4012-939b-f45588bb1037",
+    "lease_veredito_expira_em": "2026-09-25T07:51:12.215Z"
   },
-  "recusadas": [
-    {
-      "id": "T-202",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-202/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-202 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

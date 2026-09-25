@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-203
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, depois do conserto, `build` com uma linha `## Arquivos` apontando para `test/run.js` ainda terminar com codigo 0 sem congelar o arquivo; ou se `build` congelar por hash um caminho em migracao sem linha em propriedade.md; ou se o `build` atual, antes do conserto, ja recusar a linha de test/run.js (entao o que T-186 viu foi outra coisa e a tarefa mediu o defeito errado).
 criado_em: 2026-09-25T01:45:49.369Z
-atualizado_em: 2026-09-25T06:48:21.199Z
+atualizado_em: 2026-09-25T06:51:20.879Z
 ---
 
 # T-203 — montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)

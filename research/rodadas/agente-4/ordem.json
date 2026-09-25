@@ -1,18 +1,14 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-25T06:50:24.243Z",
-  "reserva_pendente": {
-    "tarefa": "T-202",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T07:20:24.243Z"
-  },
+  "servida_em": "2026-09-25T06:50:46.308Z",
+  "token": "3b567c08-c6dc-42f2-a38d-e5aa87b61e60",
   "ordem": {
     "tarefa": "T-202",
     "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-202",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "parecer_ja_escrito": [
       {
@@ -91,17 +87,7 @@
         "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-202/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-202 --ator <voce>' antes de revisar."
-    }
+    ]
   },
-  "recusadas": [
-    {
-      "id": "T-202",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-202/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-202 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

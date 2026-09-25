@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: OP-691 recusada em 2026-09-09 pelo planejador sub-arquiteto-a; fatia 2 de 2 (c3 sozinho)
 papel_alvo: planejador
 artefato: ausente
 criado_em: 2026-09-09
-atualizado_em: 2026-09-23
+atualizado_em: 2026-09-25
 ---
 
 # OP-697 — c3 do grafo de Paley em Lean 4 com zero sorry e tipo que nomeia o corpo finito e o grafo: piloto minimo de prova verificada por maquina na base da escada de Paley (fatia 2 de OP-691)

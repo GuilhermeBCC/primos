@@ -1,0 +1,30 @@
+---
+id: bundle:35942f12-66c7-4627-ba36-a76313c67448:instrucoes
+tipo_documento: operacao.briefing
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+bundle_id: bundle:35942f12-66c7-4627-ba36-a76313c67448
+---
+
+# Instrucoes
+
+Oportunidades de origem: research/oportunidades/OP-609-*.md e research/oportunidades/OP-771-*.md. Mesmo arquivo e mesma decisao (o que fazer com caminho fora de research/ sem linha em propriedade.md), por isso uma tarefa so. Entradas: research/ferramentas/montar-contexto.js (bloco que empurra `entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/`, linha 358 por grep em 2026-09-24), research/migracao/propriedade.md, lib/legado.js, os bundles de T-186 e T-191 como casos reais (OP-766 mede que T-191 ficou sem package.json). Saidas: copia corrigida e testes na outbox, com um build antes/depois para cada caso. Declare a regra que separa 'nasceu neste repositorio' de 'em migracao sem linha'. NAO fazer: nao abrir a porta para caminho EM MIGRACAO sem linha em propriedade.md (e a guarda que OP-609 manda preservar); nao remontar bundle ja congelado de tarefa viva. NAO promover claim, nao classificar, nao escrever em legacy/ nem em fontes-legadas/ (a barra e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador). Criterio de aceitacao: a entrega declara o que mediu (com comando e saida), o que nao mediu, e o limite do que afirma; npm test e npm run research:preflight rodados depois da mudanca, com a saida registrada.
+
+Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+Nota da montagem (retomada por agente-1 em 2026-09-25, depois de codex-ator-d ter iniciado a etapa 0): quatro entradas nomeadas acima ou no criterio de morte NAO podem ser congeladas por este bundle, e o motivo e o proprio defeito que a tarefa conserta — `lib/legado.js`, `test/run.js`, `package.json` e `AGENTS.md` estao fora de `research/` e sem linha em `research/migracao/propriedade.md` (lendo `resolveSources` em montar-contexto.js, ramo da linha 358). Elas vao para Exclusoes com esse motivo, nao em silencio. Consequencias para a execucao: (a) `test/run.js`, `package.json` e `npm test` sao EXECUTADOS, nunca lidos, e o criterio de aceitacao so pede a saida deles; (b) de `lib/legado.js` o executor precisa apenas do que `montar-contexto.js` importa, e isso vai transcrito abaixo com o sha256 do arquivo inteiro no instante da montagem; (c) a medicao antes/depois do criterio de morte usa fixture montada em diretorio temporario da propria execucao (ex.: `test/run.js` de uma linha dentro de uma raiz de projeto sintetica), nao a leitura do arquivo real. Se o conserto exigir ler outra parte de `lib/legado.js` ou de `package.json`, devolva com ponto-alvo (papel secao 9) em vez de abrir o repositorio.
+
+Transcricao de `lib/legado.js` (sha256 dos bytes brutos `718a8bad76137a5358206b6f46381819eb5de6fa1c547b88eac2458074277dbe`, 5193 bytes por `wc -c lib/legado.js`, medido por `node <scratchpad>/agente-1-T-203/fecho.js` com `crypto.createHash('sha256')`): cabecalho `research-meta` com `id: research.lib.legado`; exporta `{ RAIZES, caminhoLegado, raizDuravel, raizLegada, relativoLegado }`; `const RAIZES = ["legacy", "obsidian", "fontes-legadas"];`; `raizLegada(projectRoot)` devolve a primeira de RAIZES que existe em disco, ou RAIZES[0]; `caminhoLegado(projectRoot, ...partes)` = `path.join(projectRoot, raizLegada(projectRoot), ...partes)`; `raizDuravel(projectRoot, ...partes)` devolve `fontes-legadas` quando `path.join(projectRoot, "fontes-legadas", ...partes)` existe, senao `raizLegada`; `relativoLegado(projectRoot, ...partes)` = `[raizDuravel(projectRoot, ...partes), ...partes].join("/")`. `montar-contexto.js` importa somente `RAIZES` (como `RAIZES_LEGADAS`). Nenhuma outra linha do arquivo e codigo executavel; o resto e comentario.
+
+Fecho de dependencias: `montar-contexto.js` requer `./metadata.js`, `./papeis.js`, `./propriedade.js`, `./tarefas.js` e `../../lib/legado.js`; os quatro primeiros entram congelados. `tarefas.js` requer ainda `./lease.js`, `./catraca-normativa.js`, `./propor.js` e `./revisao-critica.js` (e estes, `./historico.js`), que ficam em Exclusoes: nao sao objeto do conserto e somam 94024 bytes (soma de 9950+31900+28163+15659+8352, tamanhos impressos por `fecho.js`). Os testes existentes de montar-contexto moram em `research/testes/operacao.test.js` (405525 bytes por `wc -c research/testes/operacao.test.js`, 51 linhas citando montar-contexto/mountContext/planContext por `grep -c`) e ficam de fora pelo teto de contexto; escreva os testes novos como arquivo proprio em `outbox/codigo/`, com `node:test`, e rode `npm test` inteiro so como regressao.
+
+## Equivalencias de caminhos legados
+
+- `obsidian/brain/ROADMAP.md` -> `fontes-legadas/brain/ROADMAP.md` (sha256 `bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52`)
+
+Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
+
+Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.
+
+Na entrega, responda por escrito: a estrutura abstrata deste resultado se aplica a outra frente? Responda sim ou nao. Se sim, registre a estrutura abstrata, as frentes candidatas, o custo real de testar e o risco de falsa analogia; transferencia gera hipotese, nao prova.

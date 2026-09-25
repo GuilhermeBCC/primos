@@ -1,49 +1,27 @@
 {
   "ator": "codex-ator-d",
-  "servida_em": "2026-09-25T02:06:46.618Z",
-  "token": "658bd242-ba57-4a99-8997-2e6b0a1c64ed",
+  "servida_em": "2026-09-25T02:16:20.689Z",
+  "token": "5b929bb2-b316-402c-a050-f7ca31910a37",
   "ordem": {
-    "tarefa": "T-201",
-    "titulo": "registrarPiloto so grava ronda quando a ordem da frente e reservada, e nao em despertar sem --reservar (OP-761)",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-201",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
-    "ator": "codex-ator-d",
-    "oportunidades": [
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-775",
-        "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
-        "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-777",
-        "arquivo": "research/oportunidades/OP-777-lease-de-veredito-de-em-revisao-nasce-com-o-segundo-ator-que.md",
-        "titulo": "lease de veredito de em_revisao nasce com o segundo ator que acorda, nao com quem abriu em_revisao pela aresta resultado_entregue -> em_revisao (T-197: agente-3 abriu 01:44:34Z, agente-1 recebeu a lease 01:46:05Z); conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-778",
-        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
-        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-780",
-        "arquivo": "research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao.md",
-        "titulo": "A metade janela-da-primeira-entrada do conserto de T-196 nao e exercida por nenhum teste: trocar janela.desde de volta pela ultima entrada em executando mantem os 3 testes T-196 verdes",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "Z-084",
+        "alvo": "tarefas.js",
+        "arquivo": "research/zeladoria/Z-084-copia-de-tarefas-js-de-t-200-barra-o-critico-em-em-revisao-f.md"
       }
-    ]
+    ],
+    "ator": "codex-ator-d",
+    "lease_zeladoria_token": "728a9354-b367-4bab-82f6-64a0a902ce21",
+    "lease_zeladoria_expira_em": "2026-09-25T03:16:20.685Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 728a9354-b367-4bab-82f6-64a0a902ce21"
   },
   "recusadas": []
 }

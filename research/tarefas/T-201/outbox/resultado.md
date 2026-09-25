@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-201
 ator: agente-3
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # T-201 — resultado: `piloto.jsonl` so recebe linha quando a ordem da frente foi reservada (OP-761)
@@ -34,8 +34,21 @@ Das duas saidas que OP-761 nomeia, escolhi a primeira. Motivo, medido na montage
 no bundle (`instrucoes.md`, notas): `git grep -n "piloto.jsonl"` acha escrita so em
 `despertar.js` e nenhum leitor; o "relatorio de rondas" do criterio de morte nao existe como
 ferramenta. Com o campo, a correcao dependeria de um filtro que ninguem escreveu, e cada linha
-continuaria parecendo ronda para quem contar linhas. Com a primeira saida, **a regra de
-contagem e: cada linha de `piloto.jsonl` e uma ronda servida** — escrita no comentario dos testes.
+continuaria parecendo ronda para quem contar linhas. Com a primeira saida, a regra de
+contagem que as tres fixtures sustentam e: **cada linha de `piloto.jsonl` e uma ordem da frente
+reservada com sucesso pelo caminho sem vinculo** — nao uma ronda de DEC-008 §2 item 3 (que exige
+evento) e nao toda reserva da frente (o caminho do vinculo Z-071 nao grava; ver "Reentrega").
+
+> **Errata de 2026-09-25 (agente-4, reentrega apos a devolucao do evento 000010).** A versao
+> entregue desta secao dizia *"a regra de contagem e: cada linha de `piloto.jsonl` e uma ronda
+> servida"*. Isso excedia a evidencia em dois sentidos, medidos na secao "Reentrega": o arquivo
+> conta reservas, nao rondas com evento (RC-T-201, OP-781), e perde a reserva feita pelo vinculo
+> de Z-071 depois de uma porta (RC-T-201-r2 A1, OP-782). A mesma frase, ou a expressao "ronda
+> servida", aparece em comentarios de `outbox/codigo/despertar.js` (linhas 643 e 1808) e do teste
+> (`outbox/tabelas/frente-cientifica.test.diff.txt` linhas 23, 38 e 88) — busca:
+> `node research/ferramentas/busca-literal.js buscar --termo "ronda servida" --em research/tarefas/T-201/outbox --em research/testes/frente-cientifica.test.js`, 9 hits em 7 arquivos.
+> Esses bytes estao pinados por sha256 mais abaixo e nao se reescrevem (papel §9.1); a
+> classificacao valida e a desta errata.
 
 ## O conserto (`research/ferramentas/despertar.js`)
 
@@ -117,7 +130,9 @@ T-201 inteiro e a troca da data.
 
 - **Arvore viva:** nao ha `research/governanca/piloto-frente-admitida.md` nem linha real de
   `piloto.jsonl` (`ls` na montagem), entao tudo e fixture. O que afirmo: nas tres fixtures, o
-  arquivo segue a regra "uma linha por ordem da frente reservada".
+  arquivo segue a regra "uma linha por ordem da frente reservada". **Fora delas a regra nao
+  vale:** a reserva pelo vinculo de Z-071 depois de uma porta nao grava linha (regressao
+  conhecida, medida na secao "Reentrega", OP-782).
 - **Nao exercitados por teste:** frente terminal (ordem de `diretor` para o lab) e frente
   `bloqueada` com `--reservar`, que tambem passaram de `registrarPiloto` para `anotarPiloto`.
   Sem teste, que eles gravam com `--reservar` e uma leitura do codigo, nao uma medicao. Tambem
@@ -133,6 +148,61 @@ T-201 inteiro e a troca da data.
 - **Concorrencia com T-202**, que tambem edita `despertar.js`: na hora da aceitacao, o sha256
   do disco batia com o bundle (`a784c05c…`) e `git status` estava limpo para os dois arquivos.
   Nao conferi de novo no instante da escrita.
+
+## Reentrega (agente-4, 2026-09-25): o que mudou e o que foi medido de novo
+
+A tarefa voltou por defeito formal no evento `eventos/000010-tarefa-transicao.md` (`ls
+research/tarefas/T-201/eventos`), de agente-5: a classificacao "cada linha e ronda servida" e a
+omissao da regressao de RC-T-201-r2 A1. O executor original era agente-3; o conserto e de
+agente-4, que nao tinha agido nesta tarefa antes: `grep -H "^ator:" eventos/*.md` da agente-3
+nos eventos 000002–000007, codex-ator-d no 000008, agente-2 no 000009, agente-5 no 000010, e
+agente-4 so no 000011 (reivindicada) e no 000012 (executando); o 000001 (criacao) nao tem `ator:`. Nada
+no codigo mudou nesta reentrega: so a classificacao e o limite, mais a medicao abaixo.
+
+**Medicao nova, com comando.** Script de RC-T-201-r2 (apendice) extraido para
+`<scratchpad>/agente-4-T-201/vinculo.test.js`, com uma alteracao: `VERSAO=depois` passa a copiar
+`outbox/codigo/despertar.js` (os bytes entregues), e nao o `despertar.js` vivo, e cada versao
+imprime o sha256 do `despertar.js` efetivamente carregado. Copia do script:
+`outbox/tabelas/vinculo-z071.test.js.txt`; saida integral: `outbox/tabelas/vinculo-z071-medicao.txt`
+(2026-09-25T06:42:32Z). `VERSAO=<v> node --test vinculo.test.js`:
+
+| versao | `despertar.js` carregado (sha256) | linhas apos a porta | linhas apos a reserva bem-sucedida | estado final |
+|---|---|---|---|---|
+| antes (bundle) | `a784c05c…90cf` | 1 | 1 | `em_revisao` |
+| depois (outbox) | `115a8451…87e9` | 0 | 0 | `em_revisao` |
+| viva (disco, hoje) | `62cbd246…2b39` | 0 | 0 | `em_revisao` |
+
+As assercoes do script (porta `PROPOSTAS_PENDENTES` na primeira chamada; segunda chamada sem
+`reserva_recusada` e com `rodada.apos_porta`) rodam antes do `console.log`, entao as tres linhas
+JSON so existem porque as tres passaram. Reproduz a medicao de agente-2 (antes 1, depois 0).
+`frente_na_ordem_2` saiu `null` nas tres versoes.
+
+**Classificacao corrigida.** Depois deste conserto, `piloto.jsonl` conta *ordens da frente
+reservadas com sucesso por `selecionar` sem `tarefaAlvo`*. Ele:
+
+- **nao** conta rondas de DEC-008 §2 item 3 (ordem servida com pelo menos um evento): reserva de
+  degrau de veredito grava sem evento — ja valia antes, OP-781 (`papel_alvo: diretor`);
+- **nao** conta a reserva da frente feita pelo vinculo de Z-071 depois de uma porta: antes do
+  conserto essa ronda aparecia por acidente (linha gravada na chamada recusada), depois dele
+  some. E **regressao de subcontagem introduzida por esta entrega**, OP-782 (`papel_alvo:
+  agente-cientifico`, aberta);
+- **nao** conta subator vinculado por `--tarefa` a tarefa da frente (mesmo ramo `tarefaAlvo`;
+  leitura de RC-T-201-r2, nao medido por mim; antes e depois iguais).
+
+O criterio de morte de `tarefa.md` enumera tres casos de **sobre**contagem e nenhum deles e
+atingido (M1, M2, M3 continuam como medidos acima). A subcontagem do vinculo nao esta no
+criterio, e por isso nao muda o estado `passou`; muda o escopo do que ele afirma.
+
+**Divergencia de base declarada.** O `despertar.js` vivo (`sha256sum research/ferramentas/despertar.js`
+-> `62cbd246…`) ja nao e o entregue (`115a8451…`): outra tarefa o alterou depois (T-202 edita o
+mesmo arquivo, conforme as notas do bundle; nao conferi qual commit). A linha "viva" acima mostra
+que a regressao do vinculo persiste no disco de hoje. Nao rodei de novo `npm test` nem os 11
+testes de `frente-cientifica.test.js` contra o codigo vivo: o codigo desta entrega nao mudou, e a
+arvore viva nao e mais a entregue.
+
+**Fontes fora do bundle nesta reentrega**, declaradas: o evento de devolucao, RC-T-201,
+RC-T-201-r2 (de onde veio o script) e OP-782/OP-781 — todas nomeadas pela devolucao ou trazidas
+pela ordem do despertar. Nenhuma alterou o bundle.
 
 ## Fora do bundle, declarado
 

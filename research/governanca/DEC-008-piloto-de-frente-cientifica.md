@@ -17,7 +17,14 @@ Enquanto esta decisão era escrita, a proposta recebeu a entrada 3 (digest `b1f3
 corrige duas inferências e explicita que o portão vermelho impede integração; o item 6 abaixo
 segue essa versão, e nada mais nela muda o que foi decidido:
 
-> **Adotar o piloto delimitado da proposta, e escrever a decisão nas normas.**
+> **escreva a decisão do piloto nas normas**
+
+Esta é a fala do dono no transcript da sessão que escreveu esta decisão, às
+`2026-09-08T13:24:28.503Z`. Até 2026-09-24 o bloco acima exibia *"Adotar o piloto delimitado da
+proposta, e escrever a decisão nas normas."*, que era paráfrase do assistente — aparece pela
+primeira vez num `tool_use:Write` dele, às `2026-09-08T13:28:16.761Z` —, e não fala do dono
+(`OP-682`, `T-197`). Que a proposta adotada é a `proposta-final.md` citada acima é leitura do
+fluxo sobre o que estava na mesa, não palavra do dono. Nenhum item decidido mudou com a troca.
 
 **Esta é a fonte da decisão, e é a única.** A medição fez o de sempre: mostrou que o fluxo produz
 investigação sem garantir sua continuidade, localizou onde a frente científica perde a vez e

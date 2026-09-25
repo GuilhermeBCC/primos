@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-195
-estado_operacional: criada
+estado_operacional: em_revisao
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 3
 criterio_de_morte: a tarefa falha se algum dos 7 terminar de novo `indecidivel` sem nomear a linha exata do fonte que faltou; e falha se, somados aos 6 localizados de RES-T-184 e aos 28 B, o total atingir 35 e a entrega nao disser que o ramo 2 do criterio de morte de T-129 passa a disparar.
 criado_em: 2026-09-23T19:13:32.336Z
-atualizado_em: 2026-09-23T19:13:32.336Z
+atualizado_em: 2026-09-24T21:29:49.706Z
 ---
 
 # T-195 — decidir os 7 indecidiveis de RES-T-184 lendo o fonte inteiro dos candidatos que o indice ja nomeou

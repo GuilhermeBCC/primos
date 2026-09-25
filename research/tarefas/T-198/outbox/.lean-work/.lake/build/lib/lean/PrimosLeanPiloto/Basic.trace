@@ -1,0 +1,58 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["8f3a612cf84efccf.olean"],
+  "m": false,
+  "i": "3ebffc9c41bded57.ilean",
+  "c": "0637f1de3ae026cf.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\lean\\primos-lean-piloto\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\.lake\\build\\lib\\lean c:\\Users\\guilh\\.elan\\toolchains\\leanprover--lean4---v4.34.0-rc2\\bin\\lean.exe C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\PrimosLeanPiloto\\Basic.lean -o C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\.lake\\build\\lib\\lean\\PrimosLeanPiloto\\Basic.olean -i C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\.lake\\build\\lib\\lean\\PrimosLeanPiloto\\Basic.ilean -c C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\.lake\\build\\ir\\PrimosLeanPiloto\\Basic.c --setup C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\.lake\\build\\ir\\PrimosLeanPiloto\\Basic.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:1:1: * '-/':\nCopyright too short!\n\n\nNote: This linter can be disabled with `set_option linter.style.header false`",
+   "level": "warning"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.\nPlease, add a module doc-string before `/-- Teorema trivial do piloto T-180: so verifica que o ambiente Lean 4 + Mathlib\n    compila e checa uma prova sem `sorry`. NAO e matematica de OP-697 (c3/Paley):\n    o contrato da T-180 e apenas o ambiente. -/\ntheorem piloto : (2 : ℕ) + 2 = 4 := by norm_num`.\n\nNote: This linter can be disabled with `set_option linter.style.header false`",
+   "level": "warning"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:10:0: 'piloto' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:1:1: * '-/':\nCopyright too short!\n\n\nNote: This linter can be disabled with `set_option linter.style.header false`",
+   "level": "warning"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.\nPlease, add a module doc-string before `#print axioms piloto`.\n\nNote: This linter can be disabled with `set_option linter.style.header false`",
+   "level": "warning"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:1:1: * '-/':\nCopyright too short!\n\n\nNote: This linter can be disabled with `set_option linter.style.header false`",
+   "level": "warning"},
+  {"message":
+   "PrimosLeanPiloto/Basic.lean:3:0: The module doc-string for a file should be the first command after the imports.\nPlease, add a module doc-string before ``.\n\nNote: This linter can be disabled with `set_option linter.style.header false`",
+   "level": "warning"}],
+ "inputs":
+ [["deps",
+   [["«primos-lean-piloto»/PrimosLeanPiloto:extraDep",
+     [["@«primos-lean-piloto»:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["Mathlib transitive imports (legacy)", "8553ddab9a05a11b"],
+      ["Mathlib:importAllArts", "5a4ff721b346a832"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d",
+   "365244c167ac8c1d"],
+  ["C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-198\\outbox\\.lean-work\\PrimosLeanPiloto\\Basic.lean",
+   "d6dc1b9f8a12d46a"],
+  ["options",
+   [["-DmaxSynthPendingDepth=3", "c78e353d34de85d4"],
+    ["-Dweak.linter.mathlibStandardSet=true", "8a155799906f2b42"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: PrimosLeanPiloto.Basic", "ba46764bd2907b8d"],
+  ["Package.id?: (some primos-lean-piloto)", "795dc28afdf1e2d2"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "2494c01a3031efe2"}

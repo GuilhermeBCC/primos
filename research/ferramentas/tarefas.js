@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-03
+// atualizado_em: 2026-09-24
 "use strict";
 
 const crypto = require("node:crypto");
@@ -527,7 +527,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256", "outbox_codigo_sha256"]) {
+  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256", "outbox_codigo_sha256", "ancorados_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -776,19 +776,58 @@ function ultimaTransicaoPara(eventos, estadoDestino) {
 // `contexto_pronto` deixava o julgador escolher todas as fontes e um terceiro ator assinar
 // por ele. Pior, `ator_montagem` passava a projetar o assinante, e o ledger gravava o
 // montador errado.
-// T-177 — quais arquivos guardados por ancora mudaram desde que ESTA tarefa entrou em
-// `executando`. O sinal e o mtime, e a escolha e deliberada: nao depende de `git` (o portao
-// nao pode ficar mudo quando um subprocesso falha), roda em qualquer raiz e e testavel sem
-// montar repositorio. O LIMITE, dito sem eufemismo: mtime e uma APROXIMACAO POR CIMA. Ele
-// acusa arquivo regravado sem mudanca de conteudo, e acusa mudanca feita por OUTRA tarefa
-// dentro da mesma janela de tempo. Erra para o lado de COBRAR o quorum caro, que e o lado
-// seguro; nao erra para o lado de dispensar.
-function arquivosNivel3Tocados(projectRoot, desdeISO) {
+// T-177 — quais arquivos guardados por ancora mudaram desde que ESTA tarefa comecou a
+// executar. Nao depende de `git` (o portao nao pode ficar mudo quando um subprocesso falha),
+// roda em qualquer raiz e e testavel sem montar repositorio.
+//
+// T-196 (OP-701) — ate aqui o sinal era SO o mtime contra a ULTIMA entrada em `executando`, e
+// o comentario dizia que ele "nao erra para o lado de dispensar". Errava, por duas rotas
+// medidas em RC-T-177-r2 e reproduzidas pelos testes `T-196 rota A/B` de
+// `research/testes/catraca-normativa.test.js`:
+//   rota A — `fs.utimesSync` rebobina o mtime de um arquivo editado de verdade, e o portao
+//            ficava mudo (exit 0 com uma linhagem);
+//   rota B — edicao na rodada 1, `devolvida`, reexecucao sem retocar: a janela reabria na
+//            rodada 2 e esquecia a edicao, sem adversario nenhum.
+// O conserto tem as duas metades que a OP nomeia:
+//   (1) CONTEUDO: a entrada em `reivindicada` e em `executando` grava `ancorados_sha256`, o
+//       sha256 de cada arquivo de ARQUIVOS_ANCORADOS; na transicao, arquivo cujo digest atual
+//       difere da PRIMEIRA fotografia gravada conta como tocado, qualquer que seja o mtime;
+//   (2) JANELA QUE NAO ESQUECE: a janela de mtime comeca na PRIMEIRA entrada em `reivindicada`
+//       ou `executando` da tarefa inteira, e nao na ultima. Nenhuma volta anterior passou por
+//       `concluida`, entao nenhuma edicao anterior foi julgada com quorum: esquece-la e dispensar.
+// O mtime continua valendo como sinal adicional (tocado = mtime na janela OU digest diferente),
+// porque e o unico sinal que alcanca tarefa cuja primeira entrada e anterior a T-196 e nao tem
+// fotografia.
+//
+// O LIMITE, dito sem eufemismo: (a) os dois sinais sao APROXIMACAO POR CIMA — acusam mudanca
+// feita por OUTRA tarefa dentro da janela, e a janela agora e mais longa; erram para o lado
+// de cobrar, que e o seguro; (b) tarefa cuja primeira entrada nao gravou fotografia (anterior
+// a T-196) so tem o mtime, e para ela a rota A continua aberta; (c) edicao feita ANTES da
+// primeira `reivindicada` (durante a montagem) entra na propria fotografia e nao e vista por
+// nenhum dos dois sinais. Nao ha, portanto, afirmacao de que o sinal nunca dispensa.
+function fotografiaAncorados(projectRoot) {
+  return ARQUIVOS_ANCORADOS.map((rel) => {
+    let digest = "ausente";
+    try { digest = sha256(fs.readFileSync(path.join(projectRoot, rel))); } catch {}
+    return `${encodeURIComponent(rel)}=${digest}`;
+  }).join(";");
+}
+
+function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = "") {
   const desde = Date.parse(desdeISO || "");
   if (!Number.isFinite(desde)) return null;
+  const antes = parsePares(fotografia);
+  const agora = antes.size ? parsePares(fotografiaAncorados(projectRoot)) : new Map();
   return ARQUIVOS_ANCORADOS.filter((rel) => {
+    if (antes.has(rel) && antes.get(rel) !== agora.get(rel)) return true;
     try { return fs.statSync(path.join(projectRoot, rel)).mtimeMs > desde; } catch { return false; }
   });
+}
+
+// T-196: o inicio da janela e a fotografia de referencia, ambos da PRIMEIRA vez, nunca da ultima.
+function janelaNivel3(eventos) {
+  const entradas = eventos.filter((e) => e.type === "tarefa.transicao" && (e.payload.estado_destino === "reivindicada" || e.payload.estado_destino === "executando"));
+  return { desde: entradas[0]?.at || null, fotografia: entradas.find((e) => e.payload.ancorados_sha256)?.payload.ancorados_sha256 || "" };
 }
 
 // A cobranca em si. Estreita de proposito: so em `concluida`, so em raiz que E copia do
@@ -801,7 +840,8 @@ function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
   if (status !== "concluida") return null;
   const projectRoot = path.resolve(raizAbsoluta(root), "..", "..");
   if (!noEscopo(projectRoot)) return null;
-  const tocados = arquivosNivel3Tocados(projectRoot, ultimaTransicaoPara(eventos, "executando")?.at);
+  const janela = janelaNivel3(eventos);
+  const tocados = arquivosNivel3Tocados(projectRoot, janela.desde, janela.fotografia);
   if (!tocados || !tocados.length) return { cobrado: false, tocados: tocados || [] };
   const exigido = NIVEIS[3].quorum;
   const { linhagens, papeis } = linhagensDaTarefa(projectRoot, id, { comPapel: true, extras: [{ ator, estadoAnterior: previous, estadoDestino: status }] });
@@ -1360,7 +1400,12 @@ async function transitionTask(root, id, status, options = {}) {
     // Omitir a chave quando nao ha nada a comparar evita a linha vazia por completo.
     // OP-716: tambem em `resultado_entregue`, para a reentrega que volta sem passar por `devolvida`.
     const outboxCodigoSha256 = status === "devolvida" || status === "resultado_entregue" ? manifestoCodigoOutbox(directory) : "";
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}) }, prevHash: current.events.at(-1).hash };
+    // T-196 (OP-701): a fotografia de conteudo dos arquivos guardados por ancora, contra a qual
+    // `exigirQuorumNivel3` compara na `concluida`. So em raiz que E copia do repositorio, pela
+    // mesma regra que decide se a cobranca olha; fora dela a chave nao entra.
+    const raizDoProjeto = path.resolve(raizAbsoluta(root), "..", "..");
+    const ancoradosSha256 = (status === "reivindicada" || status === "executando") && noEscopo(raizDoProjeto) ? fotografiaAncorados(raizDoProjeto) : "";
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);

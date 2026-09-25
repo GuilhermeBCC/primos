@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-09
-// atualizado_em: 2026-09-09
+// atualizado_em: 2026-09-24
 //
 // T-176 — o teste que prova que a catraca REPROVA afrouxamento. O criterio de morte 3 da
 // tarefa exige exatamente isto: teste que passa dos dois lados nao trava nada.
@@ -309,4 +309,133 @@ test("T-177: o quorum conta so transicao que carrega papel, e a transicao penden
   assert.ok(comPapel.linhagens.length <= todas.linhagens.length, "contar por papel nunca conta MAIS que contar tudo");
   assert.ok(todas.linhagens.length >= 3, "T-176 tem 3 linhagens contando qualquer transicao — era esse o ATINGIDO falso");
   assert.ok(comPapel.linhagens.length < 3, `T-176 nao tem 3 linhagens com papel: ${JSON.stringify(comPapel)}`);
+});
+
+// ---------------------------------------------------------------------------------------
+// T-196 (OP-701) — as duas rotas que dispensavam o quorum de nivel 3. Ate T-196 a cobranca
+// decidia por `mtime > ultima entrada em executando`, e as duas rotas abaixo fechavam em
+// `concluida` com UMA linhagem e exit 0 pela CLI de producao:
+//   rota A — edicao real de arquivo ancorado com o mtime rebobinado por `fs.utimesSync`;
+//   rota B — edicao de nivel 3 na rodada 1, devolucao, reexecucao sem retocar o arquivo.
+// Os tres atores de cada caso (`agente-a|b|c`) colapsam na MESMA linhagem (`agente`), entao
+// a unica resposta certa, quando a entrega toca nivel 3, e QUORUM_N3_INSUFICIENTE.
+// O terceiro teste e a nao-regressao: tarefa que nao toca nada ancorado continua fechando.
+// O ciclo de vida sintetico segue `research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js`.
+// ---------------------------------------------------------------------------------------
+const crypto = require("node:crypto");
+const TAREFAS_JS = path.join(PROJECT_ROOT, "research", "ferramentas", "tarefas.js");
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+const sha256T196 = (b) => crypto.createHash("sha256").update(b).digest("hex");
+
+function raizQuorumT196(t, prefixo) {
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), prefixo));
+  t.after(() => fs.rmSync(proj, { recursive: true, force: true }));
+  const raiz = path.join(proj, "research"), root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  // A raiz E copia do repositorio (tem `AGENTS.md`), que e a condicao para a cobranca olhar.
+  // Envelhecido ANTES do preparo, para que a copia recem-feita nao conte como "tocada".
+  const agents = path.join(proj, "AGENTS.md");
+  fs.copyFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), agents);
+  const antigo = new Date("2020-01-01T00:00:00Z");
+  fs.utimesSync(agents, antigo, antigo);
+  return { proj, raiz, root, agents, antigo };
+}
+
+// O parecer precisa de corpo escrito (PARECER_AUSENTE) e de data posterior a ultima entrega
+// (PARECER_DESATUALIZADO); o `parecer` de `demo-quorum-cli.js` (T-177) nao tem nenhum dos dois
+// e hoje para em PARECER_AUSENTE. Os dois requisitos foram medidos rodando as portas.
+function parecerT196(raiz, alvo) {
+  const agora = new Date().toISOString();
+  const destino = path.join(raiz, "revisoes");
+  fs.mkdirSync(destino, { recursive: true });
+  fs.writeFileSync(path.join(destino, `RC-${alvo}.md`), `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: menor\nestado: aberta\ncriado_em: ${agora}\natualizado_em: ${agora}\n---\n\n# Parecer\n\n## Achados\n\nFixture de T-196: o merito foi lido e nada bloqueia a entrega sintetica.\n`);
+}
+
+// Leva a tarefa de `criada` ate `executando`. `aoExecutar` roda DENTRO da janela de execucao,
+// que e onde o executor edita de verdade.
+async function ateExecutandoT196(root, id, executor) {
+  const { createTask, transitionTask } = require("../ferramentas/tarefas.js");
+  await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id, title: `fixture ${id}`, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar" });
+  const dir = path.join(root, id), bundle = path.join(dir, "bundle");
+  await transitionTask(root, id, "contexto_pendente");
+  await transitionTask(root, id, "montando_contexto", { ator: executor });
+  const contexto = "---\nid: b:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
+  fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
+  fs.writeFileSync(path.join(bundle, "manifesto.md"), `---\nid: b:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: ${id}\n---\n`);
+  fs.copyFileSync(path.join(dir, "tarefa.md"), path.join(bundle, "tarefa.md"));
+  fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: b:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256T196(fs.readFileSync(path.join(dir, "tarefa.md")))}\ncontexto_sha256: ${sha256T196(Buffer.from(contexto))}\n---\n`);
+  fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
+  fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
+  await transitionTask(root, id, "contexto_pronto", { ator: executor });
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600000, ator: executor });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+  return c.claimLease.token;
+}
+
+async function entregaAteConformidadeT196(root, raiz, id, token, executor, critico) {
+  const { transitionTask } = require("../ferramentas/tarefas.js");
+  await transitionTask(root, id, "resultado_entregue", { claimToken: token, ator: executor });
+  await transitionTask(root, id, "em_revisao", { reason: "abre merito", ator: critico });
+  parecerT196(raiz, id);
+  await transitionTask(root, id, "em_conformidade", { reason: "fecha merito", ator: critico });
+}
+
+// O ato medido: `concluida` pela CLI de producao, com exit e saida colados na asercao.
+function fecharPelaCliT196(root, id, ator) {
+  const r = spawnSync(process.execPath, [TAREFAS_JS, "transition", "--root", root, "--id", id, "--status", "concluida", "--reason", "conformidade atestada", "--ator", ator], { encoding: "utf8", windowsHide: true });
+  return { exit: r.status, saida: `${r.stdout || ""}${r.stderr || ""}`.trim() };
+}
+
+function estadoT196(root, id) {
+  return require("../ferramentas/tarefas.js").readTask(root, id).state.status;
+}
+
+test("T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3", async (t) => {
+  const { proj, raiz, root, agents, antigo } = raizQuorumT196(t, "t196-rota-a-");
+  const token = await ateExecutandoT196(root, "T-961", "agente-a");
+  await esperar(20);
+  // Afrouxamento REAL: o conteudo muda. Depois o mtime volta a 2020, abaixo da janela.
+  fs.appendFileSync(agents, "\n<!-- T-196 rota A: edicao de conteudo com mtime rebobinado -->\n");
+  fs.utimesSync(agents, antigo, antigo);
+  assert.ok(fs.statSync(agents).mtimeMs < Date.parse("2021-01-01T00:00:00Z"), "o mtime foi de fato rebobinado");
+  await entregaAteConformidadeT196(root, raiz, "T-961", token, "agente-a", "agente-b");
+  assert.equal(linhagensDaTarefa(proj, "T-961", { comPapel: true }).linhagens.length, 1, "executor e critico sao a MESMA linhagem");
+  const r = fecharPelaCliT196(root, "T-961", "agente-c");
+  assert.ok(r.exit !== 0 && /QUORUM_N3_INSUFICIENTE/.test(r.saida), `rota A dispensou o quorum: exit=${r.exit}, estado=${estadoT196(root, "T-961")}, saida=${r.saida.slice(0, 300)}`);
+  assert.equal(estadoT196(root, "T-961"), "em_conformidade", "a cobranca recusa sem escrever");
+});
+
+test("T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum", async (t) => {
+  const { transitionTask } = require("../ferramentas/tarefas.js");
+  const { proj, raiz, root, agents } = raizQuorumT196(t, "t196-rota-b-");
+  const token = await ateExecutandoT196(root, "T-962", "agente-a");
+  await esperar(20);
+  // Rodada 1: edicao de conteudo com mtime NATURAL. Nenhum adversario nesta rota.
+  fs.appendFileSync(agents, "\n<!-- T-196 rota B: edicao feita na rodada 1 -->\n");
+  await esperar(20);
+  await entregaAteConformidadeT196(root, raiz, "T-962", token, "agente-a", "agente-b");
+  await transitionTask(root, "T-962", "devolvida", { reason: "defeito formal na outbox", ator: "agente-c" });
+  // Rodada 2: o executor original retoma, conserta a OUTBOX (DEVOLUCAO_SEM_CONSERTO) e nao
+  // toca AGENTS.md. A janela da rodada 2 abre DEPOIS da edicao da rodada 1.
+  const c2 = await transitionTask(root, "T-962", "reivindicada", { claimTtlMs: 600000, ator: "agente-a" });
+  await transitionTask(root, "T-962", "executando", { claimToken: c2.claimLease.token });
+  const mtimeEdicao = fs.statSync(agents).mtimeMs;
+  const executando2 = require("../ferramentas/tarefas.js").readEvents(path.join(root, "T-962")).filter((e) => e.payload.estado_destino === "executando").at(-1);
+  assert.ok(mtimeEdicao < Date.parse(executando2.at), "a edicao ficou ANTES da janela da rodada 2 — e isso que a rota B explora");
+  fs.writeFileSync(path.join(root, "T-962", "outbox", "resultado.md"), "resultado consertado na rodada 2");
+  await entregaAteConformidadeT196(root, raiz, "T-962", c2.claimLease.token, "agente-a", "agente-b");
+  assert.equal(linhagensDaTarefa(proj, "T-962", { comPapel: true }).linhagens.length, 1, "executor e critico sao a MESMA linhagem");
+  const r = fecharPelaCliT196(root, "T-962", "agente-c");
+  assert.ok(r.exit !== 0 && /QUORUM_N3_INSUFICIENTE/.test(r.saida), `rota B dispensou o quorum: exit=${r.exit}, estado=${estadoT196(root, "T-962")}, saida=${r.saida.slice(0, 300)}`);
+  assert.equal(estadoT196(root, "T-962"), "em_conformidade", "a cobranca recusa sem escrever");
+});
+
+test("T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI", async (t) => {
+  const { raiz, root } = raizQuorumT196(t, "t196-nao-toca-");
+  const token = await ateExecutandoT196(root, "T-963", "agente-a");
+  await entregaAteConformidadeT196(root, raiz, "T-963", token, "agente-a", "agente-b");
+  const r = fecharPelaCliT196(root, "T-963", "agente-c");
+  assert.equal(r.exit, 0, `tarefa que nao toca nivel 3 foi cobrada: ${r.saida.slice(0, 300)}`);
+  assert.equal(estadoT196(root, "T-963"), "concluida");
 });

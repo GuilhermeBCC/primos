@@ -1,0 +1,1 @@
+{"decls":{"piloto":[2,0,5,47,5,8,5,14]},"directImports":[["Mathlib",false,false,false]],"module":"PrimosLeanPiloto.Basic","references":{"{\"c\":{\"m\":\"Init.Prelude\",\"n\":\"Nat\"}}":{"definition":null,"usages":[[5,22,5,23,"piloto"]]},"{\"c\":{\"m\":\"PrimosLeanPiloto.Basic\",\"n\":\"piloto\"}}":{"definition":[5,8,5,14],"usages":[[9,14,9,20]]}},"version":5}

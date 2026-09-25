@@ -1,16 +1,16 @@
 {
   "ator": "codex-ator-c",
-  "servida_em": "2026-09-24T01:52:08.468Z",
-  "token": "6939727d-e43a-41d3-9ec3-edbc26788d0d",
+  "servida_em": "2026-09-24T21:24:10.373Z",
+  "token": "6235e89a-d027-4ccb-9c37-03332996fd70",
   "ordem": {
-    "tarefa": "T-190",
-    "titulo": "resolver se o expoente de amplitude k-livre de k=3/k=4 converge para 1/(2k) em N maior, ou se o dominio inteiro de…",
+    "tarefa": "T-198",
+    "titulo": "provar em Lean 4 sobre Mathlib a formula de c3 do grafo de Paley, primeira rodada (OP-697)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-190",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "pasta": "research/tarefas/T-198",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "codex-ator-c",
     "oportunidades": [
       {
@@ -26,6 +26,24 @@
         "porque": "papel_alvo declarado"
       },
       {
+        "id": "OP-769",
+        "arquivo": "research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4.md",
+        "titulo": "Dossie de C-074 cita c5_frobenius_verify.js como perna de c4 sem registrar que o cabecalho declara c5",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-771",
+        "arquivo": "research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo.md",
+        "titulo": "montar-contexto.js build congela bundle com linha de Arquivos fora de research/ (test/run.js em T-186) movida em silencio para Referencias nao resolvidas, sem falhar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-772",
+        "arquivo": "research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-.md",
+        "titulo": "T-199: instalar o gate de T-186 contradiz a regra escrita em research/migracao/propriedade.md (Regras da tabela: Hash legado so 'quando Origem legada for informada'); a regra tem de mudar junto",
+        "porque": "papel_alvo declarado"
+      },
+      {
         "id": "OP-764",
         "arquivo": "research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su.md",
         "titulo": "T-189 exige decomposicao: bundle completo de 1170589 bytes supera teto totalBytes de 1000000 bytes",
@@ -36,9 +54,63 @@
         "arquivo": "research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md",
         "titulo": "T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-768",
+        "arquivo": "research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md",
+        "titulo": "T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-770",
+        "arquivo": "research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo.md",
+        "titulo": "busca-literal.js copiado para um bundle resolve --em e --arquivo contra a raiz da copia, nao contra o cwd, e sai com CORPUS_VAZIO sem dizer qual raiz usou",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-773",
+        "arquivo": "research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md",
+        "titulo": "T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-774",
+        "arquivo": "research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-.md",
+        "titulo": "T-199: RES-T-186 secao 5 e a exclusao do bundle dizem que so migrar.js escreve em propriedade.md, mas preparar-linhagem.js:353 e recertificar.js:132 tambem escrevem; por leitura ambos gravam as duas colunas, mas a instalacao nao conferiu",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-775",
+        "arquivo": "research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir.md",
+        "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_token": "5f12d40f-4d46-4207-9be0-81dad0112a90"
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-196",
+      "motivo": "lease viva ate 2026-09-25T01:10:30.507Z (owner agente-1)"
+    },
+    {
+      "id": "T-197",
+      "motivo": "lease viva ate 2026-09-25T01:15:15.546Z (owner agente-2)"
+    },
+    {
+      "id": "T-195",
+      "motivo": "lease viva ate 2026-09-25T01:21:45.736Z (owner codex-ator-b)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e codex-ator-c nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

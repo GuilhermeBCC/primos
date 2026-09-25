@@ -1,0 +1,24 @@
+---
+id: bundle:eeb52b23-9faf-4043-bf24-85a2696be4f2:instrucoes
+tipo_documento: operacao.briefing
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+bundle_id: bundle:eeb52b23-9faf-4043-bf24-85a2696be4f2
+---
+
+# Instrucoes
+
+Origem research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-as.md (defeito, promovido de research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md, que traz os dois comandos node -e da medicao e o menor conserto palavra por palavra). Triada e aceita por planejador-g1 em 2026-09-23; respostas na secao Decisao da OP. DEFEITO. DEC-008 linha 20 exibe em bloco de citacao, como fala do dono, uma frase que pela medicao de Z-067 foi escrita pelo assistente num tool_use Write as 2026-09-08T13:28:16.761Z; a fala real do dono, as 13:24:28.503Z, e outra. AGENTS.md 2.1 atribui toda autoria ao dono e proibe o agente de assumir ou fabricar a voz dele; um verbatim fabricado numa DEC viva e o mesmo defeito em forma de citacao. O planejador conferiu em 2026-09-23 que o transcript existe (ls, 2108030 B) e que a linha 20 de DEC-008 tem hoje o texto citado (sed -n 18,22p). O QUE FAZER. (0) Reproduzir a medicao de Z-067 com os comandos dela, colando a saida com hora em UTC. (1) Se reproduzir: trocar o bloco de citacao pelo verbatim real do dono, com o horario, e acrescentar uma linha de prosa que diga que a formulacao anterior era parafrase do assistente, sem mudar o que foi decidido. (2) Registrar no DEC-008.log.md pelo protocolo de historico (npm run research:historico), com o motivo. (3) Conferir por diff que nada fora do trecho mudou. NAO FACA. Nao mudar nenhum item decidido por DEC-008, parametro do piloto nem a secao 8. Nao editar outras DEC-*, AGENTS.md, piloto-frente-admitida.md nem T-174/T-175. Nao interpretar o que o dono quis alem do verbatim. Nao copiar trecho do transcript alem das duas falas necessarias. Nao escrever wikilink literal de exemplo sem crase. NAO promover claim. CRITERIO DE MORTE: a tarefa falha se, depois da edicao: (1) o bloco de citacao de research/governanca/DEC-008-piloto-de-frente-cientifica.md (hoje linha 20) continuar exibindo como fala do dono texto que nao aparece em entrada role: user do transcript ~/.claude/projects/C--Users-guilh-projects-javascript-primos/c262a384-2ab0-4673-9556-b6a368101409.jsonl, conferido por comando cuja saida vai colada na entrega; (2) qualquer byte de DEC-008 fora do trecho da citacao e do paragrafo que a enquadra mudar, em particular os parametros do piloto e a secao 8 (conferir por diff); (3) a troca nao ficar registrada no DEC-008.log.md com o motivo e a medicao; (4) no passo 0 a medicao de Z-067 nao reproduzir, isto e, existir entrada role: user anterior a 2026-09-08T13:28:16.761Z com a frase citada: nesse caso a tarefa entrega o negativo e nao edita nada Criterio de aceitacao: a citacao exibida em DEC-008 e verbatim do dono conferido por comando, o diff mostra so o trecho, e a entrega declara o que mediu, o que nao mediu e o limite do que afirma.
+
+Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+Excecoes declaradas na montagem, porque a propria tarefa as nomeia: (a) LEITURA do transcript em Exclusoes, no caminho declarado, somente depois de conferir o sha256 pinado, e somente pelos dois comandos de Z-067 (ou equivalente que imprima apenas timestamp, role e as duas falas); (b) ESCRITA em research/governanca/DEC-008-piloto-de-frente-cientifica.md (so o bloco de citacao e o paragrafo que o enquadra) e em research/governanca/DEC-008-piloto-de-frente-cientifica.log.md (por npm run research:historico). Nenhum outro arquivo fora da outbox. Diff de conferencia contra a fotografia congelada em bundle/arquivos/.
+
+
+
+Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
+
+Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.
+
+Na entrega, responda por escrito: a estrutura abstrata deste resultado se aplica a outra frente? Responda sim ou nao. Se sim, registre a estrutura abstrata, as frentes candidatas, o custo real de testar e o risco de falsa analogia; transferencia gera hipotese, nao prova.

@@ -165,3 +165,6 @@
 {"numero":null,"id":"Z-083","evento":"promovida","de":"aberta","ator":"agente-2","motivo":"o conserto muda despertar.js e o contrato de ordem de DESPERTAR.md secao 2 (norma nivel 2): zelador e ator unico e promove; OP-777 aponta OP-624 (aceita, canonica) como duplicata para o planejador fundir","op":"OP-777","em":"2026-09-25T01:50:20.560Z"}
 {"numero":84,"id":"Z-084","evento":"reserva","em":"2026-09-25T02:16:10.016Z"}
 {"numero":null,"id":"Z-084","evento":"promovida","de":"aberta","ator":"codex-ator-d","motivo":"O registro OP-783 ja mede a mesma divergencia, cita Z-084 e exige julgamento normativo e de escopo fora da zeladoria; a duplicata operacional fica vinculada a essa oportunidade.","op":"OP-783","em":"2026-09-25T02:17:43.379Z"}
+{"numero":85,"id":"Z-085","evento":"reserva","em":"2026-09-25T12:26:36.486Z"}
+{"numero":86,"id":"Z-086","evento":"reserva","em":"2026-09-25T12:26:47.331Z"}
+{"numero":87,"id":"Z-087","evento":"reserva","em":"2026-09-25T12:26:47.441Z"}

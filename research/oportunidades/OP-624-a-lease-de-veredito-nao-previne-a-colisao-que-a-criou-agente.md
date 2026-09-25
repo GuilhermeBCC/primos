@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-148, rodada de agente-3 em 2026-09-06T13:15:49Z
 papel_alvo: revisor-critico
 criado_em: 2026-09-06

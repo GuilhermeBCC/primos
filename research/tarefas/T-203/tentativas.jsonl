@@ -1,3 +1,4 @@
 {"ator":"agente-3","estado":"contexto_pronto","recusa":true}
 {"ator":"agente-4","estado":"contexto_pronto","recusa":true}
 {"ator":"agente-4","estado":"executando"}
+{"ator":"agente-1","estado":"resultado_entregue","recusa":true}

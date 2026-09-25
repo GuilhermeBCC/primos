@@ -11,15 +11,14 @@ atualizado_em: 2026-09-24
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-082 | `revisao-critica.js` | preflight avisa que RC-T-195 mudou fora do protocolo: arquivo vivo tem sha256 4eb84d5ea50a (bruto e LF iguais) e o log tem uma unica entrada de criacao com digest_depois 5d3a4c8a6415; mesmo mecanismo de OP-744 (corpo preenchido apos revisao-critica.js criar sem entrada) |
-| Z-083 | `despertar.js` | despertar.js cunha a lease de veredito de em_revisao para o segundo ator que acorda, nao para quem abriu em_revisao: em T-197 agente-3 abriu em_revisao (evento 000008, 01:44:34Z) e criou RC-T-197 as 01:46:04Z, e agente-1 recebeu a lease de veredito as 01:46:05Z, o que impede agente-3 de fechar o degrau sem o token de agente-1 |
+| — | — | *fila zerada* |
 
-## Fechadas: 81
+## Fechadas: 83
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -106,3 +105,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-079 | resolvida | — |
 | Z-080 | resolvida | — |
 | Z-081 | promovida | `OP-775` |
+| Z-082 | resolvida | — |
+| Z-083 | promovida | `OP-777` |

@@ -1,23 +1,23 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-25T01:48:16.868Z",
-  "token": "9dd0a428-122b-44db-ba4c-6fc418f07306",
+  "servida_em": "2026-09-25T01:50:19.281Z",
+  "token": "c695613a-9ea1-4138-9a71-d2d9af84b4dd",
   "ordem": {
-    "tarefa": "T-197",
-    "titulo": "trocar em DEC-008 a citacao atribuida ao dono pelo verbatim real (OP-682)",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-197",
-    "estado_atual": "em_conformidade",
+    "tarefa": "T-198",
+    "titulo": "provar em Lean 4 sobre Mathlib a formula de c3 do grafo de Paley, primeira rodada (OP-697)",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-198",
+    "estado_atual": "executando",
     "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-776",
-        "arquivo": "research/oportunidades/OP-776-dec-008-com-a-citacao-trocada-pelo-verbatim-do-dono-t-197-a-.md",
-        "titulo": "DEC-008: com a citacao trocada pelo verbatim do dono (T-197), a frase 'Os parametros do piloto sao escolha do dono' e 'Esta e a fonte da decisao, e e a unica' ficam sem fala do dono exibida que as sustente; o unico verbatim e 'escreva a decisao do piloto nas normas'",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "id": "OP-778",
+        "arquivo": "research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em.md",
+        "titulo": "Quorum de nivel 3 nao ve edicao de arquivo ancorado feita em montando_contexto, antes da primeira reivindicada: ela entra na fotografia ancorados_sha256 de T-196 e fica fora dos dois sinais (nao medido)",
+        "porque": "papel_alvo declarado"
       },
       {
         "id": "OP-775",
@@ -25,9 +25,7 @@
         "titulo": "Separacao nao conta quem confirma propostas (propor.js confirmar) como juiz de merito; em T-186 o mesmo ator recebeu revisor-integrador depois de confirmar as propostas e registrar a OP que sustentou o parecer",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "d22eab9b-1704-407c-98df-fb3a973b19d0",
-    "lease_veredito_expira_em": "2026-09-25T02:48:16.859Z"
+    ]
   },
   "recusadas": [
     {

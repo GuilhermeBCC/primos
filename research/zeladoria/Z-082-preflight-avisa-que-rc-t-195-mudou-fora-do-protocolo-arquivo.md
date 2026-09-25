@@ -3,9 +3,10 @@ id: Z-082
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: revisao-critica.js
 origem: npm run research:preflight rodado por agente-2 no rito de conformidade de T-195, 2026-09-24
+ator_fechamento: agente-2
 criado_em: 2026-09-24
 atualizado_em: 2026-09-24
 ---

@@ -1,2 +1,3 @@
 {"ator":"agente-4","estado":"executando"}
 {"ator":"agente-1","estado":"resultado_entregue","recusa":true}
+{"ator":"agente-1","estado":"em_revisao","recusa":true}

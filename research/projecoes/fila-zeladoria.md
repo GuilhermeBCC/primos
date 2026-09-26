@@ -11,12 +11,12 @@ atualizado_em: 2026-09-25
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-088 | `montar-contexto.js` | montar-contexto.js plan para tarefa de papel zelador grava outbox_opcional vazio; T-209 pedia outbox/tabelas/instalacao-diff.txt e validate-outbox deu OUTBOX_DENIED |
 
 ## Fechadas: 87
 

@@ -1,10 +1,10 @@
 ---
-id: bundle:cfbbaa10-37b5-4989-b847-572ad7a86615:instrucoes
+id: bundle:8c5b1949-65df-42c4-812a-adc5e3a14354:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: zelador
-bundle_id: bundle:cfbbaa10-37b5-4989-b847-572ad7a86615
+bundle_id: bundle:8c5b1949-65df-42c4-812a-adc5e3a14354
 ---
 
 # Instrucoes
@@ -26,6 +26,12 @@ Criterio de aceitacao: lease-abertura (instalado em research/testes/) passa cont
 NAO fazer: nao fechar a janela de atomicidade entre transitionTask e acquireLease (OP-790, aberta, depende desta instalacao e sera triada depois); nao cobrir a abertura manual por tarefas.js (OP-788); nao criar reserva na faixa 7 (OP-793); nao instalar copias de T-200 ou T-203 (bloqueadas, outro escopo); nao copiar arquivo inteiro de outbox sobre o vivo; nao reescrever as outboxes de T-202/T-208; nao promover claim; nao escrever em legacy/ nem em fontes-legadas/.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+
+Notas da montagem (agente-4, 2026-09-26T00:27Z, etapa 0; fatos com o comando):
+- `sha256sum research/ferramentas/despertar.js` = 62cbd246e9f7020e277a2f58431700654043123f08b73424dc66eb8d65142b39, igual ao medido pelo planejador-g1; `git log -1 --format=%h -- research/ferramentas/despertar.js` = 512d785c; `git status --short` vazio nos tres arquivos vivos autorizados.
+- `diff research/ferramentas/despertar.js research/tarefas/T-208/outbox/codigo/despertar.js` = um hunk `1799a1800,1819` (20 linhas acrescentadas); `diff research/ferramentas/despertar.js research/tarefas/T-202/outbox/codigo/despertar.js` = `571c571,573` e `580c582`. Os dois hunks sao disjuntos e aplicam como delta sobre o vivo.
+- Nesta tarefa a linha generica acima ("Nao leia o repositorio nem escreva fora da outbox") NAO vale para despertar.js, frente-cientifica.test.js, DESPERTAR.md e seus .log.md (autorizacao expressa em tarefa.md, secao Instrucoes).
 
 
 

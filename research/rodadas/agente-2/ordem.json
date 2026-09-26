@@ -1,115 +1,27 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-26T00:26:52.276Z",
-  "token": "7435e317-d2f3-4940-a683-1cbed16ab2e2",
+  "servida_em": "2026-09-26T00:34:08.996Z",
+  "token": "def57f14-5a7d-4afa-9370-3f4f8eac24af",
   "ordem": {
-    "tarefa": "T-080",
-    "lab": null,
-    "titulo": "gerar subator para T-080, sem ator elegivel em 'montando_contexto'",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-080",
-    "estado_atual": "montando_contexto",
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
     "proximo_estado": null,
-    "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-2, agente-3 estao barrados por separacao em 'montando_contexto' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-v --tarefa T-080 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-2-v",
-    "ator": "agente-2",
-    "oportunidades": [
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-789",
-        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
-        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-794",
-        "arquivo": "research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-.md",
-        "titulo": "c5_frobenius_verify.js, citado pela celula canonica de C-074 no REGISTRY, nao esta em fontes-legadas/ e as copias congeladas em bundles de tarefas concluidas (T-075, T-095) nao passam pelo portao de propriedade",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-784",
-        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
-        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-785",
-        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
-        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-787",
-        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
-        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-788",
-        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
-        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "Z-088",
+        "alvo": "montar-contexto.js",
+        "arquivo": "research/zeladoria/Z-088-montar-contexto-js-plan-para-tarefa-de-papel-zelador-grava-o.md"
       }
-    ]
+    ],
+    "ator": "agente-2",
+    "lease_zeladoria_token": "68344132-d81f-4c29-bf38-6690c0a614cc",
+    "lease_zeladoria_expira_em": "2026-09-26T01:34:08.991Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 68344132-d81f-4c29-bf38-6690c0a614cc"
   },
-  "recusadas": [
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-076",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-119",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-178",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-203",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-209",
-      "motivo": "montagem em curso por agente-4 desde 2026-09-26T00:26:24.658Z; agente-2 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
-    },
-    {
-      "id": "T-080",
-      "motivo": "agente-2, agente-3 foram barrados por separacao em 'montando_contexto': sem ator elegivel (esgotamento)"
-    }
-  ]
+  "recusadas": []
 }

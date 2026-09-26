@@ -405,3 +405,68 @@ test("T-202 S2: --tarefa continua recusado para ator comum e para nome que nomea
     assert.equal(r.ordem && r.ordem.tarefa, "T-9202", `'${ator}' e forma de subator e chega a selecao`);
   }
 });
+
+// T-208 (OP-624, OP-685, OP-777), instalado por T-209: par assimetrico de OP-685. X abre
+// em_revisao por `despertar --reservar` (aresta resultado_entregue -> em_revisao); Y desperta
+// com --reservar durante a visita. Bloco de research/tarefas/T-208/outbox/codigo/lease-abertura.test.js,
+// sem usar-copia.js: roda contra o despertar.js vivo. Os helpers levam sufixo T208 porque este
+// arquivo ja tem um `escreverParecer` com outra assinatura.
+const crypto = require("node:crypto");
+const { readTask: readTaskT208, diretorioLeaseVeredito } = require("../ferramentas/tarefas.js");
+const { readLease } = require("../ferramentas/lease.js");
+
+const sha256T208 = (b) => crypto.createHash("sha256").update(b).digest("hex");
+
+async function entregarT208(root, id, titulo, ator) {
+  await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar" });
+  const dir = path.join(root, id), bundle = path.join(dir, "bundle");
+  await transitionTask(root, id, "contexto_pendente");
+  await transitionTask(root, id, "montando_contexto", { ator });
+  const contexto = "---\nid: b:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
+  fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
+  fs.writeFileSync(path.join(bundle, "manifesto.md"), `---\nid: b:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: ${id}\n---\n`);
+  fs.copyFileSync(path.join(dir, "tarefa.md"), path.join(bundle, "tarefa.md"));
+  fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: b:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256T208(fs.readFileSync(path.join(dir, "tarefa.md")))}\ncontexto_sha256: ${sha256T208(Buffer.from(contexto))}\n---\n`);
+  fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
+  fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
+  await transitionTask(root, id, "contexto_pronto", { ator });
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+  await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator });
+}
+
+function escreverParecerT208(raiz, alvo, ator) {
+  const destino = path.join(raiz, "revisoes");
+  fs.mkdirSync(destino, { recursive: true });
+  fs.writeFileSync(path.join(destino, `RC-${alvo}-menor.md`), `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: menor\nestado: aberta\natualizado_em: ${new Date().toISOString()}\nator: ${ator}\n---\n\n# Parecer de teste\n\n## Achados\nA verificacao do artefato desta fixture sustenta o julgamento no escopo do teste.\n`);
+}
+
+test("T-208: a visita de em_revisao aberta por despertar --reservar nasce com lease de quem a abriu", async (t) => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "t208-"));
+  t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
+  const root = path.join(raiz, "tarefas");
+  await entregarT208(root, "T-880", "entrega esperando merito", "executor-880");
+
+  const x = await despertar({ root, ator: "critico-x", reservar: true });
+  assert.equal(x.ordem.tarefa, "T-880");
+  assert.equal(readTaskT208(root, "T-880").state.status, "em_revisao", "X abriu a visita de em_revisao");
+  const estado = readTaskT208(root, "T-880").state;
+  const dir = diretorioLeaseVeredito(path.join(root, "T-880"), estado.status, estado.updatedAt);
+  const lease = readLease(dir);
+  assert.ok(lease, `a visita aberta por X tem de ter pasta de lease de veredito (${path.basename(dir)})`);
+  assert.equal(lease.owner, "critico-x", "a lease da visita e de quem a abriu");
+  assert.equal(x.ordem.lease_veredito_token, lease.token, "o token vem na ordem de X");
+
+  const y = await despertar({ root, ator: "critico-y", reservar: true });
+  assert.ok(!(y.ordem && y.ordem.tarefa === "T-880"), "Y nao recebe ordem de merito da visita aberta por X");
+  assert.equal(readLease(dir).owner, "critico-x", "a lease continua com X depois do despertar de Y");
+
+  escreverParecerT208(raiz, "T-880", "critico-x");
+  await assert.rejects(
+    transitionTask(root, "T-880", "em_conformidade", { ator: "critico-y", reason: "tentativa de Y" }),
+    (e) => e.code === "VERDICT_LEASE_REQUIRED" && /critico-x/.test(e.message),
+  );
+  await transitionTask(root, "T-880", "em_conformidade", { ator: "critico-x", reason: "merito julgado", verdictToken: x.ordem.lease_veredito_token });
+  assert.equal(readTaskT208(root, "T-880").state.status, "em_conformidade");
+});

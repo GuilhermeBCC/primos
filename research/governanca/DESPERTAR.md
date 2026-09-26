@@ -103,6 +103,11 @@ a transição que fecha o degrau exige `--verdict-token <lease_veredito_token>` 
 `--ator` da ordem; isso impede um terceiro ator de consumir a rodada reservada. Sem lease
 ativa, a transição direta continua legal, preservando tarefas anteriores a esse controle.
 
+A visita de `em_revisao` que o proprio `--reservar` abre — a aresta `resultado_entregue →
+em_revisao` — nasce com a lease em nome de quem a abriu, e o token vem na mesma ordem: quem
+desperta depois encontra a marca viva e segue para a proxima tarefa. Abrir `em_revisao` por
+`tarefas.js transition`, sem `despertar`, continua sem marca (T-208).
+
 Isso não é zelo abstrato. Em 14/ago três agendas dispararam no mesmo instante e a `T-033`
 foi de `resultado_entregue` a `concluida` em **2,917 segundos**, com três atores distintos
 e nenhum trabalho entre eles: cada `--reservar` avançou um degrau. Quando a tarefa fechou,

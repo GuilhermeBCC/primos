@@ -568,7 +568,9 @@ function subatoresConhecidos(root) {
 // sempre pode cunhar um juiz novo tem tentativas infinitas de julgamento, e ai a separacao
 // vira enfeite — entao um subator emparedado nao recebe nome nenhum, recebe 5.5.
 function nomearSubator(root, pai) {
-  if (!pai || pai.startsWith("sub-")) return null;
+  // O dominio do alocador e o mesmo dominio de pais que a guarda consegue reconhecer.
+  // Nomes fora dele nao sao identidades serviveis em --tarefa.
+  if (typeof pai !== "string" || !/^[a-z0-9][a-z0-9-]*$/i.test(pai) || /^sub(?:-|$)/i.test(pai)) return null;
   const usados = subatoresConhecidos(root);
   for (let i = 0; ; i += 1) {
     const nome = `sub-${pai}-${sufixoDeIndice(i)}`;
@@ -577,7 +579,7 @@ function nomearSubator(root, pai) {
 }
 
 // T-202 (OP-767): a forma exata do nome que `nomearSubator` cunha — `sub-<pai>-<sufixo>`, com
-// pai nao vazio que nao comeca por `sub-` (profundidade 1) e sufixo bijetivo de letras
+// pai em [a-z0-9][a-z0-9-]* que nao e `sub` nem comeca por `sub-` (profundidade 1) e sufixo bijetivo de letras
 // (`sufixoDeIndice`). A guarda de `--tarefa` de `despertar()` testava `^sub-agente-` e recusava
 // todo subator de pai que nao se chama `agente-*`: medido em T-188, a escalada de
 // `codex-ator-d` alocou `sub-codex-ator-d-a` e o despertar vinculado dele foi recusado antes de
@@ -1797,6 +1799,26 @@ async function despertar(options = {}) {
       });
       ordem.estado_atual = r.state.status;
       if (r.claimLease) ordem.lease_token = r.claimLease.token;
+      // T-208 (OP-624, OP-685, OP-777): a aresta resultado_entregue -> em_revisao abre uma visita
+      // de veredito, e ate aqui nenhuma lease nascia nela -- o bloco acima so cunha quando a
+      // ordem JA chega em estado de veredito, entao quem despertava depois recebia a marca e a
+      // ordem de merito da visita que outro ator abriu. A lease nasce agora com quem abriu,
+      // no endereco da visita nova (estado + updatedAt do evento que a abriu).
+      if (ESTADOS_DE_VEREDITO.has(r.state.status) && ordem.tipo_ordem !== "escalada_esgotamento") {
+        try {
+          const lease = await acquireLease(diretorioLeaseVeredito(path.resolve(PROJECT_ROOT, root, ordem.tarefa), r.state.status, r.state.updatedAt), {
+            owner: ator,
+            waitMs: 0,
+            ttlMs: options.ttlMs || VEREDITO_TTL_MS,
+          });
+          ordem.lease_veredito_token = lease.token;
+          ordem.lease_veredito_expira_em = lease.expiresAt;
+        } catch (e) {
+          // A transicao ja aconteceu e nao se desfaz; a ordem sai sem token e diz por que.
+          // Quem segura a marca e outro ator, e a porta de tarefas.js exige o token dele.
+          recusadas.push({ id: ordem.tarefa, motivo: `marca de veredito da visita aberta recusada (${e.code || "ERRO_NA_LEASE_DE_VEREDITO"}): ${e.message}` });
+        }
+      }
       break;
     } catch (e) {
       const codigo = e.code || "ERRO_NA_TRANSICAO";

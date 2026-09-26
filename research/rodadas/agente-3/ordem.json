@@ -1,24 +1,18 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-26T00:34:16.475Z",
-  "token": "aa26806b-e00c-4b58-ba9f-48e3edf1c677",
+  "servida_em": "2026-09-26T00:43:05.782Z",
+  "token": "62cebdac-f222-4819-940c-43968a27d9c1",
   "ordem": {
-    "tarefa": "T-209",
-    "titulo": "instalar no despertar.js vivo o delta de T-208 (lease de veredito nasce com quem abre em_revisao) e o residual R2 de T-202 (dominio de nomearSubator), com teste e DESPERTAR.md secao 2 (OP-792)",
+    "tarefa": "T-080",
+    "titulo": "obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastr",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-209",
+    "pasta": "research/tarefas/T-080",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
-      {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
       {
         "id": "OP-784",
         "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
@@ -29,12 +23,6 @@
         "id": "OP-785",
         "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
         "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -62,25 +50,14 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-791",
-        "arquivo": "research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md",
-        "titulo": "T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-793",
         "arquivo": "research/oportunidades/OP-793-faixa-7-do-despertar-nao-reserva-o-parecer-rc-t-203-servido-.md",
         "titulo": "faixa 7 do despertar nao reserva o parecer: RC-T-203 servido a agente-4 com --reservar e resolvido por agente-2 no mesmo minuto, com leituras opostas da mesma porta",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "a04dd1d1-fbff-48cf-9abe-d6915c438ecc",
-    "lease_veredito_expira_em": "2026-09-26T01:34:16.470Z"
+    "lease_veredito_token": "38d055a2-b2cc-4c9b-b51b-94e3fce64bce",
+    "lease_veredito_expira_em": "2026-09-26T01:43:05.773Z"
   },
-  "recusadas": [
-    {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
-    }
-  ]
+  "recusadas": []
 }

@@ -1,13 +1,23 @@
 ---
-id: bundle:032f6a10-cf8c-40a4-a122-39f53d2e124e:outbox
+id: bundle:33574442-2448-4787-a226-46b2d25325f5:outbox
 tipo_documento: operacao.manifesto_contexto
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:032f6a10-cf8c-40a4-a122-39f53d2e124e
+gerado_por: agente-cientifico
+bundle_id: bundle:33574442-2448-4787-a226-46b2d25325f5
 ---
 
 # Outbox permitida
 
+> Grave cada saida em `<pasta-da-tarefa>/outbox/<caminho-listado>`. Esta pasta `bundle/outbox/` e uma copia congelada somente para leitura; escrever nela nao entrega o artefato.
+
 - resultado.md
+- codigo/*.cpp (opcional)
+- codigo/*.js (opcional)
+- codigo/*.py (opcional)
+- codigo/*.sh (opcional)
 - propostas.md (opcional)
+- tabelas/*.csv (opcional)
+- tabelas/*.json (opcional)
+- tabelas/*.tsv (opcional)
+- tabelas/*.txt (opcional)

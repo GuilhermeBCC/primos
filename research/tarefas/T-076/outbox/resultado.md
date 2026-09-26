@@ -364,7 +364,7 @@ coisas parecem opostas e **não são**, porque não são a mesma proposição:
   `[LIDO — nos três, pela busca de RC-T-076 achado 1: 4 linhas, todas sobre "determinado por
   tamanho", nenhuma sobre o quociente; em pesquisa/estado.md reconferido na volta de
   2026-09-26 por busca-literal.js, 0 ocorrências de quocient/dividid/por tamanho/tamanho da
-  orbita, com controle positivo]`. `LOG.md` (900.264 B `[relato: instruções da montagem de 2026-08-20 e RC-T-076 achado 1; tamanho não remedido nesta volta, o arquivo não existe mais em fontes-legadas/]`) não estava no bundle e não foi lido, e
+  orbita, com controle positivo]`. `LOG.md` (900.264 B `[relato: instruções da montagem de 2026-08-20 e RC-T-076 achado 1; tamanho não remedido nesta volta; segundo o evento 000016, o arquivo não existe mais em fontes-legadas/]`) não estava no bundle e não foi lido, e
   o restante do lab não foi lido: sobre o lab inteiro esta entrega não afirma nada.
 
 Portanto: **não há divergência a explicar, e eu não afirmo que o objeto vizinho se comporta
@@ -715,3 +715,35 @@ console.log("  das 18 assinaturas e multiplo racional de outra, e nao que D3 nao
 console.log("");
 console.log("[ESTADO_FINAL] falhas_de_ground_truth=" + falhas.length + (falhas.length ? " -> " + falhas.join("; ") : ""));
 ```
+
+## 12. Errata datada — volta de 2026-09-26 (conserto de OP-257)
+
+Executor `agente-2`, bundle `bundle:4bc8bc80-256e-4376-a48b-b873e40463d7`, escopo = evento
+000016 (reescopo do diretor). As secções 0–11 acima são a entrega de 2026-08-20 e continuam
+referindo-se ao bundle `bce86169`; nenhuma medição, tabela, `sha256`, comando ou conclusão
+delas mudou.
+
+O que mudou, e só isto (secção 7):
+
+1. a frase *"O vizinho nunca testou o quociente."* (antiga linha 358) foi recuada para os três
+   arquivos do lab vizinho congelados no bundle `bce86169`, com marcador de profundidade de
+   leitura ao lado, e com a declaração explícita de que `LOG.md` e o restante do lab não
+   foram lidos e de que esta entrega não afirma nada sobre o lab inteiro;
+2. a citação do red team no parágrafo de abertura da secção 7 ganhou marcadores `[LIDO — ...]`
+   (as duas validações: docstring e resultado transcritos nas instruções da montagem;
+   `LOG.md:959`: só a linha citada verbatim), e o primeiro item passou a dizer *"nas fontes
+   acima"*, restringindo o escopo da refutação atribuída ao vizinho.
+
+Verificação no arquivo final, pelo critério de morte de `OP-257`:
+`node research/ferramentas/busca-literal.js buscar` com as consultas `nunca testou`,
+`não trata`, `nao trata`, `não cita`, `nao cita`, `não cobre`, `nao cobre`, `o vizinho não`,
+`o vizinho nao`, `O vizinho não`, `O vizinho nao`, `O vizinho nunca`, sobre este arquivo e
+sobre a cópia congelada `bundle/arquivos/research/tarefas/T-076/outbox/resultado.md`, com
+controle positivo `O vizinho nunca testou` na cópia congelada: **0 hits neste arquivo**, 2 hits
+na cópia congelada (linha 358, controle passou). A varredura foi feita antes de esta secção
+12 existir; esta secção cita as consultas entre crases e as reencontraria se fosse rodada de
+novo sobre o arquivo inteiro — o denominador da contagem são as secções 0–11.
+
+Achados 2 (`maior`) e 3 (`menor`) de `RC-T-076` **não** foram tocados nesta volta: são
+opcionais no escopo do evento 000016 e pedem reescrita de escopo em A1/A2 e na secção 5.5,
+o que não é recuo de uma linha.

@@ -756,3 +756,16 @@ esta seção é de `agente-4`.
 - **`OP-313`** (aceita) não foi movida: cabe ao integrador;
 - **a estrutura abstrata deste resultado se aplica a outra frente?** Não — é conferência de
   coerência de um documento específico, sem estrutura transferível.
+
+### 13.7 A reentrega não passou no portão — e por isso a tarefa bloqueia
+
+A frase da §13.4 *"esta rodada entrega em vez de bloquear"* valia para a **contagem**. A
+transição `executando → resultado_entregue` foi recusada por outro motivo:
+`[CODIGO_SEM_INTERFACE] varredura.js: artefato outbox/codigo precisa exportar a interface
+reutilizavel.` O portão roda cheio porque nenhum evento desta tarefa grava fotografia de
+`outbox/codigo` (`grep -l '^outbox_codigo_sha256:' eventos/*.md | wc -l` → `0` de `22`), e
+os dois `resultado_entregue` anteriores (`000007`, `000015`) são anteriores a essa gravação.
+Reescrever `varredura.js` para satisfazê-lo trocaria o `sha256` de um artefato publicado da
+rodada 1, que o reescopo do evento 000010 manda preservar. O achado foi registrado em
+`OP-798` (segundo caso do resíduo que `OP-773` registra para `T-092`), e a tarefa vai para
+`bloqueada` citando-o. A conferência das §13.1–§13.5 fica escrita e vale para quem retomar.

@@ -1,36 +1,36 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-26T00:42:59.876Z",
-  "token": "36810f6c-ff59-4a97-8392-61bf53383696",
+  "servida_em": "2026-09-26T00:44:43.629Z",
+  "token": "1c75945b-5c53-42d4-8935-7115ba11dac3",
   "ordem": {
-    "tarefa": "T-076",
+    "tarefa": "T-104",
     "lab": null,
-    "titulo": "decompor ou reescopar T-076, bloqueada por OP-420 (encerrada) com OP-257 ainda aceita",
+    "titulo": "decompor ou reescopar T-104, bloqueada por OP-434 (encerrada) com OP-376 ainda aceita",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-076",
+    "pasta": "research/tarefas/T-104",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "oportunidade": "OP-420",
+    "oportunidade": "OP-434",
     "estado_da_oportunidade": "encerrada",
     "bloqueio_caiu": false,
     "causas_anteriores_abertas": [],
     "causas_anteriores_vivas": [
       {
-        "id": "OP-257",
+        "id": "OP-376",
         "estado": "aceita"
       }
     ],
     "pareceres_bloqueantes": [],
     "pareceres_sem_critico_elegivel": [],
     "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-420 esta encerrada, mas OP-257 (aceita), causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar",
+    "porque": "OP-434 esta encerrada, mas OP-376 (aceita), causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar",
     "ator": "agente-1"
   },
   "recusadas": [
     {
       "id": "T-080",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+      "motivo": "veredito em curso por agente-3 ate 2026-09-26T01:43:05.773Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155",
@@ -70,7 +70,11 @@
     },
     {
       "id": "T-066",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao; aguarda executor ou outro ator"
+      "motivo": "montagem em curso por agente-4 desde 2026-09-26T00:43:28.841Z; agente-1 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
+    },
+    {
+      "id": "T-076",
+      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_bloqueio_merito; aguarda executor ou outro ator"
     },
     {
       "id": "T-072",

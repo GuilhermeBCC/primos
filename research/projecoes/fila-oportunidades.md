@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 793.
+Total: 794.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -36,6 +36,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-793 | `defeito` | aberta | — | T-203 (faixa 7, agente-4, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-793-faixa-7-do-despertar-nao-reserva-o-parecer-rc-t-203-servido-]] |
 | OP-794 | `defeito` | aberta | — | T-207, proposta 1 do executor (manifesto-montagem.md, bloco PREMISSA), confirmada por agente-1 como revisor-critico em 2026-09-25 | 2026-09-25 | [[research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-]] |
 | OP-795 | `defeito` | aberta | — | Z-088 (zeladoria, agente-2, 2026-09-25); T-209 | 2026-09-25 | [[research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad]] |
+| OP-796 | `defeito` | aberta | — | RC-T-209 achados 2 e 3 | 2026-09-25 | [[research/oportunidades/OP-796-propriedade-dominio-js-de-t-202-imprime-comando-fixo-t202-us]] |
 
 ## Aceitas
 

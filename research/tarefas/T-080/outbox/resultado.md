@@ -60,13 +60,15 @@ sustentam se separa em cinco componentes, e a separação é o resultado desta t
 | 2 | uma **demonstração escrita** dessa assintótica em `[Erd79]` | **NÃO** | a p. 77 diz `It is easy to see that`; o próprio Xylouris registra a ausência |
 | 3 | o coeficiente explícito `log(n^n/(m^m(n−m)^{n−m}))` da forma `(10)` | **NÃO como grafia; SIM como conteúdo** | é a redução por Stirling do item 1 — medida na §3, desvio `< 10⁻⁶` |
 | 4 | a constante `log 4 = 2 log 2` do caso central, **com demonstração escrita** | **SIM** (com a ressalva de faixa da §4.2) | `[Erd73]` Satz `(1)`/`(2)`, pp. 53-54, extrato §3 |
-| 5 | a extensão a `Ω` — primos **com multiplicidade**, que é a grandeza do item 7 | **NÃO, em nenhum dos dois** | §5 |
+| 5 | a extensão a `Ω` — primos **com multiplicidade**, que é a grandeza do item 7 | **NÃO em `[Erd73]`** `[LIDO — texto integral, pp. 53-56]`; **não medido em `[Erd79]`** `[LIDO — p. 77 e p. 80, 2 de 10 páginas; pp. 71-76, 78 e 79 não lidas]` | §5, item por documento: ausência **medida** em `[Erd73]`, ausência **não medida** em `[Erd79]` |
 
 **Portanto, em uma frase:** o *enunciado* atribuído a Erdős está na fonte primária, na letra
 dele, assinado e datado; a *demonstração* de 1979 não está, e Xylouris diz isso; a constante
 `2 log 2` do caso central está em 1973 **com** demonstração; e a grandeza do item 7 (`Ω`, não
-`ω`) **não está em nenhum dos dois** — ela continua repousando na ponte de Kummer que `T-059`
-construiu, que é trabalho do projeto e não de Erdős.
+`ω`) **não está em `[Erd73]`**, lido integralmente, **nem na p. 77 de `[Erd79]`**; o corpo
+integral de `[Erd79]` não foi lido, e ali a ausência é **não medida** (§5) — a grandeza
+continua repousando na ponte de Kummer que `T-059` construiu, que é trabalho do projeto e não
+de Erdős.
 
 **A anotação que se pode escrever hoje mudou.** Antes de T-080 o teto era
 *"atribuído a Erdős por Xylouris, fonte primária não verificada"* (`T-059` §2.1). Depois desta
@@ -514,8 +516,9 @@ medição desta tarefa sustenta — nem mais nem menos — é:
 > registra explicitamente a ausência da prova em Erdős. O caso central, com a constante
 > `log 4 = 2 log 2`, é demonstrado em **P. Erdős**, *Über die Anzahl der Primfaktoren von
 > (n k)*, Arch. Math. (Basel) **24** (1973), 53-56, Satz (1)/(2). **A passagem de `ω` para
-> `Ω` (primos com multiplicidade), que é a grandeza deste item, não está em nenhuma das duas
-> fontes primárias**: ela é o lema de Kummer, executado em `T-059` §3. Fontes primárias
+> `Ω` (primos com multiplicidade), que é a grandeza deste item, não está em `[Erd73]`, lido
+> integralmente, nem na p. 77 de `[Erd79]`; o corpo integral de `[Erd79]` não foi lido**: ela
+> é o lema de Kummer, executado em `T-059` §3. Fontes primárias
 > obtidas e lidas em 2026-08-20 (`T-080`); `sha256` dos PDFs em
 > `research/tarefas/T-080/fontes-externas/`.
 
@@ -669,28 +672,26 @@ declara para ela: `[Erd73]` com corpo integral lido mais medição mecânica sob
 grafia não confiável neste OCR; Xylouris 2007 com os blocos lidos enunciando para `ω` e corpo
 integral não lido. **Ausência medida** em um, **ausência não medida** nos outros dois.
 
-**O comando local que verificou que a frase forte residual saiu**, rodado nesta pasta em
-2026-08-25 sobre o arquivo já editado:
+**O comando local que verifica que a frase forte residual saiu.** *Parágrafo reescrito na
+rodada 3 (`agente-4`, sob `OP-397`; ver §14); a forma da rodada 2 está no histórico git deste
+arquivo e na cópia congelada do bundle da rodada 3.* A rodada 2 publicou um `grep` sobre o
+arquivo inteiro, rodado antes de esta §13 ser anexada; como a §13 cita a frase removida e o
+próprio comando, a reexecução verbatim sobre o arquivo entregue devolvia 2 linhas com `exit=0`
+e o contra-controle devolvia 3, não "nenhuma linha" e 0 (medição do achado 2 do parecer de
+mérito da rodada 2). A forma abaixo mede só o objeto da verificação — as §§0-12 —, cortando o
+arquivo no cabeçalho da §13, de modo que a citação e o comando desta seção não entram na busca:
 
-    grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia" outbox/resultado.md
+    awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia"
 
-**Saída: nenhuma linha, `exit=1`.** O contra-controle `grep -c "Nenhum dos" outbox/resultado.md`
-devolve **0** — a grafia da afirmação de ausência coletiva não sobrevive em nenhuma variante no
-arquivo. Ambos são leitura mecânica sobre o texto do resultado, não sobre fonte externa.
+**Saída sobre o arquivo final da rodada 3: nenhuma linha, `grep` com `exit=1`.** Contra-controle
+`awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -c "Nenhum dos"` devolve **0**.
+Controle de que o corte não esvazia a busca: no mesmo recorte, `grep -c "^## 12\."` devolve
+**1** e `grep -c "^## 13\."` devolve **0** — o recorte contém as §§0-12 e para exatamente na
+§13. Os três foram reexecutados verbatim, da pasta `research/tarefas/T-080/`, depois da última
+edição deste arquivo na rodada 3.
 
 **O que foi preservado por instrução explícita, e conferi que está intacto:** a §8 inteira
 (cuja grafia diz "não está em nenhuma das **duas fontes primárias**", que o parecer declara
 sustentada por `[Erd73]` mais a p. 77) e o componente 5 da tabela da §1 ("**NÃO, em nenhum dos
 dois**"). O parecer registra, no *Alcance* do achado 1, que a extensão indevida estava na frase
-da §5 e **não é herdada rio abaixo**; consertada aquela frase, nada mais muda. É o que fiz.
-
-**O que esta rodada não decide.** Não julgo nem resolvo `RC-T-080` — o parecer é bloqueante, é
-de `agente-3`, e o executor não resolve o próprio parecer. **Solicito a resolução de `RC-T-080`
-pelo fluxo**, pelo ator que tiver a ordem de julgamento: o achado 1 está endereçado por recuo
-de texto, como o próprio parecer propôs ("é uma frase, não um experimento"), e os achados 2 a 5
-seguem abertos e fora do escopo desta rodada por instrução vinculante. `OP-278` carrega o mesmo
-achado 1 e é a rota pela qual ele volta à fila, se quem julgar entender que o recuo não basta.
-
-**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: a edição
-pré-registrada pelo reescopo foi feita e verificada por comando local. Não é hipótese provada,
-não promove nada, e `C-093` continua 🟡.
+da §5 e **não é herdada rio 

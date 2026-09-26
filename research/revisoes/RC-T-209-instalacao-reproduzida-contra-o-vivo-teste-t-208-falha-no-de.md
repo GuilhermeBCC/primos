@@ -108,6 +108,6 @@ nao desfaz a transicao.
 ## Oportunidades
 
 - achado 2 (rotulo fixo de `comando` em `propriedade-dominio.js` de T-202) e achado 3 (oraculo do fuzz
-  diverge do codigo em `sub` nu) registrados como oportunidade de defeito;
+  diverge do codigo em `sub` nu) registrados como oportunidade de defeito: OP-796;
 - `npm test` sai 1 com fail 0 sempre que outro ator regenera projecao durante a suite — conhecido e
   nomeado pelo proprio run.js; nao registrado de novo.

@@ -1,34 +1,49 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-09-26T00:26:14.146Z",
-  "token": "9f87b118-98ca-43d3-8c25-aeaa6183d40c",
+  "servida_em": "2026-09-26T00:26:52.276Z",
+  "token": "7435e317-d2f3-4940-a683-1cbed16ab2e2",
   "ordem": {
-    "tarefa": "T-209",
-    "titulo": "instalar no despertar.js vivo o delta de T-208 (lease de veredito nasce com quem abre em_revisao) e o residual R2 de T-202 (dominio de nomearSubator), com teste e DESPERTAR.md secao 2 (OP-792)",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/tarefas/T-209",
-    "estado_atual": "criada",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "tarefa": "T-080",
+    "lab": null,
+    "titulo": "gerar subator para T-080, sem ator elegivel em 'montando_contexto'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-080",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-2, agente-3 estao barrados por separacao em 'montando_contexto' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-v --tarefa T-080 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-v",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-793",
-        "arquivo": "research/oportunidades/OP-793-faixa-7-do-despertar-nao-reserva-o-parecer-rc-t-203-servido-.md",
-        "titulo": "faixa 7 do despertar nao reserva o parecer: RC-T-203 servido a agente-4 com --reservar e resolvido por agente-2 no mesmo minuto, com leituras opostas da mesma porta",
+        "id": "OP-789",
+        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
+        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
+        "id": "OP-794",
+        "arquivo": "research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-.md",
+        "titulo": "c5_frobenius_verify.js, citado pela celula canonica de C-074 no REGISTRY, nao esta em fontes-legadas/ e as copias congeladas em bundles de tarefas concluidas (T-075, T-095) nao passam pelo portao de propriedade",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-784",
+        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
+        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "id": "OP-785",
+        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
+        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-787",
+        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
+        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -36,29 +51,8 @@
         "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
         "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-789",
-        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
-        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-790",
-        "arquivo": "research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit.md",
-        "titulo": "T-208: abertura de em_revisao e aquisicao da lease de veredito nao sao atomicas",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-791",
-        "arquivo": "research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md",
-        "titulo": "T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_zeladoria_token": "b02ad040-32b3-4b7f-866d-4fc426ec789f",
-    "lease_zeladoria_expira_em": "2026-09-26T01:26:14.141Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token b02ad040-32b3-4b7f-866d-4fc426ec789f"
+    ]
   },
   "recusadas": [
     {
@@ -110,12 +104,12 @@
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     },
     {
-      "id": "T-080",
-      "motivo": "montagem em curso por agente-4 desde 2026-09-26T00:25:36.881Z; agente-2 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
+      "id": "T-209",
+      "motivo": "montagem em curso por agente-4 desde 2026-09-26T00:26:24.658Z; agente-2 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     },
     {
-      "id": "T-066",
-      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao, ator_bloqueio_merito; aguarda executor ou outro ator"
+      "id": "T-080",
+      "motivo": "agente-2, agente-3 foram barrados por separacao em 'montando_contexto': sem ator elegivel (esgotamento)"
     }
   ]
 }

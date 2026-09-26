@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-09-25
 "use strict";
 
 // Converte oportunidade em tarefa. E a peca que faltava para o ciclo fechar sozinho: antes
@@ -338,6 +338,33 @@ function conferirOrcamento(op, options = {}) {
 
 // A criacao e um ato separado da triagem, e de proposito: `planejar` inspeciona sem mexer,
 // `criar` mexe. Selecionar e agir sao coisas diferentes em todo este fluxo.
+// OP-754 (T-206): objetivo gravado em tarefa.md a partir da oportunidade.
+//
+// Ate LIMITE_OBJETIVO caracteres (contados depois de juntar as linhas com espaco), o texto sai
+// IDENTICO ao que `.slice(0, 400)` produzia — quem esta abaixo do limite nao muda nada.
+// Acima dele, o corte para numa fronteira de palavra e acrescenta uma marca visivel que diz
+// quanto ficou e onde esta o resto. A fronteira e o ultimo espaco em branco ate a posicao
+// LIMITE_OBJETIVO (inclusive, para que um espaco exatamente ali corte em 400); sem nenhum
+// espaco ate la, avanca ate o primeiro espaco depois do limite; sem espaco nenhum, nao corta
+// — preferir texto inteiro a quebrar uma palavra, que e o que a tarefa proibe.
+// A marca nao contem quebra de linha nem "##", para nao tocar o parse de `## Objetivo` em
+// tarefas.js.
+const LIMITE_OBJETIVO = 400;
+function objetivoDaOportunidade(op, limite = LIMITE_OBJETIVO) {
+  const texto = String(op.oportunidade || op.titulo).split(/\r?\n/).join(" ");
+  if (texto.length <= limite) return texto;
+  let fim = -1;
+  for (let i = limite; i > 0; i -= 1) if (/\s/.test(texto[i])) { fim = i; break; }
+  if (fim === -1) {
+    const depois = texto.slice(limite).search(/\s/);
+    if (depois === -1) return texto;
+    fim = limite + depois;
+  }
+  const mantido = texto.slice(0, fim).trimEnd();
+  const onde = op.caminho ? "; texto integral em " + op.caminho + ", secao Oportunidade" : "";
+  return mantido + " [… cortado pelo planejador: " + mantido.length + " de " + texto.length + " caracteres" + onde + "]";
+}
+
 async function criar(op, options) {
   const root = options.root || RAIZ_TAREFAS;
   // Z-060: `planejar()` exigia `--ator` e o descartava — nenhum registro nomeava quem triou, e a
@@ -368,7 +395,9 @@ async function criar(op, options) {
     // executor, e quem a pegasse bloquearia por falta de autoridade — mais uma rodada
     // queimada pelo mesmo motivo de OP-017. A oportunidade pode declarar `papel:`.
     role: options.papel || op.papel || "agente-cientifico",
-    objective: (op.oportunidade || op.titulo).split(/\r?\n/).join(" ").slice(0, 400),
+    // OP-754 (T-206): o corte era `.slice(0, 400)` cego — parava no meio da palavra e sem
+    // marca, e o executor nao sabia que havia mais texto (T-179 terminava em "a pa").
+    objective: objetivoDaOportunidade(op),
     instructions: instrucoes,
     // O criterio ja vai no texto das instrucoes; aqui vai tambem como CAMPO, porque e assim
     // que a guarda de createTask e a retrospectiva o leem sem parsear prosa.
@@ -452,4 +481,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PLANEJAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { conferirOrcamento, exigeOrcamento, CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDaOportunidade, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };
+module.exports = { LIMITE_OBJETIVO, objetivoDaOportunidade, conferirOrcamento, exigeOrcamento, CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDaOportunidade, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };

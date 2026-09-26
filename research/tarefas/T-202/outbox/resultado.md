@@ -9,7 +9,7 @@ criado_em: 2026-09-25
 atualizado_em: 2026-09-25
 ---
 
-# T-202 — resultado: a guarda de `--tarefa` passa a aceitar exatamente a forma que `nomearSubator` cunha (OP-767)
+# T-202 — resultado: todo nome cunhado no domínio declarado passa pela guarda de `--tarefa` (OP-767)
 
 **Estado de execucao: `passou`**, no sentido estrito do papel: o teste de fixture que reproduz
 OP-767 falhou contra o `despertar.js` do bundle com a recusa exata do criterio de morte, e passa
@@ -183,6 +183,12 @@ Nota de digest: `115a8451e8213cc882d2b295930f4b4e3359f2b2a886f60ad4e8b4b66b8087e
 de `despertar.js` antes (bundle); depois do conserto, `sha256sum research/ferramentas/despertar.js`
 da `62cbd246e9f7020e277a2f58431700654043123f08b73424dc66eb8d65142b39` e o do teste
 `fcdd6dccf25d71846bb37c135e6619c32f33f8b6795d6b8f00f858c14d5c4479` (bytes brutos do disco).
+
+## Errata de linguagem após devolução `000022`
+
+O título anterior dizia que a guarda aceita **exatamente** a forma cunhada pelo alocador. A devolução demonstrou que isso afirma uma igualdade de linguagens que a entrega não mediu. Reproduzi com `T202_USE_COPY=1 node -r ./research/tarefas/T-202/outbox/codigo/usar-copia.js -e <sonda>`: `nomearSubator("research/tarefas/nao-existe", "agente-1")` devolveu `sub-agente-1-a`, aceito pela guarda; `ehNomeDeSubator("Sub-agente-1-a")` também devolveu `true`, embora esse não seja o nome cunhado para `agente-1`. A saída foi `{"cunhado":"sub-agente-1-a","aceito":true,"varianteAceita":true,"varianteCunhada":false}`.
+
+O título agora afirma somente a direção sustentada: todo nome cunhado **no domínio declarado** passa pela guarda. A própria entrega já registra que ator comum continua recusado e que não há bijeção. Nenhum código, teste, tabela congelada ou log foi alterado nesta correção textual; os resultados anteriores permanecem como medições de seus respectivos instantes.
 
 ## Oportunidades trazidas pela ordem
 

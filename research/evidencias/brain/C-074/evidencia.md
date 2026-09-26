@@ -72,6 +72,18 @@ registra *"Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos"*. É a 
 sustenta a afirmação para todo `p ≡ 1 mod 4`. **Limite declarado:** o script citado não foi
 reexecutado por este dossiê, e os 147 primos não foram reconferidos aqui.
 
+**Ressalva sobre o script citado (`T-207`, 2026-09-25).** Na leitura registrada em `OP-675`
+(feita em `2026-09-08 12:58:36` UTC e **não reconferida por este dossiê**), o cabeçalho de
+`c5_frobenius_verify.js` declara
+`c₅: VERIFY T₅ = Σ_{x ∈ F_p\{0,1}} χ(x) × a_x² + (p-3)` — uma verificação de `c₅`, quantidade que
+`Escopo` deixa fora deste claim; o trecho lido não menciona `c₄`. A transcrição da célula legada, em `Evidência registrada no
+legado`, fica como está: o que esta ressalva registra é que a perna (1) é a declaração do legado
+de que EPS1981 foi reproduzido, apontada para um arquivo cujo cabeçalho nomeia outra quantidade.
+O que o script efetivamente computa não foi medido aqui; ele não é origem declarada em
+`fontes-legadas/` (montagem de `T-207`) e não foi lido nem reexecutado por este dossiê. A
+ressalva não muda `rigor`, `estado_epistemico`, `originalidade` nem a fase, e não toca a perna
+(2), que é independente da (1).
+
 **(2) Evidência computacional própria — `T-095`, concluída, R2.** Contagem exata de `c₄(P_p)`
 por implementação escrita neste repositório, em 39 primos `p ≤ 409`, com o sistema ajustado em
 aritmética racional exata:

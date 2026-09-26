@@ -1,7 +1,7 @@
 {
   "ator": "codex-ator-c",
-  "servida_em": "2026-09-25T12:42:36.702Z",
-  "token": "194c7646-700c-4890-a64c-5db7f6a07ccd",
+  "servida_em": "2026-09-25T12:49:28.938Z",
+  "token": "a9137d74-99c4-473d-abfa-4e528f74a11a",
   "ordem": {
     "tarefa": "T-202",
     "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
@@ -56,8 +56,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "6b957748-1a76-41cf-9686-d1f76c4c0224",
-    "lease_veredito_expira_em": "2026-09-25T13:42:36.697Z"
+    "lease_veredito_token": "4d7cc162-339e-4623-a6b2-4af19a7df44a",
+    "lease_veredito_expira_em": "2026-09-25T13:49:28.932Z"
   },
   "recusadas": []
 }

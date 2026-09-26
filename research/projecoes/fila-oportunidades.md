@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 791.
+Total: 792.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -35,6 +35,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-791 | `defeito` | aberta | — | T-203 (parecer de merito de agente-2) | 2026-09-25 | [[research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma]] |
 | OP-792 | `defeito` | aberta | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
 | OP-793 | `defeito` | aberta | — | T-203 (faixa 7, agente-4, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-793-faixa-7-do-despertar-nao-reserva-o-parecer-rc-t-203-servido-]] |
+| OP-794 | `defeito` | aberta | — | T-207, proposta 1 do executor (manifesto-montagem.md, bloco PREMISSA), confirmada por agente-1 como revisor-critico em 2026-09-25 | 2026-09-25 | [[research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-]] |
 
 ## Aceitas
 

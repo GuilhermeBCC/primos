@@ -1,20 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-09-25T12:44:29.101Z",
-  "reserva_pendente": {
-    "tarefa": "T-207",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-09-25T13:14:29.101Z"
-  },
+  "servida_em": "2026-09-25T12:45:44.282Z",
+  "token": "fccbd504-4d68-4e4c-be81-6db3f7924045",
   "ordem": {
     "tarefa": "T-207",
     "titulo": "ressalva no dossie de C-074: c5_frobenius_verify.js e perna de c4 na celula legada, e o cabecalho do script declara c5 (OP-769)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-207",
-    "estado_atual": "resultado_entregue",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "estado_atual": "em_revisao",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -64,18 +60,16 @@
         "arquivo": "research/oportunidades/OP-793-faixa-7-do-despertar-nao-reserva-o-parecer-rc-t-203-servido-.md",
         "titulo": "faixa 7 do despertar nao reserva o parecer: RC-T-203 servido a agente-4 com --reservar e resolvido por agente-2 no mesmo minuto, com leituras opostas da mesma porta",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-794",
+        "arquivo": "research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-.md",
+        "titulo": "c5_frobenius_verify.js, citado pela celula canonica de C-074 no REGISTRY, nao esta em fontes-legadas/ e as copias congeladas em bundles de tarefas concluidas (T-075, T-095) nao passam pelo portao de propriedade",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-207/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-207 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "e9916c45-7fa4-4487-bed2-44050dc408c3",
+    "lease_veredito_expira_em": "2026-09-25T13:45:44.269Z"
   },
-  "recusadas": [
-    {
-      "id": "T-207",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-207/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-207 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

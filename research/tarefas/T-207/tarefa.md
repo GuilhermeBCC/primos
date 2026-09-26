@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-207
-estado_operacional: resultado_entregue
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: falha se, depois da edicao, a secao `Evidencias` ainda apresentar `c5_frobenius_verify.js` como verificacao de c4 sem qualificar a divergencia do cabecalho, ou se a transcricao historica da celula legada for apagada ou alterada, ou se o cabecalho lido nao declarar c5 (entao a premissa cai e a tarefa registra isso).
 criado_em: 2026-09-25T01:45:49.587Z
-atualizado_em: 2026-09-25T12:43:18.429Z
+atualizado_em: 2026-09-25T12:56:30.599Z
 ---
 
 # T-207 — ressalva no dossie de C-074: c5_frobenius_verify.js e perna de c4 na celula legada, e o cabecalho do script declara c5 (OP-769)

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: encerrada
 origem: T-179 (montagem por agente-1)
 papel_alvo: diretor
 criado_em: 2026-09-17
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-754 — objetivo de tarefa.md e truncado a meio de palavra: T-179 corta o enunciado falseavel em 'a pa', a ferramenta que gerou a tarefa perde o resto da medicao

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-202
 ator: codex-ator-d
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-202
 criado_em: 2026-09-25T09:38:01-03:00
-atualizado_em: 2026-09-25T09:38:01-03:00
+atualizado_em: 2026-09-25T09:47:33-03:00
 ---
 
 # RC-T-202-r4 — Reentrega fecha contraexemplos mas titulo ainda diz exatamente

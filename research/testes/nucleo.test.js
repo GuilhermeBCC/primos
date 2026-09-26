@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-14
+// atualizado_em: 2026-09-23
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -27,6 +27,19 @@ const { dataLocal } = require("../ferramentas/metadata");
 const { writeQueue } = require("../ferramentas/oportunidades");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
+// T-186: `propriedade.js` exige `origem_legada` e `hash_legado` em toda fase. Fixture que monta
+// manifesto de propriedade para exercitar OUTRA regra grava uma origem legada real e declara o
+// hash dela — senao o manifesto da fixture reprova no portao e o teste so passa porque filtra
+// as issues por texto (medido em RES-T-186, sonda-fixtures-nucleo.js).
+const ORIGEM_FIXTURE = "fontes-legadas/fixture-origem.md";
+function origemLegadaDeFixture(root) {
+  const alvo = path.join(root, ...ORIGEM_FIXTURE.split("/"));
+  fs.mkdirSync(path.dirname(alvo), { recursive: true });
+  fs.writeFileSync(alvo, "origem legada de fixture\n", "utf8");
+  const hash = require("node:crypto").createHash("sha256").update(fs.readFileSync(alvo)).digest("hex");
+  return { origem: ORIGEM_FIXTURE, hash };
+}
 
 test("OP-134: a escrita da fila materializa a projecao no mesmo caminho reutilizavel pela criacao", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-op134-"));
@@ -117,6 +130,35 @@ test("manifesto impede duas origens e detecta hash legado alterado", () => {
       "| C-001 | research | research/evidencias/C-001.md | preparada | obsidian/C-001.md | incorreto | 2026-08-04 |",
     ].join("\n"));
     assert.throws(() => validateOwnership(manifest, root), OwnershipError);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("T-186: origem_legada e hash_legado sao obrigatorios em toda fase", () => {
+  // RES-T-136 secao 2.2: o portao so exigia paridade, entao uma linha em qualquer fase podia
+  // largar as DUAS colunas e a proveniencia deixava de ser conferida sem mudar norma nenhuma.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-t186-"));
+  try {
+    fs.mkdirSync(path.join(root, "research"), { recursive: true });
+    fs.writeFileSync(path.join(root, "research", "alvo.md"), "destino\n");
+    const { origem, hash } = origemLegadaDeFixture(root);
+    const fases = [["legado", "obsidian", ""], ["preparada", "obsidian", "research/alvo.md"],
+      ["validada", "obsidian", "research/alvo.md"], ["migrada", "research", "research/alvo.md"]];
+    const manifesto = (fase, origemAtual, destino, o, h) => parseOwnership([
+      "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+      "|---|---|---|---|---|---|---|",
+      `| X-1 | ${origemAtual} | ${destino} | ${fase} | ${o} | ${h} | 2026-09-23 |`,
+    ].join("\n"));
+    for (const [fase, origemAtual, destino] of fases) {
+      // controle positivo: com as duas colunas, e a origem batendo, a linha passa
+      assert.doesNotThrow(() => validateOwnership(manifesto(fase, origemAtual, destino, origem, hash), root), fase);
+      for (const [o, h] of [["", ""], [origem, ""], ["", hash]]) {
+        assert.throws(() => validateOwnership(manifesto(fase, origemAtual, destino, o, h), root),
+          (error) => error instanceof OwnershipError && error.issues.some((i) => i.includes("obrigatorios em toda fase")),
+          `${fase} com origem='${o}' hash='${h ? "..." : ""}' tinha de reprovar`);
+      }
+    }
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -249,13 +291,14 @@ test("validador rejeita classificacoes derivadas declaradas", () => {
 test("isencao da linhagem vale na fase preparada e cai na fase migrada", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-linhagem-"));
   const destino = "research/linhagens/tst/TST-prova.md";
+  const legado = origemLegadaDeFixture(root);
   const manifesto = (fase) => [
     "---", "id: MIG-PROPRIEDADE", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
     "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "",
     "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
     "|---|---|---|---|---|---|---|",
     // origem_atual segue a fase: o legado so deixa de ser autoritativo em `migrada`
-    `| TST-PROVA | ${fase === "migrada" ? "research" : "obsidian"} | ${destino} | ${fase} | | | 2026-08-11 |`,
+    `| TST-PROVA | ${fase === "migrada" ? "research" : "obsidian"} | ${destino} | ${fase} | ${legado.origem} | ${legado.hash} | 2026-08-11 |`,
   ].join("\n");
   const provaSemEstado = [
     "---", "id: TST-PROVA", "tipo_documento: formal.prova", "estado_documental: em_revisao",
@@ -313,7 +356,8 @@ test("data civil usa o fuso do projeto, nao UTC", () => {
 
 test("parecer bloqueante aberto impede a entidade de chegar a migrada", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-parecer-"));
-  const linha = (fase) => `| C-999 | ${fase === "migrada" ? "research" : "obsidian"} | research/evidencias/C-999.md | ${fase} | | | 2026-08-11 |`;
+  const legado = origemLegadaDeFixture(root);
+  const linha = (fase) => `| C-999 | ${fase === "migrada" ? "research" : "obsidian"} | research/evidencias/C-999.md | ${fase} | ${legado.origem} | ${legado.hash} | 2026-08-11 |`;
   const manifesto = (fase) => [
     "---", "id: MIG-PROPRIEDADE", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
     "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "",

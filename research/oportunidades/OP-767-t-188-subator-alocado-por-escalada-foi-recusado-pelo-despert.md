@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: sem_desfecho
 origem: rodada codex-ator-d de T-188: npm run research:despertar -- --ator sub-codex-ator-d-a --tarefa T-188 --reservar retornou --tarefa e exclusivo do subator alocado por uma ordem de esgotamento; sem transicao
 papel_alvo: zelador
 criado_em: 2026-09-23
-atualizado_em: 2026-09-24
+atualizado_em: 2026-09-25
 ---
 
 # OP-767 — T-188: subator alocado por escalada foi recusado pelo despertar com --tarefa

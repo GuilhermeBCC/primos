@@ -1,7 +1,7 @@
 {
   "ator": "codex-ator-d",
-  "servida_em": "2026-09-25T12:36:59.736Z",
-  "token": "a798088d-96e1-4656-be2f-d0491c9a6355",
+  "servida_em": "2026-09-25T12:46:35.072Z",
+  "token": "b43a450e-a9bc-47ba-be69-feaa3e0c8370",
   "ordem": {
     "tarefa": "T-202",
     "titulo": "a guarda de --tarefa do despertar aceita so sub-agente-*, e nomearSubator cunha sub-<pai>-<sufixo> para qualquer pai (OP-767)",
@@ -22,9 +22,15 @@
         "severidade": "menor",
         "ator": "agente-4",
         "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-202-r4-reentrega-fecha-contraexemplos-mas-titulo-ainda-diz-exatamen.md",
+        "severidade": "menor",
+        "ator": "codex-ator-d",
+        "anterior_a_esta_entrega": true
       }
     ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-202-r2-reentrega-de-t-202-o-alocador-ainda-cunha-sub-sub-a-para-pai.md, research/revisoes/RC-T-202-r3-reentrega-de-t-202-fecha-a-contradicao-alocador-guarda-sobra.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-202-r2-reentrega-de-t-202-o-alocador-ainda-cunha-sub-sub-a-para-pai.md, research/revisoes/RC-T-202-r3-reentrega-de-t-202-fecha-a-contradicao-alocador-guarda-sobra.md, research/revisoes/RC-T-202-r4-reentrega-fecha-contraexemplos-mas-titulo-ainda-diz-exatamen.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "codex-ator-d",
     "oportunidades": [
       {

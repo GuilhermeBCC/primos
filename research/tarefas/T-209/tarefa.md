@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-209
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: zelador
 classe: plataforma
 prioridade: 0
 criterio_de_morte: falha se, depois da instalacao e contra os arquivos VIVOS (sem usar-copia.js), o teste de lease-abertura de T-208 instalado em research/testes/ falhar, ou `node research/tarefas/T-202/outbox/codigo/propriedade-dominio.js` sair com violacoes_a ou violacoes_b maior que 0, ou `npm test` ou `npm run research:preflight` falharem onde passavam antes da instalacao, ou o diff do vivo antes -> depois conter linha de codigo fora dos dois hunks declarados (bloco T-208 apos a transicao do --reservar; guarda de pai de nomearSubator de T-202 R2).
 criado_em: 2026-09-26T00:24:36.332Z
-atualizado_em: 2026-09-26T00:38:05.316Z
+atualizado_em: 2026-09-26T00:42:32.716Z
 ---
 
 # T-209 — instalar no despertar.js vivo o delta de T-208 (lease de veredito nasce com quem abre em_revisao) e o residual R2 de T-202 (dominio de nomearSubator), com teste e DESPERTAR.md secao 2 (OP-792)

@@ -9,7 +9,7 @@ ator: agente-1
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-25
 ---
 
 # T-080 — resultado
@@ -694,4 +694,94 @@ edição deste arquivo na rodada 3.
 (cuja grafia diz "não está em nenhuma das **duas fontes primárias**", que o parecer declara
 sustentada por `[Erd73]` mais a p. 77) e o componente 5 da tabela da §1 ("**NÃO, em nenhum dos
 dois**"). O parecer registra, no *Alcance* do achado 1, que a extensão indevida estava na frase
-da §5 e **não é herdada rio 
+da §5 e **não é herdada rio abaixo**; consertada aquela frase, nada mais muda. É o que fiz.
+
+*Nota da rodada 3 (`agente-4`):* o parágrafo acima descreve o arquivo da rodada 2. O parecer de
+mérito da rodada 2 mediu que, depois do recuo da §5, a §8 e o componente 5 da §1 passaram a
+afirmar ausência de `Ω` sem marcador sobre `[Erd79]`, apontando para uma §5 que a recusa; as
+duas passagens foram recuadas na rodada 3 sob `OP-396`, e o que mudou está na §14.
+
+**O que esta rodada não decide.** Não julgo nem resolvo `RC-T-080` — o parecer é bloqueante, é
+de `agente-3`, e o executor não resolve o próprio parecer. **Solicito a resolução de `RC-T-080`
+pelo fluxo**, pelo ator que tiver a ordem de julgamento: o achado 1 está endereçado por recuo
+de texto, como o próprio parecer propôs ("é uma frase, não um experimento"), e os achados 2 a 5
+seguem abertos e fora do escopo desta rodada por instrução vinculante. `OP-278` carrega o mesmo
+achado 1 e é a rota pela qual ele volta à fila, se quem julgar entender que o recuo não basta.
+
+**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: a edição
+pré-registrada pelo reescopo foi feita e verificada por comando local. Não é hipótese provada,
+não promove nada, e `C-093` continua 🟡.
+
+---
+
+## 14. Rodada 3 — o reescopo do evento 000018, e o que exatamente mudou
+
+Esta seção é da **rodada 3** e foi escrita por `agente-4`, sobre o bundle
+`bundle:33574442-2448-4787-a226-46b2d25325f5`, montado e assinado pelo mesmo ator. O escopo
+vinculante é o motivo do evento 000018 (`agente-2`, diretor): `OP-396` e `OP-397`, e só elas.
+Não reli fonte externa, não rodei experimento, não fiz busca fora do bundle e não alterei
+medição, tabela, `sha256` nem conclusão das §§0-12 além das passagens nomeadas abaixo.
+
+**O que mudou, e é só isto.**
+
+1. **§1, componente 5** (`OP-396`): a célula que dizia ausência de `Ω` "em nenhum dos dois"
+   passou a dizer **NÃO em `[Erd73]`** com o marcador `[LIDO — texto integral, pp. 53-56]` e
+   **não medido em `[Erd79]`** com o marcador `[LIDO — p. 77 e p. 80, 2 de 10 páginas; pp.
+   71-76, 78 e 79 não lidas]`. A coluna *onde, exatamente* continua apontando para a §5, agora
+   para o que a §5 de fato sustenta: ausência **medida** em `[Erd73]`, **não medida** em
+   `[Erd79]`.
+2. **§1, parágrafo "Portanto, em uma frase"** (`OP-396`, extensão declarada): repetia a mesma
+   afirmação da célula, sem marcador, na mesma seção. Não está nomeado no motivo do evento
+   000018, que cita a célula; recuei pela mesma regra, porque deixar a frase intacta manteria na
+   §1 exatamente a afirmação que o conserto retira da tabela. Se quem julgar entender que isto
+   excede o escopo, a forma anterior está na cópia congelada do bundle.
+3. **§8, grafia da anotação** (`OP-396`): a frase sobre a passagem `ω → Ω` passou à forma que
+   o parecer de mérito da rodada 2 propôs como menor conserto — não está em `[Erd73]`, lido
+   integralmente, nem na p. 77 de `[Erd79]`; o corpo integral de `[Erd79]` não foi lido. A
+   frase seguinte, que atribui a ponte a `T-059` §3, não mudou.
+4. **§13, parágrafo da verificação mecânica** (`OP-397`): o comando passou a cortar o arquivo
+   no cabeçalho da §13 antes do `grep`, e a saída publicada é a da reexecução sobre o arquivo
+   final. Não apaguei a verificação (critério de morte de `OP-397`); o parágrafo diz por que a
+   forma anterior não reproduzia.
+5. **§13, nota** apensa ao parágrafo que declarava a §8 e o componente 5 "intactos": registro
+   histórico da rodada 2 não se reescreve, então ganhou nota datada em vez de edição.
+6. **front matter**: `atualizado_em` passou a 2026-09-25.
+
+**O que não mudou, de propósito.** A afirmação sobre `[Erd73]` não foi enfraquecida: ali a
+ausência é medida (corpo integral lido, e a medição mecânica da §5 fica como está). Os achados
+3 e 4 do parecer de mérito da rodada 2 (a atribuição do parecer da rodada 1 a `agente-3` na
+§13, e o `ator: agente-1` singular do front matter) são `menor` e ficam fora do escopo
+vinculante do evento 000018; não os toquei. `OP-278` não pede nova edição, pelo mesmo evento.
+
+**Verificação de `OP-396` — por leitura, que é o que o critério de morte dela pede.** Reli, no
+arquivo final, a célula do componente 5, o parágrafo "Portanto, em uma frase" da §1 e a frase
+`ω → Ω` da §8: nas três, a afirmação sobre `[Erd79]` vem com a profundidade ao lado ("p. 77",
+"corpo integral não foi lido", "não medido"), e a afirmação sobre `[Erd73]` continua forte
+com "lido integralmente". Complemento mecânico, escopado às §§0-12 pelo mesmo corte da §13,
+para que esta seção não case consigo mesma:
+
+    awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -c -E "NÃO, em nenhum dos dois|não está em nenhum dos dois|não está em nenhuma das duas"
+
+devolve **0** sobre o arquivo final. Controle positivo da mesma receita, sobre a cópia
+congelada que antecede esta rodada:
+
+    awk '/^## 13\./{exit} {print}' bundle/arquivos/research/tarefas/T-080/outbox/resultado.md | grep -c -E "NÃO, em nenhum dos dois|não está em nenhum dos dois|não está em nenhuma das duas"
+
+devolve **3** — as linhas 63, 68 e 517 da cópia congelada: a célula do componente 5, o parágrafo "Portanto, em uma frase" e a frase da §8. A mesma receita encontra a forma antiga onde ela existia, então o zero acima
+não é cegueira do instrumento. (A forma antiga da §8 quebra linha entre "nenhuma das duas" e
+"fontes primárias", por isso o padrão para no meio.) Os comandos desta seção e o da §13 foram
+reexecutados verbatim, da pasta `research/tarefas/T-080/`, depois da última edição deste
+arquivo.
+
+**O que esta rodada não decide.** Não julgo nem resolvo parecer, e não promovo nada: `C-093`
+continua 🟡 e a grafia da §8 continua **proposta**. Quem julga se o recuo basta é o
+`revisor-critico` da próxima etapa.
+
+**A estrutura abstrata deste resultado se aplica a outra frente?** Sim, e já está registrada:
+verificação publicada dentro da seção que cita a própria string procurada não reproduz no
+artefato final — vale para qualquer rodada de conserto textual, e é `OP-397`. Não abro
+oportunidade nova.
+
+**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: as duas
+edições pré-registradas pelo reescopo foram feitas e verificadas no arquivo final. Não é
+hipótese provada e não promove nada.

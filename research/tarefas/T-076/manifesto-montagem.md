@@ -18,7 +18,19 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 
 ## Instrucoes
 
-Proposta pelo executor de T-075, confirmada por agente-2. Motivo declarado: `outbox/codigo/verifica.js` bloco 7 mediu A1 — as 29 orbitas colapsam em EXATAMENTE 2 assinaturas depois de dividir por |O|, em 7/7 primos. Tamanho de orbita nao e quantidade aritmetica e mesmo assim divide exato. As 190 que falham o gate e as 7 restantes das 36 nao estao no bundle de T-075 e nao pude medir. CRITERIO DE MORTE: falha se, nas orbitas fora das 29, T_O/|O| assumir mais de 8 assinaturas distintas nos mesmos 7 primos do gate, porque entao o colapso 29 -> 2 e artefato do recorte anti-R-13 e nao estrutura; falha tambem se |O| nao dividir T_O exatamente em alguma orbita fora das 29, porque entao a divisao nao esta definida e a pergunta nao se sustenta. NAO promover claim e nao escrever em obsidian/.
+Nova volta de T-076 (conserto de OP-257). Escopo vinculante: reescopo do diretor no evento 000016 (agente-1, 2026-09-26T00:44:01Z). Motivo integral do evento, citado verbatim:
+
+> Reescopo do diretor. Causas medidas agora: OP-420 encerrada (grep '^estado:' = encerrada; conserto de OP-157 tirou a parede de tarefa_sha256 na reentrada); RC-T-076 resolvida (grep '^estado:' = resolvida) e pareceres_bloqueantes da ordem = []; resta OP-257 (aceita), cujo conserto e o deadlock que a propria triagem de 2026-08-31 nomeou: outbox de tarefa bloqueada so muda numa nova volta, e bloqueada so sai por reescopo. Nao cancelo: a medicao (ramo 1 do criterio de morte disparou, 9 e 16 assinaturas > 8; ramo 2 nao, 0 violacoes) foi reproduzida por RC-T-076 e morreria sem chegar ao rito por uma linha. Escopo da nova volta, e so ele: (1) OP-257 — recuar outbox/resultado.md:358 ('O vizinho nunca testou o quociente', grep -n confirma linha 358, sha256 do arquivo 4db970cf0e77 inalterado desde 2026-08-20) para afirmacao sobre os tres arquivos congelados no bundle, e declarar ao lado a profundidade de leitura; grep -c '[LIDO' na entrega = 0 hoje. O LOG.md de 900.264 B que a frase cobria nao existe mais (find fontes-legadas/labs/sato_tate_vertical_cliques -iname 'LOG*' = 0 de 293 arquivos), entao ler o corpo nao e rota: so o recuo e. Morte do conserto = criterio de OP-257 (zero afirmacoes de ausencia sobre o lab vizinho sem marcador ou alem dos tres arquivos). (2) opcional, sem bloquear: achados 2 (maior) e 3 (menor) de RC-T-076, que seguem sem conserto. NAO remedir nem reinterpretar os numeros da secao de resultado; NAO promover claim. Precedente de forma: T-080 evento 000018.
+
+Entrada a editar: `outbox/resultado.md` vivo da tarefa; a copia congelada em `arquivos/research/tarefas/T-076/outbox/resultado.md` (sha256 4db970cf0e77..., o mesmo que o evento 000016 cita) e o estado anterior, contra o qual a edicao se compara. O parecer que delimita o conserto e `RC-T-076` (estado: resolvida; achado 1 bloqueante e o objeto; achados 2 maior e 3 menor sao opcionais). `OP-257` traz o criterio de morte do conserto.
+
+Os tres arquivos a que a afirmacao deve ser recuada sao os tres congelados no bundle da volta de 2026-08-20 (`validacao_perfil_valores_orbitas_A.py`, `validacao_orbitas_par_misto_MA.py`, `pesquisa/estado.md` do lab `sato_tate_vertical_cliques`). Nesta montagem so `pesquisa/estado.md` entra congelado (via `fontes-legadas/`); as duas validacoes .py nao sao origem declarada em `fontes-legadas/` e ficam em Exclusoes com o motivo — a medicao sobre elas que sustenta o recuo e a de RC-T-076 achado 1 (grep em tres arquivos, 4 linhas, nenhuma sobre o quociente), congelado aqui. O conserto recua redacao; nao pede reler as .py.
+
+Criterios de aceitacao — medir no arquivo final, nao concordar com esta instrucao:
+
+1. OP-257: reler o `outbox/resultado.md` final e varrer as grafias do criterio de morte de OP-257 ("nunca testou", "nao trata", "nao cita", "nao cobre", "o vizinho nao", com e sem acento) com `research/ferramentas/busca-literal.js` e controle positivo (por exemplo a frase original na copia congelada); publicar o comando e a contagem. Toda afirmacao de ausencia sobre `sato_tate_vertical_cliques` que sobrar tem de ter escopo ate os tres arquivos e marcador de profundidade de leitura ao lado.
+2. Nenhuma medicao, tabela, sha256, comando ou conclusao das secoes de resultado muda (evento 000016: NAO remedir nem reinterpretar). Se a edicao tocar algo alem da linha 358 e dos marcadores, declarar e justificar. Achados 2 e 3 de RC-T-076 sao opcionais: se o executor os tocar, declara que o fez e por que.
+3. O executor nao julga nem resolve parecer; nao promove claim; nao escreve em fontes-legadas/.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
@@ -26,9 +38,10 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
 |---|---|---|---|---|
-| SRC-BRAIN-REGISTRY | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |  |
-| SRC-BRAIN-STATE | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |  |
-| SRC-BRAIN-RETRACTIONS | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |  |
+| T-076-resultado | research/tarefas/T-076/outbox/resultado.md | 4db970cf0e776e23390e6dda7b9199cb5acd0b230355c104ca01e69b0b83a391 | artefato a corrigir, congelado antes da nova volta | montando_contexto |
+| RC-T-076 | research/revisoes/RC-T-076-a-afirmacao-de-ausencia-sobre-o-lab-vizinho-nunca-testou-o-q.md | b3e681f0a69d02d799e0a9774d2c3f455074bbac702b375b03477de0d4187c0b | parecer (resolvido) que delimita o menor conserto e mede os tres arquivos |  |
+| OP-257 | research/oportunidades/OP-257-resultado-md-358-de-t-076-afirma-o-vizinho-nunca-testou-o-qu.md | 5fac1738e454d69a71178233503ed1886969f5e6f9ab307c4220ed7a157c1acf | conserto do reescopo e seu criterio de morte |  |
+| STV-ESTADO | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado.md | 640903a2b55f3e82f26833d36961e88c60563b832bcca1890ddebc773ab93227 | um dos tres arquivos a que a afirmacao e recuada (mesmo sha256 da copia de 2026-08-20) |  |
 | research.manifesto | research/MANIFESTO.md | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | perfil normativo e papel |  |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |  |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |  |
@@ -69,6 +82,16 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 
 | caminho | motivo |
 |---|---|
+| fontes-legadas/brain/REGISTRY.md | entidade-nucleo retirada: reescopo textual (evento 000016), nenhuma classificacao de claim sera lida ou refeita |
+| fontes-legadas/brain/.research/STATE.md | entidade-nucleo retirada: reescopo textual, nenhum estado cientifico sera alterado |
+| fontes-legadas/brain/.research/RETRACTIONS.md | entidade-nucleo retirada: reescopo textual, nenhuma retratacao sera julgada |
+| legacy/labs/sato_tate_vertical_cliques/validacoes/validacao_perfil_valores_orbitas_A.py | nao e origem declarada em fontes-legadas/ (ls = No such file); copia congelada em 2026-08-20 preservada no git (commit 5eb9ceee, research/tarefas/T-076/bundle/arquivos/legacy/...); o conserto recua redacao e a medicao sobre o arquivo esta em RC-T-076 achado 1, congelado |
+| legacy/labs/sato_tate_vertical_cliques/validacoes/validacao_orbitas_par_misto_MA.py | idem: nao declarada em fontes-legadas/; copia de 2026-08-20 preservada no git (commit 5eb9ceee); medicao em RC-T-076 achado 1 |
+| legacy/labs/sato_tate_vertical_cliques/LOG.md | nao existe mais (evento 000016: find em fontes-legadas/labs/sato_tate_vertical_cliques -iname 'LOG*' = 0); ler o corpo nao e rota, so o recuo |
+| research/tarefas/T-076/bundle/ (volta de 2026-08-20, bundle:bce86169) | bundle anterior retirado do disco por OUTPUT_EXISTS, preservado no git (commit 5eb9ceee); seu instrucoes.md e o do experimento original, fora do escopo textual desta volta |
+| research/tarefas/T-076/outbox/propostas.md | propostas da volta de 2026-08-20, fora do escopo textual |
+| research/tarefas/T-076/eventos/ | ledger da tarefa; o motivo do evento 000016 que define o escopo esta citado verbatim nas Instrucoes |
+| research/oportunidades/OP-420-*, OP-250-*, OP-157-* | encerradas ou sobre o criterio de morte/pin; evento 000016 declara OP-420 encerrada e nao pede edicao por elas |
 
 ## Referencias nao resolvidas
 

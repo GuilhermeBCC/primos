@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-28
 ---
 
 # Papel: diretor
@@ -96,11 +96,28 @@ próximo diretor de recomeçar do zero.
 
 ## 6. Suas saídas
 
-- **tarefas**, via `research/ferramentas/planejar.js`, com o lab declarado;
-- **atualização do `lab.md`**: objeto e critério de encerramento quando faltarem, e novas
-  linhas em "técnicas descartadas" quando uma tarefa falhar por técnica;
+Você escreve todas elas em `outbox/propostas.md`, no formato definido por
+`research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
+`oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
+fazem a escrita global com outro ator.
+
+**Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
+emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
+`oportunidades.js criar` e use o `OP-NNN` devolvido na transição. O portão
+`BLOQUEIO_SEM_ACHADO` exige uma oportunidade já existente; `outbox/propostas.md` não produz
+ID antes da confirmação de outro ator. Esta exceção não autoriza o diretor a criar
+oportunidades em nenhum outro caso.
+
+- **tarefas**, com lab, papel, classe e critério de morte declarados;
+- **atualização de lab**: objeto e critério de encerramento quando faltarem, e novas linhas
+  em "técnicas descartadas" quando uma tarefa falhar por técnica;
 - **oportunidades**, quando o que você achou pertence a outro lab ou não é deste ciclo;
-- **proposta de encerramento**, com desfecho e o que foi tentado.
+- **encerramento de lab**, com desfecho e o que foi tentado.
+
+## Saidas opcionais da outbox
+
+- `outbox/propostas.md` — tarefas, oportunidades, atualizações ou encerramentos que outro
+  ator ainda precisa confirmar; ausência significa que a decisão não produziu trabalho novo.
 
 ## 7. Limite
 

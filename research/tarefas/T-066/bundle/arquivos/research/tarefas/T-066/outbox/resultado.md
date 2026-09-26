@@ -4,13 +4,13 @@ tipo_documento: estudo.relatorio
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 tarefa_id: T-066
 papel: agente-cientifico
-ator: agente-2
+ator: agente-1
 tipo_enunciado: investigacao.medicao
 rigor: R2
-estado_execucao: falhou
+estado_execucao: passou
 desenho_estudo: leitura_de_corpus_congelado
 ---
 
@@ -18,17 +18,61 @@ desenho_estudo: leitura_de_corpus_congelado
 
 ## 0. Veredito, na primeira linha
 
-**O critério de morte pré-registrado DISPAROU: 6 das 8 linhas têm consumidor achado
-trivialmente nos artefatos congelados.** Pela medição desta tarefa, o defeito das oito é
-majoritariamente **de redação** — o dado é usado a jusante e a linha não diz por quem —, e
-não dado genuinamente inerte. `estado_execucao: falhou` no sentido do papel §8: a execução
-satisfez a condição pré-registrada de **morte**, não a de sucesso. Isso é **resultado**, não
-erro de execução.
+**Sob a regra de nível de aplicação declarada na §0.1, o critério de morte pré-registrado NÃO
+dispara: 2 das 8 linhas têm consumidor REALIZADO achado trivialmente, e 3 das 8 se o consumo
+PLANEJADO contar.** Os dois números caem dentro do intervalo de sucesso `[1, 5]` da §2. A
+leitura que esta entrega sustenta é a inversa da que ela sustentava até `RC-T-066`: o passivo
+de `T-055` **não** é majoritariamente defeito de redação, e a prática (a) de `T-055` **não**
+está mirando o alvo errado.
 
-**A contagem é sensível a uma única linha.** `C-043` é o caso mais fraco dos seis, e está
-declarado como tal na §5.5. Rejeitá-la faz a contagem cair para **5** e o critério **não**
-dispara. Não mudei o critério; reporto a sensibilidade para que o julgamento incida sobre um
-passo nomeado e não sobre um total.
+`estado_execucao: passou` no sentido do papel §8 — a execução satisfez o critério de
+**sucesso** pré-registrado (≤5). Isso não é hipótese apoiada nem claim: a predição da §2 era
+cair **fora** de `[1, 5]`, e ela **não** se realizou.
+
+**Esta seção substitui o veredito `6/8 → dispara` da versão de 2026-08-20**, executada por
+`agente-2`. A recontagem é o menor conserto nomeado pelos achados 1, 2, 3 e 5 de `RC-T-066`
+(`agente-3`), sob o reescopo vinculante do evento 000010. Nenhum artefato do corpus foi
+reaberto, nenhum experimento novo foi rodado, `varredura.js` não foi reexecutado, e as
+medições mecânicas das §3, §4, §7 e §9 seguem inteiras e inalteradas — inclusive os 93 hashes,
+os 372 acertos congelados e os dois negativos medidos.
+
+### 0.1 A regra de nível de aplicação, declarada antes da recontagem
+
+**Escolha: as exclusões (a), (b) e (c) da §1.1 valem no nível da PASSAGEM, não do documento.**
+Uma passagem é julgada pelo que ela própria faz com o dado, dentro da janela de ±3 linhas que
+T2 já define — não pelo gênero do arquivo que a hospeda.
+
+Duas razões, e as duas são de coerência interna e não de preferência:
+
+1. é o nível que a §5.5 **já** aplicou, ao rejeitar `17_fatos.md:377` (*"R_crivo = -0.034:
+   ERRATA"*) pela exclusão (c) sem que `17_fatos.md` seja um documento de errata. Escolher o
+   nível do documento obrigaria a reverter essa rejeição, e reabrir passagens que o reescopo
+   proíbe reabrir;
+2. K2, K3 e T2 são todos testes **de passagem** (§1.2, verbatim: *"a decisão cabe na
+   passagem"*). Aplicar as exclusões no nível do documento misturaria dois níveis dentro de um
+   único critério — que é exatamente o defeito que `RC-T-066` mediu.
+
+**A regra vale para as oito linhas, sem exceção.** A §5 nomeia, para cada uma, o passo em que
+ela decide.
+
+### 0.2 As linhas contestáveis, e o passo de cada uma
+
+A versão anterior dizia *"a contagem é sensível a uma única linha"*. Não é. Medido contra as
+passagens já citadas na entrega e em `RC-T-066` — nenhuma passagem nova foi aberta —, **cinco**
+linhas são contestáveis, e o passo de cada uma é nomeável:
+
+| linha | passo que decide, sob a §0.1 | se o passo virar | efeito na contagem realizada |
+|---|---|---|:-:|
+| `C-040` | `m2_ec_logdetrend.cpp:294` é `printf` de constante rotulada `(referencia)`: exibir o dado, exclusão (a) | contar exibição como uso | **+1** |
+| `C-078` | a frase de `REGISTRY.md:130` vive dentro do bloco de errata aberto por *"NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`"*: exclusão (c) | contar errata como consumo | **+1** |
+| `C-043` | o consumo é ser 1 de 6 parcelas de `C-045`, que ela própria não tem consumidor (§5.6): consumo raso | aceitar consumo por agregado | **+1** |
+| `C-050` | `ROADMAP.md:28` (`OP-028`) é plano com critério de sucesso no futuro e sem nota de status datada | contar consumo planejado | **+1**, e já reportado à parte na §5 |
+| `C-013` | `resultados_m2_ec_2026-05-16.md:61` prediz a partir do `0.894`; o achado 4 de `RC-T-066` (`menor`) observa que a linha 45 do **mesmo** arquivo produz o número | aceitar o achado 4 | **−1** |
+
+A faixa defensável vai de **1** a **6**. O `6` só é alcançável pela combinação exata que a
+versão de 2026-08-20 usou — as quatro primeiras contadas a favor e o achado 4 desconsiderado —,
+e é essa mistura de níveis que `RC-T-066` derrubou. O achado 4 é `menor`, o reescopo do evento
+000010 o deixa **fora** desta rodada, e por isso `C-013` segue contado.
 
 ## 1. O teste operacional, e quando foi fixado
 
@@ -143,23 +187,37 @@ com um conjunto de termos **deliberadamente mais largo, incluindo tema** (Parte 
 Os dois negativos são **medidos**, não "não encontrados". As passagens largas são todas de
 classe (a) produzir, (b) repetir o rótulo ou (c) documento sobre o registro.
 
-## 5. Resultado — as oito linhas, uma a uma
+## 5. Resultado — as oito linhas, uma a uma, sob a regra da §0.1
 
-Legenda: **C** = consumidor identificado; **T** = trivial por T1∧T2; a coluna *localizador* é o
-consumidor, não o produtor.
+Legenda: **C_r** = consumidor **realizado** (o consumo está registrado como feito); **C_p** =
+consumidor **planejado** (K2 passa, mas o passo é futuro); **T** = trivial por T1∧T2. A coluna
+*localizador* é o consumidor avaliado, não o produtor. `C_r` e `C_p` são mutuamente exclusivas
+por construção: uma linha entra em uma das duas, ou em nenhuma.
 
-| # | linha | C | T | localizador do consumidor | o que ele faz com o dado |
-|---|---|:-:|:-:|---|---|
-| 1 | `C-013` | ✅ | ✅ | `resultados_m2_ec_2026-05-16.md:61` | insumo de predição: `θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6` |
-| 2 | `C-020` | ❌ | — | — | nada consome; ver §5.2 |
-| 3 | `C-021` | ✅ | ✅ | `LOG_DE_PESQUISA.md:291` (lab) | `prime_theorems_translated.cpp` traduz 7 teoremas *"via dicionário C-021 + Ihara Zeta"* |
-| 4 | `C-040` | ✅ | ✅ | `m2_ec_logdetrend.cpp:294` | imprime `theta_Riemann 0.503` rotulado **`(referencia)`**: é a régua contra a qual θ_EC é lido |
-| 5 | `C-043` | ⚠️ | ⚠️ | `analise_claims_fronteiras.md:93` | arrola `R_crivo GUE` como uma das *"6 equivalências validadas"* = `C-045`. **Caso fraco, §5.5** |
-| 6 | `C-045` | ❌ | — | — | nada consome; ver §5.6 |
-| 7 | `C-050` | ✅ | ✅ | `ROADMAP.md:28` (`OP-028`) | *"Integra pair correlation S₂(d) (C-033) com as bacias compostas (C-050/C-051)"*, com critério de sucesso e §35 |
-| 8 | `C-078` | ✅ | ✅ | `REGISTRY.md:130` (`C-081`) | *"O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078)"* |
+| # | linha | C_r | C_p | T | localizador avaliado | o que ele faz com o dado, e o passo que decide |
+|---|---|:-:|:-:|:-:|---|---|
+| 1 | `C-013` | ✅ | — | ✅ | `resultados_m2_ec_2026-05-16.md:61` | insumo de predição (`θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6`): a passagem **deriva**, não exibe. §5.1 |
+| 2 | `C-020` | ❌ | ❌ | — | — | negativo **medido**: 197 acertos largos, nenhum satisfaz K2. §4, §5.2 |
+| 3 | `C-021` | ✅ | — | ✅ | `LOG_DE_PESQUISA.md:291` | dicionário de tradução de 7 teoremas em artefato executável já criado: a passagem **usa**. §5.3 |
+| 4 | `C-040` | ❌ | ❌ | — | `m2_ec_logdetrend.cpp:294`; `m2_ec_fast.cpp:299`; `resultados_m2_ec_logdetrend_2026-05-17.md:14`; `analise_claims_fronteiras.md:93` | os três primeiros **exibem** a constante rotulada `(referencia)` — exclusão (a) na passagem; o quarto é a mesma parcela rasa de `C-043`. §5.4 |
+| 5 | `C-043` | ❌ | ❌ | — | `analise_claims_fronteiras.md:93`; `17_fatos.md:377`; `revisao_completa.md:203` | 1 de 6 parcelas de `C-045`, que não tem consumidor (consumo raso); as outras duas são errata — exclusão (c) na passagem. §5.5 |
+| 6 | `C-045` | ❌ | ❌ | — | — | negativo **medido**: 59 acertos largos, nenhum satisfaz K2. §4, §5.6 |
+| 7 | `C-050` | ❌ | ✅ | ✅ | `ROADMAP.md:28` (`OP-028`) | integra `C-050/C-051` com `S₂(d)`: K1-K3 e T1-T2 passam, mas o passo é **plano**, com critério de sucesso no futuro e sem nota de status datada. §5.7 |
+| 8 | `C-078` | ❌ | ❌ | — | `REGISTRY.md:130` (`C-081`) | a frase vive **dentro do bloco de errata** de `C-081` (*"NÚMERO NÃO REGENERA"*) — exclusão (c) na passagem. §5.8 |
 
-**Agregado: 6 de 8 com consumidor achado trivialmente. O critério de morte dispara.**
+**Agregado, nas duas leituras que o achado 3 obriga a separar:**
+
+- **consumo realizado e trivial: 2 de 8** — `C-013`, `C-021`;
+- **consumo realizado + planejado: 3 de 8** — as duas acima, mais `C-050`.
+
+**Sob qualquer das duas leituras o total cai dentro de `[1, 5]` e o critério de morte
+pré-registrado NÃO dispara.** A versão de 2026-08-20 reportava `6/8` e o critério disparando; a
+diferença inteira está nas linhas 4, 5, 7 e 8 da tabela acima, e cada uma tem o passo escrito.
+
+As seis que não entram em `C_r` **não são a mesma coisa**, e a §10 as separa em três formas:
+duas com **negativo medido** (`C-020`, `C-045`), três com **localizador que existe e falha K2**
+sob a §0.1 (`C-040`, `C-043`, `C-078`), e uma com **consumo planejado** (`C-050`). Colapsar as
+três formas num único número é parte do que `RC-T-066` mediu.
 
 ### 5.1 `C-013` — o 0.894 é insumo de uma predição que virou o experimento seguinte
 
@@ -170,6 +228,12 @@ ainda não tinha rodado. As linhas 50-53 do mesmo arquivo transformam isso em pl
 existe: `resultados_m2_ec_logdetrend_2026-05-17.md`, que mede `LOG = 0.547`. K1 por `0.894`
 exato, K2 por predição derivada, K3 por `arquivo:linha`. T1: um grep por `0.894`. T2: a linha
 61 decide sozinha.
+
+Sob a regra da §0.1 a linha 61 decide por si, e derivar não é exibir: a linha conta como consumo
+**realizado**. O achado 4 de `RC-T-066` — que a linha 45 do mesmo arquivo é a tabela que
+**produz** o `0.894` — é `menor` e está **fora** do reescopo do evento 000010: não foi tratado
+nesta rodada e segue de pé como achado aberto. Ele é a única rota conhecida para `C-013` cair, e
+está registrado como tal na §0.2.
 
 ### 5.2 `C-020` — negativo medido, e o mais forte dos dois
 
@@ -196,6 +260,9 @@ inteira sobre `K_crit ≈ 0.43·π(B)²` e Jacobsthal, e **nunca invoca a Lei do
 Comandos, de `bundle/arquivos/`:
 `grep -c Ressonador legacy/brain/pesquisas/complexidade_np_bacias_crt/*` e o mesmo com `C-020`.
 
+**Inalterado pela recontagem.** A regra da §0.1 não toca em negativo medido: não há passagem
+candidata a classificar.
+
 ### 5.3 `C-021` — o consumidor é um artefato executável a jusante
 
 `legacy/labs_archive/ramsey_paley_clique/LOG_DE_PESQUISA.md:291`: *"Criação de
@@ -207,41 +274,62 @@ explicando a taxa de troca 2:1 medida), `:288`, e `ISOMORFISMO_PRIMO_CLIQUE.md:3
 (*"Este desvio é exatamente a **curvatura** do C-021"*, aplicado ao desvio de 30% de triplas
 coprimas). K1 pelo ID, K2 por uso, K3 por `arquivo:linha` **e** por artefato nomeado.
 
-### 5.4 `C-040` — o 0.503 é consumido como régua por outra fronteira
+Sob a §0.1 nada muda: a passagem `:291` registra criação de artefato **já feita**, e não é
+exibição do dado nem documento cujo objeto seja o registro. Consumo **realizado**.
 
-`m2_ec_logdetrend.cpp:294` imprime o par `theta_Riemann  0.503` seguido do rótulo literal
-`(referencia)`. O rótulo está no código, não na minha leitura. O mesmo valor reaparece como
-linha de referência em `m2_ec_fast.cpp:299` e na tabela de comparação de
-`resultados_m2_ec_logdetrend_2026-05-17.md:14` (`| θ_Riemann (ref) | 0.503 | — | Referência ζ(s) |`).
-O θ de F-05 é o alvo contra o qual F-02 lê o seu próprio θ_EC — dado de uma fronteira
-consumido por outra, e nenhuma das duas linhas do `REGISTRY` diz isso.
+### 5.4 `C-040` — cai por (a): os três localizadores exibem o `0.503`, e onde o programa compara, compara com `0.5`
 
-### 5.5 `C-043` — o caso fraco, e o passo exato que o sustenta
+A versão de 2026-08-20 marcava esta linha ✅/✅, sem ressalva, e descrevia o `0.503` como *"a
+régua contra a qual θ_EC é lido"*. Sob a regra da §0.1 ela **cai**, e o passo é o mesmo em cada
+um dos localizadores já citados na entrega e em `RC-T-066`:
 
-Único consumidor: `analise_claims_fronteiras.md:93` — *"6 equivalências validadas: θ_Riemann ≈
-0.503, Nicolas 50.8M primos, 100K zeros Odlyzko, **R_crivo GUE**, 4 Leis Termodinâmicas
-Primorial."*
+- `m2_ec_logdetrend.cpp:294` — o `printf` que imprime o par `theta_Riemann  0.503` seguido do
+  rótulo literal `(referencia)`. O `0.503` é literal dentro do `printf`: não entra em expressão,
+  condicional ou ajuste. Imprimir uma constante rotulada é **exibir**, que a exclusão (a) recusa
+  verbatim (*"tabela de resultado que o exibe"*);
+- `m2_ec_fast.cpp:299` — linha de moldura impressa (`θ_Riemann (ψ-x, ζ(s)): 0.503 ± 0.019`),
+  também exibição. Onde o mesmo programa **de fato** compara, `m2_ec_fast.cpp:303`, o valor
+  comparado é `0.5` — o valor teórico de GRH —, e **não** `0.503`: ali K1 nem chega a passar;
+- `resultados_m2_ec_logdetrend_2026-05-17.md:14` — a linha de tabela
+  `| θ_Riemann (ref) | 0.503 | — | Referência ζ(s) |`, exclusão (a); e a única frase do documento
+  que compara alguma coisa, a linha 18, compara com `0.5`.
 
-O passo que faz disso consumidor, escrito para ser contestado: *"6 equivalências validadas"* é
-o enunciado de `C-045`; logo `C-045` — **ID de claim**, forma de consumidor que a prática (a)
-aceita por nome — depende do dado de `C-043` como uma de suas seis parcelas. É um salto, e ele
-é o salto que T2 permite (para a linha congelada do `REGISTRY`, insumo da tarefa).
+A quarta rota é a que fecha a simetria: `analise_claims_fronteiras.md:93` é a **mesma passagem**
+que sustentava `C-043` (§5.5, §5.6) — ser uma das seis parcelas do agregado `C-045`. A §5.5 já
+chamava essa forma de *"consumo raso"*, porque `C-045` é ela própria uma linha **sem** consumidor.
+Sob a §0.1 o argumento vale igual para as duas linhas, e as duas caem pelo mesmo passo.
 
-**Três razões para um crítico rejeitar este caso, todas reais:**
+Esta é a correção do achado 1 de `RC-T-066`. Todas as passagens acima já estavam citadas na
+entrega ou no parecer; nenhum byte do corpus foi reaberto para escrevê-la.
+
+### 5.5 `C-043` — cai, e pelas mesmas duas regras que derrubam `C-040` e `C-078`
+
+Único localizador de consumo: `analise_claims_fronteiras.md:93` — *"6 equivalências validadas:
+θ_Riemann ≈ 0.503, Nicolas 50.8M primos, 100K zeros Odlyzko, **R_crivo GUE**, 4 Leis
+Termodinâmicas Primorial."*
+
+O passo que faria disso consumidor: *"6 equivalências validadas"* é o enunciado de `C-045`; logo
+`C-045` — **ID de claim**, forma de consumidor que a prática (a) aceita por nome — dependeria do
+dado de `C-043` como uma de suas seis parcelas. É um salto, e é o salto que T2 permite (para a
+linha congelada do `REGISTRY`, insumo da tarefa).
+
+**Sob a regra da §0.1 as três razões para rejeitar valem, e `C-043` não conta:**
 
 1. a passagem nomeia `R_crivo GUE`, **não** o valor `-0.034`. K1 passa pelo termo, não pelo número;
 2. `C-045` é ela própria uma das duas linhas **sem** consumidor (§5.6): consumo por um agregado
    que ninguém consome é consumo raso;
 3. o corpus carrega **errata contra o valor**: `17_fatos.md:377` (*"R_crivo = -0.034: ERRATA"*)
    e `revisao_completa.md:203` (*"Fit com 10 pts dá L=+0.034 (positivo!)"*). Pela exclusão (c)
-   a errata não conta como consumidor — e também não conta a favor da linha.
+   aplicada **na passagem**, errata não conta como consumidor — e também não conta a favor da linha.
 
 Nada em `17_fatos.md` ou `revisao_completa.md` deriva algo do `-0.034`: o item 7 do longo prazo,
-`17_fatos.md:329`, é **pergunta em aberto** (*"A constante -0.034 tem interpretação
-analítica?"*), não consumo.
+`17_fatos.md:329`, é **pergunta em aberto** (*"A constante -0.034 tem interpretação analítica?"*),
+não consumo.
 
-**Se este caso cair, o agregado é 5/8 e o critério de morte não dispara.** Está aqui isolado,
-com o passo nomeado, exatamente para que essa decisão seja do `revisor-critico` e não minha.
+**O que mudou nesta rodada não é o veredito de `C-043` — é a simetria.** A razão 3 é a exclusão
+(c) na passagem, e é a mesma que derruba `C-078` (§5.8); a razão 2 é o consumo raso, e é a mesma
+que derruba a quarta rota de `C-040` (§5.4). A regra vale nos dois sentidos, como `RC-T-066`
+exigiu, e nenhuma das três linhas foi tratada com rigor diferente das outras duas.
 
 ### 5.6 `C-045` — negativo medido
 
@@ -252,50 +340,89 @@ consumo, e por que não são:
   ganham um novo pilar — zeros de L(E,s) via Hecke"*. O dado é o objeto que **recebe** um sétimo
   pilar; nada é derivado dele. Acrescentar a um conjunto não é usá-lo;
 - `analise_claims_fronteiras.md:93` — **decompõe** o agregado (diz *quais* são as seis). É a
-  passagem que dá consumidor a `C-043` e a `C-040`, e é produção do lado de `C-045`.
+  passagem que a versão anterior usava para dar consumidor a `C-043` **e** a `C-040`, e é
+  produção do lado de `C-045`. Sob a §0.1 ela não dá consumidor a nenhuma das duas (§5.4, §5.5).
 
 O restante é repetição do rótulo em `F-05:15`, `F-05:24`, `REGISTRY:48`, `INDEX:37`,
 `TIMELINE:19`, `17_fatos.md:342` e `:433`, `revisao_completa.md:11` e `:256`.
 
-### 5.7 `C-050` — o consumidor está na fila de trabalho, e é o mais explícito dos oito
+**Inalterado pela recontagem** quanto ao próprio `C-045`: segue sem consumidor, e agora também
+sem servir de consumidor a terceiros.
+
+### 5.7 `C-050` — K2 passa, mas o consumo é **planejado**, não realizado
 
 `ROADMAP.md:28`, item `OP-028`: *"Σ²(L) ajustado ao modelo **Poisson × S₂** sem parâmetro
 livre … Consolidação, não frente nova. **Integra pair correlation S₂(d) (C-033) com as bacias
 compostas (C-050/C-051)**. Sucesso: resíduo sem tendência (§35) → modelo fechado, publicável
 como 'estatística de gaps não é GUE'"*. K1 por `C-050` e por `Poisson × S₂`; K2 por insumo de um
-passo com critério de sucesso declarado; K3 por `ROADMAP.md:28` e pelo ID `OP-028`. É o caso
-mais limpo dos seis: o consumidor **existe, está datado, e a linha não o nomeia**.
+passo com critério de sucesso declarado; K3 por `ROADMAP.md:28` e pelo ID `OP-028`. **Nada disso
+caiu**, e a linha não sai da tabela: ela muda de coluna.
 
-Isto valida por medição a aposta declarada na montagem — congelar o `ROADMAP.md` de 119.992 B
-foi o que evitou um negativo falso aqui.
+O que cai é a moldura. A versão anterior chamou este de *"o caso mais limpo dos seis"* e escreveu
+que *"o consumidor existe, está datado"*. Lendo a linha: o que está datado é o registro do
+**plano** (origem *"doc planejamento 13/jul"*), e o critério de sucesso está no futuro. Não há
+registro de execução na linha, e itens vizinhos que **foram** despachados carregam nota de status
+datada — `OP-024` carrega três — enquanto `OP-028` não carrega nenhuma.
 
-### 5.8 `C-078` — o consumidor está escrito dentro do próprio `REGISTRY`, na linha de outro claim
+O título da tarefa pede consumidor **existente**. K1-K3 e T1-T2, como pré-registrados, **não
+decidem** se um passo planejado conta: a lacuna é da pré-registração, não do corpus, e resolvê-la
+por leitura seria mudar o critério depois de aceito (papel §10). Por isso `C-050` entra em `C_p`,
+sai de `C_r`, e a §5 reporta as **duas** contagens em vez de escolher por conta própria. Esta é a
+correção do achado 3 de `RC-T-066`.
 
-`REGISTRY.md:130`, linha de `C-081`, verbatim: *"O 1.17 vem da tabela P7 de `pattern_search.js`
-(**evidência de C-078**)"*. `C-081` é ID de claim que consome o dado de `C-078`; um único grep
-por `C-078` devolve a linha, e ela se decide sozinha. É o único dos oito cujo consumidor está no
-mesmo arquivo que a linha e ainda assim não aparece na célula de `C-078`.
+Duas coisas seguem de pé e não mudam: congelar o `ROADMAP.md` de 119.992 B na montagem foi o que
+evitou um negativo falso aqui; e `draft_artigo_fase1.tex` **não** é rota alternativa — a
+`bibitem{BaciasCompostasCRT}` da linha 207 tem **0** `cite` no corpo (A7.3).
 
-## 6. A contagem partida, que o Conflito 1 obriga
+### 5.8 `C-078` — o único localizador é uma passagem de errata, e cai por (c)
 
-`RC-T-055` mede que as oito não são conjunto homogêneo. O agregado 6/8 esconde qual metade o
-produziu, e a partição é o achado mais informativo desta entrega:
+`REGISTRY.md:130` é a linha de `C-081`, e a frase que a versão anterior citou — *"O 1.17 vem da
+tabela P7 de `pattern_search.js` (**evidência de C-078**)"* — vive **dentro do bloco de errata**
+dessa linha, aberto por *"⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.**"*.
+O bloco segue explicando que o script citado *"usa 8 primos e mede tempo de swap, não a razão"*,
+que o rótulo é *"falso por citação"*, e que a fonte é `MED-C081-omega-exato-ate-1493.md`. A
+citação da versão anterior parava exatamente antes do contexto que a qualifica; aqui ela vai com
+o marcador de errata visível, como `RC-T-066` pediu.
 
-| classe de `RC-T-055` | linhas | com consumidor trivial | taxa |
+Duas razões, e sob a §0.1 basta a primeira:
+
+1. **exclusão (c), na passagem** — *"documentos cujo objeto é o registro em si — errata,
+   auditoria, `OP-NNN`, parecer"*. A passagem é errata e cita `OP-105` no próprio texto. É
+   exatamente a leitura que rejeitou `17_fatos.md:377` para `C-043` (§5.5, razão 3);
+2. o suposto consumo é um claim em **retratação pendente cujo número não regenera**. A única
+   utilização documentada de `C-078` é a que a errata está desfazendo — o que não sustenta *"o
+   dado é usado a jusante, logo o defeito é de redação"*; se sustenta alguma coisa, é o contrário.
+
+Esta é a correção do achado 2 de `RC-T-066`.
+
+## 6. A contagem partida, que o Conflito 1 obriga — e o que ela deixa de sustentar
+
+`RC-T-055` mede que as oito não são conjunto homogêneo. O agregado esconde qual metade o
+produziu, e a partição continua sendo a forma certa de olhar para as oito. O que muda com a
+recontagem da §5 são os números — e com eles, a leitura que a versão anterior tirava deles:
+
+| classe de `RC-T-055` | linhas | consumidor **realizado** | realizado + planejado |
 |---|---|:-:|:-:|
-| rótulo **textual**, gate satisfeito por grep direto | `C-020`, `C-043`, `C-050` | `C-043`(⚠), `C-050` | **2/3** |
-| rótulo textual **limítrofe** | `C-045` | — | **0/1** |
-| entram só por **inferência** sobre o que o número significa | `C-013`, `C-021`, `C-040`, `C-078` | as quatro | **4/4** |
+| rótulo **textual**, gate satisfeito por grep direto | `C-020`, `C-043`, `C-050` | **0/3** | **1/3** (`C-050`) |
+| rótulo textual **limítrofe** | `C-045` | **0/1** | **0/1** |
+| entram só por **inferência** sobre o que o número significa | `C-013`, `C-021`, `C-040`, `C-078` | **2/4** | **2/4** |
 
-**As quatro linhas que `T-055` só admitiu por inferência são exatamente as quatro cujo dado é
-usado a jusante — 4/4, sem caso fraco.** As três de rótulo textual, que entraram por grep sem
-julgamento, dão 2/3 e contêm o único caso fraco. Se `C-043` cair, a partição vira 1/3, 0/1 e
-4/4, e o contraste **aumenta** em vez de diminuir.
+**Retratado nesta rodada.** A versão de 2026-08-20 escrevia: *"As quatro linhas que `T-055` só
+admitiu por inferência são exatamente as quatro cujo dado é usado a jusante — 4/4, sem caso
+fraco."* Sob a regra da §0.1 a metade por inferência é **2/4** (`C-013`, `C-021`), porque
+`C-040` e `C-078` — as duas que completavam o `4/4` — caem por (a) e por (c) (§5.4, §5.8).
+A frase não sobrevive e está retirada.
 
-Leitura restrita ao escopo: o eixo *"tem rótulo de suporte textual"* de `T-055` e o eixo *"o
-dado é consumido"* desta tarefa **não são o mesmo eixo, e apontam em sentidos opostos** nesta
-amostra de 8. Não afirmo mecanismo — n=8, sem controle, e a atribuição de classe é de
-`RC-T-055`, não minha.
+**E o contraste que a §6 afirmava desaparece.** `0/3` contra `2/4` — ou `1/3` contra `2/4` na
+leitura com planejado — sobre `n=8`, com 2 ou 3 positivos no total, não sustenta a leitura
+*"os dois eixos apontam em sentidos opostos nesta amostra"*. A direção aparente sobrevive, o
+tamanho não: com 3 linhas na classe textual e 0 positivos realizados, qualquer uma delas mudar
+de lado inverte a razão. Não afirmo mecanismo — `n=8`, sem controle, e a atribuição de classe é
+de `RC-T-055`, não minha — e agora também **não afirmo contraste**.
+
+Leitura restrita ao escopo, e é o que resta de pé: o eixo *"tem rótulo de suporte textual"* de
+`T-055` e o eixo *"o dado é consumido"* desta tarefa **não são o mesmo eixo**. Que apontem em
+sentidos opostos era claim desta seção, e é o que a recontagem retira.
 
 ## 7. Anomalias — reportadas antes de interpretadas
 
@@ -379,18 +506,43 @@ citações da A7.3. Esses quatro se recomputam do script.
 
 ## 10. Conclusão, restrita ao escopo
 
-Pela medição desta tarefa, **6 das 8 linhas do passivo de `T-055` têm consumidor identificável
-e trivialmente localizável no corpus congelado, e nenhuma das 8 o nomeia**. O critério de morte
-pré-registrado dispara: o defeito predominante é **de redação**, não dado inerte.
+Pela recontagem desta rodada, sob a regra de nível declarada na §0.1 e aplicada às oito sem
+exceção: **2 das 8 linhas do passivo de `T-055` têm consumidor realizado, identificável e
+trivialmente localizável no corpus congelado** (`C-013`, `C-021`), e **3 das 8** se o consumo
+planejado de `C-050` contar. **O critério de morte pré-registrado não dispara**, sob nenhuma das
+duas leituras.
 
-Isto **não** invalida a prática (a) de `T-055` — mede que o alvo dela está deslocado. A leitura
-que o dono precisa, e que esta entrega sustenta: das oito, **duas** (`C-020`, `C-045`) receberiam
-o rótulo `inerte` com justiça; **seis** receberiam o rótulo por ausência de um localizador que
-**existe no repositório** e que ninguém transcreveu. O custo de consertar é de transcrição, não
-de pesquisa nova, para pelo menos cinco delas — e as §5.1 a §5.8 dão o `arquivo:linha` de cada.
+Isto **inverte** a conclusão da versão de 2026-08-20. O defeito predominante das oito **não** é
+de redação, e a prática (a) de `T-055` **não** está mirando o alvo errado: pelo que esta tarefa
+mede, ela segue de pé.
 
-Não promovo claim, não decido sobre `C-013`, e não julgo mérito de `T-055`: quem julga é o
-`revisor-critico`.
+A leitura que o dono precisa não é o número, é a partição das seis que não contam — porque as
+três formas pedem coisas diferentes e a versão anterior as colapsava num único `6`:
+
+| forma | linhas | o que foi medido | o que ela pede |
+|---|---|---|---|
+| negativo **medido** por varredura larga de controle | `C-020`, `C-045` | 197 e 59 acertos largos, nenhum satisfaz K2 (§4, §5.2, §5.6) | rótulo `inerte` com justiça, **dentro do corpus congelado** |
+| localizador **existe**, mas a passagem falha K2 sob a §0.1 | `C-040`, `C-043`, `C-078` | exibição do próprio dado (a), errata (c), ou parcela de agregado sem consumidor (§5.4, §5.5, §5.8) | transcrição **com a ressalva junto**, ou nenhuma |
+| localizador existe e K2 passa, mas o consumo é **planejado** | `C-050` | `ROADMAP.md:28` / `OP-028`, plano com sucesso no futuro e sem nota de status datada (§5.7) | fila de trabalho, não transcrição |
+
+O grupo do meio é o que mais muda de sentido em relação à versão anterior: o localizador existe e
+está escrito nas §5.4, §5.5 e §5.8 — mas transcrevê-lo para a célula do `REGISTRY` **sem** o
+marcador de errata ou de exibição reproduziria exatamente o defeito que `RC-T-066` mediu, agora
+dentro do próprio registro. Consertar `C-078` copiando `REGISTRY.md:130` sem o *"NÚMERO NÃO
+REGENERA"* seria piorar a linha, não consertá-la.
+
+**Limitação, e ela não é pequena:** a faixa defensável da contagem vai de **1 a 6** (§0.2), e o
+`2` (ou `3`) desta entrega é o que a regra da §0.1 produz — não um número que o corpus produza
+sozinho. Escolher outra regra de nível é defensável e daria outro total; o que `RC-T-066` proibiu,
+e esta versão não faz, é **misturar** os dois níveis dentro da mesma contagem. Segue valendo o
+limite da §9: K2 e T2 dependem de leitura, e leitura é do ator.
+
+O que **não** depende de regra nem de leitura, e não mudou nesta rodada: os 93 hashes conferidos
+(§3), os 372 acertos congelados em `outbox/tabelas/saida_varredura.txt`, os `0/0` da §5.2, o
+`798` da A7.2 e o zero de citações da A7.3.
+
+Não promovo claim, não decido sobre `C-013`, não julgo mérito de `T-055`, e não resolvo
+`RC-T-066`: quem julga é o `revisor-critico`.
 
 ## 11. Reprodução
 
@@ -404,3 +556,92 @@ grep -c C-020      legacy/brain/pesquisas/complexidade_np_bacias_crt/*
 
 O script é determinístico, não usa rede, não escreve fora de `outbox/tabelas/`, e falha alto se
 qualquer `sha256` divergir.
+
+## 12. Conferência da nova contagem, e o que fica pendente do fluxo
+
+### 12.1 O comando local que confere a coerência da §5
+
+O risco desta rodada é aritmético e banal: a prosa dizer um total e a tabela dizer outro. O
+comando abaixo conta as oito linhas e as duas colunas de consumidor **direto do arquivo
+entregue**, sem intermediário e sem tocar em `varredura.js`:
+
+```
+awk -F'|' '/^\| [0-9]+ \| `C-/{n++; if($4~/✅/)r++; if($5~/✅/)p++} END{print "linhas na tabela da §5:", n, "| C_r:", r+0, "| C_p:", p+0, "| total contado:", r+p}' research/tarefas/T-066/outbox/resultado.md
+```
+
+Rodado em `C:\Users\guilh\projects\javascript\primos` em 2026-08-25, saída verbatim:
+
+```
+linhas na tabela da §5: 8 | C_r: 2 | C_p: 1 | total contado: 3
+```
+
+Confere com a §0 (`2` realizado, `3` com planejado), com a §5 e com a §10.
+
+**Contra-controle 1 — o complemento fecha em 8**, para que "não contada" não seja apenas
+"marcador que o `awk` não reconheceu":
+
+```
+awk -F'|' '/^\| [0-9]+ \| `C-/{n++; if($4~/❌/)x++; if($4!~/✅/ && $4!~/❌/)o++} END{print "linhas:", n, "| C_r nao-contadas (❌):", x+0, "| C_r em outro marcador:", o+0}' research/tarefas/T-066/outbox/resultado.md
+```
+
+```
+linhas: 8 | C_r nao-contadas (❌): 6 | C_r em outro marcador: 0
+```
+
+`2 + 6 = 8`, e nenhuma célula ficou num terceiro marcador.
+
+**Contra-controle 2 — o padrão não casa nada fora da tabela da §5**, para que a contagem não
+esteja somando linhas de outra tabela do documento:
+
+```
+grep -c '^| [0-9]* | `C-' research/tarefas/T-066/outbox/resultado.md
+```
+
+```
+8
+```
+
+Os três comandos são leitura pura sobre o arquivo entregue: não abrem o corpus, não recompõem
+contexto e não reexecutam nada.
+
+### 12.2 O que esta rodada consertou, e o que deixou de pé
+
+Consertado, pelo menor conserto que o próprio `RC-T-066` nomeou, sem experimento novo e sem
+reabrir artefato do corpus:
+
+- **achado 1** (`bloqueante`, `C-040`) — §5.4, a linha cai por (a);
+- **achado 2** (`bloqueante`, `C-078`) — §5.8, a linha cai por (c), com o marcador de errata
+  visível na citação;
+- **achado 3** (`maior`, `C-050`) — §5, coluna `C_p` separada de `C_r`, e as duas contagens
+  reportadas na §0, na §5, na §6 e na §10;
+- **achado 5** (`menor`, sensibilidade) — §0.2, a lista das cinco linhas contestáveis com o
+  passo de cada uma, no lugar de *"sensível a uma única linha"*;
+- e a exigência que atravessa os quatro: a regra de nível de aplicação está **declarada antes**
+  da recontagem (§0.1) e aplicada às oito sem mistura.
+
+Deixado de pé, e declarado:
+
+- **achado 4** (`menor`, `C-013` com produtor e consumidor no mesmo documento) — o reescopo do
+  evento 000010 o excluiu desta rodada. Segue aberto, e a §0.2 registra que ele é a única rota
+  conhecida para a contagem cair de `2` para `1`;
+- **as medições mecânicas**, todas: 93/93 `sha256` (§3), 372 acertos congelados, os dois
+  controles largos de 197 e 59 (§4), os `0/0` de F-03 (§5.2), o `798` (A7.2) e as 8 chaves
+  citadas contra a `bibitem` órfã (A7.3). Nenhuma foi reexecutada e nenhuma foi editada;
+- **`OP-307`** — a outbox continua sem superfície para carimbar K2/K3/T1/T2 antes da leitura.
+  Esta rodada não a resolve: a regra da §0.1 está declarada antes da **recontagem**, não antes
+  da leitura original, e o leitor tem de me tomar pela palavra quanto a isso, exatamente como a
+  §1.3 declara para a rodada 1;
+- **a frase ilustrativa da §9** — *"Dois executores podem partir 6/8 e 5/8 sobre o mesmo
+  corpus"* — ficou **subdimensionada** pelo que esta rodada mediu: a dispersão real entre a
+  rodada 1 e esta é de `6` para `2` na mesma leitura de consumo realizado, e a faixa defensável
+  da §0.2 é de `1` a `6`. O reescopo do evento 000010 autoriza reescrever apenas as §0, §5, §6
+  e §10, e por isso a §9 vai **inalterada**; registro a divergência aqui em vez de silenciá-la,
+  e a §0.2 é a lista que a substitui na prática.
+
+### 12.3 Solicitação ao fluxo
+
+`RC-T-066` está `aberta` e `bloqueante`, e é ela que sustenta o bloqueio desta tarefa.
+**Solicito a resolução de `RC-T-066` pelo fluxo.** Não a resolvo nem a rebaixo: o executor não
+julga nem resolve parecer, próprio ou alheio (papel §10), e quem decide se este conserto basta
+para levantar o bloqueio é o `revisor-critico`. A recontagem é oferecida como o que ela é —
+resultado de uma regra declarada —, não como veredito sobre o parecer.

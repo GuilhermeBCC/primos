@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 794.
+Total: 795.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -37,6 +37,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-794 | `defeito` | aberta | — | T-207, proposta 1 do executor (manifesto-montagem.md, bloco PREMISSA), confirmada por agente-1 como revisor-critico em 2026-09-25 | 2026-09-25 | [[research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-]] |
 | OP-795 | `defeito` | aberta | — | Z-088 (zeladoria, agente-2, 2026-09-25); T-209 | 2026-09-25 | [[research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad]] |
 | OP-796 | `defeito` | aberta | — | RC-T-209 achados 2 e 3 | 2026-09-25 | [[research/oportunidades/OP-796-propriedade-dominio-js-de-t-202-imprime-comando-fixo-t202-us]] |
+| OP-797 | `defeito` | aberta | — | T-080 (RC-T-080-r3, agente-3, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e]] |
 
 ## Aceitas
 
@@ -265,7 +266,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
-| OP-792 | `defeito` | em_tarefa | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -838,4 +838,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-765 | `defeito` | encerrada | — | Z-079, T-189, tentativa de montar contexto em 2026-09-23 | 2026-09-23 | [[research/oportunidades/OP-765-t-189-decompor-a-tarefa-para-caber-no-teto-totalbytes-da-mon]] |
 | OP-769 | `defeito` | encerrada | — | T-187 proposta 1 confirmada por agente-5 | 2026-09-24 | [[research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4]] |
 | OP-772 | `defeito` | encerrada | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
+| OP-792 | `defeito` | encerrada | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
 

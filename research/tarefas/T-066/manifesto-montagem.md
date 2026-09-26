@@ -67,10 +67,10 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | OP-313 | research/oportunidades/OP-313-o-6-8-de-t-066-nao-sobrevive-as-exclusoes-a-e-c-da-propria-e.md | 1f868b218aeb5158b8f040229772d0e3f3373c3f5150e9055ea6c01fcf1b6aa3 | defeito de origem e criterio de aceitacao do conserto |  |
 | OP-405 | research/oportunidades/OP-405-no-degrau-resultado-entregue-em-revisao-o-executor-da-rodada.md | adec25490c502f5327c0e64ab8c60d15a71654a5cadcf4587029b4acace80c6d | por que a rodada 2 nunca foi julgada no merito |  |
 | OP-586 | research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu.md | 1570a2bef5b2a4b1db45a54c422cd0a6942b25e40e8756e62469b360526d6467 | registro que ja mediu RC-T-066 (cruzamento do plan) |  |
-| T-066.evento-000010 | research/tarefas/T-066/eventos/000010-tarefa-transicao.md | 17306c6e8e738db81a0213af66775c2319452c1a30491f8ef216131d90fe2fa4 | reescopo vinculante do arquiteto que a rodada 2 cumpre |  |
-| T-066.evento-000015 | research/tarefas/T-066/eventos/000015-tarefa-transicao.md | 91ef1d5d9d8b1a5ad77bbc00951980abe90769ff69869f4e2a2bc50ec53e2b4e | entrega da rodada 2 |  |
-| T-066.evento-000017 | research/tarefas/T-066/eventos/000017-tarefa-transicao.md | 0fc58b23877ab3d2336a2d7ed0951690b194c85e2fec207148f54cb49932a016 | bloqueio sem julgamento de merito (OP-405) |  |
-| T-066.evento-000018 | research/tarefas/T-066/eventos/000018-tarefa-transicao.md | 2dd865cbce4eb5cdffc89b2ef6eb9c1ec09f452ceaea200f36eef3425a75b2b7 | reabertura do diretor que define esta rodada |  |
+| 75091e01-93ac-4c2c-babb-43f2d50e28c3 | research/tarefas/T-066/eventos/000010-tarefa-transicao.md | 17306c6e8e738db81a0213af66775c2319452c1a30491f8ef216131d90fe2fa4 | reescopo vinculante do arquiteto que a rodada 2 cumpre |  |
+| 04325360-6b1e-414e-a7ce-d3a0f55cf9b6 | research/tarefas/T-066/eventos/000015-tarefa-transicao.md | 91ef1d5d9d8b1a5ad77bbc00951980abe90769ff69869f4e2a2bc50ec53e2b4e | entrega da rodada 2 |  |
+| 99a8b995-eacb-457e-84fe-a3684fdb91d0 | research/tarefas/T-066/eventos/000017-tarefa-transicao.md | 0fc58b23877ab3d2336a2d7ed0951690b194c85e2fec207148f54cb49932a016 | bloqueio sem julgamento de merito (OP-405) |  |
+| 0af42837-62e8-487f-bf60-355d3aa3118a | research/tarefas/T-066/eventos/000018-tarefa-transicao.md | 2dd865cbce4eb5cdffc89b2ef6eb9c1ec09f452ceaea200f36eef3425a75b2b7 | reabertura do diretor que define esta rodada |  |
 
 ## Exclusoes
 

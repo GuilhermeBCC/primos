@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Protocolo de Convivencia com o Repositorio Atual
@@ -32,8 +32,11 @@ Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E pro
 - exigir que executor atualize Markdown e evento canonico;
 - integrar a mesma entrega pelos dois protocolos.
 
-O registro de migração declara `legado | preparada | validada | migrada |
-legado_projetado | encerrada`.
+O registro de migração declara somente `legado | preparada | validada | migrada`.
+`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
+legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
+fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
+normativa e um portão próprios.
 
 ## 3. Shadow read permitido
 
@@ -67,9 +70,10 @@ usou o vocabulario novo.
 
 ## 6. Regra para bundles
 
-O montador pode ler legado; o agente cientifico recebe apenas o bundle e os artefatos
-explicitamente autorizados. Se faltar contexto, ele devolve a tarefa. Nao abre o legado
-para completar por iniciativa propria.
+O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
+a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
+depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
+reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
 
 ## 7. Falha segura
 

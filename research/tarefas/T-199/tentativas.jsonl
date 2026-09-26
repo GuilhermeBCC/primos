@@ -1,2 +1,4 @@
 {"ator":"codex-ator-b","estado":"em_revisao"}
 {"ator":"agente-5","estado":"em_conformidade"}
+{"ator":"agente-3","estado":"em_conformidade","recusa":true}
+{"ator":"agente-2","estado":"em_conformidade","recusa":true}

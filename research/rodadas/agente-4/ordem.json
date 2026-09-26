@@ -1,16 +1,16 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-26T00:34:31.602Z",
-  "token": "8d5d9edb-4ee8-4505-a7de-5c6fa128535d",
+  "servida_em": "2026-09-26T00:43:28.865Z",
+  "token": "b85b9e0d-ec9d-4b24-b923-b819cfb56a01",
   "ordem": {
-    "tarefa": "T-080",
-    "titulo": "obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastr",
+    "tarefa": "T-066",
+    "titulo": "verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-080",
+    "pasta": "research/tarefas/T-066",
     "estado_atual": "montando_contexto",
-    "proximo_estado": null,
-    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
+    "proximo_estado": "montando_contexto",
+    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -60,17 +60,19 @@
         "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
         "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-795",
+        "arquivo": "research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad.md",
+        "titulo": "tarefa de papel zelador nao tem saida tipada na outbox: zelador.md nao declara outbox/... (grep -n outbox zelador.md so acha a linha 171, sobre T-176) e agente-cientifico.md 9.6 declara codigo/tabelas; montar-contexto.js plan deriva outbox_opcional do papel e grava [] em T-209, que pedia tabelas/instalacao-diff.txt; decidir se a norma do zelador ganha 9.6 ou se plan le as saidas da tarefa",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ]
   },
   "recusadas": [
     {
-      "id": "zeladoria",
-      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
-    },
-    {
-      "id": "T-209",
-      "motivo": "veredito em curso por agente-3 ate 2026-09-26T01:34:16.470Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "T-080",
+      "motivo": "veredito em curso por agente-3 ate 2026-09-26T01:43:05.773Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155",

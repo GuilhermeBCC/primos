@@ -3,9 +3,11 @@ id: Z-088
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: montar-contexto.js
 origem: T-209 (agente-4, 2026-09-26): grep -n '^outbox' research/tarefas/T-209/manifesto-montagem.md -> linha 14 'outbox_opcional: []'; T-208 (papel agente-cientifico) recebeu codigo/*.js e tabelas/*.txt; diff embutido em resultado.md secao 6
+ator_fechamento: agente-2
+op: OP-795
 criado_em: 2026-09-25
 atualizado_em: 2026-09-25
 ---

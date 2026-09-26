@@ -1,7 +1,7 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-26T00:25:36.919Z",
-  "token": "2a976f6e-89d1-4e5a-9d23-fb3baacb2737",
+  "servida_em": "2026-09-26T00:34:31.602Z",
+  "token": "8d5d9edb-4ee8-4505-a7de-5c6fa128535d",
   "ordem": {
     "tarefa": "T-080",
     "titulo": "obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastr",
@@ -9,8 +9,8 @@
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-080",
     "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "proximo_estado": null,
+    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -64,6 +64,14 @@
     ]
   },
   "recusadas": [
+    {
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-2.; seguindo para a proxima faixa"
+    },
+    {
+      "id": "T-209",
+      "motivo": "veredito em curso por agente-3 ate 2026-09-26T01:34:16.470Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"

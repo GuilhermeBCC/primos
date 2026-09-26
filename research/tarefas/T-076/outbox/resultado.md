@@ -739,10 +739,15 @@ Verificação no arquivo final, pelo critério de morte de `OP-257`:
 `não trata`, `nao trata`, `não cita`, `nao cita`, `não cobre`, `nao cobre`, `o vizinho não`,
 `o vizinho nao`, `O vizinho não`, `O vizinho nao`, `O vizinho nunca`, sobre este arquivo e
 sobre a cópia congelada `bundle/arquivos/research/tarefas/T-076/outbox/resultado.md`, com
-controle positivo `O vizinho nunca testou` na cópia congelada: **0 hits neste arquivo**, 2 hits
-na cópia congelada (linha 358, controle passou). A varredura foi feita antes de esta secção
-12 existir; esta secção cita as consultas entre crases e as reencontraria se fosse rodada de
-novo sobre o arquivo inteiro — o denominador da contagem são as secções 0–11.
+o termo conhecido `O vizinho nunca testou` como caso positivo na cópia congelada. Duas
+rodadas: (a) antes de esta secção 12 existir, com controle positivo declarado em
+`--controle`: **0 hits neste arquivo** e 2 hits na cópia congelada (linha 358,
+`nunca testou` e `O vizinho nunca`), controle reencontrado; (b) depois de escrita esta
+secção, mesmo comando sobre o arquivo final: 20 hits no total, 2 na cópia congelada (linha
+358) e 18 neste arquivo, **todos na secção 12** (menor linha com hit: 728; hits antes da linha 719, onde a
+secção 12 começa: 0) — são as próprias consultas e a frase antiga citadas entre aspas ou
+crases aqui, não afirmações. Com hits, a ferramenta devolve `controle_positivo: null`; o
+caso positivo da rodada (b) é o próprio hit da cópia congelada na linha 358.
 
 Achados 2 (`maior`) e 3 (`menor`) de `RC-T-076` **não** foram tocados nesta volta: são
 opcionais no escopo do evento 000016 e pedem reescrita de escopo em A1/A2 e na secção 5.5,

@@ -1,26 +1,84 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-09-26T00:49:39.536Z",
-  "token": "2c4584e3-fbbd-4393-9bb5-835e537241fa",
+  "servida_em": "2026-09-26T00:52:41.453Z",
+  "token": "8667e304-2df5-41c5-8edf-9f908398f44d",
   "ordem": {
-    "tarefa": "T-080",
-    "lab": null,
-    "titulo": "fechar RC-T-080-r3, que trava T-080 em 'bloqueada'",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-080",
-    "estado_atual": "bloqueada",
-    "proximo_estado": null,
-    "parecer": "research/revisoes/RC-T-080-r3-a-rodada-3-recuou-a-celula-e-a-8-mas-a-autoria-da-ponte-omeg.md",
-    "parecer_id": "RC-T-080-r3",
-    "parecer_autor": "agente-3",
-    "porque": "RC-T-080-r3 esta 'aberta' e 'bloqueante' contra T-080, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo research/revisoes/RC-T-080-r3-a-rodada-3-recuou-a-celula-e-a-8-mas-a-autoria-da-ponte-omeg.md --ator agente-3 --motivo \"<o que mudou no mundo>\"' quando o achado caiu, ou '... retirar --arquivo research/revisoes/RC-T-080-r3-a-rodada-3-recuou-a-celula-e-a-8-mas-a-autoria-da-ponte-omeg.md --ator agente-3 --motivo \"<por que o achado nao procede>\"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.",
-    "ator": "agente-3"
+    "tarefa": "T-104",
+    "titulo": "separar o residuo do detrending, ajustando tambem os coeficientes so nas 4 janelas comuns",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-104",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "ator": "agente-3",
+    "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-787",
+        "arquivo": "research/oportunidades/OP-787-42-de-257-visitas-de-em-revisao-duraram-mais-que-veredito-tt.md",
+        "titulo": "42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-788",
+        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
+        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-790",
+        "arquivo": "research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit.md",
+        "titulo": "T-208: abertura de em_revisao e aquisicao da lease de veredito nao sao atomicas",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-791",
+        "arquivo": "research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md",
+        "titulo": "T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-797",
+        "arquivo": "research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e.md",
+        "titulo": "T-080 rodada 3: autoria da ponte omega-Omega segue negada a Erdos e Xylouris sem marcador em 4 passagens de resultado.md (linhas 70, 397, 404-405, 526), e a receita de verificacao de OP-396 busca a grafia do achado anterior, nao a proposicao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-784",
+        "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
+        "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-785",
+        "arquivo": "research/oportunidades/OP-785-t-198-outbox-recebeu-escrita-sem-evento-durante-a-lease-de-a.md",
+        "titulo": "T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-789",
+        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
+        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-795",
+        "arquivo": "research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad.md",
+        "titulo": "tarefa de papel zelador nao tem saida tipada na outbox: zelador.md nao declara outbox/... (grep -n outbox zelador.md so acha a linha 171, sobre T-176) e agente-cientifico.md 9.6 declara codigo/tabelas; montar-contexto.js plan deriva outbox_opcional do papel e grava [] em T-209, que pedia tabelas/instalacao-diff.txt; decidir se a norma do zelador ganha 9.6 ou se plan le as saidas da tarefa",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
   "recusadas": [
     {
-      "id": "T-066",
-      "motivo": "lease viva ate 2026-09-26T04:48:19.094Z (owner agente-4)"
+      "id": "T-076",
+      "motivo": "lease viva ate 2026-09-26T04:50:50.954Z (owner agente-2)"
     },
     {
       "id": "RC-T-155",
@@ -29,6 +87,38 @@
     {
       "id": "RC-T-157",
       "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-133",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

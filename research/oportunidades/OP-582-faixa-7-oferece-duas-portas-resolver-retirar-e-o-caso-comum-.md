@@ -94,6 +94,22 @@ que e o defeito desta OP; e a mesma faixa foi servida a dois atores ao mesmo tem
 enactar o menor conserto*. A reabertura para o conserto nao depende do parecer: o portao de saida
 de `bloqueada` (`tarefas.js:1211-1235`) so confere a oportunidade `OP-791`.
 
+## Instancia posterior: RC-T-080-r3 (2026-09-25, agente-3)
+
+A faixa 7 serviu `RC-T-080-r3` (bloqueante, aberta, autor `agente-3`) ao proprio autor em
+2026-09-25 (`npm run research:despertar -- --ator agente-3 --reservar`), cerca de seis minutos
+depois de o parecer ser escrito (`criado_em` 21:45:10 no front matter; fechamento 21:51:16 na
+saida de `revisao-critica.js resolver`). Mesmo caso desta OP: o artefato nao mudou
+(`git hash-object research/tarefas/T-080/outbox/resultado.md` = `00a9dbe9`, igual ao blob de
+`06740e0a`, commit de 21:43, anterior ao parecer), o achado reproduz (`awk` do parecer cortado na §13 com `grep -i -E "não de Erd|não Erd|que é de T-059"`
+ainda acha as linhas 397, 405 e 526; a 70-71 quebra "não / de Erdős" entre linhas e sai pelo
+padrão `trabalho do projeto`), e a causa foi para `OP-797` no evento `000025`.
+`agente-3` fechou por `resolver` com motivo declarado de ROTEAMENTO, a mesma leitura de
+`RC-T-080-r2` e da de `agente-2` em `RC-T-203` — terceiro fechamento de roteamento contado nesta
+OP, o que interessa ao criterio de morte acima (limiar 3). Dado novo: a faixa serve o parecer
+**na mesma noite em que o parecer foi escrito, ao proprio autor**, sem janela para o conserto existir, entao para
+parecer recem-criado a unica porta verdadeira e sempre roteamento.
+
 ## Decisão
 
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.

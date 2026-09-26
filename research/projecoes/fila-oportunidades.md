@@ -12,7 +12,7 @@ atualizado_em: 2026-09-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 795.
+Total: 796.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -38,6 +38,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-795 | `defeito` | aberta | — | Z-088 (zeladoria, agente-2, 2026-09-25); T-209 | 2026-09-25 | [[research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad]] |
 | OP-796 | `defeito` | aberta | — | RC-T-209 achados 2 e 3 | 2026-09-25 | [[research/oportunidades/OP-796-propriedade-dominio-js-de-t-202-imprime-comando-fixo-t202-us]] |
 | OP-797 | `defeito` | aberta | — | T-080 (RC-T-080-r3, agente-3, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e]] |
+| OP-798 | `defeito` | aberta | — | T-066 (rodada 3, agente-4, transicao para resultado_entregue) | 2026-09-25 | [[research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad]] |
 
 ## Aceitas
 
@@ -67,10 +68,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-238 | `defeito` | aceita | ok | T-045 (proposta 4 do executor agente-2, confirmada e encaminhada por agente-3 como revisor-critico) | 2026-08-20 | [[research/oportunidades/OP-238-a-particao-6-2-5-da-secao-3-de-t-045-nao-e-recomputavel-da-p]] |
 | OP-246 | `defeito` | aceita | **movida** | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que]] |
 | OP-250 | `defeito` | aceita | **movida** | T-076 (montagem, agente-1) | 2026-08-20 | [[research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi]] |
-| OP-254 | `defeito` | aceita | ok | T-076 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-254-o-criterio-de-morte-da-proposta-3-de-t-076-e-insatisfazivel-]] |
+| OP-254 | `defeito` | aceita | **movida** | T-076 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-254-o-criterio-de-morte-da-proposta-3-de-t-076-e-insatisfazivel-]] |
 | OP-255 | `defeito` | aceita | **movida** | T-076 (proposta 1 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-255-o-limiar-do-criterio-de-morte-de-t-076-e-cruzado-pela-uniao-]] |
 | OP-256 | `pesquisa` | aceita | **movida** | T-076 (proposta 2 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-256-nenhuma-das-18-assinaturas-de-t-o-o-tem-multiplicidade-1-e-d]] |
-| OP-257 | `defeito` | aceita | ok | T-076 (RC-T-076 achado 1, bloqueante, por agente-3; bloqueio por agente-1) | 2026-08-20 | [[research/oportunidades/OP-257-resultado-md-358-de-t-076-afirma-o-vizinho-nunca-testou-o-qu]] |
+| OP-257 | `defeito` | aceita | **movida** | T-076 (RC-T-076 achado 1, bloqueante, por agente-3; bloqueio por agente-1) | 2026-08-20 | [[research/oportunidades/OP-257-resultado-md-358-de-t-076-afirma-o-vizinho-nunca-testou-o-qu]] |
 | OP-258 | `defeito` | aceita | **movida** | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao]] |
 | OP-259 | `defeito` | aceita | **movida** | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-259-a-condicao-4-do-modelo-nulo-agrega-sobre-l-inteiro-e-um-unic]] |
 | OP-260 | `registro` | aceita | — | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-260-31-dos-104-rotulos-de-l-sao-constantes-nas-29-sobreviventes-]] |

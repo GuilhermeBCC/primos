@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-080
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-080
 criado_em: 2026-09-25T21:45:10-03:00
-atualizado_em: 2026-09-25T21:45:10-03:00
+atualizado_em: 2026-09-25T21:51:16-03:00
 ---
 
 # RC-T-080-r3 — a rodada 3 recuou a celula e a §8 mas a autoria da ponte omega-Omega segue negada a Erdos sem marcador em §1, §5 e §8

@@ -347,15 +347,25 @@ documento.
 
 O lab vizinho já perguntou "o valor orbital depende apenas do tamanho da órbita?" e
 respondeu **não**, duas vezes, com red team registado (`validacao_perfil_valores_orbitas_A.py`,
-`validacao_orbitas_par_misto_MA.py`, `LOG.md:959`). Medi colapso no objeto de T-076. As duas
+`validacao_orbitas_par_misto_MA.py` `[LIDO — cópias congeladas no bundle bce86169: docstring e
+resultado verbatim transcritos nas instruções da montagem]`; `LOG.md:959` `[LIDO — só a linha
+959, citada verbatim nas instruções da montagem; o corpo de LOG.md não estava no bundle e não
+foi lido]`). Medi colapso no objeto de T-076. As duas
 coisas parecem opostas e **não são**, porque não são a mesma proposição:
 
-- o vizinho refutou **"o valor orbital é determinado pelo tamanho"** — isto é, `|O| ↦ valor`
+- nas fontes acima, o vizinho refutou **"o valor orbital é determinado pelo tamanho"** — isto é, `|O| ↦ valor`
   seria função. **Isto reproduz-se no meu objeto e eu medi:** A3 acima mostra que `|O|` não
   determina a assinatura em nenhum dos 9 tamanhos. Neste ponto eu **reproduzo o red team
   anterior, não descubro nada**;
 - o que medi é outra proposição: `|O|` é **fator exato** de `T_O`, e o quociente `W` é que
-  carrega a aritmética. Fator não é determinante. O vizinho nunca testou o quociente.
+  carrega a aritmética. Fator não é determinante. Os três arquivos do lab vizinho congelados
+  no bundle bce86169 (`validacao_perfil_valores_orbitas_A.py`,
+  `validacao_orbitas_par_misto_MA.py`, `pesquisa/estado.md`) não testam o quociente
+  `[LIDO — nos três, pela busca de RC-T-076 achado 1: 4 linhas, todas sobre "determinado por
+  tamanho", nenhuma sobre o quociente; em pesquisa/estado.md reconferido na volta de
+  2026-09-26 por busca-literal.js, 0 ocorrências de quocient/dividid/por tamanho/tamanho da
+  orbita, com controle positivo]`. `LOG.md` (900.264 B `[relato: instruções da montagem de 2026-08-20 e RC-T-076 achado 1; tamanho não remedido nesta volta, o arquivo não existe mais em fontes-legadas/]`) não estava no bundle e não foi lido, e
+  o restante do lab não foi lido: sobre o lab inteiro esta entrega não afirma nada.
 
 Portanto: **não há divergência a explicar, e eu não afirmo que o objeto vizinho se comporta
 ao contrário.** Pela regra de leitura conservadora, a leitura que não promove prevalece, e

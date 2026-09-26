@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-199
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se o preflight acusar qualquer linha de `research/migracao/propriedade.md` com "obrigatorios em toda fase", ou se algum teste alem do novo mudar de estado contra a corrida de controle do mesmo commit.
 criado_em: 2026-09-24T20:56:05.312Z
-atualizado_em: 2026-09-25T12:59:38.466Z
+atualizado_em: 2026-09-26T00:25:25.175Z
 ---
 
 # T-199 — instalar em research/ferramentas/propriedade.js e research/testes/nucleo.test.js as copias corrigidas de T-186

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: T-203 em_revisao (agente-3)
 papel_alvo: diretor
 criado_em: 2026-09-25
@@ -35,5 +35,9 @@ Morre se, com o `despertar.js` vivo, uma ordem que transiciona `resultado_entreg
 OP-624 (`estado: sem_desfecho`, mesma familia, anterior a T-208) e OP-788 (abertura por `tarefas.js transition` sem despertar — outro caminho). Esta e a recorrencia pelo caminho do despertar depois de T-208 concluida.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-25 por `planejador-g1`.** Encaminhada para `T-209`.
+
+Premissa da OP conferida em 2026-09-25: o criterio de morte dela ("com o despertar.js vivo, a ordem ja devolve lease_veredito_token") NAO se cumpre -- `node --test research/tarefas/T-208/outbox/codigo/lease-abertura.test.js` contra o vivo: fail 1 de 1 (ERR_ASSERTION, actual null); com `T208_USE_COPY=1 node --require ./research/tarefas/T-208/outbox/codigo/usar-copia.js --test ...`: pass 1 de 1. `diff research/ferramentas/despertar.js research/tarefas/T-208/outbox/codigo/despertar.js`: 20 linhas, so acrescimo. A colisao de T-203 e a recorrencia esperada de T-208 concluida sem instalacao, nao outra corrida. Classe 1 (defeito que bloqueia: duplica pareceres a cada visita).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

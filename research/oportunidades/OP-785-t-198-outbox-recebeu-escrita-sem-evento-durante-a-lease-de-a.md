@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-198
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-785 — T-198: outbox recebeu escrita sem evento durante a lease de agente-1 (tabelas/tentativa-lean.txt; outbox/.lean-work dado como removido e presente no disco)
@@ -59,5 +59,11 @@ do mesmo ator). Nenhuma trata de escrita sem evento na outbox detectada pelo rev
 ser o mesmo mecanismo de `OP-695`/`OP-704` e o triador decide se funde.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+O que sustenta a aceitação é a lacuna de proveniência, não a atribuição das três escritas: `grep -n outbox_sha256 research/ferramentas/tarefas.js` mostra a fotografia inteira da outbox gravada só em `devolvida` (linha 1408), então escrita na outbox **depois** de `resultado_entregue` não é detectável por evento. Menor conserto nomeado: gravar `outbox_sha256` também em `resultado_entregue` e conferi-lo na entrada de `em_conformidade` (o molde é `outbox_codigo_sha256`, de `OP-716`). **Critério de morte proposto para a tarefa derivada** (o desta OP mede atribuição por transcrito, que o fluxo não alcança): *falha se, em fixture, um arquivo acrescentado ou alterado na outbox depois de `resultado_entregue` chegar a `concluida` sem recusa nem registro.* Ressalva sobre a terceira evidência (leitura, não medição): o commit `ef1253f7` 5 s depois do evento 000007 não prova escrita posterior à entrega — o autocommit só data o commit, e o portão `CODIGO_SEM_INTERFACE` teria exigido o `module.exports` **antes** da transição. Toca `research/ferramentas/tarefas.js`, que carrega 2 âncoras (`grep -a -o 'arquivo: "[^"]*"' research/ferramentas/catraca-normativa.js | sort | uniq -c`) e cobra quórum de nível 3. A tarefa derivada deve nascer **depois** de `T-210` fechar: `T-210` (criada em 2026-10-01, `OP-773`/`OP-798`) edita o mesmo arquivo vivo, e duas tarefas simultâneas sobre arquivo ancorado se acusam mutuamente na fotografia `ancorados_sha256`.
+
+Seis perguntas: (1) vivo para a lacuna, fraco para a atribuição; (2) morte reescrita no escopo do conserto; (3) fixture produzível; (4) `OP-695` (aceita) é lease expirada com dois atores, `OP-704` foi recusada — mecanismo vizinho, conserto distinto; (5) nomeado acima; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

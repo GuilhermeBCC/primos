@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-203 (faixa 7, agente-4, 2026-09-25)
 papel_alvo: zelador
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-793 — faixa 7 do despertar nao reserva o parecer: RC-T-203 servido a agente-4 com --reservar e resolvido por agente-2 no mesmo minuto, com leituras opostas da mesma porta
@@ -35,5 +35,11 @@ Falha se, depois do conserto, dois `despertar --reservar` seguidos de atores dis
 `grep -il "faixa 7" research/oportunidades/OP-*.md | xargs grep -il "lease|reserv"`: OP-566, OP-581, OP-582, OP-641 pelos titulos; nenhuma mede ausencia de reserva na faixa 7. `OP-792` mede colisao de rito em `em_revisao` (degrau com lease), nao na faixa 7.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Colisão medida uma vez (`RC-T-203`: ordem de faixa 7 a `agente-4` sem `lease_veredito_token`, parecer resolvido por `agente-2` no mesmo minuto, leituras opostas), conserto nomeado (lease com a pasta do parecer como chave; token exigido em `revisao-critica.js resolver|retirar`) e critério de morte observável. Quórum de nível 3 **não** se aplica: `despertar.js` e `revisao-critica.js` não carregam âncora (mesmo `grep` das âncoras: só `AGENTS.md`, `catraca-normativa.js`, `tarefas.js`, `validar.js`, `DEC-009`, `escalada-ao-dono.md`, `catraca-normativa.test.js`). Interage com `OP-582` (aceita: as duas portas da faixa 7 não cabem no caso comum) — a tarefa derivada não trata `OP-582`.
+
+Seis perguntas: (1) vivo, um caso medido; (2) morte observável; (3) fixture produzível; (4) `OP-792` (encerrada) é degrau com lease, não faixa 7; (5) nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

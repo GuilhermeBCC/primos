@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-208 (proposta 2 do executor, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-788 — abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208
@@ -35,5 +35,11 @@ Falha se, numa fixture com a copia corrigida de tarefas.js, a abertura manual de
 ls research/oportunidades | grep -i -E 'veredito|ttl|em-revisao' achou OP-006, OP-081, OP-219, OP-358, OP-384; OP-624 e a canonica da colisao pela porta do despertar (consertada em T-208). Nenhuma trata a porta manual depois do conserto.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Defeito real por leitura e contagem (45 de 257 visitas sem motivo `despertar de`, número do executor de `T-208`), com critério de morte observável. **Sai na mesma tarefa que `OP-790`**: cunhar a lease de veredito **dentro** de `transitionTask`, no ato que abre `em_revisao`, cobre a porta manual (esta OP) e fecha a janela entre transição e aquisição (`OP-790`) com um conserto só — juízo de desenho do planejador, a confirmar por quem executa. Toca `research/ferramentas/tarefas.js`, que carrega 2 âncoras (`grep -a -o 'arquivo: "[^"]*"' research/ferramentas/catraca-normativa.js | sort | uniq -c`) e cobra quórum de nível 3. A tarefa derivada deve nascer **depois** de `T-210` fechar: `T-210` (criada em 2026-10-01, `OP-773`/`OP-798`) edita o mesmo arquivo vivo, e duas tarefas simultâneas sobre arquivo ancorado se acusam mutuamente na fotografia `ancorados_sha256`.
+
+Seis perguntas: (1) vivo; (2) morte observável; (3) fixture produzível; (4) `OP-624` (`sem_desfecho`) é a porta do despertar, consertada por `T-208`/`T-209`; (5) nomeado; (6) cabe junto com `OP-790`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

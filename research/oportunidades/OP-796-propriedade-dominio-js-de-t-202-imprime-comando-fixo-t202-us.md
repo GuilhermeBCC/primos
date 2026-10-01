@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: RC-T-209 achados 2 e 3
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-796 — propriedade-dominio.js de T-202 imprime comando fixo T202_USE_COPY=1 mesmo rodado contra o vivo, e seu oraculo (!/^sub-/i) diverge da guarda instalada (/^sub(?:-|$)/i) no pai 'sub' nu, caso que o fuzz de 200000 sorteios nao gera
@@ -34,5 +34,9 @@ morre se `require('./research/ferramentas/despertar.js').nomearSubator('research
 `grep -l -i propriedade-dominio research/oportunidades/OP-*.md` (rodado logo apos criar) lista so esta OP-796; OP-786, pelo titulo, trata pai fora do dominio recebendo `porque` falso, nao o oraculo nem o rotulo.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-01 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: evidência auxiliar de tarefa concluída, sem efeito sobre o que foi instalado, e sem conserto que caiba num ciclo útil** (perguntas 1 e 5). O próprio `RC-T-209` classifica o achado como menor e diz que não muda a instalação; a outbox de `T-202` é imutável, então o conserto seria uma tarefa nova de três atores para corrigir um rótulo de `comando` e um oráculo num ponto (`sub` nu) em que o código vivo já devolve `null`, medido no mesmo parecer. O achado fica registrado aqui e em `RC-T-209`; quem voltar a citar a saída `0/0/0` de `propriedade-dominio.js` como igualdade de domínio tem esta OP para ler. Reabrir se o script for reusado como evidência de outra instalação.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

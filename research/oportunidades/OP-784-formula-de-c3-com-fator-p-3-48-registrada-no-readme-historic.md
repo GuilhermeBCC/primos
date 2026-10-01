@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-198
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-784 — Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta
@@ -46,5 +46,9 @@ fontes do lab devolve zero), ou se T-198 não passar pela barra.
 `grep -rlF "(p-3)/48" research/oportunidades research/labs` antes da criação: só esta OP.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-01 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: o critério de morte da própria OP já está satisfeito no acervo declarado** (pergunta 1). `grep -rnF "(p-3)/48" fontes-legadas research/labs research/evidencias` (2026-10-01) devolve 3 linhas — `FICHAMENTO_ESTADO_DA_ARTE.md:106`, `:108` e `teorias/ponte_legendre_cliques_v1_beta.md:155` — e as três **já registram a variante como divergência** em relação a `(p-5)/48`; nenhuma é README nem REGISTRY afirmando a fórmula. `ls fontes-legadas/labs/sato_tate_vertical_cliques/` não lista README: o arquivo que carregaria a variante não é origem declarada, e não há onde anotar. A prova que fecha a fragilidade é a entrega de `T-198` (`concluida`, `grep -h '^estado_operacional:' research/tarefas/T-198/tarefa.md`), que é o registro. Limite: só as grafias `(p-3)/48`, `(p-1)(p-3)` e `p-3}{48` foram buscadas (`grep -rnE`), e só nas quatro pastas nomeadas. Reabrir se alguém achar a fórmula afirmada em fonte declarada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

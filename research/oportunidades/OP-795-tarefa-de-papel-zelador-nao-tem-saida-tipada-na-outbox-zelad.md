@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: Z-088 (zeladoria, agente-2, 2026-09-25); T-209
 papel_alvo: diretor
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-795 — tarefa de papel zelador nao tem saida tipada na outbox: zelador.md nao declara outbox/... (grep -n outbox zelador.md so acha a linha 171, sobre T-176) e agente-cientifico.md 9.6 declara codigo/tabelas; montar-contexto.js plan deriva outbox_opcional do papel e grava [] em T-209, que pedia tabelas/instalacao-diff.txt; decidir se a norma do zelador ganha 9.6 ou se plan le as saidas da tarefa
@@ -35,5 +35,11 @@ Pequeno, mas exige decidir o desenho: (a) acrescentar a zelador.md uma secao ana
 `grep -lri "outbox_opcional|OUTBOX_DENIED" research/oportunidades/*.md`: OP-036, OP-249, OP-251, OP-344 (encerradas), OP-328 (recusada), OP-354 (encerrada). Nenhuma trata de tarefa com papel zelador.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Recorrente e com efeito imediato: `T-209` bateu nisso (`grep -n '^outbox' research/tarefas/T-209/manifesto-montagem.md` -> `outbox_opcional: []`) e `T-210`, criada hoje com papel `zelador`, pede `outbox/tabelas/instalacao-diff.txt` — **quem montar `T-210` precisa escrever `tabelas/instalacao-diff.txt` em `outbox_opcional` do manifesto antes do `build`** (mecanismo de `OP-251`, encerrada), ou embutir o diff em `resultado.md` como `T-209` fez. A OP chegou **sem critério de morte** (pergunta 2) e com duas saídas (pergunta 5); o planejador nomeia a menor: a opção (a), uma seção em `zelador.md` declarando `outbox/codigo/` e `outbox/tabelas/` entre crases e remetendo ao mecanismo de `OP-251` — a opção (b) faz prosa de tarefa autorizar escrita, que é mudança de política da allowlist. **Critério de morte proposto**: *falha se, depois do conserto, `montar-contexto.js plan` sobre uma tarefa de papel `zelador` ainda gravar `outbox_opcional: []`; ou se uma menção sem crase no corpo de uma tarefa passar a autorizar caminho de outbox.* `zelador.md` é norma de nível 2 (não está em `ARQUIVOS_N3`, `catraca-normativa.js:64-71`).
+
+Seis perguntas: (1) vivo, medido em `T-209`; (2) **ausente na OP**, proposto acima; (3) —; (4) sem duplicata para papel zelador; (5) nomeado pelo planejador: opção (a); (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

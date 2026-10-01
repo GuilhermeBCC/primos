@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-203 (parecer de merito de agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-791 — T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)
@@ -35,5 +35,11 @@ Falha se, depois do conserto, algum dos seis pedidos do script de ataque acima c
 `grep -il "nascidoNoRepositorio|normaliz.*caminho|./research/" research/oportunidades/OP-*.md`: 10 arquivos, nenhum sobre a porta nova de T-203 pelos titulos (OP-094, OP-140, OP-197, OP-221, OP-269, OP-302, OP-338, OP-434, OP-578, OP-587); `nascidoNoRepositorio` so existe na outbox de T-203.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+**Não pode ser recusada sem efeito colateral**: é a causa do bloqueio de `T-203` (`grep -h '^oportunidade:' research/tarefas/T-203/eventos/000010*` -> `OP-791`). O conserto (normalizar o pedido antes das portas; decidir a raiz pelo caminho resolvido) é na cópia que está na outbox de `T-203`, então o caminho é **reescopo de `T-203` pelo `diretor`**, não tarefa nova — tarefa nova refaria `T-203` inteira. Medido pelo crítico com script de ataque (5 de 6 disfarces congelam com exit 0), conserto nomeado, critério de morte observável.
+
+Seis perguntas: (1) vivo, medido; (2) morte observável; (3) script de ataque existe; (4) sem duplicata; (5) nomeado; (6) cabe na volta de `T-203`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

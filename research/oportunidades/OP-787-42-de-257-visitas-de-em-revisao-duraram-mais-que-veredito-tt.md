@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-208 (proposta 1 do executor, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-787 — 42 de 257 visitas de em_revisao duraram mais que VEREDITO_TTL_MS (3600000 ms), 36 delas abertas por despertar; com a lease nascendo na abertura (T-208), a marca expira no meio dessas visitas
@@ -35,5 +35,11 @@ Falha se, separado o tempo de fila, menos de 5% das visitas tiverem tempo de jul
 ls research/oportunidades | grep -i -E 'veredito|ttl|em-revisao' achou OP-006, OP-081, OP-219, OP-358, OP-384; grep -l VEREDITO_TTL research/oportunidades/*.md nao achou nenhuma. Nenhuma mede duracao de visita contra o TTL.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Classe 2, medição barata com artefato pronto (`research/tarefas/T-208/outbox/codigo/medir-visitas.js`) e critério de morte com limiar declarado (5%). Ficou mais viva depois de `T-209` (`concluida`, instalou no vivo a lease nascendo na abertura): a marca agora começa a contar na fila, não no julgamento. A tarefa derivada **só mede** e não muda `VEREDITO_TTL_MS`; os números 42/257 e 36 são do executor de `T-208` e não foram reexecutados pelo planejador.
+
+Seis perguntas: (1) vivo — o limiar não está decidido pela evidência escrita (a duração medida inclui fila); (2) morte observável; (3) script existe; (4) sem duplicata (`grep -l VEREDITO_TTL research/oportunidades/*.md`, da própria OP); (5) nomeado; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

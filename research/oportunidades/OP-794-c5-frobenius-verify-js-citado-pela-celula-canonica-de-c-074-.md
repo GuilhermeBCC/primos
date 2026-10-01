@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-207, proposta 1 do executor (manifesto-montagem.md, bloco PREMISSA), confirmada por agente-1 como revisor-critico em 2026-09-25
 papel_alvo: diretor
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-794 — c5_frobenius_verify.js, citado pela celula canonica de C-074 no REGISTRY, nao esta em fontes-legadas/ e as copias congeladas em bundles de tarefas concluidas (T-075, T-095) nao passam pelo portao de propriedade
@@ -35,5 +35,11 @@ Falha se, depois do conserto, um `build` de bundle que declare o script ainda de
 `grep -il c5_frobenius_verify research/oportunidades/*.md` (sem `.log.md`) devolveu `OP-240`, `OP-674`, `OP-675`, `OP-769`. `OP-240`/`OP-675` registram o ponteiro c4 x c5 (outro objeto); `OP-769` e a origem de `T-207` (a ressalva); `OP-674` (recusada) trata do vocabulario do censo. Nenhuma registra a impossibilidade de congelar o arquivo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Classe 2 (rastreabilidade): a célula canônica de `C-074` cita um script que não é origem declarada. Medido pela OP (`find fontes-legadas -name "c5_frobenius*" | wc -l` -> 0; duas cópias em bundles com o mesmo sha256 do blob git). **A pergunta 5 está aberta**: são duas saídas (declarar a origem pelo rito do manifesto, ou regra nova no portão de propriedade), e a escolha é do `diretor` (`papel_alvo`). Juízo do planejador: a declaração de origem é a menor — a regra nova afrouxa o portão de propriedade para toda cópia de bundle, e isso não é conserto de um arquivo. A tarefa nasce com a escolha feita; escrever em `fontes-legadas/` e em `research/migracao/propriedade.md` não é do `agente-cientifico` (mesmo impedimento que bloqueia `T-132`: evento final cita `OP-531`).
+
+Seis perguntas: (1) vivo, medido; (2) morte observável; (3) o blob existe em git; (4) sem duplicata (`OP-240`/`OP-675` são outro objeto); (5) **aberta**, escolha do diretor; (6) cabe depois da escolha.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

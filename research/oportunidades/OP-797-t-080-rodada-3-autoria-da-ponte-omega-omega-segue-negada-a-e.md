@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-080 (RC-T-080-r3, agente-3, 2026-09-25)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-797 — T-080 rodada 3: autoria da ponte omega-Omega segue negada a Erdos e Xylouris sem marcador em 4 passagens de resultado.md (linhas 70, 397, 404-405, 526), e a receita de verificacao de OP-396 busca a grafia do achado anterior, nao a proposicao
@@ -60,5 +60,11 @@ componente 5 e §8, grafia "nenhum dos dois/nenhuma das duas") e `OP-581` (degra
 nomeia a grafia de autoria "não de Erdős". Esta é resíduo do conserto de `OP-396`, não duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+**Não pode ser recusada sem efeito colateral**: é a causa do bloqueio de `T-080` (`grep -h '^oportunidade:' research/tarefas/T-080/eventos/000025*` -> `OP-797`). O conserto é na própria outbox de `T-080` (quatro passagens de `resultado.md` e o padrão de verificação), então o caminho é a **próxima reivindicação de `T-080`, por reescopo do `diretor`** — não tarefa nova. É classe 1: achado bloqueante de `RC-T-080-r3` sobre negação de autoria a Erdős e Xylouris sem marcador de profundidade, que é exatamente o que `AGENTS.md` §2.11 proíbe (afirmação de ausência sem corpo lido), e a entrega alimenta a anotação de `C-093`. O critério de morte é observável e já corrige a receita por grafia (o `tr` que junta linhas).
+
+Seis perguntas: (1) vivo, localizado por `awk`+`grep` na OP; (2) morte observável; (3) —; (4) resíduo de `OP-396`, não duplicata; (5) nomeado por passagem em `RC-T-080-r3`; (6) cabe na volta de `T-080`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: T-066 (rodada 3, agente-4, transicao para resultado_entregue)
 papel_alvo: diretor
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-01
 ---
 
 # OP-798 — T-066 barrada por CODIGO_SEM_INTERFACE na reentrega da rodada 3: varredura.js (outbox/codigo, sha256 c5fd49ba..., rodada 1) nao exporta interface e nenhum dos 22 eventos grava outbox_codigo_sha256; segundo caso do residuo de OP-716 que OP-773 registra so para T-092
@@ -35,5 +35,11 @@ Falha se, depois do conserto, `tarefas.js transition --status resultado_entregue
 `grep -l "CODIGO_SEM_INTERFACE" research/oportunidades/*.md` (agente-4, 2026-09-26) → OP-482, OP-571, OP-716 (encerradas), OP-577 (sem_desfecho), OP-620 (encerrada), OP-698, OP-731, OP-773 (aceitas). OP-773 e a mesma anatomia, restrita por titulo e corpo a T-092; esta registra o segundo caso para que a tarefa derivada de OP-773 cubra as duas cadeias, e para que o bloqueio de T-066 tenha achado proprio. Quem triar pode fundir com OP-773.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`.** Encaminhada para `T-210`.
+
+**Mesmo defeito de `OP-773`, fundida na mesma tarefa** (pergunta 4): a evidência desta OP foi gravada em `OP-773`, seção *Evidência nova (2026-10-01)*, que é a linha canônica. **Não foi recusada como duplicata, de propósito**: esta OP é a causa registrada do bloqueio de `T-066` (evento 000023), e `despertar.js:706` (`ESTADOS_DE_BLOQUEIO_CAIDO = encerrada, recusada`) trataria `recusada` como bloqueio caído — `T-066` voltaria a `contexto_pendente` antes do conserto e bateria na mesma parede, como `T-092` fez em 2026-09-24 (eventos 000022-000024). Fica `em_tarefa` até a tarefa fechar. O critério de morte desta OP (byte-idêntico a `c5fd49ba...` passa; `.js` que não estava em entrega anterior continua barrado) foi levado para o contrato.
+
+Seis perguntas: (1) vivo — as duas tarefas estão `bloqueada` hoje (`grep -h '^estado_operacional:' research/tarefas/T-0{66,92}/tarefa.md`) e a morte de `OP-716` ("existe transição legítima sem alterar os bytes") continua falsa para elas; (2) morte escrita no escopo do conserto, com as negativas; (3) a fonte existe e confere (tabela em `OP-773`, *Evidência nova*); (4) nenhuma tarefa viva cobre: `grep -il CODIGO_SEM_INTERFACE research/tarefas/T-19*/tarefa.md research/tarefas/T-2*/tarefa.md` -> só `T-194`, `concluida`; (5) conserto nomeado: opção (b) de `OP-716`, fonte = blob git do commit do último `resultado_entregue`, falha fechada; (6) cabe num ciclo — uma função, um teste. Classe 1 da ordem do papel. Quórum de nível 3 declarado no contrato (`tarefas.js` carrega 2 âncoras). Papel `zelador` com escrita no vivo autorizada por caminho, no molde de `T-209`: `agente-cientifico` não escreve fora da outbox.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

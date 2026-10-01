@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-104
-estado_operacional: montando_contexto
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se a serie duplamente restrita reproduzir a serie de `T-096:resultado` §6 (`CV` restrito, detrending livre) com cada um dos quatro pontos dentro de `1e-5` do valor correspondente, porque entao o ajuste do detrending sobre a faixa inteira nao contribui e o residuo 3 fica excluido como causa
 criado_em: 2026-08-24T22:26:10.509Z
-atualizado_em: 2026-10-01T23:48:20.085Z
+atualizado_em: 2026-10-01T23:51:16.712Z
 ---
 
 # T-104 — separar o residuo do detrending, ajustando tambem os coeficientes so nas 4 janelas comuns

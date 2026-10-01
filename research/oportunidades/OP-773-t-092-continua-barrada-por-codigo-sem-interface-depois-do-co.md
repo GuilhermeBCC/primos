@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: em_tarefa
 origem: T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4
 papel_alvo: diretor
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-01
 ---
 
 # OP-773 — T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo
@@ -56,7 +56,31 @@ proposta (agente-4) nao escreve criterio em nome de quem propos.
 2026-09-24) achou so OP-571 e OP-716, as causas-mae; nenhuma trata o residuo de cadeia
 anterior ao conserto.
 
+## Evidência nova (2026-10-01, fundida de `OP-798` por `planejador-g1`)
+
+`OP-798` registra o **segundo caso** do mesmo resíduo: `T-066` foi a `bloqueada` no evento 000023 (`grep -hE "^(estado_destino|oportunidade):" research/tarefas/T-066/eventos/000023*.md` -> `bloqueada`, `OP-798`) com `CODIGO_SEM_INTERFACE` sobre `outbox/codigo/varredura.js`, e `grep -l "^outbox_codigo_sha256:" research/tarefas/T-066/eventos/*.md | wc -l` -> `0`. Mesma anatomia desta OP (cadeia cujo último `resultado_entregue` é anterior à fotografia de `OP-716`), mesmo conserto. As duas seguem para **uma** tarefa; esta é a linha canônica (protocolo de oportunidades §7).
+
+**A fonte da fotografia que esta OP nomeia como opção (b) existe e confere para as duas cadeias.** Medido por `planejador-g1` em 2026-10-01 com um laço de shell sobre os três eventos de `resultado_entregue` das duas cadeias (`grep -lE "estado_destino: resultado_entregue" research/tarefas/T-0{66,92}/eventos/*.md` -> `T-066` 000007 e 000015, `T-092` 000010): para cada evento, `git log --diff-filter=A --format=%H -- <evento>` dá o commit que o acrescentou, e `git show <commit>:research/tarefas/<T>/outbox/codigo/<nome> | sha256sum` é comparado com `sha256sum` do arquivo no disco.
+
+| cadeia | evento | commit que acrescentou o evento | arquivo | blob no commit | disco hoje | exporta interface |
+|---|---|---|---|---|---|---|
+| `T-066` | 000007 | `206b62b5` | `varredura.js` | `c5fd49babeb55d22` | `c5fd49babeb55d22` | não |
+| `T-066` | 000015 | `75ad5a9b` | `varredura.js` | `c5fd49babeb55d22` | `c5fd49babeb55d22` | não |
+| `T-092` | 000010 | `38af91f6` | `fracao_por_escala.js` | `c74b8dc3a5443659` | `c74b8dc3a5443659` | não |
+| `T-092` | 000010 | `38af91f6` | `patch_divergencia_ap.js` | `146ea243d2957187` | `146ea243d2957187` | não |
+| `T-092` | 000010 | `38af91f6` | `errata_2026-09-10.js` | ausente no commit (`e3b0c44298fc1c14`, sha256 da entrada vazia) | `804045f703281f3a` | sim |
+
+(16 primeiros hex de cada sha256; coluna *exporta* por `grep -cE "module\.exports\s*=|exports\.[A-Za-z_]+\s*="`.) `git config core.autocrlf` -> `true`; nos quatro arquivos sem interface o sha256 do disco e o do disco sem `\r` coincidem, então a comparação blob x disco não dependeu de conversão de fim de linha nestes casos.
+
+Leitura: o blob de `outbox/codigo` no commit do último `resultado_entregue` reproduz, byte a byte, os `.js` sem interface que barram as duas tarefas, e **não** contém o `.js` acrescentado depois em `T-092` — que é a distinção que o portão precisa continuar fazendo. O que **não** foi medido: se existe outra cadeia viva na mesma situação além destas duas (a tarefa derivada mede).
+
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`.** Encaminhada para `T-210`.
+
+A escolha de desenho que segurou a tarefa em 2026-09-24 (qual fonte da fotografia) fica resolvida pela medição gravada acima: o blob git do commit do último `resultado_entregue` existe e confere nas duas cadeias. O dono confirmou em 2026-10-01 atacar esta OP primeiro.
+
+Seis perguntas: (1) vivo — as duas tarefas estão `bloqueada` hoje (`grep -h '^estado_operacional:' research/tarefas/T-0{66,92}/tarefa.md`) e a morte de `OP-716` ("existe transição legítima sem alterar os bytes") continua falsa para elas; (2) morte escrita no escopo do conserto, com as negativas; (3) a fonte existe e confere (tabela em `OP-773`, *Evidência nova*); (4) nenhuma tarefa viva cobre: `grep -il CODIGO_SEM_INTERFACE research/tarefas/T-19*/tarefa.md research/tarefas/T-2*/tarefa.md` -> só `T-194`, `concluida`; (5) conserto nomeado: opção (b) de `OP-716`, fonte = blob git do commit do último `resultado_entregue`, falha fechada; (6) cabe num ciclo — uma função, um teste. Classe 1 da ordem do papel. Quórum de nível 3 declarado no contrato (`tarefas.js` carrega 2 âncoras). Papel `zelador` com escrita no vivo autorizada por caminho, no molde de `T-209`: `agente-cientifico` não escreve fora da outbox.
 
 **Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

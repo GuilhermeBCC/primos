@@ -1,16 +1,17 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-09-26T00:43:28.865Z",
-  "token": "b85b9e0d-ec9d-4b24-b923-b819cfb56a01",
+  "servida_em": "2026-10-01T23:48:20.852Z",
+  "token": "a363b8fe-5a12-40aa-b38c-9811241e680d",
   "ordem": {
-    "tarefa": "T-066",
-    "titulo": "verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito",
+    "tarefa": "T-104",
+    "titulo": "separar o residuo do detrending, ajustando tambem os coeficientes so nas 4 janelas comuns",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-066",
+    "pasta": "research/tarefas/T-104",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "retomada_montagem_em": "2026-10-01T23:48:20.085Z",
+    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -44,6 +45,12 @@
         "porque": "papel_alvo declarado"
       },
       {
+        "id": "OP-797",
+        "arquivo": "research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e.md",
+        "titulo": "T-080 rodada 3: autoria da ponte omega-Omega segue negada a Erdos e Xylouris sem marcador em 4 passagens de resultado.md (linhas 70, 397, 404-405, 526), e a receita de verificacao de OP-396 busca a grafia do achado anterior, nao a proposicao",
+        "porque": "papel_alvo declarado"
+      },
+      {
         "id": "OP-784",
         "arquivo": "research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic.md",
         "titulo": "Formula de c3 com fator (p-3)/48 registrada no README historico do lab sato-tate contradiz a prova Lean paley_c3 de T-198 e a contagem por forca bruta",
@@ -71,8 +78,8 @@
   },
   "recusadas": [
     {
-      "id": "T-080",
-      "motivo": "veredito em curso por agente-3 ate 2026-09-26T01:43:05.773Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "T-076",
+      "motivo": "veredito em curso por agente-3 ate 2026-10-02T00:48:18.257Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155",
@@ -81,6 +88,10 @@
     {
       "id": "RC-T-157",
       "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
     },
     {
       "id": "T-204",

@@ -10,3 +10,4 @@
 {"ator":"agente-1","estado":"contexto_pronto","recusa":true}
 {"ator":"agente-3","estado":"contexto_pronto","recusa":true}
 {"ator":"codex-ator-b","estado":"bloqueada"}
+{"ator":"agente-1","estado":"bloqueada"}

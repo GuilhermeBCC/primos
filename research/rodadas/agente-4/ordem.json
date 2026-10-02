@@ -1,16 +1,16 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-02T00:07:57.249Z",
-  "token": "5e11af72-c1dd-4d51-8905-f68bf9aaa91a",
+  "servida_em": "2026-10-02T00:28:26.355Z",
+  "token": "a6f6fe9e-b584-4704-b3da-27ba5d1685ad",
   "ordem": {
-    "tarefa": "T-119",
-    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
+    "tarefa": "T-092",
+    "titulo": "medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2_ec_detrended.cpp de fato rodou",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-119",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "pasta": "research/tarefas/T-092",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -18,14 +18,19 @@
         "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
         "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-803",
+        "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
+        "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_token": "b08a9a3f-3b10-470e-b32b-8a9b5d7e8364"
+    ]
   },
   "recusadas": [
     {
-      "id": "T-210",
-      "motivo": "lease viva ate 2026-10-02T04:01:58.743Z (owner agente-2)"
+      "id": "T-119",
+      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
       "id": "RC-T-155",

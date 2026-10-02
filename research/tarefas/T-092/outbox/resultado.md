@@ -900,3 +900,199 @@ desta volta manda preservar, e o papel §9.1 proíbe. A isenção de `OP-571` s�
 gravada em `devolvida`, e esta tarefa voltou por `bloqueada` (eventos `000013`/`000014`). Registrei
 `OP-716` e bloqueei a tarefa citando-a. Quando o portão aceitar a reentrega, nada aqui precisa
 ser refeito: a outbox está completa e os pinos conferem.
+
+## 14. Terceira volta — `agente-4`, 2026-10-02
+
+**Quem e por quê.** `agente-4` montou o bundle desta volta (eventos `000026` e `000027`) e a
+executa; a medição de §§3–7 é de `agente-3`, a errata de §13 é de `agente-2`, e **nenhum número
+delas foi mudado**. Nada foi reexecutado: nenhum binário, nenhum `.js` de `outbox/codigo`. Esta
+seção é a única escrita desta volta além do campo `atualizado_em` e da linha datada de §0.
+Abaixo, `B/` abrevia `bundle/arquivos/research/`, e «o antes» é
+`B/tarefas/T-092/outbox/resultado.md`, a cópia congelada deste documento como a segunda volta o
+deixou; **os números de linha citados de §§0–13 são os do antes**, porque a linha nova de §0
+desloca em 1 os do arquivo entregue.
+
+**Aceite desta volta.** `sha256sum bundle/contexto.md` devolveu
+`86b78e647701397681b6f1f268c40a6343eb3aee60927cabc6d7b67412683cc9`, igual ao `contexto_sha256` da
+linha 11 de `bundle/prova-contexto.md` (`grep -n contexto_sha256 bundle/prova-contexto.md`).
+
+### 14.1 Por que há terceira volta
+
+Transcrito da tabela da nota de montagem nº 1 de `bundle/instrucoes.md` (linhas 92 a 103), que
+é leitura dos eventos feita na montagem; os eventos não estão no bundle e não os reli nesta
+etapa. A única entrega da cadeia é o evento `000010` (2026-08-26). O mérito foi julgado em
+`000012` (`RC-T-092`), e `000013` bloqueou por esgotamento de ator no rito, não por defeito de
+medição. A segunda volta montou em `000018` e teve a reentrega recusada em `000021` por
+`CODIGO_SEM_INTERFACE`, com `OP-716`. `000022` destravou depois do conserto de `OP-716`;
+`000024` bloqueou de novo por `OP-773`; `000025` destravou depois do conserto de `OP-773`; e
+`000026` abriu esta montagem. Nenhum desses eventos devolveu a entrega por defeito de medição.
+
+### 14.2 O que mudou no mundo depois de 2026-09-10 e toca frases de §13
+
+Comando de todos os estados abaixo: `grep -n -m1 '^estado:'` em cada arquivo de
+`B/oportunidades/` e, para os dois pareceres, `grep -n -m3 '^estado:\|^severidade:'` em
+`B/revisoes/`. O número é a linha do campo na cópia congelada.
+
+| entidade | arquivo congelado (prefixo do nome) | linha | `estado` hoje | o que §13 escreveu em 10/set | contradiz? |
+|---|---|---:|---|---|---|
+| `OP-310` | `B/oportunidades/OP-310-…` | 8 | `encerrada` | §13.5(a): encerrada em 2026-08-31, absorvida por `OP-325` | não — linha 62 do arquivo traz a mesma frase |
+| `OP-325` | `B/oportunidades/OP-325-…` | 8 | `encerrada` | §13.5(a): fechou a pendência | não |
+| `OP-152` | `B/oportunidades/OP-152-…` | 8 | `encerrada` | §13.5(b): encerrada em 2026-08-31, três escalas | não — linha 79 traz `6589/78496`, `56108/664577`, `486644/5761453` |
+| `OP-288` | `B/oportunidades/OP-288-…` | 8 | `aceita` | §13.5(c): `aceita`, não consertada | não |
+| `OP-329` | `B/oportunidades/OP-329-…` | 8 | `aceita` | §13.5(c): `aceita`, não consertada | não |
+| `OP-309` | `B/oportunidades/OP-309-…` | 8 | `encerrada` | não citada em §13 | — |
+| `OP-436` | `B/oportunidades/OP-436-…` | 8 | `encerrada` | §13.6: encerrada em 2026-09-01, `55,1 / 53,6 / 57,3 s` | não — linha 114 traz os três tempos |
+| `OP-437` | `B/oportunidades/OP-437-…` | 8 | `encerrada` | §13.6: `encerrada` | não |
+| `OP-438` | `B/oportunidades/OP-438-…` | 7 | `aceita` | §13.6: `aceita`, parada | não |
+| `OP-716` | `B/oportunidades/OP-716-…` | 8 | `encerrada` | §13.12: «Registrei `OP-716` e bloqueei» | **mudou** — ver abaixo |
+| `OP-773` | `B/oportunidades/OP-773-…` | 8 | `encerrada` | não existia em 10/set (`criado_em: 2026-09-24`, linha 11) | — |
+| `OP-800` | `B/oportunidades/OP-800-…` | 8 | `aberta` | não existia (`criado_em: 2026-10-01`, linha 11) | — |
+| `OP-801` | `B/oportunidades/OP-801-…` | 8 | `aberta` | não existia (`criado_em: 2026-10-01`, linha 11) | — |
+| `RC-T-092` | `B/revisoes/RC-T-092-…` | 9 (severidade: 8) | `aberta`, `maior` | §13 aplica os quatro achados | não: aplicar o conserto não fecha o parecer, e fechá-lo não é ato deste papel |
+| `RC-T-091` | `B/revisoes/RC-T-091-…` | 8 (severidade: 7) | `aberta`, `menor` | §0 e §8: consertos menores não aplicados aqui | não |
+
+Os literais das linhas 62, 79 e 114 saíram de `grep -n` pelos próprios termos nos três arquivos
+(`absorvid`, `486644`, `55,1`). **Não achei, nas nove oportunidades que §13.5 e §13.6 nomeiam,
+um campo `estado` que contradiga o que §13 escreveu.** Limite do que procurei: comparei o campo
+`estado` e os literais citados acima; não reli o corpo inteiro das nove oportunidades contra
+cada frase de §13. `OP-426`, para onde §13.6 diz que a proposta nº 1 foi roteada, **não está no
+bundle** (`ls bundle/arquivos/research/oportunidades/` lista 13 arquivos e nenhum é `OP-426`);
+o estado dela não foi conferido nesta volta.
+
+**O que mudou de fato é o portão, e alcança duas frases de §13.12** (linhas 898–901 do antes):
+
+1. *«A isenção de `OP-571` só lê a fotografia gravada em `devolvida`»* era o estado de
+   2026-09-10 e deixou de valer. Lendo `B/oportunidades/OP-716-…` (linhas 8 e 84) e
+   `B/oportunidades/OP-773-…` (linhas 8 e 79): `OP-716` foi encaminhada para `T-194` e está
+   `encerrada`; `OP-773` foi encaminhada para `T-210` e está `encerrada`. Lendo
+   `B/tarefas/T-210/outbox/resultado.md` linhas 160 e 165–168: a referência derivada do git para
+   `T-092` contém `fracao_por_escala.js=c74b8dc3...2d08` e `patch_divergencia_ap.js=146ea243...c4e3`
+   e não contém `errata_2026-09-10.js`; com referência vazia o portão devolveu
+   `CODIGO_SEM_INTERFACE` em `fracao_por_escala.js`, e com a do git, «passa». Isso é medição de
+   `T-210` sobre `validateDeliveryReady`, **sem transição** (linha 231 do mesmo arquivo: «Nao
+   medido: nenhuma transicao real de T-066 ou T-092»). A transição real é a desta volta, e a
+   resposta da porta fica no motivo do evento que fecha esta rodada, não aqui: esta seção é
+   escrita antes dela.
+2. *«Quando o portão aceitar a reentrega, nada aqui precisa ser refeito: a outbox está completa
+   e os pinos conferem»* — tentei torná-la falsa por três rotas, e registro o que cada uma deu:
+   - **os pinos**: os doze conferem hoje (§14.3). Não refuta;
+   - **`OP-800`** (`aberta`): a referência é o estado de `outbox/codigo` no *commit* que
+     acrescentou o evento, e um `.js` escrito depois do evento e antes do commit entraria nela
+     sem ter sido entregue. Para esta cadeia a pergunta é se os dois `.js` isentos existiam antes
+     do evento `000010`. Evidência a favor, de três fontes: (i) os dois `sha256` estão pinados em
+     §11 (linhas 645 e 646 do antes), dentro do documento que o evento `000010` entregou; (ii)
+     §10.1, escrita por `agente-2` antes daquela transição, registra «as 20 células da tabela de
+     §11 batem»; (iii) `ls -la --time-style=full-iso` sobre a outbox viva dá
+     `2026-08-26 04:14:31 -0300` e `04:14:49 -0300` para os dois arquivos, isto é `07:14Z`,
+     contra `criado_em: 2026-08-26T07:31:12.292Z` do evento `000010` como transcrito em
+     `B/oportunidades/OP-773-…` linha 38. Limite: data de modificação é evidência fraca (um
+     checkout a reescreve), e (i) e (ii) são texto deste documento, não registro independente.
+     Com esse limite escrito, não achei sinal de que a janela de `OP-800` alcance os dois
+     arquivos desta cadeia. O arquivo que **foi** escrito depois do evento,
+     `errata_2026-09-10.js`, está fora da referência (`OP-773` linha 71: «ausente no commit»)
+     e tem interface (mesma linha, coluna *exporta*: «sim»), então passa pelo portão pela
+     regra comum, não pela isenção;
+   - **`OP-801`** (`aberta`): pasta de tarefa renomeada por `git mv`. A própria oportunidade
+     registra, na linha 27, que a contagem de renomeações de `eventos/` no acervo deu `0` em
+     2026-10-01. É leitura do arquivo congelado; não rodei `git` nesta etapa. Não refuta.
+
+   O que a frase não previu, e é mais estreito que «falsa»: a reentrega pediu esta seção e a
+   reconferência de §14.3, que são trabalho novo. O que ela afirma sobre a faixa pinada e sobre
+   os números continua de pé.
+
+**Um fato desta rodada que toca §10 e §10.1.** As duas seções dizem que nada renova a claim
+lease durante a execução. Nesta rodada, `lease.js acquire --ttl-ms 14400000` devolveu
+`expiresAt: 2026-10-02T16:37:56.840Z`, e depois da transição para `executando`
+`grep -n expira_em lease/lease.md` devolveu `2026-10-02T16:38:08.917Z`, com o mesmo token: a
+transição regravou a validade. O que isso mostra é só que a validade mudou neste caso; qual
+regra a produz é norma do fluxo, que este bundle não congela. §10 e §10.1 ficam como registro
+datado de 2026-08-26.
+
+### 14.3 Reconferência dos doze `sha256` — ato 1, ao fim desta rodada
+
+```
+cd research/tarefas/T-092/outbox
+for f in <os dez de §11 e os dois de §13.7>; do
+  tr -d '\r' < "$f" | sha256sum    # coluna LF
+  sha256sum < "$f"                 # bytes brutos
+  grep -c <digest> resultado.md    # o digest calculado aparece no documento?
+done
+```
+
+| arquivo | sha256 calculado hoje sobre `LF` | bytes brutos | confere com |
+|---|---|---|---|
+| `codigo/divergencia_ap_escala.cpp` | `c1301f7d53310f3bbac215da6368ce8c2a4f970d71b85308462a8578a1129996` | igual ao `LF` | §11 linha 644 |
+| `codigo/fracao_por_escala.js` | `c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08` | igual ao `LF` | §11 linha 645 |
+| `codigo/patch_divergencia_ap.js` | `146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3` | igual ao `LF` | §11 linha 646 |
+| `tabelas/fracao_por_escala_10e7.txt` | `080725dad0b9439ac454081bfa66f2484b68c6bed4e8e2acf4a67fa1f142c124` | igual ao `LF` | §11 linha 647 |
+| `tabelas/saida_10e6_controle_congelado.txt` | `f12ea82354d62aad7eb8f2edf8d7b9437f31cb3ccf05f21f2f9e3351c976d05b` | `4a7f14059433ab132078145ab2de0a2b3490b73fc04cb48d15f82edb8ebcc134` | §11 linha 648, as duas colunas |
+| `tabelas/saida_10e6_sem_oraculo.txt` | `27c56b9e0610d16775e066da6b5889f286ac0eb4e800eeb88c2a0bd9dc04b6d1` | `15eb92c9a1d8c27324fe7fe21cd1020bd4a6626c6adcb37eefaf18ec64c7acf8` | §11 linha 649, as duas colunas |
+| `tabelas/saida_10e6_sem_oraculo_sem_fase1.txt` | `4ba6e8b7d4986dd016644c66e79b5a1d32f02de192bbad52afc197c839e6d2b9` | `096dbe89334d0ef07f779d4ba38f0a3db5f8ffd3cd4cc2dc927327df7d80077b` | §11 linha 650, as duas colunas |
+| `tabelas/saida_10e7.txt` | `b2a2f356854f84f028f4aecade7513659578f0de4aeb3bff7af7ada94f27126d` | `1a3b7b3affcedb52eb4e2a52162a574622ca477b5c78936068eaa0f32e203408` | §11 linha 651, as duas colunas |
+| `tabelas/saida_3e5_congelado.txt` | `91447bd7aecf7e249f9890c3ca70035ce31d76810c95713c9f29b6d2d15d49cd` | `1985766d30f1c65aa16f85cc577fc636f7619113fb2b00e95d05ab1cb02f6bee` | §11 linha 652, as duas colunas |
+| `tabelas/saida_3e5_escala.txt` | `8000add44b2399cdb5815128aef7426243b8ba8dbeca0a885cd5ac60841b7f2a` | `a1b425965e1aa75768ecf640f7580bcff414e2be8accfb7f506da2eaa5a86ebc` | §11 linha 653, as duas colunas |
+| `codigo/errata_2026-09-10.js` | `804045f703281f3aad84b8ad766dbf821da90a4b48039d22178f86392eb2fb2b` | igual ao `LF` | §13.7 linha 855 |
+| `tabelas/errata_2026-09-10.txt` | `37da32684af81436977717f65461afcb7af3bebc556515a62d40cb8f074643ff` | igual ao `LF` | §13.7 linha 856 |
+
+**Os doze batem.** Cada digest da coluna `LF` e cada digest bruto foi buscado no antes por
+`grep -c`, e todos aparecem (contagem `1`, e `2` para `divergencia_ap_escala.cpp`, que §4 também
+cita). Nenhum pino foi recalculado para caber: a tabela acima é saída do laço, e a comparação é
+a busca do digest calculado no texto de 10/set. A faixa pinada não foi aberta para escrita.
+
+Conferência cruzada contra o bundle: `cmp -s` de cada um dos 14 arquivos de `outbox/` contra
+`bundle/arquivos/research/tarefas/T-092/outbox/`, feito antes de qualquer edição desta volta,
+deu `IGUAL` em oito (os quatro de `codigo/`, `errata_2026-09-10.txt`,
+`fracao_por_escala_10e7.txt`, `resultado.md` e `propostas.md`) e `DIFERE` nas seis `saida_*.txt`.
+A diferença nessas seis é só o fim de linha: `sha256sum` de cada cópia congelada devolve
+exatamente o digest da coluna `LF` da tabela acima, e os arquivos vivos têm `CRLF`. O bundle
+congela em `LF`; a outbox viva guarda os bytes que o programa escreveu.
+
+**Errata de contagem sobre §11, achada pela coluna «bytes brutos» acima.** A linha 656 do antes
+diz *«Os sete `.txt` divergem porque saíram de `printf` em Windows»*. Medido hoje por
+`tr -cd '\r' < arquivo | wc -c` nos oito `.txt` de `outbox/tabelas/`: `78`, `75`, `68`, `75`,
+`78` e `80` retornos de carro nas seis `saida_*.txt` (um por linha, conferido contra `wc -l`), e
+`0` em `fracao_por_escala_10e7.txt` e em `errata_2026-09-10.txt`. **Divergem seis, não sete.**
+A própria tabela de §11 já dizia isso — a linha 647 marca `fracao_por_escala_10e7.txt` como
+«(igual)» —, e a causa é a que §6.2 descreve: esse arquivo é saída de
+`fracao_por_escala.js`, escrito por Node, não de `printf`. A frase de §13.7 (linha 848, *«os sete
+`.txt` batem também na coluna `CRLF`»*) continua verdadeira no sentido em que a tabela a define,
+porque para o sétimo a coluna `CRLF` é «(igual)». Nenhum digest muda; a errata é da frase, que
+fica como está em §11 por ser registro datado.
+
+### 14.4 Critério (b): onde a diferença contra o antes está confinada
+
+```
+diff bundle/arquivos/research/tarefas/T-092/outbox/resultado.md outbox/resultado.md
+```
+
+`diff … | grep '^[0-9]'` devolve **três** blocos e nenhum outro: `10c10` (o campo
+`atualizado_em`, `2026-09-10` → `2026-10-02`), `16a17` (a linha datada nova de §0) e um bloco
+`901a903,…` que vai da linha 903 até o fim do arquivo (esta seção, mais a linha em branco que a
+separa de §13.12). `diff … | grep -c '^<'` devolve `1`, a linha antiga de `atualizado_em`: nenhuma
+outra linha do antes foi removida ou alterada. **Linhas alteradas, acrescentadas ou removidas
+fora das três regiões: `0`**, contadas como o número de blocos do `diff` além desses três. A
+medição foi feita com esta seção já no arquivo e repetida depois de este parágrafo ser escrito;
+como o parágrafo está dentro da região (3), ele não altera a contagem que relata.
+
+`outbox/propostas.md` e os doze arquivos de `codigo/` e `tabelas/` não foram alterados nesta
+volta: `cmp -s` de `propostas.md` e dos seis arquivos em `LF` contra o bundle dá `IGUAL`, e as
+seis `saida_*.txt` conferem pela tabela de §14.3.
+
+### 14.5 O que não mudou
+
+`node -e "console.log((56109/664579).toFixed(6), (56109/664579-0.083951).toFixed(6))"` devolveu
+`0.084428 0.000477`: é a recomputação da fração dos inteiros de §6.1, não medição nova.
+Tolerância `0,01`; a cláusula de morte não disparou. Estado `passou`, rigor `R2`, pelos motivos
+de §0 e §7.3. Nenhum claim foi promovido, `C-013` não foi arbitrado, `OP-288`, `OP-329`,
+`OP-438`, `OP-800` e `OP-801` não foram consertadas, nada foi escrito fora da `outbox/` nem em
+`fontes-legadas/`. O campo `ator: agente-3` do cabeçalho fica: nomeia quem mediu.
+
+Esta volta não acrescentou proposta a `outbox/propostas.md`. A nº 7, da segunda volta, continua
+lá para quem decidir.
+
+### 14.6 Transferência desta volta
+
+**A estrutura abstrata desta volta se aplica a outra frente? Não.** Esta volta não produziu
+resultado científico: reconferiu digests e registrou o estado de um portão do fluxo. A errata de
+§14.3 (uma frase-resumo que contradiz a tabela que ela resume) é caso da regra que o projeto já
+tem — todo número cita o comando que o produz —, e não estrutura nova a transferir.

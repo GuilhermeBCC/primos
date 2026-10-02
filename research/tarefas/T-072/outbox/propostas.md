@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
 atualizado_em: 2026-10-02
-decidido_por: agente-3
-decididas: 5
+decidido_por: agente-2
+decididas: 7
 ---
 
 # Propostas desta tarefa
@@ -21,6 +21,7 @@ decididas: 5
 > correcao seja de quem mediu, e nao do carimbo.
 
 ### tarefa: varrer todos os estados, e nao so o top-1 por soma vitalicia
+- decidido_por: agente-3
 
 - objetivo: o achado `gargalo-espera-recente` acusa apenas `vazao.gargalo`, que e o estado de
   maior soma **vitalicia**; medir se o estado de maior degradacao **recente** e outro, e se
@@ -37,6 +38,7 @@ decididas: 5
   antigo tinha de grandeza.
 
 ### tarefa: calibrar a janela `janelaRecenteDias` fora da amostra
+- decidido_por: agente-3
 
 - objetivo: `LIMIARES.janelaRecenteDias = 2` foi escolhido **depois** de ver a varredura,
   sobre os mesmos oito pontos que o validam; refazer a escolha contra pontos que nao
@@ -53,6 +55,7 @@ decididas: 5
   dois modos de falha conhecidos e a distancia ate cada um nao foi medida fora da amostra.
 
 ### oportunidade: o estado gargalo trocou em 22/ago e nenhum achado avisa a troca
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: conclusao-alem-da-amostra
@@ -68,6 +71,7 @@ decididas: 5
   um, que e a mesma anatomia de `OP-334` (migracao de escopo dentro da mesma celula).
 
 ### oportunidade: o bundle de T-072 congelou ate 19/ago com projecoes de 20 e 21/ago no disco
+- decidido_por: agente-3
 
 - tipo: registro
 - papel-alvo: montador-contexto
@@ -83,6 +87,7 @@ decididas: 5
   duas mede omissao **silenciosa** de fonte existente.
 
 ### oportunidade: `OP-179` reproduzida ao vivo, e as duas ferramentas do fluxo discordam do caminho
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: rastreabilidade
@@ -116,6 +121,7 @@ decididas: 5
 > linhas acrescentadas a partir daqui.
 
 ### oportunidade: fato para o criterio de morte de `OP-408` — o congelado novo de T-072 difere do antigo em uma linha da definicao de `gargalo-espera-recente` (campo `papel_alvo`), e nao em `EMITEM`, severidade, condicao nem texto
+- decidido_por: agente-2
 
 - tipo: registro
 - papel-alvo: curador
@@ -145,6 +151,7 @@ decididas: 5
   proposta nao edita `OP-408`.
 
 ### oportunidade: o conserto de `OP-371` no fonte foi entregue como copia e diff na outbox de T-072 e nao esta aplicado — `research/ferramentas/retrospectiva.js` vivo continua com `severidade: "media"` em `gargalo-espera-recente`
+- decidido_por: agente-2
 
 - tipo: defeito
 - classe: residuo-de-conserto
@@ -168,3 +175,8 @@ decididas: 5
   depois rodar `research/testes/operacao.test.js`, que a execucao de `T-072` nao pode rodar. O
   que se perde ao nao fazer: `T-072` pode fechar com o conserto escrito e o alarme no ar
   igual ao de 24/ago.
+
+## Decisão de agente-2 em 2026-10-02
+
+- **encaminhada** 6 (fato para o criterio de morte de `OP-408` — o congelado novo de T-072 difere do antigo em uma linha da definicao de `gargalo-espera-recente` (campo `papel_alvo`), e nao em `EMITEM`, severidade, condicao nem texto): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **encaminhada** 7 (o conserto de `OP-371` no fonte foi entregue como copia e diff na outbox de T-072 e nao esta aplicado — `research/ferramentas/retrospectiva.js` vivo continua com `severidade: "media"` em `gargalo-espera-recente`): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'

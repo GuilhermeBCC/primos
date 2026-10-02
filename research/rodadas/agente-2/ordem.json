@@ -1,18 +1,14 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-02T17:35:51.214Z",
-  "reserva_pendente": {
-    "tarefa": "T-072",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-10-02T18:05:51.214Z"
-  },
+  "servida_em": "2026-10-02T17:40:13.916Z",
+  "token": "c0d34523-08d9-4560-9637-9dad1a499dc4",
   "ordem": {
     "tarefa": "T-072",
     "titulo": "rebaixar o escopo do gatilho gargalo-espera-recente",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-072",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-2",
@@ -48,16 +44,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-072/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-072 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "eec92e53-3012-4677-928b-d833d9d2180d",
+    "lease_veredito_expira_em": "2026-10-02T18:40:13.913Z"
   },
-  "recusadas": [
-    {
-      "id": "T-072",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-072/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-072 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

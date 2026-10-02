@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-119
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-09-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-508 — RES-T-119 secao 1.2 declara 23 de 26 pontos ineditos, mas RC-T-116 no proprio bundle declara varredura de 5 a 20 com os dois extremos identicos, e medicao.txt de T-116 ja imprime as 25 medianas que determinam a curva inteira

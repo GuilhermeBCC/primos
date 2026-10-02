@@ -1,23 +1,38 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-02T12:40:49.821Z",
-  "token": "cb9215ac-15f1-4398-af02-d6867792c328",
+  "servida_em": "2026-10-02T12:51:08.643Z",
+  "token": "e36f547a-1fda-4026-976c-c9946645114b",
   "ordem": {
-    "tarefa": "T-106",
-    "titulo": "calibrar a janela `janelaRecenteDias` fora da amostra",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-106",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "tarefa": "T-092",
+    "lab": null,
+    "titulo": "gerar subator para T-092, sem ator elegivel em 'resultado_entregue'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-092",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-3, agente-2 estao barrados por separacao em 'resultado_entregue' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-w --tarefa T-092 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-w",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "id": "OP-800",
+        "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
+        "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
         "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-801",
+        "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
+        "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-802",
+        "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
+        "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-803",
@@ -29,48 +44,8 @@
   },
   "recusadas": [
     {
-      "id": "T-119",
-      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao, ator_merito, ator_bloqueio_merito; aguarda executor ou outro ator"
-    },
-    {
       "id": "T-092",
-      "motivo": "lease viva ate 2026-10-02T16:38:08.917Z (owner agente-4)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-178",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-203",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+      "motivo": "agente-3, agente-2 foram barrados por separacao em 'resultado_entregue': sem ator elegivel (esgotamento)"
     }
   ]
 }

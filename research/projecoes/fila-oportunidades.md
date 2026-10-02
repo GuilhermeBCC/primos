@@ -24,7 +24,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-692 | `pesquisa` | aberta | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-814 | `registro` | aberta | — | T-082 (proposta 3 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q]] |
 | OP-815 | `pesquisa` | aberta | — | T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-]] |
 | OP-816 | `defeito` | aberta | — | T-082, parecer de merito de agente-4 | 2026-10-02 | [[research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re]] |
@@ -265,6 +264,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-609 | `defeito` | em_tarefa | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-639 | `defeito` | em_tarefa | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
+| OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-721 | `defeito` | em_tarefa | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |

@@ -11,12 +11,12 @@ atualizado_em: 2026-10-02
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-091 | `research/governanca/papeis/curador.md` | research/governanca/papeis/curador.md proibe o curador de concluir, e planejador e revisor-integrador apontam o curador como quem encerra oportunidade aceita que nao e origem de tarefa: o ato de encerrar OP-817, OP-810, OP-408, OP-371, OP-276 e OP-281 nao tem papel que o autorize por escrito |
 
 ## Fechadas: 90
 

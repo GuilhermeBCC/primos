@@ -1,0 +1,320 @@
+[0] sha256 (LF) de tabelas/adendo-pre-registro.txt: bd9f910d78a1d4cdd5d12e2f49328a119a836f8afcdc0a72863fe636f5aa2e1e
+[0] sha256 (LF) da entrega original congelada (bundle/arquivos/research/tarefas/T-133/outbox/resultado.md): c8617f11315b9f85ddc4d1f766e36bcba2c8963e2715ecd749113dc9eb500e8e
+[1] commit do corpus: 1c853935024d0b5f85313d0298168cb10adf426b
+[1] git rev-parse 1c853935:research/linhagens = 391d211551fda05f987e5118d7b45f83bae550ca (esperado 391d211551fda05f987e5118d7b45f83bae550ca)
+[1] controle: git rev-parse 3c7686f1:research/linhagens = bddbe2c57c62f2435ab87ddd96828e3a8ed220a1 (esperado bddbe2c57c62f2435ab87ddd96828e3a8ed220a1)
+[1] arquivos em research/linhagens no commit pinado (git ls-tree -r): 1096
+GROUND TRUTH DOS PARSERS: 19 de 19 controles sinteticos conferem
+[1] sha256 do blob research/migracao/propriedade.md no commit pinado: c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
+[1] sha256 (LF) da copia congelada no bundle:           c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e  -> IGUAIS
+[1] linhas da tabela de propriedade: 635; por fase: preparada=261, validada=374
+[1]   (as Instrucoes de 2026-08-31 dizem 630 = 256 preparada + 374 validada + 0 migrada)
+[1] destinos em fase validada: 374; distintos: 374; fora de research/linhagens/: 0
+[1] lista ordenada dos destinos validada: sha256 = 7249b38984bca72232bb51deaa27dd942972d5aed30473f0c1d077840fcebe8b; no controle 3c7686f1: 374 destinos, lista IDENTICA
+[1] vocabulario congelado: 71 valores de tipo_documento (documentos.md), 38 valores de tipo_enunciado (enunciados.md)
+[1] tabela A6: 8 linhas; 8 com origem em documentos.md e imagem em enunciados.md
+[2] blobs lidos no commit pinado: 374 de 374; ausentes: 0; soma de bytes: 3687159; maior blob: 203633
+[2] linhas declaradas por documento (antes do bloco): zero=0, uma=374, mais de uma=0; linhas 'o original declara' DENTRO do bloco: 0
+[2] documentos com o bloco "Classificacao proposta" (regex /^> \*\*Classifica..o proposta/): 374 de 374; no controle: 0
+[2] CONTROLE A10: linha declarada identica no commit 3c7686f1 e no pinado: 374 de 374; diferem: 0; ausentes no controle: 0
+[2] corpo verbatim identico (sha256 do corpo) nos dois commits: 374 de 374
+
+[3] CENSO DA LINHA `o original declara:` — 374 documentos com linha declarada
+[3]   classe nada          248  (66,3 % de 374)
+[3]   classe so_status     102  (27,3 % de 374)
+[3]   classe so_rigor        2  (0,5 % de 374)
+[3]   classe ambos          11  (2,9 % de 374)
+[3]   classe outra_forma    11  (2,9 % de 374)
+[3]   soma das cinco classes: 374
+[3]   HIPOTESE 248/102/2/11/11 (RC-T-133 achado 1): REPRODUZ — medido 248/102/2/11/11 na mesma ordem (nada/so_status/so_rigor/ambos/outra_forma)
+[3]   texto nulo "nada sobre status ou rigor": 247
+[3]   texto nulo "nao declara rigor nem status": 1
+[3]   com MARCADOR_STATUS: 113; destes STATUS_VAZIO: 44; com valor (E_AMPLO): 69
+[3]   com ROTULO_RIGOR (token R0-R4): 13; com MARCADOR_RIGOR: 10; MARCADOR_RIGOR sem token R0-R4: 0
+[3]   com sinal em ao menos um eixo (so_status+so_rigor+ambos): 115; com qualquer valor nao nulo: 126
+[3]   documentos da classe outra_forma (extrato):
+        research/linhagens/ctb/CTB-N-001.md :: Validade: 3 ciclos; ground truth verificado antes de qualquer resultado novo
+        research/linhagens/ipr/IPR-N-001.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-002.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-003.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-004.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-005.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-006.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-007.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/ipr/IPR-N-008.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/mer/MER-N-001.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+        research/linhagens/mer/MER-N-002.md :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+[3]   documentos com MARCADOR_RIGOR sem token R0-R4 (rigor por extenso, fora do vocabulario):
+[3]   documentos das classes ambos e so_rigor (extrato):
+        [ambos] research/linhagens/ccl/CCL-c26-alpha-fixo-10m-50m-2026-05-12.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2."* · *"Status:"*
+        [ambos] research/linhagens/ccl/CCL-c27-curva-i-alpha-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2."* · *"Status:"*
+        [ambos] research/linhagens/ccl/CCL-c28-normalizacao-assinatura-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2."* · *"Status:"*
+        [ambos] research/linhagens/ccl/CCL-c29-gaps-mask8-curva-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2 forte. Parte da desigualdade `I(alvo; refinamento) >= I(alvo; variavel refinada)` sera formalizada em T10."* · *"Status:"*
+        [ambos] research/linhagens/ccl/CCL-c30-custo-beneficio-estados-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2."* · *"Status:"*
+        [ambos] research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2 forte."* · *"Status:"*
+        [so_rigor] research/linhagens/ccl/CCL-c32-predicao-gaps-oos-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: niveis=R2 :: *"Nivel de rigor: R2 forte."*
+        [so_rigor] research/linhagens/ccl/CCL-diagnostico.md :: tipo=avaliacao.retrospectiva :: niveis=R1 :: *"Nível de rigor:** R1 — teste exploratório direto."*
+        [ambos] research/linhagens/ctb/CTB-relatorio-r3-c035.md :: tipo=avaliacao.relatorio_validacao :: niveis=R3 :: Status: R3 CONDICIONAL — pronto para proposta de insercao no REGISTRY
+        [ambos] research/linhagens/ctb/CTB-verificacao-cun-assintotica.md :: tipo=avaliacao.red_team :: niveis=R1+R3 :: Status: Auditoria tecnica / Red Team; R1 para a extrapolacao assintotica, R3 condicional mantido so para a cadeia formal ja testada
+        [ambos] research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md :: tipo=investigacao.proposta :: niveis=R3 :: *"Status:** APROVADA PELO RED TEAM — Registrada no REGISTRY.md como Claim C-073"* · *"Nível de Rigor:** R3 (Validado Numericamente e Qualitativamente)"*
+        [ambos] research/linhagens/prp/PRP-propostas-arquivadas-p-012-kummer-carries-fatoracao-bipartida-proposta.md :: tipo=investigacao.proposta :: niveis=R3 :: *"Status:** ✅ **ENACTADA + CURADA (2026-07-17)** — claims C-090..C-094 no REGISTRY (F-08); auditoria aplicada."* · *"Nível de Rigor:** R3 (Validado Numericamente e com Demonstrações Analíticas Prontas)"*
+        [ambos] research/linhagens/prp/PRP-propostas-p-016-retratacao-c7-gate-tautologia-proposta.md :: tipo=investigacao.proposta :: niveis=R3 :: *"Status:** ✅ **ENACTADA na íntegra** (R-13 aprovado no chat "pode enactar se for R3" — 2026-07-20/21)"*
+
+[3b] TENTATIVA DE REFUTAR O CENSO FORA DAS REGEX DE A3 (so a linha declarada)
+[3b]   valores nao nulos: 126; escritos SEM a citacao *"..."* (forma antiga da linha): 4
+        research/linhagens/ctb/CTB-N-001.md :: Validade: 3 ciclos; ground truth verificado antes de qualquer resultado novo
+        research/linhagens/ctb/CTB-P-001.md :: Status: em revisao (revisao adversarial despachada em 2026-08-03); classe de refutacao D3; teto declarado como validacao numerica de heuristica conhecida, nunca descoberta
+        research/linhagens/ctb/CTB-relatorio-r3-c035.md :: Status: R3 CONDICIONAL — pronto para proposta de insercao no REGISTRY
+        research/linhagens/ctb/CTB-verificacao-cun-assintotica.md :: Status: Auditoria tecnica / Red Team; R1 para a extrapolacao assintotica, R3 condicional mantido so para a cadeia formal ja testada
+[3b]   palavra "rigor" (qualquer caixa) na linha, sem token R0-R4: 0
+[3b]   token r0-r4 em minuscula (nao contado como ROTULO_RIGOR): 0
+[3b]   palavra "status" na linha sem casar MARCADOR_STATUS: 0
+[3b]   valores tratados como nulos que contem marcador: 0
+[3b]   STATUS_VAZIO por classe: so_status=38, ambos=6 (RC-T-133 achado 1 publica 38 "sem valor" de 113)
+[3b]   leitura de agente-1 em 2026-09-04 (historico de RC-T-133, sem script): nada=250, sinal em ao menos um eixo=113, amostra=8 de 25. Medido aqui: nada=248; so_status+so_rigor+ambos=115; MARCADOR_STATUS=113
+[3b]   valores de status nao vazios (E_AMPLO), contagem por valor do primeiro item com marcador — extrato para leitura:
+         16  Status: `<CODIGO_OK>`
+          6  status: PASSOU
+          4  Status:** Todos validados computacionalmente
+          2  Status:** Todas as afirmações verificadas computacionalmente
+          2  Status:** Validado computacionalmente até P₁₀ (primo 29, fita de 206MB
+          2  Status:** Validado computacionalmente até P₁₆₈ (primo 997)
+          2  status: INCONCLUSIVO
+          2  status: REFUTADO
+          1  STATUS: Esboço — lacunas técnicas em progresso.**
+          1  Status**: melhor candidato a publicação
+          1  Status**: ✅ VALIDADO — Puzzle 66 RESOLVIDO
+          1  Status: **CONCLUIDA — veredito REFUTADO** (2026-07-26; ver secao "Vere
+          1  Status: **RETIRADA** em 2026-07-25 (Artigo 1.3 — o revisor adversarial
+          1  Status: Auditoria tecnica / Red Team; R1 para a extrapolacao assintoti
+          1  Status: PROMISSOR
+          1  Status: R3 CONDICIONAL — pronto para proposta de insercao no REGISTRY
+          1  Status: RETIRADA (2026-07-20) — devolvida pelo revisor adversarial (T-
+          1  Status: RETIRADA em 2026-07-20 (motivo completo em `propostas/fila.md`
+          1  Status: `C66_INCONCLUSIVO`
+          1  Status: dominio registrado em beta
+          1  Status: em revisao (revisao adversarial despachada em 2026-08-03); cla
+          1  Status: teste beta com avanco validado
+          1  Status: ⚠️ DIAGNÓSTICO AVANÇADO — falta detrending de 2ª ordem**
+          1  Status: ✅ Cadeia dedutiva completa
+          1  Status:** APROVADA PELO RED TEAM — Registrada no REGISTRY.md como Clai
+          1  Status:** CONCLUÍDO | 13 contribuições originais (C01-C13) + 7 documen
+          1  Status:** CONCLUÍDO | 58 resultados, 6 teoremas, 13 caminhos | LOG: 20
+          1  Status:** Descobertas validadas, pesquisa ativa
+          1  Status:** Existem fórmulas deste tipo (Wilson, Mills, Willans), mas sã
+          1  Status:** Fase 1 COMPLETA ✅ | Fase 2 COMPLETA ✅ | Fase 3 PRÓXIMA
+          1  Status:** Formalização teórica com validação computacional
+          1  Status:** PARCIALMENTE VIÁVEL — requer decomposição de Vaughan
+          1  Status:** PASSOU
+          1  Status:** ⏳ **aguardando aprovação explícita do dono no chat** (`AGENT
+          1  Status:** ⏳ **aguardando aprovação explícita do dono no chat** (§41)
+          1  Status:** ✅ **ENACTADA + CURADA (2026-07-17)** — claims C-090..C-094 n
+          1  Status:** ✅ **ENACTADA na íntegra** (R-13 aprovado no chat "pode enact
+          1  Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — 3 claims enactado
+          1  Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — Claim 1 → **C-106
+          1  Status:** ✅ **PROVADO** (algébrica + computacionalmente)
+          1  Status:** ✅ Validado computacionalmente (3 pilares independentes, erro
+
+[4] TRES EIXOS ISOLADOS sobre 374 (regra 1.2 + adendo A4-A7)
+[4]   rigor            literal (>=1 token R0-R4): 13; estrito (exatamente um nivel): 12
+[4]   estado_epistemico E_LISTA (palavra da lista): 7; E_MAPEIA (com imagem em estados.md, PRIMARIA): 0; E_AMPLO (descritiva): 69
+[4]       palavra PASSOU: 7
+[4]       palavra CONFIRMED: 0
+[4]       palavra RETRACTED: 0
+[4]       palavra FALHOU: 0
+[4]       palavra (lista estendida, fora da regra) REFUTADO: 3
+[4]       palavra (lista estendida, fora da regra) INCONCLUSIVO: 2
+[4]       E_LISTA ou lista estendida: 12
+[4]   tipo_enunciado   (tipo_documento na tabela A6): 11
+[4]   pares: rigor&E_LISTA=0; rigor&E_MAPEIA=0; rigor&E_AMPLO=5; rigor&MARCADOR_STATUS=11; rigor&tipo=0; E_LISTA&tipo=0; E_MAPEIA&tipo=0; E_AMPLO&tipo=1
+[4]   CONJUNCAO primaria (rigor literal & E_MAPEIA & tipo): 0 de 374
+[4]   CONJUNCAO generosa (rigor literal & E_LISTA & tipo):  0 de 374
+[4]   conjuncao descritiva, fora da regra (rigor literal & E_AMPLO & tipo): 0
+[4]   terceiro eixo, documento a documento, nos que trazem rotulo de rigor E marcador de status (classe ambos):
+        research/linhagens/ccl/CCL-c26-alpha-fixo-10m-50m-2026-05-12.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=true
+        research/linhagens/ccl/CCL-c27-curva-i-alpha-2026-05-13.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=true
+        research/linhagens/ccl/CCL-c28-normalizacao-assinatura-2026-05-13.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=true
+        research/linhagens/ccl/CCL-c29-gaps-mask8-curva-2026-05-13.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=true
+        research/linhagens/ccl/CCL-c30-custo-beneficio-estados-2026-05-13.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=true
+        research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=true
+        research/linhagens/ctb/CTB-relatorio-r3-c035.md :: tipo_documento=avaliacao.relatorio_validacao :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
+        research/linhagens/ctb/CTB-verificacao-cun-assintotica.md :: tipo_documento=avaliacao.red_team :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
+        research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md :: tipo_documento=investigacao.proposta :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
+        research/linhagens/prp/PRP-propostas-arquivadas-p-012-kummer-carries-fatoracao-bipartida-proposta.md :: tipo_documento=investigacao.proposta :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
+        research/linhagens/prp/PRP-propostas-p-016-retratacao-c7-gate-tautologia-proposta.md :: tipo_documento=investigacao.proposta :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
+[4]   documentos que passam no eixo tipo_enunciado (extrato):
+        research/linhagens/ccl/CCL-relacao-quadrado-primo.md :: investigacao.tese_argumentativa -> tese_argumentativa :: classe=nada
+        research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md :: avaliacao.veredito -> veredito :: classe=nada
+        research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md :: avaliacao.veredito -> veredito :: classe=nada
+        research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md :: avaliacao.veredito -> veredito :: classe=nada
+        research/linhagens/ccl/CCL-resultado-number-variance.md :: avaliacao.veredito -> veredito :: classe=nada
+        research/linhagens/ipr/IPR-N-008.md :: avaliacao.veredito -> veredito :: classe=outra_forma
+        research/linhagens/ipr/IPR-primos-ramsey-inevitabilidade-estrutural.md :: investigacao.tese_argumentativa -> tese_argumentativa :: classe=nada
+        research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md :: avaliacao.veredito -> veredito :: classe=nada
+        research/linhagens/psq/PSQ-ponte-mat-cs-readme.md :: investigacao.tese_argumentativa -> tese_argumentativa :: classe=so_status
+        research/linhagens/shd/SHD-fatoracao-hibrida-crt-vs-sieve.md :: avaliacao.veredito -> veredito :: classe=nada
+        research/linhagens/shd/SHD-validacao-primorial-fourier.md :: avaliacao.correcao -> correcao :: classe=nada
+[4]   documentos em E_LISTA (extrato):
+        research/linhagens/ccl/CCL-c33-sensibilidade-suavizacao-2026-05-13.md :: PASSOU :: tipo=avaliacao.relatorio_validacao :: *"status: PASSOU"*
+        research/linhagens/ccl/CCL-c36-generalizacao-temporal-200m-2026-05-13.md :: PASSOU :: tipo=avaliacao.relatorio_validacao :: *"status: PASSOU"*
+        research/linhagens/ipr/IPR-exp02.md :: PASSOU :: tipo=avaliacao.relatorio_validacao :: *"status: PASSOU"* · *"Status: PASSOU"*
+        research/linhagens/ipr/IPR-exp07.md :: PASSOU :: tipo=avaliacao.relatorio_validacao :: *"status: PASSOU"*
+        research/linhagens/ipr/IPR-exp08.md :: PASSOU :: tipo=avaliacao.relatorio_validacao :: *"status: PASSOU"*
+        research/linhagens/ipr/IPR-exp09.md :: PASSOU :: tipo=avaliacao.relatorio_validacao :: *"status: PASSOU"*
+        research/linhagens/psq/PSQ-r3-zeros-le-12528a1.md :: PASSOU :: tipo=avaliacao.reproducao_independente :: *"Status:** PASSOU"*
+
+[5] tipo_documento distintos nos 374: 35 (a entrega original publicou 23; RC-T-133 achado 7 mediu 35)
+[5]   fora do vocabulario de documentos.md: 0 documentos em 0 tipos
+[5]     97  avaliacao.relatorio_validacao
+[5]     55  estudo.registro_execucao
+[5]     55  estudo.relatorio
+[5]     24  formal.modelo_teorico
+[5]     18  sintese.nota_tecnica
+[5]     15  investigacao.proposta
+[5]     14  formal.prova
+[5]     10  sintese.relatorio_final
+[5]      9  investigacao.hipoteses
+[5]      8  evidencia.dossie
+[5]      7  avaliacao.veredito  -> veredito
+[5]      7  operacao.estado
+[5]      6  avaliacao.auditoria
+[5]      6  formal.derivacao
+[5]      4  formal.definicoes
+[5]      4  governanca.decisao
+[5]      4  operacao.log
+[5]      3  avaliacao.red_team
+[5]      3  avaliacao.revisao_critica
+[5]      3  investigacao.tese_argumentativa  -> tese_argumentativa
+[5]      2  avaliacao.reproducao_independente
+[5]      2  avaliacao.revisao_adversarial
+[5]      2  evidencia.fonte_secundaria
+[5]      2  evidencia.resultado_processado
+[5]      2  formal.rascunho_demonstracao
+[5]      2  operacao.roadmap
+[5]      2  publicacao.preprint
+[5]      1  avaliacao.correcao  -> correcao
+[5]      1  avaliacao.retrospectiva
+[5]      1  estudo.protocolo
+[5]      1  evidencia.figura_tabela
+[5]      1  evidencia.workflow
+[5]      1  sintese.estado_da_arte
+[5]      1  sintese.meta_analise
+[5]      1  sintese.revisao_narrativa
+[5]   sete tipos mais frequentes somam 278; os outros 28 tipos somam 96
+[5]   tipos da populacao presentes na tabela A6: 3 de 35
+
+[6] PROXY LEXICO DE PROSA NO CORPO (A8), censo sobre 374: corpo com >=1 linha que casa: 272; com zero: 102
+[6]   classe x proxy (linhas: classe do cabecalho; colunas: corpo casa / nao casa)
+[6]     nada         casa= 147  nao_casa= 101
+[6]     so_status    casa= 102  nao_casa=   0
+[6]     so_rigor     casa=   2  nao_casa=   0
+[6]     ambos        casa=  11  nao_casa=   0
+[6]     outra_forma  casa=  10  nao_casa=   1
+
+[7] AMOSTRA: indices floor(i*374/25), i=0..24 = 0,14,29,44,59,74,89,104,119,134,149,164,179,194,209,224,239,254,269,284,299,314,329,344,359
+[7]   comparador usado: Array.prototype.sort() padrao (unidade de codigo UTF-16)
+[7]   os 25 destinos sob localeCompare('pt'): DIFEREM em 2 destinos; sob localeCompare(): DIFEREM em 2 destinos
+[7]   conjunto sob localeCompare(pt):
+        research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-v1.md
+        research/linhagens/ccl/CCL-c16-predicao-multiescala-2026-05-10.md
+        research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md
+        research/linhagens/ccl/CCL-c51-decomposicao-mask8-horizonte-2026-05-14.md
+        research/linhagens/ccl/CCL-c69-controle-aleatorio-agregado-300m-alpha0675-202.md
+        research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md
+        research/linhagens/ccl/CCL-fronteira-m30030-cofactor-2026-05-09.md
+        research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-w8-2026-05-08.md
+        research/linhagens/ccl/CCL-p10.md
+        research/linhagens/ccl/CCL-q2310-primos-squarefree-2026-05-09.md
+        research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-2026-05-10.md
+        research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md
+        research/linhagens/ccl/CCL-taxonomia-primalidade-composicao-v1.md
+        research/linhagens/ccl/CCL-validacao-rotacao-complemento-cascata-2026-05-10.md
+        research/linhagens/ipr/IPR-exp07.md   <- nao esta no conjunto do sort() padrao
+        research/linhagens/ipr/IPR-N-005.md   <- nao esta no conjunto do sort() padrao
+        research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md
+        research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md
+        research/linhagens/psq/PSQ-ponte-mat-cs-readme.md
+        research/linhagens/psq/PSQ-resultado-cancelamento-full-dft.md
+        research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md
+        research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md
+        research/linhagens/psq/PSQ-roadmap-rh.md
+        research/linhagens/shd/SHD-base-de-tudo-harmonica-primos.md
+        research/linhagens/shd/SHD-formulas-bases-primoriais.md
+[7]   nove nomes do achado 4 de RC-T-133 presentes: sort() padrao 9 de 9; localeCompare('pt') 8 de 9
+[7]   classe do cabecalho na amostra: nada=16, so_status=7, so_rigor=0, ambos=1, outra_forma=1
+[7]   sinal mecanico presente (classe != nada): 9/25 = 36,0 % (Wilson 95 % aprox.: 20,2 % a 55,5 %)
+[7]   sinal em ao menos um eixo (so_status+so_rigor+ambos): 8/25 = 32,0 % (Wilson 95 % aprox.: 17,2 % a 51,6 %)
+[7]   classe nada e proxy casa (sem sinal, corpo fala de rigor/status pelo proxy): 7/25 = 28,0 % (Wilson 95 % aprox.: 14,3 % a 47,6 %)
+[7]   classe nada e proxy nao casa: 9/25 = 36,0 % (Wilson 95 % aprox.: 20,2 % a 55,5 %)
+[7]   eixos na amostra: rigor literal=1; E_LISTA=0; E_MAPEIA=0; E_AMPLO=5; tipo=3
+[7]   DERIVAVEL pela regra (conjuncao primaria): 0/25 = 0,0 % (Wilson 95 % aprox.: 0,0 % a 13,3 %); conjuncao generosa: 0
+[7]   proporcoes na amostra x no censo (mesma grandeza, para ver se a selecao sistematica representa):
+[7]     classe != nada: amostra 36,0 % x censo 33,7 %
+[7]     classe nada com proxy: amostra 28,0 % x censo 39,3 %
+[7]     classe nada sem proxy: amostra 36,0 % x censo 27,0 %
+[7]   por pasta (populacao/amostra): ccl=197/14, ctb=5/0, ipr=28/2, mer=7/0, prp=12/1, psq=90/6, shd=35/2
+[7]    0 idx=  0 research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-v1.md :: nada :: nada sobre status ou rigor
+[7]    1 idx= 14 research/linhagens/ccl/CCL-c16-predicao-multiescala-2026-05-10.md :: so_status :: *"Status:"*
+[7]    2 idx= 29 research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md :: ambos :: *"Nivel de rigor: R2 forte."* · *"Status:"*
+[7]    3 idx= 44 research/linhagens/ccl/CCL-c51-decomposicao-mask8-horizonte-2026-05-14.md :: so_status :: *"Status: `C51_DECOMPOSICAO_MASK8_HORIZONTE_OK`"*
+[7]    4 idx= 59 research/linhagens/ccl/CCL-c69-controle-aleatorio-agregado-300m-alpha0675-202.md :: so_status :: *"Status: `C69_CONTROLE_ALEATORIO_AGREGADO_300M_ALPHA0675_OK`"*
+[7]    5 idx= 74 research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md :: nada :: nada sobre status ou rigor
+[7]    6 idx= 89 research/linhagens/ccl/CCL-fronteira-m30030-cofactor-2026-05-09.md :: nada :: nada sobre status ou rigor
+[7]    7 idx=104 research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-w8-2026-05-08.md :: nada :: nada sobre status ou rigor
+[7]    8 idx=119 research/linhagens/ccl/CCL-p10.md :: nada :: nada sobre status ou rigor
+[7]    9 idx=134 research/linhagens/ccl/CCL-q2310-primos-squarefree-2026-05-09.md :: nada :: nada sobre status ou rigor
+[7]   10 idx=149 research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-2026-05-10.md :: nada :: nada sobre status ou rigor
+[7]   11 idx=164 research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md :: nada :: nada sobre status ou rigor
+[7]   12 idx=179 research/linhagens/ccl/CCL-taxonomia-primalidade-composicao-v1.md :: nada :: nada sobre status ou rigor
+[7]   13 idx=194 research/linhagens/ccl/CCL-validacao-rotacao-complemento-cascata-2026-05-10.md :: so_status :: *"Status:"*
+[7]   14 idx=209 research/linhagens/ipr/IPR-N-008.md :: outra_forma :: *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+[7]   15 idx=224 research/linhagens/ipr/IPR-h5d-deficit-limite-pontual-beta.md :: nada :: nada sobre status ou rigor
+[7]   16 idx=239 research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md :: so_status :: *"Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — Claim 1 → **C-106**; Claim 2 → **C-108** (reformulado como obstrução)"*
+[7]   17 idx=254 research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md :: nada :: nada sobre status ou rigor
+[7]   18 idx=269 research/linhagens/psq/PSQ-ponte-mat-cs-readme.md :: so_status :: *"Status:** Descobertas validadas, pesquisa ativa"*
+[7]   19 idx=284 research/linhagens/psq/PSQ-resultado-cancelamento-full-dft.md :: nada :: nada sobre status ou rigor
+[7]   20 idx=299 research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md :: nada :: nada sobre status ou rigor
+[7]   21 idx=314 research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md :: nada :: nada sobre status ou rigor
+[7]   22 idx=329 research/linhagens/psq/PSQ-roadmap-rh.md :: so_status :: *"Status:** Fase 1 COMPLETA ✅ | Fase 2 COMPLETA ✅ | Fase 3 PRÓXIMA"*
+[7]   23 idx=344 research/linhagens/shd/SHD-base-de-tudo-harmonica-primos.md :: nada :: nada sobre status ou rigor
+[7]   24 idx=359 research/linhagens/shd/SHD-formulas-bases-primoriais.md :: nada :: nada sobre status ou rigor
+[7p]   0 CCL-ajuste-suporte-adaptativo-zeta3-v1.md :: tipo=avaliacao.relatorio_validacao :: proxy_linhas=0 de 146 :: 1a(l.)=
+[7p]   1 CCL-c16-predicao-multiescala-2026-05-10.md :: tipo=estudo.relatorio :: proxy_linhas=1 de 167 :: 1a(l.40)=Status:
+[7p]   2 CCL-c31-estabilidade-janelas-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: proxy_linhas=9 de 157 :: 1a(l.11)=## 1. Status
+[7p]   3 CCL-c51-decomposicao-mask8-horizonte-2026-05-14.md :: tipo=avaliacao.relatorio_validacao :: proxy_linhas=12 de 160 :: 1a(l.7)=## Status
+[7p]   4 CCL-c69-controle-aleatorio-agregado-300m-alpha0675-202.md :: tipo=avaliacao.relatorio_validacao :: proxy_linhas=11 de 134 :: 1a(l.7)=## Status
+[7p]   5 CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md :: tipo=estudo.registro_execucao :: proxy_linhas=0 de 249 :: 1a(l.)=
+[7p]   6 CCL-fronteira-m30030-cofactor-2026-05-09.md :: tipo=estudo.registro_execucao :: proxy_linhas=0 de 82 :: 1a(l.)=
+[7p]   7 CCL-kfold-interno-bolha200-cubica-w8-2026-05-08.md :: tipo=estudo.registro_execucao :: proxy_linhas=0 de 100 :: 1a(l.)=
+[7p]   8 CCL-p10.md :: tipo=avaliacao.relatorio_validacao :: proxy_linhas=1 de 123 :: 1a(l.40)=**CONFIRMADO**: o pico dominante e 1/4 = freq de 2^2.
+[7p]   9 CCL-q2310-primos-squarefree-2026-05-09.md :: tipo=estudo.registro_execucao :: proxy_linhas=0 de 77 :: 1a(l.)=
+[7p]  10 CCL-residual-corrigido-p2-condicionado-2026-05-10.md :: tipo=estudo.registro_execucao :: proxy_linhas=0 de 52 :: 1a(l.)=
+[7p]  11 CCL-resultado-f7-controle-curtose.md :: tipo=avaliacao.veredito :: proxy_linhas=4 de 123 :: 1a(l.88)=**Conclusão: H4 PARCIALMENTE refutada.**
+[7p]  12 CCL-taxonomia-primalidade-composicao-v1.md :: tipo=formal.definicoes :: proxy_linhas=1 de 165 :: 1a(l.151)=Critério validado:
+[7p]  13 CCL-validacao-rotacao-complemento-cascata-2026-05-10.md :: tipo=avaliacao.relatorio_validacao :: proxy_linhas=2 de 67 :: 1a(l.15)=Status:
+[7p]  14 IPR-N-008.md :: tipo=avaliacao.veredito :: proxy_linhas=5 de 561 :: 1a(l.45)=> **Ground truth (§30): PASSOU** antes de qualquer número novo. ⟹ não é o desfecho E.
+[7p]  15 IPR-h5d-deficit-limite-pontual-beta.md :: tipo=investigacao.hipoteses :: proxy_linhas=10 de 153 :: 1a(l.7)=## Status
+[7p]  16 PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md :: tipo=investigacao.proposta :: proxy_linhas=13 de 177 :: 1a(l.5)=**Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — Claim 1 → **C-106**; Claim 2 → **C-108** (reformulado como obstrução)
+[7p]  17 PSQ-bacias-compostas-induzidas-por-crt.md :: tipo=evidencia.dossie :: proxy_linhas=3 de 799 :: 1a(l.600)=|   K | Status  | Tempo |
+[7p]  18 PSQ-ponte-mat-cs-readme.md :: tipo=investigacao.tese_argumentativa :: proxy_linhas=3 de 168 :: 1a(l.6)=> **Status:** Descobertas validadas, pesquisa ativa
+[7p]  19 PSQ-resultado-cancelamento-full-dft.md :: tipo=estudo.relatorio :: proxy_linhas=1 de 56 :: 1a(l.3)=## Data: 14 de Maio de 2026 | Nível de Rigor: R3
+[7p]  20 PSQ-resultado-prova-rho-negativo.md :: tipo=formal.prova :: proxy_linhas=1 de 42 :: 1a(l.3)=## Data: 14 de Maio de 2026 | Nível de Rigor: R4 (PROVA FORMAL)
+[7p]  21 PSQ-resultados-m2-ec-2026-05-16.md :: tipo=evidencia.dossie :: proxy_linhas=0 de 69 :: 1a(l.)=
+[7p]  22 PSQ-roadmap-rh.md :: tipo=operacao.roadmap :: proxy_linhas=3 de 242 :: 1a(l.4)=> **Status:** Fase 1 COMPLETA ✅ | Fase 2 COMPLETA ✅ | Fase 3 PRÓXIMA
+[7p]  23 SHD-base-de-tudo-harmonica-primos.md :: tipo=formal.modelo_teorico :: proxy_linhas=0 de 307 :: 1a(l.)=
+[7p]  24 SHD-formulas-bases-primoriais.md :: tipo=formal.derivacao :: proxy_linhas=0 de 167 :: 1a(l.)=
+
+[8] FAIXAS (filtros sobre tabelas/censo-374.csv; soma = 374)
+[8]   F0 derivavel pela regra (conj_primaria=1): 0  (0,0 %)
+[8]   F1 classe=ambos e nao F0: 11  (2,9 %)
+[8]   F2 classe=so_rigor: 2  (0,5 %)
+[8]   F3 classe=so_status com valor (status_vazio=0): 64  (17,1 %)
+[8]   F4 classe=so_status sem valor (status_vazio=1): 38  (10,2 %)
+[8]   F5 classe=outra_forma: 11  (2,9 %)
+[8]   F6 classe=nada e proxy_linhas>0: 147  (39,3 %)
+[8]   F7 classe=nada e proxy_linhas=0: 101  (27,0 %)
+[8]   soma das faixas: 374
+
+[9] gravados: tabelas/censo-374.csv (374 linhas de dados), tabelas/amostra-25.csv (25 linhas de dados), tabelas/censo-saida.txt (esta saida)
+[9] sha256 (LF) censo-374.csv: 3c57567311287523e14a51b901b5b443ad5b42d0a8813015dfb25363babe5fb0
+[9] sha256 (LF) amostra-25.csv: c384ccf60bceb659b9356fbfa3f86d20210eb87b9930eee7ecd839fc66bd224d

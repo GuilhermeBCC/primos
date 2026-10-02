@@ -1,39 +1,27 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-02T22:37:30.123Z",
-  "token": "d0e99653-a33e-4189-8b77-43e404ec8fc8",
+  "servida_em": "2026-10-02T22:55:43.248Z",
+  "token": "0d64d575-6d3b-453e-bb59-d3e98256df01",
   "ordem": {
-    "tarefa": "T-082",
-    "titulo": "derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-082",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "tarefa": "T-211",
+    "titulo": "OP-813: extrair m2_ec_logdetrend.cpp do blob git para a outbox e medir se montar-contexto.js build o congela de la",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-211",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-4",
     "oportunidades": [
       {
-        "id": "OP-814",
-        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
-        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-815",
-        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
-        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-816",
-        "arquivo": "research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re.md",
-        "titulo": "o ramo 4 do criterio de morte de T-082 (sha256 da previsao registrado antes da contagem) nao e testemunhado pelo git: git log --diff-filter=A mostra previsao_pares_novos.json, contagem.js, contagem_saida.txt e a secao 3 de resultado.md entrando no mesmo autocommit 9375f9da; a ordem so aparece em mtime (stat) e no relato do executor",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "id": "OP-817",
+        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
+        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "917b7a60-5a15-48b1-820f-f90a68c26908",
-    "lease_veredito_expira_em": "2026-10-02T23:37:30.116Z"
+    "lease_veredito_token": "864ed200-ef90-4f1d-8e27-72f1a512b013",
+    "lease_veredito_expira_em": "2026-10-02T23:55:43.241Z"
   },
   "recusadas": []
 }

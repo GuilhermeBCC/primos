@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 804.
+Total: 805.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,10 +28,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-800 | `defeito` | aberta | — | T-210 (agente-2, executor; resultado.md secao 7) | 2026-10-01 | [[research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-]] |
 | OP-801 | `defeito` | aberta | — | T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9) | 2026-10-01 | [[research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot]] |
 | OP-802 | `defeito` | aberta | — | rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta | 2026-10-01 | [[research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin]] |
-| OP-803 | `defeito` | aberta | — | T-119 (proposta 4 de outbox/propostas.md, executor agente-4, confirmada por agente-2 em 2026-10-01) | 2026-10-01 | [[research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-]] |
 | OP-804 | `defeito` | aberta | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
 | OP-805 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
 | OP-806 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos]] |
+| OP-807 | `registro` | aberta | — | T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3 | 2026-10-02 | [[research/oportunidades/OP-807-res-t-092-chega-ao-rito-com-tres-frases-que-rc-t-092-r2-marc]] |
 
 ## Aceitas
 
@@ -135,7 +135,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-503 | `defeito` | aceita | — | T-120 (PROP-T-120 proposta 6, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-503-a-contagem-de-episodios-da-mesma-intersecao-de-12-janelas-da]] |
 | OP-504 | `defeito` | aceita | — | T-120 (PROP-T-120 proposta 8, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-504-a-proposta-3-de-prop-t-118-afirma-que-resolucao-fina-torna-p]] |
 | OP-505 | `defeito` | aceita | — | RC-T-120 achado 2 | 2026-08-27 | [[research/oportunidades/OP-505-a-linhagem-t-114-t-116-t-118-t-120-conclui-estabilidade-cont]] |
-| OP-508 | `defeito` | aceita | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-508-res-t-119-secao-1-2-declara-23-de-26-pontos-ineditos-mas-rc-]] |
 | OP-512 | `defeito` | aceita | — | RC-T-121 (achado 1) | 2026-08-27 | [[research/oportunidades/OP-512-guardiaforcado-nao-pode-devolver-forcado-acima-de-18-7-h-por]] |
 | OP-515 | `defeito` | aceita | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur]] |
 | OP-516 | `defeito` | aceita | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-516-a-linhagem-t-114-t-122-afirma-que-os-conjuntos-nao-se-movera]] |
@@ -758,6 +757,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-502 | `defeito` | encerrada | — | T-120 (PROP-T-120 proposta 1, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-502-o-piso-de-0-1-h-deflacionava-as-razoes-as-26-celulas-valem-0]] |
 | OP-506 | `defeito` | encerrada | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-506-o-criterio-de-morte-de-t-119-exige-contagem-em-13-15-em-todo]] |
 | OP-507 | `defeito` | encerrada | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-507-res-t-116-secao-7-4-afirma-divergencia-cheia-x-arredondada-e]] |
+| OP-508 | `defeito` | encerrada | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-508-res-t-119-secao-1-2-declara-23-de-26-pontos-ineditos-mas-rc-]] |
 | OP-509 | `defeito` | encerrada | — | T-121 (proposta 2, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-509-a-incerteza-de-conjunto-de-seeds-nos-degraus-entre-80-e-160-]] |
 | OP-510 | `defeito` | encerrada | — | T-121 (proposta 3, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-510-nove-tarefas-carregam-titulo-truncado-no-meio-da-palavra-e-s]] |
 | OP-511 | `defeito` | encerrada | — | T-121 (proposta 4, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-511-extrairdeclaracao-nao-fecha-declaracao-com-parentese-ou-colc]] |
@@ -848,4 +848,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-773 | `defeito` | encerrada | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |
 | OP-792 | `defeito` | encerrada | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
 | OP-798 | `defeito` | encerrada | — | T-066 (rodada 3, agente-4, transicao para resultado_entregue) | 2026-09-25 | [[research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad]] |
+| OP-803 | `defeito` | encerrada | — | T-119 (proposta 4 de outbox/propostas.md, executor agente-4, confirmada por agente-2 em 2026-10-01) | 2026-10-01 | [[research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-]] |
 

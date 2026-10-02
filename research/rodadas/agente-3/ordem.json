@@ -1,16 +1,16 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T17:50:48.951Z",
-  "token": "6fbf9833-76ae-4631-b693-0faa9702bc6b",
+  "servida_em": "2026-10-02T18:00:34.885Z",
+  "token": "243b5dad-8ecf-4d7e-8574-07f56f514b38",
   "ordem": {
     "tarefa": "T-082",
     "titulo": "derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-082",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -30,8 +30,15 @@
         "arquivo": "research/oportunidades/OP-810-fato-para-o-criterio-de-morte-de-op-408-remontado-o-bundle-d.md",
         "titulo": "fato para o criterio de morte de OP-408: remontado o bundle de T-072 sobre o fonte vivo, o congelado novo (aa593055) difere do antigo (f565a7a6) em uma linha dentro da definicao de gargalo-espera-recente (campo papel_alvo, commit 1c3e62a8 de Z-043) e a linha de EMITEM sai igual; reproduzido por diff sobre git show 139eb3a3",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-812",
+        "arquivo": "research/oportunidades/OP-812-o-vinculo-reserva-pendente-de-despertar-js-prende-o-ator-a-t.md",
+        "titulo": "o vinculo reserva_pendente de despertar.js prende o ator a tarefa barrada por PROPOSTAS_PENDENTES mas nao marca a tarefa para os outros: em T-072 agente-4 recebeu a ordem de revisor-critico as 17:36:23Z (rodadas/agente-4/ordem.json, servida_em) e agente-2 abriu em_revisao as 17:40:13Z e fechou as 17:46:14Z (grep ocorrido_em nos eventos 000021 e 000022), com os dois medindo o merito em paralelo",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_token": "a5957235-6dfe-4869-aef1-de2c4893abf1"
   },
   "recusadas": [
     {

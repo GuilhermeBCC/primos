@@ -346,11 +346,36 @@ M5. OUTRAS DECISOES DA MONTAGEM.
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| RC-T-133 | research/revisoes/RC-T-133-o-censo-a-amostra-e-o-plano-de-t-133-medem-o-cabecalho-errad.md | 6b309eedcb7444e7a86a3b3ef4c4561a66190301634cbaaa2a85f22a6257733f | linha manual: parecer de merito que a reentrega responde; achados 1 a 8 e explicacao rival |  |
+| research.historico.revisoes-rc-t-133-o-censo-a-amostra-e-o-plano-de-t-133-medem-o-cabecalho-errad | research/revisoes/RC-T-133-o-censo-a-amostra-e-o-plano-de-t-133-medem-o-cabecalho-errad.log.md | 1a3b6f511bd944132423c3d705f778d8eadaa993750095ad7a11c28c39b7856a | linha manual: historico do parecer; a entrada 3 traz a segunda reproducao (agente-1), que diverge da do parecer |  |
+| OP-541 | research/oportunidades/OP-541-a-entrega-de-t-133-nao-traz-artefato-regeneravel-e-quatro-co.md | d9f90dd74a8da9061feab22d0434bf5d6831d0bff7d2a022febe1153fb411552 | linha manual: causa do bloqueio; origem do criterio (d) |  |
+| OP-542 | research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia.md | 08111dd4e0914081e0921a77613eb5141f52455ad0d7a883f511b526482245a8 | linha manual: o bundle anterior omitiu o corpus sem declarar; esta montagem declara |  |
+| OP-543 | research/oportunidades/OP-543-a-branch-migracao-classificar-linhagens-carrega-o-commit-ffe.md | 8c7ce3847f3d6cf87f915fe3ed9cc91bf3305004f98a27d0edbcd90e11f5f561 | linha manual: a branch e o commit ffed4303 da classificacao proposta |  |
+| OP-600 | research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage.md | 43ab17b852862811d910ad059ba27754d30f9e9fa39ab9ad23f725eb38293c0f | linha manual: o merge 0867f6fa e o bloco de classificacao proposta em main |  |
+| OP-729 | research/oportunidades/OP-729-t-142-nao-cabe-num-bundle-o-desenho-pede-n-77-fontes-para-10.md | e2067e06c6c2d4a98b3bd0f66e2d17bdf7e4e2108d6f3088814743fac1edc989 | linha manual: T-142 herda o alvo desta reentrega; precedente do teto e aviso sobre o bloco de classificacao |  |
+| research.protocolo.migracao-entidade.v1 | research/governanca/protocolos/migracao-entidade.md | 36dcc763686baa872107b1cd8459a8852d116a0184882adb76a64c0756a65c9c | linha manual: entrada nomeada em ENTRADAS POR CAMINHO; protocolo que declara que preparar nao atribui |  |
+| 5b5c91e5-4e42-4527-ae15-be59669194fb | research/tarefas/T-133/eventos/000010-tarefa-reescopo.md | 8378aa206261f03c4224e3cc45624f008190f1c0efebc60d5c1988d4ac103edc | linha manual: reescopo do diretor, contrato vigente |  |
+| 49cb83b7-b83c-4d28-933a-5d08559af1cb | research/tarefas/T-133/eventos/000011-tarefa-transicao.md | 64a80b4d79a5dbe4da0b5b83a62eaf8ce40ec6538f4744f995b62b4ae1a90ec1 | linha manual: reabertura para contexto_pendente e residuos declarados pelo diretor |  |
+| RES-T-133 | research/tarefas/T-133/outbox/resultado.md | c8617f11315b9f85ddc4d1f766e36bcba2c8963e2715ecd749113dc9eb500e8e | linha manual: fotografia do ANTES; a secao 1 e o pre-registro a preservar e as demais trazem os numeros a corrigir | montando_contexto |
+| PROP-T-133 | research/tarefas/T-133/outbox/propostas.md | 2230d831017ef723f92e090f1906cd26453e10e3eb1896b25931f61a50bf16e5 | linha manual: fotografia do ANTES; tres propostas ja decididas por agente-2 | montando_contexto |
+| research.ferramentas.preparar-linhagem | research/ferramentas/preparar-linhagem.js | acad415ee8819cca06c790afff040e50973768bc1a66d57c2bc8002dae4adf82 | linha manual: ferramenta que escreveu a linha o original declara; vocabulario que o censo mede |  |
+| research.ferramentas.metadata | research/ferramentas/metadata.js | 0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882 | dependencia estatica de research/ferramentas/preparar-linhagem.js |  |
+| research.ferramentas.historico | research/ferramentas/historico.js | c0d8247080b40c056f1da45aa438c18425ff14e16d4d72a02fd137cd93d94742 | dependencia estatica de research/ferramentas/preparar-linhagem.js |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/linhagens/ | O CORPUS DA MEDICAO, e a maior omissao deste bundle. Fora por volume: os 374 destinos em validada somam 3687159 bytes contra o teto de 1000000 (Instrucoes M2). Nao foi truncado nem amostrado: ficou inteiro de fora e e lido na etapa 1 por objeto git, no commit 1c853935024d0b5f85313d0298168cb10adf426b, arvore 391d211551fda05f987e5118d7b45f83bae550ca, por autorizacao expressa do Objetivo de tarefa.md. O bundle NAO guarda copia do corpus: a integridade vem do hash do objeto git, e quem revisa confere com git rev-parse 1c853935:research/linhagens |
+| .claude/worktrees/classificar-linhagens/ | worktree que a ordem direta do dono manda usar. Nao usada: o reescopo do diretor manda medir em main e esta montagem seguiu o reescopo. Divergencia declarada em Instrucoes M1, com as medicoes e o caminho de reversao |
+| fontes-legadas/ (as origens das 374 entidades) | nao sao o objeto medido. O contrato manda medir a linha o original declara e o corpo verbatim da LINHAGEM; lendo OP-729, a linha so existe na linhagem e nao na origem. OP-729 relata 3.128.817 bytes para as 374 origens [relato: OP-729, nao remedido nesta montagem] |
+| .scratch-classificacao/ | sete arquivos em main (ls) que produziram o bloco Classificacao proposta, entre eles classificar.js e censo2.js. Fora por dois motivos: o contrato exclui o bloco da medicao, e o caminho esta fora de research/ e das raizes legadas (lendo resolveSources, a ferramenta nao o resolveria). Consequencia: o executor delimita o bloco pelo que ve no corpus, nao pelo gerador, e publica como delimitou |
+| CLASSIFICACAO-2026-08-31.md | documento na raiz que acompanha o commit ffed4303. Fora pelos mesmos dois motivos da linha acima |
+| LEIA-ME-WORKTREE.md | idem; descreve a worktree, que esta reentrega nao usa |
+| research/tarefas/T-133/eventos/ (000001 a 000009, 000012, 000013) | historico da tarefa. O bloqueio (000009) esta reproduzido em RC-T-133 e OP-541, ambos no bundle; 000012 e 000013 sao a entrada e a retomada desta montagem. Entram so 000010 e 000011, que carregam o contrato vigente |
+| research/tarefas/T-133/bundle/ de 2026-08-31 | bundle anterior, movido para o rascunho da sessao para o build aceitar (Instrucoes M5). Recuperavel por git show 3c7686f1:research/tarefas/T-133/bundle/<arquivo> |
+| research/tarefas/T-142/ | tarefa que herda o alvo desta reentrega, bloqueada por OP-729. Fora: o que ela precisa saber desta medicao sai em outbox/propostas.md; OP-729 esta no bundle |
+| research/oportunidades/OP-786, OP-804, OP-810, OP-812, OP-813 | oportunidades que a ordem do despertar trouxe. Lidas na montagem; nenhuma trata de T-133 (Instrucoes M5) |
 
 ## Referencias nao resolvidas
 

@@ -1,43 +1,71 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-02T22:41:47.326Z",
-  "token": "250e8d23-2e9d-4575-837c-179bf02add1b",
+  "servida_em": "2026-10-02T22:49:39.378Z",
+  "token": "5e443232-7377-4756-a26c-0bba6e359f97",
   "ordem": {
-    "tarefa": "T-082",
-    "titulo": "derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-082",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "tentativas_sem_progresso": [
-      "agente-1"
-    ],
-    "tentativas_sem_progresso_total": 2,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-133",
+    "titulo": "medir quantas das 374 linhagens validadas dao para classificar so com o que elas ja transcrevem, antes de classificar qualquer uma",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-133",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-1",
     "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
+      },
       {
         "id": "OP-814",
         "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
         "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-815",
         "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
         "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-816",
-        "arquivo": "research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re.md",
-        "titulo": "o ramo 4 do criterio de morte de T-082 (sha256 da previsao registrado antes da contagem) nao e testemunhado pelo git: git log --diff-filter=A mostra previsao_pares_novos.json, contagem.js, contagem_saida.txt e a secao 3 de resultado.md entrando no mesmo autocommit 9375f9da; a ordem so aparece em mtime (stat) e no relato do executor",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "ce6bccca-605a-4ac0-81bc-cb246f14aebe",
-    "lease_veredito_expira_em": "2026-10-02T23:41:47.321Z"
+    "lease_token": "9a24d6ed-2ec3-4d9e-8321-38afd51e58a2"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-211",
+      "motivo": "veredito em curso por agente-3 ate 2026-10-02T23:48:37.953Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-105",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-140",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-153",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-179",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

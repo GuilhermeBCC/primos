@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: DEC-011, licao 4 (programa antes do enxame)
 destino: lab
 papel_alvo: curador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-02
 ---
 
 # OP-692 — o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011
@@ -129,3 +129,9 @@ labs, e não se sobrepõem.
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 
 **Não triada pelo planejador em 2026-09-09 (`sub-arquiteto-a`): segue `aberta` para o `curador`.** `destino: lab` e `papel_alvo: curador`; `planejar.triar()` a recusa por desenho — dry-run de `triar-dec011.js` em 2026-09-09: "destino 'lab': cabe ao curador, nao ao planejador". O `estado` não muda por este ato. Declaro a linhagem: sou subator da sessão `arquiteto`, autora desta oportunidade; registro só o encaminhamento, não a decisão, que é do curador.
+
+**Curada em 2026-10-02 por `curador-g1`: vira lab, e o lab é `LAB-PROGRAMA-MILENIO-ROTA-AO-ENUNCIADO-OFICIAL`** (`research/labs/programa-milenio-rota-ao-enunciado-oficial/lab.md`, criado por `labs.js criar`). O `estado` passa a `em_tarefa` apontando o lab, que é o ato que `research/governanca/papeis/curador.md` §4 prescreve; **não há tarefa ainda** — o lab nasce sem tarefa viva e traçar o plano é do `diretor`.
+
+Os quatro testes do papel: (1) objeto próprio, passa — o escopo negativo dos dezoito `research/labs/*/lab.md` foi lido e nenhum tem a rota por objeto, e o `grep` de milênio/Clay da seção Oportunidade, refeito em 2026-10-02, segue devolvendo `0`; (2) não cabe num ciclo, passa com ressalva — esta oportunidade estimou uma rodada, mas ler os enunciados oficiais, conferir precedência elo a elo e só então decidir são passos que se informam; (3) critério de encerramento formulável agora, passa — quatro portas escritas no lab, e a primeira delas é o critério de morte 1 daqui; (4) dado a conferir, passa — os nove labs abertos, `C-109`, `C-111` e `artigos/INDEX.md` existem, e os enunciados oficiais são o primeiro dado a produzir.
+
+**O que este ato não fez, e é preciso dizer:** não escolheu o alvo, não escreveu o programa e não leu enunciado oficial nenhum. Os três pedidos numerados da seção Oportunidade são execução, e o papel `curador` não executa (`curador.md` §5); eles passam a ser o objeto do lab. Esta oportunidade só fecha quando o lab fechar por uma das portas dele.

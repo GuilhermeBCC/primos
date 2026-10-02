@@ -1,0 +1,111 @@
+ADENDO DATADO AO PRE-REGISTRO DE RES-T-133 (secao 1 da entrega de 2026-08-31, preservada sem reescrita)
+Escrito em 2026-10-02 (UTC, entre 22:50 e 23:10), por agente-1 no papel agente-cientifico, ANTES de o
+script da reentrega rodar sobre qualquer linhagem. Isto e ADENDO, nao correcao da regra: fixa o que a
+regra da secao 1.2 deixa em aberto, para que um terceiro aplique e chegue ao mesmo lado.
+
+O QUE JA TINHA SIDO VISTO QUANDO ESTE ADENDO FOI ESCRITO (exposicao declarada):
+- o formato de UM documento, research/linhagens/stv/STV-B-001.md no commit pinado (cabecalho, bloco de
+  classificacao proposta e primeiras linhas do corpo) -- o mesmo documento que a secao 1.1 original declara;
+- o parecer RC-T-133 inteiro, com as onze linhas de cabecalho do achado 2, os nove nomes do achado 4 e as
+  contagens agregadas 248/102/2/11/11; e a entrada 3 do historico do parecer (250/113/8), escrita por este
+  mesmo ator em 2026-09-04 sem script;
+- a secao 3 da entrega original e o achado 7 (distribuicao de tipo_documento: sete tipos nomeados);
+- o fonte de preparar-linhagem.js (os padroes de rotulo que a varredura reconhece);
+- research/taxonomia/enunciados.md, estados.md, documentos.md e research/migracao/MAPEAMENTO-LEGADO.md.
+Nenhuma outra linhagem foi aberta e nenhum script desta reentrega tinha rodado.
+
+A1. POPULACAO E ORDEM. Populacao = linhas da tabela de research/migracao/propriedade.md no commit pinado
+com coluna Fase = validada; a unidade e a coluna Destino. Ordem "alfabetica" = Array.prototype.sort()
+padrao do JavaScript (ordem por unidade de codigo UTF-16) sobre a cadeia Destino inteira. O script tambem
+ordena por localeCompare("pt") e por localeCompare sem locale e publica se os 25 indices dao os mesmos
+destinos; se nao derem, a amostra que vale e a do sort() padrao SE ela contiver os nove nomes do achado 4
+de RC-T-133, e a divergencia e publicada com os conjuntos. A escolha nao depende de nenhuma contagem.
+
+A2. CABECALHO, BLOCO E CORPO. Depois do front matter YAML, o CABECALHO DE PREPARACAO e a sequencia de
+linhas iniciadas por ">" (e linhas em branco entre elas) ate a primeira linha que nao comeca por ">" e nao
+e vazia. A LINHA DECLARADA e toda linha do cabecalho que casa /^> - \*\*o original declara:\*\*/; a forma
+negativa nova de preparar-linhagem.js (/^> - \*\*nenhum rotulo de status ou rigor reconhecido\*\*/) conta
+como linha declarada de valor nulo. O script conta documentos com zero, uma e mais de uma linha declarada.
+O BLOCO DE CLASSIFICACAO PROPOSTA comeca na linha do cabecalho que casa /^> \*\*Classifica..o proposta/ e
+vai ate o fim do cabecalho; NADA dele entra em nenhuma medicao. A linha declarada so vale se vier ANTES do
+inicio do bloco. O CORPO VERBATIM e tudo depois do fim do cabecalho (descartada uma linha separadora de
+tres hifens inicial, se houver).
+
+A3. ITENS E CLASSE DO CABECALHO (censo, criterio f). A linha declarada e partida em itens pelo separador
+" · " (espaco, ponto mediano U+00B7, espaco); de cada item tiram-se as marcas de citacao em italico das
+pontas. Sinais, lidos SO na linha declarada:
+- MARCADOR_STATUS: algum item casa /(^|[^a-z0-9_])status(_[a-z]+)?\s*\**\s*[:：]/i, ou e a forma de
+  cabecalho /^#{1,6}\s*\**\s*status\b/i;
+- STATUS_VAZIO: nenhum item com marcador de status tem caractere alfanumerico depois dos dois-pontos;
+- ROTULO_RIGOR: a linha declarada contem /\bR[0-4]\b/ (R maiusculo);
+- MARCADOR_RIGOR: algum item casa /(n[íi]vel de rigor|n[íi]vel_rigor|n[íi]vel|rigor)\s*\**\s*[:：]/i ou a
+  forma de cabecalho de rigor (reportado a parte: rigor por extenso, sem R0-R4, cai aqui e nao em ROTULO_RIGOR).
+Classe (exaustiva e disjunta): `nada` (valor nulo: "nada sobre status ou rigor", "nao declara rigor nem
+status" ou a forma negativa nova); `ambos` (MARCADOR_STATUS e ROTULO_RIGOR); `so_status` (MARCADOR_STATUS
+sem ROTULO_RIGOR); `so_rigor` (ROTULO_RIGOR sem MARCADOR_STATUS); `outra_forma` (valor nao nulo sem nenhum
+dos dois). O texto exato de cada valor nulo e contado e publicado; valor que nao seja um dos tres textos
+nulos previstos NAO e tratado como nulo.
+
+A4. EIXO rigor (regra 1.2: "o cabecalho reporta rotulo de rigor reconhecido no original (R0-R4)").
+"Rotulo reconhecido" = ROTULO_RIGOR de A3. Leitura PRIMARIA (literal): passa quem tem ao menos um token
+R0-R4. Leitura ESTRITA, reportada ao lado: passa quem tem exatamente UM nivel distinto de R0-R4 na linha
+(dois niveis distintos na mesma linha pedem escolha, e escolha nao e derivacao).
+
+A5. EIXO estado_epistemico (regra 1.2: "rotulo de status reconhecido (PASSOU, CONFIRMED, RETRACTED,
+FALHOU) que mapeie por research/taxonomia/estados.md"). Tres leituras, as tres reportadas:
+- E_LISTA: a linha declarada contem, como palavra inteira e sem distinguir caixa, uma das quatro palavras
+  da lista da regra. Ignora a clausula "que mapeie".
+- E_MAPEIA (PRIMARIA, a regra como escrita, com a clausula): E_LISTA e, alem disso, a palavra tem imagem no
+  vocabulario de `estado_epistemico` de estados.md sem informacao adicional. Tabela, escrita como DADO antes
+  de aplicar (lendo estados.md): PASSOU -> sem imagem (`passou` e valor de `estado_execucao`, e estados.md
+  diz "E proibido inferir um eixo a partir de outro sem regra explicita"); FALHOU -> sem imagem (idem,
+  `falhou` e de `estado_execucao`); CONFIRMED -> sem imagem sem escolha (`confirmado_no_escopo` "exige
+  escopo explicito e rigor compativel", que o rotulo sozinho nao da); RETRACTED -> `retratado`.
+  Lendo estados.md e MAPEAMENTO-LEGADO.md, nenhum dos dois traz tabela rotulo-de-status -> estado_epistemico;
+  MAPEAMENTO-LEGADO secao 5 regra 1 diz que conversao lexical nunca altera estado epistemologico.
+- E_AMPLO (descritiva, NAO e a regra): MARCADOR_STATUS com valor nao vazio. Serve so para dimensionar.
+Sensibilidade declarada: a lista estendida de RC-T-133 achado 2 (mais REFUTADO e INCONCLUSIVO) e contada a parte.
+
+A6. EIXO tipo_enunciado (regra 1.2: "o tipo_documento do proprio arquivo mapeia para um valor de
+enunciados.md sem escolha nova"). Tabela escrita como DADO sobre TODO o vocabulario de documentos.md,
+antes de saber quais tipos ocorrem na populacao (so sete eram conhecidos, pela secao 3 e pelo achado 7).
+Criterio aplicavel por terceiro: mapeia sem escolha nova se e so se (1) o ultimo segmento do
+tipo_documento tem o mesmo radical lexico de exatamente UM valor de enunciados.md e (2) a frase de funcao
+de documentos.md nao enumera mais de um tipo de enunciado. Resultado da aplicacao (oito linhas):
+  investigacao.pergunta -> pergunta            ("pergunta de pesquisa delimitada" / "questao ainda sem resposta afirmada")
+  investigacao.conjectura -> conjectura_matematica ("conjectura matematica formal" / "afirmacao matematica formal ainda nao demonstrada")
+  investigacao.tese_argumentativa -> tese_argumentativa ("tese sustentada por argumentos e fontes" / "conclusao sustentada por argumentos e fontes")
+  formal.contraexemplo -> contraexemplo        ("objeto que refuta afirmacao universal" / "objeto verificado que refuta afirmacao universal")
+  formal.obstrucao_no_go -> no_go              ("obstrucao ou impossibilidade demonstrada" / "impossibilidade ou obstrucao demonstrada")
+  avaliacao.veredito -> veredito               ("aplicacao dos criterios pre-registrados" / "resultado da aplicacao de criterios pre-registrados")
+  avaliacao.correcao -> correcao               ("correcao localizada, preservando historico" / "substituicao localizada de enunciado anterior")
+  avaliacao.retratacao -> retratacao           ("retirada total ou parcial devidamente autorizada" / "retirada total ou parcial de enunciado anterior")
+Todo outro tipo_documento -> SEM valor. Casos de fronteira decididos aqui, antes dos dados: formal.definicoes
+nao mapeia (a frase enumera "definicoes, notacao e escopo formal": tres valores); formal.prova nao mapeia
+(lema, proposicao_demonstrada, teorema, corolario, identidade, equivalencia disputam); investigacao.hipoteses
+e investigacao.pre_registro nao mapeiam (conjunto; hipotese_experimental, conjectura_matematica e predicao
+disputam); estudo.protocolo nao mapeia (radical diferente de `metodo`); avaliacao.relatorio_validacao nao
+mapeia (a secao 3 original ja nomeia quatro leituras). tipo_documento fora do vocabulario de documentos.md
+-> SEM valor, e e contado a parte. Ressalva de enunciados.md, que nenhuma tabela resolve: "Uma unica nota
+pode conter varios enunciados".
+
+A7. VEREDITO DO DOCUMENTO = conjuncao dos tres eixos, como na secao 1.2. Reportado sob a leitura primaria
+(rigor literal E E_MAPEIA E tipo) e, ao lado, sob a leitura mais generosa que a regra admite (rigor literal
+E E_LISTA E tipo). Alem disso, cada eixo isolado e cada conjuncao de dois eixos.
+
+A8. PROXY DE PROSA NO CORPO (para a pergunta da secao 4 original: "sem sinal, mas o corpo fala de
+rigor/status em prosa"). E um PROXY LEXICO, nao uma leitura: uma linha do corpo verbatim "fala de
+rigor/status" se casa /\bR[0-4]\b/ ou, sem distinguir caixa, /rigor|status|passou|falhou|confirmad[oa]|
+confirmed|refutad[oa]|retratad[oa]|retracted|inconclusiv[oa]|validad[oa]/. O script publica, por
+documento, quantas linhas do corpo casam e a primeira delas (numero da linha no corpo e ate 160
+caracteres). O proxy e computado para as 374 (censo do proxy) e para os 25; ele pode errar para mais
+(a palavra "status" num comando git) e para menos (prosa sem nenhuma dessas palavras), e nao decide veredito.
+
+A9. AMOSTRA. Os mesmos 25 (A1), sem troca e sem ampliacao. Veredito por documento = A7. Motivo em uma
+linha, gerado pelo script: quais eixos faltam e por que (linha nula; status sem palavra da lista; palavra
+da lista sem imagem; tipo sem valor), mais o resultado do proxy A8. Incerteza: intervalo de Wilson a 95%
+calculado pelo script, declarado como APROXIMACAO, porque a selecao e sistematica sobre lista ordenada e
+nao aleatoria simples.
+
+A10. CONTROLE. Para os 374, a linha declarada no commit 3c7686f1 (onde RC-T-133 mediu) e comparada byte a
+byte com a do commit pinado; o script publica quantas diferem e quais.

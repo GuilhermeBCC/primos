@@ -1,24 +1,18 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T13:08:40.476Z",
-  "token": "faf6d10a-f0ed-446a-a718-e394d4cfd965",
+  "servida_em": "2026-10-02T13:24:32.097Z",
+  "token": "e6110164-4d28-4be9-ae47-ef2adbddc3ba",
   "ordem": {
-    "tarefa": "T-119",
-    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-119",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-106",
+    "titulo": "calibrar a janela `janelaRecenteDias` fora da amostra",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-106",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
     "oportunidades": [
-      {
-        "id": "OP-803",
-        "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
-        "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-800",
         "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
@@ -36,15 +30,16 @@
         "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
         "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-804",
+        "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
+        "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "014b0dac-a4b7-468b-9f8b-8f2a7dfb227a",
-    "lease_veredito_expira_em": "2026-10-02T14:08:40.474Z"
+    "lease_veredito_token": "853ac431-4e46-4648-8cf5-788d2b441686",
+    "lease_veredito_expira_em": "2026-10-02T14:24:32.095Z"
   },
-  "recusadas": [
-    {
-      "id": "T-092",
-      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

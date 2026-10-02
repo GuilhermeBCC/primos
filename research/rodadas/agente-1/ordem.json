@@ -1,16 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-02T13:16:51.853Z",
-  "token": "5d0bb33d-c41f-46e0-8373-bc53f780ffc0",
+  "servida_em": "2026-10-02T13:24:33.326Z",
+  "token": "da20e409-a9a2-4b1b-a070-daae685aac76",
   "ordem": {
     "tarefa": "T-072",
     "titulo": "rebaixar o escopo do gatilho gargalo-espera-recente",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-072",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -25,9 +25,14 @@
         "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
         "porque": "papel_alvo declarado"
       }
-    ]
+    ],
+    "lease_token": "48c6a5a7-355d-430b-aacc-8cd0fff37ed3"
   },
   "recusadas": [
+    {
+      "id": "T-106",
+      "motivo": "veredito em curso por agente-3 ate 2026-10-02T14:24:32.095Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
@@ -59,10 +64,6 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-106",
-      "motivo": "agente-1 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao; aguarda executor ou outro ator"
     }
   ]
 }

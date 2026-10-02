@@ -1,13 +1,13 @@
 ---
-id: bundle:d10216ed-1491-4741-8140-d6847e04c235:papel
+id: bundle:12299474-1dec-4c44-a542-d3e150de969a:papel
 tipo_documento: governanca.papel
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:d10216ed-1491-4741-8140-d6847e04c235
+bundle_id: bundle:12299474-1dec-4c44-a542-d3e150de969a
 papel: agente-cientifico
 fonte_papel: research/governanca/papeis/agente-cientifico.md
-fonte_papel_sha256: 1926a3d00a022fe9f5412e0716cde1942bb2780e8ead31800b3f1bd99bd3f112
+fonte_papel_sha256: 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58
 ---
 
 # Papel
@@ -22,7 +22,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -141,6 +141,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 

@@ -1,10 +1,10 @@
 ---
-id: bundle:d10216ed-1491-4741-8140-d6847e04c235:contexto
+id: bundle:12299474-1dec-4c44-a542-d3e150de969a:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:d10216ed-1491-4741-8140-d6847e04c235
+bundle_id: bundle:12299474-1dec-4c44-a542-d3e150de969a
 ---
 
 # Contexto — T-092
@@ -1649,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -1768,6 +1768,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -2128,6 +2135,621 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
 - criar tarefa, oportunidade ou lab diretamente — você **propõe** (§9.5), quem cria é o
   revisor ou o curador;
 - confirmar as próprias propostas.
+
+## research/ferramentas/busca-literal.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.busca-literal
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-05
+// atualizado_em: 2026-09-05
+"use strict";
+
+// Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
+// negativo falso silencioso numa entrega viva.
+//
+// PROVENIENCIA. Nasceu em `research/tarefas/T-150/outbox/codigo/busca-literal.js` e foi
+// promovida para ca por `T-152`, DEPOIS de os dois defeitos bloqueantes que `RC-T-150` mediu
+// serem consertados. Promover antes disso teria instalado no fluxo um instrumento que emite
+// ausencia atestada FALSA — pior que o defeito que ele conserta, porque o zero passa a vir com
+// certificado. O que mudou de la para ca esta em `## O que T-152 consertou`, no fim deste
+// cabecalho.
+//
+// O DEFEITO ORIGINAL (OP-598, reproduzido nesta maquina antes desta ferramenta existir): o
+// `grep` deste ambiente (GNU grep 3.0, Git Bash sobre Windows) ABORTA por SIGABRT quando `-i` e
+// `-F` sao pedidos juntos, em qualquer grafia — `-i -F`, `-iF`, `-Fi`, `-icF`. Aborta num
+// arquivo ASCII de uma linha, antes de ler byte nenhum.
+//
+// O DANO nao e o abort, que seria barulhento. E o que acontece sob pipe: `Aborted` vai para o
+// stderr do shell, o status do pipeline vira o do ULTIMO comando (`head`, `wc -l`), e o agente
+// le ZERO LINHAS COM EXIT 0 — indistinguivel de "o termo nao aparece na fonte". Foi assim que
+// `T-120` publicou 22 termos como "zero ocorrencias" com um comando que nunca contou nada
+// (OP-599), e assim que o fechamento de merito de `T-148` quase declarou inexistente um trecho
+// que estava la, verbatim.
+//
+// POR ISSO O CONTRATO DESTA FERRAMENTA NAO E "buscar sem abortar". E: **um zero so sai daqui
+// com atestado**. Quatro guardas, e cada uma fecha um buraco diferente:
+//
+//   1. `auditarGrep` RECUSA ou CORRIGE a combinacao de flags que aborta, antes de rodar;
+//   2. `executar` detecta status 134 / SIGABRT / ENOENT e FALHA ALTO — nunca devolve lista
+//      vazia por processo que morreu. Nada aqui roda sob pipe: o processo e invocado direto e
+//      o status e lido, entao a mascara de status do pipeline nao existe;
+//   3. `buscar` exige CONTROLE POSITIVO para devolver zero, e recusa negativo sobre corpus com
+//      arquivo ilegivel. Um zero sem controle e uma afirmacao de ausencia sem prova de que o
+//      instrumento estava ligado — que e exatamente o erro de OP-598 sob outro nome;
+//   4. `varrerComRg` FALHA ALTO quando o motor externo devolve uma linha que o matcher local
+//      nao reconhece. Descartar em silencio o que os dois matchers nao confirmam produzia zero
+//      ATESTADO e falso (OP-606) — a guarda 3 assinava a ausencia que a divergencia fabricou.
+//
+// COMPONIVEL COM O LADO SEMANTICO, DE PROPOSITO. `.rag/benchmark-contexto-ponta-a-ponta.md`
+// mede que o vencedor entre nove metodos e o hibrido `RAG + grep local` (6/6 tarefas, 13/13
+// fatos), nao o literal puro nem o RAG puro: o RAG e melhor em LOCALIZAR arquivo e pior em
+// EXTRAIR fato. Entao `buscar` aceita `arquivos` — uma lista explicita de candidatos — alem de
+// `raizes`. O estagio semantico (T-151) localiza e passa a lista; este estagio extrai e
+// atesta. A composicao e uma chamada, nao uma reescrita.
+//
+// ## O que T-152 consertou, e cada linha tem medicao
+//
+//   a. OP-606 — `varrerComRg` re-testava com `casa()` cada linha que o motor devolveu e
+//      DESCARTAVA EM SILENCIO o que o JavaScript nao casasse: sem contador, sem aviso, sem
+//      campo no resultado. Reproduzido em 5 de 5 casos por dois atores independentes: `µ`
+//      (U+00B5) buscado por `μ`, `ς` por `σ`, `ſpectral` por `spectral`, e `\p{Greek}` e
+//      `\pL\(n\)` no modo regex — em todos, `rg` achava a linha e a ferramenta publicava
+//      `total_hits: 0` com `controle_positivo.passou: true`. Agora a divergencia e contada e
+//      LANCA `MOTOR_DIVERGIU`. O matcher de regex tambem passou a compilar com a flag `u`
+//      quando ela compila, o que faz `\p{Script=Greek}` e `\p{L}` casarem; `\p{Greek}` e
+//      `\pL`, grafias que so o `rg` entende, CONTINUAM divergindo — e agora divergem ALTO,
+//      que era o ponto. A tabela medida esta no comentario de `regexDe`;
+//   b. OP-607 — `auditarGrep` fazia `i += 1` incondicional depois de uma letra de valor,
+//      inclusive quando o valor vinha GRUDADO na propria palavra: `-C1 -iF` engolia o `-iF`
+//      inteiro e a guarda respondia `seguro: true` para comando que aborta com status 1536 e
+//      stderr vazio. Reproduzido em 5 de 5 grafias (`-C1`, `-A3`, `-B2`, `-m2`, `-C2`);
+//   c. RC-T-150 achado 3 — com `-ePADRAO` grudado, a correcao emitida escapava o NOME DO
+//      ARQUIVO e deixava o padrao cru (`grep -iE -ePerron paper\.tex`, `status=2, No such file
+//      or directory`). O padrao grudado agora e escapado onde ele esta;
+//   d. RC-T-150 achado 3, segunda metade — a forma CLI partia a linha por espaco, entao
+//      `-e 'direcao conhecida'` virava duas palavras e so a primeira era escapada. A partida
+//      agora respeita aspas;
+//   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
+//      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
+//      `--motor node`). A resolucao agora e memoizada por processo.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { TextDecoder } = require("node:util");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const MAX_BUFFER = 64 * 1024 * 1024;
+
+function erro(code, mensagem, extra = {}) { const e = new Error(mensagem); e.code = code; return Object.assign(e, extra); }
+
+// ---------------------------------------------------------------- caminhos e leitura
+
+// Mesma guarda de `portao-precedencia.js`: caminho relativo, sem escapar da raiz, sem NUL.
+function resolver(relativo, projectRoot = PROJECT_ROOT) {
+  if (!relativo || path.isAbsolute(relativo) || String(relativo).includes("\0")) throw erro("CAMINHO_INVALIDO", `caminho invalido: ${relativo}`);
+  const base = path.resolve(projectRoot), alvo = path.resolve(base, relativo);
+  if (alvo !== base && !alvo.startsWith(`${base}${path.sep}`)) throw erro("CAMINHO_ESCAPA", `caminho escapa do projeto: ${relativo}`);
+  return alvo;
+}
+
+function relativizar(abs, projectRoot) { return path.relative(projectRoot, abs).split(path.sep).join("/"); }
+
+// Symlink nao e seguido: um link para fora da raiz burlaria `resolver` depois da checagem.
+function arquivosEm(relativos, projectRoot, filtro) {
+  const saida = [];
+  const visitar = (alvo) => {
+    let st; try { st = fs.lstatSync(alvo); } catch { return; }
+    if (st.isSymbolicLink()) return;
+    if (st.isFile()) { if (!filtro || filtro(alvo)) saida.push(alvo); return; }
+    if (!st.isDirectory()) return;
+    for (const nome of fs.readdirSync(alvo).sort()) { if (nome !== ".git" && nome !== "node_modules") visitar(path.join(alvo, nome)); }
+  };
+  for (const rel of relativos) visitar(resolver(rel, projectRoot));
+  return [...new Set(saida)].sort();
+}
+
+// `fatal: true` de proposito. Arquivo que nao decodifica como UTF-8 nao pode sustentar
+// afirmacao de ausencia — devolver "" para ele produziria zero por ilegibilidade, que e a
+// mesma doenca de OP-598 com outra causa. Quem chama recebe a lista e decide.
+function lerUtf8(arquivo) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(arquivo)); }
+  catch { return null; }
+}
+
+// ------------------------------------------------------- GUARDA 1: auditoria de flags
+
+const LONGAS_IGNORA_CASO = new Set(["--ignore-case", "-y"]);
+const LONGAS_LITERAL = new Set(["--fixed-strings"]);
+// OP-614: --color/--colour tem valor OPCIONAL com '=', nao consome o proximo token.
+const LONGAS_COM_VALOR = new Set(["--context", "--after-context", "--before-context", "--max-count", "--regexp", "--file", "--devices", "--directories", "--binary-files", "--label", "--include", "--exclude", "--exclude-from", "--exclude-dir"]);
+// Flags curtas do GNU grep que CONSOMEM o proximo argumento. Sem esta lista, `grep -m 2 -F x`
+// leria `2` como padrao e a correcao escaparia o arquivo errado.
+const CURTAS_COM_VALOR = new Set(["e", "f", "m", "A", "B", "C", "d", "D", "--"]);
+
+// Parte uma linha de comando em argv RESPEITANDO ASPAS. `split(/\s+/)` cru quebrava
+// `-e 'direcao conhecida'` em `-e`, `'direcao` e `conhecida'`, e a correcao escapava so a
+// primeira metade — medido em RC-T-150 achado 3 sobre o comando exato que originou OP-598.
+// Passar `argv` continua sendo o caminho preferido: partir texto e sempre aproximacao.
+function partirLinha(linha) {
+  const palavras = [];
+  let atual = null, aspa = null;
+  for (const ch of String(linha)) {
+    if (aspa) { if (ch === aspa) aspa = null; else atual += ch; continue; }
+    if (ch === "'" || ch === "\"") { aspa = ch; if (atual === null) atual = ""; continue; }
+    if (/\s/.test(ch)) { if (atual !== null) { palavras.push(atual); atual = null; } continue; }
+    atual = atual === null ? ch : atual + ch;
+  }
+  if (atual !== null) palavras.push(atual);
+  return palavras;
+}
+
+// Decide se uma linha de comando `grep` cai no modo que aborta, e devolve a correcao quando
+// ela e inequivoca. NAO executa nada: e uma funcao pura sobre argv, para que um agente possa
+// conferir um comando ANTES de roda-lo, e para que o teste a exercite sem tocar no disco.
+//
+// A correcao e `-F` -> `-E` com o padrao escapado. Isso preserva a semantica LITERAL: uma
+// regex em que todo metacaractere foi escapado casa exatamente a cadeia original. Foi a rota
+// que OP-598 mediu como sa (`grep -c -i -E 'Perron'` -> 1, exit 0).
+function auditarGrep(argv) {
+  // OP-604: argv direto nao interpreta shell; uma linha textual pode esconder
+  // o status do produtor. Nao emitir correcao executavel que preserve esse pipe.
+  if (!Array.isArray(argv)) {
+    let aspa = null, escapado = false;
+    for (const ch of String(argv)) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\" && aspa !== "'") { escapado = true; continue; }
+      if (aspa) { if (ch === aspa) aspa = null; continue; }
+      if (ch === "'" || ch === '"') { aspa = ch; continue; }
+      if (ch === "|") return { seguro: false, aborta: false, pipeline: true,
+        motivo: "pipeline pode mascarar falha do produtor (OP-604); execute a busca diretamente e confira seu status antes de filtrar a saida", correcao: null };
+    }
+  }
+  const args = Array.isArray(argv) ? argv.map(String) : partirLinha(argv);
+  const inicio = args[0] === "grep" || args[0] === "egrep" || args[0] === "fgrep" ? 1 : 0;
+  const flags = { ignoraCaso: args[0] === "fgrep" ? false : false, literal: args[0] === "fgrep" };
+  const posicaoF = [], padroesE = [], soltos = [];
+  let fimDeOpcoes = false;
+
+  for (let i = inicio; i < args.length; i += 1) {
+    const a = args[i];
+    if (fimDeOpcoes || !a.startsWith("-") || a === "-") { soltos.push(i); continue; }
+    if (a === "--") { fimDeOpcoes = true; continue; }
+    if (a.startsWith("--")) {
+      const [nome, valor] = a.includes("=") ? [a.slice(0, a.indexOf("=")), a.slice(a.indexOf("=") + 1)] : [a, null];
+      if (LONGAS_IGNORA_CASO.has(nome)) flags.ignoraCaso = true;
+      if (LONGAS_LITERAL.has(nome)) { flags.literal = true; posicaoF.push({ i, tipo: "longa" }); }
+      if (nome === "--regexp") { if (valor === null) padroesE.push(i + 1); else padroesE.push({ i, embutido: true }); }
+      if (nome === "--file") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (--file): a correcao teria de reescrever o arquivo de padroes, e isso nao e inequivoco", correcao: null, flags };
+      if (valor === null && LONGAS_COM_VALOR.has(nome)) i += 1;
+      continue;
+    }
+    // grupo de flags curtas, possivelmente fundido: -icF, -Fi, -niF...
+    let consumiu = null, posValor = -1;
+    for (let k = 1; k < a.length; k += 1) {
+      const c = a[k];
+      if (c === "i" || c === "y") flags.ignoraCaso = true;
+      if (c === "F") { flags.literal = true; posicaoF.push({ i, k, tipo: "curta" }); }
+      if (c === "E" || c === "G" || c === "P") flags.literal = false;
+      if (c === "f") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (-f): correcao nao inequivoca", correcao: null, flags };
+      if (CURTAS_COM_VALOR.has(c)) { consumiu = c; posValor = k; break; }
+    }
+    // OP-607, E ESTA E A LINHA DO DEFEITO. O valor de uma flag curta vem GRUDADO na mesma
+    // palavra (`-C1`, `-m2`, `-ePADRAO`) ou no argumento SEGUINTE (`-C 1`, `-e PADRAO`). So o
+    // segundo caso consome um argumento. Pular incondicionalmente fazia `-C1 -iF` engolir o
+    // `-iF` inteiro: a conjuncao que aborta nunca era lida, e a guarda respondia `seguro: true`
+    // para comando que aborta com status 1536 e stderr vazio. 5 grafias medidas.
+    const grudado = consumiu !== null && posValor < a.length - 1;
+    if (consumiu === "e") padroesE.push(grudado ? { i, k: posValor, curtaGrudada: true } : i + 1);
+    if (consumiu && !grudado) i += 1;
+  }
+
+  const aborta = flags.ignoraCaso && flags.literal;
+  // OP-730: nao inferir locale do shell a partir do ambiente deste auditor.
+  // Inspecionar somente padroes, nunca nomes de arquivos, e nao o modo literal.
+  const expressoes = padroesE.map((p) => typeof p === "number" ? args[p]
+    : p.curtaGrudada ? args[p.i].slice(p.k + 1)
+      : args[p.i].slice(args[p.i].indexOf("=") + 1));
+  if (!expressoes.length && soltos.length) expressoes.push(args[soltos[0]]);
+  const classeMultibyte = (texto) => {
+    let classe = false, escapado = false;
+    for (const ch of String(texto || "")) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\") { escapado = true; continue; }
+      if (ch === "[") classe = true;
+      else if (ch === "]") classe = false;
+      else if (classe && ch.codePointAt(0) > 127) return true;
+    }
+    return false;
+  };
+  if (!flags.literal && expressoes.some(classeMultibyte)) return {
+    seguro: false, aborta: false, depende_locale: true, flags, correcao: null,
+    motivo: "classe acentuada depende do locale (OP-730); em C pode perder grafias UTF-8. Use alternancia explicita e controles das grafias; o auditor nao verificou o locale de execucao.",
+  };
+  if (!aborta) return { seguro: true, aborta: false, motivo: "nao combina -i com -F", correcao: null, flags };
+
+  // quais argumentos sao PADRAO? `-e X` explicito vence; sem nenhum `-e`, o primeiro solto e.
+  const alvos = padroesE.filter((p) => typeof p === "number");
+  const grudados = padroesE.filter((p) => p && typeof p === "object" && p.curtaGrudada);
+  if (padroesE.some((p) => p && typeof p === "object" && p.embutido)) return { seguro: false, aborta: true, motivo: "padrao embutido em --regexp=: correcao nao implementada", correcao: null, flags };
+  if (!alvos.length && !grudados.length && soltos.length) alvos.push(soltos[0]);
+  if (!alvos.length && !grudados.length) return { seguro: false, aborta: true, motivo: "combina -i com -F e nenhum padrao foi identificado", correcao: null, flags };
+
+  const corrigido = args.slice();
+  // A troca `F` -> `E` preserva o comprimento da palavra, entao os indices `k` guardados em
+  // `grudados` continuam validos depois dela. A ordem entre os dois lacos importa.
+  for (const { i, k, tipo } of posicaoF) {
+    if (tipo === "longa") corrigido[i] = "--extended-regexp";
+    else corrigido[i] = `${corrigido[i].slice(0, k)}E${corrigido[i].slice(k + 1)}`;
+  }
+  for (const idx of alvos) if (corrigido[idx] !== undefined) corrigido[idx] = escaparRegex(corrigido[idx]);
+  // RC-T-150 achado 3: com `-ePADRAO` o padrao e o resto da PROPRIA palavra. Antes o escape
+  // caia no argumento seguinte — o nome do arquivo — e a correcao emitida saia
+  // `grep -iE -ePerron paper\.tex`, que executada como argv da `status=2, No such file or
+  // directory`. O padrao ficava sem escapar, e com `-eC++` deixava de ser busca literal.
+  for (const { i, k } of grudados) {
+    const palavra = corrigido[i];
+    if (palavra === undefined) continue;
+    corrigido[i] = `${palavra.slice(0, k + 1)}${escaparRegex(palavra.slice(k + 1))}`;
+  }
+  // So inserir depois de usar os indices originais dos padroes.
+  if (args[0] === "fgrep") corrigido.splice(0, 1, "grep", "-E");
+
+  return {
+    seguro: false, aborta: true, flags,
+    motivo: "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+    correcao: corrigido,
+  };
+}
+
+function escaparRegex(valor) { return String(valor).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+// ---------------------------------------------------- GUARDA 2: motor e deteccao de abort
+
+// `rg` NAO e um binario nesta maquina, e essa medicao muda o desenho. `which rg` nao acha;
+// `type rg` mostra uma FUNCAO DE SHELL injetada pelo harness do agente, que executa
+// `ARGV0=rg "$CLAUDE_CODE_EXECPATH"`; `spawnSync("rg")` de Node devolve ENOENT; `Get-Command rg`
+// falha em PowerShell. Logo `rg` responde so dentro do shell bash do agente.
+//
+// Uma ferramenta que dependa de `rg` sem rota de reserva troca um modo de falha silencioso por
+// outro. Por isso a resolucao e explicita, ordenada e DECLARADA no resultado: quem le sabe
+// qual motor respondeu. O ultimo degrau, o varredor em Node, nao depende de nada externo e por
+// isso e o unico que nao pode sumir.
+//
+// MEMOIZADA POR PROCESSO (RC-T-150 achado 6). A sonda de versao e um `spawnSync`, e ela rodava
+// a cada chamada de `buscar`: mediana de 41,1 ms de piso por chamada nesta maquina, contra
+// 0,0 ms com `--motor node`. O cache so vale quando o `env` e o do proprio processo — quem
+// passa um `env` proprio esta pedindo outra resolucao e recebe uma sonda de verdade.
+const CACHE_MOTOR = new Map();
+
+function resolverMotor(preferido = "auto", env = process.env) {
+  const memoizavel = env === process.env;
+  if (memoizavel && CACHE_MOTOR.has(preferido)) return CACHE_MOTOR.get(preferido);
+  const tentar = (nome, prog, args, extra) => {
+    const r = spawnSync(prog, args, { encoding: "utf8", windowsHide: true, timeout: 30000, ...extra });
+    return r.status === 0 && /ripgrep \d/.test(r.stdout || "") ? { nome, prog, extra: extra || {}, versao: (r.stdout || "").split("\n")[0] } : null;
+  };
+  const candidatos = [];
+  if (preferido === "auto" || preferido === "rg") {
+    candidatos.push(() => { const m = tentar("rg-binario", "rg", ["--version"]); return m && { ...m, porque: "`rg` resolveu direto no PATH: binario de verdade, a rota preferida" }; });
+    candidatos.push(() => {
+      const bin = env.CLAUDE_CODE_EXECPATH;
+      if (!bin || !fs.existsSync(bin)) return null;
+      const m = tentar("rg-harness", bin, ["--version"], { env: { ...env, ARGV0: "rg" } });
+      return m && { ...m, porque: "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar" };
+    });
+  }
+  if (preferido === "auto" || preferido === "node") {
+    candidatos.push(() => ({ nome: "node", prog: null, extra: {}, versao: `node ${process.version}`, porque: "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir" }));
+  }
+  for (const c of candidatos) {
+    let m = null; try { m = c(); } catch { m = null; }
+    if (m) { if (memoizavel) CACHE_MOTOR.set(preferido, m); return m; }
+  }
+  throw erro("SEM_MOTOR", `nenhum motor de busca disponivel para --motor ${preferido}`);
+}
+
+// Existe para o teste e para quem trocar o ambiente dentro do mesmo processo. Nao e caminho de
+// uso normal: sem isto, um cache de processo longo esconderia a queda da rota do harness.
+resolverMotor.limparCache = () => CACHE_MOTOR.clear();
+
+// O MESMO ABORT TEM TRES ASSINATURAS DIFERENTES, dependendo de quem lanca o processo, e uma
+// guarda que so conheca a primeira falha exatamente onde mais importa. Medido nesta maquina
+// sobre `grep -c -i -F Perron <arquivo de uma linha>`:
+//
+//   quem lanca            | status | signal | stderr    | como se reconhece
+//   ----------------------|--------|--------|-----------|-----------------------------------
+//   bash (shell do agente)|    134 | -      | "Aborted" | 128 + 6, a convencao POSIX
+//   spawnSync do Node     |   1536 | null   | VAZIO     | 6 << 8, a convencao MSYS/Cygwin
+//   sob pipe (`| head`)   |      0 | -      | "Aborted" | NAO SE RECONHECE — o defeito de OP-598
+//
+// A linha do meio e a pior das duas visiveis: `signal` volta `null`, o stderr fica VAZIO, e
+// `1536` nao parece nada em particular. Uma ferramenta em Node que traduza "status != 0" para
+// "nenhuma ocorrencia" — que e a convencao do proprio grep, onde exit 1 significa nao casou —
+// engole o abort sem deixar rastro. E por isso que `OP-598` propor "falha se o status nao for
+// 0" nao basta: o status precisa ser CLASSIFICADO, nao so comparado.
+//
+// A terceira linha nao aparece aqui porque nada nesta ferramenta roda sob pipe: o processo e
+// invocado direto e o status e lido do proprio processo.
+function sinalDe(status, signal) {
+  if (signal) return signal;
+  if (status === null || status === undefined) return null;
+  // MSYS/Cygwin: sinal fatal N vira exit code N << 8. Sinais vao ate 64.
+  if (status > 255 && status % 256 === 0 && status >> 8 <= 64) return status >> 8;
+  // POSIX via shell: 128 + N.
+  if (status > 128 && status <= 128 + 64) return status - 128;
+  return null;
+}
+
+// Traduz um resultado de `spawnSync` em erro ALTO quando o processo morreu. E o oposto exato do
+// que o shell faz sob pipe: aqui um processo que aborta NUNCA vira lista vazia.
+function conferirProcesso(r, descricao) {
+  if (r.error) throw erro("MOTOR_INDISPONIVEL", `${descricao}: ${r.error.code || r.error.message}`);
+  const sinal = sinalDe(r.status, r.signal);
+  if (sinal !== null) throw erro("BUSCA_ABORTOU", `${descricao}: processo morreu por sinal ${sinal === 6 || sinal === "SIGABRT" ? "SIGABRT (6)" : sinal} — status bruto ${r.status}, signal ${r.signal}, stderr ${JSON.stringify((r.stderr || "").slice(0, 120))}. Zero linhas aqui NAO significa ausencia: e o defeito de OP-598, e nesta forma nem o stderr acusa.`);
+  if (r.status !== 0 && r.status !== 1) throw erro("MOTOR_FALHOU", `${descricao}: status ${r.status}, sinal ${r.signal}, stderr: ${(r.stderr || "").slice(0, 400)}`);
+  return r.stdout || "";
+}
+
+// -------------------------------------------------------------------- os dois varredores
+
+// Windows limita a linha de comando de `CreateProcess` a 32767 caracteres, e o que sai dai e
+// `ENAMETOOLONG` — que `conferirProcesso` traduz em `MOTOR_INDISPONIVEL`, isto e, uma busca que
+// NAO ACONTECEU. Medido nesta maquina em 2026-09-05, ao promover a ferramenta: varrer
+// `research/oportunidades` sao 1231 arquivos e 117.482 caracteres de argv, e o corte esta em
+// 342 arquivos / 32.626 caracteres. Ou seja, o caso de uso mais obvio da ferramenta — varrer a
+// fila de oportunidades inteira — nao rodava. Por isso a varredura vai em LOTES, e o lote e
+// medido em CARACTERES e nao em numero de arquivos: caminho longo pesa mais que caminho curto.
+const LIMITE_ARGV = 30000;
+
+function lotesDeArquivos(relativos, custoFixo) {
+  const lotes = [];
+  let atual = [], custo = custoFixo;
+  for (const rel of relativos) {
+    const peso = rel.length + 1;
+    if (atual.length && custo + peso > LIMITE_ARGV) { lotes.push(atual); atual = []; custo = custoFixo; }
+    atual.push(rel); custo += peso;
+  }
+  if (atual.length) lotes.push(atual);
+  return lotes;
+}
+
+function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const args = ["--no-heading", "--with-filename", "--line-number", "--color", "never", "--sort", "path"];
+  if (fixo) args.push("--fixed-strings");
+  if (ignorarCaso) args.push("--ignore-case");
+  else args.push("--case-sensitive");
+  for (const t of termos) args.push("-e", t);
+  args.push("--");
+  const relativos = arquivos.map((a) => relativizar(a, projectRoot));
+  const lotes = lotesDeArquivos(relativos, args.join(" ").length + motor.prog.length + 1);
+  const hits = [], divergentes = [];
+  for (const lote of lotes) {
+    const r = spawnSync(motor.prog, [...args, ...lote], { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
+    const saida = conferirProcesso(r, `rg (${motor.nome})`);
+    for (const linha of saida.split(/\r?\n/)) {
+      const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
+      if (!m) continue;
+      const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
+      // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
+      // varredor Node. Sem isso a coluna `termo` seria um chute.
+      let casou = false;
+      for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
+      if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+    }
+  }
+  // GUARDA 4 (OP-606). Ate T-152 esta linha nao existia e a divergencia virava descarte mudo:
+  // 5 casos medidos em que o motor achava e a ferramenta publicava `total_hits: 0` COM
+  // `controle_positivo.passou: true`. O falso negativo saia com certificado, que e pior que o
+  // defeito de OP-598 que esta ferramenta existe para consertar.
+  if (divergentes.length) {
+    const primeiro = divergentes[0];
+    throw erro("MOTOR_DIVERGIU", `rg (${motor.nome}): o motor devolveu ${divergentes.length} linha(s) que nenhum dos ${termos.length} termo(s) re-casou com o matcher local. Descartar em silencio produziria ZERO ATESTADO E FALSO (OP-606), entao a busca falha alto. Primeira divergencia: ${primeiro.arquivo}:${primeiro.linha} — ${JSON.stringify(primeiro.trecho)}. Causas conhecidas: dobra de caixa Unicode que o motor faz e o JavaScript nao (${"µ"}/${"μ"}, ${"ς"}/${"σ"}, ${"ſ"}/s), ou sintaxe de regex que so o motor entende. Refaça com --motor node para obter a semantica do matcher local, ou reformule a consulta.`, { divergencias: divergentes.length, exemplos: divergentes.slice(0, 5) });
+  }
+  return { hits, divergentes: divergentes.length, lotes: lotes.length };
+}
+
+// Cache de compilacao: `casa` e chamada por linha x termo, e recompilar a mesma regex por
+// linha era desperdicio puro.
+//
+// A flag `u` vem PRIMEIRO, e o que ela compra esta MEDIDO — nao suposto. Sem `u`, `\p{...}`
+// nao e classe Unicode em JavaScript: `\p` vira a letra `p` literal. Testado sobre a linha
+// `a funcao μ(n) de Moebius e o a-b`:
+//
+//   padrao              | com `u`     | sem `u`
+//   --------------------|-------------|--------
+//   \p{Script=Greek}    | true        | false
+//   \p{L}\(n\)          | true        | false
+//   \p{Letter}          | true        | false
+//   \p{Greek}           | SyntaxError | false
+//   \pL\(n\)            | SyntaxError | false
+//   a\-b                | SyntaxError | true
+//
+// Ou seja: `u` faz funcionar a forma que o JavaScript SABE expressar, e a ultima linha e a
+// razao do `catch` — sob `u` o escape `\-` e erro de sintaxe, e sem o recuo o padrao antigo
+// pararia de compilar. As duas grafias de `rg` que o JavaScript nao tem (`\p{Greek}` e `\pL`)
+// continuam divergindo, e e isso que a guarda 4 transforma em `MOTOR_DIVERGIU` em vez de
+// zero atestado: 2 dos 5 casos de OP-606 sao exatamente essas duas.
+const CACHE_REGEX = new Map();
+
+function regexDe(termo, ignorarCaso) {
+  const chave = `${ignorarCaso ? "i" : ""} ${termo}`;
+  if (CACHE_REGEX.has(chave)) return CACHE_REGEX.get(chave);
+  const base = ignorarCaso ? "i" : "";
+  let re;
+  try { re = new RegExp(termo, `${base}u`); }
+  catch { re = new RegExp(termo, base); }
+  CACHE_REGEX.set(chave, re);
+  return re;
+}
+
+function casa(linha, termo, fixo, ignorarCaso) {
+  if (fixo) { const a = ignorarCaso ? linha.toLowerCase() : linha, b = ignorarCaso ? termo.toLowerCase() : termo; return a.includes(b); }
+  return regexDe(termo, ignorarCaso).test(linha);
+}
+
+function varrerComNode({ termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const hits = [], ignorados = [];
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) { ignorados.push(relativizar(arquivo, projectRoot)); continue; }
+    const rel = relativizar(arquivo, projectRoot);
+    for (const [i, linha] of texto.split(/\r?\n/).entries()) {
+      for (const termo of termos) if (casa(linha, termo, fixo, ignorarCaso)) hits.push({ termo, arquivo: rel, linha: i + 1, trecho: linha.trim() });
+    }
+  }
+  return { hits, ignorados, divergentes: 0, lotes: 1 };
+}
+
+// ------------------------------------------------------- GUARDA 3: zero exige atestado
+
+// Um zero so vale como AUSENCIA se estiver provado que o instrumento estava ligado e leu o
+// corpus. `portao-precedencia.js` ja exige isso no portao de precedencia (`--controle
+// TERMO::ARQUIVO`); aqui a exigencia vale para toda busca, porque OP-598 mostrou que o zero
+// mentiroso nao aparece so na etapa 0.
+//
+// Quando o chamador nao declara controle, um e DERIVADO do proprio corpus: a palavra mais
+// longa da primeira linha nao vazia do primeiro arquivo legivel. Se o motor nao reencontrar
+// essa palavra no arquivo de onde ela saiu, o zero e recusado.
+function derivarControle(arquivos, projectRoot) {
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) continue;
+    for (const linha of texto.split(/\r?\n/)) {
+      const palavras = linha.match(/[\p{L}\p{N}_]{4,}/gu);
+      if (!palavras?.length) continue;
+      const termo = palavras.sort((a, b) => b.length - a.length)[0];
+      return { termo, arquivo: relativizar(arquivo, projectRoot), derivado: true };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------------------ buscar
+
+function buscar({
+  termos, raizes = [], arquivos = [], fixo = true, ignorarCaso = false,
+  controle = null, maxHits = 2000, motor: motorPedido = "auto", projectRoot = PROJECT_ROOT,
+  permitirIlegiveis = false,
+}) {
+  const consultas = (termos || []).map(String).filter((t) => t.length);
+  if (!consultas.length) throw erro("SEM_TERMO", "ao menos um termo nao vazio e obrigatorio");
+  if (!raizes.length && !arquivos.length) throw erro("SEM_CORPUS", "declare --em (raiz) ou --arquivo (lista explicita, o modo usado pelo estagio semantico)");
+
+  const alvos = [
+    ...arquivosEm(raizes, projectRoot),
+    ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
+  ];
+  const corpus = [...new Set(alvos)].sort();
+  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+
+  const motor = resolverMotor(motorPedido);
+  const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
+
+  const varredura = motor.nome === "node"
+    ? varrerComNode({ termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot })
+    : varrerComRg(motor, { termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot });
+  const hits = varredura.hits;
+
+  hits.sort((a, b) => a.arquivo.localeCompare(b.arquivo) || a.linha - b.linha || a.termo.localeCompare(b.termo));
+
+  // ATESTADO DO ZERO. Nao roda quando ha hits: se o motor achou algo, ele estava ligado.
+  let atestado = null;
+  if (!hits.length) {
+    const c = controle || derivarControle(corpus, projectRoot);
+    if (!c) throw erro("CONTROLE_IMPOSSIVEL", "zero hits e nenhum controle positivo pode ser derivado (corpus sem linha legivel). Ausencia NAO estabelecida.");
+    const reteste = motor.nome === "node"
+      ? varrerComNode({ termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits
+      : varrerComRg(motor, { termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits;
+    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0, atesta_ausencia: false, escopo: "funcionamento do instrumento no controle; nao mede equivalencia entre matchers" };
+    if (!atestado.passou) throw erro("CONTROLE_FALHOU", `controle positivo '${c.termo}' nao reapareceu em ${c.arquivo} com o motor ${motor.nome}: o instrumento nao esta lendo o corpus, e o zero NAO vale como ausencia`);
+    if (ilegiveis.length && !permitirIlegiveis) throw erro("CORPUS_ILEGIVEL", `${ilegiveis.length} arquivo(s) nao decodificam como UTF-8 e nao foram lidos (${ilegiveis.slice(0, 3).join(", ")}). Zero sobre corpus parcialmente ilegivel nao e ausencia; passe permitirIlegiveis para assumir o limite por escrito.`);
+  }
+  if (hits.length > maxHits) throw erro("HITS_ACIMA_DO_TETO", `${hits.length} hits excedem o teto ${maxHits}: restrinja a consulta em vez de ler uma lista que ninguem confere`);
+
+  return {
+    motor: motor.nome, motor_versao: motor.versao, motor_porque: motor.porque,
+    semantica_matcher: motor.nome === "node"
+      ? (fixo ? "JavaScript includes; ignorarCaso usa toLowerCase" : "JavaScript RegExp; nao equivale a regex Unicode do ripgrep")
+      : "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+    paridade_bidirecional_aferida: false,
+    consultas, modo: fixo ? "literal" : "regex", ignorar_caso: Boolean(ignorarCaso),
+    raizes, arquivos_declarados: arquivos, arquivos_varridos: corpus.length,
+    arquivos_ilegiveis: ilegiveis,
+    // Quantas linhas o motor externo devolveu e o matcher local NAO confirmou. E sempre 0 num
+    // resultado devolvido, porque qualquer valor maior lanca `MOTOR_DIVERGIU` antes daqui; o
+    // campo existe para que o leitor veja que a conferencia ACONTECEU, em vez de supor.
+    linhas_divergentes: varredura.divergentes,
+    // Em quantas invocacoes do motor externo a varredura foi partida. Fica visivel porque uma
+    // varredura de 1231 arquivos que aparece como 1 lote so pode ter estourado o limite de
+    // linha de comando e devolvido erro — e o leitor tem de poder ver a diferenca.
+    lotes_do_motor: varredura.lotes,
+    hits, total_hits: hits.length,
+    controle_positivo: atestado,
+    conclusao: hits.length
+      ? `${hits.length} ocorrencia(s) para as consultas declaradas em ${corpus.length} arquivo(s)`
+      : `zero ocorrencias devolvidas pelo motor ${motor.nome} para estas consultas em ${corpus.length} arquivo(s). Controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo}: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor.`,
+  };
+}
+
+// -------------------------------------------------------------------------------- CLI
+
+function flags(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    const k = argv[i].slice(2), v = argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+    (out[k] ||= []).push(v);
+  }
+  return out;
+}
+
+const USO = `uso:
+  busca-literal.js buscar --termo T [--termo T] (--em CAMINHO | --arquivo CAMINHO)...
+                          [--regex] [--ignorar-caso] [--controle TERMO::ARQUIVO]
+                          [--motor auto|rg|node] [--max-hits N] [--permitir-ilegiveis]
+  busca-literal.js auditar --comando "grep -icF Perron arq.md"
+  busca-literal.js motor`;
+
+function main(argv = process.argv.slice(2)) {
+  const [comando, ...resto] = argv, o = flags(resto);
+  let saida;
+  if (comando === "buscar") {
+    const c = (o.controle || [])[0];
+    const at = c ? c.indexOf("::") : -1;
+    saida = buscar({
+      termos: o.termo || [], raizes: o.em || [], arquivos: o.arquivo || [],
+      fixo: !o.regex, ignorarCaso: Boolean(o["ignorar-caso"]),
+      controle: at > 0 ? { termo: c.slice(0, at), arquivo: c.slice(at + 2) } : null,
+      maxHits: Number((o["max-hits"] || [2000])[0]), motor: (o.motor || ["auto"])[0],
+      permitirIlegiveis: Boolean(o["permitir-ilegiveis"]),
+    });
+  } else if (comando === "auditar") {
+    const cmd = (o.comando || [])[0];
+    if (!cmd || cmd === "true") throw erro("SEM_COMANDO", "auditar exige --comando \"<linha de comando grep>\"");
+    saida = auditarGrep(cmd);
+    if (saida.correcao) saida.correcao_linha = saida.correcao.join(" ");
+  } else if (comando === "motor") {
+    // Copia antes de apagar: a resolucao e memoizada por processo desde T-152, e mutar o
+    // objeto devolvido corromperia o cache para a proxima chamada dentro do mesmo processo.
+    saida = { ...resolverMotor((o.motor || ["auto"])[0]) };
+    delete saida.extra;
+  } else throw erro("INVALID_ARGUMENT", USO);
+  process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+  // Exit 2 quando a auditoria reprova, para que um script que a chame possa parar sozinho.
+  if (comando === "auditar" && !saida.seguro) process.exitCode = 2;
+}
+
+if (require.main === module) {
+  try { main(); }
+  catch (e) { process.stderr.write(`[BUSCA_LITERAL:${e.code || "ERRO"}] ${e.message}\n`); process.exitCode = 2; }
+}
+
+module.exports = { auditarGrep, buscar, conferirProcesso, derivarControle, escaparRegex, partirLinha, resolverMotor, sinalDe, varrerComNode, varrerComRg, PROJECT_ROOT };
 
 ## research/ferramentas/extrair-declaracao-js.js
 
@@ -4490,7 +5112,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-09-14
 ---
 
 # Protocolo de histórico por arquivo
@@ -6932,6 +7554,613 @@ Nada aqui promove claim, e nada aqui arbitra `C-013`, `OP-310`, `OP-288`, `OP-15
 `OP-329`. A transição de `em_revisao` não é minha: o papel §10 me proíbe de anexar transição
 canônica, e o rito é do `revisor-integrador`.
 
+## research/oportunidades/OP-716-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-qu.md
+
+---
+id: OP-716
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: nao-classificada
+estado: encerrada
+origem: T-092
+papel_alvo: diretor
+criado_em: 2026-09-10
+atualizado_em: 2026-09-24
+---
+
+# OP-716 — o portao CODIGO_SEM_INTERFACE barra a reentrega de tarefa que voltou por bloqueio e nao por devolvida: a isencao de OP-571 so le a fotografia gravada em devolvida, e T-092 nao entrega sem reescrever fracao_por_escala.js e patch_divergencia_ap.js, cujos sha256 estao pinados em RES-T-092 secao 11
+
+## Oportunidade
+
+Uma tarefa que já entregou `.js` em `outbox/codigo` antes de o portão `CODIGO_SEM_INTERFACE`
+existir, e que volta a `executando` por **bloqueio** (e não por `devolvida`), não consegue
+reentregar sem reescrever `.js` cujo `sha256` já foi publicado e verificado.
+
+## Por que vale
+
+**Medido em `T-092`, 2026-09-10, ator `agente-2`.** A segunda volta de `T-092` corrigiu só prosa
+de `outbox/resultado.md` (os quatro «Menor conserto» de `RC-T-092`) e acrescentou um `.js` novo
+com interface. A transição para `resultado_entregue` devolveu:
+
+```
+node research/ferramentas/tarefas.js transition --root research/tarefas --id T-092 \
+  --status resultado_entregue --ator agente-2 --claim-token <token> --reason "..."
+→ [CODIGO_SEM_INTERFACE] fracao_por_escala.js: artefato outbox/codigo precisa exportar a interface reutilizavel.
+```
+
+`grep -nE "module\.exports|exports\.|require\.main"` sobre
+`research/tarefas/T-092/outbox/codigo/fracao_por_escala.js` e `patch_divergencia_ap.js` não
+acha nada: os dois são de 2026-08-26, anteriores ao portão (`441b5ea2`, 2026-09-01, segundo
+`OP-571`). E os dois estão pinados em `RES-T-092` §11 (`c74b8dc3…` e `146ea243…`, reconferidos
+10/10 hoje). O papel `agente-cientifico` §9.1 proíbe reescrever faixa autenticada por `sha256`,
+e o critério de aceitação (b) do bundle desta volta exige que os dez pinos continuem conferindo.
+
+**Por que a isenção de `OP-571` não alcança.** Lendo `research/ferramentas/tarefas.js`: o portão
+pula um `.js` só se `codigoAnterior.get(nome) === sha256(bytes)` (`:226`); `codigoAnterior` vem de
+`devolucaoPendente(current.events)?.payload?.outbox_codigo_sha256` (`:1179-1182`), e a fotografia
+`outbox_codigo_sha256` só é gravada quando `status === "devolvida"` (`:1308`). `T-092` voltou por
+outro caminho — `em_conformidade → bloqueada` (evento `000013`, esgotamento de ator no rito) e
+`bloqueada → contexto_pendente` (evento `000014`) — e **nunca** passou por `devolvida`. Logo
+`codigoAnterior` vem vazio e o portão roda cheio sobre artefatos históricos, que é exatamente o que
+o comentário de `:209-211` diz não fazer: *«tarefas historicas nao sao revalidadas nem reescritas»*.
+
+**O que se perde ao não fazer.** `T-092` fica em `executando` com a entrega completa na outbox e
+nenhuma transição legítima para a frente: reescrever os `.js` destrói os pinos, mover os `.js`
+para subdiretório para escapar da varredura rasa seria contornar o portão e mudaria caminhos
+publicados. Toda tarefa anterior a 2026-09-01 com `.js` na outbox que volte por bloqueio,
+reescopo ou qualquer caminho que não seja `devolvida` bate na mesma parede.
+
+## Custo estimado
+
+Baixo. O menor conserto é trocar a fonte da fotografia: em vez de só a de `devolvida`, usar a
+fotografia de `outbox/codigo` do **último** `resultado_entregue` desta tarefa (ou, na falta dela,
+os `sha256` já publicados — mas isso exigiria ler prosa). Alternativa mais estreita: gravar
+`outbox_codigo_sha256` também em `bloqueada` quando o estado anterior for `em_revisao` ou
+`em_conformidade`, que é o caso de `T-092`. Os três testes de `OP-571` em
+`research/testes/operacao.test.js` são o molde.
+
+## Critério de morte
+
+Morre se existir, hoje, transição legítima ao alcance do executor que leve `T-092` a
+`resultado_entregue` sem alterar os bytes de `outbox/codigo/fracao_por_escala.js` e
+`outbox/codigo/patch_divergencia_ap.js` — por exemplo, se `tarefas.js` aceitar alguma opção de
+reentrega que eu não achei. Nesse caso o defeito é de documentação, não de portão.
+
+## Busca de duplicata
+
+`grep -n "CODIGO_SEM_INTERFACE|codigoAnterior|OP-571"` em `research/oportunidades/OP-*.md`:
+`OP-482` (cria o portão), `OP-571` (encerrada 2026-09-03: isenção para reentrega **depois de
+`devolvida`**; o próprio encerramento diz que o mecanismo é prospectivo), `OP-577` (o portão
+confere forma e não execução — defeito oposto), `OP-620` e `OP-698` (citam o portão de passagem).
+Nenhuma cobre a volta por bloqueio. Esta é o caminho que `OP-571` deixou de fora, não duplicata
+dela.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-194`.
+
+Seis perguntas: (1) vivo: o último evento de `T-092` (`bloqueada`, ator `agente-2`) registra a recusa `CODIGO_SEM_INTERFACE`, e `grep -n CODIGO_SEM_INTERFACE research/ferramentas/tarefas.js` mostra a isenção de `OP-571` ancorada na devolução (linhas 228-240 e 313-320); (2) morte reescrita no escopo do conserto (teste antes e depois, sem isentar byte novo); (3) artefato existe; (4) sem duplicata: `OP-571` está `encerrada` e cobriu só `devolvida`; nenhuma tarefa cita `OP-716`; (5) conserto nomeado na §Custo; (6) cabe num ciclo. Quórum de nível 3 declarado porque `tarefas.js` está em `ARQUIVOS_ANCORADOS`. Classe 1: `T-092` está bloqueada por esta OP.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md
+
+---
+id: OP-773
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: encerrada
+origem: T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4
+papel_alvo: diretor
+criado_em: 2026-09-24
+atualizado_em: 2026-10-01
+---
+
+# OP-773 — T-092 continua barrada por CODIGO_SEM_INTERFACE depois do conserto de OP-716, porque o seu ultimo resultado_entregue (evento 000010, 2026-08-26) nao gravou fotografia de outbox/codigo
+
+## Oportunidade
+
+Depois do conserto de OP-716 (T-194, opcao (a): fotografia `outbox_codigo_sha256` gravada
+tambem em `resultado_entregue` daqui para a frente), T-092 continua sem transicao legitima
+para `resultado_entregue`: o seu ultimo `resultado_entregue` (evento 000010, 2026-08-26) e
+anterior a gravacao da fotografia, e a referencia da reentrega sai vazia para essa cadeia.
+
+## Por que vale
+
+Texto do proponente (agente-1, T-194 `outbox/propostas.md`, proposta 1), resumido: a opcao
+(a) conserta a volta por bloqueio de toda entrega feita depois do conserto, mas nao alcanca
+cadeia gravada antes dele. T-194 `resultado.md` secao 5 registra que
+`grep -l '^outbox_codigo_sha256:' bundle/arquivos/research/tarefas/T-092/eventos/*.md | wc -l`
+devolveu `0` nos 21 eventos congelados. Sem decisao sobre a opcao (b) de OP-716 (outra fonte
+da fotografia que nao seja prosa, por exemplo o blob de `outbox/codigo` no commit do evento
+000010) ou sobre uma via unica de gravacao para cadeias antigas, T-092 so reentrega
+reescrevendo `fracao_por_escala.js` e `patch_divergencia_ap.js`, pinados em RES-T-092 secao
+11. Perde-se T-092 inteira se ninguem decidir.
+
+Reconferido por agente-4 na arvore viva em 2026-09-24:
+`grep -E "^estado" research/tarefas/T-092/eventos/000010*.md` → `estado_anterior: executando`,
+`estado_destino: resultado_entregue` (`criado_em: 2026-08-26T07:31:12.292Z`);
+`grep -l "^outbox_codigo_sha256:" research/tarefas/T-092/eventos/*.md | wc -l` → `0`, com
+`ls research/tarefas/T-092/eventos | wc -l` → `21`.
+
+## Custo estimado
+
+Nao estimado pelo proponente. Leitura (nao medicao): uma decisao de desenho sobre a fonte da
+fotografia para cadeia anterior a OP-571, mais uma mudanca em `research/ferramentas/tarefas.js`,
+que esta em `ARQUIVOS_ANCORADOS` de `catraca-normativa.js` (quorum de nivel 3).
+
+## Critério de morte
+
+Nao declarado pelo proponente; cabe a quem triar e derivar tarefa. O revisor que confirmou a
+proposta (agente-4) nao escreve criterio em nome de quem propos.
+
+## Busca de duplicata
+
+`ls research/oportunidades | grep -iE "t-092|codigo-sem-interface|op-716"` (agente-4,
+2026-09-24) achou so OP-571 e OP-716, as causas-mae; nenhuma trata o residuo de cadeia
+anterior ao conserto.
+
+## Evidência nova (2026-10-01, fundida de `OP-798` por `planejador-g1`)
+
+`OP-798` registra o **segundo caso** do mesmo resíduo: `T-066` foi a `bloqueada` no evento 000023 (`grep -hE "^(estado_destino|oportunidade):" research/tarefas/T-066/eventos/000023*.md` -> `bloqueada`, `OP-798`) com `CODIGO_SEM_INTERFACE` sobre `outbox/codigo/varredura.js`, e `grep -l "^outbox_codigo_sha256:" research/tarefas/T-066/eventos/*.md | wc -l` -> `0`. Mesma anatomia desta OP (cadeia cujo último `resultado_entregue` é anterior à fotografia de `OP-716`), mesmo conserto. As duas seguem para **uma** tarefa; esta é a linha canônica (protocolo de oportunidades §7).
+
+**A fonte da fotografia que esta OP nomeia como opção (b) existe e confere para as duas cadeias.** Medido por `planejador-g1` em 2026-10-01 com um laço de shell sobre os três eventos de `resultado_entregue` das duas cadeias (`grep -lE "estado_destino: resultado_entregue" research/tarefas/T-0{66,92}/eventos/*.md` -> `T-066` 000007 e 000015, `T-092` 000010): para cada evento, `git log --diff-filter=A --format=%H -- <evento>` dá o commit que o acrescentou, e `git show <commit>:research/tarefas/<T>/outbox/codigo/<nome> | sha256sum` é comparado com `sha256sum` do arquivo no disco.
+
+| cadeia | evento | commit que acrescentou o evento | arquivo | blob no commit | disco hoje | exporta interface |
+|---|---|---|---|---|---|---|
+| `T-066` | 000007 | `206b62b5` | `varredura.js` | `c5fd49babeb55d22` | `c5fd49babeb55d22` | não |
+| `T-066` | 000015 | `75ad5a9b` | `varredura.js` | `c5fd49babeb55d22` | `c5fd49babeb55d22` | não |
+| `T-092` | 000010 | `38af91f6` | `fracao_por_escala.js` | `c74b8dc3a5443659` | `c74b8dc3a5443659` | não |
+| `T-092` | 000010 | `38af91f6` | `patch_divergencia_ap.js` | `146ea243d2957187` | `146ea243d2957187` | não |
+| `T-092` | 000010 | `38af91f6` | `errata_2026-09-10.js` | ausente no commit (`e3b0c44298fc1c14`, sha256 da entrada vazia) | `804045f703281f3a` | sim |
+
+(16 primeiros hex de cada sha256; coluna *exporta* por `grep -cE "module\.exports\s*=|exports\.[A-Za-z_]+\s*="`.) `git config core.autocrlf` -> `true`; nos quatro arquivos sem interface o sha256 do disco e o do disco sem `\r` coincidem, então a comparação blob x disco não dependeu de conversão de fim de linha nestes casos.
+
+Leitura: o blob de `outbox/codigo` no commit do último `resultado_entregue` reproduz, byte a byte, os `.js` sem interface que barram as duas tarefas, e **não** contém o `.js` acrescentado depois em `T-092` — que é a distinção que o portão precisa continuar fazendo. O que **não** foi medido: se existe outra cadeia viva na mesma situação além destas duas (a tarefa derivada mede).
+
+## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`.** Encaminhada para `T-210`.
+
+A escolha de desenho que segurou a tarefa em 2026-09-24 (qual fonte da fotografia) fica resolvida pela medição gravada acima: o blob git do commit do último `resultado_entregue` existe e confere nas duas cadeias. O dono confirmou em 2026-10-01 atacar esta OP primeiro.
+
+Seis perguntas: (1) vivo — as duas tarefas estão `bloqueada` hoje (`grep -h '^estado_operacional:' research/tarefas/T-0{66,92}/tarefa.md`) e a morte de `OP-716` ("existe transição legítima sem alterar os bytes") continua falsa para elas; (2) morte escrita no escopo do conserto, com as negativas; (3) a fonte existe e confere (tabela em `OP-773`, *Evidência nova*); (4) nenhuma tarefa viva cobre: `grep -il CODIGO_SEM_INTERFACE research/tarefas/T-19*/tarefa.md research/tarefas/T-2*/tarefa.md` -> só `T-194`, `concluida`; (5) conserto nomeado: opção (b) de `OP-716`, fonte = blob git do commit do último `resultado_entregue`, falha fechada; (6) cabe num ciclo — uma função, um teste. Classe 1 da ordem do papel. Quórum de nível 3 declarado no contrato (`tarefas.js` carrega 2 âncoras). Papel `zelador` com escrita no vivo autorizada por caminho, no molde de `T-209`: `agente-cientifico` não escreve fora da outbox.
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa**: o resíduo é real (conferido pela própria OP com `grep -l "^outbox_codigo_sha256:" research/tarefas/T-092/eventos/*.md | wc -l` → `0` de 21 eventos), mas duas das seis perguntas estão abertas — não há critério de morte do proponente e o conserto depende de uma **escolha de desenho** (fonte da fotografia para cadeia anterior ao conserto de `OP-716`: blob do commit do evento 000010, ou via única de regravação) que é do `diretor` (`papel_alvo`). `T-194` (`em_conformidade`) é a tarefa do conserto-mãe e não pode ser reaberta daqui.
+
+**Critério de morte proposto para a tarefa derivada**, no escopo do conserto e não da medição: *falha se, depois do conserto, `tarefas.js transition --status resultado_entregue` numa cópia isolada de `T-092` ainda devolver `CODIGO_SEM_INTERFACE` sem que nenhum arquivo de `outbox/codigo/` tenha mudado desde o evento 000010, ou se a mesma guarda deixar de recusar uma cópia em que `outbox/codigo/` mudou.* Quem escolher a opção declara qual das duas fontes da fotografia a tarefa usa.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md
+
+---
+id: OP-800
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-210 (agente-2, executor; resultado.md secao 7)
+papel_alvo: diretor
+criado_em: 2026-10-01
+atualizado_em: 2026-10-01
+---
+
+# OP-800 — depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)
+
+## Oportunidade
+
+A referencia que `fotografiaDoCommitDoEvento` (research/ferramentas/tarefas.js, instalada por T-210) devolve e o conjunto de blobs de `outbox/codigo/*.js` no commit que acrescentou o arquivo do evento, e esse commit pode conter `.js` escrito DEPOIS do evento: nesse caso um `.js` sem interface que a tarefa nunca entregou e isento do portao CODIGO_SEM_INTERFACE.
+
+Medido: no teste `OP-773` de research/testes/operacao.test.js a fixture faz exatamente isso de proposito (o evento de `resultado_entregue` nasce com `outbox/codigo` ausente, `medir.js` sem interface e escrito depois, e so entao vem o `git commit`), e a sonda passa (`node --test --test-name-pattern "OP-773" research/testes/operacao.test.js` -> pass 1, fail 0). Nao medido: se alguma cadeia viva tem `.js` nessa janela. O censo de T-210 (resultado.md secao 5) lista 9 tarefas nao terminais cujo ultimo `resultado_entregue` nao tem fotografia; em nenhuma delas foi conferido se o `.js` do commit ja existia no instante do evento.
+
+## Por que vale
+
+A janela existe neste repositorio por construcao: o commit e feito por gancho ao fim do turno, e nao pela transicao, entao tudo o que o ator escreve entre a transicao e o fim do turno cai no mesmo commit do evento. A condicao que aciona a derivacao (ultimo `resultado_entregue` sem `outbox_codigo_sha256`) tambem e verdadeira para entrega feita DEPOIS de OP-716 com `outbox/codigo` vazio, porque o escritor omite a chave quando nao ha `.js`; o evento sozinho nao distingue "anterior a OP-716" de "posterior, sem codigo". Perde-se, se ninguem decidir, a garantia de que so codigo ja entregue pula o portao; ganha-se, decidindo, uma referencia que nao depende de quando o commit foi feito.
+
+Leitura, nao medicao: o caso exige que o mesmo ator escreva `.js` sem interface em `outbox/codigo` no mesmo turno, depois de entregar, e que a tarefa volte a `executando` por bloqueio; o portao da entrega seguinte grava a fotografia de OP-716 e a janela se fecha para aquela cadeia.
+
+## Custo estimado
+
+Pequeno em linhas, e pago em quorum de nivel 3 (`tarefas.js` carrega 2 ancoras). Duas saidas possiveis, sem escolha feita aqui: (a) o escritor gravar a chave `outbox_codigo_sha256` tambem quando nao ha `.js` (valor sentinela nao vazio), de modo que so cadeia realmente anterior a OP-716 caia na derivacao por git -- mexe no round-trip do front matter, que o comentario de `outboxCodigoSha256` descreve como armadilha; (b) aceitar o limite e declara-lo na norma do portao.
+
+## Critério de morte
+
+Falha se, depois do conserto, numa fixture com `git init` em que o evento de `resultado_entregue` e gravado pela maquina de hoje com `outbox/codigo` vazio e um `.js` sem interface e escrito depois do evento e antes do commit, a reentrega por bloqueio ainda passar sem CODIGO_SEM_INTERFACE; ou se o teste `OP-773` deixar de cobrir cadeia realmente anterior a fotografia (T-066, T-092) sem alterar bytes.
+
+## Busca de duplicata
+
+`ls research/oportunidades | grep -i "codigo-sem-interface\|fotografia\|commit"` (agente-2, 2026-10-01) -> OP-543, OP-571, OP-716, OP-773, OP-798. OP-543 trata de branch de migracao; as outras quatro sao as causas-mae deste portao e nenhuma trata da granularidade do commit, que so passou a existir com T-210.
+
+Roteamento: criada com `--forcar-op true`. O titulo nomeia ferramenta do fluxo e iria para a zeladoria, mas o conserto nao fecha numa rodada de zelador (exige decisao de desenho e quorum de nivel 3), que e o caso que zelador.md secao 2-bis manda nao por na fila.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md
+
+---
+id: OP-801
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9)
+papel_alvo: diretor
+criado_em: 2026-10-01
+atualizado_em: 2026-10-01
+---
+
+# OP-801 — depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)
+
+## Oportunidade
+
+Quando a pasta de uma tarefa e renomeada no git depois do `resultado_entregue`, `fotografiaDoCommitDoEvento` (research/ferramentas/tarefas.js, instalada por T-210) passa a tomar o commit do `git mv` como "o commit que acrescentou o arquivo do evento", e a referencia vira o estado de `outbox/codigo` nesse commit posterior: `.js` sem interface acrescentado junto com o mv entra na referencia.
+
+Medido em fixture isolada, fora do repositorio (script `fechada.js` do `revisor-critico` de T-210, caso 9, contra o `tarefas.js` vivo de sha256 `6c7eebfd...`): commit 1 com o evento e `medir.js` com interface; commit 2 com `git mv tarefas/T-900 tarefas/T-901` mais `tardio.js` sem interface; `fotografiaDoCommitDoEvento` sobre o evento no caminho novo devolveu `medir.js=74094e22...;tardio.js=a3d9c67a...`. O script e a saida estao reproduzidos no parecer de merito de T-210 em research/revisoes/.
+
+Nao medido: transicao completa por `transitionTask` nesse cenario (so a referencia).
+
+## Por que vale
+
+E a mesma familia de OP-800 (a referencia e de um COMMIT, nao do instante do evento), por outro mecanismo: `git log --diff-filter=A -- <caminho>` limita o diff ao caminho e ve o arquivo renomeado como acrescentado. Hoje o caso nao ocorre no acervo: `git log -M --diff-filter=R --format= --name-status -- research/tarefas | grep -c "eventos/"` -> 0 (2026-10-01). Vale registrar porque o comentario da funcao lista as falhas fechadas e esta nao e fechada; se um dia as pastas de tarefa forem movidas em massa (como `obsidian/` -> `legacy/` foi, OP-170), toda cadeia sem fotografia passa a ter como referencia o estado do commit da mudanca.
+
+## Custo estimado
+
+Pequeno em linhas e pago em quorum de nivel 3 (`tarefas.js` carrega 2 ancoras). Cabe na mesma decisao de OP-800; nenhuma saida e escolhida aqui.
+
+## Critério de morte
+
+Falha se, depois do conserto, na fixture acima (evento commitado, pasta renomeada por `git mv` num commit posterior que tambem acrescenta `.js` sem interface) a referencia ainda contiver o `.js` acrescentado no commit do mv; ou se o teste `OP-773` de research/testes/operacao.test.js deixar de passar.
+
+## Busca de duplicata
+
+`ls research/oportunidades | grep -v ".log.md" | grep -i "renome|git-mv|pasta-da-tarefa|fotografia|commit-do-evento"` (agente-3, 2026-10-01) -> so OP-170, que trata da renomeacao `obsidian/` -> `legacy/` fora do rito, nao deste portao. OP-800 trata da janela evento/commit dentro do MESMO commit; esta trata de commit posterior que o git reporta como o que acrescentou o caminho.
+
+Roteamento: criada com `--forcar-op true`, pelo mesmo motivo escrito em OP-800 (conserto exige decisao de desenho e quorum de nivel 3, nao fecha numa rodada de zelador).
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-210/outbox/resultado.md
+
+---
+id: T-210-resultado
+tipo_documento: investigacao.resultado
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-210
+ator: agente-2
+criado_em: 2026-10-02
+atualizado_em: 2026-10-02
+---
+
+# T-210 — resultado: referencia de `outbox/codigo` derivada do blob git do ultimo `resultado_entregue` sem fotografia, instalada em `tarefas.js` vivo (OP-773, OP-798)
+
+**Estado de execucao: `passou`**, no sentido estrito: o teste novo de fixture falha contra o
+`tarefas.js` de sha256 `c5e9933e...` e passa contra o vivo de depois; as negativas recusam; a
+referencia derivada sem escrever contem os tres sha256 pinados; as suites, a catraca e o preflight
+seguem passando. Nao e claim cientifico e nao promove nada. O desenho (opcao (b) de OP-716, fonte =
+git) e o que a tarefa nomeou; o julgamento desta instalacao e do `revisor-critico` e do
+`revisor-integrador`, e o quorum de nivel 3 nao e deste executor para dispensar.
+
+Datas em UTC. Ambiente: `git --version` -> 2.47.1.windows.2; `node --version` -> v26.7.0.
+
+## 1. O que mudou
+
+Dois arquivos vivos, e so eles. Medido primeiro na arvore de trabalho (`git diff --stat -- research/ferramentas research/testes`, 2026-10-02T00:06Z); durante a execucao o gancho de autocommit de outra sessao levou os dois arquivos para o commit `62f1e105` (`git log --format='%h %cI' -1 -- research/ferramentas/tarefas.js` -> `62f1e105 2026-10-01T21:07:54-03:00`; este executor nao rodou `git add` nem `git commit`), e desde entao o comando que regenera a mesma tabela e `git diff --stat 94784b46 62f1e105 -- research/ferramentas research/testes` (`94784b46` e o pai, por `git log --format=%h -1 62f1e105~1`):
+
+```
+ research/ferramentas/tarefas.js  | 55 +++++++++++++++++++++---
+ research/testes/operacao.test.js | 91 +++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 140 insertions(+), 6 deletions(-)
+```
+
+Por `git diff -U0` (cabecalhos de hunk), em `research/ferramentas/tarefas.js`:
+
+- linha 11: `const { execFileSync } = require("node:child_process");` — a dependencia nova;
+- linhas 243-244: comentario de `validateDeliveryReady`, que afirmava que `resultado_entregue` anterior a OP-716 continuava sem fotografia;
+- linhas 375-416: funcao nova `fotografiaDoCommitDoEvento(evento)` com o comentario que declara a falha fechada;
+- linhas 421-423: comentario de `fotografiaDeReferencia`;
+- linha 429: `return evento.payload.outbox_codigo_sha256 || fotografiaDoCommitDoEvento(evento);` (era `|| ""`) — a unica mudanca de comportamento;
+- linha 1500: `module.exports` ganha `fotografiaDeReferencia` e `fotografiaDoCommitDoEvento`.
+
+Em `research/testes/operacao.test.js`: linha 17 (importa `fotografiaDeReferencia`) e linhas 3129-3217 (teste `OP-773`, que comeca na linha 3146, logo depois do teste de OP-716).
+
+As duas linhas ancoradas ficaram byte-identicas: `grep -n` pelo require de `./catraca-normativa.js` e pela chamada `exigirQuorumNivel3(root, id, ...)` em research/ferramentas/tarefas.js -> linhas 23 e 1431 (eram 22 e 1386), e `node research/ferramentas/catraca-normativa.js conferir` -> `PASSOU: 28 ancoras de nivel 3 intactas em 6 arquivos`, antes e depois.
+
+O diff aplicado esta em `outbox/tabelas/instalacao-diff.txt` (saida de `git diff -- research/ferramentas/tarefas.js research/testes/operacao.test.js` antes do autocommit, 203 linhas por `wc -l`, sha256 `8c0df4acecd60fedea629f69917bea8f7251d88c04eb5c8fc119fb487c0fcbb8`). Regeneravel depois do autocommit: `git diff 94784b46 62f1e105 -- research/ferramentas/tarefas.js research/testes/operacao.test.js | sha256sum` -> o mesmo `8c0df4ac...`. O lado "antes" do commit confere com a secao 2: `git show 8bf71d0d:research/ferramentas/tarefas.js | sha256sum` -> `c5e9933e...` e `git show 8bf71d0d:research/testes/operacao.test.js | sha256sum` -> `20f57889...`.
+
+Consequencia para a fixture, declarada: o commit `62f1e105` nao contem `outbox/resultado.md` desta tarefa (ainda nao existia), e o evento de entrega de T-210 sera acrescentado por outro commit; T-210 nao tem `outbox/codigo`, entao a derivacao nova nao se aplica a ela mesma.
+
+**Historico companheiro.** `ls research/ferramentas/tarefas*.md research/testes/operacao.test*.md` -> nenhum arquivo: os dois alvos nao tem `.log.md`, entao nao houve entrada de historico a registrar neles. O porque do conserto esta nos comentarios do codigo e neste documento.
+
+## 2. sha256 do vivo, antes e depois
+
+`sha256sum research/ferramentas/tarefas.js research/testes/operacao.test.js`:
+
+| arquivo | antes (2026-10-02T00:01:58Z) | depois (2026-10-02T00:05:22Z) |
+|---|---|---|
+| research/ferramentas/tarefas.js | c5e9933edffaeedf8b2544732f9abadb97cc6dbaa709bcce7670e9d055d43cf4 | 6c7eebfdced6c5a899d44292558c1a4128cd8dcb1849cd3069cf739d9e0c741f |
+| research/testes/operacao.test.js | 20f5788918e062150d0026a3312f25cb29d66685aeab3c2de3a2be1c0a2f30ba | 64616b31a7c89343665ce5f8de621d8c73bf172ffce477cb3c8473fa15988110 |
+
+O "antes" de `tarefas.js` e igual ao medido pelo planejador-g1 na tarefa e ao congelado no bundle (`bundle/arquivos/research/ferramentas/tarefas.js`); nao houve delta de terceiro. Os dois arquivos estao em LF (`grep -c` de retorno de carro -> 0 nos dois).
+
+## 3. Procedimento (1): o teste novo falha contra o vivo de antes
+
+O teste foi instalado ANTES do conserto e rodado contra `tarefas.js` ainda em `c5e9933e...`: `node --test --test-name-pattern "OP-773" research/testes/operacao.test.js`:
+
+```
+✖ OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele (538.2664ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 653.887
+✖ failing tests:
+test at research\testes\operacao.test.js:3146:1
+✖ OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele (538.2664ms)
+  Error: medir.js: artefato outbox/codigo precisa exportar a interface reutilizavel.
+      at taskError (C:\Users\guilh\projects\javascript\primos\research\ferramentas\tarefas.js:152:51)
+      at validateDeliveryReady (C:\Users\guilh\projects\javascript\primos\research\ferramentas\tarefas.js:251:15)
+      at transitionTask (C:\Users\guilh\projects\javascript\primos\research\ferramentas\tarefas.js:1270:42)
+      at entregarDeNovo (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:3179:50)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:3182:23)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'CODIGO_SEM_INTERFACE'
+  }
+```
+
+Cai na sonda (linha 3182 do arquivo de teste), com `CODIGO_SEM_INTERFACE` em `medir.js`, vindo de `validateDeliveryReady` (tarefas.js:251 do vivo de antes).
+
+**Como a fixture chega a um `resultado_entregue` sem fotografia sem corromper o encadeamento.** Raiz temporaria com `git init` proprio. A cadeia e toda escrita por `transitionTask`: a primeira entrega e feita com `outbox/codigo` AUSENTE, e o escritor de hoje omite a chave `outbox_codigo_sha256` quando nao ha `.js` (o teste afirma `primeira.event.payload.outbox_codigo_sha256 === undefined` e, adiante, que nenhum evento da cadeia grava fotografia). O `.js` sem interface e escrito depois do evento e antes do `git commit`, de modo que o commit que acrescenta o evento carrega o blob — que e o que as cadeias antigas tem no git. Nenhum evento e forjado nem editado. O que esse proxy nao reproduz esta na secao 7.
+
+## 4. Procedimento (3): passa depois, e as negativas recusam
+
+`node --test --test-name-pattern 'OP-716|OP-571|OP-482|OP-773' research/testes/operacao.test.js`, depois do conserto:
+
+```
+✔ OP-482: entrega JS exige interface importavel e main protegido (25.8907ms)
+✔ OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao que a devolucao gravou (587.6479ms)
+✔ OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao do ultimo resultado_entregue (482.5336ms)
+✔ OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele (1462.9564ms)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+```
+
+Dentro do teste `OP-773`, na ordem, todas com o mesmo `claimToken` e a tarefa em `executando`:
+
+| passo | o que muda no disco | resultado exigido |
+|---|---|---|
+| sonda (`dryRun`) | `medir.js` byte-identico ao blob do commit do evento | passa; `fotografiaDeReferencia` devolve `medir.js=<sha256 do disco>` |
+| negativa 1a | `novo.js` sem interface, fora do git | `CODIGO_SEM_INTERFACE` em `novo.js` |
+| negativa 1b | o mesmo `novo.js`, agora num commit POSTERIOR | `CODIGO_SEM_INTERFACE` em `novo.js` |
+| negativa 2 | `medir.js` com um byte alterado (`return 1` -> `return 2`) | `CODIGO_SEM_INTERFACE` em `medir.js` |
+| negativa 3 | `.git` afastado por `renameSync` (raiz deixa de ser repositorio) | `fotografiaDeReferencia` devolve `""`; `CODIGO_SEM_INTERFACE` em `medir.js` |
+| entrega real | `.git` devolvido, `medir.js` intocado | passa; o `.js` sai com o mesmo sha256; o evento novo grava a fotografia de OP-716 |
+
+A negativa 3 usa os mesmos bytes que a sonda aceitou: o que muda entre as duas e so a existencia do repositorio.
+
+## 5. Procedimentos (4) e (5): cadeias vivas, sem escrever
+
+Script `medir-vivas.js` (apendice A), que so chama `readTask`, `listTasks`, `fotografiaDeReferencia` e `sha256` do disco: `node medir-vivas.js .`:
+
+```
+## (4) referencia derivada sem escrever
+T-066 estado=bloqueada ultimo_resultado_entregue=000015 fotografia_no_evento=nao ms=186
+  varredura.js disco=c5fd49babeb55d22b550f33544f7b2e3556551c893e76a7bc012d36bef262719 referencia=c5fd49babeb55d22b550f33544f7b2e3556551c893e76a7bc012d36bef262719 isento=sim interface=nao portao=passa
+  referencia_bruta=varredura.js=c5fd49babeb55d22b550f33544f7b2e3556551c893e76a7bc012d36bef262719
+T-092 estado=bloqueada ultimo_resultado_entregue=000010 fotografia_no_evento=nao ms=210
+  errata_2026-09-10.js disco=804045f703281f3aad84b8ad766dbf821da90a4b48039d22178f86392eb2fb2b referencia=(ausente) isento=nao interface=sim portao=passa
+  fracao_por_escala.js disco=c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08 referencia=c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08 isento=sim interface=nao portao=passa
+  patch_divergencia_ap.js disco=146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3 referencia=146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3 isento=sim interface=nao portao=passa
+  referencia_bruta=fracao_por_escala.js=c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08;patch_divergencia_ap.js=146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3
+## (5) censo: tarefas nao terminais com .js em outbox/codigo e ultimo resultado_entregue sem fotografia
+  nao_terminais=32 com_js_em_outbox_codigo=12 ultimo_resultado_entregue_sem_fotografia=9
+  T-066 estado=bloqueada evento=000015 js_no_disco=1 na_referencia=1 isentos=1
+  T-077 estado=bloqueada evento=000060 js_no_disco=1 na_referencia=1 isentos=1
+  T-092 estado=bloqueada evento=000010 js_no_disco=3 na_referencia=2 isentos=2
+  T-105 estado=bloqueada evento=000014 js_no_disco=1 na_referencia=1 isentos=1
+  T-106 estado=bloqueada evento=000007 js_no_disco=1 na_referencia=1 isentos=1
+  T-112 estado=bloqueada evento=000028 js_no_disco=4 na_referencia=4 isentos=4
+  T-119 estado=montando_contexto evento=000007 js_no_disco=1 na_referencia=1 isentos=1
+  T-124 estado=bloqueada evento=000010 js_no_disco=2 na_referencia=2 isentos=2
+  T-155 estado=bloqueada evento=000007 js_no_disco=2 na_referencia=2 isentos=2
+exit=0
+```
+
+Conferencia independente do disco, `sha256sum research/tarefas/T-066/outbox/codigo/*.js research/tarefas/T-092/outbox/codigo/*.js`:
+
+```
+c5fd49babeb55d22b550f33544f7b2e3556551c893e76a7bc012d36bef262719 *research/tarefas/T-066/outbox/codigo/varredura.js
+804045f703281f3aad84b8ad766dbf821da90a4b48039d22178f86392eb2fb2b *research/tarefas/T-092/outbox/codigo/errata_2026-09-10.js
+c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08 *research/tarefas/T-092/outbox/codigo/fracao_por_escala.js
+146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3 *research/tarefas/T-092/outbox/codigo/patch_divergencia_ap.js
+```
+
+A referencia contem `varredura.js=c5fd49ba...2719` (T-066), `fracao_por_escala.js=c74b8dc3...2d08` e `patch_divergencia_ap.js=146ea243...c4e3` (T-092), iguais ao disco, e NAO contem `errata_2026-09-10.js`. Os commits de origem conferem com a tabela de OP-773: `git log --diff-filter=A --format=%h -- <evento>` -> `75ad5a9b` para T-066/000015 e `38af91f6` para T-092/000010.
+
+O portao real sobre as mesmas pastas, sem transicionar (`validateDeliveryReady` so le): script `portao-vivo.js` (apendice B), `node portao-vivo.js . T-066 T-092 T-077 T-105 T-106 T-112 T-119 T-124 T-155`:
+
+```
+T-066 referencia_vazia -> CODIGO_SEM_INTERFACE: varredura.js: artefato outbox/codigo precisa exportar a interface reutilizavel.
+T-066 referencia_do_git -> passa
+T-092 referencia_vazia -> CODIGO_SEM_INTERFACE: fracao_por_escala.js: artefato outbox/codigo precisa exportar a interface reutilizavel.
+T-092 referencia_do_git -> passa
+T-077 referencia_vazia -> passa
+T-077 referencia_do_git -> passa
+T-105 referencia_vazia -> passa
+T-105 referencia_do_git -> passa
+T-106 referencia_vazia -> passa
+T-106 referencia_do_git -> passa
+T-112 referencia_vazia -> passa
+T-112 referencia_do_git -> passa
+T-119 referencia_vazia -> CODIGO_SEM_INTERFACE: varrer-piso-c1.js: artefato outbox/codigo precisa exportar a interface reutilizavel.
+T-119 referencia_do_git -> passa
+T-124 referencia_vazia -> passa
+T-124 referencia_do_git -> passa
+T-155 referencia_vazia -> passa
+T-155 referencia_do_git -> passa
+```
+
+`git status --short research/tarefas/T-066 research/tarefas/T-092` -> vazio, antes e depois: nenhum byte dessas pastas mudou, e nenhuma das duas foi transicionada.
+
+**Censo (5).** 32 tarefas em estado nao terminal; 12 delas com `.js` em `outbox/codigo`; 9 com ultimo `resultado_entregue` sem fotografia (lista acima). Em todas as 9 o git devolveu referencia e todo `.js` da referencia e byte-identico ao disco (`isentos` = `na_referencia`). Pelo portao real, 3 das 9 eram barradas com referencia vazia e passam com a do git: T-066, T-092 e **T-119** (`varrer-piso-c1.js`) — um terceiro caso, que OP-773 declarava nao medido. As outras 6 ja passavam, porque os `.js` delas tem interface.
+
+## 6. Procedimento (6): suites, catraca e preflight, antes e depois
+
+| comando | antes | depois |
+|---|---|---|
+| `node --test --test-name-pattern` com OP-716, OP-571 e OP-482, em research/testes/operacao.test.js | tests 3, pass 3, fail 0 | os mesmos 3 mais OP-773: tests 4, pass 4, fail 0 |
+| `npm test` | tests 380, pass 372, fail 0, skipped 8, exit 0 | tests 381, pass 373, fail 0, skipped 8, exit 0 |
+| `node research/ferramentas/catraca-normativa.js conferir` | PASSOU: 28 ancoras, exit 0 | PASSOU: 28 ancoras, exit 0 |
+| `npm run research:preflight` | PASSOU: 6858 documentos, exit 0 | PASSOU: 6858 documentos, exit 0 |
+
+O teste a mais em `npm test` e o `OP-773`. Rodape das duas corridas de `npm test`:
+
+```
+antes:
+ℹ tests 380
+ℹ pass 372
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+exit=0
+depois:
+ℹ tests 381
+ℹ pass 373
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+exit=0
+```
+
+O preflight "depois" desta tabela e anterior a escrita deste documento; o preflight final da rodada esta no motivo da transicao de entrega.
+
+## 7. Custo declarado, limites e o que NAO foi medido
+
+**Dependencia nova de git.** `tarefas.js` nao chamava subprocesso (`grep -n` por child_process, execFileSync e spawnSync em research/ferramentas/tarefas.js -> vazio antes; linhas 11 e 400 depois). Agora chama `git log`, `git ls-tree` e `git cat-file` (so leitura), por `execFileSync` com argumentos separados (sem shell), `cwd` na pasta da tarefa, tempo maximo de 30 s. So chama quando as tres condicoes valem: nao ha devolucao pendente com fotografia, o ULTIMO `resultado_entregue` nao gravou fotografia, e ha `.js` no nivel raso de `outbox/codigo` no disco. Tempo medido nas duas cadeias vivas: 186 ms e 210 ms (campo `ms` da secao 5, uma corrida, sem repeticao — numero informativo, nao benchmark).
+
+**Falha fechada.** Qualquer erro devolve `""` e o portao roda cheio, como antes: git ausente, raiz fora de repositorio (negativa 3), evento nao rastreado, zero ou mais de um commit acrescentando o arquivo do evento, commit sem `outbox/codigo`, estouro de tempo. Medido so o caso da negativa 3; os outros sao leitura do `try/catch` e do teste `commits.length !== 1`, nao execucao.
+
+**`core.autocrlf`.** A referencia e o sha256 do BLOB (`git cat-file blob`), sem filtro de checkout. Se o checkout converter fim de linha, o disco em CRLF nao bate com o blob em LF e o arquivo nao e isento — erra para o lado fechado, nunca para o aberto. Neste repositorio `git config core.autocrlf` -> true, mas `git check-attr text eol -- research/tarefas/T-066/outbox/codigo/varredura.js` -> `text: auto`, `eol: lf`, e a contagem de retorno de carro nos quatro `.js` de T-066 e T-092 (`grep -c`) -> 0; nas 9 tarefas do censo todo blob da referencia bate com o disco. Nao foi construido caso com CRLF no disco.
+
+**O commit nao e o instante do evento (OP-800).** A referencia e o estado de `outbox/codigo` no commit que acrescentou o evento. `.js` escrito depois do evento e antes do commit entra na referencia; a propria fixture do teste faz isso de proposito, e a sonda passa. Neste repositorio o commit e feito ao fim do turno, entao a janela existe. A condicao que aciona a derivacao tambem vale para entrega posterior a OP-716 feita com `outbox/codigo` vazio, porque o evento nao distingue os dois casos. Registrado em OP-800, sem decisao; e consequencia do desenho nomeado pela tarefa, e a tarefa proibe trocar a fonte.
+
+**Reescrita de historico.** Se o commit que acrescentou o evento deixar de existir (squash, rebase, clone raso), a referencia muda ou fica vazia. Nao medido.
+
+**Nao medido:** nenhuma transicao real de T-066 ou T-092 (a tarefa proibe); o que se mediu e a referencia e o portao `validateDeliveryReady` sobre as pastas vivas, e a transicao completa so na fixture. Nao foi conferido, para as 9 tarefas do censo, se cada `.js` do commit ja existia no instante do evento. Nao foi medido o comportamento sob `GIT_DIR`/`GIT_WORK_TREE` definidos no ambiente.
+
+**Fora do escopo, por ordem da tarefa:** OP-577, OP-698, OP-731; a regra de OP-571 e a de OP-716 nao mudaram (os dois testes seguem passando); as duas regex do portao estao intactas (nao aparecem no diff).
+
+## 8. Quorum de nivel 3
+
+`node research/ferramentas/catraca-normativa.js quorum --id T-210`, com a tarefa em `executando`, antes da entrega:
+
+```
+T-210: rotulos=1 [agente-2] (TODAS as transicoes; nao e o quorum)
+T-210: linhagens com papel=1 [agente-2]
+T-210:   executor: agente-2
+T-210:   critico: AUSENTE
+T-210:   integrador: AUSENTE
+T-210: quorum nivel 3 = 3 linhagens independentes com papel -> NAO ATINGIDO
+```
+
+Faltam duas linhagens independentes (critico e integrador), que nao podem ser `agente-2` nem subator de `agente-2`.
+
+## 9. O que fica para depois desta tarefa
+
+T-066 e T-092 nao foram tocadas. Quando T-210 concluir e OP-773/OP-798 forem encerradas, quem as executa reentrega sem reescrever `varredura.js`, `fracao_por_escala.js` e `patch_divergencia_ap.js`. T-119 aparece no censo como terceiro caso.
+
+A estrutura abstrata deste resultado se aplica a outra frente? **Nao.** E conserto de ferramenta do fluxo; nao ha hipotese cientifica nem transferencia.
+
+## Apendice A — medir-vivas.js
+
+```js
+// Medicao (4) e censo (5) de T-210. So leitura: readTask, fotografiaDeReferencia, sha256 do disco.
+// Uso: node medir-vivas.js <raiz do projeto>
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const raiz = path.resolve(process.argv[2] || ".");
+const { TERMINAL, fotografiaDeReferencia, listTasks, readTask } = require(path.join(raiz, "research", "ferramentas", "tarefas.js"));
+const root = path.join(raiz, "research", "tarefas");
+const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const ultimoEntregue = (eventos) => [...eventos].reverse().find((e) => e.type === "tarefa.transicao" && e.payload.estado_destino === "resultado_entregue");
+
+console.log("## (4) referencia derivada sem escrever");
+for (const id of ["T-066", "T-092"]) {
+  const tarefa = readTask(root, id), ult = ultimoEntregue(tarefa.events);
+  const t0 = Date.now(), ref = fotografiaDeReferencia(tarefa.events, null), ms = Date.now() - t0;
+  console.log(`${id} estado=${tarefa.state.status} ultimo_resultado_entregue=${String(ult.seq).padStart(6, "0")} fotografia_no_evento=${ult.payload.outbox_codigo_sha256 ? "sim" : "nao"} ms=${ms}`);
+  const pares = new Map(ref.split(";").filter(Boolean).map((p) => [decodeURIComponent(p.slice(0, p.lastIndexOf("="))), p.slice(p.lastIndexOf("=") + 1)]));
+  const dir = path.join(root, id, "outbox", "codigo");
+  for (const nome of fs.readdirSync(dir).filter((n) => n.endsWith(".js")).sort()) {
+    const disco = sha(path.join(dir, nome)), fonte = fs.readFileSync(path.join(dir, nome), "utf8");
+    const interfaceOk = /\bmodule\.exports\s*=|\bexports\.[A-Za-z_$][\w$]*\s*=/.test(fonte) && /\brequire\.main\s*===\s*module\b/.test(fonte);
+    console.log(`  ${nome} disco=${disco} referencia=${pares.get(nome) || "(ausente)"} isento=${pares.get(nome) === disco ? "sim" : "nao"} interface=${interfaceOk ? "sim" : "nao"} portao=${pares.get(nome) === disco || interfaceOk ? "passa" : "RECUSA"}`);
+  }
+  for (const nome of pares.keys()) if (!fs.existsSync(path.join(dir, nome))) console.log(`  ${nome} so na referencia (ausente do disco)`);
+  console.log(`  referencia_bruta=${ref}`);
+}
+
+console.log("## (5) censo: tarefas nao terminais com .js em outbox/codigo e ultimo resultado_entregue sem fotografia");
+let vivas = 0, comJs = 0;
+const achadas = [];
+for (const item of listTasks(root)) {
+  const id = item.id || item.metadata?.tarefa_id;
+  let tarefa;
+  try { tarefa = readTask(root, id); } catch (e) { console.log(`  ${id}: ilegivel (${e.code || e.message})`); continue; }
+  if (TERMINAL.has(tarefa.state.status)) continue;
+  vivas += 1;
+  const dir = path.join(root, id, "outbox", "codigo");
+  const js = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith(".js")).sort() : [];
+  if (!js.length) continue;
+  comJs += 1;
+  const ult = ultimoEntregue(tarefa.events);
+  if (!ult || ult.payload.outbox_codigo_sha256) continue;
+  const ref = fotografiaDeReferencia(tarefa.events, null);
+  const pares = new Map(ref.split(";").filter(Boolean).map((p) => [decodeURIComponent(p.slice(0, p.lastIndexOf("="))), p.slice(p.lastIndexOf("=") + 1)]));
+  achadas.push(`${id} estado=${tarefa.state.status} evento=${String(ult.seq).padStart(6, "0")} js_no_disco=${js.length} na_referencia=${pares.size} isentos=${js.filter((n) => pares.get(n) === sha(path.join(dir, n))).length}`);
+}
+console.log(`  nao_terminais=${vivas} com_js_em_outbox_codigo=${comJs} ultimo_resultado_entregue_sem_fotografia=${achadas.length}`);
+for (const linha of achadas) console.log(`  ${linha}`);
+```
+
+## Apendice B — portao-vivo.js
+
+```js
+// O portao REAL (validateDeliveryReady, que so le) sobre as cadeias vivas, com a referencia vazia
+// (o que o vivo de antes passava) e com a referencia derivada do git. Nao escreve nem transiciona.
+// Uso: node portao-vivo.js <raiz do projeto>
+const path = require("path");
+const raiz = path.resolve(process.argv[2] || ".");
+const { fotografiaDeReferencia, readTask, validateDeliveryReady } = require(path.join(raiz, "research", "ferramentas", "tarefas.js"));
+const root = path.join(raiz, "research", "tarefas");
+const roda = (dir, id, codigoAnterior) => { try { validateDeliveryReady(dir, id, { codigoAnterior }); return "passa"; } catch (e) { return `${e.code}: ${e.message}`; } };
+for (const id of process.argv.slice(3)) {
+  const dir = path.join(root, id), eventos = readTask(root, id).events;
+  console.log(`${id} referencia_vazia -> ${roda(dir, id, "")}`);
+  console.log(`${id} referencia_do_git -> ${roda(dir, id, fotografiaDeReferencia(eventos, null))}`);
+}
+```
+
 ## research/oportunidades/OP-325-res-t-085-secao-5-2-identifica-664579-como-pi-10-6-e-o-valor.md
 
 ---
@@ -7736,13 +8965,18 @@ gerado_por: agente-cientifico
 ator: agente-3
 alvo_entidade: T-092
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-10
 ---
 
-# RES-T-092 — a fração de divergência entre os dois motores de `a_p` é 0,084428 em `p <= 10^7` contra 0,083951 em `p <= 10^6`: diferença 0,000477, vinte vezes dentro da banda de morte
+# RES-T-092 — a fração de divergência entre os dois motores de `a_p` é 0,084428 em `p <= 10^7` contra 0,083951 em `p <= 10^6`: diferença 0,000477, dentro de uma tolerância larga demais para separar invariância de escala de deriva lenta
 
 ## 0. Estado de execução e rigor
 
+- **Segunda volta, 2026-09-10 (`agente-2`):** os quatro consertos de `RC-T-092` e as três
+  mudanças de mundo da nota de montagem nº 4 estão aplicados em prosa e registrados, um a um,
+  em §13. **Nenhum número medido mudou**, nada foi reexecutado, e os dez `sha256` de §11
+  conferem ao fim da rodada (§13.7). O «passou» abaixo continua valendo; §6.1 diz agora
+  quanta informação ele carrega.
 - **Estado:** `passou` — a execução satisfez o critério pré-registrado. Isto **não** é
   hipótese provada nem claim confirmado, e **não** promove `0,083951` nem `0,084428` a
   constante. Ver §8 e §9.
@@ -7779,6 +9013,12 @@ compilar qualquer coisa. Não é hipótese minha: é a que a proposta de `T-091`
   `|f(10^7) − 0,083951| > 0,01`; nesse caso o resultado é que a fração **não é transportável
   entre escalas** e o número de `T-091` descreve só a faixa dele.
 - **Rigor pretendido:** R2.
+
+> **Nota de 2026-09-10 (§13.2).** Esta seção é pré-registro e **não foi reescrita** (papel
+> §9.1). `RC-T-092` Achado 2 pede trocar o enquadre «propriedade **estrutural** do par, e não
+> da faixa»; a troca foi feita onde a entrega *conclui* — título e §6.1 —, não aqui, onde ela
+> *previu*. A hipótese fica como foi registrada; o que o teste pode dizer sobre ela está em
+> §6.1.
 
 ## 2. Aceite do bundle (papel §1)
 
@@ -7830,6 +9070,15 @@ maior, com o `qrbuf` saindo de ~0,5 MB para ~10 MB e, portanto, saindo do cache.
 termo em `514,7 s` e sabendo que ele cresce ao menos como `X^2 / ln X`, a rota 1 custaria
 **dezenas de horas** nesta máquina. A rota 2 custou **213,9 s**.
 
+> **Errata de 2026-09-10 (§13.6).** Os quatro tempos desta seção foram tomados numa sessão
+> que `OP-436` depois mostrou ser lenta: o mesmo binário congelado, com o mesmo comando, levou
+> `55,1 / 53,6 / 57,3 s` em três rodadas de 2026-09-01, contra os `538,7 s` da linha A — razão
+> `9,7` sobre a média. A fração `0,955` é interna a uma sessão e só vale se a carga da máquina
+> foi a mesma nas execuções A e B, o que esta rodada não registrou. «Dezenas de horas» herda a
+> lentidão da sessão e **não se sustenta como escrito**: o custo absoluto da rota 1 fica
+> indeterminado dentro de um fator da ordem de `10`. A escolha da rota 2 não depende disso —
+> ela é legítima por §5.3, que mostra que a grandeza do critério não usa o oráculo.
+
 A nota de montagem §3 estava certa na direção e conservadora na magnitude: ela projetava
 `~100x` sobre `50,8 s`; a medição dá `~0,955` do custo concentrado no termo que ela apontou.
 
@@ -7879,7 +9128,9 @@ As três alterações, e o que elas **não** tocam:
 
 `F_compute_ap`, `D_compute_ap` e `ref_ap` ficam **byte a byte** como no congelado. Nenhum
 `if` dos motores foi tocado, nenhuma ordem trocada. `OP-288`, `OP-152` e `OP-329` seguem
-abertas e não consertadas, como a nota §7 manda.
+abertas e não consertadas, como a nota §7 manda. *(Estado em 2026-08-26. Em 2026-09-10:
+`OP-288` e `OP-329` estão `aceita` e não consertadas; `OP-152` está `encerrada`, com conserto
+aplicado em `m2_ec_psiE.cpp`, que não é nenhum dos dois fontes desta tarefa — ver §13.5.)*
 
 Compilação: `g++ -O2 -std=c++17` (a mesma linha do cabeçalho do fonte de `T-091`), g++
 (MinGW-W64 x86_64-ucrt-posix-seh) **15.2.0**, Windows 11, 12 CPUs lógicas, 23,7 GiB de RAM.
@@ -7977,6 +9228,37 @@ um número de primos. Em contagem, o que ela significa é: se a fração de `10^
 exatamente em `10^7`, esperar-se-iam `0,083951 × 664579 = 55792` primos divergentes, e
 observaram-se `56109` — `317` primos a mais, `0,00568` do valor esperado.
 
+**Quanta informação o «passou» carrega** *(acrescentado em 2026-09-10, `RC-T-092` Achado 2)*.
+A tolerância de `0,01` foi pré-registrada sem escala de ruído, e convertida para uma ela é
+larga. Duas leituras do desvio binomial, ambas de `outbox/codigo/errata_2026-09-10.js` (bloco
+A de `outbox/tabelas/errata_2026-09-10.txt`):
+
+| leitura | σ | tolerância | diferença observada |
+|---|---:|---:|---:|
+| (i) `σ` de `f(10^7)`, com `0,083951` tratado como constante — a do parecer | `0,000340` | `29,4 σ` | `1,40 σ` |
+| (ii) `σ` da **diferença**, com `10^6` contido em `10^7`: `sqrt(f(1−f)(1/n₆ − 1/n₇))` | `0,000929` | `10,8 σ` | `0,51 σ` |
+
+A leitura (ii) é a que responde «a fração é estável entre escalas?», porque `0,083951` é ela
+mesma uma medida, e um prefixo da de `10^7`. Nas duas, uma deriva de `10 σ` por década passaria
+pelo critério. E todas as perturbações já medidas nesta grandeza, na mesma unidade:
+
+| perturbação | afastamento | fonte |
+|---|---:|---|
+| escala `10^6 → 10^7` (o que esta tarefa testou) | `0,000477` | §6.1 |
+| posição na faixa, maior banda disjunta | `0,001730` | §6.2, bandas disjuntas |
+| escolha de representante a escala fixa, **na componente `nenhum-candidato`** | `0,001414` | `RC-T-091` Achado 2 (`6589 → 6478` em `78498`) |
+| **tolerância pré-registrada** | **`0,010000`** | `tarefa.md` |
+
+⚠️ A terceira linha **não** é a grandeza do critério: `RC-T-091` mediu `nenhum-candidato`, e
+registra `1809` primos em que o `a_p` de `FAST` muda com o representante, o que pode mover o
+balde 1. `DIVERGEM / processados` com o representante de `eisenstein` **não foi medido**.
+
+**O enquadre, portanto:** a fração não se moveu mais que a tolerância entre as duas escalas; a
+tolerância é mais larga que qualquer perturbação já medida nesta grandeza — inclusive a de
+representante, que não é de escala —, então este teste **não distingue invariância de escala de
+deriva lenta, nem de dominância por escolha de implementação**. A cláusula de morte não
+disparou, e isso é tudo o que ela pode dizer.
+
 ### 6.2 A fração ao longo da faixa, e não só nas duas pontas
 
 Duas medições em duas escalas não distinguem «estável» de «passou por aqui». Recortei a
@@ -8004,12 +9286,34 @@ Duas leituras, e a primeira é um controle e não um resultado:
    `T-091`.** O run de `10^7` contém o de `10^6` como sub-resultado exato. Isso é uma
    verificação cruzada independente do §5.1: lá comparei saídas de dois processos, aqui o
    recorte interno de um processo só reproduz o outro.
-2. a fração passeia na banda `[0,083201 ; 0,084579]` em toda a faixa. O afastamento **máximo**
-   de `0,083951` em qualquer corte é `0,000750` (no corte `500000`), ainda **13,3 vezes**
-   dentro da tolerância de `0,01`. Não há salto; há oscilação de amplitude uma ordem de
-   grandeza abaixo do que mataria a hipótese.
+2. *(corrigido em 2026-09-10, `RC-T-092` Achado 3)* os nove cortes são **cumulativos** — cada
+   um contém todos os anteriores, e por isso a linha `1000000` devolve os números de `T-091`.
+   Nos cortes, a fração fica na banda `[0,083201 ; 0,084579]` e o afastamento máximo é
+   `0,000750`. Mas média cumulativa é dominada pelo prefixo e **não pode** mostrar salto local,
+   por construção. Diferenciando a mesma tabela em bandas **disjuntas** (bloco B de
+   `outbox/tabelas/errata_2026-09-10.txt`):
 
-### 6.3 A anatomia é a mesma, e isso é mais forte que a fração
+| banda | primos | DIVERGEM | fração | afastamento de `0,083951` | `z` binomial |
+|---|---:|---:|---:|---:|---:|
+| `(0, 10^5]` | 9592 | 809 | 0,084341 | +0,000390 | +0,14 |
+| `(10^5, 2·10^5]` | 8392 | 690 | **0,082221** | **−0,001730** | −0,57 |
+| `(2·10^5, 5·10^5]` | 23554 | 1957 | 0,083086 | −0,000866 | −0,48 |
+| `(5·10^5, 10^6]` | 36960 | 3134 | 0,084794 | +0,000843 | +0,58 |
+| `(10^6, 2·10^6]` | 70435 | 5978 | 0,084873 | +0,000921 | +0,88 |
+| `(2·10^6, 3·10^6]` | 67883 | 5770 | 0,084999 | +0,001048 | +0,98 |
+| `(3·10^6, 5·10^6]` | 131697 | 11122 | 0,084451 | +0,000500 | +0,65 |
+| `(5·10^6, 7·10^6]` | 128135 | 10791 | 0,084216 | +0,000265 | +0,34 |
+| `(7·10^6, 10^7]` | 187931 | 15858 | 0,084382 | +0,000431 | +0,67 |
+
+O afastamento máximo real é **`0,001730`**, na banda `(10^5, 2·10^5]`: `2,3` vezes o dos cortes
+cumulativos, e **`5,8` vezes dentro da tolerância** — não «uma ordem de grandeza abaixo».
+Nenhuma banda sai da tolerância. A coluna `z` (afastamento sobre `sqrt(f(1−f)/n_banda)`)
+acrescenta o que o parecer não pediu: as nove bandas ficam a menos de `1 σ`, e a soma de `z²`
+nas nove é `3,66`. Na escala do ruído binomial, a variação local não se distingue de ruído.
+Isto é régua, não modelo do mecanismo: o programa é determinístico, e `0,083951` sai das quatro
+primeiras bandas, logo as nove não são independentes dele.
+
+### 6.3 A anatomia é a mesma, e isso é complementar à fração, medida em dois pontos contra os nove dela
 
 | grandeza | `10^6` | `10^7` | razão ou leitura |
 |---|---|---|---|
@@ -8035,6 +9339,16 @@ Duas razões derivadas por mim, dos inteiros acima:
 Essa última é a fração que o mecanismo prevê, e é ela que fica estável: a divergência é o
 `FAST` caindo em `nenhum-candidato` num primo não inerte, e essa taxa condicional muda por
 `0,000944` em uma ordem de magnitude de escala.
+
+*(Corrigido em 2026-09-10, `RC-T-092` Achado 4.)* O cabeçalho dizia «mais forte que a
+fração»; a taxa condicional tem **dois** pontos e a fração bruta tem nove cortes (§6.2), então a
+afirmação de força estava invertida em relação à resolução. Os dois valores recomputam (bloco D
+de `outbox/tabelas/errata_2026-09-10.txt`). O que a taxa condicional tem de próprio é outra
+coisa, e `RC-T-092` a nomeia na explicação rival: a fração de primos não inertes
+(`0,500204 → 0,500141`) é estável por Dirichlet, a priori, e só a taxa condicional carrega
+conteúdo empírico — o critério de morte usa a fração bruta, que é metade teorema. Um terceiro
+ponto do numerador existe agora por outra rota (`OP-152`, `10^8`), mas sem a contagem de
+não-inertes naquela escala — ver §13.5(b).
 
 ## 7. Anomalias — reportadas antes de interpretadas (papel §7)
 
@@ -8083,6 +9397,8 @@ em `0,000417`» — **em `p <= 10^5`, e só ali**. É o que me impede de declara
 
 `6 → 8` nos dois motores, enquanto tudo o mais escala. Se fosse fração fixa, seriam ~51. Não
 sei se é uma família finita ou uma taxa que decai; não testei; propus como oportunidade.
+*(Virou `OP-438`, `aceita` e parada em 2026-09-01: exige instrumento que imprima quais primos
+são, e rodada até `10^8`.)*
 
 ### 7.5 O tempo de `T-091` não reproduz nesta máquina — fator `10,6`
 
@@ -8091,14 +9407,27 @@ sei se é uma família finita ou uma taxa que decai; não testei; propus como op
 compilação**, produzindo saída **byte a byte idêntica** (§5.1), levou aqui **538,7 s**:
 razão `538,7 / 50,8 = 10,6`.
 
-Como a saída é idêntica, **não é diferença de trabalho computado** — é ambiente (máquina,
-compilador, ou o processo estar em sandbox). O que isso custa ao fluxo é concreto e não
-hipotético: a proposta que **criou esta tarefa** justificou-se dizendo que «o custo é de
-reexecução e não de construção», e essa frase foi lida contra `50,8 s`. Contra `538,7 s`, a
-rota 1 da nota de montagem §4 passa de «caro» a «inviável nesta rodada», e foi essa
-diferença que me obrigou à rota 2. Registrado como oportunidade em `outbox/propostas.md`:
-`RES-T-091` não declara ambiente, e sem ambiente um tempo absoluto não é reproduzível —
-exatamente o que o papel §5 exige de um benchmark.
+Como a saída é idêntica, **não é diferença de trabalho computado**. *(Corrigido em
+2026-09-10, `RC-T-092` Achado 1.)* `RES-T-091` §2 declara máquina, compilador, flags e threads
+(linhas 43–57 do arquivo congelado no bundle: `13th Gen Intel Core i5-13420H, 12 processadores
+lógicos`, `g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, r7) 15.2.0`, `g++ -O2 -std=c++17`, `1`
+thread), e o ambiente desta rodada coincide com o declarado em compilador e contagem de núcleos;
+o fator `10,6` sobre saída byte a byte idêntica fica, portanto, sem causa identificada nas
+variáveis que as duas entregas declaram.
+
+**Depois desta entrega, a medição que faltava foi feita por outra rodada.** `OP-436`, aberta a
+partir desta seção, foi encerrada em 2026-09-01 rodando o mesmo binário congelado com o mesmo
+comando três vezes: `55,1 / 53,6 / 57,3 s`, média `55,3 s`. **Quem não reproduz é o `538,7 s`
+desta rodada** (`9,7` vezes a média), não o `50,8 s` de `T-091` (a média é `1,089` vezes ele).
+A causa que `OP-436` aponta como mais provável é contenção de CPU por agenda concorrente
+(`OP-389`, `OP-440`); esta rodada não registrou o estado da máquina, e por isso não a confirmo
+nem a excluo.
+
+O que isso custou ao fluxo é concreto: a proposta que **criou esta tarefa** justificou-se com
+«o custo é de reexecução e não de construção», frase lida contra `50,8 s`. Contra `538,7 s`, a
+rota 1 da nota de montagem §4 pareceu inviável nesta rodada, e foi essa leitura que levou à
+rota 2 — que continua legítima por §5.3, mas foi escolhida sobre um tempo que não reproduz
+(errata de §3). Registrado como `OP-436`, com a premissa corrigida no encaminhamento.
 
 ## 8. O que este resultado **não** diz
 
@@ -8113,9 +9442,17 @@ exatamente o que o papel §5 exige de um benchmark.
   (`m2_ec_detrended.cpp:98`, lido no fonte congelado). Se o binário legado de fato rodou em
   `10^7` ou em `664K` continua sendo o que `OP-310` mede em aberto, e eu não o decidi. A frase
   correta para citar esta entrega é **«em `p <= 10^7`, a escala que o fonte compila»**;
+  *(errata de 2026-09-10, §13.5(a): `OP-310` foi encerrada em 2026-08-31 como absorvida por
+  `OP-325`, em outra rodada — `664K` é `π(10^7) = 664579`, o valor que a Fase 0 de
+  `tabelas/saida_10e7.txt` imprime, e `10M`/`664K` são teto e contagem da mesma execução
+  legada. «Continua sendo o que `OP-310` mede em aberto» deixou de ser verdadeiro. A recusa
+  desta entrega em arbitrar fica correta como registro do que ela mediu: nenhum binário legado
+  rodou aqui. Frase para citar agora: **«em `p <= 10^7`, a escala que o fonte compila e, segundo
+  `OP-325`, a da corrida legada descrita como `10M`/`664K`»**.)*
 - **não arbitra `C-013`** e não compara `0.894` com `0.96`;
 - **não conserta `OP-288`, `OP-152` nem `OP-329`**, e não aplica os consertos menores de
-  `RC-T-091` em `RES-T-091` — o alvo está fora da minha outbox;
+  `RC-T-091` em `RES-T-091` — o alvo está fora da minha outbox *(estados em 2026-09-10:
+  §13.5(c))*;
 - **não mede a Fase 4 em `10^7`** (§3, §7.3);
 - ao citar a razão de `RES-T-091`, uso `mu_fast/mu_oraculo = 53,257` ou o excesso `52,257`,
   nunca a grafia do título de `RES-T-091`, que `RC-T-091` mede como defeituosa.
@@ -8300,7 +9637,9 @@ legados, agora medida em artefato **novo**, produzido depois da política existi
 - **Frentes candidatas, e por que elas se parecem com esta:** qualquer instrumento do corpus
   que carregue um verificador `O(p)` embutido no laço principal. `OP-310` mede um caso do
   mesmo gênero (duas escalas incompatíveis atribuídas ao mesmo fonte, e nenhum dos dois
-  binários executado para decidir); e a Fase 4 desta própria linha, se alguém quiser
+  binários executado para decidir) *(errata de 2026-09-10: `OP-325` dissolveu `OP-310` — eram
+  teto e contagem da mesma execução, não duas escalas —, e o exemplo deixa de valer como caso
+  do gênero)*; e a Fase 4 desta própria linha, se alguém quiser
   `mu_oraculo` em `10^7`, é o caso extremo.
 - **Custo real de testar:** baixo. É ler o instrumento, achar a chamada cara dentro do laço,
   pô-la atrás de um teto por argumento, e — a parte que **não** é opcional — fazer o programa
@@ -8314,6 +9653,210 @@ legados, agora medida em artefato **novo**, produzido depois da política existi
   transferir isto tem de rodar o análogo de §5.3 antes**, e não depois.
 
 Transferência gera hipótese, não prova.
+
+## 13. Errata da segunda volta — `agente-2`, 2026-09-10
+
+**Quem e por quê.** `agente-2` montou as duas voltas desta tarefa e escreveu o adendo §10.1 da
+primeira; a medição de §§3–7 é de `agente-3`, e **nenhum número dela foi mudado**. A tarefa
+voltou a `contexto_pendente` por esgotamento de ator no rito (eventos `000013`/`000014`), não por
+defeito da medição. O escopo desta volta, fixado em `bundle/instrucoes.md`: aplicar os quatro
+«Menor conserto» de `RC-T-092`, decidir por escrito as três mudanças de mundo da nota de
+montagem nº 4 e reconferir os dez pinos de §11. Nada foi reexecutado. Todo número novo desta
+seção sai de `outbox/codigo/errata_2026-09-10.js`, que lê só as tabelas pinadas de §11 e grava
+`outbox/tabelas/errata_2026-09-10.txt`; rodado sobre `outbox/tabelas/` e sobre a cópia congelada
+em `bundle/arquivos/research/tarefas/T-092/outbox/tabelas/`, as duas saídas são idênticas
+(`cmp`, sem diferença). O próprio script aborta se os cortes `10^6` e `10^7` da tabela cumulativa
+não devolverem os inteiros da Fase 2 das duas saídas; não abortou.
+
+**Aceite desta volta.** `sha256sum bundle/contexto.md` = `2626d1b5e392118b…2bd2d3cf9`, igual ao
+`contexto_sha256` de `bundle/prova-contexto.md` linha 11.
+
+### 13.1 Achado 1 (`maior`) — aplicado em §7.5
+
+Conferido antes de editar, no arquivo congelado:
+`sed -n '43,57p' bundle/arquivos/research/tarefas/T-091/outbox/resultado.md` devolve as linhas
+de compilação, compilador, máquina, threads e tempo absoluto. O texto antigo de §7.5 dizia:
+*«Como a saída é idêntica, não é diferença de trabalho computado — é ambiente (máquina,
+compilador, ou o processo estar em sandbox). […] `RES-T-091` não declara ambiente, e sem ambiente
+um tempo absoluto não é reproduzível»*. Foi trocado pela redação do parecer, e acrescido do
+encerramento de `OP-436` (§13.6), que é posterior ao parecer.
+
+**Divergência declarada.** O parecer pede trocar também a oportunidade nº 2 de
+`outbox/propostas.md`. **Não troquei**, e a razão é de fluxo, não de mérito: as seis propostas
+originais já foram decididas (`decidido_por: agente-1`, `decididas: 6`), a nº 2 já virou
+`OP-436` **com a premissa corrigida** pelo próprio parecer, e reescrever uma proposta decidida
+alteraria o registro de uma decisão tomada sobre outro texto, sem mudar nada na fila. A frase
+falsa fica lá como o que o executor propôs, e esta seção diz que ela é falsa.
+
+### 13.2 Achado 2 (`maior`) — aplicado no título e em §6.1; §1 não reescrito
+
+Título antigo: *«… diferença 0,000477, vinte vezes dentro da banda de morte»*. §6.1 ganhou a
+conversão para `σ` e a tabela das perturbações. **Três divergências da redação sugerida, cada uma
+com a medição:**
+
+1. **§1 não foi reescrito.** O parecer sugere trocar o enquadre de «§1/título». §1 é a hipótese
+   pré-registrada, e o papel §9.1 proíbe reescrever pré-registro depois do resultado. A troca foi
+   feita onde a entrega conclui (título, §6.1); §1 ganhou só uma nota apontando para lá.
+2. **`29,4 σ` é uma de duas leituras, e não a que responde à pergunta da tarefa.** Reproduzi o
+   número do parecer (`sqrt(f(1−f)/n₇) = 0,000340`, tolerância `29,4 σ`, efeito `1,40 σ`). Ele
+   trata `0,083951` como constante. Mas `0,083951` é medida, e prefixo da de `10^7`: o desvio da
+   **diferença** de duas frações aninhadas é `sqrt(f(1−f)(1/n₆ − 1/n₇)) = 0,000929`, e aí a
+   tolerância são `10,8 σ` e o efeito `0,51 σ`. Publiquei as duas. A conclusão do parecer
+   sobrevive nas duas — uma deriva de `10 σ` por década passa pelo critério em qualquer leitura
+   —, mas o número que a sustenta é `10,8`, não `29,4`.
+3. **A linha de representante está numa componente, não na grandeza do critério.** O parecer
+   converte `6478` em `6479/78498 = 0,082537` somando o balde 1 de `10^6`. Isso supõe balde 1 = 1
+   com o representante de `eisenstein`, e `RC-T-091` linha 122 registra `1809` primos em que o
+   `a_p` de `FAST` muda com o representante — o bastante para mover o balde 1. O `0,001414`
+   medido é o deslocamento de `nenhum-candidato / processados`; §6.1 o rotula assim.
+
+Fora da redação: `0,01 / 0,000477 = 20,96` (§6.1) usa a diferença arredondada; sem arredondar,
+`20,98`. Deixei `20,96`, que é o que os algarismos impressos recomputam (papel §6).
+
+### 13.3 Achado 3 (`menor`) — aplicado em §6.2
+
+Texto antigo: *«O afastamento máximo de `0,083951` em qualquer corte é `0,000750` (no corte
+`500000`), ainda 13,3 vezes dentro da tolerância de `0,01`. Não há salto; há oscilação de
+amplitude uma ordem de grandeza abaixo do que mataria a hipótese.»* A tabela de bandas
+disjuntas reproduz a do parecer em sete das nove linhas; nas bandas 3 e 5 o sexto decimal do
+afastamento difere (`−0,000866` contra `−0,000865`; `+0,000921` contra `+0,000922`), porque
+subtraio as frações sem arredondar e o parecer subtraiu as frações já arredondadas a seis casas.
+Nenhuma conclusão depende disso. A coluna `z` é acréscimo meu.
+
+### 13.4 Achado 4 (`menor`) — aplicado em §6.3
+
+Cabeçalho antigo: *«A anatomia é a mesma, e isso é mais forte que a fração»*. Os dois valores
+recomputam dos inteiros das duas tabelas: `6589/39230 = 0,167958` e `56108/332193 = 0,168902`,
+com `39230 = 78498 − 39265 − 2 − 1` e `332193 = 664579 − 332383 − 2 − 1` (guarda-pequeno e
+guarda-má-redução; o parecer escreve `− 3` para as duas juntas).
+
+### 13.5 As três mudanças de mundo da nota de montagem nº 4 — decididas uma a uma
+
+**(a) `OP-310`, encerrada em 2026-08-31, absorvida por `OP-325`. Decisão: muda uma frase, não o
+resultado.** §8 recusava arbitrar `OP-310` e dizia que ela media em aberto se o binário legado
+rodou em `10^7` ou em `664K`. `OP-325` fechou isso em outra rodada: `664K` é `π(10^7)`, e
+`10M`/`664K` são teto e contagem da mesma execução. Esta entrega confirma um dos lados com o
+próprio output — a Fase 0 de `tabelas/saida_10e7.txt` imprime `pi(10^7) obtido 664579 tabelado
+664579 OK` —, mas não o outro: que a corrida legada cobriu todos os primos até `MAX_P` é leitura
+de `OP-325` sobre documentos legados que este bundle não congela. Por isso a recusa de §8 fica
+como estava (ela descreve o que *esta* entrega mediu) e ganhou errata datada dizendo que a
+pendência foi fechada por outra rodada; a frase de citação ganhou o complemento, com atribuição.
+O título da tarefa («a escala em que `m2_ec_detrended.cpp` de fato rodou») passa a ter lastro —
+em `OP-325`, não aqui.
+
+**(b) `OP-152`, encerrada em 2026-08-31 com medição em três escalas. Decisão: provavelmente a
+mesma grandeza, não provado; entra como nota condicional, não como terceiro ponto do
+veredito.** Bloco E de `tabelas/errata_2026-09-10.txt`:
+
+| escala | `OP-152` (falha de `compute_ap_fast` em `m2_ec_psiE.cpp`) | `T-092`: `nenhum-candidato` de `FAST` | processados `T-092` − denominador `OP-152` |
+|---|---|---|---:|
+| `10^6` | `6589 / 78496 = 0,083941` | `6589` — **igual** | `2` |
+| `10^7` | `56108 / 664577 = 0,084427` | `56108` — **igual** | `2` |
+| `10^8` | `486644 / 5761453 = 0,084465` | — (não medido aqui) | — |
+
+A favor: o contador de `OP-152` soma três caminhos de falha (decomposição, ponto, nenhum
+candidato), e nas duas tabelas desta outbox `decomp-falhou` e `ponto-falhou` são `0`, logo a soma
+correspondente de `FAST` é exatamente `nenhum-candidato`, e os inteiros coincidem nas duas
+escalas. A diferença de denominador é `2` nas três escalas, e `guarda-pequeno` vale `2` nas duas
+tabelas — **compatível** com o denominador de `OP-152` excluir `{2, 3}`. Contra: não posso
+conferir que o `compute_ap_fast` de `m2_ec_psiE.cpp` é o de `m2_ec_fast.cpp`, porque o fonte está
+em Exclusões do bundle (`prova-contexto.md` linha 103) e o papel §9 me proíbe de reabri-lo.
+Coincidência exata de dois inteiros de quatro e cinco dígitos é evidência forte, não prova.
+
+**O que isso muda e o que não muda.** Não muda o veredito e não entra em §6.1: a grandeza do
+critério é `DIVERGEM`, que soma o balde 1, e o balde 1 em `10^8` não foi medido por ninguém. Se a
+identidade das funções for confirmada, `OP-152` dá à componente `nenhum-candidato / primos` um
+terceiro ponto uma década acima (`0,083941 → 0,084427 → 0,084465`), mais resolução em escala do
+que esta tarefa tem; e com balde 1 = 1 a fração do critério em `10^8` seria
+`(486644 + 1)/5761455 = 0,084465`, `0,000514` acima de `0,083951` — suposição, não medida. Para
+§6.3 não há terceiro ponto: a taxa condicional exige a contagem de inertes em `10^8`, que
+`OP-152` não publica.
+
+**(c) `OP-288` e `OP-329`, hoje `aceita`. Decisão: não muda nada no resultado; corrige duas
+menções de estado.** §4 e §8 as diziam abertas, o que era verdade em 2026-08-26. Hoje estão
+`aceita` e **não consertadas** (`OP-288` está parada porque o conserto exige editar
+`m2_ec_detrended.cpp` em `fontes-legadas/`). Os dois fontes desta tarefa não mudaram: as cópias
+congeladas no bundle dão `sha256sum` `4a367ad3…a692d48e7e` (`m2_ec_fast.cpp`) e
+`f2c17abe…8d376f210` (`m2_ec_detrended.cpp`), os mesmos da nota de montagem nº 6. As menções
+ganharam o estado datado, sem apagar o de 26/ago.
+
+### 13.6 As oportunidades que nasceram desta entrega
+
+| proposta desta outbox | virou | estado em 2026-09-10 | onde a entrega foi atualizada |
+|---|---|---|---|
+| nº 2 — tempo `50,8 s` × `538,7 s` | `OP-436` | `encerrada` em 2026-09-01: três rodadas de `55,1 / 53,6 / 57,3 s` | §7.5 e errata de §3 |
+| nº 3 — pinos em `CRLF` | `OP-437` | `encerrada` | nenhuma: §11 já publica as duas colunas, e é faixa pinada |
+| nº 4 — contador `6 → 8` | `OP-438` | `aceita`, parada: exige instrumento novo | §7.4 |
+
+A nº 1 (lease) foi roteada para `OP-426` pelo parecer; §10 e §10.1 ficam como estão.
+
+**O que `OP-436` muda em §3, e é mais do que o parecer viu.** O parecer isentou §3 do Achado 1
+porque a rota se apoia nos `514,7 s` medidos nesta rodada. Mas `OP-436` mostra que a sessão
+estava `~9,7×` lenta, e «dezenas de horas» é extrapolação desse tempo. A errata de §3 diz o que
+sobra: a razão `0,955` interna à sessão, com a ressalva de carga não registrada, e a legitimidade
+da rota 2 por §5.3, que não depende de tempo. O rigor continua `R2` pelo mesmo motivo de antes —
+a Fase 4 não foi medida —, não por causa do tempo.
+
+### 13.7 Reconferência dos dez `sha256` de §11 — ao fim desta rodada
+
+```
+for f in <os dez arquivos de §11>; do tr -d '\r' < "$f" | sha256sum; sha256sum < "$f"; done
+```
+
+Os dez batem na coluna `LF` de §11, e os sete `.txt` batem também na coluna `CRLF`, com os bytes
+brutos da árvore. A faixa pinada não foi tocada. Os dois arquivos novos desta volta, fora da
+faixa, com `sha256` sobre `LF` — a convenção de §11; os dois foram escritos em `LF`, e o digest
+bruto é o mesmo:
+
+| arquivo | sha256 (LF) |
+|---|---|
+| `codigo/errata_2026-09-10.js` | `804045f703281f3aad84b8ad766dbf821da90a4b48039d22178f86392eb2fb2b` |
+| `tabelas/errata_2026-09-10.txt` | `37da32684af81436977717f65461afcb7af3bebc556515a62d40cb8f074643ff` |
+
+### 13.8 Anomalia do registro — no ledger, não na medição
+
+O motivo do evento `000018` (a assinatura de `contexto_pronto` desta volta, escrita por mim)
+cita `contexto_sha256 2df9b23cee01…aa3137`. Esse **não** é o digest do bundle congelado:
+`sha256sum bundle/contexto.md` dá `2626d1b5…2bd2d3cf9`, igual a `prova-contexto.md` linha 11, e
+é esse que `tarefas.js` confere na transição. Uma busca por `2df9b23c` na pasta da tarefa acha só
+o próprio evento. Hipótese, não medida: é o digest de uma tentativa de `build` anterior, das que
+falharam por `HASH_MISMATCH` (nota de montagem nº 6.1). Eventos não se reescrevem; fica aqui.
+
+### 13.9 Proposta nova
+
+`outbox/propostas.md` ganhou a nº 7: `portao-precedencia.js` compara por substring sem fronteira
+de token, e `MAX_P` casa `\max\|\psi\|` em `REGISTRY.md:157`. A nota de montagem nº 5 já tinha
+medido isso e deixado para a etapa 1, porque o papel manda propor pela outbox. Reproduzi nesta
+rodada sobre a cópia congelada de `REGISTRY.md`, com o comando que está na proposta.
+
+### 13.10 O que não mudou
+
+`56109 / 664579 = 0,084428` contra `0,083951`, diferença `0,000477`, tolerância `0,01`: a
+cláusula de morte não disparou. Estado `passou`, rigor `R2`. Nenhum claim foi promovido, `C-013`
+não foi arbitrado, nada foi escrito fora da `outbox/` nem em `fontes-legadas/`.
+
+### 13.11 Transferência desta volta
+
+**A estrutura abstrata desta errata se aplica a outra frente? Sim.** *Uma tabela de cortes
+cumulativos não pode mostrar variação local, e diferenciá-la em bandas disjuntas é um controle
+gratuito — sem reexecutar nada — que expõe a variação real e a põe na escala do ruído.* Frentes
+candidatas: qualquer entrega do corpus que afirme estabilidade por prefixos aninhados (`π(x)`,
+somas até `X`, frações até um teto). Custo: uma subtração por linha. Risco de falsa analogia: a
+banda disjunta tem `n` menor e ruído maior, e um `z` alto numa banda estreita pode ser só isso;
+em processo determinístico o `z` binomial é régua, não modelo. Transferência gera hipótese, não
+prova.
+
+### 13.12 A entrega desta volta está completa e não transicionou — `OP-716`
+
+A transição para `resultado_entregue` foi recusada duas vezes pelo portão
+`CODIGO_SEM_INTERFACE`: a primeira por `errata_2026-09-10.js`, que eu reescrevi com
+`module.exports` e `require.main` (a saída continua byte a byte a mesma, `cmp`); a segunda por
+`fracao_por_escala.js`, que é da primeira volta, não tem interface e está pinado em §11. O mesmo
+vale para `patch_divergencia_ap.js`. Reescrever os dois destruiria dois pinos que o critério (b)
+desta volta manda preservar, e o papel §9.1 proíbe. A isenção de `OP-571` só lê a fotografia
+gravada em `devolvida`, e esta tarefa voltou por `bloqueada` (eventos `000013`/`000014`). Registrei
+`OP-716` e bloqueei a tarefa citando-a. Quando o portão aceitar a reentrega, nada aqui precisa
+ser refeito: a outbox está completa e os pinos conferem.
 
 ## research/tarefas/T-092/outbox/propostas.md
 
@@ -8373,6 +9916,13 @@ decididas: 6
 - classe: pesquisa
 - papel: agente-cientifico
 - porque: MEDIDO em T-092, 2026-08-26, secao 3 de `outbox/resultado.md`. T-092 desligou o oraculo dentro da Fase 2 e DECLAROU no proprio output do programa que mu_oraculo, o erro de drift contra ground truth e a contagem de erros de cada motor contra o oraculo NAO foram medidos em p <= 10^7. Isso e limitacao declarada, nao esquecida, e e o que impede T-092 de passar de R2. A medida do custo ja esta feita e nao precisa ser refeita: o oraculo custa 514,7 s dos 538,7 s do run de 10^6, ou seja 0,955 do total, e cresce ao menos como X^2/ln X. O instrumento `outbox/codigo/divergencia_ap_escala.cpp` de T-092 JA aceita `ORA_MAX` como terceiro argumento e ja imprime honestamente quando a Fase 4 nao foi medida — a tarefa filha e escolher o teto por medicao e reportar ate onde chegou, nao construir ferramenta. O que se perde ao nao fazer: a unica verificacao contra ground truth do corpus continua em p <= 10^5, uma ordem e meia abaixo da escala em que os dois motores agora foram comparados.
+
+### oportunidade: portao-precedencia.js casa o termo por substring sem fronteira de token depois de normalizar, e MAX_P vira 'max p', prefixo de 'max psi': 1 falso positivo medido em REGISTRY.md:157 (C-111)
+- tipo: defeito
+- classe: nao-classificada
+- papel-alvo: agente-cientifico
+- morte: morre se, com fronteira de token na comparacao (termo normalizado cercado por inicio, fim ou espaco), o controle `C-013::REGISTRY.md` deixar de passar ou algum dos outros 10 hits da montagem de T-092 desaparecer — nesse caso a substring e necessaria para alguma grafia coberta e o conserto e outro
+- porque: MEDIDO em T-092, segunda volta: visto na montagem de 2026-09-09 e reproduzido na execucao de 2026-09-10 sobre a copia congelada no bundle. Comando: `node research/ferramentas/portao-precedencia.js buscar --termo MAX_P --em research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md --controle "C-013::research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md"`. A saida publica `"efetiva": "max p"` (o `_` vira separador) e devolve `total_hits: 1`, na linha 157, que e o claim C-111 e nao fala de teto de programa nenhum: o trecho contem `\max\|\psi\|`, que normaliza para `max psi`, e `max p` e prefixo de `max psi`. LENDO a ferramenta na montagem: a comparacao e `includes()` sobre o texto normalizado, sem fronteira de token. O erro e conservador (inventa hit, nao apaga hit), mas num portao de precedencia cada hit falso custa a triagem de quem monta, e o papel agente-cientifico secao 0.2 diz que a ferramenta falha quando os hits excedem o teto de triagem, entao hit falso consome esse teto. Mesma anatomia que OP-588 mede na camada 1 de motor.py (casamento por substring sem fronteira); nao e duplicata porque a superficie e outra ferramenta. Criterio de morte: morre se, com fronteira de token na comparacao (termo normalizado cercado por inicio, fim ou espaco), o controle `C-013::REGISTRY.md` deixar de passar ou algum dos outros 10 hits da montagem de T-092 desaparecer — nesse caso a substring e necessaria para alguma grafia coberta e o conserto e outro. O que se perde ao nao fazer: todo identificador curto com `_` (`MAX_P`, `S_r`, `a_p`) vira prefixo de palavra LaTeX comum e produz hit que alguem precisa refutar a mao.
 
 ## Decisão de agente-1 em 2026-08-26
 
@@ -9006,6 +10556,232 @@ rep(f4Old, f4New);
 
 fs.writeFileSync('divergencia_ap_escala.cpp', s);
 console.log('ok');
+
+## research/tarefas/T-092/outbox/codigo/errata_2026-09-10.js
+
+#!/usr/bin/env node
+// errata_2026-09-10.js — recomputa, a partir das tabelas congeladas desta outbox, todo numero
+// que a segunda volta de T-092 (errata de 2026-09-10, resultado.md secao 13) publica.
+// Nao reexecuta o instrumento: le as saidas ja pinadas na secao 11 e faz aritmetica sobre elas.
+// Uso: node errata_2026-09-10.js [dir-das-tabelas]   (padrao: ../tabelas ao lado deste arquivo)
+// Como modulo: require("./errata_2026-09-10.js").calcular(dir) devolve as linhas do relatorio;
+// fase2(texto) e lerCortes(texto) sao os dois leitores de tabela, reutilizaveis sozinhos.
+// Numeros que NAO saem de tabela desta outbox sao constantes nomeadas abaixo, com a fonte.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+
+const TOL = 0.01; // tarefa.md, criterio_de_morte
+
+// RC-T-091 Achado 2, linhas 114-122 (congelado no bundle): nenhum-candidato de FAST com o
+// representante de eisenstein, p <= 10^6. Numero de revisao, nao de tabela desta outbox.
+const NC_EIS_10E6 = 6478;
+const PRIMOS_AP_DIFERENTE_EIS = 1809;
+
+// OP-152, secao Decisao (encerrada 2026-08-31), congelada no bundle: contador de falha de
+// compute_ap_fast em m2_ec_psiE.cpp. Numeros de oportunidade, nao de tabela desta outbox.
+const OP152 = [
+  { escala: "10^6", falha: 6589, den: 78496 },
+  { escala: "10^7", falha: 56108, den: 664577 },
+  { escala: "10^8", falha: 486644, den: 5761453 },
+];
+
+// OP-436, secao Decisao (encerrada 2026-09-01): tres rodadas do binario congelado de T-091.
+const T091_S = 50.8, T092_S = 538.7, OP436_S = [55.1, 53.6, 57.3];
+
+// Le a Fase 2 de uma saida do instrumento (saida_10e6_*.txt, saida_10e7.txt).
+function fase2(texto, rotulo = "saida") {
+  texto = texto.replace(/\r\n/g, "\n");
+  const num = (re) => {
+    const m = texto.match(re);
+    if (!m) throw new Error(`${rotulo}: linha ausente ${re}`);
+    return Number(m[1]);
+  };
+  const par = (re) => {
+    const m = texto.match(re);
+    if (!m) throw new Error(`${rotulo}: linha ausente ${re}`);
+    return { fast: Number(m[1]), det: Number(m[2]) };
+  };
+  return {
+    processados: num(/primos processados: (\d+)/),
+    divergem: num(/DIVERGEM \(inteiro devolvido diferente\): (\d+)/),
+    balde1: num(/balde 1 - [^\n]*?(\d+)\n/),
+    inerte: par(/inerte\(p%3==2\)\s+(\d+)\s+(\d+)/),
+    guardaPequeno: par(/guarda-pequeno\s+(\d+)\s+(\d+)/),
+    guardaMaReducao: par(/guarda-ma-reducao\s+(\d+)\s+(\d+)/),
+    nenhumCandidato: par(/nenhum-candidato\s+(\d+)\s+(\d+)/),
+  };
+}
+
+// Le a tabela cumulativa de fracao_por_escala_10e7.txt.
+function lerCortes(texto) {
+  const cortes = [];
+  for (const linha of texto.replace(/\r\n/g, "\n").split("\n")) {
+    const m = linha.match(/^\s+(\d+)\s+(\d+)\s+(\d+)\s+0\.\d+/);
+    if (m) cortes.push({ corte: Number(m[1]), pi: Number(m[2]), div: Number(m[3]) });
+  }
+  return cortes;
+}
+
+function calcular(dir) {
+  const ler = (nome) => fs.readFileSync(path.join(dir, nome), "utf8");
+  const f6t = fase2(ler("saida_10e6_controle_congelado.txt"), "10^6");
+  const f7t = fase2(ler("saida_10e7.txt"), "10^7");
+  const cortes = lerCortes(ler("fracao_por_escala_10e7.txt"));
+  if (cortes.length !== 9) throw new Error(`esperava 9 cortes, li ${cortes.length}`);
+
+  const fx = (x, d = 6) => x.toFixed(d);
+  const out = [];
+  const p = (s = "") => out.push(s);
+
+  // controle: a tabela cumulativa tem de devolver os inteiros das duas saidas da Fase 2
+  const c6 = cortes.find((c) => c.corte === 1000000);
+  const c7 = cortes.find((c) => c.corte === 10000000);
+  if (c6.pi !== f6t.processados || c6.div !== f6t.divergem) throw new Error("corte 10^6 nao bate com saida_10e6");
+  if (c7.pi !== f7t.processados || c7.div !== f7t.divergem) throw new Error("corte 10^7 nao bate com saida_10e7");
+  p("== controle: corte 10^6 e 10^7 da tabela cumulativa == Fase 2 das duas saidas: OK ==");
+  p();
+
+  const n6 = f6t.processados, n7 = f7t.processados;
+  const f0 = f6t.divergem / n6;
+  const f7 = f7t.divergem / n7;
+  const delta = f7 - f0;
+  p("== A. a tolerancia em unidades de desvio binomial (Achado 2) ==");
+  p(`   f(10^6) = ${f6t.divergem}/${n6} = ${fx(f0)}     f(10^7) = ${f7t.divergem}/${n7} = ${fx(f7)}`);
+  p(`   diferenca = ${fx(delta)}     tolerancia = ${fx(TOL)}     tolerancia/diferenca = ${(TOL / delta).toFixed(2)}`);
+  const sA = Math.sqrt((f0 * (1 - f0)) / n7);
+  p(`   (i)  sigma de f(10^7) com a referencia tratada como constante: sqrt(f(1-f)/n7) = ${fx(sA)}`);
+  p(`        tolerancia = ${(TOL / sA).toFixed(1)} sigma      diferenca observada = ${(delta / sA).toFixed(2)} sigma`);
+  const sB = Math.sqrt(f0 * (1 - f0) * (1 / n6 - 1 / n7));
+  p(`   (ii) sigma da DIFERENCA, amostras aninhadas (10^6 contido em 10^7): sqrt(f(1-f)(1/n6-1/n7)) = ${fx(sB)}`);
+  p(`        tolerancia = ${(TOL / sB).toFixed(1)} sigma      diferenca observada = ${(delta / sB).toFixed(2)} sigma`);
+  p(`   deriva de 10 sigma(ii) = ${fx(10 * sB)}: ${10 * sB < TOL ? "passaria" : "nao passaria"} pelo criterio`);
+  p();
+
+  p("== B. bandas disjuntas diferenciadas da tabela cumulativa (Achado 3) ==");
+  p("   banda                      primos  DIVERGEM    fracao   afastamento  sigma_banda   z");
+  let ant = { corte: 0, pi: 0, div: 0 };
+  let maxAbs = 0, maxBanda = "", chi2 = 0;
+  for (const c of cortes) {
+    const n = c.pi - ant.pi, d = c.div - ant.div, f = d / n, dev = f - f0;
+    const sb = Math.sqrt((f0 * (1 - f0)) / n), z = dev / sb;
+    chi2 += z * z;
+    const rot = `(${ant.corte}, ${c.corte}]`;
+    if (Math.abs(dev) > maxAbs) { maxAbs = Math.abs(dev); maxBanda = rot; }
+    p(`   ${rot.padEnd(24)} ${String(n).padStart(8)} ${String(d).padStart(9)}  ${fx(f)}  ${(dev >= 0 ? "+" : "") + fx(dev)}   ${fx(sb)}  ${(z >= 0 ? "+" : "") + z.toFixed(2)}`);
+    ant = c;
+  }
+  p(`   afastamento maximo em banda disjunta: ${fx(maxAbs)} em ${maxBanda}; tolerancia/afastamento = ${(TOL / maxAbs).toFixed(1)}`);
+  let maxCum = 0;
+  for (const c of cortes) maxCum = Math.max(maxCum, Math.abs(c.div / c.pi - f0));
+  p(`   afastamento maximo nos cortes CUMULATIVOS: ${fx(maxCum)}; razao banda/cumulativo = ${(maxAbs / maxCum).toFixed(1)}`);
+  p(`   soma de z^2 nas 9 bandas contra f(10^6) = ${chi2.toFixed(2)} (referencia de escala: 9 graus de liberdade)`);
+  p();
+
+  p("== C. a perturbacao por representante, na unidade do criterio (Achado 2) ==");
+  p(`   nenhum-candidato/processados, cornacchia: ${f6t.nenhumCandidato.fast}/${n6} = ${fx(f6t.nenhumCandidato.fast / n6)}`);
+  p(`   nenhum-candidato/processados, eisenstein: ${NC_EIS_10E6}/${n6} = ${fx(NC_EIS_10E6 / n6)}   (RC-T-091, linha 119)`);
+  p(`   deslocamento dessa COMPONENTE: ${fx((f6t.nenhumCandidato.fast - NC_EIS_10E6) / n6)}`);
+  p(`   DIVERGEM/processados com eisenstein: NAO MEDIDO. RC-T-091 linha 122 registra ${PRIMOS_AP_DIFERENTE_EIS} primos`);
+  p("   com a_p de FAST diferente conforme o representante, e esses podem mover o balde 1;");
+  p("   supor balde 1 = 1 daria (6478+1)/78498 = " + fx((NC_EIS_10E6 + 1) / n6) + ", que e suposicao e nao medida.");
+  p();
+
+  p("== D. a taxa condicional de secao 6.3 (Achado 4) ==");
+  for (const [rot, t] of [["10^6", f6t], ["10^7", f7t]]) {
+    const naoInertes = t.processados - t.inerte.fast - t.guardaPequeno.fast - t.guardaMaReducao.fast;
+    p(`   ${rot}: nao-inertes = ${t.processados} - ${t.inerte.fast} - ${t.guardaPequeno.fast} - ${t.guardaMaReducao.fast} = ${naoInertes};` +
+      `  nenhum-candidato/nao-inertes = ${t.nenhumCandidato.fast}/${naoInertes} = ${fx(t.nenhumCandidato.fast / naoInertes)}`);
+  }
+  p(`   pontos da taxa condicional: 2;  pontos da fracao bruta (cortes): ${cortes.length}`);
+  p();
+
+  p("== E. OP-152 contra as duas tabelas desta outbox (mudanca de mundo b) ==");
+  const t092 = { "10^6": f6t, "10^7": f7t };
+  for (const o of OP152) {
+    let linha = `   ${o.escala}: OP-152 ${o.falha}/${o.den} = ${fx(o.falha / o.den)}`;
+    const t = t092[o.escala];
+    if (t) {
+      const falhaT = t.nenhumCandidato.fast; // decomp-falhou e ponto-falhou sao 0 nas duas tabelas
+      linha += ` | T-092 nenhum-candidato FAST ${falhaT} (${falhaT === o.falha ? "IGUAL" : "DIFERENTE"})` +
+        `, processados ${t.processados}, processados - den OP-152 = ${t.processados - o.den}` +
+        `, guarda-pequeno ${t.guardaPequeno.fast}`;
+    } else {
+      linha += " | sem tabela T-092 nesta escala";
+    }
+    p(linha);
+  }
+  p("   (hipotese de leitura, nao medida: o denominador de OP-152 exclui os 2 primos da guarda-pequeno;");
+  p("    m2_ec_psiE.cpp esta em Exclusoes do bundle, e a identidade da funcao nao e conferivel aqui)");
+  p();
+
+  p("== F. tempo do instrumento congelado em p <= 10^6 (mudanca que toca secoes 3 e 7.5) ==");
+  const media = OP436_S.reduce((a, b) => a + b, 0) / OP436_S.length;
+  p(`   RES-T-091 ${T091_S} s | RES-T-092 ${T092_S} s | OP-436 (2026-09-01) ${OP436_S.join(" / ")} s, media ${media.toFixed(1)} s`);
+  p(`   RES-T-092 / media OP-436 = ${(T092_S / media).toFixed(1)}    media OP-436 / RES-T-091 = ${(media / T091_S).toFixed(3)}`);
+  p(`   meia-amplitude das tres de OP-436 sobre a media: +-${((Math.max(...OP436_S) - Math.min(...OP436_S)) / 2 / media).toFixed(3)} (razao, nao porcentagem)`);
+  return out;
+}
+
+module.exports = { TOL, NC_EIS_10E6, PRIMOS_AP_DIFERENTE_EIS, OP152, OP436_S, fase2, lerCortes, calcular };
+
+if (require.main === module) {
+  const dir = process.argv[2] || path.join(__dirname, "..", "tabelas");
+  process.stdout.write(calcular(dir).join("\n") + "\n");
+}
+
+## research/tarefas/T-092/outbox/tabelas/errata_2026-09-10.txt
+
+== controle: corte 10^6 e 10^7 da tabela cumulativa == Fase 2 das duas saidas: OK ==
+
+== A. a tolerancia em unidades de desvio binomial (Achado 2) ==
+   f(10^6) = 6590/78498 = 0.083951     f(10^7) = 56109/664579 = 0.084428
+   diferenca = 0.000477     tolerancia = 0.010000     tolerancia/diferenca = 20.98
+   (i)  sigma de f(10^7) com a referencia tratada como constante: sqrt(f(1-f)/n7) = 0.000340
+        tolerancia = 29.4 sigma      diferenca observada = 1.40 sigma
+   (ii) sigma da DIFERENCA, amostras aninhadas (10^6 contido em 10^7): sqrt(f(1-f)(1/n6-1/n7)) = 0.000929
+        tolerancia = 10.8 sigma      diferenca observada = 0.51 sigma
+   deriva de 10 sigma(ii) = 0.009295: passaria pelo criterio
+
+== B. bandas disjuntas diferenciadas da tabela cumulativa (Achado 3) ==
+   banda                      primos  DIVERGEM    fracao   afastamento  sigma_banda   z
+   (0, 100000]                  9592       809  0.084341  +0.000390   0.002832  +0.14
+   (100000, 200000]             8392       690  0.082221  -0.001730   0.003027  -0.57
+   (200000, 500000]            23554      1957  0.083086  -0.000866   0.001807  -0.48
+   (500000, 1000000]           36960      3134  0.084794  +0.000843   0.001442  +0.58
+   (1000000, 2000000]          70435      5978  0.084873  +0.000921   0.001045  +0.88
+   (2000000, 3000000]          67883      5770  0.084999  +0.001048   0.001064  +0.98
+   (3000000, 5000000]         131697     11122  0.084451  +0.000500   0.000764  +0.65
+   (5000000, 7000000]         128135     10791  0.084216  +0.000265   0.000775  +0.34
+   (7000000, 10000000]        187931     15858  0.084382  +0.000431   0.000640  +0.67
+   afastamento maximo em banda disjunta: 0.001730 em (100000, 200000]; tolerancia/afastamento = 5.8
+   afastamento maximo nos cortes CUMULATIVOS: 0.000750; razao banda/cumulativo = 2.3
+   soma de z^2 nas 9 bandas contra f(10^6) = 3.66 (referencia de escala: 9 graus de liberdade)
+
+== C. a perturbacao por representante, na unidade do criterio (Achado 2) ==
+   nenhum-candidato/processados, cornacchia: 6589/78498 = 0.083938
+   nenhum-candidato/processados, eisenstein: 6478/78498 = 0.082524   (RC-T-091, linha 119)
+   deslocamento dessa COMPONENTE: 0.001414
+   DIVERGEM/processados com eisenstein: NAO MEDIDO. RC-T-091 linha 122 registra 1809 primos
+   com a_p de FAST diferente conforme o representante, e esses podem mover o balde 1;
+   supor balde 1 = 1 daria (6478+1)/78498 = 0.082537, que e suposicao e nao medida.
+
+== D. a taxa condicional de secao 6.3 (Achado 4) ==
+   10^6: nao-inertes = 78498 - 39265 - 2 - 1 = 39230;  nenhum-candidato/nao-inertes = 6589/39230 = 0.167958
+   10^7: nao-inertes = 664579 - 332383 - 2 - 1 = 332193;  nenhum-candidato/nao-inertes = 56108/332193 = 0.168902
+   pontos da taxa condicional: 2;  pontos da fracao bruta (cortes): 9
+
+== E. OP-152 contra as duas tabelas desta outbox (mudanca de mundo b) ==
+   10^6: OP-152 6589/78496 = 0.083941 | T-092 nenhum-candidato FAST 6589 (IGUAL), processados 78498, processados - den OP-152 = 2, guarda-pequeno 2
+   10^7: OP-152 56108/664577 = 0.084427 | T-092 nenhum-candidato FAST 56108 (IGUAL), processados 664579, processados - den OP-152 = 2, guarda-pequeno 2
+   10^8: OP-152 486644/5761453 = 0.084465 | sem tabela T-092 nesta escala
+   (hipotese de leitura, nao medida: o denominador de OP-152 exclui os 2 primos da guarda-pequeno;
+    m2_ec_psiE.cpp esta em Exclusoes do bundle, e a identidade da funcao nao e conferivel aqui)
+
+== F. tempo do instrumento congelado em p <= 10^6 (mudanca que toca secoes 3 e 7.5) ==
+   RES-T-091 50.8 s | RES-T-092 538.7 s | OP-436 (2026-09-01) 55.1 / 53.6 / 57.3 s, media 55.3 s
+   RES-T-092 / media OP-436 = 9.7    media OP-436 / RES-T-091 = 1.089
+   meia-amplitude das tres de OP-436 sobre a media: +-0.033 (razao, nao porcentagem)
 
 ## research/tarefas/T-092/outbox/tabelas/fracao_por_escala_10e7.txt
 

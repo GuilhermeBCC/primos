@@ -7,13 +7,18 @@ gerado_por: agente-cientifico
 ator: agente-3
 alvo_entidade: T-092
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-10
 ---
 
-# RES-T-092 — a fração de divergência entre os dois motores de `a_p` é 0,084428 em `p <= 10^7` contra 0,083951 em `p <= 10^6`: diferença 0,000477, vinte vezes dentro da banda de morte
+# RES-T-092 — a fração de divergência entre os dois motores de `a_p` é 0,084428 em `p <= 10^7` contra 0,083951 em `p <= 10^6`: diferença 0,000477, dentro de uma tolerância larga demais para separar invariância de escala de deriva lenta
 
 ## 0. Estado de execução e rigor
 
+- **Segunda volta, 2026-09-10 (`agente-2`):** os quatro consertos de `RC-T-092` e as três
+  mudanças de mundo da nota de montagem nº 4 estão aplicados em prosa e registrados, um a um,
+  em §13. **Nenhum número medido mudou**, nada foi reexecutado, e os dez `sha256` de §11
+  conferem ao fim da rodada (§13.7). O «passou» abaixo continua valendo; §6.1 diz agora
+  quanta informação ele carrega.
 - **Estado:** `passou` — a execução satisfez o critério pré-registrado. Isto **não** é
   hipótese provada nem claim confirmado, e **não** promove `0,083951` nem `0,084428` a
   constante. Ver §8 e §9.
@@ -50,6 +55,12 @@ compilar qualquer coisa. Não é hipótese minha: é a que a proposta de `T-091`
   `|f(10^7) − 0,083951| > 0,01`; nesse caso o resultado é que a fração **não é transportável
   entre escalas** e o número de `T-091` descreve só a faixa dele.
 - **Rigor pretendido:** R2.
+
+> **Nota de 2026-09-10 (§13.2).** Esta seção é pré-registro e **não foi reescrita** (papel
+> §9.1). `RC-T-092` Achado 2 pede trocar o enquadre «propriedade **estrutural** do par, e não
+> da faixa»; a troca foi feita onde a entrega *conclui* — título e §6.1 —, não aqui, onde ela
+> *previu*. A hipótese fica como foi registrada; o que o teste pode dizer sobre ela está em
+> §6.1.
 
 ## 2. Aceite do bundle (papel §1)
 
@@ -101,6 +112,15 @@ maior, com o `qrbuf` saindo de ~0,5 MB para ~10 MB e, portanto, saindo do cache.
 termo em `514,7 s` e sabendo que ele cresce ao menos como `X^2 / ln X`, a rota 1 custaria
 **dezenas de horas** nesta máquina. A rota 2 custou **213,9 s**.
 
+> **Errata de 2026-09-10 (§13.6).** Os quatro tempos desta seção foram tomados numa sessão
+> que `OP-436` depois mostrou ser lenta: o mesmo binário congelado, com o mesmo comando, levou
+> `55,1 / 53,6 / 57,3 s` em três rodadas de 2026-09-01, contra os `538,7 s` da linha A — razão
+> `9,7` sobre a média. A fração `0,955` é interna a uma sessão e só vale se a carga da máquina
+> foi a mesma nas execuções A e B, o que esta rodada não registrou. «Dezenas de horas» herda a
+> lentidão da sessão e **não se sustenta como escrito**: o custo absoluto da rota 1 fica
+> indeterminado dentro de um fator da ordem de `10`. A escolha da rota 2 não depende disso —
+> ela é legítima por §5.3, que mostra que a grandeza do critério não usa o oráculo.
+
 A nota de montagem §3 estava certa na direção e conservadora na magnitude: ela projetava
 `~100x` sobre `50,8 s`; a medição dá `~0,955` do custo concentrado no termo que ela apontou.
 
@@ -150,7 +170,9 @@ As três alterações, e o que elas **não** tocam:
 
 `F_compute_ap`, `D_compute_ap` e `ref_ap` ficam **byte a byte** como no congelado. Nenhum
 `if` dos motores foi tocado, nenhuma ordem trocada. `OP-288`, `OP-152` e `OP-329` seguem
-abertas e não consertadas, como a nota §7 manda.
+abertas e não consertadas, como a nota §7 manda. *(Estado em 2026-08-26. Em 2026-09-10:
+`OP-288` e `OP-329` estão `aceita` e não consertadas; `OP-152` está `encerrada`, com conserto
+aplicado em `m2_ec_psiE.cpp`, que não é nenhum dos dois fontes desta tarefa — ver §13.5.)*
 
 Compilação: `g++ -O2 -std=c++17` (a mesma linha do cabeçalho do fonte de `T-091`), g++
 (MinGW-W64 x86_64-ucrt-posix-seh) **15.2.0**, Windows 11, 12 CPUs lógicas, 23,7 GiB de RAM.
@@ -248,6 +270,37 @@ um número de primos. Em contagem, o que ela significa é: se a fração de `10^
 exatamente em `10^7`, esperar-se-iam `0,083951 × 664579 = 55792` primos divergentes, e
 observaram-se `56109` — `317` primos a mais, `0,00568` do valor esperado.
 
+**Quanta informação o «passou» carrega** *(acrescentado em 2026-09-10, `RC-T-092` Achado 2)*.
+A tolerância de `0,01` foi pré-registrada sem escala de ruído, e convertida para uma ela é
+larga. Duas leituras do desvio binomial, ambas de `outbox/codigo/errata_2026-09-10.js` (bloco
+A de `outbox/tabelas/errata_2026-09-10.txt`):
+
+| leitura | σ | tolerância | diferença observada |
+|---|---:|---:|---:|
+| (i) `σ` de `f(10^7)`, com `0,083951` tratado como constante — a do parecer | `0,000340` | `29,4 σ` | `1,40 σ` |
+| (ii) `σ` da **diferença**, com `10^6` contido em `10^7`: `sqrt(f(1−f)(1/n₆ − 1/n₇))` | `0,000929` | `10,8 σ` | `0,51 σ` |
+
+A leitura (ii) é a que responde «a fração é estável entre escalas?», porque `0,083951` é ela
+mesma uma medida, e um prefixo da de `10^7`. Nas duas, uma deriva de `10 σ` por década passaria
+pelo critério. E todas as perturbações já medidas nesta grandeza, na mesma unidade:
+
+| perturbação | afastamento | fonte |
+|---|---:|---|
+| escala `10^6 → 10^7` (o que esta tarefa testou) | `0,000477` | §6.1 |
+| posição na faixa, maior banda disjunta | `0,001730` | §6.2, bandas disjuntas |
+| escolha de representante a escala fixa, **na componente `nenhum-candidato`** | `0,001414` | `RC-T-091` Achado 2 (`6589 → 6478` em `78498`) |
+| **tolerância pré-registrada** | **`0,010000`** | `tarefa.md` |
+
+⚠️ A terceira linha **não** é a grandeza do critério: `RC-T-091` mediu `nenhum-candidato`, e
+registra `1809` primos em que o `a_p` de `FAST` muda com o representante, o que pode mover o
+balde 1. `DIVERGEM / processados` com o representante de `eisenstein` **não foi medido**.
+
+**O enquadre, portanto:** a fração não se moveu mais que a tolerância entre as duas escalas; a
+tolerância é mais larga que qualquer perturbação já medida nesta grandeza — inclusive a de
+representante, que não é de escala —, então este teste **não distingue invariância de escala de
+deriva lenta, nem de dominância por escolha de implementação**. A cláusula de morte não
+disparou, e isso é tudo o que ela pode dizer.
+
 ### 6.2 A fração ao longo da faixa, e não só nas duas pontas
 
 Duas medições em duas escalas não distinguem «estável» de «passou por aqui». Recortei a
@@ -275,12 +328,34 @@ Duas leituras, e a primeira é um controle e não um resultado:
    `T-091`.** O run de `10^7` contém o de `10^6` como sub-resultado exato. Isso é uma
    verificação cruzada independente do §5.1: lá comparei saídas de dois processos, aqui o
    recorte interno de um processo só reproduz o outro.
-2. a fração passeia na banda `[0,083201 ; 0,084579]` em toda a faixa. O afastamento **máximo**
-   de `0,083951` em qualquer corte é `0,000750` (no corte `500000`), ainda **13,3 vezes**
-   dentro da tolerância de `0,01`. Não há salto; há oscilação de amplitude uma ordem de
-   grandeza abaixo do que mataria a hipótese.
+2. *(corrigido em 2026-09-10, `RC-T-092` Achado 3)* os nove cortes são **cumulativos** — cada
+   um contém todos os anteriores, e por isso a linha `1000000` devolve os números de `T-091`.
+   Nos cortes, a fração fica na banda `[0,083201 ; 0,084579]` e o afastamento máximo é
+   `0,000750`. Mas média cumulativa é dominada pelo prefixo e **não pode** mostrar salto local,
+   por construção. Diferenciando a mesma tabela em bandas **disjuntas** (bloco B de
+   `outbox/tabelas/errata_2026-09-10.txt`):
 
-### 6.3 A anatomia é a mesma, e isso é mais forte que a fração
+| banda | primos | DIVERGEM | fração | afastamento de `0,083951` | `z` binomial |
+|---|---:|---:|---:|---:|---:|
+| `(0, 10^5]` | 9592 | 809 | 0,084341 | +0,000390 | +0,14 |
+| `(10^5, 2·10^5]` | 8392 | 690 | **0,082221** | **−0,001730** | −0,57 |
+| `(2·10^5, 5·10^5]` | 23554 | 1957 | 0,083086 | −0,000866 | −0,48 |
+| `(5·10^5, 10^6]` | 36960 | 3134 | 0,084794 | +0,000843 | +0,58 |
+| `(10^6, 2·10^6]` | 70435 | 5978 | 0,084873 | +0,000921 | +0,88 |
+| `(2·10^6, 3·10^6]` | 67883 | 5770 | 0,084999 | +0,001048 | +0,98 |
+| `(3·10^6, 5·10^6]` | 131697 | 11122 | 0,084451 | +0,000500 | +0,65 |
+| `(5·10^6, 7·10^6]` | 128135 | 10791 | 0,084216 | +0,000265 | +0,34 |
+| `(7·10^6, 10^7]` | 187931 | 15858 | 0,084382 | +0,000431 | +0,67 |
+
+O afastamento máximo real é **`0,001730`**, na banda `(10^5, 2·10^5]`: `2,3` vezes o dos cortes
+cumulativos, e **`5,8` vezes dentro da tolerância** — não «uma ordem de grandeza abaixo».
+Nenhuma banda sai da tolerância. A coluna `z` (afastamento sobre `sqrt(f(1−f)/n_banda)`)
+acrescenta o que o parecer não pediu: as nove bandas ficam a menos de `1 σ`, e a soma de `z²`
+nas nove é `3,66`. Na escala do ruído binomial, a variação local não se distingue de ruído.
+Isto é régua, não modelo do mecanismo: o programa é determinístico, e `0,083951` sai das quatro
+primeiras bandas, logo as nove não são independentes dele.
+
+### 6.3 A anatomia é a mesma, e isso é complementar à fração, medida em dois pontos contra os nove dela
 
 | grandeza | `10^6` | `10^7` | razão ou leitura |
 |---|---|---|---|
@@ -306,6 +381,16 @@ Duas razões derivadas por mim, dos inteiros acima:
 Essa última é a fração que o mecanismo prevê, e é ela que fica estável: a divergência é o
 `FAST` caindo em `nenhum-candidato` num primo não inerte, e essa taxa condicional muda por
 `0,000944` em uma ordem de magnitude de escala.
+
+*(Corrigido em 2026-09-10, `RC-T-092` Achado 4.)* O cabeçalho dizia «mais forte que a
+fração»; a taxa condicional tem **dois** pontos e a fração bruta tem nove cortes (§6.2), então a
+afirmação de força estava invertida em relação à resolução. Os dois valores recomputam (bloco D
+de `outbox/tabelas/errata_2026-09-10.txt`). O que a taxa condicional tem de próprio é outra
+coisa, e `RC-T-092` a nomeia na explicação rival: a fração de primos não inertes
+(`0,500204 → 0,500141`) é estável por Dirichlet, a priori, e só a taxa condicional carrega
+conteúdo empírico — o critério de morte usa a fração bruta, que é metade teorema. Um terceiro
+ponto do numerador existe agora por outra rota (`OP-152`, `10^8`), mas sem a contagem de
+não-inertes naquela escala — ver §13.5(b).
 
 ## 7. Anomalias — reportadas antes de interpretadas (papel §7)
 
@@ -354,6 +439,8 @@ em `0,000417`» — **em `p <= 10^5`, e só ali**. É o que me impede de declara
 
 `6 → 8` nos dois motores, enquanto tudo o mais escala. Se fosse fração fixa, seriam ~51. Não
 sei se é uma família finita ou uma taxa que decai; não testei; propus como oportunidade.
+*(Virou `OP-438`, `aceita` e parada em 2026-09-01: exige instrumento que imprima quais primos
+são, e rodada até `10^8`.)*
 
 ### 7.5 O tempo de `T-091` não reproduz nesta máquina — fator `10,6`
 
@@ -362,14 +449,27 @@ sei se é uma família finita ou uma taxa que decai; não testei; propus como op
 compilação**, produzindo saída **byte a byte idêntica** (§5.1), levou aqui **538,7 s**:
 razão `538,7 / 50,8 = 10,6`.
 
-Como a saída é idêntica, **não é diferença de trabalho computado** — é ambiente (máquina,
-compilador, ou o processo estar em sandbox). O que isso custa ao fluxo é concreto e não
-hipotético: a proposta que **criou esta tarefa** justificou-se dizendo que «o custo é de
-reexecução e não de construção», e essa frase foi lida contra `50,8 s`. Contra `538,7 s`, a
-rota 1 da nota de montagem §4 passa de «caro» a «inviável nesta rodada», e foi essa
-diferença que me obrigou à rota 2. Registrado como oportunidade em `outbox/propostas.md`:
-`RES-T-091` não declara ambiente, e sem ambiente um tempo absoluto não é reproduzível —
-exatamente o que o papel §5 exige de um benchmark.
+Como a saída é idêntica, **não é diferença de trabalho computado**. *(Corrigido em
+2026-09-10, `RC-T-092` Achado 1.)* `RES-T-091` §2 declara máquina, compilador, flags e threads
+(linhas 43–57 do arquivo congelado no bundle: `13th Gen Intel Core i5-13420H, 12 processadores
+lógicos`, `g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, r7) 15.2.0`, `g++ -O2 -std=c++17`, `1`
+thread), e o ambiente desta rodada coincide com o declarado em compilador e contagem de núcleos;
+o fator `10,6` sobre saída byte a byte idêntica fica, portanto, sem causa identificada nas
+variáveis que as duas entregas declaram.
+
+**Depois desta entrega, a medição que faltava foi feita por outra rodada.** `OP-436`, aberta a
+partir desta seção, foi encerrada em 2026-09-01 rodando o mesmo binário congelado com o mesmo
+comando três vezes: `55,1 / 53,6 / 57,3 s`, média `55,3 s`. **Quem não reproduz é o `538,7 s`
+desta rodada** (`9,7` vezes a média), não o `50,8 s` de `T-091` (a média é `1,089` vezes ele).
+A causa que `OP-436` aponta como mais provável é contenção de CPU por agenda concorrente
+(`OP-389`, `OP-440`); esta rodada não registrou o estado da máquina, e por isso não a confirmo
+nem a excluo.
+
+O que isso custou ao fluxo é concreto: a proposta que **criou esta tarefa** justificou-se com
+«o custo é de reexecução e não de construção», frase lida contra `50,8 s`. Contra `538,7 s`, a
+rota 1 da nota de montagem §4 pareceu inviável nesta rodada, e foi essa leitura que levou à
+rota 2 — que continua legítima por §5.3, mas foi escolhida sobre um tempo que não reproduz
+(errata de §3). Registrado como `OP-436`, com a premissa corrigida no encaminhamento.
 
 ## 8. O que este resultado **não** diz
 
@@ -384,9 +484,17 @@ exatamente o que o papel §5 exige de um benchmark.
   (`m2_ec_detrended.cpp:98`, lido no fonte congelado). Se o binário legado de fato rodou em
   `10^7` ou em `664K` continua sendo o que `OP-310` mede em aberto, e eu não o decidi. A frase
   correta para citar esta entrega é **«em `p <= 10^7`, a escala que o fonte compila»**;
+  *(errata de 2026-09-10, §13.5(a): `OP-310` foi encerrada em 2026-08-31 como absorvida por
+  `OP-325`, em outra rodada — `664K` é `π(10^7) = 664579`, o valor que a Fase 0 de
+  `tabelas/saida_10e7.txt` imprime, e `10M`/`664K` são teto e contagem da mesma execução
+  legada. «Continua sendo o que `OP-310` mede em aberto» deixou de ser verdadeiro. A recusa
+  desta entrega em arbitrar fica correta como registro do que ela mediu: nenhum binário legado
+  rodou aqui. Frase para citar agora: **«em `p <= 10^7`, a escala que o fonte compila e, segundo
+  `OP-325`, a da corrida legada descrita como `10M`/`664K`»**.)*
 - **não arbitra `C-013`** e não compara `0.894` com `0.96`;
 - **não conserta `OP-288`, `OP-152` nem `OP-329`**, e não aplica os consertos menores de
-  `RC-T-091` em `RES-T-091` — o alvo está fora da minha outbox;
+  `RC-T-091` em `RES-T-091` — o alvo está fora da minha outbox *(estados em 2026-09-10:
+  §13.5(c))*;
 - **não mede a Fase 4 em `10^7`** (§3, §7.3);
 - ao citar a razão de `RES-T-091`, uso `mu_fast/mu_oraculo = 53,257` ou o excesso `52,257`,
   nunca a grafia do título de `RES-T-091`, que `RC-T-091` mede como defeituosa.
@@ -571,7 +679,9 @@ legados, agora medida em artefato **novo**, produzido depois da política existi
 - **Frentes candidatas, e por que elas se parecem com esta:** qualquer instrumento do corpus
   que carregue um verificador `O(p)` embutido no laço principal. `OP-310` mede um caso do
   mesmo gênero (duas escalas incompatíveis atribuídas ao mesmo fonte, e nenhum dos dois
-  binários executado para decidir); e a Fase 4 desta própria linha, se alguém quiser
+  binários executado para decidir) *(errata de 2026-09-10: `OP-325` dissolveu `OP-310` — eram
+  teto e contagem da mesma execução, não duas escalas —, e o exemplo deixa de valer como caso
+  do gênero)*; e a Fase 4 desta própria linha, se alguém quiser
   `mu_oraculo` em `10^7`, é o caso extremo.
 - **Custo real de testar:** baixo. É ler o instrumento, achar a chamada cara dentro do laço,
   pô-la atrás de um teto por argumento, e — a parte que **não** é opcional — fazer o programa
@@ -585,3 +695,207 @@ legados, agora medida em artefato **novo**, produzido depois da política existi
   transferir isto tem de rodar o análogo de §5.3 antes**, e não depois.
 
 Transferência gera hipótese, não prova.
+
+## 13. Errata da segunda volta — `agente-2`, 2026-09-10
+
+**Quem e por quê.** `agente-2` montou as duas voltas desta tarefa e escreveu o adendo §10.1 da
+primeira; a medição de §§3–7 é de `agente-3`, e **nenhum número dela foi mudado**. A tarefa
+voltou a `contexto_pendente` por esgotamento de ator no rito (eventos `000013`/`000014`), não por
+defeito da medição. O escopo desta volta, fixado em `bundle/instrucoes.md`: aplicar os quatro
+«Menor conserto» de `RC-T-092`, decidir por escrito as três mudanças de mundo da nota de
+montagem nº 4 e reconferir os dez pinos de §11. Nada foi reexecutado. Todo número novo desta
+seção sai de `outbox/codigo/errata_2026-09-10.js`, que lê só as tabelas pinadas de §11 e grava
+`outbox/tabelas/errata_2026-09-10.txt`; rodado sobre `outbox/tabelas/` e sobre a cópia congelada
+em `bundle/arquivos/research/tarefas/T-092/outbox/tabelas/`, as duas saídas são idênticas
+(`cmp`, sem diferença). O próprio script aborta se os cortes `10^6` e `10^7` da tabela cumulativa
+não devolverem os inteiros da Fase 2 das duas saídas; não abortou.
+
+**Aceite desta volta.** `sha256sum bundle/contexto.md` = `2626d1b5e392118b…2bd2d3cf9`, igual ao
+`contexto_sha256` de `bundle/prova-contexto.md` linha 11.
+
+### 13.1 Achado 1 (`maior`) — aplicado em §7.5
+
+Conferido antes de editar, no arquivo congelado:
+`sed -n '43,57p' bundle/arquivos/research/tarefas/T-091/outbox/resultado.md` devolve as linhas
+de compilação, compilador, máquina, threads e tempo absoluto. O texto antigo de §7.5 dizia:
+*«Como a saída é idêntica, não é diferença de trabalho computado — é ambiente (máquina,
+compilador, ou o processo estar em sandbox). […] `RES-T-091` não declara ambiente, e sem ambiente
+um tempo absoluto não é reproduzível»*. Foi trocado pela redação do parecer, e acrescido do
+encerramento de `OP-436` (§13.6), que é posterior ao parecer.
+
+**Divergência declarada.** O parecer pede trocar também a oportunidade nº 2 de
+`outbox/propostas.md`. **Não troquei**, e a razão é de fluxo, não de mérito: as seis propostas
+originais já foram decididas (`decidido_por: agente-1`, `decididas: 6`), a nº 2 já virou
+`OP-436` **com a premissa corrigida** pelo próprio parecer, e reescrever uma proposta decidida
+alteraria o registro de uma decisão tomada sobre outro texto, sem mudar nada na fila. A frase
+falsa fica lá como o que o executor propôs, e esta seção diz que ela é falsa.
+
+### 13.2 Achado 2 (`maior`) — aplicado no título e em §6.1; §1 não reescrito
+
+Título antigo: *«… diferença 0,000477, vinte vezes dentro da banda de morte»*. §6.1 ganhou a
+conversão para `σ` e a tabela das perturbações. **Três divergências da redação sugerida, cada uma
+com a medição:**
+
+1. **§1 não foi reescrito.** O parecer sugere trocar o enquadre de «§1/título». §1 é a hipótese
+   pré-registrada, e o papel §9.1 proíbe reescrever pré-registro depois do resultado. A troca foi
+   feita onde a entrega conclui (título, §6.1); §1 ganhou só uma nota apontando para lá.
+2. **`29,4 σ` é uma de duas leituras, e não a que responde à pergunta da tarefa.** Reproduzi o
+   número do parecer (`sqrt(f(1−f)/n₇) = 0,000340`, tolerância `29,4 σ`, efeito `1,40 σ`). Ele
+   trata `0,083951` como constante. Mas `0,083951` é medida, e prefixo da de `10^7`: o desvio da
+   **diferença** de duas frações aninhadas é `sqrt(f(1−f)(1/n₆ − 1/n₇)) = 0,000929`, e aí a
+   tolerância são `10,8 σ` e o efeito `0,51 σ`. Publiquei as duas. A conclusão do parecer
+   sobrevive nas duas — uma deriva de `10 σ` por década passa pelo critério em qualquer leitura
+   —, mas o número que a sustenta é `10,8`, não `29,4`.
+3. **A linha de representante está numa componente, não na grandeza do critério.** O parecer
+   converte `6478` em `6479/78498 = 0,082537` somando o balde 1 de `10^6`. Isso supõe balde 1 = 1
+   com o representante de `eisenstein`, e `RC-T-091` linha 122 registra `1809` primos em que o
+   `a_p` de `FAST` muda com o representante — o bastante para mover o balde 1. O `0,001414`
+   medido é o deslocamento de `nenhum-candidato / processados`; §6.1 o rotula assim.
+
+Fora da redação: `0,01 / 0,000477 = 20,96` (§6.1) usa a diferença arredondada; sem arredondar,
+`20,98`. Deixei `20,96`, que é o que os algarismos impressos recomputam (papel §6).
+
+### 13.3 Achado 3 (`menor`) — aplicado em §6.2
+
+Texto antigo: *«O afastamento máximo de `0,083951` em qualquer corte é `0,000750` (no corte
+`500000`), ainda 13,3 vezes dentro da tolerância de `0,01`. Não há salto; há oscilação de
+amplitude uma ordem de grandeza abaixo do que mataria a hipótese.»* A tabela de bandas
+disjuntas reproduz a do parecer em sete das nove linhas; nas bandas 3 e 5 o sexto decimal do
+afastamento difere (`−0,000866` contra `−0,000865`; `+0,000921` contra `+0,000922`), porque
+subtraio as frações sem arredondar e o parecer subtraiu as frações já arredondadas a seis casas.
+Nenhuma conclusão depende disso. A coluna `z` é acréscimo meu.
+
+### 13.4 Achado 4 (`menor`) — aplicado em §6.3
+
+Cabeçalho antigo: *«A anatomia é a mesma, e isso é mais forte que a fração»*. Os dois valores
+recomputam dos inteiros das duas tabelas: `6589/39230 = 0,167958` e `56108/332193 = 0,168902`,
+com `39230 = 78498 − 39265 − 2 − 1` e `332193 = 664579 − 332383 − 2 − 1` (guarda-pequeno e
+guarda-má-redução; o parecer escreve `− 3` para as duas juntas).
+
+### 13.5 As três mudanças de mundo da nota de montagem nº 4 — decididas uma a uma
+
+**(a) `OP-310`, encerrada em 2026-08-31, absorvida por `OP-325`. Decisão: muda uma frase, não o
+resultado.** §8 recusava arbitrar `OP-310` e dizia que ela media em aberto se o binário legado
+rodou em `10^7` ou em `664K`. `OP-325` fechou isso em outra rodada: `664K` é `π(10^7)`, e
+`10M`/`664K` são teto e contagem da mesma execução. Esta entrega confirma um dos lados com o
+próprio output — a Fase 0 de `tabelas/saida_10e7.txt` imprime `pi(10^7) obtido 664579 tabelado
+664579 OK` —, mas não o outro: que a corrida legada cobriu todos os primos até `MAX_P` é leitura
+de `OP-325` sobre documentos legados que este bundle não congela. Por isso a recusa de §8 fica
+como estava (ela descreve o que *esta* entrega mediu) e ganhou errata datada dizendo que a
+pendência foi fechada por outra rodada; a frase de citação ganhou o complemento, com atribuição.
+O título da tarefa («a escala em que `m2_ec_detrended.cpp` de fato rodou») passa a ter lastro —
+em `OP-325`, não aqui.
+
+**(b) `OP-152`, encerrada em 2026-08-31 com medição em três escalas. Decisão: provavelmente a
+mesma grandeza, não provado; entra como nota condicional, não como terceiro ponto do
+veredito.** Bloco E de `tabelas/errata_2026-09-10.txt`:
+
+| escala | `OP-152` (falha de `compute_ap_fast` em `m2_ec_psiE.cpp`) | `T-092`: `nenhum-candidato` de `FAST` | processados `T-092` − denominador `OP-152` |
+|---|---|---|---:|
+| `10^6` | `6589 / 78496 = 0,083941` | `6589` — **igual** | `2` |
+| `10^7` | `56108 / 664577 = 0,084427` | `56108` — **igual** | `2` |
+| `10^8` | `486644 / 5761453 = 0,084465` | — (não medido aqui) | — |
+
+A favor: o contador de `OP-152` soma três caminhos de falha (decomposição, ponto, nenhum
+candidato), e nas duas tabelas desta outbox `decomp-falhou` e `ponto-falhou` são `0`, logo a soma
+correspondente de `FAST` é exatamente `nenhum-candidato`, e os inteiros coincidem nas duas
+escalas. A diferença de denominador é `2` nas três escalas, e `guarda-pequeno` vale `2` nas duas
+tabelas — **compatível** com o denominador de `OP-152` excluir `{2, 3}`. Contra: não posso
+conferir que o `compute_ap_fast` de `m2_ec_psiE.cpp` é o de `m2_ec_fast.cpp`, porque o fonte está
+em Exclusões do bundle (`prova-contexto.md` linha 103) e o papel §9 me proíbe de reabri-lo.
+Coincidência exata de dois inteiros de quatro e cinco dígitos é evidência forte, não prova.
+
+**O que isso muda e o que não muda.** Não muda o veredito e não entra em §6.1: a grandeza do
+critério é `DIVERGEM`, que soma o balde 1, e o balde 1 em `10^8` não foi medido por ninguém. Se a
+identidade das funções for confirmada, `OP-152` dá à componente `nenhum-candidato / primos` um
+terceiro ponto uma década acima (`0,083941 → 0,084427 → 0,084465`), mais resolução em escala do
+que esta tarefa tem; e com balde 1 = 1 a fração do critério em `10^8` seria
+`(486644 + 1)/5761455 = 0,084465`, `0,000514` acima de `0,083951` — suposição, não medida. Para
+§6.3 não há terceiro ponto: a taxa condicional exige a contagem de inertes em `10^8`, que
+`OP-152` não publica.
+
+**(c) `OP-288` e `OP-329`, hoje `aceita`. Decisão: não muda nada no resultado; corrige duas
+menções de estado.** §4 e §8 as diziam abertas, o que era verdade em 2026-08-26. Hoje estão
+`aceita` e **não consertadas** (`OP-288` está parada porque o conserto exige editar
+`m2_ec_detrended.cpp` em `fontes-legadas/`). Os dois fontes desta tarefa não mudaram: as cópias
+congeladas no bundle dão `sha256sum` `4a367ad3…a692d48e7e` (`m2_ec_fast.cpp`) e
+`f2c17abe…8d376f210` (`m2_ec_detrended.cpp`), os mesmos da nota de montagem nº 6. As menções
+ganharam o estado datado, sem apagar o de 26/ago.
+
+### 13.6 As oportunidades que nasceram desta entrega
+
+| proposta desta outbox | virou | estado em 2026-09-10 | onde a entrega foi atualizada |
+|---|---|---|---|
+| nº 2 — tempo `50,8 s` × `538,7 s` | `OP-436` | `encerrada` em 2026-09-01: três rodadas de `55,1 / 53,6 / 57,3 s` | §7.5 e errata de §3 |
+| nº 3 — pinos em `CRLF` | `OP-437` | `encerrada` | nenhuma: §11 já publica as duas colunas, e é faixa pinada |
+| nº 4 — contador `6 → 8` | `OP-438` | `aceita`, parada: exige instrumento novo | §7.4 |
+
+A nº 1 (lease) foi roteada para `OP-426` pelo parecer; §10 e §10.1 ficam como estão.
+
+**O que `OP-436` muda em §3, e é mais do que o parecer viu.** O parecer isentou §3 do Achado 1
+porque a rota se apoia nos `514,7 s` medidos nesta rodada. Mas `OP-436` mostra que a sessão
+estava `~9,7×` lenta, e «dezenas de horas» é extrapolação desse tempo. A errata de §3 diz o que
+sobra: a razão `0,955` interna à sessão, com a ressalva de carga não registrada, e a legitimidade
+da rota 2 por §5.3, que não depende de tempo. O rigor continua `R2` pelo mesmo motivo de antes —
+a Fase 4 não foi medida —, não por causa do tempo.
+
+### 13.7 Reconferência dos dez `sha256` de §11 — ao fim desta rodada
+
+```
+for f in <os dez arquivos de §11>; do tr -d '\r' < "$f" | sha256sum; sha256sum < "$f"; done
+```
+
+Os dez batem na coluna `LF` de §11, e os sete `.txt` batem também na coluna `CRLF`, com os bytes
+brutos da árvore. A faixa pinada não foi tocada. Os dois arquivos novos desta volta, fora da
+faixa, com `sha256` sobre `LF` — a convenção de §11; os dois foram escritos em `LF`, e o digest
+bruto é o mesmo:
+
+| arquivo | sha256 (LF) |
+|---|---|
+| `codigo/errata_2026-09-10.js` | `804045f703281f3aad84b8ad766dbf821da90a4b48039d22178f86392eb2fb2b` |
+| `tabelas/errata_2026-09-10.txt` | `37da32684af81436977717f65461afcb7af3bebc556515a62d40cb8f074643ff` |
+
+### 13.8 Anomalia do registro — no ledger, não na medição
+
+O motivo do evento `000018` (a assinatura de `contexto_pronto` desta volta, escrita por mim)
+cita `contexto_sha256 2df9b23cee01…aa3137`. Esse **não** é o digest do bundle congelado:
+`sha256sum bundle/contexto.md` dá `2626d1b5…2bd2d3cf9`, igual a `prova-contexto.md` linha 11, e
+é esse que `tarefas.js` confere na transição. Uma busca por `2df9b23c` na pasta da tarefa acha só
+o próprio evento. Hipótese, não medida: é o digest de uma tentativa de `build` anterior, das que
+falharam por `HASH_MISMATCH` (nota de montagem nº 6.1). Eventos não se reescrevem; fica aqui.
+
+### 13.9 Proposta nova
+
+`outbox/propostas.md` ganhou a nº 7: `portao-precedencia.js` compara por substring sem fronteira
+de token, e `MAX_P` casa `\max\|\psi\|` em `REGISTRY.md:157`. A nota de montagem nº 5 já tinha
+medido isso e deixado para a etapa 1, porque o papel manda propor pela outbox. Reproduzi nesta
+rodada sobre a cópia congelada de `REGISTRY.md`, com o comando que está na proposta.
+
+### 13.10 O que não mudou
+
+`56109 / 664579 = 0,084428` contra `0,083951`, diferença `0,000477`, tolerância `0,01`: a
+cláusula de morte não disparou. Estado `passou`, rigor `R2`. Nenhum claim foi promovido, `C-013`
+não foi arbitrado, nada foi escrito fora da `outbox/` nem em `fontes-legadas/`.
+
+### 13.11 Transferência desta volta
+
+**A estrutura abstrata desta errata se aplica a outra frente? Sim.** *Uma tabela de cortes
+cumulativos não pode mostrar variação local, e diferenciá-la em bandas disjuntas é um controle
+gratuito — sem reexecutar nada — que expõe a variação real e a põe na escala do ruído.* Frentes
+candidatas: qualquer entrega do corpus que afirme estabilidade por prefixos aninhados (`π(x)`,
+somas até `X`, frações até um teto). Custo: uma subtração por linha. Risco de falsa analogia: a
+banda disjunta tem `n` menor e ruído maior, e um `z` alto numa banda estreita pode ser só isso;
+em processo determinístico o `z` binomial é régua, não modelo. Transferência gera hipótese, não
+prova.
+
+### 13.12 A entrega desta volta está completa e não transicionou — `OP-716`
+
+A transição para `resultado_entregue` foi recusada duas vezes pelo portão
+`CODIGO_SEM_INTERFACE`: a primeira por `errata_2026-09-10.js`, que eu reescrevi com
+`module.exports` e `require.main` (a saída continua byte a byte a mesma, `cmp`); a segunda por
+`fracao_por_escala.js`, que é da primeira volta, não tem interface e está pinado em §11. O mesmo
+vale para `patch_divergencia_ap.js`. Reescrever os dois destruiria dois pinos que o critério (b)
+desta volta manda preservar, e o papel §9.1 proíbe. A isenção de `OP-571` só lê a fotografia
+gravada em `devolvida`, e esta tarefa voltou por `bloqueada` (eventos `000013`/`000014`). Registrei
+`OP-716` e bloqueei a tarefa citando-a. Quando o portão aceitar a reentrega, nada aqui precisa
+ser refeito: a outbox está completa e os pinos conferem.

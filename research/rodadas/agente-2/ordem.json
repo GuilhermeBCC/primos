@@ -1,59 +1,63 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-02T13:02:42.869Z",
-  "token": "9b79db8a-7da7-4044-9d5a-8e4681f32018",
+  "servida_em": "2026-10-02T13:12:16.615Z",
+  "token": "7133a5ac-7454-4937-a125-0869d305d7bd",
   "ordem": {
-    "tarefa": "T-119",
-    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-119",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-119-r2-segunda-volta-de-t-119-conserta-o-achado-1-de-rc-t-119-e-as-.md",
-        "severidade": "maior",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-119-r2-segunda-volta-de-t-119-conserta-o-achado-1-de-rc-t-119-e-as-.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "tarefa": "T-092",
+    "lab": null,
+    "titulo": "gerar subator para T-092, sem ator elegivel em 'em_conformidade'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-092",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-3, agente-1, agente-2, agente-4 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-w --tarefa T-092 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-w",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-803",
-        "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
-        "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
+        "id": "OP-804",
+        "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
+        "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-805",
+        "arquivo": "research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09.md",
+        "titulo": "o custo do oraculo que justificou nao medir a Fase 4 de T-092 em 10^7 nao reproduz: em copia isolada o instrumento congelado levou 37,0 s e o sem oraculo 10,4 s em p<=10^6 (oraculo 26,6 s, 0,719 do total, contra 514,7 s e 0,955 em RES-T-092 secao 3), e a lacuna que segura a entrega em R2 pode caber em uma rodada",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-806",
+        "arquivo": "research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos.md",
+        "titulo": "as nove bandas disjuntas de RES-T-092 secao 6.2 variam menos que a regua binomial que a entrega usa: qui-quadrado de homogeneidade 1,69 com 8 graus de liberdade, cauda inferior 0,0109, um teste so sobre bandas escolhidas pelo executor",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
         "id": "OP-800",
         "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
         "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "porque": "papel_alvo declarado"
       },
       {
         "id": "OP-801",
         "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
         "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "porque": "papel_alvo declarado"
       },
       {
         "id": "OP-802",
         "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
         "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-804",
-        "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
-        "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "8bc7946b-d976-46d1-940a-5bad4210c9b2",
-    "lease_veredito_expira_em": "2026-10-02T14:02:42.866Z"
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-092",
+      "motivo": "agente-3, agente-1, agente-2, agente-4 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+    }
+  ]
 }

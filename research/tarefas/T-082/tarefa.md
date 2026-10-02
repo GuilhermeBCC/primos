@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-082
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha, e a hipotese de que o excesso e fenomeno de segunda ordem de pi(x) sobre os blocos de Kummer fica refutada nesta precisao, se: (1) nos quatro pares publicados (2,1), (5,2), (3,1) e (10,3) em k = 10^7, o erro absoluto |e_prev - e_obs| superar um terco do erro do nulo sem estrutura |1/log(nk) - e_obs| em 2 ou mais pares, com e_obs = coluna 3 de T-080 secao 3.3 menos 1; OU (2) nos quatro pares novos (4,1), (7,3), (20,1) e (50,1) em k = 10^6, a previsao pre-registrada errar por mais de um terco do erro do mesmo nulo em 2 ou mais dos pares discriminantes, sendo discriminante o par em que o nulo erra mais de 1 por cento de e_obs; se restarem menos de 3 pares discriminantes a tarefa falha por falta de poder, e nao passa por confirmacao. Falha tambem, por ma formacao e nao por refutacao, se (3) a previsao tomar como entrada qualquer contagem de primos (omega, pi crivado ou tabelado) ou qualquer coluna de T-080 secao 3.3 — calculo que apenas reproduz a coluna 3 nao atravessa este criterio (OP-276) —, ou se (4) o arquivo de previsao dos pares novos nao tiver sha256 registrado antes da contagem.
 criado_em: 2026-08-20T15:27:01.683Z
-atualizado_em: 2026-10-02T18:01:01.711Z
+atualizado_em: 2026-10-02T18:16:59.570Z
 ---
 
 # T-082 — derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080

@@ -1,13 +1,13 @@
 ---
-id: bundle:49f45be2-68b5-4c9d-92ec-40d970c1de2d:papel
+id: bundle:20351c51-8f8b-4a57-8b12-c10518f9e1fb:papel
 tipo_documento: governanca.papel
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:49f45be2-68b5-4c9d-92ec-40d970c1de2d
+bundle_id: bundle:20351c51-8f8b-4a57-8b12-c10518f9e1fb
 papel: agente-cientifico
 fonte_papel: research/governanca/papeis/agente-cientifico.md
-fonte_papel_sha256: 91eb30e9a11b39a1191fb231a07c2f8c266dc4edfd6b53dc13fe213656d3bbfa
+fonte_papel_sha256: 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58
 ---
 
 # Papel
@@ -22,7 +22,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -69,8 +69,8 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `legacy/` |
-| `migrada`, `legado_projetado`, `encerrada` | `research/` |
+| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
 é dual-write — o defeito que esta arquitetura existe para impedir.
@@ -93,26 +93,61 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
-`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
-(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
-sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
-Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
-`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
+**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
+se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
+manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
+declarada, e nunca prova que o documento histórico não existiu.
+
+Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+`caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
+(`OP-317`, `OP-414`).
 
 ### 0.2 Portão de precedência — antes de montar tarefa que afirme novidade
 
 Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
 uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
 
+Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rodar o portão:
+
+1. derive candidatos do `objetivo`, do `criterio_de_morte` e das linhas de claim ou
+   retratação consultadas — identificadores, constantes, símbolos e substantivos técnicos;
+2. registre a lista efetivamente executada, não a lista pretendida. Normalize Unicode e
+   compare também as grafias ASCII e LaTeX pertinentes. Se a consulta passar por JavaScript
+   ou shell, publique a serialização (`JSON.stringify`) e os code points: uma barra perdida
+   por escape muda a consulta sem produzir erro;
+3. use controles positivos nomeados: a mesma receita precisa reencontrar ao menos um caso
+   conhecido de cada classe de grafia que declara cobrir. Controle que não reaparece invalida
+   o negativo;
+4. escreva o denominador correto. Resultado de lista manual é **"zero hits para estas
+   consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
+   Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
+   sobre a população declarada.
+
+Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
+não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
+
+Execute a busca por `node research/ferramentas/portao-precedencia.js buscar`, passando cada
+consulta em `--termo`, cada arquivo ou diretório em `--em` e pelo menos um caso conhecido em
+`--controle TERMO::ARQUIVO` para cada classe de grafia coberta. A ferramenta normaliza
+Unicode/ASCII/LaTeX, publica consulta efetiva e code points, falha se algum arquivo não for
+UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
+
 - tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
 - tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
   `<ID>`", e o bundle diz isso explicitamente;
-- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
-  originalidade.
+- as consultas registradas dão **zero hits** → registre consultas, raízes e controles.
+  Ausência de precedente **não** foi estabelecida e não prova originalidade.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -128,8 +163,35 @@ Em `research/tarefas/T-NNN/bundle/`:
 - `arquivos/` — cópias **congeladas** das fontes;
 - a allowlist da `outbox/`.
 
+Antes de citar por caminho um script de `legacy/` em `instrucoes.md`, confira se
+`research/evidencias/` já tem sucessor declarado (comentário de cabeçalho do tipo "sucessor
+de..."). Ferramenta legada nomeada sem essa checagem propaga defeito já registrado: o gate de
+tautologia foi citado pela versão superada (que mede se uma **coluna do dataset** é polinômio
+em `p`, não se a **fórmula candidata** vale fora dos primos) depois de `OP-004` já ter aberto a
+sucessora (`detector-tautologia-v2.js`, `T-013`) — em `OP-346`, medido em `T-095`, isso exigiu
+correção manual dentro do próprio `instrucoes.md` porque a checagem não tinha norma escrita
+para valer da próxima vez.
+
+Critério de aceitação manda **medir**, nunca concordar com uma conclusão pré-gravada. Se a
+montagem obtém zero por lista, parser, janela ou amostra, o critério preserva o denominador e
+pede ao executor que tente refutar o zero fora do instrumento: por exemplo, “confira se há
+declaração em prosa não reconhecida”. É proibido pedir “declare o zero como verdade
+conferida”. Critério e entrega repetindo a mesma afirmação não são duas evidências.
+
 A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
 ou bloqueada — e isso é falha da sua montagem, não do bundle.
+
+Quando `instrucoes.md` manda ler a largura final de um bracket (busca por seção áurea ou
+equivalente) como barra de erro do minimizador, confira antes que a busca **para** acima do
+piso aritmético do tipo usado — `double` tem `eps ≈ 2.22e-16`, e um bracket que contrai até aí
+não mede a função, mede ruído de arredondamento comparando consigo mesmo. Nesse regime a
+incerteza real do minimizador está em outro lugar: concordância entre pares que rodam sobre
+dados bit-idênticos, ou a curvatura da bacia (`CV ≈ c·(alpha-alpha_min)² + ruído`, resolução
+esperada `sqrt(eps·CV/c)`). Publicar a largura do bracket como precisão nesse regime erra por
+várias ordens de grandeza (`OP-339`, medido em `T-093`: bracket `1.110e-16`, incerteza real
+`~2e-9`, sete ordens de diferença) — a mesma doença de `OP-330`/`OP-331` com o sinal invertido:
+lá a tolerância era grossa demais para o passo da grade, aqui a precisão publicada é fina
+demais para o que o instrumento resolve.
 
 Fonte sob `research/tarefas/T-NNN/outbox/` passa por uma porta própria, independente da
 extensão. Se a tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável e pode
@@ -137,6 +199,32 @@ entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa de
 `origem_estado` igual ao estado atual: isso registra que você decidiu congelar uma fotografia
 mutável. O `build` recusa declaração ausente ou envelhecida; mudança de estado entre plano e
 build exige nova conferência, nunca atualização silenciosa.
+
+Fonte que existe no disco no instante da montagem e não entra no bundle cai obrigatoriamente
+em `Exclusões`, com motivo escrito — nunca fica de fora sem registro nenhum. Vale em especial
+para série de arquivos do mesmo padrão de nome (ex.: `research/projecoes/retrospectiva-*.md`):
+se você incorpora um intervalo da série, todo arquivo do mesmo padrão presente no disco e não
+incorporado tem de aparecer em `Exclusões` — mesmo que a exclusão seja em bloco, para a série
+inteira, com um único motivo. `Exclusões` pode nomear uma classe inteira ("séries e projeções
+do experimento original", por exemplo); o que não pode é a ausência silenciosa. Sem isso, as
+três tabelas de `prova-contexto.md` afirmam, por construção, que a série termina onde a
+montagem parou de olhar — e não onde ela de fato termina (`OP-367`, medido em `T-072`: bundle
+montado em 24/ago listava `RETRO-2026-08-12` a `RETRO-2026-08-19` em `Fontes incorporadas`, e
+nenhuma das três tabelas mencionava `retrospectiva-2026-08-20.md` nem `-21.md`, que já
+existiam no disco havia três e quatro dias — o executor validou o alarme contra uma série que
+a prova de contexto fingia terminar cinco dias antes de quando ele de fato trabalhou).
+
+**Afirmar ausência sobre um arquivo que a própria montagem já hasheou exige a busca que a
+sustenta (`OP-451`).** Uma linha de `Referências não resolvidas` que declare um dado "não
+publicado em fonte nenhuma" ou equivalente, quando esse mesmo arquivo já está listado com
+`sha256` em `Fontes incorporadas` ou em `Dados transcritos`, não pode ficar em afirmação nua:
+nomeie a seção buscada dentro do arquivo, ou a contagem que a confirma — do jeito que
+"zero ocorrências em nove arquivos" e "zero linhas em 691" já fazem em outras linhas do mesmo
+documento. Medido em `T-113`: `prova-contexto.md` declarou "não publicada em fonte nenhuma"
+sobre a cobertura mediana da grade secundária, e essa mediana estava publicada algumas linhas
+abaixo, no mesmo `varredura_w.txt` que a montagem tinha acabado de ler, transcrever e
+hashear (`RC-T-113` achado 3). A montagem tinha o arquivo aberto; a afirmação de ausência não
+tinha busca por trás.
 
 ### 0.4 Critério de morte no bundle
 
@@ -148,6 +236,18 @@ Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medi
 ≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
 reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
 
+**Portão de calibração não mistura valor com tempo.** Uma banda de tempo construída sobre
+corridas anteriores (`870,1 s`–`954,2 s`, por exemplo) não separa "implementação mais rápida
+ou mais lenta" de "implementação que mede outra coisa" — e uma terceira implementação
+**correta** pode cair fora da banda sem que o portão saiba dizer isso, especialmente quando as
+corridas de referência vêm de máquinas ou condições de carga não comparáveis entre si (`OP-349`,
+medido em `T-068`: implementação `2,4×`–`2,6×` mais rápida que a banda devolveu o mesmo valor
+verificado por rota independente, e o portão reprovou por tempo mesmo assim). O portão de
+calibração testa **valor** (pass/fail) e reporta **tempo** à parte, como número informativo, não
+como segunda condição de aprovação — a menos que as corridas de referência estejam declaradas
+na mesma máquina, mesma carga e mesma linha de compilação, condição que raramente se sustenta
+entre entregas separadas por dias.
+
 ### 0.5 Conflito é objeto, não obstáculo
 
 Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
@@ -158,6 +258,12 @@ quem quer executar.
 Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
 **falha** e exige decomposição explícita da tarefa, que é do `diretor`. **Nunca trunque
 silenciosamente** — um bundle truncado produz execução que parece completa e não é.
+
+Critério de morte que usa esse limite nomeia a grandeza da ferramenta: **`totalBytes`
+comparado ao teto**, não “corpo do lote”, soma da coluna de fontes nem tamanho final do
+diretório. `prova-contexto.md` publica a decomposição regenerável: tarefa, papel congelado,
+manifesto de montagem, instruções e fontes congeladas. A soma desses cinco componentes é o
+único valor que o portão compara ao limite.
 
 ### 0.6 Nunca, na etapa 0
 
@@ -188,6 +294,13 @@ produz resultado utilizável.
 
 ## 2. Hipótese antes de código
 
+Comparação de código copiado **verbatim** usa o extrator canônico
+`research/ferramentas/extrair-declaracao-js.js`; não copie para a outbox um contador local de
+chaves, parênteses ou colchetes. O extrator ignora comentários, strings, templates e regex ao
+achar o fim da declaração e compara os bytes originais do trecho encontrado. Se uma forma de
+declaração não for reconhecida, registre-a como não auditada e abra oportunidade — não declare
+igualdade por inspeção nem deixe o leitor correr até o fim do arquivo.
+
 Nenhum experimento relevante começa sem isto escrito:
 
 - **Hipótese:** se [condição], então [efeito], porque [mecanismo];
@@ -212,6 +325,18 @@ Todo programa novo **começa** conferindo tabela conhecida, e a verificação ap
 Falhou qualquer verificação, **nenhum resultado daquele programa vale**. Corrija antes de
 interpretar. A regra existe porque um crivo rodou 29 experimentos sem nunca ter sido
 conferido contra valor tabelado.
+
+**Grandeza nova ancorada contra tabela de grandeza antiga: declare o que o ancoramento
+exercita (`OP-447`).** Se a entrega introduz uma grandeza nova `f` (por exemplo
+`Q = P75/P25`) e reaproveita, como ground truth, uma tabela publicada para uma grandeza
+antiga `g` (por exemplo `A = max/min`), "N de N células conferem" só valida `f` se `g`
+depender dos mesmos argumentos que `f` lê. `A = max/min` é função de duas observações
+extremas; `Q = P75/P25` é função do interior — conferir `A` não toca no que `Q` lê, e "21 de
+21" pode ler como validação forte sem validar nada do objeto novo (medido em `RC-T-107`: uma
+perturbação de 17% num valor interior deixa `A` e o ancoramento intactos e move `Q` o
+bastante para mudar o argmax da grade). Antes de publicar o ancoramento, pergunte: existe
+perturbação da entrada que mova `f` e deixe `g` fixa? Se existir, diga isso ao lado do número
+de células conferidas — o ancoramento cobre a leitura antiga, não a nova.
 
 ## 4. Controles obrigatórios
 
@@ -244,6 +369,20 @@ obtida. Comparação usa a mesma entrada, máquina, configuração e métrica. R
 surpreendente manda verificar erro de implementação, benchmark injusto, aquecimento/cache
 e concorrente subótimo — antes de documentar.
 
+**Tempo de parede de outra sessão não é denominador (`OP-440`).** Esta máquina roda três
+agendas autônomas que dividem os mesmos núcleos, e nada nelas garante exclusividade. Um
+tempo de parede medido hoje pode divergir por um fator (não uma porcentagem) do mesmo
+código medido noutra sessão só por causa da carga concorrente — medido em
+`research/tarefas/T-100/outbox/resultado.md` §5: `4,4916x` de parede sobre o mesmo script
+(`sha256` conferido) em duas sessões, `2,11` núcleos efetivos de 12 pedidos num `Pool`.
+Quando publicar tempo absoluto que servirá de base de custo para outra tarefa: (a) declare o
+estado da máquina no momento da medição (`%CPU` e memória livre, o mínimo que
+`Get-CimInstance`/`top` já dá sem instrumentação nova); (b) publique
+`segundos_cpu_somada / segundos_parede` ao lado da parede — é o número que torna a
+contenção visível; um valor bem abaixo do teto de processos pedido é sinal de máquina
+disputada, não de código lento. Sem os dois, o número é parede-de-uma-sessão-só e quem lê
+não distingue "o código ficou mais lento" de "a máquina estava ocupada".
+
 ## 6. Todo número cita sua fonte
 
 Cada valor que você registra nomeia (a) o script que o gera e (b) a **quantidade exata**
@@ -253,6 +392,13 @@ algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
 
 Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
 documentais reais tinham a mesma anatomia: código certo, documentação errada.
+
+**Digest de artefato textual novo usa LF.** Para arquivo versionado sob a política
+`* text=auto eol=lf` de `.gitattributes`, normalize `CRLF → LF` antes de calcular e
+publicar `sha256`, e declare a convenção ao lado do valor. Assim o pino confere com os bytes
+que um checkout limpo entrega. Arquivo marcado `-text` e binário continuam usando os bytes
+brutos; não normalize esses casos. Pino histórico em CRLF não se reescreve: recebe errata
+datada com os dois digests e a indicação de qual é reproduzível pelo checkout.
 
 ## 6.5 Comando de proveniencia nao passa por shell
 
@@ -301,6 +447,18 @@ ou fonte ausente do bundle.
 
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
+
+### 9.1 Ao receber devolução formal
+
+A devolução vincula o **defeito demonstrado**, não uma redação sugerida. Reproduza o
+comando ou confira a evidência antes de editar. Se a sugestão contrariar a medição, não
+publique o erro: corrija o defeito que a evidência sustenta e declare no motivo da reentrega
+a divergência, o comando e o resultado.
+
+Faixa autenticada por `sha256` e pré-registro congelado não se reescrevem depois do
+resultado. Quando o defeito estiver dentro dela, preserve os bytes e registre a correção
+como errata datada fora da faixa. Recalcular o hash depois da medição apagaria justamente o
+controle que ele autentica.
 
 ## 9.5 Propor tarefa e oportunidade
 

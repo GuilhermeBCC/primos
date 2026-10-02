@@ -11,7 +11,7 @@ papel: zelador
 tarefa_sha256: 1b4b3e7d62ab545e2ba64ccb9741338859b53624a8b924ca14c559762852508a
 tarefa_contrato_sha256: 9ab95baaece3a9bc29e4350af203e18ca2ef91561b8cf48cbcf46109bc4f936a
 outbox: [resultado.md]
-outbox_opcional: []
+outbox_opcional: [tabelas/instalacao-diff.txt]
 ---
 
 # Plano automático de contexto — T-210
@@ -39,6 +39,13 @@ Criterio de aceitacao: o teste novo falha contra o tarefas.js de sha256 c5e9933e
 NAO fazer: nao transitar, desbloquear, remontar nem reentregar T-066 ou T-092 (isso e de quem as executa, depois desta tarefa concluida -- `despertar` as serve quando OP-773/OP-798 forem encerradas); nao reescrever nem mover varredura.js, fracao_por_escala.js, patch_divergencia_ap.js; nao gravar evento retroativo nem editar evento antigo (a cadeia e encadeada por hash); nao afrouxar as duas regex do portao nem isentar por data, por nome ou por lista de tarefas; nao mudar a regra de OP-571 (devolucao pendente) nem a de OP-716 (fotografia prospectiva); nao tocar catraca-normativa.js, validar.js nem as duas linhas ancoradas; nao executar git que altere a arvore ou o historico (so leitura: log, show, cat-file, rev-parse); nao tratar OP-577, OP-698 ou OP-731 (outros defeitos do mesmo portao); nao promover claim, nao classificar, nao escrever em legacy/ nem em fontes-legadas/.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+Notas da montagem (agente-2, 2026-10-02T00:01:40.789Z, etapa 0; fatos com o comando):
+- `sha256sum research/ferramentas/tarefas.js` = c5e9933edffaeedf8b2544732f9abadb97cc6dbaa709bcce7670e9d055d43cf4, igual ao medido pelo planejador-g1; `git log -1 --format='%h %cI' -- research/ferramentas/tarefas.js` = 8bf71d0d 2026-09-24T22:42:05-03:00. `sha256sum research/testes/operacao.test.js` = 20f5788918e062150d0026a3312f25cb29d66685aeab3c2de3a2be1c0a2f30ba.
+- `outbox_opcional` recebeu `tabelas/instalacao-diff.txt` antes do `build`, pelo mecanismo de OP-251 e pela decisao gravada em OP-795 (papel zelador nao declara saida tipada).
+- Nesta tarefa a linha generica acima ("Nao leia o repositorio nem escreva fora da outbox") NAO vale para research/ferramentas/tarefas.js, research/testes/operacao.test.js e os .log.md companheiros que existirem (autorizacao expressa em tarefa.md, secao Instrucoes). `ls research/ferramentas/tarefas*.md research/testes/operacao.test*.md` -> nenhum arquivo: os dois alvos nao tem .log.md companheiro na etapa 0.
+- A medicao (4) le research/tarefas/T-066 e T-092 no lugar, sem escrever (ver Exclusoes).
+- Nenhuma medicao do conserto foi feita na etapa 0: o teste novo, os antes/depois e o censo ficam para depois do congelamento.
 
 ## Arquivos
 
@@ -81,11 +88,25 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.papel.montador-contexto.v1 | research/governanca/papeis/aposentados/montador-contexto.md | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| research.ferramentas.tarefas | research/ferramentas/tarefas.js | c5e9933edffaeedf8b2544732f9abadb97cc6dbaa709bcce7670e9d055d43cf4 | objeto do conserto: fotografiaDeReferencia, validateDeliveryReady, manifestoCodigoOutbox; fotografia do ANTES |  |
+| OP-773 | research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co.md | 1464ee6d7ad15077d6ee5c49626cc9a365f4939d635f439bfa7dcaebf2c68e0d | oportunidade de origem (canonica), com a tabela blob x disco |  |
+| OP-798 | research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad.md | 1e584d9863d200723c7774a5d4f856d00be0ba6fddea127a18cfad31f49f346f | oportunidade de origem, segundo caso (T-066) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/testes/operacao.test.js | alvo de escrita autorizado pela tarefa e instrumento da medicao (teste novo e os testes OP-716, OP-571, OP-482). 405.525 B por `wc -c`; somado ao total do plano (526.128 B) e a tarefas.js (103.143 B) passaria do teto de 1.000.000 B. E lido e editado NO VIVO, por autorizacao expressa da tarefa.md (secao Instrucoes, AUTORIZACAO DE ESCRITA); o sha256 de antes e de depois vai em resultado.md. LIMITE DECLARADO: o bundle nao guarda a fotografia do antes deste arquivo; ela e recuperavel por `git show HEAD:research/testes/operacao.test.js` |
+| research/ferramentas/lease.js | dependencia estatica de research/ferramentas/tarefas.js; nao e objeto do conserto e nao sera editada. Exercitada por execucao (suite), nao por leitura |
+| research/ferramentas/metadata.js | dependencia estatica de research/ferramentas/tarefas.js (parser de front matter); nao e objeto do conserto e nao sera editada |
+| research/ferramentas/montar-contexto.js | dependencia estatica de research/ferramentas/tarefas.js (lerAllowlist) e a ferramenta que produz este bundle; nao e objeto do conserto e nao sera editada |
+| research/ferramentas/papeis.js | dependencia estatica de research/ferramentas/tarefas.js; nao e objeto do conserto e nao sera editada |
+| research/ferramentas/propor.js | dependencia estatica de research/ferramentas/tarefas.js (propostasPendentes); nao e objeto do conserto e nao sera editada |
+| research/ferramentas/revisao-critica.js | dependencia estatica de research/ferramentas/tarefas.js; nao e objeto do conserto e nao sera editada |
+| research/tarefas/T-066/ e research/tarefas/T-092/ (eventos e outbox/codigo) | cadeias vivas, estado `bloqueada`, alvo da medicao (4) da tarefa: sao lidas NO LUGAR, sem escrita, pela funcao exportada e por `git log`/`git ls-tree`/`git cat-file` (so leitura), porque o que se mede e o blob git do commit do evento contra o disco de hoje; uma copia congelada no bundle nao teria o historico git e mediria outra coisa |
+| research/oportunidades/OP-795-*.md | lida na etapa 0 (decisao do planejador: escrever tabelas/instalacao-diff.txt em outbox_opcional antes do build); aplicada no cabecalho deste manifesto; o corpo nao e fonte da execucao |
+| research/oportunidades/OP-692-*.md e OP-786-*.md | chegaram na ordem do despertar por 'cita ferramenta ou artefato desta ordem'; pelos titulos tratam do alvo de DEC-011 e do nome de subator em despertar.js, nao do portao CODIGO_SEM_INTERFACE; fora do escopo |
+| research/oportunidades/OP-577, OP-698, OP-731 | outros defeitos do mesmo portao; a tarefa manda NAO trata-los |
 
 ## Referencias nao resolvidas
 

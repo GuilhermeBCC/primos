@@ -1,20 +1,54 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-01T23:57:53.083Z",
-  "token": "6cd3c742-9e10-47d1-aa4c-f7e710995ff1",
+  "servida_em": "2026-10-02T00:01:08.774Z",
+  "token": "af2e14f2-753c-45e6-a076-b9b3bf95daa2",
   "ordem": {
-    "tarefa": "T-076",
-    "titulo": "T_O/|O| colapsa em 2 formas nas 29, e nao se sabe se colapsa fora delas",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-076",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-119",
+    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-119",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
     "ator": "agente-4",
-    "oportunidades": [],
-    "lease_veredito_token": "9c14f04e-4eef-410e-8ee7-fd883a12fa92",
-    "lease_veredito_expira_em": "2026-10-02T00:57:53.077Z"
+    "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
+      }
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-104",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-204",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-210",
+      "motivo": "montagem em curso por agente-2 desde 2026-10-01T23:59:54.705Z; agente-4 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
+    }
+  ]
 }

@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
+const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, fotografiaDeReferencia, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
 const { despertar, diretorioDaRodada, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -3124,6 +3124,95 @@ test("OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so par
   // A fotografia e gravada no proprio `resultado_entregue` e sobrevive ao round-trip pelo disco.
   assert.equal(entrega.event.payload.outbox_codigo_sha256, `medir.js=${sha256(Buffer.from(semInterface))}`);
   assert.equal(readTask(root, id).events.at(-1).payload.outbox_codigo_sha256, entrega.event.payload.outbox_codigo_sha256);
+});
+
+// OP-773 / OP-798 (T-210): a fotografia de OP-716 e PROSPECTIVA. Cadeia cujo ultimo
+// `resultado_entregue` foi gravado antes dela (casos reais: T-092 evento 000010, T-066 evento
+// 000015) nao tem `outbox_codigo_sha256` em evento nenhum, e a volta por bloqueio caia no portao
+// cheio sobre `.js` que a propria tarefa ja tinha publicado. A referencia passa a ser derivada dos
+// blobs de `outbox/codigo/*.js` no commit git que ACRESCENTOU o arquivo desse evento.
+//
+// Como a fixture chega a um `resultado_entregue` SEM fotografia sem forjar a cadeia: a entrega e
+// feita pela maquina de hoje com `outbox/codigo` AUSENTE -- o escritor omite a chave quando nao ha
+// `.js` (comentario de `outboxCodigoSha256` em tarefas.js), entao o evento nasce sem ela e o hash
+// encadeado e o que `transitionTask` calculou. O `.js` sem interface e escrito DEPOIS do evento e
+// ANTES do commit: o commit que acrescenta o evento carrega o blob, que e o que a cadeia antiga
+// tem no git. O que o proxy NAO reproduz: a ordem evento/arquivo dentro do commit (na cadeia
+// antiga o `.js` existia antes do evento); o portao so compara bytes do disco com o blob, e essa
+// ordem nao entra na comparacao.
+//
+// Ordem das assercoes: a sonda que o conserto abre vem primeiro -- rodado contra `tarefas.js` sem
+// o conserto, o teste cai nela, com CODIGO_SEM_INTERFACE em medir.js. Depois as negativas.
+test("OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-773", dir = path.join(root, id);
+  const git = (...args) => {
+    const r = spawnSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", "-c", "core.hooksPath=.git/sem-ganchos", ...args], { cwd: raiz, encoding: "utf8", windowsHide: true });
+    assert.equal(r.status, 0, `git ${args.join(" ")}: ${r.stderr}`);
+    return r.stdout;
+  };
+  git("init", "-q");
+  await entregar(root, id, "reentrega de cadeia anterior a fotografia", "exec-A", { somenteContexto: true });
+  const js = path.join(dir, "outbox", "codigo", "medir.js");
+  const novo = path.join(dir, "outbox", "codigo", "novo.js");
+  const semInterface = "function medir() { return 1; }\nmedir();\n";
+  const resultado = path.join(dir, "outbox", "resultado.md");
+
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: "exec-A" });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+  const primeira = await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "entrega sem outbox/codigo: o evento nasce sem fotografia" });
+  assert.equal(primeira.event.payload.outbox_codigo_sha256, undefined, "a fixture precisa de um resultado_entregue SEM fotografia");
+  fs.mkdirSync(path.dirname(js), { recursive: true });
+  fs.writeFileSync(js, semInterface);
+  git("add", "-A");
+  git("commit", "-q", "-m", "commit que acrescenta o evento de resultado_entregue e o .js publicado");
+
+  // A volta por BLOQUEIO, como T-092 e T-066.
+  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: "critico-B" });
+  await transitionTask(root, id, "bloqueada", { reason: "rito sem ator elegivel", ator: "critico-B", oportunidade: "OP-773" });
+  await transitionTask(root, id, "contexto_pendente", { reason: "bloqueio caiu", ator: "diretor-D" });
+  await transitionTask(root, id, "montando_contexto", { ator: "exec-A" });
+  await transitionTask(root, id, "contexto_pronto", { ator: "exec-A" });
+  const t2 = await transitionTask(root, id, "reivindicada", { reason: "retomando depois do bloqueio", ator: "exec-A", claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: t2.claimLease.token });
+  fs.writeFileSync(resultado, "resultado da segunda volta");
+  assert.equal(readTask(root, id).events.some((e) => e.payload.outbox_codigo_sha256), false, "nenhum evento da cadeia grava fotografia");
+  const entregarDeNovo = (reason, extra = {}) => transitionTask(root, id, "resultado_entregue", { reason, claimToken: t2.claimLease.token, ator: "exec-A", ...extra });
+
+  // (sonda) `.js` byte-identico ao blob do commit do evento: o portao pula ESTE arquivo.
+  const sonda = await entregarDeNovo("sonda da reentrega byte-identica ao blob do commit", { dryRun: true });
+  assert.equal(sonda.ok, true);
+  assert.equal(fotografiaDeReferencia(readTask(root, id).events, null), `medir.js=${sha256(Buffer.from(semInterface))}`);
+
+  // (negativa 1) `.js` sem interface que NAO estava no commit do evento -- nem solto no disco,
+  // nem acrescentado por um commit posterior: so o commit que acrescentou o evento conta.
+  fs.writeFileSync(novo, "function outro() {}\noutro();\n");
+  await assert.rejects(() => entregarDeNovo("reentrega com .js novo, fora do git"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message));
+  git("add", "-A");
+  git("commit", "-q", "-m", "commit posterior com .js novo");
+  await assert.rejects(() => entregarDeNovo("reentrega com .js novo, de commit posterior"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message));
+  fs.unlinkSync(novo);
+
+  // (negativa 2) `.js` do commit com um byte alterado no disco: o sha256 nao bate, sem isencao.
+  fs.writeFileSync(js, semInterface.replace("return 1", "return 2"));
+  await assert.rejects(() => entregarDeNovo("reentrega com um byte alterado"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message));
+  fs.writeFileSync(js, semInterface);
+
+  // (negativa 3) raiz que nao e repositorio git: falha FECHADA -- referencia vazia e portao cheio,
+  // com o mesmo `.js` byte-identico que a sonda aceitou. O `.git` e afastado e devolvido.
+  fs.renameSync(path.join(raiz, ".git"), path.join(raiz, ".git-afastado"));
+  try {
+    assert.equal(fotografiaDeReferencia(readTask(root, id).events, null), "");
+    await assert.rejects(() => entregarDeNovo("reentrega em raiz sem git"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message));
+  } finally {
+    fs.renameSync(path.join(raiz, ".git-afastado"), path.join(raiz, ".git"));
+  }
+
+  // A reentrega de verdade passa sem reescrever o `.js`, e grava a fotografia de OP-716: a volta
+  // seguinte desta cadeia ja nao depende do git.
+  const entrega = await entregarDeNovo("reentrega depois do bloqueio, .js intocado");
+  assert.equal(readTask(root, id).state.status, "resultado_entregue");
+  assert.equal(hashFile(js), sha256(Buffer.from(semInterface)), "o .js sem interface saiu intocado da reentrega");
+  assert.equal(entrega.event.payload.outbox_codigo_sha256, `medir.js=${sha256(Buffer.from(semInterface))}`);
 });
 
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {

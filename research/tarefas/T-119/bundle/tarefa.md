@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 3
 criterio_de_morte: se a contagem ficar entre 13 e 15 em toda a faixa de piso de 5 a 30, entao o valor `10` nao e um ponto especial e a fragilidade que a secao 7.3 registra nao tem consequencia, e a tarefa **falha** por medir uma sensibilidade que nao existe.
 criado_em: 2026-08-27T04:34:08.011Z
-atualizado_em: 2026-08-27T06:06:10.133Z
+atualizado_em: 2026-10-02T00:01:08.750Z
 ---
 
 # T-119 — varrer o piso de C1 e medir como a contagem de 14 de 25 se move

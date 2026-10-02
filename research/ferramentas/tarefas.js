@@ -8,6 +8,7 @@
 // atualizado_em: 2026-09-24
 "use strict";
 
+const { execFileSync } = require("node:child_process");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -239,7 +240,8 @@ function validateDeliveryReady(directory, id, options = {}) {
   // o portao rodava cheio sobre `.js` que ela mesma ja tinha entregue. Por isso a fotografia
   // passou a ser gravada tambem em `resultado_entregue`, e quem chama passa aqui a do ULTIMO
   // `resultado_entregue` quando nao ha devolucao pendente (`fotografiaDeReferencia`). Primeira
-  // entrega continua sem fotografia; `resultado_entregue` gravado antes de OP-716 tambem.
+  // entrega continua sem fotografia. `resultado_entregue` gravado antes de OP-716 nao a tem no
+  // evento: desde OP-773 (T-210) ela e derivada do git (`fotografiaDoCommitDoEvento`).
   const codigoAnterior = parsePares(options.codigoAnterior);
   const codigo = path.join(directory, "outbox", "codigo");
   if (fs.existsSync(codigo)) {
@@ -370,18 +372,61 @@ function devolucaoPendente(eventos) {
   return null;
 }
 
+// OP-773 / OP-798 (T-210): a fotografia de OP-716 e prospectiva, e cadeia cujo ultimo
+// `resultado_entregue` foi gravado antes dela (T-092 evento 000010, T-066 evento 000015) nao a
+// tem em evento nenhum. A fonte, para ESSE evento e so para ele, sao os blobs de
+// `outbox/codigo/*.js` (nivel raso, como `manifestoCodigoOutbox`) no commit git que ACRESCENTOU
+// o arquivo do evento, no mesmo formato `nome=sha256;...`. Nada aqui isenta: o portao continua
+// comparando o sha256 dos bytes do DISCO com esta referencia, entao `.js` que nao estava naquele
+// commit, ou cujos bytes mudaram depois dele, segue pelo portao cheio.
+//
+// FALHA FECHADA. Sem git, raiz fora de repositorio, evento nao rastreado, mais de um commit
+// acrescentando o mesmo arquivo, commit sem `outbox/codigo`, tempo esgotado ou qualquer erro do
+// subprocesso devolvem "" -- referencia vazia e portao cheio, como antes deste conserto. Nunca
+// excecao nova. Link simbolico e subdiretorio do commit ficam de fora (so blob regular).
+//
+// O sha256 e o do BLOB, sem filtro de checkout. Onde `core.autocrlf`/`eol` converte fim de linha,
+// o disco em CRLF nao bate com o blob em LF e o arquivo NAO e isento: erra para o lado fechado.
+//
+// So chama o git quando ha `.js` no disco: sem arquivo para comparar nao ha o que isentar, e a
+// reentrega comum (sem `outbox/codigo`) nao paga subprocesso. E a unica dependencia de
+// subprocesso deste arquivo; os comandos sao de leitura (`log`, `ls-tree`, `cat-file`).
+function fotografiaDoCommitDoEvento(evento) {
+  try {
+    if (!evento?.file) return "";
+    const directory = path.dirname(path.dirname(evento.file));
+    const codigo = path.join(directory, "outbox", "codigo");
+    if (!fs.existsSync(codigo) || !fs.readdirSync(codigo).some((nome) => nome.endsWith(".js"))) return "";
+    const git = (args) => execFileSync("git", args, { cwd: directory, stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 30_000, maxBuffer: 64 * 1024 * 1024 });
+    const commits = git(["log", "--diff-filter=A", "--format=%H", "--", `eventos/${path.basename(evento.file)}`]).toString("utf8").split(/\r?\n/).filter(Boolean);
+    if (commits.length !== 1 || !/^[0-9a-f]{40,64}$/.test(commits[0])) return "";
+    const prefixo = "outbox/codigo/", pares = [];
+    for (const entrada of git(["ls-tree", "-z", commits[0], "--", prefixo]).toString("utf8").split("\0").filter(Boolean)) {
+      const campos = /^100(?:644|755) blob ([0-9a-f]{40,64})\t([\s\S]+)$/.exec(entrada);
+      if (!campos || !campos[2].startsWith(prefixo)) continue;
+      const nome = campos[2].slice(prefixo.length);
+      if (nome.includes("/") || !nome.endsWith(".js")) continue;
+      pares.push([nome, sha256(git(["cat-file", "blob", campos[1]]))]);
+    }
+    return pares.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([nome, digest]) => `${encodeURIComponent(nome)}=${digest}`).join(";");
+  } catch {
+    return "";
+  }
+}
+
 // OP-716: a fotografia de `outbox/codigo` contra a qual a reentrega e comparada. Com devolucao
 // pendente, e a dela (OP-571, a mais recente). Sem devolucao pendente -- a volta foi por
 // bloqueio ou qualquer outro caminho --, e a do ULTIMO `resultado_entregue`, e so dele: se esse
 // evento nao gravou fotografia (anterior a OP-716), nao se procura outra mais antiga, porque o
-// que esta pinado e o que a tarefa entregou por ultimo. Sem `resultado_entregue` anterior
-// (primeira entrega) devolve vazio e o portao roda cheio.
+// que esta pinado e o que a tarefa entregou por ultimo -- desde OP-773 a referencia desse MESMO
+// evento vem do commit git que o acrescentou (`fotografiaDoCommitDoEvento`), ou fica vazia. Sem
+// `resultado_entregue` anterior (primeira entrega) devolve vazio e o portao roda cheio.
 function fotografiaDeReferencia(eventos, devolucao) {
   if (devolucao?.payload?.outbox_codigo_sha256) return devolucao.payload.outbox_codigo_sha256;
   for (let i = eventos.length - 1; i >= 0; i -= 1) {
     const evento = eventos[i];
     if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === "resultado_entregue") {
-      return evento.payload.outbox_codigo_sha256 || "";
+      return evento.payload.outbox_codigo_sha256 || fotografiaDoCommitDoEvento(evento);
     }
   }
   return "";
@@ -1452,5 +1497,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

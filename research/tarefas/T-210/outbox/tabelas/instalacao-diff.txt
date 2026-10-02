@@ -1,0 +1,203 @@
+diff --git a/research/ferramentas/tarefas.js b/research/ferramentas/tarefas.js
+index 7bf1995b..3fcaf81b 100644
+--- a/research/ferramentas/tarefas.js
++++ b/research/ferramentas/tarefas.js
+@@ -8,6 +8,7 @@
+ // atualizado_em: 2026-09-24
+ "use strict";
+ 
++const { execFileSync } = require("node:child_process");
+ const crypto = require("node:crypto");
+ const fs = require("node:fs");
+ const path = require("node:path");
+@@ -239,7 +240,8 @@ function validateDeliveryReady(directory, id, options = {}) {
+   // o portao rodava cheio sobre `.js` que ela mesma ja tinha entregue. Por isso a fotografia
+   // passou a ser gravada tambem em `resultado_entregue`, e quem chama passa aqui a do ULTIMO
+   // `resultado_entregue` quando nao ha devolucao pendente (`fotografiaDeReferencia`). Primeira
+-  // entrega continua sem fotografia; `resultado_entregue` gravado antes de OP-716 tambem.
++  // entrega continua sem fotografia. `resultado_entregue` gravado antes de OP-716 nao a tem no
++  // evento: desde OP-773 (T-210) ela e derivada do git (`fotografiaDoCommitDoEvento`).
+   const codigoAnterior = parsePares(options.codigoAnterior);
+   const codigo = path.join(directory, "outbox", "codigo");
+   if (fs.existsSync(codigo)) {
+@@ -370,18 +372,61 @@ function devolucaoPendente(eventos) {
+   return null;
+ }
+ 
++// OP-773 / OP-798 (T-210): a fotografia de OP-716 e prospectiva, e cadeia cujo ultimo
++// `resultado_entregue` foi gravado antes dela (T-092 evento 000010, T-066 evento 000015) nao a
++// tem em evento nenhum. A fonte, para ESSE evento e so para ele, sao os blobs de
++// `outbox/codigo/*.js` (nivel raso, como `manifestoCodigoOutbox`) no commit git que ACRESCENTOU
++// o arquivo do evento, no mesmo formato `nome=sha256;...`. Nada aqui isenta: o portao continua
++// comparando o sha256 dos bytes do DISCO com esta referencia, entao `.js` que nao estava naquele
++// commit, ou cujos bytes mudaram depois dele, segue pelo portao cheio.
++//
++// FALHA FECHADA. Sem git, raiz fora de repositorio, evento nao rastreado, mais de um commit
++// acrescentando o mesmo arquivo, commit sem `outbox/codigo`, tempo esgotado ou qualquer erro do
++// subprocesso devolvem "" -- referencia vazia e portao cheio, como antes deste conserto. Nunca
++// excecao nova. Link simbolico e subdiretorio do commit ficam de fora (so blob regular).
++//
++// O sha256 e o do BLOB, sem filtro de checkout. Onde `core.autocrlf`/`eol` converte fim de linha,
++// o disco em CRLF nao bate com o blob em LF e o arquivo NAO e isento: erra para o lado fechado.
++//
++// So chama o git quando ha `.js` no disco: sem arquivo para comparar nao ha o que isentar, e a
++// reentrega comum (sem `outbox/codigo`) nao paga subprocesso. E a unica dependencia de
++// subprocesso deste arquivo; os comandos sao de leitura (`log`, `ls-tree`, `cat-file`).
++function fotografiaDoCommitDoEvento(evento) {
++  try {
++    if (!evento?.file) return "";
++    const directory = path.dirname(path.dirname(evento.file));
++    const codigo = path.join(directory, "outbox", "codigo");
++    if (!fs.existsSync(codigo) || !fs.readdirSync(codigo).some((nome) => nome.endsWith(".js"))) return "";
++    const git = (args) => execFileSync("git", args, { cwd: directory, stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 30_000, maxBuffer: 64 * 1024 * 1024 });
++    const commits = git(["log", "--diff-filter=A", "--format=%H", "--", `eventos/${path.basename(evento.file)}`]).toString("utf8").split(/\r?\n/).filter(Boolean);
++    if (commits.length !== 1 || !/^[0-9a-f]{40,64}$/.test(commits[0])) return "";
++    const prefixo = "outbox/codigo/", pares = [];
++    for (const entrada of git(["ls-tree", "-z", commits[0], "--", prefixo]).toString("utf8").split("\0").filter(Boolean)) {
++      const campos = /^100(?:644|755) blob ([0-9a-f]{40,64})\t([\s\S]+)$/.exec(entrada);
++      if (!campos || !campos[2].startsWith(prefixo)) continue;
++      const nome = campos[2].slice(prefixo.length);
++      if (nome.includes("/") || !nome.endsWith(".js")) continue;
++      pares.push([nome, sha256(git(["cat-file", "blob", campos[1]]))]);
++    }
++    return pares.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([nome, digest]) => `${encodeURIComponent(nome)}=${digest}`).join(";");
++  } catch {
++    return "";
++  }
++}
++
+ // OP-716: a fotografia de `outbox/codigo` contra a qual a reentrega e comparada. Com devolucao
+ // pendente, e a dela (OP-571, a mais recente). Sem devolucao pendente -- a volta foi por
+ // bloqueio ou qualquer outro caminho --, e a do ULTIMO `resultado_entregue`, e so dele: se esse
+ // evento nao gravou fotografia (anterior a OP-716), nao se procura outra mais antiga, porque o
+-// que esta pinado e o que a tarefa entregou por ultimo. Sem `resultado_entregue` anterior
+-// (primeira entrega) devolve vazio e o portao roda cheio.
++// que esta pinado e o que a tarefa entregou por ultimo -- desde OP-773 a referencia desse MESMO
++// evento vem do commit git que o acrescentou (`fotografiaDoCommitDoEvento`), ou fica vazia. Sem
++// `resultado_entregue` anterior (primeira entrega) devolve vazio e o portao roda cheio.
+ function fotografiaDeReferencia(eventos, devolucao) {
+   if (devolucao?.payload?.outbox_codigo_sha256) return devolucao.payload.outbox_codigo_sha256;
+   for (let i = eventos.length - 1; i >= 0; i -= 1) {
+     const evento = eventos[i];
+     if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === "resultado_entregue") {
+-      return evento.payload.outbox_codigo_sha256 || "";
++      return evento.payload.outbox_codigo_sha256 || fotografiaDoCommitDoEvento(evento);
+     }
+   }
+   return "";
+@@ -1452,5 +1497,5 @@ async function main(argv = process.argv.slice(2)) {
+ // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
+ // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
+ // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
+-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
++module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+ if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });
+diff --git a/research/testes/operacao.test.js b/research/testes/operacao.test.js
+index 7caa0950..b032b93b 100644
+--- a/research/testes/operacao.test.js
++++ b/research/testes/operacao.test.js
+@@ -14,7 +14,7 @@ const os = require("node:os");
+ const path = require("node:path");
+ const test = require("node:test");
+ const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
+-const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
++const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, fotografiaDeReferencia, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
+ const { despertar, diretorioDaRodada, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
+ const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
+ const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
+@@ -3126,6 +3126,95 @@ test("OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so par
+   assert.equal(readTask(root, id).events.at(-1).payload.outbox_codigo_sha256, entrega.event.payload.outbox_codigo_sha256);
+ });
+ 
++// OP-773 / OP-798 (T-210): a fotografia de OP-716 e PROSPECTIVA. Cadeia cujo ultimo
++// `resultado_entregue` foi gravado antes dela (casos reais: T-092 evento 000010, T-066 evento
++// 000015) nao tem `outbox_codigo_sha256` em evento nenhum, e a volta por bloqueio caia no portao
++// cheio sobre `.js` que a propria tarefa ja tinha publicado. A referencia passa a ser derivada dos
++// blobs de `outbox/codigo/*.js` no commit git que ACRESCENTOU o arquivo desse evento.
++//
++// Como a fixture chega a um `resultado_entregue` SEM fotografia sem forjar a cadeia: a entrega e
++// feita pela maquina de hoje com `outbox/codigo` AUSENTE -- o escritor omite a chave quando nao ha
++// `.js` (comentario de `outboxCodigoSha256` em tarefas.js), entao o evento nasce sem ela e o hash
++// encadeado e o que `transitionTask` calculou. O `.js` sem interface e escrito DEPOIS do evento e
++// ANTES do commit: o commit que acrescenta o evento carrega o blob, que e o que a cadeia antiga
++// tem no git. O que o proxy NAO reproduz: a ordem evento/arquivo dentro do commit (na cadeia
++// antiga o `.js` existia antes do evento); o portao so compara bytes do disco com o blob, e essa
++// ordem nao entra na comparacao.
++//
++// Ordem das assercoes: a sonda que o conserto abre vem primeiro -- rodado contra `tarefas.js` sem
++// o conserto, o teste cai nela, com CODIGO_SEM_INTERFACE em medir.js. Depois as negativas.
++test("OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele", async (t) => {
++  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-773", dir = path.join(root, id);
++  const git = (...args) => {
++    const r = spawnSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", "-c", "core.hooksPath=.git/sem-ganchos", ...args], { cwd: raiz, encoding: "utf8", windowsHide: true });
++    assert.equal(r.status, 0, `git ${args.join(" ")}: ${r.stderr}`);
++    return r.stdout;
++  };
++  git("init", "-q");
++  await entregar(root, id, "reentrega de cadeia anterior a fotografia", "exec-A", { somenteContexto: true });
++  const js = path.join(dir, "outbox", "codigo", "medir.js");
++  const novo = path.join(dir, "outbox", "codigo", "novo.js");
++  const semInterface = "function medir() { return 1; }\nmedir();\n";
++  const resultado = path.join(dir, "outbox", "resultado.md");
++
++  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: "exec-A" });
++  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
++  const primeira = await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "entrega sem outbox/codigo: o evento nasce sem fotografia" });
++  assert.equal(primeira.event.payload.outbox_codigo_sha256, undefined, "a fixture precisa de um resultado_entregue SEM fotografia");
++  fs.mkdirSync(path.dirname(js), { recursive: true });
++  fs.writeFileSync(js, semInterface);
++  git("add", "-A");
++  git("commit", "-q", "-m", "commit que acrescenta o evento de resultado_entregue e o .js publicado");
++
++  // A volta por BLOQUEIO, como T-092 e T-066.
++  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: "critico-B" });
++  await transitionTask(root, id, "bloqueada", { reason: "rito sem ator elegivel", ator: "critico-B", oportunidade: "OP-773" });
++  await transitionTask(root, id, "contexto_pendente", { reason: "bloqueio caiu", ator: "diretor-D" });
++  await transitionTask(root, id, "montando_contexto", { ator: "exec-A" });
++  await transitionTask(root, id, "contexto_pronto", { ator: "exec-A" });
++  const t2 = await transitionTask(root, id, "reivindicada", { reason: "retomando depois do bloqueio", ator: "exec-A", claimTtlMs: 600_000 });
++  await transitionTask(root, id, "executando", { claimToken: t2.claimLease.token });
++  fs.writeFileSync(resultado, "resultado da segunda volta");
++  assert.equal(readTask(root, id).events.some((e) => e.payload.outbox_codigo_sha256), false, "nenhum evento da cadeia grava fotografia");
++  const entregarDeNovo = (reason, extra = {}) => transitionTask(root, id, "resultado_entregue", { reason, claimToken: t2.claimLease.token, ator: "exec-A", ...extra });
++
++  // (sonda) `.js` byte-identico ao blob do commit do evento: o portao pula ESTE arquivo.
++  const sonda = await entregarDeNovo("sonda da reentrega byte-identica ao blob do commit", { dryRun: true });
++  assert.equal(sonda.ok, true);
++  assert.equal(fotografiaDeReferencia(readTask(root, id).events, null), `medir.js=${sha256(Buffer.from(semInterface))}`);
++
++  // (negativa 1) `.js` sem interface que NAO estava no commit do evento -- nem solto no disco,
++  // nem acrescentado por um commit posterior: so o commit que acrescentou o evento conta.
++  fs.writeFileSync(novo, "function outro() {}\noutro();\n");
++  await assert.rejects(() => entregarDeNovo("reentrega com .js novo, fora do git"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message));
++  git("add", "-A");
++  git("commit", "-q", "-m", "commit posterior com .js novo");
++  await assert.rejects(() => entregarDeNovo("reentrega com .js novo, de commit posterior"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message));
++  fs.unlinkSync(novo);
++
++  // (negativa 2) `.js` do commit com um byte alterado no disco: o sha256 nao bate, sem isencao.
++  fs.writeFileSync(js, semInterface.replace("return 1", "return 2"));
++  await assert.rejects(() => entregarDeNovo("reentrega com um byte alterado"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message));
++  fs.writeFileSync(js, semInterface);
++
++  // (negativa 3) raiz que nao e repositorio git: falha FECHADA -- referencia vazia e portao cheio,
++  // com o mesmo `.js` byte-identico que a sonda aceitou. O `.git` e afastado e devolvido.
++  fs.renameSync(path.join(raiz, ".git"), path.join(raiz, ".git-afastado"));
++  try {
++    assert.equal(fotografiaDeReferencia(readTask(root, id).events, null), "");
++    await assert.rejects(() => entregarDeNovo("reentrega em raiz sem git"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message));
++  } finally {
++    fs.renameSync(path.join(raiz, ".git-afastado"), path.join(raiz, ".git"));
++  }
++
++  // A reentrega de verdade passa sem reescrever o `.js`, e grava a fotografia de OP-716: a volta
++  // seguinte desta cadeia ja nao depende do git.
++  const entrega = await entregarDeNovo("reentrega depois do bloqueio, .js intocado");
++  assert.equal(readTask(root, id).state.status, "resultado_entregue");
++  assert.equal(hashFile(js), sha256(Buffer.from(semInterface)), "o .js sem interface saiu intocado da reentrega");
++  assert.equal(entrega.event.payload.outbox_codigo_sha256, `medir.js=${sha256(Buffer.from(semInterface))}`);
++});
++
+ test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {
+   const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
+   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-recorte-"));

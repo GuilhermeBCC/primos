@@ -11,14 +11,14 @@ atualizado_em: 2026-10-02
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-090 | `research/ferramentas/retrospectiva.js` | o conserto de OP-371 foi entregue como copia e diff na outbox de T-072 e nao esta aplicado: research/ferramentas/retrospectiva.js vivo (sha256sum aa593055) segue com severidade media em gargalo-espera-recente na linha 718 (grep -n), dentro de EMITEM; e o comentario da copia precisa de escopo antes de ir ao vivo (RC-T-072-r2) |
+| — | — | *fila zerada* |
 
-## Fechadas: 89
+## Fechadas: 90
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -113,3 +113,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-087 | resolvida | — |
 | Z-088 | promovida | `OP-795` |
 | Z-089 | promovida | `OP-809` |
+| Z-090 | resolvida | — |

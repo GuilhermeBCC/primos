@@ -1,7 +1,7 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T17:32:16.856Z",
-  "token": "a6e19433-4466-45e5-822d-0d469890b625",
+  "servida_em": "2026-10-02T17:47:23.030Z",
+  "token": "90523a97-58fa-4de8-86c2-aff36626c4b8",
   "ordem": {
     "tarefa": null,
     "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
@@ -13,15 +13,15 @@
     "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
     "itens": [
       {
-        "id": "Z-089",
-        "alvo": "retrospectiva.js",
-        "arquivo": "research/zeladoria/Z-089-o-comentario-de-limiares-janelarecentedias-retrospectiva-js-.md"
+        "id": "Z-090",
+        "alvo": "research/ferramentas/retrospectiva.js",
+        "arquivo": "research/zeladoria/Z-090-o-conserto-de-op-371-foi-entregue-como-copia-e-diff-na-outbo.md"
       }
     ],
     "ator": "agente-3",
-    "lease_zeladoria_token": "e9dad7fd-e4db-43e6-bf46-0a72d57a811b",
-    "lease_zeladoria_expira_em": "2026-10-02T18:32:16.853Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token e9dad7fd-e4db-43e6-bf46-0a72d57a811b"
+    "lease_zeladoria_token": "8031f724-ff2b-4275-9a16-71960a07adbd",
+    "lease_zeladoria_expira_em": "2026-10-02T18:47:23.027Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 8031f724-ff2b-4275-9a16-71960a07adbd"
   },
   "recusadas": []
 }

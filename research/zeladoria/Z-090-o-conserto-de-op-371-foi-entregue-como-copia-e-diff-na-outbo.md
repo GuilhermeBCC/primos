@@ -3,9 +3,10 @@ id: Z-090
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/retrospectiva.js
 origem: T-072 / PROP-T-072 proposta 7 (agente-1), confirmada por agente-2 como revisor-critico
+ator_fechamento: agente-3
 criado_em: 2026-10-02
 atualizado_em: 2026-10-02
 ---

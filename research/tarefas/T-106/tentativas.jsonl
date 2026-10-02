@@ -1,2 +1,3 @@
 {"ator":"agente-3","estado":"bloqueada"}
 {"ator":"agente-1","estado":"bloqueada"}
+{"ator":"agente-3","estado":"montando_contexto","recusa":true}

@@ -1,36 +1,32 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-02T12:37:48.082Z",
-  "token": "47cdc16f-4e96-4338-b1c0-511f05566173",
+  "servida_em": "2026-10-02T12:43:40.241Z",
+  "token": "92af30fa-3226-4b05-aa7c-ce91025bc396",
   "ordem": {
-    "tarefa": "T-092",
-    "titulo": "medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2_ec_detrended.cpp de fato rodou",
+    "tarefa": "T-119",
+    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-092",
+    "pasta": "research/tarefas/T-119",
     "estado_atual": "reivindicada",
-    "proximo_estado": null,
-    "porque": "reivindicada sem transicao registrada apos a lease expirar; pode ser abandono real ou execucao ainda em curso que nao chegou a escrever a outbox (OP-376: ausencia de transicao nao prova ausencia de processo) — confira se ha saida em progresso antes de readquirir com lease.js acquire e comecar do zero",
+    "proximo_estado": "reivindicada",
+    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
     "ator": "agente-4",
     "oportunidades": [
+      {
+        "id": "OP-803",
+        "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
+        "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-786",
         "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
         "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-803",
-        "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
-        "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_token": "a0aea24e-7313-428f-9946-fa68b98e6c22"
   },
-  "recusadas": [
-    {
-      "id": "T-119",
-      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

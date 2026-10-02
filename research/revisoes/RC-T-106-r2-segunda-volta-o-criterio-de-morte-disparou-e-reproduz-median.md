@@ -185,7 +185,8 @@ em 2026-08-24; a sonda `tarefas.js transition --status falhou --por-criterio-de-
 - **`Z-089`** — o comentario de `LIMIARES.janelaRecenteDias` (`retrospectiva.js` linhas 89-98)
   repete "assinatura de lote, nao de amostra curta" sem a rival da taxa. Pedido como
   oportunidade com `--papel-alvo diretor`; `oportunidades.js` roteou para a zeladoria por o
-  titulo nomear ferramenta do fluxo;
+  titulo nomear ferramenta do fluxo. Depois de aberta, foi promovida a `OP-809` por `agente-2`
+  (lido na entrada 2 do `.log.md` de `Z-089` e no campo `op:` do item);
 - **`OP-808`** — criterio de morte que traz rotulo causal junto do gatilho (estrutura da
   secao 13.7 da entrega): `grep -h '^criterio_de_morte:' research/tarefas/*/tarefa.md` casa
   `falha por |falhou por |porque ` em 37 de 172 linhas; candidatas nao lidas uma a uma;

@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md
+criado_em: 2026-10-02
+atualizado_em: 2026-10-02
+---
+
+# Histórico — OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-02 | sistema | T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02) | criacao | achado em T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02): OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082 | 75687e0e1ec8 |

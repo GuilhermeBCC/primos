@@ -1,0 +1,99 @@
+{
+  "tarefa": "T-211",
+  "quando_utc": "2026-10-02T22:44:14.100Z",
+  "node": "v26.7.0",
+  "blob": "7f3d13b21bc59742e64b9cf61d11fdd0bc10106c",
+  "commit_pai": "4dcad5c430476578a5aa6779f8776a7ff8592e62",
+  "caminho_no_commit": "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+  "destino": "research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+  "git": {
+    "git cat-file -t <blob>": "blob",
+    "git rev-parse <commit_pai>:<caminho>": "7f3d13b21bc59742e64b9cf61d11fdd0bc10106c",
+    "git rev-parse 329f324e^ (execFileSync, sem shell)": "4dcad5c430476578a5aa6779f8776a7ff8592e62",
+    "blob_confere_com_caminho_no_commit": true,
+    "pai_confere": true
+  },
+  "blob_perfil": {
+    "bytes": 13510,
+    "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+    "cr": 0,
+    "lf": 337,
+    "naoAscii": 68,
+    "utf8Valido": true,
+    "bom": false
+  },
+  "escrita": "fs.writeFileSync(destino, Buffer, { flag: 'wx' })",
+  "arquivo_gravado": {
+    "bytes": 13510,
+    "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+    "cr": 0,
+    "lf": 337,
+    "naoAscii": 68,
+    "utf8Valido": true,
+    "bom": false,
+    "identico_ao_blob": true
+  },
+  "testemunhas": [
+    {
+      "caminho": "research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "existe": true,
+      "bytes": 13510,
+      "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+      "igual_ao_criterio": true
+    },
+    {
+      "caminho": "research/tarefas/T-090/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "existe": true,
+      "bytes": 13510,
+      "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+      "igual_ao_criterio": true
+    },
+    {
+      "caminho": "research/tarefas/T-093/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "existe": true,
+      "bytes": 13510,
+      "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+      "igual_ao_criterio": true
+    },
+    {
+      "caminho": "research/tarefas/T-096/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "existe": true,
+      "bytes": 13510,
+      "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+      "igual_ao_criterio": true
+    },
+    {
+      "caminho": "research/tarefas/T-097/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "existe": true,
+      "bytes": 13510,
+      "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+      "igual_ao_criterio": true
+    },
+    {
+      "caminho": "research/tarefas/T-104/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "existe": true,
+      "bytes": 13510,
+      "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+      "igual_ao_criterio": true
+    }
+  ],
+  "artefatoOutboxConcluida": {
+    "ferramenta_sha256": "c0b00150502d5113080f4fdd848c130ae8bf08147d6105eb4bd87634da7130a4",
+    "argumento": "research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+    "retorno": {
+      "origin": "research",
+      "file": "C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-211\\outbox\\codigo-recuperado\\m2_ec_logdetrend.cpp",
+      "producerState": "executando",
+      "mutable": true
+    },
+    "controle_negativo": {
+      "argumento": "research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+      "retorno": null
+    }
+  },
+  "veredito": {
+    "criterio_1_arquivo": "nao disparou",
+    "criterio_1_testemunhas": "6 de 6 iguais ao criterio (nao disparou)",
+    "criterio_2": "nao disparou (objeto nao nulo)"
+  }
+}

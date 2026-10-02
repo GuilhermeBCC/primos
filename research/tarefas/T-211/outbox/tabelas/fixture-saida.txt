@@ -1,0 +1,192 @@
+{
+  "tarefa": "T-211",
+  "quando_utc": "2026-10-02T22:44:25.960Z",
+  "node": "v26.7.0",
+  "base": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1",
+  "fora_do_repositorio": true,
+  "ferramenta": {
+    "caminho": "research/ferramentas/montar-contexto.js",
+    "sha256_vivo": "c0b00150502d5113080f4fdd848c130ae8bf08147d6105eb4bd87634da7130a4",
+    "sha256_congelado_no_bundle": "c0b00150502d5113080f4fdd848c130ae8bf08147d6105eb4bd87634da7130a4",
+    "iguais": true
+  },
+  "artefato_de_entrada": {
+    "caminho": "research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+    "bytes": 13510,
+    "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a"
+  },
+  "cenarios": [
+    {
+      "cenario": "positivo-concluida",
+      "raiz": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida",
+      "estado_da_produtora_na_copia": "concluida",
+      "arquivos_copiados_do_bundle": 43,
+      "linhas_de_propriedade_removidas": 635,
+      "linha_acrescentada": "| artefato:T-211:m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | programa recuperado do git por T-211 |  |",
+      "plan": {
+        "comando": "node research/ferramentas/montar-contexto.js plan --task-dir C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida\\research\\tarefas\\T-900 --project-root C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida --ownership C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida\\propriedade-minima.md --outbox resultado.md",
+        "exit": 0,
+        "stderr": "",
+        "files": 35,
+        "unresolvedReferences": [],
+        "exclusions": [
+          {
+            "caminho": "SRC-BRAIN-REGISTRY",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          },
+          {
+            "caminho": "SRC-BRAIN-STATE",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          },
+          {
+            "caminho": "SRC-BRAIN-RETRACTIONS",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          }
+        ]
+      },
+      "build": {
+        "comando": "node research/ferramentas/montar-contexto.js build --task-dir C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida\\research\\tarefas\\T-900 --manifest C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida\\research\\tarefas\\T-900\\manifesto-montagem.md --project-root C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida --ownership C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\positivo-concluida\\propriedade-minima.md",
+        "exit": 0,
+        "stderr": "",
+        "resumo": {
+          "bundleId": "bundle:2849df4b-84ca-411e-80da-cda63c67e296",
+          "totalBytes": 502039,
+          "fontes": 36,
+          "unresolvedReferences": [],
+          "fonte_do_cpp": {
+            "entity": "artefato:T-211:m2_ec_logdetrend.cpp",
+            "path": "research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+            "origin": "research",
+            "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+            "encoding": "utf-8"
+          }
+        },
+        "stdout_nao_json": ""
+      },
+      "arquivo_congelado": {
+        "caminho": "research/tarefas/T-900/bundle/arquivos/research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+        "bytes": 13510,
+        "sha256": "bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a",
+        "igual_ao_criterio": true
+      },
+      "prova_contexto_linhas_com_o_arquivo": [
+        "| artefato:T-211:m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | research | concluida | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | utf-8 | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | 13510 | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | 13510 |  |  |"
+      ]
+    },
+    {
+      "cenario": "N1-executando-sem-origem-estado",
+      "raiz": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado",
+      "estado_da_produtora_na_copia": "executando",
+      "arquivos_copiados_do_bundle": 43,
+      "linhas_de_propriedade_removidas": 635,
+      "linha_acrescentada": "| artefato:T-211:m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | programa recuperado do git por T-211 |  |",
+      "plan": {
+        "comando": "node research/ferramentas/montar-contexto.js plan --task-dir C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado\\research\\tarefas\\T-900 --project-root C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado --ownership C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado\\propriedade-minima.md --outbox resultado.md",
+        "exit": 0,
+        "stderr": "",
+        "files": 35,
+        "unresolvedReferences": [],
+        "exclusions": [
+          {
+            "caminho": "SRC-BRAIN-REGISTRY",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          },
+          {
+            "caminho": "SRC-BRAIN-STATE",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          },
+          {
+            "caminho": "SRC-BRAIN-RETRACTIONS",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          }
+        ]
+      },
+      "build": {
+        "comando": "node research/ferramentas/montar-contexto.js build --task-dir C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado\\research\\tarefas\\T-900 --manifest C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado\\research\\tarefas\\T-900\\manifesto-montagem.md --project-root C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado --ownership C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N1-executando-sem-origem-estado\\propriedade-minima.md",
+        "exit": 0,
+        "stderr": "",
+        "resumo": {
+          "bundleId": "bundle:2fbeacf1-5a1a-4103-a15e-b1b0ced580ba",
+          "totalBytes": 488529,
+          "fontes": 35,
+          "unresolvedReferences": [
+            {
+              "referencia": "artefato:T-211:m2_ec_logdetrend.cpp",
+              "motivo": "outbox mutavel em executando; declare origem_estado=executando na linha do arquivo para congelar conscientemente"
+            }
+          ],
+          "fonte_do_cpp": null
+        },
+        "stdout_nao_json": ""
+      },
+      "arquivo_congelado": {
+        "caminho": "research/tarefas/T-900/bundle/arquivos/research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+        "existe": false
+      },
+      "prova_contexto_linhas_com_o_arquivo": [
+        "| research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | origem_estado ausente; atual executando |",
+        "| artefato:T-211:m2_ec_logdetrend.cpp | outbox mutavel em executando; declare origem_estado=executando na linha do arquivo para congelar conscientemente |"
+      ]
+    },
+    {
+      "cenario": "N2-copia-sob-bundle-de-outra-tarefa",
+      "raiz": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa",
+      "estado_da_produtora_na_copia": "concluida",
+      "arquivos_copiados_do_bundle": 43,
+      "linhas_de_propriedade_removidas": 635,
+      "linha_acrescentada": "| artefato:T-087:m2_ec_logdetrend.cpp | research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | copia congelada em bundle alheio |  |",
+      "plan": {
+        "comando": "node research/ferramentas/montar-contexto.js plan --task-dir C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa\\research\\tarefas\\T-900 --project-root C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa --ownership C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa\\propriedade-minima.md --outbox resultado.md",
+        "exit": 0,
+        "stderr": "",
+        "files": 35,
+        "unresolvedReferences": [],
+        "exclusions": [
+          {
+            "caminho": "SRC-BRAIN-REGISTRY",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          },
+          {
+            "caminho": "SRC-BRAIN-STATE",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          },
+          {
+            "caminho": "SRC-BRAIN-RETRACTIONS",
+            "motivo": "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)"
+          }
+        ]
+      },
+      "build": {
+        "comando": "node research/ferramentas/montar-contexto.js build --task-dir C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa\\research\\tarefas\\T-900 --manifest C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa\\research\\tarefas\\T-900\\manifesto-montagem.md --project-root C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa --ownership C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\05aca8aa-550c-426d-9c3d-de230543c3d7\\scratchpad\\agente-2-T-211\\fixture-1\\N2-copia-sob-bundle-de-outra-tarefa\\propriedade-minima.md",
+        "exit": 0,
+        "stderr": "",
+        "resumo": {
+          "bundleId": "bundle:ea570fd3-cab7-40e4-b359-414f97b3d3ca",
+          "totalBytes": 488575,
+          "fontes": 35,
+          "unresolvedReferences": [
+            {
+              "referencia": "artefato:T-087:m2_ec_logdetrend.cpp",
+              "motivo": "entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp"
+            }
+          ],
+          "fonte_do_cpp": null
+        },
+        "stdout_nao_json": ""
+      },
+      "arquivo_congelado": {
+        "caminho": "research/tarefas/T-900/bundle/arquivos/research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+        "existe": false
+      },
+      "prova_contexto_linhas_com_o_arquivo": [
+        "| research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp | propriedade nao resolvida |",
+        "| artefato:T-087:m2_ec_logdetrend.cpp | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: research/tarefas/T-087/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp |"
+      ]
+    }
+  ],
+  "veredito": {
+    "criterio_3": "nao disparou: build congelou o arquivo com o sha256 do criterio e unresolvedReferences []",
+    "controle_N1": "recusou, como pre-registrado",
+    "controle_N2": "recusou, como pre-registrado"
+  }
+}

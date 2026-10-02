@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 814.
+Total: 815.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,6 +28,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-814 | `registro` | aberta | — | T-082 (proposta 3 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q]] |
 | OP-815 | `pesquisa` | aberta | — | T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-]] |
 | OP-816 | `defeito` | aberta | — | T-082, parecer de merito de agente-4 | 2026-10-02 | [[research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re]] |
+| OP-817 | `registro` | aberta | — | T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02) | 2026-10-02 | [[research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au]] |
 
 ## Aceitas
 

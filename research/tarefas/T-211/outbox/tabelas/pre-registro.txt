@@ -1,0 +1,35 @@
+T-211 - pre-registro (papel agente-cientifico secao 2), escrito por agente-2 ANTES de rodar
+outbox/codigo/extrair.js e outbox/codigo/fixture-build.js. Autoria intelectual: Guilherme Farias Lima.
+
+Hipotese (do contrato, nao deste executor): se os bytes do blob git
+7f3d13b21bc59742e64b9cf61d11fdd0bc10106c forem gravados sem shell em
+outbox/codigo-recuperado/m2_ec_logdetrend.cpp, entao `montar-contexto.js build` congela esse
+arquivo, com o mesmo sha256, a partir da outbox de uma tarefa `concluida`, porque
+`resolveSources` consulta `artefatoOutboxConcluida` para caminho sob research/tarefas/T-NNN/outbox/
+e `textFile` so normaliza fim de linha em .txt/.csv/.tsv/.json (leitura do codigo congelado no
+bundle, nao medicao).
+
+Predicao: (a) [hipotese] arquivo gravado com 13510 bytes (valor do criterio de morte) e sha256 bcedb551...; seis de seis testemunhas
+iguais; (b) `artefatoOutboxConcluida` sobre o caminho real devolve objeto com `mutable: true` e
+`producerState: executando`; (c) na fixture, `plan` e `build` saem com exit 0, o caminho da outbox
+aparece em `sources`, `unresolvedReferences` e [] e o arquivo congelado tem sha256 bcedb551....
+
+Criterio de sucesso: (a), (b) e (c) como acima, lidos da saida dos dois scripts.
+
+Criterio de morte: os quatro itens do `criterio_de_morte` da tarefa, sem alteracao. Uma tentativa
+de extracao (o destino e gravado com flag `wx`). Fixture que nao monte por razao alheia ao
+caminho da outbox (ex.: manifesto de propriedade minimo recusado) NAO e morte: conserta-se a
+fixture e declara-se a diferenca; se nao couber no ciclo, declara-se `build` NAO MEDIDO.
+
+Controles negativos pre-registrados (o instrumento tem de saber dizer nao):
+  N1. produtora em `executando`, linha sem `origem_estado` -> esperado: caminho em
+      `unresolvedReferences` com 'declare origem_estado=executando', fora de `sources`.
+  N2. linha citando a copia sob bundle/arquivos/legacy/ de outra tarefa (o caso que a etapa 0 de
+      T-089 recusou) -> esperado: referencia nao resolvida, fora de `sources`.
+  N3. `artefatoOutboxConcluida` sobre uma testemunha (caminho sob bundle/) -> esperado: null.
+Se um controle negativo for aceito, o positivo de (c) nao sustenta nada e isso e reportado.
+
+Rigor pretendido: R1 (verificacao computacional de artefato; nao e resultado cientifico).
+O que NAO sera medido: `build` no repositorio real com a tarefa de fato `concluida` (so existe
+depois do rito); a etapa 0 de T-089 e de T-104; o conteudo cientifico do programa (nao e
+compilado nem executado).

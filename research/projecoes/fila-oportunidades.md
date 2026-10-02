@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 809.
+Total: 810.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -36,6 +36,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-809 | `defeito` | aberta | — | Z-089 (zeladoria), nascido de T-106 / RC-T-106-r2 achado 1 | 2026-10-02 | [[research/oportunidades/OP-809-a-causa-lote-nao-taxa-da-queda-de-w-0-5d-e-w-1d-esta-escrita]] |
 | OP-810 | `registro` | aberta | — | T-072 / PROP-T-072 proposta 6 (agente-1), confirmada por agente-2 como revisor-critico | 2026-10-02 | [[research/oportunidades/OP-810-fato-para-o-criterio-de-morte-de-op-408-remontado-o-bundle-d]] |
 | OP-811 | `registro` | aberta | — | T-072 / RC-T-072-r2 achado 1 (agente-2, revisor-critico) | 2026-10-02 | [[research/oportunidades/OP-811-o-achado-gargalo-espera-recente-disparou-em-15-das-32-projec]] |
+| OP-812 | `defeito` | aberta | — | despertar agente-4 2026-10-02, T-072 (porta PROPOSTAS_PENDENTES) | 2026-10-02 | [[research/oportunidades/OP-812-o-vinculo-reserva-pendente-de-despertar-js-prende-o-ator-a-t]] |
 
 ## Aceitas
 

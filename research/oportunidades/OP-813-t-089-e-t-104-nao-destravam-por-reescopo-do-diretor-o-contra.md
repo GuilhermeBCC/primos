@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: encerrada
 origem: T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576)
 papel_alvo: planejador
 criado_em: 2026-10-02

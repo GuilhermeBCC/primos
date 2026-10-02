@@ -38,6 +38,8 @@ const CONTROLE = '3c7686f1d4b699bd329472a8b1f698577a225dc8';
 const ARVORE_CONTROLE = 'bddbe2c57c62f2435ab87ddd96828e3a8ed220a1';
 const PROPRIEDADE = 'research/migracao/propriedade.md';
 const N_AMOSTRA = 25;
+// Scanner CONGELADO no bundle (fonte de hoje de preparar-linhagem.js), usado so na secao [10], exploratoria.
+const SCANNER = path.join(BUNDLE, 'ferramentas', 'preparar-linhagem.js');
 
 // ---------- regras (adendo A2..A8) ----------
 const RE_DECLARA = /^> - \*\*o original declara:\*\*\s*(.*)$/;
@@ -283,6 +285,9 @@ function main() {
   out(`[1] tabela A6: ${Object.keys(MAPA_TIPO).length} linhas; ${mapaOk} com origem em documentos.md e imagem em enunciados.md`);
   if (mapaOk !== Object.keys(MAPA_TIPO).length) { out('ABORTA: a tabela A6 cita valor fora do vocabulario congelado.'); process.exit(1); }
 
+  const { transcrever } = require(SCANNER);
+  out(`[1] scanner congelado para a secao [10]: sha256 (LF) de bundle/arquivos/research/ferramentas/preparar-linhagem.js = ${sha256(paraLF(fs.readFileSync(SCANNER)))}`);
+
   // 2. leitura dos blobs
   const entPorDestino = new Map(validadas.map((p) => [p.destino, p.entidade]));
   const docs = [];
@@ -299,10 +304,13 @@ function main() {
     const tipo = p.fm.tipo_documento || '';
     const tipoEnu = MAPA_TIPO[tipo] || '';
     const px = proxyProsa(p.corpo);
+    const achados = transcrever(p.corpo.join('\n'));
+    const rescanValor = achados.length ? achados.map((d) => `*"${d}"*`).join(' · ') : 'nada sobre status ou rigor';
+    const rs = sinais(rescanValor);
     docs.push({
       destino: d, entidade: entPorDestino.get(d), id: p.fm.id || '', tipo, tipoNoVocab: docVocab.includes(tipo), tipoEnu,
       eixoTipo: Boolean(tipoEnu), nDecl: p.declaradas.length, declNoBloco: p.declaradasNoBloco, valor, s, temBloco: p.temBloco,
-      bytes: b.length, corpoLinhas: p.corpo.length, px,
+      bytes: b.length, corpoLinhas: p.corpo.length, px, rescanN: achados.length, rescanValor, rs,
       controleExiste: Boolean(bc), controleTemBloco: pc ? pc.temBloco : null,
       linhaIgualControle: pc ? JSON.stringify(pc.declaradas) === JSON.stringify(p.declaradas) : null,
       valorControle: pc && pc.declaradas.length ? pc.declaradas[0] : null,
@@ -483,19 +491,38 @@ function main() {
   for (const [nome, f] of faixas) { const n = c(f); somaF += n; out(`[8]   ${nome}: ${n}  (${pct(n, com.length)} %)`); }
   out(`[8]   soma das faixas: ${somaF}`);
 
+  // 10. EXPLORATORIA — definida DEPOIS de ver a saida da amostra (linhas [7p] 15, 19 e 20). NAO muda veredito.
+  out('');
+  out('[10] MEDICAO EXPLORATORIA, NAO PRE-REGISTRADA (definida depois de ver [7p]): o scanner congelado de hoje, rodado sobre o corpo verbatim, reescreveria a linha declarada?');
+  const mesmo = (x) => x.rescanValor === x.valor;
+  out(`[10]   linha que o scanner de hoje produziria == linha gravada no cabecalho: ${c(mesmo)} de ${com.length}; diferente: ${c((x) => !mesmo(x))}`);
+  out(`[10]   cabecalho da classe nada em que o scanner de hoje acha >=1 declaracao no corpo: ${c((x) => x.s.classe === 'nada' && x.rescanN > 0)} de ${nCl.nada}`);
+  out(`[10]   cabecalho nao nulo em que o scanner de hoje nao acha nada: ${c((x) => x.s.classe !== 'nada' && x.rescanN === 0)}`);
+  out('[10]   matriz classe do cabecalho gravado (linhas) x classe da linha que o scanner de hoje produziria (colunas: ' + classes.join(', ') + ')');
+  for (const k of classes) out(`[10]     ${k.padEnd(12)} ${classes.map((q) => String(c((x) => x.s.classe === k && x.rs.classe === q)).padStart(4)).join(' ')}`);
+  out(`[10]   classes sob o scanner de hoje: ${classes.map((k) => `${k}=${c((x) => x.rs.classe === k)}`).join(', ')}`);
+  const rR = (x) => x.rs.eixoRigorLiteral, rL = (x) => x.rs.eixoEstadoLista, rM = (x) => x.rs.eixoEstadoMapeia;
+  out(`[10]   eixos sob o scanner de hoje: rigor literal=${c(rR)} (estrito ${c((x) => x.rs.eixoRigorEstrito)}); E_LISTA=${c(rL)}; E_MAPEIA=${c(rM)}; E_AMPLO=${c((x) => x.rs.estadoAmplo)}; tipo=${c(eT)} (o eixo tipo nao depende do scanner)`);
+  out(`[10]   pares e conjuncoes sob o scanner de hoje: rigor&E_LISTA=${c((x) => rR(x) && rL(x))}; rigor&E_AMPLO=${c((x) => rR(x) && x.rs.estadoAmplo)}; rigor&tipo=${c((x) => rR(x) && eT(x))}; E_LISTA&tipo=${c((x) => rL(x) && eT(x))}; rigor&E_MAPEIA&tipo=${c((x) => rR(x) && rM(x) && eT(x))}; rigor&E_LISTA&tipo=${c((x) => rR(x) && rL(x) && eT(x))}`);
+  out(`[10]   na amostra de 25: linha diferente da gravada: ${a((x) => !mesmo(x))}; classe nada com declaracao achada hoje: ${a((x) => x.s.classe === 'nada' && x.rescanN > 0)}; rigor literal sob o scanner de hoje: ${a(rR)}`);
+  out('[10]   extrato: documentos de cabecalho nada com token R0-R4 na linha que o scanner de hoje produziria');
+  for (const x of com.filter((y) => y.s.classe === 'nada' && rR(y))) out(`        ${x.destino} :: tipo=${x.tipo} :: ${x.rescanValor.slice(0, 220)}`);
+  out('[10]   extrato: documentos que passariam em rigor literal E em tipo sob o scanner de hoje');
+  for (const x of com.filter((y) => rR(y) && eT(y))) out(`        ${x.destino} :: ${x.tipo} -> ${x.tipoEnu} :: ${x.rescanValor.slice(0, 220)}`);
+
   // 9. CSVs
   const b01 = (v) => (v ? 1 : 0);
   const cab = ['indice_ordenado', 'destino', 'entidade', 'id', 'tipo_documento', 'tipo_no_vocabulario', 'n_linhas_declaradas', 'linha_declarada',
     'classe', 'marcador_status', 'status_vazio', 'niveis_rigor', 'marcador_rigor', 'palavras_lista', 'palavras_lista_estendida',
     'eixo_rigor_literal', 'eixo_rigor_estrito', 'eixo_estado_lista', 'eixo_estado_mapeia', 'estado_amplo', 'tipo_enunciado_A6', 'eixo_tipo',
-    'conj_primaria', 'conj_generosa', 'tem_bloco', 'linha_igual_controle', 'corpo_linhas', 'proxy_linhas', 'proxy_primeira_n', 'proxy_primeira', 'na_amostra', 'bytes_blob'];
+    'conj_primaria', 'conj_generosa', 'tem_bloco', 'linha_igual_controle', 'corpo_linhas', 'proxy_linhas', 'proxy_primeira_n', 'proxy_primeira', 'na_amostra', 'bytes_blob', 'rescan_n', 'rescan_classe', 'rescan_niveis_rigor', 'rescan_linha'];
   const linhasCsv = [cab.join(';')];
   vivos.forEach((x, i) => {
     const s = x.s || {};
     linhasCsv.push([i, x.destino, x.entidade, x.id, x.tipo, b01(x.tipoNoVocab), x.nDecl, x.valor, s.classe || 'SEM_LINHA', b01(s.marcadorStatus), b01(s.statusVazio),
       (s.niveis || []).join('+'), b01(s.marcadorRigor), (s.lista || []).join('+'), (s.estendida || []).join('+'), b01(s.eixoRigorLiteral), b01(s.eixoRigorEstrito),
       b01(s.eixoEstadoLista), b01(s.eixoEstadoMapeia), b01(s.estadoAmplo), x.tipoEnu, b01(x.eixoTipo), b01(x.s && conjP(x)), b01(x.s && conjG(x)), b01(x.temBloco),
-      b01(x.linhaIgualControle), x.corpoLinhas, x.px.n, x.px.primeiraN, x.px.primeira, b01(amostra.includes(x.destino)), x.bytes].map(csv).join(';'));
+      b01(x.linhaIgualControle), x.corpoLinhas, x.px.n, x.px.primeiraN, x.px.primeira, b01(amostra.includes(x.destino)), x.bytes, x.rescanN, x.rs.classe, x.rs.niveis.join('+'), x.rescanValor].map(csv).join(';'));
   });
   gravar('censo-374.csv', `${linhasCsv.join('\n')}\n`);
   const cabA = ['i', 'indice_ordenado', 'destino', 'entidade', 'id', 'tipo_documento', 'linha_declarada', 'classe', 'eixo_rigor_literal', 'eixo_estado_lista',

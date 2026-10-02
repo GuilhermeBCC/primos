@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02
 criado_em: 2026-10-02
 atualizado_em: 2026-10-02
@@ -49,5 +49,11 @@ Morre se a execução com o oráculo ligado em `p <= 10^7` não terminar em 4 ho
 `grep -l "Fase 4|mu_oraculo" research/oportunidades/OP-*.md` (sem `.log.md`) em 2026-10-02 devolveu `OP-414`, `OP-436`, `OP-723` e `OP-724`; nenhuma propõe medir a Fase 4 em `10^7`. `OP-436` (encerrada) mediu o tempo do instrumento congelado e não o do sem oráculo. A proposta nº 6 de `research/tarefas/T-092/outbox/propostas.md` propunha esta medição com teto `ORA_MAX` e foi recusada em 2026-08-26 por `OP-378` (congelamento de pesquisa nova), hoje `encerrada` (`grep -m1 '^estado:'`). Limite: busca por dois literais.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`.** Encaminhada para `T-213`.
+
+O dono pode reverter. Classe 3 (pesquisa com artefato pronto). A regra do vazio não está em vigor (`regraDoVazio()` de `retrospectiva.js` -> pulsos de 2026-09-03 com 0 e 2026-09-07 com 1 hipótese testada).
+
+Seis perguntas: (1) vivo — a evidência é extrapolação (`26,6 s x 85,7`), não mede `10^7` com oráculo; nem o sucesso nem a morte estão dados; (2) morte: o *4 horas* da OP foi reescrito como **tempo de parede de um único processo**, com carga da máquina registrada, e sem o mecanismo (*a lei subestima*) dentro do gatilho — regra da seção 5 do papel; acrescentei dois controles de instrumento (reproduzir `10^6` e não divergir de `saida_10e7.txt` fora da Fase 4), porque sem eles um tempo curto poderia vir de instrumento diferente; (3) fontes em outbox de `T-091` e `T-092`, as duas `concluida`, `sha256sum` conferido hoje; (4) `OP-436` (encerrada) e a proposta nº 6 de `T-092` são vizinhas, segundo a busca da própria OP — não reli; (5) comando nomeado; (6) cabe, com teto de 4 h. **Sem modelo nulo:** não há limiar de vacuidade a declarar. Limite: a tarefa mede a Fase 4; subir `RES-T-092` de R2 não é dela.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

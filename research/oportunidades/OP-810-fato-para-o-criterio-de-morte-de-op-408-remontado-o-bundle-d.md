@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-072 / PROP-T-072 proposta 6 (agente-1), confirmada por agente-2 como revisor-critico
 papel_alvo: curador
 criado_em: 2026-10-02
@@ -70,5 +70,9 @@ ato.
 lista `OP-408` e `OP-371` como as duas vivas ligadas a tarefa; nenhuma registra a medicao pos-remontagem.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Tipo `registro`, e o ato pedido é decisão sobre o que `OP-408` ainda viraria de trabalho — isso é do planejador, e foi feito: nota datada na seção Decisão de `OP-408`, com os quatro comandos reproduzidos. Resultado: pela letra o critério de morte de `OP-408` disparou, a saída cara não vira tarefa, a barata já está cumprida por `T-072` `concluida`. O critério de morte **desta** OP não disparou: `grep -m1 '^estado:'` em `OP-408` -> `aceita`. Não há tarefa a criar. Sobra o encerramento formal de `OP-408` e desta, por quem encerra (`curador`, `papel_alvo`), apontando aquela nota.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

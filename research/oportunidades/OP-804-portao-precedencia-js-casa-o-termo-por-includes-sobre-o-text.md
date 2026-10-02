@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02
 papel_alvo: agente-cientifico
 criado_em: 2026-10-02
@@ -39,5 +39,11 @@ Do executor, sem alteração: morre se, com fronteira de token na comparação (
 `grep -l "portao-precedencia" research/oportunidades/*.md` (sem os `.log.md`) devolveu 6 arquivos em 2026-10-02: `OP-377` (encerrada), `OP-606` (recusada), `OP-611` (aceita), `OP-612` (encerrada), `OP-662` (aceita), `OP-747` (recusada); pelo título, nenhum trata de fronteira de token nesta ferramenta. `grep -l "fronteira de token" research/oportunidades/*.md` devolveu só este arquivo. `OP-588`, que o executor cita como mesma anatomia em `motor.py`, está `encerrada` (`grep -m1 '^estado:'`) e é outra superfície. Limite: a busca foi por esses dois literais; os corpos não foram relidos.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`.** Encaminhada para `T-214`.
+
+O dono pode reverter. Reproduzido pelo planejador em 2026-10-02 com o comando da própria OP: `"efetiva": "max p"`, `total_hits: 1`, linha 157, controle `passou: true`.
+
+Seis perguntas: (1) vivo — ninguém mediu se a fronteira de token perde hit legítimo; é exatamente o que a tarefa decide; (2) morte herdada da OP e conferida no escopo: a OP descreve um conserto e a tarefa **faz** o conserto, então o sinal não inverte; acrescentei *não instale* como consequência e um item para pontuação colada ao termo, que a OP não previa; (3) ferramenta e cópia congelada existem; (4) `OP-611` e `OP-662` (`aceita`) são do mesmo portão e outro objeto, pelos títulos que a OP leu; (5) conserto nomeado, duas linhas; (6) cabe. Papel `zelador` com escrita autorizada em dois arquivos vivos, no molde de `T-209`/`T-210` (`grep -h '^papel:'` nas duas -> `zelador`). Quórum de nível 3 não se aplica pela contagem de âncoras (0 para este arquivo), a reconferir pelo executor.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

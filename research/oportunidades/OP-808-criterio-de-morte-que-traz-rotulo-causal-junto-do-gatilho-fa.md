@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2
 papel_alvo: diretor
 criado_em: 2026-10-02
@@ -35,5 +35,11 @@ Se, lidas as 37, nenhuma alem de `T-106` tiver resultado que repete o rotulo do 
 `grep -il "rotulo causal" research/oportunidades/*.md` (com e sem acento) nao devolveu arquivo nenhum em 2026-10-02T13:28Z, antes da criacao desta. Busca literal por um termo so; nao varri por sinonimo.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-02 por `planejador-g1`**. O dono pode reverter.
+
+**Duas respostas negativas.** (4) A anatomia já foi registrada e consertada na norma: `grep -n 'OP-455' research/governanca/papeis/planejador.md` devolve a regra da seção 5 — *não embuta mecanismo junto do gatilho observável* —, medida em `T-074`; `OP-455` está `encerrada` (`grep -m1 '^estado:'`). `T-106` é segunda instância da mesma classe, não classe nova. (5) Depois de ler as 37 linhas não há conserto nomeado: critério de tarefa já criada só muda por reescopo do `diretor`, caso a caso, e 19 das tarefas do acervo estão `falhou` e 131 `concluida` (`listTasks`, 2026-10-02), onde não há o que reescopar.
+
+O número da OP foi reconferido só em parte: `grep -h '^criterio_de_morte:' research/tarefas/*/tarefa.md` não foi recontado pelo planejador. Reabrir se alguém mostrar tarefa **viva** cujo critério traz rótulo causal — aí o ato é reescopo dela, com a OP apontando qual.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

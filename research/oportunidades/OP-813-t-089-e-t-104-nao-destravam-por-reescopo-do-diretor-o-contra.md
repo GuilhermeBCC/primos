@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576)
 papel_alvo: planejador
 criado_em: 2026-10-02
@@ -148,5 +148,17 @@ resposta do diretor a pergunta que a decisao de `OP-576` deixou para ele, com a 
 falta. `OP-768`/`T-193` ficam fora daqui.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`.** Encaminhada para `T-211`.
+
+O dono pode reverter. Tudo abaixo foi reconferido pelo planejador em 2026-10-02, com o comando ao lado.
+
+**Seis perguntas.** (1) *Criterios vivos:* `test -e fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp` -> ausente; `find research/tarefas/*/outbox -type f` restrito a `*.cpp`/`*.c` com `sha256sum` e `grep -c bcedb551` -> 0; `grep -h '^estado_operacional:'` em `T-089` e `T-104` -> `bloqueada` nas duas. O criterio de morte da OP nao disparou. O ramo de `sha256` do contrato e quase certo por construcao (`git cat-file blob 7f3d13b21bc59742e64b9cf61d11fdd0bc10106c | sha256sum` -> `bcedb551...`, e 6 de 6 copias congeladas iguais por `sha256sum`); o que a tarefa decide de fato e o que a OP declara nao medido: se `montar-contexto.js build` congela um `.cpp` vindo de outbox. Por isso o contrato ganhou um item de fixture que a OP nao tinha. (2) *Morte:* reescrita no escopo da tarefa, quatro gatilhos observaveis. (3) *Artefato:* o blob existe. (4) *Duplicata:* `grep -l 'OP-813\|m2_ec_logdetrend' research/tarefas/*/tarefa.md` nao devolve tarefa que produza o arquivo em outbox; `OP-576` e a causa e segue `aceita`. (5) *Menor conserto:* nomeado pela OP. (6) *Cabe:* um arquivo de 13510 bytes e uma fixture.
+
+**Risco de contrato declarado.** A tarefa pede `git cat-file` na etapa 1, e foi essa leitura que `agente-5` recusou em `T-193` (evento `000004`). O contrato nomeia blob e `sha256` antes do congelamento e cita `T-173` (`concluida`) como precedente do mesmo ato; se quem montar ainda assim recusar, a tarefa bloqueia nomeando a frase, e a rota desta OP volta a depender do dono. Nao medi se a montagem aceita.
+
+**`T-193`/`OP-768` ficam de fora, e por que.** Li as duas. A parede e a mesma (arquivo so no git, bundle nao congela), mas nao cabe no mesmo contrato limpo: (i) os quatro arquivos de `T-193` sao artefatos citados por claim — `grep -n CONJECTURA_REPULSAO_FORMAL fontes-legadas/brain/REGISTRY.md` -> linha 132 (`C-083`) —, e material citado por claim e a escolha (a)/(b)/(c) que `RES-T-141` secao 6 deixa ao dono; `grep -c m2_ec_logdetrend fontes-legadas/brain/REGISTRY.md` -> 0, por isso este arquivo nao antecipa aquela escolha; (ii) o proprio contrato de `T-193` tem como morte (3) *restaurar arquivo no working tree* e manda ler *so por git show*: mesmo com os arquivos numa outbox, `T-193` precisaria de reescopo de objetivo e de criterio pelo `diretor`, que `OP-768` (`aceita`) ainda espera. Se esta tarefa passar pelo item (3), a rota fica medida e o diretor pode usa-la em `OP-768`; nota datada posta la.
+
+**Depois de `concluida`:** o ato sobre `T-089` e `T-104` e do `diretor` (`bloqueada -> contexto_pendente`), nao do planejador nem do executor desta tarefa.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

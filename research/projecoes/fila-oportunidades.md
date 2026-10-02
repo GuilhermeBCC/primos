@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 811.
+Total: 814.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -25,19 +25,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-692 | `pesquisa` | aberta | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
-| OP-800 | `defeito` | aberta | — | T-210 (agente-2, executor; resultado.md secao 7) | 2026-10-01 | [[research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-]] |
-| OP-801 | `defeito` | aberta | — | T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9) | 2026-10-01 | [[research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot]] |
-| OP-802 | `defeito` | aberta | — | rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta | 2026-10-01 | [[research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin]] |
-| OP-804 | `defeito` | aberta | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
-| OP-805 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
-| OP-806 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos]] |
-| OP-807 | `registro` | aberta | — | T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3 | 2026-10-02 | [[research/oportunidades/OP-807-res-t-092-chega-ao-rito-com-tres-frases-que-rc-t-092-r2-marc]] |
-| OP-808 | `defeito` | aberta | — | T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2 | 2026-10-02 | [[research/oportunidades/OP-808-criterio-de-morte-que-traz-rotulo-causal-junto-do-gatilho-fa]] |
-| OP-809 | `defeito` | aberta | — | Z-089 (zeladoria), nascido de T-106 / RC-T-106-r2 achado 1 | 2026-10-02 | [[research/oportunidades/OP-809-a-causa-lote-nao-taxa-da-queda-de-w-0-5d-e-w-1d-esta-escrita]] |
-| OP-810 | `registro` | aberta | — | T-072 / PROP-T-072 proposta 6 (agente-1), confirmada por agente-2 como revisor-critico | 2026-10-02 | [[research/oportunidades/OP-810-fato-para-o-criterio-de-morte-de-op-408-remontado-o-bundle-d]] |
-| OP-811 | `registro` | aberta | — | T-072 / RC-T-072-r2 achado 1 (agente-2, revisor-critico) | 2026-10-02 | [[research/oportunidades/OP-811-o-achado-gargalo-espera-recente-disparou-em-15-das-32-projec]] |
-| OP-812 | `defeito` | aberta | — | despertar agente-4 2026-10-02, T-072 (porta PROPOSTAS_PENDENTES) | 2026-10-02 | [[research/oportunidades/OP-812-o-vinculo-reserva-pendente-de-despertar-js-prende-o-ator-a-t]] |
-| OP-813 | `defeito` | aberta | — | T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576) | 2026-10-02 | [[research/oportunidades/OP-813-t-089-e-t-104-nao-destravam-por-reescopo-do-diretor-o-contra]] |
+| OP-814 | `registro` | aberta | — | T-082 (proposta 3 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q]] |
+| OP-815 | `pesquisa` | aberta | — | T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-]] |
+| OP-816 | `defeito` | aberta | — | T-082, parecer de merito de agente-4 | 2026-10-02 | [[research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re]] |
 
 ## Aceitas
 
@@ -264,6 +254,12 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-795 | `defeito` | aceita | — | Z-088 (zeladoria, agente-2, 2026-09-25); T-209 | 2026-09-25 | [[research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad]] |
 | OP-797 | `defeito` | aceita | — | T-080 (RC-T-080-r3, agente-3, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e]] |
 | OP-799 | `defeito` | aceita | — | T-076 (RC-T-076-r2, revisao critica da volta de 2026-09-26, agente-3) | 2026-10-01 | [[research/oportunidades/OP-799-log-md-de-sato-tate-vertical-cliques-e-recuperavel-do-git-gi]] |
+| OP-800 | `defeito` | aceita | — | T-210 (agente-2, executor; resultado.md secao 7) | 2026-10-01 | [[research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-]] |
+| OP-802 | `defeito` | aceita | — | rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta | 2026-10-01 | [[research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin]] |
+| OP-806 | `pesquisa` | aceita | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos]] |
+| OP-809 | `defeito` | aceita | — | Z-089 (zeladoria), nascido de T-106 / RC-T-106-r2 achado 1 | 2026-10-02 | [[research/oportunidades/OP-809-a-causa-lote-nao-taxa-da-queda-de-w-0-5d-e-w-1d-esta-escrita]] |
+| OP-810 | `registro` | aceita | — | T-072 / PROP-T-072 proposta 6 (agente-1), confirmada por agente-2 como revisor-critico | 2026-10-02 | [[research/oportunidades/OP-810-fato-para-o-criterio-de-morte-de-op-408-remontado-o-bundle-d]] |
+| OP-812 | `defeito` | aceita | — | despertar agente-4 2026-10-02, T-072 (porta PROPOSTAS_PENDENTES) | 2026-10-02 | [[research/oportunidades/OP-812-o-vinculo-reserva-pendente-de-despertar-js-prende-o-ator-a-t]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-609 | `defeito` | em_tarefa | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-639 | `defeito` | em_tarefa | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
@@ -274,6 +270,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
+| OP-804 | `defeito` | em_tarefa | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
+| OP-805 | `pesquisa` | em_tarefa | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
+| OP-813 | `defeito` | em_tarefa | — | T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576) | 2026-10-02 | [[research/oportunidades/OP-813-t-089-e-t-104-nao-destravam-por-reescopo-do-diretor-o-contra]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -394,6 +393,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-784 | `registro` | recusada | — | T-198 | 2026-09-25 | [[research/oportunidades/OP-784-formula-de-c3-com-fator-p-3-48-registrada-no-readme-historic]] |
 | OP-786 | `defeito` | recusada | — | T-202 (proposta do executor, confirmada por agente-4) | 2026-09-25 | [[research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece]] |
 | OP-796 | `defeito` | recusada | — | RC-T-209 achados 2 e 3 | 2026-09-25 | [[research/oportunidades/OP-796-propriedade-dominio-js-de-t-202-imprime-comando-fixo-t202-us]] |
+| OP-801 | `defeito` | recusada | — | T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9) | 2026-10-01 | [[research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot]] |
+| OP-807 | `registro` | recusada | — | T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3 | 2026-10-02 | [[research/oportunidades/OP-807-res-t-092-chega-ao-rito-com-tres-frases-que-rc-t-092-r2-marc]] |
+| OP-808 | `defeito` | recusada | — | T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2 | 2026-10-02 | [[research/oportunidades/OP-808-criterio-de-morte-que-traz-rotulo-causal-junto-do-gatilho-fa]] |
+| OP-811 | `registro` | recusada | — | T-072 / RC-T-072-r2 achado 1 (agente-2, revisor-critico) | 2026-10-02 | [[research/oportunidades/OP-811-o-achado-gargalo-espera-recente-disparou-em-15-das-32-projec]] |
 
 ## Encerradas
 

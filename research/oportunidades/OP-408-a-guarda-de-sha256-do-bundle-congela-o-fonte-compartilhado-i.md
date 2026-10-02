@@ -12,7 +12,7 @@ criado_em: 2026-08-25
 medido_em:
   - research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-072/bundle/instrucoes.md@d5dcb4c4827d
-atualizado_em: 2026-09-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-408 — a guarda de sha256 do bundle congela o fonte compartilhado inteiro: retrospectiva.js divergiu f565a7a6 -> 22639b1c por uma edicao alheia (secao '## Nao aplicado', +60 linhas) enquanto T-072 esperava na fila, e a tarefa trava embora as duas regioes que ela pode editar (severidade em :503 e EMITEM em :543) sejam byte-identicas ao congelado
@@ -101,6 +101,12 @@ fecha a outra: comparar o texto da tarefa contra o repositorio na hora de montar
 fonte de mudar nos 5 dias seguintes.
 
 ## Decisão
+
+**Nota do planejador, 2026-10-02 (`planejador-g1`); estado inalterado.** Leitura do critério de morte desta OP contra o fato que `OP-810` trouxe, reconferido por comando: `git show 139eb3a3:research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js | sha256sum` -> `f565a7a6...` (congelado antigo); `sha256sum research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js` -> `aa593055...` (congelado novo); `diff` das linhas `chave: "gargalo-espera-recente"` dos dois -> uma linha difere, e a diferença é o campo `papel_alvo: "planejador",`; `diff` das linhas `const EMITEM` -> vazio.
+
+**Decisão sobre o que ainda viraria trabalho:** pela letra, o `diff` **toca** a definição do achado, e o critério diz *abandonada*. Fico com a letra: critério pré-registrado não se relê pela intenção depois de ver o resultado. Logo a saída cara desta OP (guarda de proveniência com granularidade menor que o arquivo) **não vira tarefa** por esta OP. A saída barata já aconteceu: `T-072` foi remontada e está `concluida` (`grep -h '^estado_operacional:' research/tarefas/T-072/tarefa.md`; evento `000023`, `agente-4`). O argumento da leitura por intenção (toque posterior, vindo de `Z-043`, fora dos campos que `T-072` edita) fica registrado em `OP-810` para quem quiser reabrir como OP nova com critério próprio.
+
+O protocolo não tem transição `aceita -> recusada`, e encerrar exige apontar o artefato: o encerramento formal fica com `revisor-integrador`/`curador`, apontando a remontagem e esta nota.
 
 **aceita, bloqueada.** A própria oportunidade nomeia por que a saída barata não é conserto de
 executor: "isso é ato de `montador-contexto` ou de `diretor`, não de executor — por isso esta

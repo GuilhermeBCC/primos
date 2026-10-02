@@ -1,29 +1,51 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-02T18:14:46.623Z",
-  "token": "7f82ee20-4caa-4fec-9071-d05f32a85da5",
+  "servida_em": "2026-10-02T22:32:13.794Z",
+  "reserva_pendente": {
+    "tarefa": "T-082",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-10-02T23:02:13.794Z"
+  },
   "ordem": {
-    "tarefa": "T-133",
-    "titulo": "medir quantas das 374 linhagens validadas dao para classificar so com o que elas ja transcrevem, antes de classificar qualquer uma",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-133",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "tarefa": "T-082",
+    "titulo": "derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-082",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
+        "id": "OP-800",
+        "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
+        "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-801",
+        "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
+        "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-802",
+        "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
+        "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-804",
         "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
         "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
-        "porque": "papel_alvo declarado"
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-809",
+        "arquivo": "research/oportunidades/OP-809-a-causa-lote-nao-taxa-da-queda-de-w-0-5d-e-w-1d-esta-escrita.md",
+        "titulo": "a causa 'lote, nao taxa' da queda de W=0,5d e W=1d esta escrita como medida em RES-T-106 secoes 3, 7.1 e 10 e no comentario de LIMIARES.janelaRecenteDias (retrospectiva.js linhas 89-98, lido por sed -n 80,105p) sem medicao que exclua a taxa; os numeros rivais sao os do titulo de RC-T-106-r2 (agente-3), nao reproduzidos na promocao de Z-089",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-810",
@@ -43,40 +65,17 @@
         "titulo": "T-089 e T-104 nao destravam por reescopo do diretor: o contrato nao nomeia caminho, fontes-legadas so o dono escreve, e a unica raiz que resolve m2_ec_logdetrend.cpp dentro do fluxo e a outbox de uma tarefa concluida; falta a tarefa que extraia o blob de 329f324e^ para la",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "4 proposta(s) sem decisao em research/tarefas/T-082/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-082 --ator <voce>' antes de revisar."
+    }
   },
   "recusadas": [
     {
       "id": "T-082",
-      "motivo": "lease viva ate 2026-10-02T22:01:01.707Z (owner agente-3)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-105",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-140",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-153",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-179",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 4 proposta(s) sem decisao em research/tarefas/T-082/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-082 --ator <voce>' antes de revisar."
     }
   ]
 }

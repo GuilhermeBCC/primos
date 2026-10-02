@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02
 criado_em: 2026-10-02
 atualizado_em: 2026-10-02
@@ -41,5 +41,11 @@ Morre se, em bandas disjuntas de mesmo número de primos fixadas antes da execu�
 `grep -l "sub-dispers|subdispers|qui-quadrado|homogeneidade" research/oportunidades/OP-*.md` (sem `.log.md`) em 2026-10-02 devolveu só este arquivo. Limite: busca por quatro literais; os corpos não foram relidos. `OP-438` (aceita) trata do contador `>1 candidato` da mesma entrega e é outro objeto.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Classe 3 (pesquisa com artefato pronto), atrás de `OP-805` na mesma linha de `T-092`. Fila no instante da triagem: `listTasks('research/tarefas')` contado por estado -> 3 tarefas vivas (1 `executando`, 1 `contexto_pronto`, 1 `montando_contexto`) e 24 `bloqueada`; limite desta rodada: 3 tarefas novas.
+
+Seis perguntas: (1) vivo — um teste só, `0,0109`, não decide; (2) morte observável e com limiar já escrito (quantil `0,05`); (3) artefato regenerável em `10^7` (`research/tarefas/T-092/outbox/codigo/`, tarefa `concluida`); (4) sem duplicata; (5) teste nomeado; (6) **cabe só fatiada**: a hipótese fala em bandas até `10^8`, e `10^8` não tem instrumento rodado. **Fatia que vira tarefa quando houver vaga:** só `p <= 10^7`, bandas disjuntas de mesmo número de primos **fixadas no contrato antes de rodar** (número de bandas declarado ali, não escolhido depois), e o critério lido como bicaudal declarado ou unicaudal declarado — a OP não diz qual. A conta de variância dos inertes que a OP faz (`0,90`) é dela e não foi conferida aqui.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

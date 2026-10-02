@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: Z-089 (zeladoria), nascido de T-106 / RC-T-106-r2 achado 1
 papel_alvo: diretor
 criado_em: 2026-10-02
@@ -75,5 +75,11 @@ outras tarefas), não este. Entre as oportunidades que citam `lote` e `T-106`, `
 passo seguinte — "lote, e não taxa" — e portanto não a duplica.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+**A tarefa de medição não é criada porque a evidência já escrita a satisfaz (pergunta 1).** Quando a OP foi registrada o corpo de `RC-T-106-r2` estava em modelo; em 2026-10-02 o arquivo tem 263 linhas (`wc -l`), `severidade: maior`, `estado: aberta`, e o Achado 1 (linhas 65 em diante, **lidas, não reproduzidas** pelo planejador) traz a medição que separa as causas: sem os dez instantes zerados a mediana de `W = 0,5d` é 6, `n >= 10` em 5 de 121 instantes horários, e `n(10d)/20` dá de 3,80 a 4,55 por 12h — com o script na seção *Instrumento deste parecer*. `T-106` está `falhou` (`grep -h '^estado_operacional:'`), pelo próprio critério.
+
+**O que sobra, e de quem é:** o comentário de `LIMIARES.janelaRecenteDias` em `research/ferramentas/retrospectiva.js` (linhas 89 a 97 por `sed -n 84,100p`) ainda escreve *a causa medida é [...] granularidade em LOTE* e *esperar mais dados não teria calibrado nada*. Com o mérito julgado por parecer de ator distinto, trocar o comentário deixou de exigir juízo de quem edita: é edição de texto do `zelador`, citando `RC-T-106-r2` achado 1, e o `papel_alvo` desta OP deveria passar de `diretor` a `zelador` — não alterei o campo. `RES-T-106` é entrega de tarefa terminal e não se reescreve; o parecer aberto é a nota contra ela.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

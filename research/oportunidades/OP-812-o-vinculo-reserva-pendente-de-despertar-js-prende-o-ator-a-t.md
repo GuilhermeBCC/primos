@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: despertar agente-4 2026-10-02, T-072 (porta PROPOSTAS_PENDENTES)
 papel_alvo: zelador
 criado_em: 2026-10-02
@@ -74,5 +74,11 @@ confirma propostas nao entrar na separacao, que e vizinha e nao a mesma medicao.
 desses 18 nao foram lidos, e so os titulos de 13 deles foram vistos.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Defeito de ferramenta do fluxo com custo medido (mérito de `T-072` julgado duas vezes em paralelo). Fila no instante da triagem: `listTasks('research/tarefas')` contado por estado -> 3 tarefas vivas (1 `executando`, 1 `contexto_pronto`, 1 `montando_contexto`) e 24 `bloqueada`; limite desta rodada: 3 tarefas novas. Ficou atrás de `OP-813` (bloqueia duas tarefas), de `OP-805` (classe 3 com artefato) e de `OP-804` (conserto inteiro nomeado).
+
+Seis perguntas: (1) vivo; (2) morte observável; (3) produzível; (4) vizinha de `OP-782` e de `Z-071`, não duplicata pelos títulos — a OP declara que não leu os corpos; (5) **fraca**: *uma marca visível aos outros atores* não é conserto nomeado, e a causa vem de leitura de `despertar.js`, não de fixture; (6) cabe se fatiada. **Fatia que vira tarefa na próxima rodada com vaga:** só a reprodução — fixture com dois atores, A com `reserva_recusada` por `PROPOSTAS_PENDENTES`, B chamando `--reservar` dentro da janela; morre se B não receber a mesma tarefa. O conserto se escreve depois de a fixture existir.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

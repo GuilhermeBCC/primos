@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-072 / RC-T-072-r2 achado 1 (agente-2, revisor-critico)
 papel_alvo: diretor
 criado_em: 2026-10-02
@@ -90,5 +90,11 @@ gravados nem mede a forma de janela posterior a 24/ago. `OP-373` (encerrada) tra
 janela), e nao duplica.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-02 por `planejador-g1`**. O dono pode reverter.
+
+**Duas respostas negativas.** (5) O que a medição das 15 projeções alimentaria é o desenho de uma condição de forma (saída 1 de `OP-371`), e ninguém decidiu desenhá-la: a saída executada foi a 2, e o achado está em `severidade: "baixa"`, fora de `EMITEM` (`grep -n gargalo-espera-recente research/ferramentas/retrospectiva.js` -> linha 724; `grep -n 'const EMITEM'` -> linha 794). (1) A própria OP declara que em `bloqueada` a pergunta *taxa ou represa* pode não ter sentido, porque todo fechamento desse estado é destravamento: o critério mediria forma sem dizer o que a forma decide.
+
+**O que não se perde:** as três janelas medidas e o `replay.js` estão neste corpo e no Apêndice B de `RC-T-072-r2`; deixei ponteiro na seção Decisão de `OP-371`: quem for propor a condição de forma lê isto antes. Reabrir junto com essa proposta.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

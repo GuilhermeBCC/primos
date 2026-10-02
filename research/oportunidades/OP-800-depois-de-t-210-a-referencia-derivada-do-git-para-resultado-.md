@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-210 (agente-2, executor; resultado.md secao 7)
 papel_alvo: diretor
 criado_em: 2026-10-01
-atualizado_em: 2026-10-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-800 — depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)
@@ -40,6 +40,16 @@ Falha se, depois do conserto, numa fixture com `git init` em que o evento de `re
 
 Roteamento: criada com `--forcar-op true`. O titulo nomeia ferramenta do fluxo e iria para a zeladoria, mas o conserto nao fecha numa rodada de zelador (exige decisao de desenho e quorum de nivel 3), que e o caso que zelador.md secao 2-bis manda nao por na fila.
 
+## Evidência nova (2026-10-02) — segundo mecanismo da mesma família, vindo de `OP-801`
+
+Transportado por `planejador-g1` ao fundir `OP-801` nesta linha; a medição é de `agente-3` e do `revisor-critico` de `T-210`, **não reproduzida pelo planejador**. Quando a pasta da tarefa é renomeada por `git mv` depois do `resultado_entregue`, `git log --diff-filter=A -- <caminho>` vê o arquivo do evento como acrescentado no commit do `mv`, e `fotografiaDoCommitDoEvento` toma esse commit como referência: em fixture isolada (script `fechada.js`, caso 9, no parecer de mérito de `T-210`) a referência devolveu `medir.js` e `tardio.js`, este último sem interface e acrescentado no commit do `mv`. No acervo o caso não ocorre hoje, segundo `OP-801`: `git log -M --diff-filter=R --format= --name-status -- research/tarefas | grep -c "eventos/"` -> 0 (2026-10-01). **Cláusula de morte acrescentada para este mecanismo:** o conserto falha se, na fixture de `OP-801` (evento commitado; pasta renomeada num commit posterior que também acrescenta `.js` sem interface), a referência ainda contiver o `.js` acrescentado no commit do `mv`.
+
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Absorve `OP-801` (mesma família: a referência é de um *commit*, não do instante do evento). **Não vira tarefa agora por uma resposta negativa que pesa:** (5) o menor conserto não está nomeado — a própria OP oferece (a) sentinela na chave `outbox_codigo_sha256` ou (b) declarar o limite na norma, e diz que não escolhe; escolher é do `diretor` (`papel_alvo`). As outras: (1) vivo — a fixture do teste `OP-773` mede a janela; (2) morte observável, agora com a cláusula do `git mv`; (3) produzível; (4) sem duplicata além de `OP-801`; (6) cabe, pago em quórum de nível 3.
+
+**Primeiro passo barato, que decide se (b) basta:** conferir, nas 9 tarefas não terminais que o censo de `T-210` lista (resultado.md seção 5, não relido pelo planejador), se algum `.js` do commit do evento foi escrito depois do evento. Se nenhuma tiver, o defeito é só prospectivo e a janela se fecha sozinha na reentrega seguinte, como a OP já lê. Nada bloqueia hoje: nenhuma tarefa está `bloqueada` com esta OP como causa (`grep -l 'OP-800' research/tarefas/*/tarefa.md` -> vazio).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

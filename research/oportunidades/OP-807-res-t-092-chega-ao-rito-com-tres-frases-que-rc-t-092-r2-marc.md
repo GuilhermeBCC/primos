@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3
 criado_em: 2026-10-02
 atualizado_em: 2026-10-02
@@ -47,5 +47,11 @@ Morre se `grep -nE "0,955|medido por ninguém|já medida nesta grandeza"` sobre 
 `grep -l "RC-T-092-r2" research/oportunidades/OP-*.md` (sem `.log.md`) em 2026-10-02 devolveu `OP-805`, `OP-806` e esta. `OP-805` carrega a medição do achado 1 e propõe medir a Fase 4, não a nota em §12; `OP-806` é a explicação rival das bandas, não um dos três achados. Limite: busca por um literal.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-02 por `planejador-g1`**. O dono pode reverter.
+
+**Duas respostas negativas.** (3) O artefato a editar é `research/tarefas/T-092/outbox/resultado.md`, de tarefa `concluida` (`grep -h '^estado_operacional:' research/tarefas/T-092/tarefa.md`), e a própria OP declara que não conferiu se o fluxo tem caminho para errata em outbox terminal. (5) Sem veículo nomeado, a tarefa derivada seria descobrir o veículo — exploratória. Tipo `registro`: corrige-se pelo rito do artefato afetado, não por tarefa do planejador (protocolo seção 2).
+
+**O que não se perde:** os três achados continuam em `RC-T-092-r2`, `aberta`, com o *Menor conserto* de cada um; o achado 1 tem portador de medição em `OP-805`, que virou tarefa nesta rodada. Reabrir quando alguém nomear o veículo (errata datada em outbox terminal, ou nota em quem citar `RES-T-092`).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

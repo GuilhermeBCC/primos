@@ -9,7 +9,7 @@ estado: aceita
 origem: T-193
 papel_alvo: diretor
 criado_em: 2026-09-23
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-02
 ---
 
 # OP-768 — T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle
@@ -49,6 +49,8 @@ entidades. A busca de duplicata específica para este conflito ainda não foi ex
 OP-766 trata de outro bundle cujo corpus e ambiente de teste faltam.
 
 ## Decisão
+
+**Nota do planejador, 2026-10-02 (`planejador-g1`); estado inalterado.** `OP-813` foi aceita e virou tarefa de extracao de UM arquivo (`m2_ec_logdetrend.cpp`) para a outbox da propria tarefa, com um item de criterio que mede se `montar-contexto.js build` congela artefato de outbox de tarefa `concluida`. Os quatro artefatos de `T-193` **nao** foram incluidos: sao citados por claim (`grep -n CONJECTURA_REPULSAO_FORMAL fontes-legadas/brain/REGISTRY.md` -> linha 132, `C-083`), e o contrato de `T-193` proibe restaurar no working tree. Os quatro seguem no git (`git cat-file -s` sobre `329f324e^:<caminho>` -> 14299, 12642, 3821 e 15040 bytes, na ordem do criterio de morte de `T-193`). Se aquela tarefa passar, o `diretor` tem uma rota medida para o reescopo que esta OP pede; se falhar, nao tem. Nenhuma decisao sobre `T-193` foi tomada aqui.
 
 **Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 

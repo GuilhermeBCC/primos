@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta
 papel_alvo: zelador
 criado_em: 2026-10-01
-atualizado_em: 2026-10-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-802 — o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada
@@ -125,5 +125,11 @@ Vizinha, nao duplicata: `research/tarefas/T-119/bundle/prova-contexto.md` (monta
 matter embutido no corpo"* — como leitura, sem registro em fila.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-02 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Classe 1 da ordem do papel (contradição no registro): reconferido em 2026-10-02 — `grep -c '^id: OP-786'` no arquivo de `OP-786` -> 2. **Não vira tarefa porque o veículo está errado, não porque não valha:** o conserto do arquivo (cortar das linhas 19 a 36 e restaurar os dois caracteres, com entrada no histórico) é escrita em `research/oportunidades/`, e executor de tarefa só escreve na própria outbox; passaria por três atores para depois ainda depender de alguém aplicar. É edição de texto do `zelador`, que já é o `papel_alvo` desta OP. **Fatiada em três, e só a primeira está pronta:** (i) consertar o arquivo de `OP-786` — critério: `grep -c '^id: OP-786'` -> 1 e o `estado` restante é `recusada`; (ii) causa — hipótese sem conserto nomeado (pergunta 5): `oportunidades.js criar` deixa o corpo em branco e o preenchimento é de quem registra, logo não há *um* caminho de gravação a pôr em fixture; o que cabe é censo de `.replace(` com texto livre como segundo argumento em `research/ferramentas/` (`grep -c 'replace(' research/ferramentas/propor.js research/ferramentas/oportunidades.js` devolve 5 e 11 linhas, não lidas uma a uma); (iii) validador que recuse segundo front matter no corpo — ferramenta, outra fatia, e a OP avisa que bateria em `OP-168`.
+
+Limite: o planejador não abriu `despertar.js` para conferir qual `estado` a rota de `papel_alvo` lê. O auxiliar desta triagem grava a seção Decisão por corte de índice e troca `estado:` pela primeira ocorrência (o front matter do topo).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

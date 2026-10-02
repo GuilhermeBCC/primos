@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9)
 papel_alvo: diretor
 criado_em: 2026-10-01
-atualizado_em: 2026-10-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-801 — depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)
@@ -41,5 +41,9 @@ Falha se, depois do conserto, na fixture acima (evento commitado, pasta renomead
 Roteamento: criada com `--forcar-op true`, pelo mesmo motivo escrito em OP-800 (conserto exige decisao de desenho e quorum de nivel 3, nao fecha numa rodada de zelador).
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-02 por `planejador-g1`**. O dono pode reverter.
+
+**Motivo: fundida em `OP-800`** (protocolo de oportunidades seção 7: evidência nova vai para a mesma linha). A própria OP escreve que *cabe na mesma decisão de `OP-800`* e que o caso não ocorre no acervo. A medição da fixture e o critério de morte deste mecanismo foram transportados para `OP-800`, seção *Evidência nova (2026-10-02)*; nada se perde com a recusa. Reabrir só se a decisão de desenho de `OP-800` deixar o `git mv` de fora.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-01
-atualizado_em: 2026-10-01
+criado_em: 2026-10-02
+atualizado_em: 2026-10-02
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 801.
+Total: 804.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -29,6 +29,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-801 | `defeito` | aberta | — | T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9) | 2026-10-01 | [[research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot]] |
 | OP-802 | `defeito` | aberta | — | rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta | 2026-10-01 | [[research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin]] |
 | OP-803 | `defeito` | aberta | — | T-119 (proposta 4 de outbox/propostas.md, executor agente-4, confirmada por agente-2 em 2026-10-01) | 2026-10-01 | [[research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-]] |
+| OP-804 | `defeito` | aberta | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
+| OP-805 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
+| OP-806 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos]] |
 
 ## Aceitas
 
@@ -266,8 +269,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
-| OP-773 | `defeito` | em_tarefa | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |
-| OP-798 | `defeito` | em_tarefa | — | T-066 (rodada 3, agente-4, transicao para resultado_entregue) | 2026-09-25 | [[research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -844,5 +845,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-765 | `defeito` | encerrada | — | Z-079, T-189, tentativa de montar contexto em 2026-09-23 | 2026-09-23 | [[research/oportunidades/OP-765-t-189-decompor-a-tarefa-para-caber-no-teto-totalbytes-da-mon]] |
 | OP-769 | `defeito` | encerrada | — | T-187 proposta 1 confirmada por agente-5 | 2026-09-24 | [[research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4]] |
 | OP-772 | `defeito` | encerrada | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
+| OP-773 | `defeito` | encerrada | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |
 | OP-792 | `defeito` | encerrada | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
+| OP-798 | `defeito` | encerrada | — | T-066 (rodada 3, agente-4, transicao para resultado_entregue) | 2026-09-25 | [[research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad]] |
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-092
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: ordem de despertar 2026-08-26, papel revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-10-02T10:01:40-03:00
 ---
 
 # RC-T-092 — os numeros de T-092 reproduzem todos, mas a entrega afirma que RES-T-091 nao declara ambiente enquanto a secao 2 dele declara maquina, compilador, flags e threads, e a tolerancia de 0,01 e 29,4 sigma binomial contra um efeito de 1,4

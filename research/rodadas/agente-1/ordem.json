@@ -1,18 +1,14 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-02T12:51:09.396Z",
-  "reserva_pendente": {
-    "tarefa": "T-092",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-10-02T13:21:09.396Z"
-  },
+  "servida_em": "2026-10-02T12:53:24.661Z",
+  "token": "9b0f12fb-a50c-4a7e-85a9-a8bb85c4a318",
   "ordem": {
     "tarefa": "T-092",
     "titulo": "medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2_ec_detrended.cpp de fato rodou",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-092",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "parecer_ja_escrito": [
       {
@@ -25,6 +21,12 @@
     "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-092-os-numeros-de-t-092-reproduzem-todos-mas-a-entrega-afirma-qu.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-1",
     "oportunidades": [
+      {
+        "id": "OP-804",
+        "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
+        "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-803",
         "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
@@ -50,16 +52,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-092/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-092 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "c4f2de13-8701-40d0-93e3-945680e82e84",
+    "lease_veredito_expira_em": "2026-10-02T13:53:24.652Z"
   },
-  "recusadas": [
-    {
-      "id": "T-092",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-092/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-092 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

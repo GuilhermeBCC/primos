@@ -1,17 +1,17 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-02T18:00:32.821Z",
-  "token": "f56e2700-2602-4971-b1a2-774b97af0e9d",
+  "servida_em": "2026-10-02T18:05:45.056Z",
+  "token": "09473747-f5ec-4ec3-9588-e6103dca021b",
   "ordem": {
-    "tarefa": "T-133",
+    "tarefa": "T-089",
     "lab": null,
-    "titulo": "decompor ou reescopar T-133, bloqueada por OP-541 (aceita)",
+    "titulo": "decompor ou reescopar T-089, bloqueada por OP-576 (aceita)",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-133",
+    "pasta": "research/tarefas/T-089",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "oportunidade": "OP-541",
+    "oportunidade": "OP-576",
     "estado_da_oportunidade": "aceita",
     "bloqueio_caiu": false,
     "causas_anteriores_abertas": [],
@@ -19,10 +19,14 @@
     "pareceres_bloqueantes": [],
     "pareceres_sem_critico_elegivel": [],
     "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-541 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
+    "porque": "OP-576 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-2"
   },
   "recusadas": [
+    {
+      "id": "T-082",
+      "motivo": "lease viva ate 2026-10-02T22:01:01.707Z (owner agente-3)"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
@@ -60,8 +64,8 @@
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     },
     {
-      "id": "T-082",
-      "motivo": "bundle montado e assinado por agente-3; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+      "id": "T-133",
+      "motivo": "agente-2 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao; aguarda executor ou outro ator"
     },
     {
       "id": "T-124",

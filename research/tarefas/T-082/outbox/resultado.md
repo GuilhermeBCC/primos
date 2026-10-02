@@ -193,3 +193,53 @@ para todos. E essa a diferenca que o criterio mede.
 `gamma(n,m)` nao e a previsao do criterio (a previsao e 2.4, a `k` finito); e a leitura
 assintotica que responde (iv) na secao 8. Os valores numericos de `gamma` saem do codigo
 (`outbox/codigo/eprev.js`), nao desta prosa.
+
+## 3. Pre-registro dos quatro pares novos — escrito ANTES de existir programa de contagem
+
+Neste ponto da execucao existem em `outbox/` apenas `resultado.md` (secoes 0 a 2),
+`codigo/eprev.js` e `tabelas/previsao_pares_novos.json` [relato: `ls -la outbox outbox/codigo outbox/tabelas` nesta rodada, antes desta secao]. Nao existe programa de contagem,
+nem crivo, nem contagem de `omega` em par nenhum.
+
+**Conferencia de `li` antes de prever** (`node codigo/eprev.js conferir-li`; nao ha valor
+tabelado de `li` no bundle): a serie de potencias e a serie de Ramanujan, que sao duas
+formulas diferentes, discordam em no maximo `1,51e-15` relativo nos 11 pontos de `x = 2` a
+`x = 10^8` [relato: campo `max_dif_rel_serie_ramanujan` da saida]; a diferenca `li(b) − li(a)`
+pela serie contra a quadratura de Simpson de `e^s/s` discorda em no maximo `1,63e-14` relativo
+em 5 intervalos [relato: campo `max_dif_rel_serie_quadratura`]. Limite desta conferencia: as
+duas series compartilham a constante de Euler calculada no mesmo arquivo e o termo
+`ln ln x`; a quadratura nao usa nenhum dos dois e e o caminho independente de fato.
+
+**Conferencia da forma fechada de `gamma`** (`node codigo/eprev.js gamma --pares …`): nos
+oito pares do contrato, `gamma_fechado` e `gamma_numerico` (integracao direta dos blocos em
+`t` ate 4000 periodos mais cauda) concordam ate a setima casa decimal [relato: saida do comando, colunas `gamma_fechado` e `gamma_numerico`], e `A_numerico`
+reencontra `c_stirling` ate a oitava [relato: mesma saida].
+
+**O arquivo de previsao.** Comando, de dentro de `outbox/`, com os quatro pares novos do contrato e `k = 10^6`:
+
+- `node codigo/eprev.js prever --pares "4,1;7,3;20,1;50,1" --k 1000000 --saida tabelas/previsao_pares_novos.json` [relato: comando executado nesta rodada; os pares e o `k` sao os do campo `criterio_de_morte`]
+
+Gravado em `2026-10-02T18:06:54Z` [relato: `date -u` logo apos o comando]. Digest, convencao
+LF (o arquivo e escrito so com LF; `grep -c` de CR devolve 0):
+
+- `sha256(tabelas/previsao_pares_novos.json) = 9ec13dafa120e4c67bfa4ee38d72011b93dc384a4b75c8a79c92854cf120a2e8` [relato: `sha256sum`, nesta rodada]
+- `sha256(codigo/eprev.js) = 960e635519989ca0ca395458513e331fc446a7306fbc55076a7eb0aa96af5d45` [relato: `sha256sum`, mesma chamada]
+
+Valores pre-registrados, copiados por script do arquivo (a fonte e o arquivo, nao esta tabela;
+ponto decimal, como o arquivo grava):
+
+| `n` | `m` | `e_prev` (criterio, `li`) | nulo `1/log(nk)` | `e_prev_R` (nao-criterio) | `gamma(n,m)` fechado | fonte |
+|---:|---:|---:|---:|---:|---:|---|
+| 4 | 1 | 0.07012955833 | 0.06578166246 | 0.06948165354 | 0.9051690395 | [relato: previsao_pares_novos.json] |
+| 7 | 3 | 0.05731779655 | 0.06344605722 | 0.0568852698 | 0.7790778612 | [relato: previsao_pares_novos.json] |
+| 20 | 1 | 0.1122284494 | 0.05948400187 | 0.1117612413 | 1.559271481 | [relato: previsao_pares_novos.json] |
+| 50 | 1 | 0.1388597503 | 0.05640942641 | 0.1384477573 | 1.985826146 | [relato: previsao_pares_novos.json] |
+
+O que a previsao arrisca, dito antes de contar: ela afirma que os dois pares de `m = 1` com `n = 20` e `n = 50` tem
+excesso perto do **dobro** do nulo, que o par de `n = 7` fica **abaixo** do nulo e o de `n = 4` **acima** [juizo: leitura das colunas acima].
+A variante `li` e a variante `R` diferem entre si na quarta casa decimal de `e` [juizo: diferenca das duas colunas acima]: a
+variante do criterio carrega o vies conhecido de `li` contra `pi`, e isso foi fixado na
+secao 1 antes de qualquer numero.
+
+O arquivo de previsao nao sera editado depois da contagem. O programa de contagem
+(`codigo/contagem.js`, a escrever depois desta secao) recebe o caminho do arquivo e imprime
+o `sha256` dele na primeira linha da propria saida.

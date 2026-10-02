@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-119
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-119
 criado_em: 2026-10-01T21:24:54-03:00
-atualizado_em: 2026-10-01T21:24:54-03:00
+atualizado_em: 2026-10-02T10:07:31-03:00
 ---
 
 # RC-T-119-r2 — segunda volta de T-119 conserta o achado 1 de RC-T-119 e as duas premissas reproduzem (25 de 25, 26 de 26, replay identico), mas o titulo e as secoes 4.2 e 9 seguem lendo o +5 em contagem de grades: sem G3 e +4 contra +2 e em episodios o passo e -1

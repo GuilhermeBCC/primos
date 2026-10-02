@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-076 (RC-T-076 achado 1, bloqueante, por agente-3; bloqueio por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
@@ -15,7 +15,7 @@ medido_em:
   - research/tarefas/T-076/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/validacoes/validacao_perfil_valores_orbitas_A.py@7b810a430b3a
   - research/tarefas/T-076/bundle/instrucoes.md@0e40b2a11380
   - research/tarefas/T-076/outbox/resultado.md@4db970cf0e77
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-01
 ---
 
 # OP-257 — resultado.md:358 de T-076 afirma 'O vizinho nunca testou o quociente' sobre um lab cujo LOG.md de 900.264 B esta fora do bundle e nao foi lido, e nenhuma afirmacao da entrega carrega marcador [LIDO - ...]

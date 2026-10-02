@@ -1,7 +1,7 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T00:53:52.787Z",
-  "token": "99bc29e3-a755-4bfd-b8be-f8b24a95f8c9",
+  "servida_em": "2026-10-02T12:37:48.538Z",
+  "token": "8b2c637c-80b6-43c2-8f03-c3dfef66edb4",
   "ordem": {
     "tarefa": "T-119",
     "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
@@ -38,8 +38,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "f1ccfe7e-8a0c-44c7-9f78-252b60c5cea3",
-    "lease_veredito_expira_em": "2026-10-02T01:53:52.785Z"
+    "lease_veredito_token": "b73a61df-faa1-4912-bfd0-cd5aa0dde813",
+    "lease_veredito_expira_em": "2026-10-02T13:37:48.533Z"
   },
   "recusadas": []
 }

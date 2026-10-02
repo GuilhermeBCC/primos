@@ -1,16 +1,19 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-02T00:22:34.490Z",
-  "token": "2ac471ac-ee0d-48a4-a1ee-76c027c2ae5e",
+  "servida_em": "2026-10-02T12:38:25.893Z",
+  "token": "9c8aed9a-e860-4edb-8f02-6f4ac0a212b1",
   "ordem": {
     "tarefa": "T-119",
-    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "lab": null,
+    "titulo": "gerar subator para T-119, sem ator elegivel em 'em_conformidade'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
     "pasta": "research/tarefas/T-119",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-4, agente-2 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-w --tarefa T-119 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-w",
     "ator": "agente-2",
     "oportunidades": [
       {
@@ -23,13 +26,13 @@
         "id": "OP-800",
         "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
         "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "porque": "papel_alvo declarado"
       },
       {
         "id": "OP-801",
         "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
         "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "porque": "papel_alvo declarado"
       },
       {
         "id": "OP-802",
@@ -37,9 +40,12 @@
         "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "755df665-2ef3-4a40-a383-94cf747f9119",
-    "lease_veredito_expira_em": "2026-10-02T01:22:34.489Z"
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-119",
+      "motivo": "agente-4, agente-2 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+    }
+  ]
 }

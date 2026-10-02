@@ -1,7 +1,7 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-02T00:53:53.676Z",
-  "token": "23650213-3189-49dd-bc85-5a1bb35ea4d9",
+  "servida_em": "2026-10-02T12:37:48.082Z",
+  "token": "47cdc16f-4e96-4338-b1c0-511f05566173",
   "ordem": {
     "tarefa": "T-092",
     "titulo": "medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2_ec_detrended.cpp de fato rodou",
@@ -9,8 +9,8 @@
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-092",
     "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "proximo_estado": null,
+    "porque": "reivindicada sem transicao registrada apos a lease expirar; pode ser abandono real ou execucao ainda em curso que nao chegou a escrever a outbox (OP-376: ausencia de transicao nao prova ausencia de processo) — confira se ha saida em progresso antes de readquirir com lease.js acquire e comecar do zero",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -25,37 +25,12 @@
         "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_token": "cc709069-f71c-4c84-b16e-a5e2d1ce861f"
+    ]
   },
   "recusadas": [
     {
       "id": "T-119",
-      "motivo": "veredito em curso por agente-3 ate 2026-10-02T01:53:52.785Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-204",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
+      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     }
   ]
 }

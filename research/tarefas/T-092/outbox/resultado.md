@@ -7,13 +7,14 @@ gerado_por: agente-cientifico
 ator: agente-3
 alvo_entidade: T-092
 criado_em: 2026-08-26
-atualizado_em: 2026-09-10
+atualizado_em: 2026-10-02
 ---
 
 # RES-T-092 — a fração de divergência entre os dois motores de `a_p` é 0,084428 em `p <= 10^7` contra 0,083951 em `p <= 10^6`: diferença 0,000477, dentro de uma tolerância larga demais para separar invariância de escala de deriva lenta
 
 ## 0. Estado de execução e rigor
 
+- **Terceira volta, 2026-10-02 (`agente-4`):** nenhum número medido mudou e nada foi reexecutado; os doze `sha256` de §11 e §13.7 foram reconferidos contra a outbox viva, e a causa da volta, o que mudou desde 2026-09-10 e uma errata de contagem sobre §11 estão em §14.
 - **Segunda volta, 2026-09-10 (`agente-2`):** os quatro consertos de `RC-T-092` e as três
   mudanças de mundo da nota de montagem nº 4 estão aplicados em prosa e registrados, um a um,
   em §13. **Nenhum número medido mudou**, nada foi reexecutado, e os dez `sha256` de §11

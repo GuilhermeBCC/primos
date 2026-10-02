@@ -1,0 +1,410 @@
+--- a/outbox/resultado.md
++++ b/outbox/resultado.md
+@@ -7,13 +7,23 @@
+ papel_executor: agente-cientifico
+ ator: agente-1
+ criado_em: 2026-08-24
+-atualizado_em: 2026-08-24
++atualizado_em: 2026-10-02
+ estado_execucao: passou
+ rigor_alcancado: R2
+ ---
+ 
+ # RES-T-072 — o gargalo ganha limiar proprio, e a grandeza nao e `media_horas`
+ 
++> **Nota de reescopo, 2026-10-02.** Esta entrega foi reescopada pela saida 2 do menor conserto
++> de `RC-T-072` (transportada por `OP-371`): a alegacao de complementaridade com `fila-parada`
++> foi retirada da secao 4, a secao 8 passou a descrever o unico disparo fora da amostra como
++> lote de destravamento e nao como taxa, e `gargalo-espera-recente` desce a severidade `baixa`,
++> fora de `EMITEM` — **por enquanto so na copia** `outbox/codigo/retrospectiva.js`; o fonte
++> vivo continua com `media`. O titulo acima e o de 2026-08-24 e fica como registro: depois do
++> reescopo o limiar existe, mas o achado e registro impresso e nao gatilho acionavel. O
++> antes/depois, os comandos e o que nao foi feito estao na secao 14. **Nenhuma medicao foi
++> refeita nesta volta.**
++
+ ## 0. Aceite do bundle
+ 
+ Conferi por `sha256sum` as **15** fontes de `bundle/prova-contexto.md`. **As 15 batem.**
+@@ -119,15 +129,24 @@
+ ## 4. A grandeza adotada, e o contraste obrigatorio
+ 
+ **`media_recente_horas`**: media do `dt` das passagens pelo estado que **fecharam** na janela
+-`(T - W, T]`. Duas propriedades, ambas por construcao:
++`(T - W, T]`. Uma propriedade, por construcao:
+ 
+ 1. o denominador conta so fechamentos da janela, entao **nao cresce com a historia** — que e
+-   exatamente o defeito de `media_horas` (`total_ms / passagens`, `retrospectiva.js:115`);
+-2. exclui intervalo **aberto** de tarefa viva. Essa exclusao e deliberada e responde ao que a
+-   propria `OP-225` declara sobre a serie de contraste: o numerador de `Δhoras/Δpassagens`
+-   inclui acrescimo em intervalos ja abertos, e por isso ela nao e taxa limpa. Quem enxerga
+-   tarefa viva presa e o achado `fila-parada`, sobre a populacao disjunta de `paradas`
+-   (OP-223) — as duas medidas ficam complementares em vez de sobrepostas.
++   exatamente o defeito de `media_horas` (`total_ms / passagens`, `retrospectiva.js:115`).
++
++> **Propriedade 2 retirada em 2026-10-02** (reescopo de T-072; saida 2 do menor conserto de
++> `RC-T-072`, transportada por `OP-371`). A redacao de 2026-08-24 listava aqui uma segunda
++> propriedade: a exclusao do intervalo aberto de tarefa viva tornaria esta medida
++> *complementar*, e nao sobreposta, ao achado `fila-parada`. **Essa alegacao esta retirada.**
++> O achado 1 de `RC-T-072`, de `agente-3`, mostra por que ela nao vale: o intervalo aberto de
++> uma tarefa represada vira intervalo fechado no instante em que ela e destravada, e entra
++> inteiro na janela recente ali. `fila-parada` ve a tarefa enquanto ela esta presa;
++> `gargalo-espera-recente` a ve quando ela e solta — nas palavras do parecer, a segunda e eco
++> atrasado e concentrado da primeira. O que permanece e so a descricao do calculo (o numerador
++> conta passagens fechadas), sem leitura de complementaridade e com a assimetria que a secao
++> 12 item 7 declara. O texto retirado esta em `outbox/tabelas/resultado-diff.txt` e na copia
++> congelada `bundle/arquivos/research/tarefas/T-072/outbox/resultado.md`, linhas 126 a 130
++> (`sed -n '126,130p'`).
+ 
+ **Contraste obrigatorio (instrucoes; papel, secao 4).** Computei a serie de contraste de
+ `OP-225` a partir do meu proprio replay, sem copiar os numeros dela:
+@@ -239,10 +258,18 @@
+ resolvivel e `1 - 1/30 ≈ p96,7`. Isto **nao** sustenta afirmacao a p99. O que esta medido e que
+ nenhuma das 30 alcancou `k = 3`.
+ 
+-## 8. Fora da amostra — o unico teste que nao usa os oito pontos
++## 8. Fora da amostra — um disparo, cuja janela e um lote de destravamento e nao uma taxa
+ 
+-Avaliei o alarme ja calibrado em cinco instantes que **nao** sao pontos pre-registrados, as
+-12:00Z de 20 a 24/ago, sempre sobre o estado que era o gargalo naquele instante:
++> **Secao reescrita em 2026-10-02** pelo reescopo de T-072 (saida 2 do menor conserto de
++> `RC-T-072`, transportada por `OP-371`). A tabela e a saida citada abaixo sao as de
++> 2026-08-24 e **nao foram recomputadas**; o que mudou e a leitura do disparo. Todo numero
++> acrescentado nesta secao vem de `RC-T-072` achado 1, medido por `agente-3` em 2026-08-24 com
++> replay proprio, e esta atribuido a ele: esta volta nao mediu nada. A redacao anterior esta
++> em `outbox/tabelas/resultado-diff.txt`.
++
++O alarme ja calibrado foi avaliado, em 2026-08-24, em cinco instantes que **nao** sao pontos
++pre-registrados, as 12:00Z de 20 a 24/ago, sempre sobre o estado que era o gargalo naquele
++instante:
+ 
+ | instante | gargalo | cumulativa | recente 2d | `n` | `r` | dispara |
+ |---|---|--:|--:|--:|--:|---|
+@@ -252,18 +279,55 @@
+ | 23/ago 12:00Z | `contexto_pendente` | 15,7h | 9,8h | 6 | 0,62 | nao |
+ | 24/ago 12:00Z | `contexto_pendente` | 19,4h | — | 0 | — | nao |
+ 
+-**Cinco amostras diarias seguidas em silencio.** E a medicao viva de hoje, por
+-`node research/ferramentas/retrospectiva.js --json true`, **dispara**:
++**Cinco amostras diarias seguidas em silencio.** E a medicao viva de 2026-08-24, por
++`node research/ferramentas/retrospectiva.js --json true`, **disparou**:
+ 
+     A espera recente em 'contexto_pendente' esta 2.72x acima da propria media historica:
+     53h por passagem fechada nos ultimos 2 dia(s) (14 fechamentos) contra 19.5h de media
+     cumulativa em 125 passagens.
+ 
+-Este e um **ponto NOVO** (instrucoes, item 4): nao substitui nenhum dos oito, e o criterio de
+-morte foi respondido na secao 6 sobre os oito. O que ele mostra e que entre 12:00Z e 22:30Z de
+-hoje fecharam 14 passagens por `contexto_pendente` com media de 53h, enquanto a media
+-cumulativa do mesmo estado (19,5h) permanecia dentro da faixa 18,7-20,9 que `OP-225` mediu.
+-**A grandeza cumulativa nao teria acendido.**
++Este e um **ponto NOVO** (instrucoes da rodada 1, item 4): nao substitui nenhum dos oito, e o
++criterio de morte foi respondido na secao 6 sobre os oito. E o **unico disparo fora da
++amostra** que esta entrega tem.
++
++**Esse disparo e um lote de destravamento, e nao uma taxa.** `RC-T-072` achado 1 (`agente-3`)
++listou as 14 passagens que compoem os 53h, com o mesmo criterio de janela do codigo, e mediu a
++forma da distribuicao, que a rodada 1 desta entrega nao tinha medido:
++
++- **media 53,0h, mediana 0,05h**;
++- oito das 14 passagens esperaram `<= 0,1h` e seis esperaram `>= 115,7h`; nenhuma ficou entre
++  0,1h e 115,7h;
++- quatro das seis longas entraram no estado no mesmo segundo, `2026-08-19T12:10:00`
++  (milissegundos `.155`, `.299`, `.335`, `.379`) — carimbo de lote, nas palavras do parecer;
++- as seis longas saem em 3h24 de 24/ago, entre 18:24 e 21:48;
++- a razao sobre a mediana e `r_mediana = 0,003` (0,05h contra 19,6h), contra o limiar de 1,5;
++- a passagem #14 da lista e a propria `T-072` (115,7h). O parecer registra que sem ela a media
++  cai a 48,2h e `r = 2,46`, isto e, o disparo sobrevive, e nao usa a autoinclusao como
++  fundamento do achado.
++
++A leitura que o parecer sustenta, e que esta entrega passa a adotar: a media de 53h nao mede
++que quem passou por `contexto_pendente` naquela janela esperou mais do que a historia — a
++mediana diz que quem passou esperou 0,05h. Ela mede o **tamanho do represamento que acabou de
++ser liberado**: seis tarefas presas desde 19 e 20/ago foram soltas numa tarde, e o alarme
++acendeu **depois** que o represamento foi resolvido, nao enquanto ele existia. A mesma
++explicacao da conta, segundo o parecer, do silencio nos instantes diarios anteriores: nao houve
++destravamento em lote neles.
++
++Duas frases da redacao de 2026-08-24 ficam retiradas como apoio. *"A grandeza cumulativa nao
++teria acendido"*: o fato registrado na saida acima (media cumulativa de 19.5h) permanece, mas
++ele nao mostra que o alarme mede espera recente, porque o que acendeu foi um lote. E a
++apresentacao do ponto vivo como evidencia fora da amostra a favor do gatilho: dos seis
++instantes desta secao, cinco sao silencio e um e lote. **Esta entrega nao tem nenhum disparo
++fora da amostra que seja taxa.**
++
++O que **nao** esta afirmado aqui: que as janelas dos oito pontos de calibracao sejam lote. O
++mesmo parecer mediu a mediana de cada uma das oito e ela acompanha a media
++[relato: `RC-T-072`, secao "Contrato e execucao", linhas 53 e 54 da copia congelada, por
++`grep -n '48,4'`]: medianas 8,5 / 8,5 / 48,4 / 43,3 / 30,9 / 28,9 / 16,5 / 6,9 [relato: RC-T-072]
++contra as medias 9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8 da secao 6 [relato: RC-T-072].
++Entao ali a serie e taxa e a contagem de 3 em 8 da secao 6 nao e alcancada. O defeito e que o
++gatilho, como esta, nao distingue os dois regimes — e por isso o reescopo o tira de `EMITEM`
++ate que a condicao de forma exista (secao 14).
+ 
+ ## 9. Anomalias, reportadas antes de interpretar (papel, secao 7)
+ 
+@@ -345,6 +409,16 @@
+ nao uma consequencia tecnica inevitavel: `baixa` deixaria o alarme mudo como o anterior. **Nao
+ rodei `--emitir`**, entao nenhuma oportunidade foi criada por esta rodada.
+ 
++> **Ressalva de 2026-10-02 (reescopo de T-072).** O item 4 e o paragrafo acima registram a
++> escolha de 2026-08-24 e ficam como historico. O reescopo desfaz essa escolha: o achado desce
++> a `severidade: baixa`, fora de `EMITEM`, e fica como registro impresso, como
++> `gargalo-por-estado` — deixa de ser "o que acusa". **Isso esta feito so na copia**
++> `outbox/codigo/retrospectiva.js`. O fonte vivo continua com `severidade: "media"` (comando
++> na secao 14.4), entao, ate a copia ser aplicada por quem o fluxo autoriza, a consequencia
++> descrita acima **continua valendo no vivo**: uma execucao com `--emitir true` em que o achado
++> dispare abre oportunidade. O sha256, o tamanho e a contagem de insercoes citados no inicio
++> desta secao sao do fonte de 2026-08-24; o fonte de hoje e outro (secao 14.3).
++
+ **Nao houve regressao nas grandezas antigas.** Comparando o JSON de antes e o de depois da
+ edicao: `passagens` identico nos 11 estados; `criada` = 1672,5h / 16,2h em ambos; a lista de
+ achados ganha `gargalo-espera-recente` e nao perde nenhum dos quatro anteriores.
+@@ -390,7 +464,248 @@
+    projecao foi gerada nao esta em lugar nenhum; eu o recuperei por ajuste contra
+    `(horas, passagens)`. O ajuste e exato ao minuto em sete dos oito, mas continua sendo ajuste.
+ 
++**Ressalvas e limitacoes acrescentadas em 2026-10-02 (reescopo de T-072).** Os itens 1 a 6
++acima sao o registro de 2026-08-24 e nao foram reescritos. Nenhum numero abaixo foi medido
++nesta volta: todos vem de `RC-T-072`, de `agente-3`.
++
++- **Sobre o item 1.** "A unica evidencia fora da amostra sao os seis instantes da secao 8":
++  desses seis, cinco sao silencio e o unico disparo e um lote de destravamento (secao 8). A
++  entrega nao tem evidencia fora da amostra de que o gatilho acende sobre taxa.
++- **Sobre o item 2.** "Quem acusa nivel absoluto e `fila-parada`" nao deve ser lido como
++  complementaridade entre os dois achados: essa alegacao foi retirada da secao 4.
++- **Sobre o item 3.** "Uma tarefa parada indefinidamente [...] jamais entra na grandeza" vale
++  so enquanto ela esta parada. No instante em que e destravada, a passagem fecha e entra
++  inteira na janela recente — e o mecanismo do lote da secao 8. "A cobertura depende de
++  `fila-parada`" descreve um vao, nao uma divisao de trabalho que funcione.
++
++7. **O numerador exclui intervalo aberto e o denominador o inclui** (`RC-T-072` achado 2,
++   `maior`). `media_recente_horas` conta so passagens fechadas; `media_horas` e
++   `total_ms / passagens`, e o bloco de `medirVazao` que trata tarefa viva soma o intervalo
++   aberto ao numerador e ao denominador da cumulativa. A razao `r` compara, portanto, duas
++   populacoes diferentes, e a secao 4 so declarava a exclusao do lado do numerador. O parecer
++   mediu, em 2026-08-24, que no gargalo `contexto_pendente` 47,1% da soma cumulativa era [relato: RC-T-072 achado 2, linha 134 da copia congelada]
++   intervalo aberto e que a razao publicada (2,71) era menor que a simetrica (4,63) [relato: RC-T-072 achado 2, linha 134]; que
++   `reivindicada` ficava muda com a publicada (1,42) e dispararia com a simetrica (2,73) [relato: RC-T-072 achado 2, linha 138]; e
++   que nos oito pontos de calibracao o gargalo e `criada`, com 0,0% de intervalo aberto, de
++   modo que as duas razoes coincidem ali e o 3 em 8 nao muda. O vies torna o alarme menos
++   sensivel quanto mais tarefa viva presa houver no estado. **Tratado so como limitacao
++   declarada**: o conserto de uma linha no denominador que o parecer oferece muda a medicao, e
++   o reescopo proibe mudar medicao.
++8. **O texto que o achado emite afirma sobre "quem passou pelo estado" o que a media nao
++   sustenta** (`RC-T-072` achado 4, `menor`). Na janela de 24/ago, oito dos 14 que passaram
++   esperaram `<= 0,1h`. O texto **nao foi alterado** — o reescopo proibe tocar o texto do
++   achado — e continua sendo impresso, agora sob severidade `baixa` na copia. Nao tratado no
++   codigo; fica como limitacao.
++9. **O replay que produziu as secoes 4 a 9 nao esta no repositorio nem na entrega**
++   (`RC-T-072` achado 3, `menor`). **Nao tratado.** O conserto que o parecer oferece e colar o
++   fonte num apendice; o programa foi escrito em diretorio temporario em 2026-08-24 e nao esta
++   no bundle desta volta, e reescreve-lo seria codigo novo de medicao, que o reescopo proibe.
++   O parecer registra que reimplementou o metodo em cerca de 40 linhas a partir da prosa da
++   secao 4 e reproduziu os 16 valores da secao 6.
++
+ ## 13. Preflight
+ 
+ `npm run research:preflight` → `[RESEARCH] PASSOU: 3509 documentos, 3509 IDs`. Nao falhou por
+ nada que eu escrevi, e nao falhou por outra coisa.
++
++Registro de 2026-08-24. O preflight da volta de 2026-10-02 esta na secao 14.9.
++
++## 14. Reescopo de 2026-10-02 — antes/depois, comandos, e o que NAO foi feito
++
++Volta de execucao de `agente-1` sobre `bundle:5540a563-bf6f-4305-b958-6969fa5c720f`. Objetivo
++de `tarefa.md`: aplicar a saida 2 do menor conserto de `RC-T-072`. Os caminhos abaixo sao
++relativos a `research/tarefas/T-072/`, salvo quando comecam por `research/`.
++
++**Nenhuma medicao foi refeita.** `retrospectiva.js` nao foi executado, nenhum replay foi
++rodado, e janela, limiar, estatistica, valores e codigo de medicao nao foram alterados. Todo
++numero de fluxo acrescentado nesta volta as secoes 4, 8 e 12 e transcricao de `RC-T-072`,
++medido por `agente-3`. Os unicos comandos rodados sao de conferencia de arquivo: `sha256sum`,
++`wc`, `grep`, `diff`, `node --check`, `git apply --check` e `patch` em arvore descartavel.
++
++### 14.1 Aceite e criterio de morte, conferidos antes de editar
++
++Aceite: `sha256sum` sobre os 9 arquivos de `bundle/arquivos/` devolveu os mesmos valores da
++coluna `frozen_sha256` de `bundle/prova-contexto.md`; `bundle/contexto.md` e `bundle/tarefa.md`
++devolveram os digests do cabecalho da prova.
++
++O criterio de morte de `tarefa.md` manda nao alterar nada se as tres condicoes ja estiverem
++satisfeitas. As tres foram medidas no bundle e **nenhuma estava satisfeita**:
++
++| condicao | comando | saida |
++|---|---|---|
++| propriedade 2 ja retirada | `grep -n 'complementar' bundle/arquivos/research/tarefas/T-072/outbox/resultado.md` | linha 130, ainda afirmando que as duas medidas ficam complementares |
++| secao 8 ja classifica o disparo como lote de destravamento | `grep -n 'destravamento\|represa\|mediana'` no mesmo arquivo | zero linhas; `grep -n 'lote'` devolve so a linha 278, da secao 9.1, sobre outra coisa |
++| achado ja em `baixa`, fora de `EMITEM` | `grep -n 'chave: "gargalo-espera-recente"\|const EMITEM' bundle/arquivos/research/ferramentas/retrospectiva.js` | linha 718 com `severidade: "media"`; linha 788 com `new Set(["alta", "media"])` |
++
++Tentativa de refutar a propria leitura: `grep -c 'chave: "gargalo-espera-recente"'` no fonte
++congelado devolve 1, entao nao ha segunda definicao do achado em outro ponto; e os `grep` da
++tabela cobrem o arquivo inteiro da entrega, nao so as secoes 4 e 8, entao nao havia ressalva
++da propriedade 2 em secao posterior. Denominador: zero para estes literais, e nao "nenhuma
++frase equivalente em outra redacao". **O criterio de morte nao disparou**; o conserto era
++devido.
++
++### 14.2 Alvo 1 — `outbox/resultado.md`
++
++Antes: `sha256sum outbox/resultado.md` devolveu
++`3b992aa872543aefd6188039e9d8ae84cb52821b8b290c5d32a62ad564a3081f`, igual ao da copia
++congelada e ao valor do item A das instrucoes. Editado no lugar. O antes/depois completo,
++por `diff -u` contra a copia congelada, esta em `outbox/tabelas/resultado-diff.txt`. O que
++mudou:
++
++- front matter: `atualizado_em`;
++- nota de reescopo abaixo do titulo;
++- **secao 4**: a propriedade 2 saiu da lista, e no lugar ha a nota datada dizendo o que foi
++  retirado e por que;
++- **secao 8**: titulo e leitura reescritos; a tabela dos cinco instantes e a saida citada do
++  disparo nao mudaram;
++- **secao 10**: ressalva datada sob "Consequencia declarada da severidade";
++- **secao 12**: ressalvas datadas aos itens 1, 2 e 3, e os itens novos 7, 8 e 9;
++- **secao 13**: uma linha de remissao; **secao 14**: nova.
++
++A secao 1 e os valores medidos das secoes 2 a 7 e 11 nao foram tocados. O sha256 final deste
++arquivo e o de `resultado-diff.txt` nao podem estar escritos aqui dentro (um depende do outro
++e os dois dependem deste texto); vao no motivo da transicao de entrega.
++
++### 14.3 Alvo 2 — `outbox/codigo/retrospectiva.js`, copia corrigida, e o diff
++
++Base: `bundle/arquivos/research/ferramentas/retrospectiva.js`, sha256
++`aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e`, 1300 linhas e 83241 bytes
++(`sha256sum`, `wc -lc`). A copia foi gerada por programa a partir desses bytes, com cada troca
++exigindo exatamente uma ocorrencia do trecho de origem.
++
++Depois: sha256 `193cf91a163b7f206cd374e2af4761ca90ade24edc702f8e4c1af94f058acfba`, 1305 linhas
++e 83671 bytes (`sha256sum`, `wc -lc`).
++
++Diff: `outbox/tabelas/retrospectiva-diff.txt`, gerado por `diff -u --label
++a/research/ferramentas/retrospectiva.js --label b/research/ferramentas/retrospectiva.js
++<base> <copia>`. Contagens sobre ele: `grep -c '^@@'` devolve 2 hunks, `grep -c '^-[^-]'`
++devolve 2 linhas removidas, `grep -c '^+[^+]'` devolve 7 acrescentadas; `diff <base> <copia> |
++grep -c '^[<>]'` devolve 9. Sao tres alteracoes, e nenhuma fora do que o item C das
++instrucoes autoriza:
++
++1. **a troca pedida** — na linha da definicao do achado (718 na base, 723 na copia),
++   `severidade: "media"` virou `severidade: "baixa"`. Nada mais muda nessa linha: `chave`,
++   `tipo`, `papel_alvo` e `dono` sao os mesmos;
++2. **comentario vizinho** — cinco linhas de comentario acrescentadas imediatamente antes de
++   `const gr = m.vazao?.gargalo;`, dizendo que a severidade e `baixa`, fora de `EMITEM`, pelo
++   reescopo (`OP-371`, saida 2 de `RC-T-072`), e que janela, limiar, condicao e texto nao
++   mudaram;
++3. **`atualizado_em`** do bloco `research-meta`, de `2026-09-07` para `2026-10-02` — declarado
++   aqui e visivel no primeiro hunk do diff.
++
++`EMITEM` nao foi editado: `grep -n 'const EMITEM'` devolve a linha 788 na base e a 793 na
++copia, ambas `const EMITEM = new Set(["alta", "media"]);`, e o uso (`EMITEM.has(achado.severidade)`,
++812 na base e 817 na copia) tambem nao aparece no diff. E a troca da severidade que tira o
++achado de `EMITEM`, porque `EMITEM` e conjunto de severidades.
++
++Conferencias:
++
++- `node --check outbox/codigo/retrospectiva.js` saiu com 0;
++- o diff aplica: numa arvore descartavel contendo so a base, `git apply --check -p1` saiu com
++  0 e `patch -p1` saiu com 0, e o `sha256sum` do arquivo resultante devolveu `193cf91a...`, o
++  mesmo da copia;
++- regenerar o diff pelo comando acima e passar por `sha256sum` devolve
++  `95776ac226fa3980844f2e7f5b4ca8e4ac2530839cb214195c0d833c5c9415a5`, igual ao do arquivo
++  gravado;
++- interface: `grep -c 'module\.exports ='` e `grep -c 'require\.main === module'` devolvem 1
++  cada na copia. Sao as mesmas linhas do original; **nenhum ajuste de interface foi
++  necessario** e nenhum foi feito.
++
++### 14.4 O fonte vivo continua como estava, e a aplicacao esta pendente
++
++**`research/ferramentas/retrospectiva.js` NAO foi escrito nesta execucao.** Em
++`2026-10-02T17:33Z`, `sha256sum research/ferramentas/retrospectiva.js` devolveu
++`aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e` — igual a base — e
++`grep -n 'chave: "gargalo-espera-recente"\|const EMITEM'` nele devolveu a linha 718 com
++`severidade: "media"` e a 788 com `new Set(["alta", "media"])`.
++
++Portanto, sem atenuar: **o alarme no ar e o mesmo de antes desta volta.** O achado continua em
++`media`, dentro de `EMITEM`, e a consequencia que `OP-371` mede — um destravamento em lote que
++acenda o achado abre oportunidade numa execucao com `--emitir true` — continua valendo ate a
++copia ser aplicada.
++
++Aplicar e ato de quem o fluxo autoriza a escrever ferramenta, e **nao foi feito**: `tarefa.md`
++pede a edicao "em `research/ferramentas/retrospectiva.js`", o papel `agente-cientifico`
++(secao 10) proibe escrever fora da `outbox/`, e o item B das instrucoes resolve o conflito
++pela leitura conservadora. Esta entrega cumpre a parte do objetivo que o papel alcanca (o
++conserto escrito, verificavel e aplicavel) e deixa declarada a parte que nao alcanca. A
++pendencia vai como proposta em `outbox/propostas.md`, para nao morrer dentro desta pasta.
++
++Para quem aplicar: (1) conferir o sha256 do vivo contra `aa593055...a759e45e`; (2) se bater,
++aplicar o diff com `patch -p1` a partir da raiz, ou copiar o arquivo — os dois dao o mesmo
++resultado, medido em 14.3; (3) **se o vivo tiver divergido de novo, aplicar o diff e nao a
++copia inteira**, para nao sobrescrever edicao alheia — a familia que `OP-408` mede; (4) rodar
++a suite `research/testes/operacao.test.js`.
++
++### 14.5 Limitacoes desta volta
++
++1. **Nenhum teste de comportamento foi possivel.** A copia nao e executavel a partir da
++   outbox: `grep -c 'require("\./'` devolve 5 nela, e esses caminhos resolvem para a pasta de
++   ferramentas. A suite `research/testes/operacao.test.js` nao esta no bundle e so pode ser
++   rodada por quem aplicar a copia ao vivo. A montagem mediu zero linhas para os literais
++   `gargalo-espera-recente` e `EMITEM` nesse arquivo de testes (instrucoes, item A); isso nao
++   e "nenhum teste depende da severidade", e esta volta nao tem como dizer se algum depende.
++2. **"Registro impresso" e leitura, nao teste.** Lendo as linhas 1198 e 1289 da copia (1193 e
++   1284 da base), a projecao e o console imprimem todo achado da lista com
++   `${x.severidade}`, sem filtro por severidade na propria linha; lendo a 817, o filtro por
++   `EMITEM` esta so em `emitir`. Parece, por leitura, que o achado em `baixa` continua
++   impresso e deixa de abrir oportunidade. Nao foi executado.
++3. **Ambiguidade nao decidida: o campo `tipo`.** `tarefa.md` diz "manter
++   `gargalo-espera-recente` apenas como registro de severidade baixa". O campo `tipo` do
++   achado continua `"defeito"`; o vizinho `gargalo-por-estado` usa `tipo: "registro"`. Se
++   "registro" pede tambem `tipo: "registro"`, isso **nao foi feito**: `tarefa.md` nomeia a
++   severidade e `EMITEM`, nao o `tipo`, e as instrucoes mandam declarar em vez de editar.
++4. **Comentario e texto que ficaram como estavam.** O comentario anterior a definicao ainda
++   diz que este achado "decide se ele e defeito", e o texto emitido ainda afirma sobre "quem
++   passou" (secao 12 item 8). O primeiro nao afirma severidade `media` e nao foi tocado; o
++   segundo e proibido pelo reescopo.
++5. **Achados nao bloqueantes de `RC-T-072`**: o 2 recebeu limitacao textual (secao 12 item 7);
++   o 4 recebeu limitacao textual e nao foi tratado no codigo (item 8); o 3 **nao foi tratado**
++   (item 9).
++6. **O reescopo desiste do alarme como gatilho.** A saida 1 do parecer (condicao de forma no
++   gatilho) continua nao feita; `OP-371` a descreve.
++
++### 14.6 `OP-408`
++
++O fato que toca o criterio de morte de `OP-408` — o congelado novo difere do antigo em uma
++linha da definicao do achado, o campo `papel_alvo`, e nao em `EMITEM` — foi levado a
++`outbox/propostas.md` como oportunidade. Esta entrega nao conclui se o criterio disparou e nao
++edita `OP-408`; quem decide e o curador.
++
++### 14.7 Estado de execucao
++
++`estado_execucao: passou` no front matter passa a significar, para esta volta, **apenas** que
++a execucao do reescopo satisfez o que o papel autoriza e que o criterio de morte de `tarefa.md`
++nao disparou. Nao significa que o conserto esta no ar (14.4), nao e hipotese provada e nao e
++claim. `rigor_alcancado: R2` e o da rodada de 2026-08-24 e nao foi reavaliado: esta volta nao
++mediu nada, e a secao 8 reescrita retira o apoio fora da amostra que a rodada 1 apresentava —
++se isso muda o rigor e julgamento do `revisor-critico`, nao desta entrega.
++
++### 14.8 A estrutura abstrata deste resultado se aplica a outra frente?
++
++**Sim**, como hipotese. *Estrutura:* uma media de janela sobre intervalos **fechados** recebe
++de uma so vez, no instante do fechamento, todo intervalo que estava aberto; uma liberacao em
++lote aparece como pico de media depois que a causa acabou, e a media sozinha nao separa taxa
++de lote — a forma (mediana, maximo) separa. *Frentes candidatas:* as duas tarefas que nasceram
++desta entrega, `T-105` (varrer todos os estados) e `T-106` (calibrar a janela fora da amostra),
++que usam a mesma grandeza; e, por leitura do fonte congelado, qualquer outra media por janela
++ou por passagem em `retrospectiva.js`. *Custo real de testar:* baixo segundo o parecer — os
++`dt` ja passam pelo laco que acumula a soma, e a mediana sai de guardar o vetor. *Risco de
++falsa analogia:* nos oito pontos de calibracao o parecer mediu mediana acompanhando a media,
++entao o regime de lote pode ser raro e especifico do destravamento de 24/ago; e as duas
++tarefas nao estao neste bundle, de modo que nao se sabe aqui se ja tratam a forma.
++Transferencia gera hipotese, nao prova.
++
++### 14.9 Digests dos artefatos e preflight
++
++Convencao LF (papel, secao 6): `grep -c $'\r'` devolve 0 nos quatro arquivos textuais da
++outbox, entao os bytes em disco ja sao LF e os digests abaixo sao sobre eles.
++
++| artefato | sha256 | fonte |
++|---|---|---|
++| `outbox/codigo/retrospectiva.js` | `193cf91a163b7f206cd374e2af4761ca90ade24edc702f8e4c1af94f058acfba` | `sha256sum` |
++| `outbox/tabelas/retrospectiva-diff.txt` | `95776ac226fa3980844f2e7f5b4ca8e4ac2530839cb214195c0d833c5c9415a5` | `sha256sum` |
++| `outbox/resultado.md`, `outbox/tabelas/resultado-diff.txt`, `outbox/propostas.md` | no motivo da transicao para `resultado_entregue` | `sha256sum`, rodado depois de fechar este texto |
++
++Preflight desta volta: resultado no motivo da transicao de entrega, pela mesma razao — ele
++roda sobre este arquivo ja fechado.

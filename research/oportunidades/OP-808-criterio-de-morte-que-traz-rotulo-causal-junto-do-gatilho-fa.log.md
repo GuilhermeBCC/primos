@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-02 | sistema | T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2 | criacao | achado em T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2: criterio de morte que traz rotulo causal junto do gatilho faz o rotulo ser herdado como diagnostico sem medicao (caso medido: T-106, 'falha por falta de dado'); grep -h '^criterio_de_morte:' research/tarefas/*/tarefa.md casa 'falha por \|falhou por \|porque ' em 37 de 172 linhas, candidatas nao lidas uma a uma | 030218b843bd |
+| 2 | 2026-10-02 | revisor-critico | T-106 / RC-T-106-r2 | extensao | corpo preenchido por quem registrou: hipotese de transferencia de RES-T-106 secao 13.7, contagem 37 de 172 e criterio de morte | 2cd19b1c23dd |

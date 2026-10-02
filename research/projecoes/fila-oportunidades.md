@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 806.
+Total: 807.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -33,6 +33,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-806 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos]] |
 | OP-807 | `registro` | aberta | — | T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3 | 2026-10-02 | [[research/oportunidades/OP-807-res-t-092-chega-ao-rito-com-tres-frases-que-rc-t-092-r2-marc]] |
 | OP-808 | `defeito` | aberta | — | T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2 | 2026-10-02 | [[research/oportunidades/OP-808-criterio-de-morte-que-traz-rotulo-causal-junto-do-gatilho-fa]] |
+| OP-809 | `defeito` | aberta | — | Z-089 (zeladoria), nascido de T-106 / RC-T-106-r2 achado 1 | 2026-10-02 | [[research/oportunidades/OP-809-a-causa-lote-nao-taxa-da-queda-de-w-0-5d-e-w-1d-esta-escrita]] |
 
 ## Aceitas
 

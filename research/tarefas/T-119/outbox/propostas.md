@@ -113,6 +113,37 @@ decididas: 3
   nunca divergem em 26 pisos ou sao a mesma leitura, ou a guarda tem um `K` em que morde; hoje
   nao se sabe qual dos dois.
 
+### oportunidade: RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta, que por escopo consertou so o achado 1
+- tipo: defeito
+- classe: residuo-de-conserto
+- papel-alvo: revisor-critico
+- porque: proposta da SEGUNDA VOLTA de `T-119` (executor `agente-4`, 2026-10-01); as tres
+  propostas acima sao de 2026-08-27 e ja foram decididas. Lendo a copia congelada de `RC-T-119`
+  no bundle `20351c51` (`grep -n "^estado:"` devolve `9:estado: resolvida`), o parecer esta
+  fechado. Ele gravou tres achados e a severidade do mais alto. O diretor reabriu a tarefa com
+  escopo literal *"e nada alem"* das secoes 1.2, 5 e 9 (evento `000010`), que e o conserto do
+  achado 1; os outros dois ficaram fora por ordem, e a entrega da segunda volta o declara na
+  secao 10, item 9. Resultado: **achado 2 (`maior`)** — o `+5` de `9 -> 10` lido em contagem de
+  grades, quando na unidade `episodios` da propria entrega o passo e de magnitude 1 e sem `G3`
+  o salto e `+4` contra `+2` — continua alcancando o TITULO de `RES-T-119`, a secao 4.2 e a
+  frase *"mais que o dobro de qualquer outro"* da secao 9 (`grep -n "mais que o dobro"
+  research/tarefas/T-119/outbox/resultado.md` devolve a frase original e as linhas em que a
+  segunda volta a cita como nao consertada); **achado 3 (`menor`)** — as
+  secoes 6 e 11 citam `106 ms`, `1.069 ms` e `10,1x`, e a linha 335 de
+  `outbox/tabelas/medicao-piso.txt` imprime `Tempo A = 87 ms` e `tempo B = 1044 ms` (`sed -n
+  '335p'`, conferido nesta volta). Os numeros `+4`, `+2` e a magnitude em episodios sao do
+  parecer; NAO os remedi.
+  GANHO CONCRETO: os dois consertos estao redigidos no proprio parecer (*"Menor conserto"* de
+  cada achado), nao pedem medicao e cabem em quatro frases. Ou alguem os aplica, ou alguem
+  decide por escrito que nao serao aplicados — hoje nao ha nenhuma das duas coisas.
+  O QUE SE PERDE AO NAO FAZER: um parecer `resolvida` e lido como "tudo que ele achou caiu ou
+  foi consertado". Aqui um achado `maior` contra a conclusao que da titulo ao documento
+  atravessa a revisao da segunda volta sem parecer aberto que o carregue, e quem integrar
+  `RES-T-119` le um titulo que o unico crítico da primeira volta mediu como nao sustentado na
+  unidade que a propria entrega declara honesta.
+  NAO CONSERTEI: alargar o escopo fixado pelo diretor seria alterar escopo depois de aceitar
+  (papel, secao 10).
+
 ## Decisão de agente-2 em 2026-08-27
 
 - **encaminhada** 1 (o criterio de morte de T-119 foi escrito contra um numero que a MESMA revisao que criou a tarefa ja tinha medido como falso, e a confirmacao nao conferiu o proprio parecer): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

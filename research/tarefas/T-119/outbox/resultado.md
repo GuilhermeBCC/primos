@@ -39,12 +39,55 @@ Medido nesta rodada: dos 26 pisos, a contagem fica dentro de `[13, 15]` em **7**
 (`14`) e `p = 11..16` (`15`) — e **fora em 19**. O antecedente do criterio falha em 19 dos 26
 pontos do eixo, e nao apenas no `9` que `RC-T-116` ja tinha medido.
 
-### 1.2 Os tres pontos da curva que ja existiam sao GROUND TRUTH, nao achado
+### 1.2 O que ja existia antes desta entrega e GROUND TRUTH, nao achado
 
-`(9, 9)`, `(10, 14)` e `(11, 15)`, com os conjuntos de grades nomeados, sao de `RC-T-116`
-achado 1. O meu programa reproduz os tres **conjunto a conjunto**, e a reproducao esta na secao
-0.3 da saida bruta. Sao 3 dos 26 pontos; **23 nao existiam em lugar nenhum**, e sao o produto
-desta tarefa.
+> **Secao reescrita em 2026-10-01, na segunda volta da tarefa** (evento `000010`, `RC-T-119`
+> achado 1, `OP-508`). O texto de 2026-08-27 contava `3` pontos herdados e afirmava que os
+> outros `23` *"nao existiam em lugar nenhum"*; a afirmacao era falsa contra duas fontes do
+> proprio bundle. O texto original esta preservado, verbatim, na secao 15 (errata E1). Nenhum
+> numero da medicao mudou.
+
+A conta, refeita por `outbox/codigo/conferir-premissas-op508.js` (saida em
+[`outbox/tabelas/conferencia-premissas-op508.txt`](tabelas/conferencia-premissas-op508.txt),
+comando na secao 15.3). Sao tres camadas de fonte anterior a esta entrega, e elas nao valem o
+mesmo:
+
+1. **Valor publicado em `RC-T-116`: 5 dos 26 pisos.** `(9, 9)`, `(10, 14)` e `(11, 15)` estao na
+   tabela do achado 1, com os conjuntos de grades nomeados (linhas 70 a 72 do parecer congelado);
+   `(5, 7)` e `(20, 18)` estao em prosa, so o numero, sem as grades (linha 286). Comparados com
+   a coluna `contagem_literal` de `outbox/tabelas/curva_piso_c1.csv`: **5 conferidos, 5 iguais,
+   0 divergentes** (saida, secao 3.2). O meu programa de 2026-08-27 reproduz os tres da tabela
+   **conjunto a conjunto**, e a reproducao esta na secao 0.3 da saida bruta
+   `medicao-piso.txt`; os dois da prosa so podem ser conferidos como numero;
+2. **Varredura declarada em `RC-T-116`: os 16 pisos de `5` a `20`.** O parecer escreve `5 a 20`
+   em 2 linhas (271 e 285 — saida, secao 3.1), a segunda com o aviso *"Registro para que ninguem
+   gaste a rodada re-derivando isto"*. Tentei refutar a leitura *"16 pisos ja publicados"* e
+   ela **nao se sustenta como escrita em `RC-T-119` e `OP-508`**: dos 16 pisos declarados
+   varridos, `RC-T-116` publica valor em 5 e **nao publica valor em 11** (`6`, `7`, `8` e `12`
+   a `19` — saida, secao 3.2, bloco *TENTATIVA DE REFUTAR*). A fonte sustenta **declaracao de
+   varredura sobre 16 pisos e valor em 5**. Limite do instrumento, declarado: ele reconhece duas
+   grafias de valor (linha de tabela e `**N** (piso P)`); a secao 3.3 da saida lista todo numero
+   que segue a palavra `piso` no parecer, para conferencia fora dele;
+3. **As 25 medianas que determinam a curva inteira ja estavam impressas.**
+   `bundle/arquivos/research/tarefas/T-116/outbox/tabelas/medicao.txt` imprime, para cada uma
+   das 25 grades, a linha `argmax(cheia) = W` e a tabela por `W` com a coluna `mediana n`. O
+   cruzamento das duas, extraido pelo programa e comparado com as colunas `argmax_A` e
+   `mediana_t_n_argmax` de `outbox/tabelas/grades_medianas.csv`: **25 conferidas, 25 iguais, 0
+   divergentes** (saida, secao 1, com a linha de `medicao.txt` de cada celula). E desses 25
+   inteiros, sem tocar na cadeia congelada, sai a coluna `contagem_literal` inteira: **26 pisos
+   conferidos, 26 iguais, 0 divergentes** (saida, secao 2).
+
+**Consequencia, e e ela que substitui a frase de 2026-08-27:** pela camada 3, **nenhum dos 26
+pontos da curva e informacao nova** — todos eram dedutiveis de um arquivo que estava no bundle
+da primeira volta. O que resta de diferente entre os pontos e so a forma em que ja estavam
+escritos: 5 com valor publicado, 11 declarados varridos sem valor, e 10 (pisos `21` a `30`)
+fora da faixa que `RC-T-116` declara. A lista do que esta entrega acrescenta, com o denominador
+da busca, esta na secao 9.
+
+O que 25-de-25 e 26-de-26 **nao** validam: a cadeia congelada e `medirGrade`. A conferencia le
+texto publicado contra texto publicado; se `medicao.txt` de T-116 estivesse errado na origem,
+ela passaria do mesmo jeito. Quem valida a medicao sao os quatro blocos da secao 3, de
+2026-08-27, que esta volta nao reexecutou.
 
 Tambem ja eram sabidos, e aparecem aqui como reproducao e nao como descoberta: as cinco grades
 com `mediana_t n` do argmax igual a `9` (`G3`, `S11`, `S15`, `S17`, `S22`); as duas celulas
@@ -287,7 +330,13 @@ a partir de `18`.
 N0 dedutivo, declarado pela montagem (Instrucoes secao 5) e **verificado** aqui: o argmax de `A`
 nao depende do piso, logo ele e reprovado em `p` sse `mediana_t n(argmax) < p`, e a curva
 literal e a **funcao de distribuicao empirica acumulada** destes 25 numeros. Este e o artefato
-mais reutilizavel da tarefa, e as 25 linhas nunca tinham sido publicadas.
+mais reutilizavel da tarefa. **As 25 medianas ja estavam impressas** em `medicao.txt` de T-116,
+uma por bloco de grade (25 conferidas, 25 iguais, 0 divergentes — secao 1.2, camada 3); o que
+esta secao faz e **reuni-las em uma coluna**. Lendo o cabecalho da tabela de sintese daquele
+arquivo (linha 661), ela nao traz coluna de mediana — isto e leitura de uma linha, nao busca.
+As outras colunas da tabela abaixo (`max_W mediana_t n`, `A(argmax)`, `min_t s`, `m`):
+`RC-T-119` achado 1 afirma que saem das mesmas tabelas por grade e confere a linha `G1`; esta
+volta **nao** as conferiu. *(Frase corrigida em 2026-10-01; original na secao 15, errata E2.)*
 
 Tabular em [`outbox/tabelas/grades_medianas.csv`](tabelas/grades_medianas.csv).
 
@@ -483,6 +532,50 @@ instrumento, a contagem vai de `7 de 25` a `21 de 25` quando o piso vai de `5` a
 salto do eixo esta em `9 → 10` e vale `+5`, mais que o dobro de qualquer outro; e `10` e o menor
 piso que alcanca `14`, imediatamente acima dessa descontinuidade.
 
+**O que, disso, e produto desta entrega — e o que ja estava nas fontes** *(paragrafo
+acrescentado em 2026-10-01; errata E3 na secao 15)*. A frase acima descreve a curva; ela **nao**
+diz que a curva e nova, e a versao de 2026-08-27 deixava essa leitura aberta ao declarar, na
+secao 1.2, `23` pontos ineditos. Pela secao 1.2 reescrita, **nenhum dos 26 pontos e informacao
+nova**: saem todos das 25 medianas ja impressas em `medicao.txt` de T-116.
+
+O que a entrega acrescenta, com o denominador de cada afirmacao. **Denominador unico: as duas
+fontes deste bundle anteriores a 2026-08-27 — `medicao.txt` de T-116 e `RC-T-116` — pela regra
+e pelos controles da secao 4 de `conferencia-premissas-op508.txt`.** Nao procurei em nenhuma
+outra fonte; *"em lugar nenhum"* nao e afirmacao que esta volta sustente (secao 10, item 10):
+
+1. **os valores escritos para os pisos `21` a `30`** — 10 pisos. Novos como **valores
+   publicados**, nao como informacao (dedutiveis das mesmas 25 medianas). Ocorrencias de
+   `piso N` com `N` de `21` a `30` nas duas fontes: **0**; controle positivo: a mesma regra
+   reencontra `piso 9` e `piso 20` em `RC-T-116` (saida, secao 4.1). Pelo mesmo criterio, os 11
+   pisos `6`, `7`, `8` e `12` a `19` tambem nao tinham valor escrito, mas estavam declarados
+   varridos;
+2. **a verificacao da identidade EDF por percurso independente** (secao 5: 26 de 26 pisos).
+   Linhas com `EDF` ou `distribuicao empirica` nas duas fontes: **0 e 0** (saida, secao 4.2);
+3. **a posicao do `9` entre as multiplicidades — e nao a multiplicidade em si.** `OP-508` e
+   `RC-T-119` listam como novo *"a leitura de que `9` tem multiplicidade `5`"*; a medicao desta
+   volta **contraria** essa redacao e eu sigo a medicao (papel, secao 9.1): as cinco grades com
+   mediana `9` ja estao nomeadas em `RC-T-116` achado 1 (linha 74 do parecer, leitura), e a
+   propria secao 1.2 desta entrega ja as listava como reproducao. O que a entrega acrescenta e
+   a comparacao com os outros 13 valores: `5` e a **maior** multiplicidade da lista, contra `3`
+   da segunda maior (valores `3` e `4`) — saida, secao 1, bloco de multiplicidades. Linhas com a
+   palavra `multiplicidade` nas duas fontes: **0 e 0**;
+4. **as colunas derivadas por piso, fora do piso `10`** (`theta`, `delta`, saturadas,
+   episodios, gargalo misto). Aqui o que tenho e **leitura, nao busca**: `medicao.txt` de T-116
+   cita `piso` seguido de numero em 1 linha, e o numero e `10` (saida, secao 4.1), entao leio
+   as 30 linhas com `theta` e as 28 com `saturada` daquele arquivo como sendo do piso `10`;
+   `RC-T-116` publica `f_obs = 0,3600` no piso `9` (linha 87, leitura) e nao publica `theta`
+   (0 linhas). `episodios` tem 0 linhas nas duas fontes, e o `2` do piso `10` que a secao 4.4
+   reproduz vem de `RES-T-116` secao 3.3, que **nao** esta neste bundle.
+
+**Datado:** tudo acima vale para o que existia em 2026-08-27 nas duas fontes nomeadas. `T-117`,
+`T-118`, `T-120`, `T-122`, `T-123` e `T-125`, da mesma linhagem, estao fora do bundle desta
+volta e **nao foram lidas**; o que publicaram depois nao entra nesta conta.
+
+**Contra este mesmo paragrafo continua aberto o achado 2 de `RC-T-119`** (`maior`): o *"mais
+que o dobro de qualquer outro"* da frase de cima, e o titulo deste documento, estao na unidade
+`grades`, que a secao 1.3 declara nao ser contagem de evidencia independente. O diretor
+escreveu *"e nada alem"* e esta volta **nao o conserta** — secao 10, item 9.
+
 **O que NAO autoriza:** que `10` deva mudar, que deva permanecer, que `9` ou `11` sejam
 melhores, que `14/25` seja uma taxa, ou que a curva se estenda a qualquer corpus que nao seja
 esta cadeia. O enunciado da tarefa e explicito: a curva **autoriza discutir** se `10` deve
@@ -522,7 +615,27 @@ mudar; nao decide. Trocar o piso, remover `C1`, fundir `C1` com `C2` ou mexer em
    dois** — registro a coincidencia, que e leitura e nao medicao;
 8. **nao medi nada sobre `Q`, `C2` ou `C3` fora do que o replay ja calcula.** `T-117` e `T-118`
    sao as tarefas vivas sobre essas frentes, e ler entrega em curso importaria numero sem
-   parecer para dentro desta medicao.
+   parecer para dentro desta medicao;
+9. **(acrescentado em 2026-10-01) os achados 2 e 3 de `RC-T-119` continuam SEM conserto.** A
+   segunda volta foi reaberta pelo diretor com escopo literal *"e nada alem"* das secoes 1.2, 5
+   e 9 (evento `000010`). Ficam como estavam: **achado 2 (`maior`)** — o `+5` de `9 -> 10` esta
+   em contagem de grades; na unidade `episodios` da propria secao 4.4 o passo `9 -> 10` e de
+   magnitude 1 e para baixo (`3 -> 2`), e sem `G3` o salto e `+4` contra `+2`. Ele alcanca o
+   **titulo**, a secao 4.2 (*"a posicao mais fragil do eixo"*) e a frase *"mais que o dobro de
+   qualquer outro"* da secao 9; **achado 3 (`menor`)** — os tempos `106 ms`, `1.069 ms` e
+   `10,1x` das secoes 6 e 11 nao sao os da linha 335 de `medicao-piso.txt`. Os numeros dos dois
+   achados sao do parecer; **nao os remedi**. Lendo a copia congelada de `RC-T-119`, o parecer
+   esta `estado: resolvida` (linha 9): hoje nenhum parecer aberto carrega os dois. Proposto como
+   oportunidade em [`outbox/propostas.md`](propostas.md);
+10. **(acrescentado em 2026-10-01) o denominador das afirmacoes de novidade sao duas fontes.**
+    A lista da secao 9 foi procurada em `medicao.txt` de T-116 e em `RC-T-116`, e so nelas.
+    Ficaram fora: `RES-T-116`, `RES-T-106`, `RES-T-114`, `RES-T-072` e os pareceres deles
+    (excluidos na montagem desta volta), e as seis tarefas posteriores da linhagem. Tambem a
+    frase da secao 4.2 *"o que e novo e que agora se sabe que esse degrau e o maior de 25"* e
+    afirmacao de novidade, esta **fora** dos tres trechos do escopo e ficou como estava: pela
+    secao 1.2, ela e dedutivel das 25 medianas ja impressas. O mesmo vale para o subtitulo da
+    secao 4, *"o produto desta tarefa"*: leia-se "a tabela que a tarefa pediu", nao "informacao
+    que nao existia".
 
 ## 11. Transferencia (papel, secao 8)
 
@@ -572,6 +685,12 @@ O `--papel-alvo` nao entra sozinho no comando que `propor.js confirmar` sugere (
 `--tipo` e `--classe`): o revisor precisa acrescenta-lo a mao, e por isso cada bloco o declara
 em campo proprio e o repete no `porque`.
 
+**Acrescentado em 2026-10-01 (segunda volta):** as tres propostas acima foram decididas em
+`RC-T-119` (duas encaminhadas, a terceira recusada com motivo). A segunda volta propoe **uma**,
+a de numero 4 em `node research/ferramentas/propor.js listar --task-dir research/tarefas/T-119`:
+oportunidade, `defeito`/`residuo-de-conserto`, `papel-alvo: revisor-critico` — os achados 2 e 3
+de `RC-T-119` continuam sem conserto com o parecer ja fechado. Eu proponho; nao confirmo.
+
 ## 13. Preflight
 
 `npm run research:preflight` (que roda `research:validate` → `node research/ferramentas/validar.js`):
@@ -591,3 +710,178 @@ preflight.
 | `outbox/tabelas/grade_x_piso.csv` | `6fec16b344f82f90c5d014df117e1e6f927dca4b3611ffa86854593d0835a89a` | 30.715 |
 
 Comando: `sha256sum outbox/codigo/varrer-piso-c1.js outbox/tabelas/*`.
+
+## 15. Errata e segunda volta — 2026-10-01
+
+Esta secao e de `agente-4`, executor da **segunda volta**. As secoes 1 a 14 sao de `agente-1`,
+de 2026-08-27, e a primeira pessoa nelas e dele; so os trechos marcados com a data de
+2026-10-01 (secoes 1.2, 5, 9, e itens 9 e 10 da secao 10) e esta secao sao desta volta.
+
+### 15.1 Por que o documento voltou, e o que esta volta NAO e
+
+`RC-T-119` (achado 1, `bloqueante`) e `OP-508` mediram que a contabilidade do que e novo estava
+errada em dois trechos; a tarefa foi bloqueada e depois reaberta pelo diretor no evento de
+sequencia 10 (`grep -n "^sequencia\|^estado_destino\|^ator" eventos/000010-tarefa-transicao.md`,
+da pasta da tarefa: `sequencia: 10`, `estado_destino: contexto_pendente`, `ator: agente-1`; o
+texto do escopo chegou a mim verbatim pela secao 2 das Instrucoes do bundle). Escopo: *"sem
+remedir, reescrever a secao 1.2 ... corrigir a frase da secao 5; trocar na secao 9 o produto
+declarado ... e nada alem"*.
+
+**Esta volta nao mede nada.** Nao rodei `varrer-piso-c1.js`, nao li a cadeia congelada, nao
+toquei em nenhum dos seis artefatos da secao 14. O estado de execucao (`passou`) e o rigor
+(`R2`) da secao 9 sao os da medicao de 2026-08-27 e **nao mudam** por esta volta. O que esta
+volta fez, classificado a parte: **conferencia de duas premissas (as duas se sustentam, com uma
+ressalva na segunda) e correcao de prosa em tres trechos**. Isso nao e resultado cientifico, nao
+promove nada e nao torna a entrega mais forte — torna menor o que ela declara ter produzido.
+
+**Dois bundles, declarados.** O `bundle_id` do front matter,
+`bundle:49f45be2-68b5-4c9d-92ec-40d970c1de2d`, e o da medicao de 2026-08-27 e fica onde esta. A
+segunda volta foi executada sob `bundle:20351c51-8f8b-4a57-8b12-c10518f9e1fb` (8 fontes
+congeladas; `contexto_sha256 f866fb12caf08de42b6d81e154b3242618e1667f8b006f0aba5dd2b14ebbbfc5`,
+conferido no aceite por `sha256sum bundle/contexto.md`). **Contaminacao, declarada:** eu montei
+o bundle desta volta (etapa 0) e depois o executei; a montagem leu `RC-T-119` e `OP-508`, com
+o conserto ja redigido, antes de eu conferir qualquer premissa.
+
+**O criterio de morte de `tarefa.md`** segue como na secao 1.1: nao pode disparar (`OP-506`) e o
+nao-disparo nao e evidencia. Esta volta nao o reavaliou.
+
+### 15.2 O criterio de morte DESTA volta — o de `OP-508` — e o veredito
+
+| gatilho de `OP-508` | medido | veredito |
+|---|---|---|
+| 1. qualquer uma das 25 medianas extraidas de `medicao.txt` de T-116 divergir de `grades_medianas.csv` | **25 conferidas, 25 iguais, 0 divergentes** | **NAO DISPARA** |
+| 2. a leitura literal de `RC-T-116` nao dizer `5 a 20` com `contagem(5) = 7` e `contagem(20) = 18` | `5 a 20` em 2 linhas (271, 285); `**7** (piso 5)` e `**18** (piso 20)` na linha 286; `curva_piso_c1.csv` tem `7` e `18` | **NAO DISPARA** |
+
+Fonte das duas linhas: `outbox/tabelas/conferencia-premissas-op508.txt`, secoes 1 e 3. Os dois
+gatilhos foram pre-registrados em `OP-508` (2026-08-27) e repetidos na secao 3 das Instrucoes
+antes de eu rodar; nao acrescentei criterio proprio.
+
+**A ressalva, que e achado contra a redacao do conserto e nao contra a premissa.** `RC-T-119` e
+`OP-508` escrevem *"sao 16 dos 26 pisos"*. O gatilho 2 pergunta so por `5 a 20`, `7` e `18`, e
+esses estao la. Mas `RC-T-116` publica **valor** em 5 pisos (`5`, `9`, `10`, `11`, `20`) e
+declara ter varrido 16; nos outros 11 nao ha numero escrito (saida, secao 3.2). Por isso a
+secao 1.2 reescrita diz *"declaracao sobre 16, valor em 5"*, e nao *"16 publicados"*. A segunda
+divergencia entre a redacao sugerida e a medicao e a da multiplicidade, na secao 9, item 3.
+Nos dois casos corrigi o defeito que a evidencia sustenta, nao a frase sugerida (papel, secao
+9.1).
+
+**Um erro meu, reportado antes de interpretar.** A primeira versao do extrator leu 145 das 175
+celulas `(grade, W)`: a expressao regular da coluna `C1 (>=10)` conhecia tres grafias e o
+arquivo tem quatro (`**reprova** [vacuo]`, 30 linhas — `awk -F'|' '{print $5}'` sobre as linhas
+de dados dos blocos de grade, seguido de `sort | uniq -c`, devolve 13, 30, 121 e 11). O ground
+truth do proprio programa (itens 0.3 e 0.4) falhou, ele abortou com `exit 1` antes de comparar
+qualquer mediana, e nenhuma comparacao parcial foi usada. Corrigida a expressao, os itens do
+bloco 0 passam com 175 de 175.
+
+### 15.3 Instrumento desta volta
+
+| arquivo | `sha256` (bytes em LF) | bytes | linhas |
+|---|---|--:|--:|
+| `outbox/codigo/conferir-premissas-op508.js` | `e17315c44e3eb773c2a2b3e9f5c43f345f71d6f92800595e1191d9660bc3463b` | 18.319 | 335 |
+| `outbox/tabelas/conferencia-premissas-op508.txt` | `36499d5f3abb0ce25e03fa4ce8411234fe233d8e698d8f792e07211558ced66b` | 8.408 | 163 |
+
+Convencao do digest: os dois arquivos estao em LF no disco (`grep -c` de retorno de carro
+devolve `0` nos dois), e o digest e o dos bytes do disco; coincide com o que um checkout sob
+`eol=lf` entrega. Comandos, da pasta `research/tarefas/T-119/`:
+
+    node outbox/codigo/conferir-premissas-op508.js > outbox/tabelas/conferencia-premissas-op508.txt
+    sha256sum outbox/codigo/conferir-premissas-op508.js outbox/tabelas/conferencia-premissas-op508.txt
+    wc -c -l outbox/codigo/conferir-premissas-op508.js outbox/tabelas/conferencia-premissas-op508.txt
+
+Ambiente: Node `v26.7.0`, Windows 11, execucao unica, sem flags. A saida e deterministica (nao
+imprime relogio nem caminho absoluto): rodei duas vezes e `cmp` das duas saidas devolve
+identico. Tempo nao medido — nao ha afirmacao de desempenho nesta volta.
+
+O programa exporta `mediana`, `lerGrades`, `lerCsv`, `pisosCitados`, `valoresPublicados`,
+`deduzirContagem` e `executar` por `module.exports`. A primeira tentativa de entrega foi
+recusada pelo portao com `[CODIGO_SEM_INTERFACE] conferir-premissas-op508.js: artefato
+outbox/codigo precisa exportar a interface reutilizavel`; reorganizei o mesmo codigo em funcoes
+exportadas, rodei de novo e `cmp` da nova saida contra `conferencia-premissas-op508.txt` ja
+gravado devolve identico — o digest da saida nao mudou, o do programa sim, e o da tabela acima
+e o final.
+
+**Ground truth do instrumento (bloco 0 da saida), e o que ele exercita.** Antes de comparar: os
+4 arquivos de entrada conferem com os pinos (`medicao.txt` e `RC-T-116` contra
+`bundle/prova-contexto.md`; os 2 CSVs contra a secao 14); 25 blocos de grade, na ordem `G1`,
+`G2`, `G3`, `S1..S22`; 175 celulas; a coluna `mediana n` igual a mediana **recalculada** da
+coluna `n por instante` em 175 de 175; a coluna `C1` coerente com `mediana n >= 10` em 175 de
+175. Isso valida que o parser leu a coluna certa. **Nao valida `medicao.txt` de T-116 contra a
+cadeia** — existe perturbacao da entrada que moveria a medicao e deixaria este ground truth
+intacto (qualquer erro a montante de `n por instante`). O ancoramento cobre a leitura do texto,
+nao a medicao (papel, secao 3, `OP-447`).
+
+**Os 6 artefatos da secao 14, reconferidos depois das edicoes desta volta:** `sha256sum
+outbox/codigo/varrer-piso-c1.js outbox/tabelas/medicao-piso.txt outbox/tabelas/curva_piso_c1.csv
+outbox/tabelas/grades_medianas.csv outbox/tabelas/theta_por_grade.csv
+outbox/tabelas/grade_x_piso.csv` — **6 de 6 iguais** aos valores da tabela da secao 14.
+
+### 15.4 Errata: o que cada trecho dizia e o que passou a dizer
+
+Fotografia de antes: `resultado.md` com `sha256
+d73ec9da1f654d97198cf003fba573aee0765a71bc7f73bf0dc0f429041b7951`, 38.479 B. E o valor que
+`sha256sum outbox/resultado.md` devolveu no aceite, antes de qualquer edicao; e o da copia
+congelada em `bundle/arquivos/research/tarefas/T-119/outbox/resultado.md`; e o que `git show
+HEAD:research/tarefas/T-119/outbox/resultado.md | sha256sum` devolveu depois das edicoes — o
+blob de `HEAD` e a fotografia de antes. Origem das tres erratas: `RC-T-119` achado 1, `OP-508`,
+e o motivo do evento de sequencia 10.
+
+**E1 — secao 1.2.** Titulo de 2026-08-27: *"Os tres pontos da curva que ja existiam sao GROUND
+TRUTH, nao achado"*. Primeiro paragrafo de 2026-08-27, verbatim:
+
+> `(9, 9)`, `(10, 14)` e `(11, 15)`, com os conjuntos de grades nomeados, sao de `RC-T-116`
+> achado 1. O meu programa reproduz os tres **conjunto a conjunto**, e a reproducao esta na secao
+> 0.3 da saida bruta. Sao 3 dos 26 pontos; **23 nao existiam em lugar nenhum**, e sao o produto
+> desta tarefa.
+
+Passou a dizer: tres camadas de fonte anterior — valor publicado em 5 pisos, varredura declarada
+em 16, e as 25 medianas ja impressas, das quais saem os 26 pisos — e que nenhum dos 26 pontos e
+informacao nova. O segundo paragrafo da secao (*"Tambem ja eram sabidos..."*) nao foi tocado.
+
+**E2 — secao 5.** Frase de 2026-08-27, verbatim: *"Este e o artefato mais reutilizavel da
+tarefa, e as 25 linhas nunca tinham sido publicadas."* Passou a dizer que as 25 medianas ja
+estavam impressas em `medicao.txt` de T-116 e que a secao as reune em uma coluna; e declara que
+as outras quatro colunas da tabela nao foram conferidas nesta volta.
+
+**E3 — secao 9.** O paragrafo *"O que esta entrega autoriza a dizer, e so isso"* de 2026-08-27
+**ficou como estava**, de proposito: ele descreve a curva, e a sua frase *"mais que o dobro de
+qualquer outro"* e objeto do achado 2 de `RC-T-119`, fora do escopo. O que mudou foi o que vem
+logo depois: acrescentei o paragrafo *"O que, disso, e produto desta entrega"*, com a lista de
+`OP-508` corrigida pela medicao e o denominador de cada item. Li a ordem do diretor — *"trocar
+na secao 9 o produto declarado"* — assim: o produto declarado em 2026-08-27 estava na secao 1.2
+(*"23 ... sao o produto desta tarefa"*) e era herdado em silencio pela secao 9; a troca e
+torna-lo explicito e menor. **Se o revisor entender que a ordem pedia reescrever o paragrafo
+original, isto e desvio meu de leitura, declarado aqui.**
+
+### 15.5 Anomalia de origem, registrada e nao corrigida
+
+As Instrucoes desta volta (secao 4) registram que a frase *"23 nao existiam em lugar nenhum"*
+repete a secao 2 das Instrucoes da **primeira** montagem (manifesto de 2026-08-27, linhas 90 e
+91: *"tres estao publicados e **23 nao estao** ... nada disso existe em lugar nenhum"*). **Isto
+e relato da montagem, nao medicao minha na etapa 1**: aquele manifesto nao esta no bundle
+`20351c51` e eu nao o abri depois do congelamento. Se o relato confere, a afirmacao de ausencia
+nasceu na montagem e a entrega a herdou — o defeito mora um degrau antes de onde foi
+consertado. Nao muda nenhum dos tres trechos.
+
+### 15.6 O que ficou fora, e por que
+
+- achados 2 e 3 de `RC-T-119`: secao 10, item 9, e proposta 4 em `outbox/propostas.md`;
+- as afirmacoes de novidade fora dos tres trechos (secao 4.2, e o subtitulo *"o produto desta
+  tarefa"* da secao 4): secao 10, item 10;
+- a anomalia 8.1: fora do bundle desta volta;
+- a secao 13 (preflight de 2026-08-27) fica como registro datado; o desta volta esta em 15.7.
+
+### 15.7 Preflight desta volta
+
+`npm run research:preflight` (que roda `research:validate` → `node
+research/ferramentas/validar.js`), rodado em 2026-10-01 depois de gravar os dois artefatos da
+secao 15.3, a proposta 4 e as edicoes deste documento: **`[RESEARCH] PASSOU: 6865 documentos,
+6865 IDs`**. Nada falhou, e portanto nada foi consertado nem registrado como oportunidade de
+preflight. A ultima linha desta secao foi escrita depois dessa execucao; o preflight foi rodado
+de novo em seguida, antes da transicao, e o resultado esta no motivo do evento de entrega.
+
+### 15.8 Transferencia (papel, secao 8) — desta volta
+
+**A estrutura abstrata do que esta volta fez se aplica a outra frente? NAO**, no sentido de
+gerar hipotese nova: a volta e conferencia de texto e correcao de prosa, e a regra que ela
+exercita — afirmacao de novidade e afirmacao de ausencia, e precisa de denominador — ja e norma
+do papel (secao 0.3). A resposta da secao 11, sobre a medicao, e de 2026-08-27 e fica como esta.

@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 805.
+Total: 806.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -32,6 +32,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-805 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
 | OP-806 | `pesquisa` | aberta | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-806-as-nove-bandas-disjuntas-de-res-t-092-secao-6-2-variam-menos]] |
 | OP-807 | `registro` | aberta | — | T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3 | 2026-10-02 | [[research/oportunidades/OP-807-res-t-092-chega-ao-rito-com-tres-frases-que-rc-t-092-r2-marc]] |
+| OP-808 | `defeito` | aberta | — | T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2 | 2026-10-02 | [[research/oportunidades/OP-808-criterio-de-morte-que-traz-rotulo-causal-junto-do-gatilho-fa]] |
 
 ## Aceitas
 
@@ -117,7 +118,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-396 | `defeito` | aceita | **movida** | T-080 rodada 2, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e]] |
 | OP-397 | `defeito` | aceita | **movida** | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
 | OP-407 | `registro` | aceita | — | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |
-| OP-408 | `defeito` | aceita | ok | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
+| OP-408 | `defeito` | aceita | **movida** | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-419 | `defeito` | aceita | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |
 | OP-428 | `defeito` | aceita | — | T-040 (agente-2, revisor-critico), achado 1 do parecer do reescopo | 2026-08-26 | [[research/oportunidades/OP-428-entrega-cita-oportunidade-pelo-estado-e-nada-revalida-o-esta]] |
 | OP-438 | `pesquisa` | aceita | — | T-092 via RC-T-092 | 2026-08-26 | [[research/oportunidades/OP-438-o-contador-de-mais-de-um-candidato-anulando-o-ponto-vai-de-6]] |

@@ -1,32 +1,76 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-02T12:43:40.241Z",
-  "token": "92af30fa-3226-4b05-aa7c-ce91025bc396",
+  "servida_em": "2026-10-02T13:25:06.304Z",
+  "token": "4800daad-51fe-4ce4-b57a-b1adf800e299",
   "ordem": {
-    "tarefa": "T-119",
-    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-119",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
-    "ator": "agente-4",
-    "oportunidades": [
+    "tarefa": "T-082",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-082, bloqueada por OP-422 (encerrada) com OP-276 ainda aceita",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-082",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-422",
+    "estado_da_oportunidade": "encerrada",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [
       {
-        "id": "OP-803",
-        "arquivo": "research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-.md",
-        "titulo": "RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta de T-119, que por escopo do evento 000010 consertou so o achado 1",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
+        "id": "OP-276",
+        "estado": "aceita"
       }
     ],
-    "lease_token": "a0aea24e-7313-428f-9946-fa68b98e6c22"
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-422 esta encerrada, mas OP-276 (aceita), causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar",
+    "ator": "agente-4"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-106",
+      "motivo": "veredito em curso por agente-3 ate 2026-10-02T14:24:32.095Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-072",
+      "motivo": "lease viva ate 2026-10-02T17:24:59.807Z (owner agente-1)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-104",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-204",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-066",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-104",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-204",
+      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    }
+  ]
 }

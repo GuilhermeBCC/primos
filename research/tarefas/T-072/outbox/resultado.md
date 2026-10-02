@@ -7,12 +7,22 @@ tarefa_id: T-072
 papel_executor: agente-cientifico
 ator: agente-1
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-10-02
 estado_execucao: passou
 rigor_alcancado: R2
 ---
 
 # RES-T-072 — o gargalo ganha limiar proprio, e a grandeza nao e `media_horas`
+
+> **Nota de reescopo, 2026-10-02.** Esta entrega foi reescopada pela saida 2 do menor conserto
+> de `RC-T-072` (transportada por `OP-371`): a alegacao de complementaridade com `fila-parada`
+> foi retirada da secao 4, a secao 8 passou a descrever o unico disparo fora da amostra como
+> lote de destravamento e nao como taxa, e `gargalo-espera-recente` desce a severidade `baixa`,
+> fora de `EMITEM` — **por enquanto so na copia** `outbox/codigo/retrospectiva.js`; o fonte
+> vivo continua com `media`. O titulo acima e o de 2026-08-24 e fica como registro: depois do
+> reescopo o limiar existe, mas o achado e registro impresso e nao gatilho acionavel. O
+> antes/depois, os comandos e o que nao foi feito estao na secao 14. **Nenhuma medicao foi
+> refeita nesta volta.**
 
 ## 0. Aceite do bundle
 
@@ -119,15 +129,24 @@ Nao adotei `media_horas` como gatilho, e a razao esta medida acima, nao arbitrad
 ## 4. A grandeza adotada, e o contraste obrigatorio
 
 **`media_recente_horas`**: media do `dt` das passagens pelo estado que **fecharam** na janela
-`(T - W, T]`. Duas propriedades, ambas por construcao:
+`(T - W, T]`. Uma propriedade, por construcao:
 
 1. o denominador conta so fechamentos da janela, entao **nao cresce com a historia** — que e
-   exatamente o defeito de `media_horas` (`total_ms / passagens`, `retrospectiva.js:115`);
-2. exclui intervalo **aberto** de tarefa viva. Essa exclusao e deliberada e responde ao que a
-   propria `OP-225` declara sobre a serie de contraste: o numerador de `Δhoras/Δpassagens`
-   inclui acrescimo em intervalos ja abertos, e por isso ela nao e taxa limpa. Quem enxerga
-   tarefa viva presa e o achado `fila-parada`, sobre a populacao disjunta de `paradas`
-   (OP-223) — as duas medidas ficam complementares em vez de sobrepostas.
+   exatamente o defeito de `media_horas` (`total_ms / passagens`, `retrospectiva.js:115`).
+
+> **Propriedade 2 retirada em 2026-10-02** (reescopo de T-072; saida 2 do menor conserto de
+> `RC-T-072`, transportada por `OP-371`). A redacao de 2026-08-24 listava aqui uma segunda
+> propriedade: a exclusao do intervalo aberto de tarefa viva tornaria esta medida
+> *complementar*, e nao sobreposta, ao achado `fila-parada`. **Essa alegacao esta retirada.**
+> O achado 1 de `RC-T-072`, de `agente-3`, mostra por que ela nao vale: o intervalo aberto de
+> uma tarefa represada vira intervalo fechado no instante em que ela e destravada, e entra
+> inteiro na janela recente ali. `fila-parada` ve a tarefa enquanto ela esta presa;
+> `gargalo-espera-recente` a ve quando ela e solta — nas palavras do parecer, a segunda e eco
+> atrasado e concentrado da primeira. O que permanece e so a descricao do calculo (o numerador
+> conta passagens fechadas), sem leitura de complementaridade e com a assimetria que a secao
+> 12 item 7 declara. O texto retirado esta em `outbox/tabelas/resultado-diff.txt` e na copia
+> congelada `bundle/arquivos/research/tarefas/T-072/outbox/resultado.md`, linhas 126 a 130
+> (`sed -n '126,130p'`).
 
 **Contraste obrigatorio (instrucoes; papel, secao 4).** Computei a serie de contraste de
 `OP-225` a partir do meu proprio replay, sem copiar os numeros dela:
@@ -239,10 +258,18 @@ marginal dos tempos.
 resolvivel e `1 - 1/30 ≈ p96,7`. Isto **nao** sustenta afirmacao a p99. O que esta medido e que
 nenhuma das 30 alcancou `k = 3`.
 
-## 8. Fora da amostra — o unico teste que nao usa os oito pontos
+## 8. Fora da amostra — um disparo, cuja janela e um lote de destravamento e nao uma taxa
 
-Avaliei o alarme ja calibrado em cinco instantes que **nao** sao pontos pre-registrados, as
-12:00Z de 20 a 24/ago, sempre sobre o estado que era o gargalo naquele instante:
+> **Secao reescrita em 2026-10-02** pelo reescopo de T-072 (saida 2 do menor conserto de
+> `RC-T-072`, transportada por `OP-371`). A tabela e a saida citada abaixo sao as de
+> 2026-08-24 e **nao foram recomputadas**; o que mudou e a leitura do disparo. Todo numero
+> acrescentado nesta secao vem de `RC-T-072` achado 1, medido por `agente-3` em 2026-08-24 com
+> replay proprio, e esta atribuido a ele: esta volta nao mediu nada. A redacao anterior esta
+> em `outbox/tabelas/resultado-diff.txt`.
+
+O alarme ja calibrado foi avaliado, em 2026-08-24, em cinco instantes que **nao** sao pontos
+pre-registrados, as 12:00Z de 20 a 24/ago, sempre sobre o estado que era o gargalo naquele
+instante:
 
 | instante | gargalo | cumulativa | recente 2d | `n` | `r` | dispara |
 |---|---|--:|--:|--:|--:|---|
@@ -252,18 +279,53 @@ Avaliei o alarme ja calibrado em cinco instantes que **nao** sao pontos pre-regi
 | 23/ago 12:00Z | `contexto_pendente` | 15,7h | 9,8h | 6 | 0,62 | nao |
 | 24/ago 12:00Z | `contexto_pendente` | 19,4h | — | 0 | — | nao |
 
-**Cinco amostras diarias seguidas em silencio.** E a medicao viva de hoje, por
-`node research/ferramentas/retrospectiva.js --json true`, **dispara**:
+**Cinco amostras diarias seguidas em silencio.** E a medicao viva de 2026-08-24, por
+`node research/ferramentas/retrospectiva.js --json true`, **disparou**:
 
     A espera recente em 'contexto_pendente' esta 2.72x acima da propria media historica:
     53h por passagem fechada nos ultimos 2 dia(s) (14 fechamentos) contra 19.5h de media
     cumulativa em 125 passagens.
 
-Este e um **ponto NOVO** (instrucoes, item 4): nao substitui nenhum dos oito, e o criterio de
-morte foi respondido na secao 6 sobre os oito. O que ele mostra e que entre 12:00Z e 22:30Z de
-hoje fecharam 14 passagens por `contexto_pendente` com media de 53h, enquanto a media
-cumulativa do mesmo estado (19,5h) permanecia dentro da faixa 18,7-20,9 que `OP-225` mediu.
-**A grandeza cumulativa nao teria acendido.**
+Este e um **ponto NOVO** (instrucoes da rodada 1, item 4): nao substitui nenhum dos oito, e o
+criterio de morte foi respondido na secao 6 sobre os oito. E o **unico disparo fora da
+amostra** que esta entrega tem.
+
+**Esse disparo e um lote de destravamento, e nao uma taxa.** `RC-T-072` achado 1 (`agente-3`)
+listou as 14 passagens que compoem os 53h, com o mesmo criterio de janela do codigo, e mediu a
+forma da distribuicao, que a rodada 1 desta entrega nao tinha medido:
+
+- **media 53,0h, mediana 0,05h**;
+- oito das 14 passagens esperaram `<= 0,1h` e seis esperaram `>= 115,7h`; nenhuma ficou entre
+  0,1h e 115,7h;
+- quatro das seis longas entraram no estado no mesmo segundo, `2026-08-19T12:10:00`
+  (milissegundos `.155`, `.299`, `.335`, `.379`) — carimbo de lote, nas palavras do parecer;
+- as seis longas saem em 3h24 de 24/ago, entre 18:24 e 21:48;
+- a razao sobre a mediana e `r_mediana = 0,003` (0,05h contra 19,6h), contra o limiar de 1,5;
+- a passagem #14 da lista e a propria `T-072` (115,7h). O parecer registra que sem ela a media
+  cai a 48,2h e `r = 2,46`, isto e, o disparo sobrevive, e nao usa a autoinclusao como
+  fundamento do achado.
+
+A leitura que o parecer sustenta, e que esta entrega passa a adotar: a media de 53h nao mede
+que quem passou por `contexto_pendente` naquela janela esperou mais do que a historia — a
+mediana diz que quem passou esperou 0,05h. Ela mede o **tamanho do represamento que acabou de
+ser liberado**: seis tarefas presas desde 19 e 20/ago foram soltas numa tarde, e o alarme
+acendeu **depois** que o represamento foi resolvido, nao enquanto ele existia. A mesma
+explicacao da conta, segundo o parecer, do silencio nos instantes diarios anteriores: nao houve
+destravamento em lote neles.
+
+Duas frases da redacao de 2026-08-24 ficam retiradas como apoio. *"A grandeza cumulativa nao
+teria acendido"*: o fato registrado na saida acima (media cumulativa de 19.5h) permanece, mas
+ele nao mostra que o alarme mede espera recente, porque o que acendeu foi um lote. E a
+apresentacao do ponto vivo como evidencia fora da amostra a favor do gatilho: dos seis
+instantes desta secao, cinco sao silencio e um e lote. **Esta entrega nao tem nenhum disparo
+fora da amostra que seja taxa.**
+
+O que **nao** esta afirmado aqui: que as janelas dos oito pontos de calibracao sejam lote. O
+mesmo parecer mediu a mediana de cada uma das oito e ela acompanha a media (8,5 / 8,5 / 48,4 /
+43,3 / 30,9 / 28,9 / 16,5 / 6,9 contra 9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8),
+entao ali a serie e taxa e a contagem de 3 em 8 da secao 6 nao e alcancada. O defeito e que o
+gatilho, como esta, nao distingue os dois regimes — e por isso o reescopo o tira de `EMITEM`
+ate que a condicao de forma exista (secao 14).
 
 ## 9. Anomalias, reportadas antes de interpretar (papel, secao 7)
 
@@ -345,6 +407,16 @@ limiar e a severidade que fariam esse registro virar achado acionavel" — e e u
 nao uma consequencia tecnica inevitavel: `baixa` deixaria o alarme mudo como o anterior. **Nao
 rodei `--emitir`**, entao nenhuma oportunidade foi criada por esta rodada.
 
+> **Ressalva de 2026-10-02 (reescopo de T-072).** O item 4 e o paragrafo acima registram a
+> escolha de 2026-08-24 e ficam como historico. O reescopo desfaz essa escolha: o achado desce
+> a `severidade: baixa`, fora de `EMITEM`, e fica como registro impresso, como
+> `gargalo-por-estado` — deixa de ser "o que acusa". **Isso esta feito so na copia**
+> `outbox/codigo/retrospectiva.js`. O fonte vivo continua com `severidade: "media"` (comando
+> na secao 14.4), entao, ate a copia ser aplicada por quem o fluxo autoriza, a consequencia
+> descrita acima **continua valendo no vivo**: uma execucao com `--emitir true` em que o achado
+> dispare abre oportunidade. O sha256, o tamanho e a contagem de insercoes citados no inicio
+> desta secao sao do fonte de 2026-08-24; o fonte de hoje e outro (secao 14.3).
+
 **Nao houve regressao nas grandezas antigas.** Comparando o JSON de antes e o de depois da
 edicao: `passagens` identico nos 11 estados; `criada` = 1672,5h / 16,2h em ambos; a lista de
 achados ganha `gargalo-espera-recente` e nao perde nenhum dos quatro anteriores.
@@ -389,6 +461,45 @@ pre-registrado. Nao e hipotese provada e nao e claim. Quem julga o merito e o `r
 6. **Os `T` dos sete pontos historicos sao ajustados, nao registrados.** O instante em que cada
    projecao foi gerada nao esta em lugar nenhum; eu o recuperei por ajuste contra
    `(horas, passagens)`. O ajuste e exato ao minuto em sete dos oito, mas continua sendo ajuste.
+
+**Ressalvas e limitacoes acrescentadas em 2026-10-02 (reescopo de T-072).** Os itens 1 a 6
+acima sao o registro de 2026-08-24 e nao foram reescritos. Nenhum numero abaixo foi medido
+nesta volta: todos vem de `RC-T-072`, de `agente-3`.
+
+- **Sobre o item 1.** "A unica evidencia fora da amostra sao os seis instantes da secao 8":
+  desses seis, cinco sao silencio e o unico disparo e um lote de destravamento (secao 8). A
+  entrega nao tem evidencia fora da amostra de que o gatilho acende sobre taxa.
+- **Sobre o item 2.** "Quem acusa nivel absoluto e `fila-parada`" nao deve ser lido como
+  complementaridade entre os dois achados: essa alegacao foi retirada da secao 4.
+- **Sobre o item 3.** "Uma tarefa parada indefinidamente [...] jamais entra na grandeza" vale
+  so enquanto ela esta parada. No instante em que e destravada, a passagem fecha e entra
+  inteira na janela recente — e o mecanismo do lote da secao 8. "A cobertura depende de
+  `fila-parada`" descreve um vao, nao uma divisao de trabalho que funcione.
+
+7. **O numerador exclui intervalo aberto e o denominador o inclui** (`RC-T-072` achado 2,
+   `maior`). `media_recente_horas` conta so passagens fechadas; `media_horas` e
+   `total_ms / passagens`, e o bloco de `medirVazao` que trata tarefa viva soma o intervalo
+   aberto ao numerador e ao denominador da cumulativa. A razao `r` compara, portanto, duas
+   populacoes diferentes, e a secao 4 so declarava a exclusao do lado do numerador. O parecer
+   mediu, em 2026-08-24, que no gargalo `contexto_pendente` 47,1% da soma cumulativa era
+   intervalo aberto e que a razao publicada (2,71) era menor que a simetrica (4,63); que
+   `reivindicada` ficava muda com a publicada (1,42) e dispararia com a simetrica (2,73); e
+   que nos oito pontos de calibracao o gargalo e `criada`, com 0,0% de intervalo aberto, de
+   modo que as duas razoes coincidem ali e o 3 em 8 nao muda. O vies torna o alarme menos
+   sensivel quanto mais tarefa viva presa houver no estado. **Tratado so como limitacao
+   declarada**: o conserto de uma linha no denominador que o parecer oferece muda a medicao, e
+   o reescopo proibe mudar medicao.
+8. **O texto que o achado emite afirma sobre "quem passou pelo estado" o que a media nao
+   sustenta** (`RC-T-072` achado 4, `menor`). Na janela de 24/ago, oito dos 14 que passaram
+   esperaram `<= 0,1h`. O texto **nao foi alterado** — o reescopo proibe tocar o texto do
+   achado — e continua sendo impresso, agora sob severidade `baixa` na copia. Nao tratado no
+   codigo; fica como limitacao.
+9. **O replay que produziu as secoes 4 a 9 nao esta no repositorio nem na entrega**
+   (`RC-T-072` achado 3, `menor`). **Nao tratado.** O conserto que o parecer oferece e colar o
+   fonte num apendice; o programa foi escrito em diretorio temporario em 2026-08-24 e nao esta
+   no bundle desta volta, e reescreve-lo seria codigo novo de medicao, que o reescopo proibe.
+   O parecer registra que reimplementou o metodo em cerca de 40 linhas a partir da prosa da
+   secao 4 e reproduziu os 16 valores da secao 6.
 
 ## 13. Preflight
 

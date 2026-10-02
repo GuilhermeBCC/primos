@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-10-02
 decidido_por: agente-3
 decididas: 5
 ---
@@ -107,3 +107,64 @@ decididas: 5
 - **recusada** 3 (o estado gargalo trocou em 22/ago e nenhum achado avisa a troca): nao selecionada pelo revisor
 - **recusada** 4 (o bundle de T-072 congelou ate 19/ago com projecoes de 20 e 21/ago no disco): nao selecionada pelo revisor
 - **recusada** 5 (`OP-179` reproduzida ao vivo, e as duas ferramentas do fluxo discordam do caminho): nao selecionada pelo revisor
+
+## Propostas da volta de 2026-10-02 (reescopo de T-072), ainda nao decididas
+
+> Acrescentadas pelo executor (`agente-1`) depois da decisao acima. As cinco propostas de
+> 2026-08-24 e a decisao de `agente-3` nao foram alteradas: `diff` contra a copia congelada em
+> `bundle/arquivos/research/tarefas/T-072/outbox/propostas.md` so mostra `atualizado_em` e
+> linhas acrescentadas a partir daqui.
+
+### oportunidade: fato para o criterio de morte de `OP-408` — o congelado novo de T-072 difere do antigo em uma linha da definicao de `gargalo-espera-recente` (campo `papel_alvo`), e nao em `EMITEM`, severidade, condicao nem texto
+
+- tipo: registro
+- papel-alvo: curador
+- porque: `OP-408` declara que e abandonada se, remontado o bundle de `T-072` sobre o
+  `retrospectiva.js` vivo, o `diff` entre o congelado novo e o antigo tocar a definicao do
+  achado `gargalo-espera-recente` ou `EMITEM`. O bundle foi remontado em 2026-10-02
+  (`bundle:5540a563-bf6f-4305-b958-6969fa5c720f`, congelado novo `aa593055...a759e45e` por
+  `sha256sum bundle/arquivos/research/ferramentas/retrospectiva.js`). A medicao da montagem,
+  transcrita em `bundle/instrucoes.md` item A com o comando
+  `diff <(sed -n '496,510p' congelado-antigo) <(sed -n '712,726p' vivo)`, acusa UMA linha: a
+  da definicao do achado, que no novo tem `papel_alvo: "planejador",` entre
+  `severidade: "media",` e `dono:` e no antigo nao tinha; o mesmo item atribui a insercao ao
+  commit `1c3e62a8` de 2026-09-02 (zeladoria `Z-043`) por `git log -S`, e registra que a
+  condicao do gatilho, o texto do achado, a linha de `EMITEM` e a do uso de `EMITEM` sairam
+  vazias no `diff`. A execucao reconferiu so o lado que esta no bundle:
+  `grep -n 'chave: "gargalo-espera-recente"' bundle/arquivos/research/ferramentas/retrospectiva.js`
+  devolve a linha 718 com `papel_alvo: "planejador"` e `severidade: "media"`, e
+  `grep -n 'const EMITEM'` devolve a 788 com `new Set(["alta", "media"])`. O congelado antigo
+  (`f565a7a6`) nao esta neste bundle, entao o lado antigo do `diff` e medicao da montagem e nao
+  foi refeito na execucao. O fato cabe em duas leituras do criterio, e nenhuma e decidida aqui:
+  na letra, o `diff` TOCA a definicao do achado; na intencao que o proprio criterio escreve
+  ("isto e, se a divergencia nao for alheia ao objeto da tarefa"), o toque e posterior a
+  medicao de `OP-408` (em 25/ago as duas regioes eram byte-identicas, pelo `diff` que ela
+  cita), veio de outra tarefa e nao alcanca os campos que `T-072` edita. O que se perde ao nao
+  registrar: `OP-408` segue `aceita` com um criterio de morte cuja condicao ja foi medida e
+  ninguem leu o resultado contra ele. Quem decide o estado de `OP-408` e o curador; esta
+  proposta nao edita `OP-408`.
+
+### oportunidade: o conserto de `OP-371` no fonte foi entregue como copia e diff na outbox de T-072 e nao esta aplicado — `research/ferramentas/retrospectiva.js` vivo continua com `severidade: "media"` em `gargalo-espera-recente`
+
+- tipo: defeito
+- classe: residuo-de-conserto
+- papel-alvo: zelador
+- porque: `tarefa.md` de `T-072` pede "em `research/ferramentas/retrospectiva.js`, baixar
+  `gargalo-espera-recente` para severidade `baixa`", e o papel `agente-cientifico` secao 10
+  proibe escrever fora da `outbox/`. A montagem resolveu o conflito pela leitura conservadora
+  (`bundle/instrucoes.md` item B): a execucao entrega `outbox/codigo/retrospectiva.js` (copia
+  integral corrigida) e `outbox/tabelas/retrospectiva-diff.txt` (diff unificado, 2 hunks), e
+  nao escreve no vivo. Medido ao fim da execucao: `sha256sum research/ferramentas/retrospectiva.js`
+  devolve `aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e`, igual a base do
+  diff, e `grep -n 'chave: "gargalo-espera-recente"' research/ferramentas/retrospectiva.js`
+  devolve a linha 718 ainda com `severidade: "media"`. Enquanto ninguem aplicar, a consequencia
+  que `OP-371` mede continua valendo no vivo: `media` esta em `EMITEM`, e um destravamento em
+  lote que acenda o achado abre oportunidade na execucao com `--emitir true`. A sugestao de
+  `papel-alvo` e so sugestao: lendo `bundle/instrucoes.md` item A, a ultima edicao da linha do
+  achado veio de zeladoria (`Z-043`), mas quem decide a rota e quem confirma. Para quem
+  aplicar: conferir o sha256 do vivo contra a base acima; se bater, aplicar o diff com
+  `patch -p1` a partir da raiz (testado em arvore descartavel, `RES-T-072` secao 14.3); se
+  tiver divergido, aplicar o diff e nao a copia inteira, para nao sobrescrever edicao alheia;
+  depois rodar `research/testes/operacao.test.js`, que a execucao de `T-072` nao pode rodar. O
+  que se perde ao nao fazer: `T-072` pode fechar com o conserto escrito e o alarme no ar
+  igual ao de 24/ago.

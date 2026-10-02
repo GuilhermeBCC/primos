@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-072
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-072 / RES-T-072, revisao de merito
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-03T23:28:38-03:00
 ---
 
 # RC-T-072 — os 14 fechamentos que acendem o alarme ao vivo tem mediana 0,05h contra media 53h: 6 sao tarefas represadas 115-128h soltas em lote, e a complementaridade com fila-parada declarada na secao 4 nao vale

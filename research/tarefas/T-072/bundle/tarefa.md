@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: reler a entrega e retrospectiva.js antes de editar; se a propriedade 2 de complementaridade ja tiver sido retirada, a secao 8 ja classificar o disparo vivo como lote de destravamento e o achado ja estiver em severidade baixa fora de EMITEM, registrar que o conserto estava aplicado e nao alterar.
 criado_em: 2026-08-20T01:32:09.409Z
-atualizado_em: 2026-08-25T04:06:22.141Z
+atualizado_em: 2026-10-02T13:16:51.828Z
 ---
 
 # T-072 — rebaixar o escopo do gatilho gargalo-espera-recente

@@ -1,0 +1,60 @@
+GT mediana([1,2,3]) esperado 2 obtido 2 OK
+GT mediana([5,1,4,2,3]) esperado 3 obtido 3 OK
+GT mediana([1,2,3,4]) esperado 2.5 obtido 2.5 OK
+GT mediana([0,0,0,7,9]) esperado 0 obtido 0 OK
+GT mediana([10]) esperado 10 obtido 10 OK
+
+arquivo: varredura_w.txt, 63 linhas
+
+## primario — top-1 movel (vazao.gargalo) (linha 7)
+linha | W | instantes | mediana recalculada | mediana impressa | n>=1 recalculado | n>=1 impresso | piso 10 | confere
+13 | 0.5 | 5 | 0 | 0 | 2 | 2 | ABAIXO | sim
+14 | 1 | 5 | 6 | 6 | 3 | 3 | ABAIXO | sim
+15 | 2 | 5 | 18 | 18 | 4 | 4 | ok | sim
+16 | 3 | 5 | 28 | 28 | 5 | 5 | ok | sim
+17 | 5 | 5 | 44 | 44 | 5 | 5 | ok | sim
+18 | 7 | 5 | 56 | 56 | 5 | 5 | ok | sim
+19 | 10 | 5 | 77 | 77 | 5 | 5 | ok | sim
+W com mediana recalculada abaixo de 10: 0.5, 1 (2 de 7)
+
+## trecho A — estado fixo `criada` (linha 21)
+linha | W | instantes | mediana recalculada | mediana impressa | n>=1 recalculado | n>=1 impresso | piso 10 | confere
+27 | 0.5 | 5 | 0 | 0 | 2 | 2 | ABAIXO | sim
+28 | 1 | 5 | 6 | 6 | 3 | 3 | ABAIXO | sim
+29 | 2 | 5 | 18 | 18 | 4 | 4 | ok | sim
+30 | 3 | 5 | 28 | 28 | 5 | 5 | ok | sim
+31 | 5 | 5 | 38 | 38 | 5 | 5 | ok | sim
+32 | 7 | 5 | 56 | 56 | 5 | 5 | ok | sim
+33 | 10 | 5 | 77 | 77 | 5 | 5 | ok | sim
+W com mediana recalculada abaixo de 10: 0.5, 1 (2 de 7)
+
+## trecho B — estado fixo `contexto_pendente` (linha 35)
+linha | W | instantes | mediana recalculada | mediana impressa | n>=1 recalculado | n>=1 impresso | piso 10 | confere
+41 | 0.5 | 5 | 0 | 0 | 2 | 2 | ABAIXO | sim
+42 | 1 | 5 | 6 | 6 | 3 | 3 | ABAIXO | sim
+43 | 2 | 5 | 21 | 21 | 4 | 4 | ok | sim
+44 | 3 | 5 | 29 | 29 | 5 | 5 | ok | sim
+45 | 5 | 5 | 44 | 44 | 5 | 5 | ok | sim
+46 | 7 | 5 | 56 | 56 | 5 | 5 | ok | sim
+47 | 10 | 5 | 78 | 78 | 5 | 5 | ok | sim
+W com mediana recalculada abaixo de 10: 0.5, 1 (2 de 7)
+
+## secundaria — top-1 movel (linha 51)
+linha | W | instantes | mediana recalculada | mediana impressa | n>=1 recalculado | n>=1 impresso | piso 10 | confere
+57 | 0.5 | 21 | 3 | 3 | 11 | 11 | ABAIXO | sim
+58 | 1 | 21 | 6 | 6 | 13 | 13 | ABAIXO | sim
+59 | 2 | 21 | 16 | 16 | 17 | 17 | ok | sim
+60 | 3 | 21 | 28 | 28 | 21 | 21 | ok | sim
+61 | 5 | 21 | 44 | 44 | 21 | 21 | ok | sim
+62 | 7 | 21 | 56 | 56 | 21 | 21 | ok | sim
+63 | 10 | 21 | 78 | 78 | 21 | 21 | ok | sim
+W com mediana recalculada abaixo de 10: 0.5, 1 (2 de 7)
+
+## serie n(0,5d) da grade secundaria (linha 57)
+serie: 3 / 7 / 6 / 7 / 8 / 9 / 6 / 3 / 6 / 3 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 15
+instantes: 21; zeros no total: 10; maior corrida de zeros contiguos: 10, posicoes 11 a 20 (de 1 a 21)
+antes da corrida (10 valores): 3 / 7 / 6 / 7 / 8 / 9 / 6 / 3 / 6 / 3
+depois da corrida (1 valor(es)): 15
+zeros fora da corrida: 0
+
+blocos lidos: 4; linhas de W lidas: 28; divergencias entre recalculado e impresso: 0

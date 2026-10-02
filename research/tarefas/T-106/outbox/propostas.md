@@ -26,6 +26,16 @@ decididas: 3
 > carimba `agente-cientifico`/`pesquisa`/`prioridade 3` em toda tarefa criada; a classe
 > pretendida vai declarada em cada bloco pela mesma razao.
 
+> **Nota de 2026-10-02 (segunda volta de T-106, `RC-T-106` achado 4).** O "comando pronto" do
+> bloco de oportunidade abaixo **nao executa** como esta escrito: traz `--classe plataforma`,
+> que e vocabulario de classe de TAREFA, e `oportunidades.js` o recusa para oportunidade
+> [relato: execucao do parecerista em `RC-T-106` achado 4; nao reexecutado nesta volta]. A
+> classe valida, e a que o parecerista usou ao encaminhar a proposta, e
+> `divergencia-nao-comparada`. **Nao execute o comando, nem corrigido:** a oportunidade ja
+> existe como `OP-373`, e executa-lo criaria duplicata. O bloco fica como foi decidido em
+> 2026-08-24; esta nota e a correcao. Nenhum bloco foi criado, alterado ou removido nesta
+> volta, e o front matter nao mudou. Motivo da escolha em `RES-T-106` secao 13.5.
+
 ### tarefa: refazer a calibracao de `janelaRecenteDias` quando a serie fora da amostra alcancar o piso
 
 - objetivo: T-106 falhou por falta de dado, e nao por veredito sobre `W = 2d`; repetir a mesma calibracao pre-registrada quando houver instantes suficientes para que os sete `W` da grade cruzem o piso de 10 fechamentos por janela, usando `research/tarefas/T-106/outbox/codigo/replay.js` como instrumento ja conferido contra tres tabelas conhecidas.

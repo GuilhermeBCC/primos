@@ -15,23 +15,56 @@ atualizado_em: 2026-10-02
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`OP-276` e `OP-281` estao em `estado: aceita` (`grep -m1 '^estado:'` nos dois arquivos, em
+2026-10-02) e a secao Decisao das duas diz *"bloqueada por autoridade de reescopo"*. O reescopo
+que elas pediam ja aconteceu: evento `000011-tarefa-reescopo.md` de `T-082`, por `agente-4`
+como diretor. A frase falseavel: **o criterio de morte de cada uma esta satisfeito pelo contrato
+reescrito, e o que falta e so o ato `oportunidades.js encerrar` apontando o evento.**
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Medido ao atestar a conformidade de `T-082`, sobre a copia congelada `T-082/bundle/tarefa.md`
+(`sha256` `e8470602…86cd15`, igual a `tarefa_sha256` de `bundle/prova-contexto.md`):
+
+- **`OP-276`** pede criterio novo que nao seja atravessavel por calculo que so reproduz a
+  coluna 3, e que a pergunta da taxa nao seja descartada. `grep -o` em `bundle/tarefa.md`
+  encontra *"calculo que apenas reproduz a coluna 3 nao atravessa este criterio (OP-276)"* no
+  ramo 3 do criterio de morte, e o objetivo vigente e a propria pergunta da taxa. Que a barra
+  nova pode falhar esta medido por outro ator: a tabela de rivais de `RC-T-082` (seis rivais,
+  todos disparam ao menos um ramo).
+- **`OP-281`** pede que o bundle remontado nao mande usar "a particao de (10)" sem defini-la
+  ou sem autorizar uma das tres saidas. `grep -c "particao de (10)"` devolve `0` em
+  `bundle/tarefa.md` e em `bundle/instrucoes.md`, e `grep -o` encontra *"condicao de carry de
+  Kummer/Legendre"* e *"nao usar como entrada a particao (a(i), b(i)]"* no objetivo: e a
+  saida (a) da oportunidade.
+
+O que se perde ao nao fazer: as duas continuam dizendo, para a triagem seguinte, que esperam
+um reescopo que ja ocorreu — afirmacao falsa na fila, nao pendencia. O evento `000012` de
+`T-082` ja tinha escrito que *"o fechamento das duas oportunidades nao e ato do diretor e fica
+para quem cura a fila"* [relato: `grep -o` da frase em `research/tarefas/T-082/eventos/000012-tarefa-transicao.md`, nesta rodada], mas isso vive num evento de tarefa, onde a fila nao le.
+
+Por que o revisor-integrador nao encerrou: o papel dele move a oportunidade **de origem** da
+tarefa (a que esta `em_tarefa`). `T-082` nasceu da proposta 4 do executor de `T-080`, e
+`grep -lE '^estado: em_tarefa'` cruzado com `T-082` em `research/oportunidades/` devolve zero
+arquivos. As duas foram causa do reescopo, nao origem.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Dois comandos `oportunidades.js encerrar --id … --artefato research/tarefas/T-082/eventos/000011-tarefa-reescopo.md`,
+mais a releitura dos dois criterios por quem encerra. Minutos.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se quem for encerrar medir que o contrato reescrito **nao** satisfaz um dos dois
+criterios — por exemplo, se encontrar calculo que so reproduz a coluna 3 e atravessa os ramos
+1 e 2 do criterio vigente de `T-082`. Nesse caso a oportunidade correspondente fica como esta
+e esta aqui e recusada com a medicao.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`grep -lE "OP-276|OP-281" research/oportunidades/OP-*.md` (sem os `.log.md`) devolve onze
+arquivos; das abertas ou aceitas, so `OP-814` trata das duas, e ela pede **anotar** `RES-T-080`
+e a pergunta viva de `OP-276`, nao encerra-las. Nao e duplicata.
 
 ## Decisão
 

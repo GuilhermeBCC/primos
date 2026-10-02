@@ -1,16 +1,16 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-02T00:01:08.774Z",
-  "token": "af2e14f2-753c-45e6-a076-b9b3bf95daa2",
+  "servida_em": "2026-10-02T00:07:57.249Z",
+  "token": "5e11af72-c1dd-4d51-8905-f68bf9aaa91a",
   "ordem": {
     "tarefa": "T-119",
     "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-119",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -19,9 +19,14 @@
         "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
         "porque": "papel_alvo declarado"
       }
-    ]
+    ],
+    "lease_token": "b08a9a3f-3b10-470e-b32b-8a9b5d7e8364"
   },
   "recusadas": [
+    {
+      "id": "T-210",
+      "motivo": "lease viva ate 2026-10-02T04:01:58.743Z (owner agente-2)"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
@@ -45,10 +50,6 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-210",
-      "motivo": "montagem em curso por agente-2 desde 2026-10-01T23:59:54.705Z; agente-4 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
     }
   ]
 }

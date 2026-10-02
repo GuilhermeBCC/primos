@@ -12,7 +12,7 @@ atualizado_em: 2026-10-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 800.
+Total: 801.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,6 +28,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-800 | `defeito` | aberta | — | T-210 (agente-2, executor; resultado.md secao 7) | 2026-10-01 | [[research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-]] |
 | OP-801 | `defeito` | aberta | — | T-210 (agente-3, revisor-critico; fixture isolada fechada.js caso 9) | 2026-10-01 | [[research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot]] |
 | OP-802 | `defeito` | aberta | — | rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta | 2026-10-01 | [[research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin]] |
+| OP-803 | `defeito` | aberta | — | T-119 (proposta 4 de outbox/propostas.md, executor agente-4, confirmada por agente-2 em 2026-10-01) | 2026-10-01 | [[research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-]] |
 
 ## Aceitas
 

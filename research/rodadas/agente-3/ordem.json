@@ -1,14 +1,18 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T00:12:08.989Z",
-  "token": "55ae8545-7126-4c65-a2d3-232d39a7df3a",
+  "servida_em": "2026-10-02T00:21:48.434Z",
+  "reserva_pendente": {
+    "tarefa": "T-119",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-10-02T00:51:48.434Z"
+  },
   "ordem": {
-    "tarefa": "T-210",
-    "titulo": "reentrega de cadeia anterior a fotografia outbox_codigo_sha256 e barrada por CODIGO_SEM_INTERFACE (T-092, T-066): derivar a referencia do blob git do ultimo resultado_entregue, em tarefas.js vivo (OP-773, OP-798)",
+    "tarefa": "T-119",
+    "titulo": "varrer o piso de C1 e medir como a contagem de 14 de 25 se move",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-210",
-    "estado_atual": "em_revisao",
+    "pasta": "research/tarefas/T-119",
+    "estado_atual": "resultado_entregue",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-3",
@@ -17,23 +21,31 @@
         "id": "OP-800",
         "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
         "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-692",
-        "arquivo": "research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot.md",
-        "titulo": "o acervo nao declara qual problema do milenio mira nem a rota ate o enunciado oficial: escolher o alvo e escrever o programa a partir dos labs abertos e pre-requisito de DEC-011",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "id": "OP-801",
+        "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
+        "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-802",
+        "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
+        "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "150b906b-4dd8-4c61-b07f-3bc9aa5e5f6c",
-    "lease_veredito_expira_em": "2026-10-02T01:12:08.986Z"
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-119/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-119 --ator <voce>' antes de revisar."
+    }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-119",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-119/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-119 --ator <voce>' antes de revisar."
+    }
+  ]
 }

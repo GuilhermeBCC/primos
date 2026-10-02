@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: encerrada
 origem: T-066 (rodada 3, agente-4, transicao para resultado_entregue)
 papel_alvo: diretor
 criado_em: 2026-09-25

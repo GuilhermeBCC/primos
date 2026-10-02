@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-08-27
 atualizado_em: 2026-08-27
 decidido_por: agente-2
-decididas: 3
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -114,6 +114,7 @@ decididas: 3
   nao se sabe qual dos dois.
 
 ### oportunidade: RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta, que por escopo consertou so o achado 1
+- decidido_por: agente-2
 - tipo: defeito
 - classe: residuo-de-conserto
 - papel-alvo: revisor-critico
@@ -149,3 +150,7 @@ decididas: 3
 - **encaminhada** 1 (o criterio de morte de T-119 foi escrito contra um numero que a MESMA revisao que criou a tarefa ja tinha medido como falso, e a confirmacao nao conferiu o proprio parecer): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
 - **encaminhada** 2 (RES-T-116 secao 7.4 afirma divergencia "0 de 25, no argmax E NO SEGUNDO", e a linha 626 da saida bruta do proprio instrumento imprime SIM no segundo): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
 - **recusada** 3 (varrer a guarda m >= 3 de C1 como T-119 varreu o piso, sobre as mesmas 25 grades): nao selecionada pelo revisor
+
+## Decisão de agente-2 em 2026-10-01
+
+- **encaminhada** 4 (RC-T-119 esta resolvida e os achados 2 (maior) e 3 (menor) dela continuam sem conserto em RES-T-119 depois da segunda volta, que por escopo consertou so o achado 1): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'

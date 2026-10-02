@@ -1,11 +1,11 @@
 ---
-id: bundle:12a3b0cc-100b-4919-ae44-1844323a8082
+id: bundle:5fa1f6ba-1e10-47d5-935b-ae434ad3088a
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:12a3b0cc-100b-4919-ae44-1844323a8082
-assembled_at: 2026-08-25T00:17:45.808Z
+gerado_por: agente-cientifico
+bundle_id: bundle:5fa1f6ba-1e10-47d5-935b-ae434ad3088a
+assembled_at: 2026-10-02T12:47:21.318Z
 tarefa_id: T-106
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -27,6 +27,12 @@ limite_bytes: 1000000
 ## Outbox permitida
 
 - resultado.md
+- codigo/*.cpp (opcional)
+- codigo/*.js (opcional)
+- codigo/*.py (opcional)
+- codigo/*.sh (opcional)
 - propostas.md (opcional)
-- codigo/replay.js (opcional)
-- tabelas/varredura_w.txt (opcional)
+- tabelas/*.csv (opcional)
+- tabelas/*.json (opcional)
+- tabelas/*.tsv (opcional)
+- tabelas/*.txt (opcional)

@@ -1,54 +1,61 @@
 ---
-id: bundle:12a3b0cc-100b-4919-ae44-1844323a8082:prova-contexto
+id: bundle:5fa1f6ba-1e10-47d5-935b-ae434ad3088a:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:12a3b0cc-100b-4919-ae44-1844323a8082
-tarefa_sha256: 3c19d240ad5bf378943fbfc595d5541e91ba177fbca8e5bc8cca745777bab56a
-manifesto_propriedade_sha256: 130ccb3ac16d3025155666d66e90ea13584025ae2aa6de26c5328db6f8c730ce
-contexto_sha256: 9868a213e1dc85475a7868f13b16246e09c84087d1ca5fbb001ba1f47b38610a
+gerado_por: agente-cientifico
+bundle_id: bundle:5fa1f6ba-1e10-47d5-935b-ae434ad3088a
+tarefa_sha256: 71b2babf78a5352a86d77796d9e85f6ab792bbc8b9e1d274d237a7b77f66b60c
+tarefa_contrato_sha256: 3b6606e27b7dddf81d27f0aeda359a1ee1aac80688e6d99713c56cf52e79cf14
+manifesto_propriedade_sha256: c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
+contexto_sha256: 4e8f93d1dcb81cea119c07adbdc0571dc4c76be0e9c04f981a520e3b92341c33
 ---
 
 # Prova de contexto
 
 ## Fontes incorporadas
 
-| entidade | path | origin | sha256 | bytes |
-|---|---|---|---|---|
-| PROP-T-072 | research/tarefas/T-072/outbox/propostas.md | research | b9c9c7c5458b5a0b3ffac1abc4fda694d7ba37e9e176cca799173a1fe112188b | 6686 |
-| RES-T-072 | research/tarefas/T-072/outbox/resultado.md | research | 3b992aa872543aefd6188039e9d8ae84cb52821b8b290c5d32a62ad564a3081f | 23228 |
-| RC-T-072 | research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md | research | bfb7da09fbbb1de04a2635dcb480d6f082b739030121d075dac5cb96edcd7ddf | 18855 |
-| RES-T-047 | research/tarefas/T-047/outbox/resultado.md | research | 80399416c8c55347f70d5fd7ced6811af276c1385d3b370ec1f8e5b411921155 | 17016 |
-| research.ferramentas.retrospectiva | research/ferramentas/retrospectiva.js | research | b16cfaea1f9d03c5aec25cf2fa3d51c539f1d875557129ecf143f5ff19a18bfa | 40150 |
-| research.ferramentas.tarefas | research/ferramentas/tarefas.js | research | 35a338624c984c2f2cf8adf01d5e84e43f41a835163f65a918ee4f4f38007c1a | 55323 |
-| RETRO-2026-08-20 | research/projecoes/retrospectiva-2026-08-20.md | research | 232ce05cd84cd134ad47138ce619b95ae0424e6eebe6d16c3b4805efa6472221 | 4872 |
-| RETRO-2026-08-21 | research/projecoes/retrospectiva-2026-08-21.md | research | e93aac1ca1c7531a58a84d3198e73f0e7d5468929da54579feff023c76ceec8d | 5460 |
-| OP-138 | research/oportunidades/OP-138-propor-js-le-campo-de-proposta-com-regex-de-uma-linha-e-trun.md | research | 87cdfaf3568dd6bafc6deaa18134b94cc117987ff1267a0f51448a1da3eb0d1f | 6807 |
-| OP-225 | research/oportunidades/OP-225-media-horas-de-retrospectiva-js-115-e-media-cumulativa-vital.md | research | 77e7e32779f257ab406dfb702262227e7f7e389146dc79be6d961b432c96ee7f | 4713 |
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | research | 9307acc851c8af6a953d9ee21d039e852db83277c9794731b9420b713bbc3566 | 7484 |
+| entidade | path | resolved_path | origin | origin_state | manifest_sha256 | encoding | raw_sha256 | raw_bytes | frozen_sha256 | frozen_bytes | ultimo_commit | data_ultimo_commit |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RES-T-106 | research/tarefas/T-106/outbox/resultado.md | research/tarefas/T-106/outbox/resultado.md | research | montando_contexto | 02f813fc798fdf8a33f3b8a51dc5d2760723a8426db752aec40199c2874f1d30 | utf-8 | 02f813fc798fdf8a33f3b8a51dc5d2760723a8426db752aec40199c2874f1d30 | 27801 | 02f813fc798fdf8a33f3b8a51dc5d2760723a8426db752aec40199c2874f1d30 | 27801 | 3f891c89 | 2026-08-24 |
+| PROP-T-106 | research/tarefas/T-106/outbox/propostas.md | research/tarefas/T-106/outbox/propostas.md | research | montando_contexto | cb0b6cea2a9d76ebe31669d6c9f858d94fbc4d53394d37aa9cd0e6a3622c40c8 | utf-8 | cb0b6cea2a9d76ebe31669d6c9f858d94fbc4d53394d37aa9cd0e6a3622c40c8 | 6178 | cb0b6cea2a9d76ebe31669d6c9f858d94fbc4d53394d37aa9cd0e6a3622c40c8 | 6178 | a1a2c0f7 | 2026-08-24 |
+| T-106.outbox.varredura-w | research/tarefas/T-106/outbox/tabelas/varredura_w.txt | research/tarefas/T-106/outbox/tabelas/varredura_w.txt | research | montando_contexto | cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12 | utf-8 | cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12 | 5256 | cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12 | 5256 | 3f891c89 | 2026-08-24 |
+| RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | research |  | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | utf-8 | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | 18718 | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | 18718 | 069b97f6 | 2026-09-04 |
+| OP-375 | research/oportunidades/OP-375-t-106-atribui-a-falha-a-falta-de-dado-enquanto-a-grade-secun.md | research/oportunidades/OP-375-t-106-atribui-a-falha-a-falta-de-dado-enquanto-a-grade-secun.md | research |  | d8303e172b8d43f489cf11c05cb32c9d2e304ef1c81c1a7127ccb5e50a9187ff | utf-8 | d8303e172b8d43f489cf11c05cb32c9d2e304ef1c81c1a7127ccb5e50a9187ff | 3959 | d8303e172b8d43f489cf11c05cb32c9d2e304ef1c81c1a7127ccb5e50a9187ff | 3959 | e8ab5b19 | 2026-09-01 |
+
+## Contabilidade do teto
+
+| componente | bytes |
+|---|---|
+| tarefa.md | 1275 |
+| papel congelado | 29491 |
+| manifesto de montagem | 26276 |
+| instrucoes | 18150 |
+| fontes congeladas | 61912 |
+| totalBytes comparado ao teto | 137104 |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| research/projecoes/retrospectiva-2026-08-12.md a retrospectiva-2026-08-19.md (sete arquivos) | serie DENTRO da amostra. Os oito valores estao tabulados com fonte e linha em RES-T-047 secao 4 e reproduzidos com n e razao por W em RES-T-072 secoes 5 e 6, os dois congelados aqui; e esta medido que nenhuma das sete contem media_recente_horas, entao elas nao acrescentam a grandeza que T-106 calibra. Excluidas por redundancia declarada, e nao por esquecimento — foi a omissao SILENCIOSA das de 20 e 21/ago que OP-367 mediu contra a montagem de T-072 |
-| research/oportunidades/OP-367 | achado sobre a montagem de T-072, com papel_alvo montador-contexto: e dirigido a mim e foi atendido nesta montagem, congelando as projecoes de 20 e 21/ago e declarando as sete de 12 a 19/ago. Nao e contexto do executor |
-| research/oportunidades/OP-336, OP-179, OP-212, OP-251 e OP-143 | achados de processo ja resumidos nas Instrucoes com o que o executor precisa fazer a respeito; congelar os cinco integrais convidaria a reconciliar defeito de fluxo alheio, que nao e esta tarefa |
-| research/oportunidades/OP-142 | encerrada em 2026-08-17 como duplicata exata de OP-138; congelar as duas serviria dois documentos do mesmo achado |
-| research/tarefas/T-047/outbox/propostas.md e research/tarefas/T-073/outbox/resultado.md | pertencem a cadeia de T-072 e nao a de T-106: o que T-106 precisa de T-047 e a secao 4, e o estado de partida de T-073 ja esta consumido dentro de RES-T-072 |
-| research/tarefas/T-105 | tarefa irma, criada da mesma decisao de agente-3 e ainda nao executada. Ela varre todos os estados; T-106 calibra a janela. Congela-la convidaria a fazer as duas, e RC-T-072 achado 2 mede que o criterio de morte de T-105 muda com a razao simetrica — decisao que nao e desta tarefa |
-| research/tarefas/T-072/bundle/ | copia congelada mais antiga das mesmas fontes; usar as vivas evita servir dois hashes do mesmo arquivo no mesmo bundle |
-| research/migracao/propriedade.md | nenhuma das onze entidades deste bundle aparece no manifesto de propriedade, conferido por busca; ele e lido para validar a montagem e nao e fonte desta tarefa |
-| legacy/ | nenhuma fonte legada e necessaria: o objeto e parametro de ferramenta de fluxo, nao corpus. A varredura de precedencia leu REGISTRY.md e RETRACTIONS.md e o resultado esta na secao acima |
+| bundle de 2026-08-25 (`bundle:12a3b0cc-100b-4919-ae44-1844323a8082`, 18 arquivos, 11 fontes) | retirado do disco antes do `build` por `OUTPUT_EXISTS` e movido para o scratchpad do ator; rastreado em git (`git ls-files research/tarefas/T-106/bundle` devolve 18 caminhos, ultimo commit `7a8fb2e9`). Foi o mundo da MEDICAO; esta volta nao mede |
+| research/ferramentas/retrospectiva.js | o terceiro lugar do menor conserto do achado 1, ja corrigido por outro ator em 2026-09-01 e fora da area de escrita desta volta. As dez linhas que importam (89-98) estao transcritas verbatim na secao 4 das Instrucoes, com `sha256` do arquivo e o comando. Congelar o arquivo inteiro (83.241 B) arrastaria o fecho de `require` da ferramenta e convidaria a edita-lo |
+| research/tarefas/T-106/outbox/codigo/replay.js | instrumento da medicao de 2026-08-25. O escopo do diretor e *"sem medicao nova"* e o instrumento le a cadeia de eventos viva, fora do bundle; inclui-lo convidaria a remedicao que o escopo proibe. Continua na outbox viva, pinado na secao 5 das Instrucoes |
+| research/ferramentas/tarefas.js, research/projecoes/retrospectiva-2026-08-20.md e retrospectiva-2026-08-21.md, research/tarefas/T-072/outbox/resultado.md e propostas.md, research/tarefas/T-047/outbox/resultado.md, RC-T-072, OP-138, OP-225 | as outras fontes do bundle de 2026-08-25: insumo do replay, ancoras de ground truth e contexto da entrega-mae. Nenhuma e necessaria para trocar a causa nem para os achados 2 a 5; o criterio de morte integral, que em agosto so existia em `PROP-T-072`, hoje esta inteiro em `tarefa.md` (evento `000010`) |
+| research/projecoes/retrospectiva-*.md (serie inteira presente no disco) | classe excluida em bloco: esta volta nao usa projecao nenhuma, nem como ancora nem como dado |
+| research/revisoes/RC-T-106-*.log.md e research/oportunidades/OP-375-*.log.md | historicos companheiros. O fato que importa deles (por que `RC-T-106` esta `resolvida` sem a outbox corrigida) esta dito na finalidade da linha `RC-T-106` e na secao 3 das Instrucoes |
+| research/oportunidades/OP-373-*.md e OP-374-*.md | `encerrada` e `recusada` por `grep -m1 "^estado:"`. Sao o destino da proposta 3 e o defeito do carimbo de `propor.js`; o que o executor precisa delas (a classe usada, e que a oportunidade ja existe) esta na secao 6 das Instrucoes e no proprio parecer |
+| research/oportunidades/OP-371-*.md | `aceita`; trata do achado 1 de `RC-T-072` (forma da grandeza recente) e e a razao de `W` nao ser recalibrado. O estado esta citado na secao 4 das Instrucoes; o conteudo nao e insumo de conserto de prosa |
+| research/oportunidades/OP-450-*.md e OP-488-*.md | `aceita` as duas; pelo titulo e pela `origem` (`T-113`, `T-116`) medem defeitos do criterio `C` pre-registrado na secao 1.4 de `RES-T-106`. Fora do escopo do evento `000011` e dentro da faixa autenticada; nomeadas na secao 7 das Instrucoes para que a entrega declare que nao foram tratadas. A montagem leu so titulo, origem e estado |
+| as outras 22 oportunidades que `grep -l "T-106" research/oportunidades/*.md` devolve (27 arquivos nao-log no total; `OP-373`, `OP-374`, `OP-375`, `OP-450` e `OP-488` tratadas acima) | lidas por titulo e estado na montagem: `OP-368`, `OP-431`, `OP-443`, `OP-445`, `OP-447`, `OP-448`, `OP-449`, `OP-451`, `OP-452`, `OP-461`, `OP-489`, `OP-491`, `OP-495`, `OP-521`, `OP-524`, `OP-559`, `OP-564`, `OP-566`, `OP-633`, `OP-645`, `OP-740`, `OP-749`. Tratam de ferramenta do fluxo, de outras tarefas da linhagem ou citam `T-106` de passagem; `grep -m1 "^origem:"` nas 22 nao devolve `T-106` em nenhuma (as de origem `T-106` sao `OP-373`, `OP-374` e `OP-375`). Exclusao por titulo e leitura rasa: se alguma mudaria a conclusao, a pergunta 10 do revisor a alcanca por esta lista |
+| research/oportunidades/OP-786-*.md e OP-803-*.md | vieram na ordem do despertar. `OP-786` (`papel_alvo declarado`, `recusada`) trata de `despertar.js` e nome de subator; `OP-803` (`cita ferramenta ou artefato desta ordem`, `aberta`) trata dos achados 2 e 3 de `RC-T-119` sem conserto em `RES-T-119`. Lidas inteiras; nenhuma toca `T-106`. `OP-803` e a mesma familia de defeito em outra tarefa (parecer resolvido com achados menores sem conserto), nao insumo |
+| research/tarefas/T-107/, T-105/, T-072/ e as tarefas posteriores da linhagem que citam `RC-T-106` | `T-107` (`concluida`) nasceu da proposta 2 e recebeu o achado 5 como insumo; `T-105` e `T-072` estao `bloqueada`. Esta volta nao afirma nada sobre o que elas fizeram; a montagem leu so `estado_operacional` |
+| nucleo legado (`fontes-legadas/brain/REGISTRY.md`, `.research/STATE.md`, `.research/RETRACTIONS.md`) e perfil normativo (`research/MANIFESTO.md`, taxonomia, schemas, protocolos) | esta volta nao afirma novidade cientifica nem toca claim; o objeto e parametro de ferramenta de fluxo. `grep -c "RC-T-106\|OP-375\|RES-T-106\|PROP-T-106" research/migracao/propriedade.md` devolve 0: nenhuma das entidades do bundle esta no manifesto de propriedade, todas do lado `research/` |
+| research/tarefas/T-106/eventos/ e tentativas.jsonl | historico operacional. O motivo do evento `000011`, que define o escopo, esta citado verbatim na secao 2 das Instrucoes |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-| o replay as-of que produziu RES-T-072 secoes 4 a 9 | RC-T-072 achado 3 conferiu que ele nao esta no repositorio nem na entrega: a outbox de T-072 tem so propostas.md e resultado.md, e a busca por as-of, as_of e replay em research/ferramentas/ nao devolve nada. Nao ha o que congelar. O bundle supre o INSUMO (tarefas.js) e abre a outbox para que o de T-106 nao se perca do mesmo jeito |
-| projecoes de 22, 23, 24 e 25/ago | nao existem no repositorio: research/projecoes/ tem nove arquivos de retrospectiva, de 12 a 21/ago sem 17/ago. A amostra fora da amostra publicada termina em 21/ago, e todo instante posterior so existe por replay |
-| media_recente_horas em qualquer projecao publicada | medido: zero das nove projecoes tem a coluna. A grandeza que T-106 calibra nunca foi impressa em projecao nenhuma, porque a coluna entrou em retrospectiva.js depois delas. Declarado, e nao suprido por esta montagem |
-| serie de vazao.paradas filtrada por estado ao longo do tempo | herdada de RES-T-047 secao 5 e de RES-T-072 secao 12 item 5: exige o log de eventos historico por data que nenhuma projecao expoe e que medirVazao nao serializa por tarefa. Continua nao resolvida, e RC-T-072 achado 1 a torna mais relevante — e ela que distinguiria represamento liberado de degradacao de fluxo |
 
-Total de bytes de origem: 224869. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 137104. Limite: 1000000.

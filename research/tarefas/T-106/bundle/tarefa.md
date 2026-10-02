@@ -6,18 +6,18 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-106
 estado_operacional: montando_contexto
 papel: agente-cientifico
-classe: pesquisa
+classe: plataforma
 prioridade: 3
-criterio_de_morte: usar 20/ago em diante como amostra de validacao independente e escolher `W` por
+criterio_de_morte: usar 20/ago em diante como amostra de validacao independente e escolher `W` por criterio declarado antes de olhar. Se em qualquer `W` testado a mediana de fechamentos por janela ficar **abaixo de 10**, a amostra e pequena demais para calibrar e a tarefa falha por falta de dado — e nao por `W = 2d` estar certo ou errado.
 criado_em: 2026-08-24T22:53:08.629Z
-atualizado_em: 2026-08-25T00:10:11.278Z
+atualizado_em: 2026-10-02T12:40:49.802Z
 ---
 
 # T-106 — calibrar a janela `janelaRecenteDias` fora da amostra
 
 ## Objetivo
 
-`LIMIARES.janelaRecenteDias = 2` foi escolhido **depois** de ver a varredura,
+`LIMIARES.janelaRecenteDias = 2` foi escolhido **depois** de ver a varredura, sobre os mesmos oito pontos que o validam; refazer a escolha contra pontos que nao participaram da calibracao.
 
 ## Instrucoes
 

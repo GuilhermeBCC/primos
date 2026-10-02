@@ -1,91 +1,331 @@
 ---
-id: montagem:T-106:4c1f9a2e-7d63-4a18-9f0b-2e5c8a71d4b6
+id: montagem:T-106:23c072e4-a275-4f14-8bb4-40d2eaeb0c60
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
-criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+criado_em: 2026-10-02
+atualizado_em: 2026-10-02
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
+gerado_por: agente-cientifico
 tarefa_id: T-106
 papel: agente-cientifico
-tarefa_sha256: 3c19d240ad5bf378943fbfc595d5541e91ba177fbca8e5bc8cca745777bab56a
+tarefa_sha256: 71b2babf78a5352a86d77796d9e85f6ab792bbc8b9e1d274d237a7b77f66b60c
+tarefa_contrato_sha256: 3b6606e27b7dddf81d27f0aeda359a1ee1aac80688e6d99713c56cf52e79cf14
 outbox: [resultado.md]
-outbox_opcional: [propostas.md, codigo/replay.js, tabelas/varredura_w.txt]
+outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
 ---
 
-# Plano de contexto minimo — T-106
+# Plano de contexto — T-106, segunda volta (conserto da causa atribuida a falha, sem medicao nova)
 
 ## Instrucoes
 
-Proposta pelo executor de T-072, confirmada por agente-3. Motivo declarado: RES-T-072 secao 12 item 1 declara isto como a limitacao principal da entrega. NAO promover claim e nao escrever em `legacy/` (a raiz legada, chamada `obsidian/` ate 2026-08-18).
+SEGUNDA VOLTA de `T-106`. Montagem (etapa 0 do papel `agente-cientifico`) por `agente-2` em
+2026-10-02 (evento `000012`). A primeira montagem, de `agente-1` em 2026-08-25, e o bundle
+`bundle:12a3b0cc-100b-4919-ae44-1844323a8082` continuam no git (`git log --format='%h %ad' -1 --
+research/tarefas/T-106/bundle research/tarefas/T-106/manifesto-montagem.md` devolve `7a8fb2e9
+2026-08-24`; `git ls-files research/tarefas/T-106/bundle | wc -l` e `find ... -type f | wc -l`
+devolvem 18 e 18). O bundle antigo foi retirado do disco antes do `build`, porque
+`montar-contexto.js build` recusa diretorio nao vazio (`OUTPUT_EXISTS`), e movido para o
+scratchpad do ator; o manifesto de 2026-08-25 (`sha256 e3d5669c...1ffb55`) foi substituido por
+este e tem copia no mesmo scratchpad.
 
-O CRITERIO DE MORTE DE `tarefa.md` ESTA TRUNCADO, E A METADE QUE FALTA E A QUE FAZ A TAREFA FALHAR. `tarefa.md` grava `criterio_de_morte: usar 20/ago em diante como amostra de validacao independente e escolher W por` — a frase termina na preposicao. O texto integral esta em `PROP-T-072`, congelado neste bundle, no bloco `tarefa: calibrar a janela janelaRecenteDias fora da amostra`, e diz: "usar 20/ago em diante como amostra de validacao independente e escolher `W` por criterio declarado antes de olhar. Se em qualquer `W` testado a mediana de fechamentos por janela ficar abaixo de 10, a amostra e pequena demais para calibrar e a tarefa falha por falta de dado — e nao por `W = 2d` estar certo ou errado." O objetivo tambem esta cortado: `tarefa.md` termina em "foi escolhido depois de ver a varredura," e a proposta continua "sobre os mesmos oito pontos que o validam; refazer a escolha contra pontos que nao participaram da calibracao." A causa e `OP-138`, ABERTA e congelada aqui: `propor.js`, funcao `ler`, casa cada campo com uma regex de UMA linha e descarta continuacao. Medido por mim em 2026-08-25, reexecutando esse mesmo regex sobre `research/tarefas/T-072/outbox/propostas.md`: nos DOIS blocos de tarefa do arquivo (os que viraram T-105 e T-106) o campo `morte` lido tem uma linha e o campo `objetivo` idem. `OP-138` prescreve o remedio que esta montagem aplica — "declarar a lacuna na tarefa afetada e apontar para a proposta original, que esta integra" —, porque `tarefa.md` tem `objetivo_sha256` e `instrucoes_sha256` gravados no evento 000001 e reescreve-la fora do fluxo quebra a cadeia. RESPONDA AO CRITERIO INTEGRAL DE `PROP-T-072`, e nao ao fragmento de `tarefa.md`. Nao abra oportunidade nova sobre o truncamento: `OP-138` ja mede, e `OP-142` ja foi encerrada como duplicata dela.
+ESTA VOLTA NAO MEDE NADA. A medicao de 2026-08-25 foi reproduzida casa a casa por `RC-T-106`
+(secao "O que nao caiu" e a tabela de nove linhas da secao "Contrato e execucao") e nao esta em
+discussao. O que voltou e a CAUSA que a entrega atribui a falha, mais quatro achados `menor`.
 
-CONFLITO REGISTRADO, E NAO RESOLVIDO PELO MONTADOR: A ENTREGA-MAE ESTA SOB PARECER BLOQUEANTE ABERTO. `RC-T-072`, congelado aqui, tem `severidade: bloqueante` e `estado: aberta` contra `RES-T-072`. O achado 1 mede que os 14 fechamentos que acendem o alarme ao vivo tem mediana 0,05h contra media 53h, com seis passagens represadas desde 19/ago soltas em 3h24 na tarde de 24/ago, e propoe como menor conserto exigir que a MEDIANA da janela tambem cruze o limiar. O achado 2 (`maior`) mede que o numerador da razao exclui intervalo aberto e o denominador o inclui, e que no gargalo 47,1% da soma cumulativa e intervalo aberto. Isto alcanca T-106 diretamente: voce vai calibrar `W`, que e parametro de uma grandeza cuja FORMA esta contestada, e um `W` calibrado contra `media_recente_horas` pode nao ser o `W` certo para uma mediana recente nem para a razao simetrica. Nao e seu trabalho julgar `RC-T-072` nem conserta-lo. E seu trabalho declarar, com numero, se a escolha de `W` que voce fizer sobrevive a mudanca de forma que o parecer propoe — ou dizer explicitamente que nao mediu isso. NAO CONFUNDA AS DUAS MEDIANAS: a do criterio de morte de T-106 e a mediana do NUMERO DE FECHAMENTOS por janela (`n`, piso 10); a de `RC-T-072` achado 1 e a mediana dos TEMPOS de espera dentro da janela. Sao objetos diferentes com a mesma palavra.
+### 1. CONTEXTO
 
-NENHUMA DAS NOVE PROJECOES PUBLICADAS CONTEM A GRANDEZA QUE VOCE PRECISA VALIDAR, E ISSO MUDA O METODO. Medido por mim em 2026-08-25, contando a palavra `recente` em cada arquivo de `research/projecoes/retrospectiva-2026-08-*.md`: 0 ocorrencias em 12, 13, 14, 15, 16, 18 e 19/ago; 1 ocorrencia em 20/ago e 1 em 21/ago, e nas duas e a palavra na prosa do cabecalho, nao coluna de tabela. Conferido na tabela de espera por estado das duas: o cabecalho e `estado / espera acumulada / passagens / media`, sem as colunas `recente (2d)` e `fechamentos` que `retrospectiva.js` passou a imprimir depois de T-072. LOGO: as projecoes de 20 e 21/ago servem de ancora INDEPENDENTE para o lado CUMULATIVO (`horas`, `passagens`, `media_horas`) nos dois unicos instantes fora da amostra que o repositorio publicou, e para conferir seu replay contra numero que nao saiu dele; elas NAO contem `media_recente_horas` para nenhum `W`, e nao ha projecao de 22, 23, 24 ou 25/ago. A serie fora da amostra tem de vir de replay as-of sobre a cadeia de eventos. `RC-T-072` achado 3 mede que o replay que produziu as secoes 4 a 9 de `RES-T-072` "nao esta no repositorio nem na entrega" e que ele foi reimplementado em cerca de 40 linhas sobre `listTasks` e `readTask` de `research/ferramentas/tarefas.js`. Por isso `tarefas.js` esta congelado neste bundle, e por isso a allowlist da outbox foi AMPLIADA para aceitar `codigo/replay.js` e `tabelas/varredura_w.txt` (`OP-251`; precedente T-077, que passou em `validate-outbox` com `codigo/analise.js` e `tabelas/saida_analise.txt`). GRAVE O REPLAY NA OUTBOX. Se o proximo a medir tiver de reimplementa-lo de novo, esta montagem falhou no mesmo ponto em que a de T-072 falhou.
+Use somente o bundle, mais a propria `research/tarefas/T-106/outbox/`, que e a sua area de
+trabalho e onde a entrega de 2026-08-25 ja esta. Nao pesquise o repositorio, nao abra caminho
+externo, nao use rede. Se faltar fonte, devolva com ponto-alvo (papel, secao 9) — a falta e
+falha desta montagem.
 
-LEITURA, NAO MEDICAO, SOBRE A VIABILIDADE DO PROPRIO CRITERIO — decida voce, com o numero na frente. Lendo `RES-T-072` secao 8, os cinco instantes de 12:00Z de 20 a 24/ago dao `n` igual a 18, 23, 20, 6 e 0 fechamentos com `W = 2d`; a mediana desses cinco e 18, acima do piso 10. Lendo `RES-T-072` secao 5, a mesma varredura DENTRO da amostra ja registra `W = 1d` caindo a `n = 1` num dos oito pontos. Nada garante que a grade de `W` de RES-T-072 (0,5 / 1 / 2 / 3 / 5 / 7 / 10 dias) mantenha mediana de `n` acima de 10 fora da amostra, e o criterio manda falhar por falta de dado se isso acontecer em QUALQUER `W` testado. Duas consequencias que voce tem de tratar antes de olhar: (a) o conjunto de `W` que voce testa e escolha sua, e encolher a grade para nao acionar o piso seria escolher depois de ver — declare a grade junto com o criterio, antes; (b) a GRADE DE INSTANTES tambem e parametro livre e o criterio pre-registrado NAO a fixa: "20/ago em diante" nao diz quantos instantes, nem o passo, nem se o ultimo e hoje. Declare passo e janela de instantes ANTES de rodar, e diga por que. Se o criterio disparar, a tarefa falha por falta de dado, e isso e RESULTADO legitimo: registre-o e nao reescolha a grade para escapar.
+As copias de `outbox/resultado.md`, `outbox/propostas.md` e `outbox/tabelas/varredura_w.txt`
+congeladas em `bundle/arquivos/` sao a FOTOGRAFIA DE ANTES (`sha256sum` e `wc -c -l` em
+2026-10-02: `02f813fc...4f1d30`, 27.801 B, 485 linhas; `cb0b6cea...c40c8`, 6.178 B, 53 linhas;
+`cd362226...aef12`, 5.256 B, 63 linhas). `git log --format='%h %ad' -- research/tarefas/T-106/outbox`
+devolve dois commits, `a1a2c0f7` e `3f891c89`, ambos de 2026-08-24: a outbox nao foi tocada
+desde a entrega. A edicao acontece no arquivo vivo da outbox; a fotografia serve para o revisor
+comparar antes e depois.
 
-O GARGALO TROCA DE ESTADO DENTRO DA JANELA DE VALIDACAO. `RES-T-072` secao 9.1 mede, por replay horario, que `vazao.gargalo` e `criada` ate `2026-08-22T16:00Z` e `contexto_pendente` a partir dali, e que nos oito pontos pre-registrados o gargalo e `criada` nos oito. A sua amostra fora da amostra atravessa a troca: 20, 21 e parte de 22/ago sao de um estado, 22/ago 16:00Z em diante sao de outro. Calibrar `W` sobre a serie de `vazao.gargalo` sem separar os dois trechos e comparar dois estados como se fossem um. A proposta que registraria isso como oportunidade foi RECUSADA pelo revisor em `PROP-T-072` — ou seja, este achado NAO tem oportunidade propria e vive apenas em `RES-T-072` secao 9.1, que esta congelada aqui. Declare como voce tratou a troca: por estado fixo, por trecho, ou seguindo o top-1 movel. Nao a ignore em silencio.
+### 2. ESCOPO — motivo verbatim do evento `000011` (diretor `agente-1`, 2026-10-02), e nada alem
 
-FONTE CONGELADA DE TAREFA NAO CONCLUIDA, declarado e nao escondido. `T-072` esta em `em_revisao`, nao em `concluida`, e `RES-T-072` e `PROP-T-072` sao artefatos da outbox dela. `OP-336`, aberta e do meu papel, mede exatamente isto: `montar-contexto.js` decide congelabilidade pelo `id` do frontmatter e nao consulta o `estado_operacional` da tarefa que produziu o arquivo. Com `RC-T-072` bloqueante e aberto, os dois arquivos PODEM ser reescritos por quem responder ao parecer. Os sha256 na tabela de Arquivos sao o estado em 2026-08-25T00:10Z; se o seu trabalho depender de um numero de `RES-T-072`, cite secao e valor, para que a divergencia futura seja detectavel.
+> *"ESCOPO DA SEGUNDA VOLTA: aplicar o menor conserto de RC-T-106 (causa em RES secoes 3 e 10;
+> achados 2-5), sem medicao nova, mantendo o criterio de morte como disparou e
+> janelaRecenteDias: 2; NAO recalibrar W (OP-371 segue aceita, comentario de retrospectiva.js
+> linhas 99-102). Desfecho esperado continua sendo falha por criterio de morte, julgada pelo
+> fluxo e nao por este ato."*
 
-CARIMBO DE CLASSE, registro sem acao. `PROP-T-072` declara "classe pretendida: plataforma" para esta proposta; `tarefa.md` traz `classe: pesquisa`. E `OP-212`, ja registrada, medindo que `propor.js confirmar` carimba `agente-cientifico`, `pesquisa` e `prioridade 3` em toda tarefa criada. Nao corrija a classe e nao abra duplicata; fica dito para que a leitura da fila nao trate o carimbo como julgamento.
+`RC-T-106` (no bundle) traz o menor conserto redigido de cada achado. Ele vincula o DEFEITO
+DEMONSTRADO, nao a redacao sugerida (papel, secao 9.1).
 
-ESCOPO E PERMISSOES, escrito pelo montador porque a linha padrao "nao escreva fora da outbox" nao serve a esta tarefa.
+Onde cada achado mora hoje, localizado na montagem por `grep -n` sobre `outbox/resultado.md` e
+`outbox/propostas.md` (os numeros de linha sao da fotografia de antes):
 
-1. CONTEXTO: use somente o bundle. Nao pesquise o repositorio para reconstruir contexto, nao abra caminho externo, nao use rede. Se faltar fonte, devolva a tarefa com o ponto-alvo — a falta e falha desta montagem, nao sua.
-2. EDICAO AUTORIZADA, E ESTREITA: `research/ferramentas/retrospectiva.js`, somente ele, e dentro dele somente a constante `LIMIARES.janelaRecenteDias` e o bloco de comentario que a justifica (hoje as linhas que afirmam que 2d e escolha medida e nao arbitraria, medida em T-072). Precedente: T-069, T-070, T-073 e T-072 editaram ferramenta do fluxo a partir do fonte congelado no proprio bundle. NAO toque em `medirVazao`, no gatilho `gargalo-espera-recente`, na razao `razaoEsperaRecente`, no piso `passagensRecentesMin` nem no texto emitido pelo achado: esses cinco sao o objeto dos achados 1, 2 e 4 de `RC-T-072`, que esta aberto, e mexer neles seria consertar parecer alheio e colidir com quem for responde-lo. O sha256 congelado aqui (b16cfaea1f9d03c5aec25cf2fa3d51c539f1d875557129ecf143f5ff19a18bfa, 40.150 B) e o estado vivo em 2026-08-25; confira antes de tocar e edite em cima dele. Se a calibracao fora da amostra NAO mudar o valor, nao mude a linha — mas atualize o comentario para dizer o que passou a estar medido, porque hoje ele apresenta como calibracao o que a secao 12 item 1 da propria entrega declara pos-hoc.
-3. EXECUCAO SEM EFEITO COLATERAL: `retrospectiva.js` GRAVA `research/projecoes/retrospectiva-<data>.md` no fim de `main()`. A flag `--json true` retorna ANTES da gravacao: e o unico modo read-only. Rode somente com `--json true`. NAO gere projecao nova: uma projecao de hoje seria um ponto da serie fora da amostra produzido pela propria tarefa que a valida, e contamina a validacao alem de escrever fora da outbox. Confira o sha256 de `research/projecoes/retrospectiva-2026-08-21.md` antes e depois de rodar e reporte que nao mudou.
-4. SE MONTAR RAIZ SINTETICA: `main()` aceita `--root <dir>` e o repassa a `medir({ root })`, que e a raiz das TAREFAS; `PROJECT_ROOT` continua fixo e servindo labs, oportunidades, revisoes e pulso. Use um diretorio de trabalho FORA de `research/tarefas/`. Nao crie tarefa na fila real e nao transicione tarefa real nenhuma.
-5. ONDE ESTAO OS PONTOS. DENTRO da amostra: os oito de `RES-T-047` secao 4, tabulados com fonte e linha, e reproduzidos com `n` e razao por `W` em `RES-T-072` secoes 5 e 6. FORA da amostra: as duas projecoes publicadas de 20 e 21/ago, congeladas aqui, que dao so o lado cumulativo; e o replay as-of que voce vai escrever, unica via para `media_recente_horas` em qualquer instante posterior a 19/ago. Os cinco instantes de 12:00Z de 20 a 24/ago em `RES-T-072` secao 8 sao precedente de metodo e ponto de conferencia do seu replay — reproduza-os antes de estender a serie, e reporte casa a casa como `RC-T-072` fez com os oito pontos.
-6. SAIDA: `outbox/resultado.md` (obrigatoria), `outbox/propostas.md`, `outbox/codigo/replay.js` e `outbox/tabelas/varredura_w.txt` (opcionais e autorizadas). Nenhum outro arquivo do repositorio, alem do `.js` do item 2, pode ser escrito. O caminho valido da entrega e `research/tarefas/T-106/outbox/`, e NAO `bundle/outbox/`, que contem apenas o `MANIFESTO.md` da allowlist — `OP-179` mede que as duas ferramentas do fluxo ensinam caminhos diferentes, e o executor de T-072 caiu nisso.
-7. NUNCA: escrever em `legacy/` ou `obsidian/`; promover claim; alterar `research/governanca/`; alterar oportunidade ou parecer preexistente; integrar a propria entrega; confirmar as proprias propostas.
+- **achado 1 (`bloqueante`, a causa).** Secao 3: titulo na linha 230 (*"a tarefa FALHA por
+  falta de dado"*) e linha 250 (*"A tarefa falha por falta de dado."*). Secao 10: linhas 433-434
+  (*"e por **falta de dado**"*) e 443 (*"esta amostra nao calibra"*). O terceiro lugar que o
+  parecer nomeia — o comentario de `research/ferramentas/retrospectiva.js` — JA FOI consertado
+  por outro ator; ver secao 4 abaixo;
+- **achado 2 (`menor`).** Secao 8.1, linha 378: *"a simetrica da 5"*, com itemizacao
+  `1 + 2 + 2 + 2`;
+- **achado 3 (`menor`).** Linha `0,5` da tabela da secao 5 (linha 299: `3,2x | 3,2x | 10,4x`) e
+  da tabela da secao 8.2 (linha 390: `3,2x | 2,5x`). A linha 269 (secao 4) ja traz a marca;
+- **achado 4 (`menor`).** `outbox/propostas.md`, linha 47: `grep -n -o "\-\-classe [a-z-]*"`
+  devolve `47:--classe plataforma`;
+- **achado 5 (`menor`).** Secao 1.4 (linhas 89-106), item `C1`. ATENCAO: a secao 1.4 esta DENTRO
+  da faixa autenticada; ver secao 5 abaixo. O proprio parecer oferece a saida: *"Uma linha na
+  secao 1.4, ou nas limitacoes"* — so a segunda e possivel.
 
-## Portao de precedencia
+**Ocorrencias da mesma causa FORA das secoes 3 e 10, que a montagem achou e o escopo nao
+nomeia.** `grep -n -i "falta de dado\|falta de$\|amostra nao calibra\|mata a amostra\|amostra e
+pequena\|amostra fosse suficiente\|amostra ja declarada" outbox/resultado.md` devolve 14 linhas:
+34, 116, 230, 247, 248, 250, 283, 285, 328, 413, 422, 433, 440 e 443. Separadas por natureza,
+por leitura da montagem:
 
-Busca por constante e termo tecnico exato, e nao por tema, sobre `legacy/brain/REGISTRY.md` (34.058 caracteres) e `legacy/brain/.research/RETRACTIONS.md` (2.432 caracteres), contando ocorrencias literais em minusculas por script, em 2026-08-25. Termos e contagens no par (REGISTRY, RETRACTIONS): `janelarecentedias` 0 e 0; `media_recente_horas` 0 e 0; `gargalo-espera-recente` 0 e 0; `razaoesperarecente` 0 e 0; `passagensrecentesmin` 0 e 0; `espera recente` 0 e 0; `janela recente` 0 e 0; `validacao independente` 0 e 0; `fora da amostra` 0 e 0; `retrospectiva` 0 e 0; `vazao` 0 e 0; `gargalo` 0 e 0; `media_horas` 0 e 0; `calibra` 0 e 0; `out-of-sample` **1 e 1**.
+- 34, 116, 247 e 248 sao CITACAO VERBATIM do criterio de morte de `PROP-T-072` (o mesmo texto
+  que `tarefa.md` hoje traz inteiro em `criterio_de_morte`). O rotulo *"falha por falta de
+  dado"* e do CRITERIO, nao da entrega: nao se reescreve citacao, e 34 e 116 estao na faixa
+  autenticada;
+- 283, 285 (secao 4), 328 (titulo da anomalia 7.1), 413, 422 (secao 9), 440 e 443 (secao 10)
+  sao voz da entrega. O escopo do diretor nomeia as secoes 3 e 10; o evento `000011` tambem
+  cita 413 e 422 como residuo. Decida, ocorrencia por ocorrencia, se a frase AFIRMA a causa
+  derrubada ou apenas DESCREVE o que foi feito em 2026-08-25 (as linhas 418-422 descrevem o que
+  o comentario passou a dizer naquela data, e isso continua verdadeiro como registro datado), e
+  declare na errata o que mudou e o que ficou, com o motivo. Nao deixe ocorrencia sem decisao
+  escrita: o defeito que voltou e a entrega afirmar numa secao o que nega em outra.
 
-A unica ocorrencia nao e colisao de objeto, e mesmo assim vai registrada por ser a leitura conservadora. `REGISTRY.md:233` e `RETRACTIONS.md:21` sao as duas copias de **R-13**, claim RETRATADO sobre a formula de c5 e c7, e o texto da retratacao diz que a formula "sobreviveu a 5 predicoes cegas out-of-sample com erro zero" e que "nenhum controle estatistico pega erro semantico". Objeto diferente — R-13 e enunciado aritmetico, T-106 e parametro de alarme de fluxo —, entao NAO ha precedencia a respeitar, e a tarefa nao afirma novidade cientifica nem pede promocao de claim. O que o registro carrega e metodologico e vale para esta tarefa: no unico lugar do corpus onde validacao fora da amostra aparece, ela passou e o claim estava errado por outro eixo. Concordancia fora da amostra e evidencia de que o parametro generaliza, e nao de que a grandeza mede o que diz medir — que e exatamente o que `RC-T-072` achado 1 sustenta contra `RES-T-072`.
+### 3. ANTES DE EDITAR: MECA, NAO CONCORDE (papel, secoes 0.3 e 9.1)
 
-O resultado negativo dos outros catorze termos e artefato da lista (`OP-074`, `OP-093`, `OP-253`): sao os que aparecem literalmente no objetivo, no criterio de morte e no fonte de `retrospectiva.js`. Ausencia de precedente nao prova originalidade.
+O conserto do achado 1 troca *"falta de dado"* pela causa que `RC-T-106` diz estar medida:
+*duas das sete janelas da grade sao mais curtas que a granularidade de lote do fluxo, e a grade
+secundaria com 21 instantes confirma que amostrar mais denso nao as levanta*. Ele se apoia em
+tres numeros, e `OP-375` (no bundle) traz o criterio de morte deles. Dois atores ja os
+reproduziram rodando `replay.js` (`agente-1` no parecer, em 2026-08-24; `agente-3` no fecho do
+parecer, em 2026-09-04, segundo a entrada 2 do `.log.md` do parecer, lida na montagem e nao
+congelada). Isso NAO dispensa a sua conferencia: tres documentos repetindo a mesma afirmacao
+nao sao tres evidencias, e a entrega vai citar o comando que VOCE rodou.
+
+Confira os tres na tabela ja publicada, `outbox/tabelas/varredura_w.txt`, por comando seu, e
+cite arquivo e linha:
+
+1. grade primaria, top-1 movel: mediana de `n` igual a `18` em `W = 2d` e `28` em `W = 3d`, e
+   abaixo de 10 so em `0,5d` e `1d`;
+2. grade secundaria (21 instantes), top-1 movel: mediana de `n` igual a `3` em `W = 0,5d` e `6`
+   em `W = 1d`, e os outros cinco `W` acima do piso (o parecer escreve `16/28/44/56/78`);
+3. a serie `n(0,5d)` da grade secundaria: `3 / 7 / 6 / 7 / 8 / 9 / 6 / 3 / 6 / 3`, depois dez
+   zeros contiguos, depois `15`.
+
+A montagem LEU a tabela (por `cat`) e ela parece trazer os tres; a montagem NAO contou os
+zeros por programa nem recalculou mediana nenhuma. Conte e recalcule.
+
+**NAO rode `replay.js` de novo.** O escopo e *"sem medicao nova"*, o instrumento le a cadeia
+de eventos VIVA do repositorio (fora do bundle) e a tabela publicada e a saida dele em
+2026-08-25. Se voce concluir que a tabela nao basta para sustentar o conserto, devolva com
+ponto-alvo; nao remeca.
+
+**Se qualquer dos tres numeros nao estiver na tabela como descrito**, o criterio de morte de
+`OP-375` disparou: NAO aplique o conserto da causa, registre a divergencia com o comando e
+entregue assim. O revisor decide.
+
+Para o achado 2, confira a soma na propria entrega (a itemizacao da linha 378) contra a tabela
+de sete disparos que `RC-T-106` achado 2 publica. A tabela e medicao do PARECER, com
+`media_horas_fechadas`; `varredura_w.txt` nao traz essa grandeza (`grep -c "fechadas"` nela
+devolve 0 — rode e confirme). Diga de quem e o numero `7`: e do parecer e da itemizacao da
+propria entrega, nao de medicao desta volta.
+
+Para o achado 3, confira na tabela publicada quantos instantes tem `n >= 1` em `W = 0,5d` em
+cada um dos tres tratamentos da grade primaria (coluna `n>=1`), antes de marcar.
+
+### 4. O TERCEIRO LUGAR DO CONSERTO JA FOI FEITO, E NAO E SEU
+
+`research/ferramentas/retrospectiva.js` NAO esta neste bundle e NAO pode ser editado nesta
+volta. Medido na montagem em 2026-10-02: `sha256sum` devolve `aa593055...59e45e`, 83.241 B;
+`grep -n "janelaRecenteDias: "` devolve `115:  janelaRecenteDias: 2,` (era a linha 78 em
+2026-08-25, segundo a secao 9 da entrega). `sed -n 89,98p` imprime, verbatim:
+
+```
+  // CORRIGIDO 2026-09-01 (OP-375, RC-T-106 achado 1, bloqueante): a causa NAO e "falta de
+  // dado" — isso e negado por tres medicoes da propria entrega (RES-T-106 §3 e §7.1,
+  // reproduzidas por `agente-1` em RC-T-106). A causa medida e que duas das sete janelas da
+  // grade (0,5d e 1d) sao mais curtas que a granularidade em LOTE do fluxo: a grade secundaria
+  // com 21 instantes confirma que amostrar mais denso NAO levanta essas duas janelas (mesmos
+  // dois `W`, medianas 3 e 6), e a serie de fechamentos de `n(0,5d)` tem dez instantes
+  // consecutivos em zero seguidos de um salto para 15 — assinatura de lote, nao de amostra
+  // curta. Esperar mais dados nao teria calibrado nada; o valor 2 permanece por ausencia de
+  // razao medida para troca-lo, e nao por ter passado em validacao fora da amostra.
+  // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
+```
+
+A secao 9 da entrega descreve o comentario como ele ficou em 2026-08-25. Ela e registro datado
+e continua correta SOBRE AQUELA DATA; o que falta e a nota de que o comentario foi reescrito
+depois, por outro ator, em 2026-09-01 (`OP-375`, secao "Decisao"). Registre isso em errata
+datada, citando esta transcricao como fonte (a montagem rodou o `sed`; voce esta LENDO a
+transcricao, e escreve como leitura). Nao reescreva a secao 9 para parecer que o comentario
+atual saiu desta tarefa.
+
+A linha `100` do mesmo arquivo abre o bloco *"NAO RECALIBRAR W enquanto OP-371 nao estiver
+encerrada"*. `grep -m1 "^estado:"` em `OP-371` devolve `estado: aceita` em 2026-10-02. Esta
+volta NAO recalibra `W`.
+
+### 5. O QUE NAO SE TOCA
+
+- **a faixa autenticada do pre-registro: linhas 1 a 134 de `outbox/resultado.md`**, o que
+  inclui o FRONT MATTER (linhas 1-10) e as secoes 0 e 1 inteiras. Medido na montagem:
+  `head -n 134 outbox/resultado.md | head -c -1 | sha256sum` devolve
+  `16b74c85676b7480a509c4ce261a56f961d01aa9381519c102718e6ded096ace`, igual ao pino da linha
+  136 da entrega (a receita exclui a quebra de linha final da linha 134; com ela o digest e
+  outro). Papel, secao 9.1: faixa autenticada nao se reescreve depois do resultado. Portanto:
+  nao atualize `atualizado_em` no front matter, nao toque na secao 1.4, e publique ao final o
+  mesmo comando com o mesmo digest. A data desta volta vai na errata, nao no front matter;
+- **o achado 5 se conserta FORA da faixa**: uma linha nas limitacoes (secao 11) ou na errata,
+  registrando o que o parecer mede — com o piso compartilhado, `C1` e `C3` so sao alcancaveis
+  numa grade em que nenhum `W` reprove. O parecer chama isso de *"insumo direto para `T-107`"*;
+  `grep -m1 estado_operacional research/tarefas/T-107/tarefa.md` devolve `concluida` em
+  2026-10-02, e a montagem NAO leu `T-107` (fora do bundle). Nao afirme nada sobre o que
+  `T-107` fez com o insumo;
+- **as secoes de medicao** (2, 4 exceto a frase de causa, 5 exceto a marca do achado 3, 6, 7 e
+  8 exceto o `5 -> 7` e a marca do achado 3) e as duas tabelas da outbox: `replay.js`
+  (`sha256 dd7b0433...5497a`) e `varredura_w.txt` (`sha256 cd362226...aef12`). Nao regenere,
+  nao sobrescreva. Reconfira os dois digests ao final e publique;
+- **o veredito e o criterio.** `falhou` por criterio de morte pre-registrado continua sendo o
+  estado de execucao; o criterio continua citado como foi escrito, inclusive o rotulo *"falha
+  por falta de dado"* DENTRO das aspas. O que muda e a causa que a entrega afirma na propria
+  voz. Deixe explicita a distincao entre o ROTULO do criterio e a CAUSA medida;
+- **`janelaRecenteDias: 2`** e qualquer arquivo fora de `research/tarefas/T-106/outbox/`;
+- **a ressalva do parecer contra a propria rival.** `RC-T-106`, secao "Explicacao rival":
+  *"a rival tambem nao esta **provada**. Cinco dias de serie nao decidem se a granularidade de
+  lote e propriedade estavel deste repositorio ou regime da ultima semana."* Nao troque um
+  excesso por outro: o que a tabela sustenta e que, NESTA serie de 20 a 25/ago, duas janelas
+  ficaram abaixo do piso com 5 e com 21 instantes e que os zeros sao contiguos. *"O fluxo fecha
+  em lote"* como propriedade do repositorio e hipotese, e se escreve como hipotese;
+- **o texto original nao some.** Registre na propria entrega, em errata datada (a data em que
+  executar), o que cada trecho dizia e o que passou a dizer, com a origem (`RC-T-106` achado N,
+  `OP-375`, evento `000011`). Registro historico datado se clarifica com nota;
+- **`RC-T-072` e a secao 8.** A secao 8 escreve *"Enquanto o parecer bloqueante estiver
+  aberto"* (linhas 404-405). `grep -m1 "^estado:"` em `RC-T-072` devolve `estado: resolvida` em
+  2026-10-02, e `T-072` esta `bloqueada`. E frase datada de 2026-08-25, fora do escopo; se
+  mencionar, e por nota datada, sem reabrir a medicao.
+
+### 6. ACHADO 4 E `outbox/propostas.md`
+
+As tres propostas de 2026-08-24 JA FORAM DECIDIDAS por `agente-1` (front matter:
+`decidido_por: agente-1`, `decididas: 3`; decisoes fundamentadas em `RC-T-106`, secao "Decisao
+sobre as propostas da outbox"): proposta 1 recusada, proposta 2 criada como `T-107`, proposta 3
+encaminhada como `OP-373` com `--classe divergencia-nao-comparada`. `grep -m1 "^estado:"`
+devolve `encerrada` para `OP-373` e `recusada` para `OP-374` em 2026-10-02; nenhuma das duas
+esta no bundle.
+
+O defeito demonstrado do achado 4 e: o comando da linha 47 nao executa, por `--classe
+plataforma`. `grep -n "divergencia-nao-comparada" research/ferramentas/oportunidades.js`
+devolve as linhas 26 (comentario) e 40 (lista de classes aceitas), medido na montagem; a montagem NAO executou o
+comando da proposta nem a versao corrigida, e voce tambem nao deve executar — a oportunidade ja
+existe (`OP-373`) e reexecutar criaria duplicata.
+
+Conserte SEM criar bloco novo `### tarefa:` ou `### oportunidade:` e SEM alterar `decidido_por`
+nem `decididas`: lendo `propor.js` (funcao `propostasPendentes`) e `tarefas.js` (entrada de `em_revisao`), a
+porta `PROPOSTAS_PENDENTES` parece comparar o numero de blocos com o numero de decididas, e
+um bloco a mais travaria a revisao — leitura da montagem, nao teste. O
+bloco 3 e documento ja decidido: escolha entre trocar a classe na linha 47 ou anexar nota
+datada dizendo que o comando nao executa e qual classe foi usada em `OP-373`, e diga na errata
+qual escolheu e por que. A linha *"**recusada** 3 ... nao selecionada pelo revisor"* da decisao
+e carimbo de `propor.js` (medido em `OP-374`, segundo o parecer) e nao e sua para editar; o
+parecer ja registra a correcao.
+
+Se for propor algo NOVO nesta volta (papel, secao 9.5), saiba que isso reabre a porta acima e
+exige nova decisao do revisor. Nao reapresente as tres.
+
+### 7. O QUE FICA SEM CONSERTO, E TEM DE SER DITO
+
+A entrega da segunda volta declara, na secao de limitacoes ou na errata, o que esta volta NAO
+fez:
+
+- nao remediu nada e nao rodou `replay.js`;
+- nao recalibrou `W` (`OP-371` `aceita`);
+- nao leu nem tratou outros achados registrados contra o criterio `C` da secao 1.4 depois da
+  entrega. `grep -l "T-106" research/oportunidades/*.md` (sem os `.log.md`) devolve 27 arquivos
+  em 2026-10-02; pelo titulo e pela `origem`, `OP-450` (origem `T-113`, `aceita`: *"C2 da nota
+  maxima a janela vazia: cobertura mediana 0,000 em W = 0,5d"*, que alcanca a linha 269 da
+  secao 4) e `OP-488` (origem `T-116`, `aceita`: *"C1 admite janela com n = 0 em algum
+  instante"*) medem defeitos do criterio pre-registrado. A montagem leu so titulo, origem e
+  estado das duas; nenhuma esta no bundle e nenhuma esta no escopo do evento `000011`. Diga que
+  existem e que nao foram tratadas; nao as conserte.
+
+### 8. CRITERIO DE MORTE
+
+O de `tarefa.md` segue literal e JA DISPAROU em 2026-08-25 (secao 3 da entrega; reproduzido por
+`RC-T-106`). Esta volta nao o reavalia. Regra do bundle: criterio disparado se entrega em
+`resultado_entregue`, declarando a medicao; a transicao terminal e do `revisor-critico`.
+
+O criterio de morte DESTA VOLTA e o de `OP-375`, na secao 3 acima.
+
+### 9. SAIDA
+
+`outbox/resultado.md` (obrigatoria, editada no lugar, FORA das linhas 1-134);
+`outbox/propostas.md` (so o que a secao 6 autoriza); `outbox/codigo/*.js` e
+`outbox/tabelas/*.txt|csv|json` se voce escrever um conferidor para a secao 3 (opcionais,
+autorizadas). Use nomes NOVOS para o que criar: nao sobrescreva `codigo/replay.js` nem
+`tabelas/varredura_w.txt`. O caminho valido e `research/tarefas/T-106/outbox/`, NAO
+`bundle/outbox/`.
+
+Classificacao (papel, secao 8): o estado de execucao (`falhou`) e o rigor da MEDICAO (`R2`) sao
+os de 2026-08-25 e nao mudam por esta volta. A justificativa de `R2` na secao 10 contem a frase
+*"amostra ja declarada insuficiente"* (linha 440): e uma das ocorrencias da secao 2. Declare a
+parte o que esta volta fez: conferencia de tres numeros numa tabela publicada e correcao de
+prosa. Feche respondendo a pergunta de transferencia.
+
+`bundle_id`: o front matter de `resultado.md` nao traz `bundle_id` (`grep -c bundle_id` devolve
+0) e esta na faixa autenticada; declare na errata os dois bundles — o de 2026-08-25
+(`bundle:12a3b0cc-100b-4919-ae44-1844323a8082`), sob o qual a medicao foi feita, e o desta
+volta (em `bundle/manifesto.md`).
+
+Todo numero novo nomeia o comando e a quantidade exata. Digest de artefato textual novo usa LF
+(papel, secao 6).
+
+### 10. PORTAO DE PRECEDENCIA (papel, secao 0.2)
+
+Nao rodado nesta montagem, e declarado: esta volta nao afirma novidade cientifica, nao toca
+claim de `REGISTRY` e reduz o que a entrega afirma. O portao da primeira montagem esta no
+manifesto de 2026-08-25 (git `7a8fb2e9`) e nao foi reexecutado. Nenhuma afirmacao de ausencia
+de precedente decorre desta montagem.
+
+### 11. LEASE
+
+A claim lease nasce com 5 min e a transicao para `executando` a renova por 4 h. Esta volta e
+curta; ainda assim, reconfira o estado da tarefa antes de cada transicao: outro sistema pode
+rodar em paralelo.
+
+SENTINELA-T-106-VOLTA-2-INSTRUCOES-COMPLETAS
 
 ## Arquivos
 
-| entidade | caminho | sha256 | finalidade |
-|---|---|---|---|
-| PROP-T-072 | research/tarefas/T-072/outbox/propostas.md | b9c9c7c5458b5a0b3ffac1abc4fda694d7ba37e9e176cca799173a1fe112188b | o criterio de morte e o objetivo INTEGRAIS desta tarefa, que tarefa.md truncou (OP-138); tambem a decisao de agente-3 que criou T-105 e T-106 e recusou tres propostas |
-| RES-T-072 | research/tarefas/T-072/outbox/resultado.md | 3b992aa872543aefd6188039e9d8ae84cb52821b8b290c5d32a62ad564a3081f | secao 5: varredura de W nos oito pontos, com amplitude e n por janela; secao 6: o alarme que foi ao ar; secao 8: os cinco instantes fora da amostra de 20 a 24/ago; secao 9.1: a troca do gargalo em 22/ago; secao 12 item 1: a limitacao que originou T-106 |
-| RC-T-072 | research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md | bfb7da09fbbb1de04a2635dcb480d6f082b739030121d075dac5cb96edcd7ddf | parecer bloqueante ABERTO contra a entrega-mae: a forma da grandeza que T-106 parametriza esta contestada, e o achado 3 diz por que o replay tem de ir para a outbox |
-| RES-T-047 | research/tarefas/T-047/outbox/resultado.md | 80399416c8c55347f70d5fd7ced6811af276c1385d3b370ec1f8e5b411921155 | secao 4 define, com fonte e linha por valor, os oito pontos DENTRO da amostra — a fronteira que T-106 existe para atravessar |
-| research.ferramentas.retrospectiva | research/ferramentas/retrospectiva.js | b16cfaea1f9d03c5aec25cf2fa3d51c539f1d875557129ecf143f5ff19a18bfa | fonte a editar, e estreitamente: LIMIARES.janelaRecenteDias e o comentario que a justifica; medirVazao e o gatilho vao como leitura, nao como alvo |
-| research.ferramentas.tarefas | research/ferramentas/tarefas.js | 35a338624c984c2f2cf8adf01d5e84e43f41a835163f65a918ee4f4f38007c1a | listTasks e readTask, as duas funcoes sobre as quais RC-T-072 reimplementou o replay as-of; sem elas a serie fora da amostra nao existe |
-| RETRO-2026-08-20 | research/projecoes/retrospectiva-2026-08-20.md | 232ce05cd84cd134ad47138ce619b95ae0424e6eebe6d16c3b4805efa6472221 | primeira projecao publicada fora da amostra; ancora cumulativa independente do replay (criada: 1362,5h em 78 passagens, media 17,5h) |
-| RETRO-2026-08-21 | research/projecoes/retrospectiva-2026-08-21.md | e93aac1ca1c7531a58a84d3198e73f0e7d5468929da54579feff023c76ceec8d | segunda e ULTIMA projecao publicada fora da amostra; ancora cumulativa (criada: 1384,2h em 95 passagens, media 14,6h) e alvo da conferencia de sha256 do item 3 |
-| OP-138 | research/oportunidades/OP-138-propor-js-le-campo-de-proposta-com-regex-de-uma-linha-e-trun.md | 87cdfaf3568dd6bafc6deaa18134b94cc117987ff1267a0f51448a1da3eb0d1f | a causa do truncamento do criterio de morte, e o remedio que esta montagem aplica; esta ABERTA, nao abra duplicata |
-| OP-225 | research/oportunidades/OP-225-media-horas-de-retrospectiva-js-115-e-media-cumulativa-vital.md | 77e7e32779f257ab406dfb702262227e7f7e389146dc79be6d961b432c96ee7f | por que media_horas e cumulativa vitalicia: e o denominador da razao que W parametriza, e a faixa 18,7-20,9h contra a qual toda a calibracao dentro da amostra foi lida |
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 9307acc851c8af6a953d9ee21d039e852db83277c9794731b9420b713bbc3566 | papel integral do executor, porque bundle/papel.md e apenas ponteiro (OP-143) |
+| entidade | caminho | sha256 | finalidade | origem_estado |
+|---|---|---|---|---|
+| RES-T-106 | research/tarefas/T-106/outbox/resultado.md | 02f813fc798fdf8a33f3b8a51dc5d2760723a8426db752aec40199c2874f1d30 | FOTOGRAFIA DE ANTES da entrega a consertar, 27.801 B, 485 linhas, intocada desde os commits de 2026-08-24. Secoes 3 e 10 sao o alvo do achado 1; 8.1 do achado 2; 5 e 8.2 do achado 3; linhas 1-134 sao a faixa autenticada (`16b74c85...096ace`) | montando_contexto |
+| PROP-T-106 | research/tarefas/T-106/outbox/propostas.md | cb0b6cea2a9d76ebe31669d6c9f858d94fbc4d53394d37aa9cd0e6a3622c40c8 | FOTOGRAFIA DE ANTES das tres propostas ja decididas por `agente-1`; a linha 47 e o alvo do achado 4 | montando_contexto |
+| T-106.outbox.varredura-w | research/tarefas/T-106/outbox/tabelas/varredura_w.txt | cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12 | a saida publicada de `replay.js` em 2026-08-25, 5.256 B, 63 linhas: fonte dos tres numeros que o conserto da causa exige conferir (medianas 18 e 28; medianas 3 e 6 na grade de 21 instantes; a serie de `n(0,5d)` com os zeros contiguos) e da coluna `n>=1` do achado 3 | montando_contexto |
+| RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | o parecer que devolveu a tarefa: `bloqueante`, hoje `resolvida` (fechado por `agente-3` em 2026-09-04 sem que a outbox fosse corrigida, porque o residuo so e consertavel sob lease de execucao — entrada 2 do `.log.md`). Traz os cinco achados, o menor conserto de cada um, a ressalva contra a propria rival e a decisao sobre as tres propostas | |
+| OP-375 | research/oportunidades/OP-375-t-106-atribui-a-falha-a-falta-de-dado-enquanto-a-grade-secun.md | d8303e172b8d43f489cf11c05cb32c9d2e304ef1c81c1a7127ccb5e50a9187ff | `aceita`, `papel_alvo: diretor`. Traz o criterio de morte do conserto da causa e a secao "Decisao", que registra quem corrigiu o comentario de `retrospectiva.js` em 2026-09-01 e por que a outbox ficou para esta volta | |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| research/projecoes/retrospectiva-2026-08-12.md a retrospectiva-2026-08-19.md (sete arquivos) | serie DENTRO da amostra. Os oito valores estao tabulados com fonte e linha em RES-T-047 secao 4 e reproduzidos com n e razao por W em RES-T-072 secoes 5 e 6, os dois congelados aqui; e esta medido que nenhuma das sete contem media_recente_horas, entao elas nao acrescentam a grandeza que T-106 calibra. Excluidas por redundancia declarada, e nao por esquecimento — foi a omissao SILENCIOSA das de 20 e 21/ago que OP-367 mediu contra a montagem de T-072 |
-| research/oportunidades/OP-367 | achado sobre a montagem de T-072, com papel_alvo montador-contexto: e dirigido a mim e foi atendido nesta montagem, congelando as projecoes de 20 e 21/ago e declarando as sete de 12 a 19/ago. Nao e contexto do executor |
-| research/oportunidades/OP-336, OP-179, OP-212, OP-251 e OP-143 | achados de processo ja resumidos nas Instrucoes com o que o executor precisa fazer a respeito; congelar os cinco integrais convidaria a reconciliar defeito de fluxo alheio, que nao e esta tarefa |
-| research/oportunidades/OP-142 | encerrada em 2026-08-17 como duplicata exata de OP-138; congelar as duas serviria dois documentos do mesmo achado |
-| research/tarefas/T-047/outbox/propostas.md e research/tarefas/T-073/outbox/resultado.md | pertencem a cadeia de T-072 e nao a de T-106: o que T-106 precisa de T-047 e a secao 4, e o estado de partida de T-073 ja esta consumido dentro de RES-T-072 |
-| research/tarefas/T-105 | tarefa irma, criada da mesma decisao de agente-3 e ainda nao executada. Ela varre todos os estados; T-106 calibra a janela. Congela-la convidaria a fazer as duas, e RC-T-072 achado 2 mede que o criterio de morte de T-105 muda com a razao simetrica — decisao que nao e desta tarefa |
-| research/tarefas/T-072/bundle/ | copia congelada mais antiga das mesmas fontes; usar as vivas evita servir dois hashes do mesmo arquivo no mesmo bundle |
-| research/migracao/propriedade.md | nenhuma das onze entidades deste bundle aparece no manifesto de propriedade, conferido por busca; ele e lido para validar a montagem e nao e fonte desta tarefa |
-| legacy/ | nenhuma fonte legada e necessaria: o objeto e parametro de ferramenta de fluxo, nao corpus. A varredura de precedencia leu REGISTRY.md e RETRACTIONS.md e o resultado esta na secao acima |
+| bundle de 2026-08-25 (`bundle:12a3b0cc-100b-4919-ae44-1844323a8082`, 18 arquivos, 11 fontes) | retirado do disco antes do `build` por `OUTPUT_EXISTS` e movido para o scratchpad do ator; rastreado em git (`git ls-files research/tarefas/T-106/bundle` devolve 18 caminhos, ultimo commit `7a8fb2e9`). Foi o mundo da MEDICAO; esta volta nao mede |
+| research/ferramentas/retrospectiva.js | o terceiro lugar do menor conserto do achado 1, ja corrigido por outro ator em 2026-09-01 e fora da area de escrita desta volta. As dez linhas que importam (89-98) estao transcritas verbatim na secao 4 das Instrucoes, com `sha256` do arquivo e o comando. Congelar o arquivo inteiro (83.241 B) arrastaria o fecho de `require` da ferramenta e convidaria a edita-lo |
+| research/tarefas/T-106/outbox/codigo/replay.js | instrumento da medicao de 2026-08-25. O escopo do diretor e *"sem medicao nova"* e o instrumento le a cadeia de eventos viva, fora do bundle; inclui-lo convidaria a remedicao que o escopo proibe. Continua na outbox viva, pinado na secao 5 das Instrucoes |
+| research/ferramentas/tarefas.js, research/projecoes/retrospectiva-2026-08-20.md e retrospectiva-2026-08-21.md, research/tarefas/T-072/outbox/resultado.md e propostas.md, research/tarefas/T-047/outbox/resultado.md, RC-T-072, OP-138, OP-225 | as outras fontes do bundle de 2026-08-25: insumo do replay, ancoras de ground truth e contexto da entrega-mae. Nenhuma e necessaria para trocar a causa nem para os achados 2 a 5; o criterio de morte integral, que em agosto so existia em `PROP-T-072`, hoje esta inteiro em `tarefa.md` (evento `000010`) |
+| research/projecoes/retrospectiva-*.md (serie inteira presente no disco) | classe excluida em bloco: esta volta nao usa projecao nenhuma, nem como ancora nem como dado |
+| research/revisoes/RC-T-106-*.log.md e research/oportunidades/OP-375-*.log.md | historicos companheiros. O fato que importa deles (por que `RC-T-106` esta `resolvida` sem a outbox corrigida) esta dito na finalidade da linha `RC-T-106` e na secao 3 das Instrucoes |
+| research/oportunidades/OP-373-*.md e OP-374-*.md | `encerrada` e `recusada` por `grep -m1 "^estado:"`. Sao o destino da proposta 3 e o defeito do carimbo de `propor.js`; o que o executor precisa delas (a classe usada, e que a oportunidade ja existe) esta na secao 6 das Instrucoes e no proprio parecer |
+| research/oportunidades/OP-371-*.md | `aceita`; trata do achado 1 de `RC-T-072` (forma da grandeza recente) e e a razao de `W` nao ser recalibrado. O estado esta citado na secao 4 das Instrucoes; o conteudo nao e insumo de conserto de prosa |
+| research/oportunidades/OP-450-*.md e OP-488-*.md | `aceita` as duas; pelo titulo e pela `origem` (`T-113`, `T-116`) medem defeitos do criterio `C` pre-registrado na secao 1.4 de `RES-T-106`. Fora do escopo do evento `000011` e dentro da faixa autenticada; nomeadas na secao 7 das Instrucoes para que a entrega declare que nao foram tratadas. A montagem leu so titulo, origem e estado |
+| as outras 22 oportunidades que `grep -l "T-106" research/oportunidades/*.md` devolve (27 arquivos nao-log no total; `OP-373`, `OP-374`, `OP-375`, `OP-450` e `OP-488` tratadas acima) | lidas por titulo e estado na montagem: `OP-368`, `OP-431`, `OP-443`, `OP-445`, `OP-447`, `OP-448`, `OP-449`, `OP-451`, `OP-452`, `OP-461`, `OP-489`, `OP-491`, `OP-495`, `OP-521`, `OP-524`, `OP-559`, `OP-564`, `OP-566`, `OP-633`, `OP-645`, `OP-740`, `OP-749`. Tratam de ferramenta do fluxo, de outras tarefas da linhagem ou citam `T-106` de passagem; `grep -m1 "^origem:"` nas 22 nao devolve `T-106` em nenhuma (as de origem `T-106` sao `OP-373`, `OP-374` e `OP-375`). Exclusao por titulo e leitura rasa: se alguma mudaria a conclusao, a pergunta 10 do revisor a alcanca por esta lista |
+| research/oportunidades/OP-786-*.md e OP-803-*.md | vieram na ordem do despertar. `OP-786` (`papel_alvo declarado`, `recusada`) trata de `despertar.js` e nome de subator; `OP-803` (`cita ferramenta ou artefato desta ordem`, `aberta`) trata dos achados 2 e 3 de `RC-T-119` sem conserto em `RES-T-119`. Lidas inteiras; nenhuma toca `T-106`. `OP-803` e a mesma familia de defeito em outra tarefa (parecer resolvido com achados menores sem conserto), nao insumo |
+| research/tarefas/T-107/, T-105/, T-072/ e as tarefas posteriores da linhagem que citam `RC-T-106` | `T-107` (`concluida`) nasceu da proposta 2 e recebeu o achado 5 como insumo; `T-105` e `T-072` estao `bloqueada`. Esta volta nao afirma nada sobre o que elas fizeram; a montagem leu so `estado_operacional` |
+| nucleo legado (`fontes-legadas/brain/REGISTRY.md`, `.research/STATE.md`, `.research/RETRACTIONS.md`) e perfil normativo (`research/MANIFESTO.md`, taxonomia, schemas, protocolos) | esta volta nao afirma novidade cientifica nem toca claim; o objeto e parametro de ferramenta de fluxo. `grep -c "RC-T-106\|OP-375\|RES-T-106\|PROP-T-106" research/migracao/propriedade.md` devolve 0: nenhuma das entidades do bundle esta no manifesto de propriedade, todas do lado `research/` |
+| research/tarefas/T-106/eventos/ e tentativas.jsonl | historico operacional. O motivo do evento `000011`, que define o escopo, esta citado verbatim na secao 2 das Instrucoes |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-| o replay as-of que produziu RES-T-072 secoes 4 a 9 | RC-T-072 achado 3 conferiu que ele nao esta no repositorio nem na entrega: a outbox de T-072 tem so propostas.md e resultado.md, e a busca por as-of, as_of e replay em research/ferramentas/ nao devolve nada. Nao ha o que congelar. O bundle supre o INSUMO (tarefas.js) e abre a outbox para que o de T-106 nao se perca do mesmo jeito |
-| projecoes de 22, 23, 24 e 25/ago | nao existem no repositorio: research/projecoes/ tem nove arquivos de retrospectiva, de 12 a 21/ago sem 17/ago. A amostra fora da amostra publicada termina em 21/ago, e todo instante posterior so existe por replay |
-| media_recente_horas em qualquer projecao publicada | medido: zero das nove projecoes tem a coluna. A grandeza que T-106 calibra nunca foi impressa em projecao nenhuma, porque a coluna entrou em retrospectiva.js depois delas. Declarado, e nao suprido por esta montagem |
-| serie de vazao.paradas filtrada por estado ao longo do tempo | herdada de RES-T-047 secao 5 e de RES-T-072 secao 12 item 5: exige o log de eventos historico por data que nenhuma projecao expoe e que medirVazao nao serializa por tarefa. Continua nao resolvida, e RC-T-072 achado 1 a torna mais relevante — e ela que distinguiria represamento liberado de degradacao de fluxo |

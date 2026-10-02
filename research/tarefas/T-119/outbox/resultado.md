@@ -8,7 +8,7 @@ tarefa_id: T-119
 bundle_id: bundle:49f45be2-68b5-4c9d-92ec-40d970c1de2d
 ---
 
-# RES-T-119 — a curva do piso de C1 nos 26 inteiros de 5 a 30, e o maior salto do eixo inteiro esta exatamente em 9 -> 10
+# RES-T-119 — a curva do piso de C1 nos 26 inteiros de 5 a 30, e o maior salto do eixo em contagem de grades esta em 9 -> 10 (+5 de 25; sem G3, +4 contra +2; em episodios o passo e de magnitude 1)
 
 ## 1. O que vem ANTES do primeiro numero meu
 
@@ -199,7 +199,11 @@ Os 12 agregados de GT-3 batem um a um: argmax inadmissivel (a) `14 de 25`; segun
 cheio x arredondado `0 de 25`; monotonia de `mediana_t n` em `W` `25 de 25`; sufixo `25 de 25`;
 `theta` medio `0,2648`; `sigma` `0,2012`; `f_obs` `0,5600`; `delta` `+0,2952`.
 
-## 4. A CURVA — o produto desta tarefa
+## 4. A CURVA — a tabela que a tarefa pediu
+
+*(Subtitulo corrigido em 2026-10-02; dizia "o produto desta tarefa" — secao 16, errata E6. Pela
+secao 1.2, nenhum dos 26 pontos desta tabela e informacao nova: todos saem das 25 medianas ja
+impressas em `medicao.txt` de T-116.)*
 
 Contagem de grades, entre as 25, em que o **argmax de `A`** cai num `W` que `C1_p` reprova.
 Leitura **(a)** `C1` puro, GOVERNANTE. `C1_p` admite `W` sse `mediana_t n(W,t) >= p`, mediana
@@ -272,9 +276,14 @@ Dos 25 passos do eixo, **17 nao movem a contagem**. Os 8 que movem:
 **O maior salto de toda a varredura e `9 -> 10`, de `+5`. O segundo maior e `+2`, e ocorre
 duas vezes.** Nenhum outro passo dos 25 move mais de duas grades.
 
-**Isto responde a pergunta do enunciado — `10` ocupa na curva uma posicao distinguivel? Sim,
-e ela e a posicao mais fragil do eixo:** `10` e o menor piso em que a contagem alcanca `14`, e
-esta imediatamente **acima** da unica descontinuidade grande da curva. A assimetria e medida:
+**Isto responde a pergunta do enunciado — `10` ocupa na curva uma posicao distinguivel? Em
+contagem de grades, sim: `10` esta imediatamente acima do maior degrau do eixo nessa unidade
+(`+5` de 25; sem `G3`, `+4` contra `+2`). Em episodios, nao: o passo `9 -> 10` e de magnitude
+1 (`3 -> 2`), como os outros dois movimentos do eixo.** *(Resposta corrigida em 2026-10-02; a de
+2026-08-27 era "Sim, e ela e a posicao mais fragil do eixo", sem unidade — secao 16, errata E5,
+com os comandos.)* `10` e o menor piso em que a contagem alcanca `14`, e
+esta imediatamente **acima** da unica descontinuidade grande da curva em contagem de grades. A
+assimetria, nessa unidade, e medida:
 
 - **um degrau para baixo** (`10 → 9`) custa **5 grades**, de `14` para `9` — a maior perda
   possivel em um unico passo em qualquer ponto do eixo;
@@ -285,8 +294,13 @@ esta imediatamente **acima** da unica descontinuidade grande da curva. A assimet
 
 As cinco grades que entram em `9 → 10` sao exatamente as cinco com `mediana_t n(argmax) = 9`
 que `RC-T-116` achado 1 nomeia (`G3`, `S11`, `S15`, `S17`, `S22`), `S15` inclusa — a testemunha
-do `passou` de `RES-T-116` secao 3.2. Isso e **reproducao** do achado 1, nao achado meu; o que
-e novo e que agora se sabe que esse degrau e o **maior de 25**, e nao apenas "um degrau".
+do `passou` de `RES-T-116` secao 3.2. Isso e **reproducao** do achado 1, nao achado meu. Que
+esse degrau e o **maior dos 25 passos** tambem **nao e informacao nova**: pela secao 1.2, sai
+das mesmas 25 medianas ja impressas em `medicao.txt` de T-116, cinco das quais empatam em `9`.
+O que a entrega acrescenta e a comparacao escrita com os outros passos, com o denominador da
+secao 9, item 3 (duas fontes). *(Corrigido em 2026-10-02; o texto de 2026-08-27 dizia "o que e
+novo e que agora se sabe que esse degrau e o maior de 25, e nao apenas 'um degrau'" — secao 16,
+errata E6.)*
 
 O maior plato do eixo tem **8 passos**, pisos `21` a `29`, na contagem `20 de 25`.
 
@@ -395,13 +409,19 @@ Instrucoes secao 8: *"se voce em vez disso rodar `medirGrade` 26 vezes, os numer
 IDENTICOS; se nao forem, ha estado compartilhado e isso e anomalia"*. **Rodei os dois.**
 
 - **PERCURSO A (governante, o usado no resultado):** as 25 grades medidas **uma** vez, os 26
-  pisos derivados sobre o resultado. `106 ms`;
+  pisos derivados sobre o resultado. `87 ms`;
 - **PERCURSO B (cross-check):** `medirGrade` rodado **26 x 25 = 650** vezes, com o piso fechado
-  por closure. `1.069 ms`;
+  por closure. `1.044 ms`;
 - **campos comparados: 26 x 25 x 9 = 5.850. Divergentes: 0.**
 
-Nenhum estado compartilhado. O ganho de `10,1x` no tempo e efeito colateral, nao objetivo:
-correcao antes de tempo (papel, secao 5), e a correcao aqui e a igualdade dos dois percursos.
+Nenhum estado compartilhado. O ganho de `12,0x` no tempo (`1044 / 87`) e efeito colateral, nao
+objetivo: correcao antes de tempo (papel, secao 5), e a correcao aqui e a igualdade dos dois
+percursos.
+
+*(Tempos corrigidos em 2026-10-02: sao os que a saida pinada imprime, linha 335 de
+`outbox/tabelas/medicao-piso.txt`. O texto de 2026-08-27 dizia `106 ms`, `1.069 ms` e `10,1x`,
+que nao aparecem nessa saida — secao 16, errata E4. Sao tempos de parede de uma execucao so, sem
+estado da maquina declarado: nao servem de base de custo para outra tarefa.)*
 
 ## 7. N1 — o modelo nulo, medido em cada um dos 26 pisos
 
@@ -528,9 +548,14 @@ E aqui vem, ao lado do carimbo, o que ele nao vale:
   `--por-criterio-de-morte`, se for o caso, e o `revisor-critico`.
 
 **O que esta entrega autoriza a dizer, e so isso:** sobre esta cadeia congelada, com este
-instrumento, a contagem vai de `7 de 25` a `21 de 25` quando o piso vai de `5` a `30`; o maior
-salto do eixo esta em `9 → 10` e vale `+5`, mais que o dobro de qualquer outro; e `10` e o menor
-piso que alcanca `14`, imediatamente acima dessa descontinuidade.
+instrumento, a contagem vai de `7 de 25` a `21 de 25` quando o piso vai de `5` a `30`; **em
+contagem de grades**, o maior salto do eixo esta em `9 → 10` e vale `+5` de 25, contra `+2` do
+segundo maior; sem `G3`, a grade que contem as 22 `S`, ele vale `+4` contra `+2` — exatamente o
+dobro, nao mais que o dobro; **em episodios**, o passo `9 → 10` e de magnitude 1 e para baixo
+(`3 → 2`), igual em magnitude aos outros dois movimentos do eixo; e `10` e o menor piso que
+alcanca `14`, imediatamente acima dessa descontinuidade em contagem de grades. *(Frase corrigida
+em 2026-10-02; a de 2026-08-27 dizia "mais que o dobro de qualquer outro", so em grades — secao
+16, errata E5, com os comandos.)*
 
 **O que, disso, e produto desta entrega — e o que ja estava nas fontes** *(paragrafo
 acrescentado em 2026-10-01; errata E3 na secao 15)*. A frase acima descreve a curva; ela **nao**
@@ -574,7 +599,9 @@ volta e **nao foram lidas**; o que publicaram depois nao entra nesta conta.
 **Contra este mesmo paragrafo continua aberto o achado 2 de `RC-T-119`** (`maior`): o *"mais
 que o dobro de qualquer outro"* da frase de cima, e o titulo deste documento, estao na unidade
 `grades`, que a secao 1.3 declara nao ser contagem de evidencia independente. O diretor
-escreveu *"e nada alem"* e esta volta **nao o conserta** — secao 10, item 9.
+escreveu *"e nada alem"* e esta volta **nao o conserta** — secao 10, item 9. *(Nota de
+2026-10-02: o conserto veio na terceira volta — secao 16, errata E5. Este paragrafo fica como
+registro de 2026-10-01.)*
 
 **O que NAO autoriza:** que `10` deva mudar, que deva permanecer, que `9` ou `11` sejam
 melhores, que `14/25` seja uma taxa, ou que a curva se estenda a qualquer corpus que nao seja
@@ -626,7 +653,9 @@ mudar; nao decide. Trocar o piso, remover `C1`, fundir `C1` com `C2` ou mexer em
    `10,1x` das secoes 6 e 11 nao sao os da linha 335 de `medicao-piso.txt`. Os numeros dos dois
    achados sao do parecer; **nao os remedi**. Lendo a copia congelada de `RC-T-119`, o parecer
    esta `estado: resolvida` (linha 9): hoje nenhum parecer aberto carrega os dois. Proposto como
-   oportunidade em [`outbox/propostas.md`](propostas.md);
+   oportunidade em [`outbox/propostas.md`](propostas.md). *(Nota de 2026-10-02: os dois
+   achados foram consertados na terceira volta, com os numeros reproduzidos por comando — secao 16,
+   erratas E4 e E5. O texto deste item fica como registro de 2026-10-01.)*;
 10. **(acrescentado em 2026-10-01) o denominador das afirmacoes de novidade sao duas fontes.**
     A lista da secao 9 foi procurada em `medicao.txt` de T-116 e em `RC-T-116`, e so nelas.
     Ficaram fora: `RES-T-116`, `RES-T-106`, `RES-T-114`, `RES-T-072` e os pareceres deles
@@ -635,7 +664,8 @@ mudar; nao decide. Trocar o piso, remover `C1`, fundir `C1` com `C2` ou mexer em
     afirmacao de novidade, esta **fora** dos tres trechos do escopo e ficou como estava: pela
     secao 1.2, ela e dedutivel das 25 medianas ja impressas. O mesmo vale para o subtitulo da
     secao 4, *"o produto desta tarefa"*: leia-se "a tabela que a tarefa pediu", nao "informacao
-    que nao existia".
+    que nao existia". *(Nota de 2026-10-02: as duas frases foram corrigidas no lugar na terceira
+    volta — secao 16, errata E6. O texto deste item fica como registro de 2026-10-01.)*
 
 ## 11. Transferencia (papel, secao 8)
 
@@ -644,7 +674,8 @@ mudar; nao decide. Trocar o piso, remover `C1`, fundir `C1` com `C2` ou mexer em
 **A estrutura abstrata:** *quando um criterio de aceitacao e um limiar sobre uma estatistica
 discreta, a sensibilidade do veredito ao limiar nao e uma propriedade do limiar — e a funcao de
 distribuicao empirica acumulada dos valores da estatistica nos pontos avaliados. Varrer o
-limiar e gratuito depois de medir uma vez (aqui, `10,1x` mais barato que remedir), e o que a
+limiar e gratuito depois de medir uma vez (aqui, `12,0x` mais barato que remedir, pelos tempos
+da linha 335 de `medicao-piso.txt`; dizia `10,1x` ate 2026-10-02, errata E4), e o que a
 varredura revela e onde estao os EMPATES: um limiar pousado imediatamente acima de uma
 multiplicidade alta e maximamente fragil para baixo e maximamente estavel para cima.*
 
@@ -885,3 +916,160 @@ de novo em seguida, antes da transicao, e o resultado esta no motivo do evento d
 gerar hipotese nova: a volta e conferencia de texto e correcao de prosa, e a regra que ela
 exercita — afirmacao de novidade e afirmacao de ausencia, e precisa de denominador — ja e norma
 do papel (secao 0.3). A resposta da secao 11, sobre a medicao, e de 2026-08-27 e fica como esta.
+
+## 16. Errata e terceira volta — 2026-10-02
+
+Esta secao e de `agente-4`, executor da **terceira volta**. So os trechos marcados com a data
+de 2026-10-02 e esta secao sao desta volta; as secoes 1 a 14 seguem sendo de `agente-1`
+(2026-08-27) e a secao 15 e os trechos datados de 2026-10-01 seguem como registro da segunda.
+
+### 16.1 Por que o documento voltou, e o que esta volta NAO e
+
+A entrega foi devolvida de `em_conformidade` por defeito formal no evento de sequencia 18
+(`grep -n "^sequencia\|^estado_anterior\|^estado_destino\|^ator" eventos/000018-tarefa-transicao.md`,
+da pasta da tarefa: `sequencia: 18`, `estado_anterior: em_conformidade`, `estado_destino:
+devolvida`, `ator: agente-3`). O motivo nomeia tres defeitos e as linhas de cada um, nas
+coordenadas `resultado.md@67092bfbdd5b...`, e escreve *"nenhuma medicao e pedida"* e *"esta
+devolucao abre os trechos nomeados acima e so eles"*.
+
+**Esta volta nao mede nada.** Nao rodei `varrer-piso-c1.js` nem `conferir-premissas-op508.js`,
+nao li a cadeia congelada e nao toquei em nenhum artefato pinado: depois das edicoes, o digest
+de cada arquivo de `outbox/codigo/*.js` e `outbox/tabelas/*` continua escrito neste documento —
+**8 de 8** (laco `sha256sum` + `grep -q` sobre `resultado.md`, da pasta da tarefa). O estado de
+execucao (`passou`) e o rigor (`R2`) da secao 9 sao os da medicao de 2026-08-27 e **nao mudam**.
+O que esta volta faz e correcao de prosa em tres defeitos; ela **diminui** o que o titulo e as
+secoes 4.2 e 9 afirmam, e nao acrescenta resultado.
+
+**Fotografia de antes.** `sha256sum outbox/resultado.md`, rodado antes de qualquer edicao,
+devolveu `67092bfbdd5b1520b46efe149eae0ac68df968bfef58a5353ef3acf465653b21` — a coordenada que o
+evento 18 usa; `git show HEAD:research/tarefas/T-119/outbox/resultado.md | sha256sum`, rodado
+depois das edicoes, devolve o mesmo valor. Os numeros de linha desta secao sao os dessa
+fotografia.
+
+**Contaminacao, declarada.** Li o motivo da devolucao, `RC-T-119-r2` e `OP-803` — com os
+consertos ja redigidos — antes de reproduzir qualquer numero. Os dois ultimos sao posteriores
+ao congelamento do bundle `20351c51` e estao fora dele; abri-os porque a devolucao e a ordem do
+despertar os nomeiam, e nenhuma outra fonte fora do bundle foi aberta. Cada numero abaixo foi
+reproduzido por comando antes da edicao (papel, secao 9.1), e a redacao e minha, nao a
+sugerida.
+
+**Forma.** `resultado.md` tem `estado_documental: final`; a devolucao deixa a forma ao
+executor. Usei a da secao 15: edicao no lugar, marca datada ao lado, e o texto anterior
+preservado verbatim aqui.
+
+### 16.2 Os comandos, e o que cada um devolveu
+
+Todos da pasta `research/tarefas/T-119/`, em 2026-10-02, sobre os arquivos pinados da secao 14.
+
+| o que | comando | saida |
+|---|---|---|
+| tempos da saida pinada | `sed -n 335p outbox/tabelas/medicao-piso.txt` | `Tempo A = 87 ms` e `tempo B = 1044 ms (650 medicoes)` |
+| os tempos antigos nao estao na saida pinada | `grep -c "106 ms\|1069 ms\|1\.069 ms\|10,1x" outbox/tabelas/medicao-piso.txt` | `0`; controle positivo da mesma receita: `grep -n -o "Tempo A = [0-9]* ms"` devolve a linha 335 |
+| razao dos tempos | `awk 'BEGIN{printf "%.4f\n", 1044/87}'` | `12.0000` |
+| saltos em contagem de grades (coluna 2, `contagem_literal`) | `awk -F, 'NR>2 && $2!=a {print p"->"$1": "a" -> "$2} NR>1{a=$2;p=$1}' outbox/tabelas/curva_piso_c1.csv` | 8 movimentos: `6->7: 7 -> 8`, `7->8: 8 -> 9`, `9->10: 9 -> 14`, `10->11: 14 -> 15`, `16->17: 15 -> 16`, `17->18: 16 -> 18`, `20->21: 18 -> 20`, `29->30: 20 -> 21` |
+| movimentos em episodios (coluna 12, `episodios`) | o mesmo `awk`, com `$12` no lugar de `$2` | 3 movimentos: `6->7: 4 -> 3`, `9->10: 3 -> 2`, `20->21: 2 -> 3` |
+| mediana de `G3` (coluna 4, `mediana_t_n_argmax`) | `awk -F, '$1=="G3"{print $1, $4}' outbox/tabelas/grades_medianas.csv` | `G3 9` |
+| multiplicidades das medianas sem `G3` | `awk -F, 'NR>1 && $1!="G3"{print $4}' outbox/tabelas/grades_medianas.csv \| sort -n \| uniq -c` | valor `9`: 4 vezes (com `G3`, sem o filtro: 5); valores `17` e `20`: 2 vezes cada; valores `3` e `4`: 3 vezes cada |
+
+**Como a ultima linha vira salto.** Pela identidade da secao 5 (curva literal = EDF das 25
+medianas, 26 de 26 pisos), o salto do passo `v -> v+1` e a multiplicidade do valor `v`. Tirar
+`G3`, cuja mediana e `9`, so muda o passo `9 -> 10`: de `+5` para `+4`. O segundo maior salto
+entre os 25 passos do eixo continua `+2` (`17 -> 18` e `20 -> 21`). `4` contra `2` e
+**exatamente o dobro**; com as 25 grades, `5` contra `2`.
+
+**Segundo percurso, fora da outbox.** Um script de conferencia meu
+(`<scratchpad>/agente-4-T-119/saltos.js`, que le so os dois CSVs e recalcula a EDF sem `G3`
+grade a grade) devolve os mesmos numeros: `9->10:+5` e segundo maior `2` com 25 grades;
+`9->10:+4` e segundo maior `2` com 24; episodios com 3 movimentos de magnitude 1,
+`episodios(9) = 3` e `episodios(10) = 2`. Ele nao e artefato da entrega; a fonte regeneravel
+sao os comandos da tabela acima.
+
+**Limite que os mesmos comandos mostram, e que digo em vez de omitir.** *"Contra `+2`"* vale
+para os 25 passos do eixo varrido, `5` a `30`. Os valores `3` e `4` tem multiplicidade 3 cada:
+pela mesma identidade, os passos `3 -> 4` e `4 -> 5`, que ficam **abaixo** do eixo e que a
+varredura nao mediu, valeriam `+3` cada. Isto e deducao das multiplicidades, nao medicao; a
+comparacao `+4` contra `+2` e sobre o eixo que a tarefa pediu, e nao sobre todos os pisos
+possiveis.
+
+### 16.3 Errata: o que cada trecho dizia e o que passou a dizer
+
+**E4 — tempos (DEFEITO 1 do evento 18; achado 3 de `RC-T-119-r2`). Linhas 398, 400, 403 e 647.**
+Verbatim de 2026-08-27: secao 6, *"pisos derivados sobre o resultado. `106 ms`;"*, *"por
+closure. `1.069 ms`;"* e *"O ganho de `10,1x` no tempo e efeito colateral, nao objetivo"*;
+secao 11, *"(aqui, `10,1x` mais barato que remedir)"*. Passaram a dizer `87 ms`, `1.044 ms` e
+`12,0x` (`1044 / 87`), os da linha 335 da saida pinada. **De onde vieram os numeros antigos eu
+nao sei**: nao estao na saida pinada (`grep -c`, `0`) e nao procurei em outro lugar. Os tempos
+novos sao parede de uma execucao so, sem estado da maquina declarado; a secao 6 agora diz isso.
+Nenhuma conclusao da entrega dependia deles.
+
+**E5 — a unidade do `+5` (DEFEITO 2; achado 1 de `RC-T-119-r2`, `maior`). Linhas 11, 276 e 532.**
+
+- **titulo (linha 11)**, verbatim: *"RES-T-119 — a curva do piso de C1 nos 26 inteiros de 5 a
+  30, e o maior salto do eixo inteiro esta exatamente em 9 -> 10"*. Passou a trazer a unidade
+  (*"em contagem de grades"*) e as outras duas leituras ao lado;
+- **secao 4.2 (linha 276 e a anterior)**, verbatim: *"Isto responde a pergunta do enunciado —
+  `10` ocupa na curva uma posicao distinguivel? Sim, e ela e a posicao mais fragil do eixo:"*.
+  Passou a responder por unidade: em contagem de grades, sim; em episodios, nao. *"A posicao
+  mais fragil do eixo"* saiu;
+- **secao 9 (linha 532 e a anterior)**, verbatim: *"o maior salto do eixo esta em `9 → 10` e
+  vale `+5`, mais que o dobro de qualquer outro; e `10` e o menor piso que alcanca `14`,
+  imediatamente acima dessa descontinuidade."* Passou a dizer `+5` contra `+2` em contagem de
+  grades, `+4` contra `+2` sem `G3` (exatamente o dobro), e magnitude 1 em episodios.
+
+O que **sobrevive**, e continua escrito: em contagem de grades, `9 -> 10` e o maior dos 25
+passos do eixo, com ou sem `G3`, e `10` e o menor piso que alcanca `14`. O que **cai**: a
+leitura de `10` como ponto distinguivel em toda unidade. Na unidade que a secao 4.4 constroi
+para descontar a sobreposicao das janelas, o passo `9 -> 10` tem a mesma magnitude dos outros
+dois movimentos do eixo.
+
+**E6 — novidade afirmada no lugar (DEFEITO 3; achado 2 de `RC-T-119-r2`). Linhas 202, 288 e
+289.** Subtitulo, verbatim: *"## 4. A CURVA — o produto desta tarefa"*; passou a *"a tabela que
+a tarefa pediu"*, com a remissao a secao 1.2 logo abaixo. Secao 4.2, verbatim: *"Isso e
+**reproducao** do achado 1, nao achado meu; o que e novo e que agora se sabe que esse degrau e o
+**maior de 25**, e nao apenas "um degrau"."* Passou a dizer que o degrau ser o maior dos 25
+passos tambem nao e informacao nova (sai das mesmas 25 medianas), e que o que a entrega
+acrescenta e a comparacao escrita, com o denominador da secao 9, item 3.
+
+### 16.4 O que ficou como estava, declarado
+
+- **o cabecalho da secao 4.2 e a frase em negrito logo abaixo da tabela de saltos** dizem *"o
+  maior salto do eixo inteiro"* e *"de toda a varredura"* sem a palavra `grades`. A devolucao
+  nao os nomeia e eu nao os editei. [juizo] A segunda unidade agora esta na mesma secao, logo
+  depois; se o revisor entender que o cabecalho carrega o mesmo defeito do titulo, isto e
+  residuo desta volta, declarado aqui;
+- **a frase da secao 11** *"maximamente fragil para baixo e maximamente estavel para cima"* e
+  enunciado da estrutura abstrata para transferencia, que a propria secao classifica como
+  hipotese; nao foi aberta e ficou como estava;
+- **tres notas datadas de 2026-10-02 foram acrescentadas fora das linhas nomeadas**: no ultimo
+  paragrafo datado da secao 9 e nos itens 9 e 10 da secao 10, que diziam *"sem conserto"* e
+  *"ficou como estava"*. Sao ponteiros para esta secao e nao mudam o texto de 2026-10-01.
+  [juizo] Sem eles o documento afirmaria a ausencia do conserto ao lado do conserto; declaro o
+  alcance porque passa das linhas que a devolucao abre;
+- **a secao 15** (segunda volta) nao foi tocada, inclusive 15.4 E3 e 15.6, que descrevem o
+  estado de 2026-10-01.
+
+### 16.5 O que esta volta NAO resolve
+
+- **a explicacao rival do `+5`** registrada em `RC-T-119-r2` — o degrau como multiplicidade de
+  empates de uma estatistica inteira, amostrada em janelas sobrepostas, mais um container
+  contado ao lado do conteudo — **continua nao excluida**. Excluir pede medicao nova, que nao e
+  desta tarefa. A errata E5 poe as unidades lado a lado; nao decide entre elas;
+- **fechar `RC-T-119-r2` e `OP-803` nao e ato meu.** Este conserto e o que os dois descrevem
+  como faltando; quem julga se ele basta e o `revisor-critico`;
+- **nenhuma proposta nova.** `outbox/propostas.md` nao foi editado nesta volta (`sha256sum
+  outbox/propostas.md` devolve `acd9b796448e...`, o valor de `outbox_markdown_sha256` do
+  evento 18).
+
+### 16.6 Transferencia (papel, secao 8) — desta volta
+
+**A estrutura abstrata do que esta volta fez se aplica a outra frente? NAO**, como geradora de
+hipotese: e correcao de prosa. A regra exercitada — um salto numa contagem diz a unidade em que
+foi contado — ja esta na secao 1.3 desta entrega, e o defeito era a secao 4.2 nao a aplicar.
+
+### 16.7 Preflight desta volta
+
+`npm run research:preflight` (que roda `research:validate`), rodado em 2026-10-02 depois de
+gravar as edicoes desta volta e as secoes 16.1 a 16.6: **`[RESEARCH] PASSOU: 6893 documentos,
+6893 IDs`**. Nada falhou. Esta subsecao foi escrita depois dessa execucao; o preflight foi
+rodado de novo em seguida, antes da transicao, e o resultado esta no motivo do evento de
+entrega.

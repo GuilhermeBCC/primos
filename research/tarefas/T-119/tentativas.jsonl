@@ -7,3 +7,4 @@
 {"ator":"agente-3","estado":"bloqueada"}
 {"ator":"agente-1","estado":"bloqueada"}
 {"ator":"agente-2","estado":"contexto_pendente","recusa":true}
+{"ator":"agente-1","estado":"resultado_entregue","recusa":true}

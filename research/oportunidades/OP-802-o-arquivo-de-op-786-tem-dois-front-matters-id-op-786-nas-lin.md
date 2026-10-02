@@ -103,8 +103,9 @@ Em 2026-10-01, da raiz do repositorio:
 
 - `grep -rl "OP-786" research/oportunidades research/zeladoria research/revisoes`, fora os dois
   arquivos da propria `OP-786`: `OP-796`, `RESERVAS.jsonl`, `RC-T-202-r3`, `RC-T-202-r4` e
-  `RC-T-202-r5`. Nenhum em `research/zeladoria/`. `grep -n "OP-786"` no corpo de `OP-796` nao
-  devolve linha (a ocorrencia esta no historico companheiro dela); pelos nomes de arquivo, os
+  `RC-T-202-r5`. Nenhum em `research/zeladoria/`. `grep -n "OP-786"` no corpo de `OP-796`
+  devolve a linha 34, na busca de duplicata dela, que cita `OP-786` pelo titulo como vizinha de
+  outro assunto (o `porque` falso), nao o arquivo corrompido; pelos nomes de arquivo, os
   tres pareceres tratam da reentrega de `T-202` — leitura de nome, os pareceres nao foram
   abertos;
 - `grep -rlE "dois front matter|segundo front matter|front matter duplicad|front matter

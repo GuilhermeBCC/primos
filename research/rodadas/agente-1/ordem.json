@@ -1,69 +1,56 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-02T13:24:33.326Z",
-  "token": "da20e409-a9a2-4b1b-a070-daae685aac76",
+  "servida_em": "2026-10-02T17:32:25.440Z",
+  "token": "87c7068a-54a3-4aa1-ad73-3771c145d167",
   "ordem": {
-    "tarefa": "T-072",
-    "titulo": "rebaixar o escopo do gatilho gargalo-espera-recente",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-072",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "contexto montado e investimento feito; executar antes de montar outro",
+    "tarefa": "T-106",
+    "titulo": "calibrar a janela `janelaRecenteDias` fora da amostra",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-106",
+    "estado_atual": "em_revisao",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
+        "id": "OP-808",
+        "arquivo": "research/oportunidades/OP-808-criterio-de-morte-que-traz-rotulo-causal-junto-do-gatilho-fa.md",
+        "titulo": "criterio de morte que traz rotulo causal junto do gatilho faz o rotulo ser herdado como diagnostico sem medicao (caso medido: T-106, 'falha por falta de dado'); grep -h '^criterio_de_morte:' research/tarefas/*/tarefa.md casa 'falha por |falhou por |porque ' em 37 de 172 linhas, candidatas nao lidas uma a uma",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-800",
+        "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
+        "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-801",
+        "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
+        "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-802",
+        "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
+        "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-804",
         "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
         "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
-        "porque": "papel_alvo declarado"
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_token": "48c6a5a7-355d-430b-aacc-8cd0fff37ed3"
+    "lease_veredito_token": "ab7604be-c9ee-4ccb-9f89-801ac43af82a",
+    "lease_veredito_expira_em": "2026-10-02T18:32:25.436Z"
   },
   "recusadas": [
     {
-      "id": "T-106",
-      "motivo": "veredito em curso por agente-3 ate 2026-10-02T14:24:32.095Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-082",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-105",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-140",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-153",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-179",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+      "id": "zeladoria",
+      "motivo": "faixa ocupada (LOCK_BUSY): Lease ocupada por agente-3.; seguindo para a proxima faixa"
     }
   ]
 }

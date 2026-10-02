@@ -1,45 +1,27 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T13:24:32.097Z",
-  "token": "e6110164-4d28-4be9-ae47-ef2adbddc3ba",
+  "servida_em": "2026-10-02T17:32:16.856Z",
+  "token": "a6e19433-4466-45e5-822d-0d469890b625",
   "ordem": {
-    "tarefa": "T-106",
-    "titulo": "calibrar a janela `janelaRecenteDias` fora da amostra",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-106",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
-    "ator": "agente-3",
-    "oportunidades": [
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-800",
-        "arquivo": "research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-.md",
-        "titulo": "depois de T-210, a referencia derivada do git para resultado_entregue sem fotografia e o estado de outbox/codigo no COMMIT que acrescentou o evento, nao no instante do evento: .js escrito depois do evento e antes do commit entra na referencia (medido na fixture do teste OP-773 de operacao.test.js, onde medir.js e escrito depois do evento e a sonda passa)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-801",
-        "arquivo": "research/oportunidades/OP-801-depois-de-t-210-pasta-de-tarefa-renomeada-por-git-mv-faz-fot.md",
-        "titulo": "depois de T-210, pasta de tarefa renomeada por git mv faz fotografiaDoCommitDoEvento tomar o commit do mv como o que acrescentou o evento: .js sem interface acrescentado nesse commit entra na referencia (medido em fixture isolada: referencia devolveu medir.js e tardio.js)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-802",
-        "arquivo": "research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin.md",
-        "titulo": "o arquivo de OP-786 tem dois front matters: id OP-786 nas linhas 2 e 20, estado recusada na linha 8 e estado aberta na linha 26 dentro do corpo; terceira ocorrencia da mesma corrupcao depois de OP-146 e OP-147, consertadas uma a uma sem causa registrada",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-804",
-        "arquivo": "research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md",
-        "titulo": "portao-precedencia.js casa o termo por includes() sobre o texto normalizado, sem fronteira de token (linha 69, grep -n 'includes(' research/ferramentas/portao-precedencia.js): MAX_P vira 'max p', prefixo de 'max psi', e devolve 1 hit falso em REGISTRY.md:157 (C-111), reproduzido em 2026-10-02 com buscar --termo MAX_P sobre a copia congelada no bundle de T-092",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "Z-089",
+        "alvo": "retrospectiva.js",
+        "arquivo": "research/zeladoria/Z-089-o-comentario-de-limiares-janelarecentedias-retrospectiva-js-.md"
       }
     ],
-    "lease_veredito_token": "853ac431-4e46-4648-8cf5-788d2b441686",
-    "lease_veredito_expira_em": "2026-10-02T14:24:32.095Z"
+    "ator": "agente-3",
+    "lease_zeladoria_token": "e9dad7fd-e4db-43e6-bf46-0a72d57a811b",
+    "lease_zeladoria_expira_em": "2026-10-02T18:32:16.853Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token e9dad7fd-e4db-43e6-bf46-0a72d57a811b"
   },
   "recusadas": []
 }

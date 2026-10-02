@@ -3,3 +3,4 @@
 {"ator":"agente-3","estado":"montando_contexto","recusa":true}
 {"ator":"agente-1","estado":"contexto_pronto","recusa":true}
 {"ator":"agente-4","estado":"contexto_pronto","recusa":true}
+{"ator":"agente-1","estado":"em_revisao"}

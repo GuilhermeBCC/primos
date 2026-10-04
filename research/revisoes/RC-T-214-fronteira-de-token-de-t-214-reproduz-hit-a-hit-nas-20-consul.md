@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-214
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-214
 criado_em: 2026-10-04T18:24:26-03:00
-atualizado_em: 2026-10-04T18:24:26-03:00
+atualizado_em: 2026-10-04T19:03:21-03:00
 ---
 
 # RC-T-214 — fronteira de token de T-214 reproduz hit a hit nas 20 consultas de T-092, mas a medicao (5) generaliza demais: normalizar cola comando LaTeX e a fronteira perde hits legitimos (ln em REGISTRY.md:156-157)

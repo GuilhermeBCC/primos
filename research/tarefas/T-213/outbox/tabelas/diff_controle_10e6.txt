@@ -1,0 +1,14 @@
+# diff <(tr -d '\r' < bundle/.../saida_10e6_controle_congelado.txt) <(tr -d '\r' < saida_10e6_escala_controle.txt)
+2a3
+> oraculo na Fase 2: LIGADO na faixa inteira (ORA_MAX = 1000000)
+7a9
+>    pi(10^7)    n/a (fora da faixa rodada)
+78c80
+< tempo total: 538.7s
+---
+> tempo total: 40.0s
+# diff ... saida_10e6_congelado_controle.txt
+78c78
+< tempo total: 538.7s
+---
+> tempo total: 38.8s

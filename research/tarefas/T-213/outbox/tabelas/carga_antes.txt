@@ -1,0 +1,13 @@
+instante_utc: 2026-10-04T03:30:34.7952184Z
+cpu_load_pct: 43
+nucleos_logicos: 12
+mem_livre_MB: 13133
+mem_total_MB: 24280
+processos node/g++/cc1plus/.exe numericos/python:
+
+ProcessName   Id CPU_s WS_MB
+-----------   -- ----- -----
+node        8132   1,3    74
+
+
+

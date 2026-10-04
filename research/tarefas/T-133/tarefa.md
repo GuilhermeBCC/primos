@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-133
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: migracao
 prioridade: 1
 criterio_de_morte: (a) AMOSTRA CEGA: a amostra e a mesma de 25 fixada pela regra pre-registrada na secao 1.4 da entrega original (indices floor(i x 374 / 25), i = 0..24, sobre os 374 destinos em ordem alfabetica); trocar a amostra, o tamanho ou a regra que separa derivavel de exige-julgamento depois de ver conteudo faz a tarefa falhar — ampliar a amostra e objeto de T-142, nao desta. (b) CLASSIFICACAO INVENTADA: se para fechar a conta a entrega atribuir campo que a linhagem nao sustenta, ou tratar o bloco "Classificacao proposta" como dado transcrito, falha — derivar do texto transcrito e diferente de decidir por ele. (c) o desfecho "a maioria exige julgamento" e RESULTADO e nao falha. (d) NUMERO SEM ARTEFATO: todo numero de outbox/resultado.md sai de script em outbox/codigo/ e de extrato linha a linha em outbox/tabelas/, com o commit do corpus declarado; um unico numero publicado so em prosa, ou que o script entregue nao regenere, faz a tarefa falhar. (e) EXPLICACAO RIVAL: se a entrega nao reportar quantos documentos passam em cada um dos tres eixos isoladamente — em particular `tipo_enunciado` aplicado documento a documento aos que trazem rigor e status no cabecalho —, a manchete sobre a conjuncao mede a regra e nao o corpus, e a tarefa falha. (f) DIVERGENCIA CALADA: se o censo regenerado da linha `o original declara:` nao reproduzir 248 / 102 / 2 / 11 / 11 sobre 374 e a entrega nao publicar a divergencia com o extrato que a mostra, falha — a divergencia declarada e resultado, a escolha silenciosa de um dos dois numeros nao.
 criado_em: 2026-08-31T21:58:06.737Z
-atualizado_em: 2026-10-04T03:28:41.017Z
+atualizado_em: 2026-10-04T03:36:13.907Z
 ---
 
 # T-133 — medir quantas das 374 linhagens validadas dao para classificar so com o que elas ja transcrevem, antes de classificar qualquer uma

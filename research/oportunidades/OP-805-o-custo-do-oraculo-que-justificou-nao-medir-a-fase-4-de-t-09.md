@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02
 criado_em: 2026-10-02
-atualizado_em: 2026-10-02
+atualizado_em: 2026-10-04
 ---
 
 # OP-805 — o custo do oraculo que justificou nao medir a Fase 4 de T-092 em 10^7 nao reproduz: em copia isolada o instrumento congelado levou 37,0 s e o sem oraculo 10,4 s em p<=10^6 (oraculo 26,6 s, 0,719 do total, contra 514,7 s e 0,955 em RES-T-092 secao 3), e a lacuna que segura a entrega em R2 pode caber em uma rodada

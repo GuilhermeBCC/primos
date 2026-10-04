@@ -1,34 +1,18 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-04T04:39:09.623Z",
-  "reserva_pendente": {
-    "tarefa": "T-212",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-10-04T05:09:09.623Z"
-  },
+  "servida_em": "2026-10-04T20:59:15.898Z",
+  "token": "17d1a20e-b522-4936-b9b7-c35396d8a5bf",
   "ordem": {
-    "tarefa": "T-212",
-    "titulo": "medir se a heuristica de independencia das posicoes baixas em p <= sqrt(nk) falha quando n cresce",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-212",
-    "estado_atual": "resultado_entregue",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "tarefa": "T-214",
+    "titulo": "OP-804: fronteira de token nas duas comparacoes de portao-precedencia.js, com instalacao no vivo e teste",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/tarefas/T-214",
+    "estado_atual": "criada",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
     "oportunidades": [
-      {
-        "id": "OP-814",
-        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
-        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-815",
-        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
-        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
       {
         "id": "OP-817",
         "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
@@ -40,36 +24,56 @@
         "arquivo": "research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei.md",
         "titulo": "nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-819",
-        "arquivo": "research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md",
-        "titulo": "a linha 'o original declara:' de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria, e 56 das 248 que dizem nada declaram rotulo: medido por T-133/outbox/codigo/censo.js secao [10] (exploratoria); agente-4 reproduziu 56 de 248, rigor 88 e rigor&E_LISTA 8 com script proprio rodando transcrever sobre a origem em fontes-legadas, e as versoes f5e2cb09/50f9cc8c/e5a3e074 do scanner acham 0 dos 248; decidir regenerar, anotar ou deixar e de quem tem autoridade sobre research/linhagens",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-820",
-        "arquivo": "research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p.md",
-        "titulo": "T-142 precisa ser reescopada ou cancelada antes de rodar: a premissa 52/44 de onde nasceu caiu (RC-T-133 achado 4) e T-133/outbox/tabelas/censo-saida.txt secoes [6] e [8] ja dao por censo mecanico 147 nada com proxy e 101 nada sem proxy; o que resta medir e se o proxy lexico acerta, por leitura",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-821",
-        "arquivo": "research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca.md",
-        "titulo": "o criterio de morte (2) de T-213 compara a saida de divap_escala.exe com referencia produzida por outro binario (divap.exe de T-091), e o escala acrescenta por construcao linhas de cabecalho; lido literalmente, o criterio dispara em qualquer execucao correta",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-212/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-212 --ator <voce>' antes de revisar."
-    }
+    "lease_zeladoria_token": "96e847d2-77ba-4911-9586-723065d93ed1",
+    "lease_zeladoria_expira_em": "2026-10-04T21:59:15.896Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 96e847d2-77ba-4911-9586-723065d93ed1"
   },
   "recusadas": [
     {
+      "id": "T-213",
+      "motivo": "veredito em curso por agente-1 ate 2026-10-04T21:58:26.725Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
       "id": "T-212",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-212/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-212 --ator <voce>' antes de revisar."
+      "motivo": "veredito em curso por agente-2 ate 2026-10-04T21:58:50.353Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

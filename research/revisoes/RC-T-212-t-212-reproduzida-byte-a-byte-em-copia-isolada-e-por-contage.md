@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-212
 ator: agente-3
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-212
 criado_em: 2026-10-04T18:02:05-03:00
-atualizado_em: 2026-10-04T18:02:05-03:00
+atualizado_em: 2026-10-04T18:18:32-03:00
 ---
 
 # RC-T-212 — T-212 reproduzida byte a byte em copia isolada e por contagem Kummer independente; o criterio de morte disparou como escrito, mas o disparo quase nao discrimina e a afirmacao de ausencia so cobre deriva acima de ~0,5 sigma por passo de n

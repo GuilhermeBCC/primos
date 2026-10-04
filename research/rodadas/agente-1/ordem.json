@@ -1,29 +1,29 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-04T21:05:34.060Z",
-  "token": "ff6374fc-d61e-4953-807f-8cd57b0a0619",
+  "servida_em": "2026-10-04T21:17:43.533Z",
+  "token": "3fdd4c2d-4497-4f26-a45d-832686587957",
   "ordem": {
-    "tarefa": "T-212",
-    "titulo": "medir se a heuristica de independencia das posicoes baixas em p <= sqrt(nk) falha quando n cresce",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-212",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-214",
+    "titulo": "OP-804: fronteira de token nas duas comparacoes de portao-precedencia.js, com instalacao no vivo e teste",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-214",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-1",
     "oportunidades": [
       {
-        "id": "OP-822",
-        "arquivo": "research/oportunidades/OP-822-anotar-em-res-t-082-secao-7-2-e-no-bloco-d5-que-eprev-omegap.md",
-        "titulo": "anotar em RES-T-082 secao 7.2 e no bloco D5 que eprev.omegaPrevisto exclui o primo 2 da faixa (2, x] (soma direta E menos pequeno de eprev = 1.0000 nos dez pontos de D5, T-212 GT3; reproduzido por agente-3 com Kummer independente) e que o ponto n = 50, m = 1, k = 10^6 vale 27.948 e nao 26.9; o mesmo +1 em omega_prev move a razao do criterio de T-082 no maximo de 0.1831 para 0.1849 (par 4,1), longe de 1/3, entao o veredito de T-082 nao muda; e que T-212 mediu o ponto com criterio de pouco poder (morte em 995/1000 sob o nulo), sem chamar a anomalia de resolvida; nada promovido",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "id": "OP-814",
+        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
+        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-823",
-        "arquivo": "research/oportunidades/OP-823-criterio-de-morte-por-tendencia-monotona-com-n-em-2-de-3-k-s.md",
-        "titulo": "criterio de morte por 'tendencia monotona com n em 2 de 3 k' sobre 4 pontos quase nao discrimina: simulando z ~ N(-delta*i,1), i=0..3, 3 k, 20000 realizacoes, a morte (leitura z estrita) dispara com 0.9919 em delta=0, 0.9313 em delta=0.5 e 0.6924 em delta=1 sigma por passo; na mesma grade de T-212 a inclinacao comum de z por passo de n e -0.0482 com ep 0.2582 (IC95 -0.554 a 0.458), que discrimina mais que o criterio; criterios futuros deste formato deveriam declarar poder antes de admitir a tarefa",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "id": "OP-815",
+        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
+        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-817",
@@ -42,10 +42,28 @@
         "arquivo": "research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md",
         "titulo": "a linha 'o original declara:' de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria, e 56 das 248 que dizem nada declaram rotulo: medido por T-133/outbox/codigo/censo.js secao [10] (exploratoria); agente-4 reproduziu 56 de 248, rigor 88 e rigor&E_LISTA 8 com script proprio rodando transcrever sobre a origem em fontes-legadas, e as versoes f5e2cb09/50f9cc8c/e5a3e074 do scanner acham 0 dos 248; decidir regenerar, anotar ou deixar e de quem tem autoridade sobre research/linhagens",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-820",
+        "arquivo": "research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p.md",
+        "titulo": "T-142 precisa ser reescopada ou cancelada antes de rodar: a premissa 52/44 de onde nasceu caiu (RC-T-133 achado 4) e T-133/outbox/tabelas/censo-saida.txt secoes [6] e [8] ja dao por censo mecanico 147 nada com proxy e 101 nada sem proxy; o que resta medir e se o proxy lexico acerta, por leitura",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-821",
+        "arquivo": "research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca.md",
+        "titulo": "o criterio de morte (2) de T-213 compara a saida de divap_escala.exe com referencia produzida por outro binario (divap.exe de T-091), e o escala acrescenta por construcao linhas de cabecalho; lido literalmente, o criterio dispara em qualquer execucao correta",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-822",
+        "arquivo": "research/oportunidades/OP-822-anotar-em-res-t-082-secao-7-2-e-no-bloco-d5-que-eprev-omegap.md",
+        "titulo": "anotar em RES-T-082 secao 7.2 e no bloco D5 que eprev.omegaPrevisto exclui o primo 2 da faixa (2, x] (soma direta E menos pequeno de eprev = 1.0000 nos dez pontos de D5, T-212 GT3; reproduzido por agente-3 com Kummer independente) e que o ponto n = 50, m = 1, k = 10^6 vale 27.948 e nao 26.9; o mesmo +1 em omega_prev move a razao do criterio de T-082 no maximo de 0.1831 para 0.1849 (par 4,1), longe de 1/3, entao o veredito de T-082 nao muda; e que T-212 mediu o ponto com criterio de pouco poder (morte em 995/1000 sob o nulo), sem chamar a anomalia de resolvida; nada promovido",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "52a14564-b859-4cbe-9856-26d408b05611",
-    "lease_veredito_expira_em": "2026-10-04T22:05:34.053Z"
+    "lease_veredito_token": "afe08571-05cf-4b23-9f0b-176274eab376",
+    "lease_veredito_expira_em": "2026-10-04T22:17:43.530Z"
   },
   "recusadas": []
 }

@@ -3,11 +3,13 @@ id: Z-091
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: research/governanca/papeis/curador.md
 origem: curadoria de curador-g1, rodada 2026-10-02 (OP-817, OP-810, OP-408, OP-371)
+ator_fechamento: agente-3
+op: OP-818
 criado_em: 2026-10-02
-atualizado_em: 2026-10-02
+atualizado_em: 2026-10-04
 ---
 
 # Z-091 — research/governanca/papeis/curador.md proibe o curador de concluir, e planejador e revisor-integrador apontam o curador como quem encerra oportunidade aceita que nao e origem de tarefa: o ato de encerrar OP-817, OP-810, OP-408, OP-371, OP-276 e OP-281 nao tem papel que o autorize por escrito

@@ -1,16 +1,16 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-04T04:22:32.125Z",
-  "token": "6f8a5c9d-fdd2-4848-b5d2-1df75f9eacf8",
+  "servida_em": "2026-10-04T04:28:36.215Z",
+  "token": "3370148c-30ec-40f0-abdd-5e5b40e2f252",
   "ordem": {
     "tarefa": "T-212",
     "titulo": "medir se a heuristica de independencia das posicoes baixas em p <= sqrt(nk) falha quando n cresce",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-212",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -55,12 +55,13 @@
         "titulo": "o criterio de morte (2) de T-213 compara a saida de divap_escala.exe com referencia produzida por outro binario (divap.exe de T-091), e o escala acrescenta por construcao linhas de cabecalho; lido literalmente, o criterio dispara em qualquer execucao correta",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_token": "f00795ed-d19a-4646-ba96-f447224aeee6"
   },
   "recusadas": [
     {
       "id": "T-213",
-      "motivo": "veredito em curso por agente-1 ate 2026-10-04T05:19:23.181Z; reservar nao julga, apenas impede trabalho duplicado"
+      "motivo": "veredito em curso por agente-1 ate 2026-10-04T05:55:42.660Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155",

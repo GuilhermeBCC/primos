@@ -1,0 +1,8 @@
+inicio_utc: 2026-10-04T03:30:57.5257597Z
+pid: 12160
+fim_utc: 2026-10-04T04:15:40.4971520Z
+parede_s: 2683
+cpu_s: 2612.7
+pico_ws_MB: 0
+exit_code: 0
+FIM

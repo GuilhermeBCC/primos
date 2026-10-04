@@ -1,0 +1,26 @@
+# diff <(tr -d '\r' < bundle/.../T-092/outbox/tabelas/saida_10e7.txt) <(tr -d '\r' < saida_10e7_oraculo.txt)
+3c3
+< oraculo na Fase 2: DESLIGADO acima de ORA_MAX - a Fase 4 NAO sera medida (ORA_MAX = 0)
+---
+> oraculo na Fase 2: LIGADO na faixa inteira (ORA_MAX = 10000000)
+67,71c67,76
+< -- Fase 4: NAO MEDIDA nesta rodada --
+<    o oraculo da Fase 2 foi desligado (ORA_MAX = 0 < MAXP = 10000000).
+<    mu_oraculo, o erro de drift contra ground truth e a contagem de erros
+<    de cada motor contra o oraculo NAO foram medidos em p <= 10000000.
+<    Nenhuma coluna da Fase 4 desta rodada e comparavel com a de 10^6.
+---
+> -- Fase 4: mu do ORACULO sobre a mesma faixa (ground truth) --
+>    primos em que o oraculo foi chamado: 56116 de 664579
+>    (chamado onde os dois discordam, ou onde >1 candidato anulou o ponto)
+>    nesses, DETRENDED errou 5   FAST errou 56112
+>    S2_oraculo   = -493.035878      mu_oraculo   = -0.00074188
+>    mu_fast      - mu_oraculo = +0.12644050   (relativo +170.433233)
+>    mu_detrended - mu_oraculo = +0.00001422   (relativo +0.019163)
+>    drift total mu*pi(X) oraculo = -493.0359
+>    erro de drift de FAST      / sqrt(pi(X)) = 103.076461
+>    erro de drift de DETRENDED / sqrt(pi(X)) = 0.011590
+75c80
+< tempo total: 213.9s
+---
+> tempo total: 2682.9s

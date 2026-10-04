@@ -1,0 +1,6 @@
+instante_utc: 2026-10-04T04:15:51.2801452Z
+cpu_load_pct: 1
+nucleos_logicos: 12
+mem_livre_MB: 13887
+mem_total_MB: 24280
+processos node/g++/cc1plus/.exe numericos/python:

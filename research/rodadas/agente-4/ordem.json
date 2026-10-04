@@ -1,46 +1,34 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-04T21:07:56.580Z",
-  "token": "c3ed5c45-cd71-40bf-86f5-5d1239222f8f",
+  "servida_em": "2026-10-04T21:53:57.103Z",
+  "token": "36c6dda8-1a11-4acd-8689-2e8db0165901",
   "ordem": {
-    "tarefa": "T-212",
-    "titulo": "medir se a heuristica de independencia das posicoes baixas em p <= sqrt(nk) falha quando n cresce",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-212",
-    "estado_atual": "reivindicada",
-    "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "tarefa": "T-214",
+    "titulo": "OP-804: fronteira de token nas duas comparacoes de portao-precedencia.js, com instalacao no vivo e teste",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-214",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-4",
     "oportunidades": [
       {
-        "id": "OP-822",
-        "arquivo": "research/oportunidades/OP-822-anotar-em-res-t-082-secao-7-2-e-no-bloco-d5-que-eprev-omegap.md",
-        "titulo": "anotar em RES-T-082 secao 7.2 e no bloco D5 que eprev.omegaPrevisto exclui o primo 2 da faixa (2, x] (soma direta E menos pequeno de eprev = 1.0000 nos dez pontos de D5, T-212 GT3; reproduzido por agente-3 com Kummer independente) e que o ponto n = 50, m = 1, k = 10^6 vale 27.948 e nao 26.9; o mesmo +1 em omega_prev move a razao do criterio de T-082 no maximo de 0.1831 para 0.1849 (par 4,1), longe de 1/3, entao o veredito de T-082 nao muda; e que T-212 mediu o ponto com criterio de pouco poder (morte em 995/1000 sob o nulo), sem chamar a anomalia de resolvida; nada promovido",
+        "id": "OP-824",
+        "arquivo": "research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late.md",
+        "titulo": "portao-precedencia.js pos-T-214 perde hits legitimos em LaTeX colado: normalizar remove a barra de comando LaTeX sem inserir espaco (k\\ln k vira 'kln k', b\\zeta_3 'bzeta 3', \\Omega\\left 'omegaleft'), e a fronteira de token nao casa mais; medido por agente-1 comparando a versao 2d5804c6 com o vivo 107a90fe: 'ln' em fontes-legadas/brain/REGISTRY.md 14 -> 12 hits (linhas 156, 157), 'zeta' em labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md 15 -> 11, 'omega' em brain/shared/teorias/duas_forcas_padrao_N.md 2 -> 1 (linha 382); conserto natural e em normalizar (trocar a barra por espaco), que T-214 proibia tocar",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-823",
-        "arquivo": "research/oportunidades/OP-823-criterio-de-morte-por-tendencia-monotona-com-n-em-2-de-3-k-s.md",
-        "titulo": "criterio de morte por 'tendencia monotona com n em 2 de 3 k' sobre 4 pontos quase nao discrimina: simulando z ~ N(-delta*i,1), i=0..3, 3 k, 20000 realizacoes, a morte (leitura z estrita) dispara com 0.9919 em delta=0, 0.9313 em delta=0.5 e 0.6924 em delta=1 sigma por passo; na mesma grade de T-212 a inclinacao comum de z por passo de n e -0.0482 com ep 0.2582 (IC95 -0.554 a 0.458), que discrimina mais que o criterio; criterios futuros deste formato deveriam declarar poder antes de admitir a tarefa",
+        "id": "OP-825",
+        "arquivo": "research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-.md",
+        "titulo": "a fronteira de token de T-214 tira do portao de precedencia o casamento por raiz de palavra, e o tamanho disso no acervo foi medido: em fontes-legadas (632 arquivos .md/.txt/.tex UTF-8), 'primo' cai de 4897 para 937 hits (2549 das perdas sao 'primos', 616 'primorial', 515 'primoriais'), 'gap' de 1180 para 581 (597 'gaps'), 'clique' de 375 para 128 (247 'cliques'); montagem que declare so o singular passa a ter recall muito menor sem aviso da ferramenta; anotar no papel de quem monta, ou na saida do portao, que flexoes se declaram como termos",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-814",
-        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
-        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-815",
-        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
-        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
+        "id": "OP-817",
+        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
+        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -54,21 +42,10 @@
         "arquivo": "research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md",
         "titulo": "a linha 'o original declara:' de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria, e 56 das 248 que dizem nada declaram rotulo: medido por T-133/outbox/codigo/censo.js secao [10] (exploratoria); agente-4 reproduziu 56 de 248, rigor 88 e rigor&E_LISTA 8 com script proprio rodando transcrever sobre a origem em fontes-legadas, e as versoes f5e2cb09/50f9cc8c/e5a3e074 do scanner acham 0 dos 248; decidir regenerar, anotar ou deixar e de quem tem autoridade sobre research/linhagens",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-820",
-        "arquivo": "research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p.md",
-        "titulo": "T-142 precisa ser reescopada ou cancelada antes de rodar: a premissa 52/44 de onde nasceu caiu (RC-T-133 achado 4) e T-133/outbox/tabelas/censo-saida.txt secoes [6] e [8] ja dao por censo mecanico 147 nada com proxy e 101 nada sem proxy; o que resta medir e se o proxy lexico acerta, por leitura",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-821",
-        "arquivo": "research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca.md",
-        "titulo": "o criterio de morte (2) de T-213 compara a saida de divap_escala.exe com referencia produzida por outro binario (divap.exe de T-091), e o escala acrescenta por construcao linhas de cabecalho; lido literalmente, o criterio dispara em qualquer execucao correta",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_token": "e2b678d9-5ea9-4815-9d88-1f29b84d925e"
+    "lease_veredito_token": "164b5b9c-47e4-4544-a0e5-36a4700e8dc8",
+    "lease_veredito_expira_em": "2026-10-04T22:53:57.099Z"
   },
   "recusadas": []
 }

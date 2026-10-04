@@ -16,23 +16,23 @@ atualizado_em: 2026-10-04
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Um criterio de morte do formato 'dispara se nao houver tendencia monotona com n em pelo menos 2 de 3 k', avaliado em 4 valores de n, dispara com probabilidade alta tanto sob o nulo quanto sob deriva real de ate ~1 sigma por passo, entao seu disparo carrega razao de verossimilhanca perto de 1 [relato: rival.js, bloco (2): 0.9919 em delta=0, 0.6924 em delta=1, leitura z estrita]. O nulo do proprio executor de T-212 mede 995/1000 [relato: T-212/outbox/resultado.md secao 5].
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Resultado negativo registrado por criterio sem poder fecha rota que nao foi testada. Declarar poder (contra uma alternativa nomeada) antes de admitir a tarefa custa uma simulacao de segundos; a alternativa mais barata e discriminante e uma inclinacao comum de z por passo de n, que na grade de T-212 da -0.0482 com ep 0.2582 [relato: slope.js sobre o bloco CONTAGEM da reexecucao de contagem.js].
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Minutos por tarefa: simular o criterio sob o nulo e sob uma alternativa antes da admissao. Caro so se virar regra de ferramenta (exige tarefa de plataforma e parecer).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se, refeita a simulacao com o nulo Poisson-binomial do modelo.js de T-212 (nao gaussiano) e deriva -delta*i em media de z, P(morte | delta=1) ficar abaixo de 0.3, isto e, se o criterio tiver poder razoavel contra 1 sigma por passo.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+grep -l -i 'poder' research/oportunidades/OP-*.md (sem .log.md) devolve, entre outros, OP-118 (nulo como controle sem medir poder; estado encerrada) e OP-132 (criterio com ramos insatisfaziveis por construcao; estado recusada). Parentes, nao duplicatas: aqui o criterio e satisfazivel e o defeito e a razao de verossimilhanca perto de 1. Quem triar decide se reabre a familia.
 
 ## Decisão
 

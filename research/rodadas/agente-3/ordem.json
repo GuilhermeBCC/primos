@@ -1,34 +1,34 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-04T03:25:35.641Z",
-  "token": "d14c2515-b1a7-47d1-a135-2057735d7eb9",
+  "servida_em": "2026-10-04T04:18:52.415Z",
+  "token": "01f225a9-81d9-44bc-8bdf-dc01a1b7fa91",
   "ordem": {
-    "tarefa": "T-213",
-    "titulo": "OP-805: medir a Fase 4 do instrumento de T-092 em p <= 10^7 com o oraculo ligado na faixa inteira",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-213",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "tarefa": "T-133",
+    "titulo": "medir quantas das 374 linhagens validadas dao para classificar so com o que elas ja transcrevem, antes de classificar qualquer uma",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-133",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
+        "id": "OP-819",
+        "arquivo": "research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md",
+        "titulo": "a linha 'o original declara:' de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria, e 56 das 248 que dizem nada declaram rotulo: medido por T-133/outbox/codigo/censo.js secao [10] (exploratoria); agente-4 reproduziu 56 de 248, rigor 88 e rigor&E_LISTA 8 com script proprio rodando transcrever sobre a origem em fontes-legadas, e as versoes f5e2cb09/50f9cc8c/e5a3e074 do scanner acham 0 dos 248; decidir regenerar, anotar ou deixar e de quem tem autoridade sobre research/linhagens",
+        "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-814",
-        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
-        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-820",
+        "arquivo": "research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p.md",
+        "titulo": "T-142 precisa ser reescopada ou cancelada antes de rodar: a premissa 52/44 de onde nasceu caiu (RC-T-133 achado 4) e T-133/outbox/tabelas/censo-saida.txt secoes [6] e [8] ja dao por censo mecanico 147 nada com proxy e 101 nada sem proxy; o que resta medir e se o proxy lexico acerta, por leitura",
+        "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-815",
-        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
-        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
+        "id": "OP-817",
+        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
+        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -37,48 +37,14 @@
         "titulo": "nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_veredito_token": "48131fb7-8116-4f1a-a17c-625ac5708ca4",
+    "lease_veredito_expira_em": "2026-10-04T05:18:52.408Z"
   },
   "recusadas": [
     {
-      "id": "T-133",
-      "motivo": "lease viva ate 2026-10-04T07:24:27.176Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-080",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-089",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-112",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-132",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-155",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-157",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+      "id": "T-213",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     }
   ]
 }

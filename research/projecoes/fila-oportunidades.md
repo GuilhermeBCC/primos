@@ -12,7 +12,7 @@ atualizado_em: 2026-10-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 818.
+Total: 819.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -31,6 +31,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-818 | `defeito` | aberta | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
 | OP-819 | `defeito` | aberta | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
 | OP-820 | `registro` | aberta | — | T-133 (proposta 5 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p]] |
+| OP-821 | `defeito` | aberta | — | T-213 (outbox/propostas.md, proposta 1, aceita por agente-1) | 2026-10-04 | [[research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca]] |
 
 ## Aceitas
 

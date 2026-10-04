@@ -1,24 +1,22 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-02T22:38:00.203Z",
-  "token": "39b170db-36cf-4c78-bf00-3671d19de569",
+  "servida_em": "2026-10-04T04:18:53.076Z",
+  "reserva_pendente": {
+    "tarefa": "T-213",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-10-04T04:48:53.076Z"
+  },
   "ordem": {
-    "tarefa": "T-211",
-    "titulo": "OP-813: extrair m2_ec_logdetrend.cpp do blob git para a outbox e medir se montar-contexto.js build o congela de la",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-211",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "tarefa": "T-213",
+    "titulo": "OP-805: medir a Fase 4 do instrumento de T-092 em p <= 10^7 com o oraculo ligado na faixa inteira",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-213",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-2",
     "oportunidades": [
-      {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
-      },
       {
         "id": "OP-814",
         "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
@@ -30,53 +28,42 @@
         "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
         "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-817",
+        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
+        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-818",
+        "arquivo": "research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei.md",
+        "titulo": "nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-819",
+        "arquivo": "research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md",
+        "titulo": "a linha 'o original declara:' de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria, e 56 das 248 que dizem nada declaram rotulo: medido por T-133/outbox/codigo/censo.js secao [10] (exploratoria); agente-4 reproduziu 56 de 248, rigor 88 e rigor&E_LISTA 8 com script proprio rodando transcrever sobre a origem em fontes-legadas, e as versoes f5e2cb09/50f9cc8c/e5a3e074 do scanner acham 0 dos 248; decidir regenerar, anotar ou deixar e de quem tem autoridade sobre research/linhagens",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-820",
+        "arquivo": "research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p.md",
+        "titulo": "T-142 precisa ser reescopada ou cancelada antes de rodar: a premissa 52/44 de onde nasceu caiu (RC-T-133 achado 4) e T-133/outbox/tabelas/censo-saida.txt secoes [6] e [8] ja dao por censo mecanico 147 nada com proxy e 101 nada sem proxy; o que resta medir e se o proxy lexico acerta, por leitura",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-213/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-213 --ator <voce>' antes de revisar."
+    }
   },
   "recusadas": [
     {
-      "id": "T-082",
-      "motivo": "veredito em curso por agente-4 ate 2026-10-02T23:37:30.116Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-178",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-203",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-133",
-      "motivo": "montagem em curso por agente-1 desde 2026-10-02T22:32:50.120Z; agente-2 nao pode montar concorrentemente a mesma tarefa. A posse expira em 4h e a pasta volta a ser oferecida"
+      "id": "T-213",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-213/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-213 --ator <voce>' antes de revisar."
     }
   ]
 }

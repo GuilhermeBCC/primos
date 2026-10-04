@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca.md
+criado_em: 2026-10-04
+atualizado_em: 2026-10-04
+---
+
+# Histórico — OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-04 | sistema | T-213 (outbox/propostas.md, proposta 1, aceita por agente-1) | criacao | achado em T-213 (outbox/propostas.md, proposta 1, aceita por agente-1): o criterio de morte (2) de T-213 compara a saida de divap_escala.exe com referencia produzida por outro binario (divap.exe de T-091), e o escala acrescenta por construcao linhas de cabecalho; lido literalmente, o criterio dispara em qualquer execucao correta | c0ec6efcbba8 |

@@ -1,0 +1,14 @@
+# gerado por agente-2 em 2026-10-04 (devolucao de T-214, evento 000010)
+# comando: node <scratchpad>/agente-2-T-214/latex.js <scratchpad>/agente-2-T-214/velho.js
+# velho.js = git show 3a14280a~1:research/ferramentas/portao-precedencia.js, sha256 2d5804c6c8dbe32aa1df0c0fa9d85d71999d5124aecd27644a865b408bf57e2c
+# vivo = research/ferramentas/portao-precedencia.js, sha256 107a90fe990e935019eee4258e8d84702f911209d43845febf07e4914bf69305
+# buscar({termos:['ln'], raizes:['fontes-legadas/brain/REGISTRY.md'], maxHits:100000})
+normalizar('k\ln k') = "kln k"
+velho total_hits 14 linhas [100,110,127,130,154,156,157,166,167,207,209,228,229,232]
+vivo total_hits 12 linhas [100,110,127,130,154,166,167,207,209,228,229,232]
+# texto de origem nas linhas perdidas (grep -n -o -F 'k\ln k' fontes-legadas/brain/REGISTRY.md):
+156:k\ln k
+157:k\ln k
+157:k\ln k
+157:k\ln k
+157:k\ln k

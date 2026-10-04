@@ -87,6 +87,30 @@ nenhum hit novo, e so `MAX_P`@157 some. `buscar --termo MAX_P` -> `total_hits: 0
 `node -e` sobre `normalizar`). No corpus de T-092, os hits que sobrevivem tem pontuacao colada
 (`2, C-013 re`, `| C-013 |`, `ke/Eisenstein`, `): Cornacchia`), mesmo arquivo. Logo a fronteira
 por espaco nao perde esses hits: o ramo (2) do criterio de morte nao disparou por pontuacao.
+*[texto original da entrega de 2026-10-04, mantido como registro; a conclusao geral foi
+restringida pela errata logo abaixo]*
+
+> **Errata — 2026-10-04, `agente-2`, devolucao de `T-214` (evento `000010-tarefa-transicao.md`, por `ls research/tarefas/T-214/eventos`; ator `agente-4`), achado 1
+> de `RC-T-214` (`maior`).** A frase *"`normalizar` separa pontuacao"* e a conclusao *"a fronteira
+> por espaco nao perde esses hits"* valem **so para as grafias medidas** em
+> `tabelas/pontuacao-colada.txt`: as seis de `C-013` (virgula, crases, parenteses, ponto,
+> negrito, wikilink), `θ_EC:` e `x/MAX_P`, e para os hits de T-092 citados acima. A medicao nao
+> cobria a barra de comando LaTeX, e ela e a excecao: a linha 24 de `normalizar`
+> (`.replace(/\\([A-Za-z]+)/g, "$1")`, lida por `sed -n 15,30p
+> research/ferramentas/portao-precedencia.js`) remove a barra sem inserir espaco, entao o comando
+> cola no vizinho e a fronteira de token perde o hit que a substring achava.
+> Reproduzido por comando (`node <scratchpad>/agente-2-T-214/latex.js`, saida em
+> `tabelas/latex-colado.txt`): `normalizar('k\ln k')` -> `"kln k"`; `buscar --termo ln` sobre
+> `fontes-legadas/brain/REGISTRY.md`, `maxHits` sem teto: versao `2d5804c6...` **14** hits, vivo
+> `107a90fe...` **12**, perdidas as linhas **156 e 157** (origem `k\ln k`, por `grep -n -o -F`).
+> Outros dois casos no acervo, nao reproduzidos por mim: `zeta` em
+> `labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md` 15 -> 11 (`b\zeta_3`) `[relato: RC-T-214]` e `omega` em
+> `brain/shared/teorias/duas_forcas_padrao_N.md` 2 -> 1 (`\Omega\left`) `[relato: RC-T-214]`.
+> O defeito esta registrado como **`OP-824`**, cujo conserto natural e em `normalizar` — que
+> esta tarefa proibia tocar, e que esta volta **nao** tocou (sha256 do vivo segue
+> `107a90fe...`, por `sha256sum`). O criterio de morte (2) continua nao disparado: `ln` nao e
+> consulta de T-092 (as 20 consultas estao em `T-092/manifesto-montagem.md` secao 4), e a
+> afirmacao de (4) segue limitada a elas.
 
 **(6) Antes e depois.** `npm test`: antes 381 testes / 373 pass / 0 fail / 8 skipped, exit 0;
 depois 382 / 374 / 0 / 8, exit 0 (`tabelas/antes-npm-test.txt`, `tabelas/depois-npm-test.txt`;
@@ -114,6 +138,14 @@ depois `PASSOU: 7053 documentos`, exit 0 (`tabelas/depois-preflight.txt`), rodad
   chamando `buscar` das duas versoes). No corpus de T-092 isso nao custou hit (secao 3 (4)); em outros
   corpus e outras consultas **nao foi medido**. Montagens que dependiam de prefixo (raiz de
   palavra) passam a precisar declarar a grafia completa.
+- *(Acrescentado em 2026-10-04, devolucao do evento `000010-tarefa-transicao.md`.)* O tamanho da perda de flexoes
+  no acervo foi medido depois, pelo revisor, e nao por mim `[relato: RC-T-214, achado 2]`:
+  em `fontes-legadas/`, 632 arquivos `.md`/`.txt`/`.tex` UTF-8 `[relato: RC-T-214]`;
+  `primo` 4897 -> 937, `gap` 1180 -> 581, `clique` 375 -> 128 `[relato: RC-T-214]`. Registrado como **`OP-825`**: flexao (plural, derivado) e
+  regra, nao excecao, e quem monta precisa declara-la como termo.
+- *(Acrescentado em 2026-10-04.)* Pontuacao que `normalizar` **nao** separa — a barra de comando
+  LaTeX colada a letra — faz a fronteira perder hit legitimo: ver a errata em (5) e `OP-824`.
+  Outras pontuacoes alem das listadas em `tabelas/pontuacao-colada.txt` nao foram medidas.
 - Nao recontei provas de precedencia de outras tarefas; a afirmacao "nenhum hit perdido" vale
   para as 20 consultas de T-092 nesses 3 arquivos, e nao mais.
 - A generalizacao de `OP-804` para outros identificadores curtos (`S_r`, `a_p`) continua

@@ -400,6 +400,8 @@ function main() {
   out(`[4]   conjuncao descritiva, fora da regra (rigor literal & E_AMPLO & tipo): ${c((x) => eR(x) && x.s.estadoAmplo && eT(x))}`);
   out('[4]   terceiro eixo, documento a documento, nos que trazem rotulo de rigor E marcador de status (classe ambos):');
   for (const x of com.filter((y) => y.s.classe === 'ambos')) out(`        ${x.destino} :: tipo_documento=${x.tipo} :: tipo_enunciado(A6)=${x.tipoEnu || 'SEM VALOR'} :: lista=${x.s.lista.join('+') || '-'} :: status_vazio=${x.s.statusVazio}`);
+  { const d = {}; for (const x of com.filter((y) => y.s.classe === 'ambos')) d[x.tipo] = (d[x.tipo] || 0) + 1;
+    out(`[4]   tipo_documento dos ${nCl.ambos} da classe ambos: ${Object.entries(d).sort((p, q) => q[1] - p[1]).map(([k, n]) => `${k}=${n}`).join(', ')}; com palavra da lista: ${c((x) => x.s.classe === 'ambos' && x.s.lista.length > 0)}; com status vazio: ${c((x) => x.s.classe === 'ambos' && x.s.statusVazio)}`); }
   out('[4]   documentos que passam no eixo tipo_enunciado (extrato):');
   for (const x of com.filter(eT)) out(`        ${x.destino} :: ${x.tipo} -> ${x.tipoEnu} :: classe=${x.s.classe}`);
   out('[4]   documentos em E_LISTA (extrato):');
@@ -460,6 +462,7 @@ function main() {
   out(`[7]   sinal em ao menos um eixo (so_status+so_rigor+ambos): ${fmtW(a((x) => ['so_status', 'so_rigor', 'ambos'].includes(x.s.classe)), am.length)}`);
   out(`[7]   classe nada e proxy casa (sem sinal, corpo fala de rigor/status pelo proxy): ${fmtW(a((x) => x.s.classe === 'nada' && temPx(x)), am.length)}`);
   out(`[7]   classe nada e proxy nao casa: ${fmtW(a((x) => x.s.classe === 'nada' && !temPx(x)), am.length)}`);
+  out(`[7]   amostra, classe x eixo tipo: ${classes.map((k) => `${k}: tipo=${a((x) => x.s.classe === k && eT(x))} sem_tipo=${a((x) => x.s.classe === k && !eT(x))}`).join('; ')}; so_status com valor=${a((x) => x.s.classe === 'so_status' && !x.s.statusVazio)} vazio=${a((x) => x.s.classe === 'so_status' && x.s.statusVazio)}`);
   out(`[7]   eixos na amostra: rigor literal=${a(eR)}; E_LISTA=${a(eL)}; E_MAPEIA=${a(eM)}; E_AMPLO=${a((x) => x.s.estadoAmplo)}; tipo=${a(eT)}`);
   out(`[7]   DERIVAVEL pela regra (conjuncao primaria): ${fmtW(a(conjP), am.length)}; conjuncao generosa: ${a(conjG)}`);
   out('[7]   proporcoes na amostra x no censo (mesma grandeza, para ver se a selecao sistematica representa):');

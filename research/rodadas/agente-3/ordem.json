@@ -1,27 +1,84 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T22:59:05.761Z",
-  "token": "943c5ede-0402-42dc-8798-889155b3e476",
+  "servida_em": "2026-10-04T03:25:35.641Z",
+  "token": "d14c2515-b1a7-47d1-a135-2057735d7eb9",
   "ordem": {
-    "tarefa": null,
-    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/zeladoria",
-    "estado_atual": null,
-    "proximo_estado": null,
-    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
-    "itens": [
-      {
-        "id": "Z-091",
-        "alvo": "research/governanca/papeis/curador.md",
-        "arquivo": "research/zeladoria/Z-091-research-governanca-papeis-curador-md-proibe-o-curador-de-co.md"
-      }
-    ],
+    "tarefa": "T-213",
+    "titulo": "OP-805: medir a Fase 4 do instrumento de T-092 em p <= 10^7 com o oraculo ligado na faixa inteira",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-213",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
-    "lease_zeladoria_token": "15e9589d-9f1c-4ab1-851f-2a7be41e60e1",
-    "lease_zeladoria_expira_em": "2026-10-02T23:59:05.758Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 15e9589d-9f1c-4ab1-851f-2a7be41e60e1"
+    "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-814",
+        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
+        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-815",
+        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
+        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-818",
+        "arquivo": "research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei.md",
+        "titulo": "nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-133",
+      "motivo": "lease viva ate 2026-10-04T07:24:27.176Z (owner agente-1)"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

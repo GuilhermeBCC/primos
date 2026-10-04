@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-04
 decidido_por: agente-2
 decididas: 3
 ---
@@ -38,3 +38,15 @@ decididas: 3
 - **encaminhada** 1 (44% das linhagens nao declaram estado epistemico nem em prosa, e para essas classificar seria atribuir): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
 - **encaminhada** 3 (o vocabulario de rotulos de preparar-linhagem.js subestima em cerca de metade dos casos): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
 - **aviso** 2 (medir com amostra maior a divisao entre prosa e nada, porque n=25 nao separa 40% de 60%): sem '- classe:'; sera gravada a classe default 'pesquisa'
+
+## Propostas da reentrega de agente-1 em 2026-10-04 (pendentes)
+
+### oportunidade: a linha `o original declara:` de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria sobre o mesmo corpo verbatim, e 56 das 248 que dizem nada declaram rotulo
+- objetivo: medido em T-133 (outbox/codigo/censo.js, secao [10] de tabelas/censo-saida.txt, exploratoria e nao pre-registrada): rodando a funcao transcrever da copia congelada de preparar-linhagem.js sobre o corpo verbatim, a linha seria diferente em 149 de 374; 56 dos 248 cabecalhos "nada sobre status ou rigor" ganham declaracao; o eixo rigor literal passa de 13 para 88. Exemplos: PSQ-resultado-cancelamento-full-dft e PSQ-resultado-prova-rho-negativo trazem "Nivel de Rigor: R3/R4" na linha 3 do corpo e o cabecalho diz nada. Quem for confirmar o bloco "Classificacao proposta" le uma linha que o proprio scanner de hoje nao reproduz. A mesma medicao vale para as 261 em preparada (nao medidas).
+- morte: nao se aplica, e registro de defeito; decidir se regenera a linha (escrita em research/linhagens, fora de T-133), anota ou deixa, e de quem tem autoridade sobre as linhagens.
+- porque: a linha e uma afirmacao de ausencia ("o original declara: nada") e esta errada em pelo menos 56 documentos; afirmacao de ausencia errada fecha leitura que ninguem reabre. Tipo: defeito, classe divergencia-nao-comparada.
+
+### oportunidade: o alvo de T-142 precisa ser recomputado antes de ela rodar, porque a premissa 52/44 caiu e o proxy de prosa agora tem censo
+- objetivo: T-142 nasceu da proposta "medir com amostra maior a divisao entre prosa e nada" sobre o split 52 %/44 % da entrega original, que RC-T-133 achado 4 derrubou. A reentrega de T-133 mede, na mesma amostra de 25, 7 "nada com prosa (proxy)" e 9 "nada sem prosa" entre 16 sem sinal, e mede por CENSO o proxy lexico nas 374: 147 nada com proxy, 101 nada sem proxy (secoes [6] e [8] de censo-saida.txt). O que resta para T-142 e validar o proxy por leitura, nao estimar a proporcao.
+- morte: nao se aplica, e registro; reescopar ou cancelar T-142 e do diretor.
+- porque: rodar T-142 como esta mede de novo, por amostra e com incerteza, uma grandeza que ja tem censo mecanico, e deixa de medir a unica coisa que o censo nao da (se o proxy acerta). Tipo: registro.

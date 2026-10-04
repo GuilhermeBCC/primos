@@ -143,6 +143,7 @@ GROUND TRUTH DOS PARSERS: 19 de 19 controles sinteticos conferem
         research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md :: tipo_documento=investigacao.proposta :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
         research/linhagens/prp/PRP-propostas-arquivadas-p-012-kummer-carries-fatoracao-bipartida-proposta.md :: tipo_documento=investigacao.proposta :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
         research/linhagens/prp/PRP-propostas-p-016-retratacao-c7-gate-tautologia-proposta.md :: tipo_documento=investigacao.proposta :: tipo_enunciado(A6)=SEM VALOR :: lista=- :: status_vazio=false
+[4]   tipo_documento dos 11 da classe ambos: avaliacao.relatorio_validacao=7, investigacao.proposta=3, avaliacao.red_team=1; com palavra da lista: 0; com status vazio: 6
 [4]   documentos que passam no eixo tipo_enunciado (extrato):
         research/linhagens/ccl/CCL-relacao-quadrado-primo.md :: investigacao.tese_argumentativa -> tese_argumentativa :: classe=nada
         research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md :: avaliacao.veredito -> veredito :: classe=nada
@@ -247,6 +248,7 @@ GROUND TRUTH DOS PARSERS: 19 de 19 controles sinteticos conferem
 [7]   sinal em ao menos um eixo (so_status+so_rigor+ambos): 8/25 = 32,0 % (Wilson 95 % aprox.: 17,2 % a 51,6 %)
 [7]   classe nada e proxy casa (sem sinal, corpo fala de rigor/status pelo proxy): 7/25 = 28,0 % (Wilson 95 % aprox.: 14,3 % a 47,6 %)
 [7]   classe nada e proxy nao casa: 9/25 = 36,0 % (Wilson 95 % aprox.: 20,2 % a 55,5 %)
+[7]   amostra, classe x eixo tipo: nada: tipo=1 sem_tipo=15; so_status: tipo=1 sem_tipo=6; so_rigor: tipo=0 sem_tipo=0; ambos: tipo=0 sem_tipo=1; outra_forma: tipo=1 sem_tipo=0; so_status com valor=5 vazio=2
 [7]   eixos na amostra: rigor literal=1; E_LISTA=0; E_MAPEIA=0; E_AMPLO=5; tipo=3
 [7]   DERIVAVEL pela regra (conjuncao primaria): 0/25 = 0,0 % (Wilson 95 % aprox.: 0,0 % a 13,3 %); conjuncao generosa: 0
 [7]   proporcoes na amostra x no censo (mesma grandeza, para ver se a selecao sistematica representa):

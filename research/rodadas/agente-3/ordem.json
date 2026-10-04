@@ -1,7 +1,7 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-04T21:00:57.652Z",
-  "token": "15f67799-b9fe-42cd-9b52-89b0ffda3430",
+  "servida_em": "2026-10-04T21:14:06.731Z",
+  "token": "e32f20fe-8a7f-469f-bc2f-23ddedb9af69",
   "ordem": {
     "tarefa": "T-212",
     "titulo": "medir se a heuristica de independencia das posicoes baixas em p <= sqrt(nk) falha quando n cresce",
@@ -9,8 +9,16 @@
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-212",
     "estado_atual": "em_revisao",
-    "proximo_estado": null,
-    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
+    "proximo_estado": "em_revisao",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-212-t-212-reproduzida-byte-a-byte-em-copia-isolada-e-por-contage.md",
+        "severidade": "maior",
+        "ator": "agente-3",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-212-t-212-reproduzida-byte-a-byte-em-copia-isolada-e-por-contage.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-3",
     "oportunidades": [
       {
@@ -68,13 +76,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "cb72b4ba-0470-47e6-9d25-7620ce184d15",
-    "lease_veredito_expira_em": "2026-10-04T22:00:57.646Z"
+    "lease_veredito_token": "8450f168-df29-4f31-ae18-cb6e69e21293",
+    "lease_veredito_expira_em": "2026-10-04T22:14:06.726Z"
   },
-  "recusadas": [
-    {
-      "id": "T-213",
-      "motivo": "veredito em curso por agente-4 ate 2026-10-04T22:00:39.976Z; reservar nao julga, apenas impede trabalho duplicado"
-    }
-  ]
+  "recusadas": []
 }

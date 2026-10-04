@@ -1,0 +1,2 @@
+depois total_hits 0
+antes total_hits 3 0.894@1 eisenstein@2 C-013@3

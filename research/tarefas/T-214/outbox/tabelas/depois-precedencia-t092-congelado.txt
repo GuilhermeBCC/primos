@@ -1,0 +1,366 @@
+{
+  "consultas": [
+    {
+      "original": "0.083951",
+      "efetiva": "0 083951",
+      "code_points": [
+        "U+0030",
+        "U+002E",
+        "U+0030",
+        "U+0038",
+        "U+0033",
+        "U+0039",
+        "U+0035",
+        "U+0031"
+      ]
+    },
+    {
+      "original": "0,083951",
+      "efetiva": "0 083951",
+      "code_points": [
+        "U+0030",
+        "U+002C",
+        "U+0030",
+        "U+0038",
+        "U+0033",
+        "U+0039",
+        "U+0035",
+        "U+0031"
+      ]
+    },
+    {
+      "original": "0.084428",
+      "efetiva": "0 084428",
+      "code_points": [
+        "U+0030",
+        "U+002E",
+        "U+0030",
+        "U+0038",
+        "U+0034",
+        "U+0034",
+        "U+0032",
+        "U+0038"
+      ]
+    },
+    {
+      "original": "0,084428",
+      "efetiva": "0 084428",
+      "code_points": [
+        "U+0030",
+        "U+002C",
+        "U+0030",
+        "U+0038",
+        "U+0034",
+        "U+0034",
+        "U+0032",
+        "U+0038"
+      ]
+    },
+    {
+      "original": "6590",
+      "efetiva": "6590",
+      "code_points": [
+        "U+0036",
+        "U+0035",
+        "U+0039",
+        "U+0030"
+      ]
+    },
+    {
+      "original": "56109",
+      "efetiva": "56109",
+      "code_points": [
+        "U+0035",
+        "U+0036",
+        "U+0031",
+        "U+0030",
+        "U+0039"
+      ]
+    },
+    {
+      "original": "664579",
+      "efetiva": "664579",
+      "code_points": [
+        "U+0036",
+        "U+0036",
+        "U+0034",
+        "U+0035",
+        "U+0037",
+        "U+0039"
+      ]
+    },
+    {
+      "original": "78498",
+      "efetiva": "78498",
+      "code_points": [
+        "U+0037",
+        "U+0038",
+        "U+0034",
+        "U+0039",
+        "U+0038"
+      ]
+    },
+    {
+      "original": "compute_ap_fast",
+      "efetiva": "compute ap fast",
+      "code_points": [
+        "U+0063",
+        "U+006F",
+        "U+006D",
+        "U+0070",
+        "U+0075",
+        "U+0074",
+        "U+0065",
+        "U+005F",
+        "U+0061",
+        "U+0070",
+        "U+005F",
+        "U+0066",
+        "U+0061",
+        "U+0073",
+        "U+0074"
+      ]
+    },
+    {
+      "original": "compute_ap",
+      "efetiva": "compute ap",
+      "code_points": [
+        "U+0063",
+        "U+006F",
+        "U+006D",
+        "U+0070",
+        "U+0075",
+        "U+0074",
+        "U+0065",
+        "U+005F",
+        "U+0061",
+        "U+0070"
+      ]
+    },
+    {
+      "original": "divergencia_ap",
+      "efetiva": "divergencia ap",
+      "code_points": [
+        "U+0064",
+        "U+0069",
+        "U+0076",
+        "U+0065",
+        "U+0072",
+        "U+0067",
+        "U+0065",
+        "U+006E",
+        "U+0063",
+        "U+0069",
+        "U+0061",
+        "U+005F",
+        "U+0061",
+        "U+0070"
+      ]
+    },
+    {
+      "original": "divap",
+      "efetiva": "divap",
+      "code_points": [
+        "U+0064",
+        "U+0069",
+        "U+0076",
+        "U+0061",
+        "U+0070"
+      ]
+    },
+    {
+      "original": "m2_ec_detrended",
+      "efetiva": "m 2 ec detrended",
+      "code_points": [
+        "U+006D",
+        "U+0032",
+        "U+005F",
+        "U+0065",
+        "U+0063",
+        "U+005F",
+        "U+0064",
+        "U+0065",
+        "U+0074",
+        "U+0072",
+        "U+0065",
+        "U+006E",
+        "U+0064",
+        "U+0065",
+        "U+0064"
+      ]
+    },
+    {
+      "original": "MAX_P",
+      "efetiva": "max p",
+      "code_points": [
+        "U+004D",
+        "U+0041",
+        "U+0058",
+        "U+005F",
+        "U+0050"
+      ]
+    },
+    {
+      "original": "cornacchia",
+      "efetiva": "cornacchia",
+      "code_points": [
+        "U+0063",
+        "U+006F",
+        "U+0072",
+        "U+006E",
+        "U+0061",
+        "U+0063",
+        "U+0063",
+        "U+0068",
+        "U+0069",
+        "U+0061"
+      ]
+    },
+    {
+      "original": "eisenstein",
+      "efetiva": "eisenstein",
+      "code_points": [
+        "U+0065",
+        "U+0069",
+        "U+0073",
+        "U+0065",
+        "U+006E",
+        "U+0073",
+        "U+0074",
+        "U+0065",
+        "U+0069",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "C-013",
+      "efetiva": "c 013",
+      "code_points": [
+        "U+0043",
+        "U+002D",
+        "U+0030",
+        "U+0031",
+        "U+0033"
+      ]
+    },
+    {
+      "original": "theta_EC",
+      "efetiva": "theta ec",
+      "code_points": [
+        "U+0074",
+        "U+0068",
+        "U+0065",
+        "U+0074",
+        "U+0061",
+        "U+005F",
+        "U+0045",
+        "U+0043"
+      ]
+    },
+    {
+      "original": "0.894",
+      "efetiva": "0 894",
+      "code_points": [
+        "U+0030",
+        "U+002E",
+        "U+0038",
+        "U+0039",
+        "U+0034"
+      ]
+    },
+    {
+      "original": "0,894",
+      "efetiva": "0 894",
+      "code_points": [
+        "U+0030",
+        "U+002C",
+        "U+0038",
+        "U+0039",
+        "U+0034"
+      ]
+    }
+  ],
+  "raizes": [
+    "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+    "fontes-legadas/brain/.research/RETRACTIONS.md",
+    "fontes-legadas/brain/.research/STATE.md"
+  ],
+  "arquivos_varridos": 3,
+  "controles": [
+    {
+      "termo": "C-013",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    },
+    {
+      "termo": "0.894",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "eisenstein",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 21,
+      "trecho": "- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), **C-106, C-107** (P-009 Claim 1 — Hecke/Eisenstein CM + engine sêxtupla), **C-108** (muro R-09 verificado — obstrução M₂-EC)"
+    },
+    {
+      "termo": "C-013",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 21,
+      "trecho": "- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), **C-106, C-107** (P-009 Claim 1 — Hecke/Eisenstein CM + engine sêxtupla), **C-108** (muro R-09 verificado — obstrução M₂-EC)"
+    },
+    {
+      "termo": "C-013",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 22,
+      "trecho": "- **Claims retratados**: C-012, C-013 (R-09, R-10) — **mecanismo agora explicado por C-108**"
+    },
+    {
+      "termo": "eisenstein",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 23,
+      "trecho": "- **Próximos passos**: ~~Hecke L-factorization~~ ✅ avançado (C-106 verificou Hecke/Eisenstein p/ secp256k1); escalar zeros γ>50; Schoof ℓ≥3 puro"
+    },
+    {
+      "termo": "C-013",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 101,
+      "trecho": "| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |"
+    },
+    {
+      "termo": "theta_EC",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 101,
+      "trecho": "| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |"
+    },
+    {
+      "termo": "0.894",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 101,
+      "trecho": "| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |"
+    },
+    {
+      "termo": "0,894",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 101,
+      "trecho": "| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |"
+    },
+    {
+      "termo": "cornacchia",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 104,
+      "trecho": "| C-016 | Motor CM O(log³p): Cornacchia + Legendre mod 3 | ✅ | 14.351/14.351 testes, 0 falhas, 700× speedup | 21/mai |"
+    },
+    {
+      "termo": "eisenstein",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 108,
+      "trecho": "| C-106 | Assinatura CM de Hecke/Eisenstein para y²=x³+7 (secp256k1, d=−3, Z[ω]): p≡2 mod 3 ⟹ a_p=0; p≡1 mod 3 (split) ⟹ 4p−a_p²=3b², com a_p=−2Re(π̄·χ₆(4D)) e primário π≡2 mod 3. Má redução: {2,3,7} | ✅ | Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)* | 16/jul |"
+    }
+  ],
+  "total_hits": 10,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}
+exit 0

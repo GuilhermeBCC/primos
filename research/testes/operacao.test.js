@@ -94,6 +94,30 @@ test("OP-253: portao normaliza grafias, prova controles e limita a triagem", (t)
   assert.throws(() => buscarPrecedencia({ projectRoot: root, termos: ["2 ln 2"], raizes: ["corpus"], maxHits: 0 }), /excedem o teto/);
 });
 
+test("OP-804/T-214: portao casa termo por fronteira de token, nao por prefixo de palavra", (t) => {
+  const root = temporaryRoot(t), corpus = path.join(root, "corpus");
+  fs.mkdirSync(corpus, { recursive: true });
+  fs.writeFileSync(path.join(corpus, "registry.md"), [
+    "| C-111 | sup max|psi| sobre a faixa |",
+    "MAX_P no inicio da linha",
+    "no meio, MAX_P, com virgula",
+    "no fim vem `MAX_P`",
+    "retratado: `C-013`, ver nota",
+  ].join("\n"), "utf8");
+  fs.writeFileSync(path.join(corpus, "so-prefixo.md"), "| C-111 | sup max|psi| sobre a faixa |\n", "utf8");
+  const r = buscarPrecedencia({
+    projectRoot: root, termos: ["MAX_P", "C-013"], raizes: ["corpus/registry.md"],
+    controles: [{ termo: "MAX_P", arquivo: "corpus/registry.md" }, { termo: "C-013", arquivo: "corpus/registry.md" }], maxHits: 10,
+  });
+  assert.deepEqual(r.hits.filter((h) => h.termo === "MAX_P").map((h) => h.linha), [2, 3, 4]);
+  assert.deepEqual(r.hits.filter((h) => h.termo === "C-013").map((h) => h.linha), [5]);
+  assert.equal(buscarPrecedencia({ projectRoot: root, termos: ["MAX_P"], raizes: ["corpus/so-prefixo.md"] }).total_hits, 0);
+  assert.throws(() => buscarPrecedencia({
+    projectRoot: root, termos: ["MAX_P"], raizes: ["corpus/so-prefixo.md"],
+    controles: [{ termo: "MAX_P", arquivo: "corpus/so-prefixo.md" }],
+  }), /controle positivo nao reapareceu/);
+});
+
 test("OP-109: auditoria computacional nao esconde gerador ausente", () => {
   const med = fs.readFileSync(path.join(PROJECT_ROOT, "research", "evidencias", "externas", "MED-C108-razao-ate-1e6.md"), "utf8");
   const papel = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "revisor-integrador.md"), "utf8");

@@ -1,0 +1,30 @@
+{
+  "consultas": [
+    {
+      "original": "MAX_P",
+      "efetiva": "max p",
+      "code_points": [
+        "U+004D",
+        "U+0041",
+        "U+0058",
+        "U+005F",
+        "U+0050"
+      ]
+    }
+  ],
+  "raizes": [
+    "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md"
+  ],
+  "arquivos_varridos": 1,
+  "controles": [
+    {
+      "termo": "C-013",
+      "arquivo": "research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    }
+  ],
+  "hits": [],
+  "total_hits": 0,
+  "conclusao": "zero hits para as consultas declaradas; ausencia de precedente nao estabelecida"
+}
+exit 0

@@ -1,0 +1,16 @@
+== (1) inclinacao comum de z por passo de n (intercepto por k, sigma 1) ==
+b = -0.0482  ep = 0.2582  IC95 = [-0.554, 0.458]
+
+== (2) P(morte | leitura fixada) sob z_{i,k} ~ N(-delta*i, 1), 3 k x 4 n, 20000 realizacoes, mulberry32(212) ==
+delta 0.00 sigma/passo: morte em 19826/20000 = 0.9913
+delta 0.25 sigma/passo: morte em 19611/20000 = 0.9806
+delta 0.50 sigma/passo: morte em 18642/20000 = 0.9321
+delta 1.00 sigma/passo: morte em 13859/20000 = 0.6929
+delta 1.50 sigma/passo: morte em 7343/20000 = 0.3671
+
+== (3) selecao: P(max de 10 |z| independentes >= 2.102) ==
+P(|z| >= 2.102) = 0.0356; P(max de 10 >= 2.102) = 0.3037
+
+== (4) z da grade / sigma(z) do DIAG (i-b), por k crescente ==
+n = 200 (sigma 0.777): 2.405, 0.080, 1.243
+n = 1000 (sigma 0.772): -2.583, -0.031, -0.370

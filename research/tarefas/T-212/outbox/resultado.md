@@ -271,10 +271,37 @@ nao-decrescente, `abs(z)` estritamente crescente) [relato: linhas `RAMO B [...]`
   de 3) → **o criterio de morte DISPARA**;
 - as duas combinacoes informativas dao o mesmo (0 de 3).
 
-O veredito nao depende da leitura. Pelo texto do criterio: **"o ponto de T-082 era
+*(Paragrafo original da entrega, preservado como registro; a leitura dele esta corrigida pela
+errata logo abaixo.)* O veredito nao depende da leitura. Pelo texto do criterio: **"o ponto de T-082 era
 flutuacao"** — o teste computacional nao sustenta a hipotese de que o desvio do modelo de
 `p <= sqrt(nk)` cresca com `n` nesta grade. O resultado contraria a hipotese, e isso e o
 resultado.
+
+> **Errata de 2026-10-04 (reentrega apos devolucao formal, evento `000010`; parecer `RC-T-212`
+> achado 1).** O paragrafo acima excede a evidencia. O que se sustenta:
+>
+> - **o criterio de morte disparou**, como escrito (ramo B, 0 de 3 `k`), e o desfecho
+>   `falhou` por criterio de morte nao muda. "O ponto de T-082 era flutuacao" e o **rotulo**
+>   que o criterio pre-registrado da a esse desfecho, nao uma conclusao que o disparo prove;
+> - **o disparo quase nao discrimina.** Sob o nulo e sob deriva real da media de `z`, o
+>   criterio dispara quase sempre: com `z_{i,k} ~ N(-delta*i, 1)` independentes, 3 `k` x 4 `n`,
+>   20000 realizacoes, a morte pela leitura fixada ocorre com `0.9913` em `delta = 0`,
+>   `0.9321` em `delta = 0.5` e `0.6929` em `delta = 1` sigma por passo de `n` [comando:
+>   `node codigo/errata_poder.js tabelas/contagem_saida.txt`, bloco (2), saida em
+>   `tabelas/errata_poder_saida.txt`; o parecer mediu `0.9919`, `0.9313`, `0.6924` com outra
+>   ordem de sorteio, relato: `RC-T-212`]. O nulo exato da secao 5 da o mesmo quadro
+>   (`995/1000`). Logo o disparo, por si, e esperado tanto sem efeito quanto com deriva de ate
+>   ~1 sigma por passo, e nao contraria a hipotese;
+> - **o que limita a hipotese e outra medicao, fora do criterio:** a inclinacao comum de `z`
+>   por passo de `n` (intercepto por `k`, sigma 1) sobre os mesmos 12 pontos vale `-0.0482`
+>   com ep `0.2582`, IC95 `[-0.554, 0.458]` [comando: o mesmo, bloco (1)]. Ela e compativel
+>   com zero e exclui, nesta grade, deriva da media de `z` maior que ~0,5 sigma por passo [juizo: arredondamento dos extremos do IC95]; **nao
+>   tem poder** para deriva menor;
+> - **"flutuacao" nao e a unica leitura do ponto de T-082, e a rival mais barata e selecao:**
+>   o ponto entrou na tarefa por ser o que destoava entre os dez de D5; com `max |z| = 2.102`
+>   nos dez [relato: `RC-T-212`, `rival.js` bloco (1)], `P(max de 10 |z| independentes >=
+>   2.102) = 0.3037` [comando: o mesmo, bloco (3)]. Selecao sozinha explica o ponto sem efeito
+>   nenhum; a medicao nao separa "flutuacao do modelo" de "ponto escolhido por ser o extremo".
 
 ## 7. Tentativas de refutar o proprio veredito (diagnosticos, fora do criterio)
 
@@ -354,7 +381,18 @@ aqui que a medicao disparou, e a transicao terminal com `--por-criterio-de-morte
 **Rigor alcancado: R2** — medicao exata em 12 pontos pre-registrados com digest, nulo de 1000
 sementes, 120 pontos de varredura fora da grade (30 `k` x 4 `n`) e 24 pontos de sensibilidade fora da grade
 (bloco `DIAG (i)`). Nao e prova de que a heuristica vale para todo `n`; e a ausencia, nesta grade
-e nesta varredura, do desvio sistematico que a tarefa procurava.
+e nesta varredura, do desvio sistematico que a tarefa procurava. *(Frase original preservada; a
+ultima oracao esta corrigida pela errata abaixo.)*
+
+> **Errata de 2026-10-04 (reentrega apos devolucao formal, evento `000010`; parecer `RC-T-212`
+> achado 1).** "A ausencia ... do desvio sistematico" excede a evidencia. Leia-se: **nenhuma
+> deriva da media de `z` acima de ~0,5 sigma por passo de `n` [juizo: arredondamento dos extremos do IC95], nesta grade, e sem poder para
+> deriva menor** — inclinacao comum `-0.048 +- 0.258`, IC95 `[-0.554, 0.458]` [comando: `node
+> codigo/errata_poder.js tabelas/contagem_saida.txt`, bloco (1)], com a varredura (i-b) (secao
+> 7) tambem sem deriva de `<z>` com `n`. O disparo do criterio nao acrescenta a essa ausencia
+> (secao 6, errata). No paragrafo seguinte, "compativel com flutuacao do proprio modelo" vale
+> como compatibilidade, nao como explicacao escolhida: a selecao do ponto como o extremo de dez
+> (`P = 0.3037`, mesmo comando, bloco (3)) explica-o igualmente.
 
 **O que o resultado diz e o que nao diz.** Diz: o ponto `n = 50, m = 1, k = 10^6` de `T-082` e
 compativel com flutuacao do proprio modelo (`z = -2.102`; a 10% em `k`, `z` vale `0.450` e
@@ -374,6 +412,12 @@ vies da media. **Nao** diz que o modelo de `p <= sqrt(nk)` acerta a variancia, n
 - `V` e a variancia do modelo de independencia; (iii) mostra que a independencia falha em `n`
   grande, entao `z` em `n = 200, 1000` e padronizado por uma variancia que o proprio dado
   contradiz (anomalia da secao 7). Isso nao muda o sinal nem a media de `obs - E`;
+  *errata de 2026-10-04 (`RC-T-212` achado 2):* o vies tem sentido — com `sigma(z)` empirico
+  `0.777` e `0.772` em `n = 200` e `1000`, padronizar por `V` **encolhe** `abs(z)` justamente
+  onde a hipotese preve crescimento; reescalados, os `z` da grade viram `2.405, 0.080, 1.243`
+  (`n = 200`) e `-2.583, -0.031, -0.370` (`n = 1000`) [comando: `node codigo/errata_poder.js
+  tabelas/contagem_saida.txt`, bloco (4)]. O ramo B continua 0 de 3; o ramo A auxiliar deixaria
+  de disparar. Nao muda o veredito, mas o vies esconde, nao fabrica, crescimento de `abs(z)`;
 - o D5 de `T-082` difere da soma direta em `1.0000` (primo `2`, secao 4); nao altera o veredito
   desta tarefa (o ponto `n = 50` tem `abs(z) >= 2` nas duas formas), e o efeito sobre `T-082` nao
   foi medido aqui;

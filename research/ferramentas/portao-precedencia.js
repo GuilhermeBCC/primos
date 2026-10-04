@@ -66,12 +66,12 @@ function buscar({ termos, raizes, controles = [], maxHits = 200, projectRoot = P
     if (texto === null) { ignorados.push(path.relative(projectRoot, arquivo).split(path.sep).join("/")); continue; }
     for (const [i, linha] of texto.split(/\r?\n/).entries()) {
       const efetiva = normalizar(linha);
-      for (const consulta of consultas) if (efetiva.includes(consulta.efetiva)) hits.push({ termo: consulta.original, arquivo: path.relative(projectRoot, arquivo).split(path.sep).join("/"), linha: i + 1, trecho: linha.trim() });
+      for (const consulta of consultas) if (` ${efetiva} `.includes(` ${consulta.efetiva} `)) hits.push({ termo: consulta.original, arquivo: path.relative(projectRoot, arquivo).split(path.sep).join("/"), linha: i + 1, trecho: linha.trim() });
     }
   }
   const controlesResultado = controles.map(({ termo, arquivo }) => {
     const alvo = resolver(arquivo, projectRoot), texto = lerUtf8(alvo), efetiva = normalizar(termo);
-    const passou = texto !== null && texto.split(/\r?\n/).some((linha) => normalizar(linha).includes(efetiva));
+    const passou = texto !== null && texto.split(/\r?\n/).some((linha) => ` ${normalizar(linha)} `.includes(` ${efetiva} `));
     return { termo, arquivo, passou };
   });
   if (ignorados.length) { const e = new Error(`arquivos nao UTF-8 impedem negativo: ${ignorados.join(", ")}`); e.code = "ARQUIVOS_IGNORADOS"; throw e; }

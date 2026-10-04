@@ -11,7 +11,7 @@ papel: zelador
 tarefa_sha256: 981edfefcbfea74e398f25f759ee0f04cf3fba1ce57735402e206b204e50f5c0
 tarefa_contrato_sha256: 4f47fff5b0095c57a3b967d259bacf4b50187debbda71c5f84a11f993d3e23ca
 outbox: [resultado.md]
-outbox_opcional: []
+outbox_opcional: [tabelas/instalacao-diff.txt, tabelas/hits-antes-depois.md, tabelas/*.txt, propostas.md]
 ---
 
 # Plano automático de contexto — T-214
@@ -33,6 +33,12 @@ SAIDAS na outbox: resultado.md com sha256 do vivo antes e depois de cada arquivo
 NAO FACA. Nao mude `normalizar`, o teto `maxHits`, a mensagem de conclusao nem a regra de controle positivo: so as duas comparacoes. Nao troque fronteira de token por expressao regular montada com o termo sem escapar. Nao instale se o criterio de morte disparar. Nao remonte nem reentregue T-092 ou qualquer tarefa cuja prova de precedencia mude de contagem: registre oportunidade. Nao trate OP-611 nem OP-662 (outros defeitos do mesmo portao, `aceita`). Nao execute git que altere arvore ou historico. Nao promova claim, nao classifique, nao escreva em fontes-legadas/. Nao use `grep -i -F` juntos.
 
 Criterio de aceitacao: o teste novo falha contra o sha256 2d5804c6... e passa depois; `buscar --termo MAX_P` sobre o REGISTRY congelado de T-092 nao devolve mais a linha 157 e o controle C-013 passa; todos os outros hits da montagem de T-092 reaparecem, hit a hit; a suite nao perde teste; catraca e preflight PASSOU; o diff do vivo so toca os dois arquivos autorizados.
+
+Notas da montagem (agente-2, 2026-10-04T21:05Z, etapa 0; fatos com o comando):
+- `sha256sum research/ferramentas/portao-precedencia.js` = 2d5804c6c8dbe32aa1df0c0fa9d85d71999d5124aecd27644a865b408bf57e2c, igual ao medido pelo planejador-g1; `sha256sum research/testes/operacao.test.js` = 64616b31a7c89343665ce5f8de621d8c73bf172ffce477cb3c8473fa15988110; `git status --short` vazio nos dois; `ls research/ferramentas/portao-precedencia* research/testes/operacao.test*` nao lista .log.md companheiro para nenhum dos dois.
+- As consultas de precedencia de T-092 estao em research/tarefas/T-092/manifesto-montagem.md secao 4 (sed -n 186,200p): 20 consultas, 3 arquivos (REGISTRY.md, .research/RETRACTIONS.md, .research/STATE.md), controles C-013::REGISTRY.md e 0.894::REGISTRY.md, total_hits 11. O bundle de T-092 congelou so REGISTRY.md (ls -R research/tarefas/T-092/bundle/arquivos/fontes-legadas); STATE.md e RETRACTIONS.md entram aqui pelas linhas SRC-BRAIN-*, e `sha256sum` das tres fontes vivas e da copia de T-092 da os mesmos hashes que o manifesto de T-092 registrou (c11f467a..., 1abcb23d..., 662e222b...).
+- Nesta tarefa a linha generica abaixo ("Nao leia o repositorio nem escreva fora da outbox") NAO vale para research/ferramentas/portao-precedencia.js e research/testes/operacao.test.js (autorizacao expressa em tarefa.md). Ler e rodar o vivo, npm test, catraca e preflight faz parte do objeto.
+- Transcrito de research/tarefas/T-092/manifesto-montagem.md (sha256 24d873bbd6d54bf9cee20aff1112e3146def95cc1f1cbbda901a19b729291e3f, T-092 concluida; sed -n 189,200p), porque o arquivo nao resolve pelo manifesto de propriedade e nao pode entrar em Arquivos: consultas = 0.083951, 0,083951, 0.084428, 0,084428, 6590, 56109, 664579, 78498, compute_ap_fast, compute_ap, divergencia_ap, divap, m2_ec_detrended, MAX_P, cornacchia, eisenstein, C-013, theta_EC, 0.894, 0,894; raizes = fontes-legadas/brain/REGISTRY.md, fontes-legadas/brain/.research/RETRACTIONS.md, fontes-legadas/brain/.research/STATE.md; controles = C-013::REGISTRY.md e 0.894::REGISTRY.md; hits registrados (total_hits 11) = C-013 em REGISTRY.md:21, :22, :101; eisenstein em :21, :23, :108; theta_EC em :101; 0.894 em :101; 0,894 em :101; cornacchia em :104; MAX_P em :157.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
@@ -77,11 +83,38 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.papel.montador-contexto.v1 | research/governanca/papeis/aposentados/montador-contexto.md | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| research.ferramentas.portao-precedencia | research/ferramentas/portao-precedencia.js | 2d5804c6c8dbe32aa1df0c0fa9d85d71999d5124aecd27644a865b408bf57e2c | objeto do conserto (vivo antes) |  |
+| research.testes.operacao | research/testes/operacao.test.js | 64616b31a7c89343665ce5f8de621d8c73bf172ffce477cb3c8473fa15988110 | suite onde entra o teste novo (vivo antes) |  |
+| OP-804 | research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text.md | ae0cb8e45ec5d3c37f5383ab74b6799338b6f61000418b9d6ca180e5c8f222de | origem do defeito e criterio de morte |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-092/manifesto-montagem.md | entidade fora do manifesto de propriedade (build: propriedade nao resolvida); a lista de consultas, raizes, controles e hits da secao 4 esta transcrita nas Notas da montagem com o sha256 do arquivo |
+| lib/legado.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/despertar.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/evidencia.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/extrair-declaracao-js.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/historico.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/labs.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/lease.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/montar-contexto.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/oportunidades.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/painel/quadro.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/papeis.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/planejar.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/preparar-linhagem.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/projetar.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/propor.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/propriedade.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/recertificar.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/retrospectiva.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/revisao-critica.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/tarefas.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/validar.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/ferramentas/zeladoria.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
+| research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js | dependencia estatica de research/testes/operacao.test.js; a suite roda contra o vivo (autorizacao expressa em tarefa.md), e o teste novo exercita so portao-precedencia.js, que esta em Arquivos |
 
 ## Referencias nao resolvidas
 

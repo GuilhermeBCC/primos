@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-212
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha (o ponto de T-082 era flutuacao) se o desvio padronizado ficar abaixo de 2 em modulo em todos os pontos medidos, ou se nao houver tendencia monotona com n em pelo menos dois dos tres valores de k
 criado_em: 2026-10-02T22:36:23.888Z
-atualizado_em: 2026-10-04T21:06:58.184Z
+atualizado_em: 2026-10-04T21:13:11.464Z
 ---
 
 # T-212 — medir se a heuristica de independencia das posicoes baixas em p <= sqrt(nk) falha quando n cresce

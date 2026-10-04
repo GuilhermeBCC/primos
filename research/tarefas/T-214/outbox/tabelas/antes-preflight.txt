@@ -1,0 +1,10 @@
+
+> primos@1.0.0 research:preflight
+> npm run research:validate
+
+
+> primos@1.0.0 research:validate
+> node research/ferramentas/validar.js
+
+[RESEARCH] PASSOU: 7049 documentos, 7049 IDs
+exit 0

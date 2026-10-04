@@ -13,6 +13,7 @@ GROUND TRUTH DOS PARSERS: 19 de 19 controles sinteticos conferem
 [1] lista ordenada dos destinos validada: sha256 = 7249b38984bca72232bb51deaa27dd942972d5aed30473f0c1d077840fcebe8b; no controle 3c7686f1: 374 destinos, lista IDENTICA
 [1] vocabulario congelado: 71 valores de tipo_documento (documentos.md), 38 valores de tipo_enunciado (enunciados.md)
 [1] tabela A6: 8 linhas; 8 com origem em documentos.md e imagem em enunciados.md
+[1] scanner congelado para a secao [10]: sha256 (LF) de bundle/arquivos/research/ferramentas/preparar-linhagem.js = acad415ee8819cca06c790afff040e50973768bc1a66d57c2bc8002dae4adf82
 [2] blobs lidos no commit pinado: 374 de 374; ausentes: 0; soma de bytes: 3687159; maior blob: 203633
 [2] linhas declaradas por documento (antes do bloco): zero=0, uma=374, mais de uma=0; linhas 'o original declara' DENTRO do bloco: 0
 [2] documentos com o bloco "Classificacao proposta" (regex /^> \*\*Classifica..o proposta/): 374 de 374; no controle: 0
@@ -315,6 +316,70 @@ GROUND TRUTH DOS PARSERS: 19 de 19 controles sinteticos conferem
 [8]   F7 classe=nada e proxy_linhas=0: 101  (27,0 %)
 [8]   soma das faixas: 374
 
+[10] MEDICAO EXPLORATORIA, NAO PRE-REGISTRADA (definida depois de ver [7p]): o scanner congelado de hoje, rodado sobre o corpo verbatim, reescreveria a linha declarada?
+[10]   linha que o scanner de hoje produziria == linha gravada no cabecalho: 225 de 374; diferente: 149
+[10]   cabecalho da classe nada em que o scanner de hoje acha >=1 declaracao no corpo: 56 de 248
+[10]   cabecalho nao nulo em que o scanner de hoje nao acha nada: 0
+[10]   matriz classe do cabecalho gravado (linhas) x classe da linha que o scanner de hoje produziria (colunas: nada, so_status, so_rigor, ambos, outra_forma)
+[10]     nada          192    9   19   27    1
+[10]     so_status       0   73    0   29    0
+[10]     so_rigor        0    0    2    0    0
+[10]     ambos           0    0    0   11    0
+[10]     outra_forma     0    0    0    0   11
+[10]   classes sob o scanner de hoje: nada=192, so_status=82, so_rigor=21, ambos=67, outra_forma=12
+[10]   eixos sob o scanner de hoje: rigor literal=88 (estrito 75); E_LISTA=30; E_MAPEIA=0; E_AMPLO=149; tipo=11 (o eixo tipo nao depende do scanner)
+[10]   pares e conjuncoes sob o scanner de hoje: rigor&E_LISTA=8; rigor&E_AMPLO=67; rigor&tipo=1; E_LISTA&tipo=0; rigor&E_MAPEIA&tipo=0; rigor&E_LISTA&tipo=0
+[10]   na amostra de 25: linha diferente da gravada: 9; classe nada com declaracao achada hoje: 3; rigor literal sob o scanner de hoje: 6
+[10]   extrato: documentos de cabecalho nada com token R0-R4 na linha que o scanner de hoje produziria
+        research/linhagens/ccl/CCL-c34-folds-alternativos-oos-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental promissor."* · *"Nivel de Rigor: R2."*
+        research/linhagens/ccl/CCL-c35-reproducao-200m-blocos-paridade-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental validado no escopo operacional restrito."* · *"Nivel de Rigor: R3 restrito para a afirmacao operacional: em `N=100M` e `N=200M`, com `alpha = 0.50`, `lambda = 20` e folds de bloco/paridad
+        research/linhagens/ccl/CCL-c37-degradacao-janelas-posteriores-200m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental promissor forte."* · *"Nivel de Rigor: R2 forte."*
+        research/linhagens/ccl/CCL-c38-treino-fixo-vs-deslizante-200m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental promissor forte."* · *"Nivel de Rigor: R2 forte."*
+        research/linhagens/ccl/CCL-c39-decomposicao-prior-contadores-200m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental promissor forte."* · *"Nivel de Rigor: R2 forte."*
+        research/linhagens/ccl/CCL-c40-horizonte-memoria-temporal-200m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental promissor forte."* · *"Nivel de Rigor: R2 forte."*
+        research/linhagens/ccl/CCL-c41-horizonte-5-10-300m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental promissor forte."* · *"Nivel de Rigor: R2 forte."*
+        research/linhagens/ccl/CCL-c42-sensibilidade-alpha-5-10-300m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado experimental: regra sensivel a `alpha`."* · *"Nivel de Rigor: R2."*
+        research/linhagens/ccl/CCL-c43-mapa-transicao-alpha-300m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado Experimental"* · *"Nivel de Rigor: R2"*
+        research/linhagens/ccl/CCL-c44-c46-lote1-fronteira-alpha-300m-2026-05-13.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado Experimental"* · *"Nivel de Rigor: R2"*
+        research/linhagens/ccl/CCL-c50-controle-negativo-mask8-300m-2026-05-14.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado Experimental"* · *"Nivel de Rigor: R2 para o controle negativo da informacao de `mask8`; R1/R2 para a leitura da fronteira 5 vs 10, pois a avaliacao supervisionada usou amostra estratificada."*
+        research/linhagens/ccl/CCL-c55-ponte-iexcesso-t8-t9-2026-05-14.md :: tipo=avaliacao.relatorio_validacao :: *"Status: Resultado Experimental / Ponte Teorica Operacional"* · *"Nivel de Rigor: R2. A ponte e formal nas definicoes, mas os valores numericos herdam a limitacao amostrada de C50."*
+        research/linhagens/ccl/CCL-c56-informacao-operacional-controlada-v1-2026-05-1.md :: tipo=investigacao.proposta :: *"Status: Proposicao formal para a metrica operacional; resultado experimental para `mask8`."* · *"Nivel de Rigor: R3 para as identidades algebricas da definicao."*
+        research/linhagens/ccl/CCL-c72-consolidado-full-data-agregado-2026-05-14.md :: tipo=sintese.relatorio_final :: *"Status: Atualizacao de C61/C59 apos C71."* · *"Nivel de Rigor: R3 parcial restrito com controle full-data agregado."*
+        research/linhagens/ccl/CCL-c73-controle-prior-gap-bin-200m-alpha0675-2026-05-.md :: tipo=avaliacao.relatorio_validacao :: *"Status: C73_CONTROLE_PRIOR_GAP_BIN_200M_ALPHA0675_OK"* · *"Nivel de Rigor: R2 forte para uma celula full-data (`N=200M`, `alpha=0.675`)."*
+        research/linhagens/ccl/CCL-c74-controle-prior-gap-bin-300m-alpha0675-2026-05-.md :: tipo=avaliacao.relatorio_validacao :: *"Status: C74_CONTROLE_PRIOR_GAP_BIN_300M_ALPHA0675_OK"* · *"Nivel de Rigor: R2 forte para uma celula full-data (`N=300M`, `alpha=0.675`)."*
+        research/linhagens/ccl/CCL-h1-dependencia-nao-linear-gaps.md :: tipo=investigacao.hipoteses :: *"Status: Resultado Experimental (R1)"* · *"Nível de Rigor: R1 → candidato a R2"*
+        research/linhagens/ccl/CCL-resultado-100k-zeros.md :: tipo=avaliacao.relatorio_validacao :: *"Nível: R3"*
+        research/linhagens/ccl/CCL-resultado-hardy-littlewood.md :: tipo=avaliacao.relatorio_validacao :: *"Nível: R2-R3"*
+        research/linhagens/ccl/CCL-resultado-number-variance.md :: tipo=avaliacao.veredito :: *"Nível: R2-R3"*
+        research/linhagens/ccl/CCL-resultado-reconstrucao-theta.md :: tipo=avaliacao.relatorio_validacao :: *"Nível: R3"*
+        research/linhagens/ccl/CCL-resultado-zeros-riemann.md :: tipo=avaliacao.relatorio_validacao :: *"Nível: R3"*
+        research/linhagens/ccl/CCL-resultado-zeros-s2-modulacao.md :: tipo=avaliacao.relatorio_validacao :: *"Nível: R2"*
+        research/linhagens/ccl/CCL-teorema-refinamento-assinatura-t10-v1.md :: tipo=formal.prova :: *"Status: Teorema formal para a desigualdade de informacao; resultado experimental para a magnitude do ganho."* · *"Nivel de Rigor: R3 para a desigualdade formal."*
+        research/linhagens/ipr/IPR-h5b-null-grau-preservado-beta.md :: tipo=investigacao.hipoteses :: *"Status: ~~Hipótese (predição falseável registrada ANTES do experimento — §33)~~ **REFUTADA (2026-07-17), com reversão de sinal** — ver desfecho no fim deste arquivo"* · *"Nível de Rigor: R1 (teste exploratório com cont
+        research/linhagens/ipr/IPR-h5c-pressao-exclusao-colapso-beta.md :: tipo=investigacao.hipoteses :: *"Status: ~~Hipótese (predição registrada ANTES do experimento — §33)~~ **INCONCLUSIVA pelo critério pré-registrado (2026-07-17)** — mas os dados revelaram um"* · *"Nível de Rigor: R1 (medição exploratória multi-escala c
+        research/linhagens/ipr/IPR-h5d-deficit-limite-pontual-beta.md :: tipo=investigacao.hipoteses :: *"Status: ~~Hipótese (predição registrada ANTES do experimento — §33)~~ **REFUTADA a via analítica (2026-07-17):** ambos os formulários de configuration model"* · *"Nível de Rigor: R1 (derivação analítica + validação con
+        research/linhagens/ipr/IPR-h5e-beta-model-core-beta.md :: tipo=investigacao.hipoteses :: *"Status: ~~Hipótese (predição registrada ANTES do experimento — §33)~~ **CONFIRMADA (2026-07-17) — R2.** Todos os gates pré-registrados satisfeitos; ver desfecho"* · *"Nível de Rigor: R1 (semi-analítico determinístico +
+        research/linhagens/ipr/IPR-h5f-colapso-grafonico-beta.md :: tipo=investigacao.hipoteses :: *"Status: ~~Hipótese (predição registrada ANTES do experimento — §33)~~ **CONFIRMADA (2026-07-17) — R1.** Colapso forte na mediana; δ_∞(3) reduz a integral 1D em"* · *"Nível de Rigor: R1 (teste de colapso + integral-limi
+        research/linhagens/ipr/IPR-h5g-paley-discriminante-beta.md :: tipo=investigacao.hipoteses :: *"Status: ~~Hipótese (predição registrada ANTES do experimento — §33)~~ **CONFIRMADA (2026-07-17) — R1 forte.** δ_Paley = 1.0000 (4 casas) para q≥53; contraste"* · *"Nível de Rigor: R1 (transferência de frente §15; conta
+        research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md :: tipo=avaliacao.auditoria :: *"Status: Compilado crítico de resultados, programas e auditorias."* · *"Nível de Rigor: R2/R3 por síntese documental. Este arquivo não introduz uma nova prova nem executa novo experimento; ele organiza evidências já reg
+        research/linhagens/psq/PSQ-r3-motor-cm-e-zeros-secp256k1.md :: tipo=avaliacao.reproducao_independente :: *"Status: Teorema (Validação Computacional Independente de Ground Truth)"* · *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-caminho-hibrido.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-cancelamento-full-dft.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-ck-k11-estabilidade.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3-R4"*
+        research/linhagens/psq/PSQ-resultado-conexao-teoria.md :: tipo=sintese.nota_tecnica :: *"Nível de Rigor: R4"*
+        research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-interferencia-destrutiva.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-large-sieve-granville.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-perspectivas-novas.md :: tipo=estudo.relatorio :: *"Nível de rigor: R1 (exploratório)"*
+        research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md :: tipo=formal.prova :: *"Nível de Rigor: R4 (PROVA FORMAL)"*
+        research/linhagens/psq/PSQ-resultado-quarto-momento-clt.md :: tipo=formal.prova :: *"Nível de Rigor: R4 (PROVA FORMAL)"*
+        research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-resultado-vaughan-decomp.md :: tipo=estudo.relatorio :: *"Nível de Rigor: R3"*
+        research/linhagens/psq/PSQ-zeros-le-hipotese.md :: tipo=investigacao.hipoteses :: *"Status: Hipótese"* · *"Nível de Rigor: R1 — Teste exploratório"*
+[10]   extrato: documentos que passariam em rigor literal E em tipo sob o scanner de hoje
+        research/linhagens/ccl/CCL-resultado-number-variance.md :: avaliacao.veredito -> veredito :: *"Nível: R2-R3"*
+
 [9] gravados: tabelas/censo-374.csv (374 linhas de dados), tabelas/amostra-25.csv (25 linhas de dados), tabelas/censo-saida.txt (esta saida)
-[9] sha256 (LF) censo-374.csv: 3c57567311287523e14a51b901b5b443ad5b42d0a8813015dfb25363babe5fb0
+[9] sha256 (LF) censo-374.csv: 528a5976013998f8ede98b78fe0ba472e0c0ff421938ef021e4a9121720920eb
 [9] sha256 (LF) amostra-25.csv: c384ccf60bceb659b9356fbfa3f86d20210eb87b9930eee7ecd839fc66bd224d

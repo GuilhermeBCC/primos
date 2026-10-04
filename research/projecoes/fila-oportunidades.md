@@ -12,7 +12,7 @@ atualizado_em: 2026-10-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 815.
+Total: 816.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,6 +28,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-815 | `pesquisa` | aberta | — | T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-]] |
 | OP-816 | `defeito` | aberta | — | T-082, parecer de merito de agente-4 | 2026-10-02 | [[research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re]] |
 | OP-817 | `registro` | aberta | — | T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02) | 2026-10-02 | [[research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au]] |
+| OP-818 | `defeito` | aberta | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
 
 ## Aceitas
 
@@ -273,7 +274,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 | OP-804 | `defeito` | em_tarefa | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
 | OP-805 | `pesquisa` | em_tarefa | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
-| OP-813 | `defeito` | em_tarefa | — | T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576) | 2026-10-02 | [[research/oportunidades/OP-813-t-089-e-t-104-nao-destravam-por-reescopo-do-diretor-o-contra]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -859,4 +859,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-792 | `defeito` | encerrada | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
 | OP-798 | `defeito` | encerrada | — | T-066 (rodada 3, agente-4, transicao para resultado_entregue) | 2026-09-25 | [[research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad]] |
 | OP-803 | `defeito` | encerrada | — | T-119 (proposta 4 de outbox/propostas.md, executor agente-4, confirmada por agente-2 em 2026-10-01) | 2026-10-01 | [[research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-]] |
+| OP-813 | `defeito` | encerrada | — | T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576) | 2026-10-02 | [[research/oportunidades/OP-813-t-089-e-t-104-nao-destravam-por-reescopo-do-diretor-o-contra]] |
 

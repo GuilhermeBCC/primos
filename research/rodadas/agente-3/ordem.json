@@ -1,39 +1,27 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-02T22:48:37.957Z",
-  "token": "c944d650-d176-4e14-8776-a7e1e722a364",
+  "servida_em": "2026-10-02T22:59:05.761Z",
+  "token": "943c5ede-0402-42dc-8798-889155b3e476",
   "ordem": {
-    "tarefa": "T-211",
-    "titulo": "OP-813: extrair m2_ec_logdetrend.cpp do blob git para a outbox e medir se montar-contexto.js build o congela de la",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-211",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
-    "ator": "agente-3",
-    "oportunidades": [
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-814",
-        "arquivo": "research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q.md",
-        "titulo": "anotar em RES-T-080 secao 3.3 e na pergunta viva de OP-276 que a quase-uniformidade do excesso entre os quatro pares de T-080 e da faixa de m/n amostrada (0,3 a 0,5): T-082 secao 8 e blocos RAMO 2 e EXTRAS de outbox/tabelas/contagem_saida.txt medem excesso varias vezes maior para m/n pequeno no mesmo nk; so cabe depois do parecer de merito de T-082, nada promovido",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-815",
-        "arquivo": "research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-.md",
-        "titulo": "busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-817",
-        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
-        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "Z-091",
+        "alvo": "research/governanca/papeis/curador.md",
+        "arquivo": "research/zeladoria/Z-091-research-governanca-papeis-curador-md-proibe-o-curador-de-co.md"
       }
     ],
-    "lease_veredito_token": "e1852f65-a88b-4e52-a651-b9af4cb16bb5",
-    "lease_veredito_expira_em": "2026-10-02T23:48:37.953Z"
+    "ator": "agente-3",
+    "lease_zeladoria_token": "15e9589d-9f1c-4ab1-851f-2a7be41e60e1",
+    "lease_zeladoria_expira_em": "2026-10-02T23:59:05.758Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 15e9589d-9f1c-4ab1-851f-2a7be41e60e1"
   },
   "recusadas": []
 }

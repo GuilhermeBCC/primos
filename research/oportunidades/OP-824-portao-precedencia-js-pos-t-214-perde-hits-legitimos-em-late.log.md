@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late.md
+criado_em: 2026-10-04
+atualizado_em: 2026-10-04
+---
+
+# Histórico — OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-04 | sistema | T-214 (parecer de merito de agente-1) | criacao | achado em T-214 (parecer de merito de agente-1): portao-precedencia.js pos-T-214 perde hits legitimos em LaTeX colado: normalizar remove a barra de comando LaTeX sem inserir espaco (k\ln k vira 'kln k', b\zeta_3 'bzeta 3', \Omega\left 'omegaleft'), e a fronteira de token nao casa mais; medido por agente-1 comparando a versao 2d5804c6 com o vivo 107a90fe: 'ln' em fontes-legadas/brain/REGISTRY.md 14 -> 12 hits (linhas 156, 157), 'zeta' em labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md 15 -> 11, 'omega' em brain/shared/teorias/duas_forcas_padrao_N.md 2 -> 1 (linha 382); conserto natural e em normalizar (trocar a barra por espaco), que T-214 proibia tocar | 964df4dc7319 |
+| 2 | 2026-10-04 | revisor-critico | T-214 | extensao | corpo preenchido por agente-1 (revisor-critico de T-214): oportunidade, por que vale, custo, criterio de morte e busca de duplicata, a partir da comparacao das versoes 2d5804c6 e 107a90fe do portao | 01274701c699 |

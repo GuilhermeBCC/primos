@@ -105,4 +105,27 @@ de data. A entrega nao a exclui: ela a **mede e a confirma** (resultado §5; `63
 334/334 e acha 0 dos 49 alvos; `82ba968f` 35/35 e 0 dos 7). Isso nao derruba a hipotese da
 OP-819, que e sobre o que a linha gravada afirma frente ao corpo, nao sobre a causa; a leitura
 dos corpos (e minha conferencia de 3 deles) mostra que a afirmacao de ausencia gravada e falsa.
-Segunda rival: os "achados" do scanner viv
+Segunda rival: os "achados" do scanner vivo serem falso positivo em massa — excluida pela
+leitura exaustiva dos 56 (1 falso positivo) e pelos 3 de 3 que conferi.
+
+## O que não caiu
+
+- Os numeros centrais, reproduzidos por comando e com diff identico.
+- O ramo (1) do criterio de morte nao dispara; o ramo (2) nao dispara (55 REAL, 49 no recorte
+  estrito; 3 omissoes reais conferidas por mim de forma independente).
+- A atribuicao da divergencia a versao do scanner.
+- Pergunta 9: a unica afirmacao de ausencia relevante ("propriedade.md nao nomeia autoridade sobre
+  research/linhagens/") e sobre fonte congelada no bundle e e declarada como lacuna; nao achei, por
+  `grep -n -i "autorid" bundle/arquivos/research/migracao/propriedade.md`, linha que a contradiga.
+- Pergunta 10: as exclusoes de `bundle/prova-contexto.md` sao o proprio corpus (lido inteiro por
+  objeto git, nao amostrado), T-142/OP-820 (outro objeto) e tabelas/amostra de T-133 (a entrega
+  regenera a sua). Nenhuma mediria a mesma coisa por outro caminho de modo a mudar a conclusao;
+  `Referencias nao resolvidas` esta vazia.
+
+## Oportunidades
+
+- Z-093 (defeitos do `transcrever` vivo) e Z-094 (proveniencia das 5 linhas de `006e821b`),
+  criadas nesta rodada a partir das propostas 2 e 3 da entrega; o roteador as mandou para a
+  zeladoria por nomearem ferramenta do fluxo.
+- A decisao sobre regenerar, anotar ou deixar a linha das linhagens segue com a OP-819 e o
+  planejador; a proposta 1 foi recusada, nao a pergunta.

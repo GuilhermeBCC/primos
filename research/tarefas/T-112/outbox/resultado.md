@@ -764,6 +764,7 @@ checkout. Convencao declarada ao lado de cada valor, e nao suposta.
 | `outbox/codigo/errata-r2.js` | 17.942 | `658e019547e79f95549d5d026d29387843b2c4b4a2e014848296ed13125570b5` |
 | `outbox/codigo/errata-r3.js` | 11.474 | `77d76ca54ff2310d9a2d3922205ef332e7e9a5e89bb383099f86d9c874f409e9` |
 | `outbox/codigo/errata-r4.js` | 13.088 | `821f12d1f8a8877e8f8f5d1b5a35b0749c842d1373a22af6d61375531d265cd5` |
+| `outbox/codigo/errata-r5.js` | secao 17 | acrescentado na r5; bytes e `sha256` (LF) publicados na secao 17, que e onde a volta que o criou e conferida |
 
 **Os quatro artefatos anteriores NAO foram editados na volta r4, e os digests acima sao os mesmos
 publicados na r3.** Reconferi os quatro sobre os bytes `LF` antes de reentregar
@@ -1351,3 +1352,259 @@ incerteza.
 nenhuma.** Nao mexi na faixa congelada *(nota da r5: falso para a linha 10; secao 17, defeito
 2)*, nao editei `replay.js`, `invariancia-forma.js`,
 `errata-r2.js` nem `errata-r3.js`, e nao escrevi uma linha fora da `outbox/`.
+
+## 17. Errata r5 — 2026-10-05, escrita FORA da faixa congelada
+
+Esta secao existe porque `RC-T-112-r4` (`agente-2`, `bloqueante`) foi fechado em 2026-09-09 **por
+roteamento, e nao por conserto** — a entrada 3 do historico do parecer diz isso com essas letras —,
+com os dois achados transferidos para `OP-676` e `OP-677` (as duas `aceita`). O `diretor`
+(`agente-1`, evento `000031`) reabriu a tarefa por reescopo do conserto e fixou o que esta volta
+entrega: reescrever as duas afirmacoes de ausencia, varrer a **classe** por vocabulario, tratar a
+faixa congelada, **sem** refazer o experimento e **sem** mudar o veredito.
+
+**Quem escreve.** O executor desta volta e `agente-4`, que tambem remontou o bundle em 2026-10-05
+(etapa 0). As voltas r1 a r4 foram executadas e montadas por `agente-1`. Nao herdo autoria de
+nada: o experimento, a hipotese e a pergunta sao de Guilherme Farias Lima, e o texto das secoes
+0 a 16 e de quem o escreveu em cada volta.
+
+**Reconferido antes de editar** (papel, secao 9.1), e nada daqui foi herdado sem comando:
+
+- `sha256sum outbox/resultado.md` antes da primeira edicao: `0d2200ff...c435`, o mesmo julgado em
+  `RC-T-112-r4` e o mesmo da copia congelada no bundle remontado — `errata-r5.js` etapa 1
+  reconfere a copia a cada execucao;
+- as duas frases do achado 1 estavam nas linhas **210** e **643** da r4: medido na montagem por
+  `grep -nE 'nunca foi publicada|primeira publicacao'`, e reproduzido por `errata-r5.js` etapa 2
+  como **controle positivo** sobre a copia r4 do bundle;
+- `node outbox/codigo/invariancia-forma.js`, contra o bundle remontado: quatro digests de entrada
+  `bate: true`, `ground_truth_passou: true`, `media_reproduz_RES_T_107_secao_3_2: true`, e o
+  veredito `[7,5,6,4,3,2,1]` contra `[5,4,1,2,7,6,3]`, `dispara: false`, `quantos_mudaram: 7`.
+
+### Defeito 1 — duas afirmacoes de ausencia universais sobreviveram a r4 (`RC-T-112-r4` achado 1; `OP-676`)
+
+**O que a r4 dizia**, citado para nao ser apagado:
+
+- secao 2.2, item 2 (linhas 209-213 da r4): *"e ainda assim `P25` e `P75` da forma mediana
+  continuam sem testemunha externa, porque a serie de `mediana_recente_horas` por instante
+  **nunca foi publicada em fonte nenhuma** — e exatamente a limitacao de `RES-T-107` secao 8 que
+  criou esta tarefa. Esta entrega e a primeira publicacao dessa serie (secao 3.1), e por isso o
+  proximo a medi-la tera testemunha que eu nao tive."*;
+- secao 10, item 3 (linhas 642-643 da r4): *"Esta entrega e a primeira publicacao da serie; o
+  proximo a medi-la tera contra o que conferir, eu nao tive;"*.
+
+**Por que caem.** As duas quantificam sobre todas as fontes, e um contraexemplo basta:
+`research/tarefas/T-105/outbox/tabelas/medicao.txt` (congelado no bundle; T-105 `concluida`)
+publica a coluna `rec2d mediana` na secao 5.4 (17 pares ponto/estado) e na secao 5.5 (estado
+`criada` nos oito pontos de `RES-T-047`: `8.5 / 8.5 / 48.4 / 43.3 / 30.9 / 28.9 / 16.5 / 6.9`), e
+`varredura-estados.js` linha 524 (congelado) imprime ali `j.mediana_recente_horas` com
+`j = c.janela[W]`. E outra grade, um `W` so (`2d`) e outro tratamento — o que derruba a frase
+universal e **nao** derruba a restrita. A atribuicao tambem nao sustentava a versao forte: o que
+`RES-T-107` secao 8 mede e uma limitacao sobre **uma** fonte (`RES-T-106` secao 8.2).
+
+**O que ficou.** Reescrevi em vez de so retirar, porque a secao 2.2 precisa dizer qual e o limite
+da evidencia. As duas frases novas afirmam so o que a entrega controla: os quartis *"continuam sem
+testemunha externa **nesta entrega**: nenhuma das tres conferencias os toca"* — verdadeiro por
+construcao, porque GT1, GT2 e GT3 estao definidos na secao 2.1 —, e nomeiam `RES-T-105` pelo que
+ele publica e pelo que nao serve aqui. **Nao afirmo ausencia sobre fonte nenhuma**: nem sobre o
+repositorio, nem sobre o bundle. A troca que `RC-T-112-r4` sugeria para a 2.2 (*"nenhuma fonte do
+bundle publica a serie ... sobre a grade primaria para os sete `W`"*) **ficou falsa com a
+remontagem**: o bundle de 2026-10-05 congela a copia r4 desta entrega, que publica exatamente essa
+serie na secao 3.1. Divirjo do texto sugerido por isso, e nao do achado.
+
+**No mesmo paragrafo, dois achados abertos que a r4 nao alcancou.** A secao 2.2 dizia que GT3
+*"fixa o `min` e o `max` de cada serie e nada mais"* e que, com GT1, ficavam *"pinados quatro
+funcionais do mesmo objeto"*, fechando em *"quatro funcionais pinados de fora"*. `RC-T-112-r2`
+achado 4 mede (multiplicando a serie por constante, GT3 continua `7/7`) que GT3 pina **uma razao**;
+`RC-T-112` achado 5 mede que, com `min` no piso, os dois lados de GT3 sao saidas arredondadas do
+mesmo `replay.js`. O texto novo diz **tres** restricoes externas, uma delas razao, e qualifica o
+regime de piso. Declaro alcancados esses dois achados **neste lugar**; o julgamento e do
+`revisor-critico`, e os demais achados de `RC-T-112`, `RC-T-112-r2` e `RC-T-112-r3` nao foram
+retrabalhados nesta volta.
+
+**Os marcadores da r4 que afirmavam a classe varrida.** A secao 8 dizia que *"o ineditismo deixa de
+ser afirmado"*; recebeu nota datada de que a oracao era falsa quando escrita. A secao 9 item 5 fica
+como esta, porque era verdadeira (declarava incerteza), e recebeu nota sobre o bundle novo.
+
+**A classe, e nao as coordenadas — o que `errata-r5.js` etapa 2 mede.** O instrumento da r4 contava
+tres frases nomeadas e fechava `10/10`; o desta volta varre o **arquivo inteiro** com o regex
+impresso na saida (13 alternativas: as nove do vocabulario minimo das Instrucoes, mais
+`sem precedente`, `nao existe`, `sem testemunha` e `ausen`) e **nao produz placar sobre lista
+nomeada**. O que ele confere e uma bijecao: toda ocorrencia do arquivo tem uma linha na tabela
+*Disposicao por ocorrencia*, no fim desta secao, com um de cinco rotulos, e toda linha da tabela
+aponta para uma ocorrencia real. A tabela nao contem o vocabulario, para nao se cobrir a si mesma.
+Dois controles positivos: na copia r4, a varredura tem de acusar as linhas 210 e 643; na entrega
+atual, os fragmentos `nunca foi publicada` e `primeira publicacao` tem de aparecer citados nesta
+secao e em nenhuma outra. A contagem de ocorrencias e impressa a cada execucao.
+
+**O que este instrumento NAO alcanca, e digo antes que o revisor diga.** Afirmacao de ausencia
+escrita sem nenhuma das 13 alternativas — *"zero"*, *"nao aparece"*, *"nao ha"*, *"sem fonte"* —
+escapa da varredura. Nao alarguei para `zero` e `nao ha` porque o arquivo os usa em dezenas de
+medicoes e incertezas declaradas, e a tabela viraria inventario do documento em vez de controle.
+O que a bijecao garante e mais estreito e verificavel: **nenhuma ocorrencia do vocabulario
+declarado esta sem leitura escrita**. A disposicao de cada linha e juizo meu, e e ali que o
+revisor deve atacar.
+
+### Defeito 2 — a faixa congelada mudou de `sha256` e a r4 atestou que nao (`RC-T-112-r4` achado 2; `OP-677`)
+
+**O que a r4 dizia**, citado: *"A faixa congelada continua intocada nos bytes originais, como desde
+a r2 — a primeira linha que esta volta altera e a **220**, e a faixa termina na 147."*, e, no
+alcance, *"Nao mexi na faixa congelada"*. As duas receberam nota datada no lugar.
+
+**Medido**, pela receita da secao 1.7 (do byte 0 ate o fim da linha que comeca com
+`Nada acima desta linha foi alterado`, normalizado para `LF`):
+
+| volta | fonte do numero | bytes | `sha256` da faixa | `sha256` da faixa sem a linha `^atualizado_em:` |
+|---|---|--:|---|---|
+| r1, r2, r3 | Instrucoes do bundle, item 4 (`git show` nos commits `2dea3720`, `66c15285`, `ee212397`) | 9.016 | `17fdc654...940b` | `e1ba441d...f4e7` |
+| r4 | `errata-r5.js` etapa 1 sobre a copia congelada | 9.016 | `0faf90fd...92a7` | `e1ba441d...f4e7` |
+| r5 (esta) | `errata-r5.js` etapa 1 sobre a entrega | 9.016 | `17a410f2770eac074838c5334b18bd889b8f2db5149dd7fc2edccc78142fe5dc` | `e1ba441d5a161d240d353a53b00a26a4038598bdeba3bbd62d317a3ee8cff4e7` |
+
+A linha da faixa que difere entre r4 e r5 e **uma**, a **10**: `atualizado_em: 2026-09-08` ->
+`2026-10-05` (`errata-r5.js` etapa 1 a lista e confere que e a unica).
+
+**Declarei, e nao restaurei.** Restaurar `atualizado_em` para `2026-09-07` devolveria o `17fdc654`
+ao custo de gravar um metadado falso no front matter; e a receita da secao 1.7 e pre-registro e nao
+se reescreve. O que sustenta *"o texto do pre-registro nao mudou desde a r1"* passa a ser a quinta
+coluna — a faixa sem a linha de metadado —, **identica nas cinco versoes** e recomputavel do bundle
+para r4 e r5. E controle complementar declarado agora, e nao pino pre-registrado: ele nao recupera
+o lastro criptografico que a secao 14 retratou, e a ordem "escrevi antes de medir" continua
+sustentada so pelo ledger e pela palavra de quem escreveu, como a secao 8 ja concede. A guarda
+que meca isto entre voltas e o objeto de `OP-677`, e nao desta tarefa.
+
+### Defeito 3 — o bundle remontado repete a linha que remete a uma varredura de precedencia que nao esta nele (meu, etapa 0)
+
+`node outbox/codigo/errata-r4.js`, etapa 3, contra o bundle de 2026-10-05: *"secao que PUBLICA
+resultado de precedencia: NENHUMA"*, e a linha que aponta para uma e a de `fontes-legadas/` em
+`Exclusoes`, escrita por mim. A varredura de 2026-09-07 esta numa secao `## Portao de precedencia`
+do `manifesto-montagem.md`, que eu sei por ter remontado a partir dele, e essa secao nao chega ao
+bundle — so `## Instrucoes`, `## Arquivos`, `## Exclusoes` e `## Referencias nao resolvidas` sao
+transportados. E a mesma anatomia que a secao 16 registrou contra a montagem de 2026-09-07, agora
+cometida por mim, e nao a uso para diminuir nada. Nao muda o texto da entrega: a secao 9 item 5 ja
+declara incerteza e nao afirma precedencia. Proponho a oportunidade em `outbox/propostas.md`.
+
+### Efeito da remontagem sobre a reproducao das erratas anteriores
+
+O bundle mudou; os scripts das r2, r3 e r4 **nao** mudaram (digests `LF` da secao 13 reconferidos
+nesta volta por `tr -d '\r' | sha256sum`: os cinco batem). Rodados contra o bundle novo:
+
+- `errata-r2.js`: autoconferencia `7/7`, sem mudanca;
+- `errata-r3.js`: autoconferencia **`8/9`**. Cai *"nenhuma testemunha congelada carrega 0,020"*:
+  o bundle novo congela `RC-T-112`, `RC-T-112-r2`, `RC-T-112-r3` e a copia r4 desta entrega, e
+  todos **citam** o numero retirado. `errata-r5.js` etapa 3 confere que todo arquivo de
+  `bundle/arquivos/` que carrega `0,020` e dessa familia — nenhum e testemunha de `RC-T-072`. A
+  afirmacao da secao 15 era sobre os 19 arquivos do bundle de 2026-09-07 e continua de pe para ele;
+  nao reescrevo `errata-r3.js`;
+- `errata-r4.js`: autoconferencia `10/10`, mas a contagem da primeira linha da tabela do defeito 3
+  da secao 16 (*"1"* ocorrencia nos quatro documentos) vale para o bundle de 2026-09-07; contra o
+  novo a etapa 3 imprime `6` em `prova-contexto.md` e `2` em `instrucoes.md`, todas de texto que
+  eu escrevi descrevendo o defeito.
+
+**Uma observacao de disco, sem consequencia sobre digest.** A secao 13 da r4 dizia `CR = 0` nos
+sete arquivos da `outbox`. Hoje, `grep -c $'\r'` acusa `CR` nas copias de trabalho dos cinco
+artefatos anteriores (`invariancia-forma.js`, `formas.txt`, `errata-r2.js`, `errata-r3.js`,
+`errata-r4.js`); os digests `LF` continuam os publicados. Nao editei esses arquivos.
+
+### Divergencias entre a minha medicao e o parecer, declaradas como o papel 9.1 manda
+
+- **O texto sugerido para a secao 2.2** — ver defeito 1: a remontagem o tornou falso, e usei
+  escopo "nesta entrega" no lugar de escopo "no bundle";
+- **o texto sugerido para a secao 16** pedia trocar *"a primeira linha que esta volta altera e a
+  220"* por *"a primeira linha de conteudo ..."*. Nao reescrevi a secao 16: errata datada recebe
+  nota, e a nota aponta para este defeito 2, onde esta o numero medido.
+
+### Classificacao desta volta, e a pergunta de transferencia
+
+**Estado de execucao: `passou`**, inalterado, e **rigor R2**, inalterado: nenhum numero do veredito
+foi tocado. O que esta volta muda e **escopo de afirmacao** e **lastro de atestacao**.
+
+**A estrutura abstrata se aplica a outra frente? Sim.** Autoconferencia de errata como bijecao entre
+ocorrencias de um vocabulario de classe e uma tabela de disposicoes, com controle positivo sobre a
+versao anterior do proprio artefato. Frentes candidatas: as entregas que `OP-676` nomeia no criterio
+de morte (`RES-T-120`, `RES-T-148`). Custo: um script por entrega. Risco de falsa analogia: o
+vocabulario certo depende da classe de defeito; o desta volta mede ausencia, nao precedencia nem
+magnitude.
+
+### Artefatos desta volta
+
+| arquivo | bytes (LF) | `sha256` (LF) |
+|---|--:|---|
+| `outbox/codigo/errata-r5.js` | BYTES_R5 | `SHA_R5` |
+| `outbox/propostas.md` | (variavel) | uma proposta nova, de oportunidade |
+
+`outbox/resultado.md` nao se auto-hasheia (secao 13). **Nao promovi claim, nao integrei, nao
+reabri merito, nao rebaixei severidade, nao fechei parecer**, nao editei `replay.js`,
+`invariancia-forma.js`, `errata-r2.js`, `errata-r3.js`, `errata-r4.js` nem `formas.txt`, e nao
+escrevi fora da `outbox/`. Na faixa congelada, a unica linha alterada e a 10, declarada acima.
+
+### Disposicao por ocorrencia
+
+Rotulos: `citacao-de-frase-retirada` (frase retirada ou marcada falsa, citada como registro);
+`afirmacao-com-escopo-e-fonte` (escopo explicito e comando ou secao conferida ao lado);
+`incerteza-declarada`; `uso-nao-afirmativo` (ordinal, legenda, regra de procedimento,
+autorreferencia, descricao de defeito); `regra-citada` (norma do papel). Conferida por
+`errata-r5.js` etapa 2.
+
+| linha | disposicao | lastro |
+|--:|---|---|
+| 87 | uso-nao-afirmativo | leitura do nulo no pre-registro |
+| 147 | uso-nao-afirmativo | ordinal |
+| 214 | afirmacao-com-escopo-e-fonte | escopo: esta entrega; secao 2.1 define GT1-GT3 |
+| 231 | uso-nao-afirmativo | legenda da tabela |
+| 364 | uso-nao-afirmativo | ordinal de posto |
+| 404 | uso-nao-afirmativo | ordinal de instante |
+| 490 | afirmacao-com-escopo-e-fonte | escopo: bundle de 2026-09-07; errata-r3.js etapa 1 |
+| 561 | uso-nao-afirmativo | ordinal de posto |
+| 574 | incerteza-declarada | secao 16 defeito 3; errata-r4.js etapa 3 |
+| 596 | incerteza-declarada | secao 8, limite declarado |
+| 609 | uso-nao-afirmativo | descricao do defeito |
+| 612 | citacao-de-frase-retirada | nota r5 logo abaixo |
+| 614 | uso-nao-afirmativo | nota r5, descricao do defeito |
+| 617 | uso-nao-afirmativo | bullet r5, descricao do defeito |
+| 636 | incerteza-declarada | secao 9 item 5 |
+| 641 | regra-citada | papel secao 0.2 |
+| 642 | incerteza-declarada | secao 9 item 5 |
+| 738 | uso-nao-afirmativo | ordinal |
+| 760 | uso-nao-afirmativo | autorreferencia de digest |
+| 858 | afirmacao-com-escopo-e-fonte | errata-r2.js: 8.934 B contra 8.976 B |
+| 864 | incerteza-declarada | secao 14, duas leituras |
+| 888 | uso-nao-afirmativo | ordinal |
+| 913 | uso-nao-afirmativo | ordinal de posto |
+| 1080 | uso-nao-afirmativo | ordinal de posto |
+| 1100 | uso-nao-afirmativo | ordinal |
+| 1174 | citacao-de-frase-retirada | nota r5; secao 17 defeito 2 |
+| 1196 | uso-nao-afirmativo | ordinal de posto |
+| 1252 | uso-nao-afirmativo | titulo de defeito |
+| 1263 | afirmacao-com-escopo-e-fonte | errata-r4.js etapa 3; bundle de 2026-09-07 |
+| 1273 | uso-nao-afirmativo | comando citado |
+| 1274 | afirmacao-com-escopo-e-fonte | grep -icE na copia r3 |
+| 1281 | afirmacao-com-escopo-e-fonte | errata-r4.js etapa 3 |
+| 1283 | uso-nao-afirmativo | descricao do defeito |
+| 1285 | regra-citada | papel secao 0.2 |
+| 1289 | afirmacao-com-escopo-e-fonte | errata-r4.js etapa 3 |
+| 1294 | citacao-de-frase-retirada | tabela do conserto r4 |
+| 1295 | citacao-de-frase-retirada | tabela do conserto r4 |
+| 1296 | citacao-de-frase-retirada | tabela do conserto r4 |
+| 1298 | citacao-de-frase-retirada | tentacao recusada na r4 |
+| 1302 | uso-nao-afirmativo | argumento da r4 |
+| 1304 | uso-nao-afirmativo | descricao do titulo |
+| 1330 | afirmacao-com-escopo-e-fonte | grep da devolucao, reconferido na r4 |
+| 1333 | afirmacao-com-escopo-e-fonte | errata-r4.js etapa 3 |
+| 1342 | uso-nao-afirmativo | descricao do defeito |
+| 1362 | uso-nao-afirmativo | escopo desta volta |
+| 1372 | uso-nao-afirmativo | ordinal de edicao |
+| 1376 | citacao-de-frase-retirada | comando do controle positivo |
+| 1382 | uso-nao-afirmativo | titulo de defeito |
+| 1387 | citacao-de-frase-retirada | texto da r4, secao 2.2 |
+| 1388 | citacao-de-frase-retirada | texto da r4, secao 2.2 |
+| 1389 | citacao-de-frase-retirada | texto da r4, secao 2.2 |
+| 1391 | citacao-de-frase-retirada | texto da r4, secao 10 item 3 |
+| 1407 | uso-nao-afirmativo | autorreferencia desta entrega |
+| 1408 | citacao-de-frase-retirada | texto sugerido em RC-T-112-r4 |
+| 1423 | citacao-de-frase-retirada | texto da r4, secao 8 |
+| 1430 | uso-nao-afirmativo | lista do regex |
+| 1435 | uso-nao-afirmativo | descricao do controle positivo |
+| 1438 | uso-nao-afirmativo | limite do instrumento |
+| 1449 | citacao-de-frase-retirada | texto da r4, secao 16 |
+| 1496 | uso-nao-afirmativo | ordinal de linha de tabela |
+| 1510 | citacao-de-frase-retirada | texto da r4, secao 16 |
+| 1511 | citacao-de-frase-retirada | texto sugerido em RC-T-112-r4 |
+| 1523 | uso-nao-afirmativo | descricao do vocabulario |

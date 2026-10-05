@@ -1,23 +1,41 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T02:27:22.331Z",
-  "token": "a46785e1-e90f-4e3f-9651-647654157265",
+  "servida_em": "2026-10-05T02:53:45.133Z",
+  "token": "6be061b0-a4ab-40b7-9f2a-ef9fd8b58933",
   "ordem": {
-    "tarefa": "T-216",
-    "titulo": "OP-824: normalizar de portao-precedencia.js separa comando LaTeX do vizinho, com instalacao no vivo e teste",
-    "papel": "zelador",
-    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/tarefas/T-216",
-    "estado_atual": "criada",
+    "tarefa": "T-218",
+    "titulo": "OP-819: medir por censo e por leitura se a linha 'o original declara:' das linhagens validadas omite declaracao da origem",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-218",
+    "estado_atual": "contexto_pendente",
     "proximo_estado": "contexto_pendente",
     "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-2",
-    "oportunidades": [],
-    "lease_zeladoria_token": "0d801aee-0aab-4ee4-b906-832f196946eb",
-    "lease_zeladoria_expira_em": "2026-10-05T03:27:22.321Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 0d801aee-0aab-4ee4-b906-832f196946eb"
+    "oportunidades": [
+      {
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-826",
+        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
+        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ]
   },
   "recusadas": [
+    {
+      "id": "T-217",
+      "motivo": "reserva de 'em_revisao' recusada (INVALID_TRANSITION): em_revisao -> em_revisao nao permitido."
+    },
+    {
+      "id": "T-216",
+      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"

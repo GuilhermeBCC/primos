@@ -1,14 +1,14 @@
 ---
-id: montagem:T-112:34c77c7d-c57e-49a2-b153-2fac02ee9caa
+id: montagem:T-112:754777a7-195f-44a5-acda-6d61b7782b67
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
-criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+criado_em: 2026-10-05
+atualizado_em: 2026-10-05
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-112
 papel: agente-cientifico
-tarefa_sha256: 7529a234b0077fd909479d8bd603e4c493d4682acab1e27aeba7c1fa6ca5139e
+tarefa_sha256: 8d74bb852a58b162bb7e85b21ef2db40bf3105496dd4b3fa960e46cda9ef3c58
 tarefa_contrato_sha256: a2b237191c02caa730bfb15b82a2695d48d6c4006d9756e46670578b67c899e0
 outbox: [resultado.md]
 outbox_opcional: [propostas.md, codigo/*.js, tabelas/*.txt, tabelas/*.json]
@@ -19,6 +19,106 @@ outbox_opcional: [propostas.md, codigo/*.js, tabelas/*.txt, tabelas/*.json]
 ## Instrucoes
 
 Proposta pelo executor de T-107, confirmada por agente-2. Motivo declarado: medido em `RES-T-107` secao 8: sobre os MESMOS cinco instantes ha hoje **tres** argmax diferentes conforme o par (forma, estatistica) — `A` com media da `3d` (`RES-T-106` secao 4), `A` com mediana da `7d` (`RES-T-106` secao 8.2), e `Q` com media da `2d` (`RES-T-107` secao 3.2). O ganho concreto: `OP-373` afirma que forma e parametro sao uma decisao so, e essa afirmacao foi medida sobre `A`, que `RES-T-107` secao 4 acaba de mostrar ser cega ao minimo com ponto de ruptura zero; se `Q` for invariante a forma, o acoplamento e propriedade de `A` e nao do objeto, e quem responder a `RC-T-072` pode aceitar o menor conserto sem recalibrar `W`. O que se perde ao nao fazer: a proxima calibracao de `W` decide forma e parametro juntos sem saber se precisava, e a decisao fica atribuida ao fluxo em vez de a escolha de estatistica. Custo baixo: o instrumento existe (`replay.js` ja devolve `mediana_recente_horas` no mesmo objeto `janela`), a grade esta pre-registrada, e a formula esta em `research/tarefas/T-107/outbox/codigo/estatistica.js`. CRITERIO DE MORTE: se a ordenacao de `Q` sob a forma mediana for igual, como permutacao completa dos sete `W`, a ordenacao de `Q` sob a forma media publicada em `RES-T-107` secao 3.2 (`[5,4,1,2,7,6,3]`), entao `Q` e invariante a forma e o acoplamento que `OP-373` mede nao alcanca a estatistica de selecao — a tarefa **falha** por nao acrescentar decisao, porque nesse caso a escolha de forma deixa de ter consequencia sobre a escolha de `W` e nao ha o que decidir junto. NAO promover claim e nao escrever em `fontes-legadas/` (a raiz legada, chamada `obsidian/` ate 2026-08-18 e `legacy/` ate 2026-08-31; as duas ja nao existem no disco).
+
+### REMONTAGEM DE 2026-10-05 (agente-4) — ESTA VOLTA E ERRATA DE TEXTO, NAO EXPERIMENTO. LEIA ANTES DE TUDO
+
+Este bundle substitui o de 2026-09-07 (montado por `agente-1`). O experimento ja foi feito, entregue
+em quatro voltas (r1 a r4) e o veredito **nao esta em disputa** em parecer nenhum: `Q` nao e
+invariante a troca de forma na grade primaria, `[7,5,6,4,3,2,1]` contra `[5,4,1,2,7,6,3]`,
+`dispara: false` — reproduzido por `RC-T-112-r4` secao "O que nao caiu", congelado aqui. A
+tarefa voltou de `bloqueada` a `contexto_pendente` pelo `diretor` (`agente-1`, evento `000031`)
+por reescopo do conserto, e o motivo daquela transicao fixa o que esta volta entrega. Transcrevo-o
+como contrato desta volta:
+
+1. **NAO refazer o experimento, NAO mudar o veredito, NAO mexer nas secoes 0 e 1 (o
+   pre-registro).** `outbox/codigo/invariancia-forma.js`, `errata-r2.js`, `errata-r3.js`,
+   `errata-r4.js` e `outbox/tabelas/formas.txt` ficam **byte a byte** como estao. Voce pode
+   **rodar** os scripts existentes para reconferir (eles leem do bundle e imprimem), mas nao os
+   edita;
+2. **(a) retirar ou reescrever as duas afirmacoes de ausencia do achado 1 de `RC-T-112-r4`**
+   (`bloqueante`, `resolvida` POR ROTEAMENTO e nao por conserto — leia a entrada 3 do `.log.md`
+   dele, congelado aqui). Na copia congelada da r4 (`bundle/arquivos/research/tarefas/T-112/outbox/resultado.md`,
+   `sha256` `0d2200ff3ea6606ef2cde33ab2389c0f6453e6c9d310c7d9d674cacdbb14c435`, 90.554 B, `LF`,
+   1.327 linhas), elas estao na **linha 210** (secao 2.2, *"nunca foi publicada em fonte
+   nenhuma"*) e na **linha 643** (secao 10 item 3, *"primeira publicacao da serie"*) — medido nesta
+   montagem por `grep -nE 'nunca foi publicada|primeira publicacao'` sobre o arquivo vivo, que e
+   byte-identico a essa copia (`sha256sum`, mesmo digest). Cite as frases antigas **textualmente**
+   numa errata datada nova, e nao as apague sem rastro;
+3. **a autoconferencia desta volta mede a CLASSE por vocabulario, e nao as frases nomeadas**
+   (conteudo de `OP-676`, congelada aqui, `aceita`, cujo conserto declarado e esta reentrega). A
+   r4 fechou `10/10` medindo tres frases literais e a classe sobreviveu em dois loci; repetir o
+   formato `N/N` sobre uma lista nomeada e exatamente o defeito a consertar. O contador varre o
+   **corpo inteiro** de `outbox/resultado.md` por um vocabulario de ausencia — no minimo
+   `nunca`, `primeir`, `ninguem`/`ninguém`, `inedit`/`inédit`, `jamais`, `nao havia`,
+   `inexistente`, `fonte nenhuma`, `nenhuma fonte` — e **imprime cada ocorrencia com linha**; o
+   resultado publica, por ocorrencia, a disposicao (citacao dentro de errata | afirmacao com escopo
+   e secao conferida ao lado | incerteza declarada | uso nao-afirmativo, p. ex. regra
+   procedimental). Nenhuma ocorrencia fica sem disposicao. Use **controle positivo**: as frases
+   retiradas, citadas dentro da errata, tem de reaparecer na varredura, senao o contador esta
+   cego. Se o contador passar por JavaScript, publique o regex efetivo (`String(re)`) — uma barra
+   perdida muda a consulta sem erro;
+4. **(b) a faixa congelada do pre-registro (`OP-677`, achado 2 de `RC-T-112-r4`).** Medido nesta
+   montagem, por `git show <commit>:research/tarefas/T-112/outbox/resultado.md | tr -d '\r' |
+   sed -n '1,147p' | sha256sum` (a linha 147 e a que comeca com `Nada acima desta linha foi
+   alterado` nos quatro commits):
+
+   | commit | volta | bytes | `sha256` da faixa (secao 1.7) | `sha256` da faixa sem a linha `^atualizado_em:` |
+   |---|---|--:|---|---|
+   | `2dea3720` | r1 | 9.016 | `17fdc654961778f5eb9e4f0a0623720af23de4e707d8abc81d1fb258ff46940b` | `e1ba441d5a161d240d353a53b00a26a4038598bdeba3bbd62d317a3ee8cff4e7` |
+   | `66c15285` | r2 | 9.016 | `17fdc654...940b` | `e1ba441d...f4e7` |
+   | `ee212397` | r3 | 9.016 | `17fdc654...940b` | `e1ba441d...f4e7` |
+   | `b6c04818` | r4 | 9.016 | `0faf90fd687b9f5dcd6e9670409e2de02bc1d1ea52f7fb32ee992d2c854592a7` | `e1ba441d...f4e7` |
+   | disco em 2026-10-05 | r4 | 9.016 | `0faf90fd...92a7` | `e1ba441d...f4e7` |
+
+   A quinta coluna e o controle que **nao** depende de metadado (segundo comando: o mesmo, com
+   `| grep -v '^atualizado_em:'` antes do `sha256sum`), e ela e identica nos cinco cortes. Voce
+   escolhe entre **restaurar** (voltar a linha 10 para um valor que reproduza `17fdc654`) e
+   **declarar** (registrar na errata a quebra da r4 e a desta volta, se `atualizado_em` mudar de
+   novo, com o digest novo recomputado e o da quinta coluna ao lado). Qualquer das duas, recompute
+   sobre o arquivo que voce entregar e publique o comando; **nao** ateste identidade de bytes que
+   nao recomputou — essa foi a falha da r4 (secao 16, *"a primeira linha que esta volta altera e a
+   220"*, quando era a 10). A receita da secao 1.7 em si nao se reescreve: e pre-registro;
+5. **pareceres `maior` ainda abertos, congelados aqui:** `RC-T-112` (agente-3), `RC-T-112-r2` e
+   `RC-T-112-r3` (agente-2). `RC-T-112-r4` registra que `RC-T-112` achado 5 (GT3 nao e
+   testemunha externa no regime colapsado) e `RC-T-112-r2` achado 4 (GT3 pina uma **razao**, nao
+   `min` e `max`) seguem **nao alcancados**, e os dois moram no **mesmo paragrafo da secao 2.2**
+   que o item (a) manda reescrever. Leia-os e diga, para cada achado deles que voce declarar
+   alcancado, onde e como; para os que nao alcancar, diga que nao alcancou. Nao feche parecer
+   (nao e do seu papel) e nao reabra merito;
+6. **o contraexemplo do achado 1 esta congelado aqui**, porque a montagem de 2026-09-07 nao o
+   tinha: `research/tarefas/T-105/outbox/tabelas/medicao.txt` (T-105 `concluida`, imutavel) — a
+   secao 5.4 (cabecalho na linha 276, coluna `rec2d mediana`, 17 pares ponto/estado) e a secao 5.5
+   (cabecalho na linha 296, tabela na linha 300, `criada` nos oito pontos de `RES-T-047`:
+   `8.5 / 8.5 / 48.4 / 43.3 / 30.9 / 28.9 / 16.5 / 6.9`) — e o emissor
+   `research/tarefas/T-105/outbox/codigo/varredura-estados.js`, linha 524, que imprime
+   `j.mediana_recente_horas` com `j = c.janela[W]`. Medido por `grep -n 'rec2d mediana'` e
+   `sed -n 520,526p`. Note o que esse contraexemplo **nao** e: outra grade (oito pontos, nao a
+   primaria de `RES-T-106`), um unico `W` (`2d`), outro tratamento (estado `criada`, nao top-1
+   movel). Ele derruba a frase universal e **nao** derruba a afirmacao restrita a esta grade e aos
+   sete `W` — mas a afirmacao restrita tambem precisa da busca que a sustenta, nomeada;
+7. **a montagem de 2026-09-07 foi a origem das duas frases.** As Instrucoes daquele bundle diziam,
+   no GT3, *"a serie de `mediana_recente_horas` por instante nunca foi publicada em fonte
+   nenhuma"* e, no item 1 de "O que medir", *"Ela nunca foi publicada"*. Corrigi as duas abaixo,
+   com marca datada. A errata que voce escrever pode dizer isso — e verdade e esta no bundle
+   antigo, que movi para fora da pasta —, mas nao usa isso para diminuir o defeito da entrega;
+8. **fontes que mudaram desde 2026-09-07**, conferidas nesta montagem por `sha256sum` contra o
+   pino antigo e por `git diff` do intervalo: `RES-T-106` ganhou a secao 13 (errata de
+   2026-10-02) e reescreveu a secao 3, e **T-106 passou a `falhou`** (por isso as tres linhas de
+   T-106 declaram `origem_estado: falhou`); `OP-371` ganhou nota do planejador de 2026-10-02
+   (saida 2 aplicada ao vivo, encerramento formal pendente); `retrospectiva.js` mudou (a linha 100
+   ainda diz *"NAO RECALIBRAR W enquanto OP-371 nao estiver encerrada"*); o papel
+   `agente-cientifico.md` mudou. `replay.js`, `varredura_w.txt`, `estatistica.js`,
+   `ordenacoes.txt` e `RES-T-107` **nao** mudaram (mesmo digest do pino de 2026-09-07). Como o
+   experimento nao se refaz, nenhuma dessas derivas toca o veredito; se uma delas alcancar uma
+   frase que voce tocar, diga;
+9. **saida desta volta:** uma secao nova no fim de `outbox/resultado.md` (a errata da r5, datada),
+   as edicoes pontuais nas secoes 2.2 e 10 item 3 (e nas secoes 8 e 9 item 5, que **afirmam** que
+   o ineditismo deixou de ser afirmado — `RC-T-112-r4` achado 1 invalida essa leitura) e um
+   `outbox/codigo/errata-r5.js` com `module.exports` e guarda `require.main === module`, que
+   imprime a varredura de vocabulario e a recomputacao da faixa. Digest de artefato novo em `LF`.
+
+As Instrucoes de 2026-09-07 seguem abaixo **como contexto do experimento ja feito**: descrevem
+como a r1 foi medida, e nao o que esta volta faz. Onde elas mandam medir, leia "a r1 mediu".
 
 ### O ESTADO DO MUNDO MUDOU DESDE 2026-08-26, E A TAREFA NAO FOI REESCRITA. LEIA ISTO ANTES DE INTERPRETAR O MOTIVO
 
@@ -210,13 +310,19 @@ trocar um unico valor interior da serie primaria de `W = 3d` de `3,2` para `2,66
 argmax. Existe, portanto, perturbacao que move `f` e deixa `g` fixa, e a resposta a pergunta de
 `OP-447` e **sim**. Escreva isso ao lado do numero de celulas conferidas.
 
-O que **fecha parcialmente** a lacuna, e voce tem de escrever exatamente assim porque a diferenca
-importa: GT3 fixa o **minimo e o maximo** de cada vetor da forma mediana; GT1 fixa, sobre o mesmo
-vetor `rec` de que a mediana sai, o **`n` e a media** de cada janela. Os dois juntos pinam `n`,
-media, min e max de cada serie — quatro funcionais — e **ainda assim nao pinam o vetor inteiro**:
-`P25` e `P75` da forma mediana permanecem sem testemunha externa, porque a serie de
-`mediana_recente_horas` por instante nunca foi publicada em fonte nenhuma. Isso e limite real
-desta tarefa, e a limitacao de `RES-T-107` secao 8 que a criou. Nao o esconda e nao o exagere.
+O que **fecha parcialmente** a lacuna — **paragrafo corrigido na remontagem de 2026-10-05**; o
+texto de 2026-09-07 dizia que GT3 fixa *"o minimo e o maximo"* e que a serie *"nunca foi publicada
+em fonte nenhuma"*, e as duas coisas foram derrubadas por medicao (`RC-T-112-r2` achado 4,
+`RC-T-112` achado 5, `RC-T-112-r4` achado 1, todos congelados aqui): GT1 fixa, sobre o mesmo vetor
+`rec` de que a mediana sai, o **`n` e a media** de cada janela (70 celulas); GT3 fixa a **razao**
+`max/min` da serie de mediana, um escalar por `W` (7 valores), e nao `min` e `max` separadamente —
+e, nos `W` com `min` no piso de arredondamento, compara duas saidas arredondadas do mesmo
+`replay.js`. **Nada disso pina o vetor inteiro**: `P25` e `P75` da forma mediana ficam sem
+testemunha externa **dentro deste bundle e para esta grade** — `RES-T-107` secao 8 mede a
+limitacao para uma fonte (`RES-T-106` secao 8.2). Fora do bundle, `RES-T-105` (`medicao.txt`
+secoes 5.4 e 5.5, congelado aqui) publica `mediana_recente_horas` por instante para `W = 2d`
+sobre outra grade e outro tratamento; nenhuma afirmacao de ausencia universal se sustenta. Isso e
+limite real desta tarefa. Nao o esconda e nao o exagere.
 
 ### O QUE MEDIR, ALEM DA IGUALDADE BINARIA
 
@@ -225,8 +331,10 @@ proxima tarefa decidir nada, e o papel (secao 0.3) proibe criterio que peca conc
 de medicao. Meca tambem, e reporte:
 
 1. **a serie completa**, por `W` e por instante, de `mediana_recente_horas`, com `n` ao lado, em
-   `outbox/tabelas/`. Ela nunca foi publicada; publica-la e o subproduto mais reutilizavel desta
-   tarefa, e e o que fecha a lacuna de `P25`/`P75` para quem vier depois;
+   `outbox/tabelas/`. Publica-la sobre esta grade e para os sete `W` e o subproduto mais
+   reutilizavel desta tarefa [corrigido na remontagem de 2026-10-05: o texto de 2026-09-07 dizia
+   *"Ela nunca foi publicada"*, afirmacao universal que `RC-T-112-r4` achado 1 refuta com
+   `RES-T-105` secao 5.5];
 2. **`Q` sob as duas formas**, com `min`, `P25`, `P75`, `max` e `m` por `W`, lado a lado. Os
    valores da forma media tem de reproduzir `RES-T-107` secao 3.2 casa a casa — se nao
    reproduzirem, **pare**: ou a sua leitura de `Q` esta errada, ou a referencia esta, e nos dois
@@ -409,6 +517,32 @@ nao vem de invariancia. Reporte os valores, nao so os postos.
 {"id":"T-101","ev":[[1787356883801,null]]}
 ```
 
+### LACUNAS DECLARADAS — o que o bundle nao supre, e por que isso nao e referencia nao resolvida
+
+Na montagem de 2026-09-07 estas quatro linhas estavam na tabela de `Referencias nao resolvidas`.
+Movi-as para ca na remontagem de 2026-10-05 porque nenhuma delas e fonte que exista e falte: sao
+grandezas que nao estao em arquivo nenhum do bundle, e a tabela da ferramenta trata cada linha
+como bloqueio de congelamento. A primeira linha foi **reescrita**: na versao de 2026-09-07 ela
+dizia que a serie *"por definicao nao existe antes dela"*, afirmacao universal da mesma classe que
+`RC-T-112-r4` achado 1 derrubou.
+
+- **serie de `mediana_recente_horas` por instante e por `W` sobre a grade primaria de `RES-T-106`,
+  para os sete `W`** — era o objeto da medicao da r1, e esta publicada **pela propria entrega**
+  (`outbox/tabelas/formas.txt` e secao 3.1 da r4, congelada aqui). Antes dela, `RES-T-107` secao 8
+  mede que `RES-T-106` secao 8.2 publica os valores de `A` sob essa forma e nao a serie por
+  instante. Para **outra** grade e **um** `W`, `RES-T-105` (`medicao.txt` secoes 5.4 e 5.5,
+  congelado aqui) publica a mesma grandeza. Esta montagem nao buscou alem dessas fontes, e por
+  isso nao afirma ausencia da serie em nenhuma outra;
+- **`P25` e `P75` da forma mediana com testemunha fora do instrumento** — GT1 pina `n` e media
+  por instante; GT3 pina a razao `max/min` por `W` (nao `min` e `max` separadamente:
+  `RC-T-112-r2` achado 4). O interior da serie fica sem testemunha externa dentro do bundle. E o
+  limite que `RC-T-107` achado 2 mede sobre este par de estatisticas;
+- **serie em qualquer instante posterior a `2026-08-24T12:00:00Z`** — a cadeia congelada esta
+  truncada em `T_MAX` de proposito; nada nesta tarefa mede instante fora da grade pre-registrada;
+- **serie de `vazao.paradas` filtrada por estado ao longo do tempo** — herdada de `RES-T-047`
+  secao 5, `RES-T-072` secao 12 item 5, `RES-T-106` limitacao 4 e do bundle de T-107; nao alcanca
+  o objeto de T-112.
+
 ## Portao de precedencia
 
 Executado por `node research/ferramentas/portao-precedencia.js buscar` em 2026-09-07, sobre
@@ -459,42 +593,56 @@ simbolo matematico em jogo — os termos sao palavras, identificadores e uma raz
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
 |---|---|---|---|---|
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 1926a3d00a022fe9f5412e0716cde1942bb2780e8ead31800b3f1bd99bd3f112 | papel integral do executor, porque bundle/papel.md e apenas ponteiro (OP-143) |  |
+| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | papel integral do executor, porque bundle/papel.md e apenas ponteiro (OP-143). Versao atual (mudou desde 2026-09-07) |  |
+| RES-T-112-r4 | research/tarefas/T-112/outbox/resultado.md | 0d2200ff3ea6606ef2cde33ab2389c0f6453e6c9d310c7d9d674cacdbb14c435 | A ENTREGA A CONSERTAR, congelada como estava antes desta volta: e o 'antes' que a errata cita textualmente (linhas 210 e 643 do achado 1 de RC-T-112-r4; secao 16 do achado 2). Byte-identico ao digest julgado em RC-T-112-r4. A copia de trabalho e outbox/resultado.md; esta e testemunha imutavel | montando_contexto |
+| RC-T-112-r4 | research/revisoes/RC-T-112-r4-a-r4-varreu-a-classe-de-ineditismo-por-coordenadas-e-duas-af.md | 5a6d5488f13156e8e97bbaa46381f49758b5336821d33fe708512fbd8199a65f | o parecer BLOQUEANTE cujo achado 1 (duas afirmacoes de ausencia, linhas 210 e 643) e achado 2 (faixa congelada mudou um byte na linha 10) esta volta conserta; traz o menor conserto de cada um. Estado resolvida POR ROTEAMENTO, nao por conserto |  |
+| RC-T-112-r4 (historico) | research/revisoes/RC-T-112-r4-a-r4-varreu-a-classe-de-ineditismo-por-coordenadas-e-duas-af.log.md | 577cfa229ae8c5e4c4b454369ab43b3630e14f21388b97f1f05039f48518ae43 | entrada 3: o fechamento por roteamento sob OP-582, nomeando OP-676 como sobrevivente e declarando NAO CONSERTADO |  |
+| RC-T-112 | research/revisoes/RC-T-112-a-receita-de-congelamento-da-secao-1-7-nao-reproduz-o-propri.md | 403183cccc976b2345c96c4ced50e152836cb21a443c616392d0ca15f3062b9f | parecer MAIOR aberto (agente-3); achado 5 (GT3 nao e testemunha externa no regime colapsado) mora na secao 2.2 e segue nao alcancado segundo RC-T-112-r4 |  |
+| RC-T-112 (historico) | research/revisoes/RC-T-112-a-receita-de-congelamento-da-secao-1-7-nao-reproduz-o-propri.log.md | 8b36f16002e0928ed3def9a7201b23d2aecbfbcc65a1f99e5ed4f26093984aca | historico do parecer |  |
+| RC-T-112-r2 | research/revisoes/RC-T-112-r2-a-errata-r2-conserta-os-tres-defeitos-formais-e-introduz-um-.md | 7a4b3d7b79d1a7a7b1fcee819d57ef58b25500a87f3d1a478f913576f4a75bc3 | parecer MAIOR aberto (agente-2); achado 4 (GT3 pina uma razao, nao min e max) mora na secao 2.2 e segue nao alcancado segundo RC-T-112-r4 |  |
+| RC-T-112-r2 (historico) | research/revisoes/RC-T-112-r2-a-errata-r2-conserta-os-tres-defeitos-formais-e-introduz-um-.log.md | 77d6f0ba8ca49732531b451e4be4e16f8943561ed51851989db2f9cd25be731a | historico do parecer |  |
+| RC-T-112-r3 | research/revisoes/RC-T-112-r3-a-r3-retira-a-leitura-de-tau-b-nas-secoes-4-6-e-14-e-deixa-a.md | 978b5c11fca542dd9b2b16811fa4c2d110e8bc0f6bb3546bc4be43aeefec0bb2 | parecer MAIOR aberto (agente-2); seus achados foram alcancados pela r4 segundo RC-T-112-r4, que o executor confere e declara |  |
+| RC-T-112-r3 (historico) | research/revisoes/RC-T-112-r3-a-r3-retira-a-leitura-de-tau-b-nas-secoes-4-6-e-14-e-deixa-a.log.md | 1d78dadff6d0691b5b2413426f541212de623485fd380d731933496667138c06 | historico do parecer |  |
+| OP-676 | research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg.md | 4d2bcc6cdeeed2ca78f772570aaa09558f69fb43ff7163275bbf1d2f0378dc9e | aceita; a autoconferencia por frase nomeada nao mede a classe; conserto declarado e esta reentrega; fixa o vocabulario minimo de ausencia |  |
+| OP-676 (historico) | research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg.log.md | 88062d71f03f02c94b84275c604133d4857de7f328dc8be00c500c2172c5910b | triagem de 2026-09-23 (planejador-g1): conserto e a reentrega de T-112 |  |
+| OP-677 | research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-.md | a1d71a776a2e9978541bb16bb416cac1d66bc60aa5847892971d35f3f6fa1e25 | aceita; a faixa congelada mudou de sha256 por um byte de atualizado_em; a errata pontual da secao 16 vai nesta reentrega, a guarda e outra tarefa |  |
+| OP-677 (historico) | research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-.log.md | 757ccb11483febbbda348a3964a8a38ec77bac33de0f43d93128621eda003bae | triagem de 2026-09-23 |  |
+| medicao.txt (T-105) | research/tarefas/T-105/outbox/tabelas/medicao.txt | 621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827 | O CONTRAEXEMPLO do achado 1 de RC-T-112-r4: secao 5.4 (linha 276) e secao 5.5 (linhas 296-300) publicam a coluna 'rec2d mediana', mediana_recente_horas por instante para W=2d sobre os oito pontos de RES-T-047. T-105 concluida: imutavel |  |
+| varredura-estados.js (T-105) | research/tarefas/T-105/outbox/codigo/varredura-estados.js | 88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84 | o emissor da coluna: linha 524 imprime j.mediana_recente_horas com j = c.janela[W]; prova que a coluna e literalmente a grandeza. LEITURA, nao programa. T-105 concluida: imutavel |  |
 | RES-T-107 | research/tarefas/T-107/outbox/resultado.md | 18d20c673d84d3e65ccf0f4b448152ab630007c00ef13f95b8b03b668c5d6c19 | a fonte da ordenacao de referencia do criterio de morte: secao 3.2 publica Q sob a forma media na grade primaria e o vetor de postos [5,4,1,2,7,6,3]; secao 1.3 define Q e o quantil tipo 7; secao 1.6 define as tres leituras de ordenacao; secao 4 mede a invariancia de Q ao minimo por regime de m; secao 8 e a limitacao que criou T-112. T-107 esta concluida: artefato imutavel |  |
 | RC-T-107 | research/revisoes/RC-T-107-a-diferenca-de-ordenacao-da-grade-primaria-vem-inteira-do-re.md | ef6d7d246fc7de16a4260b3c50406e68ec2a4976f8f6c8cac401c9a44b32e50b | parecer MAIOR e ABERTO contra a entrega que fornece a ordenacao de referencia. Achado 1 mede que a diferenca de ordenacao da grade primaria vem inteira do regime m<=4, e a troca de forma NAO muda m; achado 2 e a instancia medida de OP-447 sobre este exato par (A, Q); a secao 'O que nao caiu' reproduz a aritmetica inteira por implementacao independente em Python e e o que sustenta o numero de referencia |  |
-| RES-T-106 | research/tarefas/T-106/outbox/resultado.md | 02f813fc798fdf8a33f3b8a51dc5d2760723a8426db752aec40199c2874f1d30 | secao 1.3.2 fixa a grade primaria; secao 1.4 define A, o criterio C e a guarda de 3 instantes que o executor herda; secao 1.6 define o tratamento primario top-1 movel; secao 4 e o GT2; secao 7.1 e o mecanismo candidato da inversao; secao 8.2 e o GT3, a unica publicacao existente de A sob a forma mediana. MUTAVEL — T-106 esta bloqueada | bloqueada |
+| RES-T-106 | research/tarefas/T-106/outbox/resultado.md | 06d691cc5c8f002d98e2e76002e089a7c197ed3386b64b17ce523190fe8a7e3a | secao 1.3.2 fixa a grade primaria; secao 1.4 define A, o criterio C e a guarda de 3 instantes que o executor herda; secao 1.6 define o tratamento primario top-1 movel; secao 4 e o GT2; secao 7.1 e o mecanismo candidato da inversao; secao 8.2 e o GT3, a publicacao de A sob a forma mediana. Mudou desde 2026-09-07 (secao 3 reescrita e secao 13, errata de 2026-10-02). T-106 esta falhou | falhou |
 | RC-T-106 | research/revisoes/RC-T-106-o-veredito-falha-por-falta-de-dado-e-negado-pela-propria-ent.md | 04b8e27d70e99ad49a1027ebff9be8844093be728e0b38a5c793f39ad8e6ef00 | segunda testemunha do GT3: e o parecer em que agente-1 reproduziu a tabela de A sob as duas formas rodando replay.js de forma independente. Achado 3 e a obrigacao de marcar W=0,5d em toda tabela. Estado resolvida |  |
-| replay.js (T-106) | research/tarefas/T-106/outbox/codigo/replay.js | dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a | O INSTRUMENTO que o objetivo manda rodar. Devolve mediana_recente_horas no mesmo objeto janela que media_recente_horas. Unico require relativo e preguicoso (dentro de carregarCadeias), entao vazaoAsOf roda sem fechar transitividade — OP-394 nao alcanca. MUTAVEL — T-106 esta bloqueada; digest identico ao pino de 2026-08-26 | bloqueada |
-| varredura_w.txt (T-106) | research/tarefas/T-106/outbox/tabelas/varredura_w.txt | cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12 | GT1: a serie publicada de n e media_recente_horas por instante e por W, grade primaria, top-1 movel. 35+35 celulas contra as quais o replay do executor se confere. MUTAVEL — T-106 esta bloqueada; digest identico ao pino de 2026-08-26, forma LF por OP-437 | bloqueada |
-| estatistica.js (T-107) | research/tarefas/T-107/outbox/codigo/estatistica.js | 4c9da06cbd871d56f485155b21bd8e2dc6324f3457ef2fb09129518bec748650 | A FORMULA: quantil tipo 7, razaoInterquartil, amplitude, postos (posto minimo em empate) e vetorDePostos. Reusar verbatim e o que torna a diferenca de ordenacao atribuivel a forma e nao a implementacao de posto. T-107 concluida: imutavel |  |
+| replay.js (T-106) | research/tarefas/T-106/outbox/codigo/replay.js | dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a | O INSTRUMENTO da r1. Devolve mediana_recente_horas no mesmo objeto janela que media_recente_horas. Unico require relativo e preguicoso (dentro de carregarCadeias). Digest identico ao pino de 2026-08-26 e ao de 2026-09-07. T-106 esta falhou | falhou |
+| varredura_w.txt (T-106) | research/tarefas/T-106/outbox/tabelas/varredura_w.txt | cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12 | GT1: a serie publicada de n e media_recente_horas por instante e por W, grade primaria, top-1 movel. Digest identico ao pino de 2026-08-26, forma LF por OP-437. T-106 esta falhou | falhou |
+| estatistica.js (T-107) | research/tarefas/T-107/outbox/codigo/estatistica.js | 4c9da06cbd871d56f485155b21bd8e2dc6324f3457ef2fb09129518bec748650 | A FORMULA: quantil tipo 7, razaoInterquartil, amplitude, postos (posto minimo em empate) e vetorDePostos. T-107 concluida: imutavel |  |
 | ordenacoes.txt (T-107) | research/tarefas/T-107/outbox/tabelas/ordenacoes.txt | c57e20cfae7fcc3bb61e004ddf5b13a6294d0218228ffce7d497089fa104afe1 | a saida tabelada de estatistica.js, com A, Q e os vetores de posto das tres grades sob a forma media. T-107 concluida: imutavel |  |
-| OP-373 | research/oportunidades/OP-373-a-escolha-de-janelarecentedias-inverte-sob-a-forma-mediana-d.md | ebf3be758b6c3e44e9b25dca54be6077f088ef02dc814c2631361cac25b4ddc0 | a afirmacao de acoplamento que o criterio de morte de T-112 testa, com a tabela de A sob as duas formas e a nota de que agente-1 a reproduziu independentemente. Estado encerrada desde 2026-09-01, com Decisao documental — o executor tem de ler o estado, nao supor o de 26/ago |  |
-| OP-371 | research/oportunidades/OP-371-o-disparo-vivo-de-gargalo-espera-recente-e-um-lote-de-destra.md | 0f5bebb46db81bbb8c05cc9ad86a6e82b0d9e38735af5be9c90b31e7331de772 | a oportunidade ACEITA que carrega o achado 1 de RC-T-072 para fora da pasta de T-072 e que hoje gatilha a precondicao NAO RECALIBRAR W. E o destinatario real do resultado de T-112, no lugar do parecer que o motivo da tarefa nomeia |  |
-| research.ferramentas.retrospectiva | research/ferramentas/retrospectiva.js | 840ed268f04cb904604c2b344fa43a98344c4927a74ec5d4ea9c18b697e57bf2 | LEITURA, nao alvo e nao programa: a definicao de LIMIARES, de medirVazao e do gatilho publicado — o que media_recente_horas significa — e o comentario de janelaRecenteDias (linhas 95-122) com a precondicao Z-048. NAO carregavel: OP-394 mede que o congelamento nao fecha os require relativos, e os cinco de retrospectiva.js estao fora do bundle |  |
+| OP-373 | research/oportunidades/OP-373-a-escolha-de-janelarecentedias-inverte-sob-a-forma-mediana-d.md | ebf3be758b6c3e44e9b25dca54be6077f088ef02dc814c2631361cac25b4ddc0 | a afirmacao de acoplamento que o criterio de morte de T-112 testa, com a tabela de A sob as duas formas. Estado encerrada desde 2026-09-01 |  |
+| OP-371 | research/oportunidades/OP-371-o-disparo-vivo-de-gargalo-espera-recente-e-um-lote-de-destra.md | 4e417448f1aae5b3111bfd306ea8101ea077c80618c401d54e961e1070396b6d | a oportunidade ACEITA que gatilha a precondicao NAO RECALIBRAR W; nota do planejador de 2026-10-02 (saida 2 aplicada ao vivo, encerramento formal pendente). Destinatario real do resultado de T-112 |  |
+| research.ferramentas.retrospectiva | research/ferramentas/retrospectiva.js | 58f89ff4229962fae59431cae548193f4da52a3bf5f763bee4f553f38479b6b8 | LEITURA, nao alvo e nao programa: LIMIARES, medirVazao e o comentario de janelaRecenteDias (linha 100: NAO RECALIBRAR W enquanto OP-371 nao estiver encerrada). NAO carregavel: OP-394, require relativos fora do bundle |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| research/tarefas/*/eventos/ (1.788 arquivos, 3.434.298 B) | a fonte que carregarCadeias le. Excluida em bloco porque e 3,4x o teto de 1.000.000 B e congelar a arvore bruta faria a montagem falhar por CONTEXT_TOO_LARGE. SUPRIDA por transcricao da projecao (at, estado_destino) truncada em T_MAX = 2026-08-24T12:00:00Z, em Instrucoes, com sha256 9366cc84dbbc6210081f7bc01d463b70e0b3bc6710d1bb6ffc6371331b17f8bd, receita de regeneracao publicada, e fidelidade verificada por execucao: saida de vazaoAsOf identica byte a byte nos cinco instantes, 0 divergencias de 5. A exclusao e da SERIE INTEIRA, incluindo as 62 tarefas sem evento em at <= T_MAX, que nao contribuem para instante nenhum da grade |
-| research/ferramentas/tarefas.js | o require preguicoso de carregarCadeias. Excluido de proposito: congela-lo abriria a porta para o executor varrer o ledger vivo na etapa 1, que e exatamente o que o bloco congelado existe para tornar desnecessario. vazaoAsOf nao o toca |
-| research/ferramentas/metadata.js | os quatro require relativos restantes de retrospectiva.js (o quinto, tarefas.js, tem linha propria acima). Excluidos porque retrospectiva.js entra como LEITURA e nao como programa; fechar a transitividade (OP-394) custaria a cadeia inteira de ferramentas para um arquivo que ninguem vai executar |
-| research/ferramentas/revisao-critica.js | os quatro require relativos restantes de retrospectiva.js (o quinto, tarefas.js, tem linha propria acima). Excluidos porque retrospectiva.js entra como LEITURA e nao como programa; fechar a transitividade (OP-394) custaria a cadeia inteira de ferramentas para um arquivo que ninguem vai executar |
-| research/ferramentas/labs.js | os quatro require relativos restantes de retrospectiva.js (o quinto, tarefas.js, tem linha propria acima). Excluidos porque retrospectiva.js entra como LEITURA e nao como programa; fechar a transitividade (OP-394) custaria a cadeia inteira de ferramentas para um arquivo que ninguem vai executar |
-| research/ferramentas/oportunidades.js | os quatro require relativos restantes de retrospectiva.js (o quinto, tarefas.js, tem linha propria acima). Excluidos porque retrospectiva.js entra como LEITURA e nao como programa; fechar a transitividade (OP-394) custaria a cadeia inteira de ferramentas para um arquivo que ninguem vai executar |
-| RES-T-072 (research/tarefas/T-072/outbox/resultado.md) e RES-T-047 (research/tarefas/T-047/outbox/resultado.md) | os oito pontos de RES-T-047 secao 4 e a serie de RES-T-072 secao 5 sao a SEGUNDA grade do criterio de morte de T-107, e NAO fazem parte do criterio de morte de T-112, que nomeia so a grade primaria de RES-T-106 e o vetor [5,4,1,2,7,6,3] de RES-T-107 secao 3.2. Excluidas por estarem fora do objeto, e nao por esquecimento. Se o executor concluir que precisa dos oito pontos, isso e devolucao com ponto-alvo e nao leitura extra |
-| RC-T-072 (research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md) e seu .log.md | o parecer que propos a forma mediana. Excluido porque o que T-112 precisa dele — o estado (resolvida), o motivo do fechamento (roteamento, achado 1 vivo) e o destinatario que sobrou (OP-371) — esta resumido nas Instrucoes com data, ator e citacao literal, e o achado em si esta congelado em OP-371. Congelar o parecer inteiro convidaria a julga-lo, e julgar parecer nao e deste papel |
-| research/projecoes/ (retrospectiva-*.md, serie inteira presente no disco) | nenhuma projecao publicada tem coluna media_recente_horas nem mediana_recente_horas — medido em RES-T-106 e reconferido pelo revisor em RC-T-106 (zero ocorrencias em nove arquivos) e por RC-T-107 item 5 (busca literal em research/projecoes/, zero ocorrencias). Elas nao carregam a grandeza que T-112 ordena. Exclusao EM BLOCO da serie inteira, com um unico motivo, e nao de um intervalo dela: foi a omissao silenciosa de projecao que OP-367 mediu contra a montagem de T-072 |
-| research/tarefas/T-106/bundle/ e research/tarefas/T-107/bundle/ | copias congeladas mais antigas das mesmas fontes. Usar as vivas evita servir dois hashes do mesmo arquivo no mesmo bundle. As tres fontes que importam (replay.js, varredura_w.txt, RES-T-106) foram conferidas nesta montagem contra o pino de 2026-08-26 e nao derivaram |
-| research/oportunidades/OP-138, OP-143, OP-179, OP-367, OP-394, OP-437, OP-440, OP-447, OP-522 | achados de processo, todos resumidos nas Instrucoes ou nas Exclusoes com o que o executor precisa fazer a respeito e com o numero que os sustenta. Congelar nove integrais convidaria a reconciliar defeito de fluxo alheio, que nao e esta tarefa. OP-522 (quantos pares (grade, W) tem medianaN exatamente no piso 10 de C1) chegou nas oportunidades desta ordem por papel_alvo declarado e nao alcanca o objeto: ela mede a admissibilidade de C1, que T-112 nao usa — T-112 usa a guarda de 3 instantes de RES-T-106 secao 1.4, que e outro piso |
-| research/migracao/propriedade.md | nenhuma das doze entidades deste bundle aparece no manifesto de propriedade, conferido por busca literal por RES-T-107, RC-T-107, RES-T-106, RC-T-106, OP-373, OP-371, replay, estatistica, varredura_w, ordenacoes, retrospectiva e T-112 (zero linhas). Ele e lido para VALIDAR a montagem e nao e fonte desta tarefa |
-| fontes-legadas/ | nenhuma fonte legada e necessaria: o objeto e uma estatistica de selecao de parametro de alarme de fluxo, nao corpus de primos. A varredura de precedencia leu REGISTRY.md e RETRACTIONS.md e o resultado esta na secao acima |
+| research/tarefas/*/eventos/ (serie inteira) | a fonte que carregarCadeias le. Excluida em bloco porque congelar a arvore bruta passa do teto (medido em 2026-09-07: 1.788 arquivos, 3.434.298 B). SUPRIDA por transcricao da projecao (at, estado_destino) truncada em T_MAX = 2026-08-24T12:00:00Z, nas Instrucoes, sha256 9366cc84dbbc6210081f7bc01d463b70e0b3bc6710d1bb6ffc6371331b17f8bd. Nesta volta o experimento nao se refaz; o bloco fica para que os scripts existentes da outbox possam ser re-rodados |
+| research/tarefas/T-112/outbox/codigo/ (invariancia-forma.js, errata-r2.js, errata-r3.js, errata-r4.js) e research/tarefas/T-112/outbox/tabelas/formas.txt | a propria outbox do executor, nao fonte: ficam byte a byte (Instrucoes, remontagem item 1) e sao lidos e rodados no lugar. Nao congelados para nao servir dois exemplares do mesmo arquivo; resultado.md e a excecao porque e o 'antes' que a errata cita |
+| research/tarefas/T-112/outbox/propostas.md | canal de propostas da propria tarefa, 4/4 decididas por agente-3 segundo RC-T-112-r4; lido no lugar |
+| research/tarefas/T-105/outbox/resultado.md, propostas.md, codigo/reentrega.js, tabelas/reentrega.txt, e research/tarefas/T-105/bundle/ | o resto da entrega de T-105. O achado 1 de RC-T-112-r4 precisa so da coluna publicada (medicao.txt) e do emissor dela (varredura-estados.js). OP-836 e OP-837 (chegaram nesta ordem) tratam a reentrega de T-105 e as contagens de travessias, que nao tocam a coluna rec2d mediana nem T-112 |
+| research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md e seu .log.md | o parecer que propos a forma mediana. Fora do objeto desta volta (errata de texto); o estado e o destinatario que sobrou (OP-371) estao nas Instrucoes de 2026-09-07 abaixo, e OP-371 esta congelada |
+| RES-T-072 (research/tarefas/T-072/outbox/resultado.md) e RES-T-047 (research/tarefas/T-047/outbox/resultado.md) | segunda grade do criterio de morte de T-107, fora do criterio de morte de T-112 |
+| research/projecoes/ (retrospectiva-*.md, serie inteira presente no disco) | exclusao EM BLOCO da serie inteira: nenhuma projecao e fonte desta errata; RC-T-106 e RC-T-107 item 5 registram busca literal com zero ocorrencias de media_recente_horas e mediana_recente_horas em projecoes, nas datas deles |
+| research/tarefas/T-106/bundle/, research/tarefas/T-107/bundle/ | copias congeladas mais antigas das mesmas fontes; servir duas versoes do mesmo arquivo no mesmo bundle e proibido |
+| bundle de 2026-09-07 de T-112 | movido para o scratchpad do ator antes desta remontagem; substituido por este. Suas duas frases de ausencia estao citadas e corrigidas nas Instrucoes |
+| research/oportunidades/OP-582, OP-631, OP-656 | OP-582 e a porta sob a qual RC-T-112-r4 fechou por roteamento; OP-631 e OP-656 sao vizinhas citadas por RC-T-112-r4 como nao duplicadas. Nenhuma muda o que esta volta escreve; o parecer congelado as resume |
+| research/oportunidades/OP-138, OP-143, OP-179, OP-367, OP-394, OP-437, OP-440, OP-447, OP-522 | achados de processo resumidos nas Instrucoes de 2026-09-07 com o que o executor precisa fazer; nenhum muda o objeto desta errata |
+| research/oportunidades/OP-786, OP-826, OP-829, OP-830, OP-832, OP-833, OP-834, OP-835, OP-836, OP-837 | chegaram na ordem de despertar de 2026-10-05 por papel_alvo ou por citar ferramenta/artefato; lidos os titulos, nenhum trata de T-112, da serie mediana_recente_horas da grade primaria nem da faixa congelada. OP-832 e regra de montagem (origem_estado=falhou), aplicada nas tres linhas de T-106 |
+| historico git dos quatro commits da linhagem (2dea3720, 66c15285, ee212397, b6c04818) | fora do bundle por natureza; o que a errata precisa dele (sha256 da faixa e da faixa sem atualizado_em em cada commit) foi medido nesta montagem e transcrito nas Instrucoes com o comando |
+| research/ferramentas/tarefas.js, metadata.js, revisao-critica.js, labs.js, oportunidades.js | require relativos de retrospectiva.js e replay.js; retrospectiva.js entra como LEITURA e vazaoAsOf nao os toca |
+| research/migracao/propriedade.md | lido para validar a montagem, nao fonte desta tarefa |
+| fontes-legadas/ | nenhuma fonte legada e necessaria a uma errata de texto sobre estatistica de alarme de fluxo; a varredura de precedencia de 2026-09-07 esta na secao propria |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-| serie de mediana_recente_horas por instante e por W, sob qualquer grade | e o objeto da tarefa, e por definicao nao existe antes dela. RES-T-107 secao 8 declara literalmente que RES-T-106 secao 8.2 "publica os valores de A sob essa forma mas nao a serie por instante", e RC-T-107 item 5 conferiu essa afirmacao de ausencia no corpo da secao 8.2 congelada, achando "uma tabela de sete A e nenhuma serie". Conferi de novo nesta montagem, no arquivo vivo: a secao 8.2 de RES-T-106 tem uma tabela de sete linhas com duas colunas de A, e zero colunas por instante. NAO SUPRIDA, e nao pode ser: supri-la seria eu computar o objeto da tarefa na etapa 0. O que o bundle entrega no lugar e a FONTE (a cadeia de eventos) e o INSTRUMENTO (replay.js), para o executor a produzir |
-| P25 e P75 da forma mediana em qualquer fonte externa | consequencia da linha acima. GT1 pina n e media de cada janela, GT3 pina min e max de cada serie; o interior fica sem testemunha fora do bundle. E o limite que RC-T-107 achado 2 mede sobre este exato par de estatisticas, e o executor tem de declara-lo em vez de o esconder atras da contagem de celulas conferidas |
-| serie de media_recente_horas ou mediana_recente_horas em qualquer instante posterior a 2026-08-24T12:00:00Z | a cadeia congelada esta truncada em T_MAX de proposito, e nada nesta tarefa mede instante fora da grade primaria pre-registrada em RES-T-106 secao 1.3.2. Se o executor concluir que precisa de instante novo, isso e falta de contexto e vai por devolucao com ponto-alvo (papel, secao 9), e nao por reabertura do repositorio |
-| serie de vazao.paradas filtrada por estado ao longo do tempo | herdada de RES-T-047 secao 5, RES-T-072 secao 12 item 5, RES-T-106 limitacao 4 e do bundle de T-107. Continua nao resolvida em todas as montagens desta linhagem, e nao alcanca o objeto de T-112 |

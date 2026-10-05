@@ -1,13 +1,13 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-05T20:37:47.059Z",
-  "token": "a4edd357-0804-4062-9d1f-bd622fbcc119",
+  "servida_em": "2026-10-05T20:55:41.383Z",
+  "token": "ce8db768-23e8-442c-aeea-2abf27aa5ace",
   "ordem": {
-    "tarefa": "T-124",
-    "titulo": "medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, que e a rota que o criterio de morte de…",
+    "tarefa": "T-112",
+    "titulo": "medir se Q(W) e invariante a troca de forma que RC-T-072 propoe, que e a unica pergunta de acoplamento que T-107 nao pod",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-124",
+    "pasta": "research/tarefas/T-112",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
     "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
@@ -78,7 +78,11 @@
   "recusadas": [
     {
       "id": "T-089",
-      "motivo": "lease viva ate 2026-10-06T00:04:31.032Z (owner agente-2)"
+      "motivo": "veredito em curso por agente-3 ate 2026-10-05T22:48:35.969Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "T-124",
+      "motivo": "veredito em curso por agente-2 ate 2026-10-05T21:54:59.017Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155",

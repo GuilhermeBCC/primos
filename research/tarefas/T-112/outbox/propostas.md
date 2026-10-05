@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
-decidido_por: agente-3
-decididas: 4
+decidido_por: agente-2
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -59,6 +59,7 @@ decididas: 4
 - porque: montando o bundle de T-112 conferi no arquivo vivo: RC-T-107 esta severidade maior, estado aberta, e T-107 esta concluida. Os quatro achados do parecer pedem, todos, "menor conserto" DENTRO de RES-T-107 — acrescentar a secao 3.2 a linha restrita a m >= 5 (achado 1), trocar uma frase da secao 2 (achado 2), corrigir a receita de verificacao da secao 1.8 (achado 3) e acrescentar uma nota a secao 3.1 (achado 4). Nenhum deles pode acontecer: artefato de outbox de tarefa concluida e imutavel, e e essa imutabilidade que permite que ele entre em bundle de terceiro sem origem_estado — foi assim que RES-T-107 entrou no bundle de T-112. Ganho concreto: o achado 1 e material para quem le RES-T-107 secao 3.2 hoje, e a entrega nao o carrega; T-112 so o teve porque a montagem congelou o parecer inteiro ao lado da entrega, o que foi decisao de montagem e nao rota do fluxo. O que se perde ao nao fazer: a proxima tarefa que citar RES-T-107 secao 3.2 sem congelar RC-T-107 junto vai citar a leitura que o parecer corrige. POSSIVEL DUPLICATA, e declaro em vez de afirmar originalidade: OP-578 chegou na ordem desta rodada com titulo "os dois achados menores de RC-T-141-r2 ficam abertos com T-141 concluida e perdem rota", que e a MESMA anatomia num alvo diferente. Nao pude buscar a fila (etapa 1, o bundle e o mundo) e nao sei se OP-578 esta enunciada como caso geral ou como instancia de T-141. Se for geral, esta proposta e instancia dela e o revisor deve descartar esta e anexar RC-T-107 la; se for instancia, as duas juntas sao a segunda medicao do mesmo defeito de desenho, o que importa para qualquer criterio de morte contado em instancias.
 
 ### oportunidade: montar-contexto.js so transporta para o bundle as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem, e uma secao propria de portao de precedencia fica fora; em T-112 isso deixou duas vezes uma linha de Exclusoes remetendo a varredura que o bundle nao contem
+- decidido_por: agente-2
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: proposta por agente-4 na reentrega r5 de T-112 (2026-10-05). Medido: `node outbox/codigo/errata-r4.js`, etapa 3, contra o bundle remontado em 2026-10-05 imprime "secao que PUBLICA resultado de precedencia: NENHUMA" e "titulos de bundle/prova-contexto.md: # Prova de contexto | ## Fontes incorporadas | ## Contabilidade do teto | ## Exclusoes | ## Referencias nao resolvidas", enquanto o manifesto-montagem.md da mesma montagem (que eu escrevi, etapa 0) tem uma secao `## Portao de precedencia` com 22 consultas, 2 controles e o resultado. A mesma anatomia ja tinha sido registrada pela r4 (RES-T-112 secao 16, defeito 3) contra a montagem de 2026-09-07; esta e a segunda ocorrencia na mesma tarefa, com montadores diferentes (agente-1 e agente-4), o que aponta para a ferramenta ou para a norma do papel (secao 0.2 manda registrar a lista executada, sem dizer em que secao) e nao para descuido de um ator. Ganho concreto: o revisor-critico (pergunta 10) le o bundle, nao o manifesto-montagem; um resultado de precedencia que nao chega ao bundle nao e auditavel por quem julga, e uma linha de Exclusoes que remete a ele vira afirmacao sem lastro dentro do bundle. O que se perde ao nao fazer: cada montagem que rodar o portao continua publicando o resultado num lugar que o executor e o critico nao leem. Possivel conserto (nao decido): ou montar-contexto.js transporta a secao para prova-contexto.md, ou o papel diz que a secao vai como ### dentro de ## Instrucoes. Nao pude buscar duplicata na fila (etapa 1, o bundle e o mundo); o revisor deve conferir.
@@ -88,3 +89,7 @@ decididas: 4
   desenho. `OP-654` corrige tambem a contagem da proposta — o achado 2 de `RC-T-107` ja saiu como
   oportunidade de processo pelo proprio parecer, entao sao **tres** achados sem rota nenhuma
   (1, 3, 4) e nao quatro.
+
+## Decisão de agente-2 em 2026-10-05
+
+- **encaminhada** 5 (montar-contexto.js so transporta para o bundle as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem, e uma secao propria de portao de precedencia fica fora; em T-112 isso deixou duas vezes uma linha de Exclusoes remetendo a varredura que o bundle nao contem): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

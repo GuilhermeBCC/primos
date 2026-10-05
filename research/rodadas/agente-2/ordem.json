@@ -1,23 +1,47 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T20:54:59.018Z",
-  "token": "bb327c83-ed9a-4e94-bf46-f1e0ab31c5be",
+  "servida_em": "2026-10-05T21:15:32.649Z",
+  "reserva_pendente": {
+    "tarefa": "T-112",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-10-05T21:45:32.649Z"
+  },
   "ordem": {
-    "tarefa": "T-124",
-    "titulo": "medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, que e a rota que o criterio de morte de…",
+    "tarefa": "T-112",
+    "titulo": "medir se Q(W) e invariante a troca de forma que RC-T-072 propoe, que e a unica pergunta de acoplamento que T-107 nao pod",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-124",
-    "estado_atual": "em_revisao",
+    "pasta": "research/tarefas/T-112",
+    "estado_atual": "resultado_entregue",
     "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-112-a-receita-de-congelamento-da-secao-1-7-nao-reproduz-o-propri.md",
+        "severidade": "maior",
+        "ator": "agente-3",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-112-r2-a-errata-r2-conserta-os-tres-defeitos-formais-e-introduz-um-.md",
+        "severidade": "maior",
+        "ator": "agente-2",
+        "anterior_a_esta_entrega": true
+      },
+      {
+        "arquivo": "research/revisoes/RC-T-112-r3-a-r3-retira-a-leitura-de-tau-b-nas-secoes-4-6-e-14-e-deixa-a.md",
+        "severidade": "maior",
+        "ator": "agente-2",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-112-a-receita-de-congelamento-da-secao-1-7-nao-reproduz-o-propri.md, research/revisoes/RC-T-112-r2-a-errata-r2-conserta-os-tres-defeitos-formais-e-introduz-um-.md, research/revisoes/RC-T-112-r3-a-r3-retira-a-leitura-de-tau-b-nas-secoes-4-6-e-14-e-deixa-a.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-2",
     "oportunidades": [
       {
         "id": "OP-838",
         "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
         "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "porque": "papel_alvo declarado"
       },
       {
         "id": "OP-827",
@@ -56,8 +80,16 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "b60866c8-bccb-4a10-b9e2-88de472d6333",
-    "lease_veredito_expira_em": "2026-10-05T21:54:59.017Z"
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-112/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-112 --ator <voce>' antes de revisar."
+    }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-112",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-112/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-112 --ator <voce>' antes de revisar."
+    }
+  ]
 }

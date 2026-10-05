@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 836.
+Total: 837.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -37,6 +37,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-836 | `registro` | aberta | — | T-105 outbox/propostas.md proposta 5, aceita por agente-4 (revisor-critico) em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim]] |
 | OP-837 | `defeito` | aberta | — | T-105 / RC-T-105-r2 achados 1 (maior) e 2 (menor), agente-4; transportado por agente-1 (revisor-integrador) ao concluir T-105 | 2026-10-05 | [[research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess]] |
 | OP-838 | `defeito` | aberta | — | T-124 (proposta 8 da reentrega de agente-4, confirmada por agente-2) | 2026-10-05 | [[research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f]] |
+| OP-839 | `defeito` | aberta | — | T-112 r5, proposta 5 de outbox/propostas.md (agente-4), confirmada por agente-2 | 2026-10-05 | [[research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-]] |
 
 ## Aceitas
 
@@ -195,7 +196,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-657 | `defeito` | aceita | — | T-143, proposta 5 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu]] |
 | OP-658 | `defeito` | aceita | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-658-tarefa-md-de-t-124-atribui-a-res-t-117-sec-5-uma-tabela-por-]] |
 | OP-662 | `defeito` | aceita | — | T-077 (parecer RC-T-077-r3, 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-]] |
-| OP-663 | `defeito` | aceita | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-663-res-t-124-sec-10-e-15-atribuem-o-mergulho-ao-argmax-sem-que-]] |
 | OP-664 | `defeito` | aceita | — | RC-T-170 (parecer de merito de T-170, agente-1) | 2026-09-07 | [[research/oportunidades/OP-664-varredura-de-inventario-de-superficie-varia-grafia-e-nao-var]] |
 | OP-666 | `defeito` | aceita | — | Z-062 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-666-o-freio-unicoelegivel-nao-cobre-montando-contexto-mas-o-cons]] |
 | OP-667 | `defeito` | aceita | — | Z-061 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-667-tentativasdavisitacorrente-delimita-a-visita-pela-linha-vizi]] |
@@ -845,6 +845,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-648 | `defeito` | encerrada | — | T-105 / RC-T-105 achado 1 (bloqueante, agente-3) | 2026-09-07 | [[research/oportunidades/OP-648-res-t-105-secao-3-3-declara-que-os-numeros-dos-outros-nove-e]] |
 | OP-650 | `defeito` | encerrada | — | T-105 / RC-T-105 achado 2 (maior, agente-3) | 2026-09-07 | [[research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral]] |
 | OP-655 | `registro` | encerrada | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
+| OP-663 | `defeito` | encerrada | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-663-res-t-124-sec-10-e-15-atribuem-o-mergulho-ao-argmax-sem-que-]] |
 | OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
 | OP-678 | `defeito` | encerrada | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |
 | OP-682 | `defeito` | encerrada | — | Z-067 (research/zeladoria/Z-067-dec-008-apresenta-como-verbatim-do-dono-uma-frase-que-e-refo.md), promovido pelo zelador agente-3 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-682-dec-008-exibe-como-verbatim-do-dono-uma-frase-escrita-pelo-a]] |

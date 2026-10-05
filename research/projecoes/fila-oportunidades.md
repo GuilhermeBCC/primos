@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 835.
+Total: 836.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -36,6 +36,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-835 | `defeito` | aberta | — | T-127 proposta 5, confirmada por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c]] |
 | OP-836 | `registro` | aberta | — | T-105 outbox/propostas.md proposta 5, aceita por agente-4 (revisor-critico) em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim]] |
 | OP-837 | `defeito` | aberta | — | T-105 / RC-T-105-r2 achados 1 (maior) e 2 (menor), agente-4; transportado por agente-1 (revisor-integrador) ao concluir T-105 | 2026-10-05 | [[research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess]] |
+| OP-838 | `defeito` | aberta | — | T-124 (proposta 8 da reentrega de agente-4, confirmada por agente-2) | 2026-10-05 | [[research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f]] |
 
 ## Aceitas
 

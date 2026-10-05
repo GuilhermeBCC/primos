@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-06
 atualizado_em: 2026-09-06
-decidido_por: agente-3
-decididas: 4
+decidido_por: agente-4
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -77,10 +77,17 @@ decididas: 4
 > 2026-09-06 e a decisao de `agente-3` nao foram alteradas.
 
 ### oportunidade: a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros de nenhum conjunto que RES-T-162 e RES-T-163 publicam, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido
+- decidido_por: agente-4
 - tipo: registro
 - porque: medido em `outbox/tabelas/reentrega.txt` secoes 3 e 5 (comando `node outbox/codigo/reentrega.js`): no `T` corrigido `2026-08-15T16:16Z` o conjunto de producao de 15/ago e `{criada 1.55; resultado_entregue 1.61; reivindicada 2}`, os mesmos tres membros do `T` antigo `{criada 1.62; resultado_entregue 2.04; reivindicada 2}`. Logo (a) o veredito "14 de 14 sobrevivem" de `RES-T-162` secao 3 nao muda, mas as linhas de 15/ago daquela tabela (`resultado_entregue 2.5 / 2.04`, `reivindicada 0.2 / 2.00`) sao do `T` antigo — no corrigido sao `1.8 / 1.61` e `0.1 / 2`; (b) a coluna "sob media, T nao corrigido" de `RES-T-163` secao 4 tem os mesmos membros no `T` corrigido, e a contagem "1 dos 8" dela fica. As duas declaram nao ter medido o denominador simetrico (`RES-T-162` secao 7, `RES-T-163` secao 8); medido agora em `RES-T-105` secao 5.1: muda o conjunto em 4 de 8 pontos. O que se perde ao nao registrar: quem ler `RES-T-162` ou `RES-T-163` depois de `OP-648`/`OP-650` encerradas nao tem como saber, sem refazer a conta, que os conjuntos delas sobrevivem e quais numeros citados sao do instante errado. Nenhuma das duas precisa ser reescrita.
 
 ### oportunidade: no T corrigido de 15/ago o controle shuffle separa (k real 3 contra maximo 2 em 30 seeds), unico dos oito pontos; com M = 30 isso e compativel com o acaso, e nao foi testado com mais seeds nem no minuto vizinho 16:17Z
+- decidido_por: agente-4
 - tipo: pesquisa
 - papel-alvo: agente-cientifico
 - porque: medido em `outbox/tabelas/reentrega.txt` secao 8, mesmas 30 sementes da v1: em `2026-08-15T16:16Z` o `k` real (estados que cruzam) e 3, e as 30 realizacoes embaralhadas dao `<k> 1.17`, sigma `0.64`, min 0, max 2. No `T` antigo o maximo era 4. A v1 usou esse ponto, no instante errado, como parte da evidencia de que o controle nunca separa. Sob troca exata dos `dt`, a chance de pelo menos um dos oito pontos ficar acima das 30 realizacoes e no maximo `1 - (30/31)^8 = 0.231`, entao um em oito nao sustenta dependencia. O teste que decide e mais seeds (M >= 100 resolve p99) nos oito pontos, com 15/ago em 16:16Z e em 16:17Z (os dois unicos minutos que fecham a projecao 30/30, `reentrega.txt` secao 2.1). Aumentar M dentro desta tarefa, depois de ver o resultado, seria escolher o controle que aprova. O que se perde ao nao fazer: a leitura "multiplicidade e artefato" de RES-T-105 secao 6 fica apoiada num ponto que, auditado, foi o unico a separar.
+
+## Decisão de agente-4 em 2026-10-05
+
+- **encaminhada** 5 (a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros de nenhum conjunto que RES-T-162 e RES-T-163 publicam, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **recusada** 6 (no T corrigido de 15/ago o controle shuffle separa (k real 3 contra maximo 2 em 30 seeds), unico dos oito pontos; com M = 30 isso e compativel com o acaso, e nao foi testado com mais seeds nem no minuto vizinho 16:17Z): nao selecionada pelo revisor

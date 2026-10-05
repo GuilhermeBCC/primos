@@ -1,0 +1,44 @@
+T-089 - pre-registro (escrito por agente-2 antes de compilar ou rodar qualquer variante; sha256 LF impresso por codigo/alargar.js antes das corridas)
+
+OBJETO
+  theta RAW = alpha* + 0.5, onde alpha* minimiza o CV do momento M2 entre as 7 janelas sobre a serie
+  NAO detrendada (m2_ec_fast.cpp: find_best(false), linha "RAW:"; m2_ec_logdetrend.cpp: find_theta(0),
+  linha "RAW (nenhum)"). Valores historicos com a grade original, a 10^9: 1.1000 (fast) e 1.2000 (logdetrend)
+  [relato: bundle, T-087/outbox/tabelas/saida_m2_ec_fast.txt:37 e saida_m2_ec_logdetrend.txt:23].
+
+HIPOTESE
+  Se o minimo RAW historico e artefato do teto da grade, entao com o dominio alargado para cobrir
+  alpha em [-0.3, +1.5] o alpha* RAW de cada programa sai de 0.6000 (fast) e 0.7000 (logdetrend),
+  porque o CV continuaria descendo alem do teto antigo.
+
+ESCOLHA DE GRADE (declarada antes de rodar)
+  Mantenho o PASSO e a ORIGEM do reticulado de cada programa e so estendo o intervalo do indice, de modo que
+  a grade antiga e um SUBCONJUNTO EXATO da nova (mesma expressao em double para cada ponto antigo):
+    m2_ec_fast.cpp:273      for(int t=0;t<3000;t++)        ->  for(int t=-375;t<=6373;t++)
+                            (alpha = -0.2+0.8*t/2999.0 inalterado; extremos -0.30003 e +1.50003)
+    m2_ec_logdetrend.cpp:261 for(int ti=0;ti<4000;ti++)    ->  for(int ti=0;ti<=7199;ti++)
+                            (alpha = -0.3+1.0*ti/3999.0 inalterado; extremos -0.30000 e +1.50020)
+  Razao: com a grade antiga contida na nova, um minimo historico interior reaparece bit-identico, e
+  qualquer diferenca vem SO de pontos novos fora do intervalo antigo. A alternativa (manter o numero de
+  pontos) mudaria o reticulado e o ponto alpha=0.6 nao estaria na grade nova do fast (t=1499.5), o que
+  poderia mover a terceira casa sem nada a ver com a pergunta. Passos: 2.668e-4 (fast) e 2.501e-4 (log)
+  [relato: T-087 resultado 4.3], ambos < 1e-3.
+  Unica outra alteracao: MAX_P=10^6 nas copias de ground truth e controle.
+
+CRITERIO DE MORTE (da tarefa, verbatim no bundle)
+  morre se os dois programas, com a grade alargada, devolverem theta RAW igual aos valores historicos
+  (1.100 e 1.200) ate a terceira casa.
+  Comparacao publicada sob as duas leituras (truncar a 3 casas; arredondar a 3 casas). Se divergirem,
+  digo isso e nao escolho depois de ver.
+
+CRITERIO DE SUCESSO DA EXECUCAO (passou)
+  (a) pi(10^6)=78498 nas variantes 10^6 e pi(10^9)=50847534 nas de 10^9;
+  (b) controle: variante grade ORIGINAL a 10^6 reproduz RAW 1.1000 / 1.2000 [relato: RC-T-087];
+  (c) as duas corridas alargadas a 10^9 terminam e imprimem as linhas RAW.
+  Leitura do resultado: alpha* RAW novo == extremo superior novo  -> "continua colando na borda";
+                        alpha* RAW novo estritamente dentro      -> "minimo interior", com o valor.
+
+CONTROLE INFORMATIVO (nao e objeto)
+  detrended/LINEAR/LOG/LOGFIT com grade alargada vs T-087: minimo interior antigo deve reaparecer igual.
+
+RIGOR PRETENDIDO: R2 (execucao reproduzivel, ancora tabelada, uma escala-alvo + uma de controle).

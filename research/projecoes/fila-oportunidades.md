@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 833.
+Total: 834.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -34,6 +34,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-833 | `defeito` | aberta | — | T-139 proposta 4 (agente-4), aceita por agente-1 em 2026-10-05; medida no parecer de merito de agente-1 | 2026-10-05 | [[research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co]] |
 | OP-834 | `registro` | aberta | — | RC-T-139-r2 achado A2 (agente-1), aceito com ressalva na conformidade de T-139 por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-834-fronteira-igualdade-x-limiar-de-t-139-e-tipografica-vs-aprox]] |
 | OP-835 | `defeito` | aberta | — | T-127 proposta 5, confirmada por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c]] |
+| OP-836 | `registro` | aberta | — | T-105 outbox/propostas.md proposta 5, aceita por agente-4 (revisor-critico) em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim]] |
 
 ## Aceitas
 

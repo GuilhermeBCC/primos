@@ -1,13 +1,13 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T19:44:54.473Z",
-  "token": "4d3ba069-139d-4e65-a05f-294595f9fb9f",
+  "servida_em": "2026-10-05T19:59:48.035Z",
+  "token": "be63b981-c7f2-4ea4-9ea8-6c3b38c512cc",
   "ordem": {
-    "tarefa": "T-105",
-    "titulo": "varrer todos os estados, e nao so o top-1 por soma vitalicia",
+    "tarefa": "T-089",
+    "titulo": "medir se theta_EC RAW tem minimo interior quando a grade de busca em alpha e alargada",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-105",
+    "pasta": "research/tarefas/T-089",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
     "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
@@ -64,6 +64,10 @@
     ]
   },
   "recusadas": [
+    {
+      "id": "T-105",
+      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
     {
       "id": "RC-T-155",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"

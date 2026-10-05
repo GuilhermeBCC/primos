@@ -1,76 +1,32 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T02:53:45.133Z",
-  "token": "6be061b0-a4ab-40b7-9f2a-ef9fd8b58933",
+  "servida_em": "2026-10-05T03:19:21.489Z",
+  "token": "9b28493c-f90a-463b-b02f-6a1c5993e320",
   "ordem": {
-    "tarefa": "T-218",
-    "titulo": "OP-819: medir por censo e por leitura se a linha 'o original declara:' das linhagens validadas omite declaracao da origem",
-    "papel": "agente-cientifico",
-    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-218",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
-    "ator": "agente-2",
-    "oportunidades": [
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 2 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
       {
-        "id": "OP-786",
-        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
-        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
-        "porque": "papel_alvo declarado"
+        "id": "Z-093",
+        "alvo": "preparar-linhagem.js",
+        "arquivo": "research/zeladoria/Z-093-transcrever-vivo-de-preparar-linhagem-js-toma-status-de-subs.md"
       },
       {
-        "id": "OP-826",
-        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
-        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "Z-094",
+        "alvo": "research/ferramentas/preparar-linhagem.js",
+        "arquivo": "research/zeladoria/Z-094-5-linhas-o-original-declara-de-linhagens-validada-entraram-n.md"
       }
-    ]
+    ],
+    "ator": "agente-2",
+    "lease_zeladoria_token": "8c2b5905-a9b8-4a7f-a66e-8ecbe14e7af8",
+    "lease_zeladoria_expira_em": "2026-10-05T04:19:21.481Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 8c2b5905-a9b8-4a7f-a66e-8ecbe14e7af8"
   },
-  "recusadas": [
-    {
-      "id": "T-217",
-      "motivo": "reserva de 'em_revisao' recusada (INVALID_TRANSITION): em_revisao -> em_revisao nao permitido."
-    },
-    {
-      "id": "T-216",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
-    },
-    {
-      "id": "T-124",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-127",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-139",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-142",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-178",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-203",
-      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
-    }
-  ]
+  "recusadas": []
 }

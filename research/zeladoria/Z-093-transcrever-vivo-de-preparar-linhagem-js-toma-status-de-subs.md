@@ -3,9 +3,11 @@ id: Z-093
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: preparar-linhagem.js
 origem: T-218 (outbox/propostas.md proposta 2, leitura-56.tsv; conferido por agente-3 com git show 03af18d1:fontes-legadas/brain/shared/teorias/contribuicoes_originais_v1.md)
+ator_fechamento: agente-2
+op: OP-829
 criado_em: 2026-10-05
 atualizado_em: 2026-10-05
 ---

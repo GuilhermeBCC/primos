@@ -1,17 +1,17 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-05T15:39:07.340Z",
-  "token": "d9366705-4eee-4a1e-823d-b9fd7e943c44",
+  "servida_em": "2026-10-05T16:12:49.550Z",
+  "token": "119cb87c-ef53-403f-8166-35e19ae58a32",
   "ordem": {
-    "tarefa": "T-127",
+    "tarefa": "T-105",
     "lab": null,
-    "titulo": "decompor ou reescopar T-127, bloqueada por OP-576 (aceita)",
+    "titulo": "decompor ou reescopar T-105, bloqueada por OP-648 (aceita)",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-127",
+    "pasta": "research/tarefas/T-105",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "oportunidade": "OP-576",
+    "oportunidade": "OP-648",
     "estado_da_oportunidade": "aceita",
     "bloqueio_caiu": false,
     "causas_anteriores_abertas": [],
@@ -19,7 +19,7 @@
     "pareceres_bloqueantes": [],
     "pareceres_sem_critico_elegivel": [],
     "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-576 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
+    "porque": "OP-648 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-3"
   },
   "recusadas": [
@@ -60,7 +60,7 @@
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
     },
     {
-      "id": "T-139",
+      "id": "T-127",
       "motivo": "agente-3 julgou esta tarefa e nao pode executar o proprio veredito; colisao em ator_revisao; aguarda executor ou outro ator"
     },
     {

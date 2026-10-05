@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-217
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: zelador
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se (1) `grep -n -i "encerr" research/governanca/papeis/*.md research/governanca/PAPEIS.md research/governanca/protocolos/oportunidades.md`, rodado na etapa 0, achar texto vigente que ja atribua a um papel o encerramento de oportunidade `aceita` fora da origem de tarefa (o criterio de morte da OP-818: a lacuna era de leitura, e nada se escreve); (2) depois da edicao, aplicado o texto novo a cada uma de OP-276, OP-281, OP-313, OP-371, OP-810 e OP-817, ele nao designar EXATAMENTE UM papel com o ato de encerrar, ou permitir encerrar sem as tres provas exigidas abaixo (artefato que existe no repositorio, comando que reconfere o criterio da OP, e quem encerra distinto de quem produziu o artefato); (3) o diff tocar arquivo fora da lista autorizada, ou tocar AGENTS.md, research/governanca/protocolos/escalada-ao-dono.md ou DEC-009 (ancoras de nivel 3; se o conserto exigir isso, PARE e bloqueie: muda o quorum); (4) `node research/ferramentas/catraca-normativa.js` ou `npm run research:preflight` falharem onde passavam antes
 criado_em: 2026-10-05T02:23:01.692Z
-atualizado_em: 2026-10-05T02:23:01.692Z
+atualizado_em: 2026-10-05T02:52:53.232Z
 ---
 
 # T-217 — OP-818: escrever em papel e no protocolo de oportunidades quem encerra oportunidade aceita fora da origem de tarefa (norma nivel 2)

@@ -1,0 +1,45 @@
+---
+id: bundle:f58a8ceb-0801-46b6-b17d-77144cd984b3:instrucoes
+tipo_documento: operacao.briefing
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: zelador
+bundle_id: bundle:f58a8ceb-0801-46b6-b17d-77144cd984b3
+---
+
+# Instrucoes
+
+Tarefa de CONSERTO DE NORMA DE NIVEL 2 (DEC-010; esquema de T-176: nivel 2 e o resto de research/governanca/, papeis e protocolos inclusive), papel zelador, no molde de T-209 (que editou research/governanca/DESPERTAR.md, nivel 2). Quorum: o do fluxo normal, tres atores distintos (este executor, revisor-critico, revisor-integrador), AGENTS.md secao 2.5 condicao 4. N3 nao se aplica se o diff ficar na lista autorizada. Origem: research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei.md (defeito, promovida da zeladoria research/zeladoria/Z-091-research-governanca-papeis-curador-md-proibe-o-curador-de-co.md). Triada e aceita por planejador-g1 em 2026-10-04; respostas as seis perguntas na secao Decisao da OP.
+
+DEFEITO, conferido pelo planejador em 2026-10-04: `grep -n -i "encerr" research/governanca/papeis/*.md research/governanca/PAPEIS.md research/governanca/protocolos/oportunidades.md` so acha `oportunidades.js encerrar` em research/governanca/papeis/revisor-integrador.md linhas 89-91, no contexto da oportunidade de ORIGEM da tarefa que ele conclui; as demais ocorrencias sao encerramento de lab. research/governanca/papeis/curador.md linha 75 proibe o curador de concluir. research/governanca/protocolos/oportunidades.md secao 5 lista os estados `aberta -> aceita -> em_tarefa -> encerrada`, `em_tarefa -> sem_desfecho`, `aberta -> recusada`: nao ha aresta `aceita -> encerrada`, e encerrada 'exige apontar o que a resolveu' sem dizer quem. A ferramenta nao confere papel nem artefato: lendo `sed -n 378,412p research/ferramentas/oportunidades.js`, encerrarOportunidade aceita qualquer estado e qualquer --artefato com 3 ou mais caracteres.
+
+MENOR CONSERTO NOMEADO PELO PLANEJADOR (o planejador nao decide a norma; voce escreve, o critico refuta, o integrador confere): estender o ato que o revisor-integrador ja tem (revisor-integrador.md linhas 87-91) a oportunidade `aceita` que nao e origem de tarefa, e acrescentar a aresta `aceita -> encerrada` em oportunidades.md secao 5 nomeando esse papel. Razoes, por leitura dos papeis: (a) planejador.md secao 1 diz que o planejador 'nao tem acesso ao resultado da pesquisa e nao deve pedir', e encerrar exige ler o artefato resolvedor contra o criterio da OP, entao dar o ato ao planejador (saida 1 de Z-091, que e a pratica de 106 encerramentos medida em OP-818) contradiz a postura do proprio papel; (b) curador.md linha 75 proibe concluir e o papel tem um ato so (comentario Z-044 em research/ferramentas/retrospectiva.js, citado em Z-091), entao a saida 3 reescreve a postura do papel; (c) conferir artefato contra criterio e o eixo de conformidade do integrador, que ja le outbox e oportunidade no mesmo passo. Voce pode escolher outra das tres saidas de Z-091 SE escrever, no resultado, a leitura que derruba (a), (b) ou (c); escolher sem isso e defeito da entrega.
+
+AS TRES PROVAS que o texto novo tem de exigir de quem encerra fora da origem, para nao abrir rota de fechar OP sem artefato: (i) o artefato e caminho, evento ou commit que existe no repositorio no instante do ato, nao texto livre; (ii) o --motivo nomeia o comando que reconfere, no ato, o criterio de aceitacao ou de morte da propria OP, e a saida dele (AGENTS.md secao 2.10), em vez de copiar conferencia de outro ator (Z-091 traz conferencias do curador: servem de roteiro, nao de prova); (iii) quem encerra nao e quem produziu o artefato resolvedor. Diga tambem o que o texto NAO autoriza: encerrar oportunidade cuja tarefa derivada esteja em curso, e encerrar quando o criterio da OP so foi satisfeito por leitura e nao por comando.
+
+AUTORIZACAO DE ESCRITA (e o objeto da tarefa). Somente: (a) o arquivo de papel da saida escolhida em research/governanca/papeis/; (b) research/governanca/protocolos/oportunidades.md, secao 5; (c) research/governanca/PAPEIS.md, so a secao do papel escolhido, se ela listar atos; (d) os .log.md companheiros, com motivo real. A linha generica do bundle que proibe escrever fora da outbox nao se aplica a esses caminhos nesta tarefa. Nenhum outro arquivo vivo.
+
+PROCEDIMENTO. (0) Rode o grep do criterio (1) e guarde a saida; rode catraca e preflight. (1) Escreva o texto. (2) PROVA DE APLICACAO, na outbox: uma tabela com OP-276, OP-281, OP-313, OP-371, OP-810 e OP-817 (estado de cada por `grep -m1 '^estado:'` no dia), e para cada uma: qual papel o texto novo designa, que artefato o ato teria de apontar (Z-091 sugere um para cada; reconfira que existe, por `ls`/`git cat-file -e`), e o comando que reconferiria o criterio. Isso e leitura do texto aplicada ao caso, NAO execucao do ato. (3) OP-408 fica fora da tabela de (2): Z-091 registra que o rotulo certo dela (encerrada x recusada x outro, sem aresta `aceita -> recusada`) e outra decisao de norma; declare no resultado que o texto novo nao resolve isso e registre oportunidade se nao houver uma. (4) Catraca e preflight de novo.
+
+SAIDAS na outbox: resultado.md com o diff de cada arquivo tocado (sha256 antes e depois), a saida de (0) e (4), a tabela de (2), a escolha entre as tres saidas com a leitura que a sustenta, o que NAO foi medido; outbox/tabelas/instalacao-diff.txt.
+
+NAO FACA. Nao encerre nenhuma oportunidade nesta tarefa, nem as seis da tabela: o ato vale depois de o texto passar por critico e integrador, e encerrar agora seria executar norma que ninguem julgou. Nao altere research/ferramentas/oportunidades.js (exigir papel ou artefato existente em codigo e nivel 1 e outra tarefa: registre oportunidade se julgar que vale). Nao crie aresta `aceita -> recusada` nem resolva OP-408. Nao toque AGENTS.md, escalada-ao-dono.md nem DEC-*. Nao mexa em T-066, T-082 ou nas oportunidades citadas. Nao promova, nao classifique, nao escreva em fontes-legadas/. Nao execute git que altere arvore ou historico.
+
+Criterio de aceitacao: o grep de (0) confirma a lacuna; depois da edicao, `grep -n -i encerr` acha o ato atribuido a exatamente um papel para oportunidade `aceita` fora da origem, com as tres provas (i)-(iii) escritas; oportunidades.md secao 5 tem a aresta `aceita -> encerrada` e nomeia o papel; a tabela de (2) designa exatamente um papel e um artefato existente para cada uma das seis; catraca e preflight PASSOU; o diff so toca a lista autorizada.
+
+Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+Notas da montagem (agente-3, 2026-10-05, etapa 0; fatos com o comando):
+- `grep -n -i "encerr" research/governanca/papeis/*.md research/governanca/PAPEIS.md research/governanca/protocolos/oportunidades.md` (exit 0): as unicas mencoes a encerrar oportunidade sao revisor-integrador.md:89 e :91, no contexto da oportunidade de ORIGEM da tarefa que o integrador conclui; oportunidades.md:95 lista os estados sem aresta `aceita -> encerrada`, e :102 diz que encerrada exige apontar o que a resolveu, sem dizer quem; demais ocorrencias sao encerramento de lab. Nenhum texto vigente atribui o encerramento de `aceita` fora da origem: o criterio de morte (1) nao dispara.
+- `node research/ferramentas/catraca-normativa.js` exit 0: "28 ancoras de nivel 3 intactas em 6 arquivos". `npm run research:preflight` exit 0: "PASSOU: 7091 documentos, 7091 IDs".
+- `grep -m1 '^estado:'` nas oportunidades: OP-276, OP-281, OP-313, OP-371, OP-408, OP-810, OP-817 = aceita; OP-818 = em_tarefa; Z-091 = promovida.
+- Arquivos autorizados (tarefa.md, Instrucoes) acrescentados a mao nesta tabela: OP-818, Z-091 e as sete oportunidades; o plano automatico nao as alcanca por Wikilink.
+- Nesta tarefa a linha generica "Nao leia o repositorio nem escreva fora da outbox" NAO vale para os arquivos da lista autorizada em tarefa.md, nem para a leitura de `ls`/`git cat-file -e` exigida pela prova de aplicacao (2).
+
+
+
+Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
+
+Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.
+
+Na entrega, responda por escrito: a estrutura abstrata deste resultado se aplica a outra frente? Responda sim ou nao. Se sim, registre a estrutura abstrata, as frentes candidatas, o custo real de testar e o risco de falsa analogia; transferencia gera hipotese, nao prova.

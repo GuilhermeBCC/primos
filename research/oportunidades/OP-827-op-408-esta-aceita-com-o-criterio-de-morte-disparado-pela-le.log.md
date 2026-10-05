@@ -1,0 +1,21 @@
+---
+id: research.historico.oportunidades-op-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md
+criado_em: 2026-10-04
+atualizado_em: 2026-10-04
+---
+
+# Histórico — OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-04 | sistema | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | criacao | achado em T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408: OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda | 4386e4919684 |
+| 2 | 2026-10-04 | zelador | T-217 | extensao | corpo preenchido no mesmo turno da criacao: frase falseavel, ganho, custo, criterio de morte e busca de duplicata, com os comandos que os sustentam | 0092bfca2497 |
+| 3 | 2026-10-04 | zelador | T-217 | correcao | o criterio de morte usava um grep que casa 4 linhas que NAO dao o rotulo (medido no mesmo turno); sem a lista, quem conferisse leria o grep nao vazio como criterio disparado | a09e0ca972a3 |

@@ -1,0 +1,142 @@
+diff --git a/research/governanca/PAPEIS.log.md b/research/governanca/PAPEIS.log.md
+index f170aad0..4b46fd63 100644
+--- a/research/governanca/PAPEIS.log.md
++++ b/research/governanca/PAPEIS.log.md
+@@ -34,3 +34,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
+ | 16 | 2026-09-08 | dono | ordem direta do dono, 2026-09-08, sobre proposta-final.md (digest 32c01a9c85fd) e revisao-adversarial-proposta-final.md | extensao | DEC-008: o Faz do zelador (secao 10) ganha uma linha: durante o piloto de frente cientifica ele pode ser servido so depois da etapa elegivel da frente admitida, e quando servido drena ate o zero do mesmo jeito | caac39ecd178 |
+ | 17 | 2026-09-09 | arquiteto | ordem direta do dono, 2026-09-09: propagar DEC-009 secao 4 para os documentos vivos | correcao | a secao 7 e projecao da lista fechada de escalada-ao-dono.md secao 1 e continuava reservando ao dono a "alteracao de governanca protegida", derrubada por DEC-009 secao 4 em 2026-09-08 (linha 3 da tabela de propagacao da secao 9 dela); na mesma linha 208 a lista citava `legacy/`, diretorio que nao existe desde 329f324e em 2026-08-26. A secao 7 passa a registrar a queda do item 1 com o rito que o substitui e marca `legacy/` como referente perdido sem estender o item 2 aos sucessores nem retira-lo deles, que e exatamente o que DEC-009 secao 6 declara. A secao 10 (projecao do Nunca faz do zelador) repetia "AGENTS.md, DEC-*, papeis e protocolos sao do dono" e passa a dar o motivo vivo da mesma regra: quorum graduado de DEC-010 inexistente e rodada de zeladoria como ator unico. ALTERACAO FEITA NA JANELA SEM GUARDIAO (OP-681 aberta, T-176 executando as 12:15Z de 2026-09-09 UTC); e estritamente corretiva, nao cria permissao nova, nao afrouxa as quatro condicoes de AGENTS.md secao 2.5 e nao toca nos itens 2 a 5 da lista fechada | 54f50178f0a2 |
+ | 18 | 2026-09-09 | arquiteto | catraca de T-176 reprovando a rodada da entrada 17 | correcao | corrige a entrada 17, que fica como esta pelo append-only: ela afirmava que o mecanismo de quorum de DEC-010 nao existia, e entre 12:15Z e 12:17:35Z de 2026-09-09 UTC T-176 entregou research/ferramentas/catraca-normativa.js ligado a validar.js. A secao 7 e a secao 10 passam a citar os niveis entregues - nivel 3 para AGENTS.md, escalada-ao-dono.md secao 1 e DEC-009; nivel 2 para o resto de research/governanca/, esta secao 7 inclusive - e o estado medido as 12:21:58Z: T-176 resultado_entregue e NAO concluida, OP-681 em_tarefa. Nada removido alem do que a entrada 17 ja declarava; nenhuma das quatro condicoes de AGENTS.md secao 2.5 tocada | f19be1a434f4 |
++| 19 | 2026-10-04 | zelador | T-217 / OP-818 | extensao | OP-818: a secao 6 lista os atos do revisor-integrador e nao tinha o encerramento de oportunidade aceita fora da origem que T-217 escreveu no arquivo do papel; sem a linha, o contrato dos papeis contradiria o papel por omissao. Norma nivel 2: vale apos parecer e conformidade de T-217 | 99226f19366b |
+diff --git a/research/governanca/PAPEIS.md b/research/governanca/PAPEIS.md
+index 1b17b55f..faaaf7f5 100644
+--- a/research/governanca/PAPEIS.md
++++ b/research/governanca/PAPEIS.md
+@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
+ estado_documental: ativo
+ autoria: Guilherme Farias Lima
+ criado_em: 2026-08-04
+-atualizado_em: 2026-09-09
++atualizado_em: 2026-10-04
+ ---
+ 
+ # Papeis da Nova Arquitetura
+@@ -187,6 +187,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
+ - confere que conclusoes nao excedem evidencia;
+ - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
+ - anexa uma unica transicao na superficie canonica;
++- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
+ - aciona/propoe reconstrucao das projecoes.
+ 
+ ### Nunca faz
+diff --git a/research/governanca/papeis/revisor-integrador.log.md b/research/governanca/papeis/revisor-integrador.log.md
+index a311feec..dc875a07 100644
+--- a/research/governanca/papeis/revisor-integrador.log.md
++++ b/research/governanca/papeis/revisor-integrador.log.md
+@@ -32,3 +32,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
+ | 14 | 2026-09-07 | arquiteto | parecer sub-auditoria-critico sobre a entrada 13 (DEC-007) | correcao | o revisor adversarial mostrou quatro defeitos do item 10 escrito na entrada 13: (a) 'ou registre por que nao' mandava escrever 'no motivo da transicao e no historico da tarefa', mas os dois sao o mesmo lugar e ele ja esta selado quando o item 10 vence -- historico-de-arquivo.md secao 1 isenta eventos/ e tarefa.md de .log.md, e o evento terminal nasce estado_documental final; (b) o comando do item 10 omitia --papel, que marcarSemDesfecho trata como opcional gravando papel 'sistema' no historico da OP; (c) o item 10 dizia 'se a tarefa nasceu de uma' sem a restricao a concluida que o comando impoe; (d) 'a conclusao esta pela metade' nomeava um estado que nao existe na maquina | 69f8433c7a3f |
+ | 15 | 2026-09-09 | arquiteto | ordem direta do dono, 2026-09-09: propagar DEC-009 secao 4 para os documentos vivos | correcao | a secao 1 sustentava a recusa de estender a faixa falhou/cancelada por analogia com "norma e do dono", afirmacao que DEC-009 secao 4 derrubou em 2026-09-08; o arquivo abre com "nao procure norma fora dele", entao o integrador que so o lesse continuaria com a razao errada para o limite certo. O LIMITE NAO MUDA - o comando recusa e a recusa continua certa -, muda o motivo: editar norma agora exige o rito inteiro (tarefa com criterio de morte, parecer de merito do revisor-critico, conformidade e registro) e, quando o mecanismo de DEC-010 existir (OP-681, T-176), o quorum do nivel da norma; um parecer de conformidade e ator unico e nao e nem o rito nem o quorum. ALTERACAO FEITA NA JANELA SEM GUARDIAO (T-176 executando as 12:15Z de 2026-09-09 UTC), estritamente corretiva: nao cria permissao nova, nao afrouxa as quatro condicoes de AGENTS.md secao 2.5 e nao estende a faixa que DEC-006 secao 6b deixou em aberto | a1e074a86fb5 |
+ | 16 | 2026-09-09 | arquiteto | catraca de T-176 reprovando a rodada da entrada 15 | correcao | corrige a entrada 15, que fica como esta pelo append-only: ela condicionava o quorum a "quando o mecanismo de DEC-010 existir", e entre 12:15Z e 12:17:35Z de 2026-09-09 UTC T-176 entregou catraca-normativa.js ligado a validar.js. A secao 1 passa a nomear os niveis entregues - 2 para o resto de research/governanca/, 3 para AGENTS.md, escalada-ao-dono.md secao 1 e DEC-009 - e registra que as 12:21:58Z T-176 estava resultado_entregue e NAO concluida. O limite nao muda: o comando continua recusando falhou/cancelada, e um parecer de conformidade e ator unico, nem 2 nem 3 | 5d9c215a03ff |
++| 17 | 2026-10-04 | zelador | T-217 / OP-818 / Z-091 | extensao | OP-818: nenhum papel autorizava por escrito encerrar oportunidade aceita que nao e origem de tarefa (grep -n -i encerr em papeis/, PAPEIS.md e oportunidades.md achava so o caso da origem nas linhas 89-91), e sete OPs com criterio conferido ficaram aceita segurando tarefas, entre elas OP-313 como causa viva do bloqueio de T-066. O ato foi dado a este papel porque conferir artefato contra criterio e o eixo de conformidade; planejador.md secao 1 proibe ler resultado e curador.md linha 75 proibe concluir. Tres provas exigidas (artefato existente, comando que reconfere o criterio da OP no ato, encerrador distinto do produtor) e tres vedacoes (tarefa derivada em curso, criterio so por leitura, trocar rotulo de OP que nada resolveu). Norma nivel 2: vale apos parecer e conformidade de T-217 | 10e3a28e0dbe |
+diff --git a/research/governanca/papeis/revisor-integrador.md b/research/governanca/papeis/revisor-integrador.md
+index 91bd2a2f..a321b3d9 100644
+--- a/research/governanca/papeis/revisor-integrador.md
++++ b/research/governanca/papeis/revisor-integrador.md
+@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
+ estado_documental: ativo
+ autoria: Guilherme Farias Lima
+ criado_em: 2026-08-04
+-atualizado_em: 2026-09-09
++atualizado_em: 2026-10-04
+ ---
+ 
+ # Papel: revisor-integrador
+@@ -91,6 +91,42 @@ casos legítimos de não mover:
+   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+   oportunidade, que continua escrevível.
+ 
++**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
++Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
++nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
++vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
++encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
++contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
++lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
++transicionar a tarefa da ordem:
++
++```
++node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
++  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
++```
++
++Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
++
++1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
++   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
++2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
++   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
++   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
++3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
++   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
++   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
++
++O que este ato **não** autoriza:
++
++- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
++  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
++  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
++- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
++  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
++- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
++  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
++  rótulo dela é decisão de norma ainda aberta, não ato seu.
++
+ Dois limites, e nenhum dos dois se contorna aqui:
+ 
+ - **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+diff --git a/research/governanca/protocolos/oportunidades.log.md b/research/governanca/protocolos/oportunidades.log.md
+index 3a7c8590..3afd8597 100644
+--- a/research/governanca/protocolos/oportunidades.log.md
++++ b/research/governanca/protocolos/oportunidades.log.md
+@@ -22,3 +22,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
+ | 4 | 2026-08-12 | arquiteto | DEC-004 | correcao | gate de aprovacao do dono substituido pela barra de evidencia de quatro condicoes | 9135522ec8d9 |
+ | 5 | 2026-09-07 | agente-cientifico | T-170 | extensao | DEC-006/T-170: secao 5 ganha 'sem_desfecho', a saida que 'em_tarefa' nao tinha — o que o rotulo afirma, a exigencia de nomear a tarefa, o ato com rastro, quem move e em que ponto do rito, e a faixa falhou/cancelada declarada em aberto | c1a2b2db702c |
+ | 6 | 2026-09-07 | agente-cientifico | T-170 rodada 2 | correcao | mesma causa do schema: a secao 5 prometia exigencia mais forte do que a maquina cobrava para sem_desfecho, e a prosa agora diz o que validar.js confere - o rastro do ato, nao citacao solta no corpo | 90b8b161c1b5 |
++| 7 | 2026-10-04 | zelador | T-217 / OP-818 / Z-091 | extensao | OP-818: a secao 5 nao tinha aresta aceita -> encerrada e dizia que encerrada exige apontar o que a resolveu sem dizer quem; na pratica 106 encerramentos foram gravados como planejador sem norma que o autorizasse (medicao de Z-091). Acrescenta a aresta, nomeia o revisor-integrador como unico papel com o ato fora da origem e resume as tres provas e as vedacoes, remetendo ao arquivo do papel. Nao cria aceita -> recusada (rotulo de OP-408 segue sem decisao). Norma nivel 2: vale apos parecer e conformidade de T-217 | 7ec6767b4738 |
+diff --git a/research/governanca/protocolos/oportunidades.md b/research/governanca/protocolos/oportunidades.md
+index f1274495..b36f94f4 100644
+--- a/research/governanca/protocolos/oportunidades.md
++++ b/research/governanca/protocolos/oportunidades.md
+@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
+ estado_documental: ativo
+ autoria: Guilherme Farias Lima
+ criado_em: 2026-08-10
+-atualizado_em: 2026-08-10
++atualizado_em: 2026-10-04
+ ---
+ 
+ # Protocolo de detecção e fila de oportunidades
+@@ -92,7 +92,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
+ 
+ ## 5. Estados
+ 
+-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
++`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
++`aberta → recusada`.
+ 
+ - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
+   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
+@@ -100,6 +101,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
+   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
+   exatamente o que a retrospectiva vai cobrar;
+ - **`encerrada`** exige apontar o que a resolveu.
++- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
++  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
++  tarefa. Exige três provas, escritas no papel
++  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
++  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
++  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
++  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
++  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
+ 
+ ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+ 

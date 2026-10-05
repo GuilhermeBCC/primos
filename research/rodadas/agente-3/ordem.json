@@ -1,51 +1,69 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-05T02:22:04.652Z",
-  "token": "33a085bb-d056-49c1-b610-187770cdb32d",
+  "servida_em": "2026-10-05T02:44:52.883Z",
+  "token": "6b622898-0e0a-4e47-aeb7-7df3fcd6b841",
   "ordem": {
-    "tarefa": "T-214",
-    "titulo": "OP-804: fronteira de token nas duas comparacoes de portao-precedencia.js, com instalacao no vivo e teste",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-214",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-217",
+    "titulo": "OP-818: escrever em papel e no protocolo de oportunidades quem encerra oportunidade aceita fora da origem de tarefa (norma nivel 2)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/tarefas/T-217",
+    "estado_atual": "criada",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-3",
     "oportunidades": [
       {
-        "id": "OP-824",
-        "arquivo": "research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late.md",
-        "titulo": "portao-precedencia.js pos-T-214 perde hits legitimos em LaTeX colado: normalizar remove a barra de comando LaTeX sem inserir espaco (k\\ln k vira 'kln k', b\\zeta_3 'bzeta 3', \\Omega\\left 'omegaleft'), e a fronteira de token nao casa mais; medido por agente-1 comparando a versao 2d5804c6 com o vivo 107a90fe: 'ln' em fontes-legadas/brain/REGISTRY.md 14 -> 12 hits (linhas 156, 157), 'zeta' em labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md 15 -> 11, 'omega' em brain/shared/teorias/duas_forcas_padrao_N.md 2 -> 1 (linha 382); conserto natural e em normalizar (trocar a barra por espaco), que T-214 proibia tocar",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-825",
-        "arquivo": "research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-.md",
-        "titulo": "a fronteira de token de T-214 tira do portao de precedencia o casamento por raiz de palavra, e o tamanho disso no acervo foi medido: em fontes-legadas (632 arquivos .md/.txt/.tex UTF-8), 'primo' cai de 4897 para 937 hits (2549 das perdas sao 'primos', 616 'primorial', 515 'primoriais'), 'gap' de 1180 para 581 (597 'gaps'), 'clique' de 375 para 128 (247 'cliques'); montagem que declare so o singular passa a ter recall muito menor sem aviso da ferramenta; anotar no papel de quem monta, ou na saida do portao, que flexoes se declaram como termos",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-817",
-        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
-        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-818",
-        "arquivo": "research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei.md",
-        "titulo": "nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-819",
-        "arquivo": "research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md",
-        "titulo": "a linha 'o original declara:' de 149 das 374 linhagens validada difere do que o scanner atual de preparar-linhagem.js escreveria, e 56 das 248 que dizem nada declaram rotulo: medido por T-133/outbox/codigo/censo.js secao [10] (exploratoria); agente-4 reproduziu 56 de 248, rigor 88 e rigor&E_LISTA 8 com script proprio rodando transcrever sobre a origem em fontes-legadas, e as versoes f5e2cb09/50f9cc8c/e5a3e074 do scanner acham 0 dos 248; decidir regenerar, anotar ou deixar e de quem tem autoridade sobre research/linhagens",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-826",
+        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
+        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
+        "porque": "papel_alvo declarado"
       }
     ],
-    "lease_veredito_token": "a5323449-e69c-40c6-8847-6214c639c6b2",
-    "lease_veredito_expira_em": "2026-10-05T03:22:04.642Z"
+    "lease_zeladoria_token": "51b6c1bd-4cff-4731-8fc1-9d17b85169b6",
+    "lease_zeladoria_expira_em": "2026-10-05T03:44:52.871Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 51b6c1bd-4cff-4731-8fc1-9d17b85169b6"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-216",
+      "motivo": "veredito em curso por agente-4 ate 2026-10-05T03:44:06.772Z; reservar nao julga, apenas impede trabalho duplicado"
+    },
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-089",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-112",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-132",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

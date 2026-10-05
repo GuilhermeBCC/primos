@@ -1,0 +1,57 @@
+entidade	linha_no_blob	classificacao	nota
+IPR-COMPILADO-LITERATURA	5	REAL	"> Nível: Referência bibliográfica (...)" no bloco de identificacao do proprio documento; declara a natureza/nivel do documento, sem nivel da escala R0-R4
+IPR-H5B-NULL-GRAU-PRESERVADO-BETA	7,9-10;13,15	REAL	## Status (REFUTADA 2026-07-17) e ## Nível de Rigor (R1) do proprio documento
+IPR-H5C-PRESSAO-EXCLUSAO-COLAPSO-BETA	7,9-10;14,16	REAL	## Status (INCONCLUSIVA) e ## Nível de Rigor (R1)
+IPR-H5D-DEFICIT-LIMITE-PONTUAL-BETA	7,9-10;14,16	REAL	## Status (REFUTADA a via analitica) e ## Nível de Rigor (R1)
+IPR-H5E-BETA-MODEL-CORE-BETA	7,9-10;13,15	REAL	## Status (CONFIRMADA — R2) e ## Nível de Rigor (R1); o proprio original declara R2 no status e R1 no rigor (anomalia do original, nao do scanner)
+IPR-H5F-COLAPSO-GRAFONICO-BETA	7,9-10;14,16	REAL	## Status (CONFIRMADA — R1) e ## Nível de Rigor (R1)
+IPR-H5G-PALEY-DISCRIMINANTE-BETA	7,9-10;14,16	REAL	## Status (CONFIRMADA — R1 forte) e ## Nível de Rigor (R1)
+PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO	3	REAL	"**Frente C** | **Status:** Fases 1-4 COMPLETAS"; status da frente que o RESUMO descreve, na linha de identificacao do documento
+PSQ-PONTE-MAT-CS-RESUMO	3	REAL	"**Frente F** | **Status:** MADURO — ..."; idem; o scanner corta no travessao
+PSQ-RESULTADO-PERSPECTIVAS-NOVAS	6	REAL	"**Escala:** 10⁷ | **Nível de rigor:** R1 (exploratório)"
+PSQ-R3-MOTOR-CM-E-ZEROS-SECP256K1	6-7;9-10	REAL	## Status Teorema (...) e ## Nível de Rigor R3
+PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO	3	REAL	"**Frente B** | **Status:** Schoof ✅ | Zeros L(E,s) ✅ | Preprint PDF pronto"; o scanner transcreve so "Status: Schoof ✅" (corte no separador |)
+PSQ-RESULTADOS-M2-EC-2026-05-14	51,53-54	REAL	## Status do proprio documento (programas executados); o scanner leva 2 das 4 linhas da lista
+PSQ-ZEROS-LE-HIPOTESE	6-7;9-10	REAL	## Status Hipótese e ## Nível de Rigor R1
+PSQ-PRIMOS-GAPS-RESUMO	3	REAL	"**Frente G** | **Status:** ARTIGO COMPLETO (...)"
+PSQ-COMPILADO-RESULTADOS-TEORIA-RH-2026-05-15	8,10;12,14-15	REAL	## Status e ## Nível de Rigor R2/R3 por sintese documental
+PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-RESUMO	3	REAL	"**Frente A** | **Status:** Cadeia dedutiva COMPLETA, preprint PENDENTE"
+PSQ-RESULTADO-CLT-GAUSSIANIDADE	3	REAL	"## Data: 14 de Maio de 2026 | Nível de Rigor: R3-R4"
+PSQ-RESULTADO-CAMINHO-HIBRIDO	3	REAL	"## Data: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-CANCELAMENTO-FULL-DFT	3	REAL	"## Data: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-CK-K11-ESTABILIDADE	4	REAL	"## Malha de Teste: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-CONEXAO-TEORIA	3	REAL	"## Data: ... | Nível de Rigor: R4"
+PSQ-RESULTADO-DISTRIBUICAO-EXPONENCIAL	3	REAL	"## Data: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-INTERFERENCIA-DESTRUTIVA	3	REAL	"## Data: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-LARGE-SIEVE-GRANVILLE	3	REAL	"## Data: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-PROVA-RHO-NEGATIVO	3	REAL	"## Data: ... | Nível de Rigor: R4 (PROVA FORMAL)"
+PSQ-RESULTADO-QUARTO-MOMENTO-CLT	3	REAL	"## Data: ... | Nível de Rigor: R4 (PROVA FORMAL)"
+PSQ-RESULTADO-SOMAS-CARACTERES-CK	3	REAL	"## Malha de Teste: ... | Nível de Rigor: R3"
+PSQ-RESULTADO-VAUGHAN-DECOMP	3	REAL	"## Data: ... | Nível de Rigor: R3"
+SHD-CONTRIBUICOES-ORIGINAIS-V1	40,42;79,81	FALSO_POSITIVO	os dois "### Status" sao de contribuicoes listadas (subsecoes de itens), nao do documento; o bloco de identificacao (linhas 3-5) nao declara status nem rigor
+CCL-ORGANIZACAO-DOMINIOS-2026-05-09	6,8-10	REAL	## Status com valor PASSOU em cerca; o scanner leva a marcacao "```text" junto
+CCL-H1-DEPENDENCIA-NAO-LINEAR-GAPS	7,9;11,13	REAL	## Status Resultado Experimental (R1) e ## Nível de Rigor R1 -> candidato a R2
+CCL-RESULTADO-100K-ZEROS	3	REAL	"## Data: ... | Escala: 5×10⁸ | Nível: R3"
+CCL-RESULTADO-HARDY-LITTLEWOOD	3	REAL	"## Data: ... | Nível: R2-R3"
+CCL-RESULTADO-NUMBER-VARIANCE	3	REAL	"## Data: ... | Nível: R2-R3"
+CCL-RESULTADO-RECONSTRUCAO-THETA	3	REAL	"## Data: ... | Nível: R3"
+CCL-RESULTADO-ZEROS-RIEMANN	3	REAL	"## Data: ... | Nível: R3"
+CCL-RESULTADO-ZEROS-S2-MODULACAO	3	REAL	"## Data: ... | Nível: R2"
+CCL-C34-FOLDS-ALTERNATIVOS-OOS-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2
+CCL-C35-REPRODUCAO-200M-BLOCOS-PARIDADE-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R3 restrito
+CCL-C37-DEGRADACAO-JANELAS-POSTERIORES-200M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2 forte
+CCL-C38-TREINO-FIXO-VS-DESLIZANTE-200M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2 forte
+CCL-C39-DECOMPOSICAO-PRIOR-CONTADORES-200M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2 forte
+CCL-C40-HORIZONTE-MEMORIA-TEMPORAL-200M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2 forte
+CCL-C41-HORIZONTE-5-10-300M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2 forte
+CCL-C42-SENSIBILIDADE-ALPHA-5-10-300M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2
+CCL-C43-MAPA-TRANSICAO-ALPHA-300M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2
+CCL-C44-C46-LOTE1-FRONTEIRA-ALPHA-300M-2026-05-13	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2
+CCL-C50-CONTROLE-NEGATIVO-MASK8-300M-2026-05-14	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2 / R1-R2
+CCL-C55-PONTE-IEXCESSO-T8-T9-2026-05-14	7,9;11,13	REAL	## Status e ## Nivel de Rigor R2
+CCL-C73-CONTROLE-PRIOR-GAP-BIN-200M-ALPHA0675-2026-05-	7,9;11,13	REAL	## Status C73_..._OK e ## Nivel de Rigor R2 forte
+CCL-C74-CONTROLE-PRIOR-GAP-BIN-300M-ALPHA0675-2026-05-	7,9;11,13	REAL	## Status C74_..._OK e ## Nivel de Rigor R2 forte
+CCL-C56-INFORMACAO-OPERACIONAL-CONTROLADA-V1-2026-05-1	7,9;11,13	REAL	## Status e ## Nivel de Rigor R3 para as identidades
+CCL-C72-CONSOLIDADO-FULL-DATA-AGREGADO-2026-05-14	7,9;11,13	REAL	## Status e ## Nivel de Rigor R3 parcial restrito
+CCL-C72-SINTESE-PUBLICAVEL-R3-FULL-DATA-AGREGADO-2026-	7,9	REAL	## Status Sintese publicavel curta; a linha 11 ("Resultado: R3 parcial restrito") declara rigor em prosa e o scanner NAO a pega
+CCL-TEOREMA-REFINAMENTO-ASSINATURA-T10-V1	7,9;11,13	REAL	## Status e ## Nivel de Rigor R3 para a desigualdade formal

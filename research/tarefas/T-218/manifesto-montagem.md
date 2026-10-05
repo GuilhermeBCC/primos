@@ -45,8 +45,9 @@ M2. O CORPUS NAO ESTA NO BUNDLE. ELE E PINADO POR COMMIT. ESTE E O LIMITE DECLAR
 LISTA FECHADA do que a etapa 1 pode ler fora do bundle, sempre por objeto git com `execFileSync("git", [...])` (papel §6.5) e nunca pela arvore de trabalho (autocommit muda `main` a cada poucos minutos):
 (i) o blob `03af18d1:research/migracao/propriedade.md` — o script confere que o sha256 dele e igual ao da copia congelada em `arquivos/research/migracao/propriedade.md` e aborta se nao for;
 (ii) os blobs `03af18d1:<Destino>` das 635 linhas validada+preparada — o script aborta se `git rev-parse 03af18d1:research/linhagens` nao devolver 391d2115...;
-(iii) os blobs `03af18d1:<Origem legada>` das mesmas 635 linhas. O caminho vem da coluna `Origem legada`; a tarefa manda resolver por lib/legado.js: o script importa a copia congelada `arquivos/lib/legado.js` e usa `RAIZES` para reconhecer e recortar o prefixo de raiz (`legacy|obsidian|fontes-legadas`), recompondo por `relativoLegado` sobre a raiz do projeto — nunca escreve `fontes-legadas/` a mao — e le o blob no pino; o script aborta se `git rev-parse 03af18d1:fontes-legadas` nao devolver c2158edc...;
+(iii) os blobs `03af18d1:<Origem legada>` das mesmas 635 linhas. O caminho vem da coluna `Origem legada`; a tarefa manda resolver por lib/legado.js: o script importa `lib/legado.js` conferido (item vi) e usa `RAIZES` para reconhecer e recortar o prefixo de raiz (`legacy|obsidian|fontes-legadas`), recompondo por `relativoLegado` sobre a raiz do projeto — nunca escreve `fontes-legadas/` a mao — e le o blob no pino; o script aborta se `git rev-parse 03af18d1:fontes-legadas` nao devolver c2158edc...;
 (iv) para o passo (4): `git log` (somente leitura: `-S`, `--format`, `--follow` ou `-- <destino>`) sobre os destinos de research/linhagens/ ate o pino, e `git show <rev>:research/ferramentas/preparar-linhagem.js` para versoes antigas do scanner, extraidas para pasta descartavel fora do repositorio;
+(vi) `lib/legado.js` do vivo, por `require`, SO depois de o script conferir que o sha256 dele e 718a8bad76137a5358206b6f46381819eb5de6fa1c547b88eac2458074277dbe (`sha256sum lib/legado.js` na montagem) e abortar se nao for; ele nao entra na copia congelada porque o build o recusa como referencia nao resolvida (primeiro build desta montagem, descartado). O uso e `relativoLegado(raiz, ...partes)` para recompor o caminho da origem; o conteudo e sempre lido do blob no pino, nunca da arvore;
 (v) a LEITURA HUMANA dos corpos de origem do passo (2) e feita sobre os mesmos blobs de (iii), por `git show 03af18d1:<origem>` com numero de linha (o numero citado e o da linha no blob).
 Nada alem disso: nao a arvore de trabalho, nao outro commit para o corpus, nao a rede. Se o objeto do pino nao existir, a tarefa e devolvida — nao se troca o pino depois de ver numero. Por que pinar e nao bloquear por teto (o que OP-729 fez com T-142): o censo e mecanico, por script, e a leitura humana e so dos documentos que o script aponta; a pergunta 10 do revisor-critico pode derrubar esta escolha.
 
@@ -103,13 +104,28 @@ Use somente o bundle, mais a LISTA FECHADA de M2. Nao escreva fora da outbox. Se
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
+| OP-819 | research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada.md | 1efc9ad986be1ea36dec3fb19274c9a1c182f5d55b2e5e934c5c2c3b83eaaf02 | linha manual: origem da tarefa, numeros 149/374 e 56/248 a reproduzir |  |
+| research.ferramentas.preparar-linhagem | research/ferramentas/preparar-linhagem.js | acad415ee8819cca06c790afff040e50973768bc1a66d57c2bc8002dae4adf82 | linha manual: scanner vivo cujo transcrever a entrega roda (copia congelada) |  |
+| research.ferramentas.metadata | research/ferramentas/metadata.js | 0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882 | linha manual: dependencia estatica do scanner (require ./metadata) |  |
+| research.ferramentas.historico | research/ferramentas/historico.js | c0d8247080b40c056f1da45aa438c18425ff14e16d4d72a02fd137cd93d94742 | linha manual: dependencia estatica do scanner (require ./historico) |  |
+| T-133.censo | research/tarefas/T-133/outbox/codigo/censo.js | 274d667f14814fddfb793d147eb4e20a59f090615abd7b3e3f60a50adaacd947 | linha manual: script que produziu a secao [10] (T-133 concluida, imutavel) |  |
+| T-133.censo-saida | research/tarefas/T-133/outbox/tabelas/censo-saida.txt | cc50318bf983df87a6acb0837cc88d5a0e057458672b023d2c44b720e742c94c | linha manual: saida com a secao [10], numeros a reproduzir (T-133 concluida, imutavel) |  |
+| T-133.resultado | research/tarefas/T-133/outbox/resultado.md | 7733e91afa23ce46bb5e33b98a965756ca64d2f8d9e705cd7c9a3dcd50f2beae | linha manual: limites declarados da medicao de T-133 (T-133 concluida, imutavel) |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| OP-819 | entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo) |
+| research/linhagens/ | CORPUS DA MEDICAO, fora por volume (Instrucoes M2): os destinos das 635 linhas validada+preparada somam 5210875 bytes contra o teto de 1000000. Nao truncado nem amostrado: lido inteiro na etapa 1 por objeto git no pino 03af18d1, arvore 391d2115 (lista fechada M2 ii) |
+| fontes-legadas/ | CORPUS DA MEDICAO, fora por volume (Instrucoes M2): as origens das mesmas 635 linhas somam mais de 7 MB. Nao truncado nem amostrado: lido inteiro na etapa 1 por objeto git no pino 03af18d1, arvore c2158edc (lista fechada M2 iii e v) |
+| lib/legado.js | nao resolve pelo manifesto de propriedade (build de 2026-10-05: `entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/`); entra pela lista fechada M2 (vi), do vivo com sha256 conferido 718a8bad... |
+| research/tarefas/T-142/ | a tarefa manda nao reabrir T-142; decisao propria em OP-820 |
+| research/oportunidades/OP-820-* | trata de T-142, outro objeto (Decisao da OP-819, pergunta 4) |
+| research/tarefas/T-133/outbox/tabelas/censo-374.csv | tabela por documento de T-133; a entrega regenera a sua propria, e comparar com a de T-133 alem da secao [10] nao e pedido |
+| research/tarefas/T-133/outbox/tabelas/amostra-25.csv | amostra de T-133; a tarefa proibe tratar por amostra |
+| research/tarefas/T-133/outbox/tabelas/adendo-pre-registro.txt | pre-registro de T-133, sobre outra pergunta (classificacao proposta); a secao [10] se declara nao pre-registrada |
+| research/tarefas/T-133/outbox/propostas.md | proposta 4 dela ja esta transcrita na OP-819, que esta em Arquivos |
 
 ## Referencias nao resolvidas
 

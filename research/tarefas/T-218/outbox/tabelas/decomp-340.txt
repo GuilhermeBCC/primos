@@ -1,0 +1,5 @@
+valor diverge e scanner vivo nada acha: CTB-ANALISE-CUN "nao declara rigor nem status"
+valorIgual=false linhaIgual=false nulo=false 93 
+valorIgual=false linhaIgual=false nulo=true 56 
+valorIgual=true linhaIgual=false nulo=true 191 
+valorIgual=true linhaIgual=true nulo=false 34 

@@ -1,0 +1,45 @@
+[0] pino 03af18d1529443b5eaaf6c298e8ab193a7c4f71c; arvore research/linhagens=391d211551fda05f987e5118d7b45f83bae550ca; arvore fontes-legadas=c2158edcad2f7cce06d5330ee56886ad888e157d
+[0] scanner congelado: sha256(bytes) de bundle/arquivos/research/ferramentas/preparar-linhagem.js = acad415ee8819cca06c790afff040e50973768bc1a66d57c2bc8002dae4adf82
+[0] lib/legado.js vivo: sha256 = 718a8bad76137a5358206b6f46381819eb5de6fa1c547b88eac2458074277dbe
+[0] propriedade.md: sha256 no pino = c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e; na copia congelada = c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
+[0] ground truth do transcrever: 3 de 3
+[1] linhas em propriedade.md (pino): validada=374, preparada=261
+[validada] total=374; destino ausente no pino=0; origem ausente no pino=0; origem recomposta por relativoLegado != coluna=0
+[validada] linhas declaradas por destino (antes do bloco): zero=0, uma=374, mais de uma=0; negativa nova gravada=0; com bloco 'Classificacao proposta'=374
+[validada] destino termina byte a byte com a origem (dest.endsWith(origem)): 374 de 374
+[validada] transcrever(corpo do destino) == transcrever(origem): 374 de 374
+[validada] -- scanner sobre corpo do destino (convencao de T-133 [10])
+[validada]    valor gravado != valor que o scanner produziria (nulo normalizado para 'nada sobre status ou rigor'): 149 de 374
+[validada]    cabecalho nulo em que o scanner acha >=1 declaracao: 56 de 248
+[validada]    cabecalho nao nulo em que o scanner nao acha nada: 0
+[validada]    linha INTEIRA gravada != linha inteira que o scanner vivo escreveria (forma negativa viva incluida; criterio M3 literal): 340 de 374
+[validada] -- scanner sobre origem no pino (convencao de agente-4 na OP-819)
+[validada]    valor gravado != valor que o scanner produziria (nulo normalizado para 'nada sobre status ou rigor'): 149 de 374
+[validada]    cabecalho nulo em que o scanner acha >=1 declaracao: 56 de 248
+[validada]    cabecalho nao nulo em que o scanner nao acha nada: 0
+[validada]    linha INTEIRA gravada != linha inteira que o scanner vivo escreveria (forma negativa viva incluida; criterio M3 literal): 340 de 374
+[preparada] total=261; destino ausente no pino=0; origem ausente no pino=0; origem recomposta por relativoLegado != coluna=0
+[preparada] linhas declaradas por destino (antes do bloco): zero=89, uma=172, mais de uma=0; negativa nova gravada=1; com bloco 'Classificacao proposta'=173
+[preparada] destino termina byte a byte com a origem (dest.endsWith(origem)): 173 de 261
+[preparada] transcrever(corpo do destino) == transcrever(origem): 173 de 261
+[preparada] -- scanner sobre corpo do destino (convencao de T-133 [10])
+[preparada]    valor gravado != valor que o scanner produziria (nulo normalizado para 'nada sobre status ou rigor'): 37 de 172
+[preparada]    cabecalho nulo em que o scanner acha >=1 declaracao: 1 de 30
+[preparada]    cabecalho nao nulo em que o scanner nao acha nada: 3
+[preparada]    linha INTEIRA gravada != linha inteira que o scanner vivo escreveria (forma negativa viva incluida; criterio M3 literal): 64 de 172
+[preparada] -- scanner sobre origem no pino (convencao de agente-4 na OP-819)
+[preparada]    valor gravado != valor que o scanner produziria (nulo normalizado para 'nada sobre status ou rigor'): 37 de 172
+[preparada]    cabecalho nulo em que o scanner acha >=1 declaracao: 1 de 30
+[preparada]    cabecalho nao nulo em que o scanner nao acha nada: 3
+[preparada]    linha INTEIRA gravada != linha inteira que o scanner vivo escreveria (forma negativa viva incluida; criterio M3 literal): 64 de 172
+[lista] tabelas/divergentes-validada.csv: 149 linhas (divergente por qualquer das duas convencoes)
+[lista] tabelas/divergentes-preparada.csv: 37 linhas (divergente por qualquer das duas convencoes)
+[alvos] validada, cabecalho nulo, scanner acha na origem ou no corpo: 56 documentos, 84 declaracoes -> tabelas/alvos-leitura-validada.csv
+[alvos] so no corpo e nao na origem: 0; so na origem e nao no corpo: 0
+[versao] blob git do scanner vivo (hash-object da copia congelada) = 5683ef18560770db897157bf8690c99332d2b637
+[versao] blob do scanner no commit que introduziu a linha: 637da74656f7b901a6346261c712eb009813ac88 -> 334 documentos; commits: f5e2cb09 2026-08-11T19:26:29-03:00
+[versao] blob do scanner no commit que introduziu a linha: 82ba968fc7ae8b52194debb003cfa545f02edfc3 -> 35 documentos; commits: 56575149 2026-08-10T22:42:43-03:00, def672af 2026-08-10T22:48:07-03:00
+[versao] blob do scanner no commit que introduziu a linha: AUSENTE -> 5 documentos; commits: 006e821b 2026-08-10T22:24:38-03:00
+[antigo] scanner 82ba968fc7ae8b52194debb003cfa545f02edfc3: dos 12 cabecalhos nulos gravados sob ele, acha declaracao na origem em 0; dos 7 alvos, 0; reproduz o valor gravado em 35 de 35
+[antigo] scanner 637da74656f7b901a6346261c712eb009813ac88: dos 235 cabecalhos nulos gravados sob ele, acha declaracao na origem em 0; dos 49 alvos, 0; reproduz o valor gravado em 334 de 334
+[fim] censo concluido

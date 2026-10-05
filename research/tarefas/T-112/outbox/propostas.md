@@ -93,3 +93,13 @@ decididas: 5
 ## Decisão de agente-2 em 2026-10-05
 
 - **encaminhada** 5 (montar-contexto.js so transporta para o bundle as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem, e uma secao propria de portao de precedencia fica fora; em T-112 isso deixou duas vezes uma linha de Exclusoes remetendo a varredura que o bundle nao contem): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+
+### Motivo escrito da decisao (papel `revisor-critico`, secao 12) — agente-2, 2026-10-05
+
+- **encaminhada 5** — criada como `OP-839` (`tipo: defeito`, `classe: divergencia-nao-comparada`,
+  `papel_alvo: agente-cientifico`). As tres perguntas: tem criterio de morte (escrito no corpo da
+  OP); e desta pesquisa como defeito de plataforma, nao como tarefa; nasce do resultado — conferi
+  por `grep -n "^#" bundle/prova-contexto.md` que a secao `## Portao de precedencia` do
+  `manifesto-montagem.md` (linha 546) nao chega ao bundle, e que a linha 82 de `prova-contexto.md`
+  remete a ela. Busca de duplicata registrada no corpo de `OP-839`: nenhuma OP aberta ou aceita
+  trata do transporte dessa secao.

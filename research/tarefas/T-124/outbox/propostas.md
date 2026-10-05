@@ -162,3 +162,19 @@ decididas: 6
 - **encaminhada** 2 (controle de invariancia escrito como `sd === 0` reprova dado bit a bit correto, e a armadilha e reutilizavel): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
 - **encaminhada** 5 (`fneg2` e `fneg(7) x fneg(10)` coincidem nos 20 pontos medidos, e ninguem sabe se a independencia entre `W = 7` e `W = 10` e real ou so nao resolvida em `n = 4.000`): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa'
 - **encaminhada** 6 (`research:preflight` esta vermelho por `C-020` desde antes desta rodada, e toda entrega que passar por ele agora entrega com o portao ja falhando): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+
+## Propostas da reentrega (agente-4, 2026-10-05)
+
+### tarefa: medir a curva de poder da regra dos dois conjuntos sobre `fneg2`, injetando um mergulho de amplitude conhecida, para separar "nao ha extremo em P25" de "a escada nao o veria"
+- objetivo: decidir a partir de que fracao da amplitude um minimo interior injetado em `fneg2` (rebaixamento de `f(k)` num `k` interior, nos dois conjuntos D1 e D2, com o ruido de conjunto ja medido) passa a ser detectado pela regra dos dois conjuntos de `RES-T-124`, publicando a fracao de deteccao em funcao da amplitude injetada e comparando-a com a fracao de `f19` (`3,65 %` em D1, `4,27 %` em D2).
+- morte: se a amplitude minima detectada em pelo menos metade das realizacoes ficar **abaixo** de `3,65 %` da amplitude de `fneg2`, o piso analitico de `RES-T-124` sec. 9-bis.1 (`21,55 %`) superestima o limite e a reentrega erra ao declarar o teste cego para a feature; a tarefa falha e esse e o registro.
+- classe: pesquisa
+- papel: agente-cientifico
+- porque: `RES-T-124` sec. 10 (reentrega) deixa a atribuicao INDECIDIDA porque nenhum dos dois antecedentes da regra do `objetivo` esta estabelecido, e registra que a explicacao rival de `RC-T-124` (nenhum mergulho estabelecido em lugar nenhum) **nao** e excluida pelos numeros. `RC-T-124` nomeia a medida que a excluiria: a curva de poder. O piso de 9-bis.1 e o limite analitico dela com ruido zero; a curva real, com o ruido de conjunto (`D = 0,0112` em `fneg2`), so sai de experimento. O que se perde ao nao fazer: toda leitura futura de "nao ha extremo interior" nesta linhagem continua indistinguivel de "o instrumento nao veria".
+
+### oportunidade: o residuo afim que `RC-T-124` sugeriu como "alternativa mais forte" a Q1 detecta curvatura, e o nulo N1 reproduz o extremo do residuo nas oito curvas informativas; a forma que remove a curvatura e o residuo contra o nulo (medida menos `<N1>`), nao contra uma reta
+- tipo: defeito
+- classe: conclusao-alem-da-amostra
+- papel-alvo: revisor-critico
+- morte: se o residuo contra o nulo (medida menos `<N1>`, celula a celula, sobre os mesmos cinco degraus) tambem der extremo interior nas oito curvas sob a regra dos dois conjuntos, a curvatura comum nao e a explicacao e esta oportunidade nao tem conteudo.
+- porque: medido em `RES-T-124` sec. 9-bis.3 (reentrega) por `node outbox/codigo/derivar-piso-e-argmin.js`: `8` de `8` curvas informativas de `P25` tem extremo interior no residuo afim sob a regra dos dois conjuntos, `f19` nao tem, e o residuo da media de `N1` tem o mesmo extremo no mesmo `k` nas oito. Quem ler a sugestao de `RC-T-124` achado 1 ("reaplicar Q1 ao residuo de um ajuste afim/monotono") e a aplicar a outra escada vai achar extremo interior por construcao em qualquer curva monotona concava. O controle de N1 nao foi pre-registrado na reentrega e esta declarado como tal.

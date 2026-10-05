@@ -147,6 +147,51 @@ Regenerar: `node outbox/codigo/pino-preregistro.js`
 
 ---
 
+## 1-bis. REENTREGA DE 2026-10-05 — o que mudou, e por que
+
+**Esta e a segunda versao de `RES-T-124`.** A primeira (`agente-1`, 2026-09-07) foi bloqueada pelo
+parecer `RC-T-124` (`bloqueante`) e reaberta pelo `diretor` (evento `000013` de `T-124`) para
+reentrega de redacao **sem experimento novo**. A reentrega foi montada e executada por
+`agente-4`. O campo `ator: agente-1` do cabecalho fica como esta porque o cabecalho esta
+**dentro** da regiao pinada do pre-registro (do primeiro byte ate a sentinela), e reescreve-lo
+quebraria o pino; esta nota e a errata desse campo. A v1 integral esta congelada no bundle da
+reentrega, em `bundle/arquivos/research/tarefas/T-124/outbox/resultado.md`
+(sha256 `15fb9a05fb4a0ce4c267e24b8217471d285df3908732b786d7213129c3cc9cab`).
+
+**O que NAO mudou (item R5 das Instrucoes):** a medicao. `outbox/tabelas/medicao.txt` e
+`outbox/codigo/medir-p25.js` estao byte a byte iguais aos da v1 — conferido por
+`sha256sum outbox/tabelas/medicao.txt outbox/codigo/medir-p25.js`, que devolve
+`0b6ddd6d...` e `b646f2f1...`, os mesmos do manifesto de montagem. A regiao de pre-registro nao
+foi tocada: `node outbox/codigo/pino-preregistro.js` devolve `a1f77524...`, `9200 B`, 132 linhas.
+`medir-p25.js` nao foi rodado nesta volta.
+
+**O que mudou:**
+
+| item | onde | o que |
+|---|---|---|
+| R1 | nova sec. 9-bis.1 | tabela do piso de deteccao de Q1 por curva, em D1 e D2, contra a fracao de `f19` |
+| R2 | nova sec. 9-bis.2 | `argmin` de `f19` em D1, D2, I3, I4 sob a mesma regra dos dois conjuntos |
+| opcional | nova sec. 9-bis.3 | Q1 sobre o residuo afim, pre-registrado na montagem, com a anomalia que ele produziu |
+| R3 | sec. 7 (um paragrafo), 8.2 (nota), 10 e 15 | a atribuicao ao `argmax` sai; a atribuicao fica **INDECIDIDA** |
+| R4 | sec. 13 | limitacao em **amplitude** |
+| R7 | sec. 11.1, 12 e 14 | as duas reguas de N1; o placar de Q1 separado em 14 + 8 |
+| R6 | sec. 15 e 16 | `OP-663` / `OP-672` carregados por esta reentrega; ponteiro de `OP-658` |
+
+Todo numero novo desta versao sai de **um** programa, que le **somente** numeros ja publicados
+em duas copias congeladas do bundle (`medicao.txt` v1 e `RES-T-169`), confere o `sha256` delas
+antes de ler e aborta se divergir:
+
+```
+node outbox/codigo/derivar-piso-e-argmin.js > outbox/tabelas/piso-e-argmin.txt
+```
+
+Ele imprime primeiro a conferencia da propria leitura: **72 de 72** conferencias batem (os dez
+valores de `f19` D1/D2 da sec. 4 contra `RES-T-169` sec. 4; as dez celulas de `fneg2` D1/D2 da
+sec. 9 contra a sec. 10; o `D` e o `k_D` das 22 curvas recomputados da sec. 9 contra a sec. 12;
+os quatro passos de `fneg2` contra a sec. 12.1b; os quatro `argmin` de `f19` de `RES-T-169`
+recomputados da sec. 4 dele contra a sec. 5). **Isso confere a leitura e a aritmetica, nao a
+medicao** — que nao foi rodada de novo (papel, sec. 3, `OP-447`).
+
 ## 2. ACEITE E INTEGRIDADE DO BUNDLE
 
 Conferido **antes** de qualquer conta (papel, sec. 1). Os tres `sha256` que as Instrucoes
@@ -304,9 +349,20 @@ extremo cair no **mesmo `k` interior** (`k` em `{1,2,3}`) em **D1 e em D2**.
 cinco degraus, e os dois conjuntos que decidem concordam em todas. Nenhum empate ocorreu — o
 desempate pelo menor `k` que o pre-registro previa nao precisou ser exercido em nenhuma curva.
 
-`f19` tem `argmin` em `k = 3` (`RES-T-121` sec. 3.1, o mergulho em disputa). **`P25` nao tem
-mergulho nenhum**, em nenhuma das quatro leituras, em nenhum dos sete `W`, em nenhum dos dois
-conjuntos que decidem.
+**Corrigido na reentrega (R3, R7).** A v1 dizia aqui: *"`f19` tem `argmin` em `k = 3` ...
+**`P25` nao tem mergulho nenhum**, em nenhuma das quatro leituras, em nenhum dos sete `W`, em
+nenhum dos dois conjuntos que decidem."* As duas metades da frase vinham de testes diferentes
+(`RC-T-124` achado 2), e a segunda tomava largura de cobertura por peso de evidencia (achado 3).
+O que a medicao sustenta:
+
+- **`f19` tem `argmin` em `k = 3` so em D1.** Sob a mesma regra dos dois conjuntos aplicada as
+  22 curvas acima, `f19` **nao** tem extremo interior: `k = 3` em D1, `k = 2` em D2 (sec. 9-bis.2);
+- **o `0` de `22` e `0` de `8` informativas.** As catorze curvas de `m25`/`med25` sao dominadas
+  pela tendencia afim da maquinaria de quantil (sec. 11.2; `RES-T-168` mede que a forma fechada
+  generaliza as 25 grades de `T-114`), e o "nao ha extremo interior" delas informa sobre a
+  maquinaria, nao sobre a serie. As oito informativas sao `fneg` nos sete `W` e `fneg2`;
+- **"nao ha extremo interior" vale so acima do piso de deteccao desta escada**, que esta acima da
+  feature de `f19` em todas as 22 curvas (sec. 9-bis.1). Nao e "a serie nao tem mergulho".
 
 ## 8. Q2 — O CRITERIO DE MORTE
 
@@ -351,6 +407,14 @@ ele tem um vizinho so, e `P` usa esse. O fato de o minimo ser de borda vai regis
 separado, porque responde Q1 com 'nao ha extremo interior' — e isso e resposta, nao falta de
 resposta"*). E o que aconteceu.
 
+**Nota da reentrega.** O "por folga" acima e folga de `D` contra o **degrau** da curva. Isso e o
+que o criterio de morte da `tarefa.md` mede, e ele continua nao disparando. Mas nao e o piso de
+deteccao de Q1: o menor desvio que produziria extremo interior numa curva com tendencia e o
+**passo** que precisa ser vencido, nao o ruido, e esse piso esta acima da feature de `f19` em
+todas as curvas (sec. 9-bis.1). Q2 diz que ha resolucao **para o degrau**; nao diz que ha
+resolucao **para a anomalia** (`RC-T-124` achado 1). A v1 usou o primeiro para licenciar o
+segundo na sec. 10, e essa sec. foi reescrita.
+
 ### 8.3 As secundarias
 
 Medidas e publicadas nas 21 curvas (secao 12.2 da saida bruta). **`0` de `21` disparam**, e as
@@ -389,35 +453,200 @@ Leitura: **nao ha dependencia detectavel** entre `P25(7)` e `P25(10)` neste `n` 
 sao independentes". O padrao de sinal e inconsistente entre conjuntos (D1 todo negativo, I3
 todo positivo), que e a assinatura de ruido de conjunto e nao de dependencia estavel.
 
+## 9-bis. OS DOIS ANTECEDENTES DA ATRIBUICAO, MEDIDOS (reentrega, R1, R2 e o opcional)
+
+Todos os numeros desta secao: `node outbox/codigo/derivar-piso-e-argmin.js`, saida integral em
+`outbox/tabelas/piso-e-argmin.txt` (secoes 1 a 4 dela). As definicoes foram fixadas no manifesto
+de montagem da reentrega **antes** do calculo.
+
+### 9-bis.0 A feature de `f19`, por conjunto
+
+`P_f19 = min(f19(k*-1), f19(k*+1)) - f19(k*)` no `argmin` interior `k*`; fracao =
+`P_f19 / (max - min)` da curva de `f19` naquele conjunto. D1 e D2 da sec. 4 da saida bruta;
+I3 e I4 de `RES-T-169` sec. 4.
+
+| conjunto | `f19`, `k = 0..4` | `argmin` | `P_f19` | amplitude | fracao |
+|---|---|--:|--:|--:|--:|
+| D1 (decide) | 0,4005 / 0,2517 / 0,2025 / 0,1950 / 0,2090 | 3 | 0,0075 | 0,2055 | **3,65 %** |
+| D2 (decide) | 0,3927 / 0,2435 / 0,2102 / 0,2180 / 0,2268 | 2 | 0,0078 | 0,1825 | **4,27 %** |
+| I3 (informa) | 0,3945 / 0,2372 / 0,1968 / 0,2000 / 0,2092 | 2 | 0,0032 | 0,1977 | 1,62 % |
+| I4 (informa) | 0,3912 / 0,2402 / 0,2087 / 0,2010 / 0,2105 | 3 | 0,0077 | 0,1902 | 4,05 % |
+
+O `3,65 %` de D1 e o mesmo que `RC-T-124` e `OP-663` usam; reproduz.
+
+### 9-bis.1 R1 — o piso de deteccao de Q1, por curva
+
+Q1 decide por **sinal de diferenca finita**. Numa curva estritamente monotona, criar um extremo
+interior exige vencer um **passo**, nao o ruido. Tres numeros por curva, nomeados para nao repetir
+a confusao que `OP-672` mediu (dois numeros com o mesmo nome):
+
+- **`piso_min`** — o menor `|passo|` a vencer para criar **minimo** interior (`k` em `{1,2,3}`):
+  numa curva crescente, os passos que **chegam** em `k` (`s1, s2, s3`); numa decrescente, os que
+  **saem** de `k` (`s2, s3, s4`). E a definicao de `OP-672` (*"menor passo que chega a uma
+  posicao interior"*), estendida ao sentido da curva;
+- **`piso_max`** — o analogo para **maximo** interior;
+- **`global`** — `min_j |s_j|`, o "passo minimo" da sec. 12.1b da saida bruta.
+
+**As oito curvas informativas, D1** (as 22, em D1 e D2, estao em `piso-e-argmin.txt` sec. 3):
+
+| curva | sentido | amplitude | `piso_min` | `piso_min`/amp | `piso_max`/amp | `global`/amp | `D` (sec. 12) | `piso_min`/`D` |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| `fneg2` (**PRIMARIA**) | crescente | 0,3935 | 0,0848 | **21,55 %** | 13,72 % | 13,72 % | 0,0112 | 7,6 |
+| `fneg`, `W = 0,5` | crescente | 0,5445 | 0,0615 | 11,29 % | 22,35 % | 11,29 % | 0,0085 | 7,2 |
+| `fneg`, `W = 1` | crescente | 0,5162 | 0,0393 | **7,61 %** | 23,58 % | 7,61 % | 0,0115 | 3,4 |
+| `fneg`, `W = 2` | crescente | 0,5347 | 0,0542 | 10,14 % | 21,86 % | 10,14 % | 0,0060 | 9,0 |
+| `fneg`, `W = 3` | crescente | 0,6265 | 0,1310 | 20,91 % | 14,21 % | 14,21 % | 0,0173 | 7,6 |
+| `fneg`, `W = 5` | crescente | 0,4792 | 0,0891 | 18,59 % | 12,71 % | 12,71 % | 0,0030 | 29,7 |
+| `fneg`, `W = 7` | crescente | 0,3968 | 0,0730 | 18,40 % | 10,33 % | 10,33 % | 0,0130 | 5,6 |
+| `fneg`, `W = 10` | crescente | 0,3190 | 0,0557 | 17,46 % | 11,07 % | 11,07 % | 0,0082 | 6,8 |
+
+As catorze de `m25`/`med25` (decrescentes nas catorze): `piso_min`/amp de `19,33 %` a `20,13 %`,
+`global`/amp de `13,35 %` a `14,32 %` em D1.
+
+**Resumo, D1 e D2:**
+
+| | D1 | D2 |
+|---|--:|--:|
+| fracao de `f19` (9-bis.0) | 3,65 % | 4,27 % |
+| `fneg2`: `piso_min`/amp | 21,55 % (`5,90x` a fracao de `f19`) | 20,91 % (`4,89x`) |
+| `fneg2`: `min(piso_min, piso_max)`/amp | 13,72 % | 15,63 % |
+| 22 curvas, `piso_min`/amp: min / mediana / max | 7,61 / 19,50 / 21,55 % | 8,97 / 19,51 / 21,57 % |
+| 22 curvas, `global`/amp: min / mediana / max | 7,61 / 13,72 / 14,32 % | 8,97 / 13,66 / 15,63 % |
+| melhor das 8 informativas (`piso_min`/amp) | `fneg W=1`, 7,61 % (`2,09x`) | `fneg W=2`, 8,97 % (`2,10x`) |
+| curvas com `piso_min`/amp **abaixo** da fracao de `f19` | **0 de 22** (0 de 8 informativas) | **0 de 22** (0 de 8) |
+| idem com `min(piso_min, piso_max)` | 0 de 22 | 0 de 22 |
+
+**Criterio de morte do achado 1 de `OP-663`** (cai se o `piso_min` da primaria em D1 ficar abaixo da
+fracao de `f19` em D1): **NAO disparou.** `21,55 %` contra `3,65 %`. Nenhuma das leituras de
+sensibilidade inverte: nem em D2, nem com `min(piso_min, piso_max)`, nem na melhor das 22 curvas.
+
+**Confronto com o parecer, por extenso.** O `21,6 %`, o `5,9x`, o `7,6 %` da melhor curva e o
+`2,1x` de `RC-T-124` reproduzem. Duas divergencias, nenhuma muda veredito:
+
+1. `RC-T-124` publica para `m25`/`med25` a faixa `13,3 %` a `14,3 %`, que e a do `global`
+   (`13,35 %` a `14,32 %` aqui), enquanto para `fneg` publica o `piso_min`. Sob a definicao de
+   `OP-672` aplicada as catorze curvas decrescentes, o `piso_min` delas e `19,33 %` a `20,13 %`. A
+   tabela do parecer mistura as duas definicoes; a mediana de `13,8 %` que ele publica nao bate
+   exatamente com nenhuma das duas medianas consistentes (`19,50 %` e `13,72 %`);
+2. `RES-T-124` v1 sec. 12.1b imprime o passo `2 -> 3` de `fneg2` como `0,0847`; recomputado das
+   celulas publicadas da sec. 9 (`0,4740 - 0,3892`) da `0,0848`. E arredondamento de valores nao
+   arredondados na v1, e o programa o aceita dentro de `1,5e-4` (conferencia `(c')`).
+
+**O que a tabela diz**, e so isto: com o passo que esta escada impoe, nenhuma das 22 curvas de
+`P25` poderia mostrar um extremo interior com a fracao de amplitude que `f19` tem — **nem com
+ruido zero**, porque o piso e `3,4x` a `227x` o `D` da curva (sec. 3 de `piso-e-argmin.txt`). O
+"`0` de `22`" da sec. 7 e, portanto, compativel com a serie **ter** e **nao ter** uma feature
+desse tamanho.
+
+### 9-bis.2 R2 — o `argmin` de `f19` sob a mesma regra dos dois conjuntos
+
+| conjunto | papel | `argmin` | interior? |
+|---|---|--:|:-:|
+| D1 | decide | 3 | sim |
+| D2 | decide | 2 | sim |
+| I3 | informa (`RES-T-169`) | 2 | sim |
+| I4 | informa (`RES-T-169`) | 3 | sim |
+
+Regra (a mesma das 22 curvas de `P25`, pre-registro e sec. 7): extremo interior **somente se** cair
+no mesmo `k` interior em D1 **e** D2. `k = 3` contra `k = 2`: **`f19` nao tem extremo interior sob
+essa regra.** I3 e I4 nao entram na regra; informam que a divisao e `2 x 2` (`{D1, I4} = 3`,
+`{D2, I3} = 2`), como `RES-T-169` sec. 5 ja publicou. `RC-T-169` (`maior`, **aberto**) contesta a
+leitura que `RES-T-169` faz desse `2 x 2` e o recuo para "mais seeds por conjunto"; aqui ele e
+citado e nao e resolvido nem enfraquecido — esta secao so usa os quatro `argmin`, que `RC-T-169`
+nao contesta. O `argmax` de `f19` e de borda (`k = 0`) em D1 e D2.
+
+**Criterio de morte do achado 2 de `OP-663`** (cai se D1 e D2 derem o mesmo `k` interior): **NAO
+disparou.**
+
+### 9-bis.3 Opcional pre-registrado: Q1 sobre o residuo afim — e a anomalia que ele produziu
+
+**Pre-registrado no manifesto da reentrega, antes do calculo:** ajuste afim de `f` contra
+`k = 0..4` por minimos quadrados, residuo `r(k)`; extremo interior do residuo **somente se** o
+mesmo tipo cair no mesmo `k` interior em D1 e D2; aplicado identicamente a `f19` e as oito
+informativas.
+
+**Observado** (`piso-e-argmin.txt` sec. 4):
+
+| curva | `argmin` D1/D2 | `argmax` D1/D2 | extremo interior nos dois | `max_k abs(r_D1 - r_D2)` |
+|---|--:|--:|---|--:|
+| `f19` | 2 / 1 | 0 / 0 | **nao** | 0,0083 |
+| `fneg2` | 4 / 4 | 2 / 2 | max em `k = 2` | 0,0057 |
+| `fneg`, `W = 0,5` / `1` / `2` | 1 / 1 | 0 / 0 | min em `k = 1` (nas tres) | 0,0064 / 0,0091 / 0,0054 |
+| `fneg`, `W = 3` / `5` / `7` / `10` | — | 2 / 2 | max em `k = 2` (nas quatro) | 0,0080 / 0,0026 / 0,0031 / 0,0047 |
+
+**8 de 8** curvas informativas de `P25` tem extremo interior no residuo; `f19` **nao** tem.
+
+**Por que e estranho, antes de interpretar (papel, sec. 7):** lido pela regra do `objetivo`, isto
+inverteria a v1 — o extremo "apareceria em `P25`" e nao em `f19`. Mas um residuo afim de uma curva
+monotona **curva** (concava ou com joelho) tem extremo interior por construcao, sem feature
+localizada nenhuma. O teste que distingue: aplicar o mesmo residuo ao **nulo N1** da v1, que nao
+tem estrutura de serie nenhuma.
+
+**O controle — e ele NAO estava pre-registrado; acrescentei-o depois de ver a linha acima, e o
+declaro assim:** o residuo afim da **media** sob N1 (sec. 13.1 e 13.2 da saida bruta) reproduz o
+mesmo extremo, no mesmo `k`, nas **oito** curvas: `fneg2` `argmax k = 2`; `fneg` `W = 0,5/1/2`
+`argmin k = 1`; `fneg` `W = 3/5/7/10` `argmax k = 2` (`piso-e-argmin.txt`, linhas "residuo N1").
+Pela leitura pre-registrada da v1 para N1 (*"extremo interior que aparece TAMBEM em N1 e
+propriedade da maquinaria de quantil sob ruido, nao da serie"*), os oito extremos de residuo sao da
+**curvatura da maquinaria**, nao da serie.
+
+**Leitura:** o residuo afim **nao** e o teste que `RC-T-124` pedia como "alternativa mais forte".
+Ele troca o piso de passo por um vies de curvatura, e o vies e grande: os residuos das oito
+curvas de `P25` tem amplitude (`max - min` sobre `k`) de `0,0548` a `0,1014` nos dois conjuntos,
+contra `max |r_D1 - r_D2|` de `0,0026` a `0,0091` (linha de resumo da sec. 4 de
+`piso-e-argmin.txt`). Este resultado
+**nao** entra na atribuicao, nem a favor nem contra. Um residuo contra o **nulo** (medida menos
+`<N1>`, celula a celula) seria a forma que remove a curvatura; nao foi pre-registrado e nao foi
+feito — vai como proposta.
+
 ## 10. A ATRIBUICAO
 
+**Reescrita na reentrega (R3).** A v1 concluia *"o mergulho e do `argmax`, nao da serie"*. Essa
+frase sai. A v1 congelada no bundle a preserva.
+
 A regra e literal do `objetivo`: *"a atribuicao do mergulho e da serie se o extremo aparecer em
-`P25` ... e e do argmax se aparecer so em `f19`"*. Ela so pode ser aplicada se Q2 disser que ha
-resolucao.
+`P25` ... e e do argmax se aparecer so em `f19`"*. Ela tem **dois antecedentes**, e a sec. 9-bis
+mediu os dois:
 
-Q2 **nao disparou** — a estatistica tem resolucao neste instrumento, por folga de cerca de `5x`
-nos dois enunciados da secao 8.2. Logo a regra **e aplicavel**, e a leitura fica:
+| antecedente | o que exige | medido | estabelecido? |
+|---|---|---|:-:|
+| a ausencia em `P25` e resultado | Q1 capaz de ver, em `P25`, uma feature do tamanho da de `f19` | piso da primaria `21,55 %` da amplitude contra `3,65 %`; `0` de `22` curvas com piso abaixo da feature (9-bis.1) | **nao** |
+| a presenca em `f19` | `f19` com extremo interior sob a mesma regra dos dois conjuntos | `argmin` `k = 3` em D1, `k = 2` em D2 (9-bis.2) | **nao** |
 
-- `f19` tem `argmin` interior (`k = 3`), medido por `RES-T-121`;
-- `P25` **nao tem extremo interior** em nenhuma das quatro estatisticas, em nenhum dos sete
-  `W`, nos dois conjuntos que decidem, e continua sem ter sob N1;
-- portanto, pela regra do `objetivo`, **o mergulho e do `argmax`, nao da serie.**
+Os dois criterios de morte de `OP-663` foram avaliados e **nenhum disparou**. Pela regra fixada no
+manifesto de montagem da reentrega e pelo pre-registro 1.5 da v1 (falta de resolucao), a saida e:
 
-**O que isto NAO diz**, e a distincao importa:
+**A ATRIBUICAO FICA INDECIDIDA.** Nao ha, por ora, mergulho estabelecido a atribuir, e esta escada
+nao teria como ver em `P25` um mergulho daquele tamanho se ele existisse.
 
-- **nao** diz que o mergulho de `f19` e artefato de bug. Diz que ele nao e propriedade da
-  distribuicao de `P25` por `W` — que e o unico ponto de medida que esta tarefa toca;
-- **nao** promove nem retira claim nenhum. Quem julga merito e o `revisor-critico`;
-- **nao** contradiz `RES-T-121`: aquela entrega ja media que a rota do argmax nao atribui o
-  mergulho a nada (contraste `V0` x `V2` com poder de `95` em `20.000`, e poder exatamente `0`
-  em dois dos cinco degraus). Esta tarefa mede o outro lado da mesma pergunta e o fecha pelo
-  lado que faltava;
-- **nao** decide se o mergulho de `f19` sobrevive a mais seeds. `RES-T-121` sec. 7.1 mede que
-  nao sobrevive a troca de conjunto de seeds (`0,0230` contra `0,0075`), e nada aqui muda isso.
+**Tentei refutar esta leitura nos dois sentidos:**
+
+- *contra* a indecisao, procurei nos numeros congelados uma curva de `P25` com piso abaixo da
+  feature — o que tornaria a ausencia resultado. Nao ha: a melhor e `fneg W = 1` em D1, `2,09x`
+  acima (9-bis.1). Procurei `f19` estabelecida por outra regra que nao fosse escolhida depois: a
+  unica pre-registrada e a dos dois conjuntos, e ela reprova;
+- *contra* a explicacao rival de `RC-T-124` (*"nao existe mergulho estabelecido em lugar nenhum;
+  os dois resultados sao o mesmo resultado: nenhum dos dois instrumentos resolve a questao nesta
+  escada"*), procurei o que a excluiria: uma curva de poder (injetar em `fneg2` uma anomalia de
+  amplitude conhecida e ver onde a regra dos dois conjuntos a recupera). Nao existe no material, e
+  9-bis.1 e o limite analitico dela com ruido zero. **Os numeros nao excluem a rival**; sao
+  compativeis com ela.
+
+**O que continua de pe da v1** (`RC-T-124`, "O que nao caiu"): toda a medicao; as 22 curvas sao
+estritamente monotonas e os dois conjuntos que decidem concordam nelas; Q2 nao dispara (`D/P =
+0,08`); o placar do pre-registro. O que caiu e so a frase de atribuicao.
+
+**O que isto NAO diz:**
+
+- **nao** diz que o mergulho de `f19` e do `argmax`, nem que e da serie;
+- **nao** diz que o mergulho de `f19` nao existe. Diz que nao esta estabelecido sob a regra que a
+  propria tarefa usa, e `RES-T-121` sec. 7.1 e `RES-T-169` ja mediam a mesma instabilidade
+  (`|D1 - D2| = 0,0230` contra profundidade `0,0075`; `sd` entre quatro conjuntos `0,0087`);
+- **nao** promove nem retira claim nenhum.
 
 ## 11. ANOMALIAS E ACHADOS, REPORTADOS ANTES DE INTERPRETADOS (papel, sec. 7)
 
-### 11.1 O nulo casado reproduz a medida a menos de um quarto do proprio desvio
+### 11.1 O nulo casado e a medida concordam dentro de `1,1` erro-padrao da media do nulo — com pouca resolucao (titulo corrigido na reentrega)
 
 **Esperado:** N1 destroi a estrutura temporal e o multiconjunto exato da serie, preservando so
 media, desvio e mascara de `null` por `W`. Se `P25` lesse alguma coisa da estrutura, `<fneg2>`
@@ -433,9 +662,28 @@ sob N1 divergiria da medida.
 | 3 | 113,137 | 0,4680 | 0,4740 | +0,0060 | 0,0249 | 0,24 |
 | 4 | 160 | 0,5246 | 0,5280 | +0,0034 | 0,0173 | 0,20 |
 
-**Por que e estranho:** a maior distancia sobre os cinco degraus e `0,24` desvio do nulo. Uma
-serie i.i.d. gaussiana, sem nenhuma estrutura temporal e com multiconjunto totalmente diferente,
-reproduz a curva medida dentro de um quarto do proprio ruido, nos cinco degraus.
+**Corrigido na reentrega (R7b, `RC-T-124` achado 4).** A v1 escrevia aqui que a serie i.i.d.
+*"reproduz a curva medida dentro de um quarto do proprio ruido"* e chamava isso de estranho. A
+regua estava errada. A quantidade comparada e a **media** de 20 realizacoes, cujo erro e
+`sd/sqrt(20)`; e o `sd` do nulo e bem mais largo que o erro da propria medicao. As duas reguas lado
+a lado (`piso-e-argmin.txt` sec. 5):
+
+| `k` | diferenca | `sd` do nulo | dif/`sd` | `sd/sqrt(20)` | dif/(`sd/sqrt(20)`) | erro binomial da medicao | `sd` / erro binomial |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | +0,0035 | 0,0521 | 0,07 | 0,0116 | 0,30 | 0,0054 | 9,7 |
+| 1 | +0,0027 | 0,0482 | 0,06 | 0,0108 | 0,25 | 0,0070 | 6,9 |
+| 2 | +0,0035 | 0,0353 | 0,10 | 0,0079 | 0,44 | 0,0077 | 4,6 |
+| 3 | +0,0060 | 0,0249 | 0,24 | 0,0056 | 1,08 | 0,0079 | 3,2 |
+| 4 | +0,0034 | 0,0173 | 0,20 | 0,0039 | 0,88 | 0,0079 | 2,2 |
+
+(A diferenca em `k = 1` sai `+0,0027` de `0,2712 - 0,2685`; a v1 publicou `+0,0028`, arredondando
+a diferenca de valores nao arredondados.)
+
+**Leitura corrigida:** a medida fica **dentro de `1,1` erro-padrao da media do nulo**, com as
+**cinco diferencas de mesmo sinal** (positivas), e o `sd` do nulo e de `2,2x` a `9,7x` o erro
+binomial da propria medicao — entao este teste tem **pouca resolucao**, e concordar dentro dele e o
+que baixa resolucao produz, nao um achado. Nada disto derruba a sec. 9.1: as curvas do nulo
+continuam monotonas, que e o uso que sustenta Q1 e que nao depende da regua.
 
 **O teste que distingue mecanismo de coincidencia:** e a secao 11.2, que chega ao mesmo lugar
 **sem simulacao nenhuma**.
@@ -506,6 +754,14 @@ lido depois (papel, sec. 7).
 | **Q1** — nao havera extremo interior | nao havera | `0` de `22` curvas | **acertei** (era aposta) |
 | **Q2** — o criterio **dispara** | dispara | **NAO dispara**, `D/P = 0,08` | **ERREI** |
 
+**Nota da reentrega sobre a linha de Q1 (R7a, `RC-T-124` achado 3).** O "`0` de `22`" conta como
+22 testes o que sao **catorze curvas dominadas pela tendencia afim da maquinaria de quantil**
+(`m25` e `med25`; sec. 11.2, e `RES-T-168` mede que a forma fechada generaliza as 25 grades de
+`T-114`) mais **oito informativas** (`fneg` nos sete `W` e `fneg2`). O placar informativo e `0` de
+`8`. E o acerto da aposta vale so **acima do piso de deteccao** desta escada (sec. 9-bis.1): com o
+piso medido, "nao havera extremo interior" era previsivel pela tendencia das curvas, nao pela
+serie.
+
 **O erro de Q2, por extenso.** Eu previ disparo com o argumento de que "nao ha razao para `D`
 encolher so por trocar de ponto de medida, ja que o denominador de seeds e o mesmo". O argumento
 estava certo sobre `D` e errado sobre `P`: `D` de fato **nao** encolheu muito (`0,0112` aqui
@@ -526,6 +782,18 @@ os dois lados da razao, e ele so fixa um.**
 - **cinco degraus, fechados.** Nao refinei e nao acrescentei degrau. Um extremo interior mais
   estreito que `raiz de 2` entre degraus vizinhos seria invisivel aqui, e esta tarefa **nao**
   autoriza afirmar que ele nao existe — afirma que nao existe **nesta escada**;
+- **limite em AMPLITUDE, acrescentado na reentrega (R4).** Alem da largura, a escada tem piso em
+  amplitude: um extremo interior so aparece em Q1 se a feature vencer o passo da curva, e esse
+  piso e de `21,55 %` da amplitude na primaria em D1 (`20,91 %` em D2), e de `7,61 %` na melhor das
+  22 curvas — contra uma feature de `f19` de `3,65 %` (D1) e `4,27 %` (D2). **Nenhuma** das 22
+  curvas, em nenhum dos dois conjuntos, poderia mostrar uma feature desse tamanho, nem com ruido
+  zero (sec. 9-bis.1). Portanto "nao ha extremo interior" vale so para extremos acima do piso, e
+  esta entrega **nao** autoriza afirmar que `P25` nao tem uma feature do tamanho da de `f19`;
+- **o residuo afim (sec. 9-bis.3) nao remove o piso:** troca-o por um vies de curvatura que o nulo
+  N1 reproduz nas oito curvas. O controle de N1 sobre o residuo nao foi pre-registrado;
+- **a curva de poder nao foi medida.** A medida que excluiria a explicacao rival de `RC-T-124` —
+  injetar em `fneg2` uma anomalia de amplitude conhecida e ver em que amplitude a regra dos dois
+  conjuntos a recupera — exige experimento e esta fora do escopo desta reentrega;
 - **`fneg2` e uma so das conjuntas possiveis.** So `W = 7` e `W = 10`, que sao os que `C2`
   reprova. Outras conjuntas nao foram medidas;
 - **20 realizacoes no nulo.** Percentil resolvivel `0,95`, nada em `p99`;
@@ -542,9 +810,14 @@ os dois lados da razao, e ele so fixa um.**
 
 **A estrutura:** *quando uma estatistica de decisao passa por um redutor de ordem (argmax,
 ranking, "o vencedor"), um extremo observado nela pode ser do redutor e nao do dado. O teste e
-medir a mesma pergunta num ponto que nao passa pelo redutor, e comparar onde cai o extremo.* O
-que torna o teste conclusivo aqui nao e a medicao nova sozinha — e o par: a medicao nova
-**mais** um criterio de resolucao pre-registrado que diz quando ela nao pode responder.
+medir a mesma pergunta num ponto que nao passa pelo redutor, e comparar onde cai o extremo.* **Corrigido na reentrega:** a v1 dizia que o
+par *medicao nova + criterio de resolucao pre-registrado* tornava o teste conclusivo aqui. Nao
+tornou. O criterio pre-registrado media ruido contra **degrau**; o que decide se o teste por sinal
+de diferenca finita pode ver uma feature e o **piso** — o passo que a feature tem de vencer —, e
+esse piso ficou acima da feature (sec. 9-bis.1). A estrutura transferivel ganha, portanto, um
+terceiro elemento obrigatorio: **publicar o piso de deteccao ao lado do veredito** de qualquer
+"existe extremo interior?" decidido por sinal de diferenca finita sobre uma grade, e comparar o
+piso com a feature procurada antes de ler a ausencia como resultado.
 
 **Frentes candidatas nesta linhagem:** qualquer selecao por `argmax` de `Q` sobre uma grade;
 qualquer contagem de "quantas vezes o candidato `X` venceu"; a propria regra de ordenacao de
@@ -570,14 +843,32 @@ onde nao existe, ela nao vale, e isso precisa ser conferido antes e nao depois.
   promove nada;
 - **rigor alcancado: `R2`**, o pretendido. Nao subo dele: uma cadeia, uma grade, um modelo de
   ruido, sem replicacao independente de dataset;
-- **o criterio de morte NAO disparou.** A tarefa nao vai a `falhou`. Entrego em
-  `resultado_entregue` e a transicao terminal e do `revisor-critico`, como as Instrucoes mandam;
-- **a atribuicao ficou DECIDIDA**, e e **do `argmax`** — porque houve resolucao (secao 10). Se o
-  criterio tivesse disparado ela ficaria indecidida; nao foi o caso.
+- **o criterio de morte da `tarefa.md` NAO disparou** (`D/P = 0,08`), e a reentrega nao o
+  reavalia. A tarefa nao vai a `falhou`;
+- **a atribuicao fica INDECIDIDA** (reescrito na reentrega). A v1 dizia aqui *"a atribuicao ficou
+  DECIDIDA, e e do `argmax`"*; isso sai. Os dois antecedentes da regra do `objetivo` foram medidos
+  na sec. 9-bis e nenhum esta estabelecido: o piso de deteccao de Q1 na primaria e `21,55 %` da
+  amplitude contra a feature de `f19` de `3,65 %`, e `f19` da `argmin` `k = 3` em D1 e `k = 2` em
+  D2. Ver sec. 10.
+
+**Estado de execucao da REENTREGA: `passou`.** O que ela prometia — duas tabelas derivadas de
+numero ja publicado, a reescrita das secoes 7, 10, 13 e 15, as duas reguas de N1, o placar 14 + 8,
+a medicao intacta e o pino reproduzido — foi entregue, e a leitura do programa passou `72` de `72`
+conferencias. `passou` nao e hipotese provada nem claim confirmado. **Criterios de morte de
+`OP-663`:** o do achado 1 **nao disparou** (`21,55 %` nao esta abaixo de `3,65 %`); o do achado 2
+**nao disparou** (`k = 3` em D1, `k = 2` em D2). Logo os dois achados de `RC-T-124` ficam de pe e a
+saida e a que o pre-registro 1.5 previa para falta de resolucao. Rigor: `R2`, sem subir.
+
+**Oportunidades carregadas (R6):** esta reentrega e o conserto de `OP-663` (aceita), com a
+definicao de piso de `OP-672` (recusada como item proprio, conteudo citado em `OP-663`) aplicada e
+nomeada (`piso_min`, separado do `global`). Nao editei arquivo de oportunidade — fica fora da
+outbox; o encerramento de `OP-663` e de quem concluir esta reentrega pelo fluxo. `OP-658` (aceita):
+o ponteiro correto esta na sec. 16. Nenhuma promocao de claim; nada escrito em `fontes-legadas/`.
 
 ## 16. FONTES, E COMO REGENERAR CADA NUMERO
 
-Todo numero desta entrega sai de **um** programa, sobre **uma** entrada:
+Todo numero da **medicao** (v1, intacta) sai de **um** programa, sobre **uma** entrada; os numeros
+novos da reentrega saem do segundo programa listado abaixo, sobre numero ja publicado:
 
 ```
 node outbox/codigo/medir-p25.js > outbox/tabelas/medicao.txt
@@ -590,6 +881,26 @@ node outbox/codigo/pino-preregistro.js
 | `outbox/tabelas/medicao.txt` | a saida bruta integral, 17 secoes. Toda tabela desta entrega e recorte dela |
 | `outbox/codigo/pino-preregistro.js` | o pino da regiao de pre-registro |
 | `outbox/propostas.md` | o que propus (papel, sec. 9.5). Nao criei tarefa nem oportunidade: quem cria e o revisor |
+| `outbox/codigo/derivar-piso-e-argmin.js` | **reentrega.** Deriva as secs. 9-bis, 11.1 (reguas) e 13 (amplitude) lendo so `medicao.txt` v1 e `RES-T-169` congelados no bundle, com `sha256` conferido; nao roda experimento |
+| `outbox/tabelas/piso-e-argmin.txt` | **reentrega.** A saida integral dele: conferencia da leitura (72 de 72), feature de `f19`, R2, R1 nas 22 curvas em D1 e D2, residuo afim com o controle N1, reguas de N1 |
+
+**Reentrega — regenerar, a partir de `research/tarefas/T-124/`:**
+
+```
+node outbox/codigo/derivar-piso-e-argmin.js > outbox/tabelas/piso-e-argmin.txt
+node outbox/codigo/pino-preregistro.js
+sha256sum outbox/tabelas/medicao.txt outbox/codigo/medir-p25.js
+```
+
+O primeiro le, por caminho, `bundle/arquivos/research/tarefas/T-124/outbox/tabelas/medicao.txt`
+(sha256 `0b6ddd6d...`) e `bundle/arquivos/research/tarefas/T-169/outbox/resultado.md`
+(sha256 `9f1c55d4...`), e aborta se qualquer dos dois divergir.
+
+**Ponteiro corrigido (`OP-658`).** O campo `Instrucoes` de `tarefa.md` diz que `RES-T-117` secao 5
+tabula os quatro regimes de `Q` *"por `W` e por degrau"*. Nao tabula: a sec. 5 de `RES-T-117` e de
+um degrau so (`A* = 40 h`). A tabela por `W` **e** por degrau, nos cinco degraus e sobre as seeds
+`1..4.000`, e a de **`MED-T-121` secao 7**, que e a fonte do nivel 1 do ground truth desta entrega
+(sec. 4). `tarefa.md` esta fora da outbox e nao foi corrigido aqui.
 
 Entrada de dado: `cadeia_congelada.csv`, `sha256 af09e376…13ca2919`, conferido pelo proprio
 programa a cada execucao, que aborta se divergir.

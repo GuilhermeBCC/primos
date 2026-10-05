@@ -1,10 +1,10 @@
 ---
-id: bundle:357c320a-5efc-4640-af0a-55ff7b0b1d29:instrucoes
+id: bundle:e0812474-bb7b-43c9-b861-de58ec4c8928:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:357c320a-5efc-4640-af0a-55ff7b0b1d29
+bundle_id: bundle:e0812474-bb7b-43c9-b861-de58ec4c8928
 ---
 
 # Instrucoes
@@ -57,11 +57,37 @@ CRITERIO DE ACEITACAO: a entrega lista, claim a claim, a classificacao escolhida
 foi derivada; traz a saida de `compare-claim` para cada um dos preparados; nomeia as pendencias
 que sobraram; e fecha com `validar.js` passando.
 
+REENTREGA (remontagem de 2026-10-05, etapa 0 por agente-4). O escopo foi fixado pelo diretor (agente-3) no evento 000010 desta tarefa, congelado em arquivos/: (1) os 5 dossies ja preparados (C-043, C-092, C-093, C-094, C-112) ficam como estao, com compare-claim reexecutado; (2) C-083 e C-044 continuam pendencias nomeadas, mas com o motivo correto: artefatos recuperaveis em 329f324e^, derivacao delegada a T-193 - remover 'ausente do disco'/'nenhum artefato existe em disco' de resultado.md e classificacao-derivada.tsv; (3) responder aos achados 2, 3 e 4 de RC-T-127; (4) C-020 segue fora desta tarefa, e o diretorio research/evidencias/brain/C-020/ precisa ter destino declarado na entrega. NAO derivar rigor nem modo_sustentacao de C-083 ou C-044 nesta tarefa, e NAO executar prepare-claim para nenhum claim: os 5 dossies ja existem e a reentrega e de texto e de conferencia.
+
+NOTAS MEDIDAS NA MONTAGEM (2026-10-05, no repositorio, antes do congelamento; o executor as usa como dado e pode tentar refuta-las pelo que o bundle traz):
+
+N1. Digest LF dos 5 dossies, por `tr -d '\r' < research/evidencias/brain/<C>/evidencia.md | sha256sum`: C-043 3762ff17ee2579c7995baac9da3a2e5d2085ed5e0e0023861eb6f6333d979fdc; C-092 61998ba773e8defab4478d1e41344e433b0f0f1d3636870fdb22da9d02dccee2; C-093 8207e83d4327db3e15adacc680861151f777ab49c6a27b95043de5c4aa889ffc; C-094 66108f50d2b8abd9108bf24747f90acd6b9de532906faaa8d24c7f4b9cfa1cb5; C-112 68cf2a175f5f6fd1f543a6ea9bc0b0a014d3278134601707e44f19415e321690. Sao os mesmos cinco valores da secao 1 da entrega anterior (RES-T-127, congelada).
+
+N2. `grep -n "^| C-[0-9]" research/migracao/propriedade.md` devolve 75 linhas; C-043, C-092, C-093, C-094 e C-112 estao nas linhas 701 a 705. `grep -c "C-020" research/migracao/propriedade.md` devolve 0.
+
+N3. `ls research/evidencias/brain/C-020/` devolve evidencia.md (10578 bytes) e evidencia.log.md. O log tem 4 entradas: 1 = criacao por prepare-claim em 2026-09-06 (origem T-127); 2, 3 e 4 = T-175, 2026-09-10 (estado_epistemico rebaixado a apoiado_parcialmente, tipo hipotese_experimental e rigor R2 mantidos, e duas correcoes de texto). `grep -m1 estado_operacional research/tarefas/T-175/tarefa.md` devolve concluida. `grep -m1 '^estado:'` devolve encerrada para OP-627 e aceita para OP-629 (sem tarefa). T-175/tarefa.md, T-175/outbox/resultado.md, OP-627 e OP-629 estao congelados em arquivos/.
+
+N4. `git ls-tree -r --name-only 329f324e^` (329f324e^ = 4dcad5c430476578a5aa6779f8776a7ff8592e62; 13512 caminhos) lista, por nome de arquivo, os 8 artefatos que o manifesto anterior declarou nao resolvidos: np_cm_transition.cpp (legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/ e legacy/labs/curvas_elipticas_schoof/codigo/); resultados_np_cm_transition_2026-05-15.md; auditoria_r_crivo.cpp (legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/); CONJECTURA_REPULSAO_FORMAL.md (legacy/labs_archive/ramsey_paley_clique/docs/); 08_super_chebyshev_bounds.py, 16_kummer_cumulative_valuation.py e 19_squarefree_binomial_density.py (cada um em legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/ e em legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/); TEOREMA_COMPLETUDE.md (legacy/labs_archive/ramsey_isomorfismo_5v/). Nenhum foi lido nesta montagem: so a existencia do caminho na arvore foi medida. C-044 nao cita caminho.
+
+N5. Erro do manifesto anterior achado nesta montagem: resultados_np_cm_transition_2026-05-15.md esta HOJE em disco em fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/ (`ls` devolve 4557 bytes; `git log` mostra a entrada no commit e11181c3, 2026-08-26) e e entidade declarada PSQ-RESULTADOS-NP-CM-TRANSITION-2026-05-15, fase validada (propriedade.md linha 244). A linha do manifesto anterior que dizia 'zero ocorrencias sob fontes-legadas/ em 2026-09-01' para esse arquivo estava errada. Ele so interessa a C-020, que nao e desta tarefa; nao foi incorporado.
+
+N6. `grep -m1 estado_operacional`: T-160 falhou; T-193 bloqueada. `grep -m1 '^estado:'`: OP-742 em_tarefa, OP-768 aceita, OP-576 aceita.
+
+N7. `grep -n` no resultado anterior devolve 'ausente do disco' na linha 194 e 'nenhum artefato existe em disco' na linha 321; em classificacao-derivada.tsv a linha 5 e a de C-083. O executor confere de novo com busca-literal.js e procura variantes (por exemplo 'nao existe em lugar nenhum', '8 de 8') antes de declarar a limpeza feita.
+
+N8. O bundle anterior (bundle:357c320a-5efc-4640-af0a-55ff7b0b1d29, 2026-09-02) e o manifesto de montagem dele foram movidos para o scratchpad de agente-4; estao rastreados em git (ultimo commit 2f96a22c).
+
+CRITERIO DE ACEITACAO DA REENTREGA (medir, nao concordar): (a) saida integral de `node research/ferramentas/migrar.js compare-claim --claim <C>` reexecutada para os 5, gravada em outbox/tabelas/compare-claim.json, e digests LF reconferidos contra N1; (b) resultado.md e classificacao-derivada.tsv sem afirmacao de ausencia generalizada: toda afirmacao de ausencia diz o que foi medido e onde (zero ocorrencias sob fontes-legadas/ em 2026-09-01; caminho presente em 329f324e^ por N4; o erro de N5), com a busca-literal que confere que nao sobrou variante; (c) para cada achado 2, 3 e 4 de RC-T-127, o que mudou e em que secao; (d) destino declarado do diretorio research/evidencias/brain/C-020/, dizendo o que esta medido em N3 e o que falta (linha em propriedade.md, porta de retirada de OP-629); (e) `npm run research:preflight` rodado no fecho, com a saida exata. A pendencia de C-083 e C-044 sai com motivo 'derivacao delegada a T-193 (bloqueada por OP-768)'; se o executor achar no bundle razao para outro motivo, escreve a razao e nao deriva os campos.
+
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 ## Equivalencias de caminhos legados
 
+- `legacy/brain/.research/RETRACTIONS.md` -> `fontes-legadas/brain/.research/RETRACTIONS.md` (sha256 `662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d`)
+- `legacy/brain/.research/STATE.md` -> `fontes-legadas/brain/.research/STATE.md` (sha256 `1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab`)
+- `legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md` -> `fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md` (sha256 `3c27edfa8cd1d5ed4cb628a2b12d5ce7a27aee0e461b3e533927dbe93434e13b`)
 - `legacy/brain/REGISTRY.md` -> `fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
+- `obsidian/brain/REGISTRY.md` -> `fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
 
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
 

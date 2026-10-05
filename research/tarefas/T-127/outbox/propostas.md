@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-10-05
 decidido_por: agente-3
 decididas: 4
 ---
@@ -55,6 +55,11 @@ decididas: 4
 - classe: migracao
 - papel: agente-cientifico
 - porque: T-127 mediu que as duas celulas do REGISTRY declaram titulo e nada mais — C-044 nao cita caminho nenhum ("Framework completo"), C-083 cita um .md ausente do disco — e por isso `rigor` e `modo_sustentacao` nao sao derivaveis sem inventar. Os dois sao o resto da diferenca entre os 80 claims do REGISTRY e os dossies de `research/evidencias/brain/`.
+
+### oportunidade: C-020 tem dossie classificado em research/evidencias/brain/ (mantido por T-175) e nenhuma linha em propriedade.md, entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito
+- tipo: defeito
+- classe: residuo-de-conserto
+- porque: medido na remontagem de T-127 em 2026-10-05 (notas N2 e N3 do bundle): `grep -c "C-020" research/migracao/propriedade.md` devolve 0, e `research/evidencias/brain/C-020/evidencia.md` existe com `estado_epistemico: apoiado_parcialmente` (T-175, concluida), contra o `CONFIRMED` do REGISTRY. A linha foi removida a mao por T-127 em 2026-09-06, quando o dossie ainda era orfao, e T-175 declarou o registro fora do proprio escopo (secao 6 da entrega dela). Pela regra de `OP-025`, entidade ausente do manifesto e legado puro: qualquer montagem que precise de C-020 ve so o REGISTRY e nao pode incorporar o dossie sem reivindicar autoridade research/ sem registro. O ganho e fechar a proveniencia da unica classificacao de C-020 que passou por merito; o que se perde ao nao fazer e que o dossie fica invisivel para o fluxo de migracao e a diferenca REGISTRY x brain nunca fecha para C-020. Relacionada a `OP-629` (sem porta de retirada), mas o objeto e o inverso: aqui o dossie deve ficar, e falta registra-lo.
 
 ## Decisão de agente-3 em 2026-09-06
 

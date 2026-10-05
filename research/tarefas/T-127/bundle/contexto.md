@@ -1,10 +1,10 @@
 ---
-id: bundle:357c320a-5efc-4640-af0a-55ff7b0b1d29:contexto
+id: bundle:e0812474-bb7b-43c9-b861-de58ec4c8928:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:357c320a-5efc-4640-af0a-55ff7b0b1d29
+bundle_id: bundle:e0812474-bb7b-43c9-b861-de58ec4c8928
 ---
 
 # Contexto — T-127
@@ -1649,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -1768,6 +1768,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -2129,6 +2136,621 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
   revisor ou o curador;
 - confirmar as próprias propostas.
 
+## research/ferramentas/busca-literal.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.busca-literal
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-05
+// atualizado_em: 2026-09-05
+"use strict";
+
+// Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
+// negativo falso silencioso numa entrega viva.
+//
+// PROVENIENCIA. Nasceu em `research/tarefas/T-150/outbox/codigo/busca-literal.js` e foi
+// promovida para ca por `T-152`, DEPOIS de os dois defeitos bloqueantes que `RC-T-150` mediu
+// serem consertados. Promover antes disso teria instalado no fluxo um instrumento que emite
+// ausencia atestada FALSA — pior que o defeito que ele conserta, porque o zero passa a vir com
+// certificado. O que mudou de la para ca esta em `## O que T-152 consertou`, no fim deste
+// cabecalho.
+//
+// O DEFEITO ORIGINAL (OP-598, reproduzido nesta maquina antes desta ferramenta existir): o
+// `grep` deste ambiente (GNU grep 3.0, Git Bash sobre Windows) ABORTA por SIGABRT quando `-i` e
+// `-F` sao pedidos juntos, em qualquer grafia — `-i -F`, `-iF`, `-Fi`, `-icF`. Aborta num
+// arquivo ASCII de uma linha, antes de ler byte nenhum.
+//
+// O DANO nao e o abort, que seria barulhento. E o que acontece sob pipe: `Aborted` vai para o
+// stderr do shell, o status do pipeline vira o do ULTIMO comando (`head`, `wc -l`), e o agente
+// le ZERO LINHAS COM EXIT 0 — indistinguivel de "o termo nao aparece na fonte". Foi assim que
+// `T-120` publicou 22 termos como "zero ocorrencias" com um comando que nunca contou nada
+// (OP-599), e assim que o fechamento de merito de `T-148` quase declarou inexistente um trecho
+// que estava la, verbatim.
+//
+// POR ISSO O CONTRATO DESTA FERRAMENTA NAO E "buscar sem abortar". E: **um zero so sai daqui
+// com atestado**. Quatro guardas, e cada uma fecha um buraco diferente:
+//
+//   1. `auditarGrep` RECUSA ou CORRIGE a combinacao de flags que aborta, antes de rodar;
+//   2. `executar` detecta status 134 / SIGABRT / ENOENT e FALHA ALTO — nunca devolve lista
+//      vazia por processo que morreu. Nada aqui roda sob pipe: o processo e invocado direto e
+//      o status e lido, entao a mascara de status do pipeline nao existe;
+//   3. `buscar` exige CONTROLE POSITIVO para devolver zero, e recusa negativo sobre corpus com
+//      arquivo ilegivel. Um zero sem controle e uma afirmacao de ausencia sem prova de que o
+//      instrumento estava ligado — que e exatamente o erro de OP-598 sob outro nome;
+//   4. `varrerComRg` FALHA ALTO quando o motor externo devolve uma linha que o matcher local
+//      nao reconhece. Descartar em silencio o que os dois matchers nao confirmam produzia zero
+//      ATESTADO e falso (OP-606) — a guarda 3 assinava a ausencia que a divergencia fabricou.
+//
+// COMPONIVEL COM O LADO SEMANTICO, DE PROPOSITO. `.rag/benchmark-contexto-ponta-a-ponta.md`
+// mede que o vencedor entre nove metodos e o hibrido `RAG + grep local` (6/6 tarefas, 13/13
+// fatos), nao o literal puro nem o RAG puro: o RAG e melhor em LOCALIZAR arquivo e pior em
+// EXTRAIR fato. Entao `buscar` aceita `arquivos` — uma lista explicita de candidatos — alem de
+// `raizes`. O estagio semantico (T-151) localiza e passa a lista; este estagio extrai e
+// atesta. A composicao e uma chamada, nao uma reescrita.
+//
+// ## O que T-152 consertou, e cada linha tem medicao
+//
+//   a. OP-606 — `varrerComRg` re-testava com `casa()` cada linha que o motor devolveu e
+//      DESCARTAVA EM SILENCIO o que o JavaScript nao casasse: sem contador, sem aviso, sem
+//      campo no resultado. Reproduzido em 5 de 5 casos por dois atores independentes: `µ`
+//      (U+00B5) buscado por `μ`, `ς` por `σ`, `ſpectral` por `spectral`, e `\p{Greek}` e
+//      `\pL\(n\)` no modo regex — em todos, `rg` achava a linha e a ferramenta publicava
+//      `total_hits: 0` com `controle_positivo.passou: true`. Agora a divergencia e contada e
+//      LANCA `MOTOR_DIVERGIU`. O matcher de regex tambem passou a compilar com a flag `u`
+//      quando ela compila, o que faz `\p{Script=Greek}` e `\p{L}` casarem; `\p{Greek}` e
+//      `\pL`, grafias que so o `rg` entende, CONTINUAM divergindo — e agora divergem ALTO,
+//      que era o ponto. A tabela medida esta no comentario de `regexDe`;
+//   b. OP-607 — `auditarGrep` fazia `i += 1` incondicional depois de uma letra de valor,
+//      inclusive quando o valor vinha GRUDADO na propria palavra: `-C1 -iF` engolia o `-iF`
+//      inteiro e a guarda respondia `seguro: true` para comando que aborta com status 1536 e
+//      stderr vazio. Reproduzido em 5 de 5 grafias (`-C1`, `-A3`, `-B2`, `-m2`, `-C2`);
+//   c. RC-T-150 achado 3 — com `-ePADRAO` grudado, a correcao emitida escapava o NOME DO
+//      ARQUIVO e deixava o padrao cru (`grep -iE -ePerron paper\.tex`, `status=2, No such file
+//      or directory`). O padrao grudado agora e escapado onde ele esta;
+//   d. RC-T-150 achado 3, segunda metade — a forma CLI partia a linha por espaco, entao
+//      `-e 'direcao conhecida'` virava duas palavras e so a primeira era escapada. A partida
+//      agora respeita aspas;
+//   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
+//      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
+//      `--motor node`). A resolucao agora e memoizada por processo.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { TextDecoder } = require("node:util");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const MAX_BUFFER = 64 * 1024 * 1024;
+
+function erro(code, mensagem, extra = {}) { const e = new Error(mensagem); e.code = code; return Object.assign(e, extra); }
+
+// ---------------------------------------------------------------- caminhos e leitura
+
+// Mesma guarda de `portao-precedencia.js`: caminho relativo, sem escapar da raiz, sem NUL.
+function resolver(relativo, projectRoot = PROJECT_ROOT) {
+  if (!relativo || path.isAbsolute(relativo) || String(relativo).includes("\0")) throw erro("CAMINHO_INVALIDO", `caminho invalido: ${relativo}`);
+  const base = path.resolve(projectRoot), alvo = path.resolve(base, relativo);
+  if (alvo !== base && !alvo.startsWith(`${base}${path.sep}`)) throw erro("CAMINHO_ESCAPA", `caminho escapa do projeto: ${relativo}`);
+  return alvo;
+}
+
+function relativizar(abs, projectRoot) { return path.relative(projectRoot, abs).split(path.sep).join("/"); }
+
+// Symlink nao e seguido: um link para fora da raiz burlaria `resolver` depois da checagem.
+function arquivosEm(relativos, projectRoot, filtro) {
+  const saida = [];
+  const visitar = (alvo) => {
+    let st; try { st = fs.lstatSync(alvo); } catch { return; }
+    if (st.isSymbolicLink()) return;
+    if (st.isFile()) { if (!filtro || filtro(alvo)) saida.push(alvo); return; }
+    if (!st.isDirectory()) return;
+    for (const nome of fs.readdirSync(alvo).sort()) { if (nome !== ".git" && nome !== "node_modules") visitar(path.join(alvo, nome)); }
+  };
+  for (const rel of relativos) visitar(resolver(rel, projectRoot));
+  return [...new Set(saida)].sort();
+}
+
+// `fatal: true` de proposito. Arquivo que nao decodifica como UTF-8 nao pode sustentar
+// afirmacao de ausencia — devolver "" para ele produziria zero por ilegibilidade, que e a
+// mesma doenca de OP-598 com outra causa. Quem chama recebe a lista e decide.
+function lerUtf8(arquivo) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(arquivo)); }
+  catch { return null; }
+}
+
+// ------------------------------------------------------- GUARDA 1: auditoria de flags
+
+const LONGAS_IGNORA_CASO = new Set(["--ignore-case", "-y"]);
+const LONGAS_LITERAL = new Set(["--fixed-strings"]);
+// OP-614: --color/--colour tem valor OPCIONAL com '=', nao consome o proximo token.
+const LONGAS_COM_VALOR = new Set(["--context", "--after-context", "--before-context", "--max-count", "--regexp", "--file", "--devices", "--directories", "--binary-files", "--label", "--include", "--exclude", "--exclude-from", "--exclude-dir"]);
+// Flags curtas do GNU grep que CONSOMEM o proximo argumento. Sem esta lista, `grep -m 2 -F x`
+// leria `2` como padrao e a correcao escaparia o arquivo errado.
+const CURTAS_COM_VALOR = new Set(["e", "f", "m", "A", "B", "C", "d", "D", "--"]);
+
+// Parte uma linha de comando em argv RESPEITANDO ASPAS. `split(/\s+/)` cru quebrava
+// `-e 'direcao conhecida'` em `-e`, `'direcao` e `conhecida'`, e a correcao escapava so a
+// primeira metade — medido em RC-T-150 achado 3 sobre o comando exato que originou OP-598.
+// Passar `argv` continua sendo o caminho preferido: partir texto e sempre aproximacao.
+function partirLinha(linha) {
+  const palavras = [];
+  let atual = null, aspa = null;
+  for (const ch of String(linha)) {
+    if (aspa) { if (ch === aspa) aspa = null; else atual += ch; continue; }
+    if (ch === "'" || ch === "\"") { aspa = ch; if (atual === null) atual = ""; continue; }
+    if (/\s/.test(ch)) { if (atual !== null) { palavras.push(atual); atual = null; } continue; }
+    atual = atual === null ? ch : atual + ch;
+  }
+  if (atual !== null) palavras.push(atual);
+  return palavras;
+}
+
+// Decide se uma linha de comando `grep` cai no modo que aborta, e devolve a correcao quando
+// ela e inequivoca. NAO executa nada: e uma funcao pura sobre argv, para que um agente possa
+// conferir um comando ANTES de roda-lo, e para que o teste a exercite sem tocar no disco.
+//
+// A correcao e `-F` -> `-E` com o padrao escapado. Isso preserva a semantica LITERAL: uma
+// regex em que todo metacaractere foi escapado casa exatamente a cadeia original. Foi a rota
+// que OP-598 mediu como sa (`grep -c -i -E 'Perron'` -> 1, exit 0).
+function auditarGrep(argv) {
+  // OP-604: argv direto nao interpreta shell; uma linha textual pode esconder
+  // o status do produtor. Nao emitir correcao executavel que preserve esse pipe.
+  if (!Array.isArray(argv)) {
+    let aspa = null, escapado = false;
+    for (const ch of String(argv)) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\" && aspa !== "'") { escapado = true; continue; }
+      if (aspa) { if (ch === aspa) aspa = null; continue; }
+      if (ch === "'" || ch === '"') { aspa = ch; continue; }
+      if (ch === "|") return { seguro: false, aborta: false, pipeline: true,
+        motivo: "pipeline pode mascarar falha do produtor (OP-604); execute a busca diretamente e confira seu status antes de filtrar a saida", correcao: null };
+    }
+  }
+  const args = Array.isArray(argv) ? argv.map(String) : partirLinha(argv);
+  const inicio = args[0] === "grep" || args[0] === "egrep" || args[0] === "fgrep" ? 1 : 0;
+  const flags = { ignoraCaso: args[0] === "fgrep" ? false : false, literal: args[0] === "fgrep" };
+  const posicaoF = [], padroesE = [], soltos = [];
+  let fimDeOpcoes = false;
+
+  for (let i = inicio; i < args.length; i += 1) {
+    const a = args[i];
+    if (fimDeOpcoes || !a.startsWith("-") || a === "-") { soltos.push(i); continue; }
+    if (a === "--") { fimDeOpcoes = true; continue; }
+    if (a.startsWith("--")) {
+      const [nome, valor] = a.includes("=") ? [a.slice(0, a.indexOf("=")), a.slice(a.indexOf("=") + 1)] : [a, null];
+      if (LONGAS_IGNORA_CASO.has(nome)) flags.ignoraCaso = true;
+      if (LONGAS_LITERAL.has(nome)) { flags.literal = true; posicaoF.push({ i, tipo: "longa" }); }
+      if (nome === "--regexp") { if (valor === null) padroesE.push(i + 1); else padroesE.push({ i, embutido: true }); }
+      if (nome === "--file") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (--file): a correcao teria de reescrever o arquivo de padroes, e isso nao e inequivoco", correcao: null, flags };
+      if (valor === null && LONGAS_COM_VALOR.has(nome)) i += 1;
+      continue;
+    }
+    // grupo de flags curtas, possivelmente fundido: -icF, -Fi, -niF...
+    let consumiu = null, posValor = -1;
+    for (let k = 1; k < a.length; k += 1) {
+      const c = a[k];
+      if (c === "i" || c === "y") flags.ignoraCaso = true;
+      if (c === "F") { flags.literal = true; posicaoF.push({ i, k, tipo: "curta" }); }
+      if (c === "E" || c === "G" || c === "P") flags.literal = false;
+      if (c === "f") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (-f): correcao nao inequivoca", correcao: null, flags };
+      if (CURTAS_COM_VALOR.has(c)) { consumiu = c; posValor = k; break; }
+    }
+    // OP-607, E ESTA E A LINHA DO DEFEITO. O valor de uma flag curta vem GRUDADO na mesma
+    // palavra (`-C1`, `-m2`, `-ePADRAO`) ou no argumento SEGUINTE (`-C 1`, `-e PADRAO`). So o
+    // segundo caso consome um argumento. Pular incondicionalmente fazia `-C1 -iF` engolir o
+    // `-iF` inteiro: a conjuncao que aborta nunca era lida, e a guarda respondia `seguro: true`
+    // para comando que aborta com status 1536 e stderr vazio. 5 grafias medidas.
+    const grudado = consumiu !== null && posValor < a.length - 1;
+    if (consumiu === "e") padroesE.push(grudado ? { i, k: posValor, curtaGrudada: true } : i + 1);
+    if (consumiu && !grudado) i += 1;
+  }
+
+  const aborta = flags.ignoraCaso && flags.literal;
+  // OP-730: nao inferir locale do shell a partir do ambiente deste auditor.
+  // Inspecionar somente padroes, nunca nomes de arquivos, e nao o modo literal.
+  const expressoes = padroesE.map((p) => typeof p === "number" ? args[p]
+    : p.curtaGrudada ? args[p.i].slice(p.k + 1)
+      : args[p.i].slice(args[p.i].indexOf("=") + 1));
+  if (!expressoes.length && soltos.length) expressoes.push(args[soltos[0]]);
+  const classeMultibyte = (texto) => {
+    let classe = false, escapado = false;
+    for (const ch of String(texto || "")) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\") { escapado = true; continue; }
+      if (ch === "[") classe = true;
+      else if (ch === "]") classe = false;
+      else if (classe && ch.codePointAt(0) > 127) return true;
+    }
+    return false;
+  };
+  if (!flags.literal && expressoes.some(classeMultibyte)) return {
+    seguro: false, aborta: false, depende_locale: true, flags, correcao: null,
+    motivo: "classe acentuada depende do locale (OP-730); em C pode perder grafias UTF-8. Use alternancia explicita e controles das grafias; o auditor nao verificou o locale de execucao.",
+  };
+  if (!aborta) return { seguro: true, aborta: false, motivo: "nao combina -i com -F", correcao: null, flags };
+
+  // quais argumentos sao PADRAO? `-e X` explicito vence; sem nenhum `-e`, o primeiro solto e.
+  const alvos = padroesE.filter((p) => typeof p === "number");
+  const grudados = padroesE.filter((p) => p && typeof p === "object" && p.curtaGrudada);
+  if (padroesE.some((p) => p && typeof p === "object" && p.embutido)) return { seguro: false, aborta: true, motivo: "padrao embutido em --regexp=: correcao nao implementada", correcao: null, flags };
+  if (!alvos.length && !grudados.length && soltos.length) alvos.push(soltos[0]);
+  if (!alvos.length && !grudados.length) return { seguro: false, aborta: true, motivo: "combina -i com -F e nenhum padrao foi identificado", correcao: null, flags };
+
+  const corrigido = args.slice();
+  // A troca `F` -> `E` preserva o comprimento da palavra, entao os indices `k` guardados em
+  // `grudados` continuam validos depois dela. A ordem entre os dois lacos importa.
+  for (const { i, k, tipo } of posicaoF) {
+    if (tipo === "longa") corrigido[i] = "--extended-regexp";
+    else corrigido[i] = `${corrigido[i].slice(0, k)}E${corrigido[i].slice(k + 1)}`;
+  }
+  for (const idx of alvos) if (corrigido[idx] !== undefined) corrigido[idx] = escaparRegex(corrigido[idx]);
+  // RC-T-150 achado 3: com `-ePADRAO` o padrao e o resto da PROPRIA palavra. Antes o escape
+  // caia no argumento seguinte — o nome do arquivo — e a correcao emitida saia
+  // `grep -iE -ePerron paper\.tex`, que executada como argv da `status=2, No such file or
+  // directory`. O padrao ficava sem escapar, e com `-eC++` deixava de ser busca literal.
+  for (const { i, k } of grudados) {
+    const palavra = corrigido[i];
+    if (palavra === undefined) continue;
+    corrigido[i] = `${palavra.slice(0, k + 1)}${escaparRegex(palavra.slice(k + 1))}`;
+  }
+  // So inserir depois de usar os indices originais dos padroes.
+  if (args[0] === "fgrep") corrigido.splice(0, 1, "grep", "-E");
+
+  return {
+    seguro: false, aborta: true, flags,
+    motivo: "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+    correcao: corrigido,
+  };
+}
+
+function escaparRegex(valor) { return String(valor).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+// ---------------------------------------------------- GUARDA 2: motor e deteccao de abort
+
+// `rg` NAO e um binario nesta maquina, e essa medicao muda o desenho. `which rg` nao acha;
+// `type rg` mostra uma FUNCAO DE SHELL injetada pelo harness do agente, que executa
+// `ARGV0=rg "$CLAUDE_CODE_EXECPATH"`; `spawnSync("rg")` de Node devolve ENOENT; `Get-Command rg`
+// falha em PowerShell. Logo `rg` responde so dentro do shell bash do agente.
+//
+// Uma ferramenta que dependa de `rg` sem rota de reserva troca um modo de falha silencioso por
+// outro. Por isso a resolucao e explicita, ordenada e DECLARADA no resultado: quem le sabe
+// qual motor respondeu. O ultimo degrau, o varredor em Node, nao depende de nada externo e por
+// isso e o unico que nao pode sumir.
+//
+// MEMOIZADA POR PROCESSO (RC-T-150 achado 6). A sonda de versao e um `spawnSync`, e ela rodava
+// a cada chamada de `buscar`: mediana de 41,1 ms de piso por chamada nesta maquina, contra
+// 0,0 ms com `--motor node`. O cache so vale quando o `env` e o do proprio processo — quem
+// passa um `env` proprio esta pedindo outra resolucao e recebe uma sonda de verdade.
+const CACHE_MOTOR = new Map();
+
+function resolverMotor(preferido = "auto", env = process.env) {
+  const memoizavel = env === process.env;
+  if (memoizavel && CACHE_MOTOR.has(preferido)) return CACHE_MOTOR.get(preferido);
+  const tentar = (nome, prog, args, extra) => {
+    const r = spawnSync(prog, args, { encoding: "utf8", windowsHide: true, timeout: 30000, ...extra });
+    return r.status === 0 && /ripgrep \d/.test(r.stdout || "") ? { nome, prog, extra: extra || {}, versao: (r.stdout || "").split("\n")[0] } : null;
+  };
+  const candidatos = [];
+  if (preferido === "auto" || preferido === "rg") {
+    candidatos.push(() => { const m = tentar("rg-binario", "rg", ["--version"]); return m && { ...m, porque: "`rg` resolveu direto no PATH: binario de verdade, a rota preferida" }; });
+    candidatos.push(() => {
+      const bin = env.CLAUDE_CODE_EXECPATH;
+      if (!bin || !fs.existsSync(bin)) return null;
+      const m = tentar("rg-harness", bin, ["--version"], { env: { ...env, ARGV0: "rg" } });
+      return m && { ...m, porque: "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar" };
+    });
+  }
+  if (preferido === "auto" || preferido === "node") {
+    candidatos.push(() => ({ nome: "node", prog: null, extra: {}, versao: `node ${process.version}`, porque: "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir" }));
+  }
+  for (const c of candidatos) {
+    let m = null; try { m = c(); } catch { m = null; }
+    if (m) { if (memoizavel) CACHE_MOTOR.set(preferido, m); return m; }
+  }
+  throw erro("SEM_MOTOR", `nenhum motor de busca disponivel para --motor ${preferido}`);
+}
+
+// Existe para o teste e para quem trocar o ambiente dentro do mesmo processo. Nao e caminho de
+// uso normal: sem isto, um cache de processo longo esconderia a queda da rota do harness.
+resolverMotor.limparCache = () => CACHE_MOTOR.clear();
+
+// O MESMO ABORT TEM TRES ASSINATURAS DIFERENTES, dependendo de quem lanca o processo, e uma
+// guarda que so conheca a primeira falha exatamente onde mais importa. Medido nesta maquina
+// sobre `grep -c -i -F Perron <arquivo de uma linha>`:
+//
+//   quem lanca            | status | signal | stderr    | como se reconhece
+//   ----------------------|--------|--------|-----------|-----------------------------------
+//   bash (shell do agente)|    134 | -      | "Aborted" | 128 + 6, a convencao POSIX
+//   spawnSync do Node     |   1536 | null   | VAZIO     | 6 << 8, a convencao MSYS/Cygwin
+//   sob pipe (`| head`)   |      0 | -      | "Aborted" | NAO SE RECONHECE — o defeito de OP-598
+//
+// A linha do meio e a pior das duas visiveis: `signal` volta `null`, o stderr fica VAZIO, e
+// `1536` nao parece nada em particular. Uma ferramenta em Node que traduza "status != 0" para
+// "nenhuma ocorrencia" — que e a convencao do proprio grep, onde exit 1 significa nao casou —
+// engole o abort sem deixar rastro. E por isso que `OP-598` propor "falha se o status nao for
+// 0" nao basta: o status precisa ser CLASSIFICADO, nao so comparado.
+//
+// A terceira linha nao aparece aqui porque nada nesta ferramenta roda sob pipe: o processo e
+// invocado direto e o status e lido do proprio processo.
+function sinalDe(status, signal) {
+  if (signal) return signal;
+  if (status === null || status === undefined) return null;
+  // MSYS/Cygwin: sinal fatal N vira exit code N << 8. Sinais vao ate 64.
+  if (status > 255 && status % 256 === 0 && status >> 8 <= 64) return status >> 8;
+  // POSIX via shell: 128 + N.
+  if (status > 128 && status <= 128 + 64) return status - 128;
+  return null;
+}
+
+// Traduz um resultado de `spawnSync` em erro ALTO quando o processo morreu. E o oposto exato do
+// que o shell faz sob pipe: aqui um processo que aborta NUNCA vira lista vazia.
+function conferirProcesso(r, descricao) {
+  if (r.error) throw erro("MOTOR_INDISPONIVEL", `${descricao}: ${r.error.code || r.error.message}`);
+  const sinal = sinalDe(r.status, r.signal);
+  if (sinal !== null) throw erro("BUSCA_ABORTOU", `${descricao}: processo morreu por sinal ${sinal === 6 || sinal === "SIGABRT" ? "SIGABRT (6)" : sinal} — status bruto ${r.status}, signal ${r.signal}, stderr ${JSON.stringify((r.stderr || "").slice(0, 120))}. Zero linhas aqui NAO significa ausencia: e o defeito de OP-598, e nesta forma nem o stderr acusa.`);
+  if (r.status !== 0 && r.status !== 1) throw erro("MOTOR_FALHOU", `${descricao}: status ${r.status}, sinal ${r.signal}, stderr: ${(r.stderr || "").slice(0, 400)}`);
+  return r.stdout || "";
+}
+
+// -------------------------------------------------------------------- os dois varredores
+
+// Windows limita a linha de comando de `CreateProcess` a 32767 caracteres, e o que sai dai e
+// `ENAMETOOLONG` — que `conferirProcesso` traduz em `MOTOR_INDISPONIVEL`, isto e, uma busca que
+// NAO ACONTECEU. Medido nesta maquina em 2026-09-05, ao promover a ferramenta: varrer
+// `research/oportunidades` sao 1231 arquivos e 117.482 caracteres de argv, e o corte esta em
+// 342 arquivos / 32.626 caracteres. Ou seja, o caso de uso mais obvio da ferramenta — varrer a
+// fila de oportunidades inteira — nao rodava. Por isso a varredura vai em LOTES, e o lote e
+// medido em CARACTERES e nao em numero de arquivos: caminho longo pesa mais que caminho curto.
+const LIMITE_ARGV = 30000;
+
+function lotesDeArquivos(relativos, custoFixo) {
+  const lotes = [];
+  let atual = [], custo = custoFixo;
+  for (const rel of relativos) {
+    const peso = rel.length + 1;
+    if (atual.length && custo + peso > LIMITE_ARGV) { lotes.push(atual); atual = []; custo = custoFixo; }
+    atual.push(rel); custo += peso;
+  }
+  if (atual.length) lotes.push(atual);
+  return lotes;
+}
+
+function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const args = ["--no-heading", "--with-filename", "--line-number", "--color", "never", "--sort", "path"];
+  if (fixo) args.push("--fixed-strings");
+  if (ignorarCaso) args.push("--ignore-case");
+  else args.push("--case-sensitive");
+  for (const t of termos) args.push("-e", t);
+  args.push("--");
+  const relativos = arquivos.map((a) => relativizar(a, projectRoot));
+  const lotes = lotesDeArquivos(relativos, args.join(" ").length + motor.prog.length + 1);
+  const hits = [], divergentes = [];
+  for (const lote of lotes) {
+    const r = spawnSync(motor.prog, [...args, ...lote], { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
+    const saida = conferirProcesso(r, `rg (${motor.nome})`);
+    for (const linha of saida.split(/\r?\n/)) {
+      const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
+      if (!m) continue;
+      const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
+      // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
+      // varredor Node. Sem isso a coluna `termo` seria um chute.
+      let casou = false;
+      for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
+      if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+    }
+  }
+  // GUARDA 4 (OP-606). Ate T-152 esta linha nao existia e a divergencia virava descarte mudo:
+  // 5 casos medidos em que o motor achava e a ferramenta publicava `total_hits: 0` COM
+  // `controle_positivo.passou: true`. O falso negativo saia com certificado, que e pior que o
+  // defeito de OP-598 que esta ferramenta existe para consertar.
+  if (divergentes.length) {
+    const primeiro = divergentes[0];
+    throw erro("MOTOR_DIVERGIU", `rg (${motor.nome}): o motor devolveu ${divergentes.length} linha(s) que nenhum dos ${termos.length} termo(s) re-casou com o matcher local. Descartar em silencio produziria ZERO ATESTADO E FALSO (OP-606), entao a busca falha alto. Primeira divergencia: ${primeiro.arquivo}:${primeiro.linha} — ${JSON.stringify(primeiro.trecho)}. Causas conhecidas: dobra de caixa Unicode que o motor faz e o JavaScript nao (${"µ"}/${"μ"}, ${"ς"}/${"σ"}, ${"ſ"}/s), ou sintaxe de regex que so o motor entende. Refaça com --motor node para obter a semantica do matcher local, ou reformule a consulta.`, { divergencias: divergentes.length, exemplos: divergentes.slice(0, 5) });
+  }
+  return { hits, divergentes: divergentes.length, lotes: lotes.length };
+}
+
+// Cache de compilacao: `casa` e chamada por linha x termo, e recompilar a mesma regex por
+// linha era desperdicio puro.
+//
+// A flag `u` vem PRIMEIRO, e o que ela compra esta MEDIDO — nao suposto. Sem `u`, `\p{...}`
+// nao e classe Unicode em JavaScript: `\p` vira a letra `p` literal. Testado sobre a linha
+// `a funcao μ(n) de Moebius e o a-b`:
+//
+//   padrao              | com `u`     | sem `u`
+//   --------------------|-------------|--------
+//   \p{Script=Greek}    | true        | false
+//   \p{L}\(n\)          | true        | false
+//   \p{Letter}          | true        | false
+//   \p{Greek}           | SyntaxError | false
+//   \pL\(n\)            | SyntaxError | false
+//   a\-b                | SyntaxError | true
+//
+// Ou seja: `u` faz funcionar a forma que o JavaScript SABE expressar, e a ultima linha e a
+// razao do `catch` — sob `u` o escape `\-` e erro de sintaxe, e sem o recuo o padrao antigo
+// pararia de compilar. As duas grafias de `rg` que o JavaScript nao tem (`\p{Greek}` e `\pL`)
+// continuam divergindo, e e isso que a guarda 4 transforma em `MOTOR_DIVERGIU` em vez de
+// zero atestado: 2 dos 5 casos de OP-606 sao exatamente essas duas.
+const CACHE_REGEX = new Map();
+
+function regexDe(termo, ignorarCaso) {
+  const chave = `${ignorarCaso ? "i" : ""} ${termo}`;
+  if (CACHE_REGEX.has(chave)) return CACHE_REGEX.get(chave);
+  const base = ignorarCaso ? "i" : "";
+  let re;
+  try { re = new RegExp(termo, `${base}u`); }
+  catch { re = new RegExp(termo, base); }
+  CACHE_REGEX.set(chave, re);
+  return re;
+}
+
+function casa(linha, termo, fixo, ignorarCaso) {
+  if (fixo) { const a = ignorarCaso ? linha.toLowerCase() : linha, b = ignorarCaso ? termo.toLowerCase() : termo; return a.includes(b); }
+  return regexDe(termo, ignorarCaso).test(linha);
+}
+
+function varrerComNode({ termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const hits = [], ignorados = [];
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) { ignorados.push(relativizar(arquivo, projectRoot)); continue; }
+    const rel = relativizar(arquivo, projectRoot);
+    for (const [i, linha] of texto.split(/\r?\n/).entries()) {
+      for (const termo of termos) if (casa(linha, termo, fixo, ignorarCaso)) hits.push({ termo, arquivo: rel, linha: i + 1, trecho: linha.trim() });
+    }
+  }
+  return { hits, ignorados, divergentes: 0, lotes: 1 };
+}
+
+// ------------------------------------------------------- GUARDA 3: zero exige atestado
+
+// Um zero so vale como AUSENCIA se estiver provado que o instrumento estava ligado e leu o
+// corpus. `portao-precedencia.js` ja exige isso no portao de precedencia (`--controle
+// TERMO::ARQUIVO`); aqui a exigencia vale para toda busca, porque OP-598 mostrou que o zero
+// mentiroso nao aparece so na etapa 0.
+//
+// Quando o chamador nao declara controle, um e DERIVADO do proprio corpus: a palavra mais
+// longa da primeira linha nao vazia do primeiro arquivo legivel. Se o motor nao reencontrar
+// essa palavra no arquivo de onde ela saiu, o zero e recusado.
+function derivarControle(arquivos, projectRoot) {
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) continue;
+    for (const linha of texto.split(/\r?\n/)) {
+      const palavras = linha.match(/[\p{L}\p{N}_]{4,}/gu);
+      if (!palavras?.length) continue;
+      const termo = palavras.sort((a, b) => b.length - a.length)[0];
+      return { termo, arquivo: relativizar(arquivo, projectRoot), derivado: true };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------------------ buscar
+
+function buscar({
+  termos, raizes = [], arquivos = [], fixo = true, ignorarCaso = false,
+  controle = null, maxHits = 2000, motor: motorPedido = "auto", projectRoot = PROJECT_ROOT,
+  permitirIlegiveis = false,
+}) {
+  const consultas = (termos || []).map(String).filter((t) => t.length);
+  if (!consultas.length) throw erro("SEM_TERMO", "ao menos um termo nao vazio e obrigatorio");
+  if (!raizes.length && !arquivos.length) throw erro("SEM_CORPUS", "declare --em (raiz) ou --arquivo (lista explicita, o modo usado pelo estagio semantico)");
+
+  const alvos = [
+    ...arquivosEm(raizes, projectRoot),
+    ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
+  ];
+  const corpus = [...new Set(alvos)].sort();
+  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+
+  const motor = resolverMotor(motorPedido);
+  const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
+
+  const varredura = motor.nome === "node"
+    ? varrerComNode({ termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot })
+    : varrerComRg(motor, { termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot });
+  const hits = varredura.hits;
+
+  hits.sort((a, b) => a.arquivo.localeCompare(b.arquivo) || a.linha - b.linha || a.termo.localeCompare(b.termo));
+
+  // ATESTADO DO ZERO. Nao roda quando ha hits: se o motor achou algo, ele estava ligado.
+  let atestado = null;
+  if (!hits.length) {
+    const c = controle || derivarControle(corpus, projectRoot);
+    if (!c) throw erro("CONTROLE_IMPOSSIVEL", "zero hits e nenhum controle positivo pode ser derivado (corpus sem linha legivel). Ausencia NAO estabelecida.");
+    const reteste = motor.nome === "node"
+      ? varrerComNode({ termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits
+      : varrerComRg(motor, { termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits;
+    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0, atesta_ausencia: false, escopo: "funcionamento do instrumento no controle; nao mede equivalencia entre matchers" };
+    if (!atestado.passou) throw erro("CONTROLE_FALHOU", `controle positivo '${c.termo}' nao reapareceu em ${c.arquivo} com o motor ${motor.nome}: o instrumento nao esta lendo o corpus, e o zero NAO vale como ausencia`);
+    if (ilegiveis.length && !permitirIlegiveis) throw erro("CORPUS_ILEGIVEL", `${ilegiveis.length} arquivo(s) nao decodificam como UTF-8 e nao foram lidos (${ilegiveis.slice(0, 3).join(", ")}). Zero sobre corpus parcialmente ilegivel nao e ausencia; passe permitirIlegiveis para assumir o limite por escrito.`);
+  }
+  if (hits.length > maxHits) throw erro("HITS_ACIMA_DO_TETO", `${hits.length} hits excedem o teto ${maxHits}: restrinja a consulta em vez de ler uma lista que ninguem confere`);
+
+  return {
+    motor: motor.nome, motor_versao: motor.versao, motor_porque: motor.porque,
+    semantica_matcher: motor.nome === "node"
+      ? (fixo ? "JavaScript includes; ignorarCaso usa toLowerCase" : "JavaScript RegExp; nao equivale a regex Unicode do ripgrep")
+      : "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+    paridade_bidirecional_aferida: false,
+    consultas, modo: fixo ? "literal" : "regex", ignorar_caso: Boolean(ignorarCaso),
+    raizes, arquivos_declarados: arquivos, arquivos_varridos: corpus.length,
+    arquivos_ilegiveis: ilegiveis,
+    // Quantas linhas o motor externo devolveu e o matcher local NAO confirmou. E sempre 0 num
+    // resultado devolvido, porque qualquer valor maior lanca `MOTOR_DIVERGIU` antes daqui; o
+    // campo existe para que o leitor veja que a conferencia ACONTECEU, em vez de supor.
+    linhas_divergentes: varredura.divergentes,
+    // Em quantas invocacoes do motor externo a varredura foi partida. Fica visivel porque uma
+    // varredura de 1231 arquivos que aparece como 1 lote so pode ter estourado o limite de
+    // linha de comando e devolvido erro — e o leitor tem de poder ver a diferenca.
+    lotes_do_motor: varredura.lotes,
+    hits, total_hits: hits.length,
+    controle_positivo: atestado,
+    conclusao: hits.length
+      ? `${hits.length} ocorrencia(s) para as consultas declaradas em ${corpus.length} arquivo(s)`
+      : `zero ocorrencias devolvidas pelo motor ${motor.nome} para estas consultas em ${corpus.length} arquivo(s). Controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo}: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor.`,
+  };
+}
+
+// -------------------------------------------------------------------------------- CLI
+
+function flags(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    const k = argv[i].slice(2), v = argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+    (out[k] ||= []).push(v);
+  }
+  return out;
+}
+
+const USO = `uso:
+  busca-literal.js buscar --termo T [--termo T] (--em CAMINHO | --arquivo CAMINHO)...
+                          [--regex] [--ignorar-caso] [--controle TERMO::ARQUIVO]
+                          [--motor auto|rg|node] [--max-hits N] [--permitir-ilegiveis]
+  busca-literal.js auditar --comando "grep -icF Perron arq.md"
+  busca-literal.js motor`;
+
+function main(argv = process.argv.slice(2)) {
+  const [comando, ...resto] = argv, o = flags(resto);
+  let saida;
+  if (comando === "buscar") {
+    const c = (o.controle || [])[0];
+    const at = c ? c.indexOf("::") : -1;
+    saida = buscar({
+      termos: o.termo || [], raizes: o.em || [], arquivos: o.arquivo || [],
+      fixo: !o.regex, ignorarCaso: Boolean(o["ignorar-caso"]),
+      controle: at > 0 ? { termo: c.slice(0, at), arquivo: c.slice(at + 2) } : null,
+      maxHits: Number((o["max-hits"] || [2000])[0]), motor: (o.motor || ["auto"])[0],
+      permitirIlegiveis: Boolean(o["permitir-ilegiveis"]),
+    });
+  } else if (comando === "auditar") {
+    const cmd = (o.comando || [])[0];
+    if (!cmd || cmd === "true") throw erro("SEM_COMANDO", "auditar exige --comando \"<linha de comando grep>\"");
+    saida = auditarGrep(cmd);
+    if (saida.correcao) saida.correcao_linha = saida.correcao.join(" ");
+  } else if (comando === "motor") {
+    // Copia antes de apagar: a resolucao e memoizada por processo desde T-152, e mutar o
+    // objeto devolvido corromperia o cache para a proxima chamada dentro do mesmo processo.
+    saida = { ...resolverMotor((o.motor || ["auto"])[0]) };
+    delete saida.extra;
+  } else throw erro("INVALID_ARGUMENT", USO);
+  process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+  // Exit 2 quando a auditoria reprova, para que um script que a chame possa parar sozinho.
+  if (comando === "auditar" && !saida.seguro) process.exitCode = 2;
+}
+
+if (require.main === module) {
+  try { main(); }
+  catch (e) { process.stderr.write(`[BUSCA_LITERAL:${e.code || "ERRO"}] ${e.message}\n`); process.exitCode = 2; }
+}
+
+module.exports = { auditarGrep, buscar, conferirProcesso, derivarControle, escaparRegex, partirLinha, resolverMotor, sinalDe, varrerComNode, varrerComRg, PROJECT_ROOT };
+
 ## research/ferramentas/extrair-declaracao-js.js
 
 // research-meta
@@ -2246,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2429,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -2447,8 +3070,28 @@ Decisao revisada + evento canonico unico. Detalhe em
 ## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
-qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
+
+**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
+derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
+§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
+papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
+o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
+`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
+catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
+**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
+qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
+fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
+como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
+`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
+em codigo, mas ainda nao passou por parecer de merito e conformidade.
+
+E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
+(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
+sucessores nem retirado deles.
+
+O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
@@ -2533,6 +3176,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
@@ -2541,8 +3186,10 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Nunca faz
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
-  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
+  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
+  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 
@@ -3752,13 +4399,20 @@ a carga de prova para fora do controle de versao.
 | STV-DIAGNOSTICO-SEXTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md | c13dd52d6116d1f570f458e1794e38b36fed46a3b74c7a872e72def450a4b8e1 | 2026-08-18T00:00:00-03:00 |
 | STV-DIAGNOSTICO-SEXTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md | 64596c1bf64805d11e0fb0c5f47aa8c013ae245178e9b863561e39ff75e2b5c0 | 2026-08-18T00:00:00-03:00 |
 | STV-DIAGNOSTICO-TRACO-CUBICO-REPRESENTANTE-LEGENDRE-V1 | obsidian | research/linhagens/stv/STV-diagnostico-traco-cubico-representante-legendre-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md | fc1b1af5fad89dd2a3587b9ed7a14168709c034bfb4e3a18c23c2f343c0404b5 | 2026-08-18T00:00:00-03:00 |
+| C-043 | obsidian | research/evidencias/brain/C-043/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-092 | obsidian | research/evidencias/brain/C-092/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-093 | obsidian | research/evidencias/brain/C-093/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-094 | obsidian | research/evidencias/brain/C-094/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-112 | obsidian | research/evidencias/brain/C-112/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
 
 ## Regras da tabela
 
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -4404,6 +5058,50 @@ Três perguntas por proposta, e duas negativas bastam para recusar:
 **Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
 escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
 
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
+
 ## research/governanca/papeis/revisor-integrador.md
 
 ---
@@ -4412,7 +5110,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -4444,6 +5142,14 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
+    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
+    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
 No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
 normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
 conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
@@ -4459,6 +5165,93 @@ original por equivalência presumida.
 
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
+
+Dois limites, e nenhum dos dois se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
+  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
+  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
+  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
+  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
+  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
+  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
+  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
+  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
+  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
+  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
+  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
+  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
 
 ## 1-bis. Integração de linhagem — o ato que só você pode fazer
 
@@ -4786,7 +5579,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-09
 ---
 
 # Papel: zelador
@@ -4880,6 +5673,11 @@ O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a
 
 Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
 
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
+
 Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
 
 ```
@@ -4927,9 +5725,25 @@ Duas condições, e são as mesmas que valem para você:
 ## 5. O que você NÃO faz
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
-- **Não muda norma.** `AGENTS.md`, `DEC-*`, papéis e protocolos são do dono
-  (`escalada-ao-dono.md` §1). Item cujo conserto muda norma **sempre** promove — mesmo sendo
-  correção de uma vírgula;
+- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
+  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
+  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
+  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
+  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
+  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
+  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
+  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
+  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
+  leva o conserto à tarefa, onde o quórum se paga.
+
+  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
+  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
+  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
+  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
+  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
+  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
 - **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
   rodada como outro papel, promova em vez de resolver;
 - **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,
@@ -5058,7 +5872,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-09-14
 ---
 
 # Protocolo de histórico por arquivo
@@ -5139,7 +5953,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -5227,7 +6041,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -5235,6 +6050,54 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 
@@ -5274,7 +6137,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -5297,6 +6160,20 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
 - evidência nova sobre oportunidade existente entra **no documento existente**, com data.
   Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
 - o autor da oportunidade **não** preenche `## Decisão`.
@@ -5308,6 +6185,7 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
 ## research/revisoes/RC-C-020-evidencia-declarada-e-uma-frase-nao-um-artefato.md
@@ -5760,3 +6638,2908 @@ Estreitado o enunciado, R4 passa a ser defensável e esta é a recomendação.
 Não altera `obsidian/`. A divisão é proposta; `RC-C-097` segue **bloqueante**. E o achado
 sobre o alcance da prova é novo — não estava no parecer, e nasceu de ler a prova em vez de
 ler o enunciado.
+
+## research/revisoes/RC-T-127-os-artefatos-que-a-entrega-declara-ausentes-do-disco-estao-n.md
+
+---
+id: RC-T-127
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-127
+ator: agente-3
+severidade: bloqueante
+estado: resolvida
+origem: T-127
+criado_em: 2026-09-06T11:55:44-03:00
+atualizado_em: 2026-09-06T22:29:04-03:00
+---
+
+# RC-T-127 — os artefatos que a entrega declara ausentes do disco estao no git do proprio repositorio: CONJECTURA_REPULSAO_FORMAL.md (C-083) recuperavel em 329f324e^ declara demonstracao formal, verificacao numerica e 'Nivel de Rigor R3', entao a pendencia de C-083 por 'nao derivavel' nao se sustenta
+
+## Contrato e execução
+
+**Prometido.** Preparar dossie para os 8 claims do `REGISTRY` sem equivalente em
+`research/evidencias/brain/`, derivando a classificacao *"do que o `REGISTRY` e os artefatos
+citados declaram"*. O `criterio_de_morte` (b) autoriza um desfecho parcial: claim cuja
+classificacao **nao puder** ser derivada nao e preparado e entra como pendencia nomeada.
+
+**Medido pela entrega.** 5 preparados (C-043, C-092, C-093, C-094, C-112), todos com
+`compare-claim ok: true`; 3 pendencias (C-020, C-044, C-083); `validar.js` reprovando por um
+dossie orfao de C-020 que o executor nao conseguiu remover.
+
+**Conferido por mim, no disco, nesta data:**
+
+- os 5 dossies existem e as 5 linhas estao em `research/migracao/propriedade.md` (701–705);
+  **nao ha linha de C-020**, e o diretorio `research/evidencias/brain/C-020/` continua em
+  disco com os dois arquivos;
+- `validar.js` devolve exatamente o que a entrega declara — um erro, e e o orfao de C-020;
+- a analise de C-020 esta correta na causa: `research/ferramentas/migrar.js:23` e `:52`
+  derivam `estado_epistemico` de `claim.status`, sem flag. A entrega nao contornou o parecer
+  que a amarrava, e isso e o oposto de fabricar artefato;
+- as derivacoes dos 5 batem com a celula congelada: linha 166 (`C-043`, *"Rigor sustentado:
+  R2"*), linha 208 (`C-092`, *"ou rebaixar a R1"*), linha 210 (`C-094`, *"lei de potencia
+  empirica R2"*), linha 142 (`C-112`, teto R3+ vetado), linha 70 (teto *"sub-R3"* para
+  C-092/093/094). A leitura de `originalidade: nao_avaliada` esta certa e bem fundada em
+  `research/taxonomia/estados.md`, que classifica a producao do documento, nao o objeto.
+
+**A lacuna.** A entrega apoia **tres** pendencias e uma anomalia estrutural sobre uma
+afirmacao de **ausencia** — *"nenhum artefato existe em disco"*, *"ausente do disco"*, *"8 de
+8"*. A medicao que a sustenta e explicitamente `find` **sob `fontes-legadas/`** (manifesto de
+montagem, evento `000004`, e a tabela de `Referencias nao resolvidas` do `prova-contexto.md`,
+que repete *"zero ocorrencias sob fontes-legadas/"* nove vezes). A conclusao escrita e sobre
+**o disco** e sobre **o repositorio**. Os dois artefatos que decidem duas das tres pendencias
+estao versionados neste repositorio e sao recuperaveis com um comando.
+
+## Achados
+
+### Achado 1 — `bloqueante` — a pendencia de C-083 se apoia numa ausencia que nao existe, e o artefato declara justamente os dois campos que a entrega diz nao derivaveis
+
+A entrega (§3) declara C-083 pendente em `rigor` e `modo_sustentacao`, e escreve:
+
+> *"O unico artefato e um `.md` **ausente do disco**... Nao da para saber se sustenta por
+> argumento teorico, por computacao ou por nada — e `demonstracao_formal` esta fora por
+> construcao, porque conjectura e o que ainda nao foi demonstrado."*
+> *"O que desbloqueia: `docs/CONJECTURA_REPULSAO_FORMAL.md`."*
+
+**O arquivo esta no repositorio.** Medido em 2026-09-06:
+
+```
+git log --all --oneline --diff-filter=ADR -- "*CONJECTURA_REPULSAO_FORMAL.md"
+  329f324e legacy/ excluida: 3.695 entradas saem, e o que era declarado ja mora em fontes-legadas/
+
+git ls-tree -r --name-only 329f324e^ | grep CONJECTURA_REPULSAO
+  legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md
+
+git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md
+```
+
+Sao 212 linhas. **Li o corpo**, e ele declara os dois campos:
+
+- **`modo_sustentacao`**: a secao 1 traz *"### Teorema (Identidade da Variancia de Extensao)"*
+  com secao `*Prova*` e a derivacao algebrica completa ate a identidade fechada de `excess_0`
+  (`demonstracao_formal`); a secao 2 e *"Verificacao Numerica de Alta Precisao (E2b)"* e a
+  secao 5 e *"Validacao Multiescala"*, com resultados em `p = 149, 281, 353, 509, 613`
+  (`evidencia_computacional`). O cabecalho declara *"FORMALIZADO E VERIFICADO
+  MATEMATICAMENTE"*;
+- **`rigor`**: a secao 5 se intitula, literalmente, *"Validacao Multiescala (Nivel de Rigor
+  R3)"*, e o texto declara que a multiescala existe *"alcancando o nivel de rigor R3"*, com 5
+  primos e prefixos aninhados.
+
+O raciocinio auxiliar tambem cai: *"`demonstracao_formal` esta fora por construcao, porque
+conjectura e o que ainda nao foi demonstrado"* e refutado pelo proprio artefato, que **prova**
+uma identidade exata (secao 1) e reserva a palavra *"Conjectura"* para o enunciado aritmetico
+separado da secao 3. As duas coisas convivem no mesmo documento.
+
+**Por que isso e bloqueante e nao menor.** O `criterio_de_morte` (b) so autoriza a pendencia
+quando a classificacao *"nao puder ser derivada do que o `REGISTRY` e os artefatos citados
+declaram"*. Para C-083 essa condicao **nao foi estabelecida**: o artefato citado pela celula
+existe e declara. A pendencia nao e um desfecho legitimo do criterio pre-registrado; e uma
+conclusao apoiada numa ausencia que a medicao feita (busca sob `fontes-legadas/`) nunca
+autorizou afirmar. E a pergunta 9 do papel, que e bloqueante quando a resposta e sim e **nao
+vira `menor` por ser plausivel**: a afirmacao de ausencia foi feita sem conferir o corpo da
+fonte que a refutaria.
+
+Nao afirmo que a classificacao correta de C-083 seja R3, nem que o `demonstracao_formal`
+declarado sobreviva a uma auditoria — julgar isso e do executor, com o artefato na mao, e o
+`R3` ali e autoavaliacao do documento. O que esta refutado e a afirmacao de que **nao ha de
+onde derivar**.
+
+**Menor conserto:** recuperar o artefato pelo caminho acima, declara-lo como fonte, e refazer
+a derivacao de C-083 contra o corpo dele — mantendo a pendencia somente se, lido o documento,
+a celula e ele ainda nao decidirem os campos. Nao exige medicao nova nem decisao do dono.
+
+### Achado 2 — `maior` — a mesma ausencia alcanca C-112, ja preparado, e a secao 6 generaliza para os cinco
+
+`TEOREMA_COMPLETUDE.md`, citado pela celula de C-112 (linha 142, *"§8, Teorema 4, Limite
+Fundamental"*), esta no mesmo commit:
+
+```
+git ls-tree -r --name-only 329f324e^ | grep TEOREMA_COMPLETUDE
+  legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md
+```
+
+418 linhas, com 4 lemas encerrados em `∎`, teorema principal com secao `### Prova`,
+contraexemplo para `n = 9` e verificacoes exaustivas ate `n = 11`. `AUD-REGISTRY-79`
+(2026-08-12, no repositorio) ja media a existencia deste arquivo e a descrevia nos mesmos
+termos.
+
+C-112 **foi preparado**, e a classificacao (`no_go`, R2, `demonstracao_formal` +
+`evidencia_computacional`) e compativel com o que o artefato mostra — nao a contesto. O que
+nao se sustenta e a secao 6:
+
+> *"Nenhum dos 5 dossies foi conferido contra o artefato que cita, porque **nenhum artefato
+> existe em disco**."*
+
+A causa declarada e falsa para pelo menos um dos cinco. O escopo real da limitacao e *"nao
+conferi contra os artefatos, que estao fora do bundle"* — que e uma limitacao legitima da
+etapa 1 e teria bastado.
+
+**Menor conserto:** reescrever a secao 6 (e as ocorrencias de *"ausente do disco"* / *"nao
+existe em lugar nenhum"* nas secoes 3 e 5 e no `prova-contexto.md`) para o que foi de fato
+medido — *"zero ocorrencias sob `fontes-legadas/`"* —, nomeando o git como caminho nao
+percorrido.
+
+### Achado 3 — `maior` — a lista de exclusoes omite `research/evidencias/externas/`, que contem a auditoria que a entrega propoe como trabalho novo
+
+A pergunta 10 do papel se responde lendo `bundle/prova-contexto.md`, e a lista de exclusoes
+ali nao menciona `research/evidencias/externas/` — nem para incluir, nem para excluir com
+motivo. A pasta tem 7 documentos, dos quais tres alcancam esta ordem:
+
+- **`AUD-REGISTRY-79-artefatos.md`** — *"a coluna Evidencia dos 79 claims aponta para
+  artefato?"*, varredura de 2026-08-12 com a existencia em disco conferida claim a claim,
+  numeros por classe, tabela de artefatos citados e ausentes, e tres erratas. A entrega, na
+  secao 5, declara: *"**Nao executei** este teste"*, e na secao 7 o chama de *"**o teste que
+  falta**"*, propondo-o como *"ordem de uma tarefa curta"*. Ele nao falta: existe, medido, no
+  repositorio. A secao 4 daquela auditoria ate lista os mesmos claims sem dossie que esta
+  tarefa foi criada para cobrir;
+- **`MED-C093-omega-central-2ln2.md`** (`alvo_entidade: C-093`) e
+  **`PREC-C093-item7-xylouris-2007.md`** — medicao e nota de precedencia sobre o item 7 de
+  C-093, que e exatamente o claim cuja derivacao de `rigor` a entrega declara *"a mais fraca
+  das cinco... por eliminacao"*.
+
+Nao afirmo que estas fontes mudariam a classificacao de C-093 — nao as usei para isso, e
+`MED-C093` classifica a propria producao, nao o claim. O defeito e de **selecao de fontes**:
+a lista de exclusoes existe para que o critico possa perguntar *"a conclusao sobreviveria a
+esta fonte estar dentro?"*, e uma pasta que nao aparece na lista nao pode receber a pergunta.
+Silencio na lista e o que o contrato de despertar proibe.
+
+**Menor conserto:** acrescentar `research/evidencias/externas/` a lista de exclusoes com
+motivo escrito, e rebaixar as secoes 5 e 7 de *"teste que falta"* para *"teste ja feito em
+2026-08-12 por `AUD-REGISTRY-79`; o que falta e refaze-lo apos a exclusao de `legacy/`"*.
+
+### Achado 4 — `menor` — o comando oferecido como prova na secao 4 nao pode devolver a linha que ele prova
+
+A secao 4 escreve:
+
+> *"Conferido por `grep -n "^| C-0" research/migracao/propriedade.md`: o arquivo termina com
+> exatamente **5** linhas novas desta rodada (C-043, C-092, C-093, C-094, **C-112**, linhas
+> 701-705)"*
+
+O padrao `^| C-0` nao casa `| C-112 |`. **O fato e verdadeiro** — conferi: C-112 esta na linha
+705 e nao ha linha de C-020 —, mas o comando exibido nao o estabelece, e o papel exige que a
+conclusao de fato do repositorio venha com o comando que a produz.
+
+**Menor conserto:** trocar o padrao por `^| C-[0-9]` na secao 4.
+
+## Explicação rival
+
+**A explicacao mais barata para os achados 1 e 2 nao e descuido: e um limite de escopo que a
+entrega herdou e nao percebeu que tinha herdado.**
+
+A montagem (etapa 0, mesmo ator) resolveu artefatos com `find` sob `fontes-legadas/`, porque e
+ali que a norma manda procurar origem declarada. `fontes-legadas/` guarda *documentos
+declarados em `propriedade.md`*, e o commit `329f324e` removeu `legacy/` com 3.695 entradas —
+entre elas os dois `.md` deste parecer. Nenhuma norma dizia ao executor que o git ainda os
+tinha. A conclusao *"ausente do disco"* e, sob essa hipotese, uma generalizacao inocente de
+uma medicao correta e mais estreita.
+
+**Essa explicacao rival nao salva a entrega, e e por isso que ela esta aqui e nao no "O que
+nao caiu".** Ela explica **como** o erro aconteceu; nao muda que a pendencia de C-083 foi
+declarada satisfazendo um `criterio_de_morte` cuja condicao nao estava estabelecida, nem que o
+custo cai sobre quem for executar `T-160` acreditando que o artefato nao existe. Um erro com
+boa causa continua sendo o erro.
+
+**Uma segunda rival, para o achado 3, e mais desconfortavel:** a pasta
+`research/evidencias/externas/` pode ter ficado fora do plano automatico de montagem por nao
+ser alcancada pelo grafo de referencias da tarefa, e nao por escolha. Se for isso, o defeito e
+da ferramenta de montagem e nao do executor — mas a lista de exclusoes deveria registrar o que
+a ferramenta nao alcancou, e nao registra. Nao consegui distinguir os dois casos sem ler
+`montar-contexto.js`, que esta fora do que este papel autoriza julgar; fica nomeado.
+
+**O que eu tentei e nao consegui derrubar:** procurei uma leitura em que os cinco preparados
+estivessem classificados errado, e nao achei. As cinco derivacoes casam com a celula congelada
+linha a linha, inclusive as duas recusas explicitas (`limite` para C-043, `teorema` para
+C-093), que estao argumentadas contra a taxonomia e nao contra a conveniencia.
+
+## O que não caiu
+
+Sobreviveu bastante, e a parte que sobreviveu e a mais dificil de fazer.
+
+1. **As cinco classificacoes.** Conferi as cinco contra o `REGISTRY` congelado, linha a linha.
+   Nenhuma inventa numero. Onde a celula grada, a entrega copia; onde a celula veta um teto, a
+   entrega respeita o teto. As duas recusas argumentadas — `limite` recusado para C-043 porque
+   certificaria a convergencia que `RC-C-043` achado 3 diz indecidida, e `teorema` recusado
+   para C-093 porque a taxonomia exige rastreabilidade a `formal.prova` — sao exatamente o
+   tipo de coisa que um executor com pressa teria aceitado;
+2. **`originalidade: nao_avaliada` nos cinco.** Fui atras disto esperando um achado, porque a
+   linha 70 do `REGISTRY` diz que os itens 1–4 de C-093 sao Kummer/Legendre conhecidos, e
+   `conhecida` estava disponivel. A entrega esta certa e a fonte e literal:
+   `research/taxonomia/estados.md` diz que o eixo classifica *"o documento que carrega o campo
+   — como aquele artefato foi produzido"*, e manda a precedencia do objeto ir *"em prosa no
+   corpo do documento"*. Escrever `conhecida` seria o erro que `OP-270` mediu;
+3. **A analise de C-020, que e o achado real da rodada, e ela esta certa na causa.** Conferi
+   no codigo: `migrar.js:23` define `EPISTEMIC` e `:52` escreve `estado_epistemico` a partir
+   de `claim.status`, sem parametro. A entrega tinha duas saidas faceis — trocar o tipo ou
+   inflar o rigor para R3 — e as duas fariam `validar.js` passar. Recusou as duas, pelos
+   motivos certos, e aceitou entregar com o validador vermelho. **Isso e o oposto do defeito
+   que este papel existe para pegar**, e vale dito com todas as letras;
+4. **A honestidade sobre o proprio fracasso.** `validar.js` reprova, a entrega diz que reprova
+   na secao 0 e na secao 4, da o valor exato do erro, e nomeia as tres tentativas de remocao
+   recusadas. Conferi e o estado do disco e exatamente o descrito. Nada foi contornado nem
+   silenciado;
+5. **O risco de falsa analogia na secao 7**, que a propria entrega nomeia (*"C-020 nao colidiu
+   por ser um caso generico de transcricao"*), e um ato de autocritica que eu teria de
+   escrever se ela nao tivesse escrito.
+
+**Os achados 1 e 2 nao tocam nenhum dos cinco dossies em disco.** Se o achado 1 for consertado
+e C-083 for derivavel, a entrega passa de 5 para 6 preparados; nada do que ja esta escrito
+precisa ser refeito.
+
+## Oportunidades
+
+Registradas nesta rodada ao confirmar as 4 propostas da outbox (todas aceitas, papel §12):
+
+- **`OP-627`** (`papel_alvo: diretor`) — a colisao de C-020 medida: `estado_epistemico` e
+  derivado do simbolo do `REGISTRY` e nao aceita flag, entao `hipotese_experimental` +
+  `confirmado_no_escopo` + `rigor < R3` nao tem entrada honesta. Materializa a condicao de
+  encerramento que `RC-C-020` achado 2 pre-registrou;
+- **`OP-628`** — `prepare-claim` acrescenta a linha em `propriedade.md` e nao escreve a
+  entrada de `propriedade.log.md`, entao toda preparacao deixa `validar.js` com *"mudou fora
+  do protocolo"*, e o executor nao pode consertar;
+- **`OP-629`** — `migrar.js` nao tem porta de retirada; foi por isso que o dossie orfao de
+  C-020 ficou em disco reprovando o repositorio inteiro;
+- **`T-160`** — derivar tipo, rigor e modo para C-044 e C-083. **Aceita, mas a premissa do
+  titulo (*"a partir dos artefatos que hoje faltam"*) esta refutada pelo achado 1 para
+  C-083**: o artefato nao falta. O `criterio_de_morte` dela ja cobre *"nem o restante do
+  repositorio"*, entao a tarefa e executavel como esta; quem a pegar deve comecar por
+  `git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md`.
+  Para C-044 a pendencia continua de pe e nao a contesto: a celula nao cita caminho nenhum, e
+  nao ha o que recuperar.
+
+**Revelado pela critica, e encaminhado em vez de duplicado:** a exclusao de `legacy/` (commit
+`329f324e`) tornou invisiveis, para o metodo de montagem em uso, artefatos que o `REGISTRY`
+cita e que continuam versionados — o mesmo fenomeno que `OP-576` ja mede para
+`m2_ec_logdetrend.cpp` e `m2_generic_run.cpp`. Esta rodada acrescenta dois casos
+(`CONJECTURA_REPULSAO_FORMAL.md`, `TEOREMA_COMPLETUDE.md`) e a observacao de que **o metodo de
+resolucao de referencias procura sob `fontes-legadas/` e reporta o resultado como "ausente do
+disco"**. Anexo a `OP-576` em vez de abrir duplicata.
+
+## research/tarefas/T-160/outbox/resultado.md
+
+---
+id: research.tarefas.T-160.outbox.resultado
+tipo_documento: operacao.entrega
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+gerado_por: agente-2
+tarefa_id: T-160
+papel: agente-cientifico
+bundle_id: bundle:e58f9929-def1-45a7-917c-631fba2c59be
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
+---
+
+# T-160 — nenhum dos dois artefatos existe no repositório; critério de morte disparou; C-083 ganha `tipo_enunciado` derivável, os outros quatro campos permanecem não-deriváveis
+
+## 0. Estado de execução em uma linha
+
+**Estado de execução:** `passou` no sentido estrito do papel §8 — a medição pré-registrada foi
+executada e produziu exatamente o desfecho que o objetivo previa para este ramo ("se nenhum dos
+dois existir, declarar por medição que os dois claims não têm evidência localizável"). **Não
+produz classificação nova para nenhum dos dois claims além do que T-127 já tinha medido.** O
+critério de morte da tarefa **disparou**: nem `docs/CONJECTURA_REPULSAO_FORMAL.md` (C-083) nem o
+artefato-base de "Framework completo" (C-044) existem em disco. Esta entrega **não** transiciona
+a tarefa a `falhou`: fica em `resultado_entregue`, e a transição terminal por
+`--por-criterio-de-morte` é ato do `revisor-critico` (instrucoes.md, e papel §8 — quem julga
+mérito não é este papel).
+
+**Rigor alcançado:** R2 — medição por ferramenta com controle de leitura do corpus (609 hits
+positivos provam que o motor lê os arquivos-fonte), sem experimento numérico e sem segunda via
+independente de busca.
+
+## 1. Hipótese, predição e critérios (papel §2)
+
+- **Hipótese:** se os artefatos citados pelas células do REGISTRY para C-044 e C-083
+  (`docs/CONJECTURA_REPULSAO_FORMAL.md`, e a trinca `entropia_salto_quadratico.js` /
+  `horizonte_eventos_primos.md` / `objetivos/obj_5_fisica_termodinamica/README.md` nomeada pela
+  proposta arquivada P-015) existirem em algum lugar do repositório hoje, então a leitura desses
+  artefatos supre `rigor` e `modo_sustentacao` (e, para C-044, também `tipo_enunciado`) que T-127
+  marcou como não-deriváveis, porque o conteúdo do artefato forneceria a graduação/evidência que
+  falta na célula do REGISTRY.
+- **Predição:** a busca por nome de arquivo e por termo exato, sobre `fontes-legadas/`,
+  `research/`, `docs/`, `lib/`, `codigo/`, devolve zero ocorrências do arquivo real (mantendo o
+  estado que T-127 já tinha medido) ou ao menos uma ocorrência, que permitiria a derivação.
+- **Critério de sucesso:** pelo menos um dos dois artefatos citados é localizado em disco, e sua
+  leitura permite atribuir `rigor` e/ou `modo_sustentacao` (e `tipo_enunciado` para C-044) sem
+  inventar.
+- **Critério de morte (pré-registrado em `tarefa.md`):** "se a busca por caminho e por termo
+  exato não achar nenhum dos dois artefatos em `fontes-legadas/` nem no restante do repositório,
+  a tarefa não produz classificação — entrega o negativo com as consultas registradas e devolve
+  os dois claims para decisão do dono."
+- **Rigor pretendido:** R2.
+
+## 2. A medição — já executada na etapa 0, transcrita aqui sem repetição
+
+`instrucoes.md` explicita que quem montou o bundle já rodou as duas buscas cobrindo o repositório
+inteiro, e que o executor da etapa 1 **não tem autorização** para refazer a varredura (essa
+autorização terminou no congelamento). Reporto os dois resultados exatamente como o bundle os
+entrega, porque nenhuma afirmação de estado do repositório pode ficar sem o comando que a produziu
+(papel §6, AGENTS.md 2.10):
+
+**Busca 1 — existência em disco por nome de arquivo** (`find`, raiz = repositório inteiro exceto
+`node_modules/` e `.claude/worktrees/`), cinco padrões: `CONJECTURA_REPULSAO_FORMAL`,
+`entropia_salto_quadratico`, `horizonte_eventos_primos`, `obj_5_fisica_termodinamica`,
+`verifica_gamma.cpp`. **Resultado: zero ocorrências para os cinco.**
+
+**Busca 2 — citação em conteúdo por termo exato** (`research/ferramentas/busca-literal.js`,
+motor `rg-harness`/ripgrep 14.1.1, 15.005 arquivos sob `fontes-legadas`, `research`, `docs`,
+`lib`, `codigo`), quatro termos: `CONJECTURA_REPULSAO_FORMAL`, `entropia_salto_quadratico`,
+`horizonte_eventos_primos`, `obj_5_fisica_termodinamica`. **Resultado: 609 ocorrências, todas
+citações do nome em prosa** (`fontes-legadas/brain/REGISTRY.md` linhas 132 e 232,
+`fontes-legadas/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/PROPOSTA.md`, e
+cópias congeladas dessas duas fontes em bundles de outras tarefas) — **nunca o próprio arquivo
+existindo com esse caminho**. Os 609 hits também funcionam como controle positivo do mecanismo de
+busca: prova que o motor está lendo o corpus, e não devolvendo zero por falha silenciosa.
+
+**Leitura conjunta:** os dois artefatos que sustentariam a classificação — o `.md` de C-083 e a
+trinca de C-044 — **não existem em nenhum lugar do repositório hoje**. O critério de morte
+disparou.
+
+## 3. O julgamento desta etapa — C-083
+
+A ausência do artefato **não** derruba tudo: `tipo_enunciado` de C-083 não depende do artefato
+ausente, porque a própria célula do REGISTRY (linha 132) já carrega a palavra e a forma que o
+identificam — e isso T-127 já tinha registrado como nota, não como classificação fechada. Confirmo
+aqui, dentro do bundle congelado, sem precisar do artefato:
+
+- **`tipo_enunciado`: `conjectura_matematica` — DERIVÁVEL.** A célula diz *"Conjectura de Repulsão
+  de Cliques: `C_V(M_1)² ≤ C·ω(P_p)`, limitando o excesso"*: a palavra "Conjectura" no próprio
+  enunciado e a desigualdade formal que ele traz encaixam literalmente na definição do valor
+  canônico (`research/taxonomia/enunciados.md`: *"afirmação matemática formal ainda não
+  demonstrada"*). Nada aqui pede o artefato — pede o texto da célula, que está congelado no
+  bundle.
+- **`rigor`: NÃO-DERIVÁVEL.** Conferido dentro do bundle (`grep -n
+  "R0\|R1\|R2\|R3\|R4\|rigor\|Rigor" fontes-legadas/brain/REGISTRY.md`, restrito às linhas que
+  citam C-083): nenhuma linha grada C-083. A linha 35 só o lista entre "Claims confirmados", sem
+  letra — ao contrário de F-08 (linha 70), que grada C-092/C-093/C-094 nominalmente. Sem o
+  artefato (busca 1 e 2 acima), não há segunda via para obter o número.
+- **`modo_sustentacao`: NÃO-DERIVÁVEL.** O único artefato citado é um `.md` ausente do disco.
+  `demonstracao_formal` está excluído por construção — conjectura é, por definição, o que ainda
+  não foi demonstrado. Sem o artefato não há como saber se a sustentação seria argumento teórico,
+  computação, ou nenhuma das duas.
+
+## 4. O julgamento desta etapa — C-044
+
+`instrucoes.md` deixa explícito que a leitura da proposta arquivada P-015 (congelada no bundle,
+não enactada) é o material que **poderia** mudar o veredito de T-127 para C-044, e que decidir se
+ela basta é trabalho desta etapa, não da montagem. Fiz essa leitura completa. Ela **não** muda o
+veredito, pelos três motivos abaixo — um por campo:
+
+- **`tipo_enunciado`: continua NÃO-DERIVÁVEL, e a razão independe do artefato.** A célula (linha
+  167) empacota "4 Leis" sob um único ID, e nenhuma das quatro tem tipo próprio declarado —
+  `research/taxonomia/enunciados.md` exige que *"cada um recebe ID e classificação próprios quando
+  sustenta decisão ou claim"*. Mesmo que P-015 seja lida integralmente (o que fiz), ela discute
+  **uma correção algébrica na 4ª lei** (o expoente de `H·T ~ (ln ln X)^n`); ela não atribui um tipo
+  único às quatro leis como conjunto, e escolher um tipo para o pacote continuaria escolhendo pelos
+  quatro. A leitura documental resolve a pergunta "o expoente está certo?", não a pergunta "qual é
+  o tipo de C-044?".
+- **`rigor`: continua NÃO-DERIVÁVEL.** R-12 (retratação parcial, congelada em
+  `RETRACTIONS.md`/REGISTRY linha 232) registra que o expoente corrigido (2, não 3) foi conferido
+  por *"3 vias: leis 1ª+2ª; eq. de estado linha 115; código"*. Isso é evidência **da correção de um
+  número dentro da 4ª lei**, não uma nota de rigor das quatro leis como claim. Além disso, as três
+  vias citadas por R-12 dependem de `entropia_salto_quadratico.js` e
+  `horizonte_eventos_primos.md:115/119` — **exatamente os dois artefatos que a busca 1/2 acima
+  confirma ausentes do disco hoje.** Mesmo se P-015 fosse aceita como suficiente para gradar a 4ª
+  lei isoladamente, não há como conferir a álgebra citada contra o artefato original: a leitura é
+  de segunda mão sobre um script que não existe mais. `research/taxonomia/estados.md` não permite
+  inventar um rigor a partir de uma citação não verificável.
+- **`modo_sustentacao`: continua NÃO-DERIVÁVEL,** pelo mesmo motivo — os artefatos que
+  sustentariam qualquer modo (`evidencia_computacional` para o código, `demonstracao_formal` para
+  a álgebra da eq. de estado) estão ausentes, e P-015 é leitura documental sobre eles, não os
+  artefatos em si.
+
+## 5. Classificação final — tabela
+
+| claim | `tipo_enunciado` | `rigor` | `modo_sustentacao` | mudou vs. T-127? |
+|---|---|---|---|---|
+| C-083 | `conjectura_matematica` | não-derivável | não-derivável | **`tipo_enunciado` fechado** (T-127 só tinha anotado como "eu derivaria", sem fechar) |
+| C-044 | não-derivável | não-derivável | não-derivável | nenhuma mudança — os três permanecem como T-127 mediu |
+
+**Nenhum artefato foi encontrado; portanto o critério de morte da tarefa disparou**, mesmo com o
+fechamento de `tipo_enunciado` de C-083 sendo possível sem o artefato. A instrução do objetivo é
+clara sobre o ramo negativo: *"se nenhum dos dois existir, declarar por medição que os dois claims
+não têm evidência localizável"* — é o que esta entrega faz. Os dois claims voltam para decisão do
+dono, conforme o próprio critério de morte manda.
+
+## 6. Anomalia (papel §7) — continuidade, não achado novo
+
+Não há anomalia nova nesta tarefa: a ausência dos artefatos de C-044 e C-083 é a mesma anomalia
+que T-127 §5 já reportou (8 de 8 artefatos citados pelas 8 células daquela tarefa ausentes do
+disco, porque `fontes-legadas/` só preserva as origens **documentais** declaradas em
+`propriedade.md`, e código nunca esteve declarado). C-044 e C-083 são dois novos pontos de dados
+que confirmam o mesmo padrão, não um fenômeno distinto.
+
+## 7. Limitações
+
+- Não repeti a busca da etapa 0 — o papel proíbe reabrir o repositório depois do congelamento.
+  Toda afirmação sobre "o arquivo não existe" nesta entrega se apoia nos dois comandos publicados
+  em `instrucoes.md`, transcritos na seção 2;
+- a leitura de P-015 é análise de um documento congelado no bundle, não uma nova busca;
+- não contei, sobre os 80 claims do REGISTRY, quantos citam artefato ausente de
+  `fontes-legadas/` — T-127 §5 já nomeou esse teste como pendente e ele exige varrer o repositório
+  fora do bundle, que esta etapa não autoriza;
+- o fechamento de `tipo_enunciado` para C-083 é uma leitura textual da própria célula (congelada),
+  não uma medição computacional — é o tipo de derivação mais fraco dos três campos revisitados
+  aqui, e digo isso de propósito.
+
+## 8. Transferência (papel §8)
+
+**Sim.** A estrutura abstrata é a mesma já nomeada por T-127 §7: *quando um pipeline de migração
+preserva apenas os artefatos de uma classe declarada em `propriedade.md` (documentos) e a
+classificação de um destino depende de ler o artefato de uma classe não preservada (código),
+qualquer claim cujo REGISTRY não gradou a célula diretamente fica preso — nem a graduação existe
+no destino, nem a fonte existe para derivá-la.* C-044 e C-083 são instâncias novas do mesmo
+padrão que C-020 (RC-C-020) e as três pendências de T-127 já mediram.
+
+**Frentes candidatas:** o teste que T-127 §7 já propôs e não executou — contar, dos 80 claims do
+REGISTRY, quantos citam artefato hoje presente em `fontes-legadas/` — continua sendo a medição que
+decide se isto é regra estrutural do recorte de migração (hipótese corrente, reforçada por 10 de
+10 casos observados até aqui: 8 de T-127 mais C-044/C-083 desta tarefa) ou coincidência de amostra.
+
+**Custo real de testar:** baixo — uma passada sobre o REGISTRY (80 linhas) contra o manifesto de
+`fontes-legadas/`, sem execução científica.
+
+**Risco de falsa analogia:** a amostra observada (10 claims) foi toda selecionada por já ter
+entrado em tarefa de preparação/classificação — não é amostra aleatória dos 80. Um claim nunca
+escolhido para preparação pode citar artefato presente; a taxa de 10/10 não se estende
+automaticamente à população inteira sem a contagem completa.
+
+## 9. Reprodução
+
+Ambiente: busca executada na etapa 0 (montagem), não nesta etapa. Comandos publicados em
+`instrucoes.md` do bundle (`bundle:e58f9929-def1-45a7-917c-631fba2c59be`):
+
+```
+find . -iname "*CONJECTURA_REPULSAO_FORMAL*" -not -path "*/node_modules/*" -not -path "*/.claude/worktrees/*"
+find . -iname "*entropia_salto_quadratico*" -not -path "*/node_modules/*" -not -path "*/.claude/worktrees/*"
+find . -iname "*horizonte_eventos_primos*" -not -path "*/node_modules/*" -not -path "*/.claude/worktrees/*"
+find . -iname "*obj_5_fisica_termodinamica*" -not -path "*/node_modules/*" -not -path "*/.claude/worktrees/*"
+find . -iname "*verifica_gamma.cpp*" -not -path "*/node_modules/*" -not -path "*/.claude/worktrees/*"
+
+node research/ferramentas/busca-literal.js buscar \
+  --termo "CONJECTURA_REPULSAO_FORMAL" --termo "entropia_salto_quadratico" \
+  --termo "horizonte_eventos_primos" --termo "obj_5_fisica_termodinamica" \
+  --em fontes-legadas --em research --em docs --em lib --em codigo
+```
+
+Conferência independente feita nesta etapa, dentro do bundle já congelado (não é nova varredura do
+repositório, é leitura da cópia de `REGISTRY.md` já incluída em `bundle/arquivos/`):
+
+```
+grep -n "C-083\|C-044" bundle/arquivos/fontes-legadas/brain/REGISTRY.md
+grep -n "R0\|R1\|R2\|R3\|R4\|rigor\|Rigor" bundle/arquivos/fontes-legadas/brain/REGISTRY.md
+```
+
+## research/revisoes/RC-T-160-docs-conjectura-repulsao-formal-md-e-os-tres-artefatos-de-c-.md
+
+---
+id: RC-T-160
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-160
+ator: agente-3
+severidade: bloqueante
+estado: aberta
+origem: T-160
+criado_em: 2026-09-15T20:56:47-03:00
+atualizado_em: 2026-09-15T20:56:47-03:00
+---
+
+# RC-T-160 — docs/CONJECTURA_REPULSAO_FORMAL.md e os tres artefatos de C-044 estao recuperaveis via git show 329f324e^, RC-T-127 ja previa esta recorrencia se T-160 nao buscasse git history
+
+## Contrato e execução
+
+**Prometido.** `tarefa.md`: localizar em disco `docs/CONJECTURA_REPULSAO_FORMAL.md` (C-083) e o
+artefato de "Framework completo" de C-044; se nenhum existir, "declarar por medição que os dois
+claims não têm evidência localizável" (`criterio_de_morte`, que alcança explicitamente "nem no
+restante do repositorio", não só `fontes-legadas/`).
+
+**Medido pela entrega.** Zero ocorrências em `find` (nome de arquivo) e 609 ocorrências só de
+citação em `busca-literal.js` (termo exato), ambas sobre o working tree hoje. Conclusão: os dois
+artefatos "não existem em nenhum lugar do repositório hoje"; critério de morte disparado; C-083
+ganha `tipo_enunciado` fechado (via leitura da própria célula, sem precisar do artefato); os
+quatro campos restantes ficam `NÃO-DERIVÁVEL`.
+
+**Conferido por mim, nesta data, fora do bundle (autorizado — sou revisor-crítico, não
+executor):**
+
+- `git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md`
+  devolve 212 linhas: `### Teorema (Identidade da Variância de Extensão)` com secção `*Prova*`
+  completa, `## 2. Verificação Numérica de Alta Precisão (E2b)` com tabela de 9+ primos, e uma
+  seção intitulada literalmente `Validação Multiescala (Nível de Rigor R3)`;
+- `git ls-tree -r --name-only 329f324e^` lista os três artefatos-fonte de C-044 —
+  `legacy/brain/codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js`,
+  `legacy/brain/objetivos/obj_5_fisica_termodinamica/README.md`,
+  `legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/horizonte_eventos_primos.md` —
+  todos existentes no commit imediatamente anterior a `329f324e` ("legacy/ excluída: 3.695
+  entradas saem"), todos recuperáveis com `git show 329f324e^:<caminho>`;
+- reproduzi as duas buscas que a entrega usou (`find` + `busca-literal.js`) e bati zero/609,
+  confirmando que a medição em si foi executada como descrita — **o defeito não é na execução do
+  comando, é no escopo do comando**: nenhum dos dois cobre histórico de git, só o working tree.
+
+**A lacuna.** A conclusão "não existem em nenhum lugar do repositório hoje" e "o critério de
+morte da tarefa disparou" tratam "repositório" como sinônimo de "working tree atual". Não são a
+mesma coisa quando um commit já removeu o caminho: o git ainda guarda o blob, e `git show
+<rev>:<caminho>` é uma leitura, não uma reconstrução. Os quatro artefatos que decidiriam `rigor`
+e `modo_sustentacao` de C-083 e C-044 existem no repositório — só não no estado do working tree
+em que as duas buscas de T-160 operam.
+
+## Achados
+
+### Achado 1 — `bloqueante` — os quatro artefatos que decidiriam rigor e modo_sustentacao existem no repositório (git history) e são recuperáveis por um comando; a conclusão de "evidência não localizável" não se sustenta
+
+Ver medição na seção anterior. `docs/CONJECTURA_REPULSAO_FORMAL.md` (C-083) declara exatamente
+os dois campos que a entrega marcou não-deriváveis: `modo_sustentacao` (`demonstracao_formal` —
+Teorema + Prova completa na seção 1; `evidencia_computacional` — verificação numérica na seção
+2) e `rigor` (a própria seção 5 se autodeclara "Nível de Rigor R3"). Os três artefatos de C-044
+(`entropia_salto_quadratico.js`, `horizonte_eventos_primos.md`,
+`obj_5_fisica_termodinamica/README.md`) também existem e são exatamente os arquivos que a
+proposta P-015 — já lida e citada pela própria entrega em §4 — usa para derivar o expoente
+correto (2, não 3) da 4ª lei; a entrega leu uma *análise sobre* esses artefatos (P-015) sem
+notar que os próprios artefatos analisados estão a um `git show` de distância.
+
+**Isto não é achado novo em substância — é uma recorrência que já tinha sido prevista e nomeada
+por escrito.** `RC-T-127` achado 1 (bloqueante, 2026-09-06) mediu exatamente esta mesma lacuna
+para C-083 contra a busca de T-127 (que rodava só sob `fontes-legadas/`), e o fechamento daquele
+parecer (log, entrada 3, 2026-09-06T22:29:04-03:00) registrou: *"o conserto que o achado 1
+prescreve para C-083 é integralmente o conteúdo de T-160 ... cujo `criterio_de_morte` já alcança
+explicitamente 'nem no restante do repositório' e portanto não repete o erro de medir só sob
+`fontes-legadas/`"*. A previsão presumia que ampliar o escopo do `find` bastaria. Não bastou:
+"todo o repositório" continuou significando "todo o working tree" nas duas buscas de T-160 (a de
+montagem e a de execução), e nenhuma delas rodou `git log --all --diff-filter=ADR` ou
+equivalente. `RC-T-127` nomeou o comando exato de recuperação para C-083 no próprio texto — quem
+montou T-160 tinha o comando à mão e não o executou nem o bundle inclui `RC-T-127` como fonte.
+
+**Por que isto passa pela pergunta 9 do papel e não vira `menor` por ser plausível.** A entrega
+afirma ausência ("não existem em nenhum lugar do repositório hoje") sem conferir o corpo da
+fonte que a refutaria — aqui a "fonte congelada" que já registrava o fato é o próprio `RC-T-127`,
+que nem entrou no bundle como referência (a tabela de exclusões de `prova-contexto.md` está
+vazia: o parecer não foi considerado nem excluído com motivo, apesar de ser a origem declarada da
+tarefa, citada literalmente em `instrucoes.md`: "Proposta pelo executor de T-127, confirmada por
+agente-3"). Pergunta 10 (seleção de fontes exclui algo que mudaria a conclusão) também dispara:
+excluir `RC-T-127` do bundle excluiu precisamente o documento que nomeava o comando de
+recuperação.
+
+**Menor conserto:** não é pequeno o suficiente para chamar de "menor" — decide o mérito. O
+conserto é reabrir a derivação com os quatro artefatos na mão: `git show
+329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md` para C-083
+(deriva `modo_sustentacao` e possivelmente `rigor`, sujeito a auditoria — o "R3" ali é
+autoavaliação do documento, não veredito automático) e os três `git show 329f324e^:<caminho>` de
+C-044 contra a leitura já feita de P-015 (que cita linhas exatas desses arquivos). Registrado
+como `OP-742` para que o trabalho não se perca na pasta desta tarefa.
+
+## Explicação rival
+
+**A explicação mais barata não é descuido do executor da etapa 1 — é um limite de ferramenta que
+a montagem herdou e não checou contra o próprio motivo da tarefa.** T-160 nasceu como o conserto
+nomeado por `RC-T-127`; a instrução de "buscar todo o repositório" foi escrita para resolver
+literalmente este achado. Só que "buscar todo o repositório" foi implementado como `find` sobre
+caminhos do disco + grep sobre conteúdo do disco — nenhuma das duas ferramentas do bundle
+(`busca-literal.js`) toca objetos do git. A montagem (mesmo ator que executou, `agente-2`) leu
+`RC-T-127`? Não há evidência de que leu: o bundle não inclui o arquivo, e `instrucoes.md` cita
+"T-127" só pela tarefa/entrega/proposta, nunca pelo parecer que a bloqueou. Se a montagem tivesse
+incluído `RC-T-127` como fonte, o comando de recuperação estaria a uma leitura de distância.
+
+**Isto não salva a entrega.** Um erro com causa clara (ferramenta sem cobertura de git history)
+continua sendo o erro que decide o mérito: a conclusão que chega ao dono ("os dois claims não têm
+evidência localizável, decida você") é falsa nos quatro campos que a evidência recuperável
+decidiria, e o custo de propagar essa falsa negativa cai sobre quem for usar esta classificação
+depois.
+
+**O que tentei e não consegui derrubar:** procurei se `329f324e^` poderia estar corrompido, órfão
+de um rebase, ou fora do alcance normal do repositório (o que tornaria "recuperável" teórico e
+não prático). Não é o caso — reproduzi os dois `git show`/`git ls-tree` nesta máquina, no
+repositório de trabalho corrente, sem flags especiais nem `--all` incomum além do already-padrão
+`git log --all`.
+
+## O que não caiu
+
+- **A execução dos dois comandos de busca reportados é fiel.** Reproduzi `find` (zero hits) e
+  `busca-literal.js` (609 hits, todos citação) e bati os mesmos números. O defeito é de escopo da
+  ferramenta, não de execução falsa;
+- **A leitura de P-015 (seção 4, C-044) é fiel ao documento** — conferi a proposta arquivada
+  linha a linha contra o que a entrega cita, e as três razões que a entrega dá para não fechar
+  `tipo_enunciado`/`rigor`/`modo_sustentacao` de C-044 a partir só de P-015 (pacote de 4 leis sob
+  1 ID, retratação mede correção de expoente e não grada o claim, leitura documental não é o
+  artefato) são internamente consistentes — só ficam derrubadas porque os artefatos que P-015
+  discute deixaram de ser "ausentes" com a medição desta seção;
+- **O fechamento de `tipo_enunciado` para C-083** (via leitura da própria célula do REGISTRY,
+  independente do artefato) está bem fundado: a definição de `conjectura_matematica` em
+  `research/taxonomia/enunciados.md` ("afirmação matemática formal ainda não demonstrada") casa
+  literalmente com a célula, e `T-127` já tinha registrado isso "para que o próximo não refizesse
+  o trabalho" — não é invenção da etapa 1;
+- **A tabela de rigor de F-08/F-09 foi conferida por mim contra o `REGISTRY` congelado** (linha
+  35 sem grade nominal para C-083, linha ~70/71 gradando C-092/093/094 nominalmente) e bate
+  exatamente com o que a entrega descreve;
+- **A entrega não escondeu o próprio raciocínio nem inventou número.** Toda afirmação de estado
+  do repositório veio com o comando que a produziu, e a lacuna que este parecer aponta é sobre o
+  **escopo** do comando, não sobre honestidade na hora de reportar o resultado dele.
+
+## Oportunidades
+
+- **`OP-742`** (`papel_alvo: diretor`, classe `conclusao-alem-da-amostra`) — registrado nesta
+  rodada: a busca de existência de T-160 nunca cobre git history, os quatro artefatos de C-083 e
+  C-044 são recuperáveis em `329f324e^`, e isto é recorrência não consertada de `RC-T-127` achado
+  1. Soma a `OP-576` (mesma causa, outros dois arquivos) em vez de duplicar.
+
+## research/tarefas/T-193/tarefa.md
+
+---
+id: T-193
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-193
+estado_operacional: bloqueada
+papel: agente-cientifico
+classe: plataforma
+prioridade: 1
+criterio_de_morte: a tarefa falha se (1) algum dos quatro artefatos nomeados (legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md; legacy/brain/codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js; legacy/brain/objetivos/obj_5_fisica_termodinamica/README.md; legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/horizonte_eventos_primos.md) nao sair por git show 329f324e^:<caminho> com o sha256 do blob registrado na entrega; (2) a entrega propuser valor de rigor ou modo_sustentacao para C-083 ou C-044 sem citar linha do artefato recuperado que o sustenta; (3) a entrega escrever em legacy/, obsidian/, fontes-legadas/ ou research/evidencias/, ou restaurar arquivo no working tree. Se os artefatos existirem e ainda assim nao decidirem os campos, a entrega registra por campo o que falta, e isso e desfecho valido, nao morte
+criado_em: 2026-09-23T19:04:59.317Z
+atualizado_em: 2026-09-24T02:02:00.259Z
+---
+
+# T-193 — derivar rigor e modo_sustentacao de C-083 e C-044 a partir dos artefatos no historico git (OP-742)
+
+## Objetivo
+
+Ler por git show 329f324e^ os quatro artefatos que T-160 declarou inexistentes e, com eles, propor rigor e modo_sustentacao de C-083 e C-044 com a linha que sustenta cada valor, ou declarar por campo que o artefato nao decide (OP-742).
+
+## Instrucoes
+
+Origem research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-.md (defeito, achado em RC-T-160; OP-743 foi encerrada como duplicata dela e transferiu o escopo). Triada e aceita por planejador-g1 em 2026-09-23; respostas na secao Decisao da OP. CONTEXTO. T-160 (estado falhou) declarou C-083 e C-044 sem evidencia localizavel porque buscou so no working tree. O planejador conferiu em 2026-09-23: git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md | wc -l devolve 212; git ls-tree -r --name-only 329f324e^ lista os tres artefatos de C-044 nos caminhos do criterio de morte. T-127 (bloqueada) e a tarefa que precisa desses dois campos. O QUE FAZER. (1) Ler os quatro artefatos so por git show, sem gravar copia no working tree; registrar para cada um o commit, o caminho, o numero de linhas e o sha256 do conteudo. (2) Para C-083 e C-044, propor rigor e modo_sustentacao com a linha do artefato que sustenta cada valor, no mesmo formato de campo que T-127 usa; onde o artefato nao decidir, dizer o que falta. (3) Entregar em outbox/resultado.md, com os comandos. NAO FACA. Nao restaurar arquivo do git para o working tree nem para fontes-legadas/ (decisao de destino citavel fica fora deste escopo; se for necessaria, registrar oportunidade). Nao editar research/evidencias/, REGISTRY, propriedade.md nem T-127. Nao alterar ferramenta de busca nem norma para passar a olhar git history: a parte estrutural de OP-742 fica fora desta tarefa. Nao promover claim nem classificar no canonico: a proposta de campo e insumo para T-127. Nao usar grep -i -F junto. CRITERIO DE MORTE: a tarefa falha se (1) algum dos quatro artefatos nomeados (legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md; legacy/brain/codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js; legacy/brain/objetivos/obj_5_fisica_termodinamica/README.md; legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/horizonte_eventos_primos.md) nao sair por git show 329f324e^:<caminho> com o sha256 do blob registrado na entrega; (2) a entrega propuser valor de rigor ou modo_sustentacao para C-083 ou C-044 sem citar linha do artefato recuperado que o sustenta; (3) a entrega escrever em legacy/, obsidian/, fontes-legadas/ ou research/evidencias/, ou restaurar arquivo no working tree. Se os artefatos existirem e ainda assim nao decidirem os campos, a entrega registra por campo o que falta, e isso e desfecho valido, nao morte Criterio de aceitacao: os dois claims tem cada campo proposto com linha citada ou declarado nao decidivel com o motivo, e a entrega declara o que mediu, o que nao mediu e o limite do que afirma.
+
+## research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-.md
+
+---
+id: OP-742
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: em_tarefa
+origem: T-160
+papel_alvo: diretor
+criado_em: 2026-09-15
+atualizado_em: 2026-09-23
+---
+
+# OP-742 — busca de existencia de artefato em T-160 varre so o working tree e nunca git history: C-083 e C-044 tem artefato recuperavel em 329f324e^ e a entrega declarou os dois claims sem evidencia localizavel
+
+## Oportunidade
+
+A busca de existência de T-160 (`find` no working tree + `busca-literal.js`/ripgrep sobre os
+arquivos hoje presentes) nunca consulta o histórico do git, e por isso os quatro artefatos que
+sustentariam C-083 e C-044 — todos removidos pelo mesmo commit `329f324e` ("legacy/ excluída") e
+recuperáveis com `git show 329f324e^:<caminho>` — foram declarados "não existem em nenhum lugar
+do repositório hoje" quando na verdade existem no repositório, só não no working tree atual.
+
+**Medido nesta rodada (revisor-crítico, `T-160`):**
+
+```
+git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md
+```
+devolve 212 linhas com `### Teorema (Identidade da Variância de Extensão)` + `*Prova*` completa,
+`## 2. Verificação Numérica de Alta Precisão (E2b)` e uma seção intitulada literalmente
+`Validação Multiescala (Nível de Rigor R3)` — exatamente o que decidiria `modo_sustentacao` e
+`rigor` de C-083, os dois campos que a entrega de T-160 marcou `NÃO-DERIVÁVEL`.
+
+```
+git ls-tree -r --name-only 329f324e^ | grep -E "entropia_salto_quadratico|horizonte_eventos_primos|obj_5_fisica_termodinamica"
+```
+devolve os três artefatos-fonte de C-044 (`entropia_salto_quadratico.js`,
+`obj_5_fisica_termodinamica/README.md`, `analises/horizonte_eventos_primos.md`), todos no mesmo
+commit-pai, nunca consultados pela busca de T-160.
+
+**Isto não é achado novo em substância — é uma recorrência não consertada.** `RC-T-127` achado 1
+(bloqueante, 2026-09-06) já tinha medido exatamente isto para C-083 e registrado, no próprio
+fechamento do parecer, que "o conserto que o achado 1 prescreve para C-083 é integralmente o
+conteúdo de T-160 ... e portanto não repete o erro de medir só sob `fontes-legadas/`". A previsão
+falhou: `T-160` ampliou o escopo do `find` para "todo o repositório" (working tree), mas
+"repositório" e "working tree" não são a mesma coisa quando um commit já apagou o caminho — e
+nenhuma das duas buscas de T-160 (nem a montagem, nem a execução) rodou `git log --all
+--diff-filter=ADR` ou equivalente. O bundle de T-160 nem incluiu `RC-T-127` como fonte (a tabela
+de exclusões de `prova-contexto.md` está vazia — o parecer não foi nem considerado e nem
+excluído com motivo), apesar de `RC-T-127` ser a origem declarada da própria tarefa.
+
+## Por que vale
+
+Sem isto, qualquer tarefa de migração que classifique claim a partir de "artefato ausente do
+disco" pode estar classificando um artefato que só foi movido pelo git, não que deixou de
+existir — e a conclusão (`NÃO-DERIVÁVEL`, `evidência não localizável`) fica sistematicamente
+tendenciosa para o lado errado sempre que uma reorganização de repositório (como o próprio
+`329f324e`, que moveu 3.695 entradas) precedeu a tarefa. `OP-576` já registra o mesmo fenômeno
+para outros dois artefatos (`m2_ec_logdetrend.cpp`, `m2_generic_run.cpp`); este OP soma C-083 e
+os três de C-044 e generaliza a causa: a ferramenta/procedimento de resolução de referência não
+tem um passo de busca em `git log --all --diff-filter=ADR -- <padrão>` antes de declarar
+ausência.
+
+## Custo estimado
+
+Baixo para o conserto imediato de C-083/C-044 (reabrir T-160, ler os quatro artefatos recuperados
+via `git show`, derivar os campos). Médio para o conserto estrutural (acrescentar um passo de
+busca em `git log --all --diff-filter=ADR` ao protocolo/ferramenta de resolução de referências
+usado por quem monta bundle de tarefa de migração, e reexecutar contra os 80 claims do REGISTRY
+para contar quantas das pendências "artefato ausente" são na verdade "artefato só apagado do
+working tree").
+
+## Critério de morte
+
+Se `git log --all --diff-filter=ADR -- <padrão-do-artefato>` não devolver nenhum commit para
+nenhum dos quatro artefatos nomeados (ou devolver commit mas `git show <rev>^:<caminho>` falhar),
+esta oportunidade não se sustenta e deve ser retirada — mas já reproduzi as duas buscas nesta
+rodada (2026-09-15) com resultado positivo para as quatro, então o critério não disparou.
+
+## Busca de duplicata
+
+`OP-576` (mesma classe: método de resolução de referência reporta "ausente do disco" sem checar
+git, medido em `m2_ec_logdetrend.cpp`/`m2_generic_run.cpp` por `RC-T-127` achado 2). Este OP
+não duplica — soma instância nova (C-083, C-044) e generaliza a causa para o passo de ferramenta
+que falta, em vez de listar mais dois arquivos. Ver também `RC-T-127` achado 1, cujo fechamento
+já previa e nomeava esta recorrência caso T-160 não adicionasse busca em git history.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`.** Encaminhada para `T-193`.
+
+1. **Critérios vivos?** Sim. Rodei `git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md | wc -l` (212) e `git ls-tree -r --name-only 329f324e^ | grep -E ...` (os três de C-044). A evidência sustenta a oportunidade e não decide os campos por si.
+2. **Critério de morte?** O da OP mede a própria OP (se os artefatos não existissem); reescrevi no escopo da tarefa derivada: bytes recuperados com `sha256`, campo sem linha citada, escrita fora da outbox.
+3. **Artefato?** Existe no histórico git (comandos acima).
+4. **Duplicata?** `OP-743` está `encerrada` como duplicata desta (histórico dela, entrada 3). `T-160` está `falhou` (`grep estado_operacional`), não há reentrega. Nenhuma tarefa cita `OP-742` (grep em `research/tarefas/*/tarefa.md`).
+5. **Menor conserto?** Sim para a parte imediata (ler e derivar). A parte estrutural (busca de existência olhar o histórico git) **fica fora**: a OP só a nomeia como custo médio, sem conserto definido.
+6. **Cabe num ciclo?** A parte imediata sim; por isso fatiei.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Consolidação da OP-743 — 2026-09-15
+
+OP-743 registra a mesma tarefa, claims e causa (busca limitada ao working tree)
+e declara que não verificou a fila por duplicata antes de abrir. Seu escopo
+fica absorvido aqui, incluindo o requisito de **destino citável vigente para
+C-083**, a decisão de destino dos artefatos de C-044 e a consulta ao histórico
+antes de declarar ausência. Recuperar bytes não autoriza restaurar diretórios
+aposentados nem classificar mérito sem o rito da tarefa. A OP-742 permanece aberta.
+
+**Errata da divergência entre os registros.** O título/corpo da OP-743 afirma
+que a cópia só existe em `91101954` e não em `329f324e^`. O comando que ela
+relata como falho usa `docs/CONJECTURA_REPULSAO_FORMAL.md`, não o caminho
+completo `legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md`
+nomeado nesta OP. A comparação dos caminhos completos deu duas cópias
+byte-idênticas: 14299 bytes e SHA-256
+`c7f9aa6ea6e5e73f2a0a83a709a65a1c5d98b4e42d4d9d1cff66135133ea6cd5`.
+O caminho curto falhou com status 128. Comando regenerável, só leitura:
+
+```powershell
+node -e 'const {spawnSync}=require("node:child_process"),c=require("node:crypto");for(const ref of ["329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md","91101954:obsidian/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md","329f324e^:docs/CONJECTURA_REPULSAO_FORMAL.md"]){const r=spawnSync("git",["show",ref]);console.log(JSON.stringify({ref,status:r.status,bytes:r.stdout.length,sha256:r.status===0?c.createHash("sha256").update(r.stdout).digest("hex"):null,stderr:r.stderr.toString()}));}'
+```
+
+`git ls-tree -r --name-only '329f324e^' | Select-String
+'entropia_salto_quadratico|horizonte_eventos_primos|obj_5_fisica_termodinamica/README'`
+localizou os três caminhos de C-044: sob `legacy/brain/codigo/shared/algoritmos/em_validacao_3/`
+(`entropia_salto_quadratico.js`) e `legacy/brain/objetivos/obj_5_fisica_termodinamica/`
+(`README.md` e `analises/horizonte_eventos_primos.md`). Essa enumeração prova
+presença na árvore Git, não execução ou suficiência científica dos artefatos.
+
+## research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w.md
+
+---
+id: OP-768
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aceita
+origem: T-193
+papel_alvo: diretor
+criado_em: 2026-09-23
+atualizado_em: 2026-10-02
+---
+
+# OP-768 — T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle
+
+## Oportunidade
+
+`Get-Content research/tarefas/T-193/tarefa.md` mostra que o objetivo exige ler quatro
+artefatos históricos por `git show 329f324e^:<caminho>` e que a instrução proíbe gravar
+cópias no working tree. `Get-Content research/governanca/papeis/agente-cientifico.md`
+mostra que, depois do congelamento, o executor só pode ler o bundle. `node
+research/ferramentas/montar-contexto.js plan --task-dir research/tarefas/T-193
+--project-root . --entities C-083,C-044` gerou manifesto com fontes vivas e sem os quatro
+blobs históricos. Incluí-los no bundle gravaria cópias na árvore de trabalho; deixá-los
+fora exigiria leitura externa após o congelamento. As duas rotas violam uma instrução da
+tarefa ou do papel.
+
+## Por que vale
+
+O diretor pode decompor ou reescopar a tarefa, explicitando como uma fonte histórica
+entrará no contexto congelado sem contrariar a proibição de cópia. Sem essa decisão, uma
+entrega de campos pareceria validada apesar de ter usado fonte fora do bundle.
+
+## Custo estimado
+
+Reescopo curto, seguido de nova montagem. O custo depende de decidir se a proibição
+alcança as cópias geradas dentro do bundle ou só a restauração nos caminhos originais.
+
+## Critério de morte
+
+A rota derivada falha se ainda exigir `git show` de fonte não congelada durante a etapa 1,
+ou se gravar os quatro artefatos no working tree contra a instrução da tarefa.
+
+## Busca de duplicata
+
+`rg -n 'C-083|C-044' research/migracao/propriedade.md` não encontrou linha dessas
+entidades. A busca de duplicata específica para este conflito ainda não foi exaustiva;
+OP-766 trata de outro bundle cujo corpus e ambiente de teste faltam.
+
+## Decisão
+
+**Nota do planejador, 2026-10-02 (`planejador-g1`); estado inalterado.** `OP-813` foi aceita e virou tarefa de extracao de UM arquivo (`m2_ec_logdetrend.cpp`) para a outbox da propria tarefa, com um item de criterio que mede se `montar-contexto.js build` congela artefato de outbox de tarefa `concluida`. Os quatro artefatos de `T-193` **nao** foram incluidos: sao citados por claim (`grep -n CONJECTURA_REPULSAO_FORMAL fontes-legadas/brain/REGISTRY.md` -> linha 132, `C-083`), e o contrato de `T-193` proibe restaurar no working tree. Os quatro seguem no git (`git cat-file -s` sobre `329f324e^:<caminho>` -> 14299, 12642, 3821 e 15040 bytes, na ordem do criterio de morte de `T-193`). Se aquela tarefa passar, o `diretor` tem uma rota medida para o reescopo que esta OP pede; se falhar, nao tem. Nenhuma decisao sobre `T-193` foi tomada aqui.
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa nova**: o objetivo de `T-193` exige `git show` depois do congelamento e proibe copia no working tree, e o conserto é **reescopo de `T-193`** pelo `diretor` (`papel_alvo` desta oportunidade). `T-193` está `bloqueada` (`listTasks` em 2026-09-24); criar outra tarefa para o mesmo objeto duplicaria tarefa viva. Esta oportunidade continua sendo a causa do bloqueio de `T-193` e por isso **não** é recusada: recusar derrubaria a causa sem que nada tivesse mudado.
+
+Seis perguntas: (1) vivo; (2) morte observável, escrita no escopo da tarefa reescopada; (3) —; (4) sem duplicata viva além da própria `T-193`; (5) ato nomeado (reescopo); (6) cabe depois de fatiada.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-.md
+
+---
+id: OP-576
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aceita
+origem: T-089 (etapa 0 de agente-cientifico, montagem parada em 2026-09-03)
+papel_alvo: diretor
+criado_em: 2026-09-03
+atualizado_em: 2026-09-23
+---
+
+# OP-576 — a exclusao de legacy/ levou 1504 dos 1509 arquivos de codigo e nada comparou o conjunto contra o codigo que tarefas VIVAS executam: m2_ec_logdetrend.cpp, nomeado no objetivo confirmado de T-089, nao existe mais na raiz legada, e RETRACTIONS.md R-09/R-10 citam m2_generic_run.cpp, tambem ausente
+
+## Oportunidade
+
+A conclusao "arqueologia, nao perda" de `fontes-legadas/README.md` e **falsa para codigo**: a
+exclusao de `legacy/` no commit `329f324` (2026-08-26, alvo de `OP-414`) preservou as **547
+origens declaradas** em `research/migracao/propriedade.md`, e as 547 sao **todas `.md`** e
+**zero apontam para codigo** (medido em `OP-573`). Logo nenhum arquivo de codigo foi preservado
+por declaracao: os 5 que sobraram sao exatamente os nao-declarados que `OP-573` conta por
+acaso de copia.
+
+A frase falseavel: **existe ao menos uma tarefa viva, com contrato confirmado, cuja execucao
+exige um arquivo de codigo que a exclusao removeu** — e nesse caso a exclusao nao e
+arqueologia, e interrupcao de trabalho em curso.
+
+Ela ja esta falsificada duas vezes, medido hoje:
+
+1. **`T-089`** (`estado_operacional: montando_contexto`, `prioridade: 3`) tem por objetivo,
+   restaurado byte a byte da proposta congelada pelo `arquiteto` em `OP-452` tres dias atras,
+   *"rodar `m2_ec_fast.cpp` e `m2_ec_logdetrend.cpp` a 10⁹..."*. `m2_ec_fast.cpp` esta em
+   `fontes-legadas/`; `m2_ec_logdetrend.cpp` **nao existe**, nem por caminho nem por hash;
+2. **`RETRACTIONS.md`** — entidade-nucleo congelada em **todo** bundle deste projeto — cita,
+   nas linhas `:14` e `:15`, `m2_generic_run.cpp` como a evidencia de `R-09` e `R-10`. Esse
+   arquivo tambem nao existe mais no disco.
+
+## Por que vale
+
+**A medicao, exaustiva e nos dois lados.** Comparacao de `git ls-tree -r 329f324e^ legacy/`
+contra a arvore de `fontes-legadas/` hoje, por extensao de codigo (`.cpp .js .py .sh .h`):
+
+| medida | valor |
+|---|--:|
+| arquivos de codigo em `legacy/` antes da exclusao | **1509** |
+| arquivos de codigo em `fontes-legadas/` hoje | **5** |
+| **removidos** | **1504 (99,7%)** |
+| origens declaradas em `propriedade.md` que apontam para codigo | **0** (`OP-573`) |
+
+Os 5 sobreviventes: `m2_ec_detrended.cpp`, `m2_ec_fast.cpp`, `m2_ec_psiE.cpp`,
+`hecke_ap.js`, `auditoria_classificacao_quadratica_c4_gamma.py` — os mesmos `cpp 3 · js 1 ·
+py 1` que `OP-573` mede como **presentes e nao declarados**. Nenhum sobreviveu por decisao;
+sobreviveram por nao terem sido apagados.
+
+No diretorio que `T-089` precisa,
+`brain/codigo/pesquisas/primos_curva_eliptica/codigo/`, 42 de 45 arquivos sairam. Entre eles
+`m2_ec_logdetrend.cpp` (`sha256 bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a`,
+blob `7f3d13b`), `m2_ec_logdetrend_v2.cpp`, `m2_ec_logdetrend_v3.cpp`, `m2_generic_run.cpp`,
+`m2_schoof.cpp` e `zeros_L.cpp`.
+
+**Por que a auditoria da exclusao nao pegou isto.** A mensagem de `329f324` publica tres
+conferencias — 630/630 hashes do manifesto, 630/630 re-apontamentos, 631/631 igualdade
+`fontes-legadas/X == legacy/X` — e as tres varrem o **conjunto declarado**. Nenhuma comparou
+o declarado contra o **exigido por trabalho vivo**. `OP-484` mediu exatamente essa lacuna de
+um lado (as 65 origens pedidas na `outbox` aberta de `T-040`) e foi encerrada; este e o outro
+lado da mesma lacuna, e o que o distingue e o eixo: la eram origens `.md` pedidas por uma
+integracao pendente, aqui e **codigo executavel nomeado no objetivo de tarefas na fila**.
+`OP-467` chegou a levantar a duvida certa e a limitou de proposito: registrou que a conclusao
+"arqueologia, nao perda" *"vale para codigo validado e dado regeneravel"* e **nao foi testada
+contra texto em redacao**. Ninguem a testou contra **codigo que ainda vai rodar**, que e o
+caso aqui.
+
+**O que se perde ao nao fazer.** `T-089` nao e executavel por ninguem, em nenhuma rodada, ate
+isto ser decidido: a etapa 0 do `agente-cientifico` resolve entidade nao registrada **so** para
+a raiz legada, e o arquivo nao esta la. Citar a copia congelada em
+`research/tarefas/T-087/bundle/arquivos/legacy/...` seria reivindicar autoridade do lado
+`research/` sem registro — o defeito exato que `OP-025` fechou. `T-104` (`bloqueada`) nomeia o
+mesmo arquivo e herda o mesmo impedimento assim que a causa dela cair. E a cada bundle futuro,
+`RETRACTIONS.md` continua congelado apontando para uma evidencia que nao existe: uma retratacao
+cuja prova sumiu e uma retratacao que ninguem pode reconferir.
+
+## Custo estimado
+
+**Baixo para restaurar, medio para decidir.** Os bytes nao se perderam — estao no git
+(`git show 329f324e^:legacy/<caminho>`) e, para os m2_ec, tambem em bundles congelados de
+`T-087`/`T-090`/`T-093`/`T-096`/`T-097`/`T-104`, com `sha256` conferido nesta medicao. Restaurar
+os arquivos que o trabalho vivo nomeia e uma copia mais linhas de declaracao.
+
+O que custa e a **decisao de escopo**, e ela e do `diretor`: (a) restaurar so o que tarefa
+viva nomeia — barato, e volta a bater na proxima tarefa que nomear outro arquivo; (b)
+restaurar o codigo citado por entidade-nucleo (`REGISTRY.md`, `STATE.md`, `RETRACTIONS.md`) —
+escopo fechado e verificavel por varredura de citacao; (c) declarar codigo como classe de
+origem em `propriedade.md` e restaurar os 1504 — resolve de vez e reabre 1,2 GB de discussao
+que `OP-414` fechou de proposito. Nao ha opcao gratuita, e escolher entre elas nao e ato de
+quem monta bundle.
+
+## Criterio de morte
+
+Morre se, para cada arquivo de codigo nomeado no `objetivo` ou no `criterio_de_morte` de uma
+tarefa em estado nao-terminal, o caminho existir hoje sob `fontes-legadas/` com o `sha256` que
+o bundle congelado da tarefa produtora registra — porque entao a raiz legada ja cobre o
+trabalho vivo, `m2_ec_logdetrend.cpp` seria erro de leitura desta medicao, e nao ha lacuna a
+fechar.
+
+## Busca de duplicata
+
+Buscado, e o que cada um cobre:
+
+- `grep -l 'm2_ec_logdetrend' research/oportunidades/*.md`, descontados os `.log.md` ->
+  **19** acertos alem deste: `OP-156`, `OP-198`, `OP-199`, `OP-200`, `OP-293`, `OP-304`,
+  `OP-313`, `OP-318`, `OP-319`, `OP-324`, `OP-330`, `OP-332`, `OP-340`, `OP-341`, `OP-345`,
+  `OP-365`, `OP-369`, `OP-389`, `OP-431`. **Todos** sao sobre o *conteudo* do programa (teto
+  de grade em `find_theta`, bloco `verdict`, separacao `4e-4`, secao aurea, tempo de corrida)
+  ou sobre o contrato das tarefas que o usam. Varridos os 19 por
+  `grep -inE 'm2_ec_logdetrend[^ ]* (nao existe|ausente|sumiu|foi removid)'` -> **0 acertos**:
+  **nenhum** menciona que o arquivo saiu do disco;
+- titulos por `legad|migra|sumi|ausent|perd|copiad|declarad` -> `OP-467`, `OP-484`, `OP-573`,
+  `OP-414`, `OP-363`, `OP-417`. Os tres primeiros sao os vizinhos reais e estao delimitados
+  acima: `OP-467` (`encerrada`) trata de `legacy/artigos/`, texto em redacao, e exclui codigo
+  do seu escopo por declaracao expressa; `OP-484` (`encerrada`) trata das 65 origens `.md` de
+  `T-040`; `OP-573` (`aberta`) conta os 157 nao-declarados **presentes** — a direcao oposta
+  desta, e e dela que vem o `0 origens declaradas apontam para codigo` reusado aqui;
+- `find fontes-legadas -name 'm2_ec_logdetrend*'` -> 0; por `sha256` sobre os 704 arquivos de
+  `fontes-legadas/` -> 0 acertos para `bcedb551...`.
+
+- **busca por TAREFA, que a primeira passagem desta montagem nao fez e que corrige o
+  resultado acima.** `T-141` (`prioridade: 0`, `devolvida`) — *"medir e decidir o destino dos
+  artefatos de codigo que sairam com legacy e que dezenas de claims citam como evidencia"* —
+  **cobre a mesma exclusao e o mesmo tipo de arquivo**, e nao foi encontrada varrendo so
+  `research/oportunidades/`. Este achado **nao a substitui** e nao deve gerar tarefa
+  concorrente.
+
+**O que sobra de nao coberto, e e por isso que este registro existe.** `T-141` mede e decide
+pelo eixo *claim*: quantos artefatos o `REGISTRY` cita como evidencia, quantos existem,
+quantos sao recuperaveis, e o que passa a estar escrito nas celulas `Evidencia` se a decisao
+for nao recuperar (os tres criterios de morte dela sao todos sobre celulas do `REGISTRY`).
+O eixo desta medicao e outro: **codigo nomeado no `objetivo` ou no `criterio_de_morte` de uma
+tarefa em estado nao-terminal**, que nao e citacao de claim e nao aparece no `REGISTRY`.
+`m2_ec_logdetrend.cpp` nao e evidencia de claim nenhum — e o programa que `T-089` tem de
+**executar**. Uma decisao que restaure exatamente o que os claims citam deixa `T-089` e
+`T-104` bloqueadas do mesmo jeito. Se o `diretor` preferir, o desfecho barato e **ampliar o
+escopo de `T-141` para incluir este segundo eixo**, em vez de abrir tarefa nova.
+
+**Correcao de numero que este achado devolve a `T-141`.** As instrucoes de `T-141`
+(escritas em 2026-09-01, no bloco *"O QUE JA ESTA MEDIDO, e nao precisa ser remedido"*)
+afirmam que `fontes-legadas/` *"tem **1** arquivo de codigo"*. Medido hoje:
+
+```
+find fontes-legadas -type f | grep -E '\.(cpp|js|py|sh|h|c|hpp|ts)$'
+```
+
+-> **5**: `m2_ec_detrended.cpp`, `m2_ec_fast.cpp`, `m2_ec_psiE.cpp`, `hecke_ap.js`,
+`auditoria_classificacao_quadratica_c4_gamma.py`. O `1` esta desatualizado e a propria
+`OP-573` — aberta em 2026-09-02 **a partir de `T-141`**, um dia depois daquelas instrucoes —
+ja publica a decomposicao que da 5 (`cpp 3 · js 1 · py 1` entre os 157 nao declarados). Como
+`T-141` marca esse bloco como *nao precisa ser remedido*, quem a retomar herda o `1` sem
+motivo para reconferir. **`m2_ec_fast.cpp` esta entre os 4 que o `1` nao conta**, e e
+justamente o arquivo cuja presenca torna `T-089` meio-executavel em vez de inteiramente
+impossivel — o numero errado apaga a assimetria que define este caso.
+
+Nenhuma duplicata, e uma sobreposicao declarada com `T-141`. Este e o unico registro que mede
+o eixo **codigo executado por tarefa viva**, e traz a correcao de `1` para `5` acima.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-089` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-089` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-089`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-089` estiver viva.** Quem concluir a reentrega encerra esta OP. `T-127` também cita esta OP no último bloqueio.
+
+Seis perguntas: (1) vivo pela leitura da OP; não reexecutei o `ls` dos arquivos de código; (2) a morte é observável (existe ou não o caminho com o `sha256` do bundle produtor); (3) os bytes estão no git e em bundles, segundo a §Custo; (4) sem duplicata viva: `OP-573` está `aceita` e conta os não-declarados, e `OP-414` está `encerrada`; (5) o conserto é uma decisão de escopo do `diretor`: restaurar para onde. Por isso não crio tarefa de execução antes dessa decisão; (6) —.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-127/outbox/resultado.md
+
+---
+id: RES-T-127
+tipo_documento: operacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa: T-127
+papel: agente-cientifico
+ator: agente-1
+criado_em: 2026-09-06
+atualizado_em: 2026-09-06
+estado_execucao: passou
+rigor: R2
+---
+
+# T-127 — 5 dossies preparados, 3 pendencias nomeadas, e o criterio de morte (b) disparou tres vezes
+
+## 0. Estado de execucao e leitura em uma linha
+
+`estado_execucao: passou` no sentido estrito do papel §8: a execucao satisfez o criterio
+pre-registrado. **Isso nao quer dizer que a tarefa entregou os 8.** Entregou **5**, e as
+outras **3** entram como pendencia nomeada, que e exatamente o desfecho que o
+`criterio_de_morte` (b) chama de legitimo. Nenhum claim foi promovido, retratado ou
+reescrito.
+
+**`validar.js` NAO passa nesta entrega, e o motivo esta medido na secao 4.** O criterio de
+aceitacao pede que passe; ele nao passa por um residuo que eu nao consegui remover, e nao
+por classificacao inventada. Isso esta declarado aqui e nao omitido.
+
+## 1. O que foi preparado
+
+Cinco dossies, um `prepare-claim` por claim, nenhum abort:
+
+| claim | tipo_enunciado | rigor | originalidade | modo_sustentacao | sha256 do dossie (LF) |
+|---|---|---|---|---|---|
+| C-043 | `estimativa` | R2 | `nao_avaliada` | `evidencia_computacional` | `3762ff17ee2579c7995baac9da3a2e5d2085ed5e0e0023861eb6f6333d979fdc` |
+| C-092 | `intuicao` | R1 | `nao_avaliada` | `evidencia_computacional` | `61998ba773e8defab4478d1e41344e433b0f0f1d3636870fdb22da9d02dccee2` |
+| C-093 | `identidade` | R2 | `nao_avaliada` | `evidencia_computacional` | `8207e83d4327db3e15adacc680861151f777ab49c6a27b95043de5c4aa889ffc` |
+| C-094 | `estimativa` | R2 | `nao_avaliada` | `evidencia_computacional` | `66108f50d2b8abd9108bf24747f90acd6b9de532906faaa8d24c7f4b9cfa1cb5` |
+| C-112 | `no_go` | R2 | `nao_avaliada` | `demonstracao_formal`, `evidencia_computacional` | `68cf2a175f5f6fd1f543a6ea9bc0b0a014d3278134601707e44f19415e321690` |
+
+Digest normalizado `CRLF -> LF` antes do calculo, conforme papel §6, porque os cinco arquivos
+sao versionados sob a politica `* text=auto eol=lf`. Comando:
+`tr -d '\r' < research/evidencias/brain/<C>/evidencia.md | sha256sum`.
+
+**`estado_epistemico` nao foi escolhido por mim e nao aceita flag.** Medido na saida da
+propria ferramenta: um `check` verde no REGISTRY produz `legado_status: CONFIRMED` e
+`estado_epistemico: confirmado_no_escopo` (C-043, C-112); o circulo amarelo produz
+`legado_status: PARTIAL` e `estado_epistemico: apoiado_parcialmente` (C-092, C-093, C-094).
+Isso e o que torna a fase `preparada` transcricao e nao juizo — e e tambem a causa da
+pendencia de C-020 (secao 3).
+
+## 2. De onde cada classificacao foi derivada
+
+O pre-registro das oito decisoes foi gravado em
+`outbox/tabelas/classificacao-derivada.tsv` **antes** do primeiro `prepare-claim`, para que
+a ordem entre decidir e medir fique legivel.
+
+Regra unica aplicada a `originalidade` nos cinco: **`nao_avaliada`**. Nao e desatencao, e a
+leitura literal de `research/taxonomia/estados.md`, que resolve `OP-270` no proprio texto do
+eixo: *"o eixo classifica o documento que carrega o campo — como aquele artefato foi
+produzido —, nunca a originalidade do enunciado, formula ou fato de que o documento trata"*,
+e manda a precedencia do OBJETO ir *"em prosa no corpo do documento"*. Um dossie de fase
+`preparada` e produzido por extracao verbatim e nenhuma busca de precedencia foi executada
+para ele. Por isso **C-093 nao recebe `conhecida`** apesar de a auditoria P-012 dizer que
+seus itens 1-4 sao Kummer (1852) e Legendre: esse e um fato sobre o enunciado, nao sobre a
+producao do dossie, e escreve-lo no campo seria justamente o erro que `OP-270` mediu.
+
+### C-043 — `estimativa`, R2
+
+- **rigor: declarado literalmente na celula.** A linha 166 do `REGISTRY` congelado diz
+  *"Rigor sustentado: R2 — um unico conjunto de 10 pontos, uma configuracao, sem metodo
+  independente"*. Nao ha derivacao a fazer: o numero esta escrito.
+- **tipo: `estimativa`** (*"aproximacao com incerteza ou erro"*). A celula publica um valor
+  extrapolado com erro declarado (`L = -0,0289`, RMSE `6,5e-4`) e uma condicionalidade
+  declarada (exclusao de x = 10^9).
+- **`limite` foi considerado e recusado**, e a recusa e o ponto: `limite` e *"afirmacao
+  assintotica ou de convergencia"*, e certificar convergencia aqui atropelaria o achado 3 de
+  `RC-C-043`, que segue **aberto** e diz que separar *"converge para -0,029"* de *"cresce
+  devagar sem limite"* exige pontos em x >= 10^19, que e medicao nova. `estimativa` registra
+  o valor com a incerteza; `limite` teria afirmado a convergencia que o parecer diz
+  indecidida.
+
+### C-092 — `intuicao`, R1
+
+- **rigor: declarado.** Linha 70 (fronteira F-08) e linha 208 do `REGISTRY`:
+  *"enunciado nao-falseavel ('mais estavel', 'menor variancia' sem metrica) — reescrever
+  com desigualdade/metrica precisa ou rebaixar a R1"*.
+- **tipo: `intuicao`** (*"ideia geradora sem sustentacao suficiente"*). A auditoria declara o
+  enunciado nao-falseavel, e `hipotese_experimental` exige por definicao ser *"falseavel por
+  observacao ou experimento"*. Como a propria frase registrada no `REGISTRY` e a
+  comparativa sem metrica (*"com menor variancia"*), o defeito esta no enunciado registrado,
+  nao numa parafrase minha.
+- **Limite honesto desta escolha:** a auditoria oferece dois ramos, *reescrever com metrica*
+  **ou** *rebaixar a R1*. O ramo da reescrita nao e desta tarefa (mudaria o enunciado).
+  Executado o outro ramo, `intuicao` e o tipo compativel. Se algum dia a reescrita com
+  metrica acontecer, **este tipo muda** — e isso e propriedade do enunciado, nao erro daqui.
+
+### C-093 — `identidade`, R2
+
+- **tipo: `identidade`** (*"igualdade valida sob as condicoes declaradas"*), derivado da
+  palavra do artefato citado: P-012 secao 4 diz *"Formulamos e provamos sete identidades
+  analiticas fundamentais"*.
+- **`teorema` foi considerado e recusado.** P-012 rotula o claim *"Teorema Provado"*, mas
+  `research/taxonomia/enunciados.md` exige que `teorema` tenha *"rastreabilidade para
+  `formal.prova`"*, e `research/taxonomia/estados.md` exige que essa prova esteja `completa`
+  ou `verificada_independentemente`. Nao ha `formal.prova` no bundle, e o unico artefato
+  citado (`16_kummer_cumulative_valuation.py`) esta registrado como **referencia nao
+  resolvida** no manifesto de montagem (zero ocorrencias sob `fontes-legadas/` em
+  2026-09-01). Chamar de `teorema` seria certificar rastreabilidade que nao existe.
+- **rigor: esta e a derivacao mais fraca das cinco, e digo isso de proposito.** Nao ha letra
+  escrita para C-093. O que existe e (i) um **teto declarado**: a linha 70 agrupa
+  C-092/C-093/C-094 como *"sub-R3"*, o que exclui R3 e R4; e (ii) uma **evidencia
+  declarada** em P-012 secao 4: *"7 scripts de validacao cruzada computando as identidades
+  exatas mod p^2 sem violacoes"*, que excede *"teste exploratorio"* (R1) e portanto exclui R1
+  e R0. Sobra R2 por eliminacao entre um teto declarado e um piso declarado. **E derivacao
+  por eliminacao, nao leitura direta** — e o unico dos cinco em que isso acontece. Se o
+  revisor achar que o teto "sub-R3" nao autoriza escolher dentro dele, C-093 vira a quarta
+  pendencia e eu nao discuto o ponto.
+- Por que a auditoria nao da letra a C-093: o reparo pedido para ele e **atribuicao**
+  (*"Citar [Teorema conhecido] no preprint"*), nao rigor — diferente de C-092 (para R1) e
+  C-094 (para R2), onde o reparo e sobre a forca da afirmacao.
+
+### C-094 — `estimativa`, R2
+
+- **rigor: declarado literalmente.** Linha 210: *"expoente -0.415 e fit empirico sem
+  forma fechada -> 'lei de potencia empirica R2', nao 'Teorema Provado'"*.
+- **tipo: `estimativa`.** A mesma linha nega explicitamente *"Teorema Provado"* e chama o
+  numero de fit empirico; P-012 secao 5 declara o erro (*"erro < 0.01"*) e a escala
+  (N <= 10^7). Valor aproximado com erro declarado e literalmente a definicao de
+  `estimativa`.
+
+### C-112 — `no_go`, R2
+
+- **tipo: declarado no proprio enunciado.** A linha 142 comeca com
+  *"Barreira espectral (no_go):"*. Nao ha escolha a fazer.
+- **rigor: teto na celula, valor na entrega citada por ela.** A celula diz *"Rigor a atribuir
+  por quem migrar: afirmacao de impossibilidade so chega a R3+ com prova ou varredura
+  exaustiva do espaco, e o par Shrikhande/L(K4) e uma amostra"* — isso veta R3 e R4. E
+  `research/entregas/T-011-c-097.md`, citada pela celula e congelada no bundle, ja escreveu o
+  numero: *"rigor sugerido: R2"*, com secao propria (*"Por que R2 e nao R4 para a
+  barreira"*). Teto da celula e valor da entrega coincidem.
+- **modos: `hibrida` decomposta, como o schema manda.** A celula declara as duas pernas:
+  *"com prova encerrada em [qed]"* (secao 8, Teorema 4) **e** *"verificacao Shrikhande vs
+  L(K4), ambos SRG(16,6,2,2): colisao persistente em P_k para k=1..8"*.
+  `research/schemas/evidencia.schema.md` diz que *"`hibrida` enumera cada modo componente"*,
+  entao passei os dois componentes — `demonstracao_formal` e `evidencia_computacional` — em
+  vez do rotulo agregado.
+- **Escopo, que e o achado que nasceu com este claim:** `T-011` mediu que o enunciado antigo
+  de C-097 afirmava a barreira para cospectrais **em geral** e a prova da secao 8 so a
+  estabelece para **SRGs cospectrais de mesmos parametros**. A celula de C-112 ja carrega o
+  escopo estreitado. O dossie transcreve o estreitado, que e o correto.
+
+## 3. As tres pendencias, e o que faltou em cada uma
+
+`criterio_de_morte` (b): *"se, para qualquer um dos 8, a classificacao exigida nao puder ser
+derivada do que o `REGISTRY` e os artefatos citados declaram, aquele claim NAO e preparado e
+entra na entrega como pendencia nomeada, com o que faltou"*. Disparou tres vezes.
+
+**Fato que atravessa as tres, e vale registrar sozinho:** o manifesto de montagem de T-127
+registra os **oito** artefatos citados pelas oito celulas como **referencias nao resolvidas**
+— nenhum existe em disco (`fontes-legadas/` preservou as origens declaradas em
+`propriedade.md`, que sao documentos, e codigo nunca esteve declarado). Isto e, para os 8
+claims desta tarefa a classificacao teve de sair da **celula**, porque o **artefato** nunca
+esteve disponivel. Cinco celulas bastaram. Tres nao.
+
+### C-044 — pendente em `tipo_enunciado`, `rigor` e `modo_sustentacao`
+
+Celula (linha 167), integral: *"4 Leis Termodinamicas Primorial | [confirmado] | Framework
+completo; 4a lei corrigida H.T~(ln ln X)^2 (era ^3) — retratacao parcial R-12 | mai"*.
+
+- **modo: nao derivavel.** A evidencia declarada e a frase *"Framework completo"*. E
+  literalmente o padrao que `RC-C-020` achado 1 nomeou — *"evidencia declarada e uma frase,
+  nao um artefato"* — e o manifesto de montagem confirma: **C-044 e a unica das 8 celulas
+  que nao cita caminho nenhum**.
+- **tipo: nao derivavel.** *"4 Leis"* empacota quatro enunciados sob um ID e nenhum deles tem
+  tipo declarado. `research/taxonomia/enunciados.md` diz que *"cada um recebe ID e
+  classificacao proprios quando sustenta decisao ou claim"*; escolher **um** tipo para os
+  quatro escolheria por eles.
+- **rigor: nao derivavel.** R-12 (congelada no bundle, em `RETRACTIONS.md` e no `REGISTRY`)
+  registra que o expoente correto e 2 e que isso foi conferido por *"3 vias: leis 1a+2a; eq.
+  de estado linha 115; codigo"*. Isso e evidencia **da correcao do expoente**, nao uma nota
+  de rigor das quatro leis. Nada no bundle grada C-044.
+- **O que desbloqueia:** o artefato por tras de *"Framework completo"*, ou uma decisao do
+  dono sobre se C-044 e um claim ou quatro.
+
+### C-083 — pendente em `rigor` e `modo_sustentacao`
+
+Celula (linha 132), integral: *"Conjectura de Repulsao de Cliques: C_V(M_1)^2 <= C.omega(P_p),
+limitando o excesso | [confirmado] | `docs/CONJECTURA_REPULSAO_FORMAL.md` | 30/mai"*.
+
+- **tipo: este eu derivaria** — `conjectura_matematica` (*"afirmacao matematica formal ainda
+  nao demonstrada"*), pela palavra *"Conjectura"* no proprio enunciado e pela desigualdade
+  formal que ele traz. Registro isso para que o proximo nao refaca o trabalho.
+- **modo: nao derivavel.** O unico artefato e um `.md` **ausente do disco** (manifesto de
+  montagem: *"zero ocorrencias sob `fontes-legadas/` em 2026-09-01"*). Nao da para saber se
+  sustenta por argumento teorico, por computacao ou por nada — e `demonstracao_formal` esta
+  fora por construcao, porque conjectura e o que ainda nao foi demonstrado.
+- **rigor: nao derivavel.** A celula nao grada, e a fronteira F-09 (linha 35) so lista C-083
+  entre *"Claims confirmados"*, sem letra. Diferente de F-08, que grada C-092/093/094
+  nominalmente na linha 70. Conferido por `grep -n "R0\|R1\|R2\|R3\|R4\|rigor\|Rigor"` no
+  `REGISTRY` congelado: **nenhuma das linhas devolvidas menciona C-083**.
+- **O que desbloqueia:** `docs/CONJECTURA_REPULSAO_FORMAL.md`.
+
+### C-083 e C-044 nao sao a mesma pendencia que C-020
+
+Nos dois acima, **falta informacao**. Em C-020, a informacao existe e a conclusao e outra.
+
+### C-020 — pendente porque a classificacao correta e recusada pelo validador
+
+Este e o achado da rodada, e ele nao e um contratempo: e a materializacao, no dia e no lugar
+previstos, de um achado aberto desde 11/ago.
+
+`RC-C-020` achado 2 (`maior`, **aberto**) diz, textual: *"`hipotese_experimental` combinado
+com `CONFIRMED` e o rigor que esta evidencia sustenta quebra o validador — a ferramenta
+esta funcionando. A saida de trocar o tipo por um que passe no gate e o defeito, nao o
+conserto. Menor conserto: manter o tipo correto e ajustar o estado, nao o contrario."* E a
+nota de encerramento do mesmo parecer diz que esse achado *"so se decide quando `C-020`
+ganhar dossie em `research/evidencias/brain/` (hoje nao tem) e alguem tiver de escolher tipo
+de enunciado e estado epistemico"*.
+
+**Foi o que aconteceu.** Executei
+`prepare-claim --claim C-020 --tipo-enunciado hipotese_experimental --rigor R2
+--originalidade nao_avaliada --modos evidencia_computacional`. A ferramenta **nao abortou**
+(`ok: true`), e `compare-claim` devolveu `ok: true`. O dossie saiu com
+`estado_epistemico: confirmado_no_escopo`, derivado do simbolo verde, sem flag que o alcance.
+Entao `validar.js` parou:
+
+```
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+Restam tres saidas, e duas sao proibidas por escrito:
+
+1. **trocar `hipotese_experimental` por um tipo que passe no gate**
+   (`resultado_computacional` passaria). E a saida que o parecer nomeia como *"o defeito, nao
+   o conserto"*. Recusada;
+2. **subir o rigor para R3.** Recusada **por medicao, nao por escrupulo**: R3 e *"validado no
+   escopo e reproduzido conforme a norma"*, e `research/entregas/T-009-c-020.md` registra que
+   *"o artefato nao foi executado nesta tarefa — nomear nao e verificar"*, enquanto o
+   manifesto de montagem registra o `.cpp` **e** o arquivo de saida como referencias nao
+   resolvidas, com zero ocorrencias em disco. Nao ha o que reproduzir. R3 seria numero
+   inventado;
+3. **baixar `estado_epistemico`,** que e o menor conserto que o parecer prescreve. **Nao e
+   ato desta tarefa:** `instrucoes.md` diz *"preparar e TRANSCREVER o legado verbatim"* e
+   *"nao promover nem retratar nada"*, e baixar o estado e decidir que o `CONFIRMED` de C-020
+   esta errado desde maio — revisao cientifica do dono.
+
+Logo C-020 **nao e preparado nesta rodada**, e a decisao esta em `outbox/propostas.md`,
+proposta 1.
+
+## 4. Residuo em disco que eu nao consegui remover — e por que `validar.js` falha
+
+**Isto e uma falha da entrega e esta declarada como tal, nao contornada.**
+
+Decidido que C-020 nao seria preparado, tentei desfazer o que `prepare-claim` ja tinha
+escrito. Consegui metade:
+
+- **feito:** a linha `| C-020 | ... | preparada | ...` foi removida de
+  `research/migracao/propriedade.md`. Conferido por
+  `grep -n "^| C-0" research/migracao/propriedade.md`: o arquivo termina com exatamente
+  **5** linhas novas desta rodada (C-043, C-092, C-093, C-094, C-112, linhas 701-705), uma
+  por dossie preparado, e **nenhuma de C-020**. Nota de rastreio: uma agenda de autocommit
+  do repositorio commitou o estado no meio desta rodada (`cbb821fd`, `47052c4a`), entao a
+  conferencia acima e sobre o conteudo do arquivo, nao sobre `git diff`;
+- **nao feito:** `research/evidencias/brain/C-020/evidencia.md` e `evidencia.log.md`
+  continuam em disco. **Tres tentativas de remocao foram recusadas pelo ambiente desta
+  sessao** (`rm -rf`, `Remove-Item -Recurse` e `Remove-Item` arquivo a arquivo, as tres
+  barradas pelo classificador de permissao). Nao insisti nem procurei rota alternativa,
+  porque contornar a recusa seria pior que o residuo.
+
+Consequencia medida, e o valor exato de `validar.js` no fecho desta entrega:
+
+```
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo - digest nao bate com a ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+O unico erro e o dossie orfao de C-020. **Os cinco dossies entregues nao produzem erro
+nenhum.** O criterio de aceitacao pede `validar.js` passando e ele nao passa; a diferenca
+entre o estado atual e o estado que passa e **apagar dois arquivos que eu nao tenho
+permissao para apagar nesta sessao** — nao e reclassificar nada.
+
+**O `[AVISO]` e separado do erro e nao e resolvivel por mim.** Medido: no HEAD, o sha256 de
+`research/migracao/propriedade.md` (`3aa7ad8aa3ffea08...`) batia com o digest da entrada 36
+de `propriedade.log.md` (`3aa7ad8aa3ff`); depois dos `prepare-claim` deixou de bater, porque
+a ferramenta acrescenta a linha do ledger e **nao escreve a entrada de historico**. Fechar
+isso exigiria escrever em `propriedade.log.md`, fora da outbox deste papel. Registrado como
+proposta 2.
+
+## 5. Anomalia reportada antes de interpretada (papel §7)
+
+**Esperado:** as 8 celulas do `REGISTRY` citam artefatos; ler o artefato citado e uma das
+duas fontes que `instrucoes.md` autoriza para derivar classificacao (*"Derive do que a celula
+do `REGISTRY` declara e do artefato que ela cita"*).
+
+**Observado:** **8 de 8** artefatos citados estao ausentes do disco. O manifesto de montagem
+os lista um a um em `Referencias nao resolvidas`, todos com a mesma causa —
+`fontes-legadas/` preservou as **origens declaradas em `propriedade.md`**, que sao
+documentos, e **codigo nunca esteve declarado**. Sao 3 `.py`, 2 `.cpp`, 2 `.md` e uma celula
+sem caminho.
+
+**Por que e estranho:** metade da regra de derivacao que a tarefa escreve e, na pratica,
+inaplicavel para todos os 8 — e nao por acidente desta tarefa, mas por uma decisao estrutural
+de qual classe de arquivo entrou em `fontes-legadas/`. Cinco claims sobreviveram porque a
+**celula** ja carregava a graduacao (efeito colateral das auditorias P-012, `RC-C-020` e
+`RC-C-043`, que escreveram na celula o que o artefato diria). Os tres que nao tiveram
+auditoria sao exatamente os tres que ficaram pendentes. **A correlacao e perfeita nos 8** e
+sugere que a triagem util nao e "qual claim e bom", e sim "qual claim ja foi auditado".
+
+**Teste que distingue bug de fenomeno:** contar, sobre os **80** claims do `REGISTRY`,
+quantos citam artefato presente em `fontes-legadas/`. Se for ~0, e propriedade estrutural do
+recorte de migracao (a hipotese acima) e toda tarefa futura de preparacao herda o mesmo
+limite; se for alto, entao os 8 desta tarefa sao um subconjunto enviesado e a causa e outra.
+**Nao executei** este teste: exige varrer o repositorio fora do bundle, o que a etapa 1
+proibe. Fica como medicao nomeada, nao como conclusao.
+
+## 6. Limitacoes
+
+- **Transcricao, nao validacao.** Nenhum dos 5 dossies foi conferido contra o artefato que
+  cita, porque nenhum artefato existe em disco. Os dossies transcrevem a celula e fixam os
+  tres digests legados; nao atestam que o claim e verdadeiro;
+- **as 7 secoes nao foram completadas**, por instrucao explicita — fase `preparada` e
+  transcricao;
+- **`C-012` e `C-013` nao foram tocados**, por instrucao explicita (contradicao viva do
+  `REGISTRY`, `OP-020`);
+- **o harness nao foi executado.** `instrucoes.md` diz que o veredito dele nao e desta tarefa
+  porque mudaria o que se transcreve. Nao rodei, e portanto **nao ha `no_verified_path` a
+  reportar em nenhum dos 8** — a ausencia deste relato e por nao-execucao, nao por resultado
+  limpo;
+- **C-093 e o unico rigor derivado por eliminacao** (secao 2), e esta sinalizado ali;
+- **a diferenca `REGISTRY` x `brain` nao fechou.** Eram 10 (80 claims contra 70 dossies);
+  esta tarefa cobria 8, entregou 5. Restam 5 sem dossie: C-012, C-013 (fora de escopo por
+  norma) e C-020, C-044, C-083 (as pendencias desta entrega).
+
+## 7. A estrutura abstrata deste resultado se aplica a outra frente?
+
+**Sim.**
+
+**Estrutura abstrata:** *quando um pipeline transcreve verbatim de uma fonte A para um
+destino B, e B tem um validador com regras cruzadas entre campos, existem registros de A cuja
+transcricao fiel e invalida em B — e o pipeline nao tem como saber disso antes de escrever,
+porque a colisao so aparece na validacao.* O caso extremo e quando **o campo que causa a
+colisao e derivado, nao parametrizado**: ai nao existe entrada honesta nenhuma, e as unicas
+saidas sao mentir num campo parametrizado ou nao transcrever. C-020 e esse caso: o gate
+`hipotese_experimental` x `confirmado_no_escopo` x `rigor < R3` cruza tres eixos, o terceiro
+e livre, o primeiro e prescrito por um parecer aberto e o segundo e derivado do simbolo da
+fonte.
+
+**Frentes candidatas, dentro deste repositorio:**
+
+1. **as outras 70 entidades ja em fase `preparada`.** Elas passaram `validar.js` no dia em
+   que foram escritas, mas os gates cruzados de `documento.schema.md` sao avaliados contra a
+   norma **vigente**: uma regra nova cruzando eixos torna invalido o que ja esta em disco,
+   sem que nada tenha mudado nos arquivos;
+2. **`prepare-retraction`**, a porta irma que eu nao usei. Mesma forma: transcreve verbatim e
+   deriva campo de simbolo da fonte;
+3. **`recertificar.js`**, que reafirma digests de entidades contra uma fonte legada editada —
+   mesma assimetria entre o que a fonte diz e o que o destino aceita.
+
+**Custo real de testar:** baixo para (1) e barato de decidir. `validar.js` ja varre
+`research/` inteiro e ja foi executado tres vezes nesta rodada; ele devolveu **exatamente
+um** erro, e o erro e o meu residuo. Isso e evidencia direta de que **hoje** nenhuma das 70
+`preparada` colide. O teste que falta nao e rodar o validador, e sim: **quantos dos 80 claims
+do `REGISTRY` combinam o simbolo verde com um tipo cujo gate exige R3+, e qual rigor a celula
+deles autoriza?** E uma passada sobre o `REGISTRY` mais a tabela de condicionais de
+`documento.schema.md`, sem execucao cientifica — ordem de uma tarefa curta. Para (2) e (3) o
+custo e maior e nao estimo aqui.
+
+**Risco de falsa analogia, nomeado:** C-020 nao colidiu por ser um caso generico de
+transcricao. Colidiu porque um parecer aberto **prescreve** o tipo e proibe troca-lo. Sem
+esse parecer, um executor honesto teria escolhido `resultado_computacional`, passado no gate,
+e ninguem teria medido nada. **Logo o achado pode ser raro por um motivo que nao tem nada a
+ver com a estrutura abstrata:** e raro haver parecer aberto amarrando a mao. A varredura
+proposta acima mede a colisao **potencial**; ela nao mede quantas vezes alguem escolheu o
+tipo pela guarda que ele evita, que e o defeito de verdade e que nenhum validador pega.
+
+## 8. Reproducao
+
+Ambiente: Node.js v26.7.0, Windows 11, repositorio em
+`C:\Users\guilh\projects\javascript\primos`. Sem benchmark: nenhum tempo e reivindicado nesta
+entrega, portanto nao ha denominador de parede a declarar.
+
+```
+node research/ferramentas/migrar.js prepare-claim --claim C-043 --tipo-enunciado estimativa --rigor R2 --originalidade nao_avaliada --modos evidencia_computacional
+node research/ferramentas/migrar.js prepare-claim --claim C-092 --tipo-enunciado intuicao --rigor R1 --originalidade nao_avaliada --modos evidencia_computacional
+node research/ferramentas/migrar.js prepare-claim --claim C-093 --tipo-enunciado identidade --rigor R2 --originalidade nao_avaliada --modos evidencia_computacional
+node research/ferramentas/migrar.js prepare-claim --claim C-094 --tipo-enunciado estimativa --rigor R2 --originalidade nao_avaliada --modos evidencia_computacional
+node research/ferramentas/migrar.js prepare-claim --claim C-112 --tipo-enunciado no_go --rigor R2 --originalidade nao_avaliada --modos demonstracao_formal,evidencia_computacional
+```
+
+`compare-claim` foi executado para os cinco e devolveu, para cada um,
+`{"ok": true, "phase": "preparada", "issues": []}`. A saida integral dos cinco esta em
+`outbox/tabelas/compare-claim.json`.
+
+O comando de C-020, executado e depois revertido pela metade, esta na secao 3.
+
+## research/tarefas/T-127/outbox/propostas.md
+
+---
+id: PROP-T-127
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-06
+atualizado_em: 2026-09-06
+decidido_por: agente-3
+decididas: 4
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+<!-- Um bloco por proposta:
+
+### tarefa: titulo curto
+- objetivo: uma frase falseavel
+- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)
+- classe: pesquisa | migracao | plataforma      (OBRIGATORIO durante congelamento)
+- papel: agente-cientifico | diretor | outro papel documentado (opcional)
+- lab: LAB-XXX                                   (opcional)
+- porque: o que no resultado atual pediu isto
+
+### oportunidade: titulo curto
+- tipo: pesquisa | defeito | registro
+- classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
+- porque: o ganho concreto, e o que se perde ao nao fazer
+-->
+
+### oportunidade: preparar C-020 e impossivel sem violar RC-C-020 achado 2, e a colisao esta medida
+- decidido_por: agente-3
+- tipo: defeito
+- classe: passivo-cientifico
+- porque: `prepare-claim` deriva `estado_epistemico` do simbolo do REGISTRY (medido: ✅ -> `confirmado_no_escopo`, 🟡 -> `apoiado_parcialmente`) e nao expoe flag para ele. Com `hipotese_experimental` — o tipo que `RC-C-020` achado 2 declara correto e proibe trocar — mais `confirmado_no_escopo` vindo do ✅, `validar.js` para com `hipotese confirmada no escopo exige R3 ou R4`. R3 e impossivel por medicao, nao por opiniao: `ENT-T-009` registra que o artefato nunca foi executado, e o manifesto de montagem de T-127 registra `np_cm_transition.cpp` e a saida `resultados_np_cm_transition_2026-05-15.md` como referencias nao resolvidas (zero ocorrencias sob `fontes-legadas/` em 2026-09-01). As duas saidas que passariam no gate sao as duas que o parecer nomeia como defeito: trocar o tipo, ou inflar o rigor. O menor conserto que o parecer prescreve — baixar o estado, mantendo o tipo — exige decidir que o `CONFIRMED` de C-020 esta errado, e isso e revisao cientifica do dono, nao transcricao. Sem isso, C-020 fica sem dossie indefinidamente e a diferenca REGISTRY/brain nunca fecha.
+
+### oportunidade: prepare-claim acrescenta linha em propriedade.md sem escrever a entrada de historico
+- decidido_por: agente-3
+- tipo: defeito
+- classe: residuo-de-conserto
+- porque: medido nesta rodada — antes de `prepare-claim`, o sha256 de `research/migracao/propriedade.md` no HEAD (`3aa7ad8aa3ffea08...`) batia com o digest da entrada 36 de `propriedade.log.md` (`3aa7ad8aa3ff`). Depois dos 6 `prepare-claim`, `validar.js` passou a emitir `[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico`. A ferramenta escreve o ledger e nao fecha o protocolo dele, entao todo executor que preparar claim deixa o mesmo aviso — e o executor nao pode consertar, porque `propriedade.log.md` fica fora da outbox do papel. As entradas 31 a 36 do historico foram todas escritas por `arquiteto`, nunca pelo executor.
+
+### oportunidade: um dossie escrito por prepare-claim nao tem como ser desfeito pela propria ferramenta
+- decidido_por: agente-3
+- tipo: defeito
+- classe: nao-classificada
+- porque: `migrar.js` expoe `prepare-claim|prepare-retraction|compare-claim|promote` e nenhuma porta de retirada. Quando a preparacao e feita e so entao se descobre que ela nao devia existir — o caso de C-020 nesta rodada, em que a colisao com `validar.js` so aparece depois do arquivo escrito —, desfazer exige apagar o diretorio a mao e editar `propriedade.md` a mao, os dois fora da outbox do executor. Nesta rodada a remocao do arquivo foi recusada pelo ambiente e o dossie orfao ficou em disco fazendo `validar.js` falhar. Uma porta `unprepare-claim --claim C-0XX` fecharia o ciclo pelo mesmo caminho que o abriu.
+
+### tarefa: derivar tipo, rigor e modo para C-044 e C-083 a partir dos artefatos que hoje faltam
+- decidido_por: agente-3
+- objetivo: localizar em disco `docs/CONJECTURA_REPULSAO_FORMAL.md` (C-083) e o artefato que sustenta as "4 Leis Termodinamicas Primorial" (C-044) e, com eles, derivar a classificacao que T-127 nao pode derivar; se nenhum dos dois existir, declarar por medicao que os dois claims nao tem evidencia localizavel.
+- morte: se a busca por caminho e por termo exato nao achar nenhum dos dois artefatos em `fontes-legadas/` nem no restante do repositorio, a tarefa nao produz classificacao — entrega o negativo com as consultas registradas e devolve os dois claims para decisao do dono.
+- classe: migracao
+- papel: agente-cientifico
+- porque: T-127 mediu que as duas celulas do REGISTRY declaram titulo e nada mais — C-044 nao cita caminho nenhum ("Framework completo"), C-083 cita um .md ausente do disco — e por isso `rigor` e `modo_sustentacao` nao sao derivaveis sem inventar. Os dois sao o resto da diferenca entre os 80 claims do REGISTRY e os dossies de `research/evidencias/brain/`.
+
+## Decisão de agente-3 em 2026-09-06
+
+- **criada** `T-160` — derivar tipo, rigor e modo para C-044 e C-083 a partir dos artefatos que hoje faltam
+- **encaminhada** 1 (preparar C-020 e impossivel sem violar RC-C-020 achado 2, e a colisao esta medida): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+- **encaminhada** 2 (prepare-claim acrescenta linha em propriedade.md sem escrever a entrada de historico): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 3 (um dossie escrito por prepare-claim nao tem como ser desfeito pela propria ferramenta): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+
+## research/tarefas/T-127/outbox/tabelas/classificacao-derivada.tsv
+
+claim	tipo_enunciado	rigor	originalidade	modos	preparar	fonte_da_derivacao
+C-020	hipotese_experimental	R2	nao_avaliada	evidencia_computacional	sim	RC-C-020 achado 2 (tipo) + celula REGISTRY 116 (governa = correlacao, nao causalidade) + ENT-T-009 (artefato nao executado)
+C-043	estimativa	R2	nao_avaliada	evidencia_computacional	sim	celula REGISTRY 166 declara literalmente "Rigor sustentado: R2"; RMSE 6,5e-4 e condicionalidade declaradas na propria celula
+C-044	-	-	nao_avaliada	-	nao	celula 167 declara so titulo e "Framework completo"; sem tipo, sem rigor, sem artefato (ref nao resolvida no manifesto de montagem)
+C-083	conjectura_matematica	-	nao_avaliada	-	nao	celula 132 da o tipo pela palavra "Conjectura", mas nao declara rigor nem natureza da evidencia; CONJECTURA_REPULSAO_FORMAL.md ausente do disco
+C-092	intuicao	R1	nao_avaliada	evidencia_computacional	sim	celula 208 + F-08 linha 70: "nao-falseavel ... ou rebaixar a R1"
+C-093	identidade	R2	nao_avaliada	evidencia_computacional	sim	P-012 secao 4 ("sete identidades analiticas"); teto "sub-R3" da linha 70; 7 scripts sem violacoes exclui R1
+C-094	estimativa	R2	nao_avaliada	evidencia_computacional	sim	celula 210: "fit empirico sem forma fechada -> lei de potencia empirica R2"
+C-112	no_go	R2	nao_avaliada	demonstracao_formal,evidencia_computacional	sim	celula 142 diz "(no_go)" e veta R3+; ENT-T-011 recomenda R2 explicitamente
+
+## research/tarefas/T-127/outbox/tabelas/compare-claim.json
+
+[
+{
+  "ok": true,
+  "claimId": "C-043",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-043/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-092",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-092/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-093",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-093/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-094",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-094/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-112",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-112/evidencia.md",
+  "issues": []
+}
+]
+
+## research/tarefas/T-127/eventos/000010-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-05T15:40:53.017Z
+atualizado_em: 2026-10-05T15:40:53.017Z
+id: 26676d6c-8387-4284-84a7-5e988252c06f
+evento_id: 26676d6c-8387-4284-84a7-5e988252c06f
+tarefa_id: T-127
+sequencia: 10
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-05T15:40:53.017Z
+hash_anterior: 8ead3bd1542406c623fa89701f03c8230b1c06270127848490e65dd46c8c402b
+hash: 7e183645d345548c17a967bf1b71e050a7bb53245b05578c9e615ecfd3b6abd4
+estado_anterior: bloqueada
+estado_destino: contexto_pendente
+motivo: diretor (agente-3) reescopa: a causa do bloqueio (RC-T-127 achado 1, C-083 dado como 'ausente do disco') nao depende de OP-576 para T-127. Conferido nesta rodada: RC-T-127 esta resolvida; 'git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md' devolve o arquivo com a secao 5 'Validacao Multiescala (Nivel de Rigor R3)'; a derivacao de rigor/modo para C-083 e C-044 a partir do historico git pertence a T-193 (origem OP-742, hoje bloqueada por OP-768), e T-160 falhou; preflight PASSOU (7142 documentos). ESCOPO DA REENTREGA: (1) os 5 dossies ja preparados (C-043, C-092, C-093, C-094, C-112) ficam como estao, com compare-claim reexecutado; (2) C-083 e C-044 continuam pendencias nomeadas, mas com o motivo correto: artefatos recuperaveis em 329f324e^, derivacao delegada a T-193 - remover 'ausente do disco'/'nenhum artefato existe em disco' de resultado.md e classificacao-derivada.tsv; (3) responder aos achados 2 (C-112 e secao 6 generalizando a ausencia), 3 (exclusoes omitem research/evidencias/externas/) e 4 (comando da secao 4 que nao devolve a linha provada) de RC-T-127; (4) C-020 segue pendente por OP-627, e o dossie orfao research/evidencias/brain/C-020/ (sem linha em propriedade.md, grep -c = 0) precisa ter destino declarado na entrega. A remontagem deve incluir RC-T-127, T-160/outbox/resultado.md, RC-T-160 e T-193/tarefa.md. Nao derivar campos de C-083/C-044 nesta tarefa.
+ator: agente-3
+---
+
+# Evento 000010 — tarefa.transicao
+
+## Motivo
+
+diretor (agente-3) reescopa: a causa do bloqueio (RC-T-127 achado 1, C-083 dado como 'ausente do disco') nao depende de OP-576 para T-127. Conferido nesta rodada: RC-T-127 esta resolvida; 'git show 329f324e^:legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md' devolve o arquivo com a secao 5 'Validacao Multiescala (Nivel de Rigor R3)'; a derivacao de rigor/modo para C-083 e C-044 a partir do historico git pertence a T-193 (origem OP-742, hoje bloqueada por OP-768), e T-160 falhou; preflight PASSOU (7142 documentos). ESCOPO DA REENTREGA: (1) os 5 dossies ja preparados (C-043, C-092, C-093, C-094, C-112) ficam como estao, com compare-claim reexecutado; (2) C-083 e C-044 continuam pendencias nomeadas, mas com o motivo correto: artefatos recuperaveis em 329f324e^, derivacao delegada a T-193 - remover 'ausente do disco'/'nenhum artefato existe em disco' de resultado.md e classificacao-derivada.tsv; (3) responder aos achados 2 (C-112 e secao 6 generalizando a ausencia), 3 (exclusoes omitem research/evidencias/externas/) e 4 (comando da secao 4 que nao devolve a linha provada) de RC-T-127; (4) C-020 segue pendente por OP-627, e o dossie orfao research/evidencias/brain/C-020/ (sem linha em propriedade.md, grep -c = 0) precisa ter destino declarado na entrega. A remontagem deve incluir RC-T-127, T-160/outbox/resultado.md, RC-T-160 e T-193/tarefa.md. Nao derivar campos de C-083/C-044 nesta tarefa.
+
+## research/evidencias/externas/AUD-REGISTRY-79-artefatos.md
+
+---
+id: AUD-REGISTRY-79
+tipo_documento: avaliacao.auditoria
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: obsidian/brain/REGISTRY.md
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
+---
+
+# AUD-REGISTRY-79 — a coluna Evidência dos 79 claims aponta para artefato?
+
+Varredura feita em 2026-08-12 a pedido do dono, fora do fluxo de tarefas. Origem: a entrega de
+`T-032` mediu que `C-020`, `C-043` e `C-097` não têm artefato regenerável e propôs medir os 79
+em vez de descobrir três por vez.
+
+## 1. Critério — e ele é da norma, não meu
+
+`AGENTS.md` §2.5, condição 1: artefato regenerável é **script + comando + saída**, prova formal
+completa, **ou fonte publicada**.
+
+A coluna Evidência do `REGISTRY.md` é uma célula de tabela e não comporta as três partes. O que
+ela pode carregar, e é o que esta varredura mede, é o **localizador**: um nome de arquivo, um
+caminho, ou uma fonte publicada. Sem localizador, a condição 1 não tem de onde partir.
+
+Medido: `lib/registry-parser.js` sobre `obsidian/brain/REGISTRY.md`, com índice de todos os
+arquivos do repositório para conferir existência em disco.
+
+## 2. O resultado
+
+| classe da coluna Evidência | claims | % |
+|---|--:|--:|
+| nomeia **script** (`.cpp`, `.py`, `.js`, `.cu`, `.exe`…) | 48 | 61% |
+| nomeia **documento** (`.md`) | 4 | 5% |
+| cita **fonte publicada** | **0** | **0%** |
+| **prosa, sem localizador algum** | **27** | **34%** |
+
+**Um em cada três claims não aponta para lugar nenhum.**
+
+Os quatro que nomeiam documento: `C-001`, `C-108`, `C-083`, `C-084`.
+
+**Zero fontes publicadas na coluna de evidência** — apesar de `C-017` citar LMFDB e `C-095`/
+`C-098` citarem OEIS A000088 no **enunciado**. A fonte publicada aparece no que o claim
+*afirma*, nunca no que o sustenta.
+
+### 2.1 Distribuição por fronteira
+
+| fronteira | sem localizador | total |
+|---|--:|--:|
+| F-03 | 2 | 2 |
+| F-06 | 2 | 2 |
+| F-01 | 3 | 4 |
+| F-02 | 8 | 13 |
+| F-05 | 3 | 7 |
+| F-04 | 3 | 8 |
+| F-07 | 3 | 8 |
+| O-01 | 1 | 4 |
+| F-08 | 1 | 10 |
+| F-09 | 1 | 21 |
+
+`F-03` e `F-06` estão **inteiras** sem localizador. `F-02` — curvas elípticas, a fronteira
+declarada "MADURA" com preprint pronto — tem 8 de 13.
+
+## 3. Artefato nomeado que NÃO existe em disco
+
+Oito nomes citados, conferidos contra o índice do repositório inteiro e depois por busca de
+radical sob qualquer extensão.
+
+**Sete radicais não existem em lugar nenhum**, afetando **6 claims**:
+
+| claim | arquivo citado que não existe |
+|---|---|
+| `C-095` | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py` |
+| `C-096` | `test_srg.py` |
+| `C-097` | `algebraic_hierarchy.py` |
+| `C-098` | `find_cubic_threshold.py`, `verify_fast.py` |
+| `C-099` | `verify_fast.py` |
+| `C-031` | `moeda.exe` |
+
+**Dois resolvem sob outra extensão, e são defeito de citação, não ausência de artefato:**
+
+- `C-030` cita `test_simpson.exe`; existe `obsidian/brain/codigo/pesquisas/ponte_mat_cs/codigo/test_simpson.cpp`;
+- `C-065` cita `v58_kangaroo_glv.c`; existe `.cu` em três caminhos.
+
+> **§3 e §3.1 estão corrigidos pela §7. Leia a errata antes de usar estes números.**
+
+### 3.1 O achado mais concentrado
+
+**`C-095`, `C-096`, `C-097`, `C-098` e `C-099` são cinco claims consecutivos de `F-09`, todos
+`CONFIRMED`, e os cinco nomeiam scripts Python que não existem no repositório.**
+
+`F-09` é a fronteira com melhor higiene aparente na §2.1 — 1 de 21 sem localizador. A varredura
+por nome mostra que a aparência vinha de nomear arquivo, não de o arquivo existir. **Nomear é
+mais fácil de auditar do que existir, e por isso engana melhor.**
+
+`C-097` é uma das três entidades com parecer bloqueante aberto. `T-032` concluiu, sem olhar o
+disco, que o registro não bastava; a varredura acrescenta que o arquivo citado **também não
+está lá**.
+
+## 4. Nove claims sem dossiê em `propriedade.md`
+
+`C-012`, `C-013`, `C-020`, `C-043`, `C-044`, `C-083`, `C-092`, `C-093`, `C-094`.
+
+Isto **não** é defeito por si: ausência do manifesto significa entidade legada, e `OP-025`
+decidiu que isso é resolução, não falha. Vale registrado porque `C-012` e `C-013` são os dois
+que o `REGISTRY` declara retratados na prosa e confirmados na tabela — a contradição de
+`AUD-ZETA23` — e nenhum dos dois tem dossiê onde a retratação pudesse ser anotada.
+
+## 5. Limite do que esta varredura afirma
+
+**Mede o registro, não a pesquisa.** Um claim sem localizador pode ter sido produzido por
+trabalho impecável cujo script está no disco com outro nome. O que esta auditoria estabelece é
+que **o registro não permite chegar até ele** — e a condição 1 da barra é sobre poder chegar.
+
+**A separação entre prosa que mede e prosa vazia não é decidível por máquina.** Tentei: um
+recorte automático por presença de dígito ou referência classifica 21 dos 27 como "mede algo".
+O recorte é ruim e não o uso como resultado — `C-020` cai em "mede" porque *"3 frentes
+unificadas"* contém um `3`, e `C-050` porque *"Artigo 799 linhas"* conta linhas do artigo, não
+observações. Fica o número bruto: **27 sem localizador**, sem subdivisão que eu consiga
+defender.
+
+**Não reexecutei nada.** Existência em disco foi conferida por nome e radical; não abri os 48
+scripts nem verifiquei se produzem o que o claim afirma. Um arquivo existir não é o artefato
+regenerar.
+
+## 6. O que isto não muda
+
+**Nenhum claim é reclassificado por esta auditoria.** Ela mede uma propriedade do registro, e
+promover ou retratar passa pela barra de `AGENTS.md` §2.5 com as quatro condições. O que ela
+produz é o tamanho do passivo: **27 sem localizador, 6 com artefato citado e ausente**, contra
+79 claims dos quais 72 estão marcados `CONFIRMED`.
+
+---
+
+## 7. Errata — 2026-08-12, após busca no git a pedido do dono
+
+### Errata 1 — os cinco de `F-09` NÃO estão sem artefato; classifiquei por primeira ocorrência
+
+Minha varredura registrava a classe de cada claim pelo **primeiro** localizador que casava, e
+depois reportava o script ausente como se o claim não tivesse artefato. Errado: **os cinco
+citam um segundo localizador, e ele existe.**
+
+| claim | script citado | segundo localizador | existe? |
+|---|---|---|---|
+| `C-095` | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py` | `TEOREMA_COMPLETUDE.md` §3 | **sim** |
+| `C-096` | `test_srg.py` | `TEOREMA_COMPLETUDE.md` §8 | **sim** |
+| `C-097` | `algebraic_hierarchy.py` | `TEOREMA_COMPLETUDE.md` §6, §8 | **sim** |
+| `C-098` | `find_cubic_threshold.py`, `verify_fast.py` | `TEOREMA_COMPLETUDE.md` §7 | **sim** |
+| `C-099` | `verify_fast.py`, e **`geng`** (ferramenta publicada, nauty) | `TEOREMA_COMPLETUDE.md` §7 | **sim** |
+
+`obsidian/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md` tem 418 linhas, com
+definições, quatro lemas, teorema principal com seção `### Prova`, contraexemplo para $n=9$ e
+corolários. Não é nota solta.
+
+**O que sobrevive, e é mais preciso que o que eu tinha escrito:** falta a perna
+**computacional**, não o artefato inteiro. E a distinção decide caso a caso:
+
+- `C-095`, `C-098` e `C-099` afirmam **contagens exaustivas** — 12.346 grafos e 76.208.835
+  pares; 12.005.168 grafos; 1.018.997.864 grafos em 84 min. Um teorema em `.md` **não
+  regenera uma contagem**. Para esses três, o documento não substitui o script, e a condição 1
+  continua sem de onde partir;
+- `C-096` e `C-097` afirmam **fatos estruturais** — FWL distingue Rook de Shrikhande;
+  equivalência algébrica mais barreira espectral. Isso é o tipo de coisa que uma prova
+  estabelece, e o documento citado pode carregá-la. Conferir exige ler §6 e §8, e é revisão de
+  mérito, não desta auditoria.
+
+### Errata 2 — `C-031` tem artefato; a citação é que está mangled
+
+`moeda.exe` não existe, mas `obsidian/brain/codigo/pesquisas/ponte_mat_cs/codigo/dois_lados_moeda.cpp`
+existe, com 12 KB e data de 15/mai — a mesma data do claim. É o terceiro caso de defeito de
+citação com artefato presente, junto de `C-030` (`test_simpson.exe` → `.cpp`) e `C-065`
+(`v58_kangaroo_glv.c` → `.cu`).
+
+**Contagem corrigida: 3 defeitos de citação, e não 2.**
+
+### Errata 3 — "não existe em lugar nenhum" era forte demais
+
+Busquei os sete radicais em todo o histórico do git (`--all --diff-filter=ADR`): seis não
+aparecem em commit algum. Mas **o repositório tem 54 commits e o primeiro é de 2026-07-14**,
+*"Commit inicial: baseline versionado"* — e os claims de `F-09` são de 30/mai.
+
+Então a leitura correta é **"ausente do repositório desde que ele passou a ser versionado"**, e
+não *"nunca existiu"*. Os scripts podem ter existido em maio e se perdido antes de 14/jul. O
+git não distingue os dois casos, e eu não devia ter escrito a versão forte.
+
+### O que a errata não muda
+
+Os números da §2 ficam de pé: **27 de 79 sem localizador algum** e **0 citando fonte
+publicada** na coluna de evidência. Nenhum desses 27 tem segundo localizador escondido, porque
+a classe `PROSA` é definida por ausência de qualquer casamento — o defeito de primeira
+ocorrência só afetava quem já tinha um.
+
+E o achado de forma continua valendo, agora melhor fundamentado: `F-09` parecia a fronteira
+mais bem documentada (1 de 21 sem localizador) e é a que tem cinco scripts ausentes. **Nomear
+é mais fácil de auditar do que existir** — e, como esta errata mostra, contar localizadores é
+mais fácil do que conferir cada um deles.
+
+## research/evidencias/externas/MED-C093-omega-central-2ln2.md
+
+---
+id: MED-C093-omega-central-2ln2
+tipo_documento: avaliacao.auditoria
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: OP-119
+alvo_entidade: C-093
+fonte_avaliada: obsidian/labs_archive/relacao_primo_quadrado_avancado/22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md (seção 3.2)
+origem: adendo externo Discovery Harness 2026-08-16 (claim_c093.py); regeneracao local independente
+ator: arquiteto
+tipo_enunciado: medicao
+estado_epistemico: confirmado_no_escopo
+rigor: R1
+originalidade: reconstrucao_independente
+modo_sustentacao:
+  - evidencia_computacional
+  - argumento_teorico
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Medição — `Ω(C(2n,n))/π(n)` até `n = 10⁸`: a metade assintótica da Rota 22 é falsa
+
+A **Rota 22** enuncia e "demonstra" (`Q.E.D.` na seção 3.2)
+
+    lim Ω(C(2n,n)) / π(n) = 3/2
+
+O item **7** do próprio `C-093` — o claim que a Rota 22 sustenta — enuncia a **mesma**
+grandeza como `2·ln2·π(n)`. `2·ln2 = 1,386294…`, e `3/2 = 1,5`. A contradição não veio de
+fora: ela já estava escrita em dois documentos do projeto.
+
+Esta medição decide qual dos dois vale. **É `2·ln2`.**
+
+## 1. A contradição já estava dentro do projeto
+
+| documento | o que diz sobre a mesma grandeza |
+|---|---|
+| `22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md`, §2 e §3.2 | `lim = 3/2`, com `Q.E.D.` |
+| `propostas_arquivadas/P-012_.../PROPOSTA.md`, item 7 de `C-093` | *"escala **exatamente** como `2 ln 2 · π(n)`"* |
+| `obsidian/brain/REGISTRY.md` linha 208 (auditoria P-012) | *"7 ~ `2·ln2·π(n)`"* |
+
+Dois números incompatíveis para uma única quantidade, ambos em superfície canônica ou
+adjacente, nenhum com nota de divergência. Nenhuma varredura anterior cruzou os dois — a
+auditoria de atribuição da P-012 olhou **origem** (Kummer 1852 / Legendre), não **valor**.
+
+## 2. Método, e por que ele é exato
+
+Nada de simulação. Identidade de Legendre, exata para todo `p`:
+
+    v_p(C(2n,n)) = ( 2·s_p(n) − s_p(2n) ) / (p−1)
+
+onde `s_p(x)` é a soma dos dígitos de `x` na base `p`. Somando sobre `p ≤ 2n` (acima disso a
+valoração é 0) sai `Ω(C(2n,n))` **sem aritmética de precisão arbitrária** — nunca se
+constrói o binomial, que em `n = 10⁸` tem ~6·10⁷ dígitos.
+
+Essa é a **parte exata** da Rota 22 (seção 3.1), e ela está correta. Não é o que está em
+disputa.
+
+**Cross-check por mecanismo distinto, na mesma execução:** `v_p` recomputada como o número
+de *carries* ao somar `n + n` na base `p` (Teorema de Kummer, 1852) — laço diferente,
+sem divisão por `p−1`. O programa compara os dois totais linha a linha e **aborta** em
+qualquer divergência. Zero divergências nos 6 pontos da escada.
+
+## 3. A medição
+
+Escada `n = 10³ … 10⁸`; `2,2 s` no total.
+
+| `n` | `Ω(C(2n,n))` | `Ω/π(n)` medido | modelo **2ln2** | modelo **3/2** | erro 2ln2 | erro 3/2 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10³ | 217 | 1,2917 | 1,2732 | 1,3869 | 0,018 | 0,095 |
+| 10⁴ | 1 563 | 1,2718 | 1,2545 | 1,3682 | 0,017 | 0,096 |
+| 10⁵ | 12 271 | 1,2793 | 1,2702 | 1,3839 | 0,009 | 0,105 |
+| 10⁶ | 101 545 | 1,2936 | 1,2864 | 1,4001 | 0,007 | 0,107 |
+| 10⁷ | 867 823 | 1,3058 | 1,2991 | 1,4128 | 0,007 | 0,107 |
+| 10⁸ | 7 579 835 | 1,3156 | 1,3095 | 1,4232 | 0,006 | 0,108 |
+
+Os "modelos" são a **mesma fórmula da Rota 22 avaliada em `n` finito**, trocando só o termo
+em disputa; o termo de primos pequenos (`p ≤ √(2n)`) entra **idêntico** nos dois, para não
+favorecer nenhum:
+
+    modelo_2ln2 = π(2n)/π(n) − 1 + (2ln2 − 1) + π(√2n)/π(n)
+    modelo_3/2  = π(2n)/π(n) − 0,5           + π(√2n)/π(n)
+
+O erro do modelo `2ln2` **cai** (0,018 → 0,006) e o do `3/2` **cresce** (0,095 → 0,108). Não
+é questão de convergência lenta: um modelo está convergindo para a medição e o outro está se
+afastando dela.
+
+> Cuidado ao ler a coluna `Ω/π(n)` sozinha: em `n = 10⁸` ela vale 1,3156, longe de 1,3863
+> **e** de 1,5, porque `π(2n)/π(n) = 1,9229` ainda não é 2. A convergência é logarítmica. O
+> discriminante é a comparação com o modelo, não o valor bruto.
+
+## 4. O passo defeituoso, medido diretamente
+
+Rota 22, §3.2, região 2, primos `p ∈ (√(2n), n]`:
+
+> *"a valoração `v_p = 1` se e somente se o resto `n mod p ≥ p/2`. **Sob hipótese de
+> distribuição uniforme de resíduos, a probabilidade é de 1/2**, contribuindo com
+> `½(π(n) − π(√2n))` primos."*
+
+O "se e somente se" está certo. A **probabilidade 1/2 não**. A hipótese de uniformidade é
+declarada e nunca testada — e é falsa. Medindo a fração diretamente:
+
+| `n` | `#{p ∈ (√2n, n] : n mod p ≥ p/2} / π(n)` |
+|---:|---:|
+| 10³ | 0,3690 |
+| 10⁴ | 0,3881 |
+| 10⁵ | 0,3921 |
+| 10⁶ | 0,3930 |
+| 10⁷ | 0,3928 |
+| 10⁸ | 0,3923 |
+
+Estável em ~0,392 por quatro décadas. **Não é 0,5.** Não há décadas em que tenha sido 0,5.
+
+## 5. Por que o valor é `2ln2 − 1`, e não 1/2
+
+`{n/p}` não é uniforme sobre os primos `p ≤ n`: para `p` pequeno `n/p` é grande, e a massa de
+primos se concentra nos `p` grandes, onde `n/p` é pequeno. Particionando por `m = ⌊n/p⌋`:
+
+    {n/p} ≥ 1/2  ⟺  n/p ≥ m + 1/2  ⟺  p ≤ n/(m + ½)
+
+logo os `p` bons de cada faixa são `p ∈ ( n/(m+1), n/(m+½) ]`, e a contagem é
+
+    π(n)·Σ_{m≥1} [ 1/(m+½) − 1/(m+1) ]  =  π(n)·[ (ψ(1) − ψ(½)) − 1 ]  =  π(n)·(2ln2 − 1)
+
+com `2ln2 − 1 = 0,386294…`. A medição dá 0,392 e desce lentamente — o resíduo é a correção
+logarítmica de `π(n/c) ~ n/(c·ln(n/c))`, que infla as faixas de `m` grande.
+
+Substituindo na conta da Rota 22:
+
+    Ω ≈ (π(2n) − π(n)) + (2ln2 − 1)·π(n)  ~  π(n)·(1 + 2ln2 − 1)  =  2ln2·π(n)
+
+O `1/2` incorreto é exatamente o que transforma `2ln2` em `3/2`: `1 + 0,5 = 1,5`.
+
+## 6. O que cai e o que fica de pé
+
+**Cai:** a metade assintótica da Rota 22 — o `lim = 3/2` do enunciado, o `Q.E.D.` da §3.2, e
+a §4 (*"a razão empírica converge estavelmente para o limite teórico de 1,5"*). A §4 declara
+convergência para 1,5 sobre dados que, nas escalas alcançáveis, valem 1,27–1,32.
+
+**Fica de pé:**
+
+- a identidade exata `Ω = Σ_p (2s_p(n) − s_p(2n))/(p−1)` (§3.1) — verificada por dois
+  mecanismos independentes até `n = 10⁸`, zero divergências;
+- o item 7 de `C-093` como está escrito na `P-012` e no `REGISTRY` (`2·ln2·π(n)`) — a
+  medição o **sustenta**;
+- a atribuição já registrada: a identidade é Legendre/Kummer [Teorema conhecido].
+
+**Não decidido aqui:** se o valor `2ln2` é achado do projeto ou literatura conhecida. A
+grandeza `Ω(C(2n,n))` é estudada; a atribuição do item 7 precisa da mesma varredura de
+precedência que `OP-105`/`OP-106` fizeram para `C-081`. Fica para a tarefa derivada.
+
+## 7. Regeneração
+
+    gcc -O2 -o omega_central research/evidencias/omega-central-binomial.c -lm
+    ./omega_central 100000000
+
+2,2 s, ~200 MB de crivo. Saída CSV com as colunas das tabelas §3 e §4. Divergência entre os
+dois caminhos aborta com `rc=1`.
+
+## research/evidencias/externas/PREC-C093-item7-xylouris-2007.md
+
+---
+id: PREC-C093-item7-xylouris-2007
+tipo_documento: avaliacao.auditoria
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: OP-119
+alvo_entidade: C-093
+escopo_do_alvo: item 7 de C-093, e dentro dele as duas metades do enunciado. Esta entidade nao se pronuncia sobre C-093 como claim, nem sobre os itens 1-6, nem sobre a Rota 22
+fonte_avaliada: arXiv:0709.4676 (Xylouris, 2007), Teorema 2 — PDF sha256 7116221a689c32756064db60edc03514249b32b3c054b467bbd4903dd1245495
+origem: T-079; procedencia decidida em T-059; fonte externa congelada em XYL-0709-4676-extrato (T-079)
+ator: agente-3
+tipo_enunciado: afirmacao_precedencia
+estado_epistemico: apoiado
+rigor: R1
+originalidade: conhecida
+originalidade_objeto: a metade assintotica do item 7 de C-093 (lim Omega(C(2n,n))/pi(n) = 2ln2). O campo NAO classifica esta entidade, NAO classifica C-093 como claim e NAO classifica os itens 1-6
+modo_sustentacao:
+  - referencia_primaria
+  - referencia_secundaria
+  - argumento_teorico
+  - evidencia_computacional
+relacoes:
+  cita:
+    - research/tarefas/T-079/bundle/arquivos/research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md
+    - research/tarefas/T-079/bundle/arquivos/research/tarefas/T-059/outbox/resultado.md
+    - research/tarefas/T-079/bundle/arquivos/research/tarefas/T-054/outbox/resultado.md
+    - research/tarefas/T-079/bundle/arquivos/legacy/brain/REGISTRY.md
+    - research/tarefas/T-079/bundle/arquivos/legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md
+  deriva_de:
+    - research/tarefas/T-079/bundle/arquivos/research/tarefas/T-059/outbox/resultado.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Procedência — o item 7 de `C-093` é teorema conhecido nas suas duas metades
+
+Esta entidade é o **par de procedência** de `research/evidencias/externas/MED-C093-omega-central-2ln2.md`.
+Aquela decidiu o **valor** do item 7 (`2·ln2`, e não `3/2`) e deixou a procedência
+explicitamente em aberto. Verbatim, `MED-C093-omega-central-2ln2.md` §6:
+
+> **Não decidido aqui:** se o valor `2ln2` é achado do projeto ou literatura conhecida. A
+> grandeza `Ω(C(2n,n))` é estudada; a atribuição do item 7 precisa da mesma varredura de
+> precedência que `OP-105`/`OP-106` fizeram para `C-081`. Fica para a tarefa derivada.
+
+Esta entidade registra o que a tarefa derivada encontrou. Ela **transcreve** uma decisão já
+tomada em `T-059`; não a redecide.
+
+## 1. O enunciado-alvo
+
+`P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md` linha 62, verbatim
+(`research/tarefas/T-079/bundle/arquivos/legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md:62`):
+
+>   7. **Soma de Valorações Centrais:** A soma de valorações acumuladas no centro escala exatamente como $2\ln 2 \cdot \pi(n)$ no limite.
+
+O item 7 **não é um enunciado, são dois**, e a separação é de `T-054` §6.1, não desta
+entidade.
+
+| metade do item 7 | procedência | onde foi decidida |
+|---|---|---|
+| a identidade exata `Ω(C(2n,n)) = Σ_{p≤2n} (2s_p(n) − s_p(2n))/(p−1)` | **conhecida** — Legendre aplicado duas vezes | `T-054` §6.1 |
+| a assintótica `lim Ω(C(2n,n))/π(n) = 2ln2` | **conhecida** — Xylouris (2007) Teorema 2, mais a ponte `ω → Ω` | `T-059` §2 e §3 |
+
+### 1.1 A metade identidade — `T-054` §6.1
+
+Verbatim, `research/tarefas/T-079/bundle/arquivos/research/tarefas/T-054/outbox/resultado.md:308`:
+
+> - **(a) a identidade exata** `Ω(C(2n,n)) = Σ_{p≤2n} (2s_p(n) − s_p(2n))/(p−1)`. Isto é
+>   **Legendre aplicado duas vezes** — a própria Rota 22 §3.1 e a Rota 24 linha 200 assim a
+>   derivam, e o `REGISTRY` linha 208 já rotula os itens 3–4 como "Legendre [conhecidos]". A
+>   identidade do item 7 é o **mesmo teorema conhecido** dos itens 3–4, num ponto particular
+>   (`k = n`). Ela não é candidata a originalidade, e isso eu decido pelo bundle;
+
+E, logo abaixo (`:313`), o que ficou aberto e que esta entidade fecha:
+
+> - **(b) a assintótica** `lim = 2ln2`. **Esta**, e só esta, é o que resta como candidata.
+
+## 2. A metade assintótica — a fonte, e a cadeia de custódia dela
+
+### 2.1 A fonte, citável sem este bundle
+
+| campo | valor |
+|---|---|
+| artigo | Triantafyllos Xylouris, *Binomial Coefficients and the Distribution of the Primes* |
+| identificador | arXiv:0709.4676 [math.NT], v1 |
+| submetido em | 28 de setembro de 2007 |
+| URL baixada | `https://arxiv.org/pdf/0709.4676` |
+| data do download | 2026-08-20 (`curl -sS -A "Mozilla/5.0"`, HTTP 200) |
+| bytes do PDF | 184.671 |
+| **sha256 do PDF** | `7116221a689c32756064db60edc03514249b32b3c054b467bbd4903dd1245495` |
+| extração | `pdftotext -raw -enc UTF-8` (poppler) |
+| bytes do texto extraído | 26.649 |
+| licença declarada pelo arXiv | `assumed-1991-2003` |
+
+Comandos que produziram a cadeia, verbatim do extrato:
+
+    curl -sS -A "Mozilla/5.0" -o xyl.pdf https://arxiv.org/pdf/0709.4676
+    sha256sum xyl.pdf
+    pdftotext -raw -enc UTF-8 xyl.pdf xyl.txt
+
+**Estes seis campos são o ponto.** Quem ler esta entidade fora de `research/tarefas/T-079/`
+baixa a mesma URL, computa o mesmo digest, roda a mesma extração e reencontra os trechos da
+§2.2 pelos números de linha. Nenhum passo depende do bundle. Essa reprodutibilidade é o que
+`OP-265` mediu como ausente em `T-059`, e é a razão de esta seção existir.
+
+**O PDF integral não está no repositório, e isso é decisão de licença, não descuido.**
+`assumed-1991-2003` autoriza o arXiv a distribuir e não autoriza terceiro a redistribuir;
+copiar os 26.649 caracteres do texto extraído seria redistribuição integral. O PDF está
+declarado na tabela de Exclusões do manifesto de montagem de `T-079`, com o motivo e com o
+sha256 acima.
+
+### 2.2 O que a fonte diz, verbatim
+
+Os blocos abaixo são copiados de
+`research/tarefas/T-079/bundle/arquivos/research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md`
+§3, que por sua vez os copiou mecanicamente de `xyl.txt` com o número de linha da extração à
+esquerda. Os artefatos do `pdftotext -raw` — fórmula quebrada em várias linhas, `Erd¨`
+seguido de `os` na linha seguinte, ligadura `ﬃ` — são do extrator e estão preservados:
+reflow é reescrita, e reescrita não é verbatim.
+
+**O enunciado do Teorema 2 — linhas 465-478 da extração:**
+
+```
+ 465| Theorem 2 (Erd¨
+ 466| os, [Erd79]) Let m, n ∈ N, n ≥ m. We have:
+ 467| (10) ω
+ 468| nk
+ 469| mk
+ 470| = log
+ 471| nn
+ 472| mm(n − m)n−m
+ 473| k
+ 474| log k
+ 475| + o
+ 476| k
+ 477| log k
+ 478| for k −→ ∞.
+```
+
+Com `n = 2`, `m = 1` o coeficiente é `log(2²/(1¹·1¹)) = 2 log 2`, e `C(2k,k)` é o binomial
+central.
+
+**O caso `m=1, n=2` é nomeado pelo próprio artigo, com a constante escrita por extenso —
+linhas 451-464:**
+
+```
+ 451| Before we proceed with the proof, note the interesting fact that it is com-
+ 452| paratively diﬃcult to show that ω((2n)!) = 2n
+ 453| log 2n
+ 454| + o( n
+ 455| log n
+ 456| ) (Prime Number
+ 457| Theorem), but much easier to show e.g. ω((2n)!
+ 458| n!n!
+ 459| ) = 2 log 2 n
+ 460| log n
+ 461| + o( n
+ 462| log n
+ 463| ) (The-
+ 464| orem 2).
+```
+
+**O artigo escreve a demonstração — linhas 445-450:**
+
+```
+ 445| A proof for this fact can be easily obtained if one looks at Erd¨
+ 446| os’ proof for a
+ 447| weaker statement given in [Erd73, p. 53]. Since Erd¨
+ 448| os didn’t explicitly write
+ 449| down a proof for (9), we do it (we formulate the Theorem just for the case in
+ 450| which we are interested).
+```
+
+**A função do enunciado é `ω` — primos distintos, definida no resumo, linhas 9-11:**
+
+```
+   9| Let ω(l) =
+  10| p|l
+  11| 1 and m, n ∈ N, n ≥ m. We calculate a formula
+```
+
+**As duas referências de Erdős, na seção de referências — linhas 1580-1589:**
+
+```
+1580| [Erd73] Erd¨
+1581| os P., ¨
+1582| Uber die Anzahl der Primfaktoren von n
+1583| k
+1584| , Arch. Math. 24,
+1585| 1973, pp. 53-54
+1586| [Erd79] Erd¨
+1587| os P., Some unconventional problems in number theory, Acta Math.
+1588| Acad. Sc. Hung., t. 33, 1979, p. 71-80 (the theorem referred to in the text is on page
+1589| 77 bottom)
+```
+
+**O que isto estabelece:** existe documento público datado de 28/set/2007 que **enuncia** a
+assintótica e **escreve a demonstração** dela. Para a pergunta de procedência — *é publicado
+ou é candidato a originalidade?* — isso é suficiente: precedência exige um enunciado público
+anterior, não exige alcançar o ancestral mais fundo.
+
+## 3. A ponte `ω → Ω`, e por que ela é necessária
+
+**Sem esta seção a citação da §2 não alcança o item 7, e ler "coberto por Xylouris" sozinho
+seria erro de leitura.** O Teorema 2 é enunciado para `ω`, que conta primos **distintos** (o
+próprio resumo o define assim, linha 9 da extração). O item 7 fala de `Ω`, que conta primos
+**com multiplicidade**. São grandezas diferentes, e fechar a lacuna entre elas é trabalho de
+`T-059` §3 — não do artigo, e não desta entidade.
+
+A ponte, na forma que fecha a lacuna:
+
+    Ω(C(2n,n)) − ω(C(2n,n)) = O(√n / log n)
+
+### 3.1 De onde ela sai
+
+Por Kummer (1852), `v_p(C(2n,n))` é o número de carries ao somar `n + n` na base `p`. Daí o
+lema, verbatim de
+`research/tarefas/T-079/bundle/arquivos/research/tarefas/T-059/outbox/resultado.md:134`:
+
+> **Lema.** `p^{v_p(C(2n,n))} ≤ 2n` para todo primo `p`. Em particular,
+> `v_p ≥ 2 ⟹ p² ≤ 2n ⟹ p ≤ √(2n)`.
+
+A diferença é exatamente a soma dos excessos de valoração (mesmo arquivo, `:144`):
+
+    Ω(C(2n,n)) − ω(C(2n,n)) = Σ_{p ≤ 2n, v_p ≥ 1} (v_p − 1)
+
+Pelo Lema todo termo não nulo tem `p ≤ √(2n)`; majorando `v_p ≤ log_p(2n)` e usando
+`Σ_{p ≤ x} 1/ln p ~ x/ln²x` (TNP com somação parcial) sai a cota, e daí (mesmo arquivo,
+`:155`):
+
+> **Portanto `Ω − ω = O(√n/log n) = o(n/log n)`**, e mais fortemente
+> `(Ω − ω)/π(n) = O(1/√n) → 0`.
+
+Como `Ω ≥ ω` sempre e a diferença é `o(n/log n)`, os dois enunciados são **equivalentes
+nesta precisão**: não sobra lacuna técnica entre a citação e o item 7. Somando ao Teorema 2 e
+usando `π(n) = n/log n + O(n/log²n)`, o resultado é `lim Ω(C(2n,n))/π(n) = 2 ln 2`, que é
+literalmente o item 7.
+
+### 3.2 A ponte foi medida, não só derivada
+
+`T-059` §3.3 mediu os dois lados em seis pontos até `n = 10⁸`, com programa que confere
+tabela conhecida **antes** de imprimir medição (`π(10⁶)`, `π(10⁷)`, `π(10⁸)` contra valor
+tabelado; OEIS A023816 nos 16 primeiros termos) e que aborta com `rc=1` se qualquer
+verificação falhar ou se Legendre e Kummer divergirem em qualquer primo.
+
+| `n` | `Ω(C(2n,n))` | `ω(C(2n,n))` | `Ω − ω` | `π(n)` | `(Ω−ω)/π(n)` |
+|---:|---:|---:|---:|---:|---:|
+| 10³ | 217 | 208 | 9 | 168 | 5,357·10⁻² |
+| 10⁴ | 1 563 | 1 539 | 24 | 1 229 | 1,953·10⁻² |
+| 10⁵ | 12 271 | 12 223 | 48 | 9 592 | 5,004·10⁻³ |
+| 10⁶ | 101 545 | 101 456 | 89 | 78 498 | 1,134·10⁻³ |
+| 10⁷ | 867 823 | 867 587 | 236 | 664 579 | 3,551·10⁻⁴ |
+| 10⁸ | 7 579 835 | 7 579 254 | 581 | 5 761 455 | 1,008·10⁻⁴ |
+
+Fonte de todos os números: `omega_vs_bigomega.c`, comando
+`gcc -O2 -o omega_vs_bigomega omega_vs_bigomega.c -lm && ./omega_vs_bigomega 100000000`,
+1,284 s, registrado em `T-059` §3.3 e §10. `Ω`, `ω`, `Ω − ω` e `π(n)` são **contagens
+absolutas**; `(Ω−ω)/π(n)` é **razão adimensional**, recomputável das outras colunas com os
+mesmos algarismos. A coluna `Ω` reproduz exatamente os seis valores da tabela §3 de
+`MED-C093-omega-central-2ln2.md`, por programa diferente.
+
+`(Ω−ω)/π(n)` cai **2,7 ordens de magnitude** no intervalo medido. A ponte é folgada por um
+fator `√n`: o erro que ela introduz é de ordem `√n/log n` e o termo principal é de ordem
+`n/log n`.
+
+## 4. A atribuição a Erdős — o que se pode afirmar hoje
+
+**A forma correta da anotação, e ela anda sempre junto da atribuição:**
+
+> **atribuído a Erdős ([Erd79]) por Xylouris (2007); fonte primária não verificada**
+
+O que está estabelecido é **precedência** — documento público de 2007 com enunciado e
+demonstração escrita. O que **não** está estabelecido é **autoria**. A cadeia tem três elos e
+só o terceiro foi lido:
+
+| elo | documento | lido? |
+|---|---|---|
+| 1 | Erdős, *Über die Anzahl der Primfaktoren von (n k)*, Arch. Math. **24** (1973), 53–54 | **não** |
+| 2 | Erdős, *Some unconventional problems in number theory*, Acta Math. Acad. Sci. Hungar. **33** (1979), 71–80, teorema na p. 77 | **não** |
+| 3 | Xylouris, arXiv:0709.4676 (2007), Teorema 2 | **sim** — pelo montador de `T-079`, congelado no extrato com sha256 |
+
+**Ninguém nesta cadeia leu os artigos de Erdős** — nem `T-059`, nem o montador de `T-079`,
+nem o executor desta tarefa. O que existe é a citação de terceiro nomeada que a §2.2
+congela.
+
+**`T-080` foi criada exatamente para fechar esta pergunta:** obter e ler as duas fontes
+primárias de Erdős, ou registrar o negativo com rastro. Esta entidade é o que se pode
+afirmar **hoje**; ela não fecha a questão de autoria, e "teorema de Erdős" liso — com ou sem
+ano — não é leitura autorizada por ela.
+
+## 5. O portão de precedência interno
+
+Rodado em 2026-08-20 na raiz do repositório pelo montador de `T-079`, sobre os três
+livros-razão, com regex de distância cobrindo `2 ln 2` em qualquer grafia, `1,386`,
+`Xylouris`, `0709.4676` e `Erdos` com as três acentuações. Saída completa, duas linhas:
+
+    legacy/brain/REGISTRY.md:208:2·ln2
+    legacy/brain/REGISTRY.md:210:Erdős
+
+| livro-razão | ocorrências |
+|---|--:|
+| `legacy/brain/REGISTRY.md` | 2 (linhas 208 e 210) |
+| `legacy/brain/.research/RETRACTIONS.md` | 0 |
+| `legacy/brain/.research/STATE.md` | 0 |
+
+A linha 208 é a linha do próprio `C-093`. A linha 210 é `C-100` (limite espectral da
+coprimalidade) e cita "Erdős 1962" sobre grafo de coprimalidade: **outro objeto**, sem
+relação com o item 7.
+
+**A busca por lista de grafias foi deliberadamente não usada.** `OP-074`, `OP-093`, `OP-149`
+e `OP-253` mediram, cada uma, a mesma falha: lista literal de termos não alcança a grafia
+real (`2·ln2`, com ponto médio U+00B7). Em `T-059` a lista de 17 grafias leu **zero** onde a
+regex de distância lê 1.
+
+O portão existe para tarefa que afirma **novidade**, e esta afirma o contrário. É reportado
+por completude, não porque decida algo aqui.
+
+## 6. O que esta entidade NÃO faz
+
+**Ela não move `C-093`.** `C-093` é 🟡 antes desta entidade e é 🟡 depois dela. Escrever uma
+entidade sobre um claim não promove, não rebaixa e não reclassifica o claim. Esta entidade
+**não** afirma que `C-093` deva mudar de estado e **não** propõe que mude. A barra de
+promoção é `AGENTS.md` §2.5 e quem a atravessa é o `revisor-integrador`.
+
+**O que ela diz é sobre o item 7, não sobre o claim.** `C-093` agrega sete itens.
+`REGISTRY.md` linha 208, verbatim
+(`research/tarefas/T-079/bundle/arquivos/legacy/brain/REGISTRY.md:208`), já registra a
+auditoria P-012 e a ação que dela decorre:
+
+> **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint
+
+O item 7 deixa de estar entre os candidatos daquela lista. **Anotar `[Teorema conhecido]` no
+preprint é proposta, não ato**, e não é ato desta entidade.
+
+**Ela não diz nada sobre os itens 5 e 6.** Eles continuam onde a auditoria P-012 os deixou.
+Também não diz nada sobre a Rota 22, cuja metade assintótica (`lim = 3/2`) já foi medida como
+falsa em `MED-C093-omega-central-2ln2.md`.
+
+**Ela não é o valor.** O valor `2·ln2` é de `MED-C093-omega-central-2ln2.md`; esta é a
+procedência. Nenhum número do item 7 muda aqui.
+
+## 7. Classificação — a justificativa de cada eixo
+
+Os eixos abaixo são leitura do executor, com os vocabulários de
+`research/taxonomia/enunciados.md`, `estados.md` e `relacoes.md` como única fonte de valores.
+
+| campo | valor | por quê |
+|---|---|---|
+| `tipo_enunciado` | `afirmacao_precedencia` | `enunciados.md`: *"afirmação verificável sobre anterioridade"*. É literalmente o que a entidade afirma, e a verificabilidade é a §2.1 |
+| `estado_epistemico` | `apoiado` | há fonte pública hasheada (§2.1) mais ponte derivada e medida (§3), e **nenhuma medição feita nesta tarefa** — ela é documental. Ver a divergência declarada abaixo |
+| `rigor` | `R1` | `estados.md`: *"teste exploratório com ground truth quando aplicável"*. O ground truth aplicável a uma afirmação de procedência é a reprodutibilidade da fonte (URL + sha256 + números de linha), e ela está na §2.1. Não é `R2` porque nenhuma segunda fonte independente corrobora a atribuição; não é `R3` porque nada foi reproduzido em escopo por caminho independente **dentro desta tarefa** |
+| `originalidade` | `conhecida` | as duas metades do item 7 têm enunciado público anterior: Legendre (§1.1) e Xylouris 2007 (§2.2). `originalidade_aprovada` é **proibido** — `estados.md`, verbatim: *"Somente decisão humana autorizada após busca de precedência pode registrar `originalidade_aprovada`. Busca sem resultado não prova originalidade."* — e seria de todo modo a direção contrária |
+
+O campo `originalidade_objeto` do front matter existe porque o vocabulário não diz se
+`originalidade` classifica o **documento** ou o **enunciado de que ele trata**. Aqui é o
+segundo, e o campo diz isso por escrito para que nenhum leitor futuro precise adivinhar.
+Registrei a ambiguidade em `outbox/propostas.md`.
+
+`modo_sustentacao`, decomposto item a item como `relacoes.md` exige:
+
+- `referencia_primaria` — para a **precedência**, Xylouris (2007) é a fonte primária: é o
+  documento que enuncia e demonstra, não quem relata que alguém enunciou;
+- `referencia_secundaria` — para a **autoria**, o mesmo artigo é fonte secundária: ele
+  *relata* a atribuição a Erdős citando `[Erd79]`, e é por isso que a §4 não pode ir além da
+  ressalva;
+- `argumento_teorico` — a ponte da §3.1, que é derivação (Kummer + TNP com somação parcial),
+  não demonstração formal. `relacoes.md` reserva `demonstracao_formal` a prova formal, e esta
+  não é;
+- `evidencia_computacional` — a medição de seis pontos da §3.2.
+
+**Divergência declarada, porque suprimi-la seria pior que registrá-la.** Um revisor pode
+sustentar `confirmado_no_escopo` em vez de `apoiado`, restringindo o escopo à metade `ω`:
+para *ela* a fonte hasheada estabelece existência, data, enunciado e demonstração escrita, e
+o escopo seria explícito. Escolhi o valor mais conservador porque o enunciado desta entidade
+é sobre o **item 7 inteiro**, que só é alcançado pela ponte da §3 — derivada e medida, não
+demonstrada formalmente — e porque `estado_epistemico` não deve subir num documento que não
+mediu nada. A decisão é do `revisor-critico`, não minha.
+
+## 8. Limitações
+
+1. **A autoria não está verificada.** Elos [Erd73] e [Erd79] não foram lidos por ninguém
+   nesta cadeia. Está estabelecida a **precedência**, não a **autoria**. `T-080` existe para
+   isso;
+2. **Xylouris (2007) é preprint arXiv v1.** Nenhuma verificação de publicação em periódico
+   revisado por pares foi feita. Para precedência isso basta; para citar como "publicado em
+   X", não;
+3. **Ninguém nesta cadeia leu os artigos de Erdős** — nem `T-059`, nem o montador de `T-079`,
+   nem o executor desta tarefa. É o item 1 dito do lado das pessoas, e está repetido de
+   propósito;
+4. **O portão de precedência interno mede símbolo, não forma** (`OP-179`, `OP-247`). A
+   varredura da §5 **não** prova que nenhum documento do repositório enuncia esta assintótica
+   com outra notação;
+5. **O executor desta tarefa não rodou o `pdftotext` nem baixou o PDF.** O papel proíbe rede.
+   Os blocos da §2.2 chegam como cópia do extrato congelado; o que sustenta a cadeia é o
+   sha256 do PDF, reproduzível por terceiro, não uma leitura minha do artigo;
+6. **A ponte da §3.1 usa `Σ_{p≤x} 1/ln p ~ x/ln²x`**, que é TNP com somação parcial, não
+   demonstrada em `T-059`. A §3.2 confere numericamente a **conclusão** em seis pontos, não o
+   passo intermediário;
+7. **A medição da §3.2 vai a `n = 10⁸`.** Nada aqui afirma comportamento além dessa escala:
+   a conclusão assintótica vem do Teorema 2 mais a ponte, e a medição é conferência, não
+   prova;
+8. **Esta entidade não reabre o mérito de `T-059`.** Ela transcreve. Se a leitura de `T-059`
+   estiver errada, esta entidade herda o erro — e o eixo que a apanharia é o parecer de
+   mérito sobre `T-059`, não este documento.
+
+## 9. Proveniência e reprodução
+
+**Da fonte externa** (independe deste repositório):
+
+    curl -sS -A "Mozilla/5.0" -o xyl.pdf https://arxiv.org/pdf/0709.4676
+    sha256sum xyl.pdf      # 7116221a689c32756064db60edc03514249b32b3c054b467bbd4903dd1245495
+    pdftotext -raw -enc UTF-8 xyl.pdf xyl.txt
+
+Os blocos da §2.2 estão em `xyl.txt` nas linhas citadas. O PDF tem 184.671 bytes e o texto
+extraído 26.649.
+
+**Da cadeia interna** — os documentos que esta entidade transcreve, todos com sha256 em
+`research/tarefas/T-079/bundle/prova-contexto.md`:
+
+| documento | papel nesta entidade |
+|---|---|
+| `research/tarefas/T-079/bundle/arquivos/research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md` | a fonte congelada; §2.1 e §2.2 |
+| `research/tarefas/T-079/bundle/arquivos/research/tarefas/T-059/outbox/resultado.md` | a decisão de procedência; §2, §3, §4 |
+| `research/tarefas/T-079/bundle/arquivos/research/tarefas/T-054/outbox/resultado.md` | a metade identidade; §1.1 |
+| `research/tarefas/T-079/bundle/arquivos/legacy/brain/REGISTRY.md` | linha 208, o item 7 e a ação P-012; §6 |
+| `research/tarefas/T-079/bundle/arquivos/legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md` | linha 62, o item 7 como escrito; §1 |
+
+**Conferência de integridade rodada pelo executor** antes de escrever, na raiz do
+repositório, comparando os 47 registros da tabela de `bundle/prova-contexto.md` contra os
+arquivos de `bundle/arquivos/` (sha256 e bytes):
+
+    node -e "<sha256 de cada linha da tabela x arquivo correspondente>"
+    # 47 linhas; 46 arquivos conferem em sha256 E bytes; 0 divergentes
+    # 1 linha sem arquivo: o registro de Exclusoes do PDF integral, que por licenca nao entra
+
+**A medição da §3.2** é de `T-059`, não desta tarefa:
+`gcc -O2 -o omega_vs_bigomega omega_vs_bigomega.c -lm && ./omega_vs_bigomega 100000000`,
+1,284 s, MinGW-W64 gcc 15.2.0 (x86_64-ucrt-posix-seh), `-O2`, single-thread, Windows 11.
+
+## research/tarefas/T-175/tarefa.md
+
+---
+id: T-175
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-175
+estado_operacional: concluida
+papel: agente-cientifico
+classe: plataforma
+prioridade: 1
+criterio_de_morte: A tarefa **falha** se qualquer um destes disparar, cada um medido com comando e hora na entrega: 1. depois do conserto, `node research/ferramentas/validar.js` ainda listar a linha `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`; 2. a entrega alterar qualquer arquivo além de `research/evidencias/brain/C-020/evidencia.md`, do `.log.md` companheiro dele e da própria `outbox/`; 3. os campos `legado_id`, `legado_status`, `legado_claim_sha256`, `legado_evidencia_sha256`, `legado_registry_sha256` ou a seção "Estado legado" mudarem: o registro do legado é histórico e fica como está; 4. `estado_epistemico` receber valor fora da lista canônica de `research/taxonomia/estados.md`, ou `tipo_enunciado` mudar só para escapar da regra do schema; 5. `rigor` subir a `R3` ou `R4` sem artefato de reprodução na `outbox/`, com comando, saída e hash, citado pelo dossiê, e sem que a reprodução tenha sido feita nesta tarefa e não copiada do legado; 6. a entrega promover claim, decidir originalidade ou escrever em `fontes-legadas/`: a barra é `AGENTS.md` §2.5 e quem a atravessa é o `revisor-integrador`. Fora de escopo, e não é falha: o segundo recorte de OP-661, separar na saída do preflight o erro herdado do erro da rodada, que exigiria decisão normativa sobre `AGENTS.md` §3 e fica registrado na oportunidade para outra tarefa. Duas rotas admitidas, e a entrega diz qual tomou e por quê: rebaixar `estado_epistemico` a `apoiado_parcialmente` ou `em_teste`, mantendo `rigor: R2`, como os dossiês irmãos C-092, C-093 e C-094 fazem; ou reproduzir a evidência declarada em `np_cm_transition.cpp` nesta tarefa e subir o rigor. Quem julga a rota é o `revisor-critico`, e quem integra é o `revisor-integrador`, papel-alvo de OP-661.
+criado_em: 2026-09-08T14:02:47.128Z
+atualizado_em: 2026-09-11T15:17:24.235Z
+---
+
+# T-175 — Portao vermelho por C-020: alinhar estado_epistemico ao rigor do dossie preparado, ou elevar o rigor com reproducao…
+
+## Objetivo
+
+`npm run research:preflight` reprova toda rodada por `research/evidencias/brain/C-020/evidencia.md`: `hipotese_experimental` com `confirmado_no_escopo` e `rigor: R2`, combinação que `research/schemas/documento.schema.md` proíbe. Levar o dossiê preparado ao estado que sua evidência sustenta, pelo mérito e sem dispensa, para que o portão volte a verde.
+
+## Instrucoes
+
+Oportunidade de origem: research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma.md (OP-661). Por que vale: Reproduzido nesta revisao, em 2026-09-07: `npm run research:preflight` devolveu `[RESEARCH] Custo estimado pela oportunidade: O rebaixamento de rigor de `C-020` e pequeno em edicao e nao e ato deste papel. O que e caro e a NAO promover claim, nao classificar e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18): a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: A tarefa **falha** se qualquer um destes disparar, cada um medido com comando e hora na entrega: 1. depois do conserto, `node research/ferramentas/validar.js` ainda listar a linha `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`; 2. a entrega alterar qualquer arquivo além de `research/evidencias/brain/C-020/evidencia.md`, do `.log.md` companheiro dele e da própria `outbox/`; 3. os campos `legado_id`, `legado_status`, `legado_claim_sha256`, `legado_evidencia_sha256`, `legado_registry_sha256` ou a seção "Estado legado" mudarem: o registro do legado é histórico e fica como está; 4. `estado_epistemico` receber valor fora da lista canônica de `research/taxonomia/estados.md`, ou `tipo_enunciado` mudar só para escapar da regra do schema; 5. `rigor` subir a `R3` ou `R4` sem artefato de reprodução na `outbox/`, com comando, saída e hash, citado pelo dossiê, e sem que a reprodução tenha sido feita nesta tarefa e não copiada do legado; 6. a entrega promover claim, decidir originalidade ou escrever em `fontes-legadas/`: a barra é `AGENTS.md` §2.5 e quem a atravessa é o `revisor-integrador`. Fora de escopo, e não é falha: o segundo recorte de OP-661, separar na saída do preflight o erro herdado do erro da rodada, que exigiria decisão normativa sobre `AGENTS.md` §3 e fica registrado na oportunidade para outra tarefa. Duas rotas admitidas, e a entrega diz qual tomou e por quê: rebaixar `estado_epistemico` a `apoiado_parcialmente` ou `em_teste`, mantendo `rigor: R2`, como os dossiês irmãos C-092, C-093 e C-094 fazem; ou reproduzir a evidência declarada em `np_cm_transition.cpp` nesta tarefa e subir o rigor. Quem julga a rota é o `revisor-critico`, e quem integra é o `revisor-integrador`, papel-alvo de OP-661. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+
+## research/tarefas/T-175/outbox/resultado.md
+
+# T-175 — resultado (agente-3, agente-cientifico)
+
+Montagem e execução pelo mesmo ator, na mesma rodada: `montando_contexto` (evento 3) →
+`contexto_pronto` (evento 4, bundle `bundle:5f58d6af-b38c-4134-94e3-3014c3077e5e`,
+`totalBytes` 644.321 de 1.000.000, zero referências não resolvidas) → `reivindicada` →
+`executando` (evento 6, 2026-09-10T19:00:39Z). As notas 1 a 6 do manifesto de montagem, que
+estão em `bundle/instrucoes.md`, registram os fatos medidos antes do congelamento.
+
+## 0. Classificação da saída
+
+- **estado de execução: `passou`.** Nenhum dos seis itens do critério de morte pré-registrado
+  disparou (§4, cada um com comando e hora). `passou` quer dizer só isso: não é hipótese provada
+  nem claim confirmado.
+- **rota tomada: 1**, rebaixar `estado_epistemico`. Valor: `apoiado_parcialmente`. `rigor: R2` e
+  `tipo_enunciado: hipotese_experimental` mantidos.
+- **rigor desta entrega:** não se aplica. É reclassificação de um dossiê preparado, não
+  medição nova. O dossiê continua em `R2`, e o `R2` não foi reavaliado (§6).
+
+## 1. Hipótese, fixada antes de editar
+
+- **Hipótese:** se o dossiê declarar um `estado_epistemico` compatível com o rigor que a
+  evidência dele sustenta, então `validar.js` deixa de listar a linha de C-020, porque a única
+  regra que dispara é a condicional `hipotese_experimental` + `confirmado_no_escopo` ⇒ `R3`/`R4`
+  (`research/ferramentas/validar.js`, linhas 168-174 da cópia do bundle;
+  `research/schemas/documento.schema.md`, "Condicionais normativas").
+- **Predição:** depois da edição, `validar.js` passa com os mesmos avisos da base e zero erros.
+- **Critério de sucesso e de morte:** os da tarefa, pré-registrados pelo planejador em
+  2026-09-08 (evento 1). Não escrevi critério novo.
+
+## 2. A rota, e por quê
+
+**A rota 2 não estava disponível.** `git ls-files` não tem caminho nenhum terminado em
+`np_cm_transition.cpp`. O fonte foi rastreado até `5138c47a` (2026-08-25) e saiu em
+`329f324e` (2026-08-26, "legacy/ excluida"), sem cópia em `fontes-legadas/`. Comandos na nota 2
+do manifesto. Reproduzir sem o fonte seria reescrever o programa, e o critério 5 exige
+reproduzir a evidência declarada, não outra.
+
+**Entre os dois valores admitidos, `apoiado_parcialmente`.**
+
+- `em_teste` afirmaria um teste em curso. Não existe: nenhuma tarefa executa o programa, e o
+  fonte não está no repositório.
+- `apoiado_parcialmente` descreve o que a evidência do bundle mostra. Lendo
+  `bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`:
+  - **apoia uma parte: o sinal da assimetria, e não pela saída.** A Fase 2 registra excesso
+    `1.40 ± 0.02` para `(-3/q) = +1` contra `0.60 ± 0.02` para `(-3/q) = -1` (linhas 18-21),
+    numa curva (`y² = x³ + 7`) e 664.579 primos até 10⁷ (linhas 110-111). Os valores não são os
+    da curva: `#E(F_p)` exato nos mesmos primos dá `1.485` e `0.513` com `f_pred = 1/(q−1)`, e
+    nenhum `q ≤ 199` tem as frações `0.2246` e `0.1629` da linha `k = 1`. O sinal é o da curva, e
+    é o que se sustenta, pela conta exata (corrigido na segunda reentrega, §10). É a assimetria
+    por primo, o sujeito do enunciado.
+  - **registra e não apoia a transição SAT→UNSAT.** As tabelas das Fases 3 e 4 dão `K_crit`
+    maior para os ressonantes, mas os zeros que definem `K_crit` são aritmética desta curva
+    nesta escala: Hasse em `k = 6`, zero exato em `k = 5` não-ressonante (corrigido na
+    reentrega, §9, e na segunda, §10: na primeira entrega este item estava em "apoia", e na
+    reentrega o zero de `k = 5` era tratado como contagem de Poisson).
+  - **não apoia o verbo nem a unificação.** "Governa" é causal (`RC-C-020` achado 3, de pé). A
+    nota da linha 72-74 da própria saída diz que o `K_crit` medido e o de Jacobsthal "São
+    medidas de complexidade diferentes": a Frente C, que o cabeçalho do fonte nomeia, não é o
+    que o programa mediu. `OP-305` mediu 0 ocorrências de "Ressonador" e de "C-020" na pasta de
+    pesquisa da Frente C.
+
+**`nao_testado`, que `RC-C-020` nomeia no menor conserto 2, não foi usado.** O parecer o
+escreveu quando a evidência era a frase "3 frentes unificadas". Depois que o achado 1 nomeou a
+saída, existe medição declarada, só que não reproduzida. E a tarefa não admite esse valor. Deixo
+a divergência exposta ao `revisor-critico` em vez de resolvê-la em silêncio (nota 4 do
+manifesto).
+
+## 3. O que mudou
+
+| arquivo | mudança | sha256 antes → depois |
+|---|---|---|
+| `research/evidencias/brain/C-020/evidencia.md` | entrega 1: `estado_epistemico: confirmado_no_escopo` → `apoiado_parcialmente`; `atualizado_em` → 2026-09-10; nova seção "Classificação nesta fase", entre "Evidência registrada no legado" e "Limitações". `git diff --stat`: 42 inserções, 2 remoções. Reentrega (§9): só a seção "Classificação nesta fase" muda, `git diff --stat` sobre `59bd0b88`: 49 inserções, 15 remoções. Segunda reentrega (§10): de novo só a seção "Classificação nesta fase", `git diff --stat` sobre o HEAD: 45 inserções, 17 remoções | `f35422230ce8…` → `499e873550e2…` (entrega 1) → `e4b78d49d832…` (reentrega) → `b62b1b4ca1ac…` (segunda reentrega); bytes brutos, o arquivo é LF, 0 bytes CR |
+| `research/evidencias/brain/C-020/evidencia.log.md` | entrada 2, `reclassificacao`, origem `T-175`, `digest_depois 499e873550e2`; reentrega: entrada 3, `correcao`, `digest_depois e4b78d49d832`; segunda reentrega: entrada 4, `correcao`, `digest_depois b62b1b4ca1ac` | — |
+
+A entrada de histórico não disparou aviso de digest em `validar.js` (§4, item 1: os três avisos
+são os mesmos da base, nenhum sobre C-020).
+
+## 4. Critério de morte, item a item
+
+| # | medição | comando e hora (UTC) | saída | disparou? |
+|--:|---|---|---|---|
+| 1 | a linha de C-020 some de `validar.js` | base: `node research/ferramentas/validar.js`, 2026-09-10T19:00:21Z | `[RESEARCH] FALHOU (1 erro(s))` / `- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`, mais 3 avisos | — |
+| 1 | idem, depois | `node research/ferramentas/validar.js`, 19:02:29Z | `[RESEARCH] PASSOU: 5807 documentos, 5807 IDs, 3 aviso(s)`, exit 0; a linha de C-020 não aparece | não |
+| 1 | portão de rodada | `npm run research:preflight`, 19:02:33Z | `[RESEARCH] PASSOU: 5807 documentos, 5807 IDs, 3 aviso(s)`, exit 0 | não |
+| 2 | nada além dos dois arquivos e da outbox | `git status --porcelain` às 19:00:39Z guardado como base, comparado depois da edição | novos em relação à base: só ` M research/evidencias/brain/C-020/evidencia.log.md` e ` M research/evidencias/brain/C-020/evidencia.md`; nada saiu da base | não |
+| 3 | campos `legado_*` e seção "Estado legado" | `git show HEAD:<dossiê>` comparado ao arquivo, linha a linha, para `legado_id`, `legado_status`, `legado_claim_sha256`, `legado_evidencia_sha256`, `legado_registry_sha256`, e o trecho entre `## Estado legado` e `## Evid` | `igual=True` nos cinco campos e na seção (também `tipo_enunciado` e `rigor`) | não |
+| 4 | valor canônico, tipo intocado | leitura de `research/taxonomia/estados.md` linhas 27-28 e `validar.js` linha 49 (bundle) | `apoiado_parcialmente` está nas duas listas; `tipo_enunciado` igual ao HEAD | não |
+| 5 | rigor não sobe sem reprodução | idem item 3 | `rigor: R2` igual ao HEAD | não |
+| 6 | nada promovido, originalidade intocada, nada em `fontes-legadas/` | item 2 e leitura do front matter | `originalidade: nao_avaliada` inalterada; nenhum caminho de `fontes-legadas/` no `git status` | não |
+
+O `git status` também lista os arquivos que as ferramentas do fluxo escrevem em
+`research/tarefas/T-175/` (eventos, `lease/`, `tentativas.jsonl`, `tarefa.md`, `bundle/`,
+`manifesto-montagem.md`). Eles já estavam na base ou são da própria pasta da tarefa, e não são
+entrega.
+
+Os três avisos que sobram são alheios e iguais aos da base: `research/migracao/propriedade.md`,
+`research/oportunidades/OP-698-…`, `research/revisoes/RC-T-159-r3-…`. O segundo recorte de
+`OP-661` (separar erro herdado de erro da rodada) está fora do escopo, como a tarefa diz.
+
+## 5. Anomalias, reportadas antes de interpretar
+
+1. **A saída contradiz a si mesma no número da transição.** Esperado: um só `K_crit` por classe
+   na mesma escala. Observado: "Resultado-Chave" (linhas 46-47) dá `K_crit(R) = 5`,
+   `K_crit(N) = 4`; a tabela da Fase 4 (linha 67) dá `4` e `3` para B = 10M, que é a mesma
+   escala da Fase 3. **Não é defeito de cópia:** `git diff --no-index --word-diff` entre a cópia de
+   `brain/` e a de `labs/` só mostra o título, a linha de subtítulo e a linha "Programa Base";
+   as tabelas são idênticas nas duas. O teste que separa definição diferente de erro é ler ou
+   reexecutar `np_cm_transition.cpp`, ausente. Vira proposta (§8). *Reentrega:* `RC-T-175`
+   acrescentou uma terceira leitura, "`K_crit` depende da escala". Ela é compatível com a Fase 4
+   (`3/3` em B = 1000, `4/3` em B ≥ 5000), mas não dissolve esta anomalia: `5/4` e `4/3` estão
+   declarados na mesma escala, 10⁷ (linhas 67 e 111). *Segunda reentrega (§10):* dissolve por
+   definição, e isso se lê na própria tabela da Fase 3 (`RC-T-175-r2` achado 3, medido antes de
+   aplicar): `5/4` contando até o primeiro zero, `4/3` com qualquer limiar de fração `t` em
+   `0,000041 < t ≤ 0,000147`. O que fica para `T-182` é só qual limiar a Fase 4 usou, não se
+   houve erro.
+2. **Contagem de primos.** A linha 23 declara "46 primos testados"; os Dados Técnicos (linhas
+   112-113) dão 21 + 23 = 44. *Resolvido na reentrega (§9):* `46 = π(199)`, e os dois que
+   sobram são `2` e `3`. O defeito não é de contagem, é contar na concordância dois primos que a
+   saída não classifica.
+3. **A unificação é negada dentro do mesmo arquivo.** A linha 105 chama o resultado de
+   "o primeiro resultado que conecta TRÊS frentes"; a nota da linha 72-74 diz que a medida da
+   Frente C é outra.
+4. **A tarefa descreve mal os irmãos.** "Mantendo `rigor: R2`, como os dossiês irmãos C-092,
+   C-093 e C-094 fazem": C-092 é `R1`, e nenhum dos três é `hipotese_experimental` (nota 3 do
+   manifesto, com o comando). A escolha de `R2` aqui não se apoiou nesse precedente; ela é só a
+   rota que a tarefa define.
+5. **A "Formulação Precisa" contradiz a própria saída** (achado 2b de `RC-T-175`, que a
+   primeira entrega não viu; medido na reentrega, §9). Ela dá `1/(q−1)` para ressonante, `1/6`
+   em `q = 7`, e a linha `k = 1` da Fase 3 dá `0.2246`. E ela dá o mesmo `1/192` para `q = 191`
+   e `q = 193`, vizinhos de classes opostas, então não produz os clusters planos `0.60` e `1.40`.
+
+## 6. O que não medi, e o limite do que afirmo
+
+- **Não executei o programa.** O fonte não está na árvore de trabalho nem no bundle; está no
+  histórico git (§2). O que o dossiê diz sobre a saída vem de ler o arquivo congelado no
+  bundle. O código que rodei é a aritmética de conferência da reentrega (§9) e, na segunda
+  reentrega, a conta exata de `#E(F_p)` por duas rotas (§10). Nenhuma das duas executa o
+  programa, e por isso não é reprodução da evidência declarada nem sobe o rigor.
+- **Não reavaliei o `R2`.** É saída única, de uma configuração (uma curva), sem controle nem
+  modelo nulo, e nunca reproduzida neste projeto. Pela régua de
+  `research/migracao/auditorias/claims-lote1-2026-08-10.md` §2, R2 é "sinal substancial em
+  configuração única ou N fino": o teto do que existe, não um piso conferido.
+- **O `REGISTRY` continua dizendo `CONFIRMED`,** e agora o dossiê diz `apoiado_parcialmente`. A
+  divergência é deliberada: corrigir a célula legada é escrita em `fontes-legadas/`, com
+  protocolo próprio (custo descrito em `OP-627`), e está fora desta tarefa.
+- **C-020 continua sem linha em `propriedade.md`** (nota 1 do manifesto). Registrá-la está fora
+  do escopo (critério 2).
+- **Não fechei nenhuma oportunidade.** Pelo conteúdo, esta entrega remove a causa do erro citado
+  em `OP-661` (primeiro recorte), `OP-636`, `OP-678` e `OP-703` (a parte de C-020), e toca a
+  pergunta de `OP-627`. Quem decide o destino delas é o revisor.
+- **Não conferi se `apoiado_parcialmente` basta para a equivalência** que o `revisor-integrador`
+  exige na fase `preparada`.
+
+## 7. A estrutura abstrata se aplica a outra frente?
+
+**Sim.** Estrutura: um dossiê preparado recebe `estado_epistemico` por mapeamento mecânico do
+símbolo do legado (`CONFIRMED` → `confirmado_no_escopo`, `OP-627`), sem que o rigor que sustenta
+esse estado seja conferido. `research/taxonomia/estados.md` linha 30 diz que
+`confirmado_no_escopo` exige "rigor compatível" para qualquer tipo, mas o validador só cobra isso
+de `hipotese_experimental` e `conjectura_matematica`.
+
+- **Frentes candidatas:** dossiês preparados com `confirmado_no_escopo` e `rigor` até `R2` cujo
+  tipo não tem condicional. Pelo bundle, `C-010` é o primeiro: a auditoria de 10/ago o corrigiu
+  de R3 para R2 por "664K primos numa configuração", e a saída que o sustenta tem título
+  "C-010, C-011, C-020", a mesma deste dossiê. `C-078` é o segundo, citado em `OP-007`. O estado
+  atual dos dossiês deles não foi lido nesta etapa: está fora do bundle.
+- **Custo real de testar:** uma varredura do front matter de `research/evidencias/brain/` (um
+  comando), mais julgamento por dossiê para os que caírem.
+- **Risco de falsa analogia:** para tipos sem condicional, `confirmado_no_escopo` com R2 não viola
+  o schema. A pergunta ali é de mérito, não de portão, e cada caso pede a própria leitura.
+
+Vai como proposta (§8).
+
+## 8. Propostas
+
+Em `outbox/propostas.md`, pelo canal de `propor.js`: uma tarefa (recuperar o fonte e
+reexecutar, com a anomalia 1 no critério de morte) e uma oportunidade (a varredura do §7). Não
+julgo nenhuma das duas.
+
+## 9. Reentrega — devolução do evento 10
+
+`agente-1` devolveu por defeito formal (item 7, linguagem epistemológica): o dossiê listava
+como apoiado o que `RC-T-175` achado 1 (`maior`) mediu como não sustentado, e trazia os achados
+menores 2a, 2b e 3. A devolução diz que os textos de conserto do parecer não vinculam: medi
+antes de aplicar. Nada abaixo reabre a rota 1 nem o valor `apoiado_parcialmente`.
+
+### 9.1 O que medi antes de editar
+
+Script `outbox/codigo/medir-rc-t-175.js` (sha256 `018de7626ba8…`, LF), rodado com
+`node codigo/medir-rc-t-175.js > tabelas/medir-rc-t-175.txt` em 2026-09-10T20:53:17Z, Node
+v26.7.0, exit 0; saída em `outbox/tabelas/medir-rc-t-175.txt` (sha256 `11b96c6af7bd…`, LF).
+A primeira versão do script (`f54b803f0644…`) foi recusada pelo portão `CODIGO_SEM_INTERFACE`
+de `tarefas.js`; reescrevi com `module.exports` e `main` sob `require.main === module`, sem
+mudar a lógica, e a nova versão, rodada às 20:56:27Z, deu saída byte-idêntica (`cmp` sem
+diferença) ao `.txt` acima. O
+programa confere o próprio crivo antes de medir: `π(10⁶) = 78498` e `π(10⁷) = 664579`, os dois
+iguais à tabela. Os dados de entrada (`0.2246`, `0.1629`, `0.000041`, `0.000011`, `664.579`)
+vêm da saída congelada no bundle.
+
+| achado | o que o parecer disse | o que medi | aplicado? |
+|---|---|---|---|
+| 1 | `k = 6` impossível por Hasse; `k = 5` não-ressonante com contagem esperada `≈ 0.47` | produtos dos 6 menores: `85.276.009` (R) e `25.569.445` (N), acima do teto `N_p ≤ 9.999.991 + 1 + 2√9.999.991 = 10.006.316,6`. Em `k = 5` N: `664.579 × 0.000041 = 27,2` primos em `k = 4`; com densidade condicional `0,5/29`, `0,60/29` ou `1/30`, `λ = 0,470`, `0,564` ou `0,908`, e `P(0) = 0,625`, `0,569` ou `0,403` | sim. O `Δ K_crit = 1` saiu de "apoia" e foi para "registrado pela saída, não apoiado", com a suposição explícita de que `q₁…qₖ` são os `k` menores de cada classe (a saída não diz) |
+| 2a | `46 = π(199)`, sobram 2 e 3, "dois que a regra não classifica" | `π(199) = 46`, 21 ressonantes, 23 não-ressonantes ímpares, sobram `[2, 3]`; `(-3/3) = 0`; **`(-3/2) = −1` pelo símbolo de Kronecker** | sim, com uma divergência: o `2` a regra classifica como não-ressonante se o símbolo for o de Kronecker; o que o deixa de fora é a própria saída, que conta 23 e não 24. O dossiê diz isso, e não "a regra não classifica" |
+| 2b | a Formulação Precisa contradiz a linha `k = 1` da Fase 3 | `1/6 = 0,1667` contra `0.2246` em `q = 7` (razão `1,348`); `0,1667` contra `0.1629` em `q = 5` (razão `0,977`). Acrescentei um caso concreto do segundo argumento do parecer: a fórmula dá `1/192` para `q = 191` e `q = 193`, e os clusters exigiriam `f_pred(191)/f_pred(193) = 2,333` | sim |
+| 3 | o fonte está no histórico git | `git cat-file -e 5138c47a:legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` e a cópia de `legacy/labs/curvas_elipticas_schoof/codigo/`: exit 0 nas duas; `git ls-files` sem nenhum `np_cm_transition.cpp`. Só a existência foi conferida; o conteúdo não foi lido | sim: "fora da árvore de trabalho desde `329f324e`; recuperável por `git show 5138c47a:…`" |
+
+Divergência também registrada no §5 (anomalia 1): a terceira leitura do parecer, "`K_crit`
+depende da escala", não separa `5/4` de `4/3`, que a saída declara na mesma escala.
+
+### 9.2 O que mudou nesta reentrega
+
+- `research/evidencias/brain/C-020/evidencia.md`: só a seção "Classificação nesta fase" (os
+  cinco trechos de `git diff -U0` caem entre as linhas 51 e 113, dentro dela). sha256
+  `499e873550e2…` → `e4b78d49d832…` (bytes brutos, 0 bytes CR).
+- `research/evidencias/brain/C-020/evidencia.log.md`: entrada 3, `correcao`, origem `T-175
+  (devolucao do evento 10, RC-T-175)`, `digest_depois e4b78d49d832`.
+- `outbox/resultado.md` (§2, §3, §5, §6 e esta seção), `outbox/codigo/medir-rc-t-175.js` e
+  `outbox/tabelas/medir-rc-t-175.txt`, os dois últimos dentro dos padrões opcionais da allowlist.
+
+### 9.3 Critério de morte, reconferido depois do conserto
+
+| # | comando e hora (UTC) | saída | disparou? |
+|--:|---|---|---|
+| 1 | `node research/ferramentas/validar.js`, 20:54:20Z | `[RESEARCH] PASSOU: 5829 documentos, 5829 IDs, 3 aviso(s)`, exit 0; sem a linha de C-020 | não |
+| 1 | `npm run research:preflight`, 20:54:22Z | `[RESEARCH] PASSOU: 5829 documentos, 5829 IDs, 3 aviso(s)`, exit 0 | não |
+| 2 | `git status --porcelain`, 20:54:28Z | fora da pasta da tarefa só ` M` nos dois arquivos de C-020 e em `research/rodadas/agente-3/` (escrito pelo `despertar`) | não |
+| 3 | `git show HEAD:<dossiê>` contra o arquivo, campo a campo, e `sha256sum` do trecho de `## Estado legado` até `## Evid`, 20:54:28Z | os cinco `legado_*` iguais; a seção "Estado legado" igual; "Evidência registrada no legado" igual | não |
+| 4 | idem | `estado_epistemico: apoiado_parcialmente` e `tipo_enunciado: hipotese_experimental`, iguais ao HEAD | não |
+| 5 | idem | `rigor: R2`, igual ao HEAD | não |
+| 6 | idem e `git status` | `originalidade: nao_avaliada` igual; nenhum caminho de `fontes-legadas/` | não |
+
+Os três avisos são os mesmos da base (`propriedade.md`, `OP-698`, `RC-T-159-r3`), alheios.
+`RC-T-175` continua `aberta`: fechá-lo não é ato do executor.
+
+## 10. Segunda reentrega — devolução do evento 16
+
+`agente-1` devolveu de novo por defeito formal (item 7, linguagem epistemológica): o dossiê
+listava como apoiado o excesso `1.40 / 0.60` da saída, e `RC-T-175-r2` achado 1 (`maior`, de
+`agente-2`) mediu que os valores da saída não são os da curva que ela declara; os achados 2 e 3
+(`menor`) caem no mesmo trecho. A devolução diz que os textos de conserto do parecer não
+vinculam: medi antes de aplicar, por duas rotas. Nada abaixo reabre a rota 1,
+`apoiado_parcialmente`, `R2` ou `tipo_enunciado`.
+
+### 10.1 O que medi antes de editar
+
+1. **Reexecutei o script do parecer.** Extraído do bloco `js` de `RC-T-175-r2`, com CRLF → LF:
+   sha256 `387cda42b730…`, igual ao publicado. `node rc-t-175-r2.js`, Node v26.7.0, de
+   22:52:20Z a 22:53:46Z (86 s de parede, dividindo a máquina com o item 2), exit 0; saída com
+   sha256 `904cf11dd53f…`, **igual à do parecer**. Rodei fora da outbox: o script chama `main()`
+   sem `require.main === module` e seria recusado pelo portão `CODIGO_SEM_INTERFACE`, e ele já
+   está publicado inteiro no parecer.
+2. **Conferi por uma rota independente da do parecer**, `outbox/codigo/conferir-rc-t-175-r2.js`
+   (sha256 `68dab779968a…`, LF). O parecer escolhe o traço do primo split por ordem de ponto
+   (`[p + 1 − t]P = O`, com Tonelli-Shanks e Cornacchia). O meu não usa nenhum dos três: acha
+   `p = x² + 3y²` por busca direta, normaliza `π` primário (`π ≡ 2 mod 3` em `Z[ω]`) e tira o
+   traço do símbolo de resto sêxtico, `N_p = p + 1 + 2·Re(conj(χ)·π)` com `χ = (28/π)₆`
+   (Ireland e Rosen, cap. 18). Antes de medir, o programa confere `π(10⁶) = 78498`,
+   `π(10⁷) = 664579` e `N_p` por força bruta (contagem direta de `y² = x³ + 7` em `F_p`) em
+   **todos os 9.589 primos `7 < p ≤ 10⁵` (4.783 split), zero divergências**; o parecer conferiu
+   3.242 até 30.000. Rodado com `node codigo/conferir-rc-t-175-r2.js >
+   tabelas/conferir-rc-t-175-r2.txt` às 22:53:39Z, 17,7 s de parede (impresso em `stderr`, fora
+   da tabela, para a tabela ser byte-reprodutível), exit 0; saída em
+   `outbox/tabelas/conferir-rc-t-175-r2.txt` (sha256 `a44159c7efd8…`, LF). A fórmula bateu com a
+   força bruta na primeira execução: nenhuma variante de sinal ou de conjugado foi testada e
+   descartada.
+
+| achado | o que o parecer disse | o que medi | aplicado? |
+|---|---|---|---|
+| 1 | nenhum `q ≤ 199` tem `0.2246` / `0.1629`; médias `1.485` / `0.513` com `1/(q−1)` e `1.522` / `0.529` com `1/q`; nove células diferem, de 5 % a 22 % abaixo (R) e de 9 % a 17 % acima (N); padrão de zeros igual | igual pelas duas rotas: mais próximos `q = 7` com `0.2360` e `q = 5` com `0.1456`; as mesmas médias nos três decimais; razões saída/curva `0,952`, `0,906`, `0,872`, `0,782`, `0,812` (R) e `1,119`, `1,165`, `1,174`, `1,090` (N); `K_crit` da curva até o primeiro zero `5/4`; zero `q` não-ressonante ímpar dividindo `N_p` sem `q²` nos 332.193 primos split até 10⁷ (o parecer conferiu 1.609 até 30.000) | sim. Divergência de detalhe: "quatro desvios ou mais" vale só com `f_pred = 1/(q−1)` (`4,20` e `4,73` dp); com `1/q` são `3,41` (R) e `1,46` (N), mas aí a dp dos N é `0.049`, com máximo `0.728`, e não há platô `0.60 ± 0.02`. O dossiê não cita distância em desvios |
+| 2 | o zero de `k = 5` não-ressonante é exato; `k = 4` dá 25, não 27 | `k = 4` N: 25 pela curva, e 25 **sem traço nenhum**, contando os primos `p ≤ 10⁷` com `p ≡ −1 (mod 64.515)`, isto é, inertes com `21.505 \| p + 1` (o quadrado, `462.465.025`, passa do teto de Hasse); `k = 5`: `3.741.869 = 727 · 5.147` e `7.483.739 = 19 · 307 · 1.283`, compostos | sim. A contagem de Poisson do §9 saiu do dossiê: a aritmética que conferi ali continua certa, o que caiu foi a premissa de que a contagem é aleatória |
+| 3 | `5/4` até o primeiro zero; `4/3` com `0,000041 < t ≤ 0,000147` | a mesma faixa, calculada da tabela da saída congelada: `t = 0,00002` e `t = 0,000041` dão `4/4`; de `0,00005` a `0,000147`, `4/3`; `0,0002` dá `3/3` | sim. A frase final do inventário ficou restrita ao que só o fonte decide |
+
+### 10.2 O que mudou nesta reentrega
+
+- `research/evidencias/brain/C-020/evidencia.md`: só a seção "Classificação nesta fase" (os oito
+  trechos de `git diff -U0` caem entre as linhas 62 e 142; a seção vai da 42 à 143). sha256
+  `e4b78d49d832…` → `b62b1b4ca1ac…` (bytes brutos, 10.578 bytes, 0 bytes CR). "Apoia uma parte"
+  passa a dizer que o apoio é o sinal, pela conta exata, e não os valores da saída; "registrado,
+  não apoiado" troca Poisson por zero exato; o inventário ganha a inconsistência com a curva e a
+  leitura dos dois pares por definição; a nota de fonte cita as duas rotas; "o que esta
+  classificação não afirma" diz que a conta exata não sobe o rigor.
+- `research/evidencias/brain/C-020/evidencia.log.md`: entrada 4, `correcao`, origem `T-175
+  (devolucao do evento 16, RC-T-175-r2)`, `digest_depois b62b1b4ca1ac`.
+- `outbox/resultado.md` (§2, §3, §5 anomalia 1, §6 e esta seção), `outbox/propostas.md`
+  (proposta 3, §10.4), `outbox/codigo/conferir-rc-t-175-r2.js` e
+  `outbox/tabelas/conferir-rc-t-175-r2.txt`, os dois últimos dentro dos padrões opcionais.
+
+### 10.3 Critério de morte, reconferido depois do conserto
+
+| # | comando e hora (UTC) | saída | disparou? |
+|--:|---|---|---|
+| 1 | `node research/ferramentas/validar.js`, 22:56:54Z | `[RESEARCH] PASSOU: 5862 documentos, 5862 IDs, 3 aviso(s)`, exit 0; sem a linha de C-020 | não |
+| 1 | `npm run research:preflight`, 22:57:01Z | `[RESEARCH] PASSOU: 5862 documentos, 5862 IDs, 3 aviso(s)`, exit 0 | não |
+| 2 | `git status --porcelain`, 22:57:09Z | fora da pasta da tarefa, só ` M` nos dois arquivos de C-020 e em `research/rodadas/agente-3/` (escrito pelo `despertar`) | não |
+| 3 | `git show HEAD:<dossiê>` por `execFileSync`, comparado ao arquivo, 22:57:09Z | os cinco `legado_*` iguais; "Estado legado" e "Evidência registrada no legado" iguais; o front matter inteiro igual; de "Limitações" ao fim, igual | não |
+| 4 | idem | `estado_epistemico: apoiado_parcialmente` e `tipo_enunciado: hipotese_experimental`, iguais ao HEAD | não |
+| 5 | idem | `rigor: R2`, igual ao HEAD | não |
+| 6 | idem e `git status` | `originalidade: nao_avaliada` igual; nenhum caminho de `fontes-legadas/` | não |
+
+Os três avisos são os mesmos da base, alheios. `RC-T-175-r2` continua `aberta`: fechá-lo é ato
+do `revisor-critico`, não do executor.
+
+### 10.4 Proposta nova
+
+A saída de maio tem título "C-010, C-011, C-020", e o `REGISTRY` congelado no bundle (linhas
+98-99) dá `C-011` como "K_crit(R)=4, K_crit(N)=3, Δ=1 universal", citando o mesmo
+`np_cm_transition.cpp`. Na curva exata, `4/3` só sai com limiar de fração, e os zeros são
+aritmética. Editar C-010 ou C-011 está fora desta tarefa (critério 2), então vai como
+oportunidade, proposta 3 em `outbox/propostas.md`. Não a julgo.
+
+A resposta do §7 continua valendo. A estrutura desta reentrega também se transfere: uma saída
+legada que declara o objeto que mediu pode ser conferida contra a conta exata desse objeto sem o
+programa que a gerou. É o caso da proposta 3; o risco de falsa analogia é tratar como "medição
+do objeto" uma saída cujo programa pode ter medido outra coisa, e só a conta exata distingue.
+
+## research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic.md
+
+---
+id: OP-627
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: encerrada
+origem: T-127
+papel_alvo: diretor
+criado_em: 2026-09-06
+atualizado_em: 2026-09-15
+---
+
+# OP-627 — preparar C-020 colide com RC-C-020 achado 2: estado_epistemico e derivado do simbolo do REGISTRY e nao aceita flag, entao hipotese_experimental + confirmado_no_escopo + rigor<R3 nao tem entrada honesta
+
+## Oportunidade
+
+Existe, hoje, um par (`tipo_enunciado`, `rigor`) que `migrar.js prepare-claim` aceita para
+C-020 e que nao viola `RC-C-020` achado 2 nem inventa numero? Medido em T-127: **nao**.
+
+## Por que vale
+
+`estado_epistemico` nao e parametro de `prepare-claim`: `research/ferramentas/migrar.js:23`
+declara `EPISTEMIC = { CONFIRMED: "confirmado_no_escopo", ... }` e a linha 52 o escreve a
+partir de `claim.status`. O simbolo verde da celula de C-020 no `REGISTRY` forca
+`confirmado_no_escopo`, sem flag que o alcance.
+
+Com `hipotese_experimental` — o tipo que `RC-C-020` achado 2 declara correto e **proibe
+trocar** —, `validar.js` para com `hipotese confirmada no escopo exige R3 ou R4`. As tres
+saidas: trocar o tipo (o parecer chama de *"o defeito, nao o conserto"*); subir para R3
+(`research/entregas/T-009-c-020.md` registra que o artefato nunca foi executado, e o
+`.cpp` e a saida citados pela celula sao referencias nao resolvidas); ou baixar o
+`estado_epistemico`, que e o menor conserto que o parecer prescreve e **exige decidir que o
+`CONFIRMED` de C-020 esta errado desde maio** — revisao cientifica do dono, nao transcricao.
+
+Sem decisao, C-020 fica sem dossie indefinidamente e a diferenca `REGISTRY` x
+`research/evidencias/brain/` nunca fecha. Ver [[research/oportunidades/OP-629-migrar-js-nao-tem-porta-de-retirada-dossie-escrito-por-prepa.md]].
+
+## Custo estimado
+
+Baixa para decidir, alta para executar. A decisao e uma frase do dono sobre se o
+`CONFIRMED` de C-020 se sustenta. Executa-la depois disso e um `prepare-claim` mais a
+correcao da celula legada, que e escrita em `fontes-legadas/` e tem protocolo proprio.
+
+## Critério de morte
+
+Se o dono (ou o `revisor-critico` que fechar `RC-C-020` achado 2) decidir que
+`confirmado_no_escopo` se sustenta para C-020 **e** que `hipotese_experimental` nao e o tipo
+correto, esta oportunidade cai: o par passa a existir e a colisao era do parecer, nao da
+ferramenta.
+
+## Busca de duplicata
+
+`RC-C-020` achado 2 ja registra a colisao em abstrato e sua nota de encerramento diz que
+*"so se decide quando C-020 ganhar dossie"*. Esta oportunidade nao a duplica: registra que a
+condicao de encerramento **foi atingida** em 2026-09-06 e que a medicao foi feita
+(`prepare-claim` executado, `ok: true`, `validar.js` reprovando).
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Absorção pela T-175 — conferência de 2026-09-15
+
+O impasse específico de C-020 foi tratado pela T-175, não por mudança silenciosa
+de tipo ou inflação de rigor. Lendo a seção `Classificação nesta fase` do dossiê,
+a classificação preparada passou a `apoiado_parcialmente`, mantendo
+`hipotese_experimental`, `R2` e o `legado_status: CONFIRMED` histórico. A solução
+separa classificação do dossiê preparado de autoridade do registro legado;
+não exige declarar aqui que o claim foi retratado.
+
+Rastro de revisão: `RC-T-175-r3`, seção `O que não caiu`, registra que essa rota
+sobreviveu ao mérito; `T-175/eventos/000022-tarefa-transicao.md` registra a
+conformidade e conclusão, sem promover nem retratar o claim. Esta conferência
+administrativa não emite novo parecer de mérito nem encerra os achados menores.
+
+Verificação regenerável: `node -e 'const fs=require("node:fs"),c=require("node:crypto");
+const p="research/evidencias/brain/C-020/evidencia.md";const b=fs.readFileSync(p);
+console.log(b.toString().split("---")[1]);console.log(c.createHash("sha256").update(b).digest("hex"));'`
+produziu `b62b1b4ca1ac1d03e0a2b846047bb64819a9a32e9ae1b36b084f2b2d80ed99eb`,
+mesmo prefixo da entrada 4 do histórico e da entrega aceita no evento 22.
+`npm run research:preflight` passou, sem erro de C-020 (6069 documentos,
+dois avisos de histórico de outras revisões).
+
+Limite: `migrar.js` continua derivando o estado inicial do símbolo legado;
+nenhuma flag nova foi adicionada. O que foi absorvido é a impossibilidade
+registrada nesta OP de C-020 ter dossiê classificado sem violar o parecer.
+Não se declara resolvida a API genérica de reclassificação, a retirada de
+dossiês da OP-629, nem o mérito remanescente do claim.
+
+## research/oportunidades/OP-629-migrar-js-nao-tem-porta-de-retirada-dossie-escrito-por-prepa.md
+
+---
+id: OP-629
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: nao-classificada
+estado: aceita
+origem: T-127
+papel_alvo: agente-cientifico
+criado_em: 2026-09-06
+atualizado_em: 2026-09-23
+---
+
+# OP-629 — migrar.js nao tem porta de retirada: dossie escrito por prepare-claim so se desfaz apagando diretorio e editando propriedade.md a mao, os dois fora da outbox do executor
+
+## Oportunidade
+
+`migrar.js` expoe `prepare-claim|prepare-retraction|compare-claim|promote` e **nenhuma porta
+de retirada**, entao uma preparacao que so se revela indevida depois de escrita nao tem como
+ser desfeita pelo mesmo caminho que a abriu.
+
+## Por que vale
+
+Medido em T-127. O caso nao e hipotetico: para C-020 a colisao com `validar.js` (ver
+[[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic.md]])
+**so aparece depois** de o arquivo estar em disco — `prepare-claim` devolveu `ok: true` e
+`compare-claim` tambem. Desfazer exigiu apagar `research/evidencias/brain/C-020/` a mao e
+editar `propriedade.md` a mao, os dois fora da outbox do executor.
+
+Nesta rodada a remocao foi recusada tres vezes pelo classificador de permissao da sessao, e o
+dossie orfao ficou em disco fazendo `validar.js` **falhar** — estado em que a entrega de T-127
+foi entregue:
+
+```
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+Uma porta `unprepare-claim --claim C-0XX` fecharia o ciclo pelo mesmo caminho que o abriu, e
+o custo de nao ter e este: o repositorio inteiro fica vermelho por um artefato que ninguem
+queria e que o autor nao pode remover.
+
+## Custo estimado
+
+Baixa. Remover o diretorio da entidade e a linha de `propriedade.md`, com a entrada de
+historico correspondente — a operacao inversa da que `prepare-claim` ja faz. Precisa de uma
+guarda: recusar retirada de entidade que ja saiu de `preparada`.
+
+## Critério de morte
+
+Se `unprepare-claim` existir e, apos um `prepare-claim` seguido dele, `validar.js` nao
+voltar ao estado anterior (mesmo conjunto de erros e mesmo digest de `propriedade.md`), a
+porta nao fecha o ciclo e o conserto falhou.
+
+## Busca de duplicata
+
+Buscado `unprepare`, `retirar` e `remover` sobre `research/ferramentas/migrar.js` e sobre a
+fila aberta. A ferramenta nao tem a porta e nenhuma oportunidade aberta a pedia.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga.
+
+Seis perguntas: (1) vivo pela leitura: `migrar.js` expõe `prepare-claim`, `prepare-retraction`, `compare-claim` e `promote`, e nenhuma retirada; (2) morte observável (`validar.js` e o digest de `propriedade.md` voltam ao estado anterior); (3) código existe; (4) sem duplicata; (5) conserto nomeado (`unprepare-claim`); (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

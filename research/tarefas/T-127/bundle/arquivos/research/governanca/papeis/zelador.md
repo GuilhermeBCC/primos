@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-09
 ---
 
 # Papel: zelador
@@ -98,6 +98,11 @@ O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a
 
 Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
 
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
+
 Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
 
 ```
@@ -145,9 +150,25 @@ Duas condições, e são as mesmas que valem para você:
 ## 5. O que você NÃO faz
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
-- **Não muda norma.** `AGENTS.md`, `DEC-*`, papéis e protocolos são do dono
-  (`escalada-ao-dono.md` §1). Item cujo conserto muda norma **sempre** promove — mesmo sendo
-  correção de uma vírgula;
+- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
+  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
+  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
+  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
+  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
+  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
+  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
+  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
+  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
+  leva o conserto à tarefa, onde o quórum se paga.
+
+  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
+  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
+  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
+  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
+  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
+  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
 - **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
   rodada como outro papel, promova em vez de resolver;
 - **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,

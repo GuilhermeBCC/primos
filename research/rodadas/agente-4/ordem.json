@@ -1,13 +1,13 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-05T15:41:33.898Z",
-  "token": "7dbbaa0d-fc13-4fde-b527-e332cdc0bacd",
+  "servida_em": "2026-10-05T16:15:05.713Z",
+  "token": "250522c6-62e3-410a-88e1-082db0c08a64",
   "ordem": {
-    "tarefa": "T-139",
-    "titulo": "medir quantos dos 80 claims teriam forma executavel numa linguagem de asercao, e quantos tem o dado para avaliar hoje",
+    "tarefa": "T-127",
+    "titulo": "preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em research/evidencias/brain",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-139",
+    "pasta": "research/tarefas/T-127",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
     "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
@@ -23,6 +23,18 @@
         "id": "OP-829",
         "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
         "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-833",
+        "arquivo": "research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co.md",
+        "titulo": "coluna dado de T-139: 27 dos 36 'existe' (2026-10-05) casam so copias de recuperacao em research/tarefas/T-144/outbox/codigo e T-173/outbox (commits 7c340c49 e ca46a419), 3 so em bundle congelado e 6 em caminho vivo; o salto 9->36 e recuperacao pendente do dono, nao homonimia nem dado novo",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-834",
+        "arquivo": "research/oportunidades/OP-834-fronteira-igualdade-x-limiar-de-t-139-e-tipografica-vs-aprox.md",
+        "titulo": "fronteira igualdade x limiar de T-139 e tipografica (= vs aproximadamente; C-013 x C-072/C-040/C-081, C-105): o 20 avaliaveis hoje (9 contagem + 11 igualdade x existe) da recomendacao de T-139 se move com ela e a leitura fixada em C-001 so esta na secao 1 de resultado.md, nao no preregistro-aplicacao.txt; quem dimensionar a linguagem de asercao nao deve usar o 20 sem a faixa da outra leitura",
         "porque": "papel_alvo declarado"
       },
       {

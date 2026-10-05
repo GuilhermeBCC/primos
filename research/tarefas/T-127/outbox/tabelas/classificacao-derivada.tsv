@@ -1,8 +1,8 @@
 claim	tipo_enunciado	rigor	originalidade	modos	preparar	fonte_da_derivacao
-C-020	hipotese_experimental	R2	nao_avaliada	evidencia_computacional	sim	RC-C-020 achado 2 (tipo) + celula REGISTRY 116 (governa = correlacao, nao causalidade) + ENT-T-009 (artefato nao executado)
+C-020	hipotese_experimental	R2	nao_avaliada	evidencia_computacional	nao (preparado e revertido pela metade em 2026-09-06; dossie reclassificado por T-175)	RC-C-020 achado 2 (tipo) + celula REGISTRY 116 (governa = correlacao, nao causalidade) + ENT-T-009 (artefato nao executado)
 C-043	estimativa	R2	nao_avaliada	evidencia_computacional	sim	celula REGISTRY 166 declara literalmente "Rigor sustentado: R2"; RMSE 6,5e-4 e condicionalidade declaradas na propria celula
-C-044	-	-	nao_avaliada	-	nao	celula 167 declara so titulo e "Framework completo"; sem tipo, sem rigor, sem artefato (ref nao resolvida no manifesto de montagem)
-C-083	conjectura_matematica	-	nao_avaliada	-	nao	celula 132 da o tipo pela palavra "Conjectura", mas nao declara rigor nem natureza da evidencia; CONJECTURA_REPULSAO_FORMAL.md ausente do disco
+C-044	-	-	nao_avaliada	-	nao	celula 167 declara so titulo e Framework completo, sem tipo, rigor nem caminho; os 3 artefatos que P-015 nomeia estao em git ls-tree 329f324e^ (RC-T-160); derivar e de T-193 (bloqueada por OP-768), por escopo do evento 000010
+C-083	conjectura_matematica	-	nao_avaliada	-	nao	celula 132 da o tipo pela palavra Conjectura, mas nao declara rigor nem natureza da evidencia; o artefato citado (docs/CONJECTURA_REPULSAO_FORMAL.md) teve zero ocorrencias sob fontes-legadas/ em 2026-09-01 e esta em git ls-tree 329f324e^ (legacy/labs_archive/ramsey_paley_clique/docs/); ler o corpo e derivar rigor e modo e de T-193 (bloqueada por OP-768), por escopo do evento 000010
 C-092	intuicao	R1	nao_avaliada	evidencia_computacional	sim	celula 208 + F-08 linha 70: "nao-falseavel ... ou rebaixar a R1"
 C-093	identidade	R2	nao_avaliada	evidencia_computacional	sim	P-012 secao 4 ("sete identidades analiticas"); teto "sub-R3" da linha 70; 7 scripts sem violacoes exclui R1
 C-094	estimativa	R2	nao_avaliada	evidencia_computacional	sim	celula 210: "fit empirico sem forma fechada -> lei de potencia empirica R2"

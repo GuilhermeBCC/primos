@@ -10,7 +10,7 @@ classe: migracao
 prioridade: 1
 criterio_de_morte: (a) se `node research/ferramentas/migrar.js prepare-claim` abortar para qualquer um dos 8 por motivo que nao seja classificacao ausente, a tarefa FALHA e registra o motivo — porque ai a ferramenta de preparacao tem defeito e preparar a mao seria fabricar artefato de migracao. (b) se, para qualquer um dos 8, a classificacao exigida (`--tipo-enunciado`, `--rigor`, `--originalidade`, `--modos`) nao puder ser derivada do que o `REGISTRY` e os artefatos citados declaram, aquele claim NAO e preparado e entra na entrega como pendencia nomeada, com o que faltou. Preparar 6 e declarar 2 pendentes e desfecho legitimo; preparar 8 inventando classificacao para 2 nao e.
 criado_em: 2026-08-31T20:51:14.923Z
-atualizado_em: 2026-09-02T00:05:39.065Z
+atualizado_em: 2026-10-05T16:15:05.694Z
 ---
 
 # T-127 — preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em research/evidencias/brain

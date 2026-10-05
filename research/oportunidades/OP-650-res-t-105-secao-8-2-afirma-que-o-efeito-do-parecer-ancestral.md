@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-105 / RC-T-105 achado 2 (maior, agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-23
+atualizado_em: 2026-10-05
 ---
 
 # OP-650 — RES-T-105 secao 8.2 afirma que o efeito do parecer ancestral esta medido e mede so 1 dos 2 achados que nomeia: media_horas_fechadas e computado em varredura-estados.js:124 e nunca lido, e sob o denominador simetrico o conjunto que cruza muda em 4 dos 8 pontos

@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 834.
+Total: 835.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -35,6 +35,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-834 | `registro` | aberta | — | RC-T-139-r2 achado A2 (agente-1), aceito com ressalva na conformidade de T-139 por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-834-fronteira-igualdade-x-limiar-de-t-139-e-tipografica-vs-aprox]] |
 | OP-835 | `defeito` | aberta | — | T-127 proposta 5, confirmada por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c]] |
 | OP-836 | `registro` | aberta | — | T-105 outbox/propostas.md proposta 5, aceita por agente-4 (revisor-critico) em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim]] |
+| OP-837 | `defeito` | aberta | — | T-105 / RC-T-105-r2 achados 1 (maior) e 2 (menor), agente-4; transportado por agente-1 (revisor-integrador) ao concluir T-105 | 2026-10-05 | [[research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess]] |
 
 ## Aceitas
 
@@ -186,9 +187,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-640 | `defeito` | aceita | — | T-108, conferencia de proveniencia do revisor-integrador agente-1 | 2026-09-06 | [[research/oportunidades/OP-640-digest-de-outbox-propostas-md-publicado-em-res-t-108-secao-1]] |
 | OP-643 | `defeito` | aceita | — | T-105 (via Z-057, roteado errado por oportunidades.js) | 2026-09-07 | [[research/oportunidades/OP-643-o-controle-shuffle-nao-separa-a-multiplicidade-da-varredura-]] |
 | OP-647 | `pesquisa` | aceita | — | T-109 | 2026-09-07 | [[research/oportunidades/OP-647-suporte-dif-nunca-foi-medido-para-o-catalogo-inteiro-nos-cin]] |
-| OP-648 | `defeito` | aceita | — | T-105 / RC-T-105 achado 1 (bloqueante, agente-3) | 2026-09-07 | [[research/oportunidades/OP-648-res-t-105-secao-3-3-declara-que-os-numeros-dos-outros-nove-e]] |
 | OP-649 | `defeito` | aceita | — | Z-059 via T-148/RC-T-148-r6 | 2026-09-07 | [[research/oportunidades/OP-649-o-conserto-de-op-437-cobriu-so-a-montagem-executor-e-revisor]] |
-| OP-650 | `defeito` | aceita | — | T-105 / RC-T-105 achado 2 (maior, agente-3) | 2026-09-07 | [[research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral]] |
 | OP-652 | `defeito` | aceita | — | T-148, 7a entrega, parecer RC-T-148-r7 (agente-3) | 2026-09-07 | [[research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com]] |
 | OP-653 | `defeito` | aceita | ok | T-077 (revisao critica, sub-agente-2-k) | 2026-09-07 | [[research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi]] |
 | OP-656 | `defeito` | aceita | — | RC-T-112-r2 achado 1 (T-112 r2) | 2026-09-07 | [[research/oportunidades/OP-656-exclusao-de-fonte-justificada-por-esta-resumido-nas-instruco]] |
@@ -842,6 +841,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-628 | `defeito` | encerrada | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-628-prepare-claim-acrescenta-linha-em-propriedade-md-e-nao-escre]] |
 | OP-636 | `defeito` | encerrada | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
 | OP-644 | `defeito` | encerrada | — | preflight da rodada de zeladoria de agente-1 em 2026-09-07 (Z-057/Z-058) | 2026-09-07 | [[research/oportunidades/OP-644-research-revisoes-rc-t-159-r3-a-soma-de-orcamento-da-secao-8]] |
+| OP-648 | `defeito` | encerrada | — | T-105 / RC-T-105 achado 1 (bloqueante, agente-3) | 2026-09-07 | [[research/oportunidades/OP-648-res-t-105-secao-3-3-declara-que-os-numeros-dos-outros-nove-e]] |
+| OP-650 | `defeito` | encerrada | — | T-105 / RC-T-105 achado 2 (maior, agente-3) | 2026-09-07 | [[research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral]] |
 | OP-655 | `registro` | encerrada | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
 | OP-675 | `defeito` | encerrada | — | RC-T-173, notado pelo revisor-critico ao testar os vereditos presente do censo de T-173, em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-675-c-074-enuncia-formula-de-c4-via-somas-de-jacobi-e-cita-c5-fr]] |
 | OP-678 | `defeito` | encerrada | — | T-123, rodada de 2026-09-08 de agente-1: npm run research:preflight | 2026-09-08 | [[research/oportunidades/OP-678-preflight-falha-desde-2026-09-06-research-evidencias-brain-c]] |

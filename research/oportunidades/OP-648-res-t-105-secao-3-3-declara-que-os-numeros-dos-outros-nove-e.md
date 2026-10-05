@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-105 / RC-T-105 achado 1 (bloqueante, agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-23
+atualizado_em: 2026-10-05
 ---
 
 # OP-648 — RES-T-105 secao 3.3 declara que os numeros dos outros nove estados nunca foram publicados por ninguem, e as sete projecoes congeladas do proprio bundle os publicam: conferidas, 30 de 204 celulas divergem e o T de 15/ago esta 12h01 adiantado (9/30 celulas no instante declarado contra 30/30 em 2026-08-15T16:16Z)

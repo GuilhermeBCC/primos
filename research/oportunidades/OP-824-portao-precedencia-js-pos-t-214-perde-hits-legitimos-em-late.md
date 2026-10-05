@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: em_tarefa
 origem: T-214 (parecer de merito de agente-1)
 papel_alvo: zelador
 criado_em: 2026-10-04
@@ -35,5 +35,11 @@ A tarefa derivada falha se, depois do conserto, (1) `buscar --termo ln --em font
 `grep -il "latex\|barra invertida\|backslash"` nas oportunidades que citam `portao-precedencia` ou `normalizar`: OP-093, OP-147, OP-377, OP-606, OP-611, OP-662 mencionam grafia ou o portao, nenhuma trata colagem de comando LaTeX depois da fronteira de token (leitura dos titulos). OP-804 e a origem de T-214 e trata o falso positivo, o oposto deste achado.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Encaminhada para `T-216`.
+
+Seis perguntas: (1) criterios vivos — reproduzido hoje: `node research/ferramentas/portao-precedencia.js buscar --termo ln --em fontes-legadas/brain/REGISTRY.md` devolve 12 hits sem 156 e 157; nada ja escrito satisfaz o sucesso. (2) criterio de morte existe e foi reescrito no escopo da tarefa (conserto com instalacao), acrescido do que a OP nao tinha: nenhum hit do vivo pode sumir na varredura ampla e nenhum hit TOKEN INTEIRO da versao pre-T-214 pode ficar perdido, por oraculo pre-registrado independente de normalizar. (3) artefato produzivel: as duas versoes estao no git (`git show 3a14280a~1:research/ferramentas/portao-precedencia.js` -> sha256 2d5804c6...; vivo 107a90fe...). (4) nao e duplicata: T-214 foi devolvida (evento 000010) so para a prosa do passo (5), e o contrato dela proibe tocar normalizar. (5) menor conserto nomeado: a linha 24 de normalizar. (6) cabe num ciclo.
+
+Classe 1 da ordem do papel: regressao em ferramenta viva que aumenta falso negativo em afirmacao de ausencia de precedente (AGENTS.md secao 2.11).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

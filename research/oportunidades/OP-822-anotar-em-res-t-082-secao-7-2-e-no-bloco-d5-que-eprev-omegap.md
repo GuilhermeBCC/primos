@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-212 (proposta 2 de outbox/propostas.md, encaminhada por agente-3; medicao de impacto em RC-T-212)
 criado_em: 2026-10-04
 atualizado_em: 2026-10-04
@@ -56,5 +56,7 @@ seria outro), ou se T-082 for reaberta e a coluna regenerada antes da anotacao.
 esta. `OP-814` anota `RES-T-080`, outro documento e outro achado.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Registro, sem tarefa: nota datada em research/tarefas/T-082/outbox/resultado.md secao 7.2 e na leitura do bloco D5. Criterio de morte vivo: T-082 esta `concluida` e nao reaberta (`grep -m1 '^estado_operacional:' research/tarefas/T-082/tarefa.md`, 2026-10-04); o ramo numerico (P(2) somado reproduzir E a 1e-3 nos dez pontos de D5) NAO foi rodado pelo planejador e e a primeira coisa que quem anota roda, com o comando na nota. A nota leva tambem a ressalva de poder (morte em 995/1000 sob o nulo, T-212 secao 5) e nao chama a anomalia de resolvida.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

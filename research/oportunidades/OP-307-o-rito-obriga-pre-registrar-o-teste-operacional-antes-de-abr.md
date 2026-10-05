@@ -11,7 +11,7 @@ papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-066/outbox/codigo/varredura.js@c5fd49babeb5
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-04
 ---
 
 # OP-307 — o rito obriga pre-registrar o teste operacional antes de abrir artefato e a outbox padrao nao tem superficie para carimba-lo: so codigo congelado e auditavel quanto a ordem
@@ -49,6 +49,10 @@ palavra.
 Levantado pelo executor de T-066 na `propostas.md` e confirmado pelo `revisor-critico`
 (agente-1). `OP-249` e `OP-251` tocam a allowlist da outbox, mas pelo lado dos artefatos
 de entrega, nao pelo do carimbo temporal de pre-registro.
+
+## Evidência nova — 2026-10-04, fusão de OP-816 (planejador-g1)
+
+OP-816 mediu o mesmo defeito em T-082, por outra porta: o criterio de morte de T-082 exigia o sha256 da previsao registrado antes da contagem, e `git log --diff-filter=A --format="%h %cI"` sobre research/tarefas/T-082/outbox/tabelas/previsao_pares_novos.json, codigo/contagem.js e tabelas/contagem_saida.txt devolve o mesmo autocommit 9375f9da (2026-10-02T15:13:29-03:00) para os tres; a ordem so aparece em mtime e no relato do executor. Conferido pelo planejador em 2026-10-04: o primeiro evento de T-082 com o digest 9ec13daf e research/tarefas/T-082/eventos/000017-tarefa-transicao.md, `ocorrido_em: 2026-10-02T18:16:59.570Z` (15:16:59-03:00), DEPOIS do autocommit — o criterio de morte de OP-816 nao disparou. Em T-082 o dano foi contido porque a previsao e deterministica (eprev.js regenera o digest). A proposta de conserto de OP-816 (gravar evento com o digest antes de escrever o programa de contagem, usando `ocorrido_em` e a cadeia de hash do ledger como relogio) e uma segunda forma do carimbo que esta OP pede, e quem fizer a tarefa desta OP compara as duas.
 
 ## Decisão
 

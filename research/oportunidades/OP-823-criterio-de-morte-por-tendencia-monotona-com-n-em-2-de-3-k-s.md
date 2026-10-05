@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-212 (medicao de agente-3 em copia isolada: rival.js e slope.js no scratchpad da rodada, sobre a reexecucao de contagem.js; a revisao de merito de T-212 ficou com agente-2)
 papel_alvo: planejador
 criado_em: 2026-10-04
@@ -35,5 +35,7 @@ Morre se, refeita a simulacao com o nulo Poisson-binomial do modelo.js de T-212 
 grep -l -i 'poder' research/oportunidades/OP-*.md (sem .log.md) devolve, entre outros, OP-118 (nulo como controle sem medir poder; estado encerrada) e OP-132 (criterio com ramos insatisfaziveis por construcao; estado recusada). Parentes, nao duplicatas: aqui o criterio e satisfazivel e o defeito e a razao de verossimilhanca perto de 1. Quem triar decide se reabre a familia.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Seis perguntas: (1) vivo: o criterio de morte pede refazer a simulacao com o nulo Poisson-binomial do modelo.js de T-212 e deriva -delta*i, ainda nao feito; o 995/1000 sob o nulo de T-212 secao 5 so fixa delta=0. (2) existe. (3) produzivel em segundos. (4) parentes OP-118 (encerrada) e OP-132 (recusada), nao duplicatas: aqui o criterio e satisfazivel e o defeito e razao de verossimilhanca perto de 1; e planejador.md secao 2 pergunta 1 so cobre probabilidade de SUCESSO sob o nulo (limiar de vacuidade), nao poder do criterio de MORTE contra alternativa nomeada. (5) conserto nomeado: declarar P(morte|nulo) e P(morte|alternativa nomeada) antes de admitir. (6) cabe. Sem tarefa nesta rodada: o conserto e regra em planejador.md (nivel 2), e a tarefa de OP-818 criada agora pode editar papeis vizinhos; uma segunda tarefa de norma em paralelo arrisca conflito. Ate la, o planejador-g1 aplica a pergunta nas tarefas que cria.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

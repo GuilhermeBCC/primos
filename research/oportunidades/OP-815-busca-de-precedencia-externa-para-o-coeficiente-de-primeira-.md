@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar)
 criado_em: 2026-10-02
-atualizado_em: 2026-10-02
+atualizado_em: 2026-10-04
 ---
 
 # OP-815 — busca de precedencia externa para o coeficiente de primeira ordem gamma(alpha) do excesso de omega(C(nk,mk)) (T-082 secoes 2.5 e 8) antes de qualquer uso como resultado: o corpo de arXiv:0709.4676 nao foi lido em T-082 (fora do bundle), e o portao de precedencia da montagem so cobriu tres arquivos internos
@@ -33,5 +33,7 @@ Morre se a leitura de corpo de arXiv:0709.4676 e de pelo menos uma busca bibliog
 A proposta veio de `research/tarefas/T-082/outbox/propostas.md`, bloco 4; `ls research/oportunidades | grep -i "gamma"` nesta rodada nao devolveu oportunidade com este objeto.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-04 por `planejador-g1`.** Duas respostas negativas. (2) O 'criterio de morte' declarado e um dos dois desfechos legitimos de uma busca de precedencia (achar a formula), nao uma medicao que faz a tarefa falhar; o segundo ramo (gamma(alpha) deixar de ser usada) nao e medicao. Sem gatilho de falha a busca e opiniao com cronograma (planejador.md secao 2, pergunta 2, e OP-226 sobre sinal invertido). (3) O corpo de arXiv:0709.4676 nao esta no repositorio (so o extrato parcial research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md), e nada hoje usa gamma(alpha) como resultado: nenhum claim a promove (DEC-011 retem publicacao). Nao se perde nada: AGENTS.md secao 2.11 ja obriga quem afirmar novidade ou ausencia de precedente a ler o corpo. Reabra quando um claim ou tarefa propuser usar gamma(alpha) como resultado, com o criterio de morte escrito como falha da leitura (ex.: corpo nao extraivel -> vao de literatura registrado, e o uso fica suspenso).
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

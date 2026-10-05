@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2)
 papel_alvo: planejador
 criado_em: 2026-10-02
-atualizado_em: 2026-10-02
+atualizado_em: 2026-10-04
 ---
 
 # OP-818 — nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)
@@ -35,5 +35,11 @@ Morre se um `grep -n -i "encerr"` em `research/governanca/papeis/*.md`, `PAPEIS.
 `grep -l Z-091 research/oportunidades/*.md` (2026-10-02) vazio antes desta. `grep -il "quem encerra\|encerrar oportunidade aceita" research/oportunidades/*.md` (2026-10-04) acha `OP-065`, `OP-371`, `OP-441`, `OP-810`, `OP-817`: as quatro ultimas sao casos concretos que esbarram na lacuna, nenhuma pede a decisao de norma; `OP-065` e encerramento de lab. Sem duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Encaminhada para `T-217`.
+
+Seis perguntas: (1) criterio de morte da OP conferido e NAO disparou: `grep -n -i "encerr" research/governanca/papeis/*.md research/governanca/PAPEIS.md research/governanca/protocolos/oportunidades.md` em 2026-10-04 so acha `oportunidades.js encerrar` em revisor-integrador.md linhas 89-91 (origem da tarefa) e encerramento de lab nos demais; oportunidades.md secao 5 nao tem aresta `aceita -> encerrada`. (2) criterio de morte reescrito no escopo da tarefa (escrever norma), com a prova de aplicacao as seis OPs travadas. (3) artefato existe: os arquivos de papel e Z-091. (4) duplicata: nao, OP-371, OP-441, OP-810 e OP-817 sao casos, nenhuma pede a norma (busca da propria OP, aceita como esta). (5) menor conserto: a OP lista tres saidas sem escolher; o planejador nomeia no contrato a saida 2 (estender o ato do revisor-integrador) com a razao por leitura (planejador.md secao 1 proibe o planejador de ler resultado; curador.md linha 75 proibe concluir), e deixa a escolha final ao rito: executor escreve, critico refuta, integrador confere. O planejador NAO decide a norma. (6) cabe num ciclo: tres arquivos de norma.
+
+Norma de nivel 2 (DEC-010, esquema de T-176): quorum do fluxo normal, tres atores distintos. A tarefa proibe executar os encerramentos; eles vem depois da integracao, por quem o texto designar.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

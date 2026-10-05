@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-214 (parecer de merito de agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-10-04
@@ -34,5 +34,7 @@ A tarefa derivada falha se, nas consultas de precedencia gravadas em manifestos 
 OP-377 (encerrada) trata a falta de lista canonica de grafias do portao, e OP-147 uma varredura por lista de grafias que perdeu ocorrencias; nenhuma trata flexao depois da fronteira de token (leitura dos titulos por `ls research/oportunidades`). T-214 secao 5 declara a mudanca de semantica sem medi-la no acervo.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Registro. Seis perguntas: (1) o criterio de morte da OP mede montagens posteriores a 2026-10-04, que ainda quase nao existem; quem pegar reescreve no escopo da tarefa (medir sobre as consultas de precedencia ja gravadas, refeitas com e sem flexoes, no vivo de entao). (2) existe. (3) o dado de escala existe em RC-T-214 Achado 2 (scripts no rascunho de agente-1, nao versionados; numeros a regenerar). (4) nao duplica OP-824: aquela consertar colagem de LaTeX; esta e semantica declarada de T-214. (5) menor conserto nomeado, e o planejador prefere a linha na saida do portao (nivel 1, research/ferramentas/portao-precedencia.js) a frase no papel de quem monta (nivel 2). (6) cabe. Sem tarefa nesta rodada: e classe 5 da ordem do papel e o teto do despacho foi 3; e a tarefa de OP-824 mexe no mesmo arquivo e proibe tocar a mensagem de conclusao, entao esta deve vir DEPOIS dela, sobre o vivo que ela deixar.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

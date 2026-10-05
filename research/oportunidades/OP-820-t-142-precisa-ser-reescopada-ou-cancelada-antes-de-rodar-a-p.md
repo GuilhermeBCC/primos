@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-133 (proposta 5 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04)
 papel_alvo: diretor
 criado_em: 2026-10-04
@@ -34,5 +34,7 @@ Se o diretor medir que o objetivo atual de `T-142` nao depende do split 52/44 ne
 `grep -lis "T-142" research/oportunidades/OP-*.md`: OP-729 (aceita) trata do teto de bundle de T-142 e ja nota o denominador errado do split; nao aponta o censo de T-133 nem propoe trocar o alvo por validacao do proxy. Complementar, nao duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Sem tarefa: o desfecho e ato do diretor sobre tarefa existente (`grep -m1 '^estado_operacional:' research/tarefas/T-142/tarefa.md` -> `bloqueada`, 2026-10-04), reescopo ou cancelamento, e o planejador nao reescopa tarefa. Criterio de morte da OP e medicao do diretor. Ao decidir, o diretor le tambem OP-729 (aceita, teto de bundle de T-142) e a tarefa criada nesta rodada para OP-819, que mede o proxy por outra rota: se ela entregar a leitura dos 56, parte da validacao que esta OP pede ja existe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

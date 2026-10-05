@@ -22,20 +22,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 ## Aguardando triagem do planejador
 
-| ID | tipo | estado | evidência | origem | criada | documento |
-|:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-814 | `registro` | aberta | — | T-082 (proposta 3 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q]] |
-| OP-815 | `pesquisa` | aberta | — | T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-]] |
-| OP-816 | `defeito` | aberta | — | T-082, parecer de merito de agente-4 | 2026-10-02 | [[research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re]] |
-| OP-817 | `registro` | aberta | — | T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02) | 2026-10-02 | [[research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au]] |
-| OP-818 | `defeito` | aberta | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
-| OP-819 | `defeito` | aberta | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
-| OP-820 | `registro` | aberta | — | T-133 (proposta 5 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p]] |
-| OP-821 | `defeito` | aberta | — | T-213 (outbox/propostas.md, proposta 1, aceita por agente-1) | 2026-10-04 | [[research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca]] |
-| OP-822 | `registro` | aberta | — | T-212 (proposta 2 de outbox/propostas.md, encaminhada por agente-3; medicao de impacto em RC-T-212) | 2026-10-04 | [[research/oportunidades/OP-822-anotar-em-res-t-082-secao-7-2-e-no-bloco-d5-que-eprev-omegap]] |
-| OP-823 | `defeito` | aberta | — | T-212 (medicao de agente-3 em copia isolada: rival.js e slope.js no scratchpad da rodada, sobre a reexecucao de contagem.js; a revisao de merito de T-212 ficou com agente-2) | 2026-10-04 | [[research/oportunidades/OP-823-criterio-de-morte-por-tendencia-monotona-com-n-em-2-de-3-k-s]] |
-| OP-824 | `defeito` | aberta | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
-| OP-825 | `registro` | aberta | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-]] |
+_vazio._
 
 ## Aceitas
 
@@ -268,6 +255,12 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-809 | `defeito` | aceita | — | Z-089 (zeladoria), nascido de T-106 / RC-T-106-r2 achado 1 | 2026-10-02 | [[research/oportunidades/OP-809-a-causa-lote-nao-taxa-da-queda-de-w-0-5d-e-w-1d-esta-escrita]] |
 | OP-810 | `registro` | aceita | — | T-072 / PROP-T-072 proposta 6 (agente-1), confirmada por agente-2 como revisor-critico | 2026-10-02 | [[research/oportunidades/OP-810-fato-para-o-criterio-de-morte-de-op-408-remontado-o-bundle-d]] |
 | OP-812 | `defeito` | aceita | — | despertar agente-4 2026-10-02, T-072 (porta PROPOSTAS_PENDENTES) | 2026-10-02 | [[research/oportunidades/OP-812-o-vinculo-reserva-pendente-de-despertar-js-prende-o-ator-a-t]] |
+| OP-814 | `registro` | aceita | — | T-082 (proposta 3 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-814-anotar-em-res-t-080-secao-3-3-e-na-pergunta-viva-de-op-276-q]] |
+| OP-817 | `registro` | aceita | — | T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02) | 2026-10-02 | [[research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au]] |
+| OP-820 | `registro` | aceita | — | T-133 (proposta 5 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-820-t-142-precisa-ser-reescopada-ou-cancelada-antes-de-rodar-a-p]] |
+| OP-822 | `registro` | aceita | — | T-212 (proposta 2 de outbox/propostas.md, encaminhada por agente-3; medicao de impacto em RC-T-212) | 2026-10-04 | [[research/oportunidades/OP-822-anotar-em-res-t-082-secao-7-2-e-no-bloco-d5-que-eprev-omegap]] |
+| OP-823 | `defeito` | aceita | — | T-212 (medicao de agente-3 em copia isolada: rival.js e slope.js no scratchpad da rodada, sobre a reexecucao de contagem.js; a revisao de merito de T-212 ficou com agente-2) | 2026-10-04 | [[research/oportunidades/OP-823-criterio-de-morte-por-tendencia-monotona-com-n-em-2-de-3-k-s]] |
+| OP-825 | `registro` | aceita | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-609 | `defeito` | em_tarefa | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-639 | `defeito` | em_tarefa | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
@@ -280,6 +273,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 | OP-804 | `defeito` | em_tarefa | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
+| OP-818 | `defeito` | em_tarefa | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
+| OP-819 | `defeito` | em_tarefa | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
+| OP-824 | `defeito` | em_tarefa | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -404,6 +400,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-807 | `registro` | recusada | — | T-092, rito de conformidade por sub-agente-3-w em 2026-10-02; RC-T-092-r2 achados 1, 2 e 3 | 2026-10-02 | [[research/oportunidades/OP-807-res-t-092-chega-ao-rito-com-tres-frases-que-rc-t-092-r2-marc]] |
 | OP-808 | `defeito` | recusada | — | T-106 / RES-T-106 secao 13.7 (transferencia), encaminhada por RC-T-106-r2 | 2026-10-02 | [[research/oportunidades/OP-808-criterio-de-morte-que-traz-rotulo-causal-junto-do-gatilho-fa]] |
 | OP-811 | `registro` | recusada | — | T-072 / RC-T-072-r2 achado 1 (agente-2, revisor-critico) | 2026-10-02 | [[research/oportunidades/OP-811-o-achado-gargalo-espera-recente-disparou-em-15-das-32-projec]] |
+| OP-815 | `pesquisa` | recusada | — | T-082 (proposta 4 do executor agente-3, confirmada por agente-4 em propor.js confirmar) | 2026-10-02 | [[research/oportunidades/OP-815-busca-de-precedencia-externa-para-o-coeficiente-de-primeira-]] |
+| OP-816 | `defeito` | recusada | — | T-082, parecer de merito de agente-4 | 2026-10-02 | [[research/oportunidades/OP-816-o-ramo-4-do-criterio-de-morte-de-t-082-sha256-da-previsao-re]] |
+| OP-821 | `defeito` | recusada | — | T-213 (outbox/propostas.md, proposta 1, aceita por agente-1) | 2026-10-04 | [[research/oportunidades/OP-821-o-criterio-de-morte-2-de-t-213-compara-a-saida-de-divap-esca]] |
 
 ## Encerradas
 

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: recusada
 origem: T-213 (outbox/propostas.md, proposta 1, aceita por agente-1)
 papel_alvo: planejador
 criado_em: 2026-10-04
@@ -56,5 +56,7 @@ texto).
 (2026-10-04): nenhum arquivo alem desta OP.
 
 ## Decisão
+
+**Recusada pelo planejador em 2026-10-04 por `planejador-g1`.** O criterio de morte da propria OP ('nenhuma tarefa.md viva que cite saidas de T-091/T-092 como referencia de diff compara binarios diferentes') esta satisfeito: `grep -l "divap\|saida_10e6" research/tarefas/T-*/tarefa.md` devolve so T-092 e T-213, e `grep -m1 '^estado_operacional:'` nas duas devolve `concluida`. O caso nao se repete em tarefa viva. A licao (criterio de diff entre binarios diferentes lista as linhas acrescentadas aceitas) fica registrada aqui e e aplicada pelo planejador-g1 sem mudar norma; se reaparecer em tarefa viva, reabra com o caso.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

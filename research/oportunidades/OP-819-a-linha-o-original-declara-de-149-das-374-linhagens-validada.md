@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04)
 criado_em: 2026-10-04
 atualizado_em: 2026-10-04
@@ -34,5 +34,11 @@ Se a linha regenerada pelo scanner atual coincidir com a gravada em todas as lin
 `grep -lis "o original declara" research/oportunidades/OP-*.md`: OP-039, OP-075, OP-079 e OP-080 (encerradas) consertaram o scanner para casos pontuais; OP-080 mediu passivo canonico zero sobre 402 preparados com o scanner da epoca. Nenhuma mede a divergencia entre a linha gravada nas `validada` e o scanner atual. Nao e duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Encaminhada para `T-218`.
+
+Seis perguntas: (1) criterios vivos: a medicao da OP e de script nao versionado e de censo exploratorio, entao nada ja escrito decide; o criterio de morte da OP (0 divergencias, ou os 56 todos falso positivo por leitura) vira o criterio da tarefa. (2) criterio de morte reescrito no escopo da tarefa (medicao), com o ramo 'nao reproduz' para o caso de o defeito ser do script de quem mediu. (3) artefato existe: `sha256sum research/ferramentas/preparar-linhagem.js` -> acad415e...df82, igual ao citado; 374 validada e 261 preparada por `grep -o '| *validada *|' research/migracao/propriedade.md | wc -l` e o mesmo para preparada. (4) nao e duplicata (busca da OP; OP-820 trata de T-142, outro objeto). (5) a OP NAO nomeia o conserto (regenerar, anotar ou deixar) e isso seria motivo de devolucao; aceito mesmo assim porque a tarefa criada so mede e entrega a recomendacao a quem tem autoridade sobre research/linhagens, sem executar nada. (6) cabe num ciclo: censo em minutos, leitura de dezenas de corpos.
+
+Classe 2 da ordem do papel: afirmacao de ausencia gravada em cabecalho que fecha leitura.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-082 (conformidade, agente-1 como revisor-integrador em 2026-10-02)
 papel_alvo: curador
 criado_em: 2026-10-02
-atualizado_em: 2026-10-02
+atualizado_em: 2026-10-04
 ---
 
 # OP-817 — OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082
@@ -67,5 +67,7 @@ arquivos; das abertas ou aceitas, so `OP-814` trata das duas, e ela pede **anota
 e a pergunta viva de `OP-276`, nao encerra-las. Nao e duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-04 por `planejador-g1`.** Registro, sem tarefa: o desfecho e um ato de `oportunidades.js encerrar` sobre OP-276 e OP-281, e o criterio de morte desta OP e a reconferencia de quem encerrar. O ato nao tem papel autorizado por escrito hoje (`grep -n -i encerr` nos papeis, 2026-10-04, ver OP-818), e a tarefa criada nesta rodada a partir de OP-818 tem por objeto exatamente designa-lo; a tabela de aplicacao daquela tarefa inclui esta OP. Depois de o texto novo ser integrado, quem ele designar encerra OP-276, OP-281 e esta, com as tres provas que ele exigir. Nao se cria tarefa para o encerramento: seria executar norma ainda nao julgada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

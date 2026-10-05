@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-05T00:17:01-03:00 | revisor-critico | T-218 | criacao | parecer RC-T-218 criado para T-218 por agente-3 | 286998c9e8e3 |
+| 2 | 2026-10-05 | revisor-critico | T-218 | extensao | corpo do parecer preenchido por agente-3: censo e decomp reproduzidos com diff identico, 4 corpos conferidos por git show, 3 achados menores (recomendacao alem dos 56 lidos; um leitor com 6 limitrofes; comando de decomp-340 ausente do resultado) | c54aac36402c |

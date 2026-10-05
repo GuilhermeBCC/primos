@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-218
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: a tarefa falha se (1) o censo refeito com o transcrever do research/ferramentas/preparar-linhagem.js vivo (sha256 acad415ee8819cca06c790afff040e50973768bc1a66d57c2bc8002dae4adf82 no dia da triagem) sobre as 374 linhagens em fase `validada` de research/migracao/propriedade.md NAO reproduzir os numeros que a OP-819 relata (149 de 374 com a linha `o original declara:` diferente da que o scanner escreveria; 56 das 248 com cabecalho 'nada' em que o scanner acha declaracao) — nesse caso o defeito relatado e do script de quem mediu, e a entrega publica a divergencia; ou (2) pela leitura dos 56 corpos de origem em fontes-legadas/, NENHUM trouxer declaracao de status ou rigor real que a linha gravada omite (todos falsos positivos do scanner). Qualquer dos dois mata a hipotese da OP: a linha gravada nao sub-reporta a origem
 criado_em: 2026-10-05T02:23:01.734Z
-atualizado_em: 2026-10-05T03:14:02.705Z
+atualizado_em: 2026-10-05T03:17:57.349Z
 ---
 
 # T-218 — OP-819: medir por censo e por leitura se a linha 'o original declara:' das linhagens validadas omite declaracao da origem

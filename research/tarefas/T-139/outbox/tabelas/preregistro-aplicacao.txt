@@ -1,0 +1,29 @@
+T-139 rodada de conserto - preregistro da APLICACAO da regra (agente-4, 2026-10-05)
+Escrito depois de aceitar o bundle e ANTES de classificar qualquer claim e antes de rodar
+qualquer contagem. A regra e a da secao 1 de RES-T-139 (congelada no bundle), sem ajuste.
+Este arquivo so fixa como ela e aplicada onde o texto dela deixa decisao em aberto.
+
+FORMA (leitura humana, um claim por vez, pela celula Claim do REGISTRY congelado)
+  F1. Tipos: igualdade | limiar | contagem | sem_forma, com os testes da secao 1, verbatim.
+      Nao existe tipo `escala`: a secao 1 o absorve em `limiar` ("comparado a ... uma ordem de
+      grandeza").
+  F2. Se o enunciado tem parte executavel e predicado principal qualitativo, decide o predicado
+      principal (pratica declarada na secao 7 de RES-T-139 para C-078 e C-108, adotada aqui
+      antes de ver os demais).
+  F3. Se o predicado principal contem mais de uma assercao executavel de tipos diferentes,
+      vale a PRIMEIRA na ordem de leitura do texto da celula Claim.
+  F4. Le-se so a celula Claim; Status e Evidencia nao entram na decisao de forma.
+  F5. Todo claim em que F2 ou F3 decidiu e registrado como caso dificil.
+
+DADO (mecanico, por codigo/dado.js, sem leitura humana)
+  D1. Artefato nomeado = token da celula Evidencia que tem forma de nome de arquivo:
+      [A-Za-z0-9_.+-]+ seguido de .extensao, extensao de 1 a 6 caracteres alfanumericos com
+      ao menos uma letra; diretorios sao descartados (fica o nome base).
+  D2. existe   = ao menos um nome citado aparece no inventario (dado transcrito 1, n_total >= 1);
+      citado_ausente = cita ao menos um nome e nenhum aparece;
+      sem_artefato = nenhum token com forma de nome de arquivo.
+  D3. Sem mudar D2: informa-se a parte de `existe` em que TODOS os nomes encontrados tem
+      n_fora_de_bundle = 0 (so existem em bundle congelado de outra tarefa).
+  D4. Nome citado terminado em .log.md: o inventario o cortou; o claim e marcado
+      nao_conferivel em coluna propria e conta pelos demais nomes.
+  D5. Para a coluna (ii) da tarefa: existe = sim; citado_ausente e sem_artefato = nao.

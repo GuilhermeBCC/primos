@@ -39,3 +39,10 @@ decididas: 3
 - **encaminhada** 3 (a classificacao de forma dos 80 claims e julgamento de um ator so e precisa de segunda leitura): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
 - **aviso** 1 (decidir o destino dos artefatos de codigo que sairam com legacy e nao estao em fontes-legadas): sem '- classe:'; sera gravada a classe default 'pesquisa'
 - **aviso** 2 (estender auditar-escala.js como o primeiro pedaco da linguagem de asercao): sem '- classe:'; sera gravada a classe default 'pesquisa'
+
+## Rodada de conserto (agente-4, 2026-10-05)
+
+### oportunidade: a coluna dado de T-139 saltou de 9 (2026-08-31) para 36 (2026-10-05) e o inventario de 2026-10-05 tem fora de bundle quatro artefatos que RC-T-139 achou ausentes em 2026-09-01; conferir de onde voltaram e se os 36 nomes base sao os arquivos citados
+- tipo: defeito
+- classe: divergencia-nao-comparada
+- porque: o inventario congelado no bundle de T-139 (dado transcrito 1) lista auditoria_r_crivo.cpp, np_cm_transition.cpp, termometro_m2.cpp e frente_a_nicolas.cpp com n_fora_de_bundle=1, contra o find vazio de RC-T-139; o bundle so tem nome base, entao a execucao nao pode dizer em que caminho estao, se vieram de recuperacao (T-144 e candidata) nem se nomes genericos como generate_plots.py ou schoof_256.py casam o arquivo citado ou um homonimo. Sem isso, o 36 e teto de proxy e nao medida de dado disponivel; o que se perde ao nao fazer e dimensionar a linguagem de assercao sobre um numero que pode estar inflado por homonimia.

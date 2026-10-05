@@ -1,0 +1,81 @@
+id,forma,caso_dificil,nota
+C-001,limiar,0,R_k -> 2 (alvo numero)
+C-002,contagem,1,OFF_k=0 para todo k=2..9: conjunto declarado (padrao colisoes=0) contra igualdade a numero
+C-003,limiar,1,predicado e uma cadeia; assercao executavel C_k~k log k
+C-004,limiar,0,C_k=O(k)
+C-010,limiar,0,excesso 1.80
+C-011,igualdade,0,K_crit(R)=4 (primeira assercao)
+C-012,sem_forma,0,e soma correta
+C-013,igualdade,0,theta_EC=0.894 (conectivo =)
+C-014,limiar,0,O(log^5 p)
+C-015,igualdade,1,distribuicao -> semicirculo: dois lados calculaveis sem numero alvo
+C-016,limiar,0,O(log^3 p)
+C-017,contagem,0,33/33
+C-018,igualdade,1,distribuicao = densidade arco-seno: dois lados calculaveis
+C-019,contagem,0,26/26
+C-106,igualdade,0,a_p=0 e 4p-a_p^2=3b^2
+C-107,sem_forma,1,descreve capacidade de uma ferramenta (computa a_p sem contagem)
+C-108,sem_forma,1,F2: predicado principal nao transfere; desigualdades internas
+C-020,sem_forma,0,governa
+C-021,sem_forma,1,F2: isomorfismo/mesmo problema; formula de curvatura interna
+C-074,igualdade,0,formula fechada de c4
+C-075,igualdade,0,c5=p(p-1)/40*c3
+C-076,limiar,0,O(p^1.88)
+C-077,limiar,0,80% de reducao
+C-078,sem_forma,1,F2: 7 padroes universais; P7 omega0~ln p interno
+C-079,igualdade,0,R_k=2^{k(k-2)/2}
+C-080,igualdade,0,atualizacao incremental
+C-081,limiar,0,~=1.17
+C-082,igualdade,0,identidade de variancia
+C-083,limiar,0,<= C*omega
+C-084,sem_forma,0,mecanismo de cancelamento sem grandeza
+C-085,limiar,0,excess_0 ~= 1.15
+C-086,contagem,1,busca esgotada em 500k iteracoes: o que se conta nao e explicito
+C-087,contagem,0,34 orbitas em 34 passos
+C-088,contagem,0,colisao zero em 12.346 classes
+C-089,contagem,1,resolve isomorfismo para M=9: conjunto declarado so pelo parametro
+C-095,contagem,0,colisoes=0
+C-096,sem_forma,1,F2: supera barreira (exemplo literal da secao 1); distingue Rook de Shrikhande e executavel
+C-097,igualdade,0,P_k == f(A..A^k)
+C-112,contagem,1,nenhum nivel distingue: conjunto declarado (SRG cospectrais) mas infinito em k
+C-098,contagem,0,colisoes=0
+C-099,igualdade,1,F3: n*_3=11 vem antes de 16 pares
+C-030,sem_forma,1,infla dispersao: direcao sem grandeza
+C-031,limiar,1,sub-Poisson = dispersao < 1 implicita
+C-032,sem_forma,1,monotonia: testavel mas fora dos tres tipos
+C-033,limiar,0,99.8%
+C-034,igualdade,0,disp_min=1-6/pi^2
+C-109,igualdade,0,identidade exata de V_q
+C-110,limiar,0,hipotese V<=(k ln k)^2/phi refutada
+C-111,limiar,0,max|psi|<=...
+C-040,limiar,0,~=0.503
+C-041,contagem,0,0 violacoes em 50.8M
+C-042,sem_forma,0,sem predicado
+C-043,limiar,0,R_crivo<0
+C-044,sem_forma,0,4 leis sem grandeza
+C-045,contagem,1,6 equivalencias sem violacoes: conjunto declarado so por numero
+C-046,sem_forma,0,cadeia de implicacao ate RH
+C-050,igualdade,1,distribuicao = Poisson x S2: dois lados calculaveis
+C-051,limiar,1,crescimento linear (ordem) contra log
+C-060,igualdade,0,lambda_{k+1}=-lambda_k+c_k
+C-061,igualdade,0,det(J)=1
+C-062,limiar,0,3000x
+C-063,sem_forma,0,10 barreiras definitivas
+C-064,limiar,1,lista de propriedades; t!=0,1 e Lyap>0 comparam a numero; n primo e predicado
+C-065,igualdade,0,k=0x2832ED74F2B5E35EE
+C-066,sem_forma,0,arquitetura
+C-067,limiar,0,~56 anos/GPU
+C-068,igualdade,1,dobra linearmente: lane_mask = L(qpair64)
+C-069,sem_forma,1,nao comprimem: sem grandeza alvo
+C-070,igualdade,0,posto 65 e 79
+C-071,contagem,0,32 lanes
+C-072,limiar,0,~=0.726241
+C-073,limiar,0,O(N^-1.44)
+C-090,sem_forma,0,ressonancias
+C-091,igualdade,0,C=(1-sqrt2)zeta(1/2)
+C-092,sem_forma,1,menor variancia sem grandeza
+C-093,sem_forma,0,sete teoremas
+C-094,limiar,0,O(N^-0.415)
+C-100,igualdade,1,-> C_spec (expressao nomeada) e nao numero
+C-101,igualdade,0,-> P_S = produto; identidades exatas
+C-105,igualdade,1,-> C_spec - P_{2,3} (expressao) = 0.609

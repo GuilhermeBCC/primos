@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-214
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: zelador
 classe: plataforma
 prioridade: 3
 criterio_de_morte: a tarefa falha se, com a comparacao por fronteira de token (termo normalizado cercado por inicio, fim ou espaco) nas duas comparacoes de research/ferramentas/portao-precedencia.js (hoje linhas 69 e 74), (1) o controle `C-013::research/tarefas/T-092/bundle/arquivos/fontes-legadas/brain/REGISTRY.md` deixar de passar; (2) algum hit que a montagem de T-092 registrou para as suas consultas de precedencia, alem do hit de MAX_P em REGISTRY.md:157, desaparecer; (3) algum teste de research/testes/operacao.test.js que passava antes deixar de passar; (4) `buscar --termo MAX_P` sobre aquele REGISTRY congelado continuar devolvendo a linha 157. Em qualquer dos tres primeiros casos a substring e necessaria para alguma grafia coberta: NAO instale, restaure o arquivo vivo ao sha256 inicial e entregue a medicao
 criado_em: 2026-10-02T22:36:39.874Z
-atualizado_em: 2026-10-04T22:03:28.450Z
+atualizado_em: 2026-10-05T02:26:25.401Z
 ---
 
 # T-214 — OP-804: fronteira de token nas duas comparacoes de portao-precedencia.js, com instalacao no vivo e teste

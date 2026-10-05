@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 832.
+Total: 833.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -33,6 +33,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-832 | `defeito` | aberta | — | T-215 (bundle/prova-contexto.md, Referencias nao resolvidas, 7 linhas) | 2026-10-05 | [[research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-]] |
 | OP-833 | `defeito` | aberta | — | T-139 proposta 4 (agente-4), aceita por agente-1 em 2026-10-05; medida no parecer de merito de agente-1 | 2026-10-05 | [[research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co]] |
 | OP-834 | `registro` | aberta | — | RC-T-139-r2 achado A2 (agente-1), aceito com ressalva na conformidade de T-139 por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-834-fronteira-igualdade-x-limiar-de-t-139-e-tipografica-vs-aprox]] |
+| OP-835 | `defeito` | aberta | — | T-127 proposta 5, confirmada por agente-2 em 2026-10-05 | 2026-10-05 | [[research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c]] |
 
 ## Aceitas
 
@@ -152,7 +153,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-545 | `defeito` | aceita | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 2; medido sobre research/revisoes/ | 2026-08-31 | [[research/oportunidades/OP-545-10-dos-21-pareceres-fechados-que-citam-codigo-citam-arquivo-]] |
 | OP-547 | `registro` | aceita | — | T-139 | 2026-08-31 | [[research/oportunidades/OP-547-a-classificacao-de-forma-dos-80-claims-de-t-139-e-leitura-de]] |
 | OP-557 | `defeito` | aceita | — | Z-028 / T-126 evento 000009 | 2026-09-01 | [[research/oportunidades/OP-557-em-revisao-nao-tem-aresta-para-devolvida-em-tarefas-js-next-]] |
-| OP-560 | `defeito` | aceita | — | T-139 | 2026-09-01 | [[research/oportunidades/OP-560-a-entrega-de-t-139-fecha-na-secao-7-apontando-para-um-anexo-]] |
 | OP-563 | `defeito` | aceita | — | Z-029, T-131 (evento 000015, sub-agente-1-m) | 2026-09-01 | [[research/oportunidades/OP-563-entrega-sob-revisao-e-mutavel-por-outra-rodada-o-digest-que-]] |
 | OP-565 | `registro` | aceita | — | proposta 1 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-565-medir-se-as-14-bloqueadas-por-op-fechada-saem-pelo-fluxo-em-]] |
 | OP-566 | `defeito` | aceita | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-02 | [[research/oportunidades/OP-566-nenhum-degrau-da-escada-serve-parecer-de-merito-bloqueante-a]] |
@@ -813,6 +813,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-556 | `defeito` | encerrada | — | T-126 | 2026-09-01 | [[research/oportunidades/OP-556-o-achado-2-de-rc-t-126-ficou-sem-oportunidade-propria-o-cont]] |
 | OP-558 | `defeito` | encerrada | — | T-120 | 2026-09-01 | [[research/oportunidades/OP-558-propor-js-confirmar-nao-consegue-registrar-recusa-de-propost]] |
 | OP-559 | `defeito` | encerrada | — | T-131, revisao de merito (agente-2, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-559-vigenciadoparecer-compara-data-local-sem-hora-contra-instant]] |
+| OP-560 | `defeito` | encerrada | — | T-139 | 2026-09-01 | [[research/oportunidades/OP-560-a-entrega-de-t-139-fecha-na-secao-7-apontando-para-um-anexo-]] |
 | OP-561 | `defeito` | encerrada | **movida** | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-561-o-teste-separacao-executor-critico-falha-por-eperm-no-window]] |
 | OP-564 | `defeito` | encerrada | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
 | OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |

@@ -1,24 +1,18 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T16:08:15.742Z",
-  "token": "920f64e3-e2b1-4cf2-88da-ca040cfc0372",
+  "servida_em": "2026-10-05T19:35:21.042Z",
+  "token": "7f5f7ecc-729c-43c5-b9bc-6acd43af86fd",
   "ordem": {
-    "tarefa": "T-139",
-    "titulo": "medir quantos dos 80 claims teriam forma executavel numa linguagem de asercao, e quantos tem o dado para avaliar hoje",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-139",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-127",
+    "titulo": "preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em research/evidencias/brain",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-127",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-2",
     "oportunidades": [
-      {
-        "id": "OP-833",
-        "arquivo": "research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co.md",
-        "titulo": "coluna dado de T-139: 27 dos 36 'existe' (2026-10-05) casam so copias de recuperacao em research/tarefas/T-144/outbox/codigo e T-173/outbox (commits 7c340c49 e ca46a419), 3 so em bundle congelado e 6 em caminho vivo; o salto 9->36 e recuperacao pendente do dono, nao homonimia nem dado novo",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-827",
         "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
@@ -42,10 +36,16 @@
         "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
         "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "d9b4ba32-eb8a-43ac-9cc0-b923ee0cd68b",
-    "lease_veredito_expira_em": "2026-10-05T17:08:15.734Z"
+    "lease_veredito_token": "4fe342c6-6854-4e28-a401-ceeec08f9a3a",
+    "lease_veredito_expira_em": "2026-10-05T20:35:21.039Z"
   },
   "recusadas": []
 }

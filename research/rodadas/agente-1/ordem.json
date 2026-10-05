@@ -1,14 +1,18 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-05T02:53:43.950Z",
-  "token": "f6caf7f0-bead-43d2-9296-688817491d13",
+  "servida_em": "2026-10-05T03:13:19.164Z",
+  "reserva_pendente": {
+    "tarefa": "T-218",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-10-05T03:43:19.164Z"
+  },
   "ordem": {
-    "tarefa": "T-217",
-    "titulo": "OP-818: escrever em papel e no protocolo de oportunidades quem encerra oportunidade aceita fora da origem de tarefa (norma nivel 2)",
+    "tarefa": "T-218",
+    "titulo": "OP-819: medir por censo e por leitura se a linha 'o original declara:' das linhagens validadas omite declaracao da origem",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-217",
-    "estado_atual": "em_revisao",
+    "pasta": "research/tarefas/T-218",
+    "estado_atual": "resultado_entregue",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-1",
@@ -17,17 +21,19 @@
         "id": "OP-827",
         "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
         "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-828",
-        "arquivo": "research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte.md",
-        "titulo": "o ato aceita -> encerrada que T-217 escreve para o revisor-integrador nao tem gatilho: despertar.js linha 84 so roteia oportunidade aberta, e OP-276, OP-281, OP-313, OP-371, OP-810 e OP-817 nao chegam a nenhuma ordem de integrador; decidir o gatilho depois que a norma de T-217 for julgada (Z-092)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "387c0eb2-0bad-4cad-a56b-9fbf9a2ee16b",
-    "lease_veredito_expira_em": "2026-10-05T03:53:43.948Z"
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "3 proposta(s) sem decisao em research/tarefas/T-218/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-218 --ator <voce>' antes de revisar."
+    }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-218",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 3 proposta(s) sem decisao em research/tarefas/T-218/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-218 --ator <voce>' antes de revisar."
+    }
+  ]
 }

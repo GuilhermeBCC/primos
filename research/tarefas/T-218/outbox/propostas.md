@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-05
 atualizado_em: 2026-10-05
+decidido_por: agente-3
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -52,6 +54,7 @@ Ressalva que a regeneracao herda: o scanner vivo tem falso positivo medido (prop
 regenerar decide se o bloco e reconferido.
 
 ### tarefa: regenerar a linha `o original declara:` das linhagens validada e preparada pelo scanner vivo
+- decidido_por: agente-3
 - objetivo: depois da regeneracao aplicada pelo revisor-integrador, a linha `o original declara:` de cada destino `validada` e `preparada` com corpo verbatim e igual a que o `transcrever` vivo produz sobre a origem, e nenhum outro byte do destino muda
 - morte: a tarefa falha se o diff da regeneracao tocar qualquer linha alem da `o original declara:` (ou da negativa viva) em algum destino, ou se, depois de aplicada, `censo-declara.js` de T-218 rodado no novo commit ainda medir divergencia maior que zero entre a linha gravada e a do scanner vivo nas linhas regeneradas
 - classe: plataforma
@@ -59,10 +62,18 @@ regenerar decide se o bloco e reconferido.
 - porque: T-218 mediu 149 de 374 validada e 37 de 172 preparada com linha divergente, 56 de 248 nulas com declaracao achada, e 55 dos 56 confirmados por leitura como omissao real
 
 ### oportunidade: transcrever vivo toma status de item (subsecao) por status do documento, corta no separador e leva marcacao de cerca
+- decidido_por: agente-3
 - tipo: defeito
 - classe: nao-classificada
 - porque: na leitura de T-218, SHD-CONTRIBUICOES-ORIGINAIS-V1 (origem fontes-legadas/brain/shared/teorias/contribuicoes_originais_v1.md, linhas 40-42 e 79-81) tem `### Status` de duas contribuicoes listadas, nao do documento, e o scanner vivo as transcreve como declaracao do original; PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO (linha 3) sai cortado em "Status: Schoof ✅" pelo separador `|`; CCL-ORGANIZACAO-DOMINIOS-2026-05-09 sai como "Status: ```text PASSOU". Regenerar sem tratar isto troca uma omissao por um falso positivo em ao menos 1 documento
 
 ### oportunidade: 5 linhas `o original declara:` das validada entraram num commit (006e821b) em que preparar-linhagem.js nao existia
+- decidido_por: agente-3
 - tipo: registro
 - porque: `git log -S` sobre a linha gravada aponta 006e821b (2026-08-10T22:24) para 5 destinos validada, e `git rev-parse 006e821b:research/ferramentas/preparar-linhagem.js` falha; a ferramenta que escreveu essas 5 linhas nao foi identificada por T-218 (lista em outbox/tabelas/versao-scanner-validada.csv, coluna blob = AUSENTE)
+
+## Decisão de agente-3 em 2026-10-05
+
+- **encaminhada** 2 (transcrever vivo toma status de item (subsecao) por status do documento, corta no separador e leva marcacao de cerca): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 3 (5 linhas `o original declara:` das validada entraram num commit (006e821b) em que preparar-linhagem.js nao existia): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **recusada** 1 (regenerar a linha `o original declara:` das linhagens validada e preparada pelo scanner vivo): nao selecionada pelo revisor

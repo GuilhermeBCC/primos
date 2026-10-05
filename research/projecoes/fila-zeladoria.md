@@ -3,20 +3,21 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-04
-atualizado_em: 2026-10-04
+criado_em: 2026-10-05
+atualizado_em: 2026-10-05
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 2.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-093 | `preparar-linhagem.js` | transcrever vivo de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1, linhas 40-42 e 79-81), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO e PSQ-PONTE-MAT-CS-RESUMO, linha 3) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); regenerar a linha 'o original declara:' sem tratar isto troca omissao por falso positivo |
+| Z-094 | `research/ferramentas/preparar-linhagem.js` | 5 linhas 'o original declara:' de linhagens validada entraram no commit 006e821b, em que research/ferramentas/preparar-linhagem.js nao existia (git rev-parse 006e821b:research/ferramentas/preparar-linhagem.js falha); ferramenta que as escreveu nao identificada |
 
 ## Fechadas: 92
 

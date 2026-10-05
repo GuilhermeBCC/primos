@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 830.
+Total: 831.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -31,6 +31,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-830 | `registro` | aberta | — | Z-094 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 3, outbox/tabelas/versao-scanner-validada.csv (5 linhas blob AUSENTE) | 2026-10-05 | [[research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-]] |
 | OP-831 | `defeito` | aberta | — | T-217 / RC-T-217 achado 1 (maior, aberto na integracao) | 2026-10-05 | [[research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso]] |
 | OP-832 | `defeito` | aberta | — | T-215 (bundle/prova-contexto.md, Referencias nao resolvidas, 7 linhas) | 2026-10-05 | [[research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-]] |
+| OP-833 | `defeito` | aberta | — | T-139 proposta 4 (agente-4), aceita por agente-1 em 2026-10-05; medida no parecer de merito de agente-1 | 2026-10-05 | [[research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co]] |
 
 ## Aceitas
 

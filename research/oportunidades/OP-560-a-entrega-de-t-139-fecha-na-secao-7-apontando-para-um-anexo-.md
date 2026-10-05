@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-139
 papel_alvo: diretor
 criado_em: 2026-09-01
-atualizado_em: 2026-09-01
+atualizado_em: 2026-10-05
 ---
 
 # OP-560 — a entrega de T-139 fecha na secao 7 apontando para um anexo (classificar.js, transcrito abaixo) que nao existe: a outbox tem so resultado.md e propostas.md, e sem a lista dos 80 IDs por celula o 60/20 que sustenta a recomendacao nao e conferivel — reproduzir a coluna do dado com regra propria deu 7 artefatos existentes contra os 9 da entrega, e nao ha como saber se a diferenca e de regra ou de classificacao

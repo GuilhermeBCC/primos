@@ -1,29 +1,29 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T03:24:54.882Z",
-  "token": "9608b8ad-1b0a-41d5-96e2-9973b86b310c",
+  "servida_em": "2026-10-05T16:08:15.742Z",
+  "token": "920f64e3-e2b1-4cf2-88da-ca040cfc0372",
   "ordem": {
-    "tarefa": "T-217",
-    "titulo": "OP-818: escrever em papel e no protocolo de oportunidades quem encerra oportunidade aceita fora da origem de tarefa (norma nivel 2)",
+    "tarefa": "T-139",
+    "titulo": "medir quantos dos 80 claims teriam forma executavel numa linguagem de asercao, e quantos tem o dado para avaliar hoje",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-217",
+    "pasta": "research/tarefas/T-139",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-827",
-        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
-        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "id": "OP-833",
+        "arquivo": "research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co.md",
+        "titulo": "coluna dado de T-139: 27 dos 36 'existe' (2026-10-05) casam so copias de recuperacao em research/tarefas/T-144/outbox/codigo e T-173/outbox (commits 7c340c49 e ca46a419), 3 so em bundle congelado e 6 em caminho vivo; o salto 9->36 e recuperacao pendente do dono, nao homonimia nem dado novo",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
-        "id": "OP-828",
-        "arquivo": "research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte.md",
-        "titulo": "o ato aceita -> encerrada que T-217 escreve para o revisor-integrador nao tem gatilho: despertar.js linha 84 so roteia oportunidade aberta, e OP-276, OP-281, OP-313, OP-371, OP-810 e OP-817 nao chegam a nenhuma ordem de integrador; decidir o gatilho depois que a norma de T-217 for julgada (Z-092)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-829",
@@ -36,15 +36,16 @@
         "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
         "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "11b173e7-9e11-45a3-bdad-1af0b3a14ae5",
-    "lease_veredito_expira_em": "2026-10-05T04:24:54.872Z"
+    "lease_veredito_token": "d9b4ba32-eb8a-43ac-9cc0-b923ee0cd68b",
+    "lease_veredito_expira_em": "2026-10-05T17:08:15.734Z"
   },
-  "recusadas": [
-    {
-      "id": "T-216",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

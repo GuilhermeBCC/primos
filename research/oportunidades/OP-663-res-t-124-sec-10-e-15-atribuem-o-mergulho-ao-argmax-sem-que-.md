@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-124
 papel_alvo: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-23
+atualizado_em: 2026-10-05
 ---
 
 # OP-663 — RES-T-124 sec. 10 e 15 atribuem o mergulho ao argmax sem que nenhum dos dois antecedentes esteja medido: o piso de deteccao de Q1 e 21,6% da amplitude na primaria contra uma feature de 3,65% em f19, e f19 reprova a regra dos dois conjuntos (argmin k=3 em D1, k=2 em D2)

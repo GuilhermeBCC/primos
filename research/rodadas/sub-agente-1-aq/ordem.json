@@ -1,0 +1,57 @@
+{
+  "ator": "sub-agente-1-aq",
+  "servida_em": "2026-10-05T21:02:58.878Z",
+  "token": "2b226609-5c93-459c-8910-2525b1c326b8",
+  "ordem": {
+    "tarefa": "T-124",
+    "titulo": "medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, que e a rota que o criterio de morte de…",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-124",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "sub-agente-1-aq",
+    "oportunidades": [
+      {
+        "id": "OP-838",
+        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
+        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-830",
+        "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
+        "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "lease_veredito_token": "88c0460d-6178-479b-803d-2c0553d3524d",
+    "lease_veredito_expira_em": "2026-10-05T22:02:58.876Z"
+  },
+  "recusadas": []
+}

@@ -7,7 +7,7 @@ tarefa_id: T-112
 papel: agente-cientifico
 ator: agente-1
 criado_em: 2026-09-07
-atualizado_em: 2026-09-08
+atualizado_em: 2026-10-05
 ---
 
 # RES-T-112 — Q(W) e invariante a troca de forma media/mediana na grade primaria?
@@ -198,22 +198,30 @@ para o par (`Q`, `A`), e o parecer congelado no bundle a mede: trocar um unico v
 serie primaria de `W = 3d` de `3,2` para `2,66` deixa `A(3d)` em `9,13` e o ancoramento em 7 de 7,
 e move `Q(3d)` de `3,13` para `3,76`, mudando o argmax.
 
-Portanto, **GT3 sozinho nao valida `Q` sob a forma mediana**: ele fixa o `min` e o `max` de cada
-serie e nada mais. O que fecha o resto da lacuna nesta entrega, e que a entrega-mae nao tinha:
+Portanto, **GT3 sozinho nao valida `Q` sob a forma mediana**: ele confere a **razao** `max/min`
+de cada serie — um escalar por `W`, sete ao todo — e nao `min` e `max` separadamente; e, nos `W`
+em que o `min` esta no piso de arredondamento, os dois lados da conferencia sao saidas
+arredondadas do mesmo `replay.js`, entao GT3 nao testemunha o `min` verdadeiro. *(Reescrito na
+errata r5, secao 17, defeito 1, que cita a versao anterior deste paragrafo e alcanca
+`RC-T-112-r2` achado 4 e `RC-T-112` achado 5.)* O que fecha parte da lacuna nesta entrega, e que a
+entrega-mae nao tinha:
 
-1. **GT1 pina o vetor de janela inteiro pelo lado do denominador.** `media_recente_horas` e
+1. **GT1 pina o vetor de janela pelo lado do denominador.** `media_recente_horas` e
    `mediana_recente_horas` saem do **mesmo** vetor `rec`, na **mesma** passada de `vazaoAsOf`
    (`replay.js`, linhas 148-160). GT1 confere `n` e a **soma** desse vetor (a media, com `n`
-   conhecido) em 70 celulas. Somados a GT3, que confere `min` e `max` da mediana, ficam pinados
-   quatro funcionais do mesmo objeto;
-2. **e ainda assim `P25` e `P75` da forma mediana continuam sem testemunha externa**, porque a
-   serie de `mediana_recente_horas` por instante **nunca foi publicada em fonte nenhuma** — e
-   exatamente a limitacao de `RES-T-107` secao 8 que criou esta tarefa. Esta entrega e a primeira
-   publicacao dessa serie (secao 3.1), e por isso o proximo a medi-la tera testemunha que eu nao
-   tive.
+   conhecido) em 70 celulas. Somadas a GT3, ficam **tres** restricoes externas sobre o mesmo
+   objeto — `n` e media por instante, e a razao `max/min` por `W` —, uma delas uma razao;
+2. **e ainda assim `P25` e `P75` da forma mediana continuam sem testemunha externa nesta
+   entrega**: nenhuma das tres conferencias os toca, e `RES-T-107` secao 8 mede que `RES-T-106`
+   secao 8.2 publica `A` sob a forma mediana e nao a serie por instante. Nao afirmo nada sobre
+   fontes alem dessas: `RES-T-105` (`outbox/tabelas/medicao.txt`, secoes 5.4 e 5.5) publica
+   `mediana_recente_horas` por instante para `W = 2d` sobre os pontos de `RES-T-047` — a 5.5 para
+   o estado `criada` nos oito pontos, a 5.4 para 17 pares (ponto, estado) — e isso e outra grade,
+   outro tratamento, um `W` so; por isso nao a uso como testemunha desta. A serie desta grade, para os sete `W`, esta publicada na secao 3.1 e em
+   `outbox/tabelas/formas.txt`.
 
-Isso e limite real, e nao o exagero nem o escondo: **quatro funcionais pinados de fora, os dois
-quartis pinados so pela reproducibilidade do instrumento**.
+Isso e limite real, e nao o exagero nem o escondo: **tres restricoes externas, uma delas razao, e
+os dois quartis pinados so pela reproducibilidade do instrumento**.
 
 ## 3. O resultado
 
@@ -602,6 +610,15 @@ estatistica nao sai do enunciado.)
   a convergencia entre `A` e `Q` sob a forma mediana passa de "quase completa" a **parcial e so na
   cauda**, com `argmax_A != argmax_Q`; a leitura de direcao cai e sobra a contagem amostral; e o
   ineditismo deixa de ser afirmado, virando **incerteza declarada**.
+  *(Nota da r5: esta ultima oracao era falsa quando escrita. A r4 retirou as tres frases nomeadas
+  e deixou duas afirmacoes de ausencia da mesma classe nas secoes 2.2 e 10 item 3 —
+  `RC-T-112-r4` achado 1. Elas saem na r5; secao 17, defeito 1.)*
+- **A revisao r5 tambem nao mexe nestas duas linhas, e a secao 17 diz por que.** Os dois defeitos
+  desta volta sao de **texto e de atestacao**: duas afirmacoes de ausencia universais, uma delas
+  refutada por fonte datada, e uma atestacao de identidade de bytes da faixa congelada que nao
+  foi recomputada. Nenhum toca o instrumento nem o criterio de morte; reconferi nesta volta, por
+  `node outbox/codigo/invariancia-forma.js` contra o bundle remontado em 2026-10-05, os quatro
+  digests de entrada, os tres ground truths e `dispara: false`.
 
 ## 9. O que este resultado NAO afirma
 
@@ -622,7 +639,12 @@ estatistica nao sai do enunciado.)
    etapa 3; secao 16, defeito 3). Os tres lugares onde a r3 afirmava precedencia — os titulos das
    secoes 3.1 e 5.1 e uma frase da secao 7.3 — passaram a **declarar a incerteza**, e as tres
    frases retiradas estao citadas na tabela do conserto, na secao 16. Ausencia de precedente nao
-   estabelece originalidade, e aqui nem a ausencia esta estabelecida.
+   estabelece originalidade, e aqui nem a ausencia esta estabelecida. *(Nota da r5: o bundle
+   remontado em 2026-10-05 repete a anatomia — `bundle/prova-contexto.md` tem uma linha de
+   `Exclusoes` sobre `fontes-legadas/` que remete a varredura de precedencia de 2026-09-07 a uma
+   "secao propria" que nao foi transportada para o bundle; `errata-r4.js` etapa 3, rodado contra o
+   bundle novo, devolve `ha resultado de precedencia verificavel no bundle: false`. A montagem foi
+   minha nas duas vezes; secao 17, defeito 3.)*
 
 ## 10. Limitacoes e o que ficou fora do escopo
 
@@ -639,8 +661,10 @@ estatistica nao sai do enunciado.)
    `NAO RECALIBRAR W` desde `Z-048`. **O destinatario deste resultado, portanto, nao e mais "quem
    responder a `RC-T-072`" e sim "quem encerrar `OP-371`"**, e a resposta que este resultado lhe
    da e: **nao da para aceitar a forma mediana sem recalibrar `W`** — os sete postos mudam;
-3. **`P25` e `P75` da forma mediana nao tem testemunha externa** (secao 2.2). Esta entrega e a
-   primeira publicacao da serie; o proximo a medi-la tera contra o que conferir, eu nao tive;
+3. **`P25` e `P75` da forma mediana nao tem testemunha externa nesta entrega** (secao 2.2). A
+   serie desta grade, para os sete `W`, esta publicada na secao 3.1 e em
+   `outbox/tabelas/formas.txt`; quem a medir de novo tem contra o que conferir. *(Reescrito na
+   errata r5, secao 17, defeito 1, que cita a frase anterior.)*
 4. **`Q` sob a forma mediana e resolucao-limitada no denominador** para `W >= 3d` (secao 7.1). As
    magnitudes de `Q` nesses `W` nao devem ser citadas como precisas;
 5. **A grade herda a guarda de `RES-T-106` secao 1.4 e nao a discute.** `W = 0,5d` entra no
@@ -1147,7 +1171,8 @@ declaradas: um marcador na secao 8, um item 5 na secao 9, e a linha de `errata-r
 paragrafo de reconferencia na secao 13.
 
 A faixa congelada continua intocada nos bytes originais, como desde a r2 — a primeira linha que
-esta volta altera e a **220**, e a faixa termina na 147. As secoes 14 e 15 tambem estao intocadas,
+esta volta altera e a **220**, e a faixa termina na 147. *(Nota da r5: esta frase e falsa — a r4
+alterou a linha 10, `atualizado_em`, e o `sha256` da faixa mudou; secao 17, defeito 2.)* As secoes 14 e 15 tambem estao intocadas,
 e por isso esta errata e uma secao nova em vez de uma edicao delas: apagar uma errata datada
 esconderia que a mesma classe de erro foi cometida mais de uma vez.
 
@@ -1323,5 +1348,6 @@ que o `P` sustenta; e tres afirmacoes de precedencia viraram descricao e declara
 incerteza.
 
 **Nao promovi claim, nao integrei a propria entrega, nao reabri o merito e nao rebaixei severidade
-nenhuma.** Nao mexi na faixa congelada, nao editei `replay.js`, `invariancia-forma.js`,
+nenhuma.** Nao mexi na faixa congelada *(nota da r5: falso para a linha 10; secao 17, defeito
+2)*, nao editei `replay.js`, `invariancia-forma.js`,
 `errata-r2.js` nem `errata-r3.js`, e nao escrevi uma linha fora da `outbox/`.

@@ -1,0 +1,10 @@
+ln	fontes-legadas/brain/REGISTRY.md:156	TOKEN INTEIRO
+ln	fontes-legadas/brain/REGISTRY.md:157	TOKEN INTEIRO
+zeta	fontes-legadas/labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md:43	TOKEN INTEIRO
+zeta	fontes-legadas/labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md:76	TOKEN INTEIRO
+zeta	fontes-legadas/labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md:195	TOKEN INTEIRO
+zeta	fontes-legadas/labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md:338	TOKEN INTEIRO
+omega	fontes-legadas/brain/shared/teorias/duas_forcas_padrao_N.md:382	TOKEN INTEIRO
+primo (em primos)	fontes-legadas/brain/.research/RETRACTIONS.md:9	PREFIXO/INTERIOR
+gap (em gaps)	fontes-legadas/brain/.research/RETRACTIONS.md:10	PREFIXO/INTERIOR
+CONTROLE DO ORACULO: PASSOU

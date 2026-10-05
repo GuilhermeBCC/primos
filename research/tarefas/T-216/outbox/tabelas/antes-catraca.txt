@@ -1,0 +1,2 @@
+[CATRACA] PASSOU: 28 ancoras de nivel 3 intactas em 6 arquivos (raiz: C:\Users\guilh\projects\javascript\primos)
+exit 0

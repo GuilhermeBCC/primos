@@ -1,0 +1,10 @@
+ad1fba36b2cd49288b45b2764438c67e48adcff4e86a213c110bb3fd4e176dc9 *research/ferramentas/portao-precedencia.js
+✔ OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar (6.3686ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.107

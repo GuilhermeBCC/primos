@@ -21,7 +21,7 @@ function normalizar(valor) {
     .replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/gi, "$1/$2")
     .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUBSCRITOS[c])
     .replace(/[πγΓωΩθΘσΣ]/g, (c) => GREGAS[c])
-    .replace(/\\([A-Za-z]+)/g, "$1")
+    .replace(/\\([A-Za-z]+)/g, " $1 ")
     .normalize("NFKD").replace(/\p{M}/gu, "")
     .replace(/(\d),(\d)/g, "$1.$2")
     .replace(/([\p{L}])(\d)/gu, "$1 $2").replace(/(\d)([\p{L}])/gu, "$1 $2")

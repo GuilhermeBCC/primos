@@ -1,0 +1,37 @@
+107a90fe990e935019eee4258e8d84702f911209d43845febf07e4914bf69305 *research/ferramentas/portao-precedencia.js
+✖ OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar (20.3427ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.1286
+
+✖ failing tests:
+
+test at research\testes\operacao.test.js:121:1
+✖ OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar (20.3427ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'ln@1',
+  -   'zeta@2',
+  -   'omega@3'
+  - ]
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:131:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'ln@1', 'zeta@2', 'omega@3' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

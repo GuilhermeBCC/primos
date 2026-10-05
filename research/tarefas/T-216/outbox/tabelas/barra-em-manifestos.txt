@@ -1,0 +1,27 @@
+manifestos que citam portao-precedencia: 26
+T-072	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-077	linhas_com_barra_letra=1	dessas_com_termo_ou_consulta=1	173: Rodado por termo e constante exatos, nao por tema, com `node -e` lendo os tres registros congelados (`legacy/brain/REGISTRY.md`, `legacy/brain/.research/STATE.md`, `legacy/brain/.research/RETRACTIONS.
+T-078	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-082	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-092	linhas_com_barra_letra=3	dessas_com_termo_ou_consulta=0
+T-108	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-112	linhas_com_barra_letra=2	dessas_com_termo_ou_consulta=0
+T-124	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-125	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-143	linhas_com_barra_letra=7	dessas_com_termo_ou_consulta=0
+T-144	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-146	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-148	linhas_com_barra_letra=6	dessas_com_termo_ou_consulta=0
+T-150	linhas_com_barra_letra=350	dessas_com_termo_ou_consulta=14	142: > A distribuição de inteiros livres de quadrados (squarefree) é investigada sob a ótica de múltiplos formalismos de representação: álgebra espectral de grafos de coprimalidade, partições aditivas loca || 187: > onde o termo principal é dado por $\frac{1}{\zeta(2)} = \frac{6}{\pi^2} \approx 0.607927$, e $E(x)$ representa o termo de erro residual, cujo limitante clássico é $O(\sqrt{x})$ sob a hipótese de Rie || 207: > pode ser resolvida em termos de um produto de Euler local. O somatório do lado direito para um $i$ fixo equivale a somar as componentes $x_j$ sobre todos os índices $j \le N$ coprimos com $i$. A ind || 247: > Originalmente, conjecturou-se que o gap espectral normalizado $\Delta_N / N$ convergiria exatamente para a densidade de coprimalidade $1/\zeta(2) = 6/\pi^2 \approx 0.607927$ (uma vez que os dados em || 251: > Esta retificação de alta precisão resolve a conjectura original estabelecendo o limite analítico exato e comprovando que o desvio de $0.0011$ em relação a $6/\pi^2$ não é um ruído de tamanho finito, || 342: > Com $R(n) = \sum_{1 \le a \le n-1} \mu^2(a)\mu^2(n-a)$, o termo principal pode aparecer como $n$, $n-1$, ou outra forma equivalente dependendo da convenção de borda. Assintoticamente isso não altera || 353: > Uma vez que a função de Möbius $\mu(p^r) = 0$ para todo $r \ge 2$, as únicas potências ativas no somatório local são $u, v \in \{0, 1\}$. Analisamos os casos de termos locais: || 355: > \item Para $u=0, v=0$, o termo é $1$. || 356: > \item Para $u=1, v=0$, o termo é $-\frac{1}{p^2}$. || 357: > \item Para $u=0, v=1$, o termo é $-\frac{1}{p^2}$. || 358: > \item Para $u=1, v=1$, o termo exige $\gcd(p, p)^2 \mid n$, ou seja, $p^2 \mid n$. Se esta condição for satisfeita, o termo é $\frac{p^2}{p^4} = \frac{1}{p^2}$. Caso contrário, o indicador força o t || 421: > O termo de erro $E(x) = Q(x) - \frac{x}{\zeta(2)}$ abriga oscilações estruturadas subjacentes. A função geradora de Dirichlet para $\mu^2(n)$ possui singularidades no plano complexo correspondentes  || 426: > Uma vez que estes polos residem em $\Re(s) = 1/4$, as oscilações esperadas no termo de erro são de ordem $x^{1/4}$. Assim, para ``achatar'' esta flutuação e isolar as frequências, a normalização no  || 428: > E(e^u)e^{-u/4} \approx \sum_n C_n \cos\left( \frac{\gamma_n}{2} u + \phi_n \right) + \text{termos secundários}
+T-159	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-161	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-164	linhas_com_barra_letra=1	dessas_com_termo_ou_consulta=0
+T-165	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-168	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-185	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-186	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-200	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-204	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-212	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-214	linhas_com_barra_letra=0	dessas_com_termo_ou_consulta=0
+T-216	linhas_com_barra_letra=3	dessas_com_termo_ou_consulta=2	25: DEFEITO, reproduzido pelo planejador em 2026-10-04: `node research/ferramentas/portao-precedencia.js buscar --termo ln --em fontes-legadas/brain/REGISTRY.md` devolve 12 hits (linhas 100, 110, 127, 130 || 33: PROCEDIMENTO. (1) ANTES de tocar: suite (`node --test research/testes/operacao.test.js`), `npm test`, catraca e preflight, guardando as saidas; as 20 consultas de T-092 com os dois controles sobre fon

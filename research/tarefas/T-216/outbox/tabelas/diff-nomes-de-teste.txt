@@ -1,0 +1,6 @@
+== operacao-test
+101a102
+> ✔ OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar
+== npm-test
+130a131
+> ✔ OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar

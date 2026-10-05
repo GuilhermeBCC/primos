@@ -1,0 +1,7 @@
+      9 arquivo: "AGENTS.md"
+      5 arquivo: "research/ferramentas/catraca-normativa.js"
+      2 arquivo: "research/ferramentas/tarefas.js"
+      2 arquivo: "research/ferramentas/validar.js"
+      8 arquivo: "research/governanca/DEC-009-diretrizes-primarias.md"
+      7 arquivo: "research/governanca/protocolos/escalada-ao-dono.md"
+      4 arquivo: "research/testes/catraca-normativa.test.js"

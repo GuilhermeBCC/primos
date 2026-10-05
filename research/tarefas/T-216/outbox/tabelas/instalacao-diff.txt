@@ -1,0 +1,39 @@
+diff --git a/research/ferramentas/portao-precedencia.js b/research/ferramentas/portao-precedencia.js
+index 58afe05b..6ca52c3d 100644
+--- a/research/ferramentas/portao-precedencia.js
++++ b/research/ferramentas/portao-precedencia.js
+@@ -21,7 +21,7 @@ function normalizar(valor) {
+     .replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/gi, "$1/$2")
+     .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUBSCRITOS[c])
+     .replace(/[πγΓωΩθΘσΣ]/g, (c) => GREGAS[c])
+-    .replace(/\\([A-Za-z]+)/g, "$1")
++    .replace(/\\([A-Za-z]+)/g, " $1 ")
+     .normalize("NFKD").replace(/\p{M}/gu, "")
+     .replace(/(\d),(\d)/g, "$1.$2")
+     .replace(/([\p{L}])(\d)/gu, "$1 $2").replace(/(\d)([\p{L}])/gu, "$1 $2")
+diff --git a/research/testes/operacao.test.js b/research/testes/operacao.test.js
+index 6f9b195c..e31b5e09 100644
+--- a/research/testes/operacao.test.js
++++ b/research/testes/operacao.test.js
+@@ -118,6 +118,21 @@ test("OP-804/T-214: portao casa termo por fronteira de token, nao por prefixo de
+   }), /controle positivo nao reapareceu/);
+ });
+ 
++test("OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar", (t) => {
++  const root = temporaryRoot(t), corpus = path.join(root, "corpus");
++  fs.mkdirSync(corpus, { recursive: true });
++  fs.writeFileSync(path.join(corpus, "latex.md"), [
++    String.raw`a hipotese $\hat V(k,x)\le(k\ln k)^2/\varphi(q)$`,
++    String.raw`o termo $b\zeta_3$ do kernel`,
++    String.raw`custo $\Omega\left(n\right)$`,
++  ].join("\n"), "utf8");
++  fs.writeFileSync(path.join(corpus, "max-psi.md"), String.raw`em particular $\max\|\psi\|\le k\ln k$` + "\n", "utf8");
++  const r = buscarPrecedencia({ projectRoot: root, termos: ["ln", "zeta", "omega"], raizes: ["corpus/latex.md"], maxHits: 10 });
++  assert.deepEqual(r.hits.map((h) => `${h.termo}@${h.linha}`), ["ln@1", "zeta@2", "omega@3"]);
++  assert.equal(buscarPrecedencia({ projectRoot: root, termos: ["MAX_P"], raizes: ["corpus/max-psi.md"] }).total_hits, 0);
++  assert.equal(buscarPrecedencia({ projectRoot: root, termos: ["ln"], raizes: ["corpus/max-psi.md"] }).total_hits, 1);
++});
++
+ test("OP-109: auditoria computacional nao esconde gerador ausente", () => {
+   const med = fs.readFileSync(path.join(PROJECT_ROOT, "research", "evidencias", "externas", "MED-C108-razao-ate-1e6.md"), "utf8");
+   const papel = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "revisor-integrador.md"), "utf8");

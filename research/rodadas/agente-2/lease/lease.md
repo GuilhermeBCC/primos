@@ -7,7 +7,7 @@ gerado_por: sistema-operacional
 token: be63b981-c7f2-4ea4-9ea8-6c3b38c512cc
 owner: agente-2
 criada_em: 2026-10-05T19:59:46.953Z
-expira_em: 2026-10-05T20:29:46.953Z
+expira_em: 2026-10-05T22:06:33.044Z
 ---
 
 # Lease operacional

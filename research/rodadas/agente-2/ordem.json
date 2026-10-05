@@ -1,46 +1,58 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-04T21:57:46.082Z",
-  "token": "186dc3dd-2280-442f-a11f-f92351f6d4b8",
+  "servida_em": "2026-10-05T02:27:22.331Z",
+  "token": "a46785e1-e90f-4e3f-9651-647654157265",
   "ordem": {
-    "tarefa": "T-214",
-    "titulo": "OP-804: fronteira de token nas duas comparacoes de portao-precedencia.js, com instalacao no vivo e teste",
+    "tarefa": "T-216",
+    "titulo": "OP-824: normalizar de portao-precedencia.js separa comando LaTeX do vizinho, com instalacao no vivo e teste",
     "papel": "zelador",
     "arquivo_do_papel": "research/governanca/papeis/zelador.md",
-    "pasta": "research/tarefas/T-214",
-    "estado_atual": "devolvida",
-    "proximo_estado": "reivindicada",
-    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+    "pasta": "research/tarefas/T-216",
+    "estado_atual": "criada",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-2",
-    "oportunidades": [
-      {
-        "id": "OP-824",
-        "arquivo": "research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late.md",
-        "titulo": "portao-precedencia.js pos-T-214 perde hits legitimos em LaTeX colado: normalizar remove a barra de comando LaTeX sem inserir espaco (k\\ln k vira 'kln k', b\\zeta_3 'bzeta 3', \\Omega\\left 'omegaleft'), e a fronteira de token nao casa mais; medido por agente-1 comparando a versao 2d5804c6 com o vivo 107a90fe: 'ln' em fontes-legadas/brain/REGISTRY.md 14 -> 12 hits (linhas 156, 157), 'zeta' em labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md 15 -> 11, 'omega' em brain/shared/teorias/duas_forcas_padrao_N.md 2 -> 1 (linha 382); conserto natural e em normalizar (trocar a barra por espaco), que T-214 proibia tocar",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-825",
-        "arquivo": "research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-.md",
-        "titulo": "a fronteira de token de T-214 tira do portao de precedencia o casamento por raiz de palavra, e o tamanho disso no acervo foi medido: em fontes-legadas (632 arquivos .md/.txt/.tex UTF-8), 'primo' cai de 4897 para 937 hits (2549 das perdas sao 'primos', 616 'primorial', 515 'primoriais'), 'gap' de 1180 para 581 (597 'gaps'), 'clique' de 375 para 128 (247 'cliques'); montagem que declare so o singular passa a ter recall muito menor sem aviso da ferramenta; anotar no papel de quem monta, ou na saida do portao, que flexoes se declaram como termos",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-817",
-        "arquivo": "research/oportunidades/OP-817-op-276-e-op-281-seguem-aceita-com-a-decisao-bloqueada-por-au.md",
-        "titulo": "OP-276 e OP-281 seguem aceita com a Decisao 'bloqueada por autoridade de reescopo', e o reescopo ja ocorreu no evento 000011 de T-082: o criterio de morte das duas esta satisfeito pelo contrato reescrito (ramo 3 do criterio e rota Kummer/Legendre no objetivo, por grep em T-082/bundle/tarefa.md); falta o ato de encerrar apontando o evento, que nao e do revisor-integrador porque nenhuma das duas e origem em_tarefa de T-082",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-818",
-        "arquivo": "research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei.md",
-        "titulo": "nenhum papel autoriza por escrito encerrar oportunidade aceita que nao e origem de tarefa: o papel do curador proibe concluir, o do planejador nao nomeia encerrar, e a pratica grava 106 encerramentos como planejador (Z-091)",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      }
-    ],
-    "lease_zeladoria_token": "7d678e78-1faa-4cad-af3d-9bd85f9cb2d9",
-    "lease_zeladoria_expira_em": "2026-10-04T22:57:46.079Z",
-    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 7d678e78-1faa-4cad-af3d-9bd85f9cb2d9"
+    "oportunidades": [],
+    "lease_zeladoria_token": "0d801aee-0aab-4ee4-b906-832f196946eb",
+    "lease_zeladoria_expira_em": "2026-10-05T03:27:22.321Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token 0d801aee-0aab-4ee4-b906-832f196946eb"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "RC-T-155",
+      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "RC-T-157",
+      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+    },
+    {
+      "id": "T-124",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-127",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-139",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-142",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-178",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-203",
+      "motivo": "agente-2 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

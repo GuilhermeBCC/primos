@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 829.
+Total: 830.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -30,6 +30,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |
 | OP-830 | `registro` | aberta | — | Z-094 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 3, outbox/tabelas/versao-scanner-validada.csv (5 linhas blob AUSENTE) | 2026-10-05 | [[research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-]] |
 | OP-831 | `defeito` | aberta | — | T-217 / RC-T-217 achado 1 (maior, aberto na integracao) | 2026-10-05 | [[research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso]] |
+| OP-832 | `defeito` | aberta | — | T-215 (bundle/prova-contexto.md, Referencias nao resolvidas, 7 linhas) | 2026-10-05 | [[research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-]] |
 
 ## Aceitas
 
@@ -279,9 +280,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
-| OP-818 | `defeito` | em_tarefa | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
-| OP-819 | `defeito` | em_tarefa | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
-| OP-824 | `defeito` | em_tarefa | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -312,6 +310,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-701 | `defeito` | sem_desfecho | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
 | OP-767 | `defeito` | sem_desfecho | — | rodada codex-ator-d de T-188: npm run research:despertar -- --ator sub-codex-ator-d-a --tarefa T-188 --reservar retornou --tarefa e exclusivo do subator alocado por uma ordem de esgotamento; sem transicao | 2026-09-23 | [[research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert]] |
 | OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
+| OP-819 | `defeito` | sem_desfecho | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
 
 ## Recusadas
 
@@ -873,4 +872,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-804 | `defeito` | encerrada | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |
 | OP-805 | `pesquisa` | encerrada | — | RC-T-092-r2, parecer de agente-1 sobre a terceira volta de T-092, 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-805-o-custo-do-oraculo-que-justificou-nao-medir-a-fase-4-de-t-09]] |
 | OP-813 | `defeito` | encerrada | — | T-089 (ordem de diretor, agente-2, 2026-10-02; causa OP-576) | 2026-10-02 | [[research/oportunidades/OP-813-t-089-e-t-104-nao-destravam-por-reescopo-do-diretor-o-contra]] |
+| OP-818 | `defeito` | encerrada | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
+| OP-824 | `defeito` | encerrada | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 

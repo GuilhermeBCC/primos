@@ -1,18 +1,27 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-05T19:35:21.042Z",
-  "token": "7f5f7ecc-729c-43c5-b9bc-6acd43af86fd",
+  "servida_em": "2026-10-05T19:41:55.633Z",
+  "token": "0d42858c-bec6-4b0f-a146-5326ea33d5b0",
   "ordem": {
     "tarefa": "T-127",
-    "titulo": "preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em research/evidencias/brain",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "lab": null,
+    "titulo": "gerar subator para T-127, sem ator elegivel em 'em_conformidade'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
     "pasta": "research/tarefas/T-127",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-1, agente-2, agente-3, agente-4 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-2-w --tarefa T-127 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-2-w",
     "ator": "agente-2",
     "oportunidades": [
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "papel_alvo declarado"
+      },
       {
         "id": "OP-827",
         "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
@@ -32,20 +41,17 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-832",
-        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
-        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-835",
         "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
         "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "4fe342c6-6854-4e28-a401-ceeec08f9a3a",
-    "lease_veredito_expira_em": "2026-10-05T20:35:21.039Z"
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-127",
+      "motivo": "agente-1, agente-2, agente-3, agente-4 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+    }
+  ]
 }

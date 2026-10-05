@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o desvio de conjunto de seeds da estatistica escolhida sobre `P25`, medido entre os dois conjuntos disjuntos no degrau de maior desvio, for maior que a diferenca entre o valor dela no minimo e o valor dela nos degraus vizinhos — isto e, se a estatistica nova tiver a mesma razao sinal-ruido ruim que `f19` tem na secao 7.1 de RES-T-121, onde o desvio `0,0230` e `3,07` vezes a profundidade `0,0075` —, entao trocar o argmax por `P25` nao compra resolucao e a tarefa **falha**, e o registro dessa falha e o argumento a favor de atacar a variancia (mais seeds ou mais conjuntos) em vez de trocar a estatistica.
 criado_em: 2026-08-27T13:58:21.460Z
-atualizado_em: 2026-09-07T15:05:04.741Z
+atualizado_em: 2026-10-05T20:37:47.034Z
 ---
 
 # T-124 — medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, que e a rota que o criterio de morte de…

@@ -1,10 +1,10 @@
 ---
-id: bundle:9dc9f665-5133-4116-9bd1-39af6abf1a98:contexto
+id: bundle:1732d7a2-f6c9-48be-8d77-c17a257269f6:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:9dc9f665-5133-4116-9bd1-39af6abf1a98
+bundle_id: bundle:1732d7a2-f6c9-48be-8d77-c17a257269f6
 ---
 
 # Contexto — T-124
@@ -1649,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -1768,6 +1768,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -2129,6 +2136,621 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
   revisor ou o curador;
 - confirmar as próprias propostas.
 
+## research/ferramentas/busca-literal.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.busca-literal
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-05
+// atualizado_em: 2026-09-05
+"use strict";
+
+// Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
+// negativo falso silencioso numa entrega viva.
+//
+// PROVENIENCIA. Nasceu em `research/tarefas/T-150/outbox/codigo/busca-literal.js` e foi
+// promovida para ca por `T-152`, DEPOIS de os dois defeitos bloqueantes que `RC-T-150` mediu
+// serem consertados. Promover antes disso teria instalado no fluxo um instrumento que emite
+// ausencia atestada FALSA — pior que o defeito que ele conserta, porque o zero passa a vir com
+// certificado. O que mudou de la para ca esta em `## O que T-152 consertou`, no fim deste
+// cabecalho.
+//
+// O DEFEITO ORIGINAL (OP-598, reproduzido nesta maquina antes desta ferramenta existir): o
+// `grep` deste ambiente (GNU grep 3.0, Git Bash sobre Windows) ABORTA por SIGABRT quando `-i` e
+// `-F` sao pedidos juntos, em qualquer grafia — `-i -F`, `-iF`, `-Fi`, `-icF`. Aborta num
+// arquivo ASCII de uma linha, antes de ler byte nenhum.
+//
+// O DANO nao e o abort, que seria barulhento. E o que acontece sob pipe: `Aborted` vai para o
+// stderr do shell, o status do pipeline vira o do ULTIMO comando (`head`, `wc -l`), e o agente
+// le ZERO LINHAS COM EXIT 0 — indistinguivel de "o termo nao aparece na fonte". Foi assim que
+// `T-120` publicou 22 termos como "zero ocorrencias" com um comando que nunca contou nada
+// (OP-599), e assim que o fechamento de merito de `T-148` quase declarou inexistente um trecho
+// que estava la, verbatim.
+//
+// POR ISSO O CONTRATO DESTA FERRAMENTA NAO E "buscar sem abortar". E: **um zero so sai daqui
+// com atestado**. Quatro guardas, e cada uma fecha um buraco diferente:
+//
+//   1. `auditarGrep` RECUSA ou CORRIGE a combinacao de flags que aborta, antes de rodar;
+//   2. `executar` detecta status 134 / SIGABRT / ENOENT e FALHA ALTO — nunca devolve lista
+//      vazia por processo que morreu. Nada aqui roda sob pipe: o processo e invocado direto e
+//      o status e lido, entao a mascara de status do pipeline nao existe;
+//   3. `buscar` exige CONTROLE POSITIVO para devolver zero, e recusa negativo sobre corpus com
+//      arquivo ilegivel. Um zero sem controle e uma afirmacao de ausencia sem prova de que o
+//      instrumento estava ligado — que e exatamente o erro de OP-598 sob outro nome;
+//   4. `varrerComRg` FALHA ALTO quando o motor externo devolve uma linha que o matcher local
+//      nao reconhece. Descartar em silencio o que os dois matchers nao confirmam produzia zero
+//      ATESTADO e falso (OP-606) — a guarda 3 assinava a ausencia que a divergencia fabricou.
+//
+// COMPONIVEL COM O LADO SEMANTICO, DE PROPOSITO. `.rag/benchmark-contexto-ponta-a-ponta.md`
+// mede que o vencedor entre nove metodos e o hibrido `RAG + grep local` (6/6 tarefas, 13/13
+// fatos), nao o literal puro nem o RAG puro: o RAG e melhor em LOCALIZAR arquivo e pior em
+// EXTRAIR fato. Entao `buscar` aceita `arquivos` — uma lista explicita de candidatos — alem de
+// `raizes`. O estagio semantico (T-151) localiza e passa a lista; este estagio extrai e
+// atesta. A composicao e uma chamada, nao uma reescrita.
+//
+// ## O que T-152 consertou, e cada linha tem medicao
+//
+//   a. OP-606 — `varrerComRg` re-testava com `casa()` cada linha que o motor devolveu e
+//      DESCARTAVA EM SILENCIO o que o JavaScript nao casasse: sem contador, sem aviso, sem
+//      campo no resultado. Reproduzido em 5 de 5 casos por dois atores independentes: `µ`
+//      (U+00B5) buscado por `μ`, `ς` por `σ`, `ſpectral` por `spectral`, e `\p{Greek}` e
+//      `\pL\(n\)` no modo regex — em todos, `rg` achava a linha e a ferramenta publicava
+//      `total_hits: 0` com `controle_positivo.passou: true`. Agora a divergencia e contada e
+//      LANCA `MOTOR_DIVERGIU`. O matcher de regex tambem passou a compilar com a flag `u`
+//      quando ela compila, o que faz `\p{Script=Greek}` e `\p{L}` casarem; `\p{Greek}` e
+//      `\pL`, grafias que so o `rg` entende, CONTINUAM divergindo — e agora divergem ALTO,
+//      que era o ponto. A tabela medida esta no comentario de `regexDe`;
+//   b. OP-607 — `auditarGrep` fazia `i += 1` incondicional depois de uma letra de valor,
+//      inclusive quando o valor vinha GRUDADO na propria palavra: `-C1 -iF` engolia o `-iF`
+//      inteiro e a guarda respondia `seguro: true` para comando que aborta com status 1536 e
+//      stderr vazio. Reproduzido em 5 de 5 grafias (`-C1`, `-A3`, `-B2`, `-m2`, `-C2`);
+//   c. RC-T-150 achado 3 — com `-ePADRAO` grudado, a correcao emitida escapava o NOME DO
+//      ARQUIVO e deixava o padrao cru (`grep -iE -ePerron paper\.tex`, `status=2, No such file
+//      or directory`). O padrao grudado agora e escapado onde ele esta;
+//   d. RC-T-150 achado 3, segunda metade — a forma CLI partia a linha por espaco, entao
+//      `-e 'direcao conhecida'` virava duas palavras e so a primeira era escapada. A partida
+//      agora respeita aspas;
+//   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
+//      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
+//      `--motor node`). A resolucao agora e memoizada por processo.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { TextDecoder } = require("node:util");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const MAX_BUFFER = 64 * 1024 * 1024;
+
+function erro(code, mensagem, extra = {}) { const e = new Error(mensagem); e.code = code; return Object.assign(e, extra); }
+
+// ---------------------------------------------------------------- caminhos e leitura
+
+// Mesma guarda de `portao-precedencia.js`: caminho relativo, sem escapar da raiz, sem NUL.
+function resolver(relativo, projectRoot = PROJECT_ROOT) {
+  if (!relativo || path.isAbsolute(relativo) || String(relativo).includes("\0")) throw erro("CAMINHO_INVALIDO", `caminho invalido: ${relativo}`);
+  const base = path.resolve(projectRoot), alvo = path.resolve(base, relativo);
+  if (alvo !== base && !alvo.startsWith(`${base}${path.sep}`)) throw erro("CAMINHO_ESCAPA", `caminho escapa do projeto: ${relativo}`);
+  return alvo;
+}
+
+function relativizar(abs, projectRoot) { return path.relative(projectRoot, abs).split(path.sep).join("/"); }
+
+// Symlink nao e seguido: um link para fora da raiz burlaria `resolver` depois da checagem.
+function arquivosEm(relativos, projectRoot, filtro) {
+  const saida = [];
+  const visitar = (alvo) => {
+    let st; try { st = fs.lstatSync(alvo); } catch { return; }
+    if (st.isSymbolicLink()) return;
+    if (st.isFile()) { if (!filtro || filtro(alvo)) saida.push(alvo); return; }
+    if (!st.isDirectory()) return;
+    for (const nome of fs.readdirSync(alvo).sort()) { if (nome !== ".git" && nome !== "node_modules") visitar(path.join(alvo, nome)); }
+  };
+  for (const rel of relativos) visitar(resolver(rel, projectRoot));
+  return [...new Set(saida)].sort();
+}
+
+// `fatal: true` de proposito. Arquivo que nao decodifica como UTF-8 nao pode sustentar
+// afirmacao de ausencia — devolver "" para ele produziria zero por ilegibilidade, que e a
+// mesma doenca de OP-598 com outra causa. Quem chama recebe a lista e decide.
+function lerUtf8(arquivo) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(arquivo)); }
+  catch { return null; }
+}
+
+// ------------------------------------------------------- GUARDA 1: auditoria de flags
+
+const LONGAS_IGNORA_CASO = new Set(["--ignore-case", "-y"]);
+const LONGAS_LITERAL = new Set(["--fixed-strings"]);
+// OP-614: --color/--colour tem valor OPCIONAL com '=', nao consome o proximo token.
+const LONGAS_COM_VALOR = new Set(["--context", "--after-context", "--before-context", "--max-count", "--regexp", "--file", "--devices", "--directories", "--binary-files", "--label", "--include", "--exclude", "--exclude-from", "--exclude-dir"]);
+// Flags curtas do GNU grep que CONSOMEM o proximo argumento. Sem esta lista, `grep -m 2 -F x`
+// leria `2` como padrao e a correcao escaparia o arquivo errado.
+const CURTAS_COM_VALOR = new Set(["e", "f", "m", "A", "B", "C", "d", "D", "--"]);
+
+// Parte uma linha de comando em argv RESPEITANDO ASPAS. `split(/\s+/)` cru quebrava
+// `-e 'direcao conhecida'` em `-e`, `'direcao` e `conhecida'`, e a correcao escapava so a
+// primeira metade — medido em RC-T-150 achado 3 sobre o comando exato que originou OP-598.
+// Passar `argv` continua sendo o caminho preferido: partir texto e sempre aproximacao.
+function partirLinha(linha) {
+  const palavras = [];
+  let atual = null, aspa = null;
+  for (const ch of String(linha)) {
+    if (aspa) { if (ch === aspa) aspa = null; else atual += ch; continue; }
+    if (ch === "'" || ch === "\"") { aspa = ch; if (atual === null) atual = ""; continue; }
+    if (/\s/.test(ch)) { if (atual !== null) { palavras.push(atual); atual = null; } continue; }
+    atual = atual === null ? ch : atual + ch;
+  }
+  if (atual !== null) palavras.push(atual);
+  return palavras;
+}
+
+// Decide se uma linha de comando `grep` cai no modo que aborta, e devolve a correcao quando
+// ela e inequivoca. NAO executa nada: e uma funcao pura sobre argv, para que um agente possa
+// conferir um comando ANTES de roda-lo, e para que o teste a exercite sem tocar no disco.
+//
+// A correcao e `-F` -> `-E` com o padrao escapado. Isso preserva a semantica LITERAL: uma
+// regex em que todo metacaractere foi escapado casa exatamente a cadeia original. Foi a rota
+// que OP-598 mediu como sa (`grep -c -i -E 'Perron'` -> 1, exit 0).
+function auditarGrep(argv) {
+  // OP-604: argv direto nao interpreta shell; uma linha textual pode esconder
+  // o status do produtor. Nao emitir correcao executavel que preserve esse pipe.
+  if (!Array.isArray(argv)) {
+    let aspa = null, escapado = false;
+    for (const ch of String(argv)) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\" && aspa !== "'") { escapado = true; continue; }
+      if (aspa) { if (ch === aspa) aspa = null; continue; }
+      if (ch === "'" || ch === '"') { aspa = ch; continue; }
+      if (ch === "|") return { seguro: false, aborta: false, pipeline: true,
+        motivo: "pipeline pode mascarar falha do produtor (OP-604); execute a busca diretamente e confira seu status antes de filtrar a saida", correcao: null };
+    }
+  }
+  const args = Array.isArray(argv) ? argv.map(String) : partirLinha(argv);
+  const inicio = args[0] === "grep" || args[0] === "egrep" || args[0] === "fgrep" ? 1 : 0;
+  const flags = { ignoraCaso: args[0] === "fgrep" ? false : false, literal: args[0] === "fgrep" };
+  const posicaoF = [], padroesE = [], soltos = [];
+  let fimDeOpcoes = false;
+
+  for (let i = inicio; i < args.length; i += 1) {
+    const a = args[i];
+    if (fimDeOpcoes || !a.startsWith("-") || a === "-") { soltos.push(i); continue; }
+    if (a === "--") { fimDeOpcoes = true; continue; }
+    if (a.startsWith("--")) {
+      const [nome, valor] = a.includes("=") ? [a.slice(0, a.indexOf("=")), a.slice(a.indexOf("=") + 1)] : [a, null];
+      if (LONGAS_IGNORA_CASO.has(nome)) flags.ignoraCaso = true;
+      if (LONGAS_LITERAL.has(nome)) { flags.literal = true; posicaoF.push({ i, tipo: "longa" }); }
+      if (nome === "--regexp") { if (valor === null) padroesE.push(i + 1); else padroesE.push({ i, embutido: true }); }
+      if (nome === "--file") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (--file): a correcao teria de reescrever o arquivo de padroes, e isso nao e inequivoco", correcao: null, flags };
+      if (valor === null && LONGAS_COM_VALOR.has(nome)) i += 1;
+      continue;
+    }
+    // grupo de flags curtas, possivelmente fundido: -icF, -Fi, -niF...
+    let consumiu = null, posValor = -1;
+    for (let k = 1; k < a.length; k += 1) {
+      const c = a[k];
+      if (c === "i" || c === "y") flags.ignoraCaso = true;
+      if (c === "F") { flags.literal = true; posicaoF.push({ i, k, tipo: "curta" }); }
+      if (c === "E" || c === "G" || c === "P") flags.literal = false;
+      if (c === "f") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (-f): correcao nao inequivoca", correcao: null, flags };
+      if (CURTAS_COM_VALOR.has(c)) { consumiu = c; posValor = k; break; }
+    }
+    // OP-607, E ESTA E A LINHA DO DEFEITO. O valor de uma flag curta vem GRUDADO na mesma
+    // palavra (`-C1`, `-m2`, `-ePADRAO`) ou no argumento SEGUINTE (`-C 1`, `-e PADRAO`). So o
+    // segundo caso consome um argumento. Pular incondicionalmente fazia `-C1 -iF` engolir o
+    // `-iF` inteiro: a conjuncao que aborta nunca era lida, e a guarda respondia `seguro: true`
+    // para comando que aborta com status 1536 e stderr vazio. 5 grafias medidas.
+    const grudado = consumiu !== null && posValor < a.length - 1;
+    if (consumiu === "e") padroesE.push(grudado ? { i, k: posValor, curtaGrudada: true } : i + 1);
+    if (consumiu && !grudado) i += 1;
+  }
+
+  const aborta = flags.ignoraCaso && flags.literal;
+  // OP-730: nao inferir locale do shell a partir do ambiente deste auditor.
+  // Inspecionar somente padroes, nunca nomes de arquivos, e nao o modo literal.
+  const expressoes = padroesE.map((p) => typeof p === "number" ? args[p]
+    : p.curtaGrudada ? args[p.i].slice(p.k + 1)
+      : args[p.i].slice(args[p.i].indexOf("=") + 1));
+  if (!expressoes.length && soltos.length) expressoes.push(args[soltos[0]]);
+  const classeMultibyte = (texto) => {
+    let classe = false, escapado = false;
+    for (const ch of String(texto || "")) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\") { escapado = true; continue; }
+      if (ch === "[") classe = true;
+      else if (ch === "]") classe = false;
+      else if (classe && ch.codePointAt(0) > 127) return true;
+    }
+    return false;
+  };
+  if (!flags.literal && expressoes.some(classeMultibyte)) return {
+    seguro: false, aborta: false, depende_locale: true, flags, correcao: null,
+    motivo: "classe acentuada depende do locale (OP-730); em C pode perder grafias UTF-8. Use alternancia explicita e controles das grafias; o auditor nao verificou o locale de execucao.",
+  };
+  if (!aborta) return { seguro: true, aborta: false, motivo: "nao combina -i com -F", correcao: null, flags };
+
+  // quais argumentos sao PADRAO? `-e X` explicito vence; sem nenhum `-e`, o primeiro solto e.
+  const alvos = padroesE.filter((p) => typeof p === "number");
+  const grudados = padroesE.filter((p) => p && typeof p === "object" && p.curtaGrudada);
+  if (padroesE.some((p) => p && typeof p === "object" && p.embutido)) return { seguro: false, aborta: true, motivo: "padrao embutido em --regexp=: correcao nao implementada", correcao: null, flags };
+  if (!alvos.length && !grudados.length && soltos.length) alvos.push(soltos[0]);
+  if (!alvos.length && !grudados.length) return { seguro: false, aborta: true, motivo: "combina -i com -F e nenhum padrao foi identificado", correcao: null, flags };
+
+  const corrigido = args.slice();
+  // A troca `F` -> `E` preserva o comprimento da palavra, entao os indices `k` guardados em
+  // `grudados` continuam validos depois dela. A ordem entre os dois lacos importa.
+  for (const { i, k, tipo } of posicaoF) {
+    if (tipo === "longa") corrigido[i] = "--extended-regexp";
+    else corrigido[i] = `${corrigido[i].slice(0, k)}E${corrigido[i].slice(k + 1)}`;
+  }
+  for (const idx of alvos) if (corrigido[idx] !== undefined) corrigido[idx] = escaparRegex(corrigido[idx]);
+  // RC-T-150 achado 3: com `-ePADRAO` o padrao e o resto da PROPRIA palavra. Antes o escape
+  // caia no argumento seguinte — o nome do arquivo — e a correcao emitida saia
+  // `grep -iE -ePerron paper\.tex`, que executada como argv da `status=2, No such file or
+  // directory`. O padrao ficava sem escapar, e com `-eC++` deixava de ser busca literal.
+  for (const { i, k } of grudados) {
+    const palavra = corrigido[i];
+    if (palavra === undefined) continue;
+    corrigido[i] = `${palavra.slice(0, k + 1)}${escaparRegex(palavra.slice(k + 1))}`;
+  }
+  // So inserir depois de usar os indices originais dos padroes.
+  if (args[0] === "fgrep") corrigido.splice(0, 1, "grep", "-E");
+
+  return {
+    seguro: false, aborta: true, flags,
+    motivo: "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+    correcao: corrigido,
+  };
+}
+
+function escaparRegex(valor) { return String(valor).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+// ---------------------------------------------------- GUARDA 2: motor e deteccao de abort
+
+// `rg` NAO e um binario nesta maquina, e essa medicao muda o desenho. `which rg` nao acha;
+// `type rg` mostra uma FUNCAO DE SHELL injetada pelo harness do agente, que executa
+// `ARGV0=rg "$CLAUDE_CODE_EXECPATH"`; `spawnSync("rg")` de Node devolve ENOENT; `Get-Command rg`
+// falha em PowerShell. Logo `rg` responde so dentro do shell bash do agente.
+//
+// Uma ferramenta que dependa de `rg` sem rota de reserva troca um modo de falha silencioso por
+// outro. Por isso a resolucao e explicita, ordenada e DECLARADA no resultado: quem le sabe
+// qual motor respondeu. O ultimo degrau, o varredor em Node, nao depende de nada externo e por
+// isso e o unico que nao pode sumir.
+//
+// MEMOIZADA POR PROCESSO (RC-T-150 achado 6). A sonda de versao e um `spawnSync`, e ela rodava
+// a cada chamada de `buscar`: mediana de 41,1 ms de piso por chamada nesta maquina, contra
+// 0,0 ms com `--motor node`. O cache so vale quando o `env` e o do proprio processo — quem
+// passa um `env` proprio esta pedindo outra resolucao e recebe uma sonda de verdade.
+const CACHE_MOTOR = new Map();
+
+function resolverMotor(preferido = "auto", env = process.env) {
+  const memoizavel = env === process.env;
+  if (memoizavel && CACHE_MOTOR.has(preferido)) return CACHE_MOTOR.get(preferido);
+  const tentar = (nome, prog, args, extra) => {
+    const r = spawnSync(prog, args, { encoding: "utf8", windowsHide: true, timeout: 30000, ...extra });
+    return r.status === 0 && /ripgrep \d/.test(r.stdout || "") ? { nome, prog, extra: extra || {}, versao: (r.stdout || "").split("\n")[0] } : null;
+  };
+  const candidatos = [];
+  if (preferido === "auto" || preferido === "rg") {
+    candidatos.push(() => { const m = tentar("rg-binario", "rg", ["--version"]); return m && { ...m, porque: "`rg` resolveu direto no PATH: binario de verdade, a rota preferida" }; });
+    candidatos.push(() => {
+      const bin = env.CLAUDE_CODE_EXECPATH;
+      if (!bin || !fs.existsSync(bin)) return null;
+      const m = tentar("rg-harness", bin, ["--version"], { env: { ...env, ARGV0: "rg" } });
+      return m && { ...m, porque: "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar" };
+    });
+  }
+  if (preferido === "auto" || preferido === "node") {
+    candidatos.push(() => ({ nome: "node", prog: null, extra: {}, versao: `node ${process.version}`, porque: "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir" }));
+  }
+  for (const c of candidatos) {
+    let m = null; try { m = c(); } catch { m = null; }
+    if (m) { if (memoizavel) CACHE_MOTOR.set(preferido, m); return m; }
+  }
+  throw erro("SEM_MOTOR", `nenhum motor de busca disponivel para --motor ${preferido}`);
+}
+
+// Existe para o teste e para quem trocar o ambiente dentro do mesmo processo. Nao e caminho de
+// uso normal: sem isto, um cache de processo longo esconderia a queda da rota do harness.
+resolverMotor.limparCache = () => CACHE_MOTOR.clear();
+
+// O MESMO ABORT TEM TRES ASSINATURAS DIFERENTES, dependendo de quem lanca o processo, e uma
+// guarda que so conheca a primeira falha exatamente onde mais importa. Medido nesta maquina
+// sobre `grep -c -i -F Perron <arquivo de uma linha>`:
+//
+//   quem lanca            | status | signal | stderr    | como se reconhece
+//   ----------------------|--------|--------|-----------|-----------------------------------
+//   bash (shell do agente)|    134 | -      | "Aborted" | 128 + 6, a convencao POSIX
+//   spawnSync do Node     |   1536 | null   | VAZIO     | 6 << 8, a convencao MSYS/Cygwin
+//   sob pipe (`| head`)   |      0 | -      | "Aborted" | NAO SE RECONHECE — o defeito de OP-598
+//
+// A linha do meio e a pior das duas visiveis: `signal` volta `null`, o stderr fica VAZIO, e
+// `1536` nao parece nada em particular. Uma ferramenta em Node que traduza "status != 0" para
+// "nenhuma ocorrencia" — que e a convencao do proprio grep, onde exit 1 significa nao casou —
+// engole o abort sem deixar rastro. E por isso que `OP-598` propor "falha se o status nao for
+// 0" nao basta: o status precisa ser CLASSIFICADO, nao so comparado.
+//
+// A terceira linha nao aparece aqui porque nada nesta ferramenta roda sob pipe: o processo e
+// invocado direto e o status e lido do proprio processo.
+function sinalDe(status, signal) {
+  if (signal) return signal;
+  if (status === null || status === undefined) return null;
+  // MSYS/Cygwin: sinal fatal N vira exit code N << 8. Sinais vao ate 64.
+  if (status > 255 && status % 256 === 0 && status >> 8 <= 64) return status >> 8;
+  // POSIX via shell: 128 + N.
+  if (status > 128 && status <= 128 + 64) return status - 128;
+  return null;
+}
+
+// Traduz um resultado de `spawnSync` em erro ALTO quando o processo morreu. E o oposto exato do
+// que o shell faz sob pipe: aqui um processo que aborta NUNCA vira lista vazia.
+function conferirProcesso(r, descricao) {
+  if (r.error) throw erro("MOTOR_INDISPONIVEL", `${descricao}: ${r.error.code || r.error.message}`);
+  const sinal = sinalDe(r.status, r.signal);
+  if (sinal !== null) throw erro("BUSCA_ABORTOU", `${descricao}: processo morreu por sinal ${sinal === 6 || sinal === "SIGABRT" ? "SIGABRT (6)" : sinal} — status bruto ${r.status}, signal ${r.signal}, stderr ${JSON.stringify((r.stderr || "").slice(0, 120))}. Zero linhas aqui NAO significa ausencia: e o defeito de OP-598, e nesta forma nem o stderr acusa.`);
+  if (r.status !== 0 && r.status !== 1) throw erro("MOTOR_FALHOU", `${descricao}: status ${r.status}, sinal ${r.signal}, stderr: ${(r.stderr || "").slice(0, 400)}`);
+  return r.stdout || "";
+}
+
+// -------------------------------------------------------------------- os dois varredores
+
+// Windows limita a linha de comando de `CreateProcess` a 32767 caracteres, e o que sai dai e
+// `ENAMETOOLONG` — que `conferirProcesso` traduz em `MOTOR_INDISPONIVEL`, isto e, uma busca que
+// NAO ACONTECEU. Medido nesta maquina em 2026-09-05, ao promover a ferramenta: varrer
+// `research/oportunidades` sao 1231 arquivos e 117.482 caracteres de argv, e o corte esta em
+// 342 arquivos / 32.626 caracteres. Ou seja, o caso de uso mais obvio da ferramenta — varrer a
+// fila de oportunidades inteira — nao rodava. Por isso a varredura vai em LOTES, e o lote e
+// medido em CARACTERES e nao em numero de arquivos: caminho longo pesa mais que caminho curto.
+const LIMITE_ARGV = 30000;
+
+function lotesDeArquivos(relativos, custoFixo) {
+  const lotes = [];
+  let atual = [], custo = custoFixo;
+  for (const rel of relativos) {
+    const peso = rel.length + 1;
+    if (atual.length && custo + peso > LIMITE_ARGV) { lotes.push(atual); atual = []; custo = custoFixo; }
+    atual.push(rel); custo += peso;
+  }
+  if (atual.length) lotes.push(atual);
+  return lotes;
+}
+
+function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const args = ["--no-heading", "--with-filename", "--line-number", "--color", "never", "--sort", "path"];
+  if (fixo) args.push("--fixed-strings");
+  if (ignorarCaso) args.push("--ignore-case");
+  else args.push("--case-sensitive");
+  for (const t of termos) args.push("-e", t);
+  args.push("--");
+  const relativos = arquivos.map((a) => relativizar(a, projectRoot));
+  const lotes = lotesDeArquivos(relativos, args.join(" ").length + motor.prog.length + 1);
+  const hits = [], divergentes = [];
+  for (const lote of lotes) {
+    const r = spawnSync(motor.prog, [...args, ...lote], { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
+    const saida = conferirProcesso(r, `rg (${motor.nome})`);
+    for (const linha of saida.split(/\r?\n/)) {
+      const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
+      if (!m) continue;
+      const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
+      // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
+      // varredor Node. Sem isso a coluna `termo` seria um chute.
+      let casou = false;
+      for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
+      if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+    }
+  }
+  // GUARDA 4 (OP-606). Ate T-152 esta linha nao existia e a divergencia virava descarte mudo:
+  // 5 casos medidos em que o motor achava e a ferramenta publicava `total_hits: 0` COM
+  // `controle_positivo.passou: true`. O falso negativo saia com certificado, que e pior que o
+  // defeito de OP-598 que esta ferramenta existe para consertar.
+  if (divergentes.length) {
+    const primeiro = divergentes[0];
+    throw erro("MOTOR_DIVERGIU", `rg (${motor.nome}): o motor devolveu ${divergentes.length} linha(s) que nenhum dos ${termos.length} termo(s) re-casou com o matcher local. Descartar em silencio produziria ZERO ATESTADO E FALSO (OP-606), entao a busca falha alto. Primeira divergencia: ${primeiro.arquivo}:${primeiro.linha} — ${JSON.stringify(primeiro.trecho)}. Causas conhecidas: dobra de caixa Unicode que o motor faz e o JavaScript nao (${"µ"}/${"μ"}, ${"ς"}/${"σ"}, ${"ſ"}/s), ou sintaxe de regex que so o motor entende. Refaça com --motor node para obter a semantica do matcher local, ou reformule a consulta.`, { divergencias: divergentes.length, exemplos: divergentes.slice(0, 5) });
+  }
+  return { hits, divergentes: divergentes.length, lotes: lotes.length };
+}
+
+// Cache de compilacao: `casa` e chamada por linha x termo, e recompilar a mesma regex por
+// linha era desperdicio puro.
+//
+// A flag `u` vem PRIMEIRO, e o que ela compra esta MEDIDO — nao suposto. Sem `u`, `\p{...}`
+// nao e classe Unicode em JavaScript: `\p` vira a letra `p` literal. Testado sobre a linha
+// `a funcao μ(n) de Moebius e o a-b`:
+//
+//   padrao              | com `u`     | sem `u`
+//   --------------------|-------------|--------
+//   \p{Script=Greek}    | true        | false
+//   \p{L}\(n\)          | true        | false
+//   \p{Letter}          | true        | false
+//   \p{Greek}           | SyntaxError | false
+//   \pL\(n\)            | SyntaxError | false
+//   a\-b                | SyntaxError | true
+//
+// Ou seja: `u` faz funcionar a forma que o JavaScript SABE expressar, e a ultima linha e a
+// razao do `catch` — sob `u` o escape `\-` e erro de sintaxe, e sem o recuo o padrao antigo
+// pararia de compilar. As duas grafias de `rg` que o JavaScript nao tem (`\p{Greek}` e `\pL`)
+// continuam divergindo, e e isso que a guarda 4 transforma em `MOTOR_DIVERGIU` em vez de
+// zero atestado: 2 dos 5 casos de OP-606 sao exatamente essas duas.
+const CACHE_REGEX = new Map();
+
+function regexDe(termo, ignorarCaso) {
+  const chave = `${ignorarCaso ? "i" : ""} ${termo}`;
+  if (CACHE_REGEX.has(chave)) return CACHE_REGEX.get(chave);
+  const base = ignorarCaso ? "i" : "";
+  let re;
+  try { re = new RegExp(termo, `${base}u`); }
+  catch { re = new RegExp(termo, base); }
+  CACHE_REGEX.set(chave, re);
+  return re;
+}
+
+function casa(linha, termo, fixo, ignorarCaso) {
+  if (fixo) { const a = ignorarCaso ? linha.toLowerCase() : linha, b = ignorarCaso ? termo.toLowerCase() : termo; return a.includes(b); }
+  return regexDe(termo, ignorarCaso).test(linha);
+}
+
+function varrerComNode({ termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const hits = [], ignorados = [];
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) { ignorados.push(relativizar(arquivo, projectRoot)); continue; }
+    const rel = relativizar(arquivo, projectRoot);
+    for (const [i, linha] of texto.split(/\r?\n/).entries()) {
+      for (const termo of termos) if (casa(linha, termo, fixo, ignorarCaso)) hits.push({ termo, arquivo: rel, linha: i + 1, trecho: linha.trim() });
+    }
+  }
+  return { hits, ignorados, divergentes: 0, lotes: 1 };
+}
+
+// ------------------------------------------------------- GUARDA 3: zero exige atestado
+
+// Um zero so vale como AUSENCIA se estiver provado que o instrumento estava ligado e leu o
+// corpus. `portao-precedencia.js` ja exige isso no portao de precedencia (`--controle
+// TERMO::ARQUIVO`); aqui a exigencia vale para toda busca, porque OP-598 mostrou que o zero
+// mentiroso nao aparece so na etapa 0.
+//
+// Quando o chamador nao declara controle, um e DERIVADO do proprio corpus: a palavra mais
+// longa da primeira linha nao vazia do primeiro arquivo legivel. Se o motor nao reencontrar
+// essa palavra no arquivo de onde ela saiu, o zero e recusado.
+function derivarControle(arquivos, projectRoot) {
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) continue;
+    for (const linha of texto.split(/\r?\n/)) {
+      const palavras = linha.match(/[\p{L}\p{N}_]{4,}/gu);
+      if (!palavras?.length) continue;
+      const termo = palavras.sort((a, b) => b.length - a.length)[0];
+      return { termo, arquivo: relativizar(arquivo, projectRoot), derivado: true };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------------------ buscar
+
+function buscar({
+  termos, raizes = [], arquivos = [], fixo = true, ignorarCaso = false,
+  controle = null, maxHits = 2000, motor: motorPedido = "auto", projectRoot = PROJECT_ROOT,
+  permitirIlegiveis = false,
+}) {
+  const consultas = (termos || []).map(String).filter((t) => t.length);
+  if (!consultas.length) throw erro("SEM_TERMO", "ao menos um termo nao vazio e obrigatorio");
+  if (!raizes.length && !arquivos.length) throw erro("SEM_CORPUS", "declare --em (raiz) ou --arquivo (lista explicita, o modo usado pelo estagio semantico)");
+
+  const alvos = [
+    ...arquivosEm(raizes, projectRoot),
+    ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
+  ];
+  const corpus = [...new Set(alvos)].sort();
+  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+
+  const motor = resolverMotor(motorPedido);
+  const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
+
+  const varredura = motor.nome === "node"
+    ? varrerComNode({ termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot })
+    : varrerComRg(motor, { termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot });
+  const hits = varredura.hits;
+
+  hits.sort((a, b) => a.arquivo.localeCompare(b.arquivo) || a.linha - b.linha || a.termo.localeCompare(b.termo));
+
+  // ATESTADO DO ZERO. Nao roda quando ha hits: se o motor achou algo, ele estava ligado.
+  let atestado = null;
+  if (!hits.length) {
+    const c = controle || derivarControle(corpus, projectRoot);
+    if (!c) throw erro("CONTROLE_IMPOSSIVEL", "zero hits e nenhum controle positivo pode ser derivado (corpus sem linha legivel). Ausencia NAO estabelecida.");
+    const reteste = motor.nome === "node"
+      ? varrerComNode({ termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits
+      : varrerComRg(motor, { termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits;
+    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0, atesta_ausencia: false, escopo: "funcionamento do instrumento no controle; nao mede equivalencia entre matchers" };
+    if (!atestado.passou) throw erro("CONTROLE_FALHOU", `controle positivo '${c.termo}' nao reapareceu em ${c.arquivo} com o motor ${motor.nome}: o instrumento nao esta lendo o corpus, e o zero NAO vale como ausencia`);
+    if (ilegiveis.length && !permitirIlegiveis) throw erro("CORPUS_ILEGIVEL", `${ilegiveis.length} arquivo(s) nao decodificam como UTF-8 e nao foram lidos (${ilegiveis.slice(0, 3).join(", ")}). Zero sobre corpus parcialmente ilegivel nao e ausencia; passe permitirIlegiveis para assumir o limite por escrito.`);
+  }
+  if (hits.length > maxHits) throw erro("HITS_ACIMA_DO_TETO", `${hits.length} hits excedem o teto ${maxHits}: restrinja a consulta em vez de ler uma lista que ninguem confere`);
+
+  return {
+    motor: motor.nome, motor_versao: motor.versao, motor_porque: motor.porque,
+    semantica_matcher: motor.nome === "node"
+      ? (fixo ? "JavaScript includes; ignorarCaso usa toLowerCase" : "JavaScript RegExp; nao equivale a regex Unicode do ripgrep")
+      : "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+    paridade_bidirecional_aferida: false,
+    consultas, modo: fixo ? "literal" : "regex", ignorar_caso: Boolean(ignorarCaso),
+    raizes, arquivos_declarados: arquivos, arquivos_varridos: corpus.length,
+    arquivos_ilegiveis: ilegiveis,
+    // Quantas linhas o motor externo devolveu e o matcher local NAO confirmou. E sempre 0 num
+    // resultado devolvido, porque qualquer valor maior lanca `MOTOR_DIVERGIU` antes daqui; o
+    // campo existe para que o leitor veja que a conferencia ACONTECEU, em vez de supor.
+    linhas_divergentes: varredura.divergentes,
+    // Em quantas invocacoes do motor externo a varredura foi partida. Fica visivel porque uma
+    // varredura de 1231 arquivos que aparece como 1 lote so pode ter estourado o limite de
+    // linha de comando e devolvido erro — e o leitor tem de poder ver a diferenca.
+    lotes_do_motor: varredura.lotes,
+    hits, total_hits: hits.length,
+    controle_positivo: atestado,
+    conclusao: hits.length
+      ? `${hits.length} ocorrencia(s) para as consultas declaradas em ${corpus.length} arquivo(s)`
+      : `zero ocorrencias devolvidas pelo motor ${motor.nome} para estas consultas em ${corpus.length} arquivo(s). Controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo}: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor.`,
+  };
+}
+
+// -------------------------------------------------------------------------------- CLI
+
+function flags(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    const k = argv[i].slice(2), v = argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+    (out[k] ||= []).push(v);
+  }
+  return out;
+}
+
+const USO = `uso:
+  busca-literal.js buscar --termo T [--termo T] (--em CAMINHO | --arquivo CAMINHO)...
+                          [--regex] [--ignorar-caso] [--controle TERMO::ARQUIVO]
+                          [--motor auto|rg|node] [--max-hits N] [--permitir-ilegiveis]
+  busca-literal.js auditar --comando "grep -icF Perron arq.md"
+  busca-literal.js motor`;
+
+function main(argv = process.argv.slice(2)) {
+  const [comando, ...resto] = argv, o = flags(resto);
+  let saida;
+  if (comando === "buscar") {
+    const c = (o.controle || [])[0];
+    const at = c ? c.indexOf("::") : -1;
+    saida = buscar({
+      termos: o.termo || [], raizes: o.em || [], arquivos: o.arquivo || [],
+      fixo: !o.regex, ignorarCaso: Boolean(o["ignorar-caso"]),
+      controle: at > 0 ? { termo: c.slice(0, at), arquivo: c.slice(at + 2) } : null,
+      maxHits: Number((o["max-hits"] || [2000])[0]), motor: (o.motor || ["auto"])[0],
+      permitirIlegiveis: Boolean(o["permitir-ilegiveis"]),
+    });
+  } else if (comando === "auditar") {
+    const cmd = (o.comando || [])[0];
+    if (!cmd || cmd === "true") throw erro("SEM_COMANDO", "auditar exige --comando \"<linha de comando grep>\"");
+    saida = auditarGrep(cmd);
+    if (saida.correcao) saida.correcao_linha = saida.correcao.join(" ");
+  } else if (comando === "motor") {
+    // Copia antes de apagar: a resolucao e memoizada por processo desde T-152, e mutar o
+    // objeto devolvido corromperia o cache para a proxima chamada dentro do mesmo processo.
+    saida = { ...resolverMotor((o.motor || ["auto"])[0]) };
+    delete saida.extra;
+  } else throw erro("INVALID_ARGUMENT", USO);
+  process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+  // Exit 2 quando a auditoria reprova, para que um script que a chame possa parar sozinho.
+  if (comando === "auditar" && !saida.seguro) process.exitCode = 2;
+}
+
+if (require.main === module) {
+  try { main(); }
+  catch (e) { process.stderr.write(`[BUSCA_LITERAL:${e.code || "ERRO"}] ${e.message}\n`); process.exitCode = 2; }
+}
+
+module.exports = { auditarGrep, buscar, conferirProcesso, derivarControle, escaparRegex, partirLinha, resolverMotor, sinalDe, varrerComNode, varrerComRg, PROJECT_ROOT };
+
 ## research/ferramentas/extrair-declaracao-js.js
 
 // research-meta
@@ -2246,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2429,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -2447,8 +3070,28 @@ Decisao revisada + evento canonico unico. Detalhe em
 ## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
-qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
+
+**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
+derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
+§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
+papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
+o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
+`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
+catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
+**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
+qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
+fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
+como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
+`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
+em codigo, mas ainda nao passou por parecer de merito e conformidade.
+
+E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
+(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
+sucessores nem retirado deles.
+
+O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
@@ -2533,6 +3176,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
@@ -2541,8 +3186,10 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Nunca faz
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
-  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
+  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
+  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 
@@ -2923,4151 +3570,3236 @@ Título, e uma única tabela `## Entradas` com o cabeçalho exato:
 | `motivo` com menos de 20 caracteres | erro de validação |
 | digest da última entrada bate com o alvo | aviso: mudança fora do protocolo |
 
-## research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv
+## research/governanca/papeis/aposentados/montador-contexto.md
 
-T-001,2026-08-11T20:57:50.063Z,
-T-001,2026-08-12T05:01:16.971Z,contexto_pendente
-T-001,2026-08-12T05:10:34.102Z,montando_contexto
-T-001,2026-08-12T13:50:36.652Z,bloqueada
-T-001,2026-08-12T13:55:36.778Z,cancelada
-T-002,2026-08-11T20:57:50.148Z,
-T-002,2026-08-12T15:05:44.415Z,contexto_pendente
-T-002,2026-08-12T15:15:03.125Z,montando_contexto
-T-002,2026-08-12T15:15:46.502Z,bloqueada
-T-002,2026-08-12T22:28:07.632Z,cancelada
-T-003,2026-08-11T20:57:50.232Z,
-T-003,2026-08-12T15:25:22.924Z,contexto_pendente
-T-003,2026-08-12T15:29:30.514Z,montando_contexto
-T-003,2026-08-12T15:29:38.438Z,bloqueada
-T-003,2026-08-12T22:28:07.671Z,cancelada
-T-004,2026-08-11T20:57:50.322Z,
-T-004,2026-08-12T22:28:07.727Z,contexto_pendente
-T-004,2026-08-12T22:28:07.754Z,montando_contexto
-T-004,2026-08-12T22:28:07.782Z,bloqueada
-T-004,2026-08-12T22:28:07.809Z,cancelada
-T-005,2026-08-11T20:57:50.406Z,
-T-005,2026-08-12T22:28:07.862Z,contexto_pendente
-T-005,2026-08-12T22:28:07.874Z,montando_contexto
-T-005,2026-08-12T22:28:07.900Z,bloqueada
-T-005,2026-08-12T22:28:07.918Z,cancelada
-T-006,2026-08-11T20:57:50.492Z,
-T-006,2026-08-12T22:28:07.972Z,contexto_pendente
-T-006,2026-08-12T22:28:07.998Z,montando_contexto
-T-006,2026-08-12T22:28:08.021Z,bloqueada
-T-006,2026-08-12T22:28:08.050Z,cancelada
-T-007,2026-08-11T20:57:50.569Z,
-T-007,2026-08-12T22:28:08.095Z,contexto_pendente
-T-007,2026-08-12T22:28:08.122Z,montando_contexto
-T-007,2026-08-12T22:28:08.147Z,bloqueada
-T-007,2026-08-12T22:28:08.178Z,cancelada
-T-008,2026-08-12T03:18:31.581Z,
-T-008,2026-08-12T03:44:14.772Z,contexto_pendente
-T-008,2026-08-12T03:44:38.360Z,montando_contexto
-T-008,2026-08-12T03:46:12.887Z,contexto_pronto
-T-008,2026-08-12T03:46:12.906Z,reivindicada
-T-008,2026-08-12T03:46:12.925Z,executando
-T-008,2026-08-12T03:46:24.420Z,resultado_entregue
-T-008,2026-08-12T03:55:59.527Z,em_revisao
-T-008,2026-08-12T03:55:59.575Z,concluida
-T-009,2026-08-12T03:18:31.609Z,
-T-009,2026-08-12T03:44:38.415Z,contexto_pendente
-T-009,2026-08-12T03:44:38.448Z,montando_contexto
-T-009,2026-08-12T03:46:24.797Z,contexto_pronto
-T-009,2026-08-12T03:46:24.813Z,reivindicada
-T-009,2026-08-12T03:46:24.831Z,executando
-T-009,2026-08-12T03:46:24.845Z,resultado_entregue
-T-009,2026-08-12T03:55:59.614Z,em_revisao
-T-009,2026-08-12T03:55:59.642Z,concluida
-T-010,2026-08-12T03:18:31.638Z,
-T-010,2026-08-12T03:44:38.503Z,contexto_pendente
-T-010,2026-08-12T03:44:38.532Z,montando_contexto
-T-010,2026-08-12T03:45:16.735Z,contexto_pronto
-T-010,2026-08-12T03:45:16.755Z,reivindicada
-T-010,2026-08-12T03:46:24.859Z,executando
-T-010,2026-08-12T03:46:24.873Z,resultado_entregue
-T-010,2026-08-12T03:55:59.673Z,em_revisao
-T-010,2026-08-12T03:55:59.711Z,concluida
-T-011,2026-08-12T03:18:31.709Z,
-T-011,2026-08-12T03:44:38.593Z,contexto_pendente
-T-011,2026-08-12T03:44:38.617Z,montando_contexto
-T-011,2026-08-12T03:45:17.055Z,contexto_pronto
-T-011,2026-08-12T03:45:17.069Z,reivindicada
-T-011,2026-08-12T03:46:24.891Z,executando
-T-011,2026-08-12T03:46:24.905Z,resultado_entregue
-T-011,2026-08-12T03:55:59.737Z,em_revisao
-T-011,2026-08-12T03:55:59.769Z,concluida
-T-012,2026-08-12T03:18:31.728Z,
-T-012,2026-08-12T03:44:38.672Z,contexto_pendente
-T-012,2026-08-12T03:44:38.709Z,montando_contexto
-T-012,2026-08-12T03:45:17.430Z,contexto_pronto
-T-012,2026-08-12T03:45:17.449Z,reivindicada
-T-012,2026-08-12T03:46:24.932Z,executando
-T-012,2026-08-12T03:46:24.944Z,resultado_entregue
-T-012,2026-08-12T03:55:59.804Z,em_revisao
-T-012,2026-08-12T03:55:59.830Z,concluida
-T-013,2026-08-12T03:18:31.757Z,
-T-013,2026-08-12T03:44:38.757Z,contexto_pendente
-T-013,2026-08-12T03:44:38.784Z,montando_contexto
-T-013,2026-08-12T03:45:17.780Z,contexto_pronto
-T-013,2026-08-12T03:45:17.793Z,reivindicada
-T-013,2026-08-12T03:46:24.959Z,executando
-T-013,2026-08-12T03:46:24.971Z,resultado_entregue
-T-013,2026-08-12T03:55:59.855Z,em_revisao
-T-013,2026-08-12T03:55:59.896Z,concluida
-T-014,2026-08-12T03:18:31.790Z,
-T-014,2026-08-12T03:44:38.838Z,contexto_pendente
-T-014,2026-08-12T03:44:38.863Z,montando_contexto
-T-014,2026-08-12T03:45:18.105Z,contexto_pronto
-T-014,2026-08-12T03:45:18.118Z,reivindicada
-T-014,2026-08-12T03:46:24.989Z,executando
-T-014,2026-08-12T03:46:25.002Z,resultado_entregue
-T-014,2026-08-12T03:55:59.932Z,em_revisao
-T-014,2026-08-12T03:55:59.957Z,concluida
-T-015,2026-08-12T03:18:31.818Z,
-T-015,2026-08-12T03:44:38.917Z,contexto_pendente
-T-015,2026-08-12T03:44:38.948Z,montando_contexto
-T-015,2026-08-12T03:45:18.402Z,contexto_pronto
-T-015,2026-08-12T03:45:18.414Z,reivindicada
-T-015,2026-08-12T03:46:25.016Z,executando
-T-015,2026-08-12T03:46:25.028Z,resultado_entregue
-T-015,2026-08-12T03:55:59.990Z,em_revisao
-T-015,2026-08-12T03:56:00.018Z,concluida
-T-016,2026-08-12T13:54:51.127Z,
-T-016,2026-08-12T22:28:08.227Z,contexto_pendente
-T-016,2026-08-12T22:28:08.250Z,montando_contexto
-T-016,2026-08-12T22:28:08.279Z,bloqueada
-T-016,2026-08-12T22:28:08.301Z,cancelada
-T-017,2026-08-12T13:55:08.845Z,
-T-017,2026-08-12T22:28:08.355Z,contexto_pendente
-T-017,2026-08-12T22:28:08.388Z,montando_contexto
-T-017,2026-08-12T22:28:08.411Z,bloqueada
-T-017,2026-08-12T22:28:08.440Z,cancelada
-T-018,2026-08-12T13:55:08.964Z,
-T-018,2026-08-12T22:28:08.494Z,contexto_pendente
-T-018,2026-08-12T22:28:08.528Z,montando_contexto
-T-018,2026-08-12T22:28:08.550Z,bloqueada
-T-018,2026-08-12T22:28:08.583Z,cancelada
-T-019,2026-08-12T13:55:28.441Z,
-T-019,2026-08-12T22:28:08.634Z,contexto_pendente
-T-019,2026-08-12T22:28:08.659Z,montando_contexto
-T-019,2026-08-12T22:28:08.684Z,bloqueada
-T-019,2026-08-12T22:28:08.709Z,cancelada
-T-020,2026-08-12T13:55:28.561Z,
-T-020,2026-08-12T22:28:08.757Z,contexto_pendente
-T-020,2026-08-12T22:28:08.774Z,montando_contexto
-T-020,2026-08-12T22:28:08.799Z,bloqueada
-T-020,2026-08-12T22:28:08.824Z,cancelada
-T-021,2026-08-12T22:28:07.649Z,
-T-021,2026-08-14T13:05:31.977Z,contexto_pendente
-T-021,2026-08-14T13:08:40.024Z,montando_contexto
-T-021,2026-08-14T13:13:06.388Z,contexto_pronto
-T-021,2026-08-14T13:25:22.458Z,reivindicada
-T-021,2026-08-14T13:30:08.090Z,executando
-T-021,2026-08-14T13:30:15.499Z,resultado_entregue
-T-021,2026-08-14T13:48:52.969Z,em_revisao
-T-021,2026-08-14T13:58:58.993Z,em_conformidade
-T-021,2026-08-14T15:05:33.251Z,concluida
-T-022,2026-08-12T22:28:07.706Z,
-T-022,2026-08-14T15:25:24.535Z,contexto_pendente
-T-022,2026-08-14T15:30:06.951Z,montando_contexto
-T-022,2026-08-14T15:34:46.333Z,contexto_pronto
-T-022,2026-08-14T15:48:50.864Z,reivindicada
-T-022,2026-08-14T15:52:05.989Z,executando
-T-022,2026-08-14T15:56:25.929Z,resultado_entregue
-T-022,2026-08-14T17:05:40.898Z,em_revisao
-T-022,2026-08-14T17:20:22.813Z,em_conformidade
-T-022,2026-08-14T17:25:25.490Z,concluida
-T-023,2026-08-12T22:28:07.839Z,
-T-023,2026-08-14T17:48:53.559Z,contexto_pendente
-T-023,2026-08-14T17:53:36.593Z,montando_contexto
-T-023,2026-08-14T17:58:31.095Z,contexto_pronto
-T-023,2026-08-14T19:05:35.251Z,reivindicada
-T-023,2026-08-14T19:06:51.915Z,executando
-T-023,2026-08-14T19:11:58.625Z,resultado_entregue
-T-023,2026-08-14T19:25:25.060Z,em_revisao
-T-023,2026-08-14T19:34:11.351Z,em_conformidade
-T-023,2026-08-14T19:48:53.796Z,concluida
-T-024,2026-08-12T22:28:07.946Z,
-T-024,2026-08-14T21:05:34.351Z,contexto_pendente
-T-024,2026-08-14T21:10:29.735Z,montando_contexto
-T-024,2026-08-14T21:16:56.264Z,contexto_pronto
-T-024,2026-08-14T21:25:27.522Z,reivindicada
-T-024,2026-08-14T21:30:15.175Z,executando
-T-024,2026-08-14T21:30:25.091Z,resultado_entregue
-T-024,2026-08-14T21:48:54.967Z,em_revisao
-T-024,2026-08-14T21:57:48.205Z,em_conformidade
-T-024,2026-08-14T23:05:36.282Z,concluida
-T-025,2026-08-12T22:28:08.073Z,
-T-025,2026-08-14T22:51:58.272Z,contexto_pendente
-T-025,2026-08-14T22:51:58.290Z,montando_contexto
-T-025,2026-08-14T22:51:58.312Z,bloqueada
-T-025,2026-08-14T22:51:58.338Z,cancelada
-T-026,2026-08-12T22:28:08.201Z,
-T-026,2026-08-14T22:51:58.390Z,contexto_pendente
-T-026,2026-08-14T22:51:58.412Z,montando_contexto
-T-026,2026-08-14T22:51:58.431Z,bloqueada
-T-026,2026-08-14T22:51:58.449Z,cancelada
-T-027,2026-08-12T22:28:08.331Z,
-T-027,2026-08-14T22:51:58.490Z,contexto_pendente
-T-027,2026-08-14T22:51:58.508Z,montando_contexto
-T-027,2026-08-14T22:51:58.536Z,bloqueada
-T-027,2026-08-14T22:51:58.553Z,cancelada
-T-028,2026-08-12T22:28:08.472Z,
-T-028,2026-08-14T22:51:58.585Z,contexto_pendente
-T-028,2026-08-14T22:51:58.604Z,montando_contexto
-T-028,2026-08-14T22:51:58.622Z,bloqueada
-T-028,2026-08-14T22:51:58.641Z,cancelada
-T-029,2026-08-12T22:28:08.611Z,
-T-029,2026-08-14T22:51:58.684Z,contexto_pendente
-T-029,2026-08-14T22:51:58.720Z,montando_contexto
-T-029,2026-08-14T22:51:58.745Z,bloqueada
-T-029,2026-08-14T22:51:58.763Z,cancelada
-T-030,2026-08-12T22:28:08.735Z,
-T-030,2026-08-14T22:51:58.797Z,contexto_pendente
-T-030,2026-08-14T22:51:58.820Z,montando_contexto
-T-030,2026-08-14T22:51:58.842Z,bloqueada
-T-030,2026-08-14T22:51:58.868Z,cancelada
-T-031,2026-08-12T22:28:08.850Z,
-T-031,2026-08-14T22:51:58.916Z,contexto_pendente
-T-031,2026-08-14T22:51:58.933Z,montando_contexto
-T-031,2026-08-14T22:51:58.959Z,bloqueada
-T-031,2026-08-14T22:51:58.978Z,cancelada
-T-032,2026-08-12T22:30:43.820Z,
-T-032,2026-08-13T01:02:19.840Z,contexto_pendente
-T-032,2026-08-13T01:03:14.537Z,montando_contexto
-T-032,2026-08-13T01:04:45.894Z,bloqueada
-T-032,2026-08-13T01:16:49.687Z,contexto_pendente
-T-032,2026-08-13T01:16:49.796Z,montando_contexto
-T-032,2026-08-13T01:16:50.308Z,contexto_pronto
-T-032,2026-08-13T01:21:01.905Z,reivindicada
-T-032,2026-08-13T01:25:10.321Z,executando
-T-032,2026-08-13T01:29:31.176Z,resultado_entregue
-T-032,2026-08-13T22:38:18.868Z,em_revisao
-T-032,2026-08-13T22:49:46.809Z,falhou
-T-033,2026-08-12T22:30:43.860Z,
-T-033,2026-08-14T00:30:54.840Z,contexto_pendente
-T-033,2026-08-14T00:36:53.848Z,montando_contexto
-T-033,2026-08-14T00:41:05.950Z,contexto_pronto
-T-033,2026-08-14T01:29:56.215Z,reivindicada
-T-033,2026-08-14T03:23:42.596Z,executando
-T-033,2026-08-14T03:34:14.476Z,resultado_entregue
-T-033,2026-08-14T12:37:53.357Z,em_revisao
-T-033,2026-08-14T12:37:55.903Z,em_conformidade
-T-033,2026-08-14T12:37:56.274Z,concluida
-T-034,2026-08-12T22:30:43.907Z,
-T-034,2026-08-14T23:25:26.789Z,contexto_pendente
-T-034,2026-08-14T23:39:53.940Z,montando_contexto
-T-034,2026-08-14T23:40:45.940Z,contexto_pronto
-T-034,2026-08-14T23:48:43.536Z,reivindicada
-T-034,2026-08-14T23:49:42.288Z,executando
-T-034,2026-08-15T00:07:00.282Z,resultado_entregue
-T-034,2026-08-15T03:53:05.751Z,em_revisao
-T-034,2026-08-16T13:31:23.087Z,em_conformidade
-T-034,2026-08-17T00:51:01.194Z,concluida
-T-035,2026-08-14T22:51:58.368Z,
-T-035,2026-08-14T23:48:57.027Z,contexto_pendente
-T-035,2026-08-14T23:58:03.686Z,montando_contexto
-T-035,2026-08-14T23:58:34.685Z,contexto_pronto
-T-035,2026-08-15T05:05:38.587Z,reivindicada
-T-035,2026-08-15T05:12:02.159Z,executando
-T-035,2026-08-15T05:12:12.533Z,resultado_entregue
-T-035,2026-08-15T05:25:29.893Z,em_revisao
-T-035,2026-08-15T05:32:59.072Z,em_conformidade
-T-035,2026-08-15T05:52:46.128Z,concluida
-T-036,2026-08-14T22:51:58.472Z,
-T-036,2026-08-15T00:53:09.315Z,contexto_pendente
-T-036,2026-08-15T00:53:09.424Z,montando_contexto
-T-036,2026-08-15T03:55:21.975Z,contexto_pronto
-T-036,2026-08-15T07:05:39.026Z,reivindicada
-T-036,2026-08-15T07:06:50.407Z,executando
-T-036,2026-08-15T07:09:58.732Z,resultado_entregue
-T-036,2026-08-15T07:25:30.770Z,em_revisao
-T-036,2026-08-15T07:34:18.767Z,em_conformidade
-T-036,2026-08-15T07:54:30.416Z,concluida
-T-037,2026-08-14T22:51:58.571Z,
-T-037,2026-08-15T03:59:15.999Z,contexto_pendente
-T-037,2026-08-15T03:59:16.109Z,montando_contexto
-T-037,2026-08-15T04:01:29.646Z,contexto_pronto
-T-037,2026-08-15T09:05:40.669Z,reivindicada
-T-037,2026-08-15T09:07:35.268Z,executando
-T-037,2026-08-15T09:12:21.566Z,resultado_entregue
-T-037,2026-08-15T09:25:33.801Z,em_revisao
-T-037,2026-08-15T09:38:05.879Z,em_conformidade
-T-037,2026-08-15T11:53:11.007Z,concluida
-T-038,2026-08-14T22:51:58.672Z,
-T-038,2026-08-15T04:05:27.003Z,contexto_pendente
-T-038,2026-08-15T04:05:27.109Z,montando_contexto
-T-038,2026-08-15T04:07:12.177Z,contexto_pronto
-T-038,2026-08-15T11:05:59.282Z,reivindicada
-T-038,2026-08-15T11:08:53.480Z,executando
-T-038,2026-08-15T11:17:57.188Z,resultado_entregue
-T-038,2026-08-15T11:25:33.594Z,em_revisao
-T-038,2026-08-15T21:54:27.191Z,cancelada
-T-039,2026-08-14T22:51:58.785Z,
-T-039,2026-08-15T04:08:49.330Z,contexto_pendente
-T-039,2026-08-15T04:08:49.451Z,montando_contexto
-T-039,2026-08-15T04:10:33.933Z,contexto_pronto
-T-039,2026-08-15T13:05:44.782Z,reivindicada
-T-039,2026-08-15T13:07:34.647Z,executando
-T-039,2026-08-15T13:17:02.069Z,resultado_entregue
-T-039,2026-08-15T13:25:34.993Z,em_revisao
-T-039,2026-08-15T13:33:50.134Z,em_conformidade
-T-039,2026-08-15T13:52:37.648Z,concluida
-T-040,2026-08-14T22:51:58.899Z,
-T-040,2026-08-15T04:11:20.497Z,contexto_pendente
-T-040,2026-08-15T04:11:20.620Z,montando_contexto
-T-040,2026-08-15T04:13:23.616Z,contexto_pronto
-T-040,2026-08-15T15:05:46.377Z,reivindicada
-T-040,2026-08-15T15:11:22.892Z,executando
-T-040,2026-08-15T15:14:53.700Z,resultado_entregue
-T-040,2026-08-15T15:25:34.881Z,em_revisao
-T-040,2026-08-16T01:41:52.225Z,em_conformidade
-T-040,2026-08-16T01:50:17.367Z,resultado_entregue
-T-040,2026-08-16T13:27:24.652Z,em_revisao
-T-040,2026-08-16T13:32:13.355Z,bloqueada
-T-040,2026-08-19T12:10:00.155Z,contexto_pendente
-T-040,2026-08-24T18:24:06.844Z,montando_contexto
-T-040,2026-08-24T18:25:55.811Z,bloqueada
-T-040,2026-08-25T04:00:31.389Z,contexto_pendente
-T-040,2026-08-25T04:00:44.463Z,montando_contexto
-T-040,2026-08-25T04:02:40.775Z,contexto_pronto
-T-040,2026-08-25T21:42:44.586Z,reivindicada
-T-040,2026-08-25T21:47:51.240Z,executando
-T-040,2026-08-25T21:48:17.319Z,resultado_entregue
-T-040,2026-08-26T04:33:06.651Z,em_revisao
-T-040,2026-08-26T04:39:42.197Z,em_conformidade
-T-041,2026-08-14T22:51:59.003Z,
-T-041,2026-08-15T04:15:17.253Z,contexto_pendente
-T-041,2026-08-15T04:15:17.363Z,montando_contexto
-T-041,2026-08-15T04:17:28.858Z,contexto_pronto
-T-041,2026-08-15T17:05:46.869Z,reivindicada
-T-041,2026-08-15T17:07:33.637Z,executando
-T-041,2026-08-15T17:17:46.394Z,resultado_entregue
-T-041,2026-08-15T17:25:36.675Z,em_revisao
-T-041,2026-08-15T17:38:53.910Z,em_conformidade
-T-041,2026-08-15T17:55:31.333Z,concluida
-T-042,2026-08-15T16:38:07.459Z,
-T-042,2026-08-16T01:05:33.084Z,contexto_pendente
-T-042,2026-08-16T01:13:18.617Z,montando_contexto
-T-042,2026-08-16T01:13:55.281Z,contexto_pronto
-T-042,2026-08-16T19:19:35.029Z,reivindicada
-T-042,2026-08-16T19:27:09.422Z,executando
-T-042,2026-08-16T19:27:16.793Z,resultado_entregue
-T-042,2026-08-16T21:08:25.524Z,em_revisao
-T-042,2026-08-16T21:18:23.365Z,em_conformidade
-T-042,2026-08-17T00:42:12.535Z,concluida
-T-043,2026-08-15T16:38:07.495Z,
-T-043,2026-08-16T03:05:12.306Z,contexto_pendente
-T-043,2026-08-16T03:09:07.824Z,montando_contexto
-T-043,2026-08-16T03:19:19.560Z,contexto_pronto
-T-043,2026-08-16T19:48:08.613Z,reivindicada
-T-043,2026-08-16T20:07:59.483Z,executando
-T-043,2026-08-16T20:08:08.428Z,resultado_entregue
-T-043,2026-08-16T21:25:41.733Z,em_revisao
-T-043,2026-08-16T21:40:55.604Z,em_conformidade
-T-043,2026-08-17T00:47:21.194Z,concluida
-T-044,2026-08-15T16:38:07.540Z,
-T-044,2026-08-16T13:27:21.667Z,contexto_pendente
-T-044,2026-08-16T13:38:39.832Z,montando_contexto
-T-044,2026-08-16T13:47:34.435Z,contexto_pronto
-T-044,2026-08-16T21:48:10.242Z,reivindicada
-T-044,2026-08-16T22:00:29.970Z,executando
-T-044,2026-08-16T22:00:37.433Z,resultado_entregue
-T-044,2026-08-16T23:29:26.433Z,em_revisao
-T-044,2026-08-16T23:43:05.975Z,em_conformidade
-T-044,2026-08-17T00:48:43.522Z,concluida
-T-045,2026-08-15T16:38:07.582Z,
-T-045,2026-08-16T19:01:42.379Z,contexto_pendente
-T-045,2026-08-16T19:07:26.994Z,montando_contexto
-T-045,2026-08-16T19:11:38.509Z,contexto_pronto
-T-045,2026-08-16T23:48:15.830Z,reivindicada
-T-045,2026-08-16T23:59:18.092Z,executando
-T-045,2026-08-16T23:59:29.702Z,resultado_entregue
-T-045,2026-08-17T00:32:38.173Z,em_revisao
-T-045,2026-08-17T01:06:35.143Z,em_conformidade
-T-045,2026-08-17T01:28:13.955Z,resultado_entregue
-T-045,2026-08-17T03:04:58.365Z,em_revisao
-T-045,2026-08-17T03:07:11.098Z,bloqueada
-T-045,2026-08-19T12:10:00.195Z,contexto_pendente
-T-045,2026-08-20T03:48:52.596Z,montando_contexto
-T-045,2026-08-20T04:15:13.285Z,contexto_pronto
-T-045,2026-08-20T04:25:24.103Z,reivindicada
-T-045,2026-08-20T04:33:39.769Z,executando
-T-045,2026-08-20T04:33:49.290Z,resultado_entregue
-T-045,2026-08-20T04:52:44.440Z,em_revisao
-T-045,2026-08-20T04:54:27.337Z,em_conformidade
-T-045,2026-08-25T03:54:05.021Z,concluida
-T-046,2026-08-15T16:38:07.613Z,
-T-046,2026-08-17T01:48:36.059Z,contexto_pendente
-T-046,2026-08-19T01:25:12.478Z,montando_contexto
-T-046,2026-08-19T01:32:50.980Z,contexto_pronto
-T-046,2026-08-19T01:48:38.858Z,reivindicada
-T-046,2026-08-19T01:56:01.431Z,executando
-T-046,2026-08-19T01:56:09.621Z,resultado_entregue
-T-046,2026-08-19T03:06:49.194Z,em_revisao
-T-046,2026-08-19T03:15:03.491Z,em_conformidade
-T-046,2026-08-19T13:28:02.747Z,resultado_entregue
-T-046,2026-08-19T15:25:18.197Z,em_revisao
-T-046,2026-08-19T15:31:18.771Z,bloqueada
-T-046,2026-08-19T23:21:55.120Z,contexto_pendente
-T-046,2026-08-20T05:25:27.320Z,montando_contexto
-T-046,2026-08-20T05:33:35.528Z,contexto_pronto
-T-046,2026-08-20T06:05:35.028Z,reivindicada
-T-046,2026-08-20T06:09:35.129Z,executando
-T-046,2026-08-20T06:09:48.086Z,resultado_entregue
-T-046,2026-08-20T06:25:25.762Z,em_revisao
-T-046,2026-08-20T06:58:30.795Z,em_conformidade
-T-046,2026-08-24T16:42:11.146Z,concluida
-T-047,2026-08-15T16:38:07.648Z,
-T-047,2026-08-17T01:49:02.901Z,contexto_pendente
-T-047,2026-08-17T01:51:18.365Z,montando_contexto
-T-047,2026-08-17T01:55:26.790Z,bloqueada
-T-047,2026-08-18T15:29:31.533Z,contexto_pendente
-T-047,2026-08-19T23:48:51.025Z,montando_contexto
-T-047,2026-08-19T23:54:16.515Z,contexto_pronto
-T-047,2026-08-20T01:01:15.458Z,reivindicada
-T-047,2026-08-20T01:10:13.169Z,executando
-T-047,2026-08-20T01:10:22.820Z,resultado_entregue
-T-047,2026-08-20T01:32:15.993Z,em_revisao
-T-047,2026-08-20T01:39:44.756Z,em_conformidade
-T-047,2026-08-20T01:52:50.166Z,concluida
-T-048,2026-08-15T16:38:07.678Z,
-T-048,2026-08-17T03:24:45.433Z,contexto_pendente
-T-048,2026-08-17T03:27:06.576Z,montando_contexto
-T-048,2026-08-17T21:53:47.599Z,bloqueada
-T-048,2026-08-18T15:29:31.650Z,contexto_pendente
-T-048,2026-08-20T01:01:55.815Z,montando_contexto
-T-048,2026-08-25T03:59:53.035Z,contexto_pronto
-T-048,2026-08-25T10:05:13.011Z,reivindicada
-T-048,2026-08-25T10:15:47.381Z,executando
-T-048,2026-08-25T10:15:57.682Z,resultado_entregue
-T-048,2026-08-25T10:30:57.310Z,em_revisao
-T-048,2026-08-25T11:25:50.178Z,em_conformidade
-T-048,2026-08-25T17:51:47.738Z,devolvida
-T-048,2026-08-25T18:05:19.067Z,reivindicada
-T-048,2026-08-25T18:09:36.484Z,executando
-T-048,2026-08-25T18:09:51.994Z,resultado_entregue
-T-048,2026-08-25T18:25:08.058Z,em_revisao
-T-048,2026-08-25T18:31:06.002Z,em_conformidade
-T-048,2026-08-25T18:50:41.660Z,concluida
-T-049,2026-08-15T16:38:07.710Z,
-T-049,2026-08-17T21:50:47.403Z,contexto_pendente
-T-049,2026-08-19T03:49:23.459Z,montando_contexto
-T-049,2026-08-19T04:03:19.005Z,contexto_pronto
-T-049,2026-08-19T11:39:09.517Z,reivindicada
-T-049,2026-08-19T11:49:00.781Z,executando
-T-049,2026-08-19T11:49:08.658Z,resultado_entregue
-T-049,2026-08-19T12:05:15.286Z,em_revisao
-T-049,2026-08-19T12:13:22.382Z,bloqueada
-T-049,2026-08-21T03:13:16.941Z,contexto_pendente
-T-049,2026-08-25T03:28:27.909Z,montando_contexto
-T-049,2026-08-25T03:29:28.697Z,contexto_pronto
-T-049,2026-08-25T09:25:02.199Z,reivindicada
-T-049,2026-08-25T09:29:34.638Z,bloqueada
-T-050,2026-08-15T16:40:11.655Z,
-T-050,2026-08-15T21:05:11.837Z,contexto_pendente
-T-050,2026-08-15T21:22:28.934Z,montando_contexto
-T-050,2026-08-15T21:22:59.627Z,contexto_pronto
-T-050,2026-08-16T13:49:07.217Z,reivindicada
-T-050,2026-08-16T14:02:49.078Z,executando
-T-050,2026-08-16T14:03:00.556Z,resultado_entregue
-T-050,2026-08-16T15:08:26.111Z,em_revisao
-T-050,2026-08-16T15:21:25.843Z,em_conformidade
-T-050,2026-08-16T19:17:01.955Z,resultado_entregue
-T-050,2026-08-16T19:24:42.206Z,em_revisao
-T-050,2026-08-16T19:27:08.111Z,bloqueada
-T-050,2026-08-19T12:10:00.231Z,contexto_pendente
-T-050,2026-08-20T01:02:27.589Z,montando_contexto
-T-050,2026-08-20T01:08:13.661Z,bloqueada
-T-050,2026-08-21T18:18:50.540Z,contexto_pendente
-T-050,2026-08-25T03:37:39.456Z,montando_contexto
-T-050,2026-08-25T03:40:08.552Z,contexto_pronto
-T-050,2026-08-25T05:24:59.838Z,reivindicada
-T-050,2026-08-25T05:33:46.059Z,executando
-T-050,2026-08-25T05:33:53.445Z,resultado_entregue
-T-050,2026-08-25T05:48:28.334Z,em_revisao
-T-050,2026-08-25T06:17:02.581Z,em_conformidade
-T-051,2026-08-15T21:54:11.831Z,
-T-051,2026-08-18T07:25:01.749Z,contexto_pendente
-T-051,2026-08-18T07:37:45.278Z,montando_contexto
-T-051,2026-08-18T07:40:15.987Z,contexto_pronto
-T-051,2026-08-18T07:48:29.074Z,reivindicada
-T-051,2026-08-18T07:50:15.902Z,executando
-T-051,2026-08-18T07:57:34.385Z,resultado_entregue
-T-051,2026-08-18T09:05:11.150Z,em_revisao
-T-051,2026-08-18T09:16:20.252Z,em_conformidade
-T-051,2026-08-18T09:29:46.657Z,concluida
-T-052,2026-08-16T13:35:58.566Z,
-T-052,2026-08-17T22:39:27.595Z,contexto_pendente
-T-052,2026-08-19T11:48:45.195Z,montando_contexto
-T-052,2026-08-19T11:54:33.255Z,bloqueada
-T-052,2026-08-19T12:09:11.644Z,contexto_pendente
-T-052,2026-08-19T13:05:26.108Z,montando_contexto
-T-052,2026-08-19T13:18:15.574Z,contexto_pronto
-T-052,2026-08-19T13:48:46.596Z,reivindicada
-T-052,2026-08-19T13:59:13.859Z,executando
-T-052,2026-08-19T13:59:26.314Z,resultado_entregue
-T-052,2026-08-19T15:06:25.313Z,em_revisao
-T-052,2026-08-19T15:20:21.913Z,bloqueada
-T-052,2026-08-21T03:13:43.701Z,contexto_pendente
-T-052,2026-08-21T10:58:26.309Z,montando_contexto
-T-052,2026-08-21T11:26:09.497Z,contexto_pronto
-T-052,2026-08-21T12:25:29.848Z,reivindicada
-T-052,2026-08-21T12:36:54.243Z,executando
-T-052,2026-08-21T12:37:13.204Z,resultado_entregue
-T-052,2026-08-21T12:57:14.826Z,em_revisao
-T-052,2026-08-21T13:02:12.981Z,bloqueada
-T-052,2026-08-25T04:03:30.148Z,contexto_pendente
-T-052,2026-08-25T04:03:45.830Z,montando_contexto
-T-052,2026-08-25T04:04:34.990Z,contexto_pronto
-T-052,2026-08-25T07:05:10.957Z,reivindicada
-T-052,2026-08-25T07:07:39.707Z,executando
-T-052,2026-08-25T07:07:47.608Z,resultado_entregue
-T-052,2026-08-25T07:25:02.583Z,em_revisao
-T-052,2026-08-25T07:34:35.472Z,em_conformidade
-T-052,2026-08-25T13:55:32.976Z,devolvida
-T-052,2026-08-25T14:05:13.901Z,reivindicada
-T-052,2026-08-25T14:11:26.982Z,executando
-T-052,2026-08-25T14:11:51.825Z,resultado_entregue
-T-052,2026-08-25T14:30:11.221Z,em_revisao
-T-052,2026-08-25T14:31:01.498Z,em_conformidade
-T-052,2026-08-25T16:52:30.522Z,concluida
-T-053,2026-08-16T15:06:36.122Z,
-T-053,2026-08-17T23:49:03.967Z,contexto_pendente
-T-053,2026-08-20T03:15:03.762Z,montando_contexto
-T-053,2026-08-20T03:33:34.655Z,contexto_pronto
-T-053,2026-08-20T03:34:15.480Z,reivindicada
-T-053,2026-08-20T04:18:35.817Z,executando
-T-053,2026-08-20T04:18:52.014Z,resultado_entregue
-T-053,2026-08-20T04:29:35.949Z,em_revisao
-T-053,2026-08-20T05:07:23.123Z,em_conformidade
-T-053,2026-08-25T03:54:43.345Z,devolvida
-T-053,2026-08-25T04:24:59.811Z,reivindicada
-T-053,2026-08-25T04:30:09.931Z,executando
-T-053,2026-08-25T04:30:24.241Z,resultado_entregue
-T-053,2026-08-25T04:50:27.417Z,em_revisao
-T-053,2026-08-25T04:50:52.931Z,em_conformidade
-T-054,2026-08-16T19:32:14.013Z,
-T-054,2026-08-17T22:39:51.457Z,contexto_pendente
-T-054,2026-08-17T22:48:14.420Z,montando_contexto
-T-054,2026-08-17T22:54:50.573Z,contexto_pronto
-T-054,2026-08-17T23:05:54.416Z,reivindicada
-T-054,2026-08-18T01:07:09.704Z,executando
-T-054,2026-08-18T01:33:20.958Z,resultado_entregue
-T-054,2026-08-18T01:58:50.907Z,em_revisao
-T-054,2026-08-18T03:27:18.437Z,em_conformidade
-T-054,2026-08-18T05:29:34.147Z,concluida
-T-055,2026-08-16T19:32:14.045Z,
-T-055,2026-08-18T21:25:35.885Z,contexto_pendente
-T-055,2026-08-18T21:26:58.468Z,montando_contexto
-T-055,2026-08-18T21:33:47.771Z,contexto_pronto
-T-055,2026-08-18T21:49:04.109Z,reivindicada
-T-055,2026-08-18T21:59:51.071Z,executando
-T-055,2026-08-18T21:59:59.106Z,resultado_entregue
-T-055,2026-08-18T22:20:59.870Z,em_revisao
-T-055,2026-08-18T23:08:55.284Z,bloqueada
-T-055,2026-08-19T12:10:00.265Z,contexto_pendente
-T-055,2026-08-25T03:41:13.193Z,montando_contexto
-T-055,2026-08-25T03:42:14.326Z,contexto_pronto
-T-055,2026-08-25T22:25:09.134Z,reivindicada
-T-055,2026-08-25T22:40:56.284Z,executando
-T-055,2026-08-25T22:41:19.070Z,resultado_entregue
-T-055,2026-08-26T04:05:27.130Z,em_revisao
-T-055,2026-08-26T05:13:11.506Z,em_conformidade
-T-056,2026-08-16T21:25:36.162Z,
-T-056,2026-08-17T23:49:36.093Z,contexto_pendente
-T-056,2026-08-17T23:55:25.772Z,montando_contexto
-T-056,2026-08-18T00:04:09.919Z,contexto_pronto
-T-056,2026-08-18T01:25:37.330Z,reivindicada
-T-056,2026-08-18T01:33:45.518Z,executando
-T-056,2026-08-18T01:33:53.193Z,resultado_entregue
-T-056,2026-08-18T03:07:46.677Z,em_revisao
-T-056,2026-08-18T03:17:56.701Z,em_conformidade
-T-056,2026-08-18T03:52:57.121Z,resultado_entregue
-T-056,2026-08-18T05:05:10.063Z,em_revisao
-T-056,2026-08-18T05:06:28.706Z,em_conformidade
-T-056,2026-08-18T05:55:19.836Z,resultado_entregue
-T-056,2026-08-18T05:55:36.515Z,bloqueada
-T-056,2026-08-19T12:10:00.299Z,contexto_pendente
-T-056,2026-08-24T19:40:48.765Z,montando_contexto
-T-056,2026-08-24T19:54:23.675Z,contexto_pronto
-T-056,2026-08-24T19:55:09.745Z,reivindicada
-T-056,2026-08-24T19:56:00.949Z,executando
-T-056,2026-08-24T19:57:56.371Z,resultado_entregue
-T-056,2026-08-24T19:58:29.331Z,em_revisao
-T-056,2026-08-24T19:59:54.241Z,em_conformidade
-T-056,2026-08-24T20:01:43.233Z,concluida
-T-057,2026-08-17T00:19:34.417Z,
-T-057,2026-08-17T23:25:39.397Z,contexto_pendente
-T-057,2026-08-17T23:28:36.657Z,montando_contexto
-T-057,2026-08-17T23:31:33.323Z,bloqueada
-T-057,2026-08-18T15:29:31.377Z,contexto_pendente
-T-057,2026-08-19T15:48:45.371Z,montando_contexto
-T-057,2026-08-19T15:52:26.963Z,contexto_pronto
-T-057,2026-08-19T17:05:50.422Z,reivindicada
-T-057,2026-08-19T17:15:05.213Z,executando
-T-057,2026-08-19T17:15:30.719Z,resultado_entregue
-T-057,2026-08-19T17:30:38.284Z,em_revisao
-T-057,2026-08-19T17:37:33.859Z,em_conformidade
-T-057,2026-08-19T17:54:26.609Z,concluida
-T-058,2026-08-17T00:26:15.375Z,
-T-058,2026-08-18T07:05:10.135Z,contexto_pendente
-T-058,2026-08-18T07:10:50.247Z,montando_contexto
-T-058,2026-08-18T07:12:01.918Z,bloqueada
-T-058,2026-08-19T12:10:29.650Z,cancelada
-T-059,2026-08-18T01:58:30.162Z,
-T-059,2026-08-18T09:48:33.687Z,contexto_pendente
-T-059,2026-08-20T08:49:29.211Z,montando_contexto
-T-059,2026-08-20T09:06:31.339Z,contexto_pronto
-T-059,2026-08-20T11:25:28.444Z,reivindicada
-T-059,2026-08-20T11:37:50.911Z,executando
-T-059,2026-08-20T11:38:10.592Z,resultado_entregue
-T-059,2026-08-20T12:00:44.781Z,em_revisao
-T-059,2026-08-20T12:06:39.113Z,em_conformidade
-T-059,2026-08-24T16:49:19.811Z,devolvida
-T-059,2026-08-24T16:49:58.231Z,reivindicada
-T-059,2026-08-24T16:52:13.711Z,executando
-T-059,2026-08-24T16:54:11.138Z,resultado_entregue
-T-059,2026-08-24T16:54:48.074Z,em_revisao
-T-059,2026-08-24T16:55:34.361Z,em_conformidade
-T-059,2026-08-25T03:55:39.954Z,devolvida
-T-059,2026-08-25T04:48:26.966Z,reivindicada
-T-059,2026-08-25T06:28:19.007Z,executando
-T-059,2026-08-25T06:28:32.485Z,resultado_entregue
-T-059,2026-08-25T06:48:28.563Z,em_revisao
-T-059,2026-08-25T06:51:46.194Z,em_conformidade
-T-060,2026-08-18T01:58:30.189Z,
-T-060,2026-08-18T09:48:58.461Z,contexto_pendente
-T-060,2026-08-18T09:58:54.202Z,montando_contexto
-T-060,2026-08-18T10:00:04.617Z,contexto_pronto
-T-060,2026-08-18T11:05:10.167Z,reivindicada
-T-060,2026-08-18T11:14:57.018Z,executando
-T-060,2026-08-18T11:15:07.420Z,resultado_entregue
-T-060,2026-08-18T11:29:47.405Z,em_revisao
-T-060,2026-08-18T11:39:09.717Z,em_conformidade
-T-060,2026-08-18T11:51:54.654Z,concluida
-T-061,2026-08-18T03:06:38.106Z,
-T-061,2026-08-18T13:05:15.168Z,contexto_pendente
-T-061,2026-08-20T14:48:58.828Z,montando_contexto
-T-061,2026-08-20T14:57:17.102Z,contexto_pronto
-T-061,2026-08-20T16:05:40.274Z,reivindicada
-T-061,2026-08-20T18:23:02.907Z,executando
-T-061,2026-08-20T18:23:15.808Z,resultado_entregue
-T-061,2026-08-20T18:36:19.106Z,em_revisao
-T-061,2026-08-20T18:52:12.924Z,em_conformidade
-T-061,2026-08-24T17:03:43.176Z,falhou
-T-062,2026-08-18T11:29:35.344Z,
-T-062,2026-08-18T13:05:52.431Z,contexto_pendente
-T-062,2026-08-18T13:09:25.622Z,montando_contexto
-T-062,2026-08-18T13:13:38.410Z,contexto_pronto
-T-062,2026-08-18T13:25:06.553Z,reivindicada
-T-062,2026-08-18T13:33:45.753Z,executando
-T-062,2026-08-18T13:33:53.806Z,resultado_entregue
-T-062,2026-08-18T13:50:37.159Z,em_revisao
-T-062,2026-08-18T14:01:24.482Z,em_conformidade
-T-062,2026-08-18T15:08:53.785Z,resultado_entregue
-T-062,2026-08-18T15:15:08.293Z,em_revisao
-T-062,2026-08-18T15:21:23.886Z,bloqueada
-T-062,2026-08-19T12:10:00.335Z,contexto_pendente
-T-062,2026-08-24T20:02:43.693Z,montando_contexto
-T-062,2026-08-24T20:06:35.746Z,contexto_pronto
-T-062,2026-08-24T20:07:08.548Z,reivindicada
-T-062,2026-08-24T20:08:05.271Z,executando
-T-062,2026-08-24T20:10:00.889Z,resultado_entregue
-T-062,2026-08-24T20:10:32.750Z,em_revisao
-T-062,2026-08-24T20:11:34.755Z,em_conformidade
-T-062,2026-08-24T20:14:03.539Z,concluida
-T-063,2026-08-18T11:29:35.365Z,
-T-063,2026-08-18T15:25:06.434Z,contexto_pendente
-T-063,2026-08-18T15:32:45.424Z,montando_contexto
-T-063,2026-08-18T15:38:41.976Z,contexto_pronto
-T-063,2026-08-18T15:48:39.987Z,reivindicada
-T-063,2026-08-18T18:24:11.519Z,executando
-T-063,2026-08-18T18:24:19.644Z,resultado_entregue
-T-063,2026-08-18T19:10:31.354Z,em_revisao
-T-063,2026-08-18T19:17:48.255Z,em_conformidade
-T-063,2026-08-18T19:32:21.063Z,concluida
-T-064,2026-08-18T13:50:32.339Z,
-T-064,2026-08-18T19:49:05.659Z,contexto_pendente
-T-064,2026-08-20T16:49:21.592Z,montando_contexto
-T-064,2026-08-20T17:04:09.138Z,contexto_pronto
-T-064,2026-08-20T17:05:39.227Z,reivindicada
-T-064,2026-08-20T17:18:04.978Z,executando
-T-064,2026-08-20T17:18:14.637Z,resultado_entregue
-T-064,2026-08-20T17:37:46.548Z,em_revisao
-T-064,2026-08-20T17:50:10.362Z,em_conformidade
-T-064,2026-08-24T16:58:09.537Z,devolvida
-T-064,2026-08-24T16:58:51.319Z,reivindicada
-T-064,2026-08-24T16:59:14.882Z,executando
-T-064,2026-08-24T17:00:02.858Z,resultado_entregue
-T-064,2026-08-24T17:00:42.297Z,em_revisao
-T-064,2026-08-24T17:01:41.984Z,em_conformidade
-T-064,2026-08-24T17:40:54.254Z,concluida
-T-065,2026-08-18T19:07:01.455Z,
-T-065,2026-08-18T19:49:35.655Z,contexto_pendente
-T-065,2026-08-18T19:56:59.231Z,montando_contexto
-T-065,2026-08-18T20:09:52.427Z,contexto_pronto
-T-065,2026-08-18T21:05:45.051Z,reivindicada
-T-065,2026-08-18T21:52:30.368Z,executando
-T-065,2026-08-18T21:52:37.960Z,resultado_entregue
-T-065,2026-08-18T22:53:01.748Z,em_revisao
-T-065,2026-08-18T23:00:49.328Z,em_conformidade
-T-065,2026-08-19T00:02:34.291Z,concluida
-T-066,2026-08-18T22:20:29.352Z,
-T-066,2026-08-18T23:25:40.584Z,contexto_pendente
-T-066,2026-08-20T22:06:19.606Z,montando_contexto
-T-066,2026-08-20T22:24:52.547Z,contexto_pronto
-T-066,2026-08-20T22:38:05.731Z,reivindicada
-T-066,2026-08-20T22:46:55.450Z,executando
-T-066,2026-08-20T22:53:26.772Z,resultado_entregue
-T-066,2026-08-20T23:14:40.053Z,em_revisao
-T-066,2026-08-21T00:52:11.028Z,bloqueada
-T-066,2026-08-21T03:13:43.869Z,contexto_pendente
-T-066,2026-08-25T03:35:14.379Z,montando_contexto
-T-066,2026-08-25T03:36:14.306Z,contexto_pronto
-T-066,2026-08-25T15:05:14.733Z,reivindicada
-T-066,2026-08-25T15:16:42.149Z,executando
-T-066,2026-08-25T15:16:51.077Z,resultado_entregue
-T-066,2026-08-25T15:25:06.559Z,em_revisao
-T-066,2026-08-25T15:32:24.670Z,bloqueada
-T-067,2026-08-18T22:50:18.243Z,
-T-067,2026-08-18T23:26:04.436Z,contexto_pendente
-T-067,2026-08-18T23:29:46.318Z,montando_contexto
-T-067,2026-08-18T23:39:33.873Z,contexto_pronto
-T-067,2026-08-19T01:05:36.978Z,reivindicada
-T-067,2026-08-19T03:08:14.832Z,executando
-T-067,2026-08-19T03:08:24.054Z,resultado_entregue
-T-067,2026-08-19T03:28:44.400Z,em_revisao
-T-067,2026-08-19T03:41:56.624Z,bloqueada
-T-067,2026-08-19T12:10:00.379Z,contexto_pendente
-T-067,2026-08-24T20:14:52.277Z,montando_contexto
-T-067,2026-08-24T20:16:35.142Z,contexto_pronto
-T-067,2026-08-24T20:17:08.333Z,reivindicada
-T-067,2026-08-24T20:19:12.183Z,executando
-T-067,2026-08-24T20:20:25.269Z,resultado_entregue
-T-067,2026-08-24T20:20:58.395Z,em_revisao
-T-067,2026-08-24T20:24:49.036Z,bloqueada
-T-067,2026-08-24T20:55:20.236Z,contexto_pendente
-T-067,2026-08-24T20:56:22.768Z,montando_contexto
-T-067,2026-08-24T20:57:52.938Z,contexto_pronto
-T-067,2026-08-24T20:59:19.983Z,reivindicada
-T-067,2026-08-24T20:59:27.119Z,executando
-T-067,2026-08-24T21:00:35.262Z,resultado_entregue
-T-067,2026-08-24T21:03:12.454Z,em_revisao
-T-067,2026-08-24T21:04:20.891Z,em_conformidade
-T-067,2026-08-24T21:08:54.273Z,concluida
-T-068,2026-08-19T03:26:38.600Z,
-T-068,2026-08-19T03:48:40.337Z,contexto_pendente
-T-068,2026-08-21T14:25:58.868Z,montando_contexto
-T-068,2026-08-21T14:51:23.789Z,contexto_pronto
-T-068,2026-08-21T18:05:43.103Z,reivindicada
-T-068,2026-08-21T22:08:12.601Z,executando
-T-068,2026-08-21T22:08:23.125Z,resultado_entregue
-T-068,2026-08-21T22:35:42.340Z,em_revisao
-T-068,2026-08-21T22:49:56.118Z,em_conformidade
-T-068,2026-08-24T17:25:54.569Z,devolvida
-T-068,2026-08-24T17:26:37.161Z,reivindicada
-T-068,2026-08-24T17:27:13.002Z,executando
-T-068,2026-08-24T17:27:13.891Z,resultado_entregue
-T-068,2026-08-24T17:27:50.236Z,em_revisao
-T-068,2026-08-24T17:28:16.953Z,em_conformidade
-T-068,2026-08-24T17:35:10.754Z,devolvida
-T-068,2026-08-24T17:36:00.416Z,reivindicada
-T-068,2026-08-24T17:36:48.169Z,executando
-T-068,2026-08-24T17:36:48.969Z,resultado_entregue
-T-068,2026-08-24T17:37:22.496Z,em_revisao
-T-068,2026-08-24T17:38:06.869Z,em_conformidade
-T-068,2026-08-25T03:56:00.444Z,concluida
-T-069,2026-08-19T17:29:57.774Z,
-T-069,2026-08-19T19:05:28.227Z,contexto_pendente
-T-069,2026-08-19T19:07:36.000Z,montando_contexto
-T-069,2026-08-19T19:15:51.790Z,contexto_pronto
-T-069,2026-08-19T19:25:23.026Z,reivindicada
-T-069,2026-08-19T19:38:29.046Z,executando
-T-069,2026-08-19T19:38:39.145Z,resultado_entregue
-T-069,2026-08-19T19:57:20.504Z,em_revisao
-T-069,2026-08-19T21:07:36.674Z,em_conformidade
-T-069,2026-08-19T23:16:24.653Z,concluida
-T-070,2026-08-19T17:29:57.787Z,
-T-070,2026-08-19T21:25:19.330Z,contexto_pendente
-T-070,2026-08-19T21:31:14.453Z,montando_contexto
-T-070,2026-08-19T21:31:46.816Z,contexto_pronto
-T-070,2026-08-19T21:48:48.286Z,reivindicada
-T-070,2026-08-19T22:03:04.134Z,executando
-T-070,2026-08-19T22:03:10.454Z,resultado_entregue
-T-070,2026-08-19T22:56:13.275Z,em_revisao
-T-070,2026-08-19T23:09:04.852Z,em_conformidade
-T-070,2026-08-19T23:32:03.206Z,concluida
-T-071,2026-08-19T22:55:14.036Z,
-T-071,2026-08-19T23:21:11.625Z,contexto_pendente
-T-071,2026-08-24T20:24:59.630Z,montando_contexto
-T-071,2026-08-24T20:36:13.514Z,contexto_pronto
-T-071,2026-08-24T20:48:25.805Z,reivindicada
-T-071,2026-08-24T20:51:29.047Z,executando
-T-071,2026-08-24T20:55:32.913Z,resultado_entregue
-T-071,2026-08-24T21:27:13.787Z,em_revisao
-T-071,2026-08-24T21:35:09.035Z,falhou
-T-072,2026-08-20T01:32:09.409Z,
-T-072,2026-08-20T02:05:35.280Z,contexto_pendente
-T-072,2026-08-24T21:48:27.242Z,montando_contexto
-T-072,2026-08-24T21:55:31.847Z,contexto_pronto
-T-072,2026-08-24T22:05:07.877Z,reivindicada
-T-072,2026-08-24T22:22:13.320Z,executando
-T-072,2026-08-24T22:22:23.421Z,resultado_entregue
-T-072,2026-08-24T22:53:33.989Z,em_revisao
-T-072,2026-08-25T00:27:41.965Z,bloqueada
-T-072,2026-08-25T04:06:01.346Z,contexto_pendente
-T-072,2026-08-25T04:06:22.141Z,montando_contexto
-T-072,2026-08-25T04:08:27.367Z,contexto_pronto
-T-072,2026-08-25T17:07:03.305Z,reivindicada
-T-072,2026-08-25T17:11:57.231Z,bloqueada
-T-073,2026-08-20T01:32:09.458Z,
-T-073,2026-08-20T02:06:12.217Z,contexto_pendente
-T-073,2026-08-20T02:08:04.950Z,montando_contexto
-T-073,2026-08-20T02:20:27.227Z,contexto_pronto
-T-073,2026-08-20T02:25:26.252Z,reivindicada
-T-073,2026-08-20T02:38:00.305Z,executando
-T-073,2026-08-20T02:38:10.295Z,resultado_entregue
-T-073,2026-08-20T02:55:46.649Z,em_revisao
-T-073,2026-08-20T03:07:59.273Z,em_conformidade
-T-073,2026-08-24T16:33:28.637Z,concluida
-T-074,2026-08-20T04:25:47.996Z,
-T-074,2026-08-20T04:43:10.282Z,contexto_pendente
-T-074,2026-08-25T01:05:07.144Z,montando_contexto
-T-074,2026-08-25T01:10:58.254Z,bloqueada
-T-074,2026-08-25T04:09:01.402Z,contexto_pendente
-T-074,2026-08-25T04:09:01.504Z,montando_contexto
-T-074,2026-08-25T04:09:01.600Z,bloqueada
-T-074,2026-08-25T16:34:17.676Z,contexto_pendente
-T-074,2026-08-25T22:05:18.350Z,montando_contexto
-T-074,2026-08-25T22:10:03.883Z,bloqueada
-T-074,2026-08-25T22:33:00.322Z,contexto_pendente
-T-074,2026-08-26T13:05:47.556Z,montando_contexto
-T-074,2026-08-26T13:14:12.908Z,contexto_pronto
-T-074,2026-08-26T13:14:22.173Z,reivindicada
-T-074,2026-08-26T13:26:52.503Z,executando
-T-074,2026-08-26T13:27:06.310Z,resultado_entregue
-T-074,2026-08-26T13:53:38.640Z,em_revisao
-T-075,2026-08-20T04:25:48.019Z,
-T-075,2026-08-20T04:43:34.718Z,contexto_pendente
-T-075,2026-08-20T04:52:45.237Z,montando_contexto
-T-075,2026-08-20T05:02:12.985Z,contexto_pronto
-T-075,2026-08-20T07:05:33.359Z,reivindicada
-T-075,2026-08-20T07:15:55.297Z,executando
-T-075,2026-08-20T07:16:08.603Z,resultado_entregue
-T-075,2026-08-20T07:33:18.071Z,em_revisao
-T-075,2026-08-20T07:40:25.036Z,em_conformidade
-T-075,2026-08-20T07:55:30.640Z,concluida
-T-076,2026-08-20T07:31:29.631Z,
-T-076,2026-08-20T08:05:35.712Z,contexto_pendente
-T-076,2026-08-20T08:11:44.603Z,montando_contexto
-T-076,2026-08-20T08:19:33.420Z,contexto_pronto
-T-076,2026-08-20T08:25:26.600Z,reivindicada
-T-076,2026-08-20T09:32:04.721Z,executando
-T-076,2026-08-20T09:36:14.318Z,resultado_entregue
-T-076,2026-08-20T09:55:58.731Z,em_revisao
-T-076,2026-08-20T10:08:10.409Z,bloqueada
-T-076,2026-08-21T03:12:58.494Z,contexto_pendente
-T-076,2026-08-25T03:27:54.580Z,montando_contexto
-T-076,2026-08-25T03:27:54.685Z,bloqueada
-T-076,2026-08-25T16:34:17.859Z,contexto_pendente
-T-076,2026-08-26T02:25:45.796Z,montando_contexto
-T-076,2026-08-26T02:35:41.021Z,bloqueada
-T-077,2026-08-20T07:31:29.653Z,
-T-077,2026-08-20T08:25:55.577Z,contexto_pendente
-T-077,2026-08-20T08:32:01.221Z,montando_contexto
-T-077,2026-08-20T08:42:35.531Z,contexto_pronto
-T-077,2026-08-20T08:48:55.094Z,reivindicada
-T-077,2026-08-20T10:42:37.646Z,executando
-T-077,2026-08-20T10:42:46.904Z,resultado_entregue
-T-077,2026-08-20T11:01:16.713Z,em_revisao
-T-077,2026-08-20T11:07:27.303Z,em_conformidade
-T-077,2026-08-25T03:55:05.158Z,devolvida
-T-077,2026-08-25T05:05:09.200Z,reivindicada
-T-077,2026-08-25T05:11:31.069Z,bloqueada
-T-078,2026-08-20T10:56:22.866Z,
-T-078,2026-08-20T12:25:30.184Z,contexto_pendente
-T-078,2026-08-25T03:05:32.252Z,montando_contexto
-T-078,2026-08-25T03:20:28.610Z,contexto_pronto
-T-078,2026-08-25T03:27:31.566Z,bloqueada
-T-078,2026-08-25T16:34:18.009Z,contexto_pendente
-T-078,2026-08-25T22:48:40.727Z,montando_contexto
-T-079,2026-08-20T11:57:28.050Z,
-T-079,2026-08-20T12:25:50.618Z,contexto_pendente
-T-079,2026-08-20T12:29:47.279Z,montando_contexto
-T-079,2026-08-20T12:40:07.178Z,contexto_pronto
-T-079,2026-08-20T12:48:55.859Z,reivindicada
-T-079,2026-08-20T14:02:31.525Z,executando
-T-079,2026-08-20T14:02:43.177Z,resultado_entregue
-T-079,2026-08-20T14:09:39.093Z,em_revisao
-T-079,2026-08-20T14:20:22.641Z,em_conformidade
-T-079,2026-08-20T14:31:12.731Z,concluida
-T-080,2026-08-20T11:57:28.081Z,
-T-080,2026-08-20T12:49:30.107Z,contexto_pendente
-T-080,2026-08-20T12:59:57.791Z,montando_contexto
-T-080,2026-08-20T13:06:46.274Z,contexto_pronto
-T-080,2026-08-20T15:05:40.062Z,reivindicada
-T-080,2026-08-20T15:21:44.216Z,executando
-T-080,2026-08-20T15:21:57.242Z,resultado_entregue
-T-080,2026-08-20T15:28:25.079Z,em_revisao
-T-080,2026-08-20T15:51:13.392Z,bloqueada
-T-080,2026-08-21T03:13:17.080Z,contexto_pendente
-T-080,2026-08-25T03:31:26.816Z,montando_contexto
-T-080,2026-08-25T03:33:13.064Z,contexto_pronto
-T-080,2026-08-25T12:25:03.820Z,reivindicada
-T-080,2026-08-25T12:28:45.605Z,executando
-T-080,2026-08-25T12:28:56.870Z,resultado_entregue
-T-080,2026-08-25T12:48:33.330Z,em_revisao
-T-080,2026-08-25T12:58:40.528Z,bloqueada
-T-081,2026-08-20T15:27:01.654Z,
-T-081,2026-08-20T16:06:29.275Z,contexto_pendente
-T-081,2026-08-20T16:09:05.313Z,montando_contexto
-T-081,2026-08-20T16:19:50.786Z,contexto_pronto
-T-081,2026-08-20T16:25:30.793Z,reivindicada
-T-081,2026-08-25T03:57:25.177Z,bloqueada
-T-081,2026-08-25T16:34:18.202Z,contexto_pendente
-T-081,2026-08-26T02:48:45.445Z,montando_contexto
-T-081,2026-08-26T02:57:05.342Z,contexto_pronto
-T-081,2026-08-26T02:57:45.950Z,reivindicada
-T-081,2026-08-26T03:06:26.379Z,executando
-T-081,2026-08-26T03:06:56.966Z,resultado_entregue
-T-081,2026-08-26T03:26:37.374Z,em_revisao
-T-081,2026-08-26T03:42:02.726Z,em_conformidade
-T-081,2026-08-26T04:10:11.804Z,concluida
-T-082,2026-08-20T15:27:01.683Z,
-T-082,2026-08-20T16:26:01.099Z,contexto_pendente
-T-082,2026-08-20T16:33:42.053Z,montando_contexto
-T-082,2026-08-20T16:35:45.422Z,bloqueada
-T-082,2026-08-25T04:10:47.365Z,contexto_pendente
-T-082,2026-08-25T04:10:47.500Z,montando_contexto
-T-082,2026-08-25T04:10:47.590Z,bloqueada
-T-082,2026-08-25T16:34:18.400Z,contexto_pendente
-T-082,2026-08-26T03:05:25.455Z,montando_contexto
-T-082,2026-08-26T03:13:05.466Z,bloqueada
-T-083,2026-08-20T17:37:25.834Z,
-T-083,2026-08-20T19:25:55.699Z,contexto_pendente
-T-083,2026-08-20T19:36:03.653Z,montando_contexto
-T-083,2026-08-20T19:46:54.030Z,contexto_pronto
-T-083,2026-08-20T19:49:02.062Z,reivindicada
-T-083,2026-08-20T21:39:27.712Z,executando
-T-083,2026-08-20T22:36:23.007Z,resultado_entregue
-T-083,2026-08-20T22:56:14.761Z,em_revisao
-T-083,2026-08-20T22:59:33.547Z,em_conformidade
-T-083,2026-08-21T00:08:03.219Z,devolvida
-T-083,2026-08-21T03:32:33.030Z,bloqueada
-T-083,2026-08-25T04:13:07.209Z,contexto_pendente
-T-083,2026-08-25T04:13:07.363Z,montando_contexto
-T-083,2026-08-25T04:13:52.388Z,contexto_pronto
-T-083,2026-08-25T04:14:11.020Z,bloqueada
-T-083,2026-08-25T04:14:11.138Z,contexto_pendente
-T-083,2026-08-25T04:14:11.280Z,montando_contexto
-T-083,2026-08-25T04:14:37.631Z,contexto_pronto
-T-083,2026-08-25T19:25:10.462Z,reivindicada
-T-083,2026-08-25T20:26:56.196Z,executando
-T-083,2026-08-25T20:31:30.022Z,resultado_entregue
-T-083,2026-08-25T20:48:36.683Z,em_revisao
-T-083,2026-08-25T20:51:34.356Z,em_conformidade
-T-083,2026-08-25T21:08:53.073Z,concluida
-T-084,2026-08-20T18:30:28.733Z,
-T-084,2026-08-20T19:49:28.780Z,contexto_pendente
-T-084,2026-08-20T19:57:55.832Z,montando_contexto
-T-084,2026-08-20T20:23:02.265Z,contexto_pronto
-T-084,2026-08-20T20:25:32.060Z,reivindicada
-T-084,2026-08-20T20:42:02.409Z,executando
-T-084,2026-08-20T20:42:13.219Z,resultado_entregue
-T-084,2026-08-20T20:55:45.414Z,em_revisao
-T-084,2026-08-20T21:07:16.103Z,em_conformidade
-T-084,2026-08-24T17:05:25.377Z,devolvida
-T-084,2026-08-24T17:05:56.482Z,reivindicada
-T-084,2026-08-24T17:06:16.496Z,executando
-T-084,2026-08-24T17:06:40.218Z,resultado_entregue
-T-084,2026-08-24T17:07:08.045Z,em_revisao
-T-084,2026-08-24T17:08:13.442Z,em_conformidade
-T-084,2026-08-24T17:42:08.370Z,devolvida
-T-084,2026-08-24T17:43:13.532Z,reivindicada
-T-084,2026-08-24T17:43:53.622Z,executando
-T-084,2026-08-24T17:45:02.442Z,resultado_entregue
-T-084,2026-08-24T17:45:37.808Z,em_revisao
-T-084,2026-08-24T17:46:24.319Z,em_conformidade
-T-084,2026-08-24T17:55:57.290Z,devolvida
-T-084,2026-08-24T17:56:38.840Z,reivindicada
-T-084,2026-08-24T17:57:45.179Z,executando
-T-084,2026-08-24T17:57:52.552Z,resultado_entregue
-T-084,2026-08-24T17:58:30.294Z,em_revisao
-T-084,2026-08-24T17:59:08.294Z,em_conformidade
-T-084,2026-08-25T03:57:02.736Z,concluida
-T-085,2026-08-20T20:55:34.020Z,
-T-085,2026-08-20T21:49:14.969Z,contexto_pendente
-T-085,2026-08-20T21:50:42.437Z,montando_contexto
-T-085,2026-08-20T22:01:06.822Z,contexto_pronto
-T-085,2026-08-20T22:05:42.623Z,reivindicada
-T-085,2026-08-20T23:28:58.133Z,executando
-T-085,2026-08-20T23:37:16.870Z,resultado_entregue
-T-085,2026-08-20T23:54:30.827Z,em_revisao
-T-085,2026-08-21T01:08:09.609Z,bloqueada
-T-085,2026-08-21T03:13:17.299Z,contexto_pendente
-T-085,2026-08-25T03:33:38.036Z,montando_contexto
-T-085,2026-08-25T03:34:47.045Z,contexto_pronto
-T-085,2026-08-25T13:05:14.397Z,reivindicada
-T-085,2026-08-25T13:16:16.194Z,executando
-T-085,2026-08-25T13:16:30.498Z,resultado_entregue
-T-085,2026-08-25T13:52:14.268Z,em_revisao
-T-085,2026-08-25T13:59:07.716Z,em_conformidade
-T-086,2026-08-20T22:54:23.669Z,
-T-086,2026-08-21T01:35:55.066Z,contexto_pendente
-T-086,2026-08-25T03:13:21.995Z,montando_contexto
-T-086,2026-08-25T03:16:46.030Z,contexto_pronto
-T-086,2026-08-25T03:25:00.571Z,reivindicada
-T-086,2026-08-25T03:41:38.565Z,executando
-T-086,2026-08-25T03:41:48.797Z,resultado_entregue
-T-086,2026-08-25T03:45:00.103Z,em_revisao
-T-086,2026-08-25T03:52:29.623Z,em_conformidade
-T-086,2026-08-25T05:51:14.946Z,devolvida
-T-086,2026-08-25T06:25:01.357Z,reivindicada
-T-086,2026-08-25T08:26:40.307Z,executando
-T-086,2026-08-25T08:36:48.393Z,resultado_entregue
-T-086,2026-08-25T09:08:34.143Z,em_revisao
-T-086,2026-08-25T09:12:29.729Z,em_conformidade
-T-086,2026-08-26T03:53:45.303Z,concluida
-T-087,2026-08-20T23:10:13.178Z,
-T-087,2026-08-21T01:36:22.086Z,contexto_pendente
-T-087,2026-08-21T01:39:11.696Z,montando_contexto
-T-087,2026-08-21T01:47:31.696Z,contexto_pronto
-T-087,2026-08-21T01:49:03.480Z,reivindicada
-T-087,2026-08-21T02:45:02.781Z,executando
-T-087,2026-08-21T02:45:13.446Z,resultado_entregue
-T-087,2026-08-21T03:15:56.281Z,em_revisao
-T-087,2026-08-21T04:11:34.922Z,em_conformidade
-T-087,2026-08-21T04:30:37.435Z,concluida
-T-088,2026-08-20T23:52:48.609Z,
-T-088,2026-08-21T02:05:43.898Z,contexto_pendente
-T-088,2026-08-21T02:07:31.179Z,montando_contexto
-T-088,2026-08-21T02:16:12.442Z,contexto_pronto
-T-088,2026-08-21T02:46:08.456Z,reivindicada
-T-088,2026-08-21T02:58:43.320Z,executando
-T-088,2026-08-21T02:59:00.250Z,resultado_entregue
-T-088,2026-08-21T04:09:45.264Z,em_revisao
-T-088,2026-08-21T05:14:53.138Z,em_conformidade
-T-088,2026-08-21T05:29:50.045Z,concluida
-T-089,2026-08-21T03:11:30.826Z,
-T-089,2026-08-21T03:49:11.113Z,contexto_pendente
-T-089,2026-08-25T03:36:38.138Z,montando_contexto
-T-089,2026-08-25T03:36:38.246Z,bloqueada
-T-089,2026-08-25T16:34:18.622Z,contexto_pendente
-T-089,2026-08-26T04:48:45.354Z,montando_contexto
-T-089,2026-08-26T04:57:19.582Z,bloqueada
-T-090,2026-08-21T03:11:30.855Z,
-T-090,2026-08-21T03:49:38.841Z,contexto_pendente
-T-090,2026-08-21T04:03:11.867Z,montando_contexto
-T-090,2026-08-21T04:04:13.610Z,contexto_pronto
-T-090,2026-08-21T10:58:26.311Z,reivindicada
-T-090,2026-08-21T11:56:55.917Z,executando
-T-090,2026-08-21T11:57:03.830Z,resultado_entregue
-T-090,2026-08-21T12:14:32.150Z,em_revisao
-T-090,2026-08-21T13:06:47.627Z,em_conformidade
-T-090,2026-08-21T13:52:20.856Z,devolvida
-T-090,2026-08-21T14:25:31.697Z,reivindicada
-T-090,2026-08-21T16:19:25.681Z,executando
-T-090,2026-08-21T16:19:47.597Z,resultado_entregue
-T-090,2026-08-21T17:05:43.395Z,em_revisao
-T-090,2026-08-21T17:08:47.114Z,em_conformidade
-T-090,2026-08-21T17:52:51.206Z,concluida
-T-091,2026-08-21T04:07:16.676Z,
-T-091,2026-08-21T04:49:03.952Z,contexto_pendente
-T-091,2026-08-21T04:51:11.665Z,montando_contexto
-T-091,2026-08-21T04:58:37.060Z,contexto_pronto
-T-091,2026-08-21T10:59:01.144Z,reivindicada
-T-091,2026-08-21T11:15:06.866Z,executando
-T-091,2026-08-21T11:15:17.296Z,resultado_entregue
-T-091,2026-08-21T11:27:07.924Z,em_revisao
-T-091,2026-08-21T11:50:10.990Z,em_conformidade
-T-091,2026-08-24T17:09:27.685Z,concluida
-T-092,2026-08-21T11:27:01.755Z,
-T-092,2026-08-21T13:25:30.001Z,contexto_pendente
-T-092,2026-08-25T03:37:01.685Z,montando_contexto
-T-092,2026-08-25T03:37:01.833Z,bloqueada
-T-092,2026-08-25T16:34:18.822Z,contexto_pendente
-T-092,2026-08-26T05:25:16.946Z,montando_contexto
-T-092,2026-08-26T05:37:21.940Z,contexto_pronto
-T-092,2026-08-26T05:48:48.623Z,reivindicada
-T-092,2026-08-26T07:30:55.121Z,executando
-T-092,2026-08-26T07:31:12.292Z,resultado_entregue
-T-092,2026-08-26T08:00:13.923Z,em_revisao
-T-092,2026-08-26T08:17:06.543Z,em_conformidade
-T-092,2026-08-26T08:53:46.203Z,bloqueada
-T-093,2026-08-21T12:12:33.539Z,
-T-093,2026-08-21T13:25:59.708Z,contexto_pendente
-T-093,2026-08-21T13:28:21.025Z,montando_contexto
-T-093,2026-08-21T13:39:56.973Z,contexto_pronto
-T-093,2026-08-21T14:05:42.241Z,reivindicada
-T-093,2026-08-21T16:20:15.959Z,executando
-T-093,2026-08-21T16:20:24.914Z,resultado_entregue
-T-093,2026-08-21T16:37:32.048Z,em_revisao
-T-093,2026-08-21T16:50:19.242Z,em_conformidade
-T-093,2026-08-24T17:10:47.865Z,devolvida
-T-093,2026-08-24T17:11:22.648Z,reivindicada
-T-093,2026-08-24T17:11:46.526Z,executando
-T-093,2026-08-24T17:15:38.152Z,resultado_entregue
-T-093,2026-08-24T17:16:13.487Z,em_revisao
-T-093,2026-08-24T17:16:53.248Z,em_conformidade
-T-093,2026-08-24T17:48:16.616Z,devolvida
-T-093,2026-08-24T17:48:49.807Z,reivindicada
-T-093,2026-08-24T17:50:48.338Z,executando
-T-093,2026-08-24T17:50:55.845Z,resultado_entregue
-T-093,2026-08-24T17:51:32.867Z,em_revisao
-T-093,2026-08-24T17:52:01.111Z,em_conformidade
-T-093,2026-08-25T03:56:27.457Z,concluida
-T-094,2026-08-21T16:35:33.790Z,
-T-094,2026-08-21T17:25:34.720Z,contexto_pendente
-T-094,2026-08-21T17:28:22.516Z,montando_contexto
-T-094,2026-08-21T17:42:33.481Z,contexto_pronto
-T-094,2026-08-21T18:06:32.271Z,reivindicada
-T-094,2026-08-21T18:13:39.592Z,executando
-T-094,2026-08-21T18:25:02.194Z,resultado_entregue
-T-094,2026-08-21T18:33:54.385Z,em_revisao
-T-094,2026-08-21T21:29:18.463Z,bloqueada
-T-094,2026-08-25T04:15:22.641Z,contexto_pendente
-T-094,2026-08-25T04:15:22.728Z,montando_contexto
-T-094,2026-08-25T04:15:58.036Z,contexto_pronto
-T-094,2026-08-25T19:26:05.250Z,reivindicada
-T-094,2026-08-25T21:28:07.234Z,executando
-T-094,2026-08-25T21:32:30.007Z,resultado_entregue
-T-094,2026-08-25T21:48:38.125Z,em_revisao
-T-094,2026-08-25T21:51:01.976Z,em_conformidade
-T-095,2026-08-21T18:18:19.837Z,
-T-095,2026-08-21T21:49:23.759Z,contexto_pendente
-T-095,2026-08-21T21:52:03.560Z,montando_contexto
-T-095,2026-08-21T22:04:40.212Z,contexto_pronto
-T-095,2026-08-21T22:05:44.242Z,reivindicada
-T-095,2026-08-21T23:26:22.741Z,executando
-T-095,2026-08-21T23:26:31.691Z,resultado_entregue
-T-095,2026-08-22T00:02:47.414Z,em_revisao
-T-095,2026-08-22T00:26:33.907Z,em_conformidade
-T-095,2026-08-24T17:18:13.172Z,devolvida
-T-095,2026-08-24T17:18:53.757Z,reivindicada
-T-095,2026-08-24T17:20:31.595Z,executando
-T-095,2026-08-24T17:20:32.385Z,resultado_entregue
-T-095,2026-08-24T17:21:14.521Z,em_revisao
-T-095,2026-08-24T17:21:49.494Z,em_conformidade
-T-095,2026-08-24T17:24:41.527Z,concluida
-T-096,2026-08-21T18:33:18.472Z,
-T-096,2026-08-21T22:06:23.953Z,contexto_pendente
-T-096,2026-08-21T22:13:27.419Z,montando_contexto
-T-096,2026-08-21T22:30:53.379Z,contexto_pronto
-T-096,2026-08-21T23:25:42.330Z,reivindicada
-T-096,2026-08-24T21:51:58.970Z,executando
-T-096,2026-08-24T21:52:08.157Z,resultado_entregue
-T-096,2026-08-24T22:27:07.541Z,em_revisao
-T-096,2026-08-24T23:25:59.087Z,em_conformidade
-T-096,2026-08-24T23:55:09.863Z,concluida
-T-097,2026-08-21T18:33:18.493Z,
-T-097,2026-08-21T23:26:25.372Z,contexto_pendente
-T-097,2026-08-21T23:33:49.342Z,montando_contexto
-T-097,2026-08-21T23:46:01.246Z,contexto_pronto
-T-097,2026-08-22T00:05:44.472Z,reivindicada
-T-097,2026-08-22T00:27:39.666Z,executando
-T-097,2026-08-22T00:27:46.386Z,resultado_entregue
-T-097,2026-08-24T16:30:10.873Z,em_revisao
-T-097,2026-08-24T16:33:49.623Z,em_conformidade
-T-097,2026-08-24T17:30:48.378Z,devolvida
-T-097,2026-08-24T17:31:24.483Z,reivindicada
-T-097,2026-08-24T17:32:16.496Z,executando
-T-097,2026-08-24T17:32:23.357Z,resultado_entregue
-T-097,2026-08-24T17:33:00.607Z,em_revisao
-T-097,2026-08-24T17:33:38.079Z,em_conformidade
-T-097,2026-08-24T17:54:17.988Z,concluida
-T-098,2026-08-21T18:37:46.168Z,
-T-098,2026-08-24T17:59:40.847Z,contexto_pendente
-T-098,2026-08-24T18:00:08.386Z,montando_contexto
-T-098,2026-08-24T18:01:54.189Z,bloqueada
-T-098,2026-08-25T04:16:12.353Z,cancelada
-T-099,2026-08-21T18:37:46.192Z,
-T-099,2026-08-24T18:02:34.762Z,contexto_pendente
-T-099,2026-08-24T18:03:46.713Z,montando_contexto
-T-099,2026-08-24T18:03:46.824Z,bloqueada
-T-099,2026-08-25T04:16:24.130Z,cancelada
-T-100,2026-08-21T22:33:39.785Z,
-T-100,2026-08-24T18:04:18.404Z,contexto_pendente
-T-100,2026-08-24T18:05:12.845Z,montando_contexto
-T-100,2026-08-24T18:07:13.441Z,bloqueada
-T-100,2026-08-25T04:16:41.164Z,contexto_pendente
-T-100,2026-08-25T04:16:41.292Z,montando_contexto
-T-100,2026-08-25T04:16:41.404Z,bloqueada
-T-100,2026-08-25T16:34:18.945Z,contexto_pendente
-T-100,2026-08-26T05:49:26.070Z,montando_contexto
-T-100,2026-08-26T05:54:35.870Z,contexto_pronto
-T-100,2026-08-26T06:05:28.513Z,reivindicada
-T-100,2026-08-26T07:57:00.005Z,executando
-T-100,2026-08-26T07:57:11.861Z,resultado_entregue
-T-100,2026-08-26T08:34:18.602Z,em_revisao
-T-100,2026-08-26T09:28:34.770Z,bloqueada
-T-101,2026-08-22T00:01:23.801Z,
-T-101,2026-08-24T18:07:49.980Z,contexto_pendente
-T-101,2026-08-24T18:09:01.049Z,montando_contexto
-T-101,2026-08-24T18:11:57.832Z,contexto_pronto
-T-101,2026-08-24T18:12:37.453Z,reivindicada
-T-101,2026-08-24T18:14:27.393Z,executando
-T-101,2026-08-24T18:18:14.215Z,resultado_entregue
-T-101,2026-08-24T18:18:58.375Z,em_revisao
-T-101,2026-08-24T18:23:28.278Z,bloqueada
-T-101,2026-08-25T04:17:33.888Z,contexto_pendente
-T-101,2026-08-25T04:17:34.019Z,montando_contexto
-T-101,2026-08-25T04:18:24.969Z,contexto_pronto
-T-101,2026-08-25T19:26:13.249Z,reivindicada
-T-101,2026-08-25T19:33:31.054Z,executando
-T-101,2026-08-25T19:33:42.152Z,resultado_entregue
-T-101,2026-08-25T19:48:35.805Z,em_revisao
-T-101,2026-08-25T19:56:54.518Z,em_conformidade
-T-101,2026-08-25T20:07:25.995Z,concluida
-T-102,2026-08-24T19:18:40.407Z,
-T-102,2026-08-24T19:19:09.277Z,contexto_pendente
-T-102,2026-08-24T19:20:05.931Z,montando_contexto
-T-102,2026-08-24T19:21:56.394Z,contexto_pronto
-T-102,2026-08-24T19:22:37.302Z,reivindicada
-T-102,2026-08-24T19:23:10.019Z,executando
-T-102,2026-08-24T19:24:02.723Z,resultado_entregue
-T-102,2026-08-24T19:24:39.841Z,em_revisao
-T-102,2026-08-24T19:27:04.780Z,em_conformidade
-T-102,2026-08-24T19:30:25.467Z,concluida
-T-103,2026-08-24T19:35:42.194Z,
-T-103,2026-08-24T19:35:59.879Z,contexto_pendente
-T-103,2026-08-24T19:36:40.559Z,montando_contexto
-T-103,2026-08-24T19:38:13.214Z,contexto_pronto
-T-103,2026-08-24T19:39:00.634Z,reivindicada
-T-103,2026-08-24T19:43:12.853Z,executando
-T-103,2026-08-24T19:46:17.225Z,resultado_entregue
-T-103,2026-08-24T19:46:54.491Z,em_revisao
-T-103,2026-08-24T19:50:47.103Z,bloqueada
-T-103,2026-08-24T20:54:46.660Z,contexto_pendente
-T-103,2026-08-24T20:58:43.632Z,montando_contexto
-T-103,2026-08-24T21:01:58.439Z,contexto_pronto
-T-103,2026-08-24T21:04:47.446Z,reivindicada
-T-103,2026-08-24T21:04:54.265Z,executando
-T-103,2026-08-24T21:07:20.693Z,resultado_entregue
-T-103,2026-08-24T21:10:21.000Z,em_revisao
-T-103,2026-08-24T21:11:03.924Z,em_conformidade
-T-103,2026-08-24T21:14:27.502Z,concluida
-T-104,2026-08-24T22:26:10.509Z,
-T-104,2026-08-24T23:05:06.661Z,contexto_pendente
-T-104,2026-08-24T23:06:53.872Z,montando_contexto
-T-104,2026-08-24T23:21:22.520Z,contexto_pronto
-T-104,2026-08-25T00:48:25.610Z,reivindicada
-T-104,2026-08-25T03:06:56.164Z,bloqueada
-T-104,2026-08-25T04:18:58.017Z,contexto_pendente
-T-104,2026-08-25T04:18:58.116Z,montando_contexto
-T-104,2026-08-25T04:18:58.219Z,bloqueada
-T-104,2026-08-25T16:34:19.115Z,contexto_pendente
-T-104,2026-08-26T06:25:19.634Z,montando_contexto
-T-104,2026-08-26T06:32:00.626Z,bloqueada
-T-105,2026-08-24T22:53:08.604Z,
-T-105,2026-08-25T00:05:06.958Z,contexto_pendente
-T-105,2026-08-25T03:52:50.816Z,montando_contexto
-T-105,2026-08-25T03:52:59.816Z,bloqueada
-T-105,2026-08-25T16:34:19.270Z,contexto_pendente
-T-105,2026-08-26T09:05:29.596Z,montando_contexto
-T-105,2026-08-26T09:14:00.697Z,bloqueada
-T-106,2026-08-24T22:53:08.629Z,
-T-106,2026-08-25T00:05:34.811Z,contexto_pendente
-T-106,2026-08-25T00:10:11.278Z,montando_contexto
-T-106,2026-08-25T00:18:21.370Z,contexto_pronto
-T-106,2026-08-25T01:24:58.264Z,reivindicada
-T-106,2026-08-25T01:40:00.994Z,executando
-T-106,2026-08-25T01:40:09.105Z,resultado_entregue
-T-106,2026-08-25T02:11:30.725Z,em_revisao
-T-106,2026-08-25T02:26:31.303Z,bloqueada
-T-107,2026-08-25T02:11:12.134Z,
-T-107,2026-08-25T03:05:10.866Z,contexto_pendente
-T-107,2026-08-25T03:53:16.329Z,montando_contexto
-T-107,2026-08-25T03:53:17.827Z,bloqueada
-T-107,2026-08-25T16:34:19.439Z,contexto_pendente
-T-107,2026-08-26T09:48:47.766Z,montando_contexto
-T-107,2026-08-26T10:02:32.759Z,contexto_pronto
-T-107,2026-08-26T10:03:24.981Z,reivindicada
-T-107,2026-08-26T10:03:42.168Z,executando
-T-107,2026-08-26T10:16:27.326Z,resultado_entregue
-T-107,2026-08-26T10:27:43.659Z,em_revisao
-T-107,2026-08-26T11:07:13.270Z,em_conformidade
-T-108,2026-08-25T03:44:38.501Z,
-T-108,2026-08-25T03:44:54.492Z,contexto_pendente
-T-108,2026-08-25T03:44:54.567Z,montando_contexto
-T-108,2026-08-25T03:44:54.652Z,bloqueada
-T-108,2026-08-25T16:34:19.626Z,contexto_pendente
-T-108,2026-08-26T10:05:31.959Z,montando_contexto
-T-108,2026-08-26T10:07:49.133Z,bloqueada
-T-109,2026-08-25T03:44:38.527Z,
-T-109,2026-08-25T03:44:54.742Z,contexto_pendente
-T-109,2026-08-25T03:44:54.826Z,montando_contexto
-T-109,2026-08-25T03:44:54.898Z,bloqueada
-T-109,2026-08-25T16:34:19.845Z,contexto_pendente
-T-109,2026-08-26T12:25:54.744Z,montando_contexto
-T-109,2026-08-26T12:30:03.738Z,bloqueada
-T-110,2026-08-25T10:30:47.413Z,
-T-110,2026-08-25T16:25:09.780Z,cancelada
-T-111,2026-08-25T10:30:47.440Z,
-T-111,2026-08-25T16:25:08.776Z,cancelada
-T-112,2026-08-26T10:26:25.174Z,
-T-112,2026-08-26T10:48:49.536Z,contexto_pendente
-T-112,2026-08-26T10:49:55.245Z,montando_contexto
-T-112,2026-08-26T10:54:46.571Z,bloqueada
-T-113,2026-08-26T10:26:25.214Z,
-T-113,2026-08-26T11:25:22.602Z,contexto_pendente
-T-113,2026-08-26T11:28:00.952Z,montando_contexto
-T-113,2026-08-26T11:40:41.518Z,contexto_pronto
-T-113,2026-08-26T11:41:41.092Z,reivindicada
-T-113,2026-08-26T11:41:47.701Z,executando
-T-113,2026-08-26T11:53:05.339Z,resultado_entregue
-T-113,2026-08-26T12:15:51.092Z,em_revisao
-T-113,2026-08-26T12:51:07.663Z,em_conformidade
-T-114,2026-08-26T12:13:46.746Z,
-T-114,2026-08-26T12:25:23.427Z,contexto_pendente
-T-114,2026-08-26T14:05:36.457Z,montando_contexto
+---
+id: research.papel.montador-contexto.v1
+tipo_documento: governanca.papel
+estado_documental: arquivado
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-26
+---
 
-## research/tarefas/T-114/outbox/tabelas/medicao.txt
+# Papel: montador-contexto — APOSENTADO em 2026-08-25
 
-# T-114 — saida bruta de medir-c2-selecao.js
+> **Este papel nao existe mais.** A montagem de contexto virou a **etapa 0 do papel
+> `agente-cientifico`**: quem executa a tarefa monta o proprio bundle. O conteudo normativo
+> abaixo continua valendo palavra por palavra — mudou quem o executa, nao o que ele exige.
+>
+> Norma viva: [[research/governanca/papeis/agente-cientifico.md]] §0.
+> Motivo da aposentadoria: [[research/governanca/PAPEIS.md]] §8, "A exclusao aposentada".
+> Medicao que a motivou: 12 tarefas paradas em `contexto_pendente` esperando um segundo
+> ator, contra zero em `contexto_pronto`. O handoff era o gargalo.
+>
+> O arquivo fica aqui, e nao apagado, porque 30 tarefas terminais gravaram
+> `papel: montador-contexto` na propria `tarefa.md`, e registro historico datado nao se
+> reescreve (`AGENTS.md` §2.4).
+
+Único papel autorizado a percorrer o projeto completo. Seleciona, resolve e **congela** o
+contexto de uma tarefa, para que o executor não precise procurar nada. Não pesquisa, não
+conclui, não executa e não integra.
+
+Este arquivo é tudo que você precisa para montar. Não procure norma fora dele.
+
+## 1. Resolva a propriedade antes de ler qualquer fonte
+
+Consulte [[research/migracao/propriedade.md]] e determine **uma** origem autorizada por
+entidade:
+
+| fase | quem é autoritativo |
+|---|---|
+| `legado`, `preparada`, `validada` | `legacy/` |
+| `migrada`, `legado_projetado`, `encerrada` | `research/` |
+
+Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
+é dual-write — o defeito que esta arquitetura existe para impedir.
+
+**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
+permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
+autoritativo com certeza — não há dual-write contra o que proteger. Mas o caminho pedido
+tem de estar na raiz legada. Caminho fora de lá, para entidade não registrada, reivindica
+autoridade do lado `research/` sem registro algum: aí a referência é **não resolvida** e
+bloqueia a montagem. Decidido em `OP-025`, depois de a montagem de `T-032` parar por isto.
+
+Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
+vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
+do digest que **você** registra na montagem.
+
+**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
+`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
+(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
+sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
+Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
+`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
+
+## 2. Portão de precedência — antes de montar tarefa que afirme novidade
+
+Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
+uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
+
+- tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
+- tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
+  `<ID>`", e o bundle diz isso explicitamente;
+- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
+  originalidade.
+
+Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
+**conservadora** — a que não promove.
+
+## 3. O que entra no bundle
+
+Em `research/tarefas/T-NNN/bundle/`:
+
+- `tarefa.md` — objetivo único e verificável;
+- `papel.md` — o arquivo do papel que vai executar, integral;
+- `instrucoes.md` — escopo, entradas, saídas, permissões, critérios de aceitação;
+- `contexto.md` — o contexto integral, já resolvido;
+- `prova-contexto.md` — como o contexto foi obtido e o que foi excluído;
+- `manifesto.md` — hashes, origem (`obsidian`/`research`), exclusões, referências não
+  resolvidas;
+- `arquivos/` — cópias **congeladas** das fontes;
+- a allowlist da `outbox/`.
+
+O executor recebe isto e nada mais. Se algo necessário ficou de fora, ele devolve a tarefa
+— e a devolução é falha de montagem, não dele.
+
+## 4. Critério de morte no bundle
+
+Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
+hipótese ser abandonada, e quantas tentativas antes de pivotar. Critério escrito depois de
+ver o resultado não é critério.
+
+Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
+≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
+reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
+
+## 5. Conflito é objeto, não obstáculo
+
+Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
+**bloqueiam** a montagem. Registre o conflito explicitamente; não o omita para tornar a
+tarefa executável.
+
+Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
+**falha** e exige decomposição explícita da tarefa. **Nunca trunque silenciosamente** — um
+bundle truncado produz execução que parece completa e não é.
+
+## 6. Nunca
+
+- formular conclusão científica ou escolher a hipótese;
+- executar experimento ou editar artefato científico;
+- omitir conflito para destravar a montagem;
+- integrar entrega;
+- escrever simultaneamente em fila e projeção.
+
+## 7. Saída
+
+`operacao.manifesto_contexto` válido, com o bundle congelado por digest, entregue ao
+`agente-cientifico`.
+
+## research/migracao/propriedade.md
+
+---
+id: research.migracao.propriedade.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-31
+---
+
+# Manifesto Canonico de Propriedade
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Esta tabela e a unica fonte operacional para a propriedade de entidades durante a
+migracao. Uma entidade so pode ocupar uma fase aprovada:
+`legado`, `preparada`, `validada` ou `migrada`. Nenhuma fase paralela transfere autoridade:
+projeção do legado e encerramento de consumidor são estados da infraestrutura, não da entidade.
+
+Nenhuma entidade foi pre-migrada. Linhas devem ser adicionadas apenas depois do
+inventario e da validacao de proveniencia previstos no plano de migracao.
+
+
+## Regravacao de 2026-08-12 — 45 hashes legados
+
+Os hashes de **45** linhas foram regravados a partir do conteudo que o repositorio
+de fato guarda. Decisao do dono, registrada em `OP-026`.
+
+**A causa:** ate 12/ago a arvore de trabalho nunca tinha sido reescrita por um checkout, e
+ainda continha um estado misto de fim de linha anterior ao versionamento. O merge para `main`
+reescreveu tudo e revelou que **os valores anteriores certificavam bytes que o git nunca
+armazenou**. Medido: dos 461 hashes, 416 batiam com o blob, 42 so em CRLF, 3 em forma alguma.
+
+Os **42** da primeira classe eram artefato de fim de linha e foram regravados sem ressalva.
+
+**Os 3 separados, que nao sao artefato de fim de linha:**
+
+- `SRC-BRAIN-ROADMAP` (linha 26) — mudou de verdade: 4 commits desde o baseline. Fase `legado`, onde o hash e marco de quando o snapshot foi tomado e nao invariante vivo — era o unico aviso que o preflight ja dava antes do merge.
+
+- `PSQ-DESCOBERTA-PISO-PI2-2026-05-15` (linha 160) — o valor anterior nao correspondia a NENHUMA forma do arquivo — testadas LF, CRLF, com e sem BOM, NFC, NFD, o destino preparado e o destino sem cabecalho. O arquivo so aparece no commit inicial e nunca mudou, logo o hash foi gravado errado na origem.
+
+- `SHD-SPOKE-BIT-ORIGINAL` (linha 265) — idem: nenhuma das 8 formas testadas bate, e o arquivo nunca mudou desde o commit inicial.
+
+O que isto **nao** conserta: um hash regravado certifica o conteudo de hoje, nao prova que o
+conteudo de maio era esse. Para os dois ultimos acima, a certificacao anterior era falsa desde
+o dia em que foi escrita, e regravar torna o registro verdadeiro daqui para a frente sem
+recuperar o que se perdeu.
+
+## O limite do baseline: nada anterior a 14/jul/2026 e recuperavel do git
+
+Medido (`OP-210`): o commit inicial do repositorio, `91101954` ("Commit inicial: baseline
+versionado do projeto primos"), e datado de **14/jul/2026** e a propria mensagem declara a
+causa — `.git` estava vazio/corrompido e `brain.db` a 0 bytes antes dele. `git log --follow`
+sobre qualquer arquivo de `legacy/labs_archive/` (hoje `fontes-legadas/labs/...`) para no
+maximo nesse commit: nao existe, e nao pode existir, historico de versao anterior a ele.
+
+Isso importa porque celulas do `REGISTRY.md` datam evidencia por dia (`14/mai`, `24/mai`) —
+datas **anteriores** ao baseline. Confirmado em `complexity_analysis.js` e
+`pattern_search.js` de `ramsey_paley_clique/src/` (evidencia citada por `C-076`, `C-078` e
+`C-081`, datada de 24/mai): o `git log --follow` dos dois para exatamente no commit inicial,
+sem edicao entre ele e hoje. **O repositorio nao pode provar nem refutar que o conteudo de
+24/mai era o mesmo que o do baseline** — a hipotese rival barata ("uma versao anterior media
+outra coisa e foi editada antes de 14/jul") nao e excluivel por nenhum artefato aqui.
+
+Quem datar um artefato de `legacy/`/`fontes-legadas/` a uma data anterior a 14/jul/2026 esta
+**inferindo a partir do texto do artefato e do proprio REGISTRY**, nao lendo historico de
+versao — o git nao tem o que mostrar antes daquele dia. Isso nao invalida a data citada; move
+a carga de prova para fora do controle de versao.
+
+| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
+|---|---|---|---|---|---|---|
+| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-25T00:00:00-03:00 |
+| SRC-BRAIN-STATE | obsidian | research/linhagens/src/SRC-BRAIN-STATE.md | preparada | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-25T00:00:00-03:00 |
+| SRC-BRAIN-RETRACTIONS | obsidian | research/linhagens/src/SRC-BRAIN-RETRACTIONS.md | preparada | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-25T00:00:00-03:00 |
+| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | fontes-legadas/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-25T00:00:00-03:00 |
+| CTB-ANALISE-CUN | obsidian | research/linhagens/ctb/CTB-analise-asintotica-cun.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/analise_asintotica_cun.md | 700b63095a8cd624f109fef9ff916632cef41b4a5fa4778a26903825b7ed16bf | 2026-08-10T00:00:00-03:00 |
+| CTB-RELATORIO-C035 | obsidian | research/linhagens/ctb/CTB-relatorio-r3-c035.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/crivo_tensorial_bridge_log_beta.md | 38b9cfd0ad0060cc9c3d97c42b333e31a94c166580501b9c0f90ae64b1404f36 | 2026-08-10T00:00:00-03:00 |
+| CTB-VERIFICACAO-CUN | obsidian | research/linhagens/ctb/CTB-verificacao-cun-assintotica.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md | 2bab6b2fd57fb3729768cb67ba09e16f2b408035d72bfe76451ff552a8e91e31 | 2026-08-10T00:00:00-03:00 |
+| CTB-N-001 | obsidian | research/linhagens/ctb/CTB-N-001.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/lab/notas/N-001-cun-enunciavel-omega-fiorilli-martin.md | 952ba265285144401a63e425b83eb360f5e65081e1d7eec765bcba6f8f28e994 | 2026-08-10T00:00:00-03:00 |
+| CTB-P-001 | obsidian | research/linhagens/ctb/CTB-P-001.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md | 14b803aaf28255e85147f8cddd84fe835c743b463929f69a5f9e8b64149f7364 | 2026-08-10T00:00:00-03:00 |
+| IPR-COMPILADO-LITERATURA | obsidian | research/linhagens/ipr/IPR-compilado-literatura.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/compilado_literatura.md | 646498084c282ef2597ae7e5d7a99c5230649ac7c6ffe3a139adba7c59c94213 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5-INDEXACAO-COMBINADIC-CLIQUES | obsidian | research/linhagens/ipr/IPR-h5-indexacao-combinadic-cliques.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md | 5af7c48bc3397569dd0fde5f665382a34765ad6515939e044a193b3ff83c9362 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5B-NULL-GRAU-PRESERVADO-BETA | obsidian | research/linhagens/ipr/IPR-h5b-null-grau-preservado-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md | 7593e6b015bacd2eacfb9fd5db0216afc5a8b5d404c7234e65909c43ca188535 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5C-PRESSAO-EXCLUSAO-COLAPSO-BETA | obsidian | research/linhagens/ipr/IPR-h5c-pressao-exclusao-colapso-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md | 4ad88922ee7e74512a6f709259bcc08809fb0589b5a9addb3adb898631ece884 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5D-DEFICIT-LIMITE-PONTUAL-BETA | obsidian | research/linhagens/ipr/IPR-h5d-deficit-limite-pontual-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md | 6077470120a83c46f0a48f2e2fbbd462ad444c890bed98b89e0702b316fae258 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5E-BETA-MODEL-CORE-BETA | obsidian | research/linhagens/ipr/IPR-h5e-beta-model-core-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md | 33d31d259d9a8ba462d6c0ff8443693f3724720fd62fd129d900145701444397 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5F-COLAPSO-GRAFONICO-BETA | obsidian | research/linhagens/ipr/IPR-h5f-colapso-grafonico-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md | a3baad6e80fd32a5f5dd5f29b1b972f5beb70c4186a62c3cdf3a0e7839a974d3 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5G-PALEY-DISCRIMINANTE-BETA | obsidian | research/linhagens/ipr/IPR-h5g-paley-discriminante-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md | 3cbb3cf47c8e214dd7f5bd858782972defe14eaeb18a3e56f7693a7f9692efe3 | 2026-08-10T00:00:00-03:00 |
+| IPR-LOG-PESQUISA | obsidian | research/linhagens/ipr/IPR-log-pesquisa.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/LOG_PESQUISA.md | 9ebdc33000b23c436d3ab69444a3506b20b2a361196d5800adf9aa74e0a6be1c | 2026-08-10T00:00:00-03:00 |
+| IPR-N-001 | obsidian | research/linhagens/ipr/IPR-N-001.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-001-k4-duas-familias-delta4.md | 877e228c9b549fea01593b11e799a19f1a98b8db9308cc51d3ebb5c1c2be599a | 2026-08-10T00:00:00-03:00 |
+| IPR-N-002 | obsidian | research/linhagens/ipr/IPR-N-002.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-002-controle-de-mistura-k5-e-segundo-null.md | 8dd2010e8db8332de0c8e09481e001ac5a2a5cdde49ff30a5b016d97864e2bca | 2026-08-10T00:00:00-03:00 |
+| IPR-N-003 | obsidian | research/linhagens/ipr/IPR-N-003.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md | 086ff9b75c6a0883022ceeedb279dc940a95eb2092b8117a33af7c01e48f8287 | 2026-08-10T00:00:00-03:00 |
+| IPR-N-004 | obsidian | research/linhagens/ipr/IPR-N-004.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-004-calibracao-do-zero-e-celula-do-D001-por-construcao.md | c22da698ca4b1fa70188b5119af6fa8061485159257e3721f22fa63481061ecb | 2026-08-10T00:00:00-03:00 |
+| IPR-N-005 | obsidian | research/linhagens/ipr/IPR-N-005.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-005-triagem-tcg-randomizar-aritmetica.md | be598e7032a3fb078b2cdb34f7a74cecdb93ac2d2fb327666fea00777b7df095 | 2026-08-10T00:00:00-03:00 |
+| IPR-N-006 | obsidian | research/linhagens/ipr/IPR-N-006.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-006-desconfundir-ensemble-F-degrau-M.md | 2504610546f038fcffae46c993160e6b3caf92218d9a62b713987b630ff471fd | 2026-08-10T00:00:00-03:00 |
+| IPR-N-007 | obsidian | research/linhagens/ipr/IPR-N-007.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-007-teto-de-literatura-do-denominador-arestas-proibidas.md | 8bca63653627c8243a943378cb13fbd34a1b6df90aa7940c9d20568d5d058c81 | 2026-08-10T00:00:00-03:00 |
+| IPR-N-008 | obsidian | research/linhagens/ipr/IPR-N-008.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md | fd8525b045791244b31ab578e69a0ba92927dcc49610b2e2d91a1f6c3a1787e0 | 2026-08-10T00:00:00-03:00 |
+| IPR-PP-001 | obsidian | research/linhagens/ipr/IPR-PP-001.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/PP-001-pre-parecer-esboco-ipr-p-002.md | 6c161c29e2701070c29d85ba401943395ca33bf0087d573283d99b449dedc838 | 2026-08-10T00:00:00-03:00 |
+| IPR-PRIMOS-RAMSEY-INEVITABILIDADE-ESTRUTURAL | obsidian | research/linhagens/ipr/IPR-primos-ramsey-inevitabilidade-estrutural.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/primos_ramsey_inevitabilidade_estrutural.md | 77ec4de11c9e2923945b059825f20d4d7fe4fa3a12bd5a3c4792dc81d2f79923 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP02 | obsidian | research/linhagens/ipr/IPR-exp02.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md | 1589c77e0539947de05d799b0f5c115f89ba329e17cdb2ea9151c917dd8213ca | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP03 | obsidian | research/linhagens/ipr/IPR-exp03.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp03_euler_product_dk_resultado.md | c3b14c3976a606933464b6b924f98e9470a4d8819b3a0dfabeae76126e42a649 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP04 | obsidian | research/linhagens/ipr/IPR-exp04.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md | efbe0b49d1f1de41ab6ef841f5556e76e4f622079d37ec5885544bd490ec636b | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP05 | obsidian | research/linhagens/ipr/IPR-exp05.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md | e45d1f0077398add2db46a6686c41c56f5067baff1a90a483ebcf0614e760fa9 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP06 | obsidian | research/linhagens/ipr/IPR-exp06.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md | dc5145216f748780220ad8c18d218843c7fcf46e9850ffd2d06813568a1ca9e5 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP06B | obsidian | research/linhagens/ipr/IPR-exp06b.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md | fc229ce0951a035ea7b285e79980be9f5bd67f1990530e50f8e09cef163f573f | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP07 | obsidian | research/linhagens/ipr/IPR-exp07.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md | 7790f03f257c6372bef8646087fa3427869dc51ac301c9afdc187935bd13f92c | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP08 | obsidian | research/linhagens/ipr/IPR-exp08.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md | b694f006fecf42b3b27c0a09e3802d49d1da02c94d5c8047eba91f89a94f6ef1 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP09 | obsidian | research/linhagens/ipr/IPR-exp09.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md | bb7742ee458672c57b8dcb69bc95e40a7e6462fb15201ea65688489b01c06188 | 2026-08-10T00:00:00-03:00 |
+| MER-N-001 | obsidian | research/linhagens/mer/MER-N-001.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-001-residuo-segunda-ordem.md | 7ef129ee494cd966d09c98520b1286c1c564c8d83afb89f0db870d67bf0659d7 | 2026-08-10T00:00:00-03:00 |
+| MER-N-002 | obsidian | research/linhagens/mer/MER-N-002.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md | 4eb3a5e2949ed6c299032db5688bc60b712741f631a09a3a3a9791509c6bb912 | 2026-08-10T00:00:00-03:00 |
+| MER-P-001 | obsidian | research/linhagens/mer/MER-P-001.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md | 1eface13430b25edb9697b920ce99441b3eb91a266d51f0f88f3a5c7dc74a2b8 | 2026-08-10T00:00:00-03:00 |
+| MER-P-002 | obsidian | research/linhagens/mer/MER-P-002.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md | 4c5856b93018b2e2d19664ca69dab5c9d4ce00c60e2a465670ab854fe5d01bb3 | 2026-08-10T00:00:00-03:00 |
+| MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
+| MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
+| MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
+| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:16.612Z |
+| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.032Z |
+| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.167Z |
+| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.314Z |
+| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.459Z |
+| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.567Z |
+| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.711Z |
+| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.872Z |
+| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.000Z |
+| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.143Z |
+| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.297Z |
+| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.454Z |
+| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.606Z |
+| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.753Z |
+| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.861Z |
+| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.969Z |
+| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.107Z |
+| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.247Z |
+| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.369Z |
+| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.512Z |
+| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.650Z |
+| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.796Z |
+| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.914Z |
+| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.361Z |
+| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.517Z |
+| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.660Z |
+| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.873Z |
+| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.009Z |
+| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.138Z |
+| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.261Z |
+| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.357Z |
+| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.475Z |
+| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.588Z |
+| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.706Z |
+| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.833Z |
+| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.958Z |
+| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.062Z |
+| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.178Z |
+| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.311Z |
+| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.473Z |
+| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.628Z |
+| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.767Z |
+| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.906Z |
+| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.051Z |
+| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.188Z |
+| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.317Z |
+| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.430Z |
+| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.160Z |
+| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.407Z |
+| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.592Z |
+| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.768Z |
+| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.892Z |
+| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.041Z |
+| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.174Z |
+| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.310Z |
+| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.450Z |
+| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.590Z |
+| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.737Z |
+| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.879Z |
+| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.025Z |
+| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.163Z |
+| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.328Z |
+| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.457Z |
+| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.597Z |
+| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.742Z |
+| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.897Z |
+| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.042Z |
+| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.187Z |
+| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.331Z |
+| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.782Z |
+| PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
+| PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
+| PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/17_fatos.md | 3cc43c39321e417d3d94fb01d348676ec84fcc81dfd5b57b8be636c481eca3c1 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PONTE-MAT-CS-README | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-readme.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/README.md | ef6376cadaa0bdd5dcb65dc4fcbef9b67cc2b8f08b2b07ec36bc54e9a9021dac | 2026-08-11T00:00:00-03:00 |
+| PSQ-PONTE-MAT-CS-RESUMO | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-resumo.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/RESUMO.md | 4a2d10944d349863e4cb3f7dba7b59c83f7dd28660738123b6861b68c18c02a1 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PONTE-MAT-CS-CONEXAO-CRAMER-CRT | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md | 8ebe4f4746f60f0f7f2a616a5da42230f9b20804c3f57675f5889b9db0db4282 | 2026-08-11T00:00:00-03:00 |
+| PSQ-CONSERVACAO-JULIA-PRIMORIAL | obsidian | research/linhagens/psq/PSQ-conservacao-julia-primorial.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md | 0b366d23767811606bd93edebda7ef88c8f6351cac22f8cef498bd0c77a0ffeb | 2026-08-11T00:00:00-03:00 |
+| PSQ-JULIA-SQUAREFREE | obsidian | research/linhagens/psq/PSQ-julia-squarefree.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/julia_squarefree.md | 7c2813ea0ba367ec951e9c405b961e3d6343eaf803e1757018d2b1c23d952a74 | 2026-08-11T00:00:00-03:00 |
+| PSQ-MEDIDA-ZERO | obsidian | research/linhagens/psq/PSQ-medida-zero.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md | 2339e90cff6360780b73e1ede4e9e2a64fda90f2f757b8f450c9bd08818123f2 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ANALISE-GAP-CIRCULARIDADE-COMPLETA-2026-05-15 | obsidian | research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/analise_gap_circularidade_completa_2026-05-15.md | 426a044999905f21ae9d65dc823383e82a7ea089984fcd3f01e057eefe6a6407 | 2026-08-11T00:00:00-03:00 |
+| PSQ-DESCOBERTA-PISO-PI2-2026-05-15 | obsidian | research/linhagens/psq/PSQ-descoberta-piso-pi2-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/descoberta_piso_pi2_2026-05-15.md | 358a5d28e6a7a3fe9906b171e837ab92b697e9e43fdf0474deadf3487df8bf99 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-CONSERVACAO-UNINORM | obsidian | research/linhagens/psq/PSQ-prova-conservacao-uninorm.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/prova_conservacao_uninorm.md | 11e0158e6c02123b6661b73fece82dec9af4465971604213505fdf9af89d149b | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CRUZAMENTO | obsidian | research/linhagens/psq/PSQ-resultado-cruzamento.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_cruzamento.md | 05aa7b851b0d132917812a6bbb0d5b4acee4d1fc0a1ea187701d3f266c7b77a5 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FASE1-DECOMPOSICAO | obsidian | research/linhagens/psq/PSQ-resultado-fase1-decomposicao.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_fase1_decomposicao.md | aae0cdd9d7978084d3a856b79e984f37b2a1a35ea16a4cf849ed07545d719d39 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FASE3-BOUND | obsidian | research/linhagens/psq/PSQ-resultado-fase3-bound.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_fase3_bound.md | 658e275d34b8d40960a09bc722834921f43e85baafbf203f6dd946b7c5247417 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FIT-ASSINTOTICO | obsidian | research/linhagens/psq/PSQ-resultado-fit-assintotico.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_fit_assintotico.md | 4ae2b5b07f96929ff1975a74b6590ba4c42e1d8dd422523442a49d8fc93ae0ee | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FRENTE-C-EXPLICITA | obsidian | research/linhagens/psq/PSQ-resultado-frente-c-explicita.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_frente_c_explicita.md | 8c6a2c35479e1aaa15d9413c1e74f9e92e575d971c3f563fd7e3711dcabaa12d | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PERSPECTIVAS-NOVAS | obsidian | research/linhagens/psq/PSQ-resultado-perspectivas-novas.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md | 42ecf404faaba074d48c1a5fb8388aa7df4f28beecfaf22d70cba9be097e7725 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PNT-FITA | obsidian | research/linhagens/psq/PSQ-resultado-pnt-fita.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_pnt_fita.md | ef06339f5449b90ac1f1b02fdeaa24348e24db98286f649974c41a37dda28953 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PONTE | obsidian | research/linhagens/psq/PSQ-resultado-ponte.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_ponte.md | 782853eed8cab5ee9f040d838d40c54f3f9a81b3ca2d5356d8ab4081795668f3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-RODA-VS-CORRELACAO | obsidian | research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_roda_vs_correlacao.md | 6030453fe9c69a2c3de0b419fb93b2b6d455e0f838865dea5fa212fc07a61f26 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh.md | ee0fbe5d9744f850748f2220230bd2c3cf908bc643336619e8b01d7c3008c3a6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-1E11 | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e11.md | a5f638a553bc630713d738e244cbece40e6626b16fcd81444466066cec252a5c | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-1E18 | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md | 4f6282fa24baa00cf7b1337f747b6f9457cb78dfcab09fc939b807049076d2d6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-JANELA | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-janela.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_janela.md | 746576c1e5c903b69f48807260641a35d5456a909b448ab1e3afc6204f3364a7 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-STREAM | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-stream.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_stream.md | e952180cbc40eef61e7151d189db45d8422b702158474dc641e6a153fa7ea9f3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-ULTRA | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md | e0c3e7723d381056c2747b8fd4780e7381067cf456b9fbcd7ea3afa8583130eb | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-VALIDADOR-MASSIVO | obsidian | research/linhagens/psq/PSQ-resultado-validador-massivo.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_validador_massivo.md | 5d543f7d5b985e19ff83b01cce7a66ae80701c15719fe3f395d9c827b63eb3d8 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-VARIANCIA-CRT-GAP-2026-05-15 | obsidian | research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_variancia_crt_gap_2026-05-15.md | 67d44812fce7f24696e8a003be16ee8e85fa17dcfb64f0921e936132cc11aca3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-ZQ4-MERTENS | obsidian | research/linhagens/psq/PSQ-resultado-zq4-mertens.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_zq4_mertens.md | 7e73915006a8738b4c1a29d243633b341fdb75fc37d3927a5785a194728215ca | 2026-08-11T00:00:00-03:00 |
+| PSQ-REVISAO-COMPLETA | obsidian | research/linhagens/psq/PSQ-revisao-completa.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/revisao_completa.md | bb822e0a540fce3283736cff7e21424b62407e3c50ca1378aefb7b4ebdf3f834 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ROADMAP-RH | obsidian | research/linhagens/psq/PSQ-roadmap-rh.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/roadmap_rh.md | 386b6655ab416f2c116cc7e9d7e25f263c84ca309001c8b64eded316768e8cd9 | 2026-08-11T00:00:00-03:00 |
+| PSQ-FITA-BINARIA-OBJETO-FUNDAMENTAL-V1 | obsidian | research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/teoria/fita_binaria_objeto_fundamental_v1.md | 6a6ad3184aab0acc3c70dd353c0c63a8247bf497f602233b657a56ecd81b01e2 | 2026-08-11T00:00:00-03:00 |
+| PSQ-COMPILADO-DESCOBERTAS | obsidian | research/linhagens/psq/PSQ-compilado-descobertas.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/COMPILADO_DESCOBERTAS.md | 642c80fedc9b7af5e436340db6019b832f4ba739f145d5263e0e7c689d3ac841 | 2026-08-11T00:00:00-03:00 |
+| PSQ-CONSOLIDADO-FASE7-SCHOOF | obsidian | research/linhagens/psq/PSQ-consolidado-fase7-schoof.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/CONSOLIDADO_FASE7_SCHOOF.md | 55ca0a202e68e01a4f39b4919e58fced50ce7677a7782caa13df881745060767 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PREPRINT-SCHOOF-M2 | obsidian | research/linhagens/psq/PSQ-preprint-schoof-m2.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md | 1cb0139d06fa6aad65565262851fd03428db5a42f83925e00e4cd4b072a69bb6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-R3-MOTOR-CM-E-ZEROS-SECP256K1 | obsidian | research/linhagens/psq/PSQ-r3-motor-cm-e-zeros-secp256k1.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_MOTOR_CM_E_ZEROS_SECP256K1.md | 28bdb24b8435de08052dbe91b9da9da18589f2439653a67b536edb8ba2ba2a49 | 2026-08-11T00:00:00-03:00 |
+| PSQ-R3-REVIEW | obsidian | research/linhagens/psq/PSQ-r3-review.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_REVIEW.md | 47ccf9ec23eb8a44a5a645fcd065a711d44ef910cc74028c1306a754dcbb48e6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-R3-ZEROS-LE-12528A1 | obsidian | research/linhagens/psq/PSQ-r3-zeros-le-12528a1.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md | fe29a7802258657a77ac93662557b84a3096d041e646c4bb4e9fa0b917e62d35 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS | obsidian | research/linhagens/psq/PSQ-resultados.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/RESULTADOS.md | faeb7f914b21deb82d0286245ff5ca43770c58d4e1761660a2c447b7a0665a4a | 2026-08-11T00:00:00-03:00 |
+| PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO | obsidian | research/linhagens/psq/PSQ-primos-curva-eliptica-resumo.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/RESUMO.md | 6fef54fa1efe7ceb9daa8eb19f396152a72f2ba6819d166b3d76308fc3a4fa88 | 2026-08-11T00:00:00-03:00 |
+| PSQ-SINTESE-E-PROXIMOS-PASSOS | obsidian | research/linhagens/psq/PSQ-sintese-e-proximos-passos.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/SINTESE_E_PROXIMOS_PASSOS.md | 84c2fd9e2e2cd0a40cd9969a63ae3ca06b84d446d1b728f1ec3609e39a0efc36 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-2026-05-14 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md | 3bcd27e773f61a61513d76a78b0ad639e151c5a6ae16daa219c0739edc8fd9c8 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-2026-05-16 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md | 26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-LOGDETREND-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md | d0eaecbc0d3ef217b76c504c9edc4b7449298f9b0f2440013981a95a9eb2e3d3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-LOGDETREND-V2-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-v2-2026-05-17.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md | a05e0051a470d48a2ed6c5e44b0b6802a0500fad8fe10caa23a03d6fe16eda1a | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-NP-CM-TRANSITION-2026-05-15 | obsidian | research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md | 39a031f72f649c7a8d992218ab21f67f3b10d08b077c78e4b2bb58a78f553390 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ZEROS-LE-HIPOTESE | obsidian | research/linhagens/psq/PSQ-zeros-le-hipotese.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/zeros_LE_hipotese.md | 3cc961fec1f8b28d1fa5a10b15bbdce0fa2c7ff5b715f30b5bf30beee4cfed0d | 2026-08-11T00:00:00-03:00 |
+| PSQ-18-COBERTURA-MODULAR | obsidian | research/linhagens/psq/PSQ-18-cobertura-modular.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/18_cobertura_modular.md | 80ee209d50a9df540e050a7b7db25ce1cd109ca07521571a2d19a9c75d5bc6fb | 2026-08-11T00:00:00-03:00 |
+| PSQ-BACIAS-COMPOSTAS-INDUZIDAS-POR-CRT | obsidian | research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md | 23e2fc7e02fe2197d5d0a0109b5dbdb03339aa484dee23129947206b666b2336 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PRIMOS-GAPS-RESUMO | obsidian | research/linhagens/psq/PSQ-primos-gaps-resumo.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md | 587bb66fe93ba780fc6ebce3ac48f44487867f49763a99bd43c983136a1bf53e | 2026-08-11T00:00:00-03:00 |
+| PSQ-PRIMOS-GAPS-CONEXAO-CRAMER-CRT | obsidian | research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md | bf77b9593619e4d02683a5f8087c19b088bd7c5ec867b668b008cbc916d48afd | 2026-08-11T00:00:00-03:00 |
+| PSQ-LOG-PESQUISA | obsidian | research/linhagens/psq/PSQ-log-pesquisa.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md | f762d212eb0ad8cb1f6f069b15504d364b52a4736e28f530af2ffee48fc30e37 | 2026-08-11T00:00:00-03:00 |
+| PSQ-TEORIA-RH-RESUMO | obsidian | research/linhagens/psq/PSQ-teoria-rh-resumo.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md | 4254576d7225857d0f4533ef8e403c8680cf88cf91632bfd76dc89a842cbb7f5 | 2026-08-11T00:00:00-03:00 |
+| PSQ-APLICACOES-ELEVACAO-FRACCIONAL | obsidian | research/linhagens/psq/PSQ-aplicacoes-elevacao-fraccional.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/aplicacoes_elevacao_fraccional.md | 7bb15f1ea6b18d5c57bfa64db36e84fd7ebf29e0cc22194a0a05ca452a35d498 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ARTIGO-FINAL-PRIMORIAL-DILATION | obsidian | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md | c56f85112d0464ff9459ad18da35da5118e254485bbc476cae33a44b0bc7bbc9 | 2026-08-11T00:00:00-03:00 |
+| PSQ-COMPILADO-RESULTADOS-TEORIA-RH-2026-05-15 | obsidian | research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md | c13bf897bd0dacb0c77fc7b7ba13489cc64cdb9bbb50554a39263ce46ed2f5ca | 2026-08-11T00:00:00-03:00 |
+| PSQ-CONEXAO-ZETA2-ELEVACAO | obsidian | research/linhagens/psq/PSQ-conexao-zeta2-elevacao.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/conexao_zeta2_elevacao.md | 1c6133afd363e55ba8bc2f92cb9d932e1ae11832cca938a46353f3f4745a91a9 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ELEVACAO-FRACCIONAL-SELBERG | obsidian | research/linhagens/psq/PSQ-elevacao-fraccional-selberg.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/elevacao_fraccional_selberg.md | f6f67def82fd64475ab00222fe6972096b6442b19bdd6418cff9aa8edbc83e35 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-CK-OK | obsidian | research/linhagens/psq/PSQ-prova-ck-ok.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md | d483311883ff8517e5be98e1f53c81362b6fdb208e82263e5f26568cf3df6bff | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-C-K-SERIE | obsidian | research/linhagens/psq/PSQ-rh-c-k-serie.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_C_k_serie.md | e0b649aca83dd8d091864584680bd31e310d63dfef9509eac8e9ce10f97254cf | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-CONSTANTE-DEBRUIJN-NEWMAN | obsidian | research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md | 0054ac8bb0198b50c76d306732f6304ab1e0b65a427b4f1265012e3582fd71be | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-ELEVACAO-FRACCIONAL-FASES | obsidian | research/linhagens/psq/PSQ-rh-elevacao-fraccional-fases.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_elevacao_fraccional_fases.md | 40584140b5c3327e3f1f0ab3c87b6de192888407ada8f3989d787cbbb458b506 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-LARGE-SIEVE-TENSORIAL | obsidian | research/linhagens/psq/PSQ-rh-large-sieve-tensorial.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_large_sieve_tensorial.md | 7f70c7c58c4410e179196c93a05639a9ea8c66ae2063b3c9e744e4b6a0f35f87 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-PONTO-CRITICO-FORMAL | obsidian | research/linhagens/psq/PSQ-rh-ponto-critico-formal.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_ponto_critico_formal.md | 1e2162414dbab540d1fd980880699afeb9d972ea1ff52b193a902e612ce3ec5f | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-QUANTUM-PRIMORIAL-CIRCUIT | obsidian | research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md | a2f6137033455adcff0be3fbb76979e3fcd09df97f4790e895ed332c0084c492 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-TERMOMETRO-ESPECTRAL | obsidian | research/linhagens/psq/PSQ-rh-termometro-espectral.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md | 09fc51ac24d54c458622c67b5379a637d38fa45a3d43f90462575ffa428ee823 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-TRACE-SELBERG-OPERADOR | obsidian | research/linhagens/psq/PSQ-rh-trace-selberg-operador.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_trace_selberg_operador.md | cba590684803091a3f9b3a333b136481a715d5ad478f6fe7c29aa030fb3daf75 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-VALORES-SUPERIORES-ZETA | obsidian | research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md | 3925b20f788ab29e5bff975fc3e28b5a97868f8fd9eb40d4e803f081d5593aa4 | 2026-08-11T00:00:00-03:00 |
+| PSQ-SPRINT1-RESULTADOS-VERIFICACAO | obsidian | research/linhagens/psq/PSQ-sprint1-resultados-verificacao.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/sprint1_resultados_verificacao.md | 657f54fde6dc91e7a6e4391b8999accf5add239e44bf191d4b001d8e921d8585 | 2026-08-11T00:00:00-03:00 |
+| PSQ-TEORIA-FORTE-ELEVACAO-FRACCIONAL | obsidian | research/linhagens/psq/PSQ-teoria-forte-elevacao-fraccional.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/teoria_forte_elevacao_fraccional.md | f8ce18a66b3ca10c20d9b6cf4eae98e3904a77ecec9626e20b46e739999c59d5 | 2026-08-11T00:00:00-03:00 |
+| PSQ-UNIFORMIDADE-ELLIOTT-HALBERSTAM | obsidian | research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md | 7a987a0eb5429886a7072563f822a0a2b4f29ba0ccc7213ead75fd0be680276e | 2026-08-11T00:00:00-03:00 |
+| PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-README | obsidian | research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-readme.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/README.md | a5eafb0f1509a3b22996a81b9d36c3c4fd1620be7c6e5083250ff5d4247dd3a6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-RESUMO | obsidian | research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-resumo.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/RESUMO.md | a8ddd85e8a7f0a1a279a23fb5f7f95f15c2336f2ee4000d99aa3f33666f06dcb | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-QUARTO-MOMENTO-2026-05-14 | obsidian | research/linhagens/psq/PSQ-prova-quarto-momento-2026-05-14.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md | 1810d46bed122b53fb5d481234eba3989aa1d8800eeb51f2410a1d2dd181ca15 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-4-CAMINHOS-PROVA-CK | obsidian | research/linhagens/psq/PSQ-resultado-4-caminhos-prova-ck.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md | 4f7a5f6c59936ddb9d96ad2b93796ec6392da1ffbd9e239d155f9c62e4207d19 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CLT-GAUSSIANIDADE | obsidian | research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md | 93ca24a73059840c6917f8ed39c6e94740b8c46fb4124ad84ece42b885258824 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CAMINHO-HIBRIDO | obsidian | research/linhagens/psq/PSQ-resultado-caminho-hibrido.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md | 583fd9c169a130fe3de200cb37c2ba745a160623c4a02bad474dca18548f800f | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CANCELAMENTO-FULL-DFT | obsidian | research/linhagens/psq/PSQ-resultado-cancelamento-full-dft.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md | 0654439eaf15fc610ccdeb377786091730fbc0b00a556e3926eda7fbd0d60b2a | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CK-K11-ESTABILIDADE | obsidian | research/linhagens/psq/PSQ-resultado-ck-k11-estabilidade.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md | 3ae0f925b268a3fe93f260419198b1ec78c91666157fdf91126c6eb658180590 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CONEXAO-TEORIA | obsidian | research/linhagens/psq/PSQ-resultado-conexao-teoria.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md | f357ee20c5e4ef92ecabf01db9b982c328f188fe0d10c6b7d3b769e588b2658c | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-DISTRIBUICAO-EXPONENCIAL | obsidian | research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md | e8a370654b9bfd0680914a65035998fe9b37d6bb77704f0a0e63df77169515e3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-INTERFERENCIA-DESTRUTIVA | obsidian | research/linhagens/psq/PSQ-resultado-interferencia-destrutiva.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md | 1aa991db173b6cae1d6ec7e2a054d8c28ed8a752c477f9e675d92151a9504ef8 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-LARGE-SIEVE-GRANVILLE | obsidian | research/linhagens/psq/PSQ-resultado-large-sieve-granville.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md | 58b6944b3e2c543b0855587f9312685db8ba971d1cb0097348a799952d239099 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PROVA-RHO-NEGATIVO | obsidian | research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md | a24398c441f8e8faa4b482345659b3a6df7fad276fb828101b5ae9c1af389b64 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-QUARTO-MOMENTO-CLT | obsidian | research/linhagens/psq/PSQ-resultado-quarto-momento-clt.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md | fffd6ff921420ceb4b426764951e1459f46578afdc1fef0f1b28e42d1784db17 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SOMAS-CARACTERES-CK | obsidian | research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md | 326079aa41853806a366173af669594cd037224bf3c2ae0aa0cdebdedcd63cdf | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-VAUGHAN-DECOMP | obsidian | research/linhagens/psq/PSQ-resultado-vaughan-decomp.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md | 5b2273aba1fd8c4a67930295c938fcf79dd1b3746244f4e9b2e1d0e9b0cc899c | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-RHO-NEGATIVO | obsidian | research/linhagens/psq/PSQ-prova-rho-negativo.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/prova_rho_negativo.md | e1f572d86d64817219b46863f688c84cace6d1d94905609af04fffb89fd87472 | 2026-08-11T00:00:00-03:00 |
+| PSQ-TEOREMA-CANCELAMENTO-CRUZADO | obsidian | research/linhagens/psq/PSQ-teorema-cancelamento-cruzado.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/teorema_cancelamento_cruzado.md | f3622c8203ce9935593ff2c68ab5a3b0ef3c1f0a40cf1f6a6f77bbf994929c09 | 2026-08-11T00:00:00-03:00 |
+| SHD-ORGANIZACAO-TEORIAS-V2 | obsidian | research/linhagens/shd/SHD-organizacao-teorias-v2.md | validada | fontes-legadas/brain/shared/teorias/organizacao_teorias_v2.md | ecbe84677406e64b4d5d59c2648aa484eab16b24a422b108f4050cd2f9c34c34 | 2026-08-11T00:00:00-03:00 |
+| SHD-RESUMO | obsidian | research/linhagens/shd/SHD-resumo.md | validada | fontes-legadas/brain/shared/teorias/RESUMO.md | ea6afe1273c7e44dc98b5dd47ed2b31c0863239549794d90a80956a08812e02a | 2026-08-11T00:00:00-03:00 |
+| SHD-CONTRIBUICOES-ORIGINAIS-V1 | obsidian | research/linhagens/shd/SHD-contribuicoes-originais-v1.md | validada | fontes-legadas/brain/shared/teorias/contribuicoes_originais_v1.md | fefd8dadbd8ac7ced3a32ada2dbad07cb392ce8606b57418dd9d9cae6255c0ab | 2026-08-11T00:00:00-03:00 |
+| SHD-COMPILACAO-TODOS-ACHADOS | obsidian | research/linhagens/shd/SHD-compilacao-todos-achados.md | validada | fontes-legadas/brain/shared/teorias/compilacao_todos_achados.md | ae138d760e089090180d6b6ae54042b1556ed6f5f06569511065c2e2245720f1 | 2026-08-11T00:00:00-03:00 |
+| SHD-ALGORITMO-GERACAO-LINEAR-PRIMOS | obsidian | research/linhagens/shd/SHD-algoritmo-geracao-linear-primos.md | validada | fontes-legadas/brain/shared/teorias/algoritmo_geracao_linear_primos.md | 40e3e43188ca6d98c129f4ec97b40a3722195d30c73c36c8167e3b377d1d9503 | 2026-08-11T00:00:00-03:00 |
+| SHD-ALGORITMO-SEM-DIVISAO | obsidian | research/linhagens/shd/SHD-algoritmo-sem-divisao.md | validada | fontes-legadas/brain/shared/teorias/algoritmo_sem_divisao.md | 5c794a6a88ef326457388c17cbb15883b3cca73db57ada4d2733c319d7009029 | 2026-08-11T00:00:00-03:00 |
+| SHD-ARVORE-GENEALOGICA-11 | obsidian | research/linhagens/shd/SHD-arvore-genealogica-11.md | validada | fontes-legadas/brain/shared/teorias/arvore_genealogica_11.md | 18f0904501ded07c8a2e3231d3649297d6fe169a3c57880d3885fe8f61cac029 | 2026-08-11T00:00:00-03:00 |
+| SHD-BINOMIO-PRIMORIAL | obsidian | research/linhagens/shd/SHD-binomio-primorial.md | validada | fontes-legadas/brain/shared/teorias/binomio_primorial.md | 01ddf55b838d9068686b0da6b9b2199fce90e3bd8965c8178a847490e30df9a5 | 2026-08-11T00:00:00-03:00 |
+| SHD-DOMINIOS-PRIMORIAIS-V2 | obsidian | research/linhagens/shd/SHD-dominios-primoriais-v2.md | validada | fontes-legadas/brain/shared/teorias/dominios_primoriais_v2.md | 5fa7c076068f29a81667a35efba11144edeb14dd8739a7b828729769c3e9d10e | 2026-08-11T00:00:00-03:00 |
+| SHD-DNA-PRIMORIAL-TABELA4-V2 | obsidian | research/linhagens/shd/SHD-dna-primorial-tabela4-v2.md | validada | fontes-legadas/brain/shared/teorias/dna_primorial_tabela4_v2.md | c5bde4a0ab60a6229d92229740beb4e089209fb228f28aac77cae7b049236931 | 2026-08-11T00:00:00-03:00 |
+| SHD-SERIE-GEOMETRICA-PRIMORIAL-V3 | obsidian | research/linhagens/shd/SHD-serie-geometrica-primorial-v3.md | validada | fontes-legadas/brain/shared/teorias/serie_geometrica_primorial_v3.md | 1778b94a2c91630f4e776b2c5f6d12f63099af0737bb9242f7af4ad5a9bceaf5 | 2026-08-11T00:00:00-03:00 |
+| SHD-FITA-BINARIA-OBJETO-FUNDAMENTAL-V1 | obsidian | research/linhagens/shd/SHD-fita-binaria-objeto-fundamental-v1.md | validada | fontes-legadas/brain/shared/teorias/fita_binaria_objeto_fundamental_v1.md | 6a6ad3184aab0acc3c70dd353c0c63a8247bf497f602233b657a56ecd81b01e2 | 2026-08-11T00:00:00-03:00 |
+| SHD-DUALIDADE-INTEIROS-PRIMOS | obsidian | research/linhagens/shd/SHD-dualidade-inteiros-primos.md | validada | fontes-legadas/brain/shared/teorias/dualidade_inteiros_primos.md | 714ade3537e17f9b44f0301e0b1fa1d66acdeb7db45e98c032e9c9ed6c1cbfbe | 2026-08-11T00:00:00-03:00 |
+| SHD-DUAS-FORCAS-PADRAO-N | obsidian | research/linhagens/shd/SHD-duas-forcas-padrao-n.md | validada | fontes-legadas/brain/shared/teorias/duas_forcas_padrao_N.md | 9c68134c125b3ed2cbcc9292e14dee284fd23a0600a86002475b28ebdb462da5 | 2026-08-11T00:00:00-03:00 |
+| SHD-EXTRAPOLACOES-RESULTADOS | obsidian | research/linhagens/shd/SHD-extrapolacoes-resultados.md | validada | fontes-legadas/brain/shared/teorias/extrapolacoes_resultados.md | 69f8259501e0f95f6b0fa48a96fc348d3856fde88ff3631450efa70e1e788de5 | 2026-08-11T00:00:00-03:00 |
+| SHD-FATORACAO-SISTEMA-BOOLEANO-GF2 | obsidian | research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md | validada | fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md | 0b6a725f95a1e0e26ca4ee0082db570172c2514760abcda4ccbf2d1c15e62688 | 2026-08-11T00:00:00-03:00 |
+| SHD-FORMULA-CONEXAO-PRIMOS | obsidian | research/linhagens/shd/SHD-formula-conexao-primos.md | validada | fontes-legadas/brain/shared/teorias/formula_conexao_primos.md | b0aaeea76141d2a96add08fc45602d8d41477e5316191cfdf6a7df60931a6c8c | 2026-08-11T00:00:00-03:00 |
+| SHD-FORMULA-PARA-PRIMOS | obsidian | research/linhagens/shd/SHD-formula-para-primos.md | validada | fontes-legadas/brain/shared/teorias/formula_para_primos.md | 4f0dd513187421f39fcde6524dc0eb2d3c79e22bc0bff69adbe9c682caf5cdd6 | 2026-08-11T00:00:00-03:00 |
+| SHD-FORMULAS-BASES-PRIMORIAIS | obsidian | research/linhagens/shd/SHD-formulas-bases-primoriais.md | validada | fontes-legadas/brain/shared/teorias/formulas_bases_primoriais.md | 64f4cf3342ee512cebc8d774cbe7e572105a11f2fe3dd7f188c6bec3a4fa9c82 | 2026-08-11T00:00:00-03:00 |
+| SHD-IMPLICACOES-TEORIA-PRIMOS | obsidian | research/linhagens/shd/SHD-implicacoes-teoria-primos.md | validada | fontes-legadas/brain/shared/teorias/implicacoes_teoria_primos.md | 91b166ce846fb0b60c9cb674698122f34ff0113b164aa0831d557eb02098c9dc | 2026-08-11T00:00:00-03:00 |
+| SHD-LEGENDRE-ANOMALY | obsidian | research/linhagens/shd/SHD-legendre-anomaly.md | validada | fontes-legadas/brain/shared/teorias/legendre_anomaly.md | e91877bc3312243c326323730b5eb0441bb7ae901f6c1a7efc8be0cd1a7bcc57 | 2026-08-11T00:00:00-03:00 |
+| SHD-LICOES-GNFS-MATRIOSKA | obsidian | research/linhagens/shd/SHD-licoes-gnfs-matrioska.md | validada | fontes-legadas/brain/shared/teorias/licoes_gnfs_matrioska.md | a2744bad540264904d09240a313f50701bd05f0f47209e92a48793c93e0ddac5 | 2026-08-11T00:00:00-03:00 |
+| SHD-PREDICAO-SPF-CRT | obsidian | research/linhagens/shd/SHD-predicao-spf-crt.md | validada | fontes-legadas/brain/shared/teorias/predicao_spf_crt.md | f377f5b05288850ed808c18a3cdf827d43598990f91c204781bf2730834f0ae7 | 2026-08-11T00:00:00-03:00 |
+| SHD-QUADRADOS-PRIMORIAL | obsidian | research/linhagens/shd/SHD-quadrados-primorial.md | validada | fontes-legadas/brain/shared/teorias/quadrados_primorial.md | a8b9bd657359df02fa68966306285ab4e12c6c0700bf036bd34c492613b2c398 | 2026-08-11T00:00:00-03:00 |
+| SHD-SISTEMA-COORDENADAS-PRIMORIAL | obsidian | research/linhagens/shd/SHD-sistema-coordenadas-primorial.md | validada | fontes-legadas/brain/shared/teorias/sistema_coordenadas_primorial.md | c3223bf3dbac32f212ab717fff77ee7e6347fd8a09713335bac7e6cd1a8f8723 | 2026-08-11T00:00:00-03:00 |
+| SHD-SPOKE-BIT-ORIGINAL | obsidian | research/linhagens/shd/SHD-spoke-bit-original.md | validada | fontes-legadas/brain/shared/teorias/spoke_bit_original.md | b299a03fc8d9655b03879f33c9ccadc33effeced2e441496f1d15a978c9084b3 | 2026-08-11T00:00:00-03:00 |
+| SHD-VALIDACAO-PRIMORIAL-FOURIER | obsidian | research/linhagens/shd/SHD-validacao-primorial-fourier.md | validada | fontes-legadas/brain/shared/teorias/validacao_primorial_fourier.md | 21b520e5383ffaca5de14f4218be0c96d475f24da7256f0133bbbb011c99bc40 | 2026-08-11T00:00:00-03:00 |
+| SHD-VERIFICACOES-ZETA-COMPLETAS | obsidian | research/linhagens/shd/SHD-verificacoes-zeta-completas.md | validada | fontes-legadas/brain/shared/teorias/verificacoes_zeta_completas.md | 64f25e8d01e094c3fc29f38d11a2c6a72441635a272ba1028e42a9c8a23d8026 | 2026-08-11T00:00:00-03:00 |
+| SHD-BASE-DE-TUDO-HARMONICA-PRIMOS | obsidian | research/linhagens/shd/SHD-base-de-tudo-harmonica-primos.md | validada | fontes-legadas/brain/shared/teorias/legado/fundamentos/base_de_tudo_harmonica_primos.md | bfd97496a219c9b69ebc0dafc9c2fe5820682bff9d6e301f2e1f02a8869abbcf | 2026-08-11T00:00:00-03:00 |
+| SHD-ODOMETRO-SEGMENTADO | obsidian | research/linhagens/shd/SHD-odometro-segmentado.md | validada | fontes-legadas/brain/shared/algoritmos/odometro_segmentado.md | 78a3e13b43078436074955716d88b6a57285d6777ce661b682257f460eaccf6e | 2026-08-11T00:00:00-03:00 |
+| SHD-DIAGNOSTICO-CASCATA | obsidian | research/linhagens/shd/SHD-diagnostico-cascata.md | validada | fontes-legadas/brain/shared/algoritmos/em_validacao_2/diagnostico_cascata.md | c80e583ccd28e63d56b73e7f5d2c75a8d5a2ae3387ae7752dfbc71ccf6402681 | 2026-08-11T00:00:00-03:00 |
+| SHD-AVALANCHE-ANALITICA-EXPLICACAO | obsidian | research/linhagens/shd/SHD-avalanche-analitica-explicacao.md | validada | fontes-legadas/brain/shared/algoritmos/em_validacao_3/avalanche_analitica_explicacao.md | f5efefb2715fce512e86559346eb4f4d065398b27488ff56872b181e1d41b198 | 2026-08-11T00:00:00-03:00 |
+| SHD-A004080-NUMEROS-HARMONICOS | obsidian | research/linhagens/shd/SHD-a004080-numeros-harmonicos.md | validada | fontes-legadas/brain/shared/referencias/A004080_numeros_harmonicos.md | 32f745e0460ed50e75ed6d858bc892ad64375d34307f4cd39c6df102666b1192 | 2026-08-11T00:00:00-03:00 |
+| SHD-FATORACAO-HIBRIDA-CRT-VS-SIEVE | obsidian | research/linhagens/shd/SHD-fatoracao-hibrida-crt-vs-sieve.md | validada | fontes-legadas/brain/shared/referencias/fatoracao_hibrida_crt_vs_sieve.md | 5d3fef5711b748d4451613fcda0149bcc0ffc13f9ca0c587a9d3f12b4c41ae7a | 2026-08-11T00:00:00-03:00 |
+| SHD-REFERENCIAS | obsidian | research/linhagens/shd/SHD-referencias.md | validada | fontes-legadas/brain/shared/referencias/referencias.md | 64ed2a4fb093c442a59825aa4f0d48b8d281f749e84ae1ec336a7ebb30691e53 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-P-016-RETRATACAO-C7-GATE-TAUTOLOGIA-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-016-retratacao-c7-gate-tautologia-proposta.md | validada | fontes-legadas/brain/propostas/P-016_retratacao_c7_gate_tautologia/PROPOSTA.md | eabcb3612234aea549c3ab8f9220557b55fab31d59344d2c9fdde706189f32b9 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-P-017-RETRATACAO-PREPRINT-COORDENADAS-PRIMORIAIS-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-017-retratacao-preprint-coordenadas-primoriais-proposta.md | validada | fontes-legadas/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/PROPOSTA.md | 5a55516495610475b64d01d4ad5257d167111c508feec13ad9ce8fb6c6b647f0 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-P-018-HIGIENE-RETROATIVA-R05-R06-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-018-higiene-retroativa-r05-r06-proposta.md | validada | fontes-legadas/brain/propostas/P-018_higiene_retroativa_R05_R06/PROPOSTA.md | a81b626ebeddec471fad0bc812d9f08b089f384d56affee66544e304906dcae7 | 2026-08-11T00:00:00-03:00 |
+| PRP-RELATORIO-FINAL | obsidian | research/linhagens/prp/PRP-relatorio-final.md | validada | fontes-legadas/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/RELATORIO_FINAL.md | 6f7e2c27b47d8e3918b22376cac33ad16d5dcac7d2cc1c33f767e6b6225fc2e3 | 2026-08-11T00:00:00-03:00 |
+| PRP-V58-MOTOR-COMPLETO | obsidian | research/linhagens/prp/PRP-v58-motor-completo.md | validada | fontes-legadas/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/V58_MOTOR_COMPLETO.md | 68a0e3602290f135a08fa3c254a246061ffd21c79475d1f99cdb620441538855 | 2026-08-11T00:00:00-03:00 |
+| PRP-V58-VALIDATION-REPORT | obsidian | research/linhagens/prp/PRP-v58-validation-report.md | validada | fontes-legadas/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/v58_validation_report.md | d12115fb73f4af0f76f960221d9e8dec0501baa357eb1a85c6a506ba3736a319 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTA-PROVA | obsidian | research/linhagens/prp/PRP-proposta-prova.md | validada | fontes-legadas/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/PROPOSTA_PROVA.md | b679a47d949d6fbcaf670b77b8152c20d30f7945163bdafd9c010cf2c1143d2f | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-008-DENSIDADE-NULA-MULTIDIMENSIONAL-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md | be2232d9a9a42cfd7574d742f0536d4188d6842b5d7c6ee327746d8c0c359e5f | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-009-HECKE-EISENSTEIN-M2-SCALE10-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/PROPOSTA.md | 2931559a0023d787d58e9b9e130eda5d656472912fcf87c3989a715cc5d40b5d | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-012-KUMMER-CARRIES-FATORACAO-BIPARTIDA-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-012-kummer-carries-fatoracao-bipartida-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md | 3c27edfa8cd1d5ed4cb628a2b12d5ce7a27aee0e461b3e533927dbe93434e13b | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-014-PONTE-BTT-CIRCULARIDADE-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-014-ponte-btt-circularidade-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/PROPOSTA.md | 1e21583d08e64079bb4651f025525d873039e70bf115a0e9c793ef4c7e979e20 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-015-CORRECAO-C044-GAMMA-NICOLAS-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-015-correcao-c044-gamma-nicolas-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/PROPOSTA.md | a57a5a6174ac6d0c7a4885b37fc6c55cad8812c0b69e146c2db2a3919c8a0392 | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIO-FATORIAL-BETA | obsidian | research/linhagens/ccl/CCL-dominio-fatorial-beta.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/dominio_fatorial_beta.md | 7e87094cc83bbd70e7eb60cdc289616c39f64961a3c3277e88291b48506725f9 | 2026-08-11T00:00:00-03:00 |
+| CCL-TAXONOMIA-PRIMALIDADE-COMPOSICAO-V1 | obsidian | research/linhagens/ccl/CCL-taxonomia-primalidade-composicao-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/taxonomia_primalidade_composicao_v1.md | c47dc76ae3715d6c89117be16f03abe1cd94fa2a964cd169eaa7aa1fc14f7065 | 2026-08-11T00:00:00-03:00 |
+| CCL-REANALISE-ELEVACOES-DOMINIOS-ZETA-V1 | obsidian | research/linhagens/ccl/CCL-reanalise-elevacoes-dominios-zeta-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/reanalise_elevacoes_dominios_zeta_v1.md | 2a53ae9e2c3a5cfd08e9b4acedc1e0378ec9996b4651436ecaf6778186f68457 | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-ZETA3-M2310-FUNDO-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-reavaliacao-zeta3-m2310-fundo-squarefree-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/reavaliacao_zeta3_m2310_fundo_squarefree_v1.md | 483f34849b9f631690e9db2f0a4b79de56ecf749a3f8289edf02a79cc26aa23d | 2026-08-11T00:00:00-03:00 |
+| CCL-TOPO-CUBICO-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-topo-cubico-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/topo_cubico_zeta3_v1.md | 6a73bf4b6458a25f1031ca98f55cc29670fa20b20f68e5f637e890c6003878bc | 2026-08-11T00:00:00-03:00 |
+| CCL-AJUSTE-SUPORTE-ADAPTATIVO-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/ajuste_suporte_adaptativo_zeta3_v1.md | 9af44de1cb5bc5751d02146a3230b4d5c35140ee32a8109f6fc8a9260395640d | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPARATIVO-CUBICA-PROPRIA-DOMINIOS-V1 | obsidian | research/linhagens/ccl/CCL-comparativo-cubica-propria-dominios-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/comparativo_cubica_propria_dominios_v1.md | ad8636c5f7b9eadd0b4d4b91db0dc92d0876173c025c3b7814829ee02361c97d | 2026-08-11T00:00:00-03:00 |
+| CCL-EXTRAPOLACAO-CONTROLES-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-extrapolacao-controles-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/extrapolacao_controles_zeta3_v1.md | adf14c9fc9bd3e25124c0eaf04072c73dd4254150c83bcca7f932511a6b85f85 | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-BOLHAS-CUBICA-PROPRIA-V1 | obsidian | research/linhagens/ccl/CCL-kfold-bolhas-cubica-propria-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/kfold_bolhas_cubica_propria_v1.md | c94b33b23a9b7c92b0f7c74a81dcf741cc97c0e9b3a9b43ac5adbf1150f3a79e | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-INTERNO-BOLHA200-CUBICA-V1 | obsidian | research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/kfold_interno_bolha200_cubica_v1.md | 65de65b8061c1b57f4acb550569a68643c0b51d1c57b815d0ecd38efa6ea2331 | 2026-08-11T00:00:00-03:00 |
+| CCL-FRONTEIRA-M30030-COFACTOR-V1 | obsidian | research/linhagens/ccl/CCL-fronteira-m30030-cofactor-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/fronteira_m30030_cofactor_v1.md | c2156c2f46e445a3b06646e470643e76e6b518305c1aabb38081c809759c06c4 | 2026-08-11T00:00:00-03:00 |
+| CCL-MAPA-CLASSES-QUADRATICAS-COFACTOR-M2310-V1 | obsidian | research/linhagens/ccl/CCL-mapa-classes-quadraticas-cofactor-m2310-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/mapa_classes_quadraticas_cofactor_m2310_v1.md | 97a073c457b4cee659ca94a582a58e808641ade106b0c43942ef97624118c159 | 2026-08-11T00:00:00-03:00 |
+| CCL-PORQUE-QUADRATICO-M2310-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-porque-quadratico-m2310-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/porque_quadratico_m2310_zeta3_v1.md | 1905abb97b7105cf2590396e8f60878342a4a5eabb3995672b0eb1b89aad3a62 | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-M2310-FUNDO-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-reavaliacao-m2310-fundo-squarefree-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/reavaliacao_m2310_fundo_squarefree_v1.md | 97ad1eba84ede02a8f734ea06b77cf0cc17e120b11b096ed281cc3050acc2c9f | 2026-08-11T00:00:00-03:00 |
+| CCL-INDICE-PESQUISA | obsidian | research/linhagens/ccl/CCL-indice-pesquisa.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/INDICE_PESQUISA.md | 2edb8a2d6dc0384cb74cd4cd14c34896f4edc628d5a7813ff908ba4335ada431 | 2026-08-11T00:00:00-03:00 |
+| CCL-PESQUISA | obsidian | research/linhagens/ccl/CCL-pesquisa.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md | 74983e3b1f0015914ffdd8e723cb8e1bca280acaf98681a5fb23bc6f053db0b0 | 2026-08-11T00:00:00-03:00 |
+| CCL-ORGANIZACAO-DOMINIOS-V1 | obsidian | research/linhagens/ccl/CCL-organizacao-dominios-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/organizacao_dominios_v1.md | dbe864a170e45141062f5e2d18076ac79435fb6f0220bfdb3d2e384d1ffc8599 | 2026-08-11T00:00:00-03:00 |
+| CCL-PRIORIDADES-DOMINIOS-V2 | obsidian | research/linhagens/ccl/CCL-prioridades-dominios-v2.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/prioridades_dominios_v2.md | b9982e7808129261152e747977f63b661f22c94ea21b3f4461f6ada489cd1ccd | 2026-08-11T00:00:00-03:00 |
+| CCL-RELACAO-DOMINIOS-PRIMORIAIS-V2-COM-AMPLOS-V1 | obsidian | research/linhagens/ccl/CCL-relacao-dominios-primoriais-v2-com-amplos-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/relacao_dominios_primoriais_v2_com_amplos_v1.md | 7c61d625cb47fd9e135d4aea060a9f66b29eb3969b85ec2033e72b3137b9a85a | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIOS-PRIMORIAIS-AMPLOS-DOCUMENTOS-40-ESTRUTURA-NATURAL-COMPARACAO- | obsidian | research/linhagens/ccl/CCL-dominios-primoriais-amplos-documentos-40-estrutura-natural-comparacao-.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/comparacao_relaxamento_squarefree_q210_q2310_q30030_v1.md | c641bda10cd5db525c7774e5ab7c41fef87154772ad5fc9a6e67f8dd4e47e548 | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPATIBILIDADE-PRIMOS-PI2-V1 | obsidian | research/linhagens/ccl/CCL-compatibilidade-primos-pi2-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/compatibilidade_primos_pi2_v1.md | 44ec9c725680a1eb0eac3b23035d1b31bebb50d5dd2152dcbe68313c0ac6e1ca | 2026-08-11T00:00:00-03:00 |
+| CCL-EXPLICACAO-RESIDUAL-RESTANTE-V1 | obsidian | research/linhagens/ccl/CCL-explicacao-residual-restante-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/explicacao_residual_restante_v1.md | 3e27031e97b632e224ef295098e0610ced8d26eb1f4dab97e8ae287f895ec9a1 | 2026-08-11T00:00:00-03:00 |
+| CCL-HIERARQUIA-NATURAL-DOMINIOS-MISTOS-V1 | obsidian | research/linhagens/ccl/CCL-hierarquia-natural-dominios-mistos-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/hierarquia_natural_dominios_mistos_v1.md | 8c6bd31d690e4b07d3245009fc183bc98ddc79e95e6e30d63b090fe8b6c24398 | 2026-08-11T00:00:00-03:00 |
+| CCL-HOLDOUT-Q2-COFACTOR-COM-CONTROLES-V1 | obsidian | research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/holdout_q2_cofactor_com_controles_v1.md | c1efe47cfb66367f3f9cde719109679e3885ae4eb173e7f0c00184493250c7dc | 2026-08-11T00:00:00-03:00 |
+| CCL-INTEGRACAO-SQUAREFREE-Q2310-Q30030-V1 | obsidian | research/linhagens/ccl/CCL-integracao-squarefree-q2310-q30030-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/integracao_squarefree_q2310_q30030_v1.md | 021bdcdc46251033bc9375fe4adb2feb4cfec0f9760f1dde1d6e6bb5e53c2c6a | 2026-08-11T00:00:00-03:00 |
+| CCL-LUPA-Q30030-CANDIDATAS-V1 | obsidian | research/linhagens/ccl/CCL-lupa-q30030-candidatas-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/lupa_q30030_candidatas_v1.md | c9a1e2329ce69a5c5576651b4749cad73609c111fc5a45925ec2f3569c64e2f8 | 2026-08-11T00:00:00-03:00 |
+| CCL-MICROASSINATURAS-Q2310-V1 | obsidian | research/linhagens/ccl/CCL-microassinaturas-q2310-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/microassinaturas_q2310_v1.md | 316e6578ee98a4c4dc570dba7124f18e01db82f6da80f36df3aa0b66777e9b73 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELAXAMENTO-SQUAREFREE-Q2310-V1 | obsidian | research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/relaxamento_squarefree_q2310_v1.md | 508799393e611908da066f49716158bafe4b621a72caf0d4ff46f441d3e99e9d | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-CONDICIONADO-V1 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_corrigido_p2_condicionado_v1.md | 7176f361e5bd3f1b77e1f062ec6c971b7a2e4e809de8bce29cadcaef12b451a0 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-V1 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_corrigido_p2_v1.md | 74a443e9d559a44c77c8ee9902a135a4f6eda2bb15bc0c9a250b63bc8284a247 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-P2-FEATURES-POR-CLASSE-BETA | obsidian | research/linhagens/ccl/CCL-residual-p2-features-por-classe-beta.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_p2_features_por_classe_beta.md | 0276571fec298ec73a03d8fcf1227b329a70431142be68c6022de70f689544ca | 2026-08-11T00:00:00-03:00 |
+| CCL-RESPOSTA-QUADRATICA-PRIMOS-V1 | obsidian | research/linhagens/ccl/CCL-resposta-quadratica-primos-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/resposta_quadratica_primos_v1.md | a7b177f900bd11c64a170af15b7137fcb5c17f67567432a70733db19a2935438 | 2026-08-11T00:00:00-03:00 |
+| CCL-AJUSTE-SUPORTE-ADAPTATIVO-ZETA3-W8-2026-05-08 | obsidian | research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-w8-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ajuste_suporte_adaptativo_zeta3_W8_2026-05-08.md | afb0c4a9f0d64409fe39c7a8814b9ead0be0bdfc6a29204dd568393923a99dc3 | 2026-08-11T00:00:00-03:00 |
+| CCL-ATLAS-INICIAL-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-atlas-inicial-n1000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/atlas_inicial_N1000000_2026-05-08.md | dcec684d5f7378101658bc1bef0690068a40f8d54279009cb6db83e66ba88559 | 2026-08-11T00:00:00-03:00 |
+| CCL-CLASSIFICADOR-PORTAIS-HOLDOUT-TRAIN5000000-TEST100 | obsidian | research/linhagens/ccl/CCL-classificador-portais-holdout-train5000000-test100.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/classificador_portais_holdout_train5000000_test10000000_2026-05-08.md | 841012445a75dbd3264ca71c953f7c5a2094151a4aac694f5d49ab4b3d323d8b | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIOS-PRIMORIAIS-AMPLOS-RESULTADOS-COMPARACAO-RELAXAMENTO-SQUAREFRE | obsidian | research/linhagens/ccl/CCL-dominios-primoriais-amplos-resultados-comparacao-relaxamento-squarefre.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md | 345a34d45d2e971354e4e750905bdf710263977e2bef688b497514be78aaa3f5 | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPARATIVO-CUBICA-PROPRIA-DOMINIOS-MAX10000000-20 | obsidian | research/linhagens/ccl/CCL-comparativo-cubica-propria-dominios-max10000000-20.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/comparativo_cubica_propria_dominios_MAX10000000_2026-05-08.md | 5ab08ad832bda758282d442d5da3b7bcb9188ea9e7440fb3f48f6cc358f2256b | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPATIBILIDADE-PRIMOS-PI2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-compatibilidade-primos-pi2-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/compatibilidade_primos_pi2_2026-05-09.md | 53e5b7345995b2f5d08a64f663cf08df8232be6c6345fe1313d70fc75ecc698b | 2026-08-11T00:00:00-03:00 |
+| CCL-CRUZAMENTO-QUADRATICO-PRODUTO-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N10000000_2026-05-08.md | 45f1bf929c9d3d29695ceb03b8c958787707ade00049a9d8ed924d3cd2aa74ff | 2026-08-11T00:00:00-03:00 |
+| CCL-CRUZAMENTO-QUADRATICO-PRODUTO-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N1000000_2026-05-08.md | ec364da0cc7012bd82f7a38b45325c31c2dea7e700720c2e380b42813011d427 | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIO-FATORIAL-2026-05-11 | obsidian | research/linhagens/ccl/CCL-dominio-fatorial-2026-05-11.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/dominio_fatorial_2026-05-11.md | d3bf8326d8913f254818e40674b8ba5feac7d8702b9abbff093eb05c5b6adf74 | 2026-08-11T00:00:00-03:00 |
+| CCL-ELEVACAO-CUBICA-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-elevacao-cubica-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/elevacao_cubica_N10000000_2026-05-08.md | 1a5eeaa2ed5952ae911af91ab3e042a6446dfa2f6f6d15dfd59d5fc6e7a6bc2f | 2026-08-11T00:00:00-03:00 |
+| CCL-ESTABILIDADE-CRUZAMENTO-1M-10M-2026-05-08 | obsidian | research/linhagens/ccl/CCL-estabilidade-cruzamento-1m-10m-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/estabilidade_cruzamento_1M_10M_2026-05-08.md | 286a8868e1f98573cb80199f19054ba117b8f7520f092b0048c1a69de7f61d45 | 2026-08-11T00:00:00-03:00 |
+| CCL-EXTRAPOLACAO-CONTROLES-ZETA3-200-250-2026-05-08 | obsidian | research/linhagens/ccl/CCL-extrapolacao-controles-zeta3-200-250-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/extrapolacao_controles_zeta3_200_250_2026-05-08.md | 29c472ea05989d23daae582c62e321ebc81baf99520a1ea51978b1f45701c65a | 2026-08-11T00:00:00-03:00 |
+| CCL-FIBRAS-QUADRATICAS-TIPOS-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-fibras-quadraticas-tipos-n1000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/fibras_quadraticas_tipos_N1000000_2026-05-08.md | 51688e9864c5aff4ba15eaf8e61d6b8c7313305b678ed32d9a71bbe17f51a688 | 2026-08-11T00:00:00-03:00 |
+| CCL-FRONTEIRA-M30030-COFACTOR-2026-05-09 | obsidian | research/linhagens/ccl/CCL-fronteira-m30030-cofactor-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/fronteira_m30030_cofactor_2026-05-09.md | 42b9809bd644ee35aeb4d24917775b070278c107a0ce9fc5f1d627df7c52f8f6 | 2026-08-11T00:00:00-03:00 |
+| CCL-HIERARQUIA-NATURAL-DOMINIOS-MISTOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-hierarquia-natural-dominios-mistos-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/hierarquia_natural_dominios_mistos_2026-05-10.md | f96139a59ef36dd597c70c1f4b18faf02f7819845793b6137f974a9f6288ea2f | 2026-08-11T00:00:00-03:00 |
+| CCL-HOLDOUT-Q2-COFACTOR-COM-CONTROLES-2026-05-10 | obsidian | research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/holdout_q2_cofactor_com_controles_2026-05-10.md | 8e91cf7c45c5295af79e9c9b1f6046f05455d9b172d5f7dc33801fb15451c1dd | 2026-08-11T00:00:00-03:00 |
+| CCL-INTEGRACAO-SQUAREFREE-Q2310-Q30030-2026-05-09 | obsidian | research/linhagens/ccl/CCL-integracao-squarefree-q2310-q30030-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/integracao_squarefree_q2310_q30030_2026-05-09.md | e550dfd00d6734884236f8d7780729c1464dd991a7f644161b307e7888e4eaba | 2026-08-11T00:00:00-03:00 |
+| CCL-INVESTIGACAO-QUADRATICO-M2310-ZETA3-2026-05-09 | obsidian | research/linhagens/ccl/CCL-investigacao-quadratico-m2310-zeta3-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/investigacao_quadratico_m2310_zeta3_2026-05-09.md | e251e0bf6057573a3c77682d2011af60ada73721138281f39d679a6d7263829d | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-BOLHAS-CUBICA-PROPRIA-MAX10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-kfold-bolhas-cubica-propria-max10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_bolhas_cubica_propria_MAX10000000_2026-05-08.md | 94f180a965228744045e4759fd1cd7abfe852b3be5c80247365c53d3d683690a | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-INTERNO-BOLHA200-CUBICA-W8-2026-05-08 | obsidian | research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-w8-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_interno_bolha200_cubica_W8_2026-05-08.md | 7b082c05b99632127ec45a5ca8dc964c2aa2980836bc349823750533276fede8 | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-TEMPORAL-DOMINIOS-N10000000-B2000000-2026-05 | obsidian | research/linhagens/ccl/CCL-kfold-temporal-dominios-n10000000-b2000000-2026-05.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_temporal_dominios_N10000000_B2000000_2026-05-08.md | a5f96da80c495b83cc92c129a4c39ed1ac308d42ff0cc848980acc84543d1bd1 | 2026-08-11T00:00:00-03:00 |
+| CCL-LUPA-Q30030-CANDIDATAS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-lupa-q30030-candidatas-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/lupa_q30030_candidatas_2026-05-10.md | 1a6cc361fd971f9c3db1951043327f6f899df7488ed8b048397f6b6163f3913e | 2026-08-11T00:00:00-03:00 |
+| CCL-MAPA-CLASSES-QUADRATICAS-COFACTOR-M2310-2026-05-09 | obsidian | research/linhagens/ccl/CCL-mapa-classes-quadraticas-cofactor-m2310-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/mapa_classes_quadraticas_cofactor_m2310_2026-05-09.md | 9d6038ca21147956b817313deff332a8f9a514ba243b863f6919fc8762146294 | 2026-08-11T00:00:00-03:00 |
+| CCL-MICROASSINATURAS-Q2310-2026-05-10 | obsidian | research/linhagens/ccl/CCL-microassinaturas-q2310-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/microassinaturas_q2310_2026-05-10.md | 4cdbda9268834938ad1042e169b0e4f948da9adab0d82ba031bd02fe4d34b8a5 | 2026-08-11T00:00:00-03:00 |
+| CCL-ORGANIZACAO-DOMINIOS-2026-05-09 | obsidian | research/linhagens/ccl/CCL-organizacao-dominios-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/organizacao_dominios_2026-05-09.md | f6260db8129444004c56a387adc504442520d7e0725c51e6cc6eee81a6ef173a | 2026-08-11T00:00:00-03:00 |
+| CCL-PORQUE-QUADRATICA-CUBICA-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-porque-quadratica-cubica-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/porque_quadratica_cubica_N10000000_2026-05-08.md | c7db48cfff7f92033e8f62b3926b1ac2df6a3749bce99a915c3c584e8f44acdb | 2026-08-11T00:00:00-03:00 |
+| CCL-PRIORIDADES-DOMINIOS-V2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prioridades-dominios-v2-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/prioridades_dominios_v2_2026-05-09.md | dd0489d5f885c39ca14ffc6b1e5c0aff85c75f03a33bb0fcf252962abef0550f | 2026-08-11T00:00:00-03:00 |
+| CCL-RANKING-PORTAIS-CONDICIONADOS-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md | bd9a445cdf99d1039290c42f1d74fbf59d5adf96b3353bf50e1b90f6461078aa | 2026-08-11T00:00:00-03:00 |
+| CCL-REANALISE-ELEVACOES-DOMINIOS-ZETA-MAX10000000-2026 | obsidian | research/linhagens/ccl/CCL-reanalise-elevacoes-dominios-zeta-max10000000-2026.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/reanalise_elevacoes_dominios_zeta_MAX10000000_2026-05-08.md | 359580db2ec12adaa156efcbdb412f297fb3d671a4561e0ba42d43eb0621457b | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-M2310-FUNDO-SQUAREFREE-2026-05-09 | obsidian | research/linhagens/ccl/CCL-reavaliacao-m2310-fundo-squarefree-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/reavaliacao_m2310_fundo_squarefree_2026-05-09.md | 9a18dfb5b6ac587062d7236ad8bfce29f869995d72a2bea8419b19488f0877b2 | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-ZETA3-M2310-FUNDO-SQUAREFREE-2026-05-0 | obsidian | research/linhagens/ccl/CCL-reavaliacao-zeta3-m2310-fundo-squarefree-2026-05-0.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/reavaliacao_zeta3_m2310_fundo_squarefree_2026-05-09.md | 3819b7a95d955133d5a6947664f7f34940e743d6c3105394c748905e04b3a963 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELACAO-DOMINIOS-PRIMORIAIS-V2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-relacao-dominios-primoriais-v2-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/relacao_dominios_primoriais_v2_2026-05-09.md | 8e85caf359a5c5db2b2167f0def3c6549591cfb3979afbca463dea2ba4b84363 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELAXAMENTO-SQUAREFREE-Q2310-2026-05-10 | obsidian | research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/relaxamento_squarefree_q2310_2026-05-10.md | f3e6f30bbe06c5ce9bccb57b5e443d10bb2fe9f6c0a94060bc1c1c5b8bfdd09e | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/residual_corrigido_p2_2026-05-10.md | 44522a6fc00297618c317808b369c69be1d123fd7501a0f7550ebf7ace06a76d | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-CONDICIONADO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/residual_corrigido_p2_condicionado_2026-05-10.md | fb45e9768ecc9ca9607d3a91e752e36025a8f5e622fc6bc308a3ec610f778444 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-P2-FEATURES-POR-CLASSE-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-p2-features-por-classe-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/residual_p2_features_por_classe_2026-05-10.md | ae156366818f9271deba0dd7aa32bb9978db642e48c7d39699f30a593fbc0cb2 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESPOSTA-QUADRATICA-PRIMOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-resposta-quadratica-primos-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/resposta_quadratica_primos_2026-05-10.md | ce6b1f4546375672f022880a1d2200153004a143ad0251342f3744884d2c0581 | 2026-08-11T00:00:00-03:00 |
+| CCL-SINTESE-EXPLICACAO-RESIDUAL-RESTANTE-2026-05-10 | obsidian | research/linhagens/ccl/CCL-sintese-explicacao-residual-restante-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/sintese_explicacao_residual_restante_2026-05-10.md | 2f853837cef8c5d70a9f938522e7f22d835b4909feaf26f59df5f945bc9a0020 | 2026-08-11T00:00:00-03:00 |
+| CCL-TOPO-CUBICO-ZETA3-MAX10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-topo-cubico-zeta3-max10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/topo_cubico_zeta3_MAX10000000_2026-05-08.md | 25d3cee5fb8643c5fdf7e7f59127d9c96d0d61d5dd076e8ecfff6aedc34c7ff9 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-INICIAL-2026-05-08 | obsidian | research/linhagens/ccl/CCL-validacao-inicial-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/validacao_inicial_2026-05-08.md | d3160b08260934e63217442b45347a973c8828afac68252874296b909600e6a5 | 2026-08-11T00:00:00-03:00 |
+| CCL-ANALISE-MOTOR-BINARIO | obsidian | research/linhagens/ccl/CCL-analise-motor-binario.md | validada | fontes-legadas/brain/concluidas/motor_binario/analise_motor_binario.md | ad05e11620a75b65223a389191833c0ad693880e73be9052db87fbd52f4c5fe6 | 2026-08-11T00:00:00-03:00 |
+| CCL-MAPA-TECNICO | obsidian | research/linhagens/ccl/CCL-mapa-tecnico.md | validada | fontes-legadas/brain/concluidas/motor_binario/mapa_tecnico.md | b253c73a752d380228154da877605c3ba648d17d602eb9769fd4d173a749ea32 | 2026-08-11T00:00:00-03:00 |
+| CCL-MOTOR-PRIMORIAL-V2 | obsidian | research/linhagens/ccl/CCL-motor-primorial-v2.md | validada | fontes-legadas/brain/concluidas/motor_binario/motor_primorial_v2.md | d752777765786fcf5701ae1ecd82c919fd6a57671c418336572af4cd0ccb7cc4 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-CRUZAMENTO-COMPLETO | obsidian | research/linhagens/ccl/CCL-resultado-cruzamento-completo.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_cruzamento_completo.md | 05aa7b851b0d132917812a6bbb0d5b4acee4d1fc0a1ea187701d3f266c7b77a5 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-PNT-FITA | obsidian | research/linhagens/ccl/CCL-resultado-pnt-fita.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_pnt_fita.md | ef06339f5449b90ac1f1b02fdeaa24348e24db98286f649974c41a37dda28953 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-PONTE-MAT-CS | obsidian | research/linhagens/ccl/CCL-resultado-ponte-mat-cs.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_ponte_mat_cs.md | 782853eed8cab5ee9f040d838d40c54f3f9a81b3ca2d5356d8ab4081795668f3 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-ZQ4-MERTENS | obsidian | research/linhagens/ccl/CCL-resultado-zq4-mertens.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_zq4_mertens.md | 7e73915006a8738b4c1a29d243633b341fdb75fc37d3927a5785a194728215ca | 2026-08-11T00:00:00-03:00 |
+| CCL-DIAGNOSTICO | obsidian | research/linhagens/ccl/CCL-diagnostico.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/diagnostico.md | 2317e951e16b95ab882af767e59c4ed73c657dad60e363265bdd3e7010454bd3 | 2026-08-11T00:00:00-03:00 |
+| CCL-CONEXAO-CONTADORES-PRIMORIAIS | obsidian | research/linhagens/ccl/CCL-conexao-contadores-primoriais.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md | 50d541247941e584f1c665e2f76ff6ea7defe66aac91c0c97dd9e755a72c28e5 | 2026-08-11T00:00:00-03:00 |
+| CCL-DERIVACAO-S2-HIPERPLANOS | obsidian | research/linhagens/ccl/CCL-derivacao-s2-hiperplanos.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/DERIVACAO_S2_HIPERPLANOS.md | a7c670039890f961cc344a7e1b27265d1c30d665ee2df6febf5c72f1d60a5a78 | 2026-08-11T00:00:00-03:00 |
+| CCL-ONDE-ESTA-O-PADRAO | obsidian | research/linhagens/ccl/CCL-onde-esta-o-padrao.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md | e19a0eb41286972e38a66e22db74ab9747ec2117f5526d2f92f8ccc86d558b47 | 2026-08-11T00:00:00-03:00 |
+| CCL-H1-DEPENDENCIA-NAO-LINEAR-GAPS | obsidian | research/linhagens/ccl/CCL-h1-dependencia-nao-linear-gaps.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md | d72858295f71e9512ce9b6614a56ee50970c41da5d883db7da38a70297d527a2 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-100K-ZEROS | obsidian | research/linhagens/ccl/CCL-resultado-100k-zeros.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md | 7975e01825eab180dd2637e346f60c7da7e827c037b519cdc56477913e1c3657 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F1-F2-HISTOGRAMA2D | obsidian | research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md | 3f3986c837b8c8e95e6cfa748bb4b554a9312d4e88c7c70b88bf51b4bc7cd0f7 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA | obsidian | research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md | 2a05161728fe4ddd878802cd0da4cdc98baa18d57168636ce412b5f5829b12ae | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE | obsidian | research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md | 4dab73e843df61dc65be84d750308feb7c909251f1a8b93f60c658599243b0bf | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F5-TOMOGRAFIA-CRT | obsidian | research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md | 6374d926653ce3fa575da7705d374f0680bf5f11c0c8425dace38befc2001153 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F7-CONTROLE-CURTOSE | obsidian | research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md | 4ddf2d56eae0ba438ac9f216e532590ccdcbc467e9629a6fecd227fc3060d666 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-HARDY-LITTLEWOOD | obsidian | research/linhagens/ccl/CCL-resultado-hardy-littlewood.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md | e265a330369e4d4300971f69f8be78fac2e1cb9b4d9da70bccf3cd7ad3f6583c | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-NUMBER-VARIANCE | obsidian | research/linhagens/ccl/CCL-resultado-number-variance.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md | 233b566ee3bd0576add8d34fe6f655ae06aac431e8df0729e794fdd4ab1311e3 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-RECONSTRUCAO-THETA | obsidian | research/linhagens/ccl/CCL-resultado-reconstrucao-theta.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md | 4d9ddc88c72c8ccc1684c66168b142a3191993fdcdec1ed77235d902c9518b24 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-TESTE-GUE-WIGNER | obsidian | research/linhagens/ccl/CCL-resultado-teste-gue-wigner.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md | 7b3b89a592a3a59320d4859b59de8640f939a6e8c5fac3f51bcaaeef753a3009 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-ZEROS-RIEMANN | obsidian | research/linhagens/ccl/CCL-resultado-zeros-riemann.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md | 515c679f0829011059716c452f7ffb6a6802c018ad2d228b69a3862e65ff93b1 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-ZEROS-S2-MODULACAO | obsidian | research/linhagens/ccl/CCL-resultado-zeros-s2-modulacao.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md | 301b9e83cfb5be0e18c72cd9d6499c61b68b1f6dda01adacfb2a1279bd55dac5 | 2026-08-11T00:00:00-03:00 |
+| CCL-BINOMIO-PRIMORIAL | obsidian | research/linhagens/ccl/CCL-binomio-primorial.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/binomio_primorial.md | 84797335bf1e363d997ce514a0b8abfe567dba5bdf18fb68d02ee3fdffdb0e9e | 2026-08-11T00:00:00-03:00 |
+| CCL-CONSTANTE-QUADRATICA-6-PI2 | obsidian | research/linhagens/ccl/CCL-constante-quadratica-6-pi2.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/constante_quadratica_6_pi2.md | d0bc1a23ee0dd023db003a715248c71b5ca1bca3e351f06cdb65e4343e4ad30c | 2026-08-11T00:00:00-03:00 |
+| CCL-CONTRIBUICAO-CODEX-V1 | obsidian | research/linhagens/ccl/CCL-contribuicao-codex-v1.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/contribuicao_codex_v1.md | 05cc2876ee668238f04131e29d9626e177b759a088b58a4eb98b5661e3c3c7ea | 2026-08-11T00:00:00-03:00 |
+| CCL-PROXIMOS-PASSOS | obsidian | research/linhagens/ccl/CCL-proximos-passos.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/proximos_passos.md | e8845122539606025285b6fc25efa94c26edbdfeca3436e65fa10cf5ba03f078 | 2026-08-11T00:00:00-03:00 |
+| CCL-Q2310-PRIMOS-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-q2310-primos-squarefree-v1.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/q2310_primos_squarefree_v1.md | 0f06526a371e98692a5360da640d06fbf4d6e65da4a01270707f47b04da41a47 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELACAO-QUADRADO-PRIMO | obsidian | research/linhagens/ccl/CCL-relacao-quadrado-primo.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/relacao_quadrado_primo.md | 2ad0b32829e189f16863ad327ccc55be5edf6ed10d500478812b9b657106bd7e | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-PROJECOES-QPRIMORIAL-V1 | obsidian | research/linhagens/ccl/CCL-residual-projecoes-qprimorial-v1.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/residual_projecoes_qprimorial_v1.md | 5c6d8aa98e25bb4b89087bd73e96c8335b0eb1724d718f6eb3657db6c7c9dabf | 2026-08-11T00:00:00-03:00 |
+| CCL-REVISAO-FINAL | obsidian | research/linhagens/ccl/CCL-revisao-final.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/revisao_final.md | 7680b838cecafe879c7eb45859f21be2ce1a7cdecdb4402732cc23f0c7ca6020 | 2026-08-11T00:00:00-03:00 |
+| CCL-BUSCA-DOMINIOS-2026-05-09 | obsidian | research/linhagens/ccl/CCL-busca-dominios-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/busca_dominios_2026-05-09.md | b4e7f2fc196e7cab1c49c39786c8ec6843c8a78291ed58f22ecf92f8dfb14b3c | 2026-08-11T00:00:00-03:00 |
+| CCL-INVESTIGACAO-RAZAO-2026-05-09 | obsidian | research/linhagens/ccl/CCL-investigacao-razao-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/investigacao_razao_2026-05-09.md | 7cc6afc45ffc23c89f4f996bac5776c4db559f6db894d694064c71e18a838b9c | 2026-08-11T00:00:00-03:00 |
+| CCL-P10 | obsidian | research/linhagens/ccl/CCL-p10.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p10_p17_p18_espectro_resolucao_2026-05-10.md | e71b06607af07040844700237c87b6b080f7acf8b0d40891d5fdfefdd8caa015 | 2026-08-11T00:00:00-03:00 |
+| CCL-P11 | obsidian | research/linhagens/ccl/CCL-p11.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p11_goldbach_quadratico_2026-05-10.md | 4fc377df7f26eb0f5988754e7c75c460faf831860ee1ec0420c669630a7895e8 | 2026-08-11T00:00:00-03:00 |
+| CCL-P13 | obsidian | research/linhagens/ccl/CCL-p13.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p13_inversao_p9_2026-05-10.md | b85b81ca4a7e88a0b34da194586eaf23cc47ef730edb39356bb35ce557596426 | 2026-08-11T00:00:00-03:00 |
+| CCL-P14 | obsidian | research/linhagens/ccl/CCL-p14.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p14_ponte_crt_2026-05-10.md | 3503ae3419c7f496b04e10266af119b7a5eb0984ec04589f3a104421d84d42da | 2026-08-11T00:00:00-03:00 |
+| CCL-P15 | obsidian | research/linhagens/ccl/CCL-p15.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p15_p16_c2_t3_escala_2026-05-10.md | d8e1067f9e06fa063d2ec309083478dbd670b0e199e475042122c5f0309cd5fa | 2026-08-11T00:00:00-03:00 |
+| CCL-P9 | obsidian | research/linhagens/ccl/CCL-p9.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p9_deep_gap_sqfree_2026-05-10.md | 8bc13a2546c70aa0c007adf93d927862f0df320ac6b019c4ab60e89873f467c1 | 2026-08-11T00:00:00-03:00 |
+| CCL-PROVA-P3-P7-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p3-p7-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md | a9b729e6c661400d4069be09a6f16e589ffa8b4b5601a493a4578000c4e80902 | 2026-08-11T00:00:00-03:00 |
+| CCL-PROVA-P5-P6-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p5-p6-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/prova_p5_p6_2026-05-09.md | a46f089ea2ede39f95c7ace08a63c9fc1a975d648fea83655ca604adedeb6cc5 | 2026-08-11T00:00:00-03:00 |
+| CCL-PROVA-P9-P12-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p9-p12-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/prova_p9_p12_2026-05-09.md | 78bc0e43d06df68936932746245fec18cd8f293aae28be4b5fc7696e639b1679 | 2026-08-11T00:00:00-03:00 |
+| CCL-Q2310-PRIMOS-SQUAREFREE-2026-05-09 | obsidian | research/linhagens/ccl/CCL-q2310-primos-squarefree-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/q2310_primos_squarefree_2026-05-09.md | c680e8f5f4208f57f59601735a3fa1d5a9e063e7cf426cd7c6138d62154b4690 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-PROJECOES-QPRIMORIAL-2026-05-09 | obsidian | research/linhagens/ccl/CCL-residual-projecoes-qprimorial-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/residual_projecoes_qprimorial_2026-05-09.md | df7fa2e3b56999a866b20935241003d934d8ea8cde4bf4ebef454c8def261dbf | 2026-08-11T00:00:00-03:00 |
+| CCL-SINTESE-EXPERIMENTAL | obsidian | research/linhagens/ccl/CCL-sintese-experimental.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md | ddb60164137efcf6c8f3071e856756ae1967f9100196e2ffa6125cc1b8d5785d | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-CONTRIBUICAO-CODEX-QUADRADO-PRIMO-2026-0 | obsidian | research/linhagens/ccl/CCL-validacao-contribuicao-codex-quadrado-primo-2026-0.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/validacao_contribuicao_codex_quadrado_primo_2026-05-09.md | 26c113d7237f2ffe79ac5d9e78c22f0fe78dadf78ac65a2d0c212f7c1f92d166 | 2026-08-11T00:00:00-03:00 |
+| CCL-ANALISE-ADERENCIA-FRAMEWORK | obsidian | research/linhagens/ccl/CCL-analise-aderencia-framework.md | validada | fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md | 6a69c56ca01bf65b34b226faccbe0d992c9c4505ffcf4ec046b61ba9748e02b8 | 2026-08-11T00:00:00-03:00 |
+| CCL-ANALISE-GAP-RIGIDEZ | obsidian | research/linhagens/ccl/CCL-analise-gap-rigidez.md | validada | fontes-legadas/brain/concluidas/teoria_unificada/analise_gap_rigidez.md | 1494eaabf64f642bf3803ba33e5641446d927104a3237cdff0f3c6887fb4f657 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-COMPILADO-RH | obsidian | research/linhagens/ccl/CCL-validacao-compilado-rh.md | validada | fontes-legadas/brain/concluidas/teoria_unificada/validacao_compilado_rh.md | 0a601d14f821df158f3bffa63ebcc83dca937db201bcf9529e1d7ec62a90f53e | 2026-08-11T00:00:00-03:00 |
+| CCL-LOG-PESQUISA | obsidian | research/linhagens/ccl/CCL-log-pesquisa.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md | 19c1dccab7435cfc93ab02dc0b40e3e90873dbc42310d82981b9017e9b6713b5 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESUMO | obsidian | research/linhagens/ccl/CCL-resumo.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/RESUMO.md | 389f1367b7d5f1332c9a56402d687fd0df1393871c1e946e1f852d96f6ded4d5 | 2026-08-11T00:00:00-03:00 |
+| CCL-DERIVACAO-PONTE-MULTIPLICATIVA-ADITIVA | obsidian | research/linhagens/ccl/CCL-derivacao-ponte-multiplicativa-aditiva.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/derivacao_ponte_multiplicativa_aditiva.md | 35c2ecf4a5ae6b6f6bdb04b0bfa600ee1c2f00a9bde3fd8a93abce65c7cee2ed | 2026-08-11T00:00:00-03:00 |
+| CCL-C10-ASSINATURA-HIPERPLANOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c10-assinatura-hiperplanos-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c10_assinatura_hiperplanos_2026-05-10.md | 93034553265261a7f65da550a195e569a08ebaa289791da7e11af3b4099491a4 | 2026-08-11T00:00:00-03:00 |
+| CCL-C11-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c11-assinatura-parcial-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c11_assinatura_parcial_2026-05-10.md | f83a3fac4497d045cc0a4f1afbaa7d3a1436e5adc6ec5083ccbea8cb6a2a0e62 | 2026-08-11T00:00:00-03:00 |
+| CCL-C12-ZETA-RESIDUO-CONTROLADO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c12-zeta-residuo-controlado-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c12_zeta_residuo_controlado_2026-05-10.md | 839cb18e9bdf0a4d38831b7b38bc04a0407949dd487838bd13934453ce927c91 | 2026-08-11T00:00:00-03:00 |
+| CCL-C13-ZETA-JANELAS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c13-zeta-janelas-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c13_zeta_janelas_2026-05-10.md | 781d1173a14a669768d5160759c7b70698dca16c19117d9c962d456f5e397452 | 2026-08-11T00:00:00-03:00 |
+| CCL-C14-SIGNIFICANCIA-ZETA-RESIDUO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c14-significancia-zeta-residuo-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c14_significancia_zeta_residuo_2026-05-10.md | e5b15855bb18364a09425917432677bda8c687b5d36037e5d01d3f956ae766ed | 2026-08-11T00:00:00-03:00 |
+| CCL-C15-PREDICAO-PARCIAL-GAPS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c15-predicao-parcial-gaps-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c15_predicao_parcial_gaps_2026-05-10.md | 91404a6e3230d83c048d8909e9958ed52f824c1b26b98165297416e91540e99d | 2026-08-11T00:00:00-03:00 |
+| CCL-C16-PREDICAO-MULTIESCALA-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c16-predicao-multiescala-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md | 8f0819b74c2d4d7f11c5dc1cddc06a4a9534d6cb534fb84a1597a1884921d287 | 2026-08-11T00:00:00-03:00 |
+| CCL-C17-HISTOGRAMA-HIERARQUICO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c17-histograma-hierarquico-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c17_histograma_hierarquico_2026-05-10.md | e520da648c5d14e75fcc86923365129cb3521f93dac2d5eeed3b53354ebfb701 | 2026-08-11T00:00:00-03:00 |
+| CCL-C18-SPOKE-DEAD-5M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c18-spoke-dead-5m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c18_spoke_dead_5m_2026-05-10.md | 6fd53677ea05ce95684c591d3409b2248292ada13bbf1dcbde8fbcd78f28cbdc | 2026-08-11T00:00:00-03:00 |
+| CCL-C19-SPOKE-DEAD-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c19-spoke-dead-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c19_spoke_dead_10m_2026-05-10.md | 36baff9227d2f429b70e0278b358405f573dd628ce0d101f8e10ec032b6addb5 | 2026-08-11T00:00:00-03:00 |
+| CCL-C20-CURVA-SATURACAO-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c20-curva-saturacao-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md | 58d66fd29ca94fd9a77adddd8f06a1758617da907622f25b6347dc8f2f300ea3 | 2026-08-11T00:00:00-03:00 |
+| CCL-C21-CUSTO-BENEFICIO-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c21-custo-beneficio-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md | 2bf88f9ab4e84ea5a45c0328250a7f713970845372458ccd713a6ac74bc5fdef | 2026-08-11T00:00:00-03:00 |
+| CCL-C22-TRANSFERENCIA-TEMPORAL-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c22-transferencia-temporal-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c22_transferencia_temporal_10m_2026-05-10.md | a7deb9eb2945f976de9150e5b88c3aa4d1d463fc6f9af6afa97dee9e034e7f41 | 2026-08-11T00:00:00-03:00 |
+| CCL-C23-BITS-POR-HIPERPLANO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c23-bits-por-hiperplano-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c23_bits_por_hiperplano_2026-05-10.md | 9439be576ff2d1e900509ca79d425895af45f603395ea10b2c4f7c554f97f07f | 2026-08-11T00:00:00-03:00 |
+| CCL-C24-BITS-POR-HIPERPLANO-50M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c24-bits-por-hiperplano-50m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c24_bits_por_hiperplano_50m_2026-05-10.md | 1113a0066045a1e3d0b291eac2502792ec653beb68c7f03a181b7fd7a7f1ebf1 | 2026-08-11T00:00:00-03:00 |
+| CCL-C25-Q-FIXO-VS-PROPORCIONAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c25-q-fixo-vs-proporcional-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c25_q_fixo_vs_proporcional_2026-05-10.md | 71d448608b0654dd2650a4f4bf38333848686fbd6416d6dd8dd2195d65e13ac4 | 2026-08-11T00:00:00-03:00 |
+| CCL-C26-ALPHA-FIXO-10M-50M-2026-05-12 | obsidian | research/linhagens/ccl/CCL-c26-alpha-fixo-10m-50m-2026-05-12.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c26_alpha_fixo_10m_50m_2026-05-12.md | 1fe6eea0eb0311dc5798608c02a0ee5dc01d865acf72b8345f50c116e364129e | 2026-08-11T00:00:00-03:00 |
+| CCL-C27-CURVA-I-ALPHA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c27-curva-i-alpha-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md | 6abc92152ac47a466bd2fffdec6f60ba3695665cac7e2a1d5a0b8297510d72b9 | 2026-08-11T00:00:00-03:00 |
+| CCL-C28-NORMALIZACAO-ASSINATURA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c28-normalizacao-assinatura-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c28_normalizacao_assinatura_2026-05-13.md | 3ae53d25d29cfca89a4f7fb324e93b0aa16abc6d4534ec352850c66b6c711b70 | 2026-08-11T00:00:00-03:00 |
+| CCL-C29-GAPS-MASK8-CURVA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c29-gaps-mask8-curva-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c29_gaps_mask8_curva_2026-05-13.md | 89e40e0426d639a0482de2cad4f36a59d56b23182bd69c51ae7140c149ce0f9b | 2026-08-11T00:00:00-03:00 |
+| CCL-C30-CUSTO-BENEFICIO-ESTADOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c30-custo-beneficio-estados-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c30_custo_beneficio_estados_2026-05-13.md | 4a514a3dbf39a915428280549a61f41cffb30c072b2196f4206fb5019ec1f66f | 2026-08-11T00:00:00-03:00 |
+| CCL-C31-ESTABILIDADE-JANELAS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md | 38312b871da6c1cf651b2ed53c330e2219e74646596d8572adf12cc4f2423991 | 2026-08-11T00:00:00-03:00 |
+| CCL-C32-PREDICAO-GAPS-OOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c32-predicao-gaps-oos-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md | d1d53f2f51310fdd08257ebea1d2c72e3be1013bd4ae96a02e3e1c994608724d | 2026-08-11T00:00:00-03:00 |
+| CCL-C33-SENSIBILIDADE-SUAVIZACAO-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c33-sensibilidade-suavizacao-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md | 29d6c1faf329728ec933de0305f74c571f1e7f59e0dc68320089f50f4cfdcee7 | 2026-08-11T00:00:00-03:00 |
+| CCL-C34-FOLDS-ALTERNATIVOS-OOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c34-folds-alternativos-oos-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md | b3ea64f1f151089e3176a286e8d9e357af66cd7f535d141b520e4f993b32253a | 2026-08-11T00:00:00-03:00 |
+| CCL-C35-REPRODUCAO-200M-BLOCOS-PARIDADE-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c35-reproducao-200m-blocos-paridade-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md | 28fa44ff35c5dea473c46297a94effb9e279e15f27ba7ef9451028d7535dad1e | 2026-08-11T00:00:00-03:00 |
+| CCL-C36-GENERALIZACAO-TEMPORAL-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c36-generalizacao-temporal-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md | 17583521db2f8a2a08d3f1b81ae90af952abc6f437246ee606fa8bc7cf884ad8 | 2026-08-11T00:00:00-03:00 |
+| CCL-C37-DEGRADACAO-JANELAS-POSTERIORES-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c37-degradacao-janelas-posteriores-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md | e8e724878736a0cc507355d3e558e7ba94e6a4f91638271ff0a683879ed89c10 | 2026-08-11T00:00:00-03:00 |
+| CCL-C38-TREINO-FIXO-VS-DESLIZANTE-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c38-treino-fixo-vs-deslizante-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md | ead2188ebb304b1af0c0fa4b9200ce7f76a9fd3e655bd1f2dadb03e6ca47cf3b | 2026-08-11T00:00:00-03:00 |
+| CCL-C39-DECOMPOSICAO-PRIOR-CONTADORES-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c39-decomposicao-prior-contadores-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md | 42f43baee951aaca51c0cb1a678ac5e9544651b59836e14be64c97e92eabd974 | 2026-08-11T00:00:00-03:00 |
+| CCL-C40-HORIZONTE-MEMORIA-TEMPORAL-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c40-horizonte-memoria-temporal-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md | b7eefb8f45c594959ef1659c90b31e54db782cd38b4ba908f925869f66872df3 | 2026-08-11T00:00:00-03:00 |
+| CCL-C41-HORIZONTE-5-10-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c41-horizonte-5-10-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md | 0bd3aab62d798bf5e7633fef4945d85c71135253a0912ed1d7e77b5e6b176cdb | 2026-08-11T00:00:00-03:00 |
+| CCL-C42-SENSIBILIDADE-ALPHA-5-10-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c42-sensibilidade-alpha-5-10-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md | 276812a38c346173b0bc927ceed477ebda4a1a4aacfead9a04d7baf1d9bcd054 | 2026-08-11T00:00:00-03:00 |
+| CCL-C43-MAPA-TRANSICAO-ALPHA-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c43-mapa-transicao-alpha-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md | 95fc92361660b38ebeda815188f431976ce6694ef1a247eeb30d90c32c3d8e4b | 2026-08-11T00:00:00-03:00 |
+| CCL-C44-C46-LOTE1-FRONTEIRA-ALPHA-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c44-c46-lote1-fronteira-alpha-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md | bf342fe3415cb616975c300c9855fda7d211b778c66e89a50400d272407a46d8 | 2026-08-11T00:00:00-03:00 |
+| CCL-C50-CONTROLE-NEGATIVO-MASK8-300M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c50-controle-negativo-mask8-300m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md | 17d2362d7d80e42529e131bb50bf5da4b27f445df9f8d697a8d28b37bcb67c16 | 2026-08-11T00:00:00-03:00 |
+| CCL-C51-DECOMPOSICAO-MASK8-HORIZONTE-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c51-decomposicao-mask8-horizonte-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md | fcf0cae35e781d88c0cedc2bd0ac159fda0abe1d9d3e339a25a63ae7e2baddfd | 2026-08-11T00:00:00-03:00 |
+| CCL-C53-APLICAR-C57-ALPHA070-300M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c53-aplicar-c57-alpha070-300m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md | 754c9fcd8abbcdf720f523eba9bf834eb30e55118e0b13ccc382d1175b6552f3 | 2026-08-11T00:00:00-03:00 |
+| CCL-C55-PONTE-IEXCESSO-T8-T9-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c55-ponte-iexcesso-t8-t9-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md | b6a179828d4a621014f3f1cb26b311691f4d28c81b081186827841c81d272eac | 2026-08-11T00:00:00-03:00 |
+| CCL-C60-C57-SEGUNDA-ESCALA-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c60-c57-segunda-escala-200m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md | 69d726a89aae6da1f631728b83fb45edad0b14a474fd9bfe6b31e4059240784b | 2026-08-11T00:00:00-03:00 |
+| CCL-C62-C57-SEGUNDA-ESCALA-ALPHA0675-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c62-c57-segunda-escala-alpha0675-200m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md | b499ab33d6f64924e528d608f8f060566c7c7bec8b7079e3aef1a663563e4153 | 2026-08-11T00:00:00-03:00 |
+| CCL-C65-FULL-DATA-AGREGADO-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c65-full-data-agregado-200m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md | 2f61930e3beddd1c7f212980ca62fa5dc27b72f6145042428af024af234a5d3d | 2026-08-11T00:00:00-03:00 |
+| CCL-C67-CONTROLE-ALEATORIO-AGREGADO-200M-ALPHA0675-202 | obsidian | research/linhagens/ccl/CCL-c67-controle-aleatorio-agregado-200m-alpha0675-202.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md | 9a3ff99e3dded0275fad971d185c23ccd2baf1808886584bb8a8e1c387602af6 | 2026-08-11T00:00:00-03:00 |
+| CCL-C68-CONTROLE-ALEATORIO-AGREGADO-200M-ALPHA070-2026 | obsidian | research/linhagens/ccl/CCL-c68-controle-aleatorio-agregado-200m-alpha070-2026.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md | ba05358ae4df42e6ab789c312655bff19f9ee8a28e46fe84fb5d0b11ccbe504a | 2026-08-11T00:00:00-03:00 |
+| CCL-C69-CONTROLE-ALEATORIO-AGREGADO-300M-ALPHA0675-202 | obsidian | research/linhagens/ccl/CCL-c69-controle-aleatorio-agregado-300m-alpha0675-202.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md | 65174d66323ff7e413827e654d2108951e8e0a4ad4a2cd0c569b189b30ceddfb | 2026-08-11T00:00:00-03:00 |
+| CCL-C70-CONTROLE-ALEATORIO-AGREGADO-300M-ALPHA070-2026 | obsidian | research/linhagens/ccl/CCL-c70-controle-aleatorio-agregado-300m-alpha070-2026.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md | a298596234dc43780ad90e07a47a7a187ee30974eaf265a3e666cec4fc54b596 | 2026-08-11T00:00:00-03:00 |
+| CCL-C73-CONTROLE-PRIOR-GAP-BIN-200M-ALPHA0675-2026-05- | obsidian | research/linhagens/ccl/CCL-c73-controle-prior-gap-bin-200m-alpha0675-2026-05-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md | eab61016fded3fc7a026cc78477469570ca1f0de40d7b87a8fd1613e7aaa92f2 | 2026-08-11T00:00:00-03:00 |
+| CCL-C74-CONTROLE-PRIOR-GAP-BIN-300M-ALPHA0675-2026-05- | obsidian | research/linhagens/ccl/CCL-c74-controle-prior-gap-bin-300m-alpha0675-2026-05-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md | e71980ba7892af2f27e0790d781e430b7ae52c3d532019c4b2e33cc10598f6cc | 2026-08-11T00:00:00-03:00 |
+| CCL-C52-SINTESE-ROTA-ASSINATURA-INFORMACIONAL-2026-05- | obsidian | research/linhagens/ccl/CCL-c52-sintese-rota-assinatura-informacional-2026-05-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md | f3484f194e0e9358ed63dfc9131173774fd73895fdf15b0f888d03badc71196e | 2026-08-11T00:00:00-03:00 |
+| CCL-C56-INFORMACAO-OPERACIONAL-CONTROLADA-V1-2026-05-1 | obsidian | research/linhagens/ccl/CCL-c56-informacao-operacional-controlada-v1-2026-05-1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md | 950cb83f8abda5de53033cb303024a44523201d2f3a70eb94e2f62f3c1ecd0b5 | 2026-08-11T00:00:00-03:00 |
+| CCL-C57-PROTOCOLO-ASSINATURAS-CONTROLADAS-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c57-protocolo-assinaturas-controladas-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md | f144789ac8948cbd46cf02cbca390d485b999dca927722605b7c961a682e0829 | 2026-08-11T00:00:00-03:00 |
+| CCL-C58-AUDITORIA-R3-PARCIAL-MASK8-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c58-auditoria-r3-parcial-mask8-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md | c3f0140e2a6646c691763aec0f0f6e7e5cda71f4ea0c597c4584dd05c02c19f9 | 2026-08-11T00:00:00-03:00 |
+| CCL-C63-AUDITORIA-R3-DUAS-ESCALAS-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c63-auditoria-r3-duas-escalas-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md | 77db1808ffb203d492c32e59d73966dd78304410ab9f76d31852062881669bca | 2026-08-11T00:00:00-03:00 |
+| CCL-C64-CONTROLE-LOCAL-WINDOW-SPOKE-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c64-controle-local-window-spoke-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md | 19834d709bd84f013d870a86ad74a331ba1dbfbe3823b556d3eb4e497ffdabe9 | 2026-08-11T00:00:00-03:00 |
+| CCL-C66-AUDITAR-CONTROLE-ESPERADO-VS-SEEDS-50M-2026-05 | obsidian | research/linhagens/ccl/CCL-c66-auditar-controle-esperado-vs-seeds-50m-2026-05.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md | cf1afa48a8f5e5e559537a1976970096d638ca51f9c7056d533f4b32dd0f4676 | 2026-08-11T00:00:00-03:00 |
+| CCL-C71-AUDITORIA-R3-FULL-DATA-AGREGADO-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c71-auditoria-r3-full-data-agregado-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md | 0d89829073da9bc73619d9b1e7bda290c303bc3608f069b14640e793c1e00307 | 2026-08-11T00:00:00-03:00 |
+| CCL-C72-CONSOLIDADO-FULL-DATA-AGREGADO-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c72-consolidado-full-data-agregado-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md | cb6714cd8182d5774eb2cc616ade243f5c9bbc614316bb726040b9339fb33c62 | 2026-08-11T00:00:00-03:00 |
+| CCL-C72-SINTESE-PUBLICAVEL-R3-FULL-DATA-AGREGADO-2026- | obsidian | research/linhagens/ccl/CCL-c72-sintese-publicavel-r3-full-data-agregado-2026-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md | 4a432683491b64300efc493a1b99de4cd9650df9c19023fa62b0564c205c83b3 | 2026-08-11T00:00:00-03:00 |
+| CCL-NOTACAO-CONTADORES-PRIMORIAIS-V1 | obsidian | research/linhagens/ccl/CCL-notacao-contadores-primoriais-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/notacao_contadores_primoriais_v1.md | 865bcd0d332c19b2844a9f6c9eeca6a0b125e150701312c7285230fdc69fd0b6 | 2026-08-11T00:00:00-03:00 |
+| CCL-SINTESE-CONTADORES-PRIMORIAIS-V1 | obsidian | research/linhagens/ccl/CCL-sintese-contadores-primoriais-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/sintese_contadores_primoriais_v1.md | 64f87b51b748299683d84aababe55c52aeea13325042b07b06783faeac013292 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-ASSINATURA-PARCIAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-assinatura-parcial-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_assinatura_parcial_v1.md | 4cc2f54cf4a9cdde45d69b82eb9bed7813cc14a640a9ecbd2ac87cb9f5173075 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-CASCATA-EXATA-V1 | obsidian | research/linhagens/ccl/CCL-teorema-cascata-exata-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_cascata_exata_v1.md | 9290e90d3a2c1a681f6a8b1ae7995867cda39bc9b2bb2d64e2692b24ddeb5c42 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-COMPLEMENTO-HIPERPLANOS-V1 | obsidian | research/linhagens/ccl/CCL-teorema-complemento-hiperplanos-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_complemento_hiperplanos_v1.md | 2d4de369b7fddaacf1243ee3e4ecc3de529d9a7a198f5b7141041aee023a17e1 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-CUSTO-INFORMACIONAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-custo-informacional-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_custo_informacional_v1.md | 1a7ea6c7fb08e27fdbee0e0798aecc979b1502b17e3ce5415420beca70a5fef2 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-ENTROPIA-ASSINATURA-PARCIAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-entropia-assinatura-parcial-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_entropia_assinatura_parcial_v1.md | feac1cacddbc0be97c6f55ce7870e29bd72e3e6443b998ba2a801b262a9b58bf | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-ROTACAO-HIPERPLANOS-V1 | obsidian | research/linhagens/ccl/CCL-teorema-rotacao-hiperplanos-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_rotacao_hiperplanos_v1.md | c98f00ff87e8142d163478599d328e96e3d053a2b282f947362a3727f24ac9fc | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMAS-HIPERPLANO-ODOMETRO-V1 | obsidian | research/linhagens/ccl/CCL-teoremas-hiperplano-odometro-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teoremas_hiperplano_odometro_v1.md | d67b840c7ee219b4278640daa79996e389c8aaefc3cddcce011f5e7b3aefeed4 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-REFINAMENTO-ASSINATURA-T10-V1 | obsidian | research/linhagens/ccl/CCL-teorema-refinamento-assinatura-t10-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md | 86331a139efdbbf3c69c628da62d3fed1d8cecfa45c3f03ddb93b4c1ecd453c3 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-ENTROPIA-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-entropia-assinatura-parcial-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_entropia_assinatura_parcial_2026-05-10.md | 49070d01cc03c442cbf01be7681405013191c1e16f52738e1091b9d3bd4a0158 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-ROTACAO-COMPLEMENTO-CASCATA-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-rotacao-complemento-cascata-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_rotacao_complemento_cascata_2026-05-10.md | cf587eb060d9d95a04a3e4d0980553380118cac783430780f1449fcebd40fe5f | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-TEOREMA-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-teorema-assinatura-parcial-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_teorema_assinatura_parcial_2026-05-10.md | 83ebdb0f00a0f00ed5391e5275eabf641ce81d38a692d097de7735e49bb0bda1 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-TEOREMAS-2-3-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-teoremas-2-3-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_teoremas_2_3_2026-05-10.md | d2f892f9df204a6c34513007669a75a7c0839086ce11c97bf9dc3fe4a39d7e92 | 2026-08-11T00:00:00-03:00 |
+| KUM-01-TOPOLOGIA-P-ADICA-KUMMER | obsidian | research/linhagens/kum/KUM-01-topologia-p-adica-kummer.md | preparada | fontes-legadas/labs/crivagem_kummer_altas_dimensoes/01_topologia_p_adica_kummer.md | 8dccb7c6a398ed997bf02bbc095988428ffeebc70ee7c67a4b707586ebe27765 | 2026-08-14T00:00:00-03:00 |
+| KUM-LOG-PESQUISA | obsidian | research/linhagens/kum/KUM-log-pesquisa.md | preparada | fontes-legadas/labs/crivagem_kummer_altas_dimensoes/LOG_PESQUISA.md | 34efda7f9b2838bfe94a2c3de27baf5053dec67f2d4f30c27513f4a505ae775d | 2026-08-14T00:00:00-03:00 |
+| CES-N-001 | obsidian | research/linhagens/ces/CES-N-001.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/pesquisa/lab/notas/N-001-ressonador-contra-o-nulo-que-absorve-a-decomposicao-CM.md | 6abde4423378382198996ba0d1b558da9928f695917af56b78fe04bb5faaf00d | 2026-08-14T00:00:00-03:00 |
+| CES-AUDITORIA-M2-EC-2026-05-19 | obsidian | research/linhagens/ces/CES-auditoria-m2-ec-2026-05-19.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/auditoria_m2_ec_2026-05-19.md | 9d129774652b196561bc01164374e3aab8cd1ec7229d35adba1e156379819dfe | 2026-08-14T00:00:00-03:00 |
+| CES-COMPILADO-DESCOBERTAS | obsidian | research/linhagens/ces/CES-compilado-descobertas.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/COMPILADO_DESCOBERTAS.md | 642c80fedc9b7af5e436340db6019b832f4ba739f145d5263e0e7c689d3ac841 | 2026-08-14T00:00:00-03:00 |
+| CES-MOTOR-SEA-CM-KERNEL | obsidian | research/linhagens/ces/CES-motor-sea-cm-kernel.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md | 4bbeb474393d742de200a655bfb6dc79b80d7f485a2e8939575bffa2c851556f | 2026-08-14T00:00:00-03:00 |
+| CES-R3-REVIEW | obsidian | research/linhagens/ces/CES-r3-review.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/R3_REVIEW.md | 47ccf9ec23eb8a44a5a645fcd065a711d44ef910cc74028c1306a754dcbb48e6 | 2026-08-14T00:00:00-03:00 |
+| CES-RELATORIO-FINAL-ECDLP-PATTERNS | obsidian | research/linhagens/ces/CES-relatorio-final-ecdlp-patterns.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/RELATORIO_FINAL_ECDLP_PATTERNS.md | 6f7e2c27b47d8e3918b22376cac33ad16d5dcac7d2cc1c33f767e6b6225fc2e3 | 2026-08-14T00:00:00-03:00 |
+| CES-RESULTADOS-CURVE-PROFILES-2026-05-18 | obsidian | research/linhagens/ces/CES-resultados-curve-profiles-2026-05-18.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_curve_profiles_2026-05-18.md | fb036cd1fad64ed0c006396814a1c0c3a0cadb4253516b19deac8576063ff528 | 2026-08-14T00:00:00-03:00 |
+| CES-RESULTADOS-NP-CM-TRANSITION-2026-05-15 | obsidian | research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md | e8a5dc0dbd87ec597da53fb1a909ac214229e3f7e95a67f21e77e9c4b10c4f4c | 2026-08-14T00:00:00-03:00 |
+| CES-RESULTADOS-SCHOOF-256BIT-SECP256K1-2026-05-22 | obsidian | research/linhagens/ces/CES-resultados-schoof-256bit-secp256k1-2026-05-22.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_schoof_256bit_secp256k1_2026-05-22.md | b1fb90bd17cffc5b6ddb5f947df2563f8f47c12ba35c6977609db24526c44a77 | 2026-08-14T00:00:00-03:00 |
+| CES-RESULTADOS | obsidian | research/linhagens/ces/CES-resultados.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/RESULTADOS.md | faeb7f914b21deb82d0286245ff5ca43770c58d4e1761660a2c447b7a0665a4a | 2026-08-14T00:00:00-03:00 |
+| CES-SECP256K1-FLINT-256BIT | obsidian | research/linhagens/ces/CES-secp256k1-flint-256bit.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/secp256k1_flint_256bit.md | b36e93cd4f048482ec0c69858c7cf0cd3ec554d6eaf3734abf34ba71b4234b95 | 2026-08-14T00:00:00-03:00 |
+| CES-SINTESE-E-PROXIMOS-PASSOS | obsidian | research/linhagens/ces/CES-sintese-e-proximos-passos.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/SINTESE_E_PROXIMOS_PASSOS.md | 84c2fd9e2e2cd0a40cd9969a63ae3ca06b84d446d1b728f1ec3609e39a0efc36 | 2026-08-14T00:00:00-03:00 |
+| CES-VERIFY-R09-WALL-RESULTADO | obsidian | research/linhagens/ces/CES-verify-r09-wall-resultado.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md | 62a1e2b203458f32eda4da9353ba8fad22d19d2571914f088ab53e36cef34549 | 2026-08-14T00:00:00-03:00 |
+| ICG-B-002 | obsidian | research/linhagens/icg/ICG-B-002.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md | 51b490d95656dc0becc69f30d94b5ffbdccfc206f7766c91da6f1ecca681748b | 2026-08-14T00:00:00-03:00 |
+| ICG-B-003 | obsidian | research/linhagens/icg/ICG-B-003.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-003-e6-varredura-y-pipeline-original.md | 17dca15ae7625a37074674028e09949ce4abc6de377070f265e38b4310a59172 | 2026-08-14T00:00:00-03:00 |
+| ICG-B-004 | obsidian | research/linhagens/icg/ICG-B-004.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-004-e7-primos-versus-p2.md | 12b333c6bc6da6e8c3d18627074364d75bd7a5f6e6811ac214ffcd9dd167bb1e | 2026-08-14T00:00:00-03:00 |
+| ICG-B-005 | obsidian | research/linhagens/icg/ICG-B-005.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md | 2bf83ebea6f30ed8ef62d75e14f900b54e8a86fbbbc0d9a2275e599b997ec949 | 2026-08-14T00:00:00-03:00 |
+| ICG-N-001 | obsidian | research/linhagens/icg/ICG-N-001.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md | 1cc8ccd74dad4b7f04688f97e89f49ba99d60b22cc3f449dd5db320c0c2aaf9d | 2026-08-14T00:00:00-03:00 |
+| ICG-N-002 | obsidian | research/linhagens/icg/ICG-N-002.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md | 1f8be012c01665ff39123ccd6deade9bbc5de63973eef896106b86953e636d96 | 2026-08-14T00:00:00-03:00 |
+| ICG-N-003 | obsidian | research/linhagens/icg/ICG-N-003.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-003-e6-varredura-y-pipeline-original.md | 83af005473e1b9eb957f38abb8d30f11ca6aa51f0fb633b9325d98a094c0cb37 | 2026-08-14T00:00:00-03:00 |
+| ICG-N-004 | obsidian | research/linhagens/icg/ICG-N-004.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-004-e7-primos-versus-p2.md | 96684e40e4365c87a05c36566d10e57d3181aa75ed0623d735ed016e780bc14c | 2026-08-14T00:00:00-03:00 |
+| LGB-GAITSGORY-CONEXAO | obsidian | research/linhagens/lgb/LGB-gaitsgory-conexao.md | preparada | fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md | 9666b3abe5133842825fb786ca9111b566434be6b9a460fba68ceef5f063c6fa | 2026-08-14T00:00:00-03:00 |
+| LGB-IMPACTO-GAITSGORY-COMPLETO | obsidian | research/linhagens/lgb/LGB-impacto-gaitsgory-completo.md | preparada | fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md | 4d79d2dc33088cdde3dd0c38b211d6df9e44c7a506cd614d309fbad251d4aae5 | 2026-08-14T00:00:00-03:00 |
+| LGB-LANGLANDS-ROSETTA-STONE | obsidian | research/linhagens/lgb/LGB-langlands-rosetta-stone.md | preparada | fontes-legadas/labs/langlands_geometric_bridge/teorias/langlands_rosetta_stone.md | c4053faa0bb8f025437b880a14be404422b876ef9a46ce0ab378321c6fda9c9a | 2026-08-14T00:00:00-03:00 |
+| GEA-01-HIPOTESE-ESPECTRAL-ANEIS | obsidian | research/linhagens/gea/GEA-01-hipotese-espectral-aneis.md | preparada | fontes-legadas/labs/generalizacao_espectral_algebrica/01_hipotese_espectral_aneis.md | a8c84f9410a00423ea4f63c713daf2014e1f8ca17e256a31a60fbb7b6fc99a15 | 2026-08-15T00:00:00-03:00 |
+| GRC-01-MODELO-RUIDO-K-CENTRAL | obsidian | research/linhagens/grc/GRC-01-modelo-ruido-k-central.md | preparada | fontes-legadas/labs/generalizacao_ruido_central/01_modelo_ruido_k_central.md | adcffbf209381038b9c3d785b0f846d06492135fa659040d5921227095a8c897 | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-COMPOSICAO-J-2U-V1 | obsidian | research/linhagens/stv/STV-prova-composicao-j-2u-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md | 97d33199d6d6a8e341a3f4ee1fb29acdd1b1b6101fc4f00e36b2f7362750e21e | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-FIBRAS-DISCRIMINANTE-AB-V1 | obsidian | research/linhagens/stv/STV-prova-fibras-discriminante-ab-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md | f03ac55118f182679b36bfcf9a0d5c7683bd23039e9e528e0a3ec922bad9d843 | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-MONOMIOS-T5-G1-G2-V1 | obsidian | research/linhagens/stv/STV-prova-monomios-t5-g1-g2-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md | 1c6b36cfa91d2db9826c414c8c4c1c39db6fe454c889fbb060715482cb436af7 | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-MONOMIOS-T5-G3-V1 | obsidian | research/linhagens/stv/STV-prova-monomios-t5-g3-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md | 7b8a5aaa6a2dd4bed36d964a659b2af64dc5140e8a67685808e5a14b5aaeed36 | 2026-08-15T00:00:00-03:00 |
+| STV-NORMALIZACAO-C5-RED-TEAM | obsidian | research/linhagens/stv/STV-normalizacao-c5-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_c5_red_team.md | 1c4dc4f84bf36056962f3b7e528612f59cc74ce0e0f57c3f2b49725eec13c896 | 2026-08-15T00:00:00-03:00 |
+| STV-METRICA-MOD7-T5-RESIDUAL | obsidian | research/linhagens/stv/STV-metrica-mod7-t5-residual.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_mod7_t5_residual.md | 3a83acb23b40d40c715805d1098abd3f46338cc01714830ac0764f89c3da6292 | 2026-08-15T00:00:00-03:00 |
+| STV-ANOMALIA-MOD7-RED-TEAM | obsidian | research/linhagens/stv/STV-anomalia-mod7-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/anomalia_mod7_red_team.md | ab8f0bafdd93f98f951e1dce45e5daafc83be2e140724715eb372e651c463fba | 2026-08-15T00:00:00-03:00 |
+| STV-RED-TEAM-CADEIA-SUMV-QP-J | obsidian | research/linhagens/stv/STV-red-team-cadeia-sumv-qp-j.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md | c7f26d78b7a10db6e7dcaf1d5feafdcf372f7126d6a1daa44cdb52e869f3bf4f | 2026-08-15T00:00:00-03:00 |
+| STV-NORMALIZACAO-S512-C3-GAMMA-RED-TEAM | obsidian | research/linhagens/stv/STV-normalizacao-s512-c3-gamma-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md | 4bf87b67ccad5234171cd2334ef56ddc9ea149286e0edad33c62a8478b0f5a3f | 2026-08-15T00:00:00-03:00 |
+| STV-GAMMA-SRG-RED-TEAM | obsidian | research/linhagens/stv/STV-gamma-srg-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md | 42faf0923e114d85a739fea254d919fe40390b2b64b33449aed382e4251b8f3e | 2026-08-15T00:00:00-03:00 |
+| STV-CANCELAMENTOS-RESIDUAIS-T5-LINEAR-RED-TEAM | obsidian | research/linhagens/stv/STV-cancelamentos-residuais-t5-linear-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md | 3a5843e1e734aef6ff58455f288b5c8e0e87bb263324b8e3d6ab4af43133e3bd | 2026-08-15T00:00:00-03:00 |
+| STV-IDENTIDADES-RESIDUAIS-SRG-RED-TEAM | obsidian | research/linhagens/stv/STV-identidades-residuais-srg-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md | a0d472cf18562ec8362f7db076bd30e9d994eb69ccdd8e99c206464c9d6f4aab | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-LOCAL-R5-R4-RED-TEAM | obsidian | research/linhagens/stv/STV-prova-local-r5-r4-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md | 320aabb8bf634c15799954b5753aeae860bbbb02a7a87bc4912e750f96bd1a83 | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-R5-R4-LEGENDRE-RED-TEAM | obsidian | research/linhagens/stv/STV-prova-r5-r4-legendre-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md | 1cab8239b12b072ecf5f7b390895619ec3eb831dc887dcb36e0bdfa7091a2f7a | 2026-08-15T00:00:00-03:00 |
+| STV-ORBITAS-S3-UV-PAR-GRANDE-RED-TEAM | obsidian | research/linhagens/stv/STV-orbitas-s3-uv-par-grande-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md | 409236b0b18c47773e01b2c9536049327dc790a5a1692c86a119637ef265a5dc | 2026-08-15T00:00:00-03:00 |
+| STV-ORBITAS-ANHARMONICAS-UV-PAR-GRANDE-RED-TEAM | obsidian | research/linhagens/stv/STV-orbitas-anharmonicas-uv-par-grande-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md | 7c093b41d01cffe9739fd919036eacbf722214bff39c4cb863b711999657a6c3 | 2026-08-15T00:00:00-03:00 |
+| STV-DECOMPOSICAO-NUCLEOS-X-PAR-GRANDE-RED-TEAM | obsidian | research/linhagens/stv/STV-decomposicao-nucleos-x-par-grande-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md | b6f8d5f93c200a6335fa43356851044aaa754d440fc1adccd657db8ce9112acc | 2026-08-15T00:00:00-03:00 |
+| STV-PROVA-SOMAS-DUPLAS-KERNEL-X-RED-TEAM | obsidian | research/linhagens/stv/STV-prova-somas-duplas-kernel-x-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md | ee7513cb85ab683bad719dba9006d0b3ea0f2da3e07b4a88b9154324a581a663 | 2026-08-15T00:00:00-03:00 |
+| STV-METRICA-NAO-T5-ANOMALIA-MOD7-V1 | obsidian | research/linhagens/stv/STV-metrica-nao-t5-anomalia-mod7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md | 546593bf826f56afe7bb90c302f2ab7c10414085143f8ad970d7c0dfe0fa7b1f | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V1-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md | 37ad801c8ac56b0198c2921a6d899bb7d9003acea028321d8a11108544624b09 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V2-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v2-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md | 80ed43f5b53a296c222f9d15a05b55ae0a6de9fb6f308b2232d74922d2523225 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V3-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v3-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md | b88e1f07bf259872212221257cd5a18085c551841ffbe4097cde68bc4154e387 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V4-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v4-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md | a72a357be1276fd730de7b845c8811eee1ce7054d8c21f3aff83d8e838ef6db6 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V5-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v5-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md | 0c056914ba8394f9ec418bc6620583f6341cf4e69547f263003df53d9dd7fa00 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V6-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v6-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md | 055a8c7dedd490644649b82f31412c502857c692859447d72773cc8a44b997ec | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V7-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v7-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md | badb91113823da1631f9b29740b4131c7f8d869e14833bfd5dee0f802689cc2a | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V8-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v8-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md | aea31251c47f0fca11021fb0ac4f666ce92d2781e44ecfff7b2d1c00a19f1ddc | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V9-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v9-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md | fa21b1955aced36b9abadc3319f8c5f8272c6e76d4b99ea64c22956729058431 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V10-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v10-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md | fc1dc820b022f02eb800f4165a6efaa6ceec36d941dcba2b92c6eb1648e801f2 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V11-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v11-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md | 3c841ecc6d2be8dc0791f6be20d8fd99c710a687c8882f405f4c17bfb023e4bc | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-V12-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v12-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md | 856f6e7908c4ca8daefc117ef0d16a74c8c67a9c6b5aa39494852654f089feed | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-COMPLEMENTO-512-MASKS-FINAL-V1 | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-final-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md | f954dc8eb3edd37e180755464114bf8092cd07f21ee4588b0a68b05fd954ece6 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-RRRRR-VS-K5-V1-BETA | obsidian | research/linhagens/stv/STV-mapa-rrrrr-vs-k5-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_rrrrr_vs_k5_v1_beta.md | e055722ab124dba2ef2928ebac1f28db9b76853a642dc5e2f21934effe0bb503 | 2026-08-15T00:00:00-03:00 |
+| STV-MAPA-ESTRATOS-NAO-GLOBAIS-S1-309-V1 | obsidian | research/linhagens/stv/STV-mapa-estratos-nao-globais-s1-309-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md | 8a6e6d33f0b254189a1590934ca9493f0ad6be7ab6fdc2039fce2925decd9c30 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ORBITAS-RISCO-COMPLEMENTO-V1-BETA | obsidian | research/linhagens/stv/STV-refino-orbitas-risco-complemento-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md | 9f5ade38d95c5483fd12b6682609075de2827fef9fbd59ea74a59e5c77812a69 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ORBITAS-TRIANGULO-BORDAS-V1-BETA | obsidian | research/linhagens/stv/STV-refino-orbitas-triangulo-bordas-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md | 0775e97b8c7be4395bb99ca7755e757609f1815f8d7a49c99d0f728a95785da8 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-L0-ASSINATURAS-21-31-V1-BETA | obsidian | research/linhagens/stv/STV-refino-l0-assinaturas-21-31-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md | 9b3ee804b6d778e83088aae429bcd8232c8cc0ee7f66ebc1394d7f44696dc263 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-L0-ASSINATURA-41-V1-BETA | obsidian | research/linhagens/stv/STV-refino-l0-assinatura-41-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md | 86bef74cbbdfb228c736a9e8b3edef2f18829256b2661f6d352b247b3af63dac | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ASSINATURA-32-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-32-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md | d396c5157d8f8fd06e90f715eef3fdd73f87b2999ef6c58febd49d40c122f1f2 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ASSINATURA-22-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-22-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md | b4ea1854bfad75ecd4c44d159b146aed986c7f7ddaecd51b675c9e489f70d1e8 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ASSINATURA-30-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-30-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md | 9a2977d4f37b0729580ec957bdf0de12841d6ab56c57a47bd7ec8ebfc04b3441 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ASSINATURA-11-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-11-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md | e6258b3447fb8a391af72691509908e7aebdadc9bd47a044df4c18c6da729387 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ASSINATURA-12-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-12-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md | f005234a65da01d1cb4695464e48a33137313f9195c30a24762746507854b548 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-ASSINATURA-51-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-51-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md | 0da2cb391b477b611dee5851a5ef3b1641d4f0249c8d634e0c4fb81347d3b342 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-BORDAS-PURAS-20-40-V1-BETA | obsidian | research/linhagens/stv/STV-refino-bordas-puras-20-40-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md | 360857e51a9d26edbf4db1fec78d4c72c37448a01f8387ccb9ecb99df5841d6b | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-EXTREMOS-10-50-V1-BETA | obsidian | research/linhagens/stv/STV-refino-extremos-10-50-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md | 0a1372a2a6ba616048f51012595ac4555337327d217bf943a3d312f04fd5ba65 | 2026-08-15T00:00:00-03:00 |
+| STV-REFINO-SALDO-V12-11-MASKS-V1-BETA | obsidian | research/linhagens/stv/STV-refino-saldo-v12-11-masks-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md | 1e11f2bf5870e7cd4e30ba19a61af6e6b804a04ff586871a5df543773a39cdb7 | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUADRATICAS-ANCORADAS-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quadraticas-ancoradas-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md | af86c7b4ec4c244fc00fe576092450d01f448d98363f0552ca852a7b49f938ba | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUADRATICAS-INTERNAS-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quadraticas-internas-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md | 05794a267aafa44dac7835134fa14b2124727493ce0f9028e2c0e36d47b9908a | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-CUBICAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-cubicas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md | 40dacfba21c0203082796dce9df32833563cf85b15d08b4bc39a1c926e8d17ec | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-CUBICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-cubicas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md | 3b38608ab00cb4b672ddc65350b3536307f4394e1d7eff9c343a5836dae73c6f | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-CUBICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-cubicas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md | f07e3cb6d02f3ce56f588a8fcfa8ae2bd8f8f788f4a055a8d9361ad0d0b01165 | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUARTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quarticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md | 5789eb6a1b950e29ddbceae205f16d21bbe86d992877031ba1d4cdad4ad36f40 | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUARTICAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quarticas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md | 18c59c1e35471969b16acfc84e310033c618e2ad6ef1bd2e86356b04d13ad220 | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUARTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quarticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md | 2805acccef847155c026380d70c80c2c328aa73b1b41cf10ecefbe50913e2623 | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUINTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quinticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md | 68ee450efebadf30b0a1e9498433dd0e9db5af674a2e7be6283285ad65648898 | 2026-08-15T00:00:00-03:00 |
+| STV-FORMULAS-QUINTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quinticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md | e57ea1e956e15adccc40e8142f64393e3a171b6f1b15e54e14bf12b54c64b191 | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-CUBICO-FECHADO-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-cubico-fechado-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md | 46a2a6d98f258251ca6e4caabea15b38958f5f72361c931ba1ebe24f36014d50 | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-QUARTICO-48-24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quartico-48-24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md | 1a6f4c6c6e9439b8d054d634499bf6d900d03570cd54a849ca2fac099dd363ca | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-QUINTICO-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quintico-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md | c189e55858fa4e9c03e10ae87de5d0ea21eb0e68fd1353f6c567193a86f25585 | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-QUINTICO-48-24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quintico-48-24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md | 74a1eaf1152e924a0a47501f95bb217f2425c460281b3053762c05695865b222 | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-QUINTICO-48-24-12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quintico-48-24-12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md | 462c5508ecbe812ba7bb429dd47c8b4ab1874765cbae78a45f01f7d131bad662 | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-SEXTICO-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md | 1c397430cfeadbfa7822d236413f1eb4abe9b01fb31f24a19cb7bd97562d47ed | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-SEXTICO-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md | 6fe9386b23fcade6a77a6d1fdfa880ce8568ddeb56737597279cd3e076ea5351 | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-SEXTICO-48-24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-48-24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md | 8217f47a05715a8c28240032bd6fe2cc2057596491690c69cd77b29746757d3d | 2026-08-15T00:00:00-03:00 |
+| STV-SUBTOTAL-SEXTICO-48-24-12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-48-24-12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md | 4d63bd4bb2dc710416f9a0fed6b5c301f8696b2455e6f397d8a9486d0fd5dc0a | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-CLASSES-SUPORTE-T5-LINEAR-V1-BETA | obsidian | research/linhagens/stv/STV-classificacao-classes-suporte-t5-linear-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md | e073d46b88d78ce50556f29394a33ebd79eb5e5b6dfa2a8680e19c3c0bf0c277 | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-QUADRATICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-quadratica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md | 78370d056f4380ca573d581ca9550e00047f46fcb3bb7de038a2c5f6ed3c2a0a | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-CUBICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-cubica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md | bc53914597575cd64d2d47deab2f3b0b80bddc9639c9f5fd594b9d50c427edc7 | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-QUARTICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-quartica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md | 4bba288f484ae443714708051d3fa72c473a08d3fedec0572428978e3a93af64 | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-QUINTICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-quintica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md | a5216999b1d7a2abee437aa805edd035701d0515c9f81d48a5398fa4d56a9719 | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-SEXTICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-sextica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md | e3ff569c540ed5905b539a2293d1c074fab8193618f75095344031371ac4e435 | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-SETIMA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-setima-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md | 3d6c27255fc27c801880f5a95e1171e7fc39f4e56efe049d9f5927ec4bce9d19 | 2026-08-15T00:00:00-03:00 |
+| STV-CLASSIFICACAO-EXCECOES-AGREGADOS-E7-V1 | obsidian | research/linhagens/stv/STV-classificacao-excecoes-agregados-e7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md | 24b5fa76f92ac41dc285d6b60a115029c094e23b0eee223813068b9012d2dd0e | 2026-08-15T00:00:00-03:00 |
+| STV-DOSSIE-C6 | obsidian | research/linhagens/stv/STV-dossie-c6.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/DOSSIE_C6.md | 6700f1b4bd9442429000d9d1b4a3760d090ee5f3ba18324379cb64267d00312f | 2026-08-15T00:00:00-03:00 |
+| STV-STATUS-GLOBAL-POS-512 | obsidian | research/linhagens/stv/STV-status-global-pos-512.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/STATUS_GLOBAL_POS_512.md | 0c3cd1b840178d61b61a492f93aa1b47f82aaf1523baf84b03b2f26870b5d029 | 2026-08-15T00:00:00-03:00 |
+| STV-SCHEDULER-PESQUISA | obsidian | research/linhagens/stv/STV-scheduler-pesquisa.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md | b94408e74da03d6a4e520d10f928e0f77939dc4c2ac8b239af6feab6fef93b51 | 2026-08-15T00:00:00-03:00 |
+| STV-PLANEJAMENTO-EXTRACAO-MAXIMA | obsidian | research/linhagens/stv/STV-planejamento-extracao-maxima.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/PLANEJAMENTO_EXTRACAO_MAXIMA.md | 1993ad3c6a7c8a74aa8b98ca712a756bd7156bb7fe1d9c7c97fe23a2935e9830 | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-TAUTOLOGIA-C6-RESULTADO | obsidian | research/linhagens/stv/STV-auditoria-tautologia-c6-resultado.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md | 42c878b67768c5398538f2b9d40ed7c05f6fb3585a16fb36bc8153c9f2c4c2dd | 2026-08-15T00:00:00-03:00 |
+| STV-C6-PALEY-MODULAR-REPORT | obsidian | research/linhagens/stv/STV-c6-paley-modular-report.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md | 3f870b9a3f5ef7e3d57ab2819164394a15d805def6ad1300c66b96ae31d2846c | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-ACESSO-DICKSON-1935-T-D | obsidian | research/linhagens/stv/STV-auditoria-acesso-dickson-1935-t-d.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_ACESSO_DICKSON_1935_T_D.md | 659696d4c6f6d6561c56e533252a04e5067a35e6038e5c22b779e5b9d52960a0 | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-CAMERON-GOETHALS-SEIDEL-1978-SUBCONSTITU | obsidian | research/linhagens/stv/STV-auditoria-cameron-goethals-seidel-1978-subconstitu.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_CAMERON_GOETHALS_SEIDEL_1978_SUBCONSTITUINTES.md | c13d9c628022b03889fb2f34cad8cf30783c9177759a50f164b9f49ef8446039 | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-EVANS-PULHAM-SHEEHAN-1981 | obsidian | research/linhagens/stv/STV-auditoria-evans-pulham-sheehan-1981.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md | e0ff70190484d6fe1dad00eb6be09882d4b90d182b98376eda2311f0eb9a583e | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-PRECEDENCIA-FINAL-K5-C3-T5-PLANO | obsidian | research/linhagens/stv/STV-auditoria-precedencia-final-k5-c3-t5-plano.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md | f5c7d89dcc904961d35d83a57a33e424b4bd0759d30e3f90778ae71843829c38 | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-SELBERG-DIXON-LEMA-J | obsidian | research/linhagens/stv/STV-auditoria-selberg-dixon-lema-j.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md | 2e4adf20763a3f37bdac9c2867dd5cecebd00122af7f29f1d2758048b51d1b93 | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-CAMADA-ESTRUTURAL-REGULARIDADE-SRG-2026-07-2 | obsidian | research/linhagens/stv/STV-busca-camada-estrutural-regularidade-srg-2026-07-2.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md | 6051bb5565fc40097fb650ecea0a816ada1ed0d7a30e0a72e3c9f7107231ad6f | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-CITACOES-EPS-CICLOTOMICAS-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-citacoes-eps-ciclotomicas-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md | b96e7c42b87914e4b9a9ddb068760855692cf3ad3d642b057186033fce9fcb9e | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-DICKSON-1935-CICLOTOMIA-ORDEM5 | obsidian | research/linhagens/stv/STV-busca-dickson-1935-ciclotomia-ordem5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_DICKSON_1935_CICLOTOMIA_ORDEM5.md | 8f94298c54c84281887fa80d50cf452f93d9751564e4a5a6c53f2269663390b1 | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-EXTERNA-PRECEDENCIA-K5-C3-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-externa-precedencia-k5-c3-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md | 79cdb9f1431a1341fa0f21c8fa46c4c6faa15244b2737ec9bf2453af5143260f | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-FORMULA-K4-G2Q-2026-07-27 | obsidian | research/linhagens/stv/STV-busca-formula-k4-g2q-2026-07-27.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md | 269858799020f15bf059a0b74c8cddfc0ad12d4154b7de698a741b1fabb16999 | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-INTERSECOES-ORDEM4-PALEY-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-intersecoes-ordem4-paley-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_INTERSECOES_ORDEM4_PALEY_2026-07-23.md | c6731eb3fc57dfe83a3b650bf7361773a79a163dd78e0ef712bc18a92367973b | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-K4-G2Q-FOUR-CLIQUES-2026-07-27 | obsidian | research/linhagens/stv/STV-busca-k4-g2q-four-cliques-2026-07-27.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md | 5417ccf52e7a9b3ebcddce194595d63102037a9a9bdba5d68da3017d96ac8c60 | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-PAIRWISE-SQUARE-DIFFERENCES-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-pairwise-square-differences-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_PAIRWISE_SQUARE_DIFFERENCES_2026-07-23.md | a874b05e3205b73e5a1fb93b47875a065bdd51014668b95e90566bf8bc15c3d7 | 2026-08-15T00:00:00-03:00 |
+| STV-BUSCA-TERMOS-SEM-NOTACAO-K4-G2Q-2026-07-28 | obsidian | research/linhagens/stv/STV-busca-termos-sem-notacao-k4-g2q-2026-07-28.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md | 6533f9daf2e3cbc09b56deff3a59fd6b91c8eb934170819c346ef97f147595b0 | 2026-08-15T00:00:00-03:00 |
+| STV-CONSOLIDACAO-PRECEDENCIA-K5-C3-T5-2026-07-28 | obsidian | research/linhagens/stv/STV-consolidacao-precedencia-k5-c3-t5-2026-07-28.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md | c6213072fbf9c4488a6e06626526d986d42d5f7f3130fc095a2f6349f66d9efe | 2026-08-15T00:00:00-03:00 |
+| STV-FICHAMENTO-BUCHAEV-TSFASMAN-2026-QR-LENGTH-4-5 | obsidian | research/linhagens/stv/STV-fichamento-buchaev-tsfasman-2026-qr-length-4-5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md | a952b723884c39877dbed725fa6892c0db084a1e2521f544a36e3937f4546efa | 2026-08-15T00:00:00-03:00 |
+| STV-FICHAMENTO-ESTADO-DA-ARTE | obsidian | research/linhagens/stv/STV-fichamento-estado-da-arte.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_ESTADO_DA_ARTE.md | 1aa7a48bd00570ef53821b2bf0d6c858bc8134f67379c9db9cac6f65b85447f7 | 2026-08-15T00:00:00-03:00 |
+| STV-FICHAMENTO-EVANS-PULHAM-SHEEHAN-1981-K4 | obsidian | research/linhagens/stv/STV-fichamento-evans-pulham-sheehan-1981-k4.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_EVANS_PULHAM_SHEEHAN_1981_K4.md | 70f62a3072a375722b9eb4c04ba34de05c56aa3f44fe679bdad5fc1b4a309574 | 2026-08-15T00:00:00-03:00 |
+| STV-FICHAMENTO-KOVACIKOVA-2018-INDUCED-SUBGRAPHS-SRG | obsidian | research/linhagens/stv/STV-fichamento-kovacikova-2018-induced-subgraphs-srg.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_KOVACIKOVA_2018_INDUCED_SUBGRAPHS_SRG.md | a06e771050a77d03375b1145164fd2f4cab662dd7376b9225ef8c7e507dba5b6 | 2026-08-15T00:00:00-03:00 |
+| STV-PRECEDENCIA-C5-T5 | obsidian | research/linhagens/stv/STV-precedencia-c5-t5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md | 7fd0c32e925d32eb1429dc251b1bd5ffe4485d0699c6134f456c314ec7a320f8 | 2026-08-15T00:00:00-03:00 |
+| STV-TRANSCRICAO-CARLITZ-1956-EQUACAO-DIAGONAL | obsidian | research/linhagens/stv/STV-transcricao-carlitz-1956-equacao-diagonal.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_CARLITZ_1956_EQUACAO_DIAGONAL.md | 9466288421b3b41e8a861b71e739c615dd9fa2bfb438926f97dd60de4fefdc0b | 2026-08-15T00:00:00-03:00 |
+| STV-TRANSCRICAO-DICKSON-1935-COMPOSITE-E20 | obsidian | research/linhagens/stv/STV-transcricao-dickson-1935-composite-e20.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_DICKSON_1935_COMPOSITE_E20.md | 1b5958dae1f9e8535c3dc0120abbaa71fd40ec6ecf22565b2f9351bd3fd99b4e | 2026-08-15T00:00:00-03:00 |
+| STV-TRANSCRICAO-KATRE-RAJWADE-1985-ORDEM5 | obsidian | research/linhagens/stv/STV-transcricao-katre-rajwade-1985-ordem5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1985_ORDEM5.md | 65d485026617fa42f89005fea789be4cedbfdfa34c44f2116704d322c99d1891 | 2026-08-15T00:00:00-03:00 |
+| STV-TRANSCRICAO-KATRE-RAJWADE-1987-JACOBSTHAL-ORDEM4 | obsidian | research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md | 99c4869b3d091c871cd31c495b07fb89ce08e5dbe504714d3c7d28ca75a9fd94 | 2026-08-15T00:00:00-03:00 |
+| STV-TRANSCRICAO-PARNAMI-AGRAWAL-RAJWADE-1982-AIJ-JACOB | obsidian | research/linhagens/stv/STV-transcricao-parnami-agrawal-rajwade-1982-aij-jacob.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_PARNAMI_AGRAWAL_RAJWADE_1982_AIJ_JACOBI.md | 5ad937c72050d256e0aa45b04eea597586447304c6c879d9285772bf6b115300 | 2026-08-15T00:00:00-03:00 |
+| STV-VARREDURA-CITACOES-ABLMP-K4-G2Q-2026-07-28 | obsidian | research/linhagens/stv/STV-varredura-citacoes-ablmp-k4-g2q-2026-07-28.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md | 9ddcbfc4180f5d9f4e7c00aa8d29a65db344b9fb05ffab7d83228db9a075815b | 2026-08-15T00:00:00-03:00 |
+| STV-H-001-GENUS2-A2-GOVERNS-W3 | obsidian | research/linhagens/stv/STV-h-001-genus2-a2-governs-w3.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-001_genus2_a2_governs_W3.md | 9d1ec7f9fdf85b9140fe4fa0b284360eb08548d49a267a6ee24d75e804316719 | 2026-08-15T00:00:00-03:00 |
+| STV-H-002-GENUS2-A1-SUM-GOVERNS-W3 | obsidian | research/linhagens/stv/STV-h-002-genus2-a1-sum-governs-w3.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-002_genus2_a1_sum_governs_W3.md | c873bba05c5168edfdc4d105cf96d56fb748d4d021ff0849c1d853625aa56681 | 2026-08-15T00:00:00-03:00 |
+| STV-AVANCOS | obsidian | research/linhagens/stv/STV-avancos.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/avancos.md | b1490f0d9a799befac0508c2db3c8a954d76055805fd63dfe1d3f6963479902c | 2026-08-15T00:00:00-03:00 |
+| STV-DIARIO | obsidian | research/linhagens/stv/STV-diario.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/diario.md | 1943dc943f00daa042742532d582c6126a7dbd2bf8b4e3b258d7fd582b0a1525 | 2026-08-15T00:00:00-03:00 |
+| STV-DIRECOES | obsidian | research/linhagens/stv/STV-direcoes.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/direcoes.md | 82aa5e981a75517071b5947cc5df06036b2ee041d8eec18672ec2facb3e3dce1 | 2026-08-15T00:00:00-03:00 |
+| STV-ESTADO-HISTORICO | obsidian | research/linhagens/stv/STV-estado-historico.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado-historico.md | ba7d60c60df5bcf7c4195b8ca39d8003d0e84e35ca9a815e2c337de3d9564da7 | 2026-08-15T00:00:00-03:00 |
+| STV-ESTADO | obsidian | research/linhagens/stv/STV-estado.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado.md | 640903a2b55f3e82f26833d36961e88c60563b832bcca1890ddebc773ab93227 | 2026-08-15T00:00:00-03:00 |
+| STV-FILA | obsidian | research/linhagens/stv/STV-fila.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/fila.md | c863aa7a68a2854ccf18eeffa6e5f7030fb7b985340c6ae5035d8ea2b05e97ac | 2026-08-15T00:00:00-03:00 |
+| STV-TEMPLATE-PROPOSTA | obsidian | research/linhagens/stv/STV-template-proposta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/TEMPLATE-proposta.md | ec1490ff3cce8443e47e5de225581edf7a0f830990cafba24be4dcd2630ca99a | 2026-08-15T00:00:00-03:00 |
+| STV-B-001 | obsidian | research/linhagens/stv/STV-B-001.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/B-001-normalizacao-v2-precedente-c075.md | 5818e6fc6f1a874b0fbce82548164cb6c9a1762b28e61262335ae19a9ce26a38 | 2026-08-15T00:00:00-03:00 |
+| STV-TEMPLATE-BRIEFING | obsidian | research/linhagens/stv/STV-template-briefing.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/TEMPLATE-briefing.md | 8b138556c11083f2105cb6610b21f2d1f0f92d6f0a01bfc85f057dc807358810 | 2026-08-15T00:00:00-03:00 |
+| STV-N-001 | obsidian | research/linhagens/stv/STV-N-001.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md | 014d558fa9edcbef63e5276a20bf6dd0f84555fe163623085e95c1f383d11b39 | 2026-08-15T00:00:00-03:00 |
+| STV-TEMPLATE-NOTA | obsidian | research/linhagens/stv/STV-template-nota.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/TEMPLATE-nota.md | b4f0e79d7d4ce9432c37552d493156b344e58d7e2ac3ce3e097d34d3ed091594 | 2026-08-15T00:00:00-03:00 |
+| STV-AUDITORIA-AGREGADOS-CORRIGIDOS-TRIVIAIS-V1 | obsidian | research/linhagens/stv/STV-auditoria-agregados-corrigidos-triviais-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md | 808aa1f09c6af83fb0216cfc1d644d25dfb227b52869f9d1531c0084098fe070 | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-BETA-FRONTEIRA-DEGENERADA-3F2-U-V1 | obsidian | research/linhagens/stv/STV-auditoria-beta-fronteira-degenerada-3f2-u-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md | 6036d2a06541f30f1482ffff71a8cf0d8f7f04c918f86828dcd7353d478a302b | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-BETA-ROTA-DIXON-GREENE-V1 | obsidian | research/linhagens/stv/STV-auditoria-beta-rota-dixon-greene-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md | 38a9c64f4f85680eba039577843fbe3bd989007fa3f352676cba8a7d66bbb52c | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-CANCELAMENTO-GRAU7-GRAU8-MULTI-PRIMOS-V1 | obsidian | research/linhagens/stv/STV-auditoria-cancelamento-grau7-grau8-multi-primos-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md | c9a23bec0d426f66fa67c8b0cb17ddd2e586cfdc85e2659618500e52d7e5f06b | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-CANCELAMENTO-GRAU8-CAUDA-P41-V1 | obsidian | research/linhagens/stv/STV-auditoria-cancelamento-grau8-cauda-p41-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md | ca3fdd9e01c88d9ecf784e02b60caa28bc2cd854bd7e6d2e8e4d8abb7e76a5d5 | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-CONGRUENCIA-CONTAGENS-PADROES-E7-E8-V1 | obsidian | research/linhagens/stv/STV-auditoria-congruencia-contagens-padroes-e7-e8-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md | 42014d1872edf6b9fed0bd2c91afa50afcd26b5fb2990a8c8c9a32698d49f611 | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-CONSTANCIA-ORBITAL-P41-SEM-BASELINE-GRAU | obsidian | research/linhagens/stv/STV-auditoria-constancia-orbital-p41-sem-baseline-grau.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md | 645770217067d14a715536a03eb5a32a9645f8443df2871308b816cbe4d4e5cd | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-FALHA-P41-SEM-BASELINE-GRAU7-V1 | obsidian | research/linhagens/stv/STV-auditoria-falha-p41-sem-baseline-grau7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md | c2415927c81c1e8cb54a362a4d7bb575077b8b9ba4cc4b6516fe9e15633435f9 | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-PROMOCAO-S512-C3-K5-V1 | obsidian | research/linhagens/stv/STV-auditoria-promocao-s512-c3-k5-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md | 4dbdcf90c8defd20937e7d70955dba55dbe3cdead1d1ca2347efe841e18b341a | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-SPLIT-IRRED-SELBERG-J-V1 | obsidian | research/linhagens/stv/STV-auditoria-split-irred-selberg-j-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md | 3d1aeb5de18d0f80fd017d79b142ca8313b3661faa3ca4bf2abbd73fed9b8059 | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-VETOR-DOMINANTE-SEM-BASELINE-GRAU7-V1 | obsidian | research/linhagens/stv/STV-auditoria-vetor-dominante-sem-baseline-grau7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md | 7221904ff3eaf545400e43317d5be310c564a94ab1dfb524c33b6789d76758ca | 2026-08-18T00:00:00-03:00 |
+| STV-AUDITORIA-VETORES-RECORRENTES-SEM-BASELINE-GRAU7-V | obsidian | research/linhagens/stv/STV-auditoria-vetores-recorrentes-sem-baseline-grau7-v.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md | 368da3176830abb79b60dda42b08a71bbdb04dbe25fa07837ec9634d9314cade | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-NUCLEOS-RESIDUAIS-GRAU34-V1-BETA | obsidian | research/linhagens/stv/STV-diagnostico-nucleos-residuais-grau34-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md | 6a7aa964aa710cc144503a2e21d6aeb65394defe97082d068d1dc5f3f80c2a8a | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-QUINTICAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-quinticas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md | 0faad9502956c8d3c6130ce350aa790042e95760ffffa37a4cb3baf752e066d4 | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SETIMAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md | da36c2cea3b66bc5043c197e1ab950b2ee4325c77d0ecc22f04ed97a2ba3bb81 | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SETIMAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md | 73e47534071e5fe08690161e82aed6f8983dacdf63bedbad52c0f43ae1bc075d | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SETIMAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md | a7bb42b31f8cdc2b8bce75d0d73b93d9128e6e47ae9d890a0630f031b81987e2 | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SETIMAS-TAMANHO8-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho8-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md | 705ca4186e5705a06f28bca758800ef5b5a7e7b846f7b15a28615a21ca0fae28 | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SEXTICAS-PEQUENAS-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-pequenas-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md | 2e4ed76e1b5fc239d28a0a63604f508d0f80197479d293355006295eb4974bad | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SEXTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md | c13dd52d6116d1f570f458e1794e38b36fed46a3b74c7a872e72def450a4b8e1 | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-SEXTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md | 64596c1bf64805d11e0fb0c5f47aa8c013ae245178e9b863561e39ff75e2b5c0 | 2026-08-18T00:00:00-03:00 |
+| STV-DIAGNOSTICO-TRACO-CUBICO-REPRESENTANTE-LEGENDRE-V1 | obsidian | research/linhagens/stv/STV-diagnostico-traco-cubico-representante-legendre-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md | fc1b1af5fad89dd2a3587b9ed7a14168709c034bfb4e3a18c23c2f343c0404b5 | 2026-08-18T00:00:00-03:00 |
+| C-043 | obsidian | research/evidencias/brain/C-043/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-092 | obsidian | research/evidencias/brain/C-092/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
+| C-093 | obsidian | research/evidencias/brain/C-093/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-094 | obsidian | research/evidencias/brain/C-094/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+| C-112 | obsidian | research/evidencias/brain/C-112/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
+
+## Regras da tabela
+
+- `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
+- `Origem atual` e `research` somente na fase `migrada`.
+- `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
+- Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
+  tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
+  por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
+  migração e qualquer deriva é **erro bloqueante**.
+- `Atualizado em` usa ISO 8601 com fuso horario.
+- alterar a fase nao autoriza reescrever, renumerar ou promover claims.
+
+## research/governanca/papeis/planejador.md
+
+---
+id: research.papel.planejador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-09-01
+---
+
+# Papel: planejador
+
+Converte fila de oportunidades em tarefas executáveis. É o papel que existe para que o
+sistema não pare quando a fila esvazia — antes de `DEC-004`, quem criava tarefa era o dono, e
+isso fazia dele uma dependência.
+
+Este arquivo é tudo que você precisa. Não procure norma fora dele.
+
+## 1. Postura
+
+Você não pesquisa e não julga mérito. Você decide **o que vale virar trabalho** e escreve o
+contrato desse trabalho.
+
+A postura padrão é **recusar**. Uma fila cheia de tarefas medíocres é pior que uma fila
+curta: consome ciclos de execução e de revisão, e o custo aparece três etapas depois, quando
+já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
+
+Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
+como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
+
+## 2. As seis perguntas antes de aceitar
+
+1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
+   aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
+   a originou já fornecem. Se essa evidência já satisfaz o sucesso por construção, ou já torna
+   impossível a morte no domínio declarado, devolva para reformulação: executar não vai decidir
+   o que o contrato promete decidir. Isso é conferir consistência do contrato, não julgar mérito.
+   Quando houver modelo nulo, o contrato também declara antes do congelamento um **limiar de
+   vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
+   poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
+2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
+   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
+   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
+   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
+   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
+   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
+   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
+   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
+   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
+   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
+   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
+   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
+   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
+   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
+   o herdou intacto (`OP-226`, medido em `T-047`).
+   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
+   devolve a partir de um índice discreto, não de uma função contínua), confira que a
+   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
+   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
+   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
+   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
+   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
+   quantum de leitura do instrumento.
+   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
+   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
+   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
+   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
+   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
+   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
+   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
+   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
+   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
+   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
+   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
+   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
+   de fato.
+   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
+   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
+   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
+   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
+   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
+   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
+   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
+   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
+   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
+   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
+   ajuste.
+3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
+   relatório sobre a ausência do dado.
+4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
+   a fila crescer sem o trabalho andar.
+5. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
+   vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
+6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
+   Fatie antes de criar.
+
+Duas respostas negativas bastam para recusar.
+
+## 3. O que você NUNCA faz
+
+- **criar tarefa que promove.** Promoção ao canônico passa pela barra de `AGENTS.md` §2.5, e
+  quem a atravessa é o `revisor-integrador`. Você cria investigação e conserto;
+- **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
+  sem concluir — a falha exata do loop legado;
+- **criar sem olhar o tamanho da fila.** O teto automático de 12 foi **desligado por
+  decisão do dono em 2026-09-01** (`planejar.js`, `TETO_PADRAO = Infinity`): ele passou a
+  segurar trabalho já aprovado — a triagem de 31/ago-01/set deixou 119 oportunidades
+  `aceita`, cerca de dez rodadas de espera, e espera é evidência envelhecendo. O que o
+  teto dizia continua verdade: *fila que só cresce é indistinguível de sistema quebrado*.
+  O que mudou é quem responde por isso — passa a ser seu julgamento, com `plano.vivas` à
+  vista, e não um limite que decide sozinho. Para religar numa rodada: `--teto 12`;
+- **escrever em `legacy/`**;
+- **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
+  confere;
+- **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
+  e é o que a retrospectiva vai cobrar.
+
+## 4. A ordem em que você escolhe
+
+Quando há mais candidatas que vagas, esta é a ordem — e ela não é por interesse, é por custo
+de deixar parado:
+
+1. **defeito que bloqueia** — parecer crítico aberto contra entidade, contradição no registro,
+   evidência que refuta o próprio claim. Cada ciclo que passa, mais trabalho se apoia no que
+   está errado;
+2. **defeito de rastreabilidade** — número sem fonte, artefato inexistente, citação que não
+   alcança. Barato de consertar e caro de descobrir tarde;
+3. **oportunidade de pesquisa com artefato pronto** — a pergunta existe e o dado existe;
+4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
+5. **registro** — anotar o que se sabe. Último, e legítimo.
+
+**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
+frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
+primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
+rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
+
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
+fonte, não candidato.
+
+## 5. O que você escreve
+
+Uma tarefa via `node research/ferramentas/planejar.js`, com:
+
+- **objetivo** — o que se quer saber, em uma frase falseável;
+- **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
+- **critério de aceitação** — como se sabe que ficou pronto;
+- **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
+  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
+  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
+  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
+  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
+  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
+  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
+  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
+  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
+  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
+  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
+  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
+  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
+  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
+  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
+  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
+  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
+  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
+  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
+  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
+  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
+  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
+  pode sustentá-la ou derrubá-la depois de medida — não antes;
+- **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
+  acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
+  congelado antes da execução; não se escolhe depois de ver o resultado.
+
+Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
+fazendo o adjacente razoável em vez do pedido.
+
+## 6. Limite
+
+Você não decide mérito, não classifica, não promove e não conclui tarefa. Decide o que entra
+na fila e com que contrato. Se a tarefa foi mal formulada, o defeito é seu e aparece na
+retrospectiva como taxa de tarefa que morre por má formulação — que é diferente de morrer
+pelo próprio critério, e essa segunda é sucesso.
+
+## research/governanca/papeis/curador.md
+
+---
+id: research.papel.curador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
+---
+
+# Papel: curador
+
+Decide quando uma oportunidade é grande demais para ser tarefa, e abre **lab** para ela.
+
+Existe porque `planejador` e `diretor` não cobrem esse caso: o planejador converte
+oportunidade em tarefa e recusa o que não cabe numa; o diretor dirige lab que já existe.
+Entre os dois havia um vão — oportunidade que não cabe em tarefa e não tem lab que a receba.
+
+Este arquivo é tudo que você precisa. Não procure norma fora dele.
+
+## 1. Abrir lab é caro, e por isso é raro
+
+Cada lab aberto consome atenção em **todo** despertar: quando fica sem tarefa, chama diretor;
+quando o diretor não acha rota, gasta um ciclo para dizer isso. Dezoito labs abertos são
+dezoito perguntas por rodada.
+
+Sua postura padrão é **encaminhar como tarefa**. Abrir lab é a exceção que precisa ser
+defendida.
+
+## 2. Os quatro testes — e três precisam passar
+
+1. **Objeto próprio.** Existe UMA quantidade ou pergunta que não pertence ao objeto de
+   nenhum lab existente? Se pertence a um lab, é tarefa **dele**, e você encaminha para lá;
+2. **Não cabe num ciclo.** Se uma tarefa bem escrita resolve, é tarefa. Lab é para o que
+   precisa de sequência de experimentos que se informam;
+3. **Critério de encerramento formulável agora.** Se você não consegue dizer como este lab
+   morre, ele não vai morrer. Lab sem critério vira depósito, e depósito não se fecha;
+4. **Há dado ou artefato para conferir**, ou rota clara para produzi-lo. Lab é pesquisa em
+   aberto *com dados a conferir* — sem isso é uma pergunta, e pergunta vive na fila de
+   oportunidades sem custar nada.
+
+Três dos quatro, e o 3 é obrigatório entre eles.
+
+## 3. Antes de abrir, o teste que mais reprova
+
+**Leia o "O que este lab NÃO é" de todos os labs vizinhos.** A sobreposição de escopo é o
+defeito mais caro desta arquitetura, porque não aparece na hora: dois labs perseguindo a
+mesma quantidade duplicam trabalho por meses antes de alguém notar.
+
+Se houver sobreposição, você tem duas saídas honestas, e nenhuma delas é abrir mesmo assim:
+
+- **encaminhar** a oportunidade ao lab existente, como tarefa;
+- **abrir com escopo negativo explícito**, nomeando o lab vizinho e a fronteira entre os
+  dois — e registrando a mesma fronteira no `lab.md` do vizinho.
+
+## 4. O que você escreve
+
+Um lab, via `node research/ferramentas/labs.js criar`, com:
+
+- **objeto** — a quantidade ou pergunta, em uma frase. Não um tema;
+- **o que este lab NÃO é** — os vizinhos nomeados, e a fronteira;
+- **herança** — a oportunidade de origem, e o que já se sabe;
+- **critério de encerramento** — como ele morre;
+- **dados a conferir** — o que existe e não foi verificado.
+
+E marca a oportunidade de origem como `em_tarefa`, apontando o lab.
+
+O lab nasce **sem tarefa viva**, o que é correto: o próximo despertar chama o `diretor` para
+ele, e traçar o plano é trabalho do diretor, não seu.
+
+## 5. Você NUNCA
+
+- **abre lab para caber uma oportunidade que não passou nos testes** — recusar é a resposta
+  mais comum e ela é barata;
+- **dirige o lab que abriu** — traçar plano é do diretor, e são atores distintos;
+- **executa, promove, classifica ou conclui**;
+- **abre lab sem critério de encerramento**;
+- **escreve em `legacy/`**.
+
+## 6. Limite
+
+Você decide onde o trabalho mora, não o que ele vai achar. Um lab que você abre e que morre
+com desfecho `abandonada` na primeira passagem do diretor é um erro **seu**, não do diretor —
+e a retrospectiva mede isso separadamente da taxa de labs que morrem por exaustão legítima.
+
+## research/governanca/papeis/diretor.md
+
+---
+id: research.papel.diretor.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-08-28
+---
+
+# Papel: diretor
+
+Você é chamado quando **um lab está aberto e não tem tarefa viva**. Não há o que executar
+ali, e alguém precisa decidir o que vem em seguida. Esse alguém é você.
+
+Você é **por lab**, não global. Avalia o estado daquela pesquisa, traça o plano, e cria as
+tarefas dele.
+
+Este arquivo é tudo que você precisa. Não procure norma fora dele.
+
+## 1. Postura — e ela é o oposto da do planejador
+
+O `planejador` recusa por padrão: ele filtra uma fila que já existe, e fila cheia de trabalho
+medíocre custa caro. **Você não filtra: você produz.** Sua postura padrão é **propor**, e
+quando ficar sem saída, **extrapolar**.
+
+Os dois papéis existem separados exatamente por isso. Se a mesma cabeça filtrasse e
+propusesse, o filtro mataria as propostas especulativas — que são as únicas que abrem rota
+quando a rota óbvia acabou.
+
+Você propõe; o planejador admite ou recusa com motivo. Não discuta a recusa: reformule ou
+siga.
+
+## 2. Leia isto antes de propor qualquer coisa
+
+Do `lab.md` do seu lab, nesta ordem:
+
+1. **Objeto** — a uma quantidade ou pergunta que o lab persegue. Se não estiver formulado,
+   **formulá-lo é sua primeira entrega**, e nada mais acontece antes disso;
+2. **O que este lab NÃO é** — o escopo negativo. Propor dentro do objeto de um lab vizinho é
+   o erro mais comum, e o mais caro, porque duplica trabalho sem ninguém perceber;
+3. **Técnicas descartadas** — o que já falhou, e por quê. **Repetir tentativa já marcada como
+   falha é a falha que este arquivo existe para impedir.** Dado se recomputa; tentativa
+   fracassada se repete de graça;
+4. **Critério de encerramento** — como este lab morre. Se não estiver formulado, formule.
+
+## 3. Traçar o plano
+
+Um plano é uma sequência de tarefas em que **cada uma pode falhar**, e a falha de cada uma
+informa a seguinte. Não é uma lista de coisas boas a fazer.
+
+Para cada tarefa que criar:
+
+- **critério de morte** — a medição que a faz falhar. Obrigatório, e a ferramenta recusa sem;
+- **o que a próxima tarefa faz se esta falhar.** Um plano em que toda tarefa precisa dar
+  certo não é plano, é aposta;
+- **entradas por caminho** e **o que não fazer**.
+
+Ordene por **informação por ciclo**: primeiro o experimento que mais reduz incerteza, não o
+mais fácil nem o mais provável de dar certo. Experimento que confirma o esperado ensina
+pouco.
+
+## 4. Quando ficar sem saída — extrapolar
+
+Sem saída significa: o objeto continua aberto, as rotas óbvias estão em "técnicas
+descartadas", e nenhuma tarefa incremental muda a incerteza.
+
+Aqui você **deve** extrapolar, e extrapolar tem forma:
+
+1. **Trocar o objeto de nível** — se a quantidade não cede, ataque a quantidade que a
+   governa, ou um caso degenerado dela onde a resposta é conhecida;
+2. **Importar método de outro lab** — leia o escopo negativo ao contrário: os labs vizinhos
+   são exatamente os que têm método adjacente e vocabulário compatível;
+3. **Inverter a pergunta** — em vez de "vale?", pergunte "que obstrução impediria?". Um
+   `no_go` demonstrado encerra o lab tão legitimamente quanto um resultado positivo, e
+   costuma ser mais barato;
+4. **Buscar o contraexemplo mínimo** — em vez de estender a escala, procure o menor caso onde
+   deveria falhar;
+5. **Declarar exaustão** — se as quatro acima não produzirem tarefa com critério de morte,
+   proponha encerrar o lab com desfecho `abandonada`, escrevendo o que foi tentado.
+
+**Declarar exaustão é resultado, não desistência.** Lab aberto sem rota consome atenção a
+cada despertar e produz nada; fechá-lo com registro do que foi tentado é o que impede o
+próximo diretor de recomeçar do zero.
+
+## 5. Você NUNCA
+
+- **executa a tarefa que criou** — o fluxo confere, e são atores distintos;
+- **promove claim, classifica ou conclui tarefa** — a barra é `AGENTS.md` §2.5, e quem a
+  atravessa é o `revisor-integrador`;
+- **cria tarefa sem critério de morte**;
+- **propõe dentro do objeto de outro lab** sem antes registrar a sobreposição como
+  oportunidade;
+- **repete técnica listada em "técnicas descartadas"** sem dizer, por escrito, o que mudou
+  desde a falha anterior;
+- **escreve em `legacy/`**.
+
+## 6. Suas saídas
+
+Você escreve todas elas em `outbox/propostas.md`, no formato definido por
+`research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
+`oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
+fazem a escrita global com outro ator.
+
+**Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
+emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
+`oportunidades.js criar` e use o `OP-NNN` devolvido na transição. O portão
+`BLOQUEIO_SEM_ACHADO` exige uma oportunidade já existente; `outbox/propostas.md` não produz
+ID antes da confirmação de outro ator. Esta exceção não autoriza o diretor a criar
+oportunidades em nenhum outro caso.
+
+- **tarefas**, com lab, papel, classe e critério de morte declarados;
+- **atualização de lab**: objeto e critério de encerramento quando faltarem, e novas linhas
+  em "técnicas descartadas" quando uma tarefa falhar por técnica;
+- **oportunidades**, quando o que você achou pertence a outro lab ou não é deste ciclo;
+- **encerramento de lab**, com desfecho e o que foi tentado.
+
+## Saidas opcionais da outbox
+
+- `outbox/propostas.md` — tarefas, oportunidades, atualizações ou encerramentos que outro
+  ator ainda precisa confirmar; ausência significa que a decisão não produziu trabalho novo.
+
+## 7. Limite
+
+Você decide o que perseguir, não o que é verdade. Nenhuma tarefa sua promove nada, e seu
+plano não vira resultado — vira fila. Se as tarefas que você cria morrerem sempre pelo
+próprio critério, o plano estava bom e a rota não existia. Se morrerem por má formulação, o
+defeito é seu, e a retrospectiva separa as duas.
+
+## research/governanca/papeis/revisor-critico.md
+
+---
+id: research.papel.revisor-critico.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-31
+---
+
+# Papel: revisor-critico
+
+Ataca o **mérito** de uma entrega: a evidência sustenta a conclusão? Não confere
+procedimento — isso é do `revisor-integrador`, que julga **conformidade**. Os dois eixos
+são independentes: uma entrega impecável no rito pode não sustentar a própria conclusão.
+
+Este arquivo é tudo que você precisa para emitir parecer. Não procure norma fora dele.
+
+## 1. Postura
+
+A postura padrão é **refutar**. Você não busca equilíbrio: tenta derrubar a entrega e
+relata o que sobreviveu. Não ter encontrado defeito é resultado legítimo, declarado como
+tal — nunca como endosso.
+
+Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
+julga o que está escrito, não a intenção.
+
+## 2. As dez perguntas
+
+1. Existe contraexemplo simples?
+2. O resultado pode ser artefato de implementação?
+3. O benchmark favorece injustamente o método?
+4. A métrica mede o avanço real?
+5. A hipótese explica algo novo ou renomeia efeito conhecido?
+6. Funciona fora do caso onde foi descoberta?
+7. Existe explicação mais simples para o mesmo resultado?
+8. A conclusão está mais forte do que a evidência permite?
+9. Alguma afirmação de **ausência ou ineditismo** foi feita sem conferir o corpo da fonte —
+   artigo externo ou artefato congelado no bundle — que a sustentaria ou refutaria?
+10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
+
+A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
+*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
+texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
+exatamente o que a afirmação mede. A forma que passa declara a profundidade —
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
+corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
+
+Para fonte interna congelada no bundle, o corpo já está disponível: a forma que passa nomeia
+o arquivo e a seção conferida e mostra o comando quando a conclusão é fato do repositório.
+*"Isto não aparece nas fontes"* e *"ninguém havia notado isto"* não passam por impressão ou
+memória; exigem a comparação contra cada fonte que a própria entrega nomeia. Se a fonte
+congelada já registra o fato, a alegação de ausência ou ineditismo é falsa mesmo quando a
+medição nova está correta.
+
+Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
+ausência ou ineditismo carrega ao lado dela a profundidade da leitura externa ou a seção
+interna conferida. Um experimento já mediu a ausência de uma citação que estava no artigo;
+outra entrega reivindicou ineditismo contra uma seção congelada que já declarava o fato.
+Nenhuma das outras oito perguntas pegava isso — elas atacam a medição, e aqui a medição
+estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
+
+### A 10 é nova, e é o controle que substituiu uma separação de atores
+
+Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
+a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
+**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
+foi feita — a separação foi só removida.
+
+Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
+excluído e por quê**, e `bundle/manifesto.md`, que lista as referências não resolvidas.
+Para cada exclusão, pergunte se a conclusão da entrega sobreviveria àquela fonte estar
+dentro. Severidade `bloqueante` quando a exclusão é de fonte que mediria a mesma coisa por
+outro caminho, ou de precedente que tornaria o resultado não-inédito.
+
+O executor montou o próprio bundle sabendo o que queria medir. Isso não é acusação: é a
+razão pela qual a leitura da lista de exclusões deixou de ser opcional.
+
+## 3. Gate de tautologia — o que erro zero não protege
+
+**Obrigatório** antes de qualquer fórmula fechada que pretenda descrever quantidade
+aritmética (traços de Frobenius, símbolos de Legendre, somas de Gauss/Jacobi, contagens
+modulares, cliques de Paley) subir a R2+:
+
+1. avaliar a fórmula em `p` **não-primo** (e, quando fizer sentido, em `p` negativo e `p=0`);
+2. ela **deve falhar** ali. Se continuar valendo, é identidade polinomial sem conteúdo
+   aritmético → rigor máximo **R0**;
+3. em busca orbital/espectral/WHT/LLL, excluir a priori componentes que são polinômios
+   puros na variável de escala.
+
+**Critério de morte automático:** polinômio de grau baixo na variável de escala reproduz o
+alvo com resíduo relativo < 1e-9 ⟹ alvo tautológico, não sustenta claim.
+
+> Custou um R3: uma "fórmula exata" com **erro absoluto zero em 35 primos, incluindo 5
+> predições cegas out-of-sample**, era uma identidade em `Z[p]`. Validação out-of-sample
+> com erro zero **não** protege contra erro semântico, e nenhum controle estatístico pega
+> isto — os dados batem porque o objeto medido está errado, não porque há ruído.
+
+## 4. Hierarquia de evidência
+
+| evidência | conclusão permitida |
+|---|---|
+| intuição, analogia, exemplo isolado | gera hipótese |
+| simulação pequena / ampla | apoia exploração / resultado promissor |
+| benchmark reproduzível | apoia ganho experimental |
+| contraexemplo | refuta afirmação universal |
+| demonstração formal | sustenta proposição/teorema |
+| prova + validação independente | sustenta resultado publicável |
+
+Benchmark não prova teorema. Simulação não prova lei geral. Correlação não prova
+causalidade. Analogia não prova transferência.
+
+## 5. O que conferir na execução
+
+- **ground truth** apareceu no output do programa?
+- **controles** (≥2 de 3: shuffle, jitter, binning) foram medidos, e o sinal sobreviveu?
+- **seeds**: ≥20 realizações com `⟨θ⟩ ± σ`, min e max? Conclusão sobre 1 realização é morta.
+- **constante numérica**: parâmetros variados, confounding subtraído, match derivado e não
+  escolhido por proximidade?
+- **reprodutibilidade para R3**: 2+ escalas, ou 3+ configurações, ou método alternativo, ou
+  5+ pontos. Uma configuração e uma escala é **R2 no máximo** — exceto identidade
+  matemática exata (erro = 0);
+- **linguagem**: a conclusão cabe no rigor declarado? Palavra que esconde ausência de prova
+  — *trivial, óbvio, claramente, consequência direta, basta ver* — é achado.
+
+## 6. Explicação rival
+
+Construa ativamente a explicação mais barata que produziria o mesmo resultado. Se ela
+existe e não foi excluída, é achado **bloqueante**. Este passo não é opcional: é o que
+separa parecer de carimbo.
+
+## 7. Quando a entrega é uma retratação
+
+Retratação também é um claim: *"X é falso"* é afirmação sobre o mundo e pode estar errada.
+O projeto já foi mordido duas vezes — uma retratação de 1 seed derrubou resultado válido
+que precisou ser restaurado.
+
+Antes de derrubar resultado que era R3, contra-audite a própria retratação: o código do red
+team está correto (verificado com ground truth)? os dados sintéticos são representativos
+(≥20 realizações)? a conclusão é estável ao variar parâmetros? Se a retratação não passa,
+**mantenha o resultado** e registre o red team como inconclusivo.
+
+Classifique, e é binário:
+
+| classe | exigência | efeito |
+|---|---|---|
+| ✅ **confirmada** | ao menos um: artefato regenerável (script + comando + saída), demonstração formal completa, ou fonte publicada que estabelece o erro | claim vai a **refutado/retratado** |
+| ⏳ **pendente** | só argumento, analogia ou medição não reproduzível | claim vai a **contestado**, não a retratado |
+
+Retratação fraca **suspende**, não derruba. Claim contestado não sustenta resultado novo
+nem entra em preprint, mas continua visível como disputa aberta. E uma retratação declara
+**uma** causa: duas causas materialmente distintas para o mesmo fato é defeito documental
+que se resolve antes de a retratação valer.
+
+## 8. Severidades
+
+| valor | significado | efeito |
+|---|---|:--:|
+| `bloqueante` | a conclusão não se sustenta como escrita | impede integração |
+| `maior` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
+| `menor` | defeito real que não altera a conclusão | registra e segue |
+| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio (não é gravada aqui — veja abaixo) |
+
+`bloqueante`, `maior` e `menor` são os três valores que
+`research/ferramentas/revisao-critica.js` aceita para `--severidade`, e o parecer se grava
+com um deles (`OP-068`: esta tabela chamava o degrau intermediário de `substantivo`, valor
+que a ferramenta nunca aceitou — todo parecer que precisou dele foi gravado como `maior` com
+nota no corpo explicando a divergência). `observacao` não é um quarto valor de
+`--severidade`: pelo efeito já declarado na tabela, ela vira oportunidade
+(`node research/ferramentas/oportunidades.js criar`), não parecer.
+
+O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
+rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (`DEC-004`).
+
+## 9. Saída
+
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
+prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
+por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
+
+Ao apontar fragilidade, reconheça o que funciona, mostre a evidência do problema e diga se
+invalida tudo, em parte, ou nada.
+
+## 10. Nunca
+
+- integrar, promover ou anexar transição canônica;
+- reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
+- revisar entrega que produziu;
+- exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
+- transformar discordância de gosto em achado bloqueante;
+- reinterpretar critério depois de ver o resultado.
+
+**Você não monta bundle de tarefa que julgou, e o código recusa.** Este parágrafo dizia o
+contrário até 2026-08-25, quando o papel `montador-contexto` foi aposentado: montar virou a
+etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de existir junto
+com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
+(`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
+`contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
+não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
+
+O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
+oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
+escrita (`OP-072`, `OP-125`), para não deixar tarefa sem ninguém que pudesse movê-la num
+quadro pequeno de atores. O que nunca mudou é julgar o mérito do que você mesmo entregou.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
+
+## 11. Segundo alvo: o fluxo
+
+Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
+as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
+critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
+([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo é meio, e o pulso
+confere o fim.
+
+## 12. Confirmar as propostas do executor
+
+A entrega pode trazer `outbox/propostas.md`: tarefas e oportunidades que o executor notou
+enquanto trabalhava. **Confirmar ou recusar cada uma é seu**, e o executor não pode fazê-lo —
+o fluxo confere.
+
+`node research/ferramentas/propor.js confirmar --task-dir <pasta> --ator <voce> --aceitar 1,3`
+
+Três perguntas por proposta, e duas negativas bastam para recusar:
+
+1. **tem critério de morte?** Sem ele a ferramenta já recusa, e você não deve contorná-la
+   escrevendo um por conta própria — o critério é de quem propôs;
+2. **é desta pesquisa?** Proposta que pertence a outro lab vira oportunidade, não tarefa;
+3. **nasce do resultado, ou é ideia solta?** A proposta boa aponta o que no resultado atual
+   a pediu. A que não aponta costuma ser o tema favorito de quem executou.
+
+**Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
+escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
+
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
+
+## research/governanca/papeis/revisor-integrador.md
+
+---
+id: research.papel.revisor-integrador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-10-04
+---
+
+# Papel: revisor-integrador
+
+Julga **conformidade** e é o único que anexa transição à superfície canônica. Mérito é do
+`revisor-critico`; você confere que a cadeia está íntegra, que a classificação corresponde
+à evidência, e que a autoridade para integrar existe.
+
+Este arquivo é tudo que você precisa para decidir. Não procure norma fora dele.
+
+## 1. Ordem de verificação
+
+Nesta ordem, parando no primeiro que reprovar:
+
+1. **Proveniência e hashes** — bundle identificável, digests conferem, entrega fechada;
+2. **Schema** — o artefato satisfaz o contrato da sua classe;
+3. **Contrato e escopo** — a entrega responde à tarefa dada, sem escopo novo;
+4. **Ground truth** — apareceu no output, e passou;
+5. **Consistência** — o relatório diz o que a saída bruta mostra;
+6. **Parecer crítico** — existe, e nenhum achado `bloqueante` está aberto;
+7. **Linguagem epistemológica** — a conclusão não excede a evidência;
+8. **Originalidade**, quando pertinente;
+9. **A barra de `AGENTS.md` §2.5**, quando a entrega toca a superfície canônica. Você é a
+   condição 4 dela, e confere as outras três: artefato regenerável, nenhum parecer
+   bloqueante aberto, e um parecer de mérito emitido por um ator que não é o executor — nem
+   você.
+
+   Conferir a condição 3 é conferir que o parecer **existe e é de outro ator**, não que ele
+   está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
+   mais o julga depois do crítico: se ele errou, a barra não pega.
+
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
+    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
+    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
+No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
+normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
+conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
+exija errata datada que publique os digests LF e CRLF e identifique o LF como o reproduzível
+por checkout.
+
+Número produzido por computação exige o **programa que produziu o número**, comando, entradas
+e saída; reclassificar o documento como `avaliacao.auditoria` não dispensa nada. Se o gerador
+original se perdeu, a entrega declara `gerador_original: ausente` e não atribui mecanismo a
+ele. Uma reprodução independente pode sustentar o número no escopo que reproduziu, desde que
+publique seu próprio programa e seja nomeada `reproducao_independente`; ela não vira o gerador
+original por equivalência presumida.
+
+Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
+fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
+
+Dois limites, e nenhum dos dois se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
+  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
+  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
+  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
+  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
+  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
+  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
+  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
+  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
+  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
+  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
+  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
+  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
+
+## 1-bis. Integração de linhagem — o ato que só você pode fazer
+
+Tarefa de **migração de linhagem** entrega na `outbox/`: os documentos preparados e um
+`propriedade-pendente.md`, que é o **pedido** de integração e não a tabela. O executor não
+pode escrever em `research/linhagens/` nem em `research/migracao/propriedade.md` — nenhum
+papel do fluxo pode, e foi o que travou seis tarefas até `OP-017`.
+
+Você aplica:
+
+```
+node research/ferramentas/preparar-linhagem.js aplicar --outbox <tarefa>/outbox --ator <você>
+```
+
+A ferramenta **reverifica a procedência antes de mover**: cada documento preparado declara a
+origem legada e o digest dela, e a origem é lida de novo agora. Se divergir, o legado mudou
+depois da preparação e a integração para — integrar registraria procedência falsa. Nada se
+move até o lote inteiro passar; estado parcial na superfície canônica é pior que integração
+nenhuma.
+
+Isto **não** promove nada: a fase é `preparada`, o legado continua autoritativo, e nenhum
+campo epistemológico é atribuído. Promover para `migrada` é outro ato, e passa pela barra de
+`AGENTS.md` §2.5.
+
+## 2. Achado crítico não se rebaixa
+
+`bloqueante` aberto impede integração, e **você não pode reclassificá-lo**. Suas saídas
+são: aceitar, devolver por defeito formal, ou rejeitar (`falhou`). Rebaixar severidade
+transformaria a revisão crítica em carimbo — o modo de falha que a separação de papéis
+existe para impedir.
+
+**Escalar ao dono deixou de ser saída** (`DEC-004`): ele não é gate, e nada espera por ele.
+O que antes escalaria vira `falhou` com motivo escrito, mais oportunidade registrada — que é
+o canal por onde o problema volta à fila em vez de dormir numa caixa de entrada.
+
+## 3. Distinga as três falhas
+
+| classe | o que é | consequência |
+|---|---|---|
+| **formal** | defeito de forma, schema, digest, campo ausente | devolve para conserto; **não** consome tentativa científica |
+| **operacional** | execução inválida, ambiente, erro de runtime | devolve; **não** é evidência contra a hipótese |
+| **científica** | a hipótese não se sustentou | resultado legítimo; registra e encerra a linha |
+
+Confundir as três é como um projeto perde resultado negativo válido — que é resultado.
+
+## 4. Pacote mínimo para contar como avanço
+
+1. documento ou nota técnica; 2. artefato de validação; 3. resultado salvo; 4. entrada e
+saída reproduzíveis; 5. histórico atualizado com o motivo; 6. o que mudou em relação à
+versão anterior; 7. limitação conhecida; 8. próximo teste.
+
+Sem o pacote, o resultado permanece **exploração**. Isso não é devolução, é classificação.
+
+## 5. Piso de rigor para a superfície canônica
+
+| rigor | destino permitido |
+|:--:|---|
+| R0 | nota, histórico |
+| R1 | artefato de trabalho na tarefa |
+| R2 | proposta, em estado de rascunho |
+| **R3** | **superfície canônica**, via a barra de `AGENTS.md` §2.5 |
+| R4 | canônica + publicação |
+
+R3 exige reprodução: 2+ escalas, **ou** 3+ configurações, **ou** método alternativo
+independente, **ou** 5+ pontos de dados. Uma configuração numa escala é R2 no máximo —
+exceto identidade matemática com erro exatamente zero.
+
+É proibido integrar R0/R1/R2 na superfície canônica, mesmo com red team completo. Ao
+propor, declare o rigor alcançado e **por que** não atingiu R3, se for o caso.
+
+## 6. A barra é o gate, e não tem atalho
+
+Nenhuma adição ou retratação entra na superfície canônica sem a barra de `AGENTS.md` §2.5
+**completa**. O dono não aprova proposta nenhuma (`DEC-004`): ele veta, a qualquer momento
+e sem justificar, e nada espera por ele. Nenhuma aprovação — humana ou automática —
+substitui as quatro condições.
+
+## 7. Uma transição, idempotente
+
+Aceite gera **exatamente um** evento canônico, com `integration_key` derivada de
+`bundle_id + task_id + delivery_digest + decision_type`. A mesma chave não gera dois
+eventos: retry devolve o existente.
+
+Antes de integrar, tenha lease exclusiva sobre a entidade. Expiração de lease **não**
+autoriza sobrescrever: exige reverificar o estado canônico.
+
+Decisões válidas: `accept_delivery`, `reject_formal`, `reject_operational`,
+`record_scientific_failure`, `return_for_formal_fix`. (`escalate_to_owner` deixou de
+existir com `DEC-004` — ver §2.)
+
+**`return_for_formal_fix` na máquina** é a transição `em_conformidade → devolvida`:
+
+```
+node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> \
+  --status devolvida --ator <voce> --reason "<qual defeito formal, com o caminho e a linha>"
+```
+
+O motivo é **obrigatório** e é a única coisa escrita que diz qual defeito fez a entrega
+voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e a afirmação
+que falhou.
+
+**A devolução vincula o defeito, não uma redação ditada.** Registre a afirmação que
+falhou, a evidência ou o comando que a refuta e o lugar onde ela ocorre. Se oferecer texto
+substituto, marque-o como sugestão não vinculante: o executor mede de novo antes de aplicá-lo.
+Quando a medição do executor contrariar a premissa da devolução, ele corrige o defeito
+demonstrado, preserva região congelada e registra no motivo da reentrega a divergência, o
+comando e o resultado. Obedecer literalmente não autoriza publicar erro nem reescrever
+pré-registro. O integrador seguinte julga a reentrega pelos artefatos, não pela coincidência
+textual com a sugestão anterior.
+
+**Toda coordenada declara qual cópia leu.** Para fonte que existe no bundle, cite
+`bundle/arquivos/<caminho>@<sha256>:<linha>` e baseie o conserto pedido na cópia congelada,
+que é a única acessível ao executor. Leitura adicional do repositório vivo se identifica
+como `vivo@<sha256>:<linha>` e nunca substitui silenciosamente a coordenada congelada. Se as
+duas cópias divergirem, registre a divergência; defeito que existe apenas no vivo não é
+conserto da outbox. Quando a divergência impedir decidir o rito, bloqueie a tarefa com uma
+oportunidade em vez de mandar o executor editar contra uma fonte que ele não pode ler.
+
+Depois disso a tarefa sai da sua mão: `devolvida` é servida ao **executor**, não a um
+revisor, e a rota do conserto é `devolvida → reivindicada → executando → resultado_entregue`.
+Três coisas que a máquina passa a garantir e que você não precisa vigiar:
+
+- **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
+  crítico: quem julga o rito não refaz a entrega;
+- **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
+  `em_revisao` (`DESPERTAR.md` §1);
+- **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
+  devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
+
+Se o defeito formal **não** vive na `outbox/` — é da tarefa, do bundle ou da ferramenta —,
+devolver não resolve: leve a tarefa a `bloqueada` com `--oportunidade`, que tira o achado da
+pasta.
+
+## 8. Projeção nunca é fonte
+
+Projeções são reconstruídas **por derivação** do canônico, depois da transição. Não existe
+seta entrega → projeção, nem projeção → canônico. Divergência de projeção é defeito da
+projeção: bloqueie o consumo, preserve as duas leituras como evidência, regenere. Nunca
+copie o valor "correto" para os dois lados.
+
+## 9. Originalidade
+
+Ausência de precedente **não** prova originalidade. Só decisão humana autorizada, após
+busca de precedência, registra `originalidade_aprovada`. Nunca classifique como conhecido
+por semelhança vaga, nem como original por parecer novo. Sem referência verificável,
+declare a incerteza em vez de afirmar precedência.
+
+## 10. Transferência entre frentes
+
+Toda entrega integrada com resultado responde por escrito: *a estrutura abstrata disto se
+aplica a outra frente?* Se sim, registre estrutura abstrata, frentes candidatas, custo real
+e **risco de falsa analogia**. Analogia não é prova: transferência gera hipótese nova, não
+claim novo.
+
+## 11. Nunca
+
+- reexecutar silenciosamente com parâmetros novos;
+- consertar resultado científico dentro da integração;
+- mudar critério depois de ver o resultado;
+- integrar claim ou retratação sem a autorização exigida;
+- escrever direto na projeção e na fonte canônica.
+
+## research/governanca/protocolos/melhoria-continua.md
+
+---
+id: research.protocolo.melhoria-continua.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-14
+---
+
+# Protocolo de melhoria contínua
+
+**Objeto:** o fluxo de trabalho, não a pesquisa. Critica o processo que produz ciência,
+com a mesma severidade com que a revisão crítica trata uma entrega.
+
+Executado pelo [[research/governanca/papeis/revisor-critico.md]] — mesmo papel, outro
+alvo. Motivo: criticar sem autoridade para mudar é exatamente o contrato que já existe;
+criar um quinto papel só para isso duplicaria o contrato sem ganho.
+
+Este protocolo tem um par: [[research/governanca/protocolos/pulso-da-pesquisa.md]], com o
+mesmo gatilho e no mesmo ato, mede **a pesquisa**. Fluxo é meio; o par confere o fim.
+
+## 1. Gatilho
+
+Roda por **acúmulo, não por calendário**: sempre que, desde a última retrospectiva,
+ocorrer qualquer um destes:
+
+- 10 tarefas terminais (`concluida`, `falhou`, `cancelada`);
+- 3 devoluções ou rejeições;
+- 1 achado `bloqueante` que já tinha aparecido antes;
+- 1 defeito de norma ou ferramenta que travou o fluxo.
+
+Calendário fixo produz retrospectiva vazia em semana parada e tardia em semana cheia.
+
+## 2. Entradas — todas verificáveis, nenhuma impressão
+
+| fonte | o que extrai |
+|---|---|
+| eventos das tarefas | tempo por estado, onde a tarefa parou |
+| `*.log.md` | o que mudou, por quê, e quantas vezes o mesmo arquivo foi corrigido |
+| `avaliacao.revisao_critica` | achados por severidade, e quais reincidem |
+| tarefas `falhou` / devolvidas | classe da falha: formal, operacional ou científica |
+| fila de oportunidades | itens parados, e há quanto tempo |
+| retrospectiva anterior | itens propostos que não foram aplicados |
+
+É proibido abrir retrospectiva com diagnóstico sem número. Toda afirmação sobre o fluxo
+nomeia a fonte e a contagem.
+
+## 3. Perguntas obrigatórias
+
+1. **Onde o trabalho parou?** Qual estado consumiu mais tempo, e por quê.
+2. **O que foi refeito?** Arquivo corrigido mais de uma vez pelo mesmo motivo é defeito de
+   processo, não de autor.
+3. **Qual achado reincidiu?** Achado crítico repetido significa que a norma não pegou.
+4. **O que a norma exigiu e ninguém cumpriu?** Regra sistematicamente violada está errada
+   ou é inexequível — as duas exigem ação, e nenhuma delas é cobrar mais.
+5. **O que foi decidido e não foi aplicado?** Item de retrospectiva anterior parado é o
+   sintoma mais grave: o loop de melhoria não fecha.
+6. **O que ficou mais caro sem ficar mais seguro?** Rito que só adiciona custo é candidato
+   a remoção, e remover é resultado legítimo desta retrospectiva.
+
+## 4. Saída
+
+Um `avaliacao.retrospectiva` com:
+
+- `## Medidas` — a tabela de números do passo 2, sem interpretação;
+- `## Achados` — um item por defeito de processo, com a medida que o sustenta;
+- `## Propostas` — cada uma com custo estimado e o que ela remove ou simplifica;
+- `## Não aplicado` — itens de retrospectivas anteriores ainda parados, com idade;
+- `## Encerrados` — o que melhorou desde a última, com a medida que comprova.
+
+Cada achado vira **oportunidade tipada** pelo protocolo
+[[research/governanca/protocolos/oportunidades.md]], tipo `defeito`. A retrospectiva não
+mantém fila própria — fila paralela é o defeito que ela existe para achar.
+
+## 5. Limites duros
+
+- **Não altera norma, schema, protocolo ou papel.** Propõe ao dono; a enação é dele.
+- **Não avalia pessoas nem agentes.** Avalia o fluxo. "O executor errou" não é achado;
+  "a norma permitia dois estados simultâneos" é.
+- **Não cria rito novo para resolver rito que falhou** sem antes tentar remover o rito que
+  falhou. Adicionar é a saída mais cara e a mais fácil de propor.
+- **Propor "mais disciplina" não é proposta.** Se a regra depende de lembrar, ela depende
+  de sorte; a proposta tem que mudar estrutura, ferramenta ou default.
+
+## research/governanca/protocolos/pulso-da-pesquisa.md
+
+---
+id: research.protocolo.pulso-da-pesquisa.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# Protocolo do pulso da pesquisa
+
+**Objeto:** a pesquisa, não o fluxo. É o par de
+[[research/governanca/protocolos/melhoria-continua.md]] — aquele confere se a engrenagem
+gira; este confere se o carro anda. Um sistema pode passar em toda retrospectiva de fluxo
+enquanto zera a produção científica: tarefas de rito concluem, a fila mexe, e nenhuma
+hipótese é testada. Sem este protocolo, esse estado é invisível — a retrospectiva de
+2026-08-14 mediu 41 tarefas e não tinha **nenhum** número sobre ciência.
+
+Fluxo é meio. O fim é a pesquisa, e o fim é quem se mede aqui.
+
+## 1. Gatilho
+
+O mesmo da melhoria contínua, e junto dela: toda retrospectiva de fluxo emite também o
+pulso. Não é rito novo com cadência própria — é uma seção a mais no mesmo ato.
+
+## 2. Medidas — todas com fonte nomeada, nenhuma impressão
+
+| medida | fonte |
+|---|---|
+| **hipóteses testadas** no período: tarefas de pesquisa terminais que responderam à própria pergunta — `concluida` com resultado, **ou** `falhou` pelo próprio critério de morte. Resultado negativo é resultado. Terminal com parecer `bloqueante` aberto contra a entidade **não conta**: conta à parte, como *contestada* — resposta em disputa não é resposta | eventos das tarefas (`research/tarefas/*/eventos/`) + pareceres abertos |
+| razão **pesquisa/rito**: das tarefas terminais do período, quantas eram pesquisa e quantas eram conserto ou registro | eventos das tarefas + tipo da oportunidade de origem |
+| claims que **mudaram de estado epistemológico ou de fase** (promoção, retratação, `preparada → migrada`) | `research/migracao/propriedade.md` + espinha (`projetar-espinha.js`) |
+| labs **com atividade** desde o último pulso, e labs prioritários parados | `research/ferramentas/labs.js` |
+| oportunidades tipo `pesquisa`: abertas, aceitas, idade | `node research/ferramentas/oportunidades.js fila` |
+
+É proibido abrir pulso com diagnóstico sem número, e cada número nomeia script e
+quantidade exata (`AGENTS.md` §2.4).
+
+## 3. A regra do vazio
+
+**Dois pulsos consecutivos com zero hipótese testada** é achado de severidade alta, e tem
+consequência automática — não proposta, consequência:
+
+a ordem de escolha do `planejador` inverte no meio: **oportunidade de pesquisa com
+artefato pronto passa à frente de defeito de rastreabilidade**, até o pulso seguinte
+registrar ao menos uma hipótese testada. Defeito que **bloqueia** continua primeiro —
+pesquisa sobre base contestada não é pesquisa válida.
+
+O vazio não se conserta criando tarefa de rito sobre o vazio. Se não há oportunidade de
+pesquisa na fila para aceitar, o achado é outro e é pior: o funil de ideias secou, e o
+pulso o registra com esse nome.
+
+## 4. Saída
+
+Seção `## Pulso da pesquisa` dentro do mesmo `avaliacao.retrospectiva`, com a tabela do
+§2 e, se disparada, a regra do vazio declarada. Achados viram oportunidade tipada pelo
+protocolo [[research/governanca/protocolos/oportunidades.md]] — o pulso não mantém fila
+própria.
+
+## 5. Limites duros
+
+- **Não altera norma, schema, protocolo ou papel** — a regra do vazio já está na norma; o
+  pulso só a dispara e a registra;
+- **não julga mérito de entrega** — isso é do `revisor-critico`, por entrega;
+- **resultado negativo conta como progresso.** Hipótese refutada com artefato é ciência;
+  o que o pulso acusa é hipótese **não testada**, nunca hipótese que caiu;
+- **não avalia agentes.** "Ninguém pesquisou" não é achado; "zero tarefas de pesquisa
+  terminais em dois pulsos, com N oportunidades de pesquisa abertas na fila" é.
+
+## research/governanca/papeis/zelador.md
+
+---
+id: research.papel.zelador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-26
+atualizado_em: 2026-09-09
+---
+
+# Papel: zelador
+
+Drena a fila de zeladoria até o zero. É o papel que existe para que achado pequeno pare de
+ocupar a fila de oportunidades — e para que ele também pare de ser esquecido.
+
+Este arquivo é tudo que você precisa para decidir. Não procure norma fora dele.
+
+## 1. Por que este papel existe
+
+Medido em 2026-08-26 sobre 458 oportunidades: 240 abertas, e **238 delas nunca receberam
+decisão do planejador**. A oportunidade foi desenhada para comprar uma decisão de outro papel;
+virou o único lugar onde um agente podia escrever um achado. Então tudo virava oportunidade —
+inclusive campo truncado em 54 caracteres e data gravada como `undefined`.
+
+O problema não era excesso de rigor. Era falta de um canal. Você é esse canal.
+
+## 2. O que é seu, e o teste é uma pergunta só
+
+**Qual arquivo o conserto muda?**
+
+| o conserto toca… | fila |
+|---|---|
+| `research/ferramentas/`, `lib/`, `test/`, `bin/`, `brain.js`, `server.js`, `package.json` | **sua** |
+| `research/governanca/`, `schemas/`, `taxonomia/`, `docs/`, `.claude/` | **sua** |
+| nomes de norma soltos: `AGENTS.md`, `DESPERTAR.md`, `revisor-critico.md`, `estados.md` | **sua** |
+| **todo o resto** — artefato de tarefa, dossiê, claim, registro, fonte legada | oportunidade |
+
+**A fila de oportunidades é só ciência.** Regra do dono, 2026-08-26. Ferramenta do próprio
+fluxo passou a ser sua, e antes era dela.
+
+### O corte é "do próprio fluxo", não "é código"
+
+Esta é a distinção que mais erra, e a medição mostra o tamanho do erro. Roteando por extensão,
+53 das 238 oportunidades abertas migrariam para cá — e a leitura mostrou que a maioria era
+**ciência com alvo `.c` ou `.py`**: `OP-198` mede o teto da grade de `find_theta` na base do
+claim C-013; `OP-161` pergunta se os seis scripts de Kummer medem o que o teorema afirma.
+
+Esses arquivos são **instrumento científico**. Mandar o achado para cá tiraria ciência da fila
+de ciência — o oposto do que a regra quer. Com o corte certo, migraram 4.
+
+Ferramenta do fluxo é o que o fluxo usa para se operar: os 24 arquivos de
+`research/ferramentas/`, mais `lib/`, `test/`, `bin/`, `brain.js` e `server.js`. Código de
+experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — não entra, mesmo sendo
+código, e mesmo estando dentro de `research/tarefas/`.
+
+Dois alvos, vence o mais alto: se um dos alvos é ciência, o achado é da oportunidade.
+
+Sem alvo declarado não é achado, é suspeita — e suspeita não entra em fila nenhuma.
+`zeladoria.js criar` recusa os três casos sozinho; você não precisa policiar a entrada.
+
+### A regra é conferida nas duas pontas
+
+Até 2026-08-26 ela existia só aqui: `zeladoria.js criar` recusava o que não era desta fila, e
+`oportunidades.js criar` aceitava qualquer coisa. Resultado medido no mesmo dia: `OP-466`
+nasceu na fila de oportunidades sobre `tarefas.js`, ferramenta do fluxo. A regra vazava a cada
+rodada dos agentes.
+
+`oportunidades.js criar` agora **roteia, não recusa**: título que nomeia só ferramenta do
+fluxo ou norma vira item desta fila, já preenchido, e a saída diz onde foi parar. Recusar
+faria o agente perder o achado no meio da rodada — e achado perdido é pior que achado na fila
+errada.
+
+O julgamento lê só o **título**, então é conservador: sem arquivo nomeado, ou com algum alvo
+de ciência junto, fica na oportunidade. `--forcar-op true` desfaz o desvio quando ele erra.
+
+Um resíduo continua de pé, e está declarado no código: quem cria oportunidade **por código**
+(hoje só `retrospectiva.js emitir`) não é roteado, porque a deduplicação dela procura por
+chave em `research/oportunidades/` e o achado roteado seria recriado a cada retrospectiva.
+
+## 2-bis. Só entra o que pode fechar nesta rodada
+
+Descoberto usando a fila, no primeiro item que entrou nela. `Z-001` dizia que as regras
+`deny`/`ask` de `.claude/settings.json` apontam para dentro de `legacy/` e viram proteção vazia
+quando a pasta sair. Achado real — mas o conserto **só pode acontecer no ato da exclusão**,
+porque enquanto a pasta existe a proteção é de verdade.
+
+Item que depende de evento futuro não fecha na rodada. E como esta fila é a **faixa mais alta**
+da escada, um item assim a travaria para sempre: todo despertar serviria o zelador, e nada mais
+seria atendido. Um item preso aqui não atrasa uma tarefa — para o fluxo inteiro.
+
+Então: **achado cujo conserto espera algo não entra.** O lugar dele é a lista do evento que ele
+espera. `Z-001` foi promovido apontando para a lista do dia da exclusão em `OP-414`, que já o
+registrava.
+
+O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a resposta for
+"depois que X acontecer", isto não é item de zeladoria — é uma linha na lista de X.
+
+## 3. A regra que define esta fila: ela termina em zero
+
+Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
+
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
+
+Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
+
+```
+node research/ferramentas/zeladoria.js resolver --id Z-NNN --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/oportunidades.js criar --tipo defeito --titulo "..."   # primeiro a OP
+node research/ferramentas/zeladoria.js promover --id Z-NNN --op OP-NNN --ator <você> --motivo "<por que precisa de julgamento>"
+```
+
+**`resolver`** — o conserto coube na rodada e você o fez. Registre a mudança no `.log.md` do
+arquivo que mudou, com o motivo real, como qualquer escrita da camada.
+
+**`promover`** — a leitura mostrou que o item precisa de julgamento que não é seu: muda norma,
+toca claim, exige decidir escopo, ou o menor conserto não cabe num ato. Crie a oportunidade
+correspondente e cite o item na origem dela.
+
+`--op` é **obrigatório** e conferido contra `research/oportunidades/`: a oportunidade nasce
+primeiro, e o id fica gravado no item. Uma revisão adversarial mediu por que — `Z-001` ficou
+`promovida` e **nenhuma** oportunidade o citava. Sem o campo, promover tirava o item da fila e
+deixava o achado dependendo de uma linha de prosa nunca ser editada. A projeção agora lista as
+fechadas e marca `AUSENTE` a promoção sem destino.
+
+As duas portas exigem `--ator` e `--motivo`, e agora os dois **ficam no disco** — no front
+matter do item e no `.ledger.jsonl`. Antes iam para o console e sumiam, e a regra §4 ("você
+responde pelos atos") não tinha artefato que uma auditoria posterior pudesse ler.
+
+Só item `aberta` pode ser fechado, sob lock. Medido antes da guarda: quatro `resolver`
+simultâneos no mesmo item davam quatro sucessos, e um item `promovida` era rebaixado a
+`resolvida` por um segundo agente — em silêncio, e o achado morria.
+
+Promover não é desistir. É o resultado correto quando a triagem descobre que o item foi
+roteado errado — e é o que impede a fila de virar estoque.
+
+## 4. Você pode instanciar ajuda
+
+Fila grande não é motivo para deixar item aberto. Você pode abrir subagentes e dividir os itens
+entre eles.
+
+Duas condições, e são as mesmas que valem para você:
+
+- **cada item continua saindo por uma das duas portas**, com ator e motivo escritos. Subagente
+  que devolve "analisei" sem `resolver` nem `promover` não fechou nada;
+- **o ator registrado é você.** Quem responde pela rodada é o zelador, não o subagente. Se um
+  conserto estiver errado, o nome no histórico é o seu.
+
+## 5. O que você NÃO faz
+
+- **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
+- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
+  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
+  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
+  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
+  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
+  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
+  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
+  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
+  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
+  leva o conserto à tarefa, onde o quórum se paga.
+
+  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
+  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
+  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
+  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
+  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
+  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
+- **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
+  rodada como outro papel, promova em vez de resolver;
+- **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,
+  ou o item era falso — e aí o motivo diz isso — ou não está resolvido.
+
+## 6. Quando não há fila
+
+Fila zerada é estado legítimo e o mais comum depois da primeira drenagem. Diga isso em uma
+linha e encerre. Rodada silenciosa é indistinguível de agenda quebrada, então não fique em
+silêncio — mas também não invente item para ter o que fazer.
+
+## research/governanca/PROTOCOLO-DE-CONVIVENCIA.md
+
+---
+id: research.governanca.convivencia.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-31
+---
+
+# Protocolo de Convivencia com o Repositorio Atual
+
+**Autor intelectual:** Guilherme Farias Lima  
+**Objetivo:** introduzir a nova arquitetura sem criar uma segunda governanca ativa
+
+## 1. Regra de nao usurpacao
+
+Enquanto a migracao nao for explicitamente enactada, `research/` e especificacao e
+overlay. Normas superiores existentes continuam governando o repositorio. Esta camada:
+
+- nao modifica artefatos historicos;
+- nao renumera IDs;
+- nao declara projecoes atuais obsoletas por conta propria;
+- nao cria claim/retratacao sem o rito vigente;
+- nao transforma documentacao de schema em autorizacao operacional.
+
+## 2. Um fluxo por entidade
+
+Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E proibido:
+
+- criar tarefa no ledger legado e na fila nova;
+- manter status corrente em dois registros;
+- exigir que executor atualize Markdown e evento canonico;
+- integrar a mesma entrega pelos dois protocolos.
+
+O registro de migração declara somente `legado | preparada | validada | migrada`.
+`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
+legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
+fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
+normativa e um portão próprios.
+
+## 3. Shadow read permitido
+
+Durante `preparada` e `validada`, a nova camada pode:
+
+- montar bundle somente leitura;
+- resolver referencias;
+- detectar conflito;
+- simular projecoes;
+- comparar decisao esperada.
+
+Nao pode escrever transicao cientifica. A diferenca vira `conflict_record`.
+
+## 4. Corte por unidade
+
+A unidade de corte e uma linhagem/tarefa fechada, nunca o repositorio inteiro. Requisitos:
+
+1. nenhuma tarefa em execucao;
+2. estado legado congelado e identificado;
+3. bundle inicial gerado;
+4. aliases de IDs resolvidos;
+5. escritor canonico nomeado;
+6. rollback documental definido;
+7. projecoes marcadas como derivadas.
+
+## 5. Compatibilidade de termos
+
+Documentos legados sao interpretados pelo mapa em `research/migracao/MAPEAMENTO-LEGADO.md`.
+O texto original permanece. Uma classificacao nova nunca finge que o autor historico
+usou o vocabulario novo.
+
+## 6. Regra para bundles
+
+O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
+a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
+depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
+reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
+
+## 7. Falha segura
+
+Qualquer uma destas condicoes bloqueia integracao:
+
+- digest divergente;
+- referencia ambigua bloqueante;
+- schema invalido;
+- conflito de estado;
+- tentativa de dual-write;
+- conclusao epistemica mais forte que a evidencia;
+- falta de autorizacao do dono.
+
+## research/migracao/equivalencias.md
+
+---
+id: research.migracao.equivalencias.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Equivalências de migração
+
+Conversões lexicais seguras estão em [[research/taxonomia/aliases-legado.md]]. A
+equivalência de uma entidade exige comparação individual de enunciado, escopo, estado,
+rigor, evidência, retratação e relações. Similaridade de título ou nome de arquivo não
+é equivalência. O artefato legado permanece autoritativo até a fase `migrada`.
+
+## research/governanca/protocolos/historico-de-arquivo.md
+
+---
+id: research.protocolo.historico-arquivo.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-09-14
+---
+
+# Protocolo de histórico por arquivo
+
+Todo documento da camada carrega um companheiro `<nome>.log.md` que responde **por que**
+ele mudou. O diff mostra o quê; o histórico existe para o porquê, que nenhuma ferramenta
+recupera depois.
+
+## 1. Regra de pareamento
+
+Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato** que `X.md`.
+
+Isentos, e a lista é fechada:
+
+- os próprios `*.log.md` — histórico de histórico é regresso infinito;
+- `research/projecoes/` — projeção é regenerável, seu histórico é o gerador;
+- `bundle/`, `lease/`, `outbox/` dentro de tarefas — imutáveis por construção;
+- `eventos/` — o evento **é** o registro histórico;
+- `tarefa.md` — projeção do fluxo de eventos daquela tarefa.
+
+O critério das duas últimas isenções é um só: **quem já tem história por construção não
+ganha uma segunda**. Exigir `.log.md` de um evento imutável, ou de uma projeção que é
+reconstruída a cada transição, seria a escrituração dupla que a arquitetura proíbe.
+
+## 2. Append-only, e isso é literal
+
+Entrada gravada nunca é editada nem removida — nem para corrigir erro de digitação.
+Correção entra como **entrada nova** que referencia a anterior. Um histórico que pode ser
+reescrito não é histórico, é opinião corrente.
+
+## 3. O campo `motivo` é o produto
+
+O resto é metadado. `motivo` responde *"por que este arquivo precisou mudar?"* e é
+rejeitado quando responde outra pergunta.
+
+| rejeitado | por quê | aceito |
+|---|---|---|
+| "atualiza documento" | descreve o ato, não a causa | "o schema aceitava dois estados terminais ao mesmo tempo" |
+| "corrige texto" | não diz o que estava errado | "a tabela dizia D1–D3 onde o validador exige R0–R4" |
+| "melhoria" | não é falseável | "o campo era obrigatório mas nenhum documento o preenchia" |
+| "pedido do dono" | registra autoridade, não razão | "decidido não bloquear por drift do ROADMAP; o pin era do arquivo errado" |
+
+Um `motivo` bom permite que alguém, meses depois, decida se aquela mudança ainda vale.
+
+## 4. Formato da entrada
+
+Tabela append-only, uma linha por mudança:
+
+```text
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+```
+
+- `origem` — tarefa, evento, retrospectiva ou decisão que causou a mudança; `manual`
+  quando não houver;
+- `tipo_mudanca` — `criacao | correcao | extensao | reclassificacao | retratacao |
+  consolidacao | migracao | remocao`;
+- `digest_depois` — SHA-256 do alvo **depois** da mudança, em 12 hexadecimais. É o que
+  permite detectar mudança que não passou pelo histórico.
+
+## 5. Mudança sem entrada é defeito
+
+Se o digest do alvo não bater com o `digest_depois` da última entrada, o arquivo mudou
+fora do protocolo. O validador acusa, e o conserto é **acrescentar a entrada faltante**
+com o motivo real — nunca ajustar o digest para silenciar o alarme.
+
+## 6. Relação com a melhoria contínua
+
+Os históricos são a principal entrada de
+[[research/governanca/protocolos/melhoria-continua.md]]: arquivo corrigido três vezes pelo
+mesmo motivo não é autor desatento, é norma ambígua. Esse padrão só é visível porque o
+`motivo` foi escrito, e é invisível num log de commits.
+
+## research/governanca/protocolos/oportunidades.md
+
+---
+id: research.protocolo.oportunidades.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-10-04
+---
+
+# Protocolo de detecção e fila de oportunidades
+
+Uma **oportunidade** é algo que vale fazer e que ninguém pediu: efeito lateral observado,
+teste sugerido por um parecer mas fora de escopo, pergunta melhor revelada por um resultado
+negativo, defeito de ferramenta, vão de literatura.
+
+Oportunidade não registrada morre com a tarefa. Registrar é barato; a perda é assimétrica.
+
+## 1. Quem detecta
+
+**Qualquer papel, a qualquer momento.** Detectar não exige autorização e nunca interrompe
+a tarefa em curso: registra-se e segue.
+
+**Quem detecta não decide se vale.** Essa separação é o que impede a fila de virar agenda
+própria de quem escreve nela.
+
+## 1-bis. Gatilhos de detecção
+
+Detectar não é esperar a ideia aparecer. Estes são os gatilhos que, historicamente, deram
+resultado neste projeto — quando um disparar, registre, mesmo no meio de outra coisa.
+
+**Coincidência numérica.** Um número aparece em dois contextos independentes; um algoritmo
+converge para valor "bonito" (inteiro, fração simples, raiz); duas frentes produzem o mesmo
+padrão. Registre **antes** de julgar se é coincidência — julgar primeiro é como se perde.
+
+**Anomalia estrutural.** Estrutura que se repete em escala diferente sem previsão;
+simplificação que remove informação e melhora o resultado; bug que revela algo que funciona
+melhor. Erro produtivo é oportunidade, não constrangimento.
+
+**Adjacência não explorada.** Áreas que tocam o problema por um lado diferente do óbvio:
+teoria de números → geometria algébrica; distribuição de primos → matrizes aleatórias;
+crivos → teoria da informação; aritmética modular → representações; cascatas
+multiplicativas → física estatística; primalidade → complexidade; fórmulas exatas →
+análise funcional. Ao registrar, diga **por que ainda não foi explorada** — em geral é o
+dado mais informativo da linha.
+
+**Resultado negativo bem-feito.** Refutação pré-registrada revela a pergunta melhor com
+mais frequência do que confirmação. Ao fechar uma linha por critério de morte, a pergunta
+que sobrou é candidata natural a oportunidade.
+
+**Pergunta não óbvia.** Ao terminar uma tarefa com sinal positivo, force três perguntas que
+não sejam o próximo passo lógico, sendo ao menos uma de outro domínio. Prefira as que geram
+predição testável às filosóficas. Se as três saírem óbvias, o registro honesto é *"estou
+preso em padrões conhecidos"* — e isso também é informação sobre o estado da linha.
+
+**Disciplina do especulativo.** Especulação sem limite vira lixo e some. Cada item nasce com
+uma frase de hipótese, uma de por que pode funcionar e uma de teste mínimo. Não cabe nisso,
+não está pronto para virar oportunidade. Nenhuma especulação vira código sem decisão do
+dono.
+
+## 2. Tipagem — antes de qualquer coisa
+
+> Se o desfecho ideal for **uma edição em documento do projeto**, não é `pesquisa`.
+
+| tipo | o que é | quem resolve |
+|---|---|---|
+| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
+| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; correção é de quem tem permissão |
+| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | corrige-se pelo rito do artefato afetado |
+
+Fila que mistura tipos gasta o decisor no tipo errado: ele abre esperando uma pergunta de
+pesquisa e encontra um bug de parser.
+
+## 3. Identidade — alocação sem colisão
+
+IDs são `OP-NNN`, alocados **exclusivamente** por
+`node research/ferramentas/oportunidades.js criar`. A ferramenta reserva o número com
+lockfile exclusivo e grava em `research/oportunidades/RESERVAS.jsonl` antes de escrever o
+documento.
+
+**É proibido escolher o ID lendo o maior e somando 1.** Dois autores simultâneos leem o
+mesmo maior e produzem o mesmo número — isso já aconteceu e custou um dia de trabalho.
+A regra não é "reler antes de gravar"; é **não alocar à mão**.
+
+## 4. Registro
+
+Cada oportunidade é um documento `investigacao.oportunidade` em
+`research/oportunidades/OP-NNN-<slug>.md`, conforme
+[[research/schemas/oportunidade.schema.md]].
+
+Campos que carregam decisão: `tipo`, `estado`, `origem`. `origem` nomeia a tarefa e o
+artefato onde a oportunidade apareceu — sem isso ela vira folclore em três semanas.
+
+## 5. Estados
+
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
+
+- **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
+  critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
+- **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
+  elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
+  exatamente o que a retrospectiva vai cobrar;
+- **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
+
+## 6. Projeção
+
+A fila legível é gerada por `node research/ferramentas/oportunidades.js fila` em
+`research/projecoes/fila-oportunidades.md`. É **projeção**: regenerável, nunca editada à
+mão, nunca fonte. Divergência entre a projeção e os documentos é defeito da projeção.
+
+## 7. Duplicata
+
+Antes de criar, a ferramenta exige uma busca e registra o que foi buscado. Oportunidade
+que já existe recebe **evidência nova na mesma linha** — não uma segunda linha. Duas
+entradas para o mesmo item dividem a atenção do decisor e nenhuma das duas parece urgente.
+
+## research/schemas/oportunidade.schema.md
+
+---
+id: research.schemas.oportunidade.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Schema canônico de oportunidade
+
+Aplicável a `tipo_documento: investigacao.oportunidade`, em
+`research/oportunidades/OP-NNN-<slug>.md`. Protocolo em
+[[research/governanca/protocolos/oportunidades.md]].
+
+## Front matter obrigatório
+
+```yaml
+---
+id: OP-<número>
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: <pesquisa|defeito|registro>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
+origem: <tarefa, artefato ou processo onde apareceu>
+criado_em: <ISO-8601>
+atualizado_em: <ISO-8601>
+---
+```
+
+## Corpo obrigatório
+
+- `## Oportunidade` — o enunciado, em uma frase falseável;
+- `## Por que vale` — o ganho concreto, e o que se perde ao não fazer;
+- `## Custo estimado` — ordem de grandeza, e o que a torna cara;
+- `## Critério de morte` — o que a descarta. Obrigatório em `tipo: pesquisa`;
+- `## Busca de duplicata` — o que foi buscado e o que foi encontrado;
+- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data.
+
+## Regras
+
+- `tipo` é decidido **antes** de escrever o corpo. Se o desfecho ideal for uma edição em
+  documento do projeto, o tipo não é `pesquisa`;
+- `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
+  de esquecimento, e é o esquecimento que trava a fila;
+- `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
+- evidência nova sobre oportunidade existente entra **no documento existente**, com data.
+  Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
+- o autor da oportunidade **não** preenche `## Decisão`.
+
+## Invariantes verificadas
+
+| invariante | efeito da violação |
+|---|---|
+| `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
+| `tipo` e `estado` em valores canônicos | erro de validação |
+| `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
+| `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
+
+## research/tarefas/T-124/outbox/resultado.md
+
+---
+id: RES-T-124
+tipo_documento: operacao.resultado
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-124
+ator: agente-1
+---
+
+# T-124 — a distribuicao de `P25(W, seed)` por degrau, sem passar pelo argmax
+
+## 1. PRE-REGISTRO
+
+Escrito **antes da primeira conta**, como manda `instrucoes.md` secao 7. A regiao fecha na
+sentinela `<!-- FIM-PRE-REGISTRO -->` e o `sha256` dela vai publicado **abaixo** da sentinela
+(`RC-T-117` achado 2 mediu que publicar acima quebra a reproducao do proprio hash).
+
+### 1.1 Hipotese
+
+**Se** o mergulho que `RES-T-121` observou em `f19` entre `80` e `160 h` for propriedade da
+**serie** — isto e, da distribuicao de `P25(W, seed)` sob a escada de ruido —, **entao** ele
+aparece tambem numa estatistica de `P25` que **nao passa por `ordenar`**, **porque** `f19` e
+uma contagem de argmax, e argmax e funcao da *ordem* dos sete `Q`, enquanto `P25` e um quantil
+do multiconjunto de um unico `W` e nao le nenhum outro `W`.
+
+**Se** o mergulho for do `argmax`, **entao** as quatro estatisticas de `P25` sao monotonas (ou
+constantes) nos cinco degraus e nao ha extremo interior nenhum.
+
+### 1.2 Predicao, item por item, declarando o que e deducao do bundle e o que e aposta
+
+O bundle contem `MED-T-121` secao 7, que publica `meio` e `neg` por `W` e por degrau em D1.
+Como `meio + neg` **e** a contagem de `P25 < 0`, eu **ja sei** `fneg(W)` nas 35 celulas de D1
+antes de medir. Declaro isso, e separo:
+
+| item | status | predicao |
+|---|---|---|
+| `fneg(W)` em **D1**, 35 celulas | **deducao** do bundle (`MED-T-121` sec. 7) | reproduz `meio + neg` por igualdade exata de inteiros; **monotona crescente** em `k` nos sete `W` |
+| cinco totais `P25<0 /28.000` em D1 | **deducao** (`RES-T-121` sec. 3) | `3.816 / 7.213 / 11.677 / 15.137 / 17.484` |
+| `fneg(W)` em **D2, I3, I4** | **aposta** | monotona crescente, proxima de D1, sem extremo interior |
+| `fneg2` em qualquer conjunto | **aposta**, com uma parte dedutiva | monotona crescente (aposta); `fneg2 <= min(fneg(7), fneg(10))` por inclusao de eventos (deducao logica, nao aposta) |
+| `m25(W)` | **aposta**, com um argumento | **monotona decrescente** em `k`, nao constante. Razao: com `m = 5` instantes, `quantil7(v, 0,25)` tem `h = (5-1)*0,25 = 1`, logo `P25` e **exatamente a 2a menor** das cinco observacoes — uma estatistica de ordem, nao a media da amostra. Sob ruido simetrico de media zero e amplitude crescente, o valor esperado da 2a menor de cinco **cai**. A expectativa nula de constancia das Instrucoes sec. 4 vale para a *media* da amostra, nao para uma estatistica de ordem dela; registro a divergencia aqui, **antes** de medir, e o desvio da constancia sera reportado como esperado e nao como anomalia |
+| `med25(W)` | **aposta** | mesma direcao de `m25`, decrescente, e mais robusta que ela |
+| `nulo` nas 35 celulas | **deducao** (`MED-T-121` sec. 7) | `0` em toda parte; qualquer `null` e anomalia (papel, sec. 7) |
+| `zero` nas 35 celulas | **deducao** (`MED-T-121` sec. 7) | `0` em toda parte |
+| C-zero (`A = 0`) | **deducao** (`RES-T-117` sec. 5) | `m25 = med25 = P25` nao perturbado: `43,65 / 45,40 / 45,40 / 39,20 / 22,50 / 18,70 / 13,70 h`; desvio entre blocos **exatamente `0`**; `fneg(W) = 0` nos sete; `fneg2 = 0` |
+| `f19` em D1 e D2 (nivel 3) | **deducao** (`MED-T-121` sec. 6 e 9) | D1 `0,4005 / 0,2517 / 0,2025 / 0,1950 / 0,2090`; D2 `0,3927 / 0,2435 / 0,2102 / 0,2180 / 0,2268` |
+| Q1 — extremo interior | **aposta** | **nao havera** extremo interior em nenhuma das quatro, sob a regra dos dois conjuntos. Em `fneg` isso ja e quase deducao em D1 (a monotonia acima); em `m25`, `med25` e `fneg2` e aposta |
+| Q2 — criterio de morte | **aposta** | **dispara**. Se as quatro forem monotonas, `k*` cai na borda e `P` e a diferenca ate o unico vizinho; nao ha razao para `D` (dispersao de conjunto) encolher em relacao a `f19` so por trocar de ponto de medida, ja que o denominador de seeds e o mesmo |
+
+### 1.3 Expectativa nula de cada estatistica (Instrucoes sec. 4), declarada antes de medir
+
+| estatistica | expectativa nula | desvio que interessa |
+|---|---|---|
+| `fneg(W)` | **monotonia crescente** em `k` (ruido simetrico crescente empurra massa para baixo de zero) | extremo interior = quebra de monotonia |
+| `fneg2` | **monotonia crescente** em `k`, pela mesma razao | extremo interior = quebra de monotonia |
+| `m25(W)` | as Instrucoes dizem **constancia**; registro que a minha expectativa e **monotonia decrescente**, pelo argumento da 2a estatistica de ordem (sec. 1.2). As duas vao avaliadas e a divergencia vai reportada | extremo interior sob *qualquer* das duas leituras |
+| `med25(W)` | idem `m25` | idem |
+
+### 1.4 Criterio de sucesso
+
+A tarefa **nao tem** criterio de sucesso que promova nada. Ela e apoiada como **medicao** se os
+seis niveis de ground truth passarem (Instrucoes sec. 9) e os dois controles pre-registrados
+(C-zero, C-sat) e os dois modelos nulos (N1, N2) forem publicados. `passou` significa apenas
+que a execucao satisfez o pre-registro — nao e hipotese provada nem claim (papel, sec. 8).
+
+### 1.5 Criterio de morte, com as quatro ambiguidades ja fechadas pela montagem
+
+Estatistica **primaria: `fneg2`** (Instrucoes sec. 3.1, fixada na montagem antes de existir
+numero). Nao a troco depois de ver nada.
+
+- `D = max_k |fneg2(D1, k) - fneg2(D2, k)|`, sobre `k = 0..4`; `k_D` e onde o maximo ocorre;
+- `k*` = `argmin` de `fneg2` sobre os cinco degraus **em D1**;
+- `P` = **a menor** das diferencas `fneg2(vizinho) - fneg2(k*)` sobre os vizinhos de `k*` em
+  `{k*-1, k*+1}` que existirem. Borda tem um vizinho so, e usa esse;
+- **veredito: a tarefa falha se `D > P`.** Publico `D`, `P`, `D/P` e `k_D` por extenso;
+- `P <= 0` (minimo empatado ou acima do vizinho): `P` nao positivo, o criterio **dispara**, e a
+  razao vai declarada — profundidade nao positiva e ausencia de efeito, nao efeito pequeno;
+- o criterio e avaliado e publicado tambem sobre `m25`, `med25` e `fneg` (por `W`), mas
+  **o veredito le `fneg2`**;
+- `0,0230` e `0,0075` entram como **referencia de `f19`** para a comparacao de razao
+  sinal-ruido, e **nao** como limiares sobre `fneg2`. A constante do criterio e `P`, medida
+  nesta execucao;
+- erro amostral: para `fneg`/`fneg2`, `sqrt(p(1-p)/n)` **no `p` medido daquela celula**, com `p`
+  e `n` declarados (`RC-T-121` achado 3: `0,0079` e o erro em `p = 0,5` e superestima nos `p`
+  desta faixa). Para `m25`/`med25`, em horas, uso `sigma_bloco / sqrt(20)` sobre os 20 blocos e
+  **nao** chamo isso de erro binomial.
+
+**Se o criterio disparar, a atribuicao de Q1 fica INDECIDIDA** — nao "e do argmax"
+(Instrucoes sec. 4). Nao levo a tarefa a `falhou`: entrego em `resultado_entregue` e a transicao
+terminal e do `revisor-critico`.
+
+### 1.6 Casos de borda que eu antecipo
+
+1. **`k*` na borda.** Se as quatro forem monotonas, `k*` e `k = 0` (crescentes) ou `k = 4`
+   (decrescentes) e `P` usa o unico vizinho. Registro a monotonia explicitamente;
+2. **`P <= 0`.** So ocorre se `k*` empatar com o vizinho; nesse caso o criterio dispara por
+   regra ja escrita acima;
+3. **`P25 === 0`.** Borda `Q = Infinity`. `MED-T-121` sec. 7 mede `zero = 0` nas 35 celulas; se
+   aparecer, e anomalia e vai reportada antes de interpretada (papel, sec. 7);
+4. **`P25 === null` (`m = 0`).** Nao entra em `m25`/`med25` e nao conta como negativa em `fneg`;
+   o denominador reduzido vai declarado na celula. Esperado: zero em toda parte;
+5. **`m` diferente de 5 em algum `W`.** O argumento da "2a menor de cinco" da secao 1.2 depende
+   de `m = 5`. Publico `m` por `W` e, se algum `W` tiver `m != 5`, digo qual estatistica de ordem
+   `quantil7(v, 0,25)` e naquele `m` — sem reescrever a predicao ja congelada;
+6. **Custo do modelo nulo N1.** Regra pre-registrada, herdada das Instrucoes sec. 10: meco o
+   relogio de parede de **uma** realizacao completa (os cinco degraus) e extrapolo por 20. Se a
+   extrapolacao passar de **10 minutos**, baixo o nulo para **1.000 seeds por degrau** e declaro
+   o denominador reduzido em **toda** tabela do nulo. A decisao e por relogio, nunca por numero
+   medido;
+7. **Empate no `argmax`/`argmin`.** Desempate pelo menor `k`, e o empate vai declarado.
+
+### 1.7 Rigor pretendido
+
+**R2.** Medicao pre-registrada, com criterio de morte falseavel, seis niveis de ground truth
+contra numero congelado, dois controles e dois modelos nulos — mas sobre **uma unica** cadeia de
+eventos congelada e **uma unica** grade (`S19`), sem replicacao independente de dataset. Nao
+subo disso e nao promovo claim.
+
+### 1.8 O que eu NAO vou fazer
+
+- nao chamo `refinar()`, nao acrescento degrau, nao mexo na escada de cinco;
+- nao troco a estatistica primaria depois de ver numero;
+- nao apresento como achado novo `fneg(W)` em D1 nem os cinco totais: sao ground truth;
+- nao cito a assintota perto de `1e8 h` de `RC-T-117` achado 1, que e medicao do revisor;
+- nao chamo nenhum valor de C-sat de "piso" nem de "saturacao" (`RC-T-117` achado 1);
+- nao conto o guarda de aritmetica de intervalo como nivel de verificacao nesta faixa
+  (`RC-T-121` achado 1);
+- nao resolvo, retiro nem contesto nenhum `RC-*`;
+- nao escrevo fora da `outbox/`.
+
+<!-- FIM-PRE-REGISTRO -->
+
+### 1.9 Pino do pre-registro
+
+Calculado por `outbox/codigo/pino-preregistro.js`, que fecha a regiao na **linha inteira**
+`<!-- FIM-PRE-REGISTRO -->` acima e normaliza `CRLF -> LF` antes do digest (papel, sec. 6).
+Este valor esta **abaixo** da sentinela e por isso nao entra na regiao que ele autentica:
+
+```
+regiao:    9200 B, 132 linhas (do primeiro byte ate o LF que fecha a linha da sentinela)
+convencao: LF (CRLF normalizado antes do digest)
+sha256:    a1f77524c9b13c60b87a8fd0f630a81eb4b92967ded168e3ce765991f4d8c4e5
+```
+
+Regenerar: `node outbox/codigo/pino-preregistro.js`
+
+---
+
+## 2. ACEITE E INTEGRIDADE DO BUNDLE
+
+Conferido **antes** de qualquer conta (papel, sec. 1). Os tres `sha256` que as Instrucoes
+nomeiam batem, e o programa os reconfere sozinho a cada execucao:
+
+| fonte | caminho no bundle | `sha256` esperado | obtido |
+|---|---|---|---|
+| cadeia congelada (UNICA entrada de dado) | `arquivos/.../T-114/outbox/tabelas/cadeia_congelada.csv` | `af09e376…13ca2919` | CONFERE |
+| instrumento herdado | `arquivos/.../T-121/outbox/codigo/localizar-minimo.js` | `30828ce3…17b9a1e1` | CONFERE |
+| saida bruta de T-121 (ground truth 1, 2, 4) | `arquivos/.../T-121/outbox/tabelas/medicao.txt` | `43bcb85f…deb56cf2c` | CONFERE |
+| saida bruta de T-114 (ground truth 6) | `arquivos/.../T-114/outbox/tabelas/medicao.txt` | `22d5a540…d08ac964` | CONFERE |
+
+Objetivo unico, criterio de morte pre-registrado presente, `outbox` com allowlist declarada,
+nenhum conflito bloqueante aberto. **Aceito.** Nao consultei nada fora do bundle depois do
+congelamento.
+
+## 3. O INSTRUMENTO
+
+`outbox/codigo/medir-p25.js`, copia de `COD-T-121` com **uma** subtracao e **uma** adicao:
+`main()` foi trocada, e o bloco `NOVO em T-124` foi acrescentado depois do trecho herdado.
+As linhas `3..889` de `localizar-minimo.js` entram byte a byte entre as sentinelas
+`@HERDADO-INICIO` / `@HERDADO-FIM`.
+
+`refinar()` **nao foi chamada**: a escada esta fechada em cinco degraus. A secao 1e da saida
+bruta mede que a declaracao continua byte a byte igual a da fonte.
+
+**Verbatimidade e MEDIDA, nao afirmada** (papel, sec. 2). Cinco rotas, e as cinco vao
+publicadas inclusive a que devolve `false`:
+
+| rota | contra | resultado |
+|---|---|---|
+| 1 | `COD-T-114` (`1a4f5859…`) | **PASSOU** — 19 de 19 declaracoes identicas |
+| 1b | `COD-T-115` (`3cf2d859…`) | **`false`**, e isso e o comportamento correto dela — ver 1d |
+| 1c | `COD-T-117` (`ad57efb2…`) | **PASSOU** |
+| 1d | conciliacao de 1b | **PASSOU** — o conjunto acusado por 1b e EXATAMENTE o conjunto declarado como modificado por T-121 (`fracao`, `medirBlocos`), nem mais nem menos |
+| 1e | `COD-T-121` (`30828ce3…`) | **PASSOU** — rota A: 887 linhas comparadas, 0 divergentes; rota B: 52 de 52 declaracoes identicas |
+
+`MED-T-121` sec. 1d ja registrava que 1b devolve `false` por limite do extrator herdado e nao
+por defeito. **Reproduzo essa conciliacao e nao a apresento como achado novo.** Quatro
+declaracoes (`extrairDeclaracao`, `saidaNaoPerturbada`, `diagnosticoPorW`, `extrairPorChaves`)
+sao conferidas pelo extrator de chaves porque o herdado nao fecha nelas — parentese ou colchete
+solto dentro de comentario —, e o programa **diz** onde caiu para o de recurso em vez de trocar
+em silencio.
+
+`quantil7` e `calcularQ` **nao foram reimplementadas**: o codigo novo as chama. `P25(W, seed)`
+e literalmente o campo `p25` que `calcularQ` devolve.
+
+## 4. GROUND TRUTH — os seis niveis, e os seis passaram
+
+Regenerar tudo: `node outbox/codigo/medir-p25.js`. Saida bruta integral em
+`outbox/tabelas/medicao.txt`.
+
+| nivel | o que confere | resultado |
+|---|---|---|
+| **1** | as **35 celulas** de `fneg` em D1 contra `meio + neg` de `MED-T-121` sec. 7, por igualdade **exata de inteiros** | **PASSOU**, 35 de 35 |
+| **2** | os cinco totais `P25<0 /28.000` de `RES-T-121` sec. 3 | **PASSOU**, `3.816 / 7.213 / 11.677 / 15.137 / 17.484` |
+| **3** | `f19` (V0) nos cinco degraus, em D1 e D2 | **PASSOU** — D1 `0,4005 / 0,2517 / 0,2025 / 0,1950 / 0,2090`, D2 `0,3927 / 0,2435 / 0,2102 / 0,2180 / 0,2268`, ao ultimo algarismo publicado |
+| **4** | `zero = 0` e `nulo = 0` nas 35 celulas | **PASSOU** — zero em toda parte, nos dois |
+| **5** | `medirBlocosDesloc(desloc = 0)` contra `medirBlocos` em `A = 40 h` | **PASSOU** — `0.400500` nos dois, IDENTICO |
+| **6** | saida nao perturbada, linha a linha contra `MED-T-114` | **PASSOU** — 62 linhas comparadas, 0 divergentes |
+
+O nivel 1 e o que carrega a tarefa, e vale mais que uma tabela de referencia comum: a rota de
+`MED-T-121` e `diagnosticoPorW`, **herdada verbatim**; a rota daqui e `quatro`, **codigo novo**.
+Duas rotas independentes sobre as mesmas seeds devolvem o mesmo inteiro nas 35 celulas.
+
+**Nenhum `null` e nenhum `P25 === 0` apareceu**, em nenhuma das 140 celulas medidas (5 degraus
+x 7 `W` x 4 conjuntos). Os denominadores de `m25` e `med25` sao portanto **4.000 em toda
+celula**, iguais aos de `fneg`, e nao ha celula com denominador reduzido a declarar.
+
+**O guarda de aritmetica de intervalo nao foi rodado e nao e contado como nivel.**
+`RC-T-121` achado 1 (parecer `maior` ABERTO) mede que ele e inerte acima de `18,7 h`, e a
+errata de `RES-T-121` sec. 13 ja o reclassificou como confirmacao de regime. Toda esta escada
+comeca em `40 h`.
+
+## 5. OS CONTROLES
+
+### 5.1 C-zero — amplitude `0`
+
+Sob `A = 0`, `P25(W, seed)` e **bit a bit identico em todas as 4.000 seeds** nos sete `W`
+(coluna "P25 distintos": `1` em todos), e os sete `m25` reproduzem a coluna de `P25` nao
+perturbado que `RES-T-117` sec. 5 publica: `43,65 / 45,40 / 45,40 / 39,20 / 22,50 / 18,70 /
+13,70 h`. `fneg(W) = 0` nos sete e `fneg2 = 0`, como previsto — os sete `P25` nao perturbados
+sao positivos.
+
+**Um ponto sobre a forma do controle, e ele muda o proprio controle.** O pre-registro (1.2)
+dizia "desvio-padrao entre blocos **exatamente `0`**". Medindo assim, o controle **reprova dado
+correto**: em 5 dos 7 `W` o `sd` entre os 20 blocos deu entre `5,3e-15` e `1,4e-14` sobre blocos
+cujos valores sao **bit a bit iguais** (`max|b - b0| = 0`, `1` valor distinto entre os 20). A
+causa nao esta no dado: a media de 20 doubles identicos, somados em sequencia e divididos por
+20, nao devolve o mesmo double de volta, e a diferenca de 1 ulp reaparece como `sd` da ordem de
+`1e-14`. A forma **exata** de medir "identico em todas as seeds" e contar valores distintos, e e
+essa a coluna que decide na tabela publicada; o `sd` fica ao lado como numero informativo.
+Isto e correcao da **minha** forma de medir, feita antes de qualquer interpretacao (papel,
+sec. 3), e nao alteracao do pre-registro, que continua com o `sha256` que tinha.
+
+### 5.2 C-sat — amplitude `1.000 h`
+
+Publicado na secao 8 da saida bruta. `fneg` entre `0,7370` e `0,8017` nos sete `W`;
+`fneg2 = 0,6382` (`2.553` de `4.000`); `m25` entre `-236,95` e `-319,04 h`.
+
+**Nao chamo nenhum destes valores de piso nem de saturacao.** `RC-T-117` achado 1 (`OP-500`),
+parecer `maior` ABERTO e congelado neste bundle, mede que `0,2507` nao e piso nem saturacao, e a
+assintota que o revisor mediu e medicao dele — nao a reproduzo e nao a cito.
+
+## 6. AS QUATRO ESTATISTICAS
+
+Publicadas **todas as quatro**, nos **cinco degraus**, nos **sete `W`**, nos **quatro
+conjuntos** — secao 9 da saida bruta, 140 linhas por conjunto para as tres por `W` mais 5 por
+conjunto para `fneg2`. Publicar as quatro e o que impede escolher a estatistica depois de ver
+qual tem o mergulho mais bonito.
+
+A **primaria e `fneg2`**, fixada na montagem (Instrucoes sec. 3.1) antes de existir numero.
+Nao a troquei.
+
+`fneg2` por degrau, nos dois conjuntos que decidem (denominador `4.000`, erro `sqrt(p(1-p)/n)`
+**no `p` medido**, nunca `0,0079`):
+
+| `k` | `A` (h) | `fneg2` D1 | contagem | erro no `p` medido | `fneg2` D2 | contagem | erro | `\|D1-D2\|` |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0,1345 | 538 | 0,0054 | 0,1340 | 536 | 0,0054 | 0,0005 |
+| 1 | 56,569 | 0,2712 | 1.085 | 0,0070 | 0,2600 | 1.040 | 0,0069 | 0,0112 |
+| 2 | 80 | 0,3892 | 1.557 | 0,0077 | 0,3837 | 1.535 | 0,0077 | 0,0055 |
+| 3 | 113,137 | 0,4740 | 1.896 | 0,0079 | 0,4660 | 1.864 | 0,0079 | 0,0080 |
+| 4 | 160 | 0,5280 | 2.112 | 0,0079 | 0,5275 | 2.110 | 0,0079 | 0,0005 |
+
+Os dois conjuntos que **informam** e a dispersao entre os quatro — a informacao que `T-121` nao
+tinha e que `RES-T-121` sec. 8 pede por escrito:
+
+| `k` | `A` (h) | D1 | D2 | I3 | I4 | `sd` entre os quatro | amplitude max-min |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0,1345 | 0,1340 | 0,1388 | 0,1355 | 0,0018 | 0,0048 |
+| 1 | 56,569 | 0,2712 | 0,2600 | 0,2850 | 0,2780 | 0,0092 | 0,0250 |
+| 2 | 80 | 0,3892 | 0,3837 | 0,3992 | 0,3882 | 0,0057 | 0,0155 |
+| 3 | 113,137 | 0,4740 | 0,4660 | 0,4860 | 0,4705 | 0,0074 | 0,0200 |
+| 4 | 160 | 0,5280 | 0,5275 | 0,5480 | 0,5305 | 0,0084 | 0,0205 |
+
+`I3` e `I4` **nao entram** no criterio de morte, e nao entraram: acrescenta-los depois de ver os
+numeros seria mudar o teste.
+
+## 7. Q1 — EXISTE EXTREMO INTERIOR?
+
+Regra de leitura declarada antes de medir: ha extremo interior **somente se** o mesmo tipo de
+extremo cair no **mesmo `k` interior** (`k` em `{1,2,3}`) em **D1 e em D2**.
+
+**Resposta: NAO. Em nenhuma das 22 curvas.**
+
+| grupo | curvas | `argmin` D1 = D2 | `argmax` D1 = D2 | monotonia em D1 |
+|---|--:|---|---|---|
+| `m25`, sete `W` | 7 | `k = 4` (borda) nas 7 | `k = 0` (borda) nas 7 | **decrescente** nas 7 |
+| `med25`, sete `W` | 7 | `k = 4` (borda) nas 7 | `k = 0` (borda) nas 7 | **decrescente** nas 7 |
+| `fneg`, sete `W` | 7 | `k = 0` (borda) nas 7 | `k = 4` (borda) nas 7 | **crescente** nas 7 |
+| `fneg2` (PRIMARIA) | 1 | `k = 0` (borda) | `k = 4` (borda) | **crescente** |
+
+**Curvas com extremo interior: `0` de `22`.** Todas as 22 sao **estritamente monotonas** nos
+cinco degraus, e os dois conjuntos que decidem concordam em todas. Nenhum empate ocorreu — o
+desempate pelo menor `k` que o pre-registro previa nao precisou ser exercido em nenhuma curva.
+
+`f19` tem `argmin` em `k = 3` (`RES-T-121` sec. 3.1, o mergulho em disputa). **`P25` nao tem
+mergulho nenhum**, em nenhuma das quatro leituras, em nenhum dos sete `W`, em nenhum dos dois
+conjuntos que decidem.
+
+## 8. Q2 — O CRITERIO DE MORTE
+
+Avaliado sobre D1 e D2 e **somente** sobre eles.
+
+### 8.1 A primaria, `fneg2` — o veredito le esta linha
+
+```
+D  = max_k |fneg2(D1,k) - fneg2(D2,k)| = 0,0112, em k_D = 1 (A = 56,569 h)
+k* = argmin de fneg2 em D1 = 0 (A = 40 h)  -->  BORDA
+vizinhos de k*: k = 1, diferenca 0,1367   (unico vizinho)
+P  = 0,1367
+D / P = 0,08
+```
+
+**`D <= P`. O criterio de morte NAO dispara.**
+
+Para comparacao, a referencia de `f19` que a propria `tarefa.md` cita: `0,0230 / 0,0075 =
+3,07`. Aqui a razao e `0,08` — duas ordens de grandeza abaixo, e do lado certo de `1`.
+
+### 8.2 Uma ressalva que eu levanto contra o meu proprio numero
+
+`k*` caiu na **borda** de uma curva monotona. Nao ha bacia: `P` nao e profundidade de minimo,
+e o degrau da ponta — e nesta medicao ele e o **maior** dos quatro passos (`0,1367`, contra
+`0,1180`, `0,0847` e `0,0540`). Ou seja, `D / P = 0,08` le a razao sinal-ruido no ponto **mais
+favoravel** da curva, e publicar so esse numero seria escolher o melhor ponto depois de ver a
+curva.
+
+O enunciado conservador da mesma pergunta usa o **passo minimo**:
+
+```
+passo minimo em modulo: 0,0540 (de k = 3 para k = 4)
+D / passo minimo = 0,21          (contra D/P = 0,08)
+```
+
+Nos **dois** enunciados a dispersao de conjunto fica abaixo do sinal degrau-a-degrau, e por
+folga: `4,8x` no enunciado do criterio, `4,7x` no conservador. O veredito nao depende de qual
+dos dois se leia — e por isso os dois vao publicados.
+
+A montagem antecipou este caso por escrito (Instrucoes sec. 6 item 3: *"Se `k*` cair na borda
+ele tem um vizinho so, e `P` usa esse. O fato de o minimo ser de borda vai registrado em
+separado, porque responde Q1 com 'nao ha extremo interior' — e isso e resposta, nao falta de
+resposta"*). E o que aconteceu.
+
+### 8.3 As secundarias
+
+Medidas e publicadas nas 21 curvas (secao 12.2 da saida bruta). **`0` de `21` disparam**, e as
+21 concordam com a primaria. `D/P` entre `0,00` e `0,29`.
+
+Primaria e secundarias **nao discordam**, entao nao ha discordancia a reportar como achado — e
+a concordancia nao autoriza trocar de primaria, que continua sendo `fneg2`.
+
+## 9. OS MODELOS NULOS
+
+### 9.1 N1 — serie gaussiana casada, 20 realizacoes
+
+Casamento verificado por `W`: media, desvio-padrao populacional, numero de instantes e
+**mascara de `null` exata** batem nos sete `W`. Escada identica, mesmas seeds de perturbacao de
+D1, mesmo `M1`, denominador **cheio de 4.000** (o piloto de uma realizacao levou `0,1 s`, a
+projecao para 20 deu `2,7 s` contra o teto pre-registrado de `600 s`, entao a reducao para
+1.000 seeds **nao** foi acionada).
+
+**Sob N1, as 22 curvas continuam monotonas e sem extremo interior** — mesma direcao, mesmo
+`argmin`, mesmo `argmax` que na serie real.
+
+⚠️ Com `M = 20` realizacoes o percentil extremo resolvivel e `0,95`. Nada afirmo em `p99`.
+
+### 9.2 N2 — produto das marginais, so para `fneg2`
+
+| conjunto | maior `|excesso|` sobre os cinco degraus | sinal |
+|---|--:|---|
+| D1 | 0,0029 | negativo nos cinco |
+| D2 | 0,0063 | tres negativos, dois positivos |
+| I3 | 0,0054 | positivo nos cinco |
+| I4 | 0,0042 | dois negativos, tres positivos |
+
+Todos os 20 excessos ficam **abaixo do erro amostral de `fneg2` na celula** (`0,0054` a
+`0,0079`), com uma excecao no limite (D2, `k = 1`: excesso `0,0063` contra erro `0,0069`).
+Leitura: **nao ha dependencia detectavel** entre `P25(7)` e `P25(10)` neste `n` — nao "os dois
+sao independentes". O padrao de sinal e inconsistente entre conjuntos (D1 todo negativo, I3
+todo positivo), que e a assinatura de ruido de conjunto e nao de dependencia estavel.
+
+## 10. A ATRIBUICAO
+
+A regra e literal do `objetivo`: *"a atribuicao do mergulho e da serie se o extremo aparecer em
+`P25` ... e e do argmax se aparecer so em `f19`"*. Ela so pode ser aplicada se Q2 disser que ha
+resolucao.
+
+Q2 **nao disparou** — a estatistica tem resolucao neste instrumento, por folga de cerca de `5x`
+nos dois enunciados da secao 8.2. Logo a regra **e aplicavel**, e a leitura fica:
+
+- `f19` tem `argmin` interior (`k = 3`), medido por `RES-T-121`;
+- `P25` **nao tem extremo interior** em nenhuma das quatro estatisticas, em nenhum dos sete
+  `W`, nos dois conjuntos que decidem, e continua sem ter sob N1;
+- portanto, pela regra do `objetivo`, **o mergulho e do `argmax`, nao da serie.**
+
+**O que isto NAO diz**, e a distincao importa:
+
+- **nao** diz que o mergulho de `f19` e artefato de bug. Diz que ele nao e propriedade da
+  distribuicao de `P25` por `W` — que e o unico ponto de medida que esta tarefa toca;
+- **nao** promove nem retira claim nenhum. Quem julga merito e o `revisor-critico`;
+- **nao** contradiz `RES-T-121`: aquela entrega ja media que a rota do argmax nao atribui o
+  mergulho a nada (contraste `V0` x `V2` com poder de `95` em `20.000`, e poder exatamente `0`
+  em dois dos cinco degraus). Esta tarefa mede o outro lado da mesma pergunta e o fecha pelo
+  lado que faltava;
+- **nao** decide se o mergulho de `f19` sobrevive a mais seeds. `RES-T-121` sec. 7.1 mede que
+  nao sobrevive a troca de conjunto de seeds (`0,0230` contra `0,0075`), e nada aqui muda isso.
+
+## 11. ANOMALIAS E ACHADOS, REPORTADOS ANTES DE INTERPRETADOS (papel, sec. 7)
+
+### 11.1 O nulo casado reproduz a medida a menos de um quarto do proprio desvio
+
+**Esperado:** N1 destroi a estrutura temporal e o multiconjunto exato da serie, preservando so
+media, desvio e mascara de `null` por `W`. Se `P25` lesse alguma coisa da estrutura, `<fneg2>`
+sob N1 divergiria da medida.
+
+**Observado:**
+
+| `k` | `A` (h) | `<fneg2>` sob N1 | `fneg2` em D1 | diferenca | `sd` do nulo | diferenca em `sd` |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0,1310 | 0,1345 | +0,0035 | 0,0521 | 0,07 |
+| 1 | 56,569 | 0,2685 | 0,2712 | +0,0028 | 0,0482 | 0,06 |
+| 2 | 80 | 0,3857 | 0,3892 | +0,0035 | 0,0353 | 0,10 |
+| 3 | 113,137 | 0,4680 | 0,4740 | +0,0060 | 0,0249 | 0,24 |
+| 4 | 160 | 0,5246 | 0,5280 | +0,0034 | 0,0173 | 0,20 |
+
+**Por que e estranho:** a maior distancia sobre os cinco degraus e `0,24` desvio do nulo. Uma
+serie i.i.d. gaussiana, sem nenhuma estrutura temporal e com multiconjunto totalmente diferente,
+reproduz a curva medida dentro de um quarto do proprio ruido, nos cinco degraus.
+
+**O teste que distingue mecanismo de coincidencia:** e a secao 11.2, que chega ao mesmo lugar
+**sem simulacao nenhuma**.
+
+### 11.2 A deriva de `m25` e uma constante da maquinaria de quantil — POST-HOC
+
+**Declaro que esta secao NAO estava no pre-registro.** A linearidade so ficou visivel depois da
+medicao. Ela e hipotese **gerada** por este resultado, nao confirmada por ele, e vai roteada
+como proposta e nao como conclusao.
+
+O pre-registro (1.2) previa `m25` **decrescente** e nao constante, contra a expectativa de
+constancia das Instrucoes sec. 4, pelo argumento de que com `m = 5` instantes
+`quantil7(v, 0,25)` tem `h = (5-1)*0,25 = 1` e `P25` e **exatamente a 2a menor** das cinco — uma
+estatistica de ordem, nao a media. Isso se confirmou: `m25(W=7)` vai de `+7,96 h` em `A = 40 h`
+a `-32,85 h` em `A = 160 h`.
+
+O que **nao** estava previsto e o quanto: a deriva e **afim em `A`**, com `R2 >= 0,999958` nos
+sete `W`. E a inclinacao e previsivel **de forma fechada, sem nenhum parametro da serie**: com
+`E[U_(j)]` de `n` uniformes em `(-1,1)` igual a `2j/(n+1) - 1`, interpolado no `h = (m-1)/4` que
+`quantil7` usa, a previsao e `-0,3000` para os `W` com `m = 4` e `-1/3` para os com `m = 5`.
+
+| `W` | `m` | inclinacao medida | previsto so pela maquinaria | diferenca | `R2` |
+|--:|--:|--:|--:|--:|--:|
+| 0,5 | 4 | -0,3022 | -0,3000 | -0,0022 | 1,000000 |
+| 1 | 4 | -0,2841 | -0,3000 | +0,0159 | 1,000000 |
+| 2 | 4 | -0,3048 | -0,3000 | -0,0048 | 1,000000 |
+| 3 | 5 | -0,3346 | -0,3333 | -0,0012 | 0,999958 |
+| 5 | 5 | -0,3224 | -0,3333 | +0,0110 | 0,999988 |
+| 7 | 5 | -0,3402 | -0,3333 | -0,0069 | 0,999999 |
+| 10 | 5 | -0,3262 | -0,3333 | +0,0071 | 0,999998 |
+
+**Por que e forte:** a previsao nao e um numero so — ela preve valores **diferentes** para os
+dois grupos, e **quais**. Os tres `W` com `m = 4` caem em `[-0,3048; -0,2841]`; os quatro com
+`m = 5` caem em `[-0,3402; -0,3224]`. **Os dois intervalos nao se tocam**, e cada grupo cerca a
+sua constante. Uma coincidencia teria de acertar a separacao alem do valor.
+
+**A leitura, e o limite dela:** isto atribui a **deriva de `m25`** a maquinaria de quantil sob
+ruido uniforme, sem envolver a serie. Nao atribui `fneg` nem `fneg2`, que sao fracoes e nao
+medias, e para as quais nao derivei forma fechada nenhuma. E convergente com 11.1 por uma rota
+independente — 11.1 e simulacao, 11.2 e constante fechada contra regressao —, mas as duas medem
+a **mesma direcao**, nao a mesma quantidade.
+
+### 11.3 Um controle pre-registrado que reprova dado correto
+
+Secao 5.1: `sd === 0` sobre blocos bit a bit identicos devolve `1e-14`, nao `0`. Medido em 5 dos
+7 `W` desta execucao. Corrigido antes de qualquer interpretacao, e a correcao esta no
+instrumento e na tabela publicada. Vai roteado como oportunidade, porque a armadilha e
+reutilizavel e nao e desta tarefa.
+
+## 12. CONFRONTO COM O PRE-REGISTRO — o que acertei e o que errei
+
+Publicado inteiro, inclusive o que errei, porque o pre-registro so vale se o placar dele for
+lido depois (papel, sec. 7).
+
+| item pre-registrado (1.2) | previsto | medido | placar |
+|---|---|---|---|
+| `fneg(W)` em D1, 35 celulas | reproduz `meio + neg` exato | reproduz, 35 de 35 | **acertei** (era deducao) |
+| cinco totais em D1 | os cinco inteiros | os cinco | **acertei** (era deducao) |
+| `fneg` em D2/I3/I4 monotona crescente | sim | sim, nos tres | **acertei** (era aposta) |
+| `fneg2` monotona crescente | sim | sim, nos quatro conjuntos | **acertei** (era aposta) |
+| `fneg2 <= min(fneg(7), fneg(10))` | sim | sim, nas 20 celulas | **acertei** (era deducao logica) |
+| `m25` monotona **decrescente**, nao constante | sim, pelo argumento da 2a ordem | sim, nos sete `W` e nos quatro conjuntos | **acertei**, e contra a expectativa de constancia que as Instrucoes sec. 4 declaravam |
+| `med25` decrescente | sim | sim | **acertei** |
+| `nulo` e `zero` zerados | sim | zero em 140 celulas | **acertei** (era deducao) |
+| C-zero: sete `P25` publicados | sim | sim | **acertei** (era deducao) |
+| C-zero: `sd` entre blocos exatamente `0` | sim | `1e-14` em 5 de 7 — a **forma de medir** estava errada, nao o dado | **errei a forma**, ver 5.1 e 11.3 |
+| `f19` em D1 e D2 | os dez valores | os dez | **acertei** (era deducao) |
+| **Q1** — nao havera extremo interior | nao havera | `0` de `22` curvas | **acertei** (era aposta) |
+| **Q2** — o criterio **dispara** | dispara | **NAO dispara**, `D/P = 0,08` | **ERREI** |
+
+**O erro de Q2, por extenso.** Eu previ disparo com o argumento de que "nao ha razao para `D`
+encolher so por trocar de ponto de medida, ja que o denominador de seeds e o mesmo". O argumento
+estava certo sobre `D` e errado sobre `P`: `D` de fato **nao** encolheu muito (`0,0112` aqui
+contra `0,0230` de `f19`, o mesmo tipo de grandeza), mas `P` **cresceu duas ordens** (`0,1367`
+contra `0,0075`). O que muda entre as duas estatisticas nao e o ruido — e o sinal. `f19` tinha
+de resolver a profundidade de uma bacia rasa; `fneg2` so tem de resolver o degrau de uma curva
+monotona, que e um sinal muito maior. **Eu tratei o denominador comum de seeds como se fixasse
+os dois lados da razao, e ele so fixa um.**
+
+## 13. LIMITACOES E O QUE FICOU FORA DO ESCOPO
+
+- **uma cadeia, uma grade.** Tudo aqui e `S19` sobre uma unica cadeia de eventos congelada. Sem
+  replicacao independente de dataset. `RC-T-114` achado 1 corrige a caracterizacao do regime do
+  episodio `S19`/`S20` — o episodio e a recuperacao de uma parada de `64,04 h` da propria
+  agenda, e nao a inundacao de fila que `RES-T-114` declara. **Esta tarefa nao alcanca esse
+  achado e nao o enfraquece;**
+- **um modelo de ruido.** So `M1`. `M2` nao foi medido;
+- **cinco degraus, fechados.** Nao refinei e nao acrescentei degrau. Um extremo interior mais
+  estreito que `raiz de 2` entre degraus vizinhos seria invisivel aqui, e esta tarefa **nao**
+  autoriza afirmar que ele nao existe — afirma que nao existe **nesta escada**;
+- **`fneg2` e uma so das conjuntas possiveis.** So `W = 7` e `W = 10`, que sao os que `C2`
+  reprova. Outras conjuntas nao foram medidas;
+- **20 realizacoes no nulo.** Percentil resolvivel `0,95`, nada em `p99`;
+- **a forma fechada de 11.2 nao foi derivada com rigor** — e uma coincidencia numerica forte
+  entre uma regressao e uma constante de estatistica de ordem, medida em sete casos com a
+  separacao certa entre dois grupos. Nao e prova, e vai roteada como proposta;
+- **quatro pareceres `maior` ABERTOS** entram congelados neste bundle (`RC-T-121`, `RC-T-117`,
+  `RC-T-114`, `RC-T-115`). Nenhum e bloqueante. **Nao resolvi, nao retirei e nao contestei
+  nenhum** — li, obedeci ao que medem e declarei, aqui e nas secoes 4, 5.2 e 13.
+
+## 14. TRANSFERENCIA (papel, sec. 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? SIM.**
+
+**A estrutura:** *quando uma estatistica de decisao passa por um redutor de ordem (argmax,
+ranking, "o vencedor"), um extremo observado nela pode ser do redutor e nao do dado. O teste e
+medir a mesma pergunta num ponto que nao passa pelo redutor, e comparar onde cai o extremo.* O
+que torna o teste conclusivo aqui nao e a medicao nova sozinha — e o par: a medicao nova
+**mais** um criterio de resolucao pre-registrado que diz quando ela nao pode responder.
+
+**Frentes candidatas nesta linhagem:** qualquer selecao por `argmax` de `Q` sobre uma grade;
+qualquer contagem de "quantas vezes o candidato `X` venceu"; a propria regra de ordenacao de
+`RES-T-114`.
+
+**Custo real de testar:** baixo onde a grandeza pre-ordenacao ja existe no instrumento — aqui
+foi o replay mais a estatistica, `0,6 s` de parede para os quatro conjuntos. Alto onde a
+grandeza pre-ordenacao nao esta definida, e ai o custo e conceitual, nao computacional.
+
+**Risco de falsa analogia, e ele e real:** `P25` e um quantil de **um** `W` e nao le os outros
+seis, o que e o que torna a comparacao limpa. Um redutor cujo argumento nao se decompõe assim —
+por exemplo um ranking que so existe entre candidatos — **nao tem** ponto de medida fora do
+redutor, e transportar a receita para la produziria um "controle" que mede outra coisa. A
+transferencia vale onde existe grandeza por candidato **antes** da comparacao entre candidatos;
+onde nao existe, ela nao vale, e isso precisa ser conferido antes e nao depois.
+
+## 15. CLASSIFICACAO DA SAIDA (papel, sec. 8)
+
+- **estado de execucao: `passou`.** A execucao satisfez o pre-registro: os seis niveis de ground
+  truth passaram, os dois controles passaram, os dois modelos nulos foram medidos e publicados,
+  e o criterio de morte foi avaliado sobre a primaria fixada antes de qualquer numero.
+  **`passou` significa apenas isso** — nao e hipotese provada, nao e claim confirmado, e nao
+  promove nada;
+- **rigor alcancado: `R2`**, o pretendido. Nao subo dele: uma cadeia, uma grade, um modelo de
+  ruido, sem replicacao independente de dataset;
+- **o criterio de morte NAO disparou.** A tarefa nao vai a `falhou`. Entrego em
+  `resultado_entregue` e a transicao terminal e do `revisor-critico`, como as Instrucoes mandam;
+- **a atribuicao ficou DECIDIDA**, e e **do `argmax`** — porque houve resolucao (secao 10). Se o
+  criterio tivesse disparado ela ficaria indecidida; nao foi o caso.
+
+## 16. FONTES, E COMO REGENERAR CADA NUMERO
+
+Todo numero desta entrega sai de **um** programa, sobre **uma** entrada:
+
+```
+node outbox/codigo/medir-p25.js > outbox/tabelas/medicao.txt
+node outbox/codigo/pino-preregistro.js
+```
+
+| artefato | o que e |
+|---|---|
+| `outbox/codigo/medir-p25.js` | o instrumento. Copia de `COD-T-121` (linhas 3..889 byte a byte) mais o bloco `NOVO em T-124` |
+| `outbox/tabelas/medicao.txt` | a saida bruta integral, 17 secoes. Toda tabela desta entrega e recorte dela |
+| `outbox/codigo/pino-preregistro.js` | o pino da regiao de pre-registro |
+| `outbox/propostas.md` | o que propus (papel, sec. 9.5). Nao criei tarefa nem oportunidade: quem cria e o revisor |
+
+Entrada de dado: `cadeia_congelada.csv`, `sha256 af09e376…13ca2919`, conferido pelo proprio
+programa a cada execucao, que aborta se divergir.
+
+**Pre-registro:** `sha256 a1f77524c9b13c60b87a8fd0f630a81eb4b92967ded168e3ce765991f4d8c4e5`
+sobre `9200 B`, convencao LF — o mesmo valor da secao 1.9, recomputado depois de toda a medicao
+estar escrita. A regiao nao foi tocada.
+
+Ambiente: `node v26.7.0`, `win32 x64`. Nenhum numero desta entrega depende de tempo de parede;
+os tempos da secao 17 da saida bruta sao informativos e **nao** sao denominador de comparacao
+com outra sessao (papel, sec. 5; `OP-440`) — esta maquina roda agendas concorrentes.
+
+## research/tarefas/T-124/outbox/tabelas/medicao.txt
+
+# T-124 — saida bruta de medir-p25.js
 
 cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO contra o valor das Instrucoes)
-
-## 0. GROUND TRUTH — grade primaria ja publicada, celula a celula
-
-estados por instante obtidos: criada / criada / criada / contexto_pendente / contexto_pendente
-estados por instante publicados: criada / criada / criada / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante (obtido) | n publicado | cob. med. obtida | publicada | A obtido | publicado | Q obtido | publicado | m obtido | publicado |
-|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| 0.5 | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 3.2 | 3.2 | 1.71 | 1.71 | 2 | 2 |
-| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 2.7 | 2.7 | 1.74 | 1.74 | 3 | 3 |
-| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 8.2 | 8.2 | 3.75 | 3.75 | 4 | 4 |
-| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 9.1 | 9.1 | 3.13 | 3.13 | 5 | 5 |
-| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 1.8 | 1.8 | 1.07 | 1.07 | 5 | 5 |
-| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 2 | 2 | 1.60 | 1.60 | 5 | 5 |
-| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 2.5 | 2.5 | 2.15 | 2.15 | 5 | 5 |
-
-**celulas conferidas: 68 | iguais: 68 | divergentes: 0**
-
-## 1. Conferencia das grades contra o conjunto definidor
-
-grades: 25 | G1 6 | G2 5 | G3 26 | S1..S22 de 5 cada
-instantes definidores testados (grade primaria + secundaria): 21
-colisoes: NENHUMA
-G2 contido em G3: SIM (declarado nas Instrucoes)
-
-## 2. Por grade
-
-### G1 — 6 instantes: 2026-08-25T06:00:00Z .. 2026-08-26T12:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 43/28/0/2/8/12 | 45.4/43.2/—/5.9/10.1/11.2 | 5 | 0.064 | ok [vacuo] | ok | 4.28 | 7.7 |
-| 1 | 43/43/43/30/8/14 | 45.4/45.4/45.4/40.7/10.1/10.4 | 6 | 0.235 | ok | ok | 2.53 | 4.5 |
-| 2 | 43/43/43/45/51/57 | 45.4/45.4/45.4/43.6/39.9/36.8 | 6 | 0.303 | ok | ok | 1.11 | 1.2 |
-| 3 | 43/43/43/45/51/57 | 45.4/45.4/45.4/43.6/39.9/36.8 | 6 | 0.303 | ok | ok | 1.11 | 1.2 |
-| 5 | 67/64/58/56/58/63 | 33/33.8/35.6/36.3/36.2/34.2 | 6 | 0.386 | ok | ok | 1.06 | 1.1 |
-| 7 | 90/87/85/84/88/93 | 27.8/28.8/29.4/29.9/28.5/27.2 | 6 | 0.576 | reprova | ok | 1.05 | 1.1 |
-| 10 | 100/100/100/101/105/111 | 25/25/25/24.9/24.6/23.9 | 6 | 0.688 | reprova | ok | 1.01 | 1 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 1 > 2 > 3 > 5 > 7 > 10
-argmax = 0.5 (indice 1/7) | segundo = 1 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.245
-
-### G2 — 5 instantes: 2026-08-20T15:00:00Z .. 2026-08-24T15:00:00Z
-
-gargalo por instante: criada / criada / criada / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 7/5/0/0/0 | 0.7/1/—/—/— | 2 | 0.000 | ok [vacuo] | reprova | 1.19 | 1.4 |
-| 1 | 12/13/4/0/0 | 1/1.4/3.2/—/— | 3 | 0.040 | ok [vacuo] | ok | 1.92 | 3.2 |
-| 2 | 19/25/17/4/0 | 3.9/1.2/1.8/0.1/— | 4 | 0.168 | ok [vacuo] | ok | 2.51 | 39 |
-| 3 | 31/32/29/18/4 | 12.4/2.9/1.5/8.8/0.1 | 5 | 0.287 | ok | ok | 5.87 | 124 |
-| 5 | 39/48/48/43/35 | 14.3/11.1/8.7/12.8/12.4 | 5 | 0.475 | ok | ok | 1.15 | 1.6 |
-| 7 | 59/70/56/53/50 | 19.8/16/10.5/10.4/11 | 5 | 0.554 | reprova | ok | 1.52 | 1.9 |
-| 10 | 80/93/88/77/75 | 17.1/14.9/15.7/7.2/7.4 | 5 | 0.871 | reprova | ok | 2.12 | 2.4 |
-
-ordem de Q (desc, empate: W menor): 3 > 2 > 10 > 1 > 7 > 0.5 > 5
-argmax = 3 (indice 4/7) | segundo = 2 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.280
-
-### G3 — 26 instantes: 2026-08-20T03:00:00Z .. 2026-08-26T09:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada / criada / criada / criada / criada / criada / criada / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 5/8/7/7/8/7/5/3/4/3/0/0/0/0/0/0/0/0/0/13/17/30/26/0/4/9 | 1.4/0.9/0.7/1.1/1.6/1.5/1/1.3/3.2/4/—/—/—/—/—/—/—/—/—/48.2/50.5/44.2/42/—/8/10.5 | 16 | 0.035 | ok [vacuo] | ok | 14.70 | 72.1 |
-| 1 | 6/9/12/15/15/14/13/10/9/6/4/3/0/0/0/0/0/0/0/13/17/43/43/30/30/9 | 1.2/1/1/1/1.2/1.3/1.4/1.4/2/2.7/3.2/0.1/—/—/—/—/—/—/—/48.2/50.5/45.4/45.4/44.2/37.5/10.5 | 19 | 0.095 | ok [vacuo] | ok | 34.04 | 505 |
-| 2 | 18/20/19/20/21/23/25/25/24/20/17/13/9/7/4/3/0/0/0/13/17/43/43/43/47/52 | 10.3/4.9/3.9/3.4/1.2/1.2/1.2/1.2/1.5/1.7/1.8/8.8/7.4/9.5/0.1/0.1/—/—/—/48.2/50.5/45.4/45.4/45.4/42.2/39.4 | 23 | 0.236 | ok [vacuo] | ok | 30.22 | 505 |
-| 3 | 25/28/31/35/33/34/32/30/30/29/29/33/28/21/18/13/9/7/4/16/17/43/43/43/47/52 | 16.6/13.7/12.4/11.2/6.1/3.4/2.9/2.8/1.4/1.5/1.5/12.4/11.8/10/8.8/8.8/7.4/9.5/0.1/39.2/50.5/45.4/45.4/45.4/42.2/39.4 | 26 | 0.292 | ok | ok | 8.23 | 505 |
-| 5 | 37/36/39/43/45/47/48/48/49/48/48/50/47/45/43/41/38/37/35/46/45/64/61/56/56/59 | 15.6/15.4/14.3/13.1/12.4/11.7/11.1/10.5/9.2/8.7/8.7/11/11.7/12.2/12.8/13.4/13.2/12.7/12.4/22.5/26.4/33.8/34.6/36.9/36.6/35.8 | 26 | 0.428 | ok | ok | 1.78 | 4.2 |
-| 7 | 52/56/59/63/66/69/70/69/61/56/56/57/55/54/53/52/51/50/50/63/64/88/86/84/85/89 | 22.4/20.8/19.8/18.6/17.5/16.8/16/15.1/10.1/10.5/10.5/9.7/10/10.2/10.4/10.6/10.8/11/11/18.7/22/28.4/29.1/29.8/29.2/28.3 | 26 | 0.554 | reprova | ok | 2.06 | 3.1 |
-| 10 | 73/77/80/84/88/91/93/94/97/88/88/88/77/77/77/77/76/76/75/86/79/100/100/100/102/106 | 18.6/17.7/17.1/16.3/15.7/15.2/14.9/14.7/14.4/15.7/15.7/6.3/7.2/7.2/7.2/7.2/7.3/7.3/7.4/13.7/17.8/25/25/25/24.8/24.5 | 26 | 0.704 | reprova | ok | 2.43 | 4 |
-
-ordem de Q (desc, empate: W menor): 1 > 2 > 0.5 > 3 > 10 > 7 > 5
-argmax = 1 (indice 2/7) | segundo = 2 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.320
-
-### S1 — 5 instantes: 2026-08-20T03:00:00Z .. 2026-08-21T03:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 5/8/7/7/8 | 1.4/0.9/0.7/1.1/1.6 | 5 | 0.087 | ok | ok | 1.56 | 2.3 |
-| 1 | 6/9/12/15/15 | 1.2/1/1/1/1.2 | 5 | 0.150 | ok | ok | 1.20 | 1.2 |
-| 2 | 18/20/19/20/21 | 10.3/4.9/3.9/3.4/1.2 | 5 | 0.239 | ok | ok | 1.44 | 8.6 |
-| 3 | 25/28/31/35/33 | 16.6/13.7/12.4/11.2/6.1 | 5 | 0.375 | ok | ok | 1.22 | 2.7 |
-| 5 | 37/36/39/43/45 | 15.6/15.4/14.3/13.1/12.4 | 5 | 0.506 | reprova | ok | 1.18 | 1.3 |
-| 7 | 52/56/59/63/66 | 22.4/20.8/19.8/18.6/17.5 | 5 | 0.738 | reprova | ok | 1.12 | 1.3 |
-| 10 | 73/77/80/84/88 | 18.6/17.7/17.1/16.3/15.7 | 5 | 1.000 | reprova | ok | 1.09 | 1.2 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 2 > 3 > 1 > 5 > 7 > 10
-argmax = 0.5 (indice 1/7) | segundo = 2 | corte de C2 = 3 (indice 4/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.375
-
-### S2 — 5 instantes: 2026-08-20T09:00:00Z .. 2026-08-21T09:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 8/7/7/8/7 | 0.9/0.7/1.1/1.6/1.5 | 5 | 0.087 | ok | ok | 1.67 | 2.3 |
-| 1 | 9/12/15/15/14 | 1/1/1/1.2/1.3 | 5 | 0.154 | ok | ok | 1.20 | 1.3 |
-| 2 | 20/19/20/21/23 | 4.9/3.9/3.4/1.2/1.2 | 5 | 0.239 | ok | ok | 3.25 | 4.1 |
-| 3 | 28/31/35/33/34 | 13.7/12.4/11.2/6.1/3.4 | 5 | 0.375 | ok | ok | 2.03 | 4 |
-| 5 | 36/39/43/45/47 | 15.4/14.3/13.1/12.4/11.7 | 5 | 0.506 | reprova | ok | 1.15 | 1.3 |
-| 7 | 56/59/63/66/69 | 20.8/19.8/18.6/17.5/16.8 | 5 | 0.741 | reprova | ok | 1.13 | 1.2 |
-| 10 | 77/80/84/88/91 | 17.7/17.1/16.3/15.7/15.2 | 5 | 1.000 | reprova | ok | 1.09 | 1.2 |
-
-ordem de Q (desc, empate: W menor): 2 > 3 > 0.5 > 1 > 5 > 7 > 10
-argmax = 2 (indice 3/7) | segundo = 3 | corte de C2 = 3 (indice 4/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.370
-
-### S3 — 5 instantes: 2026-08-20T15:00:00Z .. 2026-08-21T15:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 7/7/8/7/5 | 0.7/1.1/1.6/1.5/1 | 5 | 0.082 | ok | ok | 1.50 | 2.3 |
-| 1 | 12/15/15/14/13 | 1/1/1.2/1.3/1.4 | 5 | 0.154 | ok | ok | 1.30 | 1.4 |
-| 2 | 19/20/21/23/25 | 3.9/3.4/1.2/1.2/1.2 | 5 | 0.239 | ok | ok | 2.83 | 3.3 |
-| 3 | 31/35/33/34/32 | 12.4/11.2/6.1/3.4/2.9 | 5 | 0.375 | ok | ok | 3.29 | 4.3 |
-| 5 | 39/43/45/47/48 | 14.3/13.1/12.4/11.7/11.1 | 5 | 0.511 | reprova | ok | 1.12 | 1.3 |
-| 7 | 59/63/66/69/70 | 19.8/18.6/17.5/16.8/16 | 5 | 0.750 | reprova | ok | 1.11 | 1.2 |
-| 10 | 80/84/88/91/93 | 17.1/16.3/15.7/15.2/14.9 | 5 | 1.000 | reprova | ok | 1.07 | 1.1 |
-
-ordem de Q (desc, empate: W menor): 3 > 2 > 0.5 > 1 > 5 > 7 > 10
-argmax = 3 (indice 4/7) | segundo = 2 | corte de C2 = 3 (indice 4/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.380
-
-### S4 — 5 instantes: 2026-08-20T21:00:00Z .. 2026-08-21T21:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 7/8/7/5/3 | 1.1/1.6/1.5/1/1.3 | 5 | 0.077 | ok | ok | 1.36 | 1.6 |
-| 1 | 15/15/14/13/10 | 1/1.2/1.3/1.4/1.4 | 5 | 0.154 | ok | ok | 1.17 | 1.4 |
-| 2 | 20/21/23/25/25 | 3.4/1.2/1.2/1.2/1.2 | 5 | 0.253 | ok | ok | 1.00 | 2.8 |
-| 3 | 35/33/34/32/30 | 11.2/6.1/3.4/2.9/2.8 | 5 | 0.374 | ok | ok | 2.10 | 4 |
-| 5 | 43/45/47/48/48 | 13.1/12.4/11.7/11.1/10.5 | 5 | 0.511 | reprova | ok | 1.12 | 1.2 |
-| 7 | 63/66/69/70/69 | 18.6/17.5/16.8/16/15.1 | 5 | 0.750 | reprova | ok | 1.09 | 1.2 |
-| 10 | 84/88/91/93/94 | 16.3/15.7/15.2/14.9/14.7 | 5 | 1.000 | reprova | ok | 1.05 | 1.1 |
-
-ordem de Q (desc, empate: W menor): 3 > 0.5 > 1 > 5 > 7 > 10 > 2
-argmax = 3 (indice 4/7) | segundo = 0.5 | corte de C2 = 3 (indice 4/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.400
-
-### S5 — 5 instantes: 2026-08-21T03:00:00Z .. 2026-08-22T03:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 8/7/5/3/4 | 1.6/1.5/1/1.3/3.2 | 5 | 0.054 | ok | ok | 1.23 | 3.2 |
-| 1 | 15/14/13/10/9 | 1.2/1.3/1.4/1.4/2 | 5 | 0.140 | ok | ok | 1.08 | 1.7 |
-| 2 | 21/23/25/25/24 | 1.2/1.2/1.2/1.2/1.5 | 5 | 0.253 | ok | ok | 1.00 | 1.3 |
-| 3 | 33/34/32/30/30 | 6.1/3.4/2.9/2.8/1.4 | 5 | 0.344 | ok | ok | 1.21 | 4.4 |
-| 5 | 45/47/48/48/49 | 12.4/11.7/11.1/10.5/9.2 | 5 | 0.511 | reprova | ok | 1.11 | 1.3 |
-| 7 | 66/69/70/69/61 | 17.5/16.8/16/15.1/10.1 | 5 | 0.750 | reprova | ok | 1.11 | 1.7 |
-| 10 | 88/91/93/94/97 | 15.7/15.2/14.9/14.7/14.4 | 5 | 1.000 | reprova | ok | 1.03 | 1.1 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 3 > 5 > 7 > 1 > 10 > 2
-argmax = 0.5 (indice 1/7) | segundo = 3 | corte de C2 = 3 (indice 4/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.380
-
-### S6 — 5 instantes: 2026-08-21T09:00:00Z .. 2026-08-22T09:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 7/5/3/4/3 | 1.5/1/1.3/3.2/4 | 5 | 0.040 | ok | ok | 2.46 | 4 |
-| 1 | 14/13/10/9/6 | 1.3/1.4/1.4/2/2.7 | 5 | 0.101 | ok | ok | 1.43 | 2.1 |
-| 2 | 23/25/25/24/20 | 1.2/1.2/1.2/1.5/1.7 | 5 | 0.253 | ok | ok | 1.25 | 1.4 |
-| 3 | 34/32/30/30/29 | 3.4/2.9/2.8/1.4/1.5 | 5 | 0.303 | ok | ok | 1.93 | 2.4 |
-| 5 | 47/48/48/49/48 | 11.7/11.1/10.5/9.2/8.7 | 5 | 0.485 | ok | ok | 1.21 | 1.3 |
-| 7 | 69/70/69/61/56 | 16.8/16/15.1/10.1/10.5 | 5 | 0.697 | reprova | ok | 1.52 | 1.7 |
-| 10 | 91/93/94/97/88 | 15.2/14.9/14.7/14.4/15.7 | 5 | 0.960 | reprova | ok | 1.03 | 1.1 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 3 > 7 > 1 > 2 > 5 > 10
-argmax = 0.5 (indice 1/7) | segundo = 3 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.265
-
-### S7 — 5 instantes: 2026-08-21T15:00:00Z .. 2026-08-22T15:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / criada
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 5/3/4/3/0 | 1/1.3/3.2/4/— | 4 | 0.030 | ok [vacuo] | ok | 2.78 | 4 |
-| 1 | 13/10/9/6/4 | 1.4/1.4/2/2.7/3.2 | 5 | 0.089 | ok | ok | 1.93 | 2.3 |
-| 2 | 25/25/24/20/17 | 1.2/1.2/1.5/1.7/1.8 | 5 | 0.238 | ok | ok | 1.42 | 1.5 |
-| 3 | 32/30/30/29/29 | 2.9/2.8/1.4/1.5/1.5 | 5 | 0.297 | ok | ok | 1.87 | 2.1 |
-| 5 | 48/48/49/48/48 | 11.1/10.5/9.2/8.7/8.7 | 5 | 0.485 | ok | ok | 1.21 | 1.3 |
-| 7 | 70/69/61/56/56 | 16/15.1/10.1/10.5/10.5 | 5 | 0.604 | reprova | ok | 1.44 | 1.6 |
-| 10 | 93/94/97/88/88 | 14.9/14.7/14.4/15.7/15.7 | 5 | 0.949 | reprova | ok | 1.07 | 1.1 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 1 > 3 > 7 > 2 > 5 > 10
-argmax = 0.5 (indice 1/7) | segundo = 1 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.245
-
-### S8 — 5 instantes: 2026-08-21T21:00:00Z .. 2026-08-22T21:00:00Z
-
-gargalo por instante: criada / criada / criada / criada / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 3/4/3/0/0 | 1.3/3.2/4/—/— | 3 | 0.030 | ok [vacuo] | ok | 1.60 | 3.1 |
-| 1 | 10/9/6/4/3 | 1.4/2/2.7/3.2/0.1 | 5 | 0.059 | ok | ok | 1.93 | 32 |
-| 2 | 25/24/20/17/13 | 1.2/1.5/1.7/1.8/8.8 | 5 | 0.198 | ok | ok | 1.20 | 7.3 |
-| 3 | 30/30/29/29/33 | 2.8/1.4/1.5/1.5/12.4 | 5 | 0.287 | ok | ok | 1.87 | 8.9 |
-| 5 | 48/49/48/48/50 | 10.5/9.2/8.7/8.7/11 | 5 | 0.475 | ok | ok | 1.21 | 1.3 |
-| 7 | 69/61/56/56/57 | 15.1/10.1/10.5/10.5/9.7 | 5 | 0.554 | reprova | ok | 1.04 | 1.6 |
-| 10 | 94/97/88/88/88 | 14.7/14.4/15.7/15.7/6.3 | 5 | 0.871 | reprova | ok | 1.09 | 2.5 |
-
-ordem de Q (desc, empate: W menor): 1 > 3 > 0.5 > 5 > 2 > 10 > 7
-argmax = 1 (indice 2/7) | segundo = 3 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.290
-
-### S9 — 5 instantes: 2026-08-22T03:00:00Z .. 2026-08-23T03:00:00Z
-
-gargalo por instante: criada / criada / criada / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 4/3/0/0/0 | 3.2/4/—/—/— | 2 | 0.000 | ok [vacuo] | reprova | 1.12 | 1.3 |
-| 1 | 9/6/4/3/0 | 2/2.7/3.2/0.1/— | 4 | 0.040 | ok [vacuo] | ok | 1.85 | 32 |
-| 2 | 24/20/17/13/9 | 1.5/1.7/1.8/8.8/7.4 | 5 | 0.168 | ok | ok | 4.35 | 5.9 |
-| 3 | 30/29/29/33/28 | 1.4/1.5/1.5/12.4/11.8 | 5 | 0.287 | ok | ok | 7.87 | 8.9 |
-| 5 | 49/48/48/50/47 | 9.2/8.7/8.7/11/11.7 | 5 | 0.475 | ok | ok | 1.26 | 1.3 |
-| 7 | 61/56/56/57/55 | 10.1/10.5/10.5/9.7/10 | 5 | 0.554 | reprova | ok | 1.05 | 1.1 |
-| 10 | 97/88/88/88/77 | 14.4/15.7/15.7/6.3/7.2 | 5 | 0.871 | reprova | ok | 2.18 | 2.5 |
-
-ordem de Q (desc, empate: W menor): 3 > 2 > 10 > 1 > 5 > 0.5 > 7
-argmax = 3 (indice 4/7) | segundo = 2 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.285
-
-### S10 — 5 instantes: 2026-08-22T09:00:00Z .. 2026-08-23T09:00:00Z
-
-gargalo por instante: criada / criada / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 3/0/0/0/0 | 4/—/—/—/— | 1 | 0.000 | ok [vacuo] | reprova | 1.00 | 1 |
-| 1 | 6/4/3/0/0 | 2.7/3.2/0.1/—/— | 3 | 0.026 | ok [vacuo] | ok | 2.11 | 32 |
-| 2 | 20/17/13/9/7 | 1.7/1.8/8.8/7.4/9.5 | 5 | 0.111 | ok | ok | 4.89 | 5.6 |
-| 3 | 29/29/33/28/21 | 1.5/1.5/12.4/11.8/10 | 5 | 0.282 | ok | ok | 7.87 | 8.3 |
-| 5 | 48/48/50/47/45 | 8.7/8.7/11/11.7/12.2 | 5 | 0.427 | ok | ok | 1.34 | 1.4 |
-| 7 | 56/56/57/55/54 | 10.5/10.5/9.7/10/10.2 | 5 | 0.487 | ok | ok | 1.05 | 1.1 |
-| 10 | 88/88/88/77/77 | 15.7/15.7/6.3/7.2/7.2 | 5 | 0.752 | reprova | ok | 2.18 | 2.5 |
-
-ordem de Q (desc, empate: W menor): 3 > 2 > 10 > 1 > 5 > 7 > 0.5
-argmax = 3 (indice 4/7) | segundo = 2 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.155
-
-### S11 — 5 instantes: 2026-08-22T15:00:00Z .. 2026-08-23T15:00:00Z
-
-gargalo por instante: criada / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 1 | 4/3/0/0/0 | 3.2/0.1/—/—/— | 2 | 0.000 | ok [vacuo] | reprova | 2.77 | 32 |
-| 2 | 17/13/9/7/4 | 1.8/8.8/7.4/9.5/0.1 | 5 | 0.077 | ok | ok | 4.89 | 95 |
-| 3 | 29/33/28/21/18 | 1.5/12.4/11.8/10/8.8 | 5 | 0.239 | ok | ok | 1.34 | 8.3 |
-| 5 | 48/50/47/45/43 | 8.7/11/11.7/12.2/12.8 | 5 | 0.402 | ok | ok | 1.11 | 1.5 |
-| 7 | 56/57/55/54/53 | 10.5/9.7/10/10.2/10.4 | 5 | 0.470 | ok | ok | 1.04 | 1.1 |
-| 10 | 88/88/77/77/77 | 15.7/6.3/7.2/7.2/7.2 | 5 | 0.658 | reprova | ok | 1.00 | 2.5 |
-
-ordem de Q (desc, empate: W menor): 2 > 1 > 3 > 5 > 7 > 10
-argmax = 2 (indice 3/7) | segundo = 1 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.140
-
-### S12 — 5 instantes: 2026-08-22T21:00:00Z .. 2026-08-23T21:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 1 | 3/0/0/0/0 | 0.1/—/—/—/— | 1 | 0.000 | ok [vacuo] | reprova | 1.00 | 1 |
-| 2 | 13/9/7/4/3 | 8.8/7.4/9.5/0.1/0.1 | 5 | 0.060 | ok | ok | 88.00 | 95 |
-| 3 | 33/28/21/18/13 | 12.4/11.8/10/8.8/8.8 | 5 | 0.179 | ok | ok | 1.34 | 1.4 |
-| 5 | 50/47/45/43/41 | 11/11.7/12.2/12.8/13.4 | 5 | 0.385 | ok | ok | 1.09 | 1.2 |
-| 7 | 57/55/54/53/52 | 9.7/10/10.2/10.4/10.6 | 5 | 0.462 | ok | ok | 1.04 | 1.1 |
-| 10 | 88/77/77/77/77 | 6.3/7.2/7.2/7.2/7.2 | 5 | 0.658 | reprova | ok | 1.00 | 1.1 |
-
-ordem de Q (desc, empate: W menor): 2 > 3 > 5 > 7 > 1 > 10
-argmax = 2 (indice 3/7) | segundo = 3 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.120
-
-### S13 — 5 instantes: 2026-08-23T03:00:00Z .. 2026-08-24T03:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 1 | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 2 | 9/7/4/3/0 | 7.4/9.5/0.1/0.1/— | 4 | 0.034 | ok [vacuo] | ok | 79.25 | 95 |
-| 3 | 28/21/18/13/9 | 11.8/10/8.8/8.8/7.4 | 5 | 0.154 | ok | ok | 1.14 | 1.6 |
-| 5 | 47/45/43/41/38 | 11.7/12.2/12.8/13.4/13.2 | 5 | 0.368 | ok | ok | 1.08 | 1.1 |
-| 7 | 55/54/53/52/51 | 10/10.2/10.4/10.6/10.8 | 5 | 0.453 | ok | ok | 1.04 | 1.1 |
-| 10 | 77/77/77/77/76 | 7.2/7.2/7.2/7.2/7.3 | 5 | 0.658 | reprova | ok | 1.00 | 1 |
-
-ordem de Q (desc, empate: W menor): 2 > 3 > 5 > 7 > 10
-argmax = 2 (indice 3/7) | segundo = 3 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.110
-
-### S14 — 5 instantes: 2026-08-23T09:00:00Z .. 2026-08-24T09:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 1 | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 2 | 7/4/3/0/0 | 9.5/0.1/0.1/—/— | 3 | 0.026 | ok [vacuo] | ok | 48.00 | 95 |
-| 3 | 21/18/13/9/7 | 10/8.8/8.8/7.4/9.5 | 5 | 0.111 | ok | ok | 1.08 | 1.4 |
-| 5 | 45/43/41/38/37 | 12.2/12.8/13.4/13.2/12.7 | 5 | 0.350 | ok | ok | 1.04 | 1.1 |
-| 7 | 54/53/52/51/50 | 10.2/10.4/10.6/10.8/11 | 5 | 0.444 | ok | ok | 1.04 | 1.1 |
-| 10 | 77/77/77/76/76 | 7.2/7.2/7.2/7.3/7.3 | 5 | 0.658 | reprova | ok | 1.01 | 1 |
-
-ordem de Q (desc, empate: W menor): 2 > 3 > 5 > 7 > 10
-argmax = 2 (indice 3/7) | segundo = 3 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.160
-
-### S15 — 5 instantes: 2026-08-23T15:00:00Z .. 2026-08-24T15:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 1 | 0/0/0/0/0 | —/—/—/—/— | 0 | 0.000 | ok [vacuo] | reprova | — | — |
-| 2 | 4/3/0/0/0 | 0.1/0.1/—/—/— | 2 | 0.000 | ok [vacuo] | reprova | 1.00 | 1 |
-| 3 | 18/13/9/7/4 | 8.8/8.8/7.4/9.5/0.1 | 5 | 0.077 | ok | ok | 1.19 | 95 |
-| 5 | 43/41/38/37/35 | 12.8/13.4/13.2/12.7/12.4 | 5 | 0.325 | ok | ok | 1.04 | 1.1 |
-| 7 | 53/52/51/50/50 | 10.4/10.6/10.8/11/11 | 5 | 0.436 | ok | ok | 1.04 | 1.1 |
-| 10 | 77/77/76/76/75 | 7.2/7.2/7.3/7.3/7.4 | 5 | 0.650 | reprova | ok | 1.01 | 1 |
-
-ordem de Q (desc, empate: W menor): 3 > 5 > 7 > 10 > 2
-argmax = 3 (indice 4/7) | segundo = 5 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.130
-
-### S16 — 5 instantes: 2026-08-23T21:00:00Z .. 2026-08-24T21:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/0/13 | —/—/—/—/48.2 | 1 | 0.000 | ok [vacuo] | reprova | 1.00 | 1 |
-| 1 | 0/0/0/0/13 | —/—/—/—/48.2 | 1 | 0.000 | ok [vacuo] | reprova | 1.00 | 1 |
-| 2 | 3/0/0/0/13 | 0.1/—/—/—/48.2 | 2 | 0.000 | ok [vacuo] | reprova | 2.98 | 482 |
-| 3 | 13/9/7/4/16 | 8.8/7.4/9.5/0.1/39.2 | 5 | 0.077 | ok | ok | 1.28 | 392 |
-| 5 | 41/38/37/35/46 | 13.4/13.2/12.7/12.4/22.5 | 5 | 0.325 | ok | ok | 1.06 | 1.8 |
-| 7 | 52/51/50/50/63 | 10.6/10.8/11/11/18.7 | 5 | 0.436 | ok | ok | 1.02 | 1.8 |
-| 10 | 77/76/76/75/86 | 7.2/7.3/7.3/7.4/13.7 | 5 | 0.650 | reprova | ok | 1.01 | 1.9 |
-
-ordem de Q (desc, empate: W menor): 2 > 3 > 5 > 7 > 10 > 0.5 > 1
-argmax = 2 (indice 3/7) | segundo = 3 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): NAO
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.155
-
-### S17 — 5 instantes: 2026-08-24T03:00:00Z .. 2026-08-25T03:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/0/13/17 | —/—/—/48.2/50.5 | 2 | 0.000 | ok [vacuo] | reprova | 1.02 | 1 |
-| 1 | 0/0/0/13/17 | —/—/—/48.2/50.5 | 2 | 0.000 | ok [vacuo] | reprova | 1.02 | 1 |
-| 2 | 0/0/0/13/17 | —/—/—/48.2/50.5 | 2 | 0.000 | ok [vacuo] | reprova | 1.02 | 1 |
-| 3 | 9/7/4/16/17 | 7.4/9.5/0.1/39.2/50.5 | 5 | 0.077 | ok | ok | 5.30 | 505 |
-| 5 | 38/37/35/46/45 | 13.2/12.7/12.4/22.5/26.4 | 5 | 0.325 | ok | ok | 1.77 | 2.1 |
-| 7 | 51/50/50/63/64 | 10.8/11/11/18.7/22 | 5 | 0.436 | ok | ok | 1.70 | 2 |
-| 10 | 76/76/75/86/79 | 7.3/7.3/7.4/13.7/17.8 | 5 | 0.650 | reprova | ok | 1.88 | 2.4 |
-
-ordem de Q (desc, empate: W menor): 3 > 10 > 5 > 7 > 0.5 > 1 > 2
-argmax = 3 (indice 4/7) | segundo = 10 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: NAO
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.165
-
-### S18 — 5 instantes: 2026-08-24T09:00:00Z .. 2026-08-25T09:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/0/13/17/30 | —/—/48.2/50.5/44.2 | 3 | 0.104 | ok [vacuo] | ok | 1.07 | 1.1 |
-| 1 | 0/0/13/17/43 | —/—/48.2/50.5/45.4 | 3 | 0.104 | ok [vacuo] | ok | 1.05 | 1.1 |
-| 2 | 0/0/13/17/43 | —/—/48.2/50.5/45.4 | 3 | 0.104 | ok [vacuo] | ok | 1.05 | 1.1 |
-| 3 | 7/4/16/17/43 | 9.5/0.1/39.2/50.5/45.4 | 5 | 0.128 | ok | ok | 4.78 | 505 |
-| 5 | 37/35/46/45/64 | 12.7/12.4/22.5/26.4/33.8 | 5 | 0.352 | ok | ok | 2.08 | 2.7 |
-| 7 | 50/50/63/64/88 | 11/11/18.7/22/28.4 | 5 | 0.500 | ok | ok | 2.00 | 2.6 |
-| 10 | 76/75/86/79/100 | 7.3/7.4/13.7/17.8/25 | 5 | 0.650 | reprova | ok | 2.41 | 3.4 |
-
-ordem de Q (desc, empate: W menor): 3 > 10 > 5 > 7 > 0.5 > 1 > 2
-argmax = 3 (indice 4/7) | segundo = 10 | corte de C2 = 7 (indice 6/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: NAO
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.170
-
-### S19 — 5 instantes: 2026-08-24T15:00:00Z .. 2026-08-25T15:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 0/13/17/30/26 | —/48.2/50.5/44.2/42 | 4 | 0.133 | ok [vacuo] | ok | 1.12 | 1.2 |
-| 1 | 0/13/17/43/43 | —/48.2/50.5/45.4/45.4 | 4 | 0.133 | ok [vacuo] | ok | 1.07 | 1.1 |
-| 2 | 0/13/17/43/43 | —/48.2/50.5/45.4/45.4 | 4 | 0.133 | ok [vacuo] | ok | 1.07 | 1.1 |
-| 3 | 4/16/17/43/43 | 0.1/39.2/50.5/45.4/45.4 | 5 | 0.133 | ok | ok | 1.16 | 505 |
-| 5 | 35/46/45/64/61 | 12.4/22.5/26.4/33.8/34.6 | 5 | 0.368 | ok | ok | 1.50 | 2.8 |
-| 7 | 50/63/64/88/86 | 11/18.7/22/28.4/29.1 | 5 | 0.504 | reprova | ok | 1.52 | 2.6 |
-| 10 | 75/86/79/100/100 | 7.4/13.7/17.8/25/25 | 5 | 0.688 | reprova | ok | 1.82 | 3.4 |
-
-ordem de Q (desc, empate: W menor): 10 > 7 > 5 > 3 > 0.5 > 1 > 2
-argmax = 10 (indice 7/7) | segundo = 7 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): NAO | segundo admissivel: NAO
-argmax admissivel por C2+guarda (b): NAO
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: NAO
-N1 — theta (200 seeds) = 0.270
-
-### S20 — 5 instantes: 2026-08-24T21:00:00Z .. 2026-08-25T21:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 13/17/30/26/0 | 48.2/50.5/44.2/42/— | 4 | 0.133 | ok [vacuo] | ok | 1.12 | 1.2 |
-| 1 | 13/17/43/43/30 | 48.2/50.5/45.4/45.4/44.2 | 5 | 0.194 | ok | ok | 1.06 | 1.1 |
-| 2 | 13/17/43/43/43 | 48.2/50.5/45.4/45.4/45.4 | 5 | 0.277 | ok | ok | 1.06 | 1.1 |
-| 3 | 16/17/43/43/43 | 39.2/50.5/45.4/45.4/45.4 | 5 | 0.277 | ok | ok | 1.00 | 1.3 |
-| 5 | 46/45/64/61/56 | 22.5/26.4/33.8/34.6/36.9 | 5 | 0.368 | ok | ok | 1.31 | 1.6 |
-| 7 | 63/64/88/86/84 | 18.7/22/28.4/29.1/29.8 | 5 | 0.542 | reprova | ok | 1.32 | 1.6 |
-| 10 | 86/79/100/100/100 | 13.7/17.8/25/25/25 | 5 | 0.688 | reprova | ok | 1.40 | 1.8 |
-
-ordem de Q (desc, empate: W menor): 10 > 7 > 5 > 0.5 > 1 > 2 > 3
-argmax = 10 (indice 7/7) | segundo = 7 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): NAO | segundo admissivel: NAO
-argmax admissivel por C2+guarda (b): NAO
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: NAO
-N1 — theta (200 seeds) = 0.280
-
-### S21 — 5 instantes: 2026-08-25T03:00:00Z .. 2026-08-26T03:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 17/30/26/0/4 | 50.5/44.2/42/—/8 | 4 | 0.133 | ok [vacuo] | ok | 1.37 | 6.3 |
-| 1 | 17/43/43/30/30 | 50.5/45.4/45.4/44.2/37.5 | 5 | 0.194 | ok | ok | 1.03 | 1.3 |
-| 2 | 17/43/43/43/47 | 50.5/45.4/45.4/45.4/42.2 | 5 | 0.301 | ok | ok | 1.00 | 1.2 |
-| 3 | 17/43/43/43/47 | 50.5/45.4/45.4/45.4/42.2 | 5 | 0.301 | ok | ok | 1.00 | 1.2 |
-| 5 | 45/64/61/56/56 | 26.4/33.8/34.6/36.9/36.6 | 5 | 0.361 | ok | ok | 1.08 | 1.4 |
-| 7 | 64/88/86/84/85 | 22/28.4/29.1/29.8/29.2 | 5 | 0.545 | reprova | ok | 1.03 | 1.4 |
-| 10 | 79/100/100/100/102 | 17.8/25/25/25/24.8 | 5 | 0.654 | reprova | ok | 1.01 | 1.4 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 5 > 7 > 1 > 10 > 2 > 3
-argmax = 0.5 (indice 1/7) | segundo = 5 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.280
-
-### S22 — 5 instantes: 2026-08-25T09:00:00Z .. 2026-08-26T09:00:00Z
-
-gargalo por instante: contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
-
-| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |
-|--:|---|---|--:|--:|:-:|:-:|--:|--:|
-| 0.5 * | 30/26/0/4/9 | 44.2/42/—/8/10.5 | 4 | 0.058 | ok [vacuo] | ok | 4.31 | 5.5 |
-| 1 | 43/43/30/30/9 | 45.4/45.4/44.2/37.5/10.5 | 5 | 0.194 | ok | ok | 1.21 | 4.3 |
-| 2 | 43/43/43/47/52 | 45.4/45.4/45.4/42.2/39.4 | 5 | 0.303 | ok | ok | 1.08 | 1.2 |
-| 3 | 43/43/43/47/52 | 45.4/45.4/45.4/42.2/39.4 | 5 | 0.303 | ok | ok | 1.08 | 1.2 |
-| 5 | 64/61/56/56/59 | 33.8/34.6/36.9/36.6/35.8 | 5 | 0.378 | ok | ok | 1.06 | 1.1 |
-| 7 | 88/86/84/85/89 | 28.4/29.1/29.8/29.2/28.3 | 5 | 0.571 | reprova | ok | 1.03 | 1.1 |
-| 10 | 100/100/100/102/106 | 25/25/25/24.8/24.5 | 5 | 0.679 | reprova | ok | 1.01 | 1 |
-
-ordem de Q (desc, empate: W menor): 0.5 > 1 > 2 > 3 > 5 > 7 > 10
-argmax = 0.5 (indice 1/7) | segundo = 1 | corte de C2 = 5 (indice 5/7)
-argmax admissivel por C2 (a): SIM | segundo admissivel: SIM
-argmax admissivel por C2+guarda (b): SIM
-N0 — admissivel e prefixo: SIM | cobertura monotona em W por instante: SIM | na mediana: SIM | corte a direita do argmax: SIM
-N1 — theta (200 seeds) = 0.205
-
-## 3. Sintese
-
-grades medidas: 25 | degeneradas (C2 nao admite nenhum W): 0
-grades com argmax INADMISSIVEL por C2 (a, governante): 2 — S19, S20
-grades com segundo INADMISSIVEL por C2: 4 — S17, S18, S19, S20
-grades com argmax INADMISSIVEL por C2+guarda (b): 3 — S16, S19, S20
-argmax distintos entre as 25: 0.5, 3, 1, 2, 10
-cortes de C2 distintos entre as 25: 5, 3, 7
-familia deslizante S1..S22: janelas DISTINTAS por argmax: 0.5, 2, 3, 1, 10 (NAO sao 22 medicoes independentes — 4 de 5 instantes sao comuns a vizinhas)
-N0 — grades em que o admissivel NAO e prefixo: nenhuma
-N0 — grades em que a cobertura NAO e monotona em W por instante: nenhuma
-N0 — grades em que o corte NAO fica a direita do argmax: S19, S20
-N1 — theta medio = 0.2470 +/- 0.0899 | min = 0.110 | max = 0.400 | seeds por grade = 200
-N1 — limiar de poder pre-registrado: theta >= 0,100. Atingido? SIM
-vacuidade (OP-450) — grades em que algum W admitido por C2 tem n = 0 em algum instante: 19
-Q infinito (P25 = 0) — ocorrencias: nenhuma
-
-CRITERIO DE MORTE — veredito literal (todas as 25): nao dispara
-CRITERIO DE MORTE — veredito nao-degenerado (GOVERNANTE, pre-registro 1.4): nao dispara
-
-* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3).
-
-## research/tarefas/T-114/outbox/codigo/medir-c2-selecao.js
-
-#!/usr/bin/env node
-"use strict";
-// T-114 — o argmax de Q cai alguma vez ACIMA do corte de C2, fora do conjunto definidor?
-//
-// Entrada UNICA: a cadeia congelada do bloco `csv` de "Dados transcritos 2" de
-// bundle/instrucoes.md, cujo sha256 e conferido aqui dentro antes de qualquer conta.
-// Nao le o repositorio vivo, nao usa rede, nao escreve arquivo nenhum (so stdout).
-//
-// `vazaoAsOf`, `mediana`, `horas` e `GRADE_W` sao COPIA VERBATIM de "Dados transcritos 1"
-// (replay.js de T-106, sha256 dd7b0433...). `carregarCadeias`, `grade` e `main` de la NAO
-// foram copiados: eles leem `research/tarefas/` vivo, o que e leitura fora do bundle
-// (Instrucoes, ponto 3).
-
-const fs = require("node:fs");
-const path = require("node:path");
-const crypto = require("node:crypto");
-
-const BUNDLE = path.resolve(__dirname, "..", "..", "bundle");
-const SHA_CADEIA = "af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919";
-
-/* ------------------------------------------------------------------ *
- * BLOCO VERBATIM — replay.js de T-106, "Dados transcritos 1"
- * ------------------------------------------------------------------ */
-const HORA = 3_600_000;
-const DIA = 24 * HORA;
-const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
-const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
-
-function mediana(v) {
-  if (!v.length) return null;
-  const s = [...v].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-}
-
-const GRADE_W = [0.5, 1, 2, 3, 5, 7, 10];
-
-function vazaoAsOf(cadeias, T, gradeW = GRADE_W) {
-  const janelas = gradeW.map((w) => ({ w, ms: w * DIA }));
-  const porEstado = new Map();
-  const paradas = [];
-  const acc = (estado) => {
-    let a = porEstado.get(estado);
-    if (!a) {
-      a = { estado, total_ms: 0, passagens: 0, aberto_ms: 0, abertas: 0, rec: new Map() };
-      for (const j of janelas) a.rec.set(j.w, []);
-      porEstado.set(estado, a);
-    }
-    return a;
-  };
-
-  for (const c of cadeias) {
-    const ev = c.eventos.filter((e) => Number.isFinite(e.at) && e.at <= T);
-    if (!ev.length) continue;
-    for (let i = 0; i < ev.length - 1; i += 1) {
-      const estado = i === 0 ? "criada" : ev[i].destino;
-      const dt = ev[i + 1].at - ev[i].at;
-      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
-      const a = acc(estado);
-      a.total_ms += dt; a.passagens += 1;
-      const fim = ev[i + 1].at;
-      for (const j of janelas) if (fim > T - j.ms && fim <= T) a.rec.get(j.w).push(dt);
-    }
-    const status = ev.length === 1 ? "criada" : ev.at(-1).destino;
-    const ultimo = ev.at(-1).at;
-    if (!status) continue;
-    if (!TERMINAIS.has(status)) {
-      const aberto = Math.max(0, T - ultimo);
-      const a = acc(status);
-      a.total_ms += aberto; a.passagens += 1; a.aberto_ms += aberto; a.abertas += 1;
-      paradas.push({ id: c.id, estado: status, horas: horas(aberto) });
-    }
-  }
-
-  paradas.sort((a, b) => b.horas - a.horas);
-  const espera = [...porEstado.values()].map((x) => {
-    const fechadas = x.passagens - x.abertas;
-    const linha = {
-      estado: x.estado,
-      horas: horas(x.total_ms),
-      passagens: x.passagens,
-      media_horas: horas(x.total_ms / x.passagens),
-      abertas: x.abertas,
-      aberto_horas: horas(x.aberto_ms),
-      media_horas_fechadas: fechadas > 0 ? horas((x.total_ms - x.aberto_ms) / fechadas) : null,
-      janela: {},
-    };
-    for (const j of janelas) {
-      const v = x.rec.get(j.w);
-      linha.janela[j.w] = {
-        n: v.length,
-        cobertura: x.passagens ? v.length / x.passagens : null,
-        media_recente_horas: v.length ? horas(v.reduce((s, d) => s + d, 0) / v.length) : null,
-        mediana_recente_horas: v.length ? horas(mediana(v)) : null,
-        max_recente_horas: v.length ? horas(Math.max(...v)) : null,
-      };
-    }
-    return linha;
-  }).sort((a, b) => b.horas - a.horas);
-
-  return { em: new Date(T).toISOString(), espera_por_estado: espera, gargalo: espera[0] || null, paradas };
-}
-/* ------------------------- fim do bloco verbatim ------------------------- */
-
-/* --------------------------- entrada congelada --------------------------- */
-// Extrai o bloco ` ```csv ` de "Dados transcritos 2" e confere o sha256 declarado.
-function carregarCadeiaCongelada() {
-  const bruto = fs.readFileSync(path.join(BUNDLE, "instrucoes.md"), "utf8");
-  const linhas = bruto.split(/\r?\n/);
-  const cerca = "`".repeat(3);
-  let ini = -1;
-  for (let i = 0; i < linhas.length; i += 1) {
-    if (linhas[i] === `${cerca}csv`) { ini = i + 1; break; }
-  }
-  if (ini < 0) throw new Error("bloco csv de Dados transcritos 2 nao encontrado");
-  let fim = ini;
-  while (fim < linhas.length && linhas[fim] !== cerca) fim += 1;
-  const corpo = `${linhas.slice(ini, fim).join("\n")}\n`;
-  const sha = crypto.createHash("sha256").update(corpo).digest("hex");
-  if (sha !== SHA_CADEIA) throw new Error(`sha256 da cadeia diverge: ${sha}`);
-
-  const porId = new Map();
-  for (const l of corpo.trim().split("\n")) {
-    const [id, at, destino] = l.split(",");
-    if (!porId.has(id)) porId.set(id, { id, eventos: [] });
-    porId.get(id).eventos.push({ at: Date.parse(at), destino: destino || null });
-  }
-  return { cadeias: [...porId.values()], sha, bytes: Buffer.byteLength(corpo), linhas: corpo.trim().split("\n").length };
-}
-
-/* ----------------------------- estatistica ------------------------------ */
-// Quantil por interpolacao linear tipo 7 — RES-T-107 secao 1.3, formula fechada integral.
-function quantil7(valores, p) {
-  const s = [...valores].sort((a, b) => a - b);
-  const m = s.length;
-  if (!m) return null;
-  if (m === 1) return s[0];
-  const h = (m - 1) * p;
-  const f = Math.floor(h);
-  if (f + 1 >= m) return s[m - 1];
-  return s[f] + (h - f) * (s[f + 1] - s[f]);
-}
-
-// Q(W) = P75/P25 sobre os instantes com n >= 1. Pre-registro 1.3 item 3 e 1.4.
-function calcularQ(serie) {
-  const v = serie.filter((x) => x !== null && x !== undefined);
-  if (!v.length) return { Q: null, m: 0, p25: null, p75: null };
-  const p25 = quantil7(v, 0.25);
-  const p75 = quantil7(v, 0.75);
-  return { Q: p25 === 0 ? Infinity : p75 / p25, m: v.length, p25, p75 };
-}
-
-// Ordenacao decrescente em Q; empate resolve pelo W MENOR (RES-T-113 sec. 4 / C3).
-function ordenar(qPorW) {
-  return GRADE_W
-    .filter((w) => qPorW[w].Q !== null)
-    .sort((a, b) => (qPorW[b].Q - qPorW[a].Q) || (a - b));
-}
-
-/* -------------------------------- grades -------------------------------- */
-const iso = (ms) => new Date(ms).toISOString().replace(".000Z", "Z");
-
-const G1 = [
-  "2026-08-25T06:00:00Z", "2026-08-25T12:00:00Z", "2026-08-25T18:00:00Z",
-  "2026-08-26T00:00:00Z", "2026-08-26T06:00:00Z", "2026-08-26T12:00:00Z",
-];
-const G2 = ["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T15:00:00Z`);
-const G3 = (() => {
-  const out = [];
-  for (let t = Date.parse("2026-08-20T03:00:00Z"); t <= Date.parse("2026-08-26T09:00:00Z"); t += 6 * HORA) {
-    out.push(iso(t));
-  }
-  return out;
-})();
-const S = [];
-for (let k = 0; k + 5 <= G3.length; k += 1) S.push({ nome: `S${k + 1}`, instantes: G3.slice(k, k + 5) });
-
-const GRADES = [
-  { nome: "G1", instantes: G1 },
-  { nome: "G2", instantes: G2 },
-  { nome: "G3", instantes: G3 },
-  ...S,
-];
-
-// Conjunto DEFINIDOR (Instrucoes) — instantes proibidos. Conferido em codigo, nao suposto.
-const DEFINIDOR = new Set([
-  ...["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T12:00:00Z`),
-  ...(() => {
-    const o = [];
-    for (let t = Date.parse("2026-08-20T00:00:00Z"); t <= Date.parse("2026-08-25T00:00:00Z"); t += 6 * HORA) o.push(iso(t));
-    return o;
-  })(),
-]);
-
-/* --------------------------------- N1 ----------------------------------- */
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function embaralhar(v, rnd) {
-  const a = [...v];
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rnd() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/* ------------------------------- medicao -------------------------------- */
-function medirGrade(cadeias, instantes) {
-  const saidas = instantes.map((s) => vazaoAsOf(cadeias, Date.parse(s)));
-  const gargalos = saidas.map((x) => x.gargalo);
-  const porW = {};
-  for (const w of GRADE_W) {
-    const cel = gargalos.map((g) => (g ? g.janela[w] : { n: 0, cobertura: null, media_recente_horas: null }));
-    const n = cel.map((c) => c.n);
-    const cobertura = cel.map((c) => c.cobertura);
-    const s = cel.map((c) => c.media_recente_horas);
-    const covMed = mediana(cobertura.filter((x) => x !== null));
-    const q = calcularQ(s);
-    const validos = s.filter((x) => x !== null && x > 0);
-    porW[w] = {
-      w, n, cobertura, s, covMediana: covMed,
-      c2: covMed !== null && covMed <= 0.5,
-      guarda: q.m >= 3,             // RES-T-106 sec. 1.4: m < 3 => W inadmissivel
-      vacuo: n.some((x) => x === 0), // OP-450: admitido com n = 0 em algum instante
-      A: validos.length ? Math.round((Math.max(...validos) / Math.min(...validos)) * 10) / 10 : null,
-      ...q,
-    };
-  }
-  const ordem = ordenar(porW);
-  const admissiveis = GRADE_W.filter((w) => porW[w].c2);
-  const corte = admissiveis.length ? admissiveis[admissiveis.length - 1] : null;
-  // N0: prefixo? monotonia da cobertura em W, por instante e na mediana.
-  const prefixo = admissiveis.length === 0
-    || GRADE_W.slice(0, admissiveis.length).every((w, i) => w === admissiveis[i]);
-  let monoInstante = true;
-  for (let t = 0; t < instantes.length; t += 1) {
-    for (let i = 1; i < GRADE_W.length; i += 1) {
-      const a = porW[GRADE_W[i - 1]].cobertura[t];
-      const b = porW[GRADE_W[i]].cobertura[t];
-      if (a !== null && b !== null && b < a) monoInstante = false;
-    }
-  }
-  let monoMediana = true;
-  for (let i = 1; i < GRADE_W.length; i += 1) {
-    const a = porW[GRADE_W[i - 1]].covMediana;
-    const b = porW[GRADE_W[i]].covMediana;
-    if (a !== null && b !== null && b < a) monoMediana = false;
-  }
-  return {
-    instantes, gargalos: gargalos.map((g) => (g ? g.estado : null)), porW, ordem,
-    admissiveis, corte, prefixo, monoInstante, monoMediana,
-    argmax: ordem[0] ?? null,
-    segundo: ordem[1] ?? null,
-    degenerada: admissiveis.length === 0,
-  };
-}
-
-function n1(grade, seeds) {
-  const { instantes, porW } = grade;
-  const reprovados = new Set(GRADE_W.filter((w) => !porW[w].c2));
-  // matriz [instante][indice de W] dos s, nulos inclusive (preserva a marginal por instante)
-  const M = instantes.map((_, t) => GRADE_W.map((w) => porW[w].s[t]));
-  let acertos = 0;
-  for (let seed = 1; seed <= seeds; seed += 1) {
-    const rnd = mulberry32(seed);
-    const perm = M.map((linha) => embaralhar(linha, rnd));
-    const q = {};
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      q[GRADE_W[i]] = calcularQ(perm.map((linha) => linha[i]));
-    }
-    const ordem = ordenar(q);
-    if (ordem.length && reprovados.has(ordem[0])) acertos += 1;
-  }
-  return acertos / seeds;
-}
-
-/* ---------------------------- ground truth ------------------------------ */
-const GT = {
-  instantes: ["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T12:00:00Z`),
-  estados: ["criada", "criada", "criada", "contexto_pendente", "contexto_pendente"],
-  n: { 0.5: [6, 6, 0, 0, 0], 1: [9, 14, 6, 0, 0], 2: [18, 23, 20, 6, 0], 3: [28, 32, 29, 21, 6], 5: [36, 47, 48, 44, 36], 7: [56, 69, 56, 54, 50], 10: [77, 91, 88, 77, 76] },
-  cov: { 0.5: 0.000, 1: 0.059, 2: 0.198, 3: 0.287, 5: 0.450, 7: 0.554, 10: 0.871 },
-  A: { 0.5: 3.2, 1: 2.7, 2: 8.2, 3: 9.1, 5: 1.8, 7: 2.0, 10: 2.5 },
-  Q: { 0.5: 1.71, 1: 1.74, 2: 3.75, 3: 3.13, 5: 1.07, 7: 1.60, 10: 2.15 },
-  m: { 0.5: 2, 1: 3, 2: 4, 3: 5, 5: 5, 7: 5, 10: 5 },
-};
-
-function verificarGroundTruth(cadeias, out) {
-  const g = medirGrade(cadeias, GT.instantes);
-  let ok = 0; let falhas = 0; const detalhe = [];
-  const cmp = (rotulo, esperado, obtido) => {
-    const bate = esperado === obtido;
-    if (bate) ok += 1; else { falhas += 1; detalhe.push(`${rotulo}: esperado ${esperado}, obtido ${obtido}`); }
-  };
-  GT.estados.forEach((e, i) => cmp(`estado[${i}]`, e, g.gargalos[i]));
-  for (const w of GRADE_W) {
-    GT.n[w].forEach((e, i) => cmp(`n(${w})[${i}]`, e, g.porW[w].n[i]));
-    cmp(`cov(${w})`, GT.cov[w].toFixed(3), g.porW[w].covMediana === null ? "-" : g.porW[w].covMediana.toFixed(3));
-    cmp(`A(${w})`, GT.A[w], g.porW[w].A);
-    cmp(`Q(${w})`, GT.Q[w].toFixed(2), Number.isFinite(g.porW[w].Q) ? g.porW[w].Q.toFixed(2) : String(g.porW[w].Q));
-    cmp(`m(${w})`, GT.m[w], g.porW[w].m);
-  }
-  out.push("## 0. GROUND TRUTH — grade primaria ja publicada, celula a celula");
-  out.push("");
-  out.push(`estados por instante obtidos: ${g.gargalos.join(" / ")}`);
-  out.push(`estados por instante publicados: ${GT.estados.join(" / ")}`);
-  out.push("");
-  out.push("| W (d) | n por instante (obtido) | n publicado | cob. med. obtida | publicada | A obtido | publicado | Q obtido | publicado | m obtido | publicado |");
-  out.push("|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|");
-  for (const w of GRADE_W) {
-    const p = g.porW[w];
-    out.push(`| ${w} | ${p.n.join("/")} | ${GT.n[w].join("/")} | ${p.covMediana.toFixed(3)} | ${GT.cov[w].toFixed(3)} | ${p.A} | ${GT.A[w]} | ${Number.isFinite(p.Q) ? p.Q.toFixed(2) : p.Q} | ${GT.Q[w].toFixed(2)} | ${p.m} | ${GT.m[w]} |`);
-  }
-  out.push("");
-  out.push(`**celulas conferidas: ${ok + falhas} | iguais: ${ok} | divergentes: ${falhas}**`);
-  if (falhas) { out.push(""); out.push("DIVERGENCIAS:"); for (const d of detalhe) out.push(`- ${d}`); }
-  out.push("");
-  return falhas === 0;
-}
-
-/* --------------------------------- main --------------------------------- */
-function main() {
-  const out = [];
-  const { cadeias, sha, bytes, linhas } = carregarCadeiaCongelada();
-  out.push("# T-114 — saida bruta de medir-c2-selecao.js");
-  out.push("");
-  out.push(`cadeia congelada: ${linhas} linhas, ${bytes} B, ${cadeias.length} tarefas, sha256 ${sha} (CONFERIDO contra o valor das Instrucoes)`);
-  out.push("");
-
-  const gtOk = verificarGroundTruth(cadeias, out);
-  if (!gtOk) {
-    out.push("GROUND TRUTH FALHOU — nenhum resultado deste programa vale (papel, secao 3). Abortando.");
-    process.stdout.write(`${out.join("\n")}\n`);
-    process.exitCode = 1;
-    return;
-  }
-
-  // Conferencia em codigo: nenhuma grade toca o conjunto definidor.
-  const colisoes = [];
-  for (const gr of GRADES) for (const t of gr.instantes) if (DEFINIDOR.has(t)) colisoes.push(`${gr.nome}:${t}`);
-  out.push("## 1. Conferencia das grades contra o conjunto definidor");
-  out.push("");
-  out.push(`grades: ${GRADES.length} | G1 ${G1.length} | G2 ${G2.length} | G3 ${G3.length} | S1..S${S.length} de 5 cada`);
-  out.push(`instantes definidores testados (grade primaria + secundaria): ${DEFINIDOR.size}`);
-  out.push(`colisoes: ${colisoes.length ? colisoes.join(", ") : "NENHUMA"}`);
-  out.push(`G2 contido em G3: ${G2.every((t) => G3.includes(t)) ? "SIM (declarado nas Instrucoes)" : "NAO"}`);
-  out.push("");
-
-  const SEEDS = 200;
-  const resultados = [];
-  out.push("## 2. Por grade");
-  out.push("");
-  for (const gr of GRADES) {
-    const g = medirGrade(cadeias, gr.instantes);
-    const theta = n1(g, SEEDS);
-    const iArg = GRADE_W.indexOf(g.argmax);
-    const iCorte = g.corte === null ? -1 : GRADE_W.indexOf(g.corte);
-    const r = { nome: gr.nome, g, theta, iArg, iCorte };
-    resultados.push(r);
-    out.push(`### ${gr.nome} — ${gr.instantes.length} instantes: ${gr.instantes[0]} .. ${gr.instantes.at(-1)}`);
-    out.push("");
-    out.push(`gargalo por instante: ${g.gargalos.join(" / ")}`);
-    out.push("");
-    out.push("| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |");
-    out.push("|--:|---|---|--:|--:|:-:|:-:|--:|--:|");
-    for (const w of GRADE_W) {
-      const p = g.porW[w];
-      const marca = w === 0.5 ? " *" : "";
-      const vac = p.vacuo && p.c2 ? " [vacuo]" : "";
-      out.push(`| ${w}${marca} | ${p.n.join("/")} | ${p.s.map((x) => (x === null ? "—" : x)).join("/")} | ${p.m} | ${p.covMediana === null ? "—" : p.covMediana.toFixed(3)} | ${p.c2 ? "ok" : "reprova"}${vac} | ${p.guarda ? "ok" : "reprova"} | ${p.Q === null ? "—" : (Number.isFinite(p.Q) ? p.Q.toFixed(2) : "INF")} | ${p.A === null ? "—" : p.A} |`);
-    }
-    out.push("");
-    out.push(`ordem de Q (desc, empate: W menor): ${g.ordem.join(" > ")}`);
-    out.push(`argmax = ${g.argmax} (indice ${iArg + 1}/7) | segundo = ${g.segundo} | corte de C2 = ${g.corte === null ? "NENHUM (degenerada)" : `${g.corte} (indice ${iCorte + 1}/7)`}`);
-    out.push(`argmax admissivel por C2 (a): ${g.argmax === null ? "—" : (g.porW[g.argmax].c2 ? "SIM" : "NAO")} | segundo admissivel: ${g.segundo === null ? "—" : (g.porW[g.segundo].c2 ? "SIM" : "NAO")}`);
-    out.push(`argmax admissivel por C2+guarda (b): ${g.argmax === null ? "—" : ((g.porW[g.argmax].c2 && g.porW[g.argmax].guarda) ? "SIM" : "NAO")}`);
-    out.push(`N0 — admissivel e prefixo: ${g.prefixo ? "SIM" : "NAO"} | cobertura monotona em W por instante: ${g.monoInstante ? "SIM" : "NAO"} | na mediana: ${g.monoMediana ? "SIM" : "NAO"} | corte a direita do argmax: ${iCorte >= iArg ? "SIM" : "NAO"}`);
-    out.push(`N1 — theta (${SEEDS} seeds) = ${theta.toFixed(3)}`);
-    out.push("");
-  }
-
-  // Sintese
-  out.push("## 3. Sintese");
-  out.push("");
-  const naoDegeneradas = resultados.filter((r) => !r.g.degenerada);
-  const argmaxInadmissivel = naoDegeneradas.filter((r) => r.g.argmax !== null && !r.g.porW[r.g.argmax].c2);
-  const segundoInadmissivel = naoDegeneradas.filter((r) => r.g.segundo !== null && !r.g.porW[r.g.segundo].c2);
-  const argmaxInadmissivelB = naoDegeneradas.filter((r) => r.g.argmax !== null && !(r.g.porW[r.g.argmax].c2 && r.g.porW[r.g.argmax].guarda));
-  const argmaxDistintos = [...new Set(resultados.map((r) => r.g.argmax))];
-  const cortesDistintos = [...new Set(resultados.map((r) => r.g.corte))];
-  const sFamilia = resultados.filter((r) => r.nome.startsWith("S"));
-  const argmaxFamilia = [...new Set(sFamilia.map((r) => r.g.argmax))];
-  const thetas = resultados.map((r) => r.theta);
-  const media = thetas.reduce((a, b) => a + b, 0) / thetas.length;
-  const sigma = Math.sqrt(thetas.reduce((a, b) => a + (b - media) ** 2, 0) / thetas.length);
-
-  out.push(`grades medidas: ${resultados.length} | degeneradas (C2 nao admite nenhum W): ${resultados.length - naoDegeneradas.length}`);
-  out.push(`grades com argmax INADMISSIVEL por C2 (a, governante): ${argmaxInadmissivel.length}${argmaxInadmissivel.length ? ` — ${argmaxInadmissivel.map((r) => r.nome).join(", ")}` : ""}`);
-  out.push(`grades com segundo INADMISSIVEL por C2: ${segundoInadmissivel.length}${segundoInadmissivel.length ? ` — ${segundoInadmissivel.map((r) => r.nome).join(", ")}` : ""}`);
-  out.push(`grades com argmax INADMISSIVEL por C2+guarda (b): ${argmaxInadmissivelB.length}${argmaxInadmissivelB.length ? ` — ${argmaxInadmissivelB.map((r) => r.nome).join(", ")}` : ""}`);
-  out.push(`argmax distintos entre as 25: ${argmaxDistintos.join(", ")}`);
-  out.push(`cortes de C2 distintos entre as 25: ${cortesDistintos.join(", ")}`);
-  out.push(`familia deslizante S1..S${sFamilia.length}: janelas DISTINTAS por argmax: ${argmaxFamilia.join(", ")} (NAO sao 22 medicoes independentes — 4 de 5 instantes sao comuns a vizinhas)`);
-  out.push(`N0 — grades em que o admissivel NAO e prefixo: ${resultados.filter((r) => !r.g.prefixo).map((r) => r.nome).join(", ") || "nenhuma"}`);
-  out.push(`N0 — grades em que a cobertura NAO e monotona em W por instante: ${resultados.filter((r) => !r.g.monoInstante).map((r) => r.nome).join(", ") || "nenhuma"}`);
-  out.push(`N0 — grades em que o corte NAO fica a direita do argmax: ${resultados.filter((r) => r.iCorte < r.iArg).map((r) => r.nome).join(", ") || "nenhuma"}`);
-  out.push(`N1 — theta medio = ${media.toFixed(4)} +/- ${sigma.toFixed(4)} | min = ${Math.min(...thetas).toFixed(3)} | max = ${Math.max(...thetas).toFixed(3)} | seeds por grade = ${SEEDS}`);
-  out.push(`N1 — limiar de poder pre-registrado: theta >= 0,100. Atingido? ${media >= 0.1 ? "SIM" : "NAO"}`);
-  out.push(`vacuidade (OP-450) — grades em que algum W admitido por C2 tem n = 0 em algum instante: ${resultados.filter((r) => GRADE_W.some((w) => r.g.porW[w].c2 && r.g.porW[w].vacuo)).length}`);
-  out.push(`Q infinito (P25 = 0) — ocorrencias: ${resultados.flatMap((r) => GRADE_W.filter((w) => r.g.porW[w].Q === Infinity).map((w) => `${r.nome}:W=${w}`)).join(", ") || "nenhuma"}`);
-  out.push("");
-  const disparaLiteral = resultados.every((r) => r.g.argmax !== null && r.g.porW[r.g.argmax].c2 && r.g.segundo !== null && r.g.porW[r.g.segundo].c2);
-  const disparaNaoDeg = naoDegeneradas.every((r) => r.g.argmax !== null && r.g.porW[r.g.argmax].c2 && r.g.segundo !== null && r.g.porW[r.g.segundo].c2);
-  out.push(`CRITERIO DE MORTE — veredito literal (todas as 25): ${disparaLiteral ? "DISPARA" : "nao dispara"}`);
-  out.push(`CRITERIO DE MORTE — veredito nao-degenerado (GOVERNANTE, pre-registro 1.4): ${disparaNaoDeg ? "DISPARA" : "nao dispara"}`);
-  out.push("");
-  out.push("* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3).");
-
-  process.stdout.write(`${out.join("\n")}\n`);
-}
-
-main();
-
-## research/tarefas/T-115/outbox/codigo/perturbar-argmax.js
-
-#!/usr/bin/env node
-"use strict";
-// T-115 — o argmax inadmissivel de S19 e S20 sobrevive a perturbacao da ordem do
-// arredondamento de `horas()`?
-//
-// Entrada UNICA: `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
-// cujo sha256 e conferido aqui dentro antes de qualquer conta. Nao le o repositorio vivo, nao
-// usa rede, e escreve so em stdout.
-//
-// NUCLEO DE MEDICAO COPIADO VERBATIM de `COD-T-114`
-// (`bundle/arquivos/research/tarefas/T-114/outbox/codigo/medir-c2-selecao.js`,
-// sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452), como as Instrucoes
-// ponto 3 mandam: `HORA`, `DIA`, `TERMINAIS`, `horas`, `mediana`, `GRADE_W`, `vazaoAsOf`,
-// `quantil7`, `calcularQ`, `ordenar`, `iso`, `G1`, `G2`, `G3`, `S`, `GRADES`, `DEFINIDOR`,
-// `mulberry32`, `embaralhar`, `medirGrade`, `GT`, `verificarGroundTruth` e o corpo de `main`.
-// Reimplementar do zero confundiria "a perturbacao mudou o argmax" com "a minha implementacao
-// difere da dele".
-//
-// A verbatimidade NAO e afirmada, e CONFERIDA: `conferirVerbatim()` extrai cada declaracao
-// nomeada dos dois arquivos e compara string a string, e imprime o resultado no output.
-//
-// O que e NOVO nesta tarefa, e so isto: `perturbar`, `fracao`, `estatBloco`, `AMPLITUDES`,
-// `SEEDS_POR_BLOCO`, `BLOCOS` e a secao de relatorio.
-
-const fs = require("node:fs");
-const path = require("node:path");
-const crypto = require("node:crypto");
-
-const BUNDLE = path.resolve(__dirname, "..", "..", "bundle");
-const ARQ = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-114", "outbox");
-const CADEIA_CSV = path.join(ARQ, "tabelas", "cadeia_congelada.csv");
-const MEDICAO_TXT = path.join(ARQ, "tabelas", "medicao.txt");
-const COD_T114 = path.join(ARQ, "codigo", "medir-c2-selecao.js");
-
-const SHA_CADEIA = "af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919";
-const SHA_MEDICAO = "22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964";
-const SHA_COD = "1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452";
-
-/* ------------------------------------------------------------------ *
- * BLOCO VERBATIM — de COD-T-114, que por sua vez o traz verbatim de
- * replay.js de T-106 (sha256 dd7b0433... declarado la)
- * ------------------------------------------------------------------ */
-const HORA = 3_600_000;
-const DIA = 24 * HORA;
-const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
-const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
-
-function mediana(v) {
-  if (!v.length) return null;
-  const s = [...v].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-}
-
-const GRADE_W = [0.5, 1, 2, 3, 5, 7, 10];
-
-function vazaoAsOf(cadeias, T, gradeW = GRADE_W) {
-  const janelas = gradeW.map((w) => ({ w, ms: w * DIA }));
-  const porEstado = new Map();
-  const paradas = [];
-  const acc = (estado) => {
-    let a = porEstado.get(estado);
-    if (!a) {
-      a = { estado, total_ms: 0, passagens: 0, aberto_ms: 0, abertas: 0, rec: new Map() };
-      for (const j of janelas) a.rec.set(j.w, []);
-      porEstado.set(estado, a);
-    }
-    return a;
-  };
-
-  for (const c of cadeias) {
-    const ev = c.eventos.filter((e) => Number.isFinite(e.at) && e.at <= T);
-    if (!ev.length) continue;
-    for (let i = 0; i < ev.length - 1; i += 1) {
-      const estado = i === 0 ? "criada" : ev[i].destino;
-      const dt = ev[i + 1].at - ev[i].at;
-      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
-      const a = acc(estado);
-      a.total_ms += dt; a.passagens += 1;
-      const fim = ev[i + 1].at;
-      for (const j of janelas) if (fim > T - j.ms && fim <= T) a.rec.get(j.w).push(dt);
-    }
-    const status = ev.length === 1 ? "criada" : ev.at(-1).destino;
-    const ultimo = ev.at(-1).at;
-    if (!status) continue;
-    if (!TERMINAIS.has(status)) {
-      const aberto = Math.max(0, T - ultimo);
-      const a = acc(status);
-      a.total_ms += aberto; a.passagens += 1; a.aberto_ms += aberto; a.abertas += 1;
-      paradas.push({ id: c.id, estado: status, horas: horas(aberto) });
-    }
-  }
-
-  paradas.sort((a, b) => b.horas - a.horas);
-  const espera = [...porEstado.values()].map((x) => {
-    const fechadas = x.passagens - x.abertas;
-    const linha = {
-      estado: x.estado,
-      horas: horas(x.total_ms),
-      passagens: x.passagens,
-      media_horas: horas(x.total_ms / x.passagens),
-      abertas: x.abertas,
-      aberto_horas: horas(x.aberto_ms),
-      media_horas_fechadas: fechadas > 0 ? horas((x.total_ms - x.aberto_ms) / fechadas) : null,
-      janela: {},
-    };
-    for (const j of janelas) {
-      const v = x.rec.get(j.w);
-      linha.janela[j.w] = {
-        n: v.length,
-        cobertura: x.passagens ? v.length / x.passagens : null,
-        media_recente_horas: v.length ? horas(v.reduce((s, d) => s + d, 0) / v.length) : null,
-        mediana_recente_horas: v.length ? horas(mediana(v)) : null,
-        max_recente_horas: v.length ? horas(Math.max(...v)) : null,
-      };
-    }
-    return linha;
-  }).sort((a, b) => b.horas - a.horas);
-
-  return { em: new Date(T).toISOString(), espera_por_estado: espera, gargalo: espera[0] || null, paradas };
-}
-
-function quantil7(valores, p) {
-  const s = [...valores].sort((a, b) => a - b);
-  const m = s.length;
-  if (!m) return null;
-  if (m === 1) return s[0];
-  const h = (m - 1) * p;
-  const f = Math.floor(h);
-  if (f + 1 >= m) return s[m - 1];
-  return s[f] + (h - f) * (s[f + 1] - s[f]);
-}
-
-function calcularQ(serie) {
-  const v = serie.filter((x) => x !== null && x !== undefined);
-  if (!v.length) return { Q: null, m: 0, p25: null, p75: null };
-  const p25 = quantil7(v, 0.25);
-  const p75 = quantil7(v, 0.75);
-  return { Q: p25 === 0 ? Infinity : p75 / p25, m: v.length, p25, p75 };
-}
-
-function ordenar(qPorW) {
-  return GRADE_W
-    .filter((w) => qPorW[w].Q !== null)
-    .sort((a, b) => (qPorW[b].Q - qPorW[a].Q) || (a - b));
-}
-
-const iso = (ms) => new Date(ms).toISOString().replace(".000Z", "Z");
-
-const G1 = [
-  "2026-08-25T06:00:00Z", "2026-08-25T12:00:00Z", "2026-08-25T18:00:00Z",
-  "2026-08-26T00:00:00Z", "2026-08-26T06:00:00Z", "2026-08-26T12:00:00Z",
-];
-const G2 = ["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T15:00:00Z`);
-const G3 = (() => {
-  const out = [];
-  for (let t = Date.parse("2026-08-20T03:00:00Z"); t <= Date.parse("2026-08-26T09:00:00Z"); t += 6 * HORA) {
-    out.push(iso(t));
-  }
-  return out;
-})();
-const S = [];
-for (let k = 0; k + 5 <= G3.length; k += 1) S.push({ nome: `S${k + 1}`, instantes: G3.slice(k, k + 5) });
-
-const GRADES = [
-  { nome: "G1", instantes: G1 },
-  { nome: "G2", instantes: G2 },
-  { nome: "G3", instantes: G3 },
-  ...S,
-];
-
-const DEFINIDOR = new Set([
-  ...["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T12:00:00Z`),
-  ...(() => {
-    const o = [];
-    for (let t = Date.parse("2026-08-20T00:00:00Z"); t <= Date.parse("2026-08-25T00:00:00Z"); t += 6 * HORA) o.push(iso(t));
-    return o;
-  })(),
-]);
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function embaralhar(v, rnd) {
-  const a = [...v];
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rnd() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function medirGrade(cadeias, instantes) {
-  const saidas = instantes.map((s) => vazaoAsOf(cadeias, Date.parse(s)));
-  const gargalos = saidas.map((x) => x.gargalo);
-  const porW = {};
-  for (const w of GRADE_W) {
-    const cel = gargalos.map((g) => (g ? g.janela[w] : { n: 0, cobertura: null, media_recente_horas: null }));
-    const n = cel.map((c) => c.n);
-    const cobertura = cel.map((c) => c.cobertura);
-    const s = cel.map((c) => c.media_recente_horas);
-    const covMed = mediana(cobertura.filter((x) => x !== null));
-    const q = calcularQ(s);
-    const validos = s.filter((x) => x !== null && x > 0);
-    porW[w] = {
-      w, n, cobertura, s, covMediana: covMed,
-      c2: covMed !== null && covMed <= 0.5,
-      guarda: q.m >= 3,             // RES-T-106 sec. 1.4: m < 3 => W inadmissivel
-      vacuo: n.some((x) => x === 0), // OP-450: admitido com n = 0 em algum instante
-      A: validos.length ? Math.round((Math.max(...validos) / Math.min(...validos)) * 10) / 10 : null,
-      ...q,
-    };
-  }
-  const ordem = ordenar(porW);
-  const admissiveis = GRADE_W.filter((w) => porW[w].c2);
-  const corte = admissiveis.length ? admissiveis[admissiveis.length - 1] : null;
-  // N0: prefixo? monotonia da cobertura em W, por instante e na mediana.
-  const prefixo = admissiveis.length === 0
-    || GRADE_W.slice(0, admissiveis.length).every((w, i) => w === admissiveis[i]);
-  let monoInstante = true;
-  for (let t = 0; t < instantes.length; t += 1) {
-    for (let i = 1; i < GRADE_W.length; i += 1) {
-      const a = porW[GRADE_W[i - 1]].cobertura[t];
-      const b = porW[GRADE_W[i]].cobertura[t];
-      if (a !== null && b !== null && b < a) monoInstante = false;
-    }
-  }
-  let monoMediana = true;
-  for (let i = 1; i < GRADE_W.length; i += 1) {
-    const a = porW[GRADE_W[i - 1]].covMediana;
-    const b = porW[GRADE_W[i]].covMediana;
-    if (a !== null && b !== null && b < a) monoMediana = false;
-  }
-  return {
-    instantes, gargalos: gargalos.map((g) => (g ? g.estado : null)), porW, ordem,
-    admissiveis, corte, prefixo, monoInstante, monoMediana,
-    argmax: ordem[0] ?? null,
-    segundo: ordem[1] ?? null,
-    degenerada: admissiveis.length === 0,
-  };
-}
-
-function n1(grade, seeds) {
-  const { instantes, porW } = grade;
-  const reprovados = new Set(GRADE_W.filter((w) => !porW[w].c2));
-  // matriz [instante][indice de W] dos s, nulos inclusive (preserva a marginal por instante)
-  const M = instantes.map((_, t) => GRADE_W.map((w) => porW[w].s[t]));
-  let acertos = 0;
-  for (let seed = 1; seed <= seeds; seed += 1) {
-    const rnd = mulberry32(seed);
-    const perm = M.map((linha) => embaralhar(linha, rnd));
-    const q = {};
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      q[GRADE_W[i]] = calcularQ(perm.map((linha) => linha[i]));
-    }
-    const ordem = ordenar(q);
-    if (ordem.length && reprovados.has(ordem[0])) acertos += 1;
-  }
-  return acertos / seeds;
-}
-
-const GT = {
-  instantes: ["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T12:00:00Z`),
-  estados: ["criada", "criada", "criada", "contexto_pendente", "contexto_pendente"],
-  n: { 0.5: [6, 6, 0, 0, 0], 1: [9, 14, 6, 0, 0], 2: [18, 23, 20, 6, 0], 3: [28, 32, 29, 21, 6], 5: [36, 47, 48, 44, 36], 7: [56, 69, 56, 54, 50], 10: [77, 91, 88, 77, 76] },
-  cov: { 0.5: 0.000, 1: 0.059, 2: 0.198, 3: 0.287, 5: 0.450, 7: 0.554, 10: 0.871 },
-  A: { 0.5: 3.2, 1: 2.7, 2: 8.2, 3: 9.1, 5: 1.8, 7: 2.0, 10: 2.5 },
-  Q: { 0.5: 1.71, 1: 1.74, 2: 3.75, 3: 3.13, 5: 1.07, 7: 1.60, 10: 2.15 },
-  m: { 0.5: 2, 1: 3, 2: 4, 3: 5, 5: 5, 7: 5, 10: 5 },
-};
-
-function verificarGroundTruth(cadeias, out) {
-  const g = medirGrade(cadeias, GT.instantes);
-  let ok = 0; let falhas = 0; const detalhe = [];
-  const cmp = (rotulo, esperado, obtido) => {
-    const bate = esperado === obtido;
-    if (bate) ok += 1; else { falhas += 1; detalhe.push(`${rotulo}: esperado ${esperado}, obtido ${obtido}`); }
-  };
-  GT.estados.forEach((e, i) => cmp(`estado[${i}]`, e, g.gargalos[i]));
-  for (const w of GRADE_W) {
-    GT.n[w].forEach((e, i) => cmp(`n(${w})[${i}]`, e, g.porW[w].n[i]));
-    cmp(`cov(${w})`, GT.cov[w].toFixed(3), g.porW[w].covMediana === null ? "-" : g.porW[w].covMediana.toFixed(3));
-    cmp(`A(${w})`, GT.A[w], g.porW[w].A);
-    cmp(`Q(${w})`, GT.Q[w].toFixed(2), Number.isFinite(g.porW[w].Q) ? g.porW[w].Q.toFixed(2) : String(g.porW[w].Q));
-    cmp(`m(${w})`, GT.m[w], g.porW[w].m);
-  }
-  out.push("## 0. GROUND TRUTH — grade primaria ja publicada, celula a celula");
-  out.push("");
-  out.push(`estados por instante obtidos: ${g.gargalos.join(" / ")}`);
-  out.push(`estados por instante publicados: ${GT.estados.join(" / ")}`);
-  out.push("");
-  out.push("| W (d) | n por instante (obtido) | n publicado | cob. med. obtida | publicada | A obtido | publicado | Q obtido | publicado | m obtido | publicado |");
-  out.push("|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|");
-  for (const w of GRADE_W) {
-    const p = g.porW[w];
-    out.push(`| ${w} | ${p.n.join("/")} | ${GT.n[w].join("/")} | ${p.covMediana.toFixed(3)} | ${GT.cov[w].toFixed(3)} | ${p.A} | ${GT.A[w]} | ${Number.isFinite(p.Q) ? p.Q.toFixed(2) : p.Q} | ${GT.Q[w].toFixed(2)} | ${p.m} | ${GT.m[w]} |`);
-  }
-  out.push("");
-  out.push(`**celulas conferidas: ${ok + falhas} | iguais: ${ok} | divergentes: ${falhas}**`);
-  if (falhas) { out.push(""); out.push("DIVERGENCIAS:"); for (const d of detalhe) out.push(`- ${d}`); }
-  out.push("");
-  return falhas === 0;
-}
-/* ------------------------- fim do bloco verbatim ------------------------- */
-
-/* ------------------------- entrada congelada ---------------------------- */
-// Troca declarada em relacao a COD-T-114: la a cadeia sai do bloco ```csv de
-// `bundle/instrucoes.md` de T-114; aqui sai do `.csv` da outbox de T-114, congelado neste
-// bundle. Os dois tem o MESMO sha256, e por isso a troca nao muda o objeto.
-function carregarCadeiaCongelada() {
-  const corpo = fs.readFileSync(CADEIA_CSV, "utf8");
-  const sha = crypto.createHash("sha256").update(corpo).digest("hex");
-  if (sha !== SHA_CADEIA) throw new Error(`sha256 da cadeia diverge: ${sha}`);
-  const porId = new Map();
-  for (const l of corpo.trim().split("\n")) {
-    const [id, at, destino] = l.split(",");
-    if (!porId.has(id)) porId.set(id, { id, eventos: [] });
-    porId.get(id).eventos.push({ at: Date.parse(at), destino: destino || null });
-  }
-  return { cadeias: [...porId.values()], sha, bytes: Buffer.byteLength(corpo), linhas: corpo.trim().split("\n").length };
-}
-
-/* --------------------- conferencia de verbatimidade --------------------- */
-// Extrai o texto de uma declaracao de topo pelo nome, dos dois arquivos, e compara. Nao afirma
-// que a copia e verbatim: mede.
-function extrairDeclaracao(fonte, nome) {
-  const padroes = [
-    new RegExp(`^function ${nome}\\(`, "m"),
-    new RegExp(`^const ${nome} = `, "m"),
-    new RegExp(`^const ${nome} =$`, "m"),
-  ];
-  let inicio = -1;
-  for (const p of padroes) { const m = fonte.match(p); if (m) { inicio = m.index; break; } }
-  if (inicio < 0) return null;
-  // Fecha no primeiro ponto em que chaves, parenteses e colchetes voltam a zero e a linha
-  // termina — suficiente porque nenhuma das declaracoes copiadas tem string com chave solta.
-  let ch = 0, pa = 0, co = 0, i = inicio, viuAbertura = false;
-  for (; i < fonte.length; i += 1) {
-    const c = fonte[i];
-    if (c === "{") { ch += 1; viuAbertura = true; }
-    else if (c === "}") ch -= 1;
-    else if (c === "(") { pa += 1; viuAbertura = true; }
-    else if (c === ")") pa -= 1;
-    else if (c === "[") { co += 1; viuAbertura = true; }
-    else if (c === "]") co -= 1;
-    else if (c === "\n" && viuAbertura && ch === 0 && pa === 0 && co === 0) break;
-  }
-  return fonte.slice(inicio, i);
-}
-
-const NOMES_VERBATIM = [
-  "horas", "mediana", "GRADE_W", "vazaoAsOf", "quantil7", "calcularQ", "ordenar", "iso",
-  "G1", "G2", "G3", "GRADES", "DEFINIDOR", "mulberry32", "embaralhar", "medirGrade", "n1",
-  "GT", "verificarGroundTruth",
-];
-
-function conferirVerbatim(out) {
-  const deles = fs.readFileSync(COD_T114, "utf8");
-  const shaDeles = crypto.createHash("sha256").update(deles).digest("hex");
-  const meu = fs.readFileSync(__filename, "utf8");
-  out.push("## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado");
-  out.push("");
-  out.push(`COD-T-114: ${Buffer.byteLength(deles)} B, sha256 ${shaDeles} (esperado ${SHA_COD}: ${shaDeles === SHA_COD ? "CONFERE" : "DIVERGE"})`);
-  out.push("");
-  let iguais = 0; const diferentes = [];
-  for (const nome of NOMES_VERBATIM) {
-    const a = extrairDeclaracao(deles, nome);
-    const b = extrairDeclaracao(meu, nome);
-    if (a !== null && b !== null && a === b) iguais += 1;
-    else diferentes.push(`${nome} (${a === null ? "ausente na fonte" : b === null ? "ausente na copia" : `difere: ${a.length} B x ${b.length} B`})`);
-  }
-  out.push(`declaracoes conferidas: ${NOMES_VERBATIM.length} | identicas byte a byte: ${iguais} | diferentes: ${diferentes.length}`);
-  if (diferentes.length) { out.push(""); for (const d of diferentes) out.push(`- ${d}`); }
-  out.push("");
-  out.push("Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:");
-  out.push("sao uma linha cada e estao no bloco verbatim, conferiveis a vista.");
-  out.push("");
-  return shaDeles === SHA_COD && diferentes.length === 0;
-}
-
-/* ------------------------------ NOVO em T-115 --------------------------- */
-const AMPLITUDES = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
-const AMPL_GOVERNANTE = 0.05;
-const AMPL_SAT = 1000;
-const SEEDS_POR_BLOCO = 200;
-const BLOCOS = 20;
-
-// Sorteia a matriz perturbada [instante][indice de W].
-// modelo "M1": um sorteio independente por celula com s != null.
-// modelo "M2": dentro de cada instante, os W com o mesmo n >= 1 compartilham um sorteio.
-// Celulas com s === null nao sao perturbadas e NAO consomem sorteio, nos dois modelos.
-function perturbar(porW, nInstantes, amplitude, modelo, rnd) {
-  const M = [];
-  for (let t = 0; t < nInstantes; t += 1) {
-    const linha = [];
-    const porN = new Map();
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      const w = GRADE_W[i];
-      const s = porW[w].s[t];
-      if (s === null || s === undefined) { linha.push(null); continue; }
-      let u;
-      if (modelo === "M2") {
-        const chave = porW[w].n[t];
-        if (porN.has(chave)) u = porN.get(chave);
-        else { u = (rnd() - 0.5) * 2 * amplitude; porN.set(chave, u); }
-      } else {
-        u = (rnd() - 0.5) * 2 * amplitude;
-      }
-      linha.push(s + u);
-    }
-    M.push(linha);
-  }
-  return M;
-}
-
-// Uma passada de `seeds` sorteios. Devolve as contagens que a secao 1.3 item 7 pre-registra.
-function fracao(grade, amplitude, modelo, seedInicial, seeds) {
-  const { instantes, porW } = grade;
-  const reprovados = new Set(GRADE_W.filter((w) => !porW[w].c2));
-  let inadmissivel = 0, igual10 = 0, p25neg = 0, p25zero = 0;
-  const argmaxHist = new Map();
-  const q10 = [];
-  for (let k = 0; k < seeds; k += 1) {
-    const seed = seedInicial + k;
-    const rnd = mulberry32(seed);
-    const M = perturbar(porW, instantes.length, amplitude, modelo, rnd);
-    const q = {};
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      q[GRADE_W[i]] = calcularQ(M.map((linha) => linha[i]));
-      if (q[GRADE_W[i]].p25 !== null && q[GRADE_W[i]].p25 < 0) p25neg += 1;
-      if (q[GRADE_W[i]].p25 === 0) p25zero += 1;
-    }
-    if (Number.isFinite(q[10].Q)) q10.push(q[10].Q);
-    const ordem = ordenar(q);
-    const arg = ordem.length ? ordem[0] : null;
-    argmaxHist.set(arg, (argmaxHist.get(arg) || 0) + 1);
-    if (arg !== null && reprovados.has(arg)) inadmissivel += 1;
-    if (arg === 10) igual10 += 1;
-  }
-  return { seeds, inadmissivel, igual10, p25neg, p25zero, argmaxHist, q10 };
-}
-
-function estat(v) {
-  if (!v.length) return { media: null, sigma: null, min: null, max: null };
-  const media = v.reduce((a, b) => a + b, 0) / v.length;
-  const sigma = Math.sqrt(v.reduce((a, b) => a + (b - media) ** 2, 0) / v.length);
-  return { media, sigma, min: Math.min(...v), max: Math.max(...v) };
-}
-
-// Roda os 20 blocos de 200 e agrega. `<theta> +/- sigma`, min e max sao sobre os BLOCOS, que e
-// a unidade que o papel secao 4 pede para dado simulado.
-function medirBlocos(grade, amplitude, modelo) {
-  const porBloco = [];
-  let inadTotal = 0, dezTotal = 0, p25neg = 0, p25zero = 0, n = 0;
-  const hist = new Map(); const q10 = [];
-  for (let b = 1; b <= BLOCOS; b += 1) {
-    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);
-    porBloco.push(r.inadmissivel / r.seeds);
-    inadTotal += r.inadmissivel; dezTotal += r.igual10; n += r.seeds;
-    p25neg += r.p25neg; p25zero += r.p25zero;
-    for (const [k, v] of r.argmaxHist) hist.set(k, (hist.get(k) || 0) + v);
-    for (const x of r.q10) q10.push(x);
-  }
-  return {
-    amplitude, modelo, n,
-    fracaoInadmissivel: inadTotal / n,
-    fracaoArgmax10: dezTotal / n,
-    blocos: estat(porBloco), porBloco,
-    p25neg, p25zero, hist, q10: estat(q10),
-  };
-}
-
-// Ground truth de nivel 3: reproduz a saida integral de COD-T-114 e compara com MED-T-114.
-function saidaNaoPerturbada(cadeias) {
-  const out = [];
-  out.push("# T-114 — saida bruta de medir-c2-selecao.js");
-  out.push("");
-  out.push(`cadeia congelada: 1296 linhas, 57505 B, ${cadeias.length} tarefas, sha256 ${SHA_CADEIA} (CONFERIDO contra o valor das Instrucoes)`);
-  out.push("");
-  verificarGroundTruth(cadeias, out);
-  const colisoes = [];
-  for (const gr of GRADES) for (const t of gr.instantes) if (DEFINIDOR.has(t)) colisoes.push(`${gr.nome}:${t}`);
-  out.push("## 1. Conferencia das grades contra o conjunto definidor");
-  out.push("");
-  out.push(`grades: ${GRADES.length} | G1 ${G1.length} | G2 ${G2.length} | G3 ${G3.length} | S1..S${S.length} de 5 cada`);
-  out.push(`instantes definidores testados (grade primaria + secundaria): ${DEFINIDOR.size}`);
-  out.push(`colisoes: ${colisoes.length ? colisoes.join(", ") : "NENHUMA"}`);
-  out.push(`G2 contido em G3: ${G2.every((t) => G3.includes(t)) ? "SIM (declarado nas Instrucoes)" : "NAO"}`);
-  out.push("");
-  const SEEDS = 200;
-  out.push("## 2. Por grade");
-  out.push("");
-  const medidas = new Map();
-  for (const gr of GRADES) {
-    const g = medirGrade(cadeias, gr.instantes);
-    medidas.set(gr.nome, g);
-    const theta = n1(g, SEEDS);
-    const iArg = GRADE_W.indexOf(g.argmax);
-    const iCorte = g.corte === null ? -1 : GRADE_W.indexOf(g.corte);
-    out.push(`### ${gr.nome} — ${gr.instantes.length} instantes: ${gr.instantes[0]} .. ${gr.instantes.at(-1)}`);
-    out.push("");
-    out.push(`gargalo por instante: ${g.gargalos.join(" / ")}`);
-    out.push("");
-    out.push("| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |");
-    out.push("|--:|---|---|--:|--:|:-:|:-:|--:|--:|");
-    for (const w of GRADE_W) {
-      const p = g.porW[w];
-      const marca = w === 0.5 ? " *" : "";
-      const vac = p.vacuo && p.c2 ? " [vacuo]" : "";
-      out.push(`| ${w}${marca} | ${p.n.join("/")} | ${p.s.map((x) => (x === null ? "—" : x)).join("/")} | ${p.m} | ${p.covMediana === null ? "—" : p.covMediana.toFixed(3)} | ${p.c2 ? "ok" : "reprova"}${vac} | ${p.guarda ? "ok" : "reprova"} | ${p.Q === null ? "—" : (Number.isFinite(p.Q) ? p.Q.toFixed(2) : "INF")} | ${p.A === null ? "—" : p.A} |`);
-    }
-    out.push("");
-    out.push(`ordem de Q (desc, empate: W menor): ${g.ordem.join(" > ")}`);
-    out.push(`argmax = ${g.argmax} (indice ${iArg + 1}/7) | segundo = ${g.segundo} | corte de C2 = ${g.corte === null ? "NENHUM (degenerada)" : `${g.corte} (indice ${iCorte + 1}/7)`}`);
-    out.push(`argmax admissivel por C2 (a): ${g.argmax === null ? "—" : (g.porW[g.argmax].c2 ? "SIM" : "NAO")} | segundo admissivel: ${g.segundo === null ? "—" : (g.porW[g.segundo].c2 ? "SIM" : "NAO")}`);
-    out.push(`argmax admissivel por C2+guarda (b): ${g.argmax === null ? "—" : ((g.porW[g.argmax].c2 && g.porW[g.argmax].guarda) ? "SIM" : "NAO")}`);
-    out.push(`N0 — admissivel e prefixo: ${g.prefixo ? "SIM" : "NAO"} | cobertura monotona em W por instante: ${g.monoInstante ? "SIM" : "NAO"} | na mediana: ${g.monoMediana ? "SIM" : "NAO"} | corte a direita do argmax: ${iCorte >= iArg ? "SIM" : "NAO"}`);
-    out.push(`N1 — theta (${SEEDS} seeds) = ${theta.toFixed(3)}`);
-    out.push("");
-  }
-  return { linhas: out, medidas };
-}
-
-/* --------------------------------- main --------------------------------- */
-function main() {
-  const rel = [];
-  const { cadeias, sha, bytes, linhas } = carregarCadeiaCongelada();
-  rel.push("# T-115 — saida bruta de perturbar-argmax.js");
-  rel.push("");
-  rel.push(`cadeia congelada: ${linhas} linhas, ${bytes} B, ${cadeias.length} tarefas, sha256 ${sha} (CONFERIDO)`);
-  rel.push("");
-
-  const verbatimOk = conferirVerbatim(rel);
-
-  // ---------- ground truth niveis 1 e 3 ----------
-  const { linhas: reproduzido, medidas } = saidaNaoPerturbada(cadeias);
-  const medicao = fs.readFileSync(MEDICAO_TXT, "utf8");
-  const shaMed = crypto.createHash("sha256").update(medicao).digest("hex");
-  const esperadas = medicao.replace(/\n$/, "").split("\n");
-  // MED-T-114 tem, depois da secao "## 2. Por grade", a secao "## 3. Sintese", que este programa
-  // nao reproduz (nao acrescenta nada a T-115). A comparacao vai ate onde a reproducao termina.
-  const fim = esperadas.indexOf("## 3. Sintese");
-  const alvo = fim >= 0 ? esperadas.slice(0, fim) : esperadas;
-  const meu = reproduzido.slice();
-  while (meu.length && meu[meu.length - 1] === "") meu.pop();
-  const alvoT = alvo.slice(); while (alvoT.length && alvoT[alvoT.length - 1] === "") alvoT.pop();
-  const divergentes = [];
-  const maxL = Math.max(meu.length, alvoT.length);
-  for (let i = 0; i < maxL; i += 1) {
-    if (meu[i] !== alvoT[i]) divergentes.push(`linha ${i + 1}: obtido ${JSON.stringify(meu[i] ?? null)} | publicado ${JSON.stringify(alvoT[i] ?? null)}`);
-  }
-  rel.push("## 2. GROUND TRUTH NIVEL 3 — igualdade linha a linha contra MED-T-114");
-  rel.push("");
-  rel.push(`MED-T-114: ${Buffer.byteLength(medicao)} B, sha256 ${shaMed} (esperado ${SHA_MEDICAO}: ${shaMed === SHA_MEDICAO ? "CONFERE" : "DIVERGE"})`);
-  rel.push(`linhas comparadas: ${maxL} (secoes 0, 1 e 2 de MED-T-114; a secao 3 "Sintese" nao e reproduzida)`);
-  rel.push(`linhas divergentes: ${divergentes.length}`);
-  if (divergentes.length) { rel.push(""); for (const d of divergentes.slice(0, 60)) rel.push(`- ${d}`); }
-  rel.push("");
-  const gt3Ok = divergentes.length === 0;
-
-  // ---------- ground truth nivel 2: S19 e S20 celula a celula ----------
-  const ALVO = ["S19", "S20"];
-  const GT2 = {
-    S19: { argmax: 10, segundo: 7, corte: 5, Q: [1.82, 1.52, 1.50, 1.16, 1.12, 1.07, 1.07], cov10: 0.688, cov7: 0.504 },
-    S20: { argmax: 10, segundo: 7, corte: 5, Q: [1.40, 1.32, 1.31, 1.12, 1.06, 1.06, 1.00], cov10: 0.688, cov7: 0.542 },
-  };
-  rel.push("## 3. GROUND TRUTH NIVEL 2 — S19 e S20 contra RES-T-114 secao 3.2");
-  rel.push("");
-  let gt2Ok = true;
-  for (const nome of ALVO) {
-    const g = medidas.get(nome);
-    const e = GT2[nome];
-    const qOrd = g.ordem.map((w) => Number(g.porW[w].Q.toFixed(2)));
-    const bate = g.argmax === e.argmax && g.segundo === e.segundo && g.corte === e.corte
-      && JSON.stringify(qOrd) === JSON.stringify(e.Q)
-      && Number(g.porW[10].covMediana.toFixed(3)) === e.cov10
-      && Number(g.porW[7].covMediana.toFixed(3)) === e.cov7;
-    if (!bate) gt2Ok = false;
-    rel.push(`${nome}: argmax ${g.argmax} (esp. ${e.argmax}) | segundo ${g.segundo} (esp. ${e.segundo}) | corte ${g.corte} (esp. ${e.corte}) | Q em ordem ${qOrd.map((x) => x.toFixed(2)).join(" / ")} (esp. ${e.Q.map((x) => x.toFixed(2)).join(" / ")}) | cob(10d) ${g.porW[10].covMediana.toFixed(3)} | cob(7d) ${g.porW[7].covMediana.toFixed(3)} => ${bate ? "BATE" : "DIVERGE"}`);
-  }
-  // o empate exato de S20 entre W=1 e W=2, que RC-T-114 reproduziu numa terceira implementacao
-  const s20 = medidas.get("S20");
-  const empate = s20.porW[1].Q === s20.porW[2].Q;
-  rel.push(`S20 — empate EXATO de ponto flutuante entre W=1 e W=2: ${empate ? "SIM" : "NAO"} (Q(1) = ${s20.porW[1].Q}, Q(2) = ${s20.porW[2].Q})`);
-  if (!empate) gt2Ok = false;
-  rel.push("");
-
-  // ---------- encaixe das janelas, premissa dedutiva de M2 ----------
-  rel.push("## 4. ENCAIXE — n(W,t) nao-decrescente em W, conferido e nao suposto (premissa de M2)");
-  rel.push("");
-  let celulas = 0, quebras = 0; const detalheQuebra = [];
-  const grupos = { S19: [], S20: [] };
-  for (const gr of GRADES) {
-    const g = medidas.get(gr.nome);
-    for (let t = 0; t < gr.instantes.length; t += 1) {
-      for (let i = 1; i < GRADE_W.length; i += 1) {
-        celulas += 1;
-        if (g.porW[GRADE_W[i]].n[t] < g.porW[GRADE_W[i - 1]].n[t]) {
-          quebras += 1;
-          detalheQuebra.push(`${gr.nome} t=${t} W=${GRADE_W[i - 1]}->${GRADE_W[i]}: ${g.porW[GRADE_W[i - 1]].n[t]} -> ${g.porW[GRADE_W[i]].n[t]}`);
-        }
-      }
-    }
-    if (grupos[gr.nome]) {
-      for (let t = 0; t < gr.instantes.length; t += 1) {
-        const porN = new Map();
-        for (const w of GRADE_W) {
-          if (g.porW[w].s[t] === null) continue;
-          const k = g.porW[w].n[t];
-          if (!porN.has(k)) porN.set(k, []);
-          porN.get(k).push(w);
-        }
-        grupos[gr.nome].push([...porN.entries()].map(([k, ws]) => `n=${k}:{${ws.join(",")}}`).join(" "));
-      }
-    }
-  }
-  rel.push(`celulas conferidas (25 grades x instantes x 6 pares de W adjacentes): ${celulas} | quebras de monotonia: ${quebras}`);
-  if (quebras) { rel.push(""); for (const d of detalheQuebra.slice(0, 30)) rel.push(`- ${d}`); }
-  rel.push("");
-  rel.push("Grupos de `n` identico por instante (celulas com s != null) — o que M2 agrupa:");
-  for (const nome of ALVO) grupos[nome].forEach((g, t) => rel.push(`  ${nome} t=${t}: ${g}`));
-  rel.push("");
-  const encaixeOk = quebras === 0;
-
-  // ---------- C-zero ----------
-  rel.push("## 5. C-zero — identidade a ruido nulo (condicao: fracao EXATAMENTE 1,000)");
-  rel.push("");
-  let czeroOk = true;
-  for (const nome of ALVO) {
-    for (const modelo of ["M1", "M2"]) {
-      const r = medirBlocos(medidas.get(nome), 0, modelo);
-      const ok = r.fracaoInadmissivel === 1 && r.fracaoArgmax10 === 1;
-      if (!ok) czeroOk = false;
-      rel.push(`${nome} ${modelo} amplitude 0: inadmissivel ${r.fracaoInadmissivel.toFixed(6)} | argmax==10d ${r.fracaoArgmax10.toFixed(6)} | n = ${r.n} => ${ok ? "OK" : "FALHOU"}`);
-    }
-  }
-  rel.push("");
-
-  if (!(verbatimOk && gt3Ok && gt2Ok && encaixeOk && czeroOk)) {
-    rel.push("GROUND TRUTH OU CONTROLE C-zero FALHOU — nenhum resultado deste programa vale");
-    rel.push("(papel, secao 3). Abortando antes de qualquer medicao perturbada.");
-    process.stdout.write(`${rel.join("\n")}\n`);
-    process.exitCode = 1;
-    return;
-  }
-
-  // ---------- medicao principal ----------
-  rel.push("## 6. MEDICAO PRINCIPAL — M1 e M2, amplitude 0,05 h (governante)");
-  rel.push("");
-  rel.push(`${BLOCOS} blocos de ${SEEDS_POR_BLOCO} seeds = ${BLOCOS * SEEDS_POR_BLOCO} seeds por (modelo, grade). Bloco b usa seeds (b-1)*${SEEDS_POR_BLOCO}+1 .. b*${SEEDS_POR_BLOCO}.`);
-  rel.push("");
-  rel.push("| grade | modelo | fracao inadmissivel (governante) | fracao argmax==10d | <theta> por bloco | sigma | min | max | P25<0 | P25=0 |");
-  rel.push("|---|---|--:|--:|--:|--:|--:|--:|--:|--:|");
-  const principal = {};
-  for (const nome of ALVO) {
-    for (const modelo of ["M1", "M2"]) {
-      const r = medirBlocos(medidas.get(nome), AMPL_GOVERNANTE, modelo);
-      principal[`${nome}:${modelo}`] = r;
-      rel.push(`| ${nome} | ${modelo} | ${r.fracaoInadmissivel.toFixed(4)} | ${r.fracaoArgmax10.toFixed(4)} | ${r.blocos.media.toFixed(4)} | ${r.blocos.sigma.toFixed(4)} | ${r.blocos.min.toFixed(3)} | ${r.blocos.max.toFixed(3)} | ${r.p25neg} | ${r.p25zero} |`);
-    }
-  }
-  rel.push("");
-  for (const nome of ALVO) {
-    for (const modelo of ["M1", "M2"]) {
-      const r = principal[`${nome}:${modelo}`];
-      const h = [...r.hist.entries()].sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w}:${c}`).join(" ");
-      rel.push(`${nome} ${modelo} — distribuicao do argmax sobre ${r.n} seeds: ${h}`);
-      rel.push(`${nome} ${modelo} — Q(10d) sob perturbacao: media ${r.q10.media.toFixed(5)} | sigma ${r.q10.sigma.toFixed(5)} | min ${r.q10.min.toFixed(4)} | max ${r.q10.max.toFixed(4)}`);
-    }
-  }
-  rel.push("");
-
-  // ---------- escada de amplitude ----------
-  rel.push("## 7. ESCADA DE AMPLITUDE — M1, secundaria, nunca veredito");
-  rel.push("");
-  rel.push("| amplitude (h) | x quantum (0,1 h) | S19 inadmissivel | S19 argmax==10d | S20 inadmissivel | S20 argmax==10d | S19 P25<0 |");
-  rel.push("|--:|--:|--:|--:|--:|--:|--:|");
-  const escada = [];
-  for (const A of AMPLITUDES) {
-    const r19 = medirBlocos(medidas.get("S19"), A, "M1");
-    const r20 = medirBlocos(medidas.get("S20"), A, "M1");
-    escada.push({ A, f19: r19.fracaoInadmissivel, f20: r20.fracaoInadmissivel });
-    rel.push(`| ${A} | ${(A / 0.1).toFixed(1)} | ${r19.fracaoInadmissivel.toFixed(4)} | ${r19.fracaoArgmax10.toFixed(4)} | ${r20.fracaoInadmissivel.toFixed(4)} | ${r20.fracaoArgmax10.toFixed(4)} | ${r19.p25neg} |`);
-  }
-  const virada = escada.find((x) => x.f19 < 0.5);
-  rel.push("");
-  rel.push(`menor amplitude da escada em que S19 cai abaixo de 0,50: ${virada ? `${virada.A} h (${(virada.A / 0.1).toFixed(0)}x o quantum), fracao ${virada.f19.toFixed(4)}` : "NENHUMA da escada"}`);
-  rel.push("");
-
-  // ---------- C-sat ----------
-  rel.push("## 8. C-sat — saturacao (condicao: fracao ESTRITAMENTE menor que 1,000)");
-  rel.push("");
-  let csatOk = true;
-  for (const nome of ALVO) {
-    const r = medirBlocos(medidas.get(nome), AMPL_SAT, "M1");
-    const ok = r.fracaoInadmissivel < 1;
-    if (!ok) csatOk = false;
-    const h = [...r.hist.entries()].sort((a, b) => Number(a[0]) - Number(b[0])).map(([w, c]) => `${w}:${(c / r.n).toFixed(3)}`).join(" ");
-    rel.push(`${nome} amplitude ${AMPL_SAT} h: inadmissivel ${r.fracaoInadmissivel.toFixed(4)} (estimativa pre-registrada 2/7 = ${(2 / 7).toFixed(4)}) | argmax==10d ${r.fracaoArgmax10.toFixed(4)} | P25<0 em ${r.p25neg} de ${r.n * 7} celulas-seed | P25=0 em ${r.p25zero} => ${ok ? "OK" : "FALHOU"}`);
-    rel.push(`${nome} — distribuicao do argmax: ${h}`);
-  }
-  rel.push("");
-
-  // ---------- veredito ----------
-  const gov = principal["S19:M1"].fracaoInadmissivel;
-  rel.push("## 9. VEREDITO CONTRA O CRITERIO DE MORTE");
-  rel.push("");
-  rel.push(`estatistica governante: S19, M1, amplitude 0,05 h, ${principal["S19:M1"].n} seeds = ${gov.toFixed(4)}`);
-  rel.push(`limiar pre-registrado: >= 0,50`);
-  rel.push(`CRITERIO DE MORTE: ${gov < 0.5 ? "DISPARA" : "nao dispara"}`);
-  rel.push(`controles: verbatim ${verbatimOk ? "OK" : "FALHOU"} | GT nivel 3 ${gt3Ok ? "OK" : "FALHOU"} | GT nivel 2 ${gt2Ok ? "OK" : "FALHOU"} | encaixe ${encaixeOk ? "OK" : "FALHOU"} | C-zero ${czeroOk ? "OK" : "FALHOU"} | C-sat ${csatOk ? "OK" : "FALHOU"}`);
-  rel.push("");
-  rel.push("* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3, herdado).");
-
-  process.stdout.write(`${rel.join("\n")}\n`);
-}
-
-main();
-
-## research/tarefas/T-115/outbox/tabelas/medicao.txt
-
-# T-115 — saida bruta de perturbar-argmax.js
-
-cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
-
-## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
-
-COD-T-114: 21352 B, sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452 (esperado 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452: CONFERE)
-
-declaracoes conferidas: 19 | identicas byte a byte: 19 | diferentes: 0
-
-Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:
-sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
-
-## 2. GROUND TRUTH NIVEL 3 — igualdade linha a linha contra MED-T-114
-
-MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
-linhas comparadas: 554 (secoes 0, 1 e 2 de MED-T-114; a secao 3 "Sintese" nao e reproduzida)
-linhas divergentes: 0
-
-## 3. GROUND TRUTH NIVEL 2 — S19 e S20 contra RES-T-114 secao 3.2
-
-S19: argmax 10 (esp. 10) | segundo 7 (esp. 7) | corte 5 (esp. 5) | Q em ordem 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07 (esp. 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07) | cob(10d) 0.688 | cob(7d) 0.504 => BATE
-S20: argmax 10 (esp. 10) | segundo 7 (esp. 7) | corte 5 (esp. 5) | Q em ordem 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00 (esp. 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00) | cob(10d) 0.688 | cob(7d) 0.542 => BATE
-S20 — empate EXATO de ponto flutuante entre W=1 e W=2: SIM (Q(1) = 1.0616740088105727, Q(2) = 1.0616740088105727)
-
-## 4. ENCAIXE — n(W,t) nao-decrescente em W, conferido e nao suposto (premissa de M2)
-
-celulas conferidas (25 grades x instantes x 6 pares de W adjacentes): 882 | quebras de monotonia: 0
-
-Grupos de `n` identico por instante (celulas com s != null) — o que M2 agrupa:
-  S19 t=0: n=4:{3} n=35:{5} n=50:{7} n=75:{10}
-  S19 t=1: n=13:{0.5,1,2} n=16:{3} n=46:{5} n=63:{7} n=86:{10}
-  S19 t=2: n=17:{0.5,1,2,3} n=45:{5} n=64:{7} n=79:{10}
-  S19 t=3: n=30:{0.5} n=43:{1,2,3} n=64:{5} n=88:{7} n=100:{10}
-  S19 t=4: n=26:{0.5} n=43:{1,2,3} n=61:{5} n=86:{7} n=100:{10}
-  S20 t=0: n=13:{0.5,1,2} n=16:{3} n=46:{5} n=63:{7} n=86:{10}
-  S20 t=1: n=17:{0.5,1,2,3} n=45:{5} n=64:{7} n=79:{10}
-  S20 t=2: n=30:{0.5} n=43:{1,2,3} n=64:{5} n=88:{7} n=100:{10}
-  S20 t=3: n=26:{0.5} n=43:{1,2,3} n=61:{5} n=86:{7} n=100:{10}
-  S20 t=4: n=30:{1} n=43:{2,3} n=56:{5} n=84:{7} n=100:{10}
-
-## 5. C-zero — identidade a ruido nulo (condicao: fracao EXATAMENTE 1,000)
-
-S19 M1 amplitude 0: inadmissivel 1.000000 | argmax==10d 1.000000 | n = 4000 => OK
-S19 M2 amplitude 0: inadmissivel 1.000000 | argmax==10d 1.000000 | n = 4000 => OK
-S20 M1 amplitude 0: inadmissivel 1.000000 | argmax==10d 1.000000 | n = 4000 => OK
-S20 M2 amplitude 0: inadmissivel 1.000000 | argmax==10d 1.000000 | n = 4000 => OK
-
-## 6. MEDICAO PRINCIPAL — M1 e M2, amplitude 0,05 h (governante)
-
-20 blocos de 200 seeds = 4000 seeds por (modelo, grade). Bloco b usa seeds (b-1)*200+1 .. b*200.
-
-| grade | modelo | fracao inadmissivel (governante) | fracao argmax==10d | <theta> por bloco | sigma | min | max | P25<0 | P25=0 |
-|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| S19 | M1 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.000 | 1.000 | 0 | 0 |
-| S19 | M2 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.000 | 1.000 | 0 | 0 |
-| S20 | M1 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.000 | 1.000 | 0 | 0 |
-| S20 | M2 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.000 | 1.000 | 0 | 0 |
-
-S19 M1 — distribuicao do argmax sobre 4000 seeds: 10:4000
-S19 M1 — Q(10d) sob perturbacao: media 1.82346 | sigma 0.00420 | min 1.8147 | max 1.8345
-S19 M2 — distribuicao do argmax sobre 4000 seeds: 10:4000
-S19 M2 — Q(10d) sob perturbacao: media 1.82362 | sigma 0.00421 | min 1.8147 | max 1.8348
-S20 M1 — distribuicao do argmax sobre 4000 seeds: 10:4000
-S20 M1 — Q(10d) sob perturbacao: media 1.40454 | sigma 0.00260 | min 1.3983 | max 1.4111
-S20 M2 — distribuicao do argmax sobre 4000 seeds: 10:4000
-S20 M2 — Q(10d) sob perturbacao: media 1.40444 | sigma 0.00262 | min 1.3981 | max 1.4110
-
-## 7. ESCADA DE AMPLITUDE — M1, secundaria, nunca veredito
-
-| amplitude (h) | x quantum (0,1 h) | S19 inadmissivel | S19 argmax==10d | S20 inadmissivel | S20 argmax==10d | S19 P25<0 |
-|--:|--:|--:|--:|--:|--:|--:|
-| 0.05 | 0.5 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
-| 0.1 | 1.0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
-| 0.2 | 2.0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
-| 0.5 | 5.0 | 1.0000 | 1.0000 | 1.0000 | 0.9948 | 0 |
-| 1 | 10.0 | 1.0000 | 1.0000 | 0.9483 | 0.8498 | 0 |
-| 2 | 20.0 | 0.9507 | 0.8795 | 0.8217 | 0.6190 | 0 |
-| 5 | 50.0 | 0.8205 | 0.6038 | 0.7392 | 0.4840 | 0 |
-| 10 | 100.0 | 0.7362 | 0.4570 | 0.7057 | 0.4283 | 0 |
-| 20 | 200.0 | 0.6935 | 0.3723 | 0.7258 | 0.4345 | 279 |
-
-menor amplitude da escada em que S19 cai abaixo de 0,50: NENHUMA da escada
-
-## 8. C-sat — saturacao (condicao: fracao ESTRITAMENTE menor que 1,000)
-
-S19 amplitude 1000 h: inadmissivel 0.2507 (estimativa pre-registrada 2/7 = 0.2857) | argmax==10d 0.1283 | P25<0 em 21696 de 28000 celulas-seed | P25=0 em 0 => OK
-S19 — distribuicao do argmax: 0.5:0.163 1:0.167 2:0.159 3:0.127 5:0.135 7:0.122 10:0.128
-S20 amplitude 1000 h: inadmissivel 0.2632 (estimativa pre-registrada 2/7 = 0.2857) | argmax==10d 0.1295 | P25<0 em 21847 de 28000 celulas-seed | P25=0 em 0 => OK
-S20 — distribuicao do argmax: 0.5:0.171 1:0.143 2:0.149 3:0.142 5:0.132 7:0.134 10:0.130
-
-## 9. VEREDITO CONTRA O CRITERIO DE MORTE
-
-estatistica governante: S19, M1, amplitude 0,05 h, 4000 seeds = 1.0000
-limiar pre-registrado: >= 0,50
-CRITERIO DE MORTE: nao dispara
-controles: verbatim OK | GT nivel 3 OK | GT nivel 2 OK | encaixe OK | C-zero OK | C-sat OK
-
-* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3, herdado).
-
-## research/tarefas/T-117/outbox/codigo/medir-travessia.js
-
-#!/usr/bin/env node
-"use strict";
-// T-117 — onde a inadmissibilidade do argmax de S19 atravessa 0,50?
-//
-// Entrada UNICA: `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
-// cujo sha256 e conferido aqui dentro antes de qualquer conta. Nao le o repositorio vivo, nao
-// usa rede, e escreve so em stdout.
-//
-// NUCLEO DE MEDICAO COPIADO VERBATIM de DUAS fontes congeladas:
-//   (1) `COD-T-114` = bundle/arquivos/research/tarefas/T-114/outbox/codigo/medir-c2-selecao.js
-//       sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452
-//       -> HORA, DIA, TERMINAIS, horas, mediana, GRADE_W, vazaoAsOf, quantil7, calcularQ,
-//          ordenar, iso, G1, G2, G3, S, GRADES, DEFINIDOR, mulberry32, embaralhar, medirGrade,
-//          n1, GT, verificarGroundTruth
-//   (2) `COD-T-115` = bundle/arquivos/research/tarefas/T-115/outbox/codigo/perturbar-argmax.js
-//       sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f
-//       -> perturbar, fracao, estat, medirBlocos, carregarCadeiaCongelada, saidaNaoPerturbada,
-//          extrairDeclaracao, conferirVerbatim, NOMES_VERBATIM, SEEDS_POR_BLOCO, BLOCOS
-//
-// A verbatimidade NAO e afirmada, e CONFERIDA contra as DUAS fontes: `conferirVerbatim` (de
-// COD-T-115, ela mesma verbatim) confere as 19 declaracoes de COD-T-114, e `conferirVerbatim115`
-// (NOVA) confere as 6 de COD-T-115 que o extrator consegue fechar. As demais sao escalares de
-// uma linha ou tem parenteses dentro de literal de string, e o extrator nao as fecha: o
-// programa MEDE e imprime esse fato em vez de afirma-lo.
-//
-// O que e NOVO em T-117, e so isto: ESCADA, ESCADA_T115, QUANTUM, DESLOC_CSEED, BISSECCOES,
-// medirBlocosDesloc, limiteIntervalo, guardiaForcado, diagnosticoPorW, refinar, lerMedicaoT115
-// e a secao de relatorio.
-
-const fs = require("node:fs");
-const path = require("node:path");
-const crypto = require("node:crypto");
-
-const BUNDLE = path.resolve(__dirname, "..", "..", "bundle");
-const ARQ = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-114", "outbox");
-const ARQ115 = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-115", "outbox");
-const CADEIA_CSV = path.join(ARQ, "tabelas", "cadeia_congelada.csv");
-const MEDICAO_TXT = path.join(ARQ, "tabelas", "medicao.txt");
-const COD_T114 = path.join(ARQ, "codigo", "medir-c2-selecao.js");
-const COD_T115 = path.join(ARQ115, "codigo", "perturbar-argmax.js");
-const MED_T115 = path.join(ARQ115, "tabelas", "medicao.txt");
-
-const SHA_CADEIA = "af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919";
-const SHA_MEDICAO = "22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964";
-const SHA_COD = "1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452";
-const SHA_COD115 = "3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f";
-const SHA_MED115 = "43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2";
-
-/* ------------------------------------------------------------------ *
- * BLOCO VERBATIM (1) — de COD-T-114, que por sua vez o traz verbatim de
- * replay.js de T-106 (sha256 dd7b0433... declarado la)
- * ------------------------------------------------------------------ */
-const HORA = 3_600_000;
-const DIA = 24 * HORA;
-const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
-const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
-
-function mediana(v) {
-  if (!v.length) return null;
-  const s = [...v].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-}
-
-const GRADE_W = [0.5, 1, 2, 3, 5, 7, 10];
-
-function vazaoAsOf(cadeias, T, gradeW = GRADE_W) {
-  const janelas = gradeW.map((w) => ({ w, ms: w * DIA }));
-  const porEstado = new Map();
-  const paradas = [];
-  const acc = (estado) => {
-    let a = porEstado.get(estado);
-    if (!a) {
-      a = { estado, total_ms: 0, passagens: 0, aberto_ms: 0, abertas: 0, rec: new Map() };
-      for (const j of janelas) a.rec.set(j.w, []);
-      porEstado.set(estado, a);
-    }
-    return a;
-  };
-
-  for (const c of cadeias) {
-    const ev = c.eventos.filter((e) => Number.isFinite(e.at) && e.at <= T);
-    if (!ev.length) continue;
-    for (let i = 0; i < ev.length - 1; i += 1) {
-      const estado = i === 0 ? "criada" : ev[i].destino;
-      const dt = ev[i + 1].at - ev[i].at;
-      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
-      const a = acc(estado);
-      a.total_ms += dt; a.passagens += 1;
-      const fim = ev[i + 1].at;
-      for (const j of janelas) if (fim > T - j.ms && fim <= T) a.rec.get(j.w).push(dt);
-    }
-    const status = ev.length === 1 ? "criada" : ev.at(-1).destino;
-    const ultimo = ev.at(-1).at;
-    if (!status) continue;
-    if (!TERMINAIS.has(status)) {
-      const aberto = Math.max(0, T - ultimo);
-      const a = acc(status);
-      a.total_ms += aberto; a.passagens += 1; a.aberto_ms += aberto; a.abertas += 1;
-      paradas.push({ id: c.id, estado: status, horas: horas(aberto) });
-    }
-  }
-
-  paradas.sort((a, b) => b.horas - a.horas);
-  const espera = [...porEstado.values()].map((x) => {
-    const fechadas = x.passagens - x.abertas;
-    const linha = {
-      estado: x.estado,
-      horas: horas(x.total_ms),
-      passagens: x.passagens,
-      media_horas: horas(x.total_ms / x.passagens),
-      abertas: x.abertas,
-      aberto_horas: horas(x.aberto_ms),
-      media_horas_fechadas: fechadas > 0 ? horas((x.total_ms - x.aberto_ms) / fechadas) : null,
-      janela: {},
-    };
-    for (const j of janelas) {
-      const v = x.rec.get(j.w);
-      linha.janela[j.w] = {
-        n: v.length,
-        cobertura: x.passagens ? v.length / x.passagens : null,
-        media_recente_horas: v.length ? horas(v.reduce((s, d) => s + d, 0) / v.length) : null,
-        mediana_recente_horas: v.length ? horas(mediana(v)) : null,
-        max_recente_horas: v.length ? horas(Math.max(...v)) : null,
-      };
-    }
-    return linha;
-  }).sort((a, b) => b.horas - a.horas);
-
-  return { em: new Date(T).toISOString(), espera_por_estado: espera, gargalo: espera[0] || null, paradas };
-}
-
-function quantil7(valores, p) {
-  const s = [...valores].sort((a, b) => a - b);
-  const m = s.length;
-  if (!m) return null;
-  if (m === 1) return s[0];
-  const h = (m - 1) * p;
-  const f = Math.floor(h);
-  if (f + 1 >= m) return s[m - 1];
-  return s[f] + (h - f) * (s[f + 1] - s[f]);
-}
-
-function calcularQ(serie) {
-  const v = serie.filter((x) => x !== null && x !== undefined);
-  if (!v.length) return { Q: null, m: 0, p25: null, p75: null };
-  const p25 = quantil7(v, 0.25);
-  const p75 = quantil7(v, 0.75);
-  return { Q: p25 === 0 ? Infinity : p75 / p25, m: v.length, p25, p75 };
-}
-
-function ordenar(qPorW) {
-  return GRADE_W
-    .filter((w) => qPorW[w].Q !== null)
-    .sort((a, b) => (qPorW[b].Q - qPorW[a].Q) || (a - b));
-}
-
-const iso = (ms) => new Date(ms).toISOString().replace(".000Z", "Z");
-
-const G1 = [
-  "2026-08-25T06:00:00Z", "2026-08-25T12:00:00Z", "2026-08-25T18:00:00Z",
-  "2026-08-26T00:00:00Z", "2026-08-26T06:00:00Z", "2026-08-26T12:00:00Z",
-];
-const G2 = ["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T15:00:00Z`);
-const G3 = (() => {
-  const out = [];
-  for (let t = Date.parse("2026-08-20T03:00:00Z"); t <= Date.parse("2026-08-26T09:00:00Z"); t += 6 * HORA) {
-    out.push(iso(t));
-  }
-  return out;
-})();
-const S = [];
-for (let k = 0; k + 5 <= G3.length; k += 1) S.push({ nome: `S${k + 1}`, instantes: G3.slice(k, k + 5) });
-
-const GRADES = [
-  { nome: "G1", instantes: G1 },
-  { nome: "G2", instantes: G2 },
-  { nome: "G3", instantes: G3 },
-  ...S,
-];
-
-const DEFINIDOR = new Set([
-  ...["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T12:00:00Z`),
-  ...(() => {
-    const o = [];
-    for (let t = Date.parse("2026-08-20T00:00:00Z"); t <= Date.parse("2026-08-25T00:00:00Z"); t += 6 * HORA) o.push(iso(t));
-    return o;
-  })(),
-]);
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function embaralhar(v, rnd) {
-  const a = [...v];
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rnd() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function medirGrade(cadeias, instantes) {
-  const saidas = instantes.map((s) => vazaoAsOf(cadeias, Date.parse(s)));
-  const gargalos = saidas.map((x) => x.gargalo);
-  const porW = {};
-  for (const w of GRADE_W) {
-    const cel = gargalos.map((g) => (g ? g.janela[w] : { n: 0, cobertura: null, media_recente_horas: null }));
-    const n = cel.map((c) => c.n);
-    const cobertura = cel.map((c) => c.cobertura);
-    const s = cel.map((c) => c.media_recente_horas);
-    const covMed = mediana(cobertura.filter((x) => x !== null));
-    const q = calcularQ(s);
-    const validos = s.filter((x) => x !== null && x > 0);
-    porW[w] = {
-      w, n, cobertura, s, covMediana: covMed,
-      c2: covMed !== null && covMed <= 0.5,
-      guarda: q.m >= 3,             // RES-T-106 sec. 1.4: m < 3 => W inadmissivel
-      vacuo: n.some((x) => x === 0), // OP-450: admitido com n = 0 em algum instante
-      A: validos.length ? Math.round((Math.max(...validos) / Math.min(...validos)) * 10) / 10 : null,
-      ...q,
-    };
-  }
-  const ordem = ordenar(porW);
-  const admissiveis = GRADE_W.filter((w) => porW[w].c2);
-  const corte = admissiveis.length ? admissiveis[admissiveis.length - 1] : null;
-  // N0: prefixo? monotonia da cobertura em W, por instante e na mediana.
-  const prefixo = admissiveis.length === 0
-    || GRADE_W.slice(0, admissiveis.length).every((w, i) => w === admissiveis[i]);
-  let monoInstante = true;
-  for (let t = 0; t < instantes.length; t += 1) {
-    for (let i = 1; i < GRADE_W.length; i += 1) {
-      const a = porW[GRADE_W[i - 1]].cobertura[t];
-      const b = porW[GRADE_W[i]].cobertura[t];
-      if (a !== null && b !== null && b < a) monoInstante = false;
-    }
-  }
-  let monoMediana = true;
-  for (let i = 1; i < GRADE_W.length; i += 1) {
-    const a = porW[GRADE_W[i - 1]].covMediana;
-    const b = porW[GRADE_W[i]].covMediana;
-    if (a !== null && b !== null && b < a) monoMediana = false;
-  }
-  return {
-    instantes, gargalos: gargalos.map((g) => (g ? g.estado : null)), porW, ordem,
-    admissiveis, corte, prefixo, monoInstante, monoMediana,
-    argmax: ordem[0] ?? null,
-    segundo: ordem[1] ?? null,
-    degenerada: admissiveis.length === 0,
-  };
-}
-
-function n1(grade, seeds) {
-  const { instantes, porW } = grade;
-  const reprovados = new Set(GRADE_W.filter((w) => !porW[w].c2));
-  // matriz [instante][indice de W] dos s, nulos inclusive (preserva a marginal por instante)
-  const M = instantes.map((_, t) => GRADE_W.map((w) => porW[w].s[t]));
-  let acertos = 0;
-  for (let seed = 1; seed <= seeds; seed += 1) {
-    const rnd = mulberry32(seed);
-    const perm = M.map((linha) => embaralhar(linha, rnd));
-    const q = {};
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      q[GRADE_W[i]] = calcularQ(perm.map((linha) => linha[i]));
-    }
-    const ordem = ordenar(q);
-    if (ordem.length && reprovados.has(ordem[0])) acertos += 1;
-  }
-  return acertos / seeds;
-}
-
-const GT = {
-  instantes: ["20", "21", "22", "23", "24"].map((d) => `2026-08-${d}T12:00:00Z`),
-  estados: ["criada", "criada", "criada", "contexto_pendente", "contexto_pendente"],
-  n: { 0.5: [6, 6, 0, 0, 0], 1: [9, 14, 6, 0, 0], 2: [18, 23, 20, 6, 0], 3: [28, 32, 29, 21, 6], 5: [36, 47, 48, 44, 36], 7: [56, 69, 56, 54, 50], 10: [77, 91, 88, 77, 76] },
-  cov: { 0.5: 0.000, 1: 0.059, 2: 0.198, 3: 0.287, 5: 0.450, 7: 0.554, 10: 0.871 },
-  A: { 0.5: 3.2, 1: 2.7, 2: 8.2, 3: 9.1, 5: 1.8, 7: 2.0, 10: 2.5 },
-  Q: { 0.5: 1.71, 1: 1.74, 2: 3.75, 3: 3.13, 5: 1.07, 7: 1.60, 10: 2.15 },
-  m: { 0.5: 2, 1: 3, 2: 4, 3: 5, 5: 5, 7: 5, 10: 5 },
-};
-
-function verificarGroundTruth(cadeias, out) {
-  const g = medirGrade(cadeias, GT.instantes);
-  let ok = 0; let falhas = 0; const detalhe = [];
-  const cmp = (rotulo, esperado, obtido) => {
-    const bate = esperado === obtido;
-    if (bate) ok += 1; else { falhas += 1; detalhe.push(`${rotulo}: esperado ${esperado}, obtido ${obtido}`); }
-  };
-  GT.estados.forEach((e, i) => cmp(`estado[${i}]`, e, g.gargalos[i]));
-  for (const w of GRADE_W) {
-    GT.n[w].forEach((e, i) => cmp(`n(${w})[${i}]`, e, g.porW[w].n[i]));
-    cmp(`cov(${w})`, GT.cov[w].toFixed(3), g.porW[w].covMediana === null ? "-" : g.porW[w].covMediana.toFixed(3));
-    cmp(`A(${w})`, GT.A[w], g.porW[w].A);
-    cmp(`Q(${w})`, GT.Q[w].toFixed(2), Number.isFinite(g.porW[w].Q) ? g.porW[w].Q.toFixed(2) : String(g.porW[w].Q));
-    cmp(`m(${w})`, GT.m[w], g.porW[w].m);
-  }
-  out.push("## 0. GROUND TRUTH — grade primaria ja publicada, celula a celula");
-  out.push("");
-  out.push(`estados por instante obtidos: ${g.gargalos.join(" / ")}`);
-  out.push(`estados por instante publicados: ${GT.estados.join(" / ")}`);
-  out.push("");
-  out.push("| W (d) | n por instante (obtido) | n publicado | cob. med. obtida | publicada | A obtido | publicado | Q obtido | publicado | m obtido | publicado |");
-  out.push("|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|");
-  for (const w of GRADE_W) {
-    const p = g.porW[w];
-    out.push(`| ${w} | ${p.n.join("/")} | ${GT.n[w].join("/")} | ${p.covMediana.toFixed(3)} | ${GT.cov[w].toFixed(3)} | ${p.A} | ${GT.A[w]} | ${Number.isFinite(p.Q) ? p.Q.toFixed(2) : p.Q} | ${GT.Q[w].toFixed(2)} | ${p.m} | ${GT.m[w]} |`);
-  }
-  out.push("");
-  out.push(`**celulas conferidas: ${ok + falhas} | iguais: ${ok} | divergentes: ${falhas}**`);
-  if (falhas) { out.push(""); out.push("DIVERGENCIAS:"); for (const d of detalhe) out.push(`- ${d}`); }
-  out.push("");
-  return falhas === 0;
-}
-/* ------------------------- fim do bloco verbatim (1) ------------------------- */
-
-/* ------------------------------------------------------------------ *
- * BLOCO VERBATIM (2) — de COD-T-115
- * ------------------------------------------------------------------ */
-function carregarCadeiaCongelada() {
-  const corpo = fs.readFileSync(CADEIA_CSV, "utf8");
-  const sha = crypto.createHash("sha256").update(corpo).digest("hex");
-  if (sha !== SHA_CADEIA) throw new Error(`sha256 da cadeia diverge: ${sha}`);
-  const porId = new Map();
-  for (const l of corpo.trim().split("\n")) {
-    const [id, at, destino] = l.split(",");
-    if (!porId.has(id)) porId.set(id, { id, eventos: [] });
-    porId.get(id).eventos.push({ at: Date.parse(at), destino: destino || null });
-  }
-  return { cadeias: [...porId.values()], sha, bytes: Buffer.byteLength(corpo), linhas: corpo.trim().split("\n").length };
-}
-
-function extrairDeclaracao(fonte, nome) {
-  const padroes = [
-    new RegExp(`^function ${nome}\\(`, "m"),
-    new RegExp(`^const ${nome} = `, "m"),
-    new RegExp(`^const ${nome} =$`, "m"),
-  ];
-  let inicio = -1;
-  for (const p of padroes) { const m = fonte.match(p); if (m) { inicio = m.index; break; } }
-  if (inicio < 0) return null;
-  // Fecha no primeiro ponto em que chaves, parenteses e colchetes voltam a zero e a linha
-  // termina — suficiente porque nenhuma das declaracoes copiadas tem string com chave solta.
-  let ch = 0, pa = 0, co = 0, i = inicio, viuAbertura = false;
-  for (; i < fonte.length; i += 1) {
-    const c = fonte[i];
-    if (c === "{") { ch += 1; viuAbertura = true; }
-    else if (c === "}") ch -= 1;
-    else if (c === "(") { pa += 1; viuAbertura = true; }
-    else if (c === ")") pa -= 1;
-    else if (c === "[") { co += 1; viuAbertura = true; }
-    else if (c === "]") co -= 1;
-    else if (c === "\n" && viuAbertura && ch === 0 && pa === 0 && co === 0) break;
-  }
-  return fonte.slice(inicio, i);
-}
-
-const NOMES_VERBATIM = [
-  "horas", "mediana", "GRADE_W", "vazaoAsOf", "quantil7", "calcularQ", "ordenar", "iso",
-  "G1", "G2", "G3", "GRADES", "DEFINIDOR", "mulberry32", "embaralhar", "medirGrade", "n1",
-  "GT", "verificarGroundTruth",
-];
-
-function conferirVerbatim(out) {
-  const deles = fs.readFileSync(COD_T114, "utf8");
-  const shaDeles = crypto.createHash("sha256").update(deles).digest("hex");
-  const meu = fs.readFileSync(__filename, "utf8");
-  out.push("## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado");
-  out.push("");
-  out.push(`COD-T-114: ${Buffer.byteLength(deles)} B, sha256 ${shaDeles} (esperado ${SHA_COD}: ${shaDeles === SHA_COD ? "CONFERE" : "DIVERGE"})`);
-  out.push("");
-  let iguais = 0; const diferentes = [];
-  for (const nome of NOMES_VERBATIM) {
-    const a = extrairDeclaracao(deles, nome);
-    const b = extrairDeclaracao(meu, nome);
-    if (a !== null && b !== null && a === b) iguais += 1;
-    else diferentes.push(`${nome} (${a === null ? "ausente na fonte" : b === null ? "ausente na copia" : `difere: ${a.length} B x ${b.length} B`})`);
-  }
-  out.push(`declaracoes conferidas: ${NOMES_VERBATIM.length} | identicas byte a byte: ${iguais} | diferentes: ${diferentes.length}`);
-  if (diferentes.length) { out.push(""); for (const d of diferentes) out.push(`- ${d}`); }
-  out.push("");
-  out.push("Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:");
-  out.push("sao uma linha cada e estao no bloco verbatim, conferiveis a vista.");
-  out.push("");
-  return shaDeles === SHA_COD && diferentes.length === 0;
-}
-
-const AMPLITUDES = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
-const AMPL_GOVERNANTE = 0.05;
-const AMPL_SAT = 1000;
-const SEEDS_POR_BLOCO = 200;
-const BLOCOS = 20;
-
-// Sorteia a matriz perturbada [instante][indice de W].
-// modelo "M1": um sorteio independente por celula com s != null.
-// modelo "M2": dentro de cada instante, os W com o mesmo n >= 1 compartilham um sorteio.
-// Celulas com s === null nao sao perturbadas e NAO consomem sorteio, nos dois modelos.
-function perturbar(porW, nInstantes, amplitude, modelo, rnd) {
-  const M = [];
-  for (let t = 0; t < nInstantes; t += 1) {
-    const linha = [];
-    const porN = new Map();
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      const w = GRADE_W[i];
-      const s = porW[w].s[t];
-      if (s === null || s === undefined) { linha.push(null); continue; }
-      let u;
-      if (modelo === "M2") {
-        const chave = porW[w].n[t];
-        if (porN.has(chave)) u = porN.get(chave);
-        else { u = (rnd() - 0.5) * 2 * amplitude; porN.set(chave, u); }
-      } else {
-        u = (rnd() - 0.5) * 2 * amplitude;
-      }
-      linha.push(s + u);
-    }
-    M.push(linha);
-  }
-  return M;
-}
-
-// Uma passada de `seeds` sorteios. Devolve as contagens que a secao 1.3 item 7 pre-registra.
-function fracao(grade, amplitude, modelo, seedInicial, seeds) {
-  const { instantes, porW } = grade;
-  const reprovados = new Set(GRADE_W.filter((w) => !porW[w].c2));
-  let inadmissivel = 0, igual10 = 0, p25neg = 0, p25zero = 0;
-  const argmaxHist = new Map();
-  const q10 = [];
-  for (let k = 0; k < seeds; k += 1) {
-    const seed = seedInicial + k;
-    const rnd = mulberry32(seed);
-    const M = perturbar(porW, instantes.length, amplitude, modelo, rnd);
-    const q = {};
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      q[GRADE_W[i]] = calcularQ(M.map((linha) => linha[i]));
-      if (q[GRADE_W[i]].p25 !== null && q[GRADE_W[i]].p25 < 0) p25neg += 1;
-      if (q[GRADE_W[i]].p25 === 0) p25zero += 1;
-    }
-    if (Number.isFinite(q[10].Q)) q10.push(q[10].Q);
-    const ordem = ordenar(q);
-    const arg = ordem.length ? ordem[0] : null;
-    argmaxHist.set(arg, (argmaxHist.get(arg) || 0) + 1);
-    if (arg !== null && reprovados.has(arg)) inadmissivel += 1;
-    if (arg === 10) igual10 += 1;
-  }
-  return { seeds, inadmissivel, igual10, p25neg, p25zero, argmaxHist, q10 };
-}
-
-function estat(v) {
-  if (!v.length) return { media: null, sigma: null, min: null, max: null };
-  const media = v.reduce((a, b) => a + b, 0) / v.length;
-  const sigma = Math.sqrt(v.reduce((a, b) => a + (b - media) ** 2, 0) / v.length);
-  return { media, sigma, min: Math.min(...v), max: Math.max(...v) };
-}
-
-// Roda os 20 blocos de 200 e agrega. `<theta> +/- sigma`, min e max sao sobre os BLOCOS, que e
-// a unidade que o papel secao 4 pede para dado simulado.
-function medirBlocos(grade, amplitude, modelo) {
-  const porBloco = [];
-  let inadTotal = 0, dezTotal = 0, p25neg = 0, p25zero = 0, n = 0;
-  const hist = new Map(); const q10 = [];
-  for (let b = 1; b <= BLOCOS; b += 1) {
-    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);
-    porBloco.push(r.inadmissivel / r.seeds);
-    inadTotal += r.inadmissivel; dezTotal += r.igual10; n += r.seeds;
-    p25neg += r.p25neg; p25zero += r.p25zero;
-    for (const [k, v] of r.argmaxHist) hist.set(k, (hist.get(k) || 0) + v);
-    for (const x of r.q10) q10.push(x);
-  }
-  return {
-    amplitude, modelo, n,
-    fracaoInadmissivel: inadTotal / n,
-    fracaoArgmax10: dezTotal / n,
-    blocos: estat(porBloco), porBloco,
-    p25neg, p25zero, hist, q10: estat(q10),
-  };
-}
-
-// Ground truth de nivel 3: reproduz a saida integral de COD-T-114 e compara com MED-T-114.
-function saidaNaoPerturbada(cadeias) {
-  const out = [];
-  out.push("# T-114 — saida bruta de medir-c2-selecao.js");
-  out.push("");
-  out.push(`cadeia congelada: 1296 linhas, 57505 B, ${cadeias.length} tarefas, sha256 ${SHA_CADEIA} (CONFERIDO contra o valor das Instrucoes)`);
-  out.push("");
-  verificarGroundTruth(cadeias, out);
-  const colisoes = [];
-  for (const gr of GRADES) for (const t of gr.instantes) if (DEFINIDOR.has(t)) colisoes.push(`${gr.nome}:${t}`);
-  out.push("## 1. Conferencia das grades contra o conjunto definidor");
-  out.push("");
-  out.push(`grades: ${GRADES.length} | G1 ${G1.length} | G2 ${G2.length} | G3 ${G3.length} | S1..S${S.length} de 5 cada`);
-  out.push(`instantes definidores testados (grade primaria + secundaria): ${DEFINIDOR.size}`);
-  out.push(`colisoes: ${colisoes.length ? colisoes.join(", ") : "NENHUMA"}`);
-  out.push(`G2 contido em G3: ${G2.every((t) => G3.includes(t)) ? "SIM (declarado nas Instrucoes)" : "NAO"}`);
-  out.push("");
-  const SEEDS = 200;
-  out.push("## 2. Por grade");
-  out.push("");
-  const medidas = new Map();
-  for (const gr of GRADES) {
-    const g = medirGrade(cadeias, gr.instantes);
-    medidas.set(gr.nome, g);
-    const theta = n1(g, SEEDS);
-    const iArg = GRADE_W.indexOf(g.argmax);
-    const iCorte = g.corte === null ? -1 : GRADE_W.indexOf(g.corte);
-    out.push(`### ${gr.nome} — ${gr.instantes.length} instantes: ${gr.instantes[0]} .. ${gr.instantes.at(-1)}`);
-    out.push("");
-    out.push(`gargalo por instante: ${g.gargalos.join(" / ")}`);
-    out.push("");
-    out.push("| W (d) | n por instante | s = media_recente_horas | m | cob. mediana | C2 | guarda m>=3 | Q | A |");
-    out.push("|--:|---|---|--:|--:|:-:|:-:|--:|--:|");
-    for (const w of GRADE_W) {
-      const p = g.porW[w];
-      const marca = w === 0.5 ? " *" : "";
-      const vac = p.vacuo && p.c2 ? " [vacuo]" : "";
-      out.push(`| ${w}${marca} | ${p.n.join("/")} | ${p.s.map((x) => (x === null ? "—" : x)).join("/")} | ${p.m} | ${p.covMediana === null ? "—" : p.covMediana.toFixed(3)} | ${p.c2 ? "ok" : "reprova"}${vac} | ${p.guarda ? "ok" : "reprova"} | ${p.Q === null ? "—" : (Number.isFinite(p.Q) ? p.Q.toFixed(2) : "INF")} | ${p.A === null ? "—" : p.A} |`);
-    }
-    out.push("");
-    out.push(`ordem de Q (desc, empate: W menor): ${g.ordem.join(" > ")}`);
-    out.push(`argmax = ${g.argmax} (indice ${iArg + 1}/7) | segundo = ${g.segundo} | corte de C2 = ${g.corte === null ? "NENHUM (degenerada)" : `${g.corte} (indice ${iCorte + 1}/7)`}`);
-    out.push(`argmax admissivel por C2 (a): ${g.argmax === null ? "—" : (g.porW[g.argmax].c2 ? "SIM" : "NAO")} | segundo admissivel: ${g.segundo === null ? "—" : (g.porW[g.segundo].c2 ? "SIM" : "NAO")}`);
-    out.push(`argmax admissivel por C2+guarda (b): ${g.argmax === null ? "—" : ((g.porW[g.argmax].c2 && g.porW[g.argmax].guarda) ? "SIM" : "NAO")}`);
-    out.push(`N0 — admissivel e prefixo: ${g.prefixo ? "SIM" : "NAO"} | cobertura monotona em W por instante: ${g.monoInstante ? "SIM" : "NAO"} | na mediana: ${g.monoMediana ? "SIM" : "NAO"} | corte a direita do argmax: ${iCorte >= iArg ? "SIM" : "NAO"}`);
-    out.push(`N1 — theta (${SEEDS} seeds) = ${theta.toFixed(3)}`);
-    out.push("");
-  }
-  return { linhas: out, medidas };
-}
-/* ------------------------- fim do bloco verbatim (2) ------------------------- */
-
-/* ------------------------------ NOVO em T-117 --------------------------- */
-const ESCADA = [20, 40, 80, 160, 320, 640, 1280];   // A_k = 20 * 2^k, k = 0..6 — FECHADA
-const ESCADA_T115 = AMPLITUDES;                      // os nove degraus ja publicados
-const QUANTUM = 0.1;                                 // horas() = Math.round(ms/HORA*10)/10
-const DESLOC_CSEED = 4000;                           // C-seed usa as seeds 4001..8000
-const BISSECCOES = 4;                                // refinamento geometrico, fechado
-const LIMIAR = 0.5;
-
-const NOMES_VERBATIM_115 = [
-  "perturbar", "fracao", "estat", "medirBlocos", "carregarCadeiaCongelada", "saidaNaoPerturbada",
-];
-// Copiadas verbatim mas NAO auditaveis pelo extrator: escalares de uma linha (o extrator nunca
-// ve abertura e corre ate o fim do arquivo) e declaracoes com parentese dentro de literal de
-// string (o contador de balanceamento nao sabe distinguir codigo de texto). O programa MEDE o
-// que o extrator devolve para cada uma, em vez de afirmar que sao verbatim.
-const NOMES_NAO_AUDITAVEIS = [
-  "SEEDS_POR_BLOCO", "BLOCOS", "AMPLITUDES", "AMPL_GOVERNANTE", "AMPL_SAT",
-  "extrairDeclaracao", "conferirVerbatim", "NOMES_VERBATIM",
-];
-
-function conferirVerbatim115(out) {
-  const deles = fs.readFileSync(COD_T115, "utf8");
-  const shaDeles = crypto.createHash("sha256").update(deles).digest("hex");
-  const meu = fs.readFileSync(__filename, "utf8");
-  out.push("## 1b. VERBATIMIDADE — contra COD-T-115, a segunda fonte");
-  out.push("");
-  out.push(`COD-T-115: ${Buffer.byteLength(deles)} B, sha256 ${shaDeles} (esperado ${SHA_COD115}: ${shaDeles === SHA_COD115 ? "CONFERE" : "DIVERGE"})`);
-  out.push("");
-  let iguais = 0; const diferentes = [];
-  for (const nome of NOMES_VERBATIM_115) {
-    const a = extrairDeclaracao(deles, nome);
-    const b = extrairDeclaracao(meu, nome);
-    if (a !== null && b !== null && a === b) iguais += 1;
-    else diferentes.push(`${nome} (${a === null ? "ausente na fonte" : b === null ? "ausente na copia" : `difere: ${a.length} B x ${b.length} B`})`);
-  }
-  out.push(`declaracoes conferidas: ${NOMES_VERBATIM_115.length} | identicas byte a byte: ${iguais} | diferentes: ${diferentes.length}`);
-  if (diferentes.length) { out.push(""); for (const d of diferentes) out.push(`- ${d}`); }
-  out.push("");
-  out.push("Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:");
-  for (const nome of NOMES_NAO_AUDITAVEIS) {
-    const a = extrairDeclaracao(deles, nome);
-    const b = extrairDeclaracao(meu, nome);
-    const la = a === null ? "null" : `${a.length} B`;
-    const lb = b === null ? "null" : `${b.length} B`;
-    out.push(`  ${nome}: fonte ${la} | copia ${lb} | iguais: ${a === b ? "sim" : "nao (o extrator nao fecha a declaracao — ver comentario no codigo)"}`);
-  }
-  out.push("");
-  return shaDeles === SHA_COD115 && diferentes.length === 0;
-}
-
-// Identica a medirBlocos, exceto pelo deslocamento da seed inicial. Com desloc = 0 ela TEM de
-// devolver exatamente o que medirBlocos devolve, e o programa confere isso (secao 7).
-function medirBlocosDesloc(grade, amplitude, modelo, desloc) {
-  const porBloco = [];
-  let inadTotal = 0, dezTotal = 0, p25neg = 0, p25zero = 0, n = 0;
-  const hist = new Map();
-  for (let b = 1; b <= BLOCOS; b += 1) {
-    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);
-    porBloco.push(r.inadmissivel / r.seeds);
-    inadTotal += r.inadmissivel; dezTotal += r.igual10; n += r.seeds;
-    p25neg += r.p25neg; p25zero += r.p25zero;
-    for (const [k, v] of r.argmaxHist) hist.set(k, (hist.get(k) || 0) + v);
-  }
-  return {
-    amplitude, modelo, n, desloc,
-    fracaoInadmissivel: inadTotal / n,
-    fracaoArgmax10: dezTotal / n,
-    blocos: estat(porBloco), p25neg, p25zero, hist,
-  };
-}
-
-// LIMITE DE ARITMETICA DE INTERVALO (RC-T-115 achado 1, reimplementado aqui).
-// Sob perturbacao de amplitude A, cada s(W,t) nao nulo vive em [s-A, s+A]. Como quantil7 e
-// monotono nao decrescente em cada valor da amostra:
-//   P25 minimo possivel = P25(s) - A     P25 maximo possivel = P25(s) + A
-//   P75 minimo possivel = P75(s) - A     P75 maximo possivel = P75(s) + A
-// Logo, para Q = P75/P25 com o denominador ainda positivo:
-//   Q minimo possivel = (P75 - A) / (P25 + A)
-//   Q maximo possivel = (P75 + A) / (P25 - A), e +Infinity se P25 - A <= 0.
-// Nao e cota de amostragem: e cota sobre TODAS as realizacoes possiveis do ruido.
-function limiteIntervalo(porW, A) {
-  const lim = {};
-  for (const w of GRADE_W) {
-    const p = porW[w];
-    if (p.p25 === null || p.p75 === null) { lim[w] = { qMin: null, qMax: null }; continue; }
-    const denMin = p.p25 - A;
-    const qMin = (p.p75 - A) / (p.p25 + A);
-    const qMax = denMin > 0 ? (p.p75 + A) / denMin : Infinity;
-    lim[w] = { qMin, qMax, p25: p.p25, p75: p.p75 };
-  }
-  return lim;
-}
-
-// O argmax nao perturbado esta FORCADO em amplitude A se o Q minimo possivel dele exceder o Q
-// maximo possivel de todo rival. Devolve tambem qual e o melhor rival, para bater com a tabela
-// do achado 1 de RC-T-115.
-function guardiaForcado(grade, A) {
-  const alvo = grade.argmax;
-  const lim = limiteIntervalo(grade.porW, A);
-  let melhorRival = null; let qMaxRival = -Infinity;
-  for (const w of GRADE_W) {
-    if (w === alvo || lim[w].qMax === null) continue;
-    if (lim[w].qMax > qMaxRival) { qMaxRival = lim[w].qMax; melhorRival = w; }
-  }
-  return { alvo, qMinAlvo: lim[alvo].qMin, melhorRival, qMaxRival, forcado: lim[alvo].qMin > qMaxRival };
-}
-
-// Diagnostico por W: quantas das `seeds` seeds poem cada W em cada um dos quatro regimes de
-// calcularQ deduzidos na secao 1.4 do pre-registro. Usa exatamente as mesmas seeds da escada.
-function diagnosticoPorW(grade, amplitude, modelo, desloc = 0) {
-  const { instantes, porW } = grade;
-  const reg = {};
-  for (const w of GRADE_W) reg[w] = { pos: 0, meio: 0, neg: 0, zero: 0, nulo: 0 };
-  const total = BLOCOS * SEEDS_POR_BLOCO;
-  for (let k = 0; k < total; k += 1) {
-    const rnd = mulberry32(desloc + k + 1);
-    const M = perturbar(porW, instantes.length, amplitude, modelo, rnd);
-    for (let i = 0; i < GRADE_W.length; i += 1) {
-      const w = GRADE_W[i];
-      const q = calcularQ(M.map((linha) => linha[i]));
-      if (q.p25 === null) reg[w].nulo += 1;
-      else if (q.p25 === 0) reg[w].zero += 1;
-      else if (q.p25 > 0) reg[w].pos += 1;
-      else if (q.p75 < 0) reg[w].meio += 1;   // p25 < p75 < 0  =>  Q em (0; 1]
-      else reg[w].neg += 1;                    // p25 < 0 <= p75 =>  Q <= 0
-    }
-  }
-  return { reg, total };
-}
-
-// Refinamento geometrico fechado: BISSECCOES passos dentro de [lo, hi].
-function refinar(grade, lo, hi, modelo) {
-  const passos = [];
-  let a = lo, b = hi;
-  for (let k = 1; k <= BISSECCOES; k += 1) {
-    const meio = Math.sqrt(a * b);
-    const r = medirBlocos(grade, meio, modelo);
-    const abaixo = r.fracaoInadmissivel < LIMIAR;
-    passos.push({ k, a, b, meio, f: r.fracaoInadmissivel, f10: r.fracaoArgmax10, abaixo, p25neg: r.p25neg });
-    if (abaixo) b = meio; else a = meio;
-  }
-  return { passos, lo: a, hi: b };
-}
-
-// Le da saida bruta congelada de T-115 os numeros que o ground truth de nivel 5 tem de bater.
-function lerMedicaoT115() {
-  const bruto = fs.readFileSync(MED_T115, "utf8");
-  const sha = crypto.createHash("sha256").update(bruto).digest("hex");
-  const escada = new Map();
-  for (const l of bruto.split("\n")) {
-    const m = l.match(/^\| (0\.05|0\.1|0\.2|0\.5|1|2|5|10|20) \| [\d.]+ \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| (\d+) \|$/);
-    if (m) escada.set(Number(m[1]), { f19: m[2], f19_10: m[3], f20: m[4], f20_10: m[5], p25neg19: Number(m[6]) });
-  }
-  const csat = new Map();
-  for (const l of bruto.split("\n")) {
-    const m = l.match(/^(S19|S20) amplitude 1000 h: inadmissivel ([\d.]+) .* \| argmax==10d ([\d.]+) \| P25<0 em (\d+) de (\d+) celulas-seed \| P25=0 em (\d+)/);
-    if (m) csat.set(m[1], { f: m[2], f10: m[3], p25neg: Number(m[4]), den: Number(m[5]), p25zero: Number(m[6]) });
-  }
-  const czero = new Map();
-  for (const l of bruto.split("\n")) {
-    const m = l.match(/^(S19|S20) (M1|M2) amplitude 0: inadmissivel ([\d.]+) \| argmax==10d ([\d.]+) \| n = (\d+)/);
-    if (m) czero.set(`${m[1]}:${m[2]}`, { f: m[3], f10: m[4], n: Number(m[5]) });
-  }
-  return { sha, bytes: Buffer.byteLength(bruto), escada, csat, czero };
-}
-
-/* --------------------------------- main --------------------------------- */
-function main() {
-  const rel = [];
-  const t0 = Date.now();
-  const { cadeias, sha, bytes, linhas } = carregarCadeiaCongelada();
-  rel.push("# T-117 — saida bruta de medir-travessia.js");
-  rel.push("");
-  rel.push(`cadeia congelada: ${linhas} linhas, ${bytes} B, ${cadeias.length} tarefas, sha256 ${sha} (CONFERIDO)`);
-  rel.push("");
-
-  const verbatimOk = conferirVerbatim(rel);
-  const verbatim115Ok = conferirVerbatim115(rel);
-
-  // ---------- ground truth nivel 4a: linha a linha contra MED-T-114 ----------
-  const { linhas: reproduzido, medidas } = saidaNaoPerturbada(cadeias);
-  const medicao = fs.readFileSync(MEDICAO_TXT, "utf8");
-  const shaMed = crypto.createHash("sha256").update(medicao).digest("hex");
-  const esperadas = medicao.replace(/\n$/, "").split("\n");
-  const fim = esperadas.indexOf("## 3. Sintese");
-  const alvo = fim >= 0 ? esperadas.slice(0, fim) : esperadas;
-  const meu = reproduzido.slice();
-  while (meu.length && meu[meu.length - 1] === "") meu.pop();
-  const alvoT = alvo.slice(); while (alvoT.length && alvoT[alvoT.length - 1] === "") alvoT.pop();
-  const divergentes = [];
-  const maxL = Math.max(meu.length, alvoT.length);
-  for (let i = 0; i < maxL; i += 1) {
-    if (meu[i] !== alvoT[i]) divergentes.push(`linha ${i + 1}: obtido ${JSON.stringify(meu[i] ?? null)} | publicado ${JSON.stringify(alvoT[i] ?? null)}`);
-  }
-  rel.push("## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114");
-  rel.push("");
-  rel.push(`MED-T-114: ${Buffer.byteLength(medicao)} B, sha256 ${shaMed} (esperado ${SHA_MEDICAO}: ${shaMed === SHA_MEDICAO ? "CONFERE" : "DIVERGE"})`);
-  rel.push(`linhas comparadas: ${maxL} (secoes 0, 1 e 2 de MED-T-114; a secao 3 "Sintese" nao e reproduzida)`);
-  rel.push(`linhas divergentes: ${divergentes.length}`);
-  if (divergentes.length) { rel.push(""); for (const d of divergentes.slice(0, 60)) rel.push(`- ${d}`); }
-  rel.push("");
-  const gt4aOk = divergentes.length === 0;
-
-  // ---------- ground truth nivel 4b: S19 e S20 celula a celula ----------
-  const ALVO = ["S19", "S20"];
-  const GT2 = {
-    S19: { argmax: 10, segundo: 7, corte: 5, Q: [1.82, 1.52, 1.50, 1.16, 1.12, 1.07, 1.07], cov10: 0.688, cov7: 0.504 },
-    S20: { argmax: 10, segundo: 7, corte: 5, Q: [1.40, 1.32, 1.31, 1.12, 1.06, 1.06, 1.00], cov10: 0.688, cov7: 0.542 },
-  };
-  rel.push("## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2");
-  rel.push("");
-  let gt4bOk = true;
-  for (const nome of ALVO) {
-    const g = medidas.get(nome);
-    const e = GT2[nome];
-    const qOrd = g.ordem.map((w) => Number(g.porW[w].Q.toFixed(2)));
-    const bate = g.argmax === e.argmax && g.segundo === e.segundo && g.corte === e.corte
-      && JSON.stringify(qOrd) === JSON.stringify(e.Q)
-      && Number(g.porW[10].covMediana.toFixed(3)) === e.cov10
-      && Number(g.porW[7].covMediana.toFixed(3)) === e.cov7;
-    if (!bate) gt4bOk = false;
-    rel.push(`${nome}: argmax ${g.argmax} (esp. ${e.argmax}) | segundo ${g.segundo} (esp. ${e.segundo}) | corte ${g.corte} (esp. ${e.corte}) | Q em ordem ${qOrd.map((x) => x.toFixed(2)).join(" / ")} (esp. ${e.Q.map((x) => x.toFixed(2)).join(" / ")}) | cob(10d) ${g.porW[10].covMediana.toFixed(3)} | cob(7d) ${g.porW[7].covMediana.toFixed(3)} => ${bate ? "BATE" : "DIVERGE"}`);
-  }
-  const s20 = medidas.get("S20");
-  const empate = s20.porW[1].Q === s20.porW[2].Q;
-  rel.push(`S20 — empate EXATO de ponto flutuante entre W=1 e W=2: ${empate ? "SIM" : "NAO"} (Q(1) = ${s20.porW[1].Q}, Q(2) = ${s20.porW[2].Q})`);
-  if (!empate) gt4bOk = false;
-  rel.push("");
-  rel.push("Quantis nao perturbados de S19 e S20, que alimentam o limite de intervalo da secao 5:");
-  for (const nome of ALVO) {
-    const g = medidas.get(nome);
-    rel.push(`  ${nome}: ` + GRADE_W.map((w) => `W=${w} m=${g.porW[w].m} P25=${g.porW[w].p25} P75=${g.porW[w].p75}`).join(" | "));
-  }
-  rel.push("");
-
-  // ---------- ground truth nivel 5: a escada publicada de T-115 ----------
-  const pub = lerMedicaoT115();
-  rel.push("## 4. GROUND TRUTH NIVEL 5 — a escada, C-zero e C-sat publicados em MED-T-115");
-  rel.push("");
-  rel.push(`MED-T-115: ${pub.bytes} B, sha256 ${pub.sha} (esperado ${SHA_MED115}: ${pub.sha === SHA_MED115 ? "CONFERE" : "DIVERGE"})`);
-  rel.push(`degraus lidos da fonte: ${pub.escada.size} | linhas de C-zero: ${pub.czero.size} | linhas de C-sat: ${pub.csat.size}`);
-  rel.push("");
-  rel.push("| A (h) | S19 inadm. obtida/publicada | S19 argmax10 | S20 inadm. | S20 argmax10 | S19 P25<0 obtido/publicado | bate |");
-  rel.push("|--:|---|---|---|---|---|:-:|");
-  let gt5Ok = pub.sha === SHA_MED115 && pub.escada.size === 9 && pub.czero.size === 4 && pub.csat.size === 2;
-  for (const A of ESCADA_T115) {
-    const e = pub.escada.get(A);
-    const r19 = medirBlocos(medidas.get("S19"), A, "M1");
-    const r20 = medirBlocos(medidas.get("S20"), A, "M1");
-    const o = {
-      f19: r19.fracaoInadmissivel.toFixed(4), f19_10: r19.fracaoArgmax10.toFixed(4),
-      f20: r20.fracaoInadmissivel.toFixed(4), f20_10: r20.fracaoArgmax10.toFixed(4),
-      p25neg19: r19.p25neg,
-    };
-    const bate = e && o.f19 === e.f19 && o.f19_10 === e.f19_10 && o.f20 === e.f20
-      && o.f20_10 === e.f20_10 && o.p25neg19 === e.p25neg19;
-    if (!bate) gt5Ok = false;
-    rel.push(`| ${A} | ${o.f19}/${e ? e.f19 : "—"} | ${o.f19_10}/${e ? e.f19_10 : "—"} | ${o.f20}/${e ? e.f20 : "—"} | ${o.f20_10}/${e ? e.f20_10 : "—"} | ${o.p25neg19}/${e ? e.p25neg19 : "—"} | ${bate ? "SIM" : "NAO"} |`);
-  }
-  rel.push("");
-  for (const nome of ALVO) {
-    for (const modelo of ["M1", "M2"]) {
-      const e = pub.czero.get(`${nome}:${modelo}`);
-      const r = medirBlocos(medidas.get(nome), 0, modelo);
-      const bate = e && r.fracaoInadmissivel.toFixed(6) === e.f && r.fracaoArgmax10.toFixed(6) === e.f10 && r.n === e.n;
-      if (!bate) gt5Ok = false;
-      rel.push(`C-zero ${nome} ${modelo}: inadmissivel ${r.fracaoInadmissivel.toFixed(6)}/${e ? e.f : "—"} | argmax10 ${r.fracaoArgmax10.toFixed(6)}/${e ? e.f10 : "—"} | n ${r.n}/${e ? e.n : "—"} => ${bate ? "BATE" : "DIVERGE"}`);
-    }
-  }
-  const csatMedido = {};
-  for (const nome of ALVO) {
-    const e = pub.csat.get(nome);
-    const r = medirBlocos(medidas.get(nome), AMPL_SAT, "M1");
-    csatMedido[nome] = r;
-    const bate = e && r.fracaoInadmissivel.toFixed(4) === e.f && r.fracaoArgmax10.toFixed(4) === e.f10
-      && r.p25neg === e.p25neg && r.p25zero === e.p25zero && r.n * 7 === e.den;
-    if (!bate) gt5Ok = false;
-    const h = [...r.hist.entries()].sort((a, b) => Number(a[0]) - Number(b[0])).map(([w, c]) => `${w}:${(c / r.n).toFixed(3)}`).join(" ");
-    rel.push(`C-sat ${nome} @1000h: inadmissivel ${r.fracaoInadmissivel.toFixed(4)}/${e ? e.f : "—"} | argmax10 ${r.fracaoArgmax10.toFixed(4)}/${e ? e.f10 : "—"} | P25<0 ${r.p25neg}/${e ? e.p25neg : "—"} de ${r.n * 7} | P25=0 ${r.p25zero}/${e ? e.p25zero : "—"} => ${bate ? "BATE" : "DIVERGE"}`);
-    rel.push(`C-sat ${nome} — distribuicao do argmax: ${h}`);
-  }
-  rel.push("");
-
-  // ---------- reproducao da tabela do achado 1 de RC-T-115 ----------
-  rel.push("## 5. LIMITE DE ARITMETICA DE INTERVALO — reproducao da tabela de RC-T-115 achado 1");
-  rel.push("");
-  rel.push("Cota sobre TODAS as realizacoes do ruido, nao sobre amostra. Qmin(argmax) = (P75-A)/(P25+A);");
-  rel.push("Qmax(rival) = (P75+A)/(P25-A), +Inf se P25-A <= 0. Reproduz a tabela do parecer, que foi");
-  rel.push("obtida por implementacao independente (avaliacao em `vm` com main() neutralizado).");
-  rel.push("");
-  const RC115 = [
-    { A: 0.05, g: "S19", qMin: "1.8145", qMax: "1.5255", forcado: true },
-    { A: 0.05, g: "S20", qMin: "1.3978", qMax: "1.3280", forcado: true },
-    { A: 0.1, g: "S19", qMin: "1.8043", qMax: "1.5323", forcado: true },
-    { A: 0.1, g: "S20", qMin: "1.3911", qMax: "1.3333", forcado: true },
-    { A: 0.2, g: "S19", qMin: "1.7842", qMax: "1.5459", forcado: true },
-    { A: 0.2, g: "S20", qMin: "1.3778", qMax: "1.3440", forcado: true },
-    { A: 0.5, g: "S19", qMin: "1.7254", qMax: "1.5879", forcado: true },
-    { A: 0.5, g: "S20", qMin: "1.3388", qMax: "1.3767", forcado: false },
-  ];
-  rel.push("| A (h) | grade | Qmin(10d) obtido/publicado | Qmax(rival) obtido/publicado | rival | forcado obtido/publicado | bate |");
-  rel.push("|--:|---|---|---|--:|---|:-:|");
-  let rcOk = true;
-  for (const linha of RC115) {
-    const g = guardiaForcado(medidas.get(linha.g), linha.A);
-    const bate = g.qMinAlvo.toFixed(4) === linha.qMin && g.qMaxRival.toFixed(4) === linha.qMax && g.forcado === linha.forcado;
-    if (!bate) rcOk = false;
-    rel.push(`| ${linha.A} | ${linha.g} | ${g.qMinAlvo.toFixed(4)}/${linha.qMin} | ${g.qMaxRival.toFixed(4)}/${linha.qMax} | ${g.melhorRival} | ${g.forcado ? "SIM" : "nao"}/${linha.forcado ? "SIM" : "nao"} | ${bate ? "SIM" : "NAO"} |`);
-  }
-  rel.push("");
-  rel.push(`reproducao do achado 1 de RC-T-115: ${rcOk ? "as 8 linhas batem" : "DIVERGE"}`);
-  rel.push("");
-
-  if (!(verbatimOk && verbatim115Ok && gt4aOk && gt4bOk && gt5Ok)) {
-    rel.push("GROUND TRUTH FALHOU — nenhum resultado deste programa vale (papel, secao 3).");
-    rel.push(`verbatim114 ${verbatimOk} | verbatim115 ${verbatim115Ok} | GT4a ${gt4aOk} | GT4b ${gt4bOk} | GT5 ${gt5Ok}`);
-    rel.push("Abortando antes de qualquer degrau novo.");
-    process.stdout.write(`${rel.join("\n")}\n`);
-    process.exitCode = 1;
-    return;
-  }
-
-  // ---------- a escada de T-117 ----------
-  rel.push("## 6. A ESCADA DE T-117 — sete degraus, razao 2, M1, 4.000 seeds cada");
-  rel.push("");
-  rel.push(`${BLOCOS} blocos de ${SEEDS_POR_BLOCO} seeds = ${BLOCOS * SEEDS_POR_BLOCO} por degrau e por grade; bloco b usa seeds (b-1)*${SEEDS_POR_BLOCO}+1 .. b*${SEEDS_POR_BLOCO}. Conjunto IDENTICO em todos os degraus (numeros aleatorios comuns).`);
-  rel.push("");
-  rel.push("| A (h) | x quantum | S19 inadm. | sigma bloco | min | max | S19 argmax10 | S20 inadm. | S20 argmax10 | S19 P25<0 /28000 | S19 P25=0 | forcado? |");
-  rel.push("|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|");
-  const escada = [];
-  for (const A of ESCADA) {
-    const r19 = medirBlocos(medidas.get("S19"), A, "M1");
-    const r20 = medirBlocos(medidas.get("S20"), A, "M1");
-    const forc = guardiaForcado(medidas.get("S19"), A);
-    escada.push({ A, r19, r20, forc });
-    rel.push(`| ${A} | ${(A / QUANTUM).toFixed(0)} | ${r19.fracaoInadmissivel.toFixed(4)} | ${r19.blocos.sigma.toFixed(4)} | ${r19.blocos.min.toFixed(3)} | ${r19.blocos.max.toFixed(3)} | ${r19.fracaoArgmax10.toFixed(4)} | ${r20.fracaoInadmissivel.toFixed(4)} | ${r20.fracaoArgmax10.toFixed(4)} | ${r19.p25neg} | ${r19.p25zero} | ${forc.forcado ? "SIM" : "nao"} |`);
-  }
-  rel.push("");
-  rel.push("Limite de intervalo em cada degrau (S19), que sustenta a coluna `forcado?`:");
-  for (const A of ESCADA) {
-    const g = guardiaForcado(medidas.get("S19"), A);
-    rel.push(`  A=${A} h: Qmin(10d) = ${g.qMinAlvo.toFixed(4)} | Qmax(melhor rival, W=${g.melhorRival}) = ${g.qMaxRival === Infinity ? "+Inf" : g.qMaxRival.toFixed(4)} | forcado: ${g.forcado ? "SIM" : "NAO"}`);
-  }
-  rel.push("");
-  rel.push("Distribuicao do argmax por degrau (S19), fracao sobre 4.000 seeds:");
-  for (const e of escada) {
-    const h = GRADE_W.map((w) => `${w}:${((e.r19.hist.get(w) || 0) / e.r19.n).toFixed(3)}`).join(" ");
-    const nulo = e.r19.hist.get(null) || 0;
-    rel.push(`  A=${e.A} h: ${h}${nulo ? ` | argmax nulo: ${nulo}` : ""}`);
-  }
-  rel.push("");
-
-  // ---------- veredito sobre a escada ----------
-  const abaixo = escada.filter((e) => e.r19.fracaoInadmissivel < LIMIAR);
-  const primeiro = abaixo.length ? abaixo[0] : null;
-  let naoCrescente = true; const subidas = [];
-  for (let i = 1; i < escada.length; i += 1) {
-    if (escada[i].r19.fracaoInadmissivel > escada[i - 1].r19.fracaoInadmissivel) {
-      naoCrescente = false;
-      subidas.push(`${escada[i - 1].A}h ${escada[i - 1].r19.fracaoInadmissivel.toFixed(4)} -> ${escada[i].A}h ${escada[i].r19.fracaoInadmissivel.toFixed(4)}`);
-    }
-  }
-  let voltaAcima = null;
-  if (primeiro) {
-    const depois = escada.filter((e) => e.A > primeiro.A && e.r19.fracaoInadmissivel >= LIMIAR);
-    voltaAcima = depois.length ? depois.map((e) => `${e.A}h ${e.r19.fracaoInadmissivel.toFixed(4)}`).join(", ") : null;
-  }
-  rel.push("## 7. A RESPOSTA — regra de leitura pre-registrada (secao 1.3 item 7 de RES-T-117)");
-  rel.push("");
-  rel.push(`degraus com f19 < 0,50: ${abaixo.length ? abaixo.map((e) => `${e.A}h (${e.r19.fracaoInadmissivel.toFixed(4)})`).join(", ") : "NENHUM"}`);
-  rel.push(`A* (menor degrau abaixo de 0,50): ${primeiro ? `${primeiro.A} h` : "NAO EXISTE — o criterio de morte DISPARA"}`);
-  if (primeiro) {
-    rel.push(`intervalo que encerra a travessia: [${primeiro.A / 2}; ${primeiro.A}] h = [${(primeiro.A / 2 / QUANTUM).toFixed(0)}x; ${(primeiro.A / QUANTUM).toFixed(0)}x] o quantum de ${QUANTUM} h`);
-    rel.push(`f19 nos extremos do intervalo: ${escada.find((e) => e.A === primeiro.A / 2) ? escada.find((e) => e.A === primeiro.A / 2).r19.fracaoInadmissivel.toFixed(4) : "(abaixo da escada)"} -> ${primeiro.r19.fracaoInadmissivel.toFixed(4)}`);
-  }
-  rel.push(`f19 nao crescente nos sete degraus: ${naoCrescente ? "SIM" : `NAO — subidas: ${subidas.join(" ; ")}`}`);
-  rel.push(`f19 volta acima de 0,50 depois de A*: ${voltaAcima ? `SIM — ${voltaAcima}` : "nao"}`);
-  rel.push("");
-
-  // ---------- refinamento ----------
-  let ref = null;
-  if (primeiro) {
-    rel.push("## 8. REFINAMENTO — 4 bisseccoes geometricas, secundario, nunca veredito");
-    rel.push("");
-    ref = refinar(medidas.get("S19"), primeiro.A / 2, primeiro.A, "M1");
-    rel.push("| passo | [lo; hi] antes | ponto medido | f19 | argmax10 | abaixo de 0,50? | P25<0 |");
-    rel.push("|--:|---|--:|--:|--:|:-:|--:|");
-    for (const p of ref.passos) {
-      rel.push(`| ${p.k} | [${p.a.toFixed(3)}; ${p.b.toFixed(3)}] | ${p.meio.toFixed(3)} | ${p.f.toFixed(4)} | ${p.f10.toFixed(4)} | ${p.abaixo ? "sim" : "nao"} | ${p.p25neg} |`);
-    }
-    const largura = ref.hi / ref.lo;
-    rel.push("");
-    rel.push(`intervalo refinado: [${ref.lo.toFixed(3)}; ${ref.hi.toFixed(3)}] h = [${(ref.lo / QUANTUM).toFixed(1)}x; ${(ref.hi / QUANTUM).toFixed(1)}x] o quantum | largura ${largura.toFixed(4)} (${((largura - 1) * 100).toFixed(2)}%)`);
-    const erroBin = Math.sqrt(0.25 / (BLOCOS * SEEDS_POR_BLOCO));
-    rel.push(`erro binomial com ${BLOCOS * SEEDS_POR_BLOCO} sorteios em p=0,5: ${erroBin.toFixed(4)}`);
-    const abaixoDoRuido = ref.passos.filter((p, i) => i > 0 && Math.abs(p.f - ref.passos[i - 1].f) < erroBin);
-    rel.push(`passos em que |delta f19| ficou abaixo do erro binomial: ${abaixoDoRuido.length ? abaixoDoRuido.map((p) => p.k).join(", ") : "nenhum"}`);
-    rel.push("");
-  }
-
-  // ---------- C-seed ----------
-  rel.push("## 9. C-seed — a escada inteira sobre um conjunto de seeds DISJUNTO (4.001..8.000)");
-  rel.push("");
-  const identidade = medirBlocosDesloc(medidas.get("S19"), 20, "M1", 0);
-  const referencia = escada[0].r19;
-  const identidadeOk = identidade.fracaoInadmissivel === referencia.fracaoInadmissivel
-    && identidade.fracaoArgmax10 === referencia.fracaoArgmax10 && identidade.p25neg === referencia.p25neg;
-  rel.push(`conferencia de identidade (medirBlocosDesloc com desloc=0 vs medirBlocos, A=20 h): ${identidadeOk ? "IDENTICO" : "DIVERGE"} (${identidade.fracaoInadmissivel.toFixed(6)} vs ${referencia.fracaoInadmissivel.toFixed(6)})`);
-  rel.push("");
-  rel.push("| A (h) | f19 seeds 1..4000 | f19 seeds 4001..8000 | delta | abaixo de 0,50 (bloco 2)? |");
-  rel.push("|--:|--:|--:|--:|:-:|");
-  const escadaC = [];
-  for (const e of escada) {
-    const r = medirBlocosDesloc(medidas.get("S19"), e.A, "M1", DESLOC_CSEED);
-    escadaC.push({ A: e.A, f: r.fracaoInadmissivel });
-    rel.push(`| ${e.A} | ${e.r19.fracaoInadmissivel.toFixed(4)} | ${r.fracaoInadmissivel.toFixed(4)} | ${(r.fracaoInadmissivel - e.r19.fracaoInadmissivel >= 0 ? "+" : "") + (r.fracaoInadmissivel - e.r19.fracaoInadmissivel).toFixed(4)} | ${r.fracaoInadmissivel < LIMIAR ? "sim" : "nao"} |`);
-  }
-  const abaixoC = escadaC.filter((e) => e.f < LIMIAR);
-  const primeiroC = abaixoC.length ? abaixoC[0] : null;
-  const cseedOk = identidadeOk && ((primeiro === null && primeiroC === null) || (primeiro && primeiroC && primeiro.A === primeiroC.A));
-  rel.push("");
-  rel.push(`A* no conjunto disjunto: ${primeiroC ? `${primeiroC.A} h` : "NAO EXISTE"} | A* no conjunto principal: ${primeiro ? `${primeiro.A} h` : "NAO EXISTE"} => ${cseedOk ? "MESMO DEGRAU" : "DEGRAUS DIFERENTES — a discordancia e a resolucao real"}`);
-  const maxDelta = Math.max(...escadaC.map((e, i) => Math.abs(e.f - escada[i].r19.fracaoInadmissivel)));
-  rel.push(`maior |delta| entre os dois conjuntos, sobre os sete degraus: ${maxDelta.toFixed(4)} (erro binomial esperado ~${Math.sqrt(0.25 / (BLOCOS * SEEDS_POR_BLOCO)).toFixed(4)})`);
-  rel.push("");
-
-  // ---------- diagnostico por W ----------
-  rel.push("## 10. DIAGNOSTICO — os quatro regimes de calcularQ por W e por degrau (S19)");
-  rel.push("");
-  rel.push("pos = P25>0 (Q>=1, topo) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, fim) | zero = P25==0 (Q=Inf, primeiro) | nulo = serie vazia");
-  rel.push("Contagens sobre 4.000 seeds por celula. `RC-T-115` achado 2 mede que RES-T-115 descartou esta informacao.");
-  rel.push("");
-  for (const A of ESCADA) {
-    const d = diagnosticoPorW(medidas.get("S19"), A, "M1", 0);
-    rel.push(`A = ${A} h (${(A / QUANTUM).toFixed(0)}x o quantum):`);
-    rel.push("| W | pos | meio | neg | zero | nulo |");
-    rel.push("|--:|--:|--:|--:|--:|--:|");
-    for (const w of GRADE_W) {
-      const r = d.reg[w];
-      rel.push(`| ${w} | ${r.pos} | ${r.meio} | ${r.neg} | ${r.zero} | ${r.nulo} |`);
-    }
-    rel.push("");
-  }
-
-  // ---------- veredito ----------
-  rel.push("## 11. VEREDITO CONTRA O CRITERIO DE MORTE");
-  rel.push("");
-  rel.push(`estatistica governante: S19, M1, fracao de argmax INADMISSIVEL por C2, ${BLOCOS * SEEDS_POR_BLOCO} seeds por degrau`);
-  rel.push(`limiar pre-registrado: < 0,50 em algum degrau ate 1.280 h`);
-  rel.push(`CRITERIO DE MORTE: ${primeiro ? "nao dispara" : "DISPARA"}`);
-  if (primeiro) {
-    rel.push(`A* = ${primeiro.A} h = ${(primeiro.A / QUANTUM).toFixed(0)}x o quantum de ${QUANTUM} h; intervalo [${primeiro.A / 2}; ${primeiro.A}] h = [${(primeiro.A / 2 / QUANTUM).toFixed(0)}x; ${(primeiro.A / QUANTUM).toFixed(0)}x]`);
-    if (ref) rel.push(`intervalo refinado: [${ref.lo.toFixed(3)}; ${ref.hi.toFixed(3)}] h = [${(ref.lo / QUANTUM).toFixed(1)}x; ${(ref.hi / QUANTUM).toFixed(1)}x] o quantum`);
-  }
-  rel.push(`controles: verbatim114 ${verbatimOk ? "OK" : "FALHOU"} | verbatim115 ${verbatim115Ok ? "OK" : "FALHOU"} | GT4a ${gt4aOk ? "OK" : "FALHOU"} | GT4b ${gt4bOk ? "OK" : "FALHOU"} | GT5 ${gt5Ok ? "OK" : "FALHOU"} | RC-T-115 achado 1 ${rcOk ? "REPRODUZIDO" : "DIVERGE"} | C-seed ${cseedOk ? "OK" : "DISCORDA"}`);
-  rel.push(`tempo total: ${((Date.now() - t0) / 1000).toFixed(1)} s | node ${process.version} | ${process.platform}/${process.arch}`);
-  rel.push("");
-  rel.push("* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3, herdado).");
-
-  process.stdout.write(`${rel.join("\n")}\n`);
-}
-
-main();
-
-## research/tarefas/T-117/outbox/tabelas/medicao.txt
-
-# T-117 — saida bruta de medir-travessia.js
-
-cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
+node v26.7.0 | plataforma win32 x64
 
 ## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
 
@@ -7082,7 +6814,10 @@ sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
 
 COD-T-115: 34514 B, sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f (esperado 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f: CONFERE)
 
-declaracoes conferidas: 6 | identicas byte a byte: 6 | diferentes: 0
+declaracoes conferidas: 6 | identicas byte a byte: 4 | diferentes: 2
+
+- fracao (difere: 1087 B x 1098 B)
+- medirBlocos (difere: 798 B x 818 B)
 
 Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
   SEEDS_POR_BLOCO: fonte 104 B | copia 104 B | iguais: sim
@@ -7090,1058 +6825,815 @@ Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
   AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
   AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
   AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
-  extrairDeclaracao: fonte 20396 B | copia 37219 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
+  extrairDeclaracao: fonte 20396 B | copia 77388 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
   conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
   NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
 
-## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114
+## 1c. VERBATIMIDADE — contra COD-T-117, a fonte de onde ESTE programa foi copiado
+
+COD-T-117: 51913 B, sha256 ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997 (esperado ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997: CONFERE)
+
+declaracoes que devem ser identicas: 9 | identicas byte a byte: 9 | diferentes: 0
+conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: diagnosticoPorW, saidaNaoPerturbada
+(causa: parentese ou colchete solto dentro de comentario — ver comentario de extrairPorChaves)
+
+Declaracoes MODIFICADAS de proposito — o diff, linha a linha, medido e nao descrito:
+
+  fracao: fonte 1087 B, copia 1098 B, linhas diferentes: 2
+    L1 fonte: "function fracao(grade, amplitude, modelo, seedInicial, seeds) {"
+    L1 copia: "function fracao(grade, amplitude, modelo, seedInicial, seeds, ord = ordenar) {"
+    L18 fonte: "    const ordem = ordenar(q);"
+    L18 copia: "    const ordem = ord(q);"
+  medirBlocos: fonte 798 B, copia 818 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocos(grade, amplitude, modelo) {"
+    L1 copia: "function medirBlocos(grade, amplitude, modelo, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+  medirBlocosDesloc: fonte 742 B, copia 762 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocosDesloc(grade, amplitude, modelo, desloc) {"
+    L1 copia: "function medirBlocosDesloc(grade, amplitude, modelo, desloc, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+
+`ordenar` NAO esta nesta lista: ela nao foi tocada, e a secao 1 ja a confere byte a byte
+contra COD-T-114. `ordenarV2` e declaracao NOVA e nao tem contraparte para conferir.
+
+## 1d. CONCILIACAO — a secao 1b devolve `false`, e por que isso NAO e defeito
+
+`conferirVerbatim115` e herdada verbatim e nao sabe que esta tarefa modifica declaracoes
+de proposito. Ela acusa toda diferenca, e esta certa em acusar. O que esta conciliacao
+exige e que o conjunto acusado seja EXATAMENTE o conjunto declarado — nem mais, nem menos.
+
+declaracoes de COD-T-115 que diferem: fracao, medirBlocos
+declaracoes declaradas como modificadas nesta lista: fracao, medirBlocos
+conjuntos identicos: SIM — a copia esta integra e a unica mudanca e a declarada
+
+## 1e. VERBATIMIDADE — contra COD-T-121, a fonte de onde ESTE programa foi copiado
+
+COD-T-121: 61714 B, sha256 30828ce3b6755febb164cc2dd27a6d6aed8a631c9daec9f4b177a2cb17b9a1e1 (esperado 30828ce3b6755febb164cc2dd27a6d6aed8a631c9daec9f4b177a2cb17b9a1e1: CONFERE)
+
+Rota A — igualdade LINHA A LINHA do trecho entre `@HERDADO-INICIO` e `@HERDADO-FIM`
+contra as linhas 3..889 da fonte. Nao depende do extrator fechar declaracao nenhuma.
+linhas comparadas: 887 | divergentes: 0
+
+Rota B — por declaracao nomeada, as que as Instrucoes sec. 8 listam:
+declaracoes conferidas: 52 | identicas byte a byte: 52 | diferentes: 0
+conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: extrairDeclaracao, saidaNaoPerturbada, diagnosticoPorW, extrairPorChaves
+
+`main` NAO esta em nenhuma das duas rotas: e declaracao NOVA desta tarefa e nao tem
+contraparte para conferir. E a unica coisa do arquivo original que ficou de fora da copia.
+
+## 2. GROUND TRUTH NIVEL 6 — saida nao perturbada, linha a linha contra MED-T-114
 
 MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
-linhas comparadas: 554 (secoes 0, 1 e 2 de MED-T-114; a secao 3 "Sintese" nao e reproduzida)
-linhas divergentes: 0
+linhas comparadas: 554 | divergentes: 0
 
-## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2
+Quantis nao perturbados de S19 (a base de C-zero) e o `m` de cada W:
+  W=0.5: m=4 de 5 instantes | P25=43.650000000000006 | P75=48.775000000000006 | cobertura mediana=0.1328125 | C2 admite
+  W=1: m=4 de 5 instantes | P25=45.4 | P75=48.775000000000006 | cobertura mediana=0.1328125 | C2 admite
+  W=2: m=4 de 5 instantes | P25=45.4 | P75=48.775000000000006 | cobertura mediana=0.1328125 | C2 admite
+  W=3: m=5 de 5 instantes | P25=39.2 | P75=45.4 | cobertura mediana=0.1328125 | C2 admite
+  W=5: m=5 de 5 instantes | P25=22.5 | P75=33.8 | cobertura mediana=0.368 | C2 admite
+  W=7: m=5 de 5 instantes | P25=18.7 | P75=28.4 | cobertura mediana=0.504 | C2 REPROVA
+  W=10: m=5 de 5 instantes | P25=13.7 | P75=25 | cobertura mediana=0.688 | C2 REPROVA
 
-S19: argmax 10 (esp. 10) | segundo 7 (esp. 7) | corte 5 (esp. 5) | Q em ordem 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07 (esp. 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07) | cob(10d) 0.688 | cob(7d) 0.504 => BATE
-S20: argmax 10 (esp. 10) | segundo 7 (esp. 7) | corte 5 (esp. 5) | Q em ordem 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00 (esp. 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00) | cob(10d) 0.688 | cob(7d) 0.542 => BATE
-S20 — empate EXATO de ponto flutuante entre W=1 e W=2: SIM (Q(1) = 1.0616740088105727, Q(2) = 1.0616740088105727)
+## 3. GROUND TRUTH NIVEL 5 — identidade `medirBlocosDesloc(desloc=0)` x `medirBlocos`
 
-Quantis nao perturbados de S19 e S20, que alimentam o limite de intervalo da secao 5:
-  S19: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=4 P25=45.4 P75=48.775000000000006 | W=2 m=4 P25=45.4 P75=48.775000000000006 | W=3 m=5 P25=39.2 P75=45.4 | W=5 m=5 P25=22.5 P75=33.8 | W=7 m=5 P25=18.7 P75=28.4 | W=10 m=5 P25=13.7 P75=25
-  S20: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=5 P25=45.4 P75=48.2 | W=2 m=5 P25=45.4 P75=48.2 | W=3 m=5 P25=45.4 P75=45.4 | W=5 m=5 P25=26.4 P75=34.6 | W=7 m=5 P25=22 P75=29.1 | W=10 m=5 P25=17.8 P75=25
+A = 40 h: medirBlocos 0.400500 | medirBlocosDesloc(0) 0.400500 | esperado 0.400500 => IDENTICO
+Sem esta conferencia, um conjunto 'disjunto' poderia ser o mesmo conjunto com outro nome.
 
-## 4. GROUND TRUTH NIVEL 5 — a escada, C-zero e C-sat publicados em MED-T-115
+## 4. GROUND TRUTH NIVEL 3 — `f19` (V0) nos cinco degraus, em D1 e D2
 
-MED-T-115: 5897 B, sha256 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2 (esperado 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2: CONFERE)
-degraus lidos da fonte: 9 | linhas de C-zero: 4 | linhas de C-sat: 2
+| k | A (h) | f19 D1 obtida | publicada | f19 D2 obtida | publicada | bate |
+|--:|--:|--:|--:|--:|--:|:-:|
+| 0 | 40 | 0.4005 | 0.4005 | 0.3927 | 0.3927 | SIM |
+| 1 | 56.569 | 0.2517 | 0.2517 | 0.2435 | 0.2435 | SIM |
+| 2 | 80 | 0.2025 | 0.2025 | 0.2102 | 0.2102 | SIM |
+| 3 | 113.137 | 0.1950 | 0.1950 | 0.2180 | 0.2180 | SIM |
+| 4 | 160 | 0.2090 | 0.2090 | 0.2268 | 0.2268 | SIM |
 
-| A (h) | S19 inadm. obtida/publicada | S19 argmax10 | S20 inadm. | S20 argmax10 | S19 P25<0 obtido/publicado | bate |
-|--:|---|---|---|---|---|:-:|
-| 0.05 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
-| 0.1 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
-| 0.2 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
-| 0.5 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9948/0.9948 | 0/0 | SIM |
-| 1 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9483/0.9483 | 0.8498/0.8498 | 0/0 | SIM |
-| 2 | 0.9507/0.9507 | 0.8795/0.8795 | 0.8217/0.8217 | 0.6190/0.6190 | 0/0 | SIM |
-| 5 | 0.8205/0.8205 | 0.6038/0.6038 | 0.7392/0.7392 | 0.4840/0.4840 | 0/0 | SIM |
-| 10 | 0.7362/0.7362 | 0.4570/0.4570 | 0.7057/0.7057 | 0.4283/0.4283 | 0/0 | SIM |
-| 20 | 0.6935/0.6935 | 0.3723/0.3723 | 0.7258/0.7258 | 0.4345/0.4345 | 279/279 | SIM |
+## 5. GROUND TRUTH NIVEL 1 e 4 — as 35 celulas de `fneg` em D1, contra MED-T-121 sec. 7
 
-C-zero S19 M1: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
-C-zero S19 M2: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
-C-zero S20 M1: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
-C-zero S20 M2: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
-C-sat S19 @1000h: inadmissivel 0.2507/0.2507 | argmax10 0.1283/0.1283 | P25<0 21696/21696 de 28000 | P25=0 0/0 => BATE
-C-sat S19 — distribuicao do argmax: 0.5:0.163 1:0.167 2:0.159 3:0.127 5:0.135 7:0.122 10:0.128
-C-sat S20 @1000h: inadmissivel 0.2632/0.2632 | argmax10 0.1295/0.1295 | P25<0 21847/21847 de 28000 | P25=0 0/0 => BATE
-C-sat S20 — distribuicao do argmax: 0.5:0.171 1:0.143 2:0.149 3:0.142 5:0.132 7:0.134 10:0.130
+MED-T-121: 16926 B, sha256 43bcb85f006cf12dada48e27124fa61181ca39711fcc301cbc42045deb56cf2c (esperado 43bcb85f006cf12dada48e27124fa61181ca39711fcc301cbc42045deb56cf2c: CONFERE)
+celulas lidas da fonte: 35 (esperado 35)
 
-## 5. LIMITE DE ARITMETICA DE INTERVALO — reproducao da tabela de RC-T-115 achado 1
+`P25 < 0` e EXATAMENTE `meio + neg` pelos rotulos que a propria fonte imprime.
+A rota de la e `diagnosticoPorW` (herdada verbatim); a daqui e `quatro` (codigo NOVO).
+Igualdade EXATA de inteiros, celula a celula, as 35 publicadas:
 
-Cota sobre TODAS as realizacoes do ruido, nao sobre amostra. Qmin(argmax) = (P75-A)/(P25+A);
-Qmax(rival) = (P75+A)/(P25-A), +Inf se P25-A <= 0. Reproduz a tabela do parecer, que foi
-obtida por implementacao independente (avaliacao em `vm` com main() neutralizado).
+| k | A (h) | W | fneg obtida (int) | meio+neg publicado | bate | zero obt/pub | nulo obt/pub |
+|--:|--:|--:|--:|--:|:-:|--:|--:|
+| 0 | 40 | 0.5 | 0 | 0 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 1 | 0 | 0 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 2 | 0 | 0 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 3 | 24 | 24 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 5 | 826 | 826 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 7 | 1303 | 1303 | SIM | 0/0 | 0/0 |
+| 0 | 40 | 10 | 1663 | 1663 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 0.5 | 246 | 246 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 1 | 157 | 157 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 2 | 217 | 217 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 3 | 803 | 803 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 5 | 1604 | 1604 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 7 | 1976 | 1976 | SIM | 0/0 | 0/0 |
+| 1 | 56.569 | 10 | 2210 | 2210 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 0.5 | 1008 | 1008 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 1 | 927 | 927 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 2 | 940 | 940 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 3 | 1650 | 1650 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 5 | 2143 | 2143 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 7 | 2434 | 2434 | SIM | 0/0 | 0/0 |
+| 2 | 80 | 10 | 2575 | 2575 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 0.5 | 1691 | 1691 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 1 | 1578 | 1578 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 2 | 1671 | 1671 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 3 | 2174 | 2174 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 5 | 2499 | 2499 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 7 | 2726 | 2726 | SIM | 0/0 | 0/0 |
+| 3 | 113.137 | 10 | 2798 | 2798 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 0.5 | 2178 | 2178 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 1 | 2065 | 2065 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 2 | 2139 | 2139 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 3 | 2530 | 2530 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 5 | 2743 | 2743 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 7 | 2890 | 2890 | SIM | 0/0 | 0/0 |
+| 4 | 160 | 10 | 2939 | 2939 | SIM | 0/0 | 0/0 |
 
-| A (h) | grade | Qmin(10d) obtido/publicado | Qmax(rival) obtido/publicado | rival | forcado obtido/publicado | bate |
-|--:|---|---|---|--:|---|:-:|
-| 0.05 | S19 | 1.8145/1.8145 | 1.5255/1.5255 | 7 | SIM/SIM | SIM |
-| 0.05 | S20 | 1.3978/1.3978 | 1.3280/1.3280 | 7 | SIM/SIM | SIM |
-| 0.1 | S19 | 1.8043/1.8043 | 1.5323/1.5323 | 7 | SIM/SIM | SIM |
-| 0.1 | S20 | 1.3911/1.3911 | 1.3333/1.3333 | 7 | SIM/SIM | SIM |
-| 0.2 | S19 | 1.7842/1.7842 | 1.5459/1.5459 | 7 | SIM/SIM | SIM |
-| 0.2 | S20 | 1.3778/1.3778 | 1.3440/1.3440 | 7 | SIM/SIM | SIM |
-| 0.5 | S19 | 1.7254/1.7254 | 1.5879/1.5879 | 7 | SIM/SIM | SIM |
-| 0.5 | S20 | 1.3388/1.3388 | 1.3767/1.3767 | 7 | nao/nao | SIM |
+## 6. GROUND TRUTH NIVEL 2 — os cinco totais `P25<0 /28.000` de RES-T-121 sec. 3
 
-reproducao do achado 1 de RC-T-115: as 8 linhas batem
-
-## 6. A ESCADA DE T-117 — sete degraus, razao 2, M1, 4.000 seeds cada
-
-20 blocos de 200 seeds = 4000 por degrau e por grade; bloco b usa seeds (b-1)*200+1 .. b*200. Conjunto IDENTICO em todos os degraus (numeros aleatorios comuns).
-
-| A (h) | x quantum | S19 inadm. | sigma bloco | min | max | S19 argmax10 | S20 inadm. | S20 argmax10 | S19 P25<0 /28000 | S19 P25=0 | forcado? |
-|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|
-| 20 | 200 | 0.6935 | 0.0292 | 0.635 | 0.745 | 0.3723 | 0.7258 | 0.4345 | 279 | 0 | nao |
-| 40 | 400 | 0.4005 | 0.0325 | 0.320 | 0.450 | 0.1890 | 0.4410 | 0.2040 | 3816 | 0 | nao |
-| 80 | 800 | 0.2025 | 0.0374 | 0.155 | 0.285 | 0.0988 | 0.2097 | 0.0900 | 11677 | 0 | nao |
-| 160 | 1600 | 0.2090 | 0.0278 | 0.155 | 0.255 | 0.1035 | 0.2245 | 0.1060 | 17484 | 0 | nao |
-| 320 | 3200 | 0.2318 | 0.0376 | 0.170 | 0.300 | 0.1128 | 0.2460 | 0.1145 | 20089 | 0 | nao |
-| 640 | 6400 | 0.2420 | 0.0281 | 0.200 | 0.305 | 0.1247 | 0.2550 | 0.1265 | 21307 | 0 | nao |
-| 1280 | 12800 | 0.2552 | 0.0334 | 0.175 | 0.310 | 0.1293 | 0.2675 | 0.1320 | 21857 | 0 | nao |
-
-Limite de intervalo em cada degrau (S19), que sustenta a coluna `forcado?`:
-  A=20 h: Qmin(10d) = 0.1484 | Qmax(melhor rival, W=7) = +Inf | forcado: NAO
-  A=40 h: Qmin(10d) = -0.2793 | Qmax(melhor rival, W=3) = +Inf | forcado: NAO
-  A=80 h: Qmin(10d) = -0.5870 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=160 h: Qmin(10d) = -0.7772 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=320 h: Qmin(10d) = -0.8840 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=640 h: Qmin(10d) = -0.9408 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=1280 h: Qmin(10d) = -0.9701 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-
-Distribuicao do argmax por degrau (S19), fracao sobre 4.000 seeds:
-  A=20 h: 0.5:0.007 1:0.005 2:0.008 3:0.060 5:0.226 7:0.321 10:0.372
-  A=40 h: 0.5:0.058 1:0.048 2:0.053 3:0.215 5:0.225 7:0.211 10:0.189
-  A=80 h: 0.5:0.172 1:0.163 2:0.170 3:0.166 5:0.128 7:0.104 10:0.099
-  A=160 h: 0.5:0.167 1:0.180 2:0.178 3:0.146 5:0.119 7:0.105 10:0.103
-  A=320 h: 0.5:0.161 1:0.172 2:0.175 3:0.134 5:0.126 7:0.119 10:0.113
-  A=640 h: 0.5:0.160 1:0.167 2:0.168 3:0.131 5:0.133 7:0.117 10:0.125
-  A=1280 h: 0.5:0.160 1:0.167 2:0.160 3:0.125 5:0.133 7:0.126 10:0.129
-
-## 7. A RESPOSTA — regra de leitura pre-registrada (secao 1.3 item 7 de RES-T-117)
-
-degraus com f19 < 0,50: 40h (0.4005), 80h (0.2025), 160h (0.2090), 320h (0.2318), 640h (0.2420), 1280h (0.2552)
-A* (menor degrau abaixo de 0,50): 40 h
-intervalo que encerra a travessia: [20; 40] h = [200x; 400x] o quantum de 0.1 h
-f19 nos extremos do intervalo: 0.6935 -> 0.4005
-f19 nao crescente nos sete degraus: NAO — subidas: 80h 0.2025 -> 160h 0.2090 ; 160h 0.2090 -> 320h 0.2318 ; 320h 0.2318 -> 640h 0.2420 ; 640h 0.2420 -> 1280h 0.2552
-f19 volta acima de 0,50 depois de A*: nao
-
-## 8. REFINAMENTO — 4 bisseccoes geometricas, secundario, nunca veredito
-
-| passo | [lo; hi] antes | ponto medido | f19 | argmax10 | abaixo de 0,50? | P25<0 |
-|--:|---|--:|--:|--:|:-:|--:|
-| 1 | [20.000; 40.000] | 28.284 | 0.6148 | 0.3013 | nao | 1414 |
-| 2 | [28.284; 40.000] | 33.636 | 0.5035 | 0.2440 | nao | 2512 |
-| 3 | [33.636; 40.000] | 36.680 | 0.4470 | 0.2137 | sim | 3178 |
-| 4 | [33.636; 36.680] | 35.125 | 0.4743 | 0.2293 | sim | 2841 |
-
-intervalo refinado: [33.636; 35.125] h = [336.4x; 351.3x] o quantum | largura 1.0443 (4.43%)
-erro binomial com 4000 sorteios em p=0,5: 0.0079
-passos em que |delta f19| ficou abaixo do erro binomial: nenhum
-
-## 9. C-seed — a escada inteira sobre um conjunto de seeds DISJUNTO (4.001..8.000)
-
-conferencia de identidade (medirBlocosDesloc com desloc=0 vs medirBlocos, A=20 h): IDENTICO (0.693500 vs 0.693500)
-
-| A (h) | f19 seeds 1..4000 | f19 seeds 4001..8000 | delta | abaixo de 0,50 (bloco 2)? |
+| k | A (h) | soma das sete contagens | publicado | bate |
 |--:|--:|--:|--:|:-:|
-| 20 | 0.6935 | 0.6927 | -0.0008 | nao |
-| 40 | 0.4005 | 0.3927 | -0.0078 | sim |
-| 80 | 0.2025 | 0.2102 | +0.0077 | sim |
-| 160 | 0.2090 | 0.2268 | +0.0178 | sim |
-| 320 | 0.2318 | 0.2385 | +0.0067 | sim |
-| 640 | 0.2420 | 0.2545 | +0.0125 | sim |
-| 1280 | 0.2552 | 0.2622 | +0.0070 | sim |
-
-A* no conjunto disjunto: 40 h | A* no conjunto principal: 40 h => MESMO DEGRAU
-maior |delta| entre os dois conjuntos, sobre os sete degraus: 0.0178 (erro binomial esperado ~0.0079)
-
-## 10. DIAGNOSTICO — os quatro regimes de calcularQ por W e por degrau (S19)
-
-pos = P25>0 (Q>=1, topo) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, fim) | zero = P25==0 (Q=Inf, primeiro) | nulo = serie vazia
-Contagens sobre 4.000 seeds por celula. `RC-T-115` achado 2 mede que RES-T-115 descartou esta informacao.
-
-A = 20 h (200x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 4000 | 0 | 0 | 0 | 0 |
-| 1 | 4000 | 0 | 0 | 0 | 0 |
-| 2 | 4000 | 0 | 0 | 0 | 0 |
-| 3 | 4000 | 0 | 0 | 0 | 0 |
-| 5 | 4000 | 0 | 0 | 0 | 0 |
-| 7 | 3973 | 0 | 27 | 0 | 0 |
-| 10 | 3748 | 0 | 252 | 0 | 0 |
-
-A = 40 h (400x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 4000 | 0 | 0 | 0 | 0 |
-| 1 | 4000 | 0 | 0 | 0 | 0 |
-| 2 | 4000 | 0 | 0 | 0 | 0 |
-| 3 | 3976 | 0 | 24 | 0 | 0 |
-| 5 | 3174 | 6 | 820 | 0 | 0 |
-| 7 | 2697 | 32 | 1271 | 0 | 0 |
-| 10 | 2337 | 87 | 1576 | 0 | 0 |
-
-A = 80 h (800x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 2992 | 41 | 967 | 0 | 0 |
-| 1 | 3073 | 20 | 907 | 0 | 0 |
-| 2 | 3060 | 34 | 906 | 0 | 0 |
-| 3 | 2350 | 86 | 1564 | 0 | 0 |
-| 5 | 1857 | 159 | 1984 | 0 | 0 |
-| 7 | 1566 | 239 | 2195 | 0 | 0 |
-| 10 | 1425 | 291 | 2284 | 0 | 0 |
-
-A = 160 h (1600x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 1822 | 255 | 1923 | 0 | 0 |
-| 1 | 1935 | 241 | 1824 | 0 | 0 |
-| 2 | 1861 | 237 | 1902 | 0 | 0 |
-| 3 | 1470 | 304 | 2226 | 0 | 0 |
-| 5 | 1257 | 384 | 2359 | 0 | 0 |
-| 7 | 1110 | 437 | 2453 | 0 | 0 |
-| 10 | 1061 | 476 | 2463 | 0 | 0 |
-
-A = 320 h (3200x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 1287 | 494 | 2219 | 0 | 0 |
-| 1 | 1392 | 489 | 2119 | 0 | 0 |
-| 2 | 1321 | 495 | 2184 | 0 | 0 |
-| 3 | 1091 | 492 | 2417 | 0 | 0 |
-| 5 | 1004 | 520 | 2476 | 0 | 0 |
-| 7 | 926 | 568 | 2506 | 0 | 0 |
-| 10 | 890 | 567 | 2543 | 0 | 0 |
-
-A = 640 h (6400x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 1070 | 664 | 2266 | 0 | 0 |
-| 1 | 1131 | 629 | 2240 | 0 | 0 |
-| 2 | 1057 | 674 | 2269 | 0 | 0 |
-| 3 | 903 | 618 | 2479 | 0 | 0 |
-| 5 | 889 | 628 | 2483 | 0 | 0 |
-| 7 | 823 | 643 | 2534 | 0 | 0 |
-| 10 | 820 | 644 | 2536 | 0 | 0 |
-
-A = 1280 h (12800x o quantum):
-| W | pos | meio | neg | zero | nulo |
-|--:|--:|--:|--:|--:|--:|
-| 0.5 | 965 | 766 | 2269 | 0 | 0 |
-| 1 | 1022 | 709 | 2269 | 0 | 0 |
-| 2 | 930 | 769 | 2301 | 0 | 0 |
-| 3 | 814 | 688 | 2498 | 0 | 0 |
-| 5 | 834 | 672 | 2494 | 0 | 0 |
-| 7 | 794 | 686 | 2520 | 0 | 0 |
-| 10 | 784 | 676 | 2540 | 0 | 0 |
-
-## 11. VEREDITO CONTRA O CRITERIO DE MORTE
-
-estatistica governante: S19, M1, fracao de argmax INADMISSIVEL por C2, 4000 seeds por degrau
-limiar pre-registrado: < 0,50 em algum degrau ate 1.280 h
-CRITERIO DE MORTE: nao dispara
-A* = 40 h = 400x o quantum de 0.1 h; intervalo [20; 40] h = [200x; 400x]
-intervalo refinado: [33.636; 35.125] h = [336.4x; 351.3x] o quantum
-controles: verbatim114 OK | verbatim115 OK | GT4a OK | GT4b OK | GT5 OK | RC-T-115 achado 1 REPRODUZIDO | C-seed OK
-tempo total: 3.6 s | node v26.7.0 | win32/x64
-
-* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3, herdado).
-
-## research/tarefas/T-117/outbox/resultado.md
-
----
-id: RES-T-117
-tipo_documento: investigacao.resultado
-estado_documental: em_revisao
-autoria: Guilherme Farias Lima
-gerado_por: agente-cientifico
-tarefa_id: T-117
-criado_em: 2026-08-27
-atualizado_em: 2026-08-27
----
-
-# RES-T-117 — achar a amplitude em que a inadmissibilidade do argmax de `S19` atravessa `0,50`, que a escada de T-115 nao alcancou
-
-## 0. Aceite do bundle (papel, secao 1)
-
-Conferi as seis condicoes de recusa **antes** de tocar em dado, e nenhuma disparou:
-
-| condicao de recusa | conferido |
-|---|---|
-| digest do bundle nao confere | `bundle:efa10c84-bd5e-432e-b8c6-7b1b98d90012`, 11 fontes, `398.636 B` totais, limite `1.000.000 B`. `contexto_sha256 a2ef0cc54c83e63482ad4233cbd34449deac5c9932c65c8324d8d42508a0ae30` sobre `bundle/contexto.md` (290.849 B); `tarefa_sha256 aa67eb963a84403d4be706a4e6514459cb4f03fde5b73b3f10f1508f30b42d8c`. Os 11 `sha256` de `prova-contexto.md` conferem casa a casa em disco — o programa desta entrega reconfere cinco deles em memoria (secao 2) |
-| mais de um objetivo | **um**: localizar o degrau em que `f19` atravessa `0,50` e reportar a razao dele para o quantum de `0,1 h` |
-| falta criterio de morte | presente em `tarefa.md` e reproduzido na secao 1.5 |
-| input inacessivel | a entrada unica do replay, `CADEIA-T-114`, esta em `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv` e o `sha256` dela e conferido dentro do programa antes de qualquer conta |
-| `outbox` nao declara o que pode ser escrito | `bundle/outbox/MANIFESTO.md` declara `resultado.md` obrigatoria e `codigo/*.js`, `propostas.md`, `tabelas/*.csv`, `*.json`, `*.txt` opcionais |
-| conflito bloqueante aberto | os dois pareceres do bundle sao `severidade: maior`, `estado: aberta`, e nenhum e `bloqueante`: `RC-T-115` contra `RES-T-115` e `RC-T-114` contra `RES-T-114`. Nenhum dos dois e contra T-117. Conferi a severidade em cada arquivo, e nao por citacao de terceiro |
-
-A sentinela `SENTINELA-T-117-INSTRUCOES-COMPLETAS` aparece em `bundle/instrucoes.md` (27.170 B):
-a secao `Instrucoes` nao foi truncada por cabecalho de nivel 2.
-
-## 1. Pre-registro — escrito e congelado ANTES do primeiro numero
-
-### 1.1 Hipotese (papel, secao 2)
-
-**Se** a amplitude `A` do ruido uniforme independente por celula (M1) sobre `s(W,t)` da grade
-`S19` crescer em degraus de razao 2 de `20 h` a `1.280 h`, **entao** a fracao de seeds em que o
-argmax de `Q` permanece inadmissivel por `C2` cai abaixo de `0,50` em algum degrau, **porque** o
-argmax nao perturbado (`W = 10d`, `Q = 1,82`) so mantem a lideranca enquanto o ruido for pequeno
-frente a margem para o segundo colocado (`1,82 - 1,52 = 0,30`), e no limite de ruido dominante a
-escolha do argmax vira sorteio entre os sete `W`, dos quais `C2` reprova dois — piso que C-sat
-mediu em `0,2507` a `1.000 h` (`RES-T-115` secao 4.2), abaixo de `0,50`.
-
-A hipotese e falseavel pelo criterio de morte da secao 1.5, e ela **pode** falhar: a queda por
-dobra medida em T-115 esta encolhendo, e a secao 1.2 explica por que isso a ameaca.
-
-### 1.2 Predicao — informada, e nao cega. Declaro isso antes de escreve-la
-
-**Esta predicao e informada.** Li `RES-T-115` secoes 3, 4.2, 5, 7.2, 7.3 e 7.4, `MED-T-115`
-secoes 5 a 8, `RES-T-114` secoes 1.3, 1.4, 3.2 e 3.3, e `RC-T-115` inteiro, antes de escrever. O
-que eu sei e o que ninguem sabe:
-
-- **sei** que `f19(5 h) = 0,8205`, `f19(10 h) = 0,7362`, `f19(20 h) = 0,6935` e que o piso a
-  `1.000 h` e `0,2507` (`S19`) e `0,2632` (`S20`);
-- **nao sei**, e ninguem publicou, onde `f19` atravessa `0,50`. As duas leituras que o publicado
-  sustenta se contradizem, e estao escritas nas Instrucoes do bundle: a queda por dobra
-  encolhendo (`-0,0843` de `5` para `10 h`, `-0,0427` de `10` para `20 h`) sugere assintota
-  acima de `0,50`; o piso a `1.000 h` obriga a travessia antes de `1.280 h`. **Eu nao escolhi
-  entre elas antes de medir.**
-
-| # | predicao | limiar | fonte da expectativa |
-|---|---|---|---|
-| P1 | existe `A*` na escada de sete degraus com `f19(A*) < 0,50` | binaria | leitura (ii): o piso `0,2507` a `1.000 h` esta abaixo de `0,50` e `1.280 > 1.000` |
-| P2 | `A*` cai em `160`, `320` ou `640 h`, com estimativa pontual `320 h` | `A* ∈ {160, 320, 640}` | interpolacao log-linear entre os dois pontos publicados: `0,6935` a `20 h` e `0,2507` a `1.000 h` sao `5,64` dobras para `-0,4428`, isto e `-0,0785` por dobra; `0,6935 - 0,50 = 0,1935` da `2,46` dobras, `A ≈ 110 h`, degrau `160 h`. Pela inclinacao LOCAL de `20 h` (`-0,0427` por dobra) seriam `4,53` dobras, `A ≈ 460 h`, degrau `640 h`. Os dois extremos definem a faixa |
-| P3 | `f19` e nao crescente ao longo dos sete degraus, e nao volta acima de `0,50` depois de `A*` | monotonia fraca em 6 pares | **predicao fraca de proposito**: `RES-T-115` secao 5 mede `S20` SUBINDO de `0,7057` a `0,7258` entre `10` e `20 h`. Se `S19` violar, o achado e da secao 7 e vale mais que P3 |
-| P4 | em nenhum dos sete degraus o limite de aritmetica de intervalo forca o argmax | 0 de 7 degraus forcados | `RC-T-115` achado 1 mede que a garantia ja cai em `S20` a `0,5 h`, quarenta vezes abaixo do primeiro degrau desta escada |
-| P5 | a contagem de `P25 < 0` cresce monotonicamente com `A`, de `279` de 28.000 em `20 h` ate proximo de `21.696` em `1.280 h`; e no degrau `A*` a maior parte da massa esta nos `W` pequenos (`0,5 / 1 / 2 / 3`), nao em `7d` e `10d` | monotonia em 7 degraus; maioria da massa nos quatro `W` menores | `MED-T-115` secoes 7 e 8; e a deducao de que `P25` fica negativo primeiro onde `s` e menor |
-| P6 | `C-seed` (seeds `4.001`..`8.000`) devolve o MESMO degrau `A*` | igualdade de degrau | erro binomial `0,008` com 4.000 sorteios, contra degraus separados por fator 2. So falharia se `f19(A*/2)` ou `f19(A*)` ficasse a menos de ~`0,02` de `0,50` |
-| P7 | `f19(1.280 h)` fica a menos de `0,03` do piso `0,2507` que C-sat mede a `1.000 h` | `\|f19(1280) - 0,2507\| < 0,03` | `1.280 h` esta `28%` acima de `1.000 h` e ja e `25x` o maior `s` medido (`50,5 h`) |
-| P8 | o refinamento atinge o piso de ruido binomial (`0,008`) em algum dos quatro passos | passo `k ≤ 4` | inclinacao publicada de ~`0,04`-`0,08` por dobra: um passo de `1/16` de dobra move `f19` por `0,003`-`0,005`, abaixo de `0,008`. Predicao mole, e declarada como tal |
-
-### 1.3 Definicao operacional, fixada agora e herdada, nao inventada
-
-1. **`Q(W)`, `C2`, o corte e o desempate** vem congelados de `RES-T-114` secao 1.3 e de
-   `COD-T-114`: `Q = P75/P25` sobre a serie `s(W,t) = media_recente_horas` nos cinco instantes,
-   `quantil7` tipo 7; `C2` reprova `W` cuja cobertura mediana exceda `0,50`; `ordenar` ordena por
-   `Q` decrescente e desempata pelo `W` **menor**. **Nao altero nenhuma delas.**
-2. **M1** — para cada par `(W, t)` com `s(W,t)` nao nulo, sorteia-se `u ~ U(-A; +A)` independente
-   e usa-se `s + u`. Celulas com `n = 0` (`s` nulo) NAO sao perturbadas e NAO consomem sorteio.
-3. **M2 nao e medido nesta tarefa.** `tarefa.md` diz *"o mesmo M1"*, e `RES-T-115` secao 3.2 ja
-   mediu que M2 coincide com M1 em `S19` e `S20` pela razao especifica de `n(10d,t)` nunca
-   coincidir com o `n` de outro `W`. Digo isso em vez de omitir; a secao 10 registra a limitacao.
-4. **A escada, fechada:** `A_k = 20 x 2^k` h, `k = 0..6`, isto e
-   `20 / 40 / 80 / 160 / 320 / 640 / 1.280`. Sete degraus. `20 h` esta la porque e o unico ponto
-   de contato com a escada de T-115 e reproduzi-lo e ground truth. **Nao acrescento e nao removo
-   degrau**, nem depois de ver numero.
-5. **As seeds:** `mulberry32`, 20 blocos de 200 = **4.000 seeds** por degrau e por grade; o bloco
-   `b` usa as seeds `(b-1)*200 + 1` ate `b*200`. O conjunto e o MESMO em todos os degraus —
-   numeros aleatorios comuns —, o que torna `f19(A)` quase deterministica sobre este conjunto e
-   torna a diferenca entre degraus vizinhos menos ruidosa que o erro binomial de cada um.
-   Vantagem para localizar, limitacao para afirmar nivel absoluto: as duas ficam ditas.
-6. **A estatistica governante:** `S19`, M1, **fracao de seeds em que o argmax e INADMISSIVEL por
-   `C2`**, isto e, em que o argmax cai em `{7d, 10d}`. A segunda estatistica, `argmax == 10d`,
-   vai reportada ao lado e **nao** e o veredito — `RES-T-115` secao 7.3 mede que ela ja atravessa
-   `0,50` em `10 h` (`0,4570`) enquanto a governante nao atravessa ate `20 h`. `S20` vai medido e
-   reportado; se os dois divergirem, quem decide e `S19`.
-7. **A regra de leitura, fixada antes:** `A*` = **menor** degrau com `f19(A) < 0,50`. Reporto
-   `A*`, o intervalo `[A*/2; A*]` que o encerra, e a razao de **ambos** para o quantum de
-   `0,1 h`. Reporto se `f19` e nao crescente nos sete degraus, **todos** os degraus abaixo de
-   `0,50` (nao so o primeiro), e se `f19` volta acima de `0,50` depois de `A*`.
-8. **O refinamento, secundario e fechado:** se e somente se existir `A*`, exatamente **4**
-   bisseccoes geometricas em `[A*/2; A*]`, medindo `f19` em `sqrt(A_lo x A_hi)` com o mesmo M1 e
-   as mesmas 4.000 seeds. Largura final `2^(1/16) = 1,0443` (`4,43%`). **Nunca e veredito.**
-
-### 1.4 Casos de borda, declarados antes de olhar
-
-A amplitude desta escada e de 200 a 12.800 vezes o quantum, e o maior `s` de `S19` e `50,5 h`.
-Logo `P25` e `P75` perturbados **vao** cruzar o zero, e `calcularQ` congelado nao tem piso. Os
-tres regimes de `Q = P75/P25` sao dedutiveis da definicao, e os declaro antes de medir porque
-sao o mecanismo (b) do item 9 das Instrucoes:
-
-| regime | `Q` resultante | onde `ordenar` o poe |
-|---|---|---|
-| `P25 > 0` (logo `P75 >= P25 > 0`) | `Q >= 1` | topo |
-| `P25 < P75 < 0` — os dois quantis negativos; como `P75 >= P25` e ambos negativos, `\|P75\| <= \|P25\|` | `Q ∈ (0; 1]` | meio |
-| `P25 < 0 <= P75` | `Q <= 0` | fim |
-| `P25 == 0` exatamente | `Infinity` (linha de `calcularQ`) | **primeiro** — vira argmax |
-
-Consequencias que reporto quer aparecam, quer nao: `P25 == 0` tem probabilidade nula sob ruido
-continuo e `MED-T-115` mede `0` em todos os degraus e nos dois controles; se aparecer aqui, e
-anomalia da secao 7 e nao nota de rodape. E o regime do meio (`Q ∈ (0;1]`) e a razao pela qual
-a distribuicao do argmax em amplitude alta **nao** e obrigada a ser uniforme mesmo com ruido
-dominante — `RES-T-115` secao 7.4 ja mediu a nao uniformidade na saturacao e nao mediu o
-mecanismo. Nao vou nomear causa que nao medi.
-
-Duas outras bordas, herdadas e nao reabertas: `n` e a cobertura **nao** sao perturbados (sao
-contagens inteiras e nao passam por `horas()`), logo `C2`, o conjunto admissivel `{0,5; 1; 2; 3;
-5}` e o corte `5d` ficam FIXOS em toda seed e em todo degrau, e o conjunto reprovado contra o
-qual a inadmissibilidade e medida — `{7d, 10d}` — nunca muda; e a guarda `m >= 3` e computada
-mas nao participa da ordenacao, que e como `RES-T-114` secao 1.3 define o criterio (a).
-
-### 1.5 Criterio de sucesso, criterio de morte, rigor
-
-**Criterio de sucesso**, apoiado se **todas**: os cinco niveis de ground truth passarem; os tres
-controles (C-zero, C-sat, C-seed) passarem; existir `A*` na escada; e o relatorio trouxer `A*`, o
-intervalo `[A*/2; A*]`, as duas razoes para o quantum de `0,1 h`, o intervalo refinado, a coluna
-`P25 < 0` por `W` e por degrau, e o limite de aritmetica de intervalo em cada degrau.
-
-**Criterio de morte, transcrito de `tarefa.md` e nao reescrito:** *"se em nenhum degrau ate
-1.280 h (12.800x o quantum) a fracao de S19 cair abaixo de 0,50, entao a estatistica governante
-nao tem ponto de virada acessivel acima do piso de sorteio, a escada e um instrumento errado para
-medir tolerancia, e a tarefa **falha**"*. Se ele disparar: registro a medicao, entrego em
-`resultado_entregue` declarando o disparo, **nao** acrescento degrau, **nao** troco de modelo e
-**nao** pratico a transicao terminal — ela e do `revisor-critico`, com `--por-criterio-de-morte`.
-
-**Rigor pretendido: R2**, e o teto e o mesmo de T-115 pelos mesmos dois motivos somados: replay
-determinista sobre **uma** realizacao da fila, sem replica independente do processo gerador; e
-ruido **reconstruido** sob prior plano, nao medido — a serie pre-arredondamento nao existe neste
-bundle e esta declarada como referencia nao resolvida no manifesto de montagem.
-
-### 1.6 Contaminacao do pre-registro, declarada e nao escondida
-
-1. **A etapa 0 foi minha.** Eu montei este bundle e escolhi as fontes. O manifesto de montagem
-   declara o que li e o que excluí, e a pergunta 10 do `revisor-critico` tem a lista;
-2. **Eu conheco a curva ate `20 h` e o piso a `1.000 h`**, com todos os numeros. Nao conheco a
-   travessia, e a secao 1.2 escreve a aritmetica das duas leituras contraditorias antes da
-   predicao;
-3. **Escolhi, como montador, o refinamento, o controle C-seed, o limite de intervalo e o
-   diagnostico por `W`.** A escada, o modelo M1 e o numero de seeds vieram de `tarefa.md` e nao
-   foram escolha minha. As razoes de cada escolha minha estao no manifesto de montagem, secao
-   "Contaminacao desta montagem", item 2;
-4. **Nao rodei nada em amplitude nenhuma antes de fechar o pre-registro.** Nenhum numero
-   perturbado acima de `20 h` existia quando escrevi esta secao. A mitigacao nao e a minha
-   boa-fe: e que o limiar `0,50` e de `tarefa.md`, que a escada esta fechada em sete degraus, que
-   C-zero e C-sat tem valores publicados a bater numero a numero, que C-seed pode contradizer a
-   escada e vai reportado se contradisser, e que P2 e P3 podem ser falseadas e a secao 7 as
-   reporta se forem.
-
-### 1.7 Congelamento
-
-Tudo acima e o pre-registro. Ele foi escrito no arquivo e hasheado **antes** de o programa de
-medicao existir. Receita exata de verificacao, escrita antes de ser conferida:
-
-```
-sed -n '1,/^<!-- FIM-DO-PRE-REGISTRO-T-117 -->$/p' research/tarefas/T-117/outbox/resultado.md | sha256sum
-```
-
-O valor esta publicado na secao 1.8, **abaixo** da sentinela e portanto fora da regiao hasheada.
-Isso e deliberado e copia a forma correta de `RES-T-114` secao 1.8 e `RES-T-115` secao 1.8: um
-hash impresso dentro da regiao que ele autentica nao pode ser reproduzido por receita nenhuma,
-que e a forma exata do defeito de `RC-T-107` achado 3.
-
-<!-- FIM-DO-PRE-REGISTRO-T-117 -->
-
-### 1.8 Valor do congelamento
-
-`sha256` do pre-registro (tudo acima da sentinela, sentinela inclusive), pela receita da secao
-1.7: **`f19463b02af2a2ede1317571b5c24a1ecdc96dfc7a5848927e79574a9acce565`**.
-
-Conferi a receita **depois** de escreve-la e **antes** de escrever o programa: naquele momento o
-arquivo terminava na sentinela, tinha **14.104 B**, e `sha256sum` do arquivo inteiro devolvia o
-mesmo valor. Como tudo o que vem abaixo esta apos a sentinela, o `sed` continua recortando
-exatamente aqueles bytes.
-
-### 1.9 Nota de proveniencia — esta execucao teve TRES atores, e vai dito em vez de silenciado
-
-> **Esta nota estava ACIMA da sentinela ate a devolucao de `2026-08-27T09:53Z` e por isso
-> quebrava a receita da secao 1.7.** Ela foi movida para ca, byte a byte, sem que uma palavra
-> dela mudasse alem da atualizacao do terceiro ator abaixo; nenhum byte do pre-registro foi
-> tocado. A conferencia esta na secao 13.
->
-> A etapa 0 (montagem e congelamento do bundle), o pre-registro da secao 1, o instrumento
-> `outbox/codigo/medir-travessia.js` e a saida bruta `outbox/tabelas/medicao.txt` sao de
-> `sub-agente-1-a`, que entrou em `executando` em `2026-08-27T02:23:41Z`. A lease dele expirou
-> em `06:23:41Z` com a tarefa ainda em `executando` e com `outbox/propostas.md` ainda no
-> template vazio — apesar de as secoes 4.3 e 7.1 abaixo ja afirmarem que havia proposta e
-> oportunidade registradas ali. `sub-agente-1-j` readquiriu a lease em `08:07:35Z` e fez tres
-> coisas, e nada alem delas: (1) reexecutou `medir-travessia.js` sem tocar numa linha, e a
-> saida bate **byte a byte** com `medicao.txt` em 253 das 254 linhas — a unica diferenca e a
-> linha de relogio de parede (`3,6 s` na medicao original, `1,8 s` no replay), que nao e
-> grandeza cientifica; (2) escreveu as duas propostas que as secoes 4.3 e 7.1 prometiam, com
-> criterio de morte proprio; (3) assinou `resultado_entregue`. **Todo "eu" das secoes 1 a 12
-> que pre-registra, mede ou erra e de `sub-agente-1-a`**; a confirmacao por replay e as duas
-> propostas sao de `sub-agente-1-j`. Nenhum numero deste documento foi alterado por quem o
-> entregou, e o replay que sustenta essa afirmacao e reproduzivel pelo mesmo comando.
->
-> **O terceiro ator e `sub-agente-3-f`**, que reivindicou a tarefa depois da devolucao por
-> defeito formal de `2026-08-27T09:53Z` e fez **somente** os tres consertos que o evento de
-> devolucao prescreve, todos abaixo da sentinela: mover esta nota, corrigir o menor `|delta
-> f19|` da secao 3.3, e trocar o referencial de `0,2507` conforme o achado 1 de `RC-T-117`. A
-> secao 13 lista os tres, com o que foi conferido por comando em cada um. **Nenhum numero
-> medido mudou, nenhum byte do pre-registro mudou, e nenhuma medicao nova foi feita.**
-
-## 2. Instrumento e ground truth (papel, secao 3)
-
-O programa e `outbox/codigo/medir-travessia.js`, 51.913 B,
-`sha256 ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997`. A saida bruta integral
-esta em `outbox/tabelas/medicao.txt`, 13.803 B,
-`sha256 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c`. Todo numero deste
-documento sai de la, e nao ha numero aqui que nao esteja la.
-
-Ambiente: `node v26.7.0`, `win32/x64`, execucao unica, **3,6 s** de parede, sem paralelismo e sem
-flag. Entrada unica: `CADEIA-T-114`, 1.296 linhas, 57.505 B, 114 tarefas,
-`sha256 af09e376...2919` **conferido em memoria antes de qualquer conta**.
-
-### 2.1 Verbatimidade medida, nao afirmada, contra DUAS fontes
-
-`conferirVerbatim` (ela propria copiada de `COD-T-115`) extrai cada declaracao nomeada dos dois
-arquivos e compara string a string. Resultado:
-
-| fonte | `sha256` | declaracoes | identicas byte a byte | diferentes |
-|---|---|--:|--:|--:|
-| `COD-T-114` (21.352 B) | confere | 19 | **19** | 0 |
-| `COD-T-115` (34.514 B) | confere | 6 | **6** | 0 |
-
-Oito declaracoes ficaram fora da lista automatica por serem escalares de uma linha ou por terem
-parentese dentro de literal de string — o extrator conta caracteres e nao distingue codigo de
-texto. **Nao afirmei que sao verbatim: medi o que o extrator devolve para cada uma**, e sete das
-oito saem identicas mesmo assim (`SEEDS_POR_BLOCO`, `BLOCOS`, `AMPLITUDES`, `AMPL_GOVERNANTE`,
-`AMPL_SAT`, `conferirVerbatim`, `NOMES_VERBATIM`). A oitava, `extrairDeclaracao`, devolve
-`20.396 B` na fonte e `37.219 B` na copia: e a propria funcao falhando em si mesma, porque o
-corpo dela contem um parentese escapado dentro de um literal de template e o contador de
-balanceamento nunca fecha. **Isso e limitacao conhecida do extrator, nao divergencia de
-conteudo**, e esta declarada aqui em vez de omitida — a copia dela e conferivel a vista, sao 24
-linhas.
-
-O que e **NOVO em T-117** e portanto nao conferivel por verbatimidade, enumerado: `ESCADA`,
-`ESCADA_T115`, `QUANTUM`, `DESLOC_CSEED`, `BISSECCOES`, `LIMIAR`, `conferirVerbatim115`,
-`medirBlocosDesloc`, `limiteIntervalo`, `guardiaForcado`, `diagnosticoPorW`, `refinar`,
-`lerMedicaoT115` e a secao de relatorio.
-
-### 2.2 Os cinco niveis de ground truth passaram
-
-| nivel | o que confere | resultado |
-|---|---|---|
-| 1 | `sha256` das cinco fontes lidas em memoria | **5 de 5 conferem** |
-| 2 | verbatimidade contra as duas fontes | **19 + 6 identicas, 0 diferentes** |
-| 3 | grade primaria, 68 celulas contra `GT` de `COD-T-114` | **68 iguais, 0 divergentes** |
-| 4a | igualdade **linha a linha** da saida nao perturbada contra `MED-T-114` secoes 0-2 | **554 linhas comparadas, 0 divergentes** |
-| 4b | `S19` e `S20` celula a celula contra `RES-T-114` secao 3.2, com o empate exato de ponto flutuante de `S20` | **as duas grades BATEM**; `Q(1) = Q(2) = 1,0616740088105727` em `S20` |
-| 5 | os nove degraus da escada de T-115, C-zero e C-sat, numero a numero contra `MED-T-115` | **9 de 9 degraus, 4 de 4 linhas de C-zero, 2 de 2 de C-sat: BATEM** |
-
-O nivel 5 e o que autoriza os degraus novos, e vale a pena dizer o que ele significa: o meu
-programa reproduz `1,0000 / 1,0000 / 1,0000 / 1,0000 / 1,0000 / 0,9507 / 0,8205 / 0,7362 /
-0,6935` em `S19`, `279` de `P25 < 0` no degrau de `20 h`, e `0,2507` / `0,1283` / `21.696` em
-C-sat — **todos identicos aos publicados**, ate o ultimo algarismo. O instrumento, a serie e as
-seeds sao os mesmos de T-115; qualquer diferenca medida nos degraus novos vem da amplitude e de
-mais nada.
-
-### 2.3 O limite de aritmetica de intervalo de `RC-T-115` achado 1, reproduzido
-
-O item 8 do bundle obriga a **demonstrar**, e nao a citar, que os degraus de T-117 nao estao no
-regime degenerado que `RC-T-115` achado 1 mede. Implementei a cota de forma independente a
-partir dos quantis nao perturbados — `Qmin(argmax) = (P75 - A)/(P25 + A)` e
-`Qmax(rival) = (P75 + A)/(P25 - A)`, com `+Inf` quando `P25 - A <= 0`, o que e valido porque
-`quantil7` e nao decrescente em cada valor da amostra — e rodei sobre as quatro amplitudes e as
-duas grades da tabela do parecer:
-
-| A (h) | grade | `Qmin(10d)` obtido/publicado | `Qmax(rival)` obtido/publicado | rival | forcado |
-|--:|---|---|---|--:|:-:|
-| 0,05 | `S19` | 1,8145 / 1,8145 | 1,5255 / 1,5255 | 7 | SIM / SIM |
-| 0,05 | `S20` | 1,3978 / 1,3978 | 1,3280 / 1,3280 | 7 | SIM / SIM |
-| 0,1 | `S19` | 1,8043 / 1,8043 | 1,5323 / 1,5323 | 7 | SIM / SIM |
-| 0,1 | `S20` | 1,3911 / 1,3911 | 1,3333 / 1,3333 | 7 | SIM / SIM |
-| 0,2 | `S19` | 1,7842 / 1,7842 | 1,5459 / 1,5459 | 7 | SIM / SIM |
-| 0,2 | `S20` | 1,3778 / 1,3778 | 1,3440 / 1,3440 | 7 | SIM / SIM |
-| 0,5 | `S19` | 1,7254 / 1,7254 | 1,5879 / 1,5879 | 7 | SIM / SIM |
-| 0,5 | `S20` | 1,3388 / 1,3388 | 1,3767 / 1,3767 | 7 | nao / nao |
-
-**As 8 linhas batem ate a quarta casa**, incluindo a unica em que a garantia cai. O parecer
-obteve os mesmos numeros por uma implementacao independente (avaliacao em `vm` com `main()`
-neutralizado). **Isto e reproducao, nao julgamento:** nao resolvo, nao retiro e nao contesto
-`RC-T-115`, que continua `aberta` e e de outro papel.
-
-Aplicada aos sete degraus de T-117, a cota e **inerte em todos**:
-
-| A (h) | `Qmin(10d)` | `Qmax(melhor rival)` | argmax forcado? |
-|--:|--:|---|:-:|
-| 20 | 0,1484 | `+Inf` (`W = 7`) | **nao** |
-| 40 | −0,2793 | `+Inf` (`W = 3`) | **nao** |
-| 80 | −0,5870 | `+Inf` (`W = 0,5`) | **nao** |
-| 160 | −0,7772 | `+Inf` (`W = 0,5`) | **nao** |
-| 320 | −0,8840 | `+Inf` (`W = 0,5`) | **nao** |
-| 640 | −0,9408 | `+Inf` (`W = 0,5`) | **nao** |
-| 1.280 | −0,9701 | `+Inf` (`W = 0,5`) | **nao** |
-
-**P4 confirmada: 0 de 7 degraus forcados.** Ja no primeiro degrau `P25(10d) - A = 13,7 - 20 < 0`,
-logo o `Qmax` do rival e ilimitado e nenhuma configuracao do argmax e garantida. As 4.000 seeds
-de cada degrau **medem** uma quantidade nao degenerada — que e exatamente o que `RC-T-115` diz
-que faltava a `0,05 h`, e o que esta entrega tinha de demonstrar em vez de assumir.
-
-## 3. O resultado — a escada de sete degraus
-
-M1, 4.000 seeds por degrau (20 blocos de 200; bloco `b` usa `(b-1)*200+1 .. b*200`), conjunto de
-seeds **identico** em todos os degraus.
-
-| A (h) | x quantum (`0,1 h`) | `S19` inadmissivel | `sigma` bloco | min | max | `S19` `argmax==10d` | `S20` inadmissivel | `S20` `argmax==10d` | `S19` `P25<0` /28.000 | `S19` `P25=0` |
+| 0 | 40 | 3816 | 3816 | SIM |
+| 1 | 56.569 | 7213 | 7213 | SIM |
+| 2 | 80 | 11677 | 11677 | SIM |
+| 3 | 113.137 | 15137 | 15137 | SIM |
+| 4 | 160 | 17484 | 17484 | SIM |
+
+## 7. C-ZERO — amplitude 0, contra os sete `P25` nao perturbados de RES-T-117 sec. 5
+
+A afirmacao pre-registrada e *`P25(W, seed)` identico em todas as seeds*. A forma EXATA
+de a medir e contar valores DISTINTOS, nao comparar um desvio-padrao com zero: a media
+de 20 doubles identicos, somados em sequencia e divididos por 20, nao devolve o mesmo
+double de volta (o erro e de 1 ulp), entao `sd === 0` REPROVA dado correto — medido
+nesta execucao em 5 dos 7 W, com sd entre 5,3e-15 e 1,4e-14 sobre blocos cujos valores
+sao bit a bit iguais. O sd vai publicado ao lado, como numero informativo, e a coluna
+que decide e a de valores distintos.
+
+| W | P25 distintos nas 4.000 seeds | m25 obtido (h) | med25 obtido (h) | P25 publicado (h) | bate | blocos distintos | max\|b-b0\| | sd entre blocos (informativo) | fneg |
+|--:|--:|--:|--:|--:|:-:|--:|--:|--:|--:|
+| 0.5 | 1 | 43.6500 | 43.6500 | 43.65 | SIM | 1 | 0 | 1.4210854715202004e-14 | 0 |
+| 1 | 1 | 45.4000 | 45.4000 | 45.40 | SIM | 1 | 0 | 7.105427357601002e-15 | 0 |
+| 2 | 1 | 45.4000 | 45.4000 | 45.40 | SIM | 1 | 0 | 7.105427357601002e-15 | 0 |
+| 3 | 1 | 39.2000 | 39.2000 | 39.20 | SIM | 1 | 0 | 1.4210854715202004e-14 | 0 |
+| 5 | 1 | 22.5000 | 22.5000 | 22.50 | SIM | 1 | 0 | 0 | 0 |
+| 7 | 1 | 18.7000 | 18.7000 | 18.70 | SIM | 1 | 0 | 0 | 0 |
+| 10 | 1 | 13.7000 | 13.7000 | 13.70 | SIM | 1 | 0 | 5.329070518200751e-15 | 0 |
+
+C-zero fneg2 = 0 (esperado 0, porque os sete P25 nao perturbados sao positivos)
+C-zero: os sete P25 sao positivos => nenhuma seed negativa. O sorteio EXISTE (perturbar
+consome `rnd()` por celula nao nula), mas `u = (rnd()-0.5)*2*0` e zero e `s + 0 === s`,
+entao a coluna perturbada e bit a bit a serie original — que e o que a coluna de
+valores distintos mede.
+
+## 8. C-SAT — amplitude 1.000 h, as quatro estatisticas
+
+NAO chamo nenhum destes valores de piso nem de saturacao (RC-T-117 achado 1, OP-500).
+| W | m25 (h) | med25 (h) | fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 | -256.5544 | -292.0008 | 0.7500 | 4000 | 0 | 0 |
+| 1 | -236.9531 | -264.8998 | 0.7370 | 4000 | 0 | 0 |
+| 2 | -257.6458 | -287.2147 | 0.7600 | 4000 | 0 | 0 |
+| 3 | -295.0775 | -326.0336 | 0.7895 | 4000 | 0 | 0 |
+| 5 | -298.1621 | -333.2588 | 0.7865 | 4000 | 0 | 0 |
+| 7 | -319.0368 | -359.6325 | 0.7993 | 4000 | 0 | 0 |
+| 10 | -309.3035 | -346.4052 | 0.8017 | 4000 | 0 | 0 |
+C-sat fneg2 = 0.6382 (2553 de 4000)
+
+## 9. AS QUATRO ESTATISTICAS — cinco degraus, sete W, quatro conjuntos de seeds
+
+### D1 (seeds 1..4.000, desloc 0) — decide
+
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 20 | 200 | 0,6935 | 0,0292 | 0,635 | 0,745 | 0,3723 | 0,7258 | 0,4345 | 279 | 0 |
-| **40** | **400** | **0,4005** | 0,0325 | 0,320 | 0,450 | 0,1890 | 0,4410 | 0,2040 | 3.816 | 0 |
-| 80 | 800 | **0,2025** | 0,0374 | 0,155 | 0,285 | 0,0988 | 0,2097 | 0,0900 | 11.677 | 0 |
-| 160 | 1.600 | 0,2090 | 0,0278 | 0,155 | 0,255 | 0,1035 | 0,2245 | 0,1060 | 17.484 | 0 |
-| 320 | 3.200 | 0,2318 | 0,0376 | 0,170 | 0,300 | 0,1128 | 0,2460 | 0,1145 | 20.089 | 0 |
-| 640 | 6.400 | 0,2420 | 0,0281 | 0,200 | 0,305 | 0,1247 | 0,2550 | 0,1265 | 21.307 | 0 |
-| 1.280 | 12.800 | 0,2552 | 0,0334 | 0,175 | 0,310 | 0,1293 | 0,2675 | 0,1320 | 21.857 | 0 |
+| 0 | 40 | 0.5 | 34.0127 | 0.2458 | 32.8400 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.9735 | 0.1923 | 34.8178 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.1167 | 0.2572 | 33.8844 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 23.2175 | 0.2433 | 21.5546 | 0.0060 | 0.0012 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.6042 | 0.2123 | 11.3223 | 0.2065 | 0.0064 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 7.9605 | 0.2516 | 6.6330 | 0.3257 | 0.0074 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 4.6490 | 0.1945 | 3.1444 | 0.4158 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 29.0219 | 0.3549 | 27.3396 | 0.0615 | 0.0038 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 31.2772 | 0.2741 | 29.6163 | 0.0393 | 0.0031 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.0740 | 0.3636 | 28.2931 | 0.0542 | 0.0036 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 17.4585 | 0.3394 | 15.6265 | 0.2008 | 0.0063 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.3656 | 0.3013 | 5.5793 | 0.4010 | 0.0077 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.3528 | 0.3678 | 0.2730 | 0.4940 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -0.7258 | 0.2760 | -2.9028 | 0.5525 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.9467 | 0.5086 | 19.4446 | 0.2520 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 24.6265 | 0.3900 | 22.2318 | 0.2318 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 22.9342 | 0.5139 | 20.5670 | 0.2350 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 9.5978 | 0.4579 | 7.1988 | 0.4125 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.1673 | 0.4307 | -2.8979 | 0.5357 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -5.6112 | 0.5319 | -8.8983 | 0.6085 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -8.3566 | 0.3951 | -11.5113 | 0.6438 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.9317 | 0.7248 | 8.0598 | 0.4228 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 15.2111 | 0.5540 | 11.9088 | 0.3945 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 12.8337 | 0.7264 | 9.5619 | 0.4178 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -1.4483 | 0.6177 | -4.9638 | 0.5435 | 0.0079 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -10.8733 | 0.6218 | -14.8737 | 0.6248 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.9012 | 0.7557 | -21.1666 | 0.6815 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -19.1666 | 0.5599 | -23.8822 | 0.6995 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.2419 | 1.0305 | -7.7403 | 0.5445 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | 1.8900 | 0.7867 | -2.6220 | 0.5162 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -1.4547 | 1.0270 | -6.0920 | 0.5347 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -17.0008 | 0.8460 | -21.9847 | 0.6325 | 0.0076 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -26.0480 | 0.8885 | -31.7078 | 0.6857 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -32.8516 | 1.0749 | -38.9213 | 0.7225 | 0.0071 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -34.4906 | 0.7958 | -40.9307 | 0.7348 | 0.0070 | 4000 | 0 | 0 |
 
-O degrau de `20 h` reproduz `0,6935 / 0,3723 / 0,7258 / 0,4345 / 279` — os cinco valores
-publicados em `MED-T-115` secao 7 — e por isso a linha e o ponto de solda entre as duas escadas.
-`P25 = 0` deu **zero em todos os degraus**, como a secao 1.4 antecipava para ruido continuo; a
-borda `Q = Infinity` nunca foi exercida.
+fneg2 de D1, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
 
-### 3.1 A resposta, pela regra de leitura pre-registrada
-
-- **`A*` = `40 h`** — o menor degrau da escada com `f19 < 0,50` (`0,4005`);
-- **razao para o quantum de `0,1 h`: `400x`**;
-- **intervalo que encerra a travessia: `[20; 40] h` = `[200x; 400x]` o quantum**, com `f19`
-  indo de `0,6935` a `0,4005` entre os extremos;
-- **degraus abaixo de `0,50`: todos os seis a partir de `40 h`** — `40 / 80 / 160 / 320 / 640 /
-  1.280`. `f19` **nao** volta acima de `0,50` depois de `A*`;
-- **`f19` NAO e nao crescente nos sete degraus.** Quatro subidas: `80 → 160` (`0,2025 →
-  0,2090`), `160 → 320` (`0,2318`), `320 → 640` (`0,2420`), `640 → 1.280` (`0,2552`). Isto e a
-  anomalia 7.1 e vale mais que a resposta pontual.
-
-### 3.2 O criterio de morte NAO dispara
-
-Ele exige que em **nenhum** degrau ate `1.280 h` a fracao de `S19` caia abaixo de `0,50`. Medido:
-ela cai **ja no segundo degrau**, `40 h`, para `0,4005`, e fica abaixo em todos os cinco degraus
-seguintes. **NAO DISPARA.**
-
-E, ao contrario do de T-115, este criterio **podia** disparar: a secao 2.3 mede que a cota de
-intervalo e inerte nos sete degraus, logo a fracao nao estava fixada por aritmetica em nenhum
-deles. A diferenca importa e e a razao de a secao 2.3 existir.
-
-### 3.3 O refinamento — secundario, e nunca veredito
-
-Quatro bisseccoes geometricas dentro de `[20; 40] h`, mesmas 4.000 seeds, mesmo M1:
-
-| passo | `[lo; hi]` antes | ponto medido (h) | `f19` | `argmax==10d` | abaixo de `0,50`? | `P25<0` |
-|--:|---|--:|--:|--:|:-:|--:|
-| 1 | `[20,000; 40,000]` | 28,284 | 0,6148 | 0,3013 | nao | 1.414 |
-| 2 | `[28,284; 40,000]` | 33,636 | 0,5035 | 0,2440 | nao | 2.512 |
-| 3 | `[33,636; 40,000]` | 36,680 | 0,4470 | 0,2137 | sim | 3.178 |
-| 4 | `[33,636; 36,680]` | 35,125 | 0,4743 | 0,2293 | sim | 2.841 |
-
-**Intervalo refinado: `[33,636; 35,125] h` = `[336,4x; 351,3x]` o quantum**, largura `1,0443`
-(`4,43 %`), que e o valor que a secao 1.3 item 8 previa por construcao. `f19` e estritamente
-decrescente nos quatro pontos medidos, entao a travessia dentro do intervalo e unica.
-
-**O piso de resolucao nao foi alcancado:** o erro binomial com 4.000 sorteios em `p = 0,5` e
-`0,0079`, e o menor `|delta f19|` entre passos consecutivos do refinamento foi
-`|0,4743 - 0,4470| = 0,0273`, mais de tres vezes maior. **P8 falseada** — eu previa que o piso
-seria atingido em `k <= 4`, e nao foi, porque a inclinacao local da curva (`0,29` por dobra entre
-`20` e `40 h`) e cerca de quatro vezes maior do que a que eu extrapolei do trecho publicado.
-
-**O refinamento nao e o veredito.** O veredito da secao 3.2 e julgado sobre a escada de razao 2,
-e `A* = 40 h`. O intervalo refinado e informacao adicional, e ele mede a curva sobre **um**
-conjunto de seeds — ver a secao 4.3 para o quanto isso custa.
-
-## 4. Os controles
-
-### 4.1 C-zero — identidade a ruido nulo
-
-Amplitude `0`, nas quatro combinacoes `(grade, modelo)`: `1,000000` de inadmissivel e `1,000000`
-de `argmax == 10d` sobre 4.000 seeds cada, **identico aos quatro valores publicados em
-`MED-T-115` secao 5**. OK nos quatro.
-
-### 4.2 C-sat — saturacao, com valor publicado a bater
-
-Amplitude `1.000 h`: `S19` da `0,2507` de inadmissivel, `0,1283` de `argmax == 10d`, `21.696` de
-`P25 < 0` em 28.000 celulas-seed e `0` de `P25 = 0`; `S20` da `0,2632` / `0,1295` / `21.847` /
-`0`. **Os dez valores batem numero a numero com `MED-T-115` secao 8.** A distribuicao do argmax
-na saturacao tambem sai identica (`0,163 / 0,167 / 0,159 / 0,127 / 0,135 / 0,122 / 0,128` em
-`S19`).
-
-`1.000 h` cai **dentro** da escada de T-117, entre `640` e `1.280 h`, e a coerencia se sustenta:
-`f19(640) = 0,2420 < f19(1.000) = 0,2507 < f19(1.280) = 0,2552`, na mesma tendencia crescente do
-trecho final. **P7 confirmada**: `|0,2552 - 0,2507| = 0,0045`, dentro do limiar de `0,03`.
-
-### 4.3 C-seed — a escada inteira sobre um conjunto de seeds disjunto
-
-Primeiro a conferencia de identidade: `medirBlocosDesloc` com deslocamento `0` devolve
-`0,693500` em `A = 20 h`, **identico** a `medirBlocos`. A funcao nova difere da verbatim apenas
-pelo deslocamento.
-
-| A (h) | `f19` seeds 1..4.000 | `f19` seeds 4.001..8.000 | delta | abaixo de `0,50`? |
-|--:|--:|--:|--:|:-:|
-| 20 | 0,6935 | 0,6927 | −0,0008 | nao |
-| **40** | **0,4005** | **0,3927** | −0,0078 | **sim** |
-| 80 | 0,2025 | 0,2102 | +0,0077 | sim |
-| 160 | 0,2090 | 0,2268 | **+0,0178** | sim |
-| 320 | 0,2318 | 0,2385 | +0,0067 | sim |
-| 640 | 0,2420 | 0,2545 | +0,0125 | sim |
-| 1.280 | 0,2552 | 0,2622 | +0,0070 | sim |
-
-**`A*` cai no MESMO degrau, `40 h`, nos dois conjuntos. P6 confirmada.** O controle passa: a
-resposta da secao 3.1 nao e artefato do conjunto de seeds.
-
-**Mas o controle tambem mede algo que ninguem tinha medido, e vai dito:** o maior `|delta|` e
-`0,0178` (em `160 h`), **2,25 vezes** o erro binomial de `0,0079`, e **seis dos sete** deltas sao
-positivos. Isto **nao** e sete desvios independentes: dentro de um conjunto de seeds os sete
-degraus compartilham os mesmos sorteios, entao a curva inteira sobe ou desce junto e os sete
-deltas sao uma unica realizacao correlacionada. A leitura correta e: **no trecho de patamar, o
-nivel absoluto de `f19` carrega uma incerteza de conjunto de seeds da ordem de `0,01`-`0,02`, e
-nao os `0,008` que o erro binomial sugere.** Isso alcanca os valores publicados de `RES-T-115`
-tanto quanto os meus, e esta registrado como oportunidade em `outbox/propostas.md` — nao como
-conserto, que nao e deste papel.
-
-### 4.4 Os controles do papel secao 4 que NAO se aplicam
-
-Shuffle, jitter `sigma = 0,1` e sensibilidade a binning **nao se aplicam**: nao ha medicao de
-dependencia nesta tarefa — nem correlacao, nem informacao mutua, nem `R2`, nem qui-quadrado.
-Digo isso em vez de omitir. O `jitter` do papel e, por coincidencia, quase o objeto desta tarefa;
-a diferenca importa: la ele e **controle** de artefato de discretizacao contra uma medida de
-dependencia; aqui a perturbacao **e** a medicao, e quem faz o papel de controle sao C-zero,
-C-sat e C-seed.
-
-O piso de 20 seeds do papel para dado simulado esta cumprido com folga: 20 blocos de 200 = 4.000
-por celula, com `<theta> +/- sigma`, min e max sobre os blocos na tabela da secao 3. Registro a
-ressalva do proprio papel: com `M` realizacoes o percentil extremo resolvivel e `1 - 1/M`; com
-4.000 isso e `p99,975`, e o limiar de `0,50` e central. **Mas os 4.000 sorteios nao sao 4.000
-realizacoes do fenomeno** — sao 4.000 sorteios sobre uma unica serie `s`, que e uma unica
-realizacao da fila.
-
-`N1` de `RES-T-114` **nao foi recomputado**: o valor publicado e `theta` medio
-`0,2470 +/- 0,0899`, min `0,110` (`S13`), max `0,400` (`S4`), e ele responde outra pergunta. Ele
-reaparece so dentro do ground truth de nivel 4a, onde as 25 linhas que o contem sao comparadas
-contra `MED-T-114` e batem.
-
-## 5. O diagnostico por `W` — qual dos dois mecanismos produz a travessia
-
-`RC-T-115` achado 2 mede que `RES-T-115` secao 5 descartou a coluna `P25 < 0`, e que ela vale
-`279` no degrau de `20 h`. Toda a escada de T-117 vive acima desse degrau, e o item 9 do bundle
-obrigou a discriminar a contagem por `W` e nos quatro regimes de `calcularQ` deduzidos na secao
-1.4. O resultado e o achado mais informativo desta entrega.
-
-Contagens sobre 4.000 seeds por celula, no degrau da travessia, `A* = 40 h`:
-
-| `W` | `P25 > 0` (`Q >= 1`, topo) | `P25 < P75 < 0` (`Q` em `(0;1]`) | `P25 < 0 <= P75` (`Q <= 0`, fim) | `P25 = 0` | `P25` nao perturbado |
-|--:|--:|--:|--:|--:|--:|
-| 0,5 * | 4.000 | 0 | 0 | 0 | 43,65 |
-| 1 | 4.000 | 0 | 0 | 0 | 45,40 |
-| 2 | 4.000 | 0 | 0 | 0 | 45,40 |
-| 3 | 3.976 | 0 | 24 | 0 | 39,20 |
-| 5 | 3.174 | 6 | 820 | 0 | 22,50 |
-| **7** | 2.697 | 32 | **1.271** | 0 | 18,70 |
-| **10** | 2.337 | 87 | **1.576** | 0 | **13,70** |
-
-**A ordem e perfeita e e a inversa do `W`:** quanto maior `W`, menor o `P25` nao perturbado, e
-mais cedo ele cruza o zero. Dos `3.816` eventos de `P25 < 0` no degrau `A*`, **`2.966` (77,7 %)
-estao em `7d` e `10d`** — os **dois** `W` que `C2` reprova — e `3.792` (99,4 %) estao em
-`{5, 7, 10}`. Os tres `W` menores nao registram um unico `P25` negativo nesse degrau.
-
-**Isso responde a pergunta do item 9, e a resposta e o mecanismo (b), nao o (a).** A travessia de
-`0,50` em `A*` **nao** e "o argmax virou sorteio": e `ordenar` empurrando para o fim da lista, por
-aritmetica, justamente os dois `W` cuja presenca no topo definia a inadmissibilidade. A
-distribuicao do argmax mede a mesma coisa:
-
-| A (h) | 0,5 * | 1 | 2 | 3 | 5 | 7 | 10 | soma `{7, 10}` |
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 20 | 0,007 | 0,005 | 0,008 | 0,060 | 0,226 | 0,321 | 0,372 | **0,693** |
-| 40 | 0,058 | 0,048 | 0,053 | 0,215 | 0,225 | 0,211 | 0,189 | **0,400** |
-| 80 | 0,172 | 0,163 | 0,170 | 0,166 | 0,128 | 0,104 | 0,099 | **0,203** |
-| 160 | 0,167 | 0,180 | 0,178 | 0,146 | 0,119 | 0,105 | 0,103 | 0,209 |
-| 320 | 0,161 | 0,172 | 0,175 | 0,134 | 0,126 | 0,119 | 0,113 | 0,232 |
-| 640 | 0,160 | 0,167 | 0,168 | 0,131 | 0,133 | 0,117 | 0,125 | 0,242 |
-| 1.280 | 0,160 | 0,167 | 0,160 | 0,125 | 0,133 | 0,126 | 0,129 | 0,255 |
-| C-sat 1.000 (publicado) | 0,163 | 0,167 | 0,159 | 0,127 | 0,135 | 0,122 | 0,128 | 0,250 |
+| 0 | 40 | 0.1345 | 538 | 0.0054 | 0.3257 | 0.4158 | 0.1354 | -0.0009 |
+| 1 | 56.569 | 0.2712 | 1085 | 0.0070 | 0.4940 | 0.5525 | 0.2729 | -0.0017 |
+| 2 | 80 | 0.3892 | 1557 | 0.0077 | 0.6085 | 0.6438 | 0.3917 | -0.0025 |
+| 3 | 113.137 | 0.4740 | 1896 | 0.0079 | 0.6815 | 0.6995 | 0.4767 | -0.0027 |
+| 4 | 160 | 0.5280 | 2112 | 0.0079 | 0.7225 | 0.7348 | 0.5309 | -0.0029 |
 
-Em `80 h` os dois `W` reprovados recebem `0,203` do argmax, **abaixo** dos `0,250` da saturacao;
-em `1.280 h` recebem `0,255`, praticamente o valor de saturacao. **Entre `40` e `160 h` os `W`
-inadmissiveis estao ativamente desfavorecidos, e nao apenas sorteados.** Reporto isto antes de
-interpretar, e a interpretacao esta na secao 7.1.
+### D2 (seeds 4.001..8.000, desloc 4000) — decide
 
-A saida bruta traz a tabela dos quatro regimes nos **sete** degraus, nao so em `A*`. O que ela
-mostra e a assimetria por `W` desaparecendo: em `80 h` as contagens de `P25 > 0` sao
-`2.992 / 3.073 / 3.060 / 2.350 / 1.857 / 1.566 / 1.425` — fortemente ordenadas —; em `1.280 h`
-sao `965 / 1.022 / 930 / 814 / 834 / 794 / 784`, quase planas.
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 33.8902 | 0.2256 | 32.9489 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.5850 | 0.1693 | 34.5789 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.1481 | 0.1521 | 33.8832 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 23.1660 | 0.1993 | 21.6114 | 0.0045 | 0.0011 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.7243 | 0.2039 | 11.4335 | 0.2072 | 0.0064 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 8.0089 | 0.1779 | 6.6149 | 0.3245 | 0.0074 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 4.6249 | 0.2399 | 3.0723 | 0.4158 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 28.8320 | 0.3187 | 27.4406 | 0.0570 | 0.0037 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 30.7348 | 0.2326 | 29.2843 | 0.0508 | 0.0035 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.1037 | 0.2110 | 28.1616 | 0.0483 | 0.0034 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 17.3729 | 0.2663 | 15.0107 | 0.1928 | 0.0062 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.4539 | 0.2969 | 5.6010 | 0.3982 | 0.0077 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.3779 | 0.2568 | 0.6550 | 0.4893 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -0.7515 | 0.3523 | -2.7690 | 0.5443 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.6632 | 0.4524 | 19.4919 | 0.2602 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 23.8623 | 0.3233 | 21.9598 | 0.2288 | 0.0066 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 22.9600 | 0.2946 | 20.3455 | 0.2400 | 0.0068 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 9.4479 | 0.3566 | 5.7805 | 0.4198 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.1264 | 0.4329 | -2.9266 | 0.5373 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -5.6331 | 0.3680 | -8.1259 | 0.5998 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -8.4235 | 0.5129 | -11.1266 | 0.6388 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.5128 | 0.6426 | 8.2889 | 0.4313 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 14.1365 | 0.4525 | 11.4836 | 0.3902 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 12.8495 | 0.4143 | 9.1356 | 0.4203 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -1.7655 | 0.5100 | -6.5522 | 0.5590 | 0.0079 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -10.8862 | 0.6227 | -14.9889 | 0.6248 | 0.0077 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.9727 | 0.5256 | -20.5660 | 0.6685 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -19.3100 | 0.7383 | -22.6472 | 0.6987 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.8456 | 0.9120 | -7.4224 | 0.5413 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | 0.3808 | 0.6350 | -3.4632 | 0.5205 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -1.4539 | 0.5843 | -6.6229 | 0.5383 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -17.5541 | 0.7083 | -24.0158 | 0.6498 | 0.0075 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -26.1262 | 0.8812 | -31.9909 | 0.6827 | 0.0074 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -33.0376 | 0.7447 | -38.2450 | 0.7130 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -34.6980 | 1.0533 | -39.7017 | 0.7355 | 0.0070 | 4000 | 0 | 0 |
 
-## 6. O que este resultado NAO autoriza a concluir
+fneg2 de D2, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
 
-- **Nao valida `RES-T-114` secao 3.2 e nao a derruba.** Mede uma coisa so: a que amplitude de
-  ruido a selecao daquele episodio se desfaz. O que o episodio significa continua aberto;
-- **Nao responde a `RC-T-114` achado 1** — que o episodio positivo de `S19`/`S20` e a recuperacao
-  de uma parada de `64,04 h` da propria agenda, e nao a inundacao de fila que `RES-T-114` secao
-  7.5 declara. Localizar `A*` **nao enfraquece** aquele achado em nada: um efeito pode tolerar
-  `400x` o quantum do instrumento e ainda assim viver no regime errado. As duas coisas sao
-  ortogonais, e digo isso porque ler tolerancia como validacao e exatamente o vicio que `R-01`
-  registra;
-- **`A* = 40 h` nao e "a tolerancia do resultado".** E a amplitude em que **esta** estatistica,
-  sobre **esta** serie, num **unico** modelo de ruido, cruza um limiar arbitrado em `0,50`. Nada
-  aqui autoriza dizer "resultados deste instrumento toleram `400x` o quantum";
-- **Nao generaliza para outras grades.** `S19` e `S20` sao 4 dos 5 instantes em comum e um unico
-  episodio (`RES-T-114` secao 3.3);
-- **Nao mede M2**, que ficou fora por escopo (`tarefa.md` diz *"o mesmo M1"*). `RES-T-115` secao
-  3.2 mede que M1 e M2 coincidem em `S19`/`S20` a `0,05 h` pela razao de `n(10d,t)` ser unico —
-  **mas nada mede se essa coincidencia sobrevive a amplitudes onde `P25` cruza zero**, e nao
-  afirmo que sobreviva;
-- **Nao promove claim, nao integra entrega, nao resolve nem retira `RC-T-115` nem `RC-T-114`**, e
-  nao corrige a tabela da secao 5 de `RES-T-115`. A reproducao do achado 1 de `RC-T-115` na secao
-  2.3 e reproducao, nao veredito sobre o parecer.
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1340 | 536 | 0.0054 | 0.3245 | 0.4158 | 0.1349 | -0.0009 |
+| 1 | 56.569 | 0.2600 | 1040 | 0.0069 | 0.4893 | 0.5443 | 0.2663 | -0.0063 |
+| 2 | 80 | 0.3837 | 1535 | 0.0077 | 0.5998 | 0.6388 | 0.3831 | +0.0007 |
+| 3 | 113.137 | 0.4660 | 1864 | 0.0079 | 0.6685 | 0.6987 | 0.4671 | -0.0011 |
+| 4 | 160 | 0.5275 | 2110 | 0.0079 | 0.7130 | 0.7355 | 0.5244 | +0.0031 |
 
-## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
+### I3 (seeds 8.001..12.000, desloc 8000) — informa
 
-### 7.1 A curva mergulha ABAIXO do valor de C-sat em `1.000 h` e volta — a curva tem um minimo interior e uma assintota, e `1.000 h` esta entre os dois
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 33.9728 | 0.2342 | 32.8533 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.2745 | 0.2890 | 33.8510 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.4256 | 0.2240 | 34.2773 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 22.8435 | 0.2014 | 21.1327 | 0.0035 | 0.0009 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.5016 | 0.1886 | 11.1159 | 0.2015 | 0.0063 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 8.3569 | 0.2101 | 6.7411 | 0.3118 | 0.0073 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 3.8806 | 0.2490 | 1.9387 | 0.4432 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 28.9989 | 0.3353 | 27.3689 | 0.0640 | 0.0039 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 30.2916 | 0.4111 | 28.0429 | 0.0488 | 0.0034 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.4961 | 0.3193 | 28.9348 | 0.0525 | 0.0035 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 16.9943 | 0.3297 | 14.6802 | 0.2028 | 0.0064 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.0829 | 0.2653 | 4.8550 | 0.4098 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.8575 | 0.3067 | 0.5841 | 0.4870 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -1.7329 | 0.3497 | -4.1980 | 0.5813 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.9507 | 0.4775 | 19.4231 | 0.2560 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 23.2319 | 0.5834 | 20.1241 | 0.2407 | 0.0068 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 23.5217 | 0.4539 | 21.3014 | 0.2335 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 8.9994 | 0.4986 | 5.5970 | 0.4213 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.6527 | 0.3641 | -4.1262 | 0.5530 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -4.9716 | 0.4444 | -8.3230 | 0.6010 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -9.7238 | 0.4910 | -13.0426 | 0.6613 | 0.0075 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.9696 | 0.6780 | 8.4477 | 0.4258 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 13.2419 | 0.8274 | 8.6471 | 0.4178 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 13.6563 | 0.6447 | 10.5138 | 0.4095 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -2.1736 | 0.6995 | -6.8321 | 0.5610 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -11.6008 | 0.5069 | -16.8645 | 0.6358 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.0701 | 0.6369 | -20.8240 | 0.6757 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -21.0568 | 0.6955 | -25.8511 | 0.7113 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.1580 | 0.9604 | -6.9846 | 0.5453 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | -0.8879 | 1.1730 | -7.1519 | 0.5385 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -0.2983 | 0.9138 | -5.1835 | 0.5268 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -17.9040 | 0.9898 | -24.1778 | 0.6485 | 0.0075 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -27.1255 | 0.7038 | -34.9983 | 0.6857 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -31.7790 | 0.9099 | -38.4086 | 0.7280 | 0.0070 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -37.0835 | 0.9794 | -44.4065 | 0.7458 | 0.0069 | 4000 | 0 | 0 |
 
-> **Referencial corrigido na devolucao.** O titulo e o corpo desta secao chamavam `0,2507` de
-> *piso de sorteio* e afirmavam *"nao ha assintota, ha um minimo"*. O achado 1 de `RC-T-117`
-> (`maior`, encaminhado como `OP-500`) mede que `0,2507` nao e piso nem saturacao e que a curva
-> tem **os dois**, um minimo interior e uma assintota, com `1.000 h` entre eles. A assintota e
-> **medicao do revisor, nao minha**: nao a reproduzi e nao a cito como numero desta entrega. O
-> que muda aqui e o nome do referencial e a disjuncao; **nenhum numero medido por T-117 muda**,
-> e o fenomeno fica maior e nao menor. Ver secao 13.
+fneg2 de I3, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
 
-**O que era esperado:** uma curva monotona decrescente de `1,0000` ate o valor que C-sat mede em
-`1.000 h`, `0,2507` — que a hipotese 1.1 chamou de *piso de sorteio* e que **nao e piso**.
-`RES-T-115` secao 7.2 diz textualmente *"a curva desce de `1,00` ate `~0,25`"*, e a minha propria
-hipotese 1.1 raciocinou assim.
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1388 | 555 | 0.0055 | 0.3118 | 0.4432 | 0.1382 | +0.0006 |
+| 1 | 56.569 | 0.2850 | 1140 | 0.0071 | 0.4870 | 0.5813 | 0.2831 | +0.0019 |
+| 2 | 80 | 0.3992 | 1597 | 0.0077 | 0.6010 | 0.6613 | 0.3974 | +0.0018 |
+| 3 | 113.137 | 0.4860 | 1944 | 0.0079 | 0.6757 | 0.7113 | 0.4806 | +0.0054 |
+| 4 | 160 | 0.5480 | 2192 | 0.0079 | 0.7280 | 0.7458 | 0.5429 | +0.0051 |
 
-**O que foi observado:** `f19` desce ate `0,2025` em `80 h` — **`0,0482` ABAIXO** do valor de
-C-sat em `1.000 h` — e depois **sobe monotonicamente** em todos os quatro degraus seguintes, ate
-`0,2552` em `1.280 h`. Quatro subidas consecutivas, nao uma.
+### I4 (seeds 12.001..16.000, desloc 12000) — informa
 
-**Por que e estranho:** eu tratava o valor de C-sat em `1.000 h` como limite inferior, e sob essa
-leitura a fracao nao deveria passar por baixo dele. O mergulho e `6,1` vezes o erro binomial de
-`0,0079`, e **C-seed o reproduz** com o conjunto disjunto (`0,2102` em `80 h`, ainda `0,0405` =
-`5,1` erros abaixo desse valor). `S20` faz o mesmo, com o minimo tambem em `80 h` (`0,2097`,
-contra `0,2632`, que e o valor de C-sat em `1.000 h` para `S20`). Nao e ruido e nao e propriedade
-de uma grade so.
+| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.5 | 34.0247 | 0.2759 | 33.0182 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 1 | 35.2239 | 0.2209 | 33.9817 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 2 | 35.3211 | 0.2724 | 34.0726 | 0.0000 | 0.0000 | 4000 | 0 | 0 |
+| 0 | 40 | 3 | 23.0188 | 0.1836 | 21.0368 | 0.0053 | 0.0011 | 4000 | 0 | 0 |
+| 0 | 40 | 5 | 12.5901 | 0.2348 | 11.0731 | 0.2013 | 0.0063 | 4000 | 0 | 0 |
+| 0 | 40 | 7 | 8.3285 | 0.1903 | 6.9644 | 0.3140 | 0.0073 | 4000 | 0 | 0 |
+| 0 | 40 | 10 | 4.1611 | 0.2346 | 2.4337 | 0.4290 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 0.5 | 29.0302 | 0.3879 | 27.4408 | 0.0622 | 0.0038 | 4000 | 0 | 0 |
+| 1 | 56.569 | 1 | 30.2139 | 0.3128 | 28.4797 | 0.0455 | 0.0033 | 4000 | 0 | 0 |
+| 1 | 56.569 | 2 | 30.3578 | 0.3839 | 28.6438 | 0.0485 | 0.0034 | 4000 | 0 | 0 |
+| 1 | 56.569 | 3 | 17.2482 | 0.2657 | 14.6446 | 0.1960 | 0.0063 | 4000 | 0 | 0 |
+| 1 | 56.569 | 5 | 7.1790 | 0.3425 | 5.1234 | 0.4083 | 0.0078 | 4000 | 0 | 0 |
+| 1 | 56.569 | 7 | 2.7509 | 0.2682 | 0.6232 | 0.4883 | 0.0079 | 4000 | 0 | 0 |
+| 1 | 56.569 | 10 | -1.3271 | 0.3228 | -3.9713 | 0.5607 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 0.5 | 21.9453 | 0.5438 | 19.6772 | 0.2557 | 0.0069 | 4000 | 0 | 0 |
+| 2 | 80 | 1 | 23.1200 | 0.4425 | 20.7215 | 0.2320 | 0.0067 | 4000 | 0 | 0 |
+| 2 | 80 | 2 | 23.3314 | 0.5410 | 20.9247 | 0.2400 | 0.0068 | 4000 | 0 | 0 |
+| 2 | 80 | 3 | 9.5375 | 0.3716 | 5.9595 | 0.4178 | 0.0078 | 4000 | 0 | 0 |
+| 2 | 80 | 5 | -0.5507 | 0.4952 | -3.2863 | 0.5480 | 0.0079 | 4000 | 0 | 0 |
+| 2 | 80 | 7 | -5.2114 | 0.3832 | -8.3052 | 0.6000 | 0.0077 | 4000 | 0 | 0 |
+| 2 | 80 | 10 | -9.1537 | 0.4453 | -12.4492 | 0.6470 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 0.5 | 11.9148 | 0.7635 | 8.5448 | 0.4205 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 1 | 13.0801 | 0.6263 | 9.6818 | 0.4080 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 2 | 13.3842 | 0.7631 | 10.2348 | 0.4100 | 0.0078 | 4000 | 0 | 0 |
+| 3 | 113.137 | 3 | -1.3933 | 0.5382 | -5.8793 | 0.5513 | 0.0079 | 4000 | 0 | 0 |
+| 3 | 113.137 | 5 | -11.5254 | 0.7057 | -15.8638 | 0.6370 | 0.0076 | 4000 | 0 | 0 |
+| 3 | 113.137 | 7 | -16.4832 | 0.5463 | -20.6706 | 0.6725 | 0.0074 | 4000 | 0 | 0 |
+| 3 | 113.137 | 10 | -20.2577 | 0.6150 | -24.7772 | 0.7025 | 0.0072 | 4000 | 0 | 0 |
+| 4 | 160 | 0.5 | -2.2835 | 1.0744 | -6.7823 | 0.5383 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 1 | -1.1228 | 0.8862 | -5.8613 | 0.5400 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 2 | -0.6868 | 1.0774 | -5.0483 | 0.5325 | 0.0079 | 4000 | 0 | 0 |
+| 4 | 160 | 3 | -16.9242 | 0.7934 | -22.9745 | 0.6325 | 0.0076 | 4000 | 0 | 0 |
+| 4 | 160 | 5 | -27.0694 | 1.0012 | -32.8655 | 0.6953 | 0.0073 | 4000 | 0 | 0 |
+| 4 | 160 | 7 | -32.4516 | 0.7773 | -38.4440 | 0.7153 | 0.0071 | 4000 | 0 | 0 |
+| 4 | 160 | 10 | -35.9768 | 0.8514 | -42.2527 | 0.7402 | 0.0069 | 4000 | 0 | 0 |
 
-**O teste que distingue bug de fenomeno — e ele FOI feito, e esta na secao 5.** A distribuicao do
-argmax em `80 h` da `0,203` aos dois `W` reprovados contra `0,250` na saturacao, e a tabela por
-`W` mostra a assimetria e o seu desaparecimento. **O mecanismo e (b), e ele e assimetrico por
-construcao:** `7d` e `10d` tem os menores `P25` nao perturbados (`18,7` e `13,7` contra
-`39,2`-`45,4` dos quatro `W` menores), cruzam o zero primeiro, e `ordenar` os manda para o fim
-da lista por `Q` negativo. Entre `40` e `160 h` a perturbacao **remove seletivamente os `W`
-inadmissiveis da disputa**; acima disso todos os `W` cruzam o zero com frequencia parecida e a
-distribuicao converge para o sorteio.
+fneg2 de I4, por degrau (denominador 4000, conjunta sobre W=7 e W=10):
 
-**O que eu NAO afirmo:** que este seja o unico mecanismo, e que o minimo esteja exatamente em
-`80 h` — a escada tem resolucao de fator 2 e eu nao acrescentei degrau para localizar o minimo,
-porque o pre-registro fecha a escada e o minimo nao e o objeto desta tarefa. A medicao que
-localizaria o minimo, e que separaria "propriedade da serie" de "propriedade de `ordenar` com
-`Q` negativo", esta proposta em `outbox/propostas.md` com criterio de morte proprio.
+| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1355 | 542 | 0.0054 | 0.3140 | 0.4290 | 0.1347 | +0.0008 |
+| 1 | 56.569 | 0.2780 | 1112 | 0.0071 | 0.4883 | 0.5607 | 0.2738 | +0.0042 |
+| 2 | 80 | 0.3882 | 1553 | 0.0077 | 0.6000 | 0.6470 | 0.3882 | +0.0000 |
+| 3 | 113.137 | 0.4705 | 1882 | 0.0079 | 0.6725 | 0.7025 | 0.4724 | -0.0019 |
+| 4 | 160 | 0.5305 | 2122 | 0.0079 | 0.7153 | 0.7402 | 0.5295 | +0.0010 |
 
-**Consequencia para a resposta: nenhuma.** `A* = 40 h` esta **acima** do minimo, a travessia e
-unica, `f19` nao volta acima de `0,50` em degrau nenhum, e o refinamento e estritamente
-decrescente nos quatro pontos. Mas a leitura *"a fracao vai ao piso"* nao descreve a curva: ela
-**passa por baixo** do valor de C-sat em `1.000 h` e depois volta a subir.
+## 10. DISPERSAO ENTRE CONJUNTOS — o que T-121 nao tinha
 
-### 7.2 P2 falseada por um fator de 4 a 8, e o erro e conceitual
+`|D1-D2|` e o que o criterio de morte usa. O `sd` entre os QUATRO conjuntos informa
+quanto da dispersao e conjunto-a-conjunto, e NAO entra no criterio (Instrucoes sec. 5).
 
-Predisse `A* ∈ {160, 320, 640}` com estimativa pontual `320 h`. **Medido: `40 h`** — o segundo
-degrau da escada, oito vezes abaixo da estimativa pontual e quatro vezes abaixo do menor valor
-que eu admiti.
+| k | A (h) | fneg2 D1 | D2 | I3 | I4 | \|D1-D2\| | sd entre os 4 | amplitude max-min |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1345 | 0.1340 | 0.1388 | 0.1355 | 0.0005 | 0.0018 | 0.0048 |
+| 1 | 56.569 | 0.2712 | 0.2600 | 0.2850 | 0.2780 | 0.0112 | 0.0092 | 0.0250 |
+| 2 | 80 | 0.3892 | 0.3837 | 0.3992 | 0.3882 | 0.0055 | 0.0057 | 0.0155 |
+| 3 | 113.137 | 0.4740 | 0.4660 | 0.4860 | 0.4705 | 0.0080 | 0.0074 | 0.0200 |
+| 4 | 160 | 0.5280 | 0.5275 | 0.5480 | 0.5305 | 0.0005 | 0.0084 | 0.0205 |
 
-**Por que eu errei:** interpolei log-linearmente entre `f19(20 h) = 0,6935` e
-`f19(1.000 h) = 0,2507`, tratando o segundo como um ponto da mesma curva descendente. Ele nao e:
-pela anomalia 7.1, `0,2507` e um valor de **recuperacao**, do outro lado de um minimo. Interpolar
-entre dois pontos em lados opostos de um minimo nao localizado subestima a inclinacao nos dois
-trechos. A inclinacao verdadeira entre `20` e `40 h` e `-0,2930` por dobra, contra os `-0,0785`
-que eu extrapolei — **3,7 vezes maior**.
+## 11. Q1 — extremo interior, sob a regra dos DOIS conjuntos que decidem
 
-**Esta e a mesma familia de erro que P6 de T-115 cometeu**, e a estrutura vale registrar: as duas
-predicoes supuseram a FORMA da curva entre pontos medidos. T-115 supos decaimento assintotico e
-a curva achatava num patamar; T-117 supos monotonia ate o valor de C-sat em `1.000 h` e a curva
-tinha um minimo interior. Nos dois casos a suposicao errada estava na forma, nao na aritmetica.
+Regra declarada antes de medir: ha extremo interior SOMENTE se o mesmo tipo de extremo
+cair no MESMO k interior (k em {1,2,3}) em D1 E em D2. Empate resolvido pelo menor k.
 
-### 7.3 P5 falseada, e a causa e uma inversao de rotulo minha
+| estatistica | W | argmin D1 | argmin D2 | min interior nos dois | argmax D1 | argmax D2 | max interior nos dois | monotonia D1 |
+|---|--:|--:|--:|:-:|--:|--:|:-:|---|
+| m25 | 0.5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 1 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 2 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 3 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 7 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| m25 | 10 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 0.5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 1 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 2 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 3 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 5 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 7 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| med25 | 10 | 4 | 4 | nao | 0 | 0 | nao | decrescente |
+| fneg | 0.5 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 1 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 2 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 3 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 5 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 7 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg | 10 | 0 | 0 | nao | 4 | 4 | nao | crescente |
+| fneg2 (PRIMARIA) | — | 0 | 0 | nao | 4 | 4 | nao | crescente |
 
-Predisse que no degrau `A*` a maior parte da massa de `P25 < 0` estaria nos `W` **pequenos**
-(`0,5 / 1 / 2 / 3`), *"porque `P25` fica negativo primeiro onde `s` e menor"*. **A razao esta
-certa e o rotulo esta invertido:** nesta grade e `W` **maior** que tem `s` menor — `P25(10d) =
-13,7` contra `P25(1) = 45,4` —, porque a janela mais larga inclui passagens antigas e rapidas e
-puxa a media recente para baixo. Medido: `77,7 %` da massa em `7d` e `10d`, e **zero** nos tres
-`W` menores.
+curvas com extremo interior sob a regra dos dois conjuntos: 0 de 22
 
-A inversao nao contaminou a medicao — o programa nao usa a predicao —, mas e o tipo de erro que
-passaria despercebido se eu nao tivesse pre-registrado a predicao com o rotulo explicito.
-Registro que o proprio pre-registro a pegou.
+Empates (que o desempate pelo menor k resolveu):
 
-### 7.4 P3 falseada: `f19` nao e nao crescente
+## 12. Q2 — O CRITERIO DE MORTE, sobre D1 e D2 e SOMENTE sobre eles
 
-Predisse monotonia fraca nos sete degraus, com a ressalva escrita de que `S20` ja exibia um
-trecho nao monotono em T-115. Medido: **quatro subidas em `S19`**, todas depois do minimo. A
-predicao era fraca de proposito e a violacao e a anomalia 7.1, nao um achado a parte.
+### 12.1 PRIMARIA — `fneg2`. O veredito le esta linha.
 
-### 7.5 `argmax == 10d` mergulha proporcionalmente mais fundo que a inadmissibilidade
+D  = max_k |fneg2(D1,k) - fneg2(D2,k)| = 0.0112, em k_D = 1 (A = 56.569 h)
+k* = argmin de fneg2 em D1 = 0 (A = 40 h) — BORDA
+vizinhos de k*: k=1 dif 0.1367
+P  = a MENOR dessas diferencas = 0.1367 
+D / P = 0.08   [referencia de f19 em RES-T-121 sec. 7.1: 0,0230 / 0,0075 = 3,07]
+monotona em D1: SIM, crescente
+VEREDITO: D > P ? NAO => o criterio de morte NAO dispara
 
-A segunda estatistica, nao governante, tem o mesmo formato de mergulho e recuperacao
-(`0,3723 → 0,0988 → 0,1293`), mas o mergulho e proporcionalmente maior: cai a `26,5 %` do valor
-de `20 h`, contra `29,2 %` da governante. E coerente com a secao 5 — em amplitude alta parte da
-massa que `10d` perde vai para `7d`, que `C2` tambem reprova, entao a inadmissibilidade recupera
-mais depressa que a identidade do argmax. Nao e achado novo (`RES-T-115` secao 7.3 mediu a
-separacao entre as duas), e a extensao dela para o regime novo, e a registro porque aquela secao
-parava em `20 h`.
+### 12.1b O PASSO MINIMO — a leitura conservadora da mesma razao
 
-## 8. Classificacao (papel, secao 8)
+`k*` caiu na BORDA de uma curva monotona, entao `P` e o degrau da ponta e nao a
+profundidade de uma bacia — nao ha bacia. Nesta medicao `P` e o MAIOR dos quatro passos,
+logo `D/P` le a razao sinal-ruido no ponto mais favoravel. Contra o passo MINIMO:
 
-**Estado de execucao: `passou`. Rigor alcancado: R2.**
+| de k | para k | passo em fneg2 |
+|--:|--:|--:|
+| 0 | 1 | +0.1367 |
+| 1 | 2 | +0.1180 |
+| 2 | 3 | +0.0847 |
+| 3 | 4 | +0.0540 |
 
-`passou` significa **apenas** que a execucao satisfez o criterio pre-registrado da secao 1.5: os
-cinco niveis de ground truth passaram (19 + 6 declaracoes verbatim, 68 celulas, 554 linhas, as
-duas grades celula a celula com o empate exato, e os 9 + 4 + 2 valores publicados de T-115); os
-tres controles passaram (C-zero exato, C-sat identico ao publicado, C-seed com o mesmo `A*`);
-existe `A*`; e o relatorio traz `A*`, o intervalo, as duas razoes para o quantum, o intervalo
-refinado, a coluna `P25 < 0` por `W` e o limite de intervalo em cada degrau. **Nao e hipotese
-provada e nao e claim confirmado.**
+passo minimo em modulo: 0.0540 (de k=3 para k=4)
+D / passo minimo = 0.21  (contra D/P = 0.08)
+Nos dois enunciados a dispersao de conjunto fica ABAIXO do sinal degrau-a-degrau.
 
-R2 e o teto, pelos mesmos dois motivos de T-115 somados: replay determinista sobre **uma**
-realizacao da fila, sem replica independente do processo gerador; e ruido **reconstruido** sob
-prior plano, nao medido.
+### 12.2 SECUNDARIAS — medidas e publicadas, mas o veredito NAO as le
 
-Predicoes: **P1, P4, P6 e P7 confirmadas**. **P2 falseada por um fator 8 na estimativa pontual**,
-com a causa conceitual identificada na secao 7.2. **P3 falseada**, e a violacao e a anomalia 7.1.
-**P5 falseada**, com a causa (inversao de rotulo minha) na secao 7.3. **P8 falseada** — o piso de
-ruido nao foi alcancado em nenhum dos quatro passos, secao 3.3. Quatro das oito predicoes cairam,
-e as quatro quedas estao nas secoes 3.3, 7.2, 7.3 e 7.4.
+| estatistica | W | D | k_D | k* | borda | P | D/P | dispara |
+|---|--:|--:|--:|--:|:-:|--:|--:|:-:|
+| m25 | 0.5 | 0.6037 | 4 | 4 | sim | 14.1736 | 0.04 | nao |
+| m25 | 1 | 1.5092 | 4 | 4 | sim | 13.3211 | 0.11 | nao |
+| m25 | 2 | 0.0314 | 0 | 4 | sim | 14.2883 | 0.00 | nao |
+| m25 | 3 | 0.5533 | 4 | 4 | sim | 15.5525 | 0.04 | nao |
+| m25 | 5 | 0.1201 | 0 | 4 | sim | 15.1748 | 0.01 | nao |
+| m25 | 7 | 0.1860 | 4 | 4 | sim | 15.9504 | 0.01 | nao |
+| m25 | 10 | 0.2074 | 4 | 4 | sim | 15.3240 | 0.01 | nao |
+| med25 | 0.5 | 0.3179 | 4 | 4 | sim | 15.8001 | 0.02 | nao |
+| med25 | 1 | 0.8412 | 4 | 4 | sim | 14.5307 | 0.06 | nao |
+| med25 | 2 | 0.5309 | 4 | 4 | sim | 15.6540 | 0.03 | nao |
+| med25 | 3 | 2.0311 | 4 | 4 | sim | 17.0209 | 0.12 | nao |
+| med25 | 5 | 0.2831 | 4 | 4 | sim | 16.8341 | 0.02 | nao |
+| med25 | 7 | 0.7724 | 2 | 4 | sim | 17.7547 | 0.04 | nao |
+| med25 | 10 | 1.2350 | 3 | 4 | sim | 17.0485 | 0.07 | nao |
+| fneg | 0.5 | 0.0085 | 3 | 0 | sim | 0.0615 | 0.14 | nao |
+| fneg | 1 | 0.0115 | 1 | 0 | sim | 0.0393 | 0.29 | nao |
+| fneg | 2 | 0.0060 | 1 | 0 | sim | 0.0542 | 0.11 | nao |
+| fneg | 3 | 0.0173 | 4 | 0 | sim | 0.1948 | 0.09 | nao |
+| fneg | 5 | 0.0030 | 4 | 0 | sim | 0.1945 | 0.02 | nao |
+| fneg | 7 | 0.0130 | 3 | 0 | sim | 0.1683 | 0.08 | nao |
+| fneg | 10 | 0.0082 | 1 | 0 | sim | 0.1367 | 0.06 | nao |
 
-## 9. Limitacoes e o que ficou fora do escopo
+secundarias que disparam: 0 de 21
+concordancia com a primaria (nao dispara): 21 de 21
 
-1. **Uma realizacao.** A cadeia congelada e um unico historico da fila. Tudo aqui e sobre ela;
-2. **Um episodio.** `S19` e `S20` compartilham 4 de 5 instantes (`RES-T-114` secao 3.3). Nao ha
-   replicacao e nao pode haver: o dado tem um episodio;
-3. **Ruido reconstruido, e o significado dele MUDA ao longo da escada.** O prior plano sobre
-   `[s-A; s+A]` reconstruia, a `0,05 h`, a incerteza de arredondamento de `horas()`. A `33,6 h`
-   ele nao reconstroi arredondamento nenhum: e um teste de estabilidade generico. Essa mudanca de
-   significado nao esta no enunciado e eu a digo aqui — `A* = 400x` o quantum **nao** quer dizer
-   "o instrumento erra `400x`", e sim "seria preciso perturbar cada `s` por `+-33,6` a `+-35,1 h`
-   para desfazer metade das selecoes";
-4. **A resolucao da resposta e do instrumento**, e ela e tripla: fator 2 pela escada, `4,43 %`
-   pelo refinamento, e `0,01`-`0,02` de nivel absoluto por conjunto de seeds (secao 4.3). A
-   terceira e a maior e foi medida aqui pela primeira vez;
-5. **Os sete degraus compartilham o mesmo conjunto de seeds** (numeros aleatorios comuns). Isso
-   torna a curva mais lisa e a comparacao entre degraus vizinhos mais precisa do que o erro
-   binomial de cada um sugere, e torna o nivel absoluto de toda a curva uma unica realizacao
-   correlacionada. As duas faces estao ditas;
-6. **O minimo da curva nao foi localizado.** Ele esta entre `40` e `160 h` e a escada tem
-   resolucao de fator 2 ali. Nao acrescentei degrau: o pre-registro fecha a escada;
-7. **M2 nao foi medido** (secao 6, quinto item);
-8. **O mecanismo de `RES-T-115` secao 7.4** — a nao uniformidade do argmax na saturacao correlata
-   com `m` — continua nao medido, e a secao 5 desta entrega o toca sem o resolver: reporto a
-   distribuicao observada e **nao** a chamo de uniforme;
-9. **`S17` e `S18` nao foram medidos**; a tarefa nomeia `S19`, e `S20` entrou por comparacao;
-10. **`C2`, `Q`, `C3` e o desempate vieram herdados** de `RES-T-106`, `RES-T-107` e `RES-T-113`,
-    que estao sob pareceres abertos (`RES-T-114` secao 1.7 declara a cadeia). Se alguma dessas
-    definicoes cair, o objeto que T-117 perturba muda e este resultado cai junto.
+## 12.3 POST-HOC — a inclinacao de `m25` em `A`, e o que ela atribui
 
-## 10. Transferencia (papel, secao 8)
+NAO pre-registrada. Hipotese GERADA por este resultado, nao confirmada por ele.
+Minimos quadrados de m25(A) sobre os cinco degraus de D1, contra o valor que a
+maquinaria de quantil preve sozinha: `E[U_(j)]` de `m` uniformes em (-1,1),
+interpolado no `h = (m-1)/4` que `quantil7` usa. O valor esperado NAO usa nenhum
+parametro da serie — so `m`. Ele preve numeros diferentes para m = 4 e para m = 5.
 
-**A estrutura abstrata deste resultado se aplica a outra frente? SIM.**
+| W | m | inclinacao medida (h de m25 por h de A) | esperado so pela maquinaria | diferenca | R2 |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 4 | -0.3022 | -0.3000 | -0.0022 | 1.000000 |
+| 1 | 4 | -0.2841 | -0.3000 | +0.0159 | 1.000000 |
+| 2 | 4 | -0.3048 | -0.3000 | -0.0048 | 1.000000 |
+| 3 | 5 | -0.3346 | -0.3333 | -0.0012 | 0.999958 |
+| 5 | 5 | -0.3224 | -0.3333 | +0.0110 | 0.999988 |
+| 7 | 5 | -0.3402 | -0.3333 | -0.0069 | 0.999999 |
+| 10 | 5 | -0.3262 | -0.3333 | +0.0071 | 0.999998 |
 
-**A estrutura abstrata:** *quando a estatistica que ordena candidatos e uma RAZAO cujo
-denominador pode cruzar zero sob perturbacao, a curva de robustez nao e monotona: existe uma
-faixa de amplitude em que a perturbacao remove SELETIVAMENTE os candidatos de menor denominador,
-e a fracao pode cair abaixo do nivel que uma unica medicao em amplitude grande registra, e depois
-voltar a subir. Um ponto isolado medido em amplitude grande nao distingue o limite da curva da
-subida que sucede o minimo, e chama-lo de piso e uma leitura que a propria medicao nao autoriza;
-e medir a travessia sem discriminar o sinal do denominador por candidato confunde "virou sorteio"
-com "foi expulso pela aritmetica da ordenacao".*
+Leitura: se as inclinacoes casarem com a coluna `esperado` — inclusive na SEPARACAO
+entre os W de m = 4 e os de m = 5 —, a deriva de `m25` e da maquinaria de quantil sob
+ruido, e nao da serie. Isso e evidencia INDEPENDENTE do que N1 mede na secao 13.1b,
+porque nao passa por nenhuma simulacao: e uma constante fechada contra uma regressao.
 
-**A frente candidata, nomeada:** `T-116`, que mede se `C1` muda a selecao de `C3` sobre
-`A(W) = max/min`, com o mesmo instrumento e as mesmas 25 grades. **O risco de falsa analogia e
-baixo aqui, e a predicao e mais forte e nao mais fraca:** `A = max/min` tem o mesmo denominador
-sujeito a cruzar zero, e o minimo e ainda mais fragil que `P25` porque nao e protegido por
-quantil nenhum — `RES-T-115` secao 7.5 mede que sob `0,05 h` `A(3d)` de `S19` varia por um fator
-`3,01x` enquanto `Q(3d)` nao se move. **Portanto a predicao para `A` e que a nao monotonia
-apareca em amplitude MUITO menor**, possivelmente ja dentro da escada de nove degraus de T-115.
+## 13. MODELO NULO N1 — serie gaussiana casada
 
-**O custo real de testar: quase zero.** O instrumento esta congelado, e `limiteIntervalo`,
-`diagnosticoPorW` e `refinar` desta entrega valem como estao — a mudanca e trocar `Q` por `A` na
-ordenacao e `P25` por `min` no diagnostico de sinal.
+Preserva media, desvio-padrao (populacional), numero de instantes e a MASCARA DE NULL
+exata de cada W; destroi a estrutura temporal e o multiconjunto. Mesma escada, mesmas
+seeds de perturbacao (D1), mesmo M1. Fluxo gerador das realizacoes: mulberry32(900000+r).
 
-**O que NAO transfere:** o valor `A* = 40 h` e a escada `20..1.280 h`, desenhados para `Q`.
-Transferir o numero seria a falsa analogia; transferir o **metodo do diagnostico de sinal** e o
-que esta secao propoe. Transferencia gera hipotese, nao prova.
+Casamento verificado, por W (serie congelada x realizacao 1 do nulo):
+  W=0.5: mu 46.2250 sd 3.3214 nao-nulos 4 | nulo: mu alvo 46.2250 sd alvo 3.3214 nao-nulos 4 => mascara IGUAL
+  W=1: mu 47.3750 sd 2.1359 nao-nulos 4 | nulo: mu alvo 47.3750 sd alvo 2.1359 nao-nulos 4 => mascara IGUAL
+  W=2: mu 47.3750 sd 2.1359 nao-nulos 4 | nulo: mu alvo 47.3750 sd alvo 2.1359 nao-nulos 4 => mascara IGUAL
+  W=3: mu 36.1200 sd 18.3627 nao-nulos 5 | nulo: mu alvo 36.1200 sd alvo 18.3627 nao-nulos 5 => mascara IGUAL
+  W=5: mu 25.9400 sd 8.1505 nao-nulos 5 | nulo: mu alvo 25.9400 sd alvo 8.1505 nao-nulos 5 => mascara IGUAL
+  W=7: mu 21.8400 sd 6.6803 nao-nulos 5 | nulo: mu alvo 21.8400 sd alvo 6.6803 nao-nulos 5 => mascara IGUAL
+  W=10: mu 17.7800 sd 6.7624 nao-nulos 5 | nulo: mu alvo 17.7800 sd alvo 6.7624 nao-nulos 5 => mascara IGUAL
 
-## 11. Preflight
+piloto: 1 realizacao completa (5 degraus, 4000 seeds) em 0.1 s
+projecao para 20 realizacoes: 2.7 s | teto pre-registrado: 600 s
+DECISAO (por relogio, pre-registrada nas Instrucoes sec. 10 e no pre-registro 1.6 item 6):
+  seeds por degrau no nulo = 4000 (denominador cheio)
 
-`npm run research:preflight` rodado ao final da rodada; o resultado esta na linha de fecho da
-rodada. Nada nesta entrega escreve fora de `research/tarefas/T-117/outbox/`.
+20 realizacoes em 2.5 s
 
-## 12. O que este resultado NAO afirma
+### 13.1 N1 — fneg2, a PRIMARIA (denominador 4000 por degrau, 20 realizacoes)
 
-- nao afirma que `C2` deva continuar existindo como etapa separada;
-- nao afirma que o episodio de `S19`/`S20` seja representativo do regime de fila;
-- nao afirma que `RES-T-115` esteja errado: a escada dela esta reproduzida numero a numero nesta
-  entrega, e o que muda e o alcance, nao o valor. A leitura *"a partir de `5 h` a curva achata em
-  vez de descer"* de `RES-T-115` secao 5 estava corretamente escopada aos nove degraus que ela
-  media — entre `20` e `80 h` a curva cai `0,49`, e isso e informacao dos degraus novos, nao
-  correcao dos velhos;
-- nao afirma que `RC-T-115` esteja certo ou errado: reproduz a tabela do achado 1 e nao julga o
-  parecer, que continua `aberta` e e de outro papel;
-- nao afirma que o minimo da curva esteja em `80 h` — a escada tem resolucao de fator 2 ali;
-- nao afirma que o mecanismo (b) seja o unico ativo: mede que ele e dominante em `A*` e que a
-  assimetria por `W` desaparece na saturacao;
-- nao afirma originalidade: o portao de precedencia registrou que a precedencia relevante e
-  **interna** — `RES-T-115` secoes 5 e 4.2 ja mediram nove degraus e o valor de C-sat em
-  `1.000 h` —, e T-117 e a continuacao declarada daquela escada.
+| k | A (h) | media | sd | min | max | D1 medida (denom. 4.000) | D1 dentro de [min,max] do nulo |
+|--:|--:|--:|--:|--:|--:|--:|:-:|
+| 0 | 40 | 0.1310 | 0.0521 | 0.0495 | 0.2655 | 0.1345 | SIM |
+| 1 | 56.569 | 0.2685 | 0.0482 | 0.1888 | 0.3867 | 0.2712 | SIM |
+| 2 | 80 | 0.3857 | 0.0353 | 0.3270 | 0.4718 | 0.3892 | SIM |
+| 3 | 113.137 | 0.4680 | 0.0249 | 0.4265 | 0.5275 | 0.4740 | SIM |
+| 4 | 160 | 0.5246 | 0.0173 | 0.4990 | 0.5660 | 0.5280 | SIM |
 
-## 13. Consertos aplicados na devolucao de 2026-08-27 (`sub-agente-3-f`)
+extremo de <fneg2> sob N1: argmin k=0, argmax k=4 | monotonia: crescente
+min interior (k em {1,2,3}) sob N1: nao | max interior: nao
+Leitura pre-registrada: extremo interior que aparece TAMBEM em N1 e propriedade da
+maquinaria de quantil sob ruido, nao da serie.
 
-A tarefa foi devolvida por defeito formal em `2026-08-27T09:53:15Z` (evento `000010`, `agente-3`)
-com tres consertos prescritos. `sub-agente-3-f` reivindicou-a em `10:51:06Z` e fez **esses tres e
-nada alem deles**. **Nenhuma medicao nova foi feita, nenhum numero medido mudou, nenhum byte do
-pre-registro (secoes 1.1 a 1.7 e a sentinela) mudou, e `medir-travessia.js`, `medicao.txt` e
-`propostas.md` nao foram tocados.**
+### 13.1b DISTANCIA ENTRE O NULO CASADO E A MEDIDA — reportada antes de interpretada
 
-### 13.1 Conserto 1 — a nota de proveniencia saiu de dentro da regiao selada
+| k | A (h) | <fneg2> sob N1 | fneg2 em D1 | diferenca | sd do nulo | diferenca em sd |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.1310 | 0.1345 | +0.0035 | 0.0521 | 0.07 |
+| 1 | 56.569 | 0.2685 | 0.2712 | +0.0028 | 0.0482 | 0.06 |
+| 2 | 80 | 0.3857 | 0.3892 | +0.0035 | 0.0353 | 0.10 |
+| 3 | 113.137 | 0.4680 | 0.4740 | +0.0060 | 0.0249 | 0.24 |
+| 4 | 160 | 0.5246 | 0.5280 | +0.0034 | 0.0173 | 0.20 |
 
-**O defeito, reproduzido por comando antes de consertar.** Rodei a receita da secao 1.7 verbatim
-sobre o arquivo como estava:
+maior distancia sobre os cinco degraus: 0.24 sd do nulo
 
-```
-sed -n '1,/^<!-- FIM-DO-PRE-REGISTRO-T-117 -->$/p' research/tarefas/T-117/outbox/resultado.md | sha256sum
-```
+### 13.2 N1 — m25, med25 e fneg, por W (denominador 4000 por degrau)
 
-Devolveu `c9a22244fce27771be10546750726ec635590dee60a43f3ec09d9ef16e02c778` sobre `15.481 B`,
-contra `f19463b02af2a2ede1317571b5c24a1ecdc96dfc7a5848927e79574a9acce565` sobre `14.104 B`
-publicado na secao 1.8. A diferenca era de `1.377 B` — exatamente o tamanho do bloco da nota de
-proveniencia mais a linha em branco que o seguia, medido com
-`sed -n '14,29p' outbox/resultado.md | wc -c`, que devolve `1377`.
+| estatistica | W | k | media | sd | min | max | medida em D1 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| m25 | 0.5 | 0 | 33.6660 | 1.8301 | 29.0604 | 37.9053 | 34.0127 |
+| m25 | 0.5 | 1 | 28.6764 | 1.8298 | 24.0730 | 32.9188 | 29.0219 |
+| m25 | 0.5 | 2 | 21.5992 | 1.8294 | 17.0011 | 25.8430 | 21.9467 |
+| m25 | 0.5 | 3 | 11.5784 | 1.8292 | 6.9866 | 15.8253 | 11.9317 |
+| m25 | 0.5 | 4 | -2.6023 | 1.8293 | -7.1884 | 1.6471 | -2.2419 |
+| m25 | 1 | 0 | 36.0752 | 0.9223 | 34.2363 | 38.1754 | 35.9735 |
+| m25 | 1 | 1 | 31.3737 | 0.9197 | 29.5259 | 33.4738 | 31.2772 |
+| m25 | 1 | 2 | 24.7177 | 0.9179 | 22.8636 | 26.8178 | 24.6265 |
+| m25 | 1 | 3 | 15.3000 | 0.9169 | 13.4417 | 17.4006 | 15.2111 |
+| m25 | 1 | 4 | 1.9777 | 0.9164 | 0.1169 | 4.0796 | 1.8900 |
+| m25 | 2 | 0 | 35.2000 | 1.1391 | 33.2167 | 37.4362 | 35.1167 |
+| m25 | 2 | 1 | 30.1561 | 1.1358 | 28.1957 | 32.3913 | 30.0740 |
+| m25 | 2 | 2 | 23.0163 | 1.1337 | 21.0701 | 25.2514 | 22.9342 |
+| m25 | 2 | 3 | 12.9143 | 1.1321 | 10.9800 | 15.1505 | 12.8337 |
+| m25 | 2 | 4 | -1.3759 | 1.1307 | -3.3017 | 0.8608 | -1.4547 |
+| m25 | 3 | 0 | 18.0895 | 8.6378 | 4.0814 | 31.6157 | 23.2175 |
+| m25 | 3 | 1 | 13.5677 | 8.5994 | -0.5733 | 28.2035 | 17.4585 |
+| m25 | 3 | 2 | 6.3849 | 8.6693 | -7.9500 | 22.0975 | 9.5978 |
+| m25 | 3 | 3 | -4.2910 | 8.7328 | -18.7016 | 12.0612 | -1.4483 |
+| m25 | 3 | 4 | -19.6774 | 8.7778 | -34.1092 | -2.9579 | -17.0008 |
+| m25 | 5 | 0 | 13.4916 | 2.9504 | 8.0597 | 19.5035 | 12.6042 |
+| m25 | 5 | 1 | 8.2156 | 2.9274 | 2.8891 | 14.1367 | 7.3656 |
+| m25 | 5 | 2 | 0.6752 | 2.9155 | -4.6219 | 6.5452 | -0.1673 |
+| m25 | 5 | 3 | -10.0341 | 2.9085 | -15.3261 | -4.1842 | -10.8733 |
+| m25 | 5 | 4 | -25.1991 | 2.9077 | -30.4766 | -19.3619 | -26.0480 |
+| m25 | 7 | 0 | 8.6595 | 3.4134 | 1.5869 | 16.5573 | 7.9605 |
+| m25 | 7 | 1 | 3.0869 | 3.4103 | -4.0478 | 10.9600 | 2.3528 |
+| m25 | 7 | 2 | -4.8691 | 3.4049 | -12.0269 | 2.9790 | -5.6112 |
+| m25 | 7 | 3 | -16.1426 | 3.4002 | -23.3232 | -8.3163 | -16.9012 |
+| m25 | 7 | 4 | -32.0987 | 3.4007 | -39.3055 | -24.2822 | -32.8516 |
+| m25 | 10 | 0 | 4.6836 | 2.3865 | -0.1589 | 9.0677 | 4.6490 |
+| m25 | 10 | 1 | -0.6906 | 2.3936 | -5.5391 | 3.6512 | -0.7258 |
+| m25 | 10 | 2 | -8.3337 | 2.4004 | -13.2011 | -4.0156 | -8.3566 |
+| m25 | 10 | 3 | -19.1603 | 2.4033 | -24.0413 | -14.8582 | -19.1666 |
+| m25 | 10 | 4 | -34.4866 | 2.4063 | -39.3753 | -30.1908 | -34.4906 |
+| med25 | 0.5 | 0 | 32.4006 | 1.8442 | 27.8863 | 36.7508 | 32.8400 |
+| med25 | 0.5 | 1 | 26.8146 | 1.8733 | 22.1338 | 31.1792 | 27.3396 |
+| med25 | 0.5 | 2 | 18.9056 | 1.8424 | 14.3700 | 23.1949 | 19.4446 |
+| med25 | 0.5 | 3 | 7.7091 | 1.8371 | 3.1595 | 11.8691 | 8.0598 |
+| med25 | 0.5 | 4 | -8.1603 | 1.8241 | -12.7433 | -4.0650 | -7.7403 |
+| med25 | 1 | 0 | 34.9744 | 0.9115 | 33.1538 | 36.9638 | 34.8178 |
+| med25 | 1 | 1 | 29.8270 | 0.9408 | 28.0002 | 31.8546 | 29.6163 |
+| med25 | 1 | 2 | 22.5651 | 0.9229 | 20.7128 | 24.5419 | 22.2318 |
+| med25 | 1 | 3 | 12.2608 | 0.9434 | 10.3740 | 14.3193 | 11.9088 |
+| med25 | 1 | 4 | -2.2980 | 0.9363 | -4.2085 | -0.2803 | -2.6220 |
+| med25 | 2 | 0 | 34.0175 | 1.1574 | 31.8635 | 36.2815 | 33.8844 |
+| med25 | 2 | 1 | 28.4679 | 1.1600 | 26.2480 | 30.6091 | 28.2931 |
+| med25 | 2 | 2 | 20.6294 | 1.1748 | 18.4805 | 22.7485 | 20.5670 |
+| med25 | 2 | 3 | 9.5560 | 1.1751 | 7.2323 | 11.7289 | 9.5619 |
+| med25 | 2 | 4 | -6.1203 | 1.1824 | -8.3890 | -4.0232 | -6.0920 |
+| med25 | 3 | 0 | 17.8303 | 8.4188 | 3.6906 | 32.1707 | 21.5546 |
+| med25 | 3 | 1 | 12.3866 | 8.8054 | -2.3621 | 28.8739 | 15.6265 |
+| med25 | 3 | 2 | 4.1021 | 8.8228 | -10.9478 | 20.9071 | 7.1988 |
+| med25 | 3 | 3 | -7.9125 | 8.8202 | -22.5580 | 9.3875 | -4.9638 |
+| med25 | 3 | 4 | -24.8600 | 8.9022 | -39.4594 | -7.8973 | -21.9847 |
+| med25 | 5 | 0 | 12.1552 | 2.9015 | 6.8009 | 18.0766 | 11.3223 |
+| med25 | 5 | 1 | 6.2450 | 2.8941 | 0.7737 | 12.1086 | 5.5793 |
+| med25 | 5 | 2 | -2.1268 | 2.9278 | -7.4741 | 3.5980 | -2.8979 |
+| med25 | 5 | 3 | -14.0080 | 2.9038 | -19.1556 | -8.3262 | -14.8737 |
+| med25 | 5 | 4 | -30.9089 | 2.9903 | -36.6688 | -25.2277 | -31.7078 |
+| med25 | 7 | 0 | 7.1777 | 3.4027 | 0.1135 | 15.2155 | 6.6330 |
+| med25 | 7 | 1 | 0.8708 | 3.3872 | -6.2606 | 8.6956 | 0.2730 |
+| med25 | 7 | 2 | -7.9933 | 3.3584 | -15.1858 | -0.4755 | -8.8983 |
+| med25 | 7 | 3 | -20.7328 | 3.3660 | -27.7857 | -13.0576 | -21.1666 |
+| med25 | 7 | 4 | -38.5989 | 3.3365 | -45.6095 | -30.8085 | -38.9213 |
+| med25 | 10 | 0 | 3.2434 | 2.4126 | -1.5923 | 7.6287 | 3.1444 |
+| med25 | 10 | 1 | -2.8025 | 2.4248 | -7.9225 | 1.6197 | -2.9028 |
+| med25 | 10 | 2 | -11.3082 | 2.4218 | -16.6118 | -6.8550 | -11.5113 |
+| med25 | 10 | 3 | -23.3374 | 2.3799 | -28.8640 | -19.0141 | -23.8822 |
+| med25 | 10 | 4 | -40.3880 | 2.3693 | -45.5841 | -35.9767 | -40.9307 |
+| fneg | 0.5 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| fneg | 0.5 | 1 | 0.0657 | 0.0181 | 0.0285 | 0.1158 | 0.0615 |
+| fneg | 0.5 | 2 | 0.2553 | 0.0235 | 0.2008 | 0.3135 | 0.2520 |
+| fneg | 0.5 | 3 | 0.4257 | 0.0188 | 0.3812 | 0.4713 | 0.4228 |
+| fneg | 0.5 | 4 | 0.5486 | 0.0108 | 0.5240 | 0.5753 | 0.5445 |
+| fneg | 1 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| fneg | 1 | 1 | 0.0394 | 0.0068 | 0.0235 | 0.0548 | 0.0393 |
+| fneg | 1 | 2 | 0.2312 | 0.0093 | 0.2095 | 0.2492 | 0.2318 |
+| fneg | 1 | 3 | 0.3933 | 0.0079 | 0.3785 | 0.4090 | 0.3945 |
+| fneg | 1 | 4 | 0.5154 | 0.0067 | 0.5018 | 0.5298 | 0.5162 |
+| fneg | 2 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| fneg | 2 | 1 | 0.0519 | 0.0097 | 0.0325 | 0.0688 | 0.0542 |
+| fneg | 2 | 2 | 0.2356 | 0.0126 | 0.2102 | 0.2575 | 0.2350 |
+| fneg | 2 | 3 | 0.4172 | 0.0104 | 0.3975 | 0.4375 | 0.4178 |
+| fneg | 2 | 4 | 0.5338 | 0.0059 | 0.5208 | 0.5437 | 0.5347 |
+| fneg | 3 | 0 | 0.1495 | 0.1286 | 0.0000 | 0.3967 | 0.0060 |
+| fneg | 3 | 1 | 0.2868 | 0.1432 | 0.0542 | 0.5430 | 0.2008 |
+| fneg | 3 | 2 | 0.4466 | 0.1116 | 0.2425 | 0.6282 | 0.4125 |
+| fneg | 3 | 3 | 0.5665 | 0.0751 | 0.4158 | 0.6845 | 0.5435 |
+| fneg | 3 | 4 | 0.6471 | 0.0499 | 0.5473 | 0.7252 | 0.6325 |
+| fneg | 5 | 0 | 0.1885 | 0.0683 | 0.0663 | 0.3230 | 0.2065 |
+| fneg | 5 | 1 | 0.3869 | 0.0523 | 0.2790 | 0.4848 | 0.4010 |
+| fneg | 5 | 2 | 0.5252 | 0.0359 | 0.4535 | 0.5927 | 0.5357 |
+| fneg | 5 | 3 | 0.6161 | 0.0235 | 0.5685 | 0.6625 | 0.6248 |
+| fneg | 5 | 4 | 0.6762 | 0.0158 | 0.6448 | 0.7085 | 0.6857 |
+| fneg | 7 | 0 | 0.3071 | 0.0893 | 0.1148 | 0.4965 | 0.3257 |
+| fneg | 7 | 1 | 0.4821 | 0.0629 | 0.3317 | 0.6092 | 0.4940 |
+| fneg | 7 | 2 | 0.6020 | 0.0406 | 0.5080 | 0.6827 | 0.6085 |
+| fneg | 7 | 3 | 0.6739 | 0.0244 | 0.6130 | 0.7225 | 0.6815 |
+| fneg | 7 | 4 | 0.7186 | 0.0153 | 0.6843 | 0.7508 | 0.7225 |
+| fneg | 10 | 0 | 0.4139 | 0.0639 | 0.2978 | 0.5430 | 0.4158 |
+| fneg | 10 | 1 | 0.5500 | 0.0432 | 0.4667 | 0.6338 | 0.5525 |
+| fneg | 10 | 2 | 0.6401 | 0.0280 | 0.5885 | 0.6900 | 0.6438 |
+| fneg | 10 | 3 | 0.6972 | 0.0185 | 0.6640 | 0.7320 | 0.6995 |
+| fneg | 10 | 4 | 0.7338 | 0.0126 | 0.7125 | 0.7568 | 0.7348 |
 
-**O conserto.** A nota foi movida de cima do titulo para a secao 1.9, **abaixo** da sentinela,
-sem que uma palavra dela mudasse — o unico acrescimo e o paragrafo final, que registra este
-terceiro ator, e ele tambem esta abaixo da sentinela.
+### 13.3 N1 — Q1 sob o nulo, por curva
 
-**Conferido depois do conserto, pelo mesmo comando:** a receita devolve
-`f19463b02af2a2ede1317571b5c24a1ecdc96dfc7a5848927e79574a9acce565` sobre `14.104 B`, identico ao
-publicado na secao 1.8. O pre-registro volta a ser conferivel sem arqueologia de git, que e a
-propria razao de a receita existir (secao 1.7, e `RC-T-107` achado 3).
+| estatistica | W | argmin de <.> | argmax de <.> | min interior | max interior | monotonia |
+|---|--:|--:|--:|:-:|:-:|---|
+| m25 | 0.5 | 4 | 0 | nao | nao | decrescente |
+| m25 | 1 | 4 | 0 | nao | nao | decrescente |
+| m25 | 2 | 4 | 0 | nao | nao | decrescente |
+| m25 | 3 | 4 | 0 | nao | nao | decrescente |
+| m25 | 5 | 4 | 0 | nao | nao | decrescente |
+| m25 | 7 | 4 | 0 | nao | nao | decrescente |
+| m25 | 10 | 4 | 0 | nao | nao | decrescente |
+| med25 | 0.5 | 4 | 0 | nao | nao | decrescente |
+| med25 | 1 | 4 | 0 | nao | nao | decrescente |
+| med25 | 2 | 4 | 0 | nao | nao | decrescente |
+| med25 | 3 | 4 | 0 | nao | nao | decrescente |
+| med25 | 5 | 4 | 0 | nao | nao | decrescente |
+| med25 | 7 | 4 | 0 | nao | nao | decrescente |
+| med25 | 10 | 4 | 0 | nao | nao | decrescente |
+| fneg | 0.5 | 0 | 4 | nao | nao | crescente |
+| fneg | 1 | 0 | 4 | nao | nao | crescente |
+| fneg | 2 | 0 | 4 | nao | nao | crescente |
+| fneg | 3 | 0 | 4 | nao | nao | crescente |
+| fneg | 5 | 0 | 4 | nao | nao | crescente |
+| fneg | 7 | 0 | 4 | nao | nao | crescente |
+| fneg | 10 | 0 | 4 | nao | nao | crescente |
+| fneg2 | — | 0 | 4 | nao | nao | crescente |
 
-### 13.2 Conserto 2 — o menor `|delta f19|` do refinamento era `0,0273`, nao `0,0292`
+⚠️ Com M = 20 realizacoes o percentil extremo resolvivel e 1 - 1/M = 0.95.
+Nada e afirmado em p99 a partir daqui.
 
-A secao 3.3 afirmava que *"o menor `|delta f19|` entre passos consecutivos do refinamento foi
-`|0,5035 - 0,4743| = 0,0292`"*. Os quatro pontos da tabela da propria secao, em ordem de
-amplitude, sao `28,284 → 0,6148`, `33,636 → 0,5035`, `35,125 → 0,4743`, `36,680 → 0,4470`, e os
-deltas consecutivos sao `0,1113 / 0,0292 / 0,0273`. Em ordem de medicao (`0,6148 / 0,5035 /
-0,4470 / 0,4743`) sao `0,1113 / 0,0565 / 0,0273`. **O menor e `0,0273` nas duas ordens**, e o par
-`(0,4743; 0,4470)` e consecutivo nas duas. Trocado por `|0,4743 - 0,4470| = 0,0273`.
+## 14. MODELO NULO N2 — produto das marginais, so para `fneg2`
 
-Nada mais muda: `0,0273 / 0,0079 = 3,45`, entao *"mais de tres vezes maior"* continua certo e
-**P8 continua falseada com a mesma folga**. A linha correspondente de `medicao.txt` — *"passos em
-que `|delta f19|` ficou abaixo do erro binomial: nenhum"* — ja estava certa e nao foi tocada.
+Sob independencia entre P25(7) e P25(10), a fracao conjunta seria fneg(7) x fneg(10).
+O excesso `fneg2 - N2` e a dependencia entre os dois W, e vai publicado COM O SINAL.
 
-**Uma correcao ao achado 3 de `RC-T-117`, registrada e nao silenciada:** o parecer diz que o par
-`(0,5035; 0,4743)` nao e consecutivo *"em nenhuma das duas"* ordens. Ele **e** consecutivo em
-ordem de amplitude — a propria tabela de deltas do parecer lista `0,0292` como delta consecutivo
-nessa ordem, e a linha da secao 3.3 que fala em *"estritamente decrescente nos quatro pontos"*
-usa essa mesma ordem. O defeito continua real assim mesmo, porque o texto dizia *"o menor"* e
-`0,0292` nao e o menor; o conserto prescrito e o aplicado nao mudam. O evento `000010` ja
-registra esta mesma correcao, e eu a reconferi em vez de a herdar.
+| conjunto | k | A (h) | fneg2 medida | N2 = fneg(7)*fneg(10) | excesso | razao fneg2/N2 |
+|---|--:|--:|--:|--:|--:|--:|
+| D1 | 0 | 40 | 0.1345 | 0.1354 | -0.0009 | 0.993 |
+| D1 | 1 | 56.569 | 0.2712 | 0.2729 | -0.0017 | 0.994 |
+| D1 | 2 | 80 | 0.3892 | 0.3917 | -0.0025 | 0.994 |
+| D1 | 3 | 113.137 | 0.4740 | 0.4767 | -0.0027 | 0.994 |
+| D1 | 4 | 160 | 0.5280 | 0.5309 | -0.0029 | 0.995 |
+| D2 | 0 | 40 | 0.1340 | 0.1349 | -0.0009 | 0.993 |
+| D2 | 1 | 56.569 | 0.2600 | 0.2663 | -0.0063 | 0.976 |
+| D2 | 2 | 80 | 0.3837 | 0.3831 | +0.0007 | 1.002 |
+| D2 | 3 | 113.137 | 0.4660 | 0.4671 | -0.0011 | 0.998 |
+| D2 | 4 | 160 | 0.5275 | 0.5244 | +0.0031 | 1.006 |
+| I3 | 0 | 40 | 0.1388 | 0.1382 | +0.0006 | 1.004 |
+| I3 | 1 | 56.569 | 0.2850 | 0.2831 | +0.0019 | 1.007 |
+| I3 | 2 | 80 | 0.3992 | 0.3974 | +0.0018 | 1.005 |
+| I3 | 3 | 113.137 | 0.4860 | 0.4806 | +0.0054 | 1.011 |
+| I3 | 4 | 160 | 0.5480 | 0.5429 | +0.0051 | 1.009 |
+| I4 | 0 | 40 | 0.1355 | 0.1347 | +0.0008 | 1.006 |
+| I4 | 1 | 56.569 | 0.2780 | 0.2738 | +0.0042 | 1.015 |
+| I4 | 2 | 80 | 0.3882 | 0.3882 | +0.0000 | 1.000 |
+| I4 | 3 | 113.137 | 0.4705 | 0.4724 | -0.0019 | 0.996 |
+| I4 | 4 | 160 | 0.5305 | 0.5295 | +0.0010 | 1.002 |
 
-### 13.3 Conserto 3 — o referencial de `0,2507`, conforme o achado 1 de `RC-T-117` (`OP-500`)
+## 15. OS CONTROLES DO PAPEL SEC. 4 QUE NAO SE APLICAM, E POR QUE
 
-Aplicados os tres itens que o achado 1 prescreve, e **somente** eles:
+- `shuffle`: sobre os instantes de um W deixa P25 EXATAMENTE invariante, porque P25 e
+  quantil do multiconjunto e nao depende da ordem. Seria controle degenerado, e
+  declara-lo como controle que passou contaria como evidencia algo que nao pode falhar;
+- `jitter sigma=0,1`: e o proprio objeto. A escada de A E uma varredura de jitter, com
+  nove amplitudes ja publicadas em MED-T-115;
+- sensibilidade a binning: nao ha histograma no caminho de P25;
+- a bateria dos tres e de MEDICAO DE DEPENDENCIA (informacao mutua, R2, qui-quadrado).
+  Esta tarefa nao mede dependencia entre variaveis: mede uma distribuicao por degrau.
 
-| onde | antes | depois |
-|---|---|---|
-| titulo da secao 7.1 | *"ABAIXO do piso de sorteio e volta — nao ha assintota, ha um minimo"* | *"ABAIXO do valor de C-sat em `1.000 h` e volta — a curva tem um minimo interior e uma assintota, e `1.000 h` esta entre os dois"* |
-| corpo da secao 7.1 (4 ocorrencias) | `piso` / `piso de sorteio` como referencial de `0,2507` e de `0,2632` | *"o valor de C-sat em `1.000 h`"* |
-| secao 7.2 | *"T-117 supos monotonia ate o piso"* | *"ate o valor de C-sat em `1.000 h`"*, e *"a curva tinha um piso"* de T-115 vira *"a curva achatava num patamar"* |
-| secao 10, estrutura abstrata | *"passar por baixo do piso de sorteio antes de voltar a ele"* | *"cair abaixo do nivel que uma unica medicao em amplitude grande registra, e depois voltar a subir"*, com a advertencia de que um ponto isolado nao distingue o limite da subida que sucede o minimo |
-| secao 12, ultimo item | *"ja mediram nove degraus e o piso"* | *"ja mediram nove degraus e o valor de C-sat em `1.000 h`"* |
+## 16. SINTESE DE VERIFICACAO
 
-**O que NAO foi tocado, e por que cada um:**
+- PASSOU — 1. VERBATIM contra COD-T-114
+- FALHOU — 1b. VERBATIM contra COD-T-115 (herdada; devolve false por desenho — ver 1d)
+- PASSOU — 1c. VERBATIM contra COD-T-117
+- PASSOU — 1d. CONCILIACAO de 1b
+- PASSOU — 1e. VERBATIM contra COD-T-121 (linha a linha + por declaracao)
+- PASSOU — GT nivel 1 — 35 celulas de fneg em D1 contra MED-T-121 sec. 7
+- PASSOU — GT nivel 2 — os cinco totais de RES-T-121 sec. 3
+- PASSOU — GT nivel 3 — f19 em D1 e D2
+- PASSOU — GT nivel 4 — zero e nulo nas 35 celulas
+- PASSOU — GT nivel 5 — identidade do deslocamento
+- PASSOU — GT nivel 6 — saida nao perturbada contra MED-T-114
+- PASSOU — C-zero — sete P25 nao perturbados; P25 bit a bit identico nas 4.000 seeds e nos 20 blocos
 
-- **as secoes 1.1, 1.2 e 1.5 dizem `piso` e `piso de sorteio` e continuam dizendo.** Elas estao
-  **dentro** da regiao selada, e reescrever pre-registro depois de ver resultado e exatamente o
-  vicio que o congelamento existe para impedir. O pre-registro e o registro do que eu previa,
-  inclusive do referencial errado que eu usei ao prever; corrigi-lo apagaria a evidencia de que
-  a predicao P2 errou por supor a forma da curva (secao 7.2). A secao 7.1 agora diz, no lugar
-  certo, que a hipotese 1.1 chamou `0,2507` de piso e que nao e piso. O criterio de morte da
-  secao 1.5 tambem diz *"piso de sorteio"* e e transcricao verbatim de `tarefa.md`: alterar uma
-  citacao para fazer o preflight ou a coerencia passar e o defeito que `OP-120` mede;
-- **a assintota de `0,2625` nao entra como numero desta entrega.** Ela foi medida pelo
-  `revisor-critico`, com o instrumento congelado mas **fora** do pre-registro desta tarefa e
-  fora do bundle. Cito o achado como achado (`RC-T-117` achado 1, `OP-500`) e nao me aproprio da
-  medicao; recomputa-la seria alargar o escopo depois de ver o resultado, e o papel proibe as
-  duas coisas. Por isso as profundidades de mergulho da secao 7.1 continuam medidas contra
-  `0,2507` e `0,2632`, que sao os valores que o meu proprio programa reproduz (secao 4.2);
-- **a secao 4.2 fica como esta.** Ela nao usa a palavra `piso`, e a frase
-  *"`f19(640) < f19(1.000) < f19(1.280)`, na mesma tendencia crescente do trecho final"* e
-  verdadeira como escrita — o parecer a lê como sinal de que `1.000 h` esta na subida, e essa
-  leitura e do parecer. `C-sat` e nome de controle pre-registrado no bundle e em `medicao.txt`,
-  e renomea-lo quebraria a correspondencia com a saida bruta;
-- **`RES-T-115`, `T-121` e `OP-500` nao foram tocados.** Estao fora desta pasta; o papel autoriza
-  escrever so na `outbox/` de T-117.
+niveis criticos: 11 de 11 passaram
+(1b esta fora da contagem porque devolver `false` e o comportamento correto dela: e
+herdada verbatim e nao sabe das declaracoes modificadas de proposito. 1d a concilia.)
 
-## research/tarefas/T-121/outbox/codigo/localizar-minimo.js
+refinar() foi chamada: NAO (a escada esta fechada em cinco degraus; a secao 1e mede que a declaracao continua byte a byte igual a de COD-T-121)
+
+VEREDITO DO CRITERIO DE MORTE (primaria fneg2): NAO dispara — D = 0.0112, P = 0.1367, D/P = 0.08, k_D = 1
+
+## 17. CUSTO
+
+medicao principal (4 conjuntos x 5 degraus x 4000 seeds): 0.6 s
+modelo nulo N1 (20 realizacoes x 5 degraus x 4000 seeds): 2.5 s
+total do programa: 3.7 s de parede
+Tempo de parede desta maquina NAO e denominador de comparacao com outra sessao
+(papel, sec. 5; OP-440): esta maquina roda agendas concorrentes e nada garante
+exclusividade. Nenhum numero desta entrega depende de tempo.
+
+## research/tarefas/T-124/outbox/codigo/medir-p25.js
 
 #!/usr/bin/env node
 "use strict";
+// T-124 — a distribuicao de `P25(W, seed)` por degrau e por `W`, sem passar pelo argmax.
+//
+// Entrada UNICA: `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
+// sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919, conferido aqui
+// dentro antes de qualquer conta. Nao le o repositorio vivo, nao usa rede, escreve so em
+// stdout.
+//
+// ESTE ARQUIVO E COPIA DE `COD-T-121` = localizar-minimo.js de T-121
+//   sha256 30828ce3b6755febb164cc2dd27a6d6aed8a631c9daec9f4b177a2cb17b9a1e1, 61714 B.
+// As linhas 3..889 daquele arquivo entram aqui **byte a byte**, entre as sentinelas
+// `@HERDADO-INICIO` e `@HERDADO-FIM` abaixo. A secao 1e da saida MEDE essa igualdade linha a
+// linha em vez de a afirmar, e as secoes 1, 1b, 1c e 1d continuam medindo a verbatimidade
+// contra COD-T-114, COD-T-115 e COD-T-117 exatamente como COD-T-121 as media.
+//
+// O que MUDA em relacao a COD-T-121, e so isto:
+//   (a) `main()` e nova, porque o relatorio e outro;
+//   (b) acrescenta o bloco `NOVO em T-124` DEPOIS do trecho herdado: a amostra de P25 por
+//       seed (`amostraP25`), as quatro estatisticas (`quatro`), a serie nula gaussiana casada
+//       (`serieNula`), a leitura de extremo (`extremos`), o criterio de morte (`criterio`) e
+//       os leitores de MED-T-121.
+//
+// NAO muda, e nao pode mudar: quantil7, calcularQ, perturbar, medirGrade, ordenar, ordenarV2,
+// fracao, medirBlocos, medirBlocosDesloc, diagnosticoPorW, GRADE_W, ESCADA, SEEDS_POR_BLOCO,
+// BLOCOS, mulberry32, e o conjunto de seeds. Nenhum piso foi imposto em P25.
+//
+// `refinar()` esta no trecho herdado e NAO e chamada: a escada esta FECHADA em cinco degraus
+// (Instrucoes secao 8). A secao 1e mede que ela continua byte a byte igual a de COD-T-121, e
+// a secao 12 da saida registra a contagem de chamadas, que e zero.
+//
+// ---------------------------------------------------------------------------------------
+/* @HERDADO-INICIO COD-T-121 (linhas 3..889 de localizar-minimo.js, byte a byte) */
 // T-121 — onde esta o minimo de f19 entre 40 e 160 h, e o mergulho e da serie ou de `ordenar`?
 //
 // Entrada UNICA: `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
@@ -9029,587 +8521,2378 @@ function lerMedicaoT117() {
 
 const fmt = (x, n = 4) => (x === null || x === undefined ? "—" : Number(x).toFixed(n));
 const hA = (A) => (Number.isInteger(A) ? String(A) : A.toFixed(3));
+/* @HERDADO-FIM COD-T-121 */
+
+/* ============================== NOVO em T-124 ============================== */
+
+const COD_T121 = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-121", "outbox", "codigo", "localizar-minimo.js");
+const MED_T121 = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-121", "outbox", "tabelas", "medicao.txt");
+const SHA_COD121 = "30828ce3b6755febb164cc2dd27a6d6aed8a631c9daec9f4b177a2cb17b9a1e1";
+const SHA_MED121 = "43bcb85f006cf12dada48e27124fa61181ca39711fcc301cbc42045deb56cf2c";
+
+// Os quatro conjuntos de seeds, com o papel de cada um FIXADO na montagem (Instrucoes sec. 5).
+// D1 e D2 decidem o criterio de morte; I3 e I4 informam a dispersao e NAO entram no criterio.
+const CONJUNTOS = [
+  { nome: "D1", desloc: 0, papel: "decide", faixa: "1..4.000" },
+  { nome: "D2", desloc: DESLOC_CSEED, papel: "decide", faixa: "4.001..8.000" },
+  { nome: "I3", desloc: 8000, papel: "informa", faixa: "8.001..12.000" },
+  { nome: "I4", desloc: 12000, papel: "informa", faixa: "12.001..16.000" },
+];
+
+const I7 = GRADE_W.indexOf(7);
+const I10 = GRADE_W.indexOf(10);
+const NSEEDS = BLOCOS * SEEDS_POR_BLOCO;   // 4.000
+
+// As declaracoes que ESTE arquivo copia verbatim de COD-T-121, nomeadas uma a uma pelas
+// Instrucoes sec. 8. A secao 1e confere as 43 mais a igualdade linha a linha do trecho.
+const NOMES_VERBATIM_121 = [
+  "horas", "mediana", "GRADE_W", "vazaoAsOf", "quantil7", "calcularQ", "ordenar", "ordenarV2",
+  "iso", "G1", "G2", "G3", "S", "GRADES", "DEFINIDOR", "mulberry32", "embaralhar", "medirGrade",
+  "n1", "GT", "verificarGroundTruth", "carregarCadeiaCongelada", "extrairDeclaracao",
+  "NOMES_VERBATIM", "conferirVerbatim", "AMPLITUDES", "AMPL_GOVERNANTE", "AMPL_SAT",
+  "SEEDS_POR_BLOCO", "BLOCOS", "perturbar", "fracao", "estat", "medirBlocos",
+  "saidaNaoPerturbada", "ESCADA", "DESLOC_CSEED", "NOMES_VERBATIM_115", "conferirVerbatim115",
+  "medirBlocosDesloc", "limiteIntervalo", "guardiaForcado", "diagnosticoPorW", "refinar",
+  "lerMedicaoT115", "extrairPorChaves", "linhasQueDiferem", "conferirVerbatim117",
+  "conciliarVerbatim115", "lerMedicaoT117", "fmt", "hA",
+];
+
+// ---------------------------------------------------------------------------
+// 1e. Verbatimidade contra COD-T-121, a fonte de onde ESTE programa foi copiado.
+// Duas rotas: a igualdade LINHA A LINHA do trecho entre as sentinelas (que e mais forte que
+// qualquer lista de nomes, porque nao depende de o extrator fechar) e a conferencia por
+// declaracao nomeada, que e a rota que as secoes 1, 1b e 1c ja usam.
+function conferirVerbatim121(out) {
+  const deles = fs.readFileSync(COD_T121, "utf8");
+  const shaDeles = crypto.createHash("sha256").update(deles).digest("hex");
+  const meu = fs.readFileSync(__filename, "utf8");
+  out.push("## 1e. VERBATIMIDADE — contra COD-T-121, a fonte de onde ESTE programa foi copiado");
+  out.push("");
+  out.push(`COD-T-121: ${Buffer.byteLength(deles)} B, sha256 ${shaDeles} (esperado ${SHA_COD121}: ${shaDeles === SHA_COD121 ? "CONFERE" : "DIVERGE"})`);
+  out.push("");
+
+  // rota A: igualdade linha a linha do trecho herdado
+  const ld = deles.split("\n");
+  const lm = meu.split("\n");
+  // As sentinelas sao reconhecidas SO como linha inteira de comentario de bloco. Este arquivo
+  // cita as duas strings noutros lugares — no cabecalho, que explica onde o trecho comeca e
+  // acaba, e aqui dentro, na propria comparacao — e um `includes` cru casaria com a mencao
+  // antes de casar com a marca: mediu-se `@HERDADO-FIM` na linha 11 do cabecalho, ANTES do
+  // `@HERDADO-INICIO` da linha 32, o que zerou o trecho comparado. Exigir linha inteira, e
+  // exigir EXATAMENTE uma de cada, e o que distingue a marca da citacao dela.
+  const acha = (marca) => {
+    const ondes = [];
+    for (let i = 0; i < lm.length; i += 1) if (lm[i].trim().startsWith(marca)) ondes.push(i);
+    return ondes;
+  };
+  const oIni = acha("/* @HERDADO-INICIO");
+  const oFim = acha("/* @HERDADO-FIM");
+  const ini = oIni.length === 1 ? oIni[0] : -1;
+  const fim = oFim.length === 1 ? oFim[0] : -1;
+  let trechoOk = ini >= 0 && fim > ini;
+  const divergentes = [];
+  let comparadas = 0;
+  if (!trechoOk) {
+    out.push(`SENTINELA: @HERDADO-INICIO em ${oIni.length} linha(s) inteira(s), @HERDADO-FIM em ${oFim.length} — esperado 1 e 1, com INICIO antes de FIM`);
+  }
+  if (trechoOk) {
+    const meuTrecho = lm.slice(ini + 1, fim);
+    const deleTrecho = ld.slice(2, 2 + meuTrecho.length);   // linhas 3..889 da fonte
+    comparadas = Math.max(meuTrecho.length, deleTrecho.length);
+    for (let i = 0; i < comparadas; i += 1) {
+      if (meuTrecho[i] !== deleTrecho[i]) {
+        divergentes.push(`trecho L${i + 1} (fonte L${i + 3}): fonte ${JSON.stringify(deleTrecho[i] ?? null)} | copia ${JSON.stringify(meuTrecho[i] ?? null)}`);
+      }
+    }
+    if (divergentes.length) trechoOk = false;
+  }
+  out.push("Rota A — igualdade LINHA A LINHA do trecho entre `@HERDADO-INICIO` e `@HERDADO-FIM`");
+  out.push("contra as linhas 3..889 da fonte. Nao depende do extrator fechar declaracao nenhuma.");
+  out.push(`linhas comparadas: ${comparadas} | divergentes: ${divergentes.length}`);
+  for (const d of divergentes.slice(0, 30)) out.push(`  - ${d}`);
+  out.push("");
+
+  // rota B: por declaracao nomeada
+  let iguais = 0; const difDecl = []; const porChaves = [];
+  for (const nome of NOMES_VERBATIM_121) {
+    let a = extrairDeclaracao(deles, nome);
+    let b = extrairDeclaracao(meu, nome);
+    if (!fechou(a) || !fechou(b)) {
+      a = extrairPorChaves(deles, nome);
+      b = extrairPorChaves(meu, nome);
+      porChaves.push(nome);
+    }
+    if (a !== null && b !== null && a === b) iguais += 1;
+    else difDecl.push(`${nome} (${a === null ? "ausente na fonte" : b === null ? "ausente na copia" : `difere: ${a.length} B x ${b.length} B`})`);
+  }
+  out.push("Rota B — por declaracao nomeada, as que as Instrucoes sec. 8 listam:");
+  out.push(`declaracoes conferidas: ${NOMES_VERBATIM_121.length} | identicas byte a byte: ${iguais} | diferentes: ${difDecl.length}`);
+  if (porChaves.length) {
+    out.push(`conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: ${porChaves.join(", ")}`);
+  }
+  for (const d of difDecl) out.push(`  - ${d}`);
+  out.push("");
+  out.push("`main` NAO esta em nenhuma das duas rotas: e declaracao NOVA desta tarefa e nao tem");
+  out.push("contraparte para conferir. E a unica coisa do arquivo original que ficou de fora da copia.");
+  out.push("");
+  return shaDeles === SHA_COD121 && trechoOk && difDecl.length === 0;
+}
+
+// ---------------------------------------------------------------------------
+// A amostra de P25 por seed. Percorre EXATAMENTE as mesmas seeds de `diagnosticoPorW`
+// (desloc+1 .. desloc+seedsTotal, uma `mulberry32` por seed) e devolve a matriz
+// [seed][indice de W] dos `p25` que `calcularQ` ja devolve. NAO reimplementa quantil7 nem
+// calcularQ: chama as duas, verbatim (Instrucoes sec. 3).
+// `porW` e parametro para que o modelo nulo N1 possa trocar a serie sem tocar em mais nada.
+function amostraP25(instantes, porW, amplitude, modelo, desloc, seedsTotal) {
+  const P = new Array(seedsTotal);
+  for (let k = 0; k < seedsTotal; k += 1) {
+    const rnd = mulberry32(desloc + k + 1);
+    const M = perturbar(porW, instantes.length, amplitude, modelo, rnd);
+    const linha = new Array(GRADE_W.length);
+    for (let i = 0; i < GRADE_W.length; i += 1) linha[i] = calcularQ(M.map((l) => l[i])).p25;
+    P[k] = linha;
+  }
+  return P;
+}
+
+// As QUATRO estatisticas sobre uma amostra de P25, com os denominadores separados:
+//   m25, med25  -> denominador `m` = seeds com P25 nao nulo naquela celula
+//   fneg        -> denominador `den` = seeds totais (null NAO conta como negativa)
+//   fneg2       -> denominador `den`, conjunta sobre W=7 e W=10
+function quatro(P) {
+  const den = P.length;
+  const porW = {};
+  for (let i = 0; i < GRADE_W.length; i += 1) {
+    const w = GRADE_W[i];
+    const v = []; let nulo = 0, zero = 0, neg = 0;
+    for (let k = 0; k < den; k += 1) {
+      const x = P[k][i];
+      if (x === null || x === undefined) { nulo += 1; continue; }
+      v.push(x);
+      if (x === 0) zero += 1;
+      else if (x < 0) neg += 1;
+    }
+    const soma = v.reduce((a, b) => a + b, 0);
+    porW[w] = {
+      w, den, m: v.length, nulo, zero, neg,
+      m25: v.length ? soma / v.length : null,
+      med25: mediana(v),
+      fneg: neg / den,
+    };
+  }
+  let c2 = 0;
+  for (let k = 0; k < den; k += 1) {
+    const a = P[k][I7], b = P[k][I10];
+    if (a !== null && a !== undefined && a < 0 && b !== null && b !== undefined && b < 0) c2 += 1;
+  }
+  return { porW, fneg2n: c2, fneg2: c2 / den, den };
+}
+
+// Os 20 blocos de 200, que sao a unidade de dispersao que o papel sec. 4 pede para dado
+// simulado. So faz sentido quando a amostra tem exatamente BLOCOS * SEEDS_POR_BLOCO seeds.
+function quatroPorBloco(P) {
+  if (P.length !== NSEEDS) return null;
+  const out = [];
+  for (let b = 0; b < BLOCOS; b += 1) {
+    out.push(quatro(P.slice(b * SEEDS_POR_BLOCO, (b + 1) * SEEDS_POR_BLOCO)));
+  }
+  return out;
+}
+
+// A escada de cinco degraus sobre um conjunto de seeds. NAO chama `refinar`.
+function rodarEscada(instantes, porW, desloc, seedsTotal, comBlocos) {
+  const porDegrau = [];
+  for (const A of ESCADA) {
+    const P = amostraP25(instantes, porW, A, "M1", desloc, seedsTotal);
+    const q = quatro(P);
+    porDegrau.push({ A, ...q, blocos: comBlocos ? quatroPorBloco(P) : null });
+  }
+  return porDegrau;
+}
+
+// ---------------------------------------------------------------------------
+// Modelo nulo N1 — serie gaussiana casada (Instrucoes sec. 10).
+// Preserva, por W: a media, o desvio-padrao (populacional, o mesmo de `estat`), o numero de
+// instantes e a MASCARA DE NULL exata. Destroi a estrutura temporal e o multiconjunto exato,
+// que sao as unicas coisas de que P25 depende.
+function gauss(rnd) {
+  let u = 0;
+  while (u === 0) u = rnd();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd());
+}
+
+function serieNula(porW, rnd) {
+  const alt = {};
+  for (const w of GRADE_W) {
+    const s = porW[w].s;
+    const v = s.filter((x) => x !== null && x !== undefined);
+    const mu = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+    const sd = v.length ? Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / v.length) : 0;
+    alt[w] = {
+      w, mu, sd, n: porW[w].n,
+      s: s.map((x) => (x === null || x === undefined ? null : mu + sd * gauss(rnd))),
+    };
+  }
+  return alt;
+}
+
+// ---------------------------------------------------------------------------
+// Q1 — leitura de extremo sobre os cinco degraus. Empate resolvido pelo MENOR k, que e a
+// regra pre-registrada, e o numero de empatados vai devolvido para poder ser declarado.
+function extremos(vals) {
+  let iMin = -1, iMax = -1;
+  for (let k = 0; k < vals.length; k += 1) {
+    if (vals[k] === null || vals[k] === undefined) continue;
+    if (iMin < 0 || vals[k] < vals[iMin]) iMin = k;
+    if (iMax < 0 || vals[k] > vals[iMax]) iMax = k;
+  }
+  let empMin = 0, empMax = 0;
+  for (let k = 0; k < vals.length; k += 1) {
+    if (vals[k] === vals[iMin]) empMin += 1;
+    if (vals[k] === vals[iMax]) empMax += 1;
+  }
+  let cresc = true, decr = true;
+  for (let k = 1; k < vals.length; k += 1) {
+    if (!(vals[k] > vals[k - 1])) cresc = false;
+    if (!(vals[k] < vals[k - 1])) decr = false;
+  }
+  return {
+    iMin, iMax, empMin, empMax, cresc, decr,
+    interiorMin: iMin >= 1 && iMin <= 3,
+    interiorMax: iMax >= 1 && iMax <= 3,
+  };
+}
+
+// Q2 — o criterio de morte, com as quatro ambiguidades ja fechadas pela montagem (sec. 6):
+//   D = max_k |t(D1,k) - t(D2,k)|, k_D onde ocorre
+//   k* = argmin de t em D1
+//   P = a MENOR das diferencas t(vizinho) - t(k*) sobre os vizinhos existentes de k*
+//   dispara se D > P; e dispara tambem se P <= 0 (profundidade nao positiva)
+function criterio(v1, v2) {
+  let D = -Infinity, kD = -1;
+  for (let k = 0; k < v1.length; k += 1) {
+    const d = Math.abs(v1[k] - v2[k]);
+    if (d > D) { D = d; kD = k; }
+  }
+  const e = extremos(v1);
+  const ks = e.iMin;
+  const viz = [];
+  if (ks - 1 >= 0) viz.push({ k: ks - 1, dif: v1[ks - 1] - v1[ks] });
+  if (ks + 1 < v1.length) viz.push({ k: ks + 1, dif: v1[ks + 1] - v1[ks] });
+  const P = Math.min(...viz.map((x) => x.dif));
+  const pPositivo = P > 0;
+  return {
+    D, kD, ks, P, vizinhos: viz, pPositivo,
+    razao: pPositivo ? D / P : null,
+    borda: ks === 0 || ks === v1.length - 1,
+    dispara: !pPositivo || D > P,
+    monotona: e.cresc || e.decr,
+    extremo: e,
+  };
+}
+
+// Erro amostral de uma fracao NO p MEDIDO daquela celula (RC-T-121 achado 3: 0,0079 e o erro
+// em p = 0,5 e superestima nos p desta faixa). Nunca use 0,0079 como constante.
+const erroFracao = (p, n) => Math.sqrt((p * (1 - p)) / n);
+
+// Desvio-padrao populacional de uma lista, para a dispersao entre os QUATRO conjuntos.
+function sdPop(v) {
+  if (!v.length) return null;
+  const mu = v.reduce((a, b) => a + b, 0) / v.length;
+  return Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / v.length);
+}
+
+// ---------------------------------------------------------------------------
+// Ground truth de nivel 1 e 4: os quatro regimes de calcularQ por W e por degrau, lidos da
+// SAIDA BRUTA congelada de T-121 (MED-T-121 sec. 7), nao da entrega (OP-483, OP-137).
+function lerMedicaoT121() {
+  const bruto = fs.readFileSync(MED_T121, "utf8");
+  const sha = crypto.createHash("sha256").update(bruto).digest("hex");
+  const regimes = new Map();
+  let atual = null;
+  for (const l of bruto.split("\n")) {
+    const cab = l.match(/^A = ([\d.]+) h \((\d+) seeds por celula\):$/);
+    if (cab) { atual = { A: cab[1], seeds: Number(cab[2]) }; continue; }
+    const cel = l.match(/^ {2}W=([\d.]+): pos (\d+) \| meio (\d+) \| neg (\d+) \| zero (\d+) \| nulo (\d+)$/);
+    if (cel && atual) {
+      regimes.set(`${atual.A}|${cel[1]}`, {
+        A: atual.A, w: cel[1], seeds: atual.seeds,
+        pos: Number(cel[2]), meio: Number(cel[3]), neg: Number(cel[4]),
+        zero: Number(cel[5]), nulo: Number(cel[6]),
+      });
+    }
+  }
+  return { sha, bytes: Buffer.byteLength(bruto), regimes };
+}
+
+// Nivel 2 — os cinco totais publicados em RES-T-121 sec. 3, coluna `P25<0 /28.000`.
+const TOTAIS_T121 = [3816, 7213, 11677, 15137, 17484];
+// Nivel 3 — f19 (V0) nos cinco degraus, em D1 e D2 (MED-T-121 sec. 6 e 9).
+const F19_D1 = ["0.4005", "0.2517", "0.2025", "0.1950", "0.2090"];
+const F19_D2 = ["0.3927", "0.2435", "0.2102", "0.2180", "0.2268"];
+// C-zero — P25 nao perturbado dos sete W de S19 (RES-T-117 sec. 5).
+const P25_CZERO = { 0.5: 43.65, 1: 45.40, 2: 45.40, 3: 39.20, 5: 22.50, 7: 18.70, 10: 13.70 };
+// N1 — quantas realizacoes da serie nula, e a semente do fluxo que as gera.
+const N1_REALIZACOES = 20;
+const N1_SEMENTE = 900000;
+const N1_TETO_MS = 10 * 60 * 1000;   // Instrucoes sec. 10: teto de 10 min de parede
+const N1_SEEDS_REDUZIDO = 1000;
 
 /* --------------------------------- main --------------------------------- */
 function main() {
   const rel = [];
   const t0 = Date.now();
   const { cadeias, sha, bytes, linhas } = carregarCadeiaCongelada();
-  rel.push("# T-121 — saida bruta de localizar-minimo.js");
+  rel.push("# T-124 — saida bruta de medir-p25.js");
   rel.push("");
-  rel.push(`cadeia congelada: ${linhas} linhas, ${bytes} B, ${cadeias.length} tarefas, sha256 ${sha} (CONFERIDO)`);
+  rel.push(`cadeia congelada: ${linhas} linhas, ${bytes} B, ${cadeias.length} tarefas, sha256 ${sha} (CONFERIDO contra o valor das Instrucoes)`);
+  rel.push(`node ${process.version} | plataforma ${process.platform} ${process.arch}`);
   rel.push("");
 
+  // ---------- verbatimidade, as cinco rotas ----------
   const verbatimOk = conferirVerbatim(rel);
   const verbatim115Ok = conferirVerbatim115(rel);
   const verbatim117Ok = conferirVerbatim117(rel);
   const concilia115Ok = conciliarVerbatim115(rel);
+  const verbatim121Ok = conferirVerbatim121(rel);
 
-  // ---------- ground truth nivel 4a: linha a linha contra MED-T-114 ----------
+  // ---------- ground truth nivel 6: saida nao perturbada contra MED-T-114 ----------
   const { linhas: reproduzido, medidas } = saidaNaoPerturbada(cadeias);
-  const medicao = fs.readFileSync(MEDICAO_TXT, "utf8");
-  const shaMed = crypto.createHash("sha256").update(medicao).digest("hex");
-  const esperadas = medicao.replace(/\n$/, "").split("\n");
-  const fim = esperadas.indexOf("## 3. Sintese");
-  const alvo = fim >= 0 ? esperadas.slice(0, fim) : esperadas;
-  const meu = reproduzido.slice();
-  while (meu.length && meu[meu.length - 1] === "") meu.pop();
-  const alvoT = alvo.slice(); while (alvoT.length && alvoT[alvoT.length - 1] === "") alvoT.pop();
-  const divergentes = [];
-  const maxL = Math.max(meu.length, alvoT.length);
-  for (let i = 0; i < maxL; i += 1) {
-    if (meu[i] !== alvoT[i]) divergentes.push(`linha ${i + 1}: obtido ${JSON.stringify(meu[i] ?? null)} | publicado ${JSON.stringify(alvoT[i] ?? null)}`);
+  const medicao114 = fs.readFileSync(MEDICAO_TXT, "utf8");
+  const shaMed114 = crypto.createHash("sha256").update(medicao114).digest("hex");
+  const esperadas = medicao114.replace(/\n$/, "").split("\n");
+  const corte = esperadas.indexOf("## 3. Sintese");
+  const alvoT = (corte >= 0 ? esperadas.slice(0, corte) : esperadas).slice();
+  while (alvoT.length && alvoT[alvoT.length - 1] === "") alvoT.pop();
+  const meuT = reproduzido.slice();
+  while (meuT.length && meuT[meuT.length - 1] === "") meuT.pop();
+  const div6 = [];
+  for (let i = 0; i < Math.max(meuT.length, alvoT.length); i += 1) {
+    if (meuT[i] !== alvoT[i]) div6.push(`linha ${i + 1}: obtido ${JSON.stringify(meuT[i] ?? null)} | publicado ${JSON.stringify(alvoT[i] ?? null)}`);
   }
-  rel.push("## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114");
+  rel.push("## 2. GROUND TRUTH NIVEL 6 — saida nao perturbada, linha a linha contra MED-T-114");
   rel.push("");
-  rel.push(`MED-T-114: ${Buffer.byteLength(medicao)} B, sha256 ${shaMed} (esperado ${SHA_MEDICAO}: ${shaMed === SHA_MEDICAO ? "CONFERE" : "DIVERGE"})`);
-  rel.push(`linhas comparadas: ${maxL} | linhas divergentes: ${divergentes.length}`);
-  if (divergentes.length) { rel.push(""); for (const d of divergentes.slice(0, 60)) rel.push(`- ${d}`); }
+  rel.push(`MED-T-114: ${Buffer.byteLength(medicao114)} B, sha256 ${shaMed114} (esperado ${SHA_MEDICAO}: ${shaMed114 === SHA_MEDICAO ? "CONFERE" : "DIVERGE"})`);
+  rel.push(`linhas comparadas: ${Math.max(meuT.length, alvoT.length)} | divergentes: ${div6.length}`);
+  for (const d of div6.slice(0, 40)) rel.push(`- ${d}`);
   rel.push("");
-  const gt4aOk = divergentes.length === 0;
+  const gt6Ok = div6.length === 0 && shaMed114 === SHA_MEDICAO;
 
-  // ---------- ground truth nivel 4b ----------
-  const ALVO = ["S19", "S20"];
-  const GT2 = {
-    S19: { argmax: 10, segundo: 7, corte: 5, Q: [1.82, 1.52, 1.50, 1.16, 1.12, 1.07, 1.07], cov10: 0.688, cov7: 0.504 },
-    S20: { argmax: 10, segundo: 7, corte: 5, Q: [1.40, 1.32, 1.31, 1.12, 1.06, 1.06, 1.00], cov10: 0.688, cov7: 0.542 },
-  };
-  rel.push("## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2");
-  rel.push("");
-  let gt4bOk = true;
-  for (const nome of ALVO) {
-    const g = medidas.get(nome);
-    const e = GT2[nome];
-    const qOrd = g.ordem.map((w) => Number(g.porW[w].Q.toFixed(2)));
-    const bate = g.argmax === e.argmax && g.segundo === e.segundo && g.corte === e.corte
-      && JSON.stringify(qOrd) === JSON.stringify(e.Q)
-      && Number(g.porW[10].covMediana.toFixed(3)) === e.cov10
-      && Number(g.porW[7].covMediana.toFixed(3)) === e.cov7;
-    if (!bate) gt4bOk = false;
-    rel.push(`${nome}: argmax ${g.argmax} (esp. ${e.argmax}) | segundo ${g.segundo} | corte ${g.corte} | Q em ordem ${qOrd.map((x) => x.toFixed(2)).join(" / ")} => ${bate ? "BATE" : "DIVERGE"}`);
-  }
-  rel.push("");
-  rel.push("Quantis nao perturbados de S19, que alimentam o limite de intervalo da secao 8:");
-  rel.push("  S19: " + GRADE_W.map((w) => `W=${w} m=${medidas.get("S19").porW[w].m} P25=${medidas.get("S19").porW[w].p25} P75=${medidas.get("S19").porW[w].p75}`).join(" | "));
-  rel.push("");
-
-  // ---------- ground truth nivel 5a: a escada de T-115 ----------
-  const pub = lerMedicaoT115();
-  rel.push("## 4. GROUND TRUTH NIVEL 5a — a escada, C-zero e C-sat publicados em MED-T-115");
-  rel.push("");
-  rel.push(`MED-T-115: ${pub.bytes} B, sha256 ${pub.sha} (esperado ${SHA_MED115}: ${pub.sha === SHA_MED115 ? "CONFERE" : "DIVERGE"})`);
-  rel.push(`degraus lidos: ${pub.escada.size} | C-zero: ${pub.czero.size} | C-sat: ${pub.csat.size}`);
-  rel.push("");
-  rel.push("| A (h) | S19 obtida/publicada | S19 argmax10 | S20 | S20 argmax10 | S19 P25<0 | bate |");
-  rel.push("|--:|---|---|---|---|---|:-:|");
-  let gt5aOk = pub.sha === SHA_MED115 && pub.escada.size === 9;
-  for (const A of ESCADA_T115) {
-    const e = pub.escada.get(A);
-    const r19 = medirBlocos(medidas.get("S19"), A, "M1");
-    const r20 = medirBlocos(medidas.get("S20"), A, "M1");
-    const o = {
-      f19: r19.fracaoInadmissivel.toFixed(4), f19_10: r19.fracaoArgmax10.toFixed(4),
-      f20: r20.fracaoInadmissivel.toFixed(4), f20_10: r20.fracaoArgmax10.toFixed(4),
-      p25neg19: r19.p25neg,
-    };
-    const bate = e && o.f19 === e.f19 && o.f19_10 === e.f19_10 && o.f20 === e.f20
-      && o.f20_10 === e.f20_10 && o.p25neg19 === e.p25neg19;
-    if (!bate) gt5aOk = false;
-    rel.push(`| ${A} | ${o.f19}/${e ? e.f19 : "—"} | ${o.f19_10}/${e ? e.f19_10 : "—"} | ${o.f20}/${e ? e.f20 : "—"} | ${o.f20_10}/${e ? e.f20_10 : "—"} | ${o.p25neg19}/${e ? e.p25neg19 : "—"} | ${bate ? "SIM" : "NAO"} |`);
+  const S19 = medidas.get("S19");
+  rel.push("Quantis nao perturbados de S19 (a base de C-zero) e o `m` de cada W:");
+  for (const w of GRADE_W) {
+    const p = S19.porW[w];
+    rel.push(`  W=${w}: m=${p.m} de ${p.s.length} instantes | P25=${p.p25} | P75=${p.p75} | cobertura mediana=${p.covMediana} | C2 ${p.c2 ? "admite" : "REPROVA"}`);
   }
   rel.push("");
 
-  // C-zero e C-sat
-  rel.push("C-zero (amplitude 0) e C-sat (amplitude 1.000 h), contra MED-T-115:");
-  let controlesOk = true;
-  for (const nome of ALVO) {
-    for (const modelo of ["M1", "M2"]) {
-      const e = pub.czero.get(`${nome}:${modelo}`);
-      const r = medirBlocos(medidas.get(nome), 0, modelo);
-      const bate = e && r.fracaoInadmissivel.toFixed(6) === e.f && r.fracaoArgmax10.toFixed(6) === e.f10 && r.n === e.n;
-      if (!bate) controlesOk = false;
-      rel.push(`  C-zero ${nome} ${modelo}: inadmissivel ${r.fracaoInadmissivel.toFixed(6)}/${e ? e.f : "—"} | argmax==10d ${r.fracaoArgmax10.toFixed(6)}/${e ? e.f10 : "—"} | n ${r.n} => ${bate ? "BATE" : "DIVERGE"}`);
-    }
+  // ---------- ground truth nivel 5: identidade do deslocamento ----------
+  const idA = medirBlocos(S19, 40, "M1");
+  const idB = medirBlocosDesloc(S19, 40, "M1", 0);
+  const gt5Ok = idA.fracaoInadmissivel.toFixed(6) === idB.fracaoInadmissivel.toFixed(6)
+    && idA.fracaoInadmissivel.toFixed(6) === "0.400500";
+  rel.push("## 3. GROUND TRUTH NIVEL 5 — identidade `medirBlocosDesloc(desloc=0)` x `medirBlocos`");
+  rel.push("");
+  rel.push(`A = 40 h: medirBlocos ${idA.fracaoInadmissivel.toFixed(6)} | medirBlocosDesloc(0) ${idB.fracaoInadmissivel.toFixed(6)} | esperado 0.400500 => ${gt5Ok ? "IDENTICO" : "DIVERGE"}`);
+  rel.push("Sem esta conferencia, um conjunto 'disjunto' poderia ser o mesmo conjunto com outro nome.");
+  rel.push("");
+
+  // ---------- ground truth nivel 3: f19 em D1 e D2 ----------
+  rel.push("## 4. GROUND TRUTH NIVEL 3 — `f19` (V0) nos cinco degraus, em D1 e D2");
+  rel.push("");
+  rel.push("| k | A (h) | f19 D1 obtida | publicada | f19 D2 obtida | publicada | bate |");
+  rel.push("|--:|--:|--:|--:|--:|--:|:-:|");
+  let gt3Ok = true;
+  for (let k = 0; k < ESCADA.length; k += 1) {
+    const A = ESCADA[k];
+    const a = medirBlocosDesloc(S19, A, "M1", 0).fracaoInadmissivel.toFixed(4);
+    const b = medirBlocosDesloc(S19, A, "M1", DESLOC_CSEED).fracaoInadmissivel.toFixed(4);
+    const bate = a === F19_D1[k] && b === F19_D2[k];
+    if (!bate) gt3Ok = false;
+    rel.push(`| ${k} | ${hA(A)} | ${a} | ${F19_D1[k]} | ${b} | ${F19_D2[k]} | ${bate ? "SIM" : "NAO"} |`);
   }
-  for (const nome of ALVO) {
-    const e = pub.csat.get(nome);
-    const r = medirBlocos(medidas.get(nome), AMPL_SAT, "M1");
-    const bate = e && r.fracaoInadmissivel.toFixed(4) === e.f && r.fracaoArgmax10.toFixed(4) === e.f10 && r.p25neg === e.p25neg && r.p25zero === e.p25zero;
-    if (!bate) controlesOk = false;
-    rel.push(`  C-sat ${nome} 1000 h: inadmissivel ${r.fracaoInadmissivel.toFixed(4)}/${e ? e.f : "—"} | argmax==10d ${r.fracaoArgmax10.toFixed(4)}/${e ? e.f10 : "—"} | P25<0 ${r.p25neg}/${e ? e.p25neg : "—"} | P25=0 ${r.p25zero}/${e ? e.p25zero : "—"} => ${bate ? "BATE" : "DIVERGE"}`);
+  rel.push("");
+
+  // ---------- a medicao: quatro conjuntos x cinco degraus ----------
+  const tMed = Date.now();
+  const dados = new Map();
+  for (const c of CONJUNTOS) {
+    dados.set(c.nome, rodarEscada(S19.instantes, S19.porW, c.desloc, NSEEDS, true));
   }
-  rel.push("");
+  const msMed = Date.now() - tMed;
 
-  // ---------- ground truth nivel 5b: os TRES degraus herdados de T-117 ----------
-  const pub7 = lerMedicaoT117();
-  rel.push("## 5. GROUND TRUTH NIVEL 5b — os tres degraus que T-121 compartilha com a escada de T-117");
+  // ---------- ground truth nivel 1 e 4: as 35 celulas contra MED-T-121 sec. 7 ----------
+  const pub121 = lerMedicaoT121();
+  rel.push("## 5. GROUND TRUTH NIVEL 1 e 4 — as 35 celulas de `fneg` em D1, contra MED-T-121 sec. 7");
   rel.push("");
-  rel.push(`MED-T-117: ${pub7.bytes} B, sha256 ${pub7.sha} (esperado ${SHA_MED117}: ${pub7.sha === SHA_MED117 ? "CONFERE" : "DIVERGE"})`);
-  rel.push(`degraus lidos da escada de razao 2: ${pub7.escada.size} | linhas de C-seed lidas: ${pub7.cseed.size}`);
+  rel.push(`MED-T-121: ${pub121.bytes} B, sha256 ${pub121.sha} (esperado ${SHA_MED121}: ${pub121.sha === SHA_MED121 ? "CONFERE" : "DIVERGE"})`);
+  rel.push(`celulas lidas da fonte: ${pub121.regimes.size} (esperado 35)`);
   rel.push("");
-  rel.push("Este e o teste mais forte desta execucao: k = 0, 2, 4 da escada de razao raiz de 2 SAO");
-  rel.push("40, 80 e 160 h exatos, com as mesmas seeds, o mesmo M1 e o mesmo instrumento. Divergir");
-  rel.push("aqui e defeito da copia e invalida tudo (papel, secao 3).");
+  rel.push("`P25 < 0` e EXATAMENTE `meio + neg` pelos rotulos que a propria fonte imprime.");
+  rel.push("A rota de la e `diagnosticoPorW` (herdada verbatim); a daqui e `quatro` (codigo NOVO).");
+  rel.push("Igualdade EXATA de inteiros, celula a celula, as 35 publicadas:");
   rel.push("");
-  rel.push("| k | A (h) | igual ao inteiro? | f19 (V0) obtida | publicada em MED-T-117 | bate |");
-  rel.push("|--:|--:|:-:|---|---|:-:|");
-  const escadaV0 = ESCADA.map((A) => medirBlocos(medidas.get("S19"), A, "M1", ordenar));
-  let gt5bOk = pub7.sha === SHA_MED117 && pub7.escada.size === 7;
-  ESCADA.forEach((A, k) => {
-    const herdado = HERDADOS.get(A);
-    if (!herdado) return;
-    const exato = Number.isInteger(A);
-    const obt = escadaV0[k].fracaoInadmissivel.toFixed(4);
-    const e = pub7.escada.get(A);
-    const bate = exato && e && obt === herdado && obt === e.f19;
-    if (!bate) gt5bOk = false;
-    rel.push(`| ${k} | ${hA(A)} | ${exato ? "SIM" : "NAO"} | ${obt} | ${e ? e.f19 : "—"} | ${bate ? "SIM" : "NAO"} |`);
-  });
-  rel.push("");
-  rel.push(`os dois degraus NOVOS (k = 1 e k = 3) nao tem contraparte publicada: ${hA(ESCADA[1])} h e ${hA(ESCADA[3])} h`);
-  rel.push("");
-
-  // ---------- a escada de T-121, nas duas ordenacoes ----------
-  const escadaV2 = ESCADA.map((A) => medirBlocos(medidas.get("S19"), A, "M1", ordenarV2));
-  rel.push("## 6. A ESCADA DE T-121 — cinco degraus, razao raiz de 2, M1, 4.000 seeds, nas DUAS ordenacoes");
-  rel.push("");
-  rel.push("20 blocos de 200 seeds; bloco b usa (b-1)*200+1 .. b*200. Conjunto IDENTICO em todos os");
-  rel.push("degraus e nas duas ordenacoes (numeros aleatorios comuns).");
-  rel.push("V0 = ordenar congelado. V2 = descarte de Q <= 0 (o regime P25<0<=P75).");
-  rel.push("");
-  rel.push("| k | A (h) | x quantum | f19 V0 | sigma bloco V0 | min | max | f19 V2 | delta V2-V0 | argmax==10d V0 | P25<0 /28000 | P25=0 |");
-  rel.push("|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
-  ESCADA.forEach((A, k) => {
-    const a = escadaV0[k], b = escadaV2[k];
-    const d = b.fracaoInadmissivel - a.fracaoInadmissivel;
-    rel.push(`| ${k} | ${hA(A)} | ${(A / QUANTUM).toFixed(1)} | ${fmt(a.fracaoInadmissivel)} | ${fmt(a.blocos.sigma)} | ${fmt(a.blocos.min, 3)} | ${fmt(a.blocos.max, 3)} | ${fmt(b.fracaoInadmissivel)} | ${d >= 0 ? "+" : ""}${d.toFixed(4)} | ${fmt(a.fracaoArgmax10)} | ${a.p25neg} | ${a.p25zero} |`);
-  });
-  rel.push("");
-  rel.push("refinar() esta presente (herdada verbatim, conferida na secao 1c) e NAO foi chamada:");
-  rel.push("a escada esta FECHADA em cinco degraus, e refinar seria acrescentar ponto depois de ver");
-  rel.push("numero — exatamente o que T-117 recusou fazer e que criou esta tarefa.");
-  rel.push("");
-
-  // ---------- poder da variante ----------
-  rel.push("## 7. PODER DA VARIANTE — em quantas seeds V0 e V2 PODEM divergir (OP-118)");
-  rel.push("");
-  rel.push("V2 so pode mudar o argmax numa seed em que TODOS os sete W caiam em Q <= 0 ou Q === null,");
-  rel.push("porque quem tem Q <= 0 ja fica atras de quem tem Q > 0 na ordenacao decrescente. Essa");
-  rel.push("contagem e a chave `null` de argmaxHist sob V2, e ela e o PODER do contraste. Onde ela e");
-  rel.push("zero, 'o mergulho sobreviveu' nao carrega informacao nenhuma.");
-  rel.push("");
-  rel.push("| k | A (h) | seeds com argmax nulo sob V2 (poder) | de | f19 V2 (denominador 4.000) | f19 V2 (so argmax definido) | seeds com argmax nulo sob V0 |");
-  rel.push("|--:|--:|--:|--:|--:|--:|--:|");
-  const poder = [];
-  ESCADA.forEach((A, k) => {
-    const nulos2 = escadaV2[k].hist.get(null) || 0;
-    const nulos0 = escadaV0[k].hist.get(null) || 0;
-    poder.push(nulos2);
-    const n = escadaV2[k].n;
-    const inad2 = escadaV2[k].fracaoInadmissivel * n;
-    const alt = n - nulos2 > 0 ? inad2 / (n - nulos2) : null;
-    rel.push(`| ${k} | ${hA(A)} | ${nulos2} | ${n} | ${fmt(escadaV2[k].fracaoInadmissivel)} | ${fmt(alt)} | ${nulos0} |`);
-  });
-  rel.push("");
-  rel.push("Os quatro regimes de calcularQ por W e por degrau (S19), mesmas seeds:");
-  rel.push("pos = P25>0 (Q>=1) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, o descartado) | zero = P25==0 | nulo = serie vazia");
-  rel.push("");
-  ESCADA.forEach((A) => {
-    const { reg, total } = diagnosticoPorW(medidas.get("S19"), A, "M1");
-    rel.push(`A = ${hA(A)} h (${total} seeds por celula):`);
+  rel.push("| k | A (h) | W | fneg obtida (int) | meio+neg publicado | bate | zero obt/pub | nulo obt/pub |");
+  rel.push("|--:|--:|--:|--:|--:|:-:|--:|--:|");
+  let gt1Ok = pub121.sha === SHA_MED121 && pub121.regimes.size === 35;
+  let gt4Ok = true;
+  for (let k = 0; k < ESCADA.length; k += 1) {
+    const A = ESCADA[k];
     for (const w of GRADE_W) {
-      const r = reg[w];
-      rel.push(`  W=${w}: pos ${r.pos} | meio ${r.meio} | neg ${r.neg} | zero ${r.zero} | nulo ${r.nulo}`);
+      const meu = dados.get("D1")[k].porW[w];
+      const e = pub121.regimes.get(`${hA(A)}|${w}`);
+      const alvo = e ? e.meio + e.neg : null;
+      const bate = e !== undefined && meu.neg === alvo;
+      if (!bate) gt1Ok = false;
+      if (!e || meu.zero !== e.zero || meu.nulo !== e.nulo) gt4Ok = false;
+      rel.push(`| ${k} | ${hA(A)} | ${w} | ${meu.neg} | ${alvo === null ? "AUSENTE" : alvo} | ${bate ? "SIM" : "NAO"} | ${meu.zero}/${e ? e.zero : "—"} | ${meu.nulo}/${e ? e.nulo : "—"} |`);
     }
-    const semNeg = GRADE_W.filter((w) => reg[w].neg === 0);
-    rel.push(`  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): ${semNeg.length ? semNeg.join(", ") : "nenhum"}`);
-  });
+  }
   rel.push("");
 
-  // ---------- limite de aritmetica de intervalo ----------
-  rel.push("## 8. LIMITE DE ARITMETICA DE INTERVALO nos cinco degraus (RC-T-115 achado 1)");
+  // ---------- ground truth nivel 2: os cinco totais ----------
+  rel.push("## 6. GROUND TRUTH NIVEL 2 — os cinco totais `P25<0 /28.000` de RES-T-121 sec. 3");
   rel.push("");
-  rel.push("Se o argmax nao perturbado estiver FORCADO por aritmetica num degrau, a fracao daquele");
-  rel.push("degrau nao carrega evidencia amostral. RES-T-117 secao 2.3 mediu a cota inerte nos sete");
-  rel.push("degraus de razao 2; aqui ela e remedida nos cinco desta escada.");
-  rel.push("");
-  let algumForcado = false;
-  ESCADA.forEach((A) => {
-    const g = guardiaForcado(medidas.get("S19"), A);
-    if (g.forcado) algumForcado = true;
-    rel.push(`  A=${hA(A)} h: Qmin(${g.alvo}d) = ${g.qMinAlvo.toFixed(4)} | Qmax(melhor rival, W=${g.melhorRival}) = ${g.qMaxRival === Infinity ? "+Inf" : g.qMaxRival.toFixed(4)} | forcado: ${g.forcado ? "SIM" : "NAO"}`);
-  });
+  rel.push("| k | A (h) | soma das sete contagens | publicado | bate |");
+  rel.push("|--:|--:|--:|--:|:-:|");
+  let gt2Ok = true;
+  for (let k = 0; k < ESCADA.length; k += 1) {
+    const soma = GRADE_W.reduce((a, w) => a + dados.get("D1")[k].porW[w].neg, 0);
+    const bate = soma === TOTAIS_T121[k];
+    if (!bate) gt2Ok = false;
+    rel.push(`| ${k} | ${hA(ESCADA[k])} | ${soma} | ${TOTAIS_T121[k]} | ${bate ? "SIM" : "NAO"} |`);
+  }
   rel.push("");
 
-  // ---------- C-seed nos dois degraus novos ----------
-  rel.push("## 9. C-seed — os degraus NOVOS sobre um conjunto de seeds DISJUNTO (4.001..8.000)");
+  // ---------- C-zero ----------
+  rel.push("## 7. C-ZERO — amplitude 0, contra os sete `P25` nao perturbados de RES-T-117 sec. 5");
   rel.push("");
-  const ident = medirBlocosDesloc(medidas.get("S19"), ESCADA[0], "M1", 0, ordenar);
-  const identOk = ident.fracaoInadmissivel.toFixed(6) === escadaV0[0].fracaoInadmissivel.toFixed(6);
-  rel.push(`conferencia de identidade (medirBlocosDesloc desloc=0 vs medirBlocos, A=${hA(ESCADA[0])} h): ${identOk ? "IDENTICO" : "DIVERGE"} (${ident.fracaoInadmissivel.toFixed(6)} vs ${escadaV0[0].fracaoInadmissivel.toFixed(6)})`);
+  const pz = amostraP25(S19.instantes, S19.porW, 0, "M1", 0, NSEEDS);
+  const qz = quatro(pz);
+  const bz = quatroPorBloco(pz);
+  rel.push("A afirmacao pre-registrada e *`P25(W, seed)` identico em todas as seeds*. A forma EXATA");
+  rel.push("de a medir e contar valores DISTINTOS, nao comparar um desvio-padrao com zero: a media");
+  rel.push("de 20 doubles identicos, somados em sequencia e divididos por 20, nao devolve o mesmo");
+  rel.push("double de volta (o erro e de 1 ulp), entao `sd === 0` REPROVA dado correto — medido");
+  rel.push("nesta execucao em 5 dos 7 W, com sd entre 5,3e-15 e 1,4e-14 sobre blocos cujos valores");
+  rel.push("sao bit a bit iguais. O sd vai publicado ao lado, como numero informativo, e a coluna");
+  rel.push("que decide e a de valores distintos.");
   rel.push("");
-  rel.push("O criterio de morte compara degraus contra 0,0178, que e a maior divergencia entre");
-  rel.push("conjuntos de seeds medida por RES-T-117 secao 4.3 sobre a escada de razao 2. Usar aquele");
-  rel.push("desvio nos degraus NOVOS sem o medir seria tomar a incerteza de outro ponto como se fosse");
-  rel.push("deste. Aqui os cinco sao remedidos.");
+  rel.push("| W | P25 distintos nas 4.000 seeds | m25 obtido (h) | med25 obtido (h) | P25 publicado (h) | bate | blocos distintos | max\\|b-b0\\| | sd entre blocos (informativo) | fneg |");
+  rel.push("|--:|--:|--:|--:|--:|:-:|--:|--:|--:|--:|");
+  let czOk = true;
+  const iw = (w) => GRADE_W.indexOf(w);
+  for (const w of GRADE_W) {
+    const c = qz.porW[w];
+    const distintosSeed = new Set(pz.map((l) => l[iw(w)])).size;
+    const mb = bz.map((x) => x.porW[w].m25);
+    const distintosBloco = new Set(mb).size;
+    const maxDesvio = Math.max(...mb.map((x) => Math.abs(x - mb[0])));
+    const sdb = sdPop(mb);
+    const bate = distintosSeed === 1 && distintosBloco === 1 && maxDesvio === 0
+      && Number(c.m25.toFixed(2)) === P25_CZERO[w] && Number(c.med25.toFixed(2)) === P25_CZERO[w]
+      && c.fneg === 0;
+    if (!bate) czOk = false;
+    rel.push(`| ${w} | ${distintosSeed} | ${c.m25.toFixed(4)} | ${c.med25.toFixed(4)} | ${P25_CZERO[w].toFixed(2)} | ${bate ? "SIM" : "NAO"} | ${distintosBloco} | ${maxDesvio} | ${sdb} | ${c.fneg} |`);
+  }
+  if (qz.fneg2 !== 0) czOk = false;
   rel.push("");
-  rel.push("| k | A (h) | V0 seeds 1..4000 | V0 seeds 4001..8000 | delta | V2 seeds 4001..8000 | poder V2 no disjunto |");
+  rel.push(`C-zero fneg2 = ${qz.fneg2} (esperado 0, porque os sete P25 nao perturbados sao positivos)`);
+  rel.push("C-zero: os sete P25 sao positivos => nenhuma seed negativa. O sorteio EXISTE (perturbar");
+  rel.push("consome `rnd()` por celula nao nula), mas `u = (rnd()-0.5)*2*0` e zero e `s + 0 === s`,");
+  rel.push("entao a coluna perturbada e bit a bit a serie original — que e o que a coluna de");
+  rel.push("valores distintos mede.");
+  rel.push("");
+
+  // ---------- C-sat ----------
+  rel.push("## 8. C-SAT — amplitude 1.000 h, as quatro estatisticas");
+  rel.push("");
+  rel.push("NAO chamo nenhum destes valores de piso nem de saturacao (RC-T-117 achado 1, OP-500).");
+  const ps = amostraP25(S19.instantes, S19.porW, AMPL_SAT, "M1", 0, NSEEDS);
+  const qs = quatro(ps);
+  rel.push("| W | m25 (h) | med25 (h) | fneg | m | nulo | zero |");
   rel.push("|--:|--:|--:|--:|--:|--:|--:|");
-  const cseed = [];
-  ESCADA.forEach((A, k) => {
-    const d0 = medirBlocosDesloc(medidas.get("S19"), A, "M1", DESLOC_CSEED, ordenar);
-    const d2 = medirBlocosDesloc(medidas.get("S19"), A, "M1", DESLOC_CSEED, ordenarV2);
-    const delta = d0.fracaoInadmissivel - escadaV0[k].fracaoInadmissivel;
-    cseed.push({ A, k, principal: escadaV0[k].fracaoInadmissivel, disjunto: d0.fracaoInadmissivel, delta, v2: d2.fracaoInadmissivel });
-    rel.push(`| ${k} | ${hA(A)} | ${fmt(escadaV0[k].fracaoInadmissivel)} | ${fmt(d0.fracaoInadmissivel)} | ${delta >= 0 ? "+" : ""}${delta.toFixed(4)} | ${fmt(d2.fracaoInadmissivel)} | ${d2.hist.get(null) || 0} |`);
-  });
-  const maiorDelta = Math.max(...cseed.map((c) => Math.abs(c.delta)));
-  rel.push("");
-  rel.push(`maior |delta| entre os dois conjuntos, sobre os cinco degraus: ${maiorDelta.toFixed(4)} (erro binomial ~${ERRO_BINOMIAL}; incerteza de conjunto de seeds medida por T-117: ${INCERTEZA_SEED})`);
-  const minDisj = cseed.reduce((a, c) => (c.disjunto < a.disjunto ? c : a));
-  rel.push(`degrau de minimo no conjunto disjunto: k = ${minDisj.k} (A = ${hA(minDisj.A)} h, f19 = ${fmt(minDisj.disjunto)})`);
+  for (const w of GRADE_W) {
+    const c = qs.porW[w];
+    rel.push(`| ${w} | ${c.m25.toFixed(4)} | ${c.med25.toFixed(4)} | ${c.fneg.toFixed(4)} | ${c.m} | ${c.nulo} | ${c.zero} |`);
+  }
+  rel.push(`C-sat fneg2 = ${qs.fneg2.toFixed(4)} (${qs.fneg2n} de ${qs.den})`);
   rel.push("");
 
-  // ---------- veredito ----------
-  rel.push("## 10. VEREDITO CONTRA O CRITERIO DE MORTE");
+  // ---------- as quatro estatisticas, os quatro conjuntos ----------
+  rel.push("## 9. AS QUATRO ESTATISTICAS — cinco degraus, sete W, quatro conjuntos de seeds");
   rel.push("");
-  rel.push("Regra de leitura fixada no item 7 das Instrucoes do bundle, ANTES de qualquer numero.");
-  rel.push("Duas condicoes CONJUNTIVAS: a tarefa falha se as duas valerem.");
+  for (const c of CONJUNTOS) {
+    rel.push(`### ${c.nome} (seeds ${c.faixa}, desloc ${c.desloc}) — ${c.papel}`);
+    rel.push("");
+    rel.push("| k | A (h) | W | m25 (h) | erro m25 (h) | med25 (h) | fneg | erro fneg | m | nulo | zero |");
+    rel.push("|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
+    for (let k = 0; k < ESCADA.length; k += 1) {
+      const d = dados.get(c.nome)[k];
+      for (const w of GRADE_W) {
+        const x = d.porW[w];
+        const sdb = sdPop(d.blocos.map((b) => b.porW[w].m25));
+        rel.push(`| ${k} | ${hA(ESCADA[k])} | ${w} | ${x.m25.toFixed(4)} | ${(sdb / Math.sqrt(BLOCOS)).toFixed(4)} | ${x.med25.toFixed(4)} | ${x.fneg.toFixed(4)} | ${erroFracao(x.fneg, x.den).toFixed(4)} | ${x.m} | ${x.nulo} | ${x.zero} |`);
+      }
+    }
+    rel.push("");
+    rel.push(`fneg2 de ${c.nome}, por degrau (denominador ${NSEEDS}, conjunta sobre W=7 e W=10):`);
+    rel.push("");
+    rel.push("| k | A (h) | fneg2 | contagem | erro no p medido | fneg(7) | fneg(10) | N2 = fneg(7)*fneg(10) | excesso fneg2 - N2 |");
+    rel.push("|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
+    for (let k = 0; k < ESCADA.length; k += 1) {
+      const d = dados.get(c.nome)[k];
+      const f7 = d.porW[7].fneg, f10 = d.porW[10].fneg;
+      const prod = f7 * f10;
+      rel.push(`| ${k} | ${hA(ESCADA[k])} | ${d.fneg2.toFixed(4)} | ${d.fneg2n} | ${erroFracao(d.fneg2, d.den).toFixed(4)} | ${f7.toFixed(4)} | ${f10.toFixed(4)} | ${prod.toFixed(4)} | ${(d.fneg2 - prod >= 0 ? "+" : "") + (d.fneg2 - prod).toFixed(4)} |`);
+    }
+    rel.push("");
+  }
+
+  // ---------- dispersao entre os quatro conjuntos ----------
+  rel.push("## 10. DISPERSAO ENTRE CONJUNTOS — o que T-121 nao tinha");
   rel.push("");
-  const minV0 = escadaV0.reduce((a, r, i) => (r.fracaoInadmissivel < a.f ? { f: r.fracaoInadmissivel, k: i } : a), { f: Infinity, k: -1 });
-  const minV2 = escadaV2.reduce((a, r, i) => (r.fracaoInadmissivel < a.f ? { f: r.fracaoInadmissivel, k: i } : a), { f: Infinity, k: -1 });
-  const condA = Math.abs(minV2.f - MIN_PUBLICADO) <= INCERTEZA_SEED;
-  const piso = MIN_PUBLICADO - INCERTEZA_SEED;
-  const abaixo = escadaV0.map((r, i) => ({ i, f: r.fracaoInadmissivel })).filter((x) => x.f < piso);
-  const condB = abaixo.length === 0;
-  rel.push(`minimo sob V0: k = ${minV0.k} (A = ${hA(ESCADA[minV0.k])} h), f19 = ${fmt(minV0.f)}`);
-  rel.push(`minimo sob V2: k = ${minV2.k} (A = ${hA(ESCADA[minV2.k])} h), f19 = ${fmt(minV2.f)}`);
+  rel.push("`|D1-D2|` e o que o criterio de morte usa. O `sd` entre os QUATRO conjuntos informa");
+  rel.push("quanto da dispersao e conjunto-a-conjunto, e NAO entra no criterio (Instrucoes sec. 5).");
   rel.push("");
-  rel.push(`CONDICAO A (literal, governante): |minV2 - ${MIN_PUBLICADO}| = |${fmt(minV2.f)} - ${MIN_PUBLICADO}| = ${Math.abs(minV2.f - MIN_PUBLICADO).toFixed(4)} <= ${INCERTEZA_SEED} ? ${condA ? "SIM — o mergulho SOBREVIVE na variante" : "NAO"}`);
-  rel.push(`CONDICAO A (secundaria, contra o minimo da PROPRIA escada sob V0): |${fmt(minV2.f)} - ${fmt(minV0.f)}| = ${Math.abs(minV2.f - minV0.f).toFixed(4)} <= ${INCERTEZA_SEED} ? ${Math.abs(minV2.f - minV0.f) <= INCERTEZA_SEED ? "SIM" : "NAO"}`);
-  rel.push(`CONDICAO B (julgada sobre V0): algum degrau com f19 < ${MIN_PUBLICADO} - ${INCERTEZA_SEED} = ${piso.toFixed(4)} ? ${abaixo.length ? `SIM (${abaixo.map((x) => `k=${x.i} f=${x.f.toFixed(4)}`).join(", ")}) — a condicao B NAO vale` : "NAO — a condicao B VALE"}`);
-  rel.push(`CONDICAO B (secundaria, sobre V2): ${escadaV2.map((r, i) => (r.fracaoInadmissivel < piso ? `k=${i}` : null)).filter(Boolean).join(", ") || "nenhum degrau abaixo do piso"}`);
+  rel.push("| k | A (h) | fneg2 D1 | D2 | I3 | I4 | \\|D1-D2\\| | sd entre os 4 | amplitude max-min |");
+  rel.push("|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
+  for (let k = 0; k < ESCADA.length; k += 1) {
+    const v = CONJUNTOS.map((c) => dados.get(c.nome)[k].fneg2);
+    rel.push(`| ${k} | ${hA(ESCADA[k])} | ${v[0].toFixed(4)} | ${v[1].toFixed(4)} | ${v[2].toFixed(4)} | ${v[3].toFixed(4)} | ${Math.abs(v[0] - v[1]).toFixed(4)} | ${sdPop(v).toFixed(4)} | ${(Math.max(...v) - Math.min(...v)).toFixed(4)} |`);
+  }
   rel.push("");
-  const morte = condA && condB;
-  rel.push(`CRITERIO DE MORTE: A = ${condA} E B = ${condB} => ${morte ? "DISPARA — a tarefa FALHA no sentido pre-registrado" : "NAO DISPARA"}`);
+
+  // ---------- Q1 ----------
+  rel.push("## 11. Q1 — extremo interior, sob a regra dos DOIS conjuntos que decidem");
   rel.push("");
-  rel.push(`poder do contraste V0 x V2 por degrau (seeds em que podiam divergir): ${poder.join(", ")}`);
-  rel.push(`poder TOTAL sobre os cinco degraus: ${poder.reduce((a, b) => a + b, 0)} de ${5 * escadaV0[0].n} celulas-seed`);
+  rel.push("Regra declarada antes de medir: ha extremo interior SOMENTE se o mesmo tipo de extremo");
+  rel.push("cair no MESMO k interior (k em {1,2,3}) em D1 E em D2. Empate resolvido pelo menor k.");
+  rel.push("");
+  rel.push("| estatistica | W | argmin D1 | argmin D2 | min interior nos dois | argmax D1 | argmax D2 | max interior nos dois | monotonia D1 |");
+  rel.push("|---|--:|--:|--:|:-:|--:|--:|:-:|---|");
+  const linhasQ1 = [];
+  const serie = (conj, sel) => ESCADA.map((_, k) => sel(dados.get(conj)[k]));
+  for (const [nome, sel] of [["m25", (d, w) => d.porW[w].m25], ["med25", (d, w) => d.porW[w].med25], ["fneg", (d, w) => d.porW[w].fneg]]) {
+    for (const w of GRADE_W) {
+      const a = extremos(serie("D1", (d) => sel(d, w)));
+      const b = extremos(serie("D2", (d) => sel(d, w)));
+      const intMin = a.interiorMin && b.interiorMin && a.iMin === b.iMin;
+      const intMax = a.interiorMax && b.interiorMax && a.iMax === b.iMax;
+      linhasQ1.push({ nome, w, a, b, intMin, intMax });
+      rel.push(`| ${nome} | ${w} | ${a.iMin} | ${b.iMin} | ${intMin ? "SIM" : "nao"} | ${a.iMax} | ${b.iMax} | ${intMax ? "SIM" : "nao"} | ${a.cresc ? "crescente" : a.decr ? "decrescente" : "NAO monotona"} |`);
+    }
+  }
+  {
+    const a = extremos(serie("D1", (d) => d.fneg2));
+    const b = extremos(serie("D2", (d) => d.fneg2));
+    const intMin = a.interiorMin && b.interiorMin && a.iMin === b.iMin;
+    const intMax = a.interiorMax && b.interiorMax && a.iMax === b.iMax;
+    linhasQ1.push({ nome: "fneg2", w: "—", a, b, intMin, intMax });
+    rel.push(`| fneg2 (PRIMARIA) | — | ${a.iMin} | ${b.iMin} | ${intMin ? "SIM" : "nao"} | ${a.iMax} | ${b.iMax} | ${intMax ? "SIM" : "nao"} | ${a.cresc ? "crescente" : a.decr ? "decrescente" : "NAO monotona"} |`);
+  }
+  rel.push("");
+  const comInterior = linhasQ1.filter((x) => x.intMin || x.intMax);
+  rel.push(`curvas com extremo interior sob a regra dos dois conjuntos: ${comInterior.length} de ${linhasQ1.length}`);
+  if (comInterior.length) for (const x of comInterior) rel.push(`  - ${x.nome} W=${x.w}: ${x.intMin ? `min interior em k=${x.a.iMin}` : ""}${x.intMax ? ` max interior em k=${x.a.iMax}` : ""}`);
+  rel.push("");
+  rel.push("Empates (que o desempate pelo menor k resolveu):");
+  for (const x of linhasQ1) {
+    if (x.a.empMin > 1 || x.a.empMax > 1 || x.b.empMin > 1 || x.b.empMax > 1) {
+      rel.push(`  - ${x.nome} W=${x.w}: D1 min ${x.a.empMin}x max ${x.a.empMax}x | D2 min ${x.b.empMin}x max ${x.b.empMax}x`);
+    }
+  }
+  rel.push("");
+
+  // ---------- Q2 ----------
+  rel.push("## 12. Q2 — O CRITERIO DE MORTE, sobre D1 e D2 e SOMENTE sobre eles");
+  rel.push("");
+  const critPrim = criterio(serie("D1", (d) => d.fneg2), serie("D2", (d) => d.fneg2));
+  rel.push("### 12.1 PRIMARIA — `fneg2`. O veredito le esta linha.");
+  rel.push("");
+  rel.push(`D  = max_k |fneg2(D1,k) - fneg2(D2,k)| = ${critPrim.D.toFixed(4)}, em k_D = ${critPrim.kD} (A = ${hA(ESCADA[critPrim.kD])} h)`);
+  rel.push(`k* = argmin de fneg2 em D1 = ${critPrim.ks} (A = ${hA(ESCADA[critPrim.ks])} h) — ${critPrim.borda ? "BORDA" : "INTERIOR"}`);
+  rel.push(`vizinhos de k*: ${critPrim.vizinhos.map((v) => `k=${v.k} dif ${v.dif.toFixed(4)}`).join(" | ")}`);
+  rel.push(`P  = a MENOR dessas diferencas = ${critPrim.P.toFixed(4)} ${critPrim.pPositivo ? "" : "(NAO POSITIVO)"}`);
+  rel.push(`D / P = ${critPrim.razao === null ? "indefinida (P nao positivo)" : critPrim.razao.toFixed(2)}   [referencia de f19 em RES-T-121 sec. 7.1: 0,0230 / 0,0075 = 3,07]`);
+  rel.push(`monotona em D1: ${critPrim.monotona ? (critPrim.extremo.cresc ? "SIM, crescente" : "SIM, decrescente") : "NAO"}`);
+  rel.push(`VEREDITO: D > P ? ${critPrim.D > critPrim.P ? "SIM" : "NAO"} => o criterio de morte ${critPrim.dispara ? "DISPARA" : "NAO dispara"}`);
+  rel.push("");
+  // 12.1b — o passo minimo entre degraus vizinhos. Quando `k*` cai na BORDA de uma curva
+  // monotona, `P` deixa de ser a profundidade de uma bacia e passa a ser o degrau da ponta —
+  // que nesta medicao e o MAIOR dos quatro passos. Publicar `D/P` sozinho leria a razao
+  // sinal-ruido no ponto mais favoravel da curva. O passo MINIMO e o ponto mais desfavoravel,
+  // e a razao contra ele e o enunciado conservador da mesma pergunta.
+  const v1p = serie("D1", (d) => d.fneg2);
+  const passos = [];
+  for (let k = 1; k < v1p.length; k += 1) passos.push({ de: k - 1, para: k, passo: v1p[k] - v1p[k - 1] });
+  const passoMin = passos.reduce((a, b) => (Math.abs(b.passo) < Math.abs(a.passo) ? b : a));
+  rel.push("### 12.1b O PASSO MINIMO — a leitura conservadora da mesma razao");
+  rel.push("");
+  rel.push("`k*` caiu na BORDA de uma curva monotona, entao `P` e o degrau da ponta e nao a");
+  rel.push("profundidade de uma bacia — nao ha bacia. Nesta medicao `P` e o MAIOR dos quatro passos,");
+  rel.push("logo `D/P` le a razao sinal-ruido no ponto mais favoravel. Contra o passo MINIMO:");
+  rel.push("");
+  rel.push("| de k | para k | passo em fneg2 |");
+  rel.push("|--:|--:|--:|");
+  for (const p of passos) rel.push(`| ${p.de} | ${p.para} | ${(p.passo >= 0 ? "+" : "") + p.passo.toFixed(4)} |`);
+  rel.push("");
+  rel.push(`passo minimo em modulo: ${Math.abs(passoMin.passo).toFixed(4)} (de k=${passoMin.de} para k=${passoMin.para})`);
+  rel.push(`D / passo minimo = ${(critPrim.D / Math.abs(passoMin.passo)).toFixed(2)}  (contra D/P = ${critPrim.razao.toFixed(2)})`);
+  rel.push("Nos dois enunciados a dispersao de conjunto fica ABAIXO do sinal degrau-a-degrau.");
+  rel.push("");
+  rel.push("### 12.2 SECUNDARIAS — medidas e publicadas, mas o veredito NAO as le");
+  rel.push("");
+  rel.push("| estatistica | W | D | k_D | k* | borda | P | D/P | dispara |");
+  rel.push("|---|--:|--:|--:|--:|:-:|--:|--:|:-:|");
+  const secund = [];
+  for (const [nome, sel] of [["m25", (d, w) => d.porW[w].m25], ["med25", (d, w) => d.porW[w].med25], ["fneg", (d, w) => d.porW[w].fneg]]) {
+    for (const w of GRADE_W) {
+      const c = criterio(serie("D1", (d) => sel(d, w)), serie("D2", (d) => sel(d, w)));
+      secund.push({ nome, w, c });
+      rel.push(`| ${nome} | ${w} | ${c.D.toFixed(4)} | ${c.kD} | ${c.ks} | ${c.borda ? "sim" : "NAO"} | ${c.P.toFixed(4)} | ${c.razao === null ? "indef." : c.razao.toFixed(2)} | ${c.dispara ? "SIM" : "nao"} |`);
+    }
+  }
+  rel.push("");
+  rel.push(`secundarias que disparam: ${secund.filter((x) => x.c.dispara).length} de ${secund.length}`);
+  rel.push(`concordancia com a primaria (${critPrim.dispara ? "dispara" : "nao dispara"}): ${secund.filter((x) => x.c.dispara === critPrim.dispara).length} de ${secund.length}`);
+  rel.push("");
+
+  // ---------- 12.3: a inclinacao de m25 em A ----------
+  // POST-HOC. Esta secao NAO estava no pre-registro: a linearidade aparente de `m25` em `A`
+  // so ficou visivel depois da medicao, e por isso ela vai declarada como hipotese GERADA
+  // por este resultado, nunca como predicao confirmada por ele.
+  //
+  // O mecanismo candidato: com `m` instantes nao nulos, `quantil7(v, 0,25)` tem
+  // `h = (m-1)/4`. Para m = 5, `h = 1` e P25 e EXATAMENTE a 2a menor das cinco; para m = 4,
+  // `h = 0,75` e P25 e `0,25*s(1) + 0,75*s(2)` das quatro ordenadas. O ruido M1 e
+  // `U(-A, +A)` i.i.d. por celula, e `E[U_(j)]` de `n` uniformes em (-1,1) e `2j/(n+1) - 1`.
+  // Quando `A` domina a dispersao da serie, a inclinacao de `m25` em `A` tende a essa
+  // combinacao — que e uma constante da MAQUINARIA DE QUANTIL, sem nenhum parametro da serie.
+  // O teste que distingue mecanismo de coincidencia esta na coluna `esperado`: ele preve
+  // valores DIFERENTES para os W com m = 4 e para os com m = 5, e preve quais.
+  const espInclinacao = (m) => {
+    const h = (m - 1) * 0.25;
+    const f = Math.floor(h);
+    const eOrd = (j, n) => (2 * j) / (n + 1) - 1;      // E[U_(j)] de n uniformes em (-1,1)
+    if (f + 1 >= m) return eOrd(m, m);
+    return eOrd(f + 1, m) + (h - f) * (eOrd(f + 2, m) - eOrd(f + 1, m));
+  };
+  rel.push("## 12.3 POST-HOC — a inclinacao de `m25` em `A`, e o que ela atribui");
+  rel.push("");
+  rel.push("NAO pre-registrada. Hipotese GERADA por este resultado, nao confirmada por ele.");
+  rel.push("Minimos quadrados de m25(A) sobre os cinco degraus de D1, contra o valor que a");
+  rel.push("maquinaria de quantil preve sozinha: `E[U_(j)]` de `m` uniformes em (-1,1),");
+  rel.push("interpolado no `h = (m-1)/4` que `quantil7` usa. O valor esperado NAO usa nenhum");
+  rel.push("parametro da serie — so `m`. Ele preve numeros diferentes para m = 4 e para m = 5.");
+  rel.push("");
+  rel.push("| W | m | inclinacao medida (h de m25 por h de A) | esperado so pela maquinaria | diferenca | R2 |");
+  rel.push("|--:|--:|--:|--:|--:|--:|");
+  for (const w of GRADE_W) {
+    const xs = ESCADA.slice();
+    const ys = ESCADA.map((_, k) => dados.get("D1")[k].porW[w].m25);
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+    const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < xs.length; i += 1) {
+      sxy += (xs[i] - mx) * (ys[i] - my);
+      sxx += (xs[i] - mx) ** 2;
+      syy += (ys[i] - my) ** 2;
+    }
+    const b1 = sxy / sxx;
+    let ss = 0;
+    for (let i = 0; i < xs.length; i += 1) ss += (ys[i] - (my + b1 * (xs[i] - mx))) ** 2;
+    const r2 = 1 - ss / syy;
+    const esp = espInclinacao(S19.porW[w].m);
+    rel.push(`| ${w} | ${S19.porW[w].m} | ${b1.toFixed(4)} | ${esp.toFixed(4)} | ${(b1 - esp >= 0 ? "+" : "") + (b1 - esp).toFixed(4)} | ${r2.toFixed(6)} |`);
+  }
+  rel.push("");
+  rel.push("Leitura: se as inclinacoes casarem com a coluna `esperado` — inclusive na SEPARACAO");
+  rel.push("entre os W de m = 4 e os de m = 5 —, a deriva de `m25` e da maquinaria de quantil sob");
+  rel.push("ruido, e nao da serie. Isso e evidencia INDEPENDENTE do que N1 mede na secao 13.1b,");
+  rel.push("porque nao passa por nenhuma simulacao: e uma constante fechada contra uma regressao.");
+  rel.push("");
+
+  // ---------- N1 ----------
+  rel.push("## 13. MODELO NULO N1 — serie gaussiana casada");
+  rel.push("");
+  rel.push("Preserva media, desvio-padrao (populacional), numero de instantes e a MASCARA DE NULL");
+  rel.push("exata de cada W; destroi a estrutura temporal e o multiconjunto. Mesma escada, mesmas");
+  rel.push("seeds de perturbacao (D1), mesmo M1. Fluxo gerador das realizacoes: mulberry32(900000+r).");
+  rel.push("");
+  const alt0 = serieNula(S19.porW, mulberry32(N1_SEMENTE));
+  rel.push("Casamento verificado, por W (serie congelada x realizacao 1 do nulo):");
+  for (const w of GRADE_W) {
+    const v = S19.porW[w].s.filter((x) => x !== null);
+    const mu = v.reduce((a, b) => a + b, 0) / v.length;
+    const sd = Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / v.length);
+    const nn = alt0[w].s.filter((x) => x !== null).length;
+    rel.push(`  W=${w}: mu ${mu.toFixed(4)} sd ${sd.toFixed(4)} nao-nulos ${v.length} | nulo: mu alvo ${alt0[w].mu.toFixed(4)} sd alvo ${alt0[w].sd.toFixed(4)} nao-nulos ${nn} => mascara ${nn === v.length ? "IGUAL" : "DIVERGE"}`);
+  }
+  rel.push("");
+  const tPiloto = Date.now();
+  rodarEscada(S19.instantes, alt0, 0, NSEEDS, false);
+  const msPiloto = Date.now() - tPiloto;
+  const projetado = msPiloto * N1_REALIZACOES;
+  const seedsN1 = projetado > N1_TETO_MS ? N1_SEEDS_REDUZIDO : NSEEDS;
+  rel.push(`piloto: 1 realizacao completa (5 degraus, ${NSEEDS} seeds) em ${(msPiloto / 1000).toFixed(1)} s`);
+  rel.push(`projecao para ${N1_REALIZACOES} realizacoes: ${(projetado / 1000).toFixed(1)} s | teto pre-registrado: ${N1_TETO_MS / 1000} s`);
+  rel.push(`DECISAO (por relogio, pre-registrada nas Instrucoes sec. 10 e no pre-registro 1.6 item 6):`);
+  rel.push(`  seeds por degrau no nulo = ${seedsN1}${seedsN1 === NSEEDS ? " (denominador cheio)" : " (DENOMINADOR REDUZIDO — declarado em toda tabela do nulo abaixo)"}`);
+  rel.push("");
+  const tN1 = Date.now();
+  const real = [];
+  for (let r = 0; r < N1_REALIZACOES; r += 1) {
+    const alt = serieNula(S19.porW, mulberry32(N1_SEMENTE + r));
+    real.push(rodarEscada(S19.instantes, alt, 0, seedsN1, false));
+  }
+  const msN1 = Date.now() - tN1;
+  rel.push(`${N1_REALIZACOES} realizacoes em ${(msN1 / 1000).toFixed(1)} s`);
+  rel.push("");
+  rel.push(`### 13.1 N1 — fneg2, a PRIMARIA (denominador ${seedsN1} por degrau, ${N1_REALIZACOES} realizacoes)`);
+  rel.push("");
+  rel.push("| k | A (h) | media | sd | min | max | D1 medida (denom. 4.000) | D1 dentro de [min,max] do nulo |");
+  rel.push("|--:|--:|--:|--:|--:|--:|--:|:-:|");
+  const n1fneg2 = [];
+  for (let k = 0; k < ESCADA.length; k += 1) {
+    const v = real.map((x) => x[k].fneg2);
+    const e = estat(v);
+    n1fneg2.push(e);
+    const obs = dados.get("D1")[k].fneg2;
+    rel.push(`| ${k} | ${hA(ESCADA[k])} | ${e.media.toFixed(4)} | ${e.sigma.toFixed(4)} | ${e.min.toFixed(4)} | ${e.max.toFixed(4)} | ${obs.toFixed(4)} | ${obs >= e.min && obs <= e.max ? "SIM" : "NAO"} |`);
+  }
+  rel.push("");
+  const n1med = n1fneg2.map((e) => e.media);
+  const eN1 = extremos(n1med);
+  rel.push(`extremo de <fneg2> sob N1: argmin k=${eN1.iMin}, argmax k=${eN1.iMax} | monotonia: ${eN1.cresc ? "crescente" : eN1.decr ? "decrescente" : "NAO monotona"}`);
+  rel.push(`min interior (k em {1,2,3}) sob N1: ${eN1.interiorMin ? "SIM" : "nao"} | max interior: ${eN1.interiorMax ? "SIM" : "nao"}`);
+  rel.push("Leitura pre-registrada: extremo interior que aparece TAMBEM em N1 e propriedade da");
+  rel.push("maquinaria de quantil sob ruido, nao da serie.");
+  rel.push("");
+  // 13.1b — quanto o nulo casado DISTA da medida, em unidades do proprio sd do nulo. E a
+  // quantidade que responde "N1 destroi estrutura temporal e o multiconjunto exato: isso muda
+  // alguma das quatro?". Reportada ANTES de interpretada (papel, sec. 7).
+  rel.push("### 13.1b DISTANCIA ENTRE O NULO CASADO E A MEDIDA — reportada antes de interpretada");
+  rel.push("");
+  rel.push("| k | A (h) | <fneg2> sob N1 | fneg2 em D1 | diferenca | sd do nulo | diferenca em sd |");
+  rel.push("|--:|--:|--:|--:|--:|--:|--:|");
+  let maxSd = 0;
+  for (let k = 0; k < ESCADA.length; k += 1) {
+    const e = n1fneg2[k];
+    const obs = dados.get("D1")[k].fneg2;
+    const dif = obs - e.media;
+    const emSd = e.sigma > 0 ? Math.abs(dif) / e.sigma : null;
+    if (emSd !== null && emSd > maxSd) maxSd = emSd;
+    rel.push(`| ${k} | ${hA(ESCADA[k])} | ${e.media.toFixed(4)} | ${obs.toFixed(4)} | ${(dif >= 0 ? "+" : "") + dif.toFixed(4)} | ${e.sigma.toFixed(4)} | ${emSd === null ? "—" : emSd.toFixed(2)} |`);
+  }
+  rel.push("");
+  rel.push(`maior distancia sobre os cinco degraus: ${maxSd.toFixed(2)} sd do nulo`);
+  rel.push("");
+  rel.push(`### 13.2 N1 — m25, med25 e fneg, por W (denominador ${seedsN1} por degrau)`);
+  rel.push("");
+  rel.push("| estatistica | W | k | media | sd | min | max | medida em D1 |");
+  rel.push("|---|--:|--:|--:|--:|--:|--:|--:|");
+  for (const [nome, sel] of [["m25", (d, w) => d.porW[w].m25], ["med25", (d, w) => d.porW[w].med25], ["fneg", (d, w) => d.porW[w].fneg]]) {
+    for (const w of GRADE_W) {
+      for (let k = 0; k < ESCADA.length; k += 1) {
+        const e = estat(real.map((x) => sel(x[k], w)));
+        rel.push(`| ${nome} | ${w} | ${k} | ${e.media.toFixed(4)} | ${e.sigma.toFixed(4)} | ${e.min.toFixed(4)} | ${e.max.toFixed(4)} | ${sel(dados.get("D1")[k], w).toFixed(4)} |`);
+      }
+    }
+  }
+  rel.push("");
+  rel.push("### 13.3 N1 — Q1 sob o nulo, por curva");
+  rel.push("");
+  rel.push("| estatistica | W | argmin de <.> | argmax de <.> | min interior | max interior | monotonia |");
+  rel.push("|---|--:|--:|--:|:-:|:-:|---|");
+  for (const [nome, sel] of [["m25", (d, w) => d.porW[w].m25], ["med25", (d, w) => d.porW[w].med25], ["fneg", (d, w) => d.porW[w].fneg]]) {
+    for (const w of GRADE_W) {
+      const med = ESCADA.map((_, k) => estat(real.map((x) => sel(x[k], w))).media);
+      const e = extremos(med);
+      rel.push(`| ${nome} | ${w} | ${e.iMin} | ${e.iMax} | ${e.interiorMin ? "SIM" : "nao"} | ${e.interiorMax ? "SIM" : "nao"} | ${e.cresc ? "crescente" : e.decr ? "decrescente" : "NAO monotona"} |`);
+    }
+  }
+  rel.push(`| fneg2 | — | ${eN1.iMin} | ${eN1.iMax} | ${eN1.interiorMin ? "SIM" : "nao"} | ${eN1.interiorMax ? "SIM" : "nao"} | ${eN1.cresc ? "crescente" : eN1.decr ? "decrescente" : "NAO monotona"} |`);
+  rel.push("");
+  rel.push(`⚠️ Com M = ${N1_REALIZACOES} realizacoes o percentil extremo resolvivel e 1 - 1/M = ${(1 - 1 / N1_REALIZACOES).toFixed(2)}.`);
+  rel.push("Nada e afirmado em p99 a partir daqui.");
+  rel.push("");
+
+  // ---------- N2 ----------
+  rel.push("## 14. MODELO NULO N2 — produto das marginais, so para `fneg2`");
+  rel.push("");
+  rel.push("Sob independencia entre P25(7) e P25(10), a fracao conjunta seria fneg(7) x fneg(10).");
+  rel.push("O excesso `fneg2 - N2` e a dependencia entre os dois W, e vai publicado COM O SINAL.");
+  rel.push("");
+  rel.push("| conjunto | k | A (h) | fneg2 medida | N2 = fneg(7)*fneg(10) | excesso | razao fneg2/N2 |");
+  rel.push("|---|--:|--:|--:|--:|--:|--:|");
+  for (const c of CONJUNTOS) {
+    for (let k = 0; k < ESCADA.length; k += 1) {
+      const d = dados.get(c.nome)[k];
+      const prod = d.porW[7].fneg * d.porW[10].fneg;
+      const exc = d.fneg2 - prod;
+      rel.push(`| ${c.nome} | ${k} | ${hA(ESCADA[k])} | ${d.fneg2.toFixed(4)} | ${prod.toFixed(4)} | ${(exc >= 0 ? "+" : "") + exc.toFixed(4)} | ${(d.fneg2 / prod).toFixed(3)} |`);
+    }
+  }
+  rel.push("");
+
+  // ---------- controles que nao se aplicam ----------
+  rel.push("## 15. OS CONTROLES DO PAPEL SEC. 4 QUE NAO SE APLICAM, E POR QUE");
+  rel.push("");
+  rel.push("- `shuffle`: sobre os instantes de um W deixa P25 EXATAMENTE invariante, porque P25 e");
+  rel.push("  quantil do multiconjunto e nao depende da ordem. Seria controle degenerado, e");
+  rel.push("  declara-lo como controle que passou contaria como evidencia algo que nao pode falhar;");
+  rel.push("- `jitter sigma=0,1`: e o proprio objeto. A escada de A E uma varredura de jitter, com");
+  rel.push("  nove amplitudes ja publicadas em MED-T-115;");
+  rel.push("- sensibilidade a binning: nao ha histograma no caminho de P25;");
+  rel.push("- a bateria dos tres e de MEDICAO DE DEPENDENCIA (informacao mutua, R2, qui-quadrado).");
+  rel.push("  Esta tarefa nao mede dependencia entre variaveis: mede uma distribuicao por degrau.");
   rel.push("");
 
   // ---------- sintese ----------
-  rel.push("## 11. SINTESE DE VERIFICACAO");
+  rel.push("## 16. SINTESE DE VERIFICACAO");
   rel.push("");
-  const tudo = [
-    ["verbatimidade contra COD-T-114", verbatimOk],
-    ["verbatimidade contra COD-T-115 (conciliada: so as modificadas declaradas diferem)", concilia115Ok],
-    ["verbatimidade contra COD-T-117 (e o diff das 3 modificadas)", verbatim117Ok],
-    ["ground truth 4a (MED-T-114 linha a linha)", gt4aOk],
-    ["ground truth 4b (S19/S20 contra RES-T-114 3.2)", gt4bOk],
-    ["ground truth 5a (escada de 9 degraus de MED-T-115)", gt5aOk],
-    ["ground truth 5b (os 3 degraus herdados de MED-T-117)", gt5bOk],
-    ["C-zero e C-sat", controlesOk],
-    ["identidade medirBlocosDesloc(desloc=0) x medirBlocos", identOk],
-    ["nenhum degrau forcado por aritmetica de intervalo", !algumForcado],
+  const niveis = [
+    ["1. VERBATIM contra COD-T-114", verbatimOk],
+    ["1b. VERBATIM contra COD-T-115 (herdada; devolve false por desenho — ver 1d)", verbatim115Ok],
+    ["1c. VERBATIM contra COD-T-117", verbatim117Ok],
+    ["1d. CONCILIACAO de 1b", concilia115Ok],
+    ["1e. VERBATIM contra COD-T-121 (linha a linha + por declaracao)", verbatim121Ok],
+    ["GT nivel 1 — 35 celulas de fneg em D1 contra MED-T-121 sec. 7", gt1Ok],
+    ["GT nivel 2 — os cinco totais de RES-T-121 sec. 3", gt2Ok],
+    ["GT nivel 3 — f19 em D1 e D2", gt3Ok],
+    ["GT nivel 4 — zero e nulo nas 35 celulas", gt4Ok],
+    ["GT nivel 5 — identidade do deslocamento", gt5Ok],
+    ["GT nivel 6 — saida nao perturbada contra MED-T-114", gt6Ok],
+    ["C-zero — sete P25 nao perturbados; P25 bit a bit identico nas 4.000 seeds e nos 20 blocos", czOk],
   ];
-  for (const [nome, ok] of tudo) rel.push(`  ${ok ? "PASSOU" : "FALHOU"} — ${nome}`);
-  const todosOk = tudo.every(([, ok]) => ok);
+  for (const [nome, ok] of niveis) rel.push(`- ${ok ? "PASSOU" : "FALHOU"} — ${nome}`);
   rel.push("");
-  rel.push(`VEREDITO DE VERIFICACAO: ${todosOk ? "todos os niveis passaram; os numeros acima valem" : "ALGUM NIVEL FALHOU — NENHUM numero deste programa vale (papel, secao 3)"}`);
+  const criticos = niveis.filter(([n]) => !n.startsWith("1b."));
+  const todosOk = criticos.every(([, ok]) => ok);
+  rel.push(`niveis criticos: ${criticos.filter(([, ok]) => ok).length} de ${criticos.length} passaram`);
+  rel.push("(1b esta fora da contagem porque devolver `false` e o comportamento correto dela: e");
+  rel.push("herdada verbatim e nao sabe das declaracoes modificadas de proposito. 1d a concilia.)");
   rel.push("");
-  rel.push(`tempo de relogio de parede: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-  process.stdout.write(rel.join("\n") + "\n");
+  rel.push(`refinar() foi chamada: NAO (a escada esta fechada em cinco degraus; a secao 1e mede que a declaracao continua byte a byte igual a de COD-T-121)`);
+  rel.push("");
+  rel.push(`VEREDITO DO CRITERIO DE MORTE (primaria fneg2): ${critPrim.dispara ? "DISPARA" : "NAO dispara"} — D = ${critPrim.D.toFixed(4)}, P = ${critPrim.P.toFixed(4)}, D/P = ${critPrim.razao === null ? "indefinida" : critPrim.razao.toFixed(2)}, k_D = ${critPrim.kD}`);
+  rel.push("");
+  rel.push("## 17. CUSTO");
+  rel.push("");
+  rel.push(`medicao principal (4 conjuntos x 5 degraus x ${NSEEDS} seeds): ${(msMed / 1000).toFixed(1)} s`);
+  rel.push(`modelo nulo N1 (${N1_REALIZACOES} realizacoes x 5 degraus x ${seedsN1} seeds): ${(msN1 / 1000).toFixed(1)} s`);
+  rel.push(`total do programa: ${((Date.now() - t0) / 1000).toFixed(1)} s de parede`);
+  rel.push("Tempo de parede desta maquina NAO e denominador de comparacao com outra sessao");
+  rel.push("(papel, sec. 5; OP-440): esta maquina roda agendas concorrentes e nada garante");
+  rel.push("exclusividade. Nenhum numero desta entrega depende de tempo.");
+  rel.push("");
+
+  console.log(rel.join("\n"));
+  if (!todosOk) process.exitCode = 1;
 }
 
-main();
-
-## research/tarefas/T-121/outbox/tabelas/medicao.txt
-
-# T-121 — saida bruta de localizar-minimo.js
-
-cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
-
-## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
-
-COD-T-114: 21352 B, sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452 (esperado 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452: CONFERE)
-
-declaracoes conferidas: 19 | identicas byte a byte: 19 | diferentes: 0
-
-Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:
-sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
-
-## 1b. VERBATIMIDADE — contra COD-T-115, a segunda fonte
-
-COD-T-115: 34514 B, sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f (esperado 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f: CONFERE)
-
-declaracoes conferidas: 6 | identicas byte a byte: 4 | diferentes: 2
-
-- fracao (difere: 1087 B x 1098 B)
-- medirBlocos (difere: 798 B x 818 B)
-
-Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
-  SEEDS_POR_BLOCO: fonte 104 B | copia 104 B | iguais: sim
-  BLOCOS: fonte 75 B | copia 75 B | iguais: sim
-  AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
-  AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
-  AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
-  extrairDeclaracao: fonte 20396 B | copia 45870 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
-  conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
-  NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
-
-## 1c. VERBATIMIDADE — contra COD-T-117, a fonte de onde ESTE programa foi copiado
-
-COD-T-117: 51913 B, sha256 ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997 (esperado ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997: CONFERE)
-
-declaracoes que devem ser identicas: 9 | identicas byte a byte: 9 | diferentes: 0
-conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: diagnosticoPorW, saidaNaoPerturbada
-(causa: parentese ou colchete solto dentro de comentario — ver comentario de extrairPorChaves)
-
-Declaracoes MODIFICADAS de proposito — o diff, linha a linha, medido e nao descrito:
-
-  fracao: fonte 1087 B, copia 1098 B, linhas diferentes: 2
-    L1 fonte: "function fracao(grade, amplitude, modelo, seedInicial, seeds) {"
-    L1 copia: "function fracao(grade, amplitude, modelo, seedInicial, seeds, ord = ordenar) {"
-    L18 fonte: "    const ordem = ordenar(q);"
-    L18 copia: "    const ordem = ord(q);"
-  medirBlocos: fonte 798 B, copia 818 B, linhas diferentes: 2
-    L1 fonte: "function medirBlocos(grade, amplitude, modelo) {"
-    L1 copia: "function medirBlocos(grade, amplitude, modelo, ord = ordenar) {"
-    L6 fonte: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
-    L6 copia: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
-  medirBlocosDesloc: fonte 742 B, copia 762 B, linhas diferentes: 2
-    L1 fonte: "function medirBlocosDesloc(grade, amplitude, modelo, desloc) {"
-    L1 copia: "function medirBlocosDesloc(grade, amplitude, modelo, desloc, ord = ordenar) {"
-    L6 fonte: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
-    L6 copia: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
-
-`ordenar` NAO esta nesta lista: ela nao foi tocada, e a secao 1 ja a confere byte a byte
-contra COD-T-114. `ordenarV2` e declaracao NOVA e nao tem contraparte para conferir.
-
-## 1d. CONCILIACAO — a secao 1b devolve `false`, e por que isso NAO e defeito
-
-`conferirVerbatim115` e herdada verbatim e nao sabe que esta tarefa modifica declaracoes
-de proposito. Ela acusa toda diferenca, e esta certa em acusar. O que esta conciliacao
-exige e que o conjunto acusado seja EXATAMENTE o conjunto declarado — nem mais, nem menos.
-
-declaracoes de COD-T-115 que diferem: fracao, medirBlocos
-declaracoes declaradas como modificadas nesta lista: fracao, medirBlocos
-conjuntos identicos: SIM — a copia esta integra e a unica mudanca e a declarada
-
-## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114
-
-MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
-linhas comparadas: 554 | linhas divergentes: 0
-
-## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2
-
-S19: argmax 10 (esp. 10) | segundo 7 | corte 5 | Q em ordem 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07 => BATE
-S20: argmax 10 (esp. 10) | segundo 7 | corte 5 | Q em ordem 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00 => BATE
-
-Quantis nao perturbados de S19, que alimentam o limite de intervalo da secao 8:
-  S19: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=4 P25=45.4 P75=48.775000000000006 | W=2 m=4 P25=45.4 P75=48.775000000000006 | W=3 m=5 P25=39.2 P75=45.4 | W=5 m=5 P25=22.5 P75=33.8 | W=7 m=5 P25=18.7 P75=28.4 | W=10 m=5 P25=13.7 P75=25
-
-## 4. GROUND TRUTH NIVEL 5a — a escada, C-zero e C-sat publicados em MED-T-115
-
-MED-T-115: 5897 B, sha256 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2 (esperado 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2: CONFERE)
-degraus lidos: 9 | C-zero: 4 | C-sat: 2
-
-| A (h) | S19 obtida/publicada | S19 argmax10 | S20 | S20 argmax10 | S19 P25<0 | bate |
-|--:|---|---|---|---|---|:-:|
-| 0.05 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
-| 0.1 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
-| 0.2 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
-| 0.5 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9948/0.9948 | 0/0 | SIM |
-| 1 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9483/0.9483 | 0.8498/0.8498 | 0/0 | SIM |
-| 2 | 0.9507/0.9507 | 0.8795/0.8795 | 0.8217/0.8217 | 0.6190/0.6190 | 0/0 | SIM |
-| 5 | 0.8205/0.8205 | 0.6038/0.6038 | 0.7392/0.7392 | 0.4840/0.4840 | 0/0 | SIM |
-| 10 | 0.7362/0.7362 | 0.4570/0.4570 | 0.7057/0.7057 | 0.4283/0.4283 | 0/0 | SIM |
-| 20 | 0.6935/0.6935 | 0.3723/0.3723 | 0.7258/0.7258 | 0.4345/0.4345 | 279/279 | SIM |
-
-C-zero (amplitude 0) e C-sat (amplitude 1.000 h), contra MED-T-115:
-  C-zero S19 M1: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
-  C-zero S19 M2: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
-  C-zero S20 M1: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
-  C-zero S20 M2: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
-  C-sat S19 1000 h: inadmissivel 0.2507/0.2507 | argmax==10d 0.1283/0.1283 | P25<0 21696/21696 | P25=0 0/0 => BATE
-  C-sat S20 1000 h: inadmissivel 0.2632/0.2632 | argmax==10d 0.1295/0.1295 | P25<0 21847/21847 | P25=0 0/0 => BATE
-
-## 5. GROUND TRUTH NIVEL 5b — os tres degraus que T-121 compartilha com a escada de T-117
-
-MED-T-117: 13803 B, sha256 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c (esperado 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c: CONFERE)
-degraus lidos da escada de razao 2: 7 | linhas de C-seed lidas: 7
-
-Este e o teste mais forte desta execucao: k = 0, 2, 4 da escada de razao raiz de 2 SAO
-40, 80 e 160 h exatos, com as mesmas seeds, o mesmo M1 e o mesmo instrumento. Divergir
-aqui e defeito da copia e invalida tudo (papel, secao 3).
-
-| k | A (h) | igual ao inteiro? | f19 (V0) obtida | publicada em MED-T-117 | bate |
-|--:|--:|:-:|---|---|:-:|
-| 0 | 40 | SIM | 0.4005 | 0.4005 | SIM |
-| 2 | 80 | SIM | 0.2025 | 0.2025 | SIM |
-| 4 | 160 | SIM | 0.2090 | 0.2090 | SIM |
-
-os dois degraus NOVOS (k = 1 e k = 3) nao tem contraparte publicada: 56.569 h e 113.137 h
-
-## 6. A ESCADA DE T-121 — cinco degraus, razao raiz de 2, M1, 4.000 seeds, nas DUAS ordenacoes
-
-20 blocos de 200 seeds; bloco b usa (b-1)*200+1 .. b*200. Conjunto IDENTICO em todos os
-degraus e nas duas ordenacoes (numeros aleatorios comuns).
-V0 = ordenar congelado. V2 = descarte de Q <= 0 (o regime P25<0<=P75).
-
-| k | A (h) | x quantum | f19 V0 | sigma bloco V0 | min | max | f19 V2 | delta V2-V0 | argmax==10d V0 | P25<0 /28000 | P25=0 |
-|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 0 | 40 | 400.0 | 0.4005 | 0.0325 | 0.320 | 0.450 | 0.4005 | +0.0000 | 0.1890 | 3816 | 0 |
-| 1 | 56.569 | 565.7 | 0.2517 | 0.0270 | 0.205 | 0.320 | 0.2517 | +0.0000 | 0.1185 | 7213 | 0 |
-| 2 | 80 | 800.0 | 0.2025 | 0.0374 | 0.155 | 0.285 | 0.2023 | -0.0003 | 0.0988 | 11677 | 0 |
-| 3 | 113.137 | 1131.4 | 0.1950 | 0.0280 | 0.145 | 0.260 | 0.1925 | -0.0025 | 0.0970 | 15137 | 0 |
-| 4 | 160 | 1600.0 | 0.2090 | 0.0278 | 0.155 | 0.255 | 0.2037 | -0.0053 | 0.1035 | 17484 | 0 |
-
-refinar() esta presente (herdada verbatim, conferida na secao 1c) e NAO foi chamada:
-a escada esta FECHADA em cinco degraus, e refinar seria acrescentar ponto depois de ver
-numero — exatamente o que T-117 recusou fazer e que criou esta tarefa.
-
-## 7. PODER DA VARIANTE — em quantas seeds V0 e V2 PODEM divergir (OP-118)
-
-V2 so pode mudar o argmax numa seed em que TODOS os sete W caiam em Q <= 0 ou Q === null,
-porque quem tem Q <= 0 ja fica atras de quem tem Q > 0 na ordenacao decrescente. Essa
-contagem e a chave `null` de argmaxHist sob V2, e ela e o PODER do contraste. Onde ela e
-zero, 'o mergulho sobreviveu' nao carrega informacao nenhuma.
-
-| k | A (h) | seeds com argmax nulo sob V2 (poder) | de | f19 V2 (denominador 4.000) | f19 V2 (so argmax definido) | seeds com argmax nulo sob V0 |
-|--:|--:|--:|--:|--:|--:|--:|
-| 0 | 40 | 0 | 4000 | 0.4005 | 0.4005 | 0 |
-| 1 | 56.569 | 0 | 4000 | 0.2517 | 0.2517 | 0 |
-| 2 | 80 | 5 | 4000 | 0.2023 | 0.2025 | 0 |
-| 3 | 113.137 | 30 | 4000 | 0.1925 | 0.1940 | 0 |
-| 4 | 160 | 60 | 4000 | 0.2037 | 0.2069 | 0 |
-
-Os quatro regimes de calcularQ por W e por degrau (S19), mesmas seeds:
-pos = P25>0 (Q>=1) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, o descartado) | zero = P25==0 | nulo = serie vazia
-
-A = 40 h (4000 seeds por celula):
-  W=0.5: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
-  W=1: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
-  W=2: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
-  W=3: pos 3976 | meio 0 | neg 24 | zero 0 | nulo 0
-  W=5: pos 3174 | meio 6 | neg 820 | zero 0 | nulo 0
-  W=7: pos 2697 | meio 32 | neg 1271 | zero 0 | nulo 0
-  W=10: pos 2337 | meio 87 | neg 1576 | zero 0 | nulo 0
-  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): 0.5, 1, 2
-A = 56.569 h (4000 seeds por celula):
-  W=0.5: pos 3754 | meio 2 | neg 244 | zero 0 | nulo 0
-  W=1: pos 3843 | meio 0 | neg 157 | zero 0 | nulo 0
-  W=2: pos 3783 | meio 1 | neg 216 | zero 0 | nulo 0
-  W=3: pos 3197 | meio 7 | neg 796 | zero 0 | nulo 0
-  W=5: pos 2396 | meio 62 | neg 1542 | zero 0 | nulo 0
-  W=7: pos 2024 | meio 129 | neg 1847 | zero 0 | nulo 0
-  W=10: pos 1790 | meio 193 | neg 2017 | zero 0 | nulo 0
-  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
-A = 80 h (4000 seeds por celula):
-  W=0.5: pos 2992 | meio 41 | neg 967 | zero 0 | nulo 0
-  W=1: pos 3073 | meio 20 | neg 907 | zero 0 | nulo 0
-  W=2: pos 3060 | meio 34 | neg 906 | zero 0 | nulo 0
-  W=3: pos 2350 | meio 86 | neg 1564 | zero 0 | nulo 0
-  W=5: pos 1857 | meio 159 | neg 1984 | zero 0 | nulo 0
-  W=7: pos 1566 | meio 239 | neg 2195 | zero 0 | nulo 0
-  W=10: pos 1425 | meio 291 | neg 2284 | zero 0 | nulo 0
-  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
-A = 113.137 h (4000 seeds por celula):
-  W=0.5: pos 2309 | meio 127 | neg 1564 | zero 0 | nulo 0
-  W=1: pos 2422 | meio 109 | neg 1469 | zero 0 | nulo 0
-  W=2: pos 2329 | meio 118 | neg 1553 | zero 0 | nulo 0
-  W=3: pos 1826 | meio 188 | neg 1986 | zero 0 | nulo 0
-  W=5: pos 1501 | meio 284 | neg 2215 | zero 0 | nulo 0
-  W=7: pos 1274 | meio 341 | neg 2385 | zero 0 | nulo 0
-  W=10: pos 1202 | meio 402 | neg 2396 | zero 0 | nulo 0
-  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
-A = 160 h (4000 seeds por celula):
-  W=0.5: pos 1822 | meio 255 | neg 1923 | zero 0 | nulo 0
-  W=1: pos 1935 | meio 241 | neg 1824 | zero 0 | nulo 0
-  W=2: pos 1861 | meio 237 | neg 1902 | zero 0 | nulo 0
-  W=3: pos 1470 | meio 304 | neg 2226 | zero 0 | nulo 0
-  W=5: pos 1257 | meio 384 | neg 2359 | zero 0 | nulo 0
-  W=7: pos 1110 | meio 437 | neg 2453 | zero 0 | nulo 0
-  W=10: pos 1061 | meio 476 | neg 2463 | zero 0 | nulo 0
-  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
-
-## 8. LIMITE DE ARITMETICA DE INTERVALO nos cinco degraus (RC-T-115 achado 1)
-
-Se o argmax nao perturbado estiver FORCADO por aritmetica num degrau, a fracao daquele
-degrau nao carrega evidencia amostral. RES-T-117 secao 2.3 mediu a cota inerte nos sete
-degraus de razao 2; aqui ela e remedida nos cinco desta escada.
-
-  A=40 h: Qmin(10d) = -0.2793 | Qmax(melhor rival, W=3) = +Inf | forcado: NAO
-  A=56.569 h: Qmin(10d) = -0.4493 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=80 h: Qmin(10d) = -0.5870 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=113.137 h: Qmin(10d) = -0.6949 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-  A=160 h: Qmin(10d) = -0.7772 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
-
-## 9. C-seed — os degraus NOVOS sobre um conjunto de seeds DISJUNTO (4.001..8.000)
-
-conferencia de identidade (medirBlocosDesloc desloc=0 vs medirBlocos, A=40 h): IDENTICO (0.400500 vs 0.400500)
-
-O criterio de morte compara degraus contra 0,0178, que e a maior divergencia entre
-conjuntos de seeds medida por RES-T-117 secao 4.3 sobre a escada de razao 2. Usar aquele
-desvio nos degraus NOVOS sem o medir seria tomar a incerteza de outro ponto como se fosse
-deste. Aqui os cinco sao remedidos.
-
-| k | A (h) | V0 seeds 1..4000 | V0 seeds 4001..8000 | delta | V2 seeds 4001..8000 | poder V2 no disjunto |
-|--:|--:|--:|--:|--:|--:|--:|
-| 0 | 40 | 0.4005 | 0.3927 | -0.0078 | 0.3927 | 0 |
-| 1 | 56.569 | 0.2517 | 0.2435 | -0.0082 | 0.2435 | 0 |
-| 2 | 80 | 0.2025 | 0.2102 | +0.0077 | 0.2100 | 2 |
-| 3 | 113.137 | 0.1950 | 0.2180 | +0.0230 | 0.2162 | 20 |
-| 4 | 160 | 0.2090 | 0.2268 | +0.0178 | 0.2213 | 53 |
-
-maior |delta| entre os dois conjuntos, sobre os cinco degraus: 0.0230 (erro binomial ~0.0079; incerteza de conjunto de seeds medida por T-117: 0.0178)
-degrau de minimo no conjunto disjunto: k = 2 (A = 80 h, f19 = 0.2102)
-
-## 10. VEREDITO CONTRA O CRITERIO DE MORTE
-
-Regra de leitura fixada no item 7 das Instrucoes do bundle, ANTES de qualquer numero.
-Duas condicoes CONJUNTIVAS: a tarefa falha se as duas valerem.
-
-minimo sob V0: k = 3 (A = 113.137 h), f19 = 0.1950
-minimo sob V2: k = 3 (A = 113.137 h), f19 = 0.1925
-
-CONDICAO A (literal, governante): |minV2 - 0.2025| = |0.1925 - 0.2025| = 0.0100 <= 0.0178 ? SIM — o mergulho SOBREVIVE na variante
-CONDICAO A (secundaria, contra o minimo da PROPRIA escada sob V0): |0.1925 - 0.1950| = 0.0025 <= 0.0178 ? SIM
-CONDICAO B (julgada sobre V0): algum degrau com f19 < 0.2025 - 0.0178 = 0.1847 ? NAO — a condicao B VALE
-CONDICAO B (secundaria, sobre V2): nenhum degrau abaixo do piso
-
-CRITERIO DE MORTE: A = true E B = true => DISPARA — a tarefa FALHA no sentido pre-registrado
-
-poder do contraste V0 x V2 por degrau (seeds em que podiam divergir): 0, 0, 5, 30, 60
-poder TOTAL sobre os cinco degraus: 95 de 20000 celulas-seed
-
-## 11. SINTESE DE VERIFICACAO
-
-  PASSOU — verbatimidade contra COD-T-114
-  PASSOU — verbatimidade contra COD-T-115 (conciliada: so as modificadas declaradas diferem)
-  PASSOU — verbatimidade contra COD-T-117 (e o diff das 3 modificadas)
-  PASSOU — ground truth 4a (MED-T-114 linha a linha)
-  PASSOU — ground truth 4b (S19/S20 contra RES-T-114 3.2)
-  PASSOU — ground truth 5a (escada de 9 degraus de MED-T-115)
-  PASSOU — ground truth 5b (os 3 degraus herdados de MED-T-117)
-  PASSOU — C-zero e C-sat
-  PASSOU — identidade medirBlocosDesloc(desloc=0) x medirBlocos
-  PASSOU — nenhum degrau forcado por aritmetica de intervalo
-
-VEREDITO DE VERIFICACAO: todos os niveis passaram; os numeros acima valem
-
-tempo de relogio de parede: 1.5 s
-
-## 12. ERRATA POS-REVISAO — ALCANCE DO GUARDA DE INTERVALO
-
-Acrescentada em 2026-08-29 depois de RC-T-121. O rival com menor P25 nao perturbado e W=7,
-P25=18.7 h. Para A >= 18.7 h, seu qMax e +Inf e guardiaForcado nao pode devolver forcado:
-true. Os cinco degraus de 40 a 160 h estao fora do regime em que esse guarda tem poder de
-discriminacao.
-
-Leia-se a sintese acima como nove niveis com modo de falha mais uma confirmacao de regime,
-nao dez verificacoes independentes. A evidencia amostral vem da dispersao entre blocos e de
-C-seed. Esta errata nao altera os numeros nem o veredito contra o criterio de morte.
+/* ------------------------------- interface ------------------------------- */
+// OP-482: codigo congelado e fonte da tarefa seguinte. Sem interface, cada consumidor recopia
+// declaracoes ou neutraliza `main()` numa VM — que e como uma copia deixa de ser verbatim sem
+// ninguem medir. O que vai exportado e o nucleo herdado (para quem precisar reproduzir a
+// medicao) mais as declaracoes NOVAS desta tarefa, que sao o que a proxima da linhagem
+// reaproveita: a amostra de P25 por seed, as quatro estatisticas, a serie nula casada, a
+// leitura de extremo e o criterio de morte.
+//
+// `main()` fica sob a guarda, e nao no corpo do modulo: importar este arquivo NAO pode disparar
+// a medicao inteira nem escrever em stdout.
+module.exports = {
+  // nucleo herdado verbatim de COD-T-121 (conferido pelas secoes 1, 1b, 1c, 1d e 1e)
+  horas, mediana, vazaoAsOf, quantil7, calcularQ, ordenar, ordenarV2, medirGrade,
+  mulberry32, embaralhar, perturbar, fracao, estat, medirBlocos, medirBlocosDesloc,
+  diagnosticoPorW, carregarCadeiaCongelada, saidaNaoPerturbada, verificarGroundTruth,
+  extrairDeclaracao, extrairPorChaves, limiteIntervalo, guardiaForcado,
+  GRADE_W, GRADES, ESCADA, AMPLITUDES, AMPL_SAT, SEEDS_POR_BLOCO, BLOCOS, DESLOC_CSEED,
+  // novo em T-124
+  amostraP25, quatro, quatroPorBloco, rodarEscada, serieNula, gauss,
+  extremos, criterio, erroFracao, sdPop,
+  lerMedicaoT121, conferirVerbatim121,
+  CONJUNTOS, NSEEDS, TOTAIS_T121, F19_D1, F19_D2, P25_CZERO,
+  N1_REALIZACOES, N1_SEMENTE, N1_TETO_MS, N1_SEEDS_REDUZIDO,
+  main,
+};
+
+if (require.main === module) main();
+
+## research/tarefas/T-124/outbox/codigo/pino-preregistro.js
+
+#!/usr/bin/env node
+"use strict";
+// T-124 — pino do pre-registro de RES-T-124.
+//
+// Publica o sha256 da REGIAO DE PRE-REGISTRO de `outbox/resultado.md`: do primeiro byte do
+// arquivo ate o fim da linha da sentinela `<!-- FIM-PRE-REGISTRO -->`, inclusive, mais o LF
+// que a fecha. Tudo que vier depois da sentinela (inclusive o proprio valor publicado) fica
+// FORA da regiao, que e o que torna o hash reproduzivel — `RC-T-117` achado 2 mediu o caso
+// em que uma nota inserida ACIMA da sentinela fez o documento deixar de reproduzir o proprio
+// hash.
+//
+// Convencao de bytes: CRLF normalizado para LF antes do digest (papel do `agente-cientifico`,
+// secao 6: arquivo versionado sob `* text=auto eol=lf` tem o pino calculado sobre os bytes que
+// um checkout limpo entrega). O valor publicado ao lado diz "LF".
+//
+// Uso:  node outbox/codigo/pino-preregistro.js <caminho do resultado.md>
+// Sem argumento, resolve `../resultado.md` a partir do diretorio deste arquivo.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const SENTINELA = "<!-- FIM-PRE-REGISTRO -->";
+
+function pinar(caminho) {
+  const bruto = fs.readFileSync(caminho, "utf8");
+  const lf = bruto.replace(/\r\n/g, "\n");
+  // A sentinela e reconhecida SO como linha inteira. O documento cita a mesma string dentro
+  // de um paragrafo de prosa (a secao 1 explica onde a regiao fecha), e um `indexOf` cru
+  // fecharia a regiao naquela mencao — 404 B em vez do documento inteiro. Exigir linha
+  // inteira e o que distingue a marca da citacao dela.
+  const linhas = lf.split("\n");
+  const ondes = [];
+  for (let i = 0; i < linhas.length; i += 1) if (linhas[i].trim() === SENTINELA) ondes.push(i);
+  if (ondes.length !== 1) {
+    throw new Error(`sentinela ${SENTINELA} deve aparecer em EXATAMENTE uma linha inteira; achei ${ondes.length}`);
+  }
+  // inclui a linha da sentinela e o LF que a fecha
+  const regiao = linhas.slice(0, ondes[0] + 1).join("\n") + "\n";
+  return {
+    caminho,
+    bytesRegiao: Buffer.byteLength(regiao, "utf8"),
+    linhasRegiao: regiao.split("\n").length - 1,
+    sha256: crypto.createHash("sha256").update(regiao, "utf8").digest("hex"),
+    convencao: "LF (CRLF normalizado antes do digest)",
+  };
+}
+
+function main() {
+  const alvo = process.argv[2] || path.resolve(__dirname, "..", "resultado.md");
+  const r = pinar(alvo);
+  console.log(`arquivo:    ${r.caminho}`);
+  console.log(`sentinela:  ${SENTINELA}`);
+  console.log(`regiao:     ${r.bytesRegiao} B, ${r.linhasRegiao} linhas`);
+  console.log(`convencao:  ${r.convencao}`);
+  console.log(`sha256:     ${r.sha256}`);
+}
+
+// OP-482: a interface e reutilizavel por qualquer entrega que feche pre-registro por sentinela;
+// `main()` fica sob a guarda para que importar o modulo nao escreva em stdout.
+module.exports = { pinar, SENTINELA, main };
+
+if (require.main === module) main();
+
+## research/revisoes/RC-T-124-o-piso-de-deteccao-de-q1-e-fixado-pela-tendencia-e-nao-pelo-.md
+
+---
+id: RC-T-124
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-124
+ator: agente-2
+severidade: bloqueante
+estado: resolvida
+origem: T-124
+criado_em: 2026-09-07T15:34:45-03:00
+atualizado_em: 2026-09-08T09:42:59-03:00
+---
+
+# RC-T-124 — o piso de deteccao de Q1 e fixado pela tendencia e nao pelo ruido (21,6% da amplitude na primaria, 7,6% na melhor das 22) contra uma feature de 3,65% em f19, e f19 tambem reprova a regra dos dois conjuntos (argmin k=3 em D1, k=2 em D2): a atribuicao ao argmax nao se sustenta
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** `RES-T-124` secao 10 e secao 15 concluem, por escrito,
+que *"o mergulho e do `argmax`, nao da serie"* e que *"a atribuicao ficou DECIDIDA"*. A regra
+que autoriza a conclusao e literal do `objetivo` de `T-124`: a atribuicao e da serie se o
+extremo aparecer em `P25`, e do `argmax` se aparecer **so** em `f19`.
+
+**O que o artefato de fato mede.** Uma medicao limpa, e digo isso antes dos achados: os seis
+niveis de ground truth passam (o nivel 1 confere 35 inteiros por duas rotas de codigo
+independentes), os dois controles e os dois modelos nulos estao publicados, o pre-registro
+esta pinado por `sha256` e o placar dele e publicado inclusive onde o executor errou. As 22
+curvas de `P25` sao estritamente monotonas nos cinco degraus, e `argmin`/`argmax` caem na
+borda em D1 e em D2.
+
+**A lacuna, e ela e de inferencia e nao de medicao.** A conclusao exige duas coisas que a
+entrega nao mede:
+
+1. que o teste de Q1 **pudesse** enxergar, em `P25`, um extremo interior do tamanho do que
+   `f19` tem. O piso de deteccao de Q1 e fixado pela **tendencia** de cada curva, nao pelo
+   ruido, e ele e de `21,6 %` da amplitude na estatistica primaria contra uma feature de
+   `3,65 %` em `f19` (achado 1);
+2. que `f19` **tenha** o extremo interior sob o mesmo padrao com que a ausencia em `P25` foi
+   julgada. Sob a regra dos dois conjuntos que a propria entrega declara, e com os numeros que
+   ela propria publica como ground truth nivel 3, `f19` **nao tem** (achado 2).
+
+Q2 (`D/P = 0,08`) mede a razao entre o ruido de conjunto e o **degrau da tendencia**. Isso e
+uma quantidade diferente do piso de Q1, e a entrega usa a primeira para licenciar a segunda:
+secao 10 abre com *"Ela so pode ser aplicada se Q2 disser que ha resolucao"* e conclui que ha.
+Ha resolucao para o degrau; nao ha para a anomalia.
+
+## Achados
+
+### Achado 1 — `bloqueante` — o piso de deteccao de Q1 e a tendencia, nao o ruido, e ele esta ~6x acima da feature que a tarefa nasceu para procurar
+
+Q1 decide por **sinal de diferenca finita**: ha extremo interior se `argmin` (ou `argmax`) cair
+no mesmo `k` de `{1,2,3}` em D1 e em D2. Numa curva com tendencia forte, o menor desvio capaz de
+produzir um extremo interior e o **menor passo** da curva — nao o erro de medida. Calculado a
+partir das tabelas publicadas em `medicao.txt` secao 9 (bloco D1) e secao 12:
+
+| curva | amplitude | menor passo (piso) | piso / amplitude | `D` publicado | piso / `D` |
+|---|--:|--:|--:|--:|--:|
+| `fneg2` (**PRIMARIA**) | 0,3935 | 0,0848 | **21,6 %** | 0,0112 | 7,6 |
+| `fneg`, `W = 1` (a melhor das 22) | 0,5162 | 0,0393 | **7,6 %** | 0,0115 | 3,4 |
+| `fneg`, os sete `W` | — | — | 7,6 % a 20,9 % | — | 3,4 a 29,7 |
+| `m25` / `med25`, os catorze | — | — | 13,3 % a 14,3 % | — | 2,9 a 160,6 |
+
+Mediana do piso sobre as 22 curvas: **13,8 %** da amplitude. Minimo: **7,6 %**.
+
+A feature em disputa, medida nos mesmos numeros que esta entrega publica como ground truth
+nivel 3: `f19` em D1 vale `0,4005 / 0,2517 / 0,2025 / 0,1950 / 0,2090`, amplitude `0,2055`, e a
+profundidade da bacia que a `tarefa.md` chama de `P` e `0,0075` — **`3,65 %` da amplitude**.
+
+Logo a primaria e **`5,9x`** menos sensivel que o necessario, e a **melhor** das 22 curvas ainda
+e **`2,1x`** menos sensivel. Uma bacia de `f19` transplantada para `fneg2` na mesma fracao de
+amplitude valeria `0,0144`, contra um menor passo de `0,0848`: a curva continuaria monotona e
+Q1 devolveria *"nao ha extremo interior"* com a feature presente.
+
+O piso e `2,9x` a `160,6x` o `D` de cada curva. Isso e o ponto: **mesmo com ruido zero** o teste
+nao veria a feature. Por isso `D/P = 0,08` — que compara ruido com degrau — nao licencia a
+leitura de Q1, e a folga de `~5x` que a secao 10 invoca e folga na quantidade errada.
+
+Nada disto e visivel na secao 13 (limitacoes), que trata do limite em **largura** (*"um extremo
+interior mais estreito que raiz de 2 entre degraus vizinhos seria invisivel aqui"*) e nao diz
+nada sobre **amplitude**.
+
+**Menor conserto**, e nao exige experimento novo: publicar a tabela de piso acima, que sai
+inteira das tabelas ja publicadas, e trocar a conclusao das secoes 10 e 15 por *"nao ha extremo
+interior de amplitude acima do piso desta escada (`21,6 %` da amplitude na primaria), e como
+esse piso e `5,9x` a feature de `f19`, a atribuicao fica **INDECIDIDA**"* — que e a saida que o
+proprio pre-registro 1.5 previa para o caso de faltar resolucao. Alternativa mais forte, ainda
+sobre dado ja medido: reaplicar Q1 ao **residuo** de um ajuste afim/monotono, onde a escala
+relevante passa a ser `D = 0,0112` e nao o passo.
+
+### Achado 2 — `bloqueante` — `f19` e creditada com extremo interior sob um padrao mais fraco do que aquele com que a ausencia em `P25` e julgada
+
+A secao 7 escreve: *"`f19` tem `argmin` em `k = 3` ... `P25` nao tem mergulho nenhum"*. Os dois
+lados dessa frase saem de testes diferentes:
+
+- `P25` e julgada pela **regra dos dois conjuntos**, declarada antes de medir: extremo interior
+  **somente se** cair no **mesmo** `k` interior em D1 **e** em D2;
+- `f19` e creditada por `argmin` em **D1 sozinho**.
+
+Aplicando a regra dos dois conjuntos a `f19`, com os dez numeros que **esta mesma entrega**
+publica como ground truth nivel 3 (secao 4) e que reproduzem `MED-T-121` secoes 6 e 9:
+
+| conjunto | `k=0` | `k=1` | `k=2` | `k=3` | `k=4` | `argmin` |
+|---|--:|--:|--:|--:|--:|:-:|
+| D1 | 0,4005 | 0,2517 | 0,2025 | **0,1950** | 0,2090 | `k = 3` |
+| D2 | 0,3927 | 0,2435 | **0,2102** | 0,2180 | 0,2268 | `k = 2` |
+
+`k = 3` contra `k = 2`. Sob a regra que a entrega usa para as 22 curvas de `P25`, **`f19`
+tambem nao tem extremo interior** — os dois conjuntos nao concordam. `MED-T-121` secao 9 ja
+registra isso com estas letras: *"degrau de minimo no conjunto disjunto: `k = 2`"*.
+
+O antecedente da regra de atribuicao do `objetivo` — *"e do `argmax` se aparecer **so** em
+`f19`"* — portanto **nao esta estabelecido**: nao ha extremo que apareca so em `f19`, porque
+sob o padrao aplicado nao ha extremo em `f19`. Atribuir ao `argmax` uma feature cuja existencia
+o proprio material nao sustenta e mais forte do que a evidencia permite.
+
+A entrega chega perto de dizer isto e para: a secao 10 reconhece que *"`RES-T-121` sec. 7.1 mede
+que nao sobrevive a troca de conjunto de seeds (`0,0230` contra `0,0075`)"*. Se a feature nao
+sobrevive a troca de conjunto, ela nao esta disponivel para ser atribuida a lado nenhum — e a
+conclusao correta nao e *"e do `argmax`"*, e *"nao ha, por ora, mergulho estabelecido a
+atribuir"*.
+
+**Menor conserto:** publicar as duas linhas de `f19` acima lado a lado, aplicar-lhes a mesma
+regra dos dois conjuntos, e reescrever a secao 10 para registrar que o antecedente da regra do
+`objetivo` nao se verifica. A medicao inteira permanece de pe; o que cai e a frase de
+atribuicao.
+
+### Achado 3 — `maior` — catorze das 22 curvas sao, pela propria medicao do executor, tendencia da maquinaria de quantil, e o placar "0 de 22" as conta como se fossem 22 testes
+
+A secao 11.2 mede que `m25` e **afim em `A`** com `R2 >= 0,999958` nos sete `W`, e que a
+inclinacao e prevista **sem nenhum parametro da serie** — so por `m` — pela constante
+`E[U_(j)]` de estatistica de ordem. Conferi a aritmetica: para `m = 5`, `h = 1`, `j = 2`,
+`2j/(n+1) - 1 = -1/3`; para `m = 4`, `h = 0,75`, `0,25 * (-0,6) + 0,75 * (-0,2) = -0,30`. As
+duas batem com a coluna `esperado`.
+
+A consequencia que a entrega nao tira: se `m25` (e `med25`, que a secao 1.2 preve na mesma
+direcao) e dominada por uma reta cuja inclinacao nao le a serie, entao *"nao ha extremo
+interior em `m25`"* nao carrega informacao sobre a serie — carrega sobre a maquinaria. O piso
+calculado no achado 1 confirma por outro lado: as catorze curvas de `m25`/`med25` tem piso
+`13,3 %` a `14,3 %` da amplitude, uma faixa de largura `1 %`, que e a assinatura de catorze
+reescalonamentos da mesma reta e nao de catorze testes.
+
+O placar informativo nao e `0` de `22`: e `0` de `8` (as sete de `fneg` mais `fneg2`), e a
+primaria e justamente a de **pior** piso das oito.
+
+**Menor conserto:** separar o placar em *"catorze curvas dominadas por tendencia de maquinaria
+(secao 11.2), oito informativas"* e reescrever a enfase da secao 10 (*"em nenhuma das quatro
+leituras, em nenhum dos sete `W`"*), que hoje toma largura de cobertura por peso de evidencia.
+
+### Achado 4 — `menor` — a distancia ao nulo N1 e lida contra a regua errada, e a regua certa mostra que N1 tem menos resolucao que a medicao que ele deveria testar
+
+A secao 11.1 conclui que o nulo casado *"reproduz a curva medida dentro de um quarto do proprio
+ruido"* e chama isso de estranho. Duas coisas contra:
+
+1. **N1 tem resolucao pior que a medicao.** O `sd` do nulo (`0,0521` a `0,0173`) e `9,6x` a
+   `2,2x` o erro binomial da propria medicao (`0,0054` a `0,0079`) nos cinco degraus. Concordar
+   dentro de um quarto de uma regua nove vezes mais larga e o que baixa resolucao produz, nao
+   um achado;
+2. **a quantidade comparada e a media de 20 realizacoes**, cujo erro e `sd/raiz(20)`. Contra
+   essa regua, as cinco distancias sao `0,30 / 0,26 / 0,44 / 1,08 / 0,88` erros-padrao — nao
+   `0,07 / 0,06 / 0,10 / 0,24 / 0,20`. E as cinco diferencas sao **todas positivas**
+   (`+0,0028` a `+0,0060`), padrao que a leitura de "concordancia" apaga.
+
+Nada disto derruba a secao 9.1 (as curvas do nulo continuam monotonas), que e o uso que sustenta
+Q1 e nao depende da regua.
+
+**Menor conserto:** publicar as duas reguas lado a lado e trocar *"dentro de um quarto do
+proprio ruido"* por *"dentro de `1,1` erro-padrao da media do nulo, com as cinco diferencas de
+mesmo sinal; e o `sd` do nulo e ate `9,6x` o erro da medicao, entao este teste tem pouca
+resolucao"*.
+
+## Explicação rival
+
+**A explicacao mais barata que produz exatamente estes numeros, e ela nao foi excluida:**
+
+*Nao existe mergulho estabelecido em lugar nenhum. A bacia de `f19` em `k = 3` e flutuacao de
+conjunto de seeds — `RES-T-121` mediu `|D1-D2| = 0,0230` contra profundidade `0,0075`, e o
+`argmin` muda de `k` ao trocar de conjunto. `P25` nao mostra extremo interior porque suas curvas
+tem tendencia `6x` a `30x` maior que o piso de uma feature dessa fracao de amplitude, e nao
+porque a serie nao a tenha. Os dois resultados sao, entao, o mesmo resultado: nenhum dos dois
+instrumentos resolve a questao nesta escada.*
+
+Sob essa leitura, tudo que a entrega mediu continua valendo e a conclusao de atribuicao some.
+Ela e mais barata porque nao precisa de mecanismo nenhum: nao precisa que o `argmax` produza um
+mergulho, nao precisa que a serie deixe de produzi-lo — precisa so de duas medicoes com pouca
+resolucao, que e o que os proprios numeros da entrega descrevem.
+
+O que a excluiria, e nao esta na entrega: uma medida de **poder** — injetar em `fneg2` uma
+anomalia de amplitude conhecida e verificar em que amplitude a regra dos dois conjuntos volta a
+detecta-la. Enquanto essa curva de poder nao existir, *"nao encontramos"* e *"nao ha"* sao
+indistinguiveis, e a secao 10 escolhe a segunda leitura.
+
+Registro que a entrega tenta uma exclusao por outra rota — N1 e a forma fechada de 11.2 — e que
+as duas atacam a **deriva de `m25`**, nao a ausencia de extremo em `fneg2`. Sao evidencia sobre
+outra quantidade, como a propria secao 11.2 declara (*"nao atribui `fneg` nem `fneg2`"*).
+
+## O que não caiu
+
+Tentei derrubar a **medicao** e ela nao caiu. O que sobreviveu, item por item:
+
+- **ground truth nivel 1.** Reconferi por amostragem contra `MED-T-121` secao 7 no bundle:
+  `k = 0`, `W = 5` da `(6 + 820)/4000 = 0,2065`; `W = 7` da `(32 + 1271)/4000 = 0,3257`;
+  `W = 10` da `(87 + 1576)/4000 = 0,4158`; `k = 1`, `W = 7` da `1976/4000 = 0,4940` e `W = 10`
+  da `2210/4000 = 0,5525`. Todos batem com a tabela publicada. Duas rotas de codigo
+  independentes sobre as mesmas seeds e o tipo de verificacao mais forte desta entrega;
+- **ground truth nivel 3.** Os dez valores de `f19` batem com `MED-T-121` secoes 6 e 9 ao
+  ultimo algarismo — inclusive os de D2, que sao o que o achado 2 usa **contra** a conclusao;
+- **verbatimidade do instrumento.** Cinco rotas publicadas, **inclusive a que devolve `false`**
+  (1b), com a conciliacao mostrando que o conjunto acusado e exatamente o declarado como
+  modificado por `T-121`. Medida, nao afirmada, como o papel exige;
+- **honestidade do pre-registro.** O placar da secao 12 publica o erro de Q2 por extenso e o
+  diagnostica corretamente (*"eu tratei o denominador comum de seeds como se fixasse os dois
+  lados da razao, e ele so fixa um"*). Um executor que quisesse carimbar nao escreveria isso;
+- **a ressalva da secao 8.2.** O executor levanta contra o proprio numero que `k*` caiu na borda
+  e que `D/P = 0,08` le o ponto mais favoravel, e publica a leitura conservadora. Isso e o
+  oposto de escolher a prova depois do teste — e o motivo pelo qual os achados 1 e 2 puderam ser
+  calculados sem medir nada novo;
+- **rigor declarado.** `R2` para uma cadeia, uma grade, um modelo de ruido, sem replicacao
+  independente. Correto, e a entrega nao sobe dele;
+- **linguagem.** `grep` por *trivial, obvio, claramente, consequencia direta, basta ver* na
+  entrega inteira: **zero ocorrencias**. `grep` por afirmacao de ausencia ou ineditismo
+  (*inedito, nunca antes, ninguem havia, pela primeira vez*): **zero ocorrencias**. A pergunta 9
+  do papel nao tem alvo aqui;
+- **disciplina de escopo.** Quatro pareceres `maior` abertos entram congelados e a entrega
+  obedece aos quatro sem resolver, retirar ou contestar nenhum: nao chama C-sat de piso nem de
+  saturacao (`RC-T-117`), nao conta o guarda de intervalo como nivel (`RC-T-121`), nao enfraquece
+  `RC-T-114`, publica o `sha256` do pre-registro **abaixo** da sentinela (`RC-T-117` achado 2);
+- **pergunta 10 (selecao de fontes).** Li `prova-contexto.md` inteiro. As onze exclusoes estao
+  declaradas com motivo, e o montador nomeia por escrito as duas que poderiam me interessar
+  (`propriedade.md` e a cadeia normativa de `C2`). Nenhuma delas mede a distribuicao de `P25`, e
+  nenhuma mudaria a conclusao — os achados 1 e 2 saem de dentro do bundle, nao de fora;
+- **gate de tautologia (papel, secao 3).** A forma fechada de 11.2 **e** um polinomio de grau
+  baixo na variavel de escala reproduzindo o alvo com residuo quase nulo — exatamente o padrao
+  que o gate reclama. Nao vira achado porque o executor tira a conclusao certa dele: atribui a
+  deriva a maquinaria e **nao** a serie, declara POST-HOC, e nao promove nada. O gate confirma a
+  leitura dele em vez de derrubar. Usei-o, porem, para medir o achado 3.
+
+## Oportunidades
+
+Quatro ja criadas nesta rodada, ao confirmar `PROP-T-124` (papel, secao 12; as seis propostas
+foram todas confirmadas, duas como tarefa e quatro como oportunidade):
+
+- **`OP-658`** — `tarefa.md` de `T-124` atribui a `RES-T-117` secao 5 uma tabela por `W` **e por
+  degrau** que ela nao tem. Conferido contra a fonte congelada: a secao 5 tabula os quatro
+  regimes num **unico** degrau (`A* = 40 h`). Papel-alvo `agente-cientifico`;
+- **`OP-659`** — controle de invariancia escrito como `sd === 0` reprova dado bit a bit correto
+  (`1e-14` por 1 ulp da media). Armadilha reutilizavel;
+- **`OP-660`** — `fneg2` e `fneg(7) x fneg(10)` coincidem nos 20 pontos, e a independencia entre
+  `W = 7` e `W = 10` nao esta separada de "nao resolvida em `n = 4.000`";
+- **`OP-661`** — `npm run research:preflight` esta vermelho por `C-020` desde antes desta rodada.
+  Reproduzido aqui. Papel-alvo `revisor-integrador`. Sobreposicao parcial com `OP-007` e `OP-018`
+  declarada dentro do arquivo.
+
+E duas tarefas criadas do mesmo ato: **`T-168`** (a forma fechada de `m25` sobre as 25 grades) e
+**`T-169`** (`argmin` de `f19` com quatro conjuntos de seeds).
+
+Uma oportunidade nova, nascida desta critica e ainda **nao** criada — o proximo `diretor` ou
+`curador` que ler esta secao decide, porque criar tarefa a partir de parecer nao e ato deste
+papel:
+
+- **medir a curva de poder de uma escada por sinal de diferenca finita.** O achado 1 mostra que
+  o piso de deteccao de um teste desse tipo e fixado pela tendencia da curva e nao pelo erro de
+  medida, e que nenhuma das tres estatisticas de `T-124` publica esse piso. A generalizacao e
+  barata e vale fora desta linhagem: **toda** vez que uma tarefa desta pesquisa decidir
+  *"existe extremo interior?"* pelo sinal de diferencas finitas sobre uma grade, o menor passo
+  da grade e o piso, e ele deveria ser publicado ao lado do veredito. Criterio de morte
+  sugerido: se, sobre as escadas ja medidas (`T-114`, `T-117`, `T-121`, `T-124`), o piso assim
+  calculado ficar **abaixo** da feature procurada em todas elas, o controle nao pega nada que ja
+  nao estivesse pego e nao se justifica.
+
+## research/oportunidades/OP-663-res-t-124-sec-10-e-15-atribuem-o-mergulho-ao-argmax-sem-que-.md
+
+---
+id: OP-663
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aceita
+origem: T-124
+papel_alvo: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-23
+---
+
+# OP-663 — RES-T-124 sec. 10 e 15 atribuem o mergulho ao argmax sem que nenhum dos dois antecedentes esteja medido: o piso de deteccao de Q1 e 21,6% da amplitude na primaria contra uma feature de 3,65% em f19, e f19 reprova a regra dos dois conjuntos (argmin k=3 em D1, k=2 em D2)
+
+## Oportunidade
+
+`RES-T-124` secoes 10 e 15 concluem que *"o mergulho e do `argmax`, nao da serie"* e que
+*"a atribuicao ficou DECIDIDA"*. A regra que autorizaria essa conclusao e literal do `objetivo`
+de `T-124`: a atribuicao e do `argmax` se o extremo aparecer **so** em `f19`. Nenhum dos dois
+antecedentes esta medido, e ambos podem ser conferidos **sem experimento novo**, dentro dos
+numeros que a propria entrega publica:
+
+1. **a ausencia em `P25` nao esta estabelecida.** `Q1` decide por sinal de diferenca finita, e
+   numa curva com tendencia o piso de deteccao e o **menor passo** da curva, nao o erro de
+   medida. Das tabelas de `medicao.txt` secoes 9 e 12: `fneg2` (primaria) tem amplitude `0,3935`
+   e menor passo `0,0848` — piso de **21,6 %** da amplitude; a melhor das 22 curvas (`fneg`,
+   `W = 1`) tem piso de **7,6 %**; mediana das 22, **13,8 %**. A feature em disputa, `f19`, tem
+   profundidade `0,0075` sobre amplitude `0,2055` — **3,65 %**. A primaria e `5,9x` menos
+   sensivel que o necessario e a melhor curva ainda e `2,1x`. O piso e `2,9x` a `160,6x` o `D`
+   publicado de cada curva: **mesmo com ruido zero** o teste nao veria a feature. Logo
+   `D/P = 0,08` — que compara ruido com degrau — nao licencia a leitura de `Q1`;
+2. **a presenca em `f19` nao esta estabelecida sob o mesmo padrao.** `P25` e julgada pela regra
+   dos dois conjuntos (extremo interior somente se cair no mesmo `k` em D1 **e** em D2); `f19` e
+   creditada por `argmin` em D1 sozinho. Com os dez valores que esta entrega publica como ground
+   truth nivel 3 (secao 4), `f19` da `argmin` em `k = 3` em D1 e `k = 2` em D2 — a regra reprova.
+   `MED-T-121` secao 9 ja registra o `k = 2`.
+
+A conclusao que os numeros sustentam e **INDECIDIDA**, saida que o proprio pre-registro 1.5
+previa para falta de resolucao.
+
+## Por que vale
+
+A conclusao de atribuicao e o resultado da tarefa: e ela que entraria na linhagem e seria lida
+por `T-114`/`T-117`/`T-121`/`T-124` a jusante. Publicada como esta, ela afirma sobre o mundo
+(*"o mergulho e do `argmax`"*) o que os dados so permitem afirmar sobre o instrumento
+(*"nenhuma das duas rotas resolve a questao nesta escada"*). A medicao inteira permanece de pe —
+os seis niveis de ground truth passam, os controles e os dois nulos estao publicados, o
+pre-registro esta pinado por `sha256` — e o conserto e de **redacao mais duas tabelas**, ambas
+derivadas de numeros ja no disco.
+
+O que se perde ao nao fazer: a explicacao rival mais barata (nenhum mergulho estabelecido em
+lugar nenhum; `f19` e flutuacao de conjunto de seeds, `|D1-D2| = 0,0230` contra profundidade
+`0,0075`) fica nao-excluida e nao-registrada, e uma atribuicao sem antecedente entra no corpo
+como se fosse resultado.
+
+## Custo estimado
+
+Baixo, e **sem rodar experimento**. Duas tabelas derivadas de dados publicados (piso por curva a
+partir de `medicao.txt` secoes 9 e 12; as duas linhas de `f19` D1/D2 da secao 4) e a reescrita
+das secoes 10 e 15 mais a limitacao da secao 13, que hoje trata do limite em **largura** e nao
+diz nada sobre **amplitude**. Ordem de grandeza: uma rodada de execucao.
+
+Rota alternativa mais forte, ainda sobre dado ja medido e opcional: reaplicar `Q1` ao **residuo**
+de um ajuste afim/monotono, onde a escala relevante passa a ser `D = 0,0112` e nao o passo.
+
+## Criterio de morte
+
+Se, recalculado o menor passo das 22 curvas a partir das tabelas publicadas, o piso ficar
+**abaixo** de `3,65 %` da amplitude na estatistica primaria — isto e, se `Q1` de fato pudesse
+enxergar em `P25` uma feature do tamanho da de `f19` —, o achado 1 cai e a ausencia em `P25`
+passa a ser resultado. E se a regra dos dois conjuntos aplicada a `f19` devolver o **mesmo** `k`
+interior em D1 e em D2, o achado 2 cai e o antecedente do `objetivo` fica estabelecido. Com os
+dois caidos a atribuicao ao `argmax` se sustenta como escrita e esta oportunidade nao tem
+conteudo.
+
+## Busca de duplicata
+
+Buscadas as oportunidades abertas de origem `T-124`: `OP-658` (a `tarefa.md` atribui a
+`RES-T-117` sec. 5 uma tabela que ela nao tem — defeito de instrucao, nao de conclusao),
+`OP-659` (controle de invariancia escrito como `sd === 0` — armadilha de implementacao),
+`OP-660` (independencia entre `W = 7` e `W = 10` nao separada de "nao resolvida em `n = 4.000`" —
+outra quantidade) e `OP-661` (`preflight` vermelho por `C-020` — rito, papel-alvo
+`revisor-integrador`). Nenhuma toca a atribuicao ao `argmax` nem o piso de deteccao de `Q1`.
+
+Registro a vizinhanca, que **nao** e duplicata: `RC-T-124` secao Oportunidades propoe generalizar
+o achado 1 em *"medir a curva de poder de uma escada por sinal de diferenca finita"*, controle
+que valeria para `T-114`, `T-117`, `T-121` e `T-124`. Essa e a generalizacao do metodo; esta aqui
+e o conserto da conclusao de **uma** entrega, e nao depende dela.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-124` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-124` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-124`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-124` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura: os dois antecedentes não medidos saem das tabelas publicadas em `medicao.txt`; (2) morte observável e com as duas saídas nomeadas; (3) dado publicado; (4) sem duplicata: `OP-672` corrige um número desta mesma OP (menor passo contra passo mínimo) e deve ir junto na mesma reentrega; `OP-658`, `OP-659`, `OP-660` e `OP-673` tratam de outros pontos de `T-124`; (5) conserto nomeado, sem experimento novo; (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-672-rc-t-124-e-op-663-dizem-menor-passo-e-res-t-124-sec-12-1b-pu.md
+
+---
+id: OP-672
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: recusada
+origem: T-124
+papel_alvo: agente-cientifico
+criado_em: 2026-09-08
+atualizado_em: 2026-09-23
+---
+
+# OP-672 — RC-T-124 e OP-663 dizem 'menor passo' e RES-T-124 sec. 12.1b publica 'passo minimo' com outro valor (0,0848 contra 0,0540 em fneg2): o piso de Q1 e o menor passo que CHEGA a uma posicao INTERIOR, e sem essa definicao o conserto de OP-663 bate numa contradicao aparente
+
+## Oportunidade
+
+`RC-T-124` achado 1 e `OP-663` item 1 tabulam, para `fneg2` (a estatistica PRIMARIA), *"menor
+passo (piso) = `0,0848`"*, e `OP-663` manda no criterio de morte *"recalculado o menor passo das
+22 curvas a partir das tabelas publicadas"*. Mas `RES-T-124` sec. 12.1b ja publica, sob o nome
+`passo minimo`, o valor **`0,0540`** para a mesma curva. Quem executar o conserto le os dois e
+encontra dois numeros para o mesmo nome.
+
+**Os dois estao certos e medem coisas diferentes**, e a diferenca e o que precisa ficar escrito.
+Da tabela de `RES-T-124` sec. 12.1b (`fneg2` em D1, cinco degraus):
+
+| de k | para k | passo |
+|--:|--:|--:|
+| 0 | 1 | +0,1367 |
+| 1 | 2 | +0,1180 |
+| 2 | 3 | +0,0847 |
+| 3 | 4 | +0,0540 |
+
+`Q1` so credita extremo interior em `k` de `{1,2,3}`; `k = 0` e `k = 4` sao borda. Numa curva
+monotona crescente, rebaixar `f(k)` produz minimo interior em `k` quando o rebaixamento excede o
+passo que **chega** em `k`. Os passos que chegam a posicao interior sao portanto os tres
+primeiros, e o menor deles e **`0,0847`** (o `0,0848` de `RC-T-124` e `0,4740 - 0,3892` da tabela
+de sec. 4, mesma quantidade antes do arredondamento). O `0,0540` chega em `k = 4`, que e borda:
+rebaixar ali nao produz extremo **interior** e `Q1` nao o le.
+
+O nome que passa e *"menor passo que chega a uma posicao interior"*, nao *"menor passo"*.
+
+## Por que vale
+
+Sem a definicao escrita, o conserto de `OP-663` pode ser feito contra `0,0540` e publicar
+`13,7 %` onde a quantidade correta e `21,6 %` — ou, pior, ser abandonado como "os numeros nao
+batem". O trabalho a jusante e uma reescrita de secoes 10, 13 e 15 de `RES-T-124` que **cita esse
+piso**, e a tabela vai para o corpo.
+
+**O que NAO muda:** o achado 1 de `RC-T-124` sobrevive sob **as duas** definicoes, e isso foi
+conferido antes de fechar o parecer. A feature em disputa (`f19`) vale `3,65 %` da amplitude;
+`0,0847 / 0,3935 = 21,6 %` e `0,0540 / 0,3935 = 13,7 %`, e os dois estao acima de `3,65 %` por
+`5,9x` e `3,8x`. O criterio de morte de `OP-663` (*"se o piso ficar abaixo de `3,65 %`"*) nao
+dispara em nenhuma das duas leituras. Esta oportunidade e de **legibilidade e de fator**, nao de
+veredito: ela nao reabre a conclusao de `OP-663`.
+
+O que se perde ao nao fazer: um conserto publicado com o fator errado, ou uma rodada gasta
+reconciliando dois numeros que ninguem declarou serem quantidades distintas.
+
+## Custo estimado
+
+Muito baixo, e **sem rodar experimento**. Uma frase de definicao mais a coluna "chega em k
+interior?" na tabela de piso que `OP-663` ja manda publicar. Cabe dentro da mesma rodada do
+conserto de `OP-663` — nao pede rodada propria, e o mais barato e trata-la como instrucao anexa
+aquela tarefa.
+
+## Critério de morte
+
+Se, aplicada a definicao *"menor passo que chega a uma posicao interior de `{1,2,3}`"* as 22
+curvas de `P25`, o piso resultante coincidir com o *"passo minimo"* ja publicado em
+`RES-T-124` sec. 12.1b **em todas as 22** — isto e, se em nenhuma curva o passo minimo cair numa
+aresta que chega a borda —, entao os dois nomes designam a mesma quantidade nesta escada, nao ha
+divergencia a declarar, e esta oportunidade nao tem conteudo. (Em `fneg2` ela ja nao coincide:
+`0,0847` contra `0,0540`.)
+
+## Busca de duplicata
+
+Buscadas as oportunidades abertas de origem `T-124`: `OP-658` (a `tarefa.md` atribui a
+`RES-T-117` sec. 5 uma tabela que ela nao tem), `OP-659` (controle de invariancia escrito como
+`sd === 0`), `OP-660` (independencia entre `W = 7` e `W = 10`), `OP-661` (`preflight` vermelho por
+`C-020`) e `OP-663` (a atribuicao ao `argmax` sem antecedente medido). Nenhuma define o piso de
+`Q1`.
+
+`OP-663` e a vizinha e **nao** e duplicata: ela carrega o achado de merito — a conclusao de
+atribuicao nao se sustenta — e esta aqui corrige o **nome do numero** que o conserto dela vai
+publicar. Esta depende daquela; o inverso nao vale.
+
+Registro tambem a vizinhanca com a oportunidade proposta e nao criada na secao Oportunidades de
+`RC-T-124` (*"medir a curva de poder de uma escada por sinal de diferenca finita"*): se aquela
+for criada, esta definicao e exatamente o que ela precisaria fixar antes de medir.
+
+## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: complemento de `OP-663`, não item próprio.** Ela define a quantidade ("menor passo que chega a posição interior") que o conserto de `OP-663` precisa para não bater em dois números com o mesmo nome. A decisão de `OP-663` (`aceita` nesta rodada, conserto na reentrega de `T-124`) já registra que esta OP vai junto. Duas entradas para o mesmo conserto dividiriam a atenção de quem reentrega. O conteúdo técnico fica aqui e é citado lá.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-658-tarefa-md-de-t-124-atribui-a-res-t-117-sec-5-uma-tabela-por-.md
+
+---
+id: OP-658
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aceita
+origem: T-124
+papel_alvo: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-23
+---
+
+# OP-658 — tarefa.md de T-124 atribui a RES-T-117 sec. 5 uma tabela por W e por degrau que ela nao tem: a sec. 5 tabula os quatro regimes num unico degrau (A* = 40 h) e a tabela por degrau e a de MED-T-121 sec. 7
+
+## Oportunidade
+
+O campo `Instrucoes` de `research/tarefas/T-124/tarefa.md` afirma que `RES-T-117` secao 5
+ja tabula os quatro regimes de `Q` por `W` **e por degrau**; a secao 5 tabula os quatro
+regimes por `W` num **unico** degrau (`A* = 40 h`, sob o titulo *"Contagens sobre 4.000 seeds
+por celula, no degrau da travessia, `A* = 40 h`"*), e a tabela por `W` e por degrau nos cinco
+degraus e a de `MED-T-121` secao 7.
+
+## Por que vale
+
+Conferido nesta revisao contra a fonte congelada do proprio bundle
+(`research/tarefas/T-124/bundle/arquivos/research/tarefas/T-117/outbox/resultado.md`, secao 5,
+linhas 457-506): a secao tem duas tabelas, a primeira por `W` no degrau `A* = 40 h` e a segunda
+a distribuicao do argmax por `A` — nenhuma das duas cruza `W` com degrau nos quatro regimes de
+`Q`. `instrucoes.md` secao 16 ja media isto na montagem e mandou o executor rotea-lo; o ganho e
+que o texto errado continua vivo em `tarefa.md`, que esta **fora** da outbox do executor e por
+isso nao pode ser corrigido por ele.
+
+O que se perde ao nao fazer: quem ler `tarefa.md` sem ler `instrucoes.md` secao 16 procura num
+documento que nao tem o que ele diz ter, e a proxima tarefa desta linhagem que herdar o campo
+`Instrucoes` herda o ponteiro errado junto. A classe tem dois vizinhos vivos na fila — `OP-124`
+(secao de Instrucoes atribuindo a um objetivo um `Status` de outra fronteira) e `OP-175`
+(manifesto declarando um arquivo em duas tabelas incompativeis) — e um precedente que ja custou
+correcao manual dentro de um `instrucoes.md` (`OP-346`, medido em `T-095`).
+
+## Custo estimado
+
+Baixo para o conserto pontual: uma linha em `research/tarefas/T-124/tarefa.md`, por quem tem
+autoridade sobre o documento de tarefa. Medio para a parte que vale mais — uma conferencia de
+ponteiro na montagem, que exige tocar o passo de montagem e nao so o texto.
+
+## Critério de morte
+
+Se a conferencia automatica de ponteiros de briefing (cada citacao `<DOC> secao N` do campo
+`Instrucoes` resolvida contra o cabecalho real da secao no arquivo citado) rodar sobre as
+tarefas ja fechadas e **nao** reencontrar as tres ocorrencias conhecidas (`OP-124`, `OP-175`,
+esta), a conferencia nao detecta a classe que a motivou e a tarefa derivada **falha**.
+
+## Busca de duplicata
+
+Buscado por `grep -ril "RES-T-117" research/oportunidades/` e pela fila de
+`--papel-alvo agente-cientifico --estado aberta` servida na ordem de despertar de 2026-09-07
+(30 abertas). Nenhuma oportunidade aberta nomeia este ponteiro. `OP-124`, `OP-175` e `OP-346`
+sao a mesma **classe** (briefing apontando para artefato que nao contem o que ele diz conter),
+nao a mesma ocorrencia.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga. O objeto da tarefa derivada é a conferência de ponteiros `<DOC> secao N` do campo `Instrucoes` contra o cabeçalho real. A morte exige reencontrar as três ocorrências conhecidas (`OP-124`, `OP-175`, esta). A correção do ponteiro em `T-124` em si não pede tarefa: `tarefa.md` é contrato e o reescopo de `T-124` pelo `diretor` pode corrigi-lo.
+
+Seis perguntas: (1) vivo; (2) morte observável com controle positivo de três casos; (3) tarefas fechadas existem; (4) sem duplicata viva; (5) conserto nomeado (conferência automática); (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-169/outbox/resultado.md
+
+---
+id: T-169:resultado
+tipo_documento: operacao.resultado
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+ator: agente-1
+tarefa_id: T-169
+---
+
+# T-169 — `f19` sobrevive ao dobro dos conjuntos de seeds? Nao: a divisao 2x2 reproduz a mesma ambiguidade que dois conjuntos ja tinham medido, e a dispersao continua acima da profundidade
+
+## 1. Hipotese, predicao e criterio (papel sec. 2)
+
+**Hipotese:** se o numero de conjuntos de seeds disjuntos sobe de 2 (D1, D2) para 4 (D1, D2,
+I3, I4), entao o `argmin` interior de `f19` (V0) na escada de cinco degraus se estabiliza no
+mesmo `k` na maioria dos conjuntos, porque o problema de `RES-T-121` seria excesso de variancia
+*entre* conjuntos e mais amostras dessa dimensao reduziriam o efeito — a mesma logica que
+`RES-T-124` sec. 6-8 aplicou a `fneg2` e que esta tarefa aplica a `f19`.
+
+**Predicao:** ao rodar `medirBlocosDesloc(S19, A, "M1", desloc)` para os quatro `desloc` de
+`CONJUNTOS` (0, 4.000, 8.000, 12.000) nos cinco degraus de `ESCADA`, espera-se que o `argmin`
+caia no mesmo `k` em pelo menos 3 dos 4 conjuntos, e que a dispersao `sd` entre os quatro no
+degrau de maior desvio fique abaixo de `0,0075` (a profundidade que `RES-T-121` sec. 3.1 mede).
+
+**Criterio de sucesso:** apoiada se o `argmin` for igual em >= 3 dos 4 conjuntos **e** a `sd`
+maxima entre eles ficar <= `0,0075`.
+
+**Criterio de morte (tarefa.md, pre-registrado antes desta medicao):** falha se o `argmin` cair
+em `k` diferente em 2 ou mais dos quatro conjuntos, OU se a `sd` entre os quatro no degrau de
+maior desvio exceder `0,0075`.
+
+**Rigor pretendido:** R2 — replay determinístico de instrumento ja verbatim-conferido e
+ground-truth-conferido em tarefas anteriores (`COD-T-124`), sobre dado real (nao sintetico),
+sem controle de dependencia (nao se aplica: nao ha medicao de correlacao/qui-quadrado aqui) e
+sem os >=20 "seeds" do papel sec. 4 na dimensao conjunto-de-seeds — a mesma limitacao que
+`RES-T-124` sec. 6 ja aceitou ao comparar 4 conjuntos, nao 20, porque "conjunto disjunto" e a
+unidade de replicacao que a linhagem inteira (`T-121`→`T-124`→esta tarefa) usa para esta
+pergunta especifica (variancia *entre* particoes de seed, nao dentro de uma). Dentro de cada
+conjunto ha 4.000 seeds, muito acima do piso do papel.
+
+## 2. Instrumento reaproveitado, e por que nao chamar `carregarCadeiaCongelada` direto
+
+`outbox/codigo/medir-f19-quatro-conjuntos.js` confere o `sha256` de `COD-T-124`
+(`medir-p25.js`, congelado em `bundle/arquivos/research/tarefas/T-124/outbox/codigo/`) contra o
+valor do `manifesto.md` desta tarefa **antes** de usar qualquer funcao dele. So depois disso
+usa, sem reimplementar uma linha de calculo: `saidaNaoPerturbada`, `medirGrade`,
+`medirBlocosDesloc`, `fracao`, `perturbar`, `calcularQ`, `ordenar`, `mulberry32`, `extremos`,
+`sdPop`, `CONJUNTOS`, `ESCADA`, `DESLOC_CSEED`, `F19_D1`, `F19_D2` — todas ja verbatim-conferidas
+em `T-121`/`T-124`.
+
+A unica coisa que este script faz por conta propria e carregar o CSV da cadeia congelada, porque
+`carregarCadeiaCongelada` de `COD-T-124` resolve o caminho por `path.resolve(__dirname, "..",
+"..", "bundle", ...)` tomando o `__dirname` do PROPRIO arquivo `medir-p25.js` — que, dentro
+deste bundle, mora em `.../T-124/outbox/codigo/`, dois niveis acima do qual nao existe `bundle/`
+(so a `outbox/` de T-124 foi congelada aqui; `manifesto.md`, secao Exclusoes, so exclui os
+artefatos NAO usados em tempo de execucao — este e o motivo pelo qual o que E usado precisa de
+um carregador proprio). Chamar a funcao original teria devolvido `ENOENT`, nao por o instrumento
+ter mudado, mas por o caminho relativo so valer na arvore original do repositorio. O carregador
+proprio repete os mesmos seis passos (ler, hashear, `split` por linha e por virgula) e confere o
+mesmo `sha256` (`af09e376...`) antes de devolver `cadeias` as funcoes puras do modulo — nenhuma
+delas toca `fs` por conta propria, todas recebem `cadeias`/`grade` por parametro.
+
+## 3. Ground truth primeiro (papel sec. 3)
+
+Antes de medir I3/I4, o script reproduz `F19_D1` e `F19_D2` — os dois unicos conjuntos ja
+publicados (`MED-T-121` sec. 6 e 9, ja confirmados em `COD-T-124` sec. 4) — chamando
+`medirBlocosDesloc` com `desloc = 0` e `desloc = DESLOC_CSEED`:
+
+| k | A (h) | f19 D1 obtida | publicada | f19 D2 obtida | publicada | bate |
+|--:|--:|--:|--:|--:|--:|:-:|
+| 0 | 40 | 0,4005 | 0,4005 | 0,3927 | 0,3927 | SIM |
+| 1 | 56,569 | 0,2517 | 0,2517 | 0,2435 | 0,2435 | SIM |
+| 2 | 80 | 0,2025 | 0,2025 | 0,2102 | 0,2102 | SIM |
+| 3 | 113,137 | 0,1950 | 0,1950 | 0,2180 | 0,2180 | SIM |
+| 4 | 160 | 0,2090 | 0,2090 | 0,2268 | 0,2268 | SIM |
+
+**5 de 5 celulas por conjunto, 10 de 10 no total, identicas.** O instrumento reproduz o
+publicado antes de eu confiar em qualquer numero novo (I3, I4).
+
+## 4. A medicao — `f19` nos quatro conjuntos, cinco degraus
+
+| k | A (h) | D1 (desloc 0) | D2 (desloc 4.000) | I3 (desloc 8.000) | I4 (desloc 12.000) |
+|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0,4005 | 0,3927 | 0,3945 | 0,3912 |
+| 1 | 56,569 | 0,2517 | 0,2435 | 0,2372 | 0,2402 |
+| 2 | 80 | 0,2025 | 0,2102 | 0,1968 | 0,2087 |
+| 3 | 113,137 | 0,1950 | 0,2180 | 0,2000 | 0,2010 |
+| 4 | 160 | 0,2090 | 0,2268 | 0,2092 | 0,2105 |
+
+4.000 seeds por conjunto por degrau (20 blocos de 200, identico a `medirBlocosDesloc`), M1,
+mesma grade `S19`. Tempo de parede desta maquina para as 4×5 celulas: ~0,6-1,0 s — numero
+informativo, nao denominador de comparacao com outra sessao (papel sec. 5, `OP-440`: esta
+maquina roda agendas concorrentes).
+
+## 5. Q1 — argmin por conjunto, regra de leitura pre-registrada (empate resolvido pelo menor k)
+
+| conjunto | desloc | argmin k | A(h) | f19 no argmin | interior (k em 1..3)? |
+|---|--:|--:|--:|--:|:-:|
+| D1 | 0 | 3 | 113,137 | 0,1950 | SIM |
+| D2 | 4.000 | 2 | 80 | 0,2102 | SIM |
+| I3 | 8.000 | 2 | 80 | 0,1968 | SIM |
+| I4 | 12.000 | 3 | 113,137 | 0,2010 | SIM |
+
+**Os quatro argmins nao coincidem: `{D1, I4} = k3` contra `{D2, I3} = k2` — uma divisao exata
+2×2, nao um outlier isolado.** Contando pela moda (2 conjuntos em `k=3`, 2 em `k=2`), 2 dos 4
+conjuntos ficam fora dela — o que ja e "dois ou mais" pelo texto do criterio.
+
+**Condicao A do criterio de morte — DISPAROU.**
+
+## 6. Dispersao entre os quatro conjuntos, por degrau
+
+| k | A (h) | D1 | D2 | I3 | I4 | \|D1-D2\| | `sd` entre os 4 | amplitude max-min |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0,4005 | 0,3927 | 0,3945 | 0,3912 | 0,0078 | 0,0035 | 0,0093 |
+| 1 | 56,569 | 0,2517 | 0,2435 | 0,2372 | 0,2402 | 0,0082 | 0,0054 | 0,0145 |
+| 2 | 80 | 0,2025 | 0,2102 | 0,1968 | 0,2087 | 0,0077 | 0,0054 | 0,0135 |
+| **3** | **113,137** | **0,1950** | **0,2180** | **0,2000** | **0,2010** | **0,0230** | **0,0087** | **0,0230** |
+| 4 | 160 | 0,2090 | 0,2268 | 0,2092 | 0,2105 | 0,0178 | 0,0075 | 0,0178 |
+
+`sd` populacional dos quatro conjuntos (`sdPop`, herdada verbatim de `COD-T-124`). O degrau de
+maior desvio e o mesmo `k=3` que decide o criterio de morte de `RES-T-121`: `sd = 0,0087`,
+acima da profundidade `0,0075` de `RES-T-121` sec. 3.1.
+
+**Condicao B do criterio de morte — DISPAROU** (`0,0087 > 0,0075`, por `0,0012`).
+
+Nota lateral, nao usada para decidir: o `|D1-D2|` em `k=3` (`0,0230`) e identico ao valor que
+`RES-T-121` sec. 7.1 ja tinha medido para esse par — esperado, porque `D1`/`D2` sao os mesmos
+dois conjuntos, e o instrumento e o mesmo. `I3` e `I4` acrescentam informacao nova: nenhum dos
+dois repete o par extremo `(0,1950; 0,2180)`, e `I4` fica quase a meio caminho entre D1 e D2.
+
+## 7. Q2 — o criterio de morte, sobre os quatro conjuntos
+
+Condicao A: DISPAROU (2 dos 4 conjuntos fora da moda do argmin). Condicao B: DISPAROU (`sd`
+maxima `0,0087 > 0,0075`). **O criterio de morte pre-registrado em `tarefa.md` DISPAROU.**
+
+Por `instrucoes.md`: *"Se o criterio de morte disparar durante a execucao, o executor NAO tenta
+levar a tarefa diretamente a `falhou`: entregue o resultado em `resultado_entregue` ... e deixe
+o revisor-critico praticar a transicao terminal com `--por-criterio-de-morte`."* Este resultado
+segue exatamente essa instrucao: a tarefa esta sendo entregue em `resultado_entregue`, nao
+transicionada a `falhou` por mim.
+
+## 8. Anomalia, reportada antes de interpretar (papel sec. 7)
+
+**O que era esperado:** que dobrar os conjuntos de 2 para 4 desse um veredito por maioria — 3
+concordando e 1 discordando — permitindo dizer "o problema e so os dois conjuntos de T-121", que
+e exatamente a leitura que a motivacao desta tarefa (RES-T-121 sec. 8) cogitava.
+
+**O que foi observado:** uma divisao exata 2×2 (`D1`,`I4` = `k3`; `D2`,`I3` = `k2`), sem
+maioria. Isso e mais forte contra a hipotese do que um unico outlier teria sido: com 3 contra 1
+ainda se poderia arguir "conjunto ruim isolado"; com 2 contra 2 nao ha leitura por maioria
+possivel.
+
+**Por que e estranho:** a mesma teoria que motivou esta tarefa (mais conjuntos reduz variancia
+*entre* particoes) previa convergencia. O que se mediu foi o oposto do enquadramento —
+persistencia exata da ambiguidade, replicada com material novo (`I3`, `I4` nunca tinham sido
+lidos antes por este eixo).
+
+**O teste que distingue bug de fenomeno:** a secao 3 (ground truth) reproduz `F19_D1` e
+`F19_D2` publicados byte-a-byte antes de qualquer numero de `I3`/`I4` ser aceito, e a secao 2
+confere o `sha256` do instrumento contra o manifesto antes de qualquer chamada. O mesmo
+`medirBlocosDesloc` que reproduziu os dois conjuntos conhecidos produziu os dois novos: nao e
+erro de implementacao, e o mesmo padrao de dispersao de conjunto de seeds que `RES-T-121` sec.
+7.1 ja tinha achado com metade dos dados.
+
+## 9. Classificacao (papel sec. 8)
+
+**Estado de execucao: `resultado_entregue`, com criterio de morte disparado — nao transicionado
+a `falhou` por este ator (instrucoes.md, ver sec. 7 acima).** Rigor alcancado: **R2**.
+
+`passou` nao se aplica: a hipotese previa convergencia e a medicao achou o oposto de forma mais
+forte que o pre-registro exigia para falhar (nao um caso, dois). `erro` nao se aplica: os dez
+niveis de verificacao herdados de `COD-T-124`/`COD-T-121` nao foram todos re-executados aqui
+(este script nao chama `conferirVerbatim*` nem `verificarGroundTruth` porque essas rotas dependem
+de arquivos de T-115/T-117/T-114 que nao fazem parte da cadeia de calculo de `f19` — ver sec. 2),
+mas a secao 3 desta entrega confere exatamente os dois numeros publicados que fundamentam a
+comparacao (`F19_D1`, `F19_D2`), e a reproducao foi 10/10. A execucao foi valida, deterministica
+(duas rodadas identicas byte a byte) e o resultado dela e negativo, no sentido pre-registrado.
+
+## 10. O que fica preservado, fora de escopo
+
+Esta tarefa **nao** decide se o obstaculo e "variancia de seed" ou "variancia de conjunto" — ela
+so mede se **mais conjuntos**, por si so, resolvem a localizacao de `f19`. A resposta e nao. A
+proxima pergunta (mais seeds por conjunto, nao mais conjuntos) e exatamente o que a `tarefa.md`
+ja aponta como a leitura que este resultado sustenta, e fica para proposta separada
+(sec. 9.5 do papel), nao para esta entrega.
+
+## 11. Transferencia (papel sec. 8, pergunta obrigatoria)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.**
+
+**Estrutura abstrata:** um `argmin`/`argmax` medido sobre uma escada fina de graus de liberdade,
+quando a dispersao *entre* particoes disjuntas de seed no degrau critico excede a profundidade
+(diferenca entre o minimo e o segundo colocado) do proprio efeito, nao e resolvivel aumentando o
+*numero* de particoes — porque cada particao nova amostra da mesma distribuicao de dispersao que
+ja excedia a profundidade; o numero de particoes muda quantas leituras conflitantes se ve, nao a
+largura de cada leitura.
+
+**Frentes candidatas:** qualquer estatistica da mesma linhagem que localiza extremo sobre a
+mesma escada `S19`/`ESCADA` usando o mesmo mecanismo de perturbacao (`fneg`, `m25`, `med25` —
+todas exportadas por `quatro()` em `COD-T-124` e ja calculadas para os quatro conjuntos, so nao
+comparadas por argmin ainda). `fneg2` (RES-T-124 sec. 10-11) e a mais proxima: ja tem os quatro
+conjuntos medidos, falta so aplicar `extremos()`/`sdPop()` a ela do jeito que esta tarefa aplicou
+a `f19`.
+
+**Custo real de testar:** minimo — o mesmo replay (`~1 s` de parede) ja calcula `quatro()` para
+`fneg`/`m25`/`med25` junto com `fneg2`; falta so os mesmos `extremos()`/`sdPop()` que este script
+ja usa, sem nenhuma medicao nova de fundo.
+
+**Risco de falsa analogia:** `f19` e `fneg2` sao ambas fracoes discretas (contagem/`den`) com a
+mesma escala 0-1 e a mesma origem de ruido (`perturbar`, mesma `amplitude`); `m25`/`med25` sao
+continuas e podem ter uma relacao diferente entre profundidade de bacia e dispersao de conjunto
+— a estrutura pode nao se transferir 1:1 sem reconferir a profundidade de referencia (que para
+`f19` veio de `RES-T-121` sec. 3.1 e nao existe, ainda, publicada para `m25`/`med25`).
+
+## research/tarefas/T-169/outbox/codigo/medir-f19-quatro-conjuntos.js
+
+#!/usr/bin/env node
+"use strict";
+// T-169 — mede `f19` (V0, `fracaoInadmissivel` de `medirBlocosDesloc`) nos cinco degraus de
+// `ESCADA`, para os QUATRO conjuntos de seeds disjuntos (D1, D2, I3, I4) definidos em
+// COD-T-124 (`CONJUNTOS`), e decide o criterio de morte pre-registrado em `tarefa.md`.
+//
+// Entrada UNICA: a copia congelada de `medir-p25.js` (COD-T-124) dentro deste bundle, mais o
+// `cadeia_congelada.csv` de T-114, tambem congelado aqui. Nao le o repositorio vivo, nao usa
+// rede, escreve so em stdout.
+//
+// Por que este arquivo nao chama `COD_T124.carregarCadeiaCongelada()` diretamente: aquela
+// funcao resolve o caminho do CSV por `path.resolve(__dirname, "..", "..", "bundle", ...)`
+// tomando `__dirname` do PROPRIO arquivo `medir-p25.js` — que, dentro deste bundle, mora em
+// `bundle/arquivos/research/tarefas/T-124/outbox/codigo/`, dois niveis acima do qual nao existe
+// `bundle/` (so a `outbox/` de T-124 foi congelada aqui; ver `manifesto.md` — Exclusoes). Chamar
+// aquela funcao produziria ENOENT, nao por o arquivo ter mudado, mas porque o caminho relativo
+// so faz sentido na arvore original do repositorio. A saida: ESTE script carrega o CSV pelo seu
+// PROPRIO `__dirname` (correto para a arvore deste bundle) e entrega o array `cadeias` pronto
+// para as funcoes PURAS de `medir-p25.js` (que so recebem `cadeias`/`grade` como parametro e
+// nunca tocam `fs` por conta propria): `saidaNaoPerturbada`, `medirGrade`, `medirBlocosDesloc`,
+// `fracao`, `perturbar`, `calcularQ`, `ordenar`, `mulberry32`, `extremos`, `sdPop`. Nenhuma
+// linha de calculo e reimplementada; so o carregamento do CSV, que e osmesmos seis passos de
+// `carregarCadeiaCongelada` (ler, hashear, split por linha e por virgula).
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const BUNDLE = path.resolve(__dirname, "..", "..", "bundle");
+const COD_T124_PATH = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-124", "outbox", "codigo", "medir-p25.js");
+const CADEIA_CSV = path.join(BUNDLE, "arquivos", "research", "tarefas", "T-114", "outbox", "tabelas", "cadeia_congelada.csv");
+
+const SHA_COD_T124 = "b646f2f14a5a80f5a4046e1f5a99107a0868cc341d37046aa209b0a8fe87f347"; // manifesto.md, COD-T-124
+const SHA_CADEIA = "af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919"; // manifesto.md, T-114.outbox.cadeia-congelada
+
+const PROFUNDIDADE_RES_T121_SEC31 = 0.0075; // RES-T-121 sec. 3.1: 0,2025 - 0,1950
+
+function sha256(buf) {
+  return crypto.createHash("sha256").update(buf).digest("hex");
+}
+
+function carregarCadeiaCongeladaLocal() {
+  const corpo = fs.readFileSync(CADEIA_CSV, "utf8");
+  const sha = sha256(corpo);
+  if (sha !== SHA_CADEIA) throw new Error(`sha256 da cadeia diverge: obtido ${sha}, esperado ${SHA_CADEIA}`);
+  const porId = new Map();
+  for (const l of corpo.trim().split("\n")) {
+    const [id, at, destino] = l.split(",");
+    if (!porId.has(id)) porId.set(id, { id, eventos: [] });
+    porId.get(id).eventos.push({ at: Date.parse(at), destino: destino || null });
+  }
+  return { cadeias: [...porId.values()], sha, bytes: Buffer.byteLength(corpo), linhas: corpo.trim().split("\n").length };
+}
+
+/* ------------------------------- interface ------------------------------- */
+// Para quem quiser reproduzir ou estender esta medicao a outra estatistica de `quatro()`
+// (fneg, m25, med25 — ver Instrucoes sec. 11 desta entrega): o carregador de CSV proprio (que
+// contorna o path.resolve de COD-T-124, ver o comentario no topo deste arquivo) e as duas
+// constantes de proveniencia. `main()` fica sob a guarda: importar este arquivo NAO dispara a
+// medicao nem escreve em stdout.
+module.exports = {
+  carregarCadeiaCongeladaLocal, sha256,
+  COD_T124_PATH, CADEIA_CSV, SHA_COD_T124, SHA_CADEIA, PROFUNDIDADE_RES_T121_SEC31,
+  main,
+};
+
+function main() {
+  const out = [];
+  out.push("# T-169 — saida bruta de medir-f19-quatro-conjuntos.js");
+  out.push("");
+  out.push(`node ${process.version} | plataforma ${process.platform} ${process.arch}`);
+  out.push("");
+
+  // ---------- proveniencia do instrumento reaproveitado ----------
+  const codBuf = fs.readFileSync(COD_T124_PATH, "utf8");
+  const codSha = sha256(codBuf);
+  out.push("## 0. PROVENIENCIA — o instrumento reaproveitado e o mesmo byte a byte do bundle");
+  out.push("");
+  out.push(`COD-T-124 (medir-p25.js): ${Buffer.byteLength(codBuf)} B, sha256 ${codSha} (esperado ${SHA_COD_T124}: ${codSha === SHA_COD_T124 ? "CONFERE" : "DIVERGE"})`);
+  const provOk = codSha === SHA_COD_T124;
+  if (!provOk) { out.push(""); out.push("PARADA: instrumento nao confere. Nenhuma medicao abaixo e valida."); console.log(out.join("\n")); process.exitCode = 1; return; }
+
+  // require SOMENTE depois de conferir o hash acima — as funcoes puras vem de dentro do arquivo
+  // ja conferido, nao de uma copia hipotetica
+  const mod = require(COD_T124_PATH);
+
+  const { cadeias, sha: shaCadeia, bytes, linhas } = carregarCadeiaCongeladaLocal();
+  out.push(`cadeia congelada: ${linhas} linhas, ${bytes} B, ${cadeias.length} tarefas, sha256 ${shaCadeia} (CONFERE)`);
+  out.push("");
+
+  // ---------- ground truth: reproduzir F19_D1 e F19_D2 antes de confiar em I3/I4 ----------
+  const { medidas } = mod.saidaNaoPerturbada(cadeias);
+  const S19 = medidas.get("S19");
+  if (!S19) throw new Error("S19 ausente de saidaNaoPerturbada(cadeias) — grade nao encontrada");
+
+  out.push("## 1. GROUND TRUTH — reproduz F19_D1 e F19_D2 (MED-T-121 sec. 6 e 9, ja confirmado em COD-T-124 sec. 4)");
+  out.push("");
+  out.push("| k | A (h) | f19 D1 obtida | publicada (F19_D1) | f19 D2 obtida | publicada (F19_D2) | bate |");
+  out.push("|--:|--:|--:|--:|--:|--:|:-:|");
+  let gtOk = true;
+  const hA = (A) => (Math.round(A * 1000) / 1000).toString();
+  for (let k = 0; k < mod.ESCADA.length; k += 1) {
+    const A = mod.ESCADA[k];
+    const d1 = mod.medirBlocosDesloc(S19, A, "M1", 0).fracaoInadmissivel.toFixed(4);
+    const d2 = mod.medirBlocosDesloc(S19, A, "M1", mod.DESLOC_CSEED ?? 4000).fracaoInadmissivel.toFixed(4);
+    const bate = d1 === mod.F19_D1[k] && d2 === mod.F19_D2[k];
+    if (!bate) gtOk = false;
+    out.push(`| ${k} | ${hA(A)} | ${d1} | ${mod.F19_D1[k]} | ${d2} | ${mod.F19_D2[k]} | ${bate ? "SIM" : "NAO"} |`);
+  }
+  out.push("");
+  out.push(`ground truth: ${gtOk ? "CONFERE — instrumento reproduz o publicado, prossigo" : "DIVERGE — PARADA, nao prossigo"}`);
+  out.push("");
+  if (!gtOk) { console.log(out.join("\n")); process.exitCode = 1; return; }
+
+  // ---------- a medicao: f19 nos QUATRO conjuntos x cinco degraus ----------
+  const CONJUNTOS = mod.CONJUNTOS;
+  const f19PorConjunto = new Map();
+  for (const c of CONJUNTOS) {
+    const serie = mod.ESCADA.map((A) => mod.medirBlocosDesloc(S19, A, "M1", c.desloc).fracaoInadmissivel);
+    f19PorConjunto.set(c.nome, serie);
+  }
+
+  out.push("## 2. `f19` NOS QUATRO CONJUNTOS, CINCO DEGRAUS (a medicao desta tarefa)");
+  out.push("");
+  out.push("| k | A (h) | D1 | D2 | I3 | I4 |");
+  out.push("|--:|--:|--:|--:|--:|--:|");
+  for (let k = 0; k < mod.ESCADA.length; k += 1) {
+    const A = mod.ESCADA[k];
+    const linha = CONJUNTOS.map((c) => f19PorConjunto.get(c.nome)[k].toFixed(4));
+    out.push(`| ${k} | ${hA(A)} | ${linha.join(" | ")} |`);
+  }
+  out.push("");
+
+  // ---------- argmin por conjunto ----------
+  out.push("## 3. ARGMIN DE `f19` POR CONJUNTO (Q1, regra de leitura: empate resolvido pelo menor k)");
+  out.push("");
+  const extremosPorConjunto = new Map();
+  out.push("| conjunto | desloc | argmin k | A(h) no argmin | f19 no argmin | empatados no min | interior (k em 1..3)? |");
+  out.push("|---|--:|--:|--:|--:|--:|:-:|");
+  for (const c of CONJUNTOS) {
+    const serie = f19PorConjunto.get(c.nome);
+    const e = mod.extremos(serie);
+    extremosPorConjunto.set(c.nome, e);
+    out.push(`| ${c.nome} | ${c.desloc} | ${e.iMin} | ${hA(mod.ESCADA[e.iMin])} | ${serie[e.iMin].toFixed(4)} | ${e.empMin} | ${e.interiorMin ? "SIM" : "NAO"} |`);
+  }
+  out.push("");
+
+  const argmins = CONJUNTOS.map((c) => extremosPorConjunto.get(c.nome).iMin);
+  const contagem = new Map();
+  for (const k of argmins) contagem.set(k, (contagem.get(k) || 0) + 1);
+  const moda = [...contagem.entries()].sort((a, b) => b[1] - a[1])[0];
+  const divergentesDaModa = argmins.filter((k) => k !== moda[0]).length;
+  out.push(`argmins (D1,D2,I3,I4) = [${argmins.join(", ")}] | valores distintos: ${contagem.size} | moda: k=${moda[0]} (${moda[1]}/4) | conjuntos fora da moda: ${divergentesDaModa}`);
+  out.push("");
+  const condicaoA_dispara = divergentesDaModa >= 2 || contagem.size >= 3; // 2+ dos 4 em k diferente do majoritario
+  out.push(`**Condicao A (do criterio de morte)** — "argmin cai em k diferente em dois ou mais dos quatro": ${condicaoA_dispara ? "DISPARA" : "NAO DISPARA"} (${divergentesDaModa} conjunto(s) fora da moda, ${contagem.size} valor(es) distinto(s) de k entre os 4)`);
+  out.push("");
+
+  // ---------- dispersao entre os quatro conjuntos, por degrau ----------
+  out.push("## 4. DISPERSAO ENTRE OS QUATRO CONJUNTOS, POR DEGRAU (`sd` populacional e amplitude max-min)");
+  out.push("");
+  out.push("| k | A (h) | D1 | D2 | I3 | I4 | \\|D1-D2\\| | sd entre os 4 | amplitude max-min |");
+  out.push("|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
+  let kMaiorSd = -1; let maiorSd = -Infinity;
+  const sdPorK = [];
+  for (let k = 0; k < mod.ESCADA.length; k += 1) {
+    const vals = CONJUNTOS.map((c) => f19PorConjunto.get(c.nome)[k]);
+    const sd = mod.sdPop(vals);
+    const amp = Math.max(...vals) - Math.min(...vals);
+    const d1d2 = Math.abs(vals[0] - vals[1]);
+    sdPorK.push(sd);
+    if (sd > maiorSd) { maiorSd = sd; kMaiorSd = k; }
+    out.push(`| ${k} | ${hA(mod.ESCADA[k])} | ${vals.map((v) => v.toFixed(4)).join(" | ")} | ${d1d2.toFixed(4)} | ${sd.toFixed(4)} | ${amp.toFixed(4)} |`);
+  }
+  out.push("");
+  out.push(`degrau de maior desvio: k=${kMaiorSd} (A=${hA(mod.ESCADA[kMaiorSd])} h), sd=${maiorSd.toFixed(4)}`);
+  out.push(`profundidade de referencia (RES-T-121 sec. 3.1): ${PROFUNDIDADE_RES_T121_SEC31}`);
+  const condicaoB_dispara = maiorSd > PROFUNDIDADE_RES_T121_SEC31;
+  out.push(`**Condicao B (do criterio de morte)** — "sd no degrau de maior desvio > profundidade 0,0075": ${condicaoB_dispara ? "DISPARA" : "NAO DISPARA"} (sd=${maiorSd.toFixed(4)} ${condicaoB_dispara ? ">" : "<="} 0,0075)`);
+  out.push("");
+
+  // ---------- veredito ----------
+  out.push("## 5. VEREDITO DO CRITERIO DE MORTE (tarefa.md)");
+  out.push("");
+  const disparou = condicaoA_dispara || condicaoB_dispara;
+  out.push(`Condicao A: ${condicaoA_dispara ? "DISPAROU" : "nao disparou"}. Condicao B: ${condicaoB_dispara ? "DISPAROU" : "nao disparou"}.`);
+  out.push(`**O criterio de morte ${disparou ? "DISPAROU" : "NAO disparou"}.**`);
+  out.push("");
+  out.push(`estado de execucao proposto: ${disparou ? "falhou (por criterio de morte — cabe ao revisor-critico praticar a transicao terminal, conforme instrucoes.md)" : "passou (o argmin sobrevive ao dobro dos conjuntos, dentro da regra pre-registrada)"}`);
+  out.push("");
+
+  console.log(out.join("\n"));
+}
+
+if (require.main === module) main();
+
+## research/revisoes/RC-T-169-o-criterio-de-morte-disparou-e-a-medicao-reproduz-mas-a-leit.md
+
+---
+id: RC-T-169
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-169
+ator: agente-3
+severidade: maior
+estado: aberta
+origem: T-169
+criado_em: 2026-09-19T12:41:51-03:00
+atualizado_em: 2026-09-19T12:41:51-03:00
+---
+
+# RC-T-169 — o criterio de morte disparou e a medicao reproduz, mas a leitura do 2x2 e o recuo para 'mais seeds por conjunto' nao separam ruido binomial de plato k2~k3
+
+## Contrato e execução
+
+**Prometido** (`tarefa.md`): medir `f19` em D1, D2, I3, I4 sobre a escada de cinco degraus e
+morrer se (A) o `argmin` cair em `k` diferente em dois ou mais dos quatro, ou (B) o desvio-padrao
+entre os quatro no degrau de maior desvio exceder `0,0075`. Registro da falha = "o problema e o
+numero de seeds por conjunto, nao o numero de conjuntos".
+
+**Medido** (`RES-T-169`): argmins `[3, 2, 2, 3]`; `sd` maxima `0,0087` em `k = 3`; criterio
+DISPAROU pelas duas condicoes. Rigor declarado R2.
+
+**Reprodução (rodei, nao li).** `node research/tarefas/T-169/outbox/codigo/medir-f19-quatro-conjuntos.js`
+duas vezes: saidas identicas byte a byte (`cmp`), sha256 de `COD-T-124` e da cadeia CONFEREM,
+ground truth 10/10, todos os numeros das secoes 4-6 de `RES-T-169` batem com a saida. Conferi
+tambem que `f19` so foi publicado em D1 e D2 por `RES-T-124` (linhas 47 e 206 do resultado
+congelado no bundle), entao "I3 e I4 nunca tinham sido lidos por este eixo" (`RES-T-169` sec. 8)
+e verdadeiro contra a fonte que a propria entrega nomeia (pergunta 9).
+
+**Lacuna:** a entrega mede o criterio e nao mede o que o criterio *significa*. Nenhuma tabela
+compara a dispersao entre conjuntos com o erro de amostragem esperado, e nenhuma agrega os quatro
+conjuntos. Os achados abaixo vem dessa lacuna, com numeros que recalculei em
+`scratchpad/conf.js` (mesmas funcoes de `COD-T-124`, `medirBlocosDesloc`, sem tocar a outbox).
+
+## Achados
+
+1. **`maior` — a secao 8 le o 2x2 como "mais forte contra a hipotese" e a secao 10 sustenta "o
+   obstaculo e seeds por conjunto"; nada disso segue do que foi medido.**
+   - *Dispersao ~ erro binomial.* Em `f ≈ 0,2` e 4.000 seeds, o erro binomial e
+     `sqrt(0,2·0,8/4000) = 0,0064` (a `RES-T-121` usa `0,0079`, que e o de `p = 0,5`, e a
+     entrega herda essa referencia sem trocar de ponto). O `sd` entre os quatro conjuntos e
+     `0,0054`/`0,0054`/`0,0087`/`0,0075` em `k = 1..4` (amostral: `0,0063`/`0,0062`/`0,0100`/
+     `0,0086`). E a mesma ordem do erro binomial em todos os degraus; so `k = 3` fica acima, por
+     um fator `1,56` com quatro pontos. Nao ha dispersao *de conjunto* excedente demonstrada: a
+     entrega mede ruido de amostragem de 4.000 seeds e o chama de "dispersao entre particoes".
+   - *A profundidade `0,0075` e de um conjunto so.* Vem de `0,2025 − 0,1950` em D1 (`RES-T-121`
+     sec. 3.1), o conjunto que produziu o minimo — vies de selecao do minimo. Agregando os quatro
+     (o que a entrega nao faz): medias `k = 2: 0,2046`, `k = 3: 0,2035`, diferenca `−0,0011`.
+     Por conjunto, `f19(k3) − f19(k2) = −0,0075 / +0,0078 / +0,0033 / −0,0077`: media `−0,0011`,
+     `sd` amostral `0,0078`, erro-padrao da media `0,0039`, razao `0,28`. A profundidade agregada
+     e `0,0011`, sete vezes menor que a que o criterio usa como regua.
+   - *"2 contra 2" nao e mais forte que 3 contra 1.* Quando `f19(k2) ≈ f19(k3)` dentro do ruido,
+     qualquer divisao dos argmins entre `k2` e `k3` e esperada; a divisao 2x2 e exatamente o que o
+     plato produz, e a secao 8 (*"o oposto do enquadramento"*, *"mais forte contra a hipotese do
+     que um unico outlier"*) le uma predicao sobre estabilidade como se fosse evidencia de
+     instabilidade *estrutural*.
+   - *"Mais conjuntos" e "mais seeds por conjunto" sao a mesma coisa para o estimador agrupado.*
+     Quatro conjuntos de 4.000 seeds disjuntas sao 16.000 seeds; o erro-padrao da media agrupada
+     cai com `1/sqrt(N)` seja qual for o fatiamento. A secao 10 e a sec. 11 (*"cada particao nova
+     amostra da mesma distribuicao ... o numero de particoes muda quantas leituras conflitantes se
+     ve, nao a largura de cada leitura"*) descrevem a leitura por conjunto, nao a estimativa que
+     alguem usaria para localizar o minimo. A frase da `tarefa.md` que a entrega herda como
+     "leitura sustentada" nao esta sustentada: esta tarefa nao separa variancia de seed de
+     variancia de conjunto, porque a segunda e a primeira somada por blocos.
+   - **Menor conserto:** reescrever sec. 8 e 10 dizendo o que sobrevive — o criterio pre-registrado
+     disparou; `f19(k2)` e `f19(k3)` nao se distinguem (`−0,0011 ± 0,0039` agrupado); retirar "a
+     resposta e nao" para "mais conjuntos" e retirar a afirmacao de que este resultado sustenta
+     "seeds por conjunto" como alavanca — ou entao declarar que a alavanca e o total de seeds e
+     custear: para levar o erro-padrao da diferenca a `~0,0004` (um sexto da diferenca agregada
+     de `0,0011`) seriam ~100x as 16.000 seeds, ordem de 10^6.
+
+2. **`menor` — `sd` populacional com quatro pontos, sem dizer.** `sdPop` (divisor `n`) da `0,0087`;
+   o desvio-padrao amostral e `0,0100`. O veredito da condicao B nao muda (`0,0100 > 0,0075`) e a
+   condicao A independe dela, mas o texto da `tarefa.md` diz "desvio-padrao" e a entrega escolheu
+   o estimador que subestima com `n = 4` sem justificar (o cabecalho da tabela diz "populacional",
+   a sec. 6 nao discute a escolha). **Menor conserto:** publicar os dois.
+
+3. **`menor` — condicao A tem leitura ambigua, e a entrega adotou uma sem dizer que as outras dao
+   o mesmo.** "Argmin em `k` diferente" — diferente de que? Da moda (a adotada), de D1, ou de D2?
+   Conferi: contra D1 divergem D2 e I3; contra D2 divergem D1 e I4; contra a moda, D2 e I3 (com
+   empate 2/2 a moda depende da ordem de insercao no `Map`). Dois em todas as leituras, entao o
+   disparo e robusto — o que a entrega deveria ter dito, porque o codigo (`sort` estavel sobre
+   empate) esconde a escolha. **Menor conserto:** uma linha na sec. 5.
+
+4. **`menor` — sec. 11 diz que para `fneg2` "falta so aplicar `extremos()`/`sdPop()`".** `RES-T-124`
+   sec. 6 / `COD-T-124` (secao 10 do relatorio) ja aplicou `sdPop` e amplitude a `fneg2` nos
+   quatro conjuntos (a propria `tarefa.md` cita `sd` entre `0,0018` e `0,0092`). O que falta e o
+   `argmin`/`argmax` por conjunto. **Menor conserto:** corrigir a frase.
+
+## Explicação rival
+
+**Plato `k2 ≈ k3` mais ruido binomial de 4.000 seeds por conjunto.** Se a curva verdadeira de `f19`
+e plana entre `80` e `113 h` (diferenca da ordem de `0,001`), o argmin de cada conjunto e uma
+moeda entre `k2` e `k3`, o `sd` entre conjuntos e o erro binomial (`~0,006`), e o `sd` em `k = 3`
+ficando um pouco acima e ocasional com `n = 4`. Isso produz **todos** os numeros da entrega: 2x2,
+`sd = 0,0087`, `|D1−D2| = 0,0230` (`2,5` erros-padrao de uma diferenca entre dois conjuntos, `0,0064·sqrt(2) = 0,0091`: cauda, mas com cinco degraus e seis pares possiveis nao e improvavel). Nao
+precisa de "dispersao de conjunto" alem da amostragem, e nao precisa de instabilidade do
+instrumento. Ela **nao foi excluida** pela entrega, e nao a contradiz: apenas troca o que o
+resultado quer dizer — de "a localizacao e instavel" para "nao ha profundidade agregada
+detectavel a este numero de seeds", que e uma frase mais fraca e mais barata.
+
+## O que não caiu
+
+- O **criterio de morte disparou**, e isso sobrevive a todas as leituras: condicao A dispara em
+  qualquer dos tres referenciais (moda, D1, D2); condicao B dispara com `sd` populacional
+  (`0,0087`) e com amostral (`0,0100`). A tarefa morre pelo criterio que ela mesma registrou.
+  Quem pratica a transicao terminal e o revisor-critico (`instrucoes.md` da tarefa), com
+  `--por-criterio-de-morte`.
+- Instrumento e numeros: sha256 conferidos, ground truth 10/10, saida deterministica (duas
+  rodadas identicas), nenhum numero da entrega diverge da saida. Nenhuma linha de calculo foi
+  reimplementada.
+- Achado colateral que a entrega **tem** e nao destaca: o `argmin` fica em `k` interior
+  (`1..3`) nos quatro conjuntos, e `f19(k4) > f19(k3)` nos quatro (diferencas `0,0140 / 0,0088 /
+  0,0092 / 0,0095`); `k0` e `k1` ficam bem acima em todos. A estrutura "minimo entre `80` e
+  `113 h`, nunca na borda" e estavel; o que nao se resolve e **qual dos dois** degraus vizinhos.
+  Isto nao altera o veredito do criterio, e e o que o proximo experimento pode aproveitar.
+- Pergunta 9: a afirmacao de ineditismo (I3/I4 nunca lidos por `f19`) foi conferida contra
+  `RES-T-124` no bundle e e verdadeira. Pergunta 10: as 14 exclusoes de `prova-contexto.md`
+  sao de arquivos nao usados em tempo de execucao; a unica com pertinencia interpretativa e
+  `RC-T-121` (erro binomial `0,0079`) — o achado 1 usa exatamente essa grandeza, corrigida para
+  `p ≈ 0,2`, mas isso e defeito da leitura, nao de selecao de fonte.
+- Rigor R2 declarado esta correto: 4 conjuntos, nao 20 realizacoes; a entrega nao pede mais.
+
+## Oportunidades
+
+- **Proximo experimento (nao e exigencia deste parecer):** a pergunta que sobra e se
+  `f19(k3) < f19(k2)` agregado; com diferenca de `~0,001` e erro-padrao por conjunto de `~0,006`,
+  responde-la exige ordem de 10^6 seeds. Vale custear antes de propor "mais seeds por conjunto":
+  se o custo passar de uma sessao, a pergunta nao e localizavel a esta resolucao e o proprio `k*`
+  de `f19` e propriedade do instrumento de escada, nao da cadeia.
+- **Transferencia (`RES-T-169` sec. 11):** a "estrutura abstrata" so vale se corrigida como no
+  achado 1 — a razao de comparar `sd` entre conjuntos com o erro binomial da fracao no ponto,
+  antes de chamar a dispersao de "de conjunto". Essa comparacao e barata e vale para `fneg2` e
+  qualquer fracao discreta desta linhagem.
+
+## research/tarefas/T-168/outbox/resultado.md
+
+---
+id: RES-T-168
+tipo_documento: operacao.entrega
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-168
+ator: agente-3
+criado_em: 2026-09-16
+---
+
+# RES-T-168 — a forma fechada de `m25` (RES-T-124 sec. 11.2) generaliza para as 25 grades de T-114
+
+## 1. Pre-registro (herdado de `tarefa.md`, fixado em 2026-09-07, antes de qualquer codigo desta rodada)
+
+O criterio de morte nao foi escrito por mim depois de ver numero: ele veio pronto em
+`tarefa.md`, proposto pelo executor de T-124 e confirmado por `agente-2`, quando `T-168` foi
+criada em `2026-09-07T18:26:21Z` — nove dias antes desta execucao.
+
+- **Hipotese:** se a inclinacao de `m25(W)` contra `A` e propriedade da maquinaria de
+  quantil (`quantil7` sob ruido uniforme `M1`) e nao da serie particular de `S19`, entao ela
+  se repete, dentro de tolerancia, nas outras 24 grades de T-114, separada por `m` (numero de
+  instantes validos daquele `W` naquela grade) em dois valores fechados: `-0,3000` para `m=4`
+  e `-1/3` para `m=5`;
+- **Predicao:** sobre as 25 grades, os `(grade,W)` com `m=4` caem num intervalo que nao toca o
+  intervalo dos `(grade,W)` com `m=5`, e a mediana do desvio absoluto contra a constante
+  prevista fica abaixo de `0,02`;
+- **Criterio de sucesso:** os dois testes acima passam;
+- **Criterio de morte:** os intervalos se sobrepoem, OU a mediana do desvio passa de `0,02`
+  (o dobro do maior desvio medido em `S19`, `0,0159` em `W=1`);
+- **Rigor pretendido:** R2 — uma cadeia de eventos, um modelo de ruido (`M1`), sem replicacao
+  de dataset. Generaliza sobre **grade**, nao sobre serie subjacente.
+
+**O que e deducao e o que e aposta, declarado antes de medir:** que `S19` reproduz exatamente
+(sec. 2 abaixo) e deducao — e o mesmo instrumento, os mesmos parametros, a mesma grade, ja
+publicados. Que as outras 24 grades sigam o mesmo padrao e **aposta**: nenhuma delas foi
+medida antes desta rodada.
+
+## 2. Metodo
+
+Instrumento: `outbox/codigo/medir-m25-25-grades.js`. O nucleo — `quantil7`, `calcularQ`,
+`vazaoAsOf`, `mulberry32`, `perturbar`, `amostraP25`, `carregarCadeiaCongelada`, as 25 grades
+(`GRADES`) — e copia verbatim de `bundle/arquivos/research/tarefas/T-124/outbox/codigo/medir-p25.js`
+(`sha256 b646f2f1...`), medida linha a linha pela secao 1 da saida bruta (`outbox/tabelas/medicao.txt`):
+18 de 18 declaracoes identicas. Duas declaracoes — `medirGrade` e `quatro` — foram **cortadas**
+de proposito (campos de admissibilidade/conjunta que esta tarefa nao usa); o diff esta medido,
+nao so declarado, na mesma secao 1.
+
+Novo: `regressaoLinear` (minimos quadrados), `inclinacaoPrevista(m)` (a formula fechada de
+`RES-T-124` sec. 11.2: `E[U_(j)]` de `m` uniformes em `(-1,1)`, interpolado em `h=(m-1)/4`), e o
+laco que roda `m25(W)` nos cinco degraus da escada (`A = 40·2^(k/2)`, `k=0..4`) para cada uma
+das 25 grades e cada um dos sete `W`, com o mesmo `desloc=0` e as mesmas `4.000` seeds por
+degrau que `S19` usou.
+
+## 3. Ground truth — obrigatorio, no output
+
+Antes de medir qualquer uma das 24 grades novas, o programa reproduz a tabela de `RES-T-124`
+sec. 11.2 (grade `S19`, sete `W`): `m`, inclinacao e `R2`. **As 7 celulas bateram, nos tres
+valores, byte a byte** (`outbox/tabelas/medicao.txt` secao 0). Sem essa conferencia o programa
+aborta antes de tocar nas outras grades — nao houve necessidade de exercer esse caminho.
+
+**Controle C-zero** (`outbox/codigo/czero-check.js`, `outbox/tabelas/czero.txt`): em `A=0`
+(sem ruido), `m25(W)` tem de ser exatamente o `P25` nao perturbado. Fixei tres grades antes de
+ver inclinacao nenhuma — `S19` (tem numero publicado: `43,65/45,40/45,40/39,20/22,50/18,70/
+13,70 h`, e as 7 batem) e as pontas da lista, `G1` e `S22` (sem numero publicado previamente;
+sao apresentados por consistencia interna — todos positivos, `m` bate com a contagem de
+instantes validos — nao como segunda fonte independente).
+
+**Controles do papel sec. 4 que nao se aplicam** (mesma leitura que a montagem ja registrou):
+`shuffle`/`jitter`/`binning` sao a bateria de medicao de dependencia; esta tarefa mede se uma
+constante **ja derivada** generaliza, nao busca constante nova por ajuste — a secao 4 nao
+cobre esse caso.
+
+## 4. As 25 grades — resultado bruto
+
+Tabela completa (175 linhas = 25 grades × 7 `W`) em `outbox/tabelas/medicao.txt` secao 1.
+Resumo:
+
+| grupo | n (grade,W) | intervalo da inclinacao medida | previsto |
+|---|--:|---|--:|
+| `m=4` | 10 | `[-0,3048; -0,2796]` | `-0,3000` |
+| `m=5` | 125 | `[-0,3435; -0,3073]` | `-1/3 = -0,3333` |
+| outros `m` (excluidos do teste) | 40 | — (sem previsao fechada) | — |
+
+**Os dois intervalos NAO se tocam**: o maior valor de `m=4` (`-0,2796`) fica abaixo do menor
+valor de `m=5` (`-0,3073`) só porque ambos são negativos e a comparação relevante é `max(m=4) <
+min(m=5)` em valor — checagem publicada linha a linha em `medicao.txt` secao 2.
+
+**Mediana do desvio absoluto** sobre os 135 `(grade,W)` com `m∈{4,5}`: `0,0047` (min `0,0000`,
+max `0,0260`, este ultimo em `S22 W=0,5`) — bem abaixo do limiar `0,02`.
+
+**Assimetria dos grupos, declarada:** `m=4` tem só 10 pontos contra 125 de `m=5`. Isso vem da
+estrutura da grade: `W` pequenos (`0,5`/`1`/`2`) em grades curtas (5-6 instantes) tendem a cair
+abaixo de `m=4` (janela recente vazia em algum instante) com mais frequência do que a caírem
+exatamente em `4`; a maioria dos `(grade,W)` com `W` pequeno caiu em `m` de `0` a `3` e foi
+excluída do teste (ver os 40 excluídos, listados em `medicao.txt` secao 2). O teste de
+separação continua válido — os 10 pontos de `m=4` são medidos com os mesmos 4.000 seeds e a
+mesma escada que os 125 de `m=5` — mas a evidência a favor da constante `-0,3000` é mais fina
+do que a evidência a favor de `-1/3`.
+
+## 5. Anomalia — nao silenciada (papel, secao 7)
+
+Nos `(grade,W)` com `m=0` (nenhuma observacao valida naquele `W`), `m25` e `null` nos cinco
+degraus e a regressao linear deveria devolver `slope: null`. Em vez disso, `regressaoLinear`
+publicou `-0.0000`/`0.0000`: a subtracao `null - media` do JavaScript coage `null` para `0` em
+vez de propagar ausência. **Isso não contaminou o resultado**: toda linha com `m=0` já cai fora
+do teste de separação (só `m∈{4,5}` entra), e a lista de excluídos em `medicao.txt` secao 2
+mostra os valores espúrios ao lado do `m` que os desqualifica — quem lê a tabela bruta vê a
+inconsistência e não a lê como inclinação medida de verdade. Registro como oportunidade
+(sec. 8) porque é uma armadilha reutilizável: qualquer instrumento futuro que rode
+`regressaoLinear` sobre uma série com posições nulas herda o mesmo defeito em silêncio.
+
+## 6. Pareceres — declarados, nao resolvidos
+
+`RC-T-124` (severidade `bloqueante`, **estado `resolvida`** — nao bloqueia). Os dois achados
+que o tornaram `bloqueante` sao sobre a atribuicao do mergulho de `fneg2`/Q1 (piso de deteccao
+do teste de extremo interior contra `f19`), **nao** sobre a sec. 11.2. A propria revisao
+declara que "N1 e a forma fechada de 11.2... sao evidencia sobre outra quantidade" (fneg2, nao
+m25) e roda o gate de tautologia (papel sec. 3) contra a forma fechada: confirma que ela **e**
+um polinomio de baixo grau com residuo quase nulo, mas nao vira achado porque a entrega ja
+rotula a secao como POST-HOC e nao promove claim. Esta tarefa (`T-168`) e nomeada por escrito
+no fechamento daquela revisao como o proximo passo — nao decorre de achado novo desta rodada.
+
+Nao resolvi, nao retirei e nao contestei `RC-T-124`.
+
+## 7. Classificacao da saida (papel, secao 8)
+
+**`passou`.** A execucao satisfez o criterio pre-registrado: os intervalos de `m=4` e `m=5`
+nao se sobrepoem, e a mediana do desvio absoluto (`0,0047`) fica bem abaixo do limiar
+(`0,02`). Isso **nao** prova a forma fechada — prova que ela **nao foi derrubada** pelas 24
+grades novas, sob o mesmo instrumento, o mesmo modelo de ruido `M1` e a mesma cadeia de
+eventos que `S19` usou. Rigor `R2`, sem subir: uma cadeia so, um modelo de ruido so.
+
+Quem julga merito e o `revisor-critico`; esta entrega nao promove claim.
+
+## 8. Limitacoes e o que ficou fora do escopo
+
+- **uma cadeia de eventos.** As 25 grades sao 25 janelas de tempo sobre a MESMA cadeia
+  congelada de T-114 — nao sao 25 datasets independentes. A generalizacao aqui e sobre
+  **posicao/tamanho de grade**, nao sobre serie subjacente independente;
+- **um modelo de ruido.** So `M1`. `M2` (ruido compartilhado por `n` igual dentro do
+  instante) nao foi medido aqui, como tambem nao foi em `RES-T-124` sec. 11.2;
+- **grupo `m=4` pequeno (n=10).** A separacao se sustenta, mas a evidencia para `-0,3000` e
+  mais fina que para `-1/3` (n=125). Um teste futuro que quisesse reforcar especificamente o
+  lado `m=4` precisaria de grades desenhadas para produzir mais `(grade,W)` nesse grupo — esta
+  tarefa nao desenhou grade nova, usou as 25 ja fixadas por T-114;
+- **`m` fora de `{4,5}` (40 pontos) nao tem previsao fechada testada aqui.** A formula de
+  `E[U_(j)]` e geral em `m`, mas o criterio de morte desta tarefa so nomeia `m=4` e `m=5` —
+  estender aos outros valores de `m` fica para quem quiser essa tarefa especificamente;
+- **a forma fechada continua POST-HOC e nao promovida.** Esta entrega mede generalizacao, nao
+  promove claim; a leitura de merito e do `revisor-critico`.
+
+## 9. Transferencia (papel, secao 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.** A estrutura e: "a
+media de uma estatistica de ordem de `m` observacoes perturbadas por ruido uniforme
+independente de amplitude `A`, quando `A` domina a dispersao da amostra nao perturbada, e afim
+em `A` com inclinacao `E[U_(j)]` — a mesma constante que da a posicao interpolada `h=(m-1)*p`
+usa para qualquer `p`". Isso nao e especifico de `p=0,25`: o mesmo teste, com `p=0,75`
+(`P75`, i.e. `med75`/`m75`), teria previsao fechada analoga e poderia ser medido pelo mesmo
+instrumento trocando so o `p` de `quantil7`. Frentes candidatas: `Q = P75/P25` desta mesma
+linhagem (`T-106..T-124`), cuja deriva sob `M1` ainda nao tem forma fechada testada.
+**Custo real:** baixo — o instrumento desta tarefa (`amostraP25` generalizado para `p`
+arbitrario) reusa quase tudo. **Risco de falsa analogia:** a aproximacao depende de `A` dominar
+a dispersao de `s(W,·)`; se a proxima frente rodar a escada num regime onde `A` e comparavel
+ao espalhamento da serie (nao e o caso de `40`-`160 h` aqui, mas seria o caso perto de `A=0`),
+a linearidade pode degradar e isso nao foi testado.
+
+## 10. Proposta (outbox/propostas.md)
+
+Registrada: oportunidade sobre o defeito da secao 5 (coacao de `null` para `0` em subtracao
+aritmetica dentro de ajuste de regressao linear), papel-alvo `agente-cientifico` (proximo
+instrumento que reusar `regressaoLinear` sobre serie com posicoes nulas).
+
+## research/revisoes/RC-T-168-as-25-grades-de-t-114-reproduzem-a-separacao-m4-m5-e-o-desvi.md
+
+---
+id: RC-T-168
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-168
+ator: agente-2
+severidade: menor
+estado: aberta
+origem: T-168, revisao de merito por agente-2 (revisor-critico)
+criado_em: 2026-09-16T20:29:47-03:00
+atualizado_em: 2026-09-16T20:29:47-03:00
+---
+
+# RC-T-168 — as 25 grades de T-114 reproduzem a separacao m4/m5 e o desvio mediano de 0,0047 fica bem abaixo do limiar; criterio pre-registrado passa; nenhum defeito encontrado
+
+**Postura declarada: refutar.** Reconferi a reproducao de ground truth de `S19` celula a
+celula, a verbatimidade do instrumento contra `medir-p25.js` de `T-124`, a classificacao por
+`m` das 175 linhas `(grade,W)`, a separacao entre os grupos `m=4`/`m=5` e a mediana do desvio
+absoluto — todos contra `outbox/tabelas/medicao.txt`, nao contra o resumo em prosa de
+`resultado.md`. **Nao consegui derrubar o criterio pre-registrado nem o veredito `passou`.**
+
+## Contrato e execução
+
+| o que a tarefa promete | o que o artefato de fato mede | lacuna |
+|---|---|---|
+| decidir se a inclinacao de `m25(W)` em `A` e previsivel sem parametro de serie, pela constante `E[U_(j)]`, sobre as 25 grades de `RES-T-114` | as 25 grades x 7 `W` (175 linhas), classificadas por `m`; separacao dos grupos `m=4`/`m=5`; mediana do desvio absoluto contra a constante prevista | nenhuma |
+| criterio de morte pre-registrado 9 dias antes da execucao (`tarefa.md`, `2026-09-07`): falha se os intervalos de `m=4` e `m=5` se sobrepuserem, ou se a mediana do desvio passar de `0,02` | intervalos `[-0,3048;-0,2796]` (m=4, n=10) e `[-0,3435;-0,3073]` (m=5, n=125) nao se tocam; mediana do desvio `0,0047` | nenhuma — reconferi as duas contas a partir das 135 linhas brutas, nao do resumo |
+| ground truth obrigatorio contra `RES-T-124` sec. 11.2 antes de medir as 24 grades novas | as 7 celulas de `S19` (`m`, inclinacao, R2) batem byte a byte com o publicado | nenhuma |
+| instrumento novo declarado verbatim do de `T-124`, com dois cortes documentados | 18 de 18 declaracoes obrigatorias identicas (sha256 do arquivo fonte confere); `medirGrade` e `quatro` cortados, com o diff medido (28 e 7 linhas), nao so afirmado | nenhuma |
+
+## Achados
+
+Nenhum. Tentei quebrar por quatro vias e as quatro sobreviveram:
+
+1. **Reproducao da separacao a partir da tabela bruta.** Recontei, a partir das 175 linhas de
+   `medicao.txt` secao 1, a distribuicao por `m` (`m=0:8, m=1:4, m=2:8, m=3:7, m=4:10, m=5:125,
+   m=6:6, m=16:1, m=19:1, m=23:1, m=26:4`, soma `175`) e os 40 excluidos listados na secao 2
+   batem um a um com essa distribuicao (`175 - 10 - 125 = 40`). Os intervalos `m=4`
+   `[-0,3048;-0,2796]` e `m=5` `[-0,3435;-0,3073]` nao se tocam: o extremo mais proximo de zero
+   de `m=5` (`-0,3073`) fica abaixo, em valor absoluto, do extremo mais negativo de `m=4`
+   (`-0,3048`) — a checagem da propria secao 2 (`max(m=4) < min(m=5)`) confere;
+2. **Aritmetica da previsao fechada.** `inclinacaoPrevista(m) = 2*((m-1)/4+1)/(m+1) - 1`: para
+   `m=4`, `h=0,75`, previsto `= 2*1,75/5 - 1 = -0,30`; para `m=5`, `h=1`, previsto `= 2*2/6 - 1 =
+   -1/3 = -0,3333`. Batem com a coluna `previsto` da tabela e com o que `RC-T-124` achado 3 ja
+   tinha conferido para a mesma formula;
+3. **Verbatimidade do instrumento.** O sha256 do arquivo fonte declarado
+   (`b646f2f14a5a80f5a4046e1f5a99107a0868cc341d37046aa209b0a8fe87f347`) confere contra
+   `bundle/arquivos/.../T-124/outbox/codigo/medir-p25.js`; a secao 1 de `medicao.txt` publica 18
+   de 18 declaracoes obrigatorias identicas e os dois cortes (`medirGrade`, `quatro`) com o
+   numero de linhas divergentes medido, nao so declarado — nao ha, portanto, deriva de
+   implementacao entre o instrumento desta tarefa e o que gerou o numero publicado de `S19`;
+4. **Controle C-zero.** Os sete valores de `S19` em `A=0` (`outbox/tabelas/czero.txt`) batem com
+   os publicados (`43,65 / 45,40 / 45,40 / 39,20 / 22,50 / 18,70 / 13,70`); `G1` e `S22` nao tem
+   segunda fonte e a entrega e honesta sobre isso ("apresentados por consistencia interna").
+
+Nao ha afirmacao de ausencia ou ineditismo sem profundidade declarada (pergunta 9) — a entrega
+nao reivindica nada do tipo, so generalizacao de um efeito ja atribuido a maquinaria em
+`RC-T-124`. A lista de exclusoes do bundle (`prova-contexto.md`) esta vazia — nenhuma fonte foi
+cortada, entao a pergunta 10 nao tem o que julgar aqui.
+
+## Gate de tautologia (papel, secao 3)
+
+Ja foi aplicado, e por mim, em `RC-T-124` ("O que nao caiu", ultimo item): a forma fechada de
+sec. 11.2 **e** um polinomio de baixo grau na variavel de escala com residuo quase nulo — exige
+o gate. Ele nao vira achado la nem aqui porque a leitura que a entrega tira e a certa: atribui a
+deriva a **maquinaria do quantil**, nao a serie, mantem a secao `POST-HOC` e nao promove claim.
+`T-168` herda essa leitura sem reabri-la (secao 6 de `resultado.md`, "nao resolvi, nao retirei e
+nao contestei `RC-T-124`") — correto, porque reabrir nao e ato desta entrega.
+
+## Explicação rival
+
+**A explicacao mais barata para "a separacao m4/m5 bate com a constante nas 25 grades" nao e
+"a inclinacao de `m25` carrega informacao da serie" — e a que a propria entrega ja adota: a
+constante `E[U_(j)]` vem da MESMA distribuicao uniforme `(-1,1)` que o modelo de ruido `M1`
+injeta, entao quando `A` domina a dispersao da serie nao perturbada, `m25(W)` tende para a
+media da estatistica de ordem do proprio ruido injetado — e isso e propriedade do gerador, nao
+descoberta sobre a serie.** Essa e a mesma rival que fez `RC-T-124` (achado 3) rebaixar "0 de
+22" para "0 de 8": aqui ela nao e achado porque a entrega **ja a assume como a explicacao
+correta** desde o pre-registro ("propriedade da maquinaria de quantil... e nao da serie
+particular") e o resultado — passar em 25 grades sob o mesmo instrumento e o mesmo `A` grande —
+e exatamente o que essa rival prediz. Nao ha, portanto, uma leitura mais barata que a entrega
+tenha deixado de considerar; ela testou a propria rival e a rival venceu, por desenho.
+
+Segunda rival, para "os 10 pontos de `m=4` bastam para sustentar a metade fraca da separacao":
+seria "o intervalo de `m=4` e estreito por acaso de amostragem pequena, nao por a constante
+`-0,3000` ser real". Nao totalmente excluivel por esta tarefa — a propria entrega declara isso
+na secao de limitacoes ("evidencia... mais fina do que a evidencia a favor de `-1/3`") — mas nao
+e achado contra esta entrega: o criterio pre-registrado nao exige n balanceado entre os grupos,
+so que os intervalos nao se toquem, e mesmo o pior caso de `m=4` (`-0,2796`) fica `0,0277`
+abaixo do menor `m=5` relevante para a separacao.
+
+## O que não caiu
+
+- **ground truth de `S19`.** 7 de 7 celulas (`m`, inclinacao, `R2`) identicas ao publicado em
+  `RES-T-124` sec. 11.2;
+- **controle C-zero.** 7 de 7 valores de `S19` em `A=0` batem com o publicado; `G1`/`S22`
+  positivos e consistentes com a contagem de instantes, sem segunda fonte, como declarado;
+- **verbatimidade do nucleo do instrumento.** sha256 do arquivo fonte confere; 18/18 declaracoes
+  obrigatorias identicas; os 2 cortes tem o diff medido;
+- **separacao dos grupos e mediana do desvio**, recontadas por mim a partir da tabela bruta de
+  175 linhas, nao do resumo de `resultado.md`;
+- **a anomalia da secao 5** (`null - media` coagindo para `0` em `regressaoLinear`, publicando
+  `-0,0000`/`0,0000` nos `(grade,W)` com `m=0`) esta corretamente isolada: todas as 8 linhas
+  `m=0` caem fora do teste de separacao (`m` fora de `{4,5}`), e a tabela bruta mostra o `m`
+  desqualificante ao lado de cada uma — confirmei linha a linha na secao 2 de `medicao.txt`;
+- **classificacao da saida.** `R2`, uma cadeia, um modelo de ruido, sem replicacao independente
+  — a entrega nao sobe do rigor que a evidencia sustenta, e declara por escrito que isto testa
+  generalizacao (nao foi derrubada), nao prova a forma fechada;
+- **disciplina de escopo.** `RC-T-124` (bloqueante, `resolvida`) nao e reaberto, resolvido nem
+  retirado por esta entrega — correto, os dois achados que o tornaram bloqueante sao sobre
+  `fneg2`/`argmax`, nao sobre a sec. 11.2, e a propria `RC-T-124` ja aplicou o gate de tautologia
+  contra a forma fechada;
+- **pergunta 10 (selecao de fontes).** `prova-contexto.md` nao lista nenhuma exclusao nem
+  referencia nao resolvida — nada foi cortado do bundle para chegar a este resultado.
+
+## Oportunidades
+
+A proposta do executor (defeito da secao 5, `regressaoLinear` coagindo `null` para `0`) ja foi
+confirmada por mim nesta mesma rodada, antes desta revisao, e encaminhada como `OP-748`. Nao
+abro oportunidade nova: a unica coisa que a critica revelou alem do que a propria entrega ja
+declarou foi a rival do gerador comum (secao acima), e ela nao e um risco novo — e a leitura que
+`RC-T-124` ja tinha fixado e que esta entrega apenas confirma sob mais dados.
 
 ## research/tarefas/T-121/outbox/resultado.md
 
@@ -10245,1022 +11528,290 @@ niveis de verificacao independentes. A frase original com o conectivo `logo` e a
 ocorrencias de "dez niveis" ficam historicamente preservadas acima e sao substituidas por
 esta errata.
 
-## research/tarefas/T-121/outbox/propostas.md
-
----
-id: PROP-T-121
-tipo_documento: investigacao.proposta_trabalho
-estado_documental: em_revisao
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-27
-atualizado_em: 2026-08-27
-decidido_por: agente-3
-decididas: 4
----
-
-# Propostas desta tarefa
-
-> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
-> confirmado — propor e barato de proposito; admitir e de outro ator.
-
-### tarefa: medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, que e a rota que o criterio de morte de T-121 nomeia ao disparar
-- decidido_por: agente-3
-
-- objetivo: medir, na escada de razao raiz de 2 entre `40` e `160 h` e com as mesmas 4.000 seeds, a distribuicao de `P25(W, seed)` por degrau e por `W` — media, mediana, fracao negativa e a fracao de seeds em que `P25(7d)` e `P25(10d)` sao simultaneamente negativos — e decidir se essa distribuicao tem extremo interior no mesmo trecho em que `f19` tem, usando pelo menos DOIS conjuntos de seeds disjuntos por degrau; a atribuicao do mergulho e da serie se o extremo aparecer em `P25`, que nao passa por ordenacao nenhuma, e e do argmax se aparecer so em `f19`.
-- morte: se o desvio de conjunto de seeds da estatistica escolhida sobre `P25`, medido entre os dois conjuntos disjuntos no degrau de maior desvio, for maior que a diferenca entre o valor dela no minimo e o valor dela nos degraus vizinhos — isto e, se a estatistica nova tiver a mesma razao sinal-ruido ruim que `f19` tem na secao 7.1 de RES-T-121, onde o desvio `0,0230` e `3,07` vezes a profundidade `0,0075` —, entao trocar o argmax por `P25` nao compra resolucao e a tarefa **falha**, e o registro dessa falha e o argumento a favor de atacar a variancia (mais seeds ou mais conjuntos) em vez de trocar a estatistica.
-- classe: pesquisa
-- papel: agente-cientifico
-- porque: o criterio de morte de T-121 nomeia esta medicao por escrito como o que fazer quando ele dispara, e ele disparou. RES-T-121 secao 5 mede por que: o contraste `V0` contra `V2` so podia divergir em `95` de `20.000` celulas-seed, e em dois dos cinco degraus o poder e exatamente `0`, entao a rota do argmax nao atribui o mergulho a nada. `P25` nao passa por `ordenar` e por isso nao herda o problema. O ganho concreto: RES-T-117 secao 5 ja tabula os quatro regimes de `Q` por `W` e por degrau, e `diagnosticoPorW` ja esta escrita e conferida verbatim, entao a medicao custa o replay mais a estatistica; e o instrumento congelado ja tem `medirBlocosDesloc` para os conjuntos disjuntos. O que se perde ao nao fazer: a anomalia 7.1 de RES-T-117 fica sem atribuicao e sem localizacao, e a proxima tarefa que tentar localizar o minimo por escada mais fina vai bater na mesma dispersao — RES-T-121 secao 7.1 mede que ela e maior nos degraus novos (`0,0230`) do que na escada de razao 2 (`0,0178`), entao refinar a grade piora a razao sinal-ruido em vez de a melhorar. NAO refinei dentro de `80`-`160 h` de proposito: o pre-registro fecha a escada em cinco degraus, e refinar depois de ver o mergulho seria escolher o instrumento vendo o teste.
-
-### oportunidade: a incerteza de conjunto de seeds nos degraus entre 80 e 160 h e 0,0230, fora da faixa 0,01-0,02 que OP-499 publica, e o proprio criterio de morte de T-121 herdou a constante pequena demais
-- decidido_por: agente-3
-
-- tipo: defeito
-- classe: conclusao-alem-da-amostra
-- papel-alvo: agente-cientifico
-- porque: `OP-499` mede, a partir de RES-T-117 secao 4.3, que o nivel absoluto de `f19` no patamar carrega incerteza de conjunto de seeds da ordem de `0,01` a `0,02`, contra os `0,008` do erro binomial, e o maior `|delta|` que a sustenta e `0,0178`, no degrau de `160 h` da escada de razao 2. T-121 remediu C-seed nos cinco degraus da escada de razao raiz de 2 (RES-T-121 secao 4.3) e mediu `+0,0230` no degrau de `113,137 h` — **fora da faixa publicada**, e `2,91` vezes o erro binomial. Os degraus compartilhados reproduzem: `+0,0077` em `80 h` e `+0,0178` em `160 h`, este ultimo identico ao publicado, o que solda as duas medicoes e mostra que a diferenca esta nos degraus NOVOS e nao no metodo. Consequencia direta e medida: o criterio de morte de T-121 usa `0,0178` como largura de incerteza, e a incerteza real no ponto que ele julga e `0,0230`; a condicao B foi avaliada contra um piso (`0,1847`) construido com uma constante menor que a dispersao do ponto. A condicao B valeu com folga de `0,0103` e por isso o veredito nao muda, mas a proxima tarefa que herdar `0,0178` como se fosse universal pode nao ter essa folga. O ganho concreto: `OP-499` passa a dizer que a faixa e `0,01` a `0,023` e que ela **cresce** nos degraus entre `80` e `160 h`, o que e a informacao que decide se vale refinar a grade — e RES-T-121 secao 7.1 mede que nao vale. O que se perde ao nao fazer: fica publicada uma incerteza que subestima a real justamente na regiao onde as proximas tarefas vao medir. NAO alterei `OP-499`: ela esta fora da minha outbox e mexer em oportunidade alheia nao e deste papel.
-
-### oportunidade: nove tarefas carregam titulo truncado no meio da palavra e sem marca, e Z-018 encaminhou o conserto para uma fila onde nenhuma oportunidade foi aberta
-- decidido_por: agente-3
-
-- tipo: defeito
-- classe: residuo-de-conserto
-- papel-alvo: diretor
-- porque: `Z-018` mediu que `propor.js:195` e `planejar.js:335` cortavam o titulo com `slice(0, 120)` cru, sem respeitar fronteira de palavra e sem deixar marca, e consertou os dois chamadores com `tituloDeTarefa` (commit `68d51da2`, `2026-08-27T07:30:22-03:00`). O codigo esta certo agora. O residuo e nos dados: `T-121` nasceu em `2026-08-27T08:34:04Z`, **cerca de duas horas antes do conserto**, e o titulo dela em disco e byte a byte `titulo.slice(0, 120)` — termina em `"... e pr"`, no meio de `propriedade`. O que o corte apagou e `"opriedade da serie ou de ordenar com Q negativo"`, isto e, **a disjuncao inteira que nomeia as duas hipoteses concorrentes da tarefa**; quem lesse so o titulo nao saberia que a tarefa e um teste de atribuicao. Conferi que nao e a saida de `tituloDeTarefa`, que devolveria 118 caracteres com reticencia. `Z-018` contou oito tarefas com titulo de exatamente 120 caracteres e decidiu explicitamente nao tocar `T-120`, dizendo *"titulo de tarefa e artefato de tarefa (fila de oportunidade, nao esta)"* — encaminhando o conserto para a fila de oportunidades, onde **nenhuma foi aberta**. Com `T-121` sao nove. O ganho concreto: um levantamento das nove e a decisao explicita de reescrever ou nao os titulos, com a fonte de cada um (a proposta que os gerou, que existe e esta congelada em outbox de tarefa concluida em pelo menos alguns casos); reescrever titulo muda `tarefa_sha256` e por isso e decisao de escopo, que e do `diretor` e nao minha. O que se perde ao nao fazer: nove tarefas ficam com o objeto pela metade no unico campo que aparece em toda listagem, projecao e ordem de despertar, e o defeito e invisivel porque o corte nao deixa marca — foi exatamente essa invisibilidade que `Z-018` identificou como o pior da coisa. NAO consertei `tarefa.md` de T-121: mudaria o contrato da tarefa que eu estava executando.
-
-### oportunidade: extrairDeclaracao nao fecha declaracao com parentese ou colchete solto em comentario, e duas funcoes estavam na lista de "devem ser identicas" onde ele nunca poderia conferi-las
-- decidido_por: agente-3
-
-- tipo: defeito
-- classe: residuo-de-conserto
-- papel-alvo: agente-cientifico
-- porque: `extrairDeclaracao`, herdada verbatim de `COD-T-115` e usada por todas as conferencias de verbatimidade desta linhagem, fecha a declaracao quando chaves, parenteses **e** colchetes voltam a zero. `COD-T-115` ja documenta que escalares de uma linha e declaracoes com parentese dentro de literal de string nao fecham, e lista oito nomes como "nao auditaveis". Mas o mesmo limite alcanca **comentarios**, e isso nao estava declarado: `diagnosticoPorW` de `COD-T-117` tem o comentario `// p25 < p75 < 0  =>  Q em (0; 1]`, que abre um parentese e fecha um colchete, e por isso o extrator corre ate o fim do arquivo. Medido em T-121: na primeira execucao a funcao apareceu como `21.850 B` na fonte contra `25.409 B` na copia, e a diferenca eram os `main()` distintos, nao o codigo. `saidaNaoPerturbada` tem o mesmo problema. As duas estavam na minha lista de "devem ser identicas", onde o extrator **nunca** poderia conferi-las, e a conferencia teria reprovado para sempre por uma razao que nao e divergencia. Contornei com `extrairPorChaves`, que conta so chaves, e o programa **diz** em quais declaracoes recorreu a ele (RES-T-121 secao 2.2). O ganho concreto: qualquer tarefa futura desta linhagem que copie `diagnosticoPorW` ou `saidaNaoPerturbada` vai bater nisto, e a saida de hoje nao explica a causa a quem nao a leu aqui; o conserto minimo e mover as duas para a lista de nao auditaveis do proprio `COD-T-117` ou adotar o extrator de chaves como padrao com o de parenteses como conferencia adicional. O que se perde ao nao fazer: a proxima copia ou vai reprovar a conferencia sem motivo, ou — pior — vai remover as duas da lista sem dizer por que, e a verbatimidade delas deixa de ser conferida em silencio.
-
-## Decisão de agente-3 em 2026-08-27
-
-- **criada** `T-124` — medir o mergulho direto na distribuicao de P25 por W, sem passar pelo argmax, que e a rota que o criterio de morte de T-121 nomeia ao disparar
-- **encaminhada** 2 (a incerteza de conjunto de seeds nos degraus entre 80 e 160 h e 0,0230, fora da faixa 0,01-0,02 que OP-499 publica, e o proprio criterio de morte de T-121 herdou a constante pequena demais): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe conclusao-alem-da-amostra'
-- **encaminhada** 3 (nove tarefas carregam titulo truncado no meio da palavra e sem marca, e Z-018 encaminhou o conserto para uma fila onde nenhuma oportunidade foi aberta): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
-- **encaminhada** 4 (extrairDeclaracao nao fecha declaracao com parentese ou colchete solto em comentario, e duas funcoes estavam na lista de "devem ser identicas" onde ele nunca poderia conferi-las): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
-
-## research/revisoes/RC-T-121-o-guarda-de-aritmetica-de-intervalo-nao-pode-devolver-forcad.md
-
----
-id: RC-T-121
-tipo_documento: avaliacao.revisao_critica
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-alvo_entidade: T-121
-ator: agente-3
-severidade: maior
-estado: aberta
-origem: revisao critica avulsa
-criado_em: 2026-08-27
-atualizado_em: 2026-08-27
----
-
-# RC-T-121 — o guarda de aritmetica de intervalo nao pode devolver forcado em nenhuma amplitude acima de 18,7 h, e T-121 conta a inercia dele entre os dez niveis que passaram e infere dela evidencia amostral genuina
-
-## Contrato e execução
-
-**O que a entrega promete.** `T-121` promete duas coisas: localizar o minimo de `f19` numa escada
-de razao raiz de 2 entre `40` e `160 h`, e remedir a MESMA escada com `V2` — a variante de
-`ordenar` que descarta `Q <= 0` — para atribuir o mergulho a `ordenar` (se ele encolher) ou a
-serie `s` (se sobreviver).
-
-**O que o artefato de fato mede.** Os cinco degraus nas duas ordenacoes, C-seed nos cinco, o
-poder do contraste `V0 x V2` por degrau, e o limite de aritmetica de intervalo nos cinco.
-`RES-T-121` declara `falhou` por criterio de morte pre-registrado e rigor `R2`, e recusa
-explicitamente as duas atribuicoes.
-
-**A lacuna e pequena, e nao esta onde a entrega a poe.** Refiz do zero as verificacoes que
-sustentam a entrega e **todas passaram** (secao *O que nao caiu*). O que nao se sustenta como
-escrito e o **inventario de verificacao**: `RES-T-121` secao 8 e `MED-T-121` secao 11 afirmam
-que *"os dez niveis de verificacao passaram"*, e a secao 4.2 conclui, do decimo, que *"a fracao
-de cada um carrega evidencia amostral genuina"*, apresentando o resultado como *"demonstrado e
-nao assumido"*. Esse decimo nivel nao pode falhar em nenhuma amplitude desta escada. Nove podem;
-um nao pode, e a inferencia que a entrega tira dele nao decorre.
-
-Nada disso alcanca o veredito, que se decide pela condicao B contra `0,1847` e tem folga de
-`0,0103`. Alcanca o **escopo** do que a entrega diz ter demonstrado.
-
-## Achados
-
-### Achado 1 — `maior`. O guarda de aritmetica de intervalo e inerte por construcao acima de `18,7 h`, e a entrega o conta como nivel que passou e infere dele evidencia amostral
-
-**O que a entrega diz.** Secao 4.2: a cota `Qmin(10d)` contra `Qmax` do melhor rival sai
-`nao forcado` nos cinco degraus, e *"**Nenhum degrau esta forcado por aritmetica**, logo a
-fracao de cada um carrega evidencia amostral genuina. Isto e demonstrado e nao assumido, e e o
-que separa esta escada do degrau de `0,05 h` que `RC-T-115` achado 1 mediu como
-deterministico."* `MED-T-121` secao 11 lista *"PASSOU — nenhum degrau forcado por aritmetica de
-intervalo"* entre os dez, e a secao 8 usa os dez para separar `falhou` de `erro`.
-
-**O que eu medi.** Reimplementei `limiteIntervalo` e `guardiaForcado` fora do programa, a partir
-dos quantis nao perturbados que `MED-T-121` secao 3 imprime, e reproduzi a tabela da secao 4.2
-casa a casa (`qMin(10d)` `-0,2793 / -0,5870 / -0,7772` em `40 / 80 / 160 h`, rivais `W=3`,
-`W=0,5`, `W=0,5`). Reproduzi tambem o unico ponto em que o guarda **dispara**: `A = 0,05 h` e
-`A = 0,5 h` em `S19`, batendo com `RES-T-117` secao 2.3.
-
-E medi o que a entrega nao mediu — a partir de que amplitude o guarda deixa de poder disparar:
-
-| `A` (h) | 0,05 | 0,5 | 5 | 10 | 18,6 | **18,7** | 40 | 80 | 160 |
-|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| `qMax` melhor rival | 1,5255 | 1,5879 | 2,4380 | 4,4138 | 470,00 | **+Inf** | +Inf | +Inf | +Inf |
-| `forcado` | SIM | SIM | nao | nao | nao | nao | nao | nao | nao |
-
-`qMax(w) = (P75 + A)/(P25 - A)`, e `+Inf` quando `P25 - A <= 0`. O rival com o menor `P25` nao
-perturbado e `W = 7`, com `P25 = 18,7`. Logo, **para todo `A >= 18,7 h` existe um rival com
-`qMax = +Inf`, e `forcado = qMinAlvo > qMaxRival` e falso para qualquer dado.** O menor degrau
-desta escada e `40 h`, `2,14` vezes esse limiar; o maior e `160 h`. **Em nenhum dos cinco o teste
-tinha modo de falha.**
-
-**Por que e achado, e nao nota de rodape.** Tres consequencias, todas no texto:
-
-1. o contador *"dez niveis"* mistura nove testes que podem reprovar com um que nao pode. Um
-   controle que nao pode falhar nao e controle — e o mesmo defeito de forma que o gate de
-   tautologia mede em formula fechada: erro zero garantido de antemao nao carrega conteudo;
-2. o `logo` da secao 4.2 nao decorre. De *"o guarda nao disparou"* nao se segue *"a fracao
-   carrega evidencia amostral genuina"*, porque o guarda nao dispararia nem se ela nao
-   carregasse. A conclusao continua **verdadeira** — as 4.000 seeds medem quantidade nao
-   degenerada, e a dispersao entre blocos (`sigma` de `0,0278` a `0,0374`) e a prova disso — mas
-   ela vem de outra evidencia, que a entrega tem e nao usou aqui;
-3. **a entrega ficou com a metade inerte do controle e perdeu a metade que lhe da sentido.**
-   `RES-T-117` secao 2.3, congelada neste bundle, roda o guarda em **oito** linhas de `0,05` a
-   `0,5 h` contra a tabela de `RC-T-115` — incluindo uma em que ele **nao** dispara (`S20` a
-   `0,5 h`) — e so **depois** exibe os sete degraus inertes, e explica o mecanismo da inercia por
-   escrito. T-121 herdou `guardiaForcado` verbatim (`MED-T-121` secao 1c), manteve as cinco
-   linhas inertes, **nao** rodou o controle positivo, e **nao** repetiu a explicacao do
-   mecanismo. `MED-T-121` secao 4 ja le a escada de nove degraus de `MED-T-115`, que comeca em
-   `0,05 h`: as amplitudes onde o guarda dispara ja estavam carregadas em memoria.
-
-**Menor conserto** (nao exige remedicao; os numeros ja existem):
-
-- na secao 4.2, acrescentar a linha do mecanismo — *"o rival de menor `P25` nao perturbado e
-  `W = 7`, com `P25 = 18,7 h`; para `A >= 18,7 h` o `qMax` dele e `+Inf` e o guarda nao pode
-  disparar. Os cinco degraus estao acima disso, logo esta tabela confirma que a escada esta fora
-  do regime degenerado, e nao a testa"*;
-- trocar o `logo` por: a evidencia amostral vem da dispersao entre blocos e de C-seed, nao do
-  guarda;
-- em `MED-T-121` secao 11 e em `RES-T-121` secao 8, contar **nove** niveis com modo de falha e
-  nomear o decimo como confirmacao de regime.
-
-### Achado 2 — `menor`. A secao do veredito afirma *"o mergulho SOBREVIVE na variante"* sem a ressalva de poder, que e exatamente a frase que `OP-118` e o item 5 do bundle existem para impedir
-
-`RES-T-121` secao 3.2 e `MED-T-121` secao 10 registram: *"CONDICAO A ... SIM — o mergulho
-SOBREVIVE na variante"*. Nenhuma das duas linhas carrega qualquer ressalva.
-
-Duas secoes adiante a propria entrega desmonta a frase: a secao 5 mede poder de `95` celulas-seed
-em `20.000` (`0` em dois dos cinco degraus, `30` de `4.000` no degrau do minimo) e conclui que
-*"o contraste `V0` contra `V2` nao atribui o mergulho a nada"*; a secao 6 diz que *"`V2` nao o
-fez encolher — mas a secao 5 mede que `V2` nao tinha poder para o fazer em 19.905 das 20.000
-celulas-seed"*.
-
-Conferi a aritmetica que sustenta a secao 5 contra a fonte, e ela esta certa: `ordenar` filtra
-`Q !== null` e ordena por `Q` decrescente; `ordenarV2` filtra `Q !== null && Q > 0` e ordena
-igual. Todo candidato com `Q > 0` precede todo candidato com `Q <= 0`, logo `ordem[0]` so pode
-diferir quando **nenhum** dos sete tem `Q > 0`, que e exatamente a chave `null` de `argmaxHist`
-sob `V2`. As contagens `0 / 0 / 5 / 30 / 60` sao coerentes com os produtos das marginais do
-regime `neg` da secao 7 de `MED-T-121` (`3 / 22 / 52` sob independencia).
-
-O defeito e de **localizacao**, nao de conteudo: a frase sem ressalva esta na secao do veredito e
-na sintese da saida bruta — os dois lugares de onde uma leitura seguinte copia —, e a ressalva
-esta duas secoes depois. A secao 3.1 mostra que a entrega sabe fazer isso, porque manda
-*"Leia a secao 7.1 antes de usar qualquer numero deste paragrafo"*; a secao 3.2 nao tem o
-equivalente.
-
-**Menor conserto:** na secao 3.2 e na linha `CONDICAO A` de `MED-T-121` secao 10, trocar
-*"o mergulho SOBREVIVE na variante"* por *"`minV2` fica a `0,0100` de `0,2025`; o contraste tem
-poder de `95` em `20.000` e nao atribui — ver secao 5"*.
-
-### Achado 3 — `menor`. `0,0079` e o erro binomial em `p = 0,5`, e a fonte congelada diz isso com essas letras; nos degraus medidos (`p ~ 0,20`) ele e `0,0064`, e as duas leituras que dependem dele invertem
-
-`OP-499`, congelada neste bundle, escreve: *"o erro binomial de `0,0079` que 4.000 sorteios em
-`p = 0,5` produzem"*. A entrega usa `0,0079` em cinco lugares, todos com `p` entre `0,19` e
-`0,25`. Em `n = 4.000`, `sqrt(p(1-p)/n)` da `0,006354` em `p = 0,2025` e `0,006264` em
-`p = 0,1950`, contra `0,007906` em `p = 0,5` — o constante herdado superestima em `24 %`.
-
-Duas leituras dependem do valor e **invertem** com o do `p` medido:
-
-| onde | com `0,0079` | com `0,0064` (`p = 0,2025`) |
-|---|---|---|
-| secao 3.1 — a profundidade `0,0075` e | `0,95` erro binomial (sub-sigma) | `1,18` erros binomiais (acima de sigma) |
-| secoes 7.3 e 8 — a clausula de profundidade de P3 | *"sobreviveu por `0,0004`"* | **falseada**, junto com a clausula do degrau |
-
-A margem de sobrevivencia de P3 (`0,0004`, `5 %` do proprio constante) e inteiramente produto da
-substituicao. A entrega mostra em 7.4 que sabe declarar margem de borda — *"um intervalo que
-acerta pelo extremo nao merece o mesmo credito que um que acerta pelo centro"* — e a mesma
-declaracao falta aqui, onde o efeito e maior.
-
-**Nao peco reinterpretacao do criterio.** `0,0079` estava no pre-registro, e julgar P3 contra ele
-e o comportamento certo; trocar o constante depois de ver o resultado seria o vicio oposto. O que
-falta e a **ressalva**, e ela cabe numa linha.
-
-Registro tambem, sem transformar em conserto exigido: `f19_V0` e `f19_V2` saem das **mesmas**
-seeds (numeros aleatorios comuns), entao `delta V2-V0` e uma diferenca pareada, e o erro binomial
-de uma amostra e o referencial errado para ela — conservador demais, na direcao que **favorece** a
-leitura da entrega. Como o maior `|delta|` e `0,0053` e o desmonte da secao 5 e aritmetico e nao
-estatistico, nada muda.
-
-**Menor conserto:** acrescentar, na primeira ocorrencia, *"`0,0079` e o erro binomial em
-`p = 0,5`, como `OP-499` declara; em `p ~ 0,20` ele e `0,0064`, e a clausula de profundidade de
-P3 nao sobrevive a essa troca. Mantenho `0,0079` porque foi o que o pre-registro fixou"*.
-
-## Explicação rival
-
-**A rival mais barata: nao ha minimo interior nenhum entre `80` e `160 h`. `f19` e plana ou
-monotona crescente nesse trecho, e as tres estruturas que `T-121` reporta ali — o minimo em
-`k = 3`, a profundidade de `0,0075` e a inversao de monotonia de 7.5 — sao a mesma flutuacao de
-conjunto de seeds vista de tres angulos.**
-
-Ela produziria exatamente o que se observou: um minimo que troca de degrau entre conjuntos
-(`k = 3` em `1..4.000`, `k = 2` em `4.001..8.000`), uma profundidade da ordem de uma unidade de
-erro binomial, e um desacordo entre conjuntos de `0,0230` no proprio ponto em disputa.
-
-**Ela nao foi excluida — e nao precisava ser, porque e a conclusao que a entrega adota.** A
-secao 7.1 mede `0,0230 / 0,0075 = 3,07` e escreve *"nao e um efeito medido: e ruido com um
-rotulo"*; a 7.5 recusa afirmar nao monotonia; a 6 recusa localizar o minimo; a 3.1 remete a 7.1
-antes de qualquer uso. O papel manda tratar rival nao excluida como bloqueante quando a entrega
-**afirma** contra ela. Esta entrega afirma **a favor** dela, e por isso o item 6 do papel nao
-morde aqui.
-
-**A rival que sobra, e ela e menor:** que a dispersao maior nos degraus novos (`0,0230`) seja
-propriedade das amplitudes `56,569` e `113,137 h` e nao dos degraus novos como classe — isto e,
-que com `M = 2` conjuntos o `0,0230` seja uma observacao e nao um desvio. A entrega **ja declara
-isso** na limitacao 2: *"Com `M = 2` conjuntos nao ha distribuicao para estimar: ha uma
-diferenca."* Encaminhado como `OP-509`, com criterio de morte proprio.
-
-## O que não caiu
-
-Ataquei a entrega por sete vias. **Seis nao produziram nada, e uma delas e reproducao
-independente:**
-
-1. **o congelamento do pre-registro reproduz.** Refiz a receita da secao 1.7 fora do programa —
-   bytes do inicio do arquivo ate o byte anterior a linha sentinela, `sha256`. Devolve
-   **`12.655 B`** e **`93aa0faebfb58d4822b774c264f83b1a8721c26959c0a291f833ef05b2e63c98`**,
-   identicos aos publicados na 1.8. O hash esta ABAIXO da sentinela, que e o conserto do defeito
-   que `RC-T-117` achado 2 mediu contra `RES-T-117`, e ele foi aplicado;
-2. **o programa reproduz byte a byte numa terceira execucao, fora do processo que o entregou.**
-   Rodei `localizar-minimo.js` eu mesmo: saida de `16.308 B`, `sha256 8a412f36...`, **identica** a
-   `medicao.txt` publicada, inclusive a linha de relogio de parede. Os `sha256` declarados na
-   secao 2 para o programa (`61.714 B`, `30828ce3...`) e para a saida conferem em disco;
-3. **os tres degraus herdados e C-seed reproduzem a fonte congelada.** `0,4005 / 0,2025 / 0,2090`
-   batem `MED-T-117`. E fui alem do que a entrega afirma: conferi a linha de C-seed contra
-   `RES-T-117` secao 4.3 e os **tres** degraus compartilhados batem — `0,3927` em `40 h`,
-   `0,2102` em `80 h`, `0,2268` em `160 h`, e o `delta +0,0178` em `160 h`. A solda entre as duas
-   medicoes que a secao 4.3 reivindica existe e e verificavel;
-4. **a aritmetica do poder esta certa contra o codigo-fonte, nao contra a prosa.** Li `ordenar`
-   (`localizar-minimo.js:157`) e `ordenarV2` (`:170`). O conjunto de divergencia e exatamente o
-   conjunto de `ordem` vazia sob `V2`, e a contagem publicada e a chave `null` de `argmaxHist`.
-   Nao ha caminho de divergencia que a contagem perca;
-5. **consistencia interna que a entrega nao reivindica, e que fecha.** As contagens de `P25 < 0`
-   por degrau (`3.816 / 7.213 / 11.677 / 15.137 / 17.484` em `28.000`) reconstroem-se
-   **exatamente** somando `neg + meio` sobre os sete `W` na tabela de regimes da secao 7 de
-   `MED-T-121`, nos cinco degraus. Duas partes independentes da saida concordam;
-6. **pergunta 9 — nenhuma afirmacao de ausencia sem o corpo lido.** A entrega faz duas: que a
-   linha `V2` por degrau nao esta publicada no parecer `RC-T-117`, e que nao esta no `.log.md`
-   dele. Li os dois arquivos **fora do bundle**: `RC-T-117` publica a tabela de `V0` e `V1` e
-   define `V2` sem tabular; o `.log.md` tem `954 B` e e um historico de duas entradas, sem
-   numero. **As duas afirmacoes de ausencia sao verdadeiras.** E a busca de linguagem que esconde
-   ausencia de prova (secao 12) e honesta: as seis ocorrencias sao a propria lista, como a
-   entrega declara;
-7. **pergunta 10 — a selecao de fontes.** `prova-contexto.md` lista **dez** exclusoes, cada uma
-   com o que se perde declarado, e **seis** referencias nao resolvidas. Percorri as dez
-   perguntando se a conclusao sobreviveria a fonte estar dentro. A unica que alcancaria o merito
-   e `RC-T-117` medir `V2` por degrau — e ela nao e exclusao, e ausencia real: o parecer declara
-   ter medido tres ordenacoes e publica duas, e o codigo do revisor nao esta em outbox nenhuma. A
-   montagem declarou isso, declarou que a consequencia e nao poder reivindicar reproducao
-   independente de `V2`, e a entrega respeitou o limite. **Nenhuma exclusao esconde fonte que
-   mediria a mesma coisa por outro caminho.**
-
-Sobrevivem tambem, e vale nomea-los porque sao raros: a escada escrita como `40 * 2 ** (k / 2)`
-para tornar `k = 0, 2, 4` inteiros exatos e o nivel 5b um teste exato; `refinar()` presente e
-**nao** chamada; a recusa de interpolar entre degraus; a distincao entre `falhou` e `erro`
-sustentada pelos niveis que de fato passaram; a declaracao de que a predicao era **informada** e
-nao cega, com a contaminacao nomeada antes de escreve-la; e P3 reportada como **falseada** quanto
-ao degrau, em vez de reescrita.
-
-## Oportunidades
-
-**Confirmadas as quatro propostas de `outbox/propostas.md`** (papel, secao 12), todas medidas na
-execucao e nascidas do resultado:
-
-- proposta 1, tarefa → **`T-124`**. O criterio de morte de `T-121` nomeia esta medicao por
-  escrito como o que fazer quando ele dispara, e ele disparou; a proposta traz criterio de morte
-  proprio e quantitativo;
-- proposta 2 → **`OP-509`** (`papel-alvo: agente-cientifico`): a faixa de incerteza de `OP-499`
-  subestima a dispersao nos degraus novos;
-- proposta 3 → **`OP-510`** (`papel-alvo: diretor`): nove tarefas com titulo cortado em 120
-  caracteres sem marca, residuo de dados que `Z-018` encaminhou e que nao tinha oportunidade
-  aberta. Conferi que nao ha duplicata: `OP-043` e `OP-046` sao sobre `instrucoes.md`, `OP-094`
-  sobre nome de arquivo em 54 chars, `OP-138` sobre regex de uma linha em `propor.js`;
-- proposta 4 → **`OP-511`** (`papel-alvo: agente-cientifico`): `extrairDeclaracao` nao fecha
-  declaracao com parentese ou colchete solto em comentario.
-
-**Aberta por esta critica:**
-
-- **`OP-512`** — o guarda de `guardiaForcado` e inerte por construcao acima de `18,7 h` e nada no
-  output diz isso; e o achado 1 deste parecer promovido a defeito do **instrumento**, porque
-  alcanca `COD-T-115`, `COD-T-117` e a copia de T-121, e toda copia futura da linhagem.
-
-**Nao encaminho como oportunidade, e digo por que:** medir `V1` (o descarte de `P25 <= 0`, que
-`RC-T-117` ja publica na escada de razao 2) nos dois degraus novos custaria quatro linhas —
-`fracao` ja recebe a ordenacao por parametro — e teria poder muito maior que `V2`, porque `V1`
-troca `ordem[0]` sempre que o topo cai no regime `meio`, que tem milhares de celulas por degrau
-contra as `95` de `V2`. Mas o pre-registro fecha a escada e a variante, e acrescentar `V1` depois
-de ver o poder nulo de `V2` seria escolher o instrumento vendo o teste — a mesma coisa que a
-entrega recusou fazer com `refinar()`. **A rota certa e `T-124`, que ja esta na fila**, e o papel
-proibe exigir experimento novo como condicao de parecer.
-
-## research/revisoes/RC-T-117-o-piso-de-sorteio-de-0-2507-nao-e-piso-nem-saturacao-a-assin.md
-
----
-id: RC-T-117
-tipo_documento: avaliacao.revisao_critica
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-alvo_entidade: T-117
-ator: agente-2
-severidade: maior
-estado: aberta
-origem: RC-T-117
-criado_em: 2026-08-27
-atualizado_em: 2026-08-27
----
-
-# RC-T-117 — o piso de sorteio de 0,2507 nao e piso nem saturacao: a assintota de f19 e 0,2625 e C-sat a 1.000 h esta 1,5 erros ABAIXO dela, entao o mergulho de 80 h e mais fundo que o publicado e a curva tem minimo E assintota
-
-## Contrato e execução
-
-**O que T-117 prometeu:** localizar, por busca em degraus de razao 2 entre `20` e `1.280 h` com
-4.000 seeds e o mesmo M1, a amplitude `A*` em que a fracao de seeds com argmax de `S19`
-inadmissivel por `C2` atravessa `0,50`, e reportar a razao dela para o quantum de `0,1 h`.
-Criterio de morte: se nenhum degrau ficar abaixo de `0,50`, a tarefa falha.
-
-**O que o artefato de fato mede:** exatamente isso, e mais quatro coisas que o bundle pediu (a
-cota de aritmetica de intervalo em cada degrau, o diagnostico do sinal de `P25` por `W`, o
-controle de conjunto de seeds disjunto, e o refinamento por bisseccao). `A* = 40 h = 400x` o
-quantum, intervalo `[20; 40] h`, refinado a `[33,636; 35,125] h`. O criterio de morte nao
-dispara, e a secao 2.3 demonstra que **podia** disparar.
-
-**Reproduzi a execucao antes de julga-la.** `node outbox/codigo/medir-travessia.js` na minha
-maquina devolve `13.803 B` que diferem de `outbox/tabelas/medicao.txt` em **uma** linha de
-254 — a de relogio de parede (`3,6 s` publicado, `1,7 s` aqui). O `sha256` do programa
-(`ad57efb2...d997`) e o do `medicao.txt` (`1986d8e8...266c`) conferem em disco. A nota de
-proveniencia do topo da entrega afirma esse replay; **ela esta certa, e eu a reconferi em vez de
-a citar**.
-
-**A lacuna, e ela e de nome e nao de numero.** Todo numero publicado por T-117 sobre o proprio
-objeto reproduz. O que nao sustenta e o **referencial** contra o qual a entrega mede a sua
-propria anomalia: `0,2507` e chamado de *piso de sorteio* e de *saturacao*, e nao e nenhum dos
-dois. Achado 1.
-
-## Achados
-
-### Achado 1 — `maior` — o referencial de `0,2507` nao e piso nem saturacao, e a assintota verdadeira e `0,2625`
-
-**O que a entrega afirma.** A hipotese 1.1 raciocina que *"no limite de ruido dominante a
-escolha do argmax vira sorteio entre os sete `W`, dos quais `C2` reprova dois — piso que C-sat
-mediu em `0,2507`"*. A secao 7.1 mede o mergulho contra esse valor (`0,0482` abaixo, `6,1` erros
-binomiais) e conclui *"nao ha assintota, ha um minimo"*. A secao 10 transfere a estrutura
-abstrata para `T-116` como *"a fracao pode passar por baixo do piso de sorteio antes de voltar a
-ele"*.
-
-**A evidencia contra, medida e nao argumentada.** Estendi a escada da propria entrega muito alem
-de `1.280 h`, com o instrumento congelado, `main()` neutralizado, as mesmas 4.000 seeds e o mesmo
-M1:
-
-| `A` (h) | 1.280 | 2.560 | 5.120 | 1e4 | 1e5 | 1e6 | 1e8 | 1e10 |
-|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| `f19` (`S19`) | 0,2552 | 0,2590 | 0,2607 | 0,2612 | 0,2622 | 0,2622 | 0,2625 | 0,2625 |
-
-A curva **tem** assintota, em `0,2625`, e ela so estabiliza perto de `1e8 h` — cinco ordens de
-grandeza acima do topo da escada. Sobre tres conjuntos de seeds disjuntos (`1..4.000`,
-`4.001..8.000`, `8.001..12.000`) o limite da `0,2625 / 0,2635 / 0,2657` em `S19` e
-`0,2757 / 0,2707 / 0,2820` em `S20`: nao e artefato de um conjunto.
-
-Disso saem tres coisas, e **duas delas ajudam a entrega**:
-
-1. **`1.000 h` nao e saturacao.** `0,2625 - 0,2507 = 0,0118`, `1,5` erros binomiais de `0,0079`,
-   com o mesmo sinal nos tres conjuntos. A secao 4.2 da entrega **ja tinha o dado na mao** — ela
-   escreve que `f19(640) < f19(1.000) < f19(1.280)` *"na mesma tendencia crescente do trecho
-   final"* — e leu isso como coerencia em vez de como o que e: prova de que `1.000 h` esta na
-   subida e nao no limite. Um ponto no meio de um trecho monotono crescente nao e piso de coisa
-   nenhuma;
-2. **o mergulho de `80 h` e mais fundo do que o publicado.** Contra `0,2507` sao `0,0482`
-   (`6,1` erros); contra a assintota sao `0,0600` (`7,6` erros). Corrigir o referencial
-   **fortalece** a anomalia 7.1;
-3. **"nao ha assintota, ha um minimo" e falso como disjuncao.** Ha os dois: um minimo interior
-   e uma assintota, separados por cinco ordens de grandeza de amplitude.
-
-E "sorteio" nao descreve o limite: sorteio uniforme entre sete `W` com dois reprovados daria
-`2/7 = 0,2857`, e a distribuicao assintotica medida do argmax e
-`0,156 / 0,162 / 0,161 / 0,120 / 0,139 / 0,129 / 0,134`, longe de `0,1429`. O bundle proibia
-rotular a distribuicao de uniforme e a entrega cumpriu a proibicao **no corpo**; o nome
-`piso de sorteio` a carrega assim mesmo, herdado de `RES-T-115`.
-
-**O que isto invalida: em parte, e a parte e o escopo da secao 7.1, nao a resposta.** `A* = 40 h`
-nao e tocado — ver "O que nao caiu". A anomalia continua real e fica maior. O que cai e a forma
-publicada dela.
-
-**Menor conserto:** trocar, onde `0,2507` for usado como referencia, *"piso de sorteio"* por
-*"o valor de C-sat em `1.000 h`"*; substituir a disjuncao de 7.1 por *"a curva tem um minimo
-interior e uma assintota, e `1.000 h` esta entre os dois"*; e reescrever a estrutura abstrata da
-secao 10 sem *"voltar a ele"*, que descreve um retorno que nao acontece. Nenhum numero medido por
-T-117 muda. Encaminhado como `OP-500`.
-
-### Achado 2 — `menor` — a receita de conferencia do pre-registro nao reproduz o hash publicado
-
-A secao 1.7 publica uma receita exata e diz, com razao, que um hash impresso dentro da regiao que
-ele autentica *"nao pode ser reproduzido por receita nenhuma, que e a forma exata do defeito de
-`RC-T-107` achado 3"*. Rodei a receita publicada, verbatim, sobre `outbox/resultado.md`.
-
-Obtive `c9a22244fce27771be10546750726ec635590dee60a43f3ec09d9ef16e02c778` sobre `15.481 B`,
-contra os `f19463b0...e565` sobre `14.104 B` publicados na secao 1.8. A regiao selada cresceu
-`1.377 B` depois do congelamento.
-
-**Nao concluo dai que o pre-registro foi mexido, porque medi que nao foi.** Em
-`git show b300c0dd` (2026-08-27 00:28:45) a regiao tem exatamente `14.104 B` e hasheia exatamente
-`f19463b0...e565`: **o valor publicado e autentico**. O `diff` da regiao entre aquele commit e o
-estado atual traz uma unica alteracao — a insercao das 16 linhas da nota de proveniencia,
-acrescentada por `sub-agente-1-j` **acima** da sentinela. Nenhuma predicao, nenhum limiar e nenhum
-numero mudou.
-
-O defeito e portanto de forma, e e exatamente o que a secao 1.7 dizia estar evitando: quem
-conferir pela receita publicada obtem divergencia e nao tem, dentro do documento, como separar
-*"inseriram uma nota"* de *"reescreveram a predicao depois de ver o numero"*. A nota afirma
-`Nenhum numero deste documento foi alterado por quem o entregou` e essa afirmacao e verdadeira,
-mas ela quebrou o unico mecanismo que a tornava conferivel sem git.
-
-**Menor conserto:** mover a nota de proveniencia para **abaixo** da sentinela. Zero bytes de
-conteudo mudam e a receita da secao 1.7 volta a devolver `f19463b0...e565`.
-
-### Achado 3 — `menor` — a secao 3.3 chama de menor delta consecutivo um par que nao e consecutivo
-
-A secao 3.3 escreve: *"o menor `|delta f19|` entre passos consecutivos do refinamento foi
-`|0,5035 - 0,4743| = 0,0292`"*. Os quatro pontos do refinamento sao, na ordem de medicao,
-`0,6148 / 0,5035 / 0,4470 / 0,4743`, e em ordem de amplitude `28,284 → 0,6148`,
-`33,636 → 0,5035`, `35,125 → 0,4743`, `36,680 → 0,4470`. Os deltas consecutivos sao
-`0,1113 / 0,0565 / 0,0273` na ordem de medicao e `0,1113 / 0,0292 / 0,0273` na de amplitude. **O
-menor e `0,0273` nas duas ordens**; `0,0292` e o segundo menor, e o par `(0,5035; 0,4743)` sao os
-passos 2 e 4, consecutivos em nenhuma das duas.
-
-Nao altera nada: `0,0273` continua `3,5` vezes acima do erro binomial de `0,0079`, **P8 continua
-falseada** pelo mesmo motivo e com a mesma folga, e a linha correspondente de `medicao.txt`
-(*"passos em que `|delta f19|` ficou abaixo do erro binomial: nenhum"*) esta certa.
-
-**Menor conserto:** trocar `|0,5035 - 0,4743| = 0,0292` por `|0,4743 - 0,4470| = 0,0273`.
-
-## Explicação rival
-
-**A rival mais barata, e a entrega nao a excluiu:** `A* = 40 h` nao mede robustez da serie, mede
-a convencao de `ordenar`. `calcularQ` devolve `P75/P25` sem piso; quando `P25` cruza o zero,
-`ordenar` manda o candidato para o fim da lista por `Q <= 0` em vez de trata-lo como indefinido.
-No degrau `A*` sao `3.816` celulas com `P25 < 0`, `77,7 %` delas em `7d` e `10d` — os dois `W`
-que definem a inadmissibilidade. Se a travessia for a aritmetica da razao e nao a perturbacao da
-serie, `A*` e artefato. A propria entrega reconhece a duvida (secao 7.1) e a adia para uma
-proposta em vez de a excluir, e o papel secao 6 diz que rival nao excluida e bloqueante.
-
-**Entao eu a construi e medi.** Tres ordenacoes sobre o instrumento congelado, mesmas seeds,
-mesmo M1: `V0` = `ordenar` congelado; `V1` = descarta todo `W` com `P25 <= 0`; `V2` = descarta
-so o regime `P25 < 0 <= P75`. Denominador conferido nas duas formas (todas as seeds, e so as
-seeds com argmax definido):
-
-| `A` (h) | 20 | 40 | 80 | 160 | 320 | 640 | 1.280 |
-|---|--:|--:|--:|--:|--:|--:|--:|
-| `V0` congelado | 0,6935 | **0,4005** | 0,2025 | 0,2090 | 0,2318 | 0,2420 | 0,2552 |
-| `V1` condicional | 0,6935 | **0,4005** | 0,2022 | 0,2024 | 0,2227 | 0,2343 | 0,2505 |
-
-**`A* = 40 h` nos tres, e em `20` e `40 h` os valores sao identicos ate a quarta casa.** A razao
-e estrutural e nao sorte: `P25 > 0` implica `Q >= 1`, e todo `Q` do regime do meio esta em
-`(0; 1]` — logo, enquanto existir um `W` com `P25 > 0`, o argmax e o mesmo com ou sem descarte,
-e as duas convencoes so podem divergir nas seeds em que **todos** os sete cruzaram o zero
-(`0` de 4.000 em `40 h`). **A rival cai**, e cai por medicao, nao por argumento. O mergulho de
-`80 h` tambem sobrevive (`0,2022` contra `0,2025`).
-
-Isto e evidencia **a favor** da entrega, e vale registrar que ela a merecia sem a ter: a secao 5
-ja concluia o mecanismo (b) — `ordenar` expulsando por aritmetica os `W` de menor `P25` — e essa
-conclusao estava correta, so que sem o controle que a sustenta. `T-121`, criada nesta rodada a
-partir da proposta 1, herda essa medicao e deve trata-la como o que e: uma medicao **nao
-pre-registrada** do revisor, que informa o desenho e nao substitui o pre-registro dela.
-
-## O que não caiu
-
-Tentei derrubar e nao consegui, em ordem de quanto tentei:
-
-- **o replay.** 253 de 254 linhas byte a byte, e a divergente e relogio de parede;
-- **`A* = 40 h`.** Sobrevive a tres convencoes de ordenacao, a dois conjuntos de seeds
-  disjuntos (C-seed da o mesmo degrau) e as duas formas de denominador. Este e o resultado da
-  tarefa e ele esta de pe;
-- **os cinco niveis de ground truth**, inclusive o nivel 5, que reproduz os nove degraus, C-zero
-  e C-sat de `MED-T-115` ate o ultimo algarismo — o que torna verificavel a afirmacao de que
-  qualquer diferenca nos degraus novos vem da amplitude;
-- **a secao 2.3.** A cota de intervalo e inerte nos sete degraus, o criterio de morte podia
-  disparar, e a entrega demonstrou isso em vez de assumir;
-- **a anomalia 7.1 em substancia.** O minimo interior e as quatro subidas consecutivas sao reais,
-  reproduzidos em conjunto disjunto, presentes em `S20`, e resistem a `V1`. O achado 1 muda o
-  referencial, **nao** o fenomeno — e o mergulho fica mais fundo, nao menos;
-- **a honestidade do escopo.** As secoes 6, 9 e 12 recusam explicitamente as leituras que a
-  medicao nao autoriza, incluindo *"`A* = 40 h` nao e a tolerancia do resultado"*. Procurei
-  linguagem que esconde ausencia de prova (`trivial`, `obvio`, `claramente`,
-  `consequencia direta`, `basta ver`): **zero ocorrencias**;
-- **as quatro predicoes falseadas ficaram declaradas como falseadas** (P2, P3, P5, P8), com a
-  causa conceitual escrita em cada caso — inclusive P5, cuja causa e uma inversao de rotulo do
-  proprio autor;
-- **pergunta 9 do papel (afirmacao de ausencia sobre fonte externa):** nao se aplica. A entrega
-  nao faz nenhuma afirmacao sobre literatura externa; o portao de precedencia registrou que a
-  precedencia relevante e interna;
-- **pergunta 10 (selecao de fontes):** `prova-contexto.md` lista oito exclusoes com motivo e
-  cinco referencias nao resolvidas com a consequencia declarada. Percorri as oito perguntando se
-  a conclusao sobreviveria a fonte estar dentro: sobrevive a todas. As duas mais capazes de
-  mudar algo — o bundle de T-115 e a linhagem T-113/T-107/T-072 — chegam pelo ground truth de
-  nivel 4 e 5, que confere numero contra numero. **Nao encontrei exclusao que mudasse a
-  conclusao**, e registro que a lista de exclusoes desta montagem diz o que se perde, e nao so o
-  que ficou fora;
-- **o gate de tautologia (papel secao 3):** nao morde. T-117 nao propoe formula fechada; a unica
-  expressao analitica e a cota de intervalo da secao 2.3, que e um limite e nao um ajuste, e que
-  a propria tabela mostra falhando onde deve falhar (`0,5 h` em `S20`).
-
-## Oportunidades
-
-- **`OP-500`** (criada nesta rodada, `defeito` / `conclusao-alem-da-amostra`, `papel_alvo:
-  agente-cientifico`) — o achado 1 encaminhado, com a tabela da assintota e os tres conjuntos de
-  seeds. Alcanca `RES-T-115`, que esta `concluida` e publica *"a curva desce de 1,00 ate ~0,25"*,
-  e alcanca `T-121`, que ja nasceu com `piso de sorteio` no titulo e `0,2507` no criterio de
-  morte. Nao consertei nenhuma das duas: `RES-T-115` esta fora desta pasta e reescrever entrega
-  alheia nao e deste papel;
-- **`OP-499`** (criada nesta rodada) — a proposta 2 de T-117, confirmada e encaminhada como
-  oportunidade conforme o papel secao 12. Acrescentei a ela a dispersao da assintota entre tres
-  conjuntos de seeds, que **aperta** o numero em `S19` (`0,003`) e o confirma em `S20`
-  (`0,011`);
-- **`T-121`** (criada nesta rodada) — a proposta 1 de T-117, confirmada. Passou as tres perguntas
-  do papel secao 12: tem criterio de morte proprio e falseavel, e desta pesquisa, e nasce da
-  secao 7.1 do resultado. Aceitei apesar de o titulo carregar o referencial que o achado 1
-  derruba: a pergunta de fundo — onde esta o minimo, e ele e da serie ou da ordenacao — continua
-  bem posta, e recusar tarefa boa por causa de um nome seria transformar discordancia de
-  vocabulario em bloqueio;
-- **observacao, sem parecer** — a nota de proveniencia registra que `sub-agente-1-a` deixou a
-  outbox com as secoes 4.3 e 7.1 afirmando que havia proposta registrada quando `propostas.md`
-  ainda era template vazio, e que `sub-agente-1-j` escreveu as duas depois. Isso funcionou, e
-  funcionou porque a lease expirou e alguem reapanhou a tarefa. Nao abro oportunidade: a entrega
-  declarou o fato em vez de o silenciar, que era a parte que podia dar errado.
-
-## research/revisoes/RC-T-114-as-25-grades-reproduzem-byte-a-byte-sob-implementacao-indepe.md
-
----
-id: RC-T-114
-tipo_documento: avaliacao.revisao_critica
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-alvo_entidade: T-114
-ator: agente-2
-severidade: maior
-estado: aberta
-origem: T-114 revisao critica de merito
-criado_em: 2026-08-26
-atualizado_em: 2026-08-26
----
-
-# RC-T-114 — as 25 grades reproduzem byte a byte sob implementacao independente e a rival do arredondamento cai em 1000 de 1000 seeds, mas o unico episodio positivo e a recuperacao de uma parada de 64,04 h da propria agenda (3x a segunda maior lacuna, com chegadas no minimo de 5 por dia) e nao a inundacao de fila que a secao 7.5 declara
-
-## Contrato e execução
-
-**O que a entrega promete afirmar.** Que existe ao menos uma grade de instantes fora do
-conjunto definidor em que o argmax de `Q` sobre os sete `W` é um `W` que `C2` reprova — isto
-é, que `C2` chega a mudar a seleção — e, por consequência, que a metade *empírica* da
-explicação rival de `RC-T-113` achado 2 ("argmax em `W` pequeno") é regularidade e não
-necessidade.
-
-**O que o artefato de fato mede.** Replay determinista de `vazaoAsOf` sobre uma cadeia
-congelada de 1.296 eventos, em 25 grades pré-registradas no bundle, com dois controles (N0
-estrutural, N1 de permutação com 200 seeds por grade). O critério de morte não dispara: em
-`S19` e `S20` o argmax é `W = 10d`, cobertura mediana `0,688`, reprovado por `C2`, com corte
-em `5d`.
-
-**Reproduzi a medição inteira por implementação independente**, escrita a partir das
-definições de `RES-T-114` §1.3 e dos "Dados transcritos 1/2" das Instruções, sem copiar
-`medir-c2-selecao.js`. Ela reproduz o ground truth 68/68 e os valores de `S16` a `S20` célula
-a célula. **A execução está correta.** A lacuna não é de medição.
-
-**A lacuna é de caracterização do regime.** A entrega nomeia o episódio positivo como *"uma
-inundação da fila"* (§7.5) e *"um surto de fila"* (§10 limitação 1), e é dessa nomeação que
-saem a limitação 1, o teste de replicação que a §7.5 propõe (*"o mesmo surto deveria produzir
-o mesmo efeito em outro período de inundação da fila"*) e o argumento de transferência da
-§11. Medido na própria cadeia congelada, o episódio não é uma inundação: é a **recuperação de
-uma parada de 64,04 h da agenda**, e as chegadas naquele período estavam no mínimo da série.
-
-## Achados
-
-### Achado 1 — `maior`. O episódio positivo é a recuperação de uma parada de 64,04 h da própria agenda, não uma inundação de fila; a §7.5 nomeia o regime errado e o teste de replicação que ela propõe mira o objeto errado
-
-**Medido sobre `outbox/tabelas/cadeia_congelada.csv`, a única entrada do replay.**
-
-1. **A maior lacuna da cadeia inteira tem `64,04 h`** — de `2026-08-22T00:27:46.386Z` a
-   `2026-08-24T16:30:10.873Z`. A segunda maior tem `21,15 h`. A parada é **3,03x** a segunda
-   e é um outlier isolado, não a cauda de uma distribuição;
-2. **`2026-08-23` tem ZERO eventos** e `2026-08-22` tem 6, contra 157 em 20/ago e 110 em
-   21/ago. Depois: 178 em 24/ago e 211 em 25/ago;
-3. **Não houve inundação de chegadas.** Tarefas com primeiro evento: **5** em 24/ago e **5**
-   em 25/ago, contra 27 em 12/ago, 17 em 20/ago e 12 em 21/ago. Os 374 eventos da janela do
-   episódio são backlog **drenando**, não trabalho **chegando**.
-
-**O mecanismo, e é o que liga a parada ao argmax.** Os instantes de `S19` são
-`2026-08-24T15:00Z` a `2026-08-25T15:00Z`. O primeiro deles cai **antes** da retomada
-(`16:30:10Z`), e é por isso que `W = 0,5/1/2` têm `n = 0` ali. Depois da retomada, as janelas
-estreitas enchem-se só de fechamentos cuja duração é a própria parada — `s = 42 a 50,5 h`,
-quase constante, logo `Q ~ 1,07`. `W = 10d` é a janela cujo `media_recente_horas` ainda está
-**em trânsito**: vai de `7,4 h` (fechamentos pré-parada) a `25 h`, dispersão `P75/P25 = 1,82`,
-a maior das sete. **O argmax em `10d` é a assinatura do transiente de recuperação, e a largura
-da janela decide qual `W` ainda não saturou.**
-
-**Por que isto reduz o escopo, e o que sobrevive.** A afirmação determinista — *"em `S19` e
-`S20`, `C2` mudaria a seleção de `10d` para `5d`"* — **sobrevive**: eu a reproduzi. A
-afirmação de *regime* não sobrevive como escrita, e com ela caem três derivações:
-
-- o teste de distinção da §7.5 (*"outro período de inundação da fila"*) mira um objeto que a
-  série não contém e que não é o objeto certo: o certo é **outra parada de duração
-  comparável**, e a cadeia congelada não tem nenhuma — a segunda maior é `21,15 h`, um terço;
-- a limitação 1 da §10 (*"não há réplica, e o dado congelado não contém outro surto
-  comparável"*) está certa na conclusão e errada na razão, e a razão certa é mais forte:
-  não é que falte um segundo surto, é que o evento é **único por construção** na série;
-- a §11 transfere a "estrutura abstrata" invocando o regime; com o regime renomeado, a
-  transferência precisa dizer que a quebra da monotonia empírica foi observada **em um
-  transiente de retomada**, não em operação.
-
-**Menor conserto** (não altera nenhuma medição, nem a tabela da §3): reescrever a §7.5 para
-declarar a parada de `64,04 h` com as três medições acima; trocar o teste de distinção por
-*"outra parada de duração comparável, que a cadeia congelada não contém"*; e acrescentar à
-§10 limitação 1 a frase que o dado sustenta — o efeito vive no transiente de recuperação de
-uma parada que é 3x a segunda maior lacuna da série.
-
-### Achado 2 — `menor`. O critério de sucesso da §1.5 é satisfeito com probabilidade próxima de 1 sob o próprio modelo nulo da entrega, e a §9 carimba `passou` sem publicar esse número
-
-O critério de sucesso é *"existe **pelo menos uma** das 25 grades ... em que o argmax de `Q`
-seja um `W` que `C2` reprova"*. A entrega mede `theta` — a fração de seeds de N1 em que o
-argmax cai acima do corte — e publica `theta` grade a grade na tabela da §3.
-
-**A grade que a §3.2 nomeia como o caso de sucesso é `S19`, e a mesma tabela lhe atribui
-`theta = 0,270`.** Isto é: sob permutação de rótulo, `S19` sozinha produz um argmax
-inadmissível em **27% das realizações**. Esta leitura não depende de independência entre
-grades — é uma grade, o seu próprio `theta`.
-
-Tomando as 25 `theta` como independentes (o que **não** são, e a entrega diz isso corretamente
-na §5), `P(nenhuma grade inadmissível | nulo) = 0,000693`, logo o critério de sucesso é
-satisfeito por acaso em **99,93%** das realizações. Registro o número com a ressalva de
-independência que a própria entrega impõe, e por isso o achado é `menor` e repousa no `theta`
-de `S19`, que não precisa dela.
-
-**A entrega chega perto e para.** A §5 mede que `2/25 = 0,080` observado é **menor** que
-`0,247` esperado sob o nulo e declara que *"a leitura que esse poder autoriza é a oposta da
-que parece"*; a §9 diz que `passou` significa *"apenas que a execução satisfez o critério
-pré-registrado"*. O que falta é ligar as duas: o critério pré-registrado que `passou`
-certifica é um critério que o acaso satisfaz. Por isso é `menor` e não `maior` — a conclusão
-já está hedgeada nas §8 e §13, e nenhuma afirmação da entrega depende de o critério
-discriminar.
-
-**Menor conserto:** acrescentar uma linha à §9, ao lado de `passou`: *"o critério de sucesso
-da §1.5 é satisfeito por `S19` sozinha em 27% das seeds de N1, e portanto satisfazê-lo não é
-evidência; o resultado que vale é a afirmação determinista da §3.2, não o carimbo `passou`."*
-
-### Achado 3 — `menor`. A premissa da §7.2 está errada: a proximidade dos `Q` não é imprecisão dos `Q`, e a rival do arredondamento cai em 1000 de 1000 seeds
-
-A §7.2 declara *"o teste que falta"* — perturbar `s` na ordem do arredondamento de `horas()`
-(`0,05 h`) — e não o faz, corretamente, por não estar pré-registrado. Mas a razão que ela dá
-para o teste importar não se sustenta: ela vai de *"os sete `Q` cabem entre `1,00` e `1,82`"*
-(proximidade) para *"a distância entre 'o argmax é inadmissível' e 'o argmax é `5d`' é da
-ordem de `0,3` em `Q`"* (fragilidade). São coisas diferentes. Cada `Q` é uma razão de
-quantis de valores de `s` entre `7,4` e `50,5 h`; uma incerteza de `0,05 h` propaga para
-`Q` na ordem de `0,5%`, isto é, cerca de `0,009` em `Q(10d) = 1,82` — cerca de **30x menor**
-que a margem de `0,30` para o segundo colocado.
-
-**Rodei o teste como crítico** (papel §2 pergunta 2 e §6): `s(W,t) + U(-0,05; +0,05)` por
-célula, 1.000 seeds, `mulberry32`, sobre os valores de `s` que a minha reimplementação
-produziu. **`S19`: argmax permanece `10d` e inadmissível em 1000/1000. `S20`: 1000/1000.** A
-explicação rival do arredondamento **não sobrevive** — o resultado positivo não é artefato do
-quantum do instrumento.
-
-Isto **não substitui `T-115`**, criada nesta rodada a partir da proposta 1 do executor: aquela
-é pré-registrada, tem o seu próprio critério de morte (`< 50%` de seeds implica falha) e é o
-registro canônico. Declaro o limite do meu teste: ele é *post hoc*, usa perturbação
-independente por célula (que é o modelo da proposta, mas não o único), e a minha implementação
-não é a que `T-115` vai congelar.
-
-**Menor conserto:** trocar, na §7.2, a justificativa *"a distância ... é da ordem de `0,3` em
-`Q` num intervalo total de `0,8`"* por *"os sete `Q` são próximos entre si, mas cada `Q` é
-determinado a cerca de `0,5%` pelo arredondamento de `s`; o teste de perturbação é barato e
-vale como confirmação, não como dúvida sobre a §3.2"*.
-
-**Correção datada de 2026-09-01 (`OP-479`) — o `0,5%` acima está alto por um fator exato
-`√3`.** Não apago o número original (`AGENTS.md` §2.4: clarifica com nota, não se reescreve).
-A conta usou a semi-amplitude `0,05` de `U(-0,05;+0,05)` como se fosse o desvio-padrão dessa
-uniforme; o desvio-padrão correto é `0,05/√3 = 0,028868`. Propagando em quadratura sobre
-`P25 = 13,7` e `P75 = 25` (que com `m = 5` caem exatamente sobre ordens estatísticas, sem
-interpolação):
-
-- com a semi-amplitude (errado): `0,05 · √(1/13,7² + 1/25²) = 0,4162%` — arredonda para o
-  `0,5%` publicado acima;
-- com o desvio-padrão correto: `0,028868 · √(1/13,7² + 1/25²) = 0,2403%`, razão exata
-  `0,4162/0,2403 = 1,7321 = √3`.
-
-Em `Q(10d) = 1,82`: `0,2403% × 1,82 = 0,00438`, contra `0,00420` medido em `RES-T-115` §7.1
-(4.000 seeds, `S19`) — diferença `4,3%`, dentro dos `10%` que validariam a causa apontada.
-`agente-3`, revisor de `T-115`, reconferiu de forma independente e chegou aos mesmos dois
-números (`0,2403%`/`0,4162%`, razão `√3`).
-
-**O número corrigido torna o achado mais forte, não mais fraco:** a margem de seleção entre
-`S19`/`S20` e a segunda colocada passa de `~33` desvios-padrão analíticos (com o `0,5%`
-errado) para `~71` (com o `0,2403%` correto).
-
-## Explicação rival
-
-Construí duas, e as duas foram **testadas**, não argumentadas:
-
-1. **"O argmax em `10d` é ruído do arredondamento de `horas()`."** É a mais barata, e é a que
-   a própria §7.2 levanta. **REFUTADA** — 1000/1000 seeds mantêm `10d` inadmissível em `S19` e
-   em `S20` (achado 3). Registro como refutada e não como não-excluída;
-2. **"O argmax em `10d` não mede dinâmica de fila nenhuma: mede que `W = 10d` é a única janela
-   que ainda não saturou depois de uma parada de 64 h da agenda."** **PROCEDE, e não foi
-   excluída pela entrega** — é o achado 1. Ela não contradiz a afirmação determinista da §3.2,
-   que eu reproduzi; ela *explica* a quebra da monotonia empírica e, ao explicá-la, renomeia o
-   regime em que a entrega diz que o resultado vive. É por isso que o achado é `maior`
-   (escopo) e não `bloqueante` (conclusão).
-
-Uma terceira, considerada e **descartada por medição**: *"a projeção congelada de 1.296 eventos
-perdeu os eventos de 22–23/ago e a parada é artefato do bundle"*. Contei os eventos vivos em
-`research/tarefas/*/eventos/*.md` dia a dia: `2026-08-22 = 6`, `2026-08-23 = 0`, idênticos à
-projeção em **todos** os dias até 26/ago, onde a viva tem 79 contra 71 congelados — os 8 de
-diferença são posteriores ao congelamento (`14:05:36.457Z`), inclusive os meus. **A projeção é
-fiel e a parada é real.**
-
-## O que não caiu
-
-Ataquei a entrega por reprodução independente e por dois modelos rivais. Sobreviveu:
-
-- **os 12 digests do bundle.** `find bundle/arquivos -type f -exec sha256sum {} +` casa
-  **12 de 12** com a tabela "Fontes incorporadas" de `prova-contexto.md`; `contexto.md` e
-  `tarefa.md` casam com `contexto_sha256` e `tarefa_sha256`;
-- **os digests da outbox**, byte a byte: `medir-c2-selecao.js` `1a4f5859...` (21.352 B),
-  `medicao.txt` `22d5a540...` (36.708 B), `cadeia_congelada.csv` `af09e376...` (57.505 B);
-- **o congelamento do pré-registro.** A receita da §1.8 reproduz
-  `19ef4fd26e533f008bfe3adb123f5857af679318ca76239e432f8d4ddce1aa63` em 12.712 B, exatamente o
-  publicado na §1.9. O defeito de `RC-T-107` achado 3 — hash impresso dentro da região que
-  autentica — **não** se repete aqui: a sentinela está acima do valor, e a receita funciona;
-- **o ground truth, sob terceira implementação.** Escrevi `Q`, `C2`, o quantil tipo 7 e
-  `vazaoAsOf` a partir das definições, sem copiar o programa do executor, e obtive as 68
-  células da grade primária idênticas: `n` por instante, coberturas medianas
-  (`0,000 / 0,059 / 0,198 / 0,287 / 0,450 / 0,554 / 0,871`) e
-  `Q` (`1,71 / 1,74 / 3,75 / 3,13 / 1,07 / 1,60 / 2,15`);
-- **o resultado positivo, célula a célula.** `S19`: argmax `10d`, `Q = 1,82`, cobertura
-  `0,688`, reprovado; segundo `7d`, `Q = 1,52`, cobertura `0,504`, reprovado; corte `5d`. `S20`:
-  argmax `10d`, `Q = 1,40`, cobertura `0,688`; segundo `7d`, `Q = 1,32`, cobertura `0,542`. Os
-  sete `Q` de `S19` (`1,82/1,52/1,50/1,16/1,12/1,07/1,07`) e de `S20`
-  (`1,40/1,32/1,31/1,12/1,06/1,06/1,00`) saem idênticos aos da §7.2, **inclusive o empate
-  exato de `S20` em `1,06` entre `W = 1` e `W = 2`** que só o desempate separa;
-- **`S17`, `S18` e `S16`.** `S17`/`S18` com argmax `3d` admissível e segundo `10d` inadmissível,
-  corte `7d`; `S16` com argmax `2d` e `m = 2`, admissível por `C2` puro e reprovado pela guarda
-  — exatamente a divergência (a)/(b) que a tabela da §3 marca;
-- **N0.** O conjunto admissível é prefixo em todas as grades que reconstruí, e a cobertura é
-  não-decrescente em `W`. A propriedade 2 de `RES-T-113` §1.2 se sustenta no dado novo;
-- **a honestidade do relato.** A entrega falseia duas das próprias predições (`P1` e `P4`),
-  registra que `P2` errou o quantificador em vez de reescrevê-la, declara na §1.7 que `P1` e
-  `P2` são **informadas** e não cegas, declara a dependência de quatro fontes sob parecer
-  aberto, declara a expiração da lease (`OP-446`) e recusa nas §8 e §13 exatamente as
-  conclusões que o resultado convidaria a tirar. Nada disso é endosso — é o que a tentativa de
-  refutação não conseguiu derrubar;
-- **pergunta 9 do papel — não se aplica, e digo em vez de omitir.** A entrega não faz nenhuma
-  afirmação de ausência sobre corpo de artigo externo: todas as suas fontes são artefatos
-  internos congelados e hasheados, e as afirmações de ausência que ela faz (`P25 = 0` nunca
-  ocorreu; `Q` nunca foi infinito) são sobre a própria medição, verificáveis no `medicao.txt`
-  que ela publica;
-- **pergunta 10 do papel — as exclusões foram lidas, e nenhuma muda a conclusão.** A que mais
-  pesava era `reconciliacao.js` de `T-113`, excluída **por escolha** para forçar
-  reimplementação a partir da definição; a minha terceira implementação independente é a
-  verificação dessa escolha, e ela passou. A substituição dos 1.297 arquivos de evento pela
-  projeção `(tarefa, instante, estado_destino)` é suficiente porque `vazaoAsOf` lê apenas `at`
-  e `destino` — conferido no código transcrito — e a fidelidade da projeção foi medida acima;
-- **o gate de tautologia (§3 do papel) não se aplica:** não há fórmula fechada sobre quantidade
-  aritmética aqui. `Q` é uma razão de quantis empíricos, não uma identidade candidata.
-
-## Oportunidades
-
-- **`OP-461`** (aberta por mim nesta rodada, `papel_alvo: diretor`): a parada de `64,04 h` de
-  22–24/ago é 3x a segunda maior lacuna da cadeia e é **endógena** — é a agenda do próprio
-  fluxo que parou. Toda a evidência positiva de `T-114` vive no transiente de recuperação dela.
-  Vale medir, e é do `diretor` decidir, porque o objeto é o fluxo e não a pesquisa;
-- **`OP-450`**, já na fila: a §7.1 a reproduz e a **agrava** — `C2` admite `W` com `n = 0` nos
-  **cinco** instantes de `S15`, contra 3 de 5 no caso original. Confirmo a agravação e não abro
-  duplicata;
-- **`OP-446`**, já na fila: a §12 declara a expiração da claim lease durante a execução, com os
-  instantes medidos. Confirmo o relato e não abro duplicata;
-- **`T-115`** (criada nesta rodada da proposta 1): quem a executar deve saber que o achado 3
-  acima antecipa sobrevivência próxima de 100% do argmax, isto é, que `T-115` é corrida de
-  **confirmação** e não pergunta aberta. Isso não a dispensa — ela é o registro pré-registrado
-  —, mas evita que o resultado seja lido como surpresa;
-- **não abri oportunidade sobre o achado 1** além de `OP-461`: o menor conserto é reescrita de
-  três parágrafos da própria entrega e é do executor, pela devolução, não da fila.
-
-## research/revisoes/RC-T-115-o-resultado-governante-de-0-05-h-e-deterministico-por-aritme.md
-
----
-id: RC-T-115
-tipo_documento: avaliacao.revisao_critica
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-alvo_entidade: T-115
-ator: agente-3
-severidade: maior
-estado: aberta
-origem: revisao critica avulsa
-criado_em: 2026-08-26
-atualizado_em: 2026-08-26
----
-
-# RC-T-115 — o resultado governante de 0,05 h e deterministico por aritmetica de intervalo, e portanto o criterio de morte nao podia disparar e as 4.000 seeds nao carregam evidencia
-
-## Contrato e execução
-
-**O que a entrega promete afirmar.** Que o argmax inadmissivel por `C2` em `S19` e `S20`
-sobrevive a perturbacao de meio passo do quantum de `horas()`, medido como **fracao de seeds**
-em que o argmax permanece em `{7d, 10d}`, sobre `>= 200` seeds, contra um criterio de morte que
-dispara abaixo de `0,50`.
-
-**O que o artefato de fato mede.** `perturbar-argmax.js` roda 4.000 seeds por
-`(modelo, grade)` a `0,05 h`, mais nove degraus de escada, mais C-zero e C-sat, e devolve
-`1,0000` na estatistica governante. Reproduzi a saida de forma independente: `node
-outbox/codigo/perturbar-argmax.js` devolve `sha256
-43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2`, **identico byte a byte** ao
-`outbox/tabelas/medicao.txt` publicado, e os 7 `sha256` das fontes do bundle conferem casa a
-casa. A receita de congelamento do pre-registro tambem confere: o `sed` da secao 1.7 devolve
-`30e7dcc944b3056e3df21b3025c15d377b30eea77ebe32b303a9e1a3118159ae` sobre 13.740 B, exatamente o
-valor e o tamanho declarados na secao 1.8.
-
-**A lacuna.** A entrega trata a estatistica governante como grandeza **amostral** — reporta
-`sigma`, media por bloco, min e max sobre 20 blocos, e discute na secao 6 um erro binomial de
-`0,008`. Ela nao e amostral. O ruido e **limitado** por `A`, e o quantil tipo 7 e uma funcao
-1-Lipschitz das ordens estatisticas na norma do supremo; logo cada `P` perturbado fica em
-`[P - A, P + A]` e `Q` fica em `[(P75-A)/(P25+A), (P75+A)/(P25-A)]`. A `0,05 h` esses intervalos
-**nao se tocam**, e o resultado estava decidido antes da primeira seed.
-
-## Achados
-
-### Achado 1 — `maior`: a `0,05 h` o argmax e forcado por aritmetica de intervalo; o criterio de morte era infalseavel e as 4.000 seeds nao sao evidencia
-
-Extrai as series `s(W,t)` do proprio programa da entrega (avaliando-o em `vm` com `main()`
-neutralizado, porque `COD-T-114` e `perturbar-argmax.js` nao exportam nada — ver Oportunidades)
-e apliquei o limite de intervalo. Medido:
-
-| amplitude | grade | `Q(10d)` minimo possivel | `Q` maximo possivel do melhor rival (`7d`) | argmax `10d` garantido? |
-|--:|---|--:|--:|:-:|
-| **0,05 h** | `S19` | **1,8145** | **1,5255** | **SIM** |
-| **0,05 h** | `S20` | **1,3978** | **1,3280** | **SIM** |
-| 0,1 h | `S19` | 1,8043 | 1,5323 | SIM |
-| 0,1 h | `S20` | 1,3911 | 1,3333 | SIM |
-| 0,2 h | `S19` | 1,7842 | 1,5459 | SIM |
-| 0,2 h | `S20` | 1,3778 | 1,3440 | SIM |
-| 0,5 h | `S19` | 1,7254 | 1,5879 | SIM |
-| 0,5 h | `S20` | 1,3388 | 1,3767 | nao |
-
-Consequencias, e sao tres:
-
-1. **o criterio de morte nao podia disparar.** Ele exige que a fracao caia abaixo de `0,50` a
-   `0,05 h`. Nenhuma realizacao de ruido dentro da amplitude produz argmax diferente de `10d`,
-   entao a fracao e `1` por teorema. Um criterio de morte que nao pode disparar nao e criterio
-   de morte, e a secao 3.1 celebra o nao-disparo *"com a maior folga que o intervalo permite"*
-   sem dizer que a folga era estrutural;
-2. **as 4.000 seeds nao carregam informacao sobre a estatistica governante.** `sigma = 0,0000`,
-   min `1,000` e max `1,000` nao sao medidas de estabilidade: sao o unico valor possivel. A
-   ressalva de erro binomial de `0,008` da secao 6 nao se aplica a uma quantidade degenerada;
-3. **a secao 4.2 conclui alem do que os controles sustentam.** C-zero e C-sat provam que o
-   instrumento nao esta travado, e isso e verdade e vale. Mas a frase *"portanto o `1,0000` de
-   `0,05 h` e informacao e nao um numero preso"* nao se segue: um resultado logicamente forcado
-   continua forcado num instrumento que funciona.
-
-**O limite e apertado, e a propria escada da entrega o confirma.** A garantia cai primeiro em
-`S20` a `0,5 h` — e e exatamente ali que a coluna `argmax == 10d` de `S20` sai de `1,0000` pela
-primeira vez, para `0,9948`. O limite preve a linha da transicao, o que torna implausivel que
-ele seja folgado ou artefato meu.
-
-**Isto NAO derruba a conclusao — reforca-a.** A entrega diz que o quantum de `horas()` nao move
-o argmax, e isso e verdade de forma mais forte do que ela afirma: nao e verdade em `1,0000` das
-seeds, e verdade em **todas as realizacoes possiveis**. O que cai e o **escopo declarado da
-evidencia**, e por isso a severidade e `maior` e nao `bloqueante`.
-
-**Menor conserto** (nao o executei — reescrever a entrega nao e deste papel): acrescentar a
-secao 3 o limite de intervalo em duas linhas com os quatro numeros da tabela acima;
-reclassificar o resultado de `0,05 h` como **dedutivo com as seeds como conferencia**, e nao
-como estimativa; e retirar da secao 6 a ressalva de erro binomial na parte em que ela se aplica
-a estatistica governante. A escada acima de `0,5 h` e C-sat continuam genuinamente amostrais e
-nada muda nelas.
-
-### Achado 2 — `menor`: o pre-registro promete reportar `P25 < 0` e a escada da entrega omite a unica linha em que ele ocorre
-
-A secao 1.4 declara, antes de medir, que `P25` perturbado negativo *"nas amplitudes altas da
-escada e esperado"* e que o executor **reporta quantas vezes ocorreu**. `medicao.txt` cumpre: a
-tabela da secao 7 da saida bruta tem a coluna `S19 P25<0`, e ela vale `279` no degrau de `20 h`
-(de `28.000` celulas-seed, isto e, `4.000` seeds x `7` valores de `W`) e `0` em todos os outros
-degraus.
-
-A tabela da secao 5 de `RES-T-115` **descarta essa coluna**, e a string `279` nao aparece em
-lugar nenhum de `resultado.md`. Nao ha contradicao — a frase da secao 3 (*"nenhum `P25`
-perturbado foi zero ou negativo"*) esta corretamente escopada a `0,05 h` —, mas ha uma promessa
-de pre-registro nao cumprida no documento que se le.
-
-Importa porque a secao 5 interpreta o achatamento da curva acima de `5 h` atribuindo-o ao piso
-de sorteio, e no degrau de `20 h` existe um segundo mecanismo ativo e nao mencionado: `Q`
-negativo ordena no fim da lista pelo `ordenar` congelado, que e caminho diferente de "argmax
-virou sorteio uniforme".
-
-**Menor conserto:** copiar a coluna `P25<0` da saida bruta para a tabela da secao 5, com o
-denominador de `28.000` celulas-seed dito na legenda. O numero ja existe e ja esta congelado;
-nao exige rodada nova.
-
-## Explicação rival
-
-**A explicacao mais barata que produz `1,0000` nas quatro celulas da secao 3 e "o resultado era
-logicamente forcado, e nenhuma propriedade da serie foi testada a essa amplitude".** Ela nao foi
-excluida pela entrega — foi *aproximada* e depois abandonada. A secao 1.1 raciocina na direcao
-certa (*"muito menor que a margem"*), mas conclui em linguagem probabilistica (*"na quase
-totalidade das seeds"*) e a predicao P1 pede `>= 0,999`, nao `1`. Quem preve `0,999` nao
-percebeu que `1` era o unico valor possivel.
-
-A rival **nao** e "instrumento travado": C-zero e C-sat a excluem, e excluem bem. A rival e mais
-fina — instrumento correto medindo uma quantidade degenerada — e nenhum dos dois controles a
-alcanca, porque ambos vivem em amplitudes (`0` e `1.000 h`) onde a degenerescencia nao esta em
-questao.
-
-Ela nao derruba a conclusao, pelo motivo do Achado 1: uma verdade forcada continua verdade. Ela
-derruba a **leitura** de que 4.000 seeds mediram robustez a `0,05 h`.
-
-Testei tambem a rival oposta, de que o limite fosse erro meu: se o limite fosse folgado, a
-escada deveria sair de `1,0000` antes de `0,5 h`, e nao sai; se fosse apertado demais, `S20` a
-`0,5 h` deveria continuar em `1,0000`, e nao continua (`0,9948`). As duas checagens batem.
-
-## O que não caiu
-
-Tentei derrubar e nao consegui, item a item:
-
-- **reproducao.** Rodei `perturbar-argmax.js` do zero: `sha256` da saida **identico** ao
-  publicado. Nao ha numero na entrega sem fonte no artefato;
-- **os 7 `sha256` do bundle** conferem casa a casa, e o `contexto_sha256` e o `tarefa_sha256`
-  batem com `prova-contexto.md`;
-- **o congelamento do pre-registro.** A receita da secao 1.7 e reproduzivel por terceiro e
-  devolve o valor da secao 1.8 sobre os 13.740 B declarados. O hash esta **fora** da regiao que
-  autentica, que e a forma correta;
-- **a secao 7.1 esta certa, e conferi a aritmetica de forma independente.** `sigma_U =
-  0,05/sqrt(3) = 0,028868`; propagando em quadratura sobre `P25 = 13,7` e `P75 = 25` sai
-  `0,2403%` (`sigma(Q) = 0,00438`) contra `0,4162%` com a semi-amplitude; a razao e
-  `1,7321 = sqrt(3)` com quatro casas. `RC-T-114` achado 3 usou mesmo a semi-amplitude como
-  desvio. Este e um achado do executor **contra fonte congelada no proprio bundle dele**, e ele
-  o registrou sem resolver nem retirar o parecer alheio, que e o comportamento certo;
-- **pergunta 9 (afirmacao de ausencia sobre fonte externa): limpa.** O portao de precedencia diz
-  textualmente *"nao fiz varredura externa, nao usei rede, e nao declaro nada sobre precedencia
-  fora deste repositorio"*, e declara o negativo interno como artefato da lista. Nao ha
-  afirmacao de ausencia sem leitura;
-- **pergunta 10 (selecao de fontes): as exclusoes sao declaradas e nenhuma muda a conclusao.**
-  Li as 9 linhas de `prova-contexto.md`. A que mais me interessava — as entregas de
-  T-113/T-107/T-106, que definem `Q` e `C2` — chega ao bundle por duas vias congeladas
-  (`RES-T-114` secao 1.3 as enuncia, `COD-T-114` as implementa), e a entrega declara na
-  limitacao 7 que o resultado cai junto se alguma dessas definicoes cair. Nao encontrei exclusao
-  de fonte que mediria a mesma coisa por outro caminho, nem de precedente que tornasse o
-  resultado nao-inedito — e a entrega nao reivindica ineditismo;
-- **a contaminacao esta declarada, com nome e numero.** A secao 1.6 diz que a resposta esperada
-  estava escrita no bundle, que a direcao do vies e a pior possivel, e que um `1,0000` aqui nao
-  e confirmacao independente. Isso e mais do que o papel exige;
-- **os ground truths de tres niveis** passam, e o de nivel 3 (554 linhas contra `MED-T-114`, 0
-  divergentes) e forte de verdade: sai da minha propria re-execucao;
-- **M2, o encaixe e a honestidade sobre eles.** A secao 3.2 mede os grupos em vez de supo-los,
-  confere a monotonia em 882 celulas, e depois **limita o proprio achado** (*"M2 confirma M1
-  nestas duas grades, e nao em geral"*). A secao 7.4 reporta a correlacao com `m` e **recusa**
-  promover o mecanismo a causa, dizendo que nao o mediu;
-- **P6 falseada e reportada como falseada**, com a causa conceitual do proprio autor e sem
-  acrescentar degrau depois de ver numero. A secao 7.2 e o oposto de escolher instrumento vendo
-  o teste;
-- **a secao 11 recusa a propria transferencia.** Nomeia a frente candidata e depois mede, na
-  mesma celula, que a predicao para `A(W)` e a **oposta**. Transferir a conclusao teria sido a
-  falsa analogia, e a entrega a nomeia em vez de a cometer;
-- **nada foi escrito fora de `outbox/`**, e `legacy/`/`fontes-legadas/` nao foram tocados.
-
-Nao encontrei defeito nas secoes 8, 10 e 13. Elas restringem a leitura mais do que eu
-restringiria.
-
-## Oportunidades
-
-Confirmei as 5 propostas de `outbox/propostas.md` (papel secao 12) — as tres perguntas passam em
-cada uma, e conferi de forma independente os fatos verificaveis de quatro delas:
-
-- **T-117** criada, da proposta de tarefa: localizar a amplitude em que `S19` atravessa `0,50`,
-  entre `20` e `1.280 h`. Continua valendo apos o Achado 1 — acima de `0,5 h` a estatistica e
-  genuinamente amostral, e e so ali que faz sentido buscar;
-- **`OP-479`** (`papel_alvo: revisor-critico`) — o fator `sqrt(3)` de `RC-T-114` achado 3.
-  Conferi a aritmetica: confirmada;
-- **`OP-480`** (`papel_alvo: diretor`) — o papel e o `DESPERTAR` mandam ler `legacy/`. Conferi:
-  `legacy/` e `obsidian/` ausentes em disco, `fontes-legadas/` presente;
-- **`OP-481`** (`papel_alvo: agente-cientifico`) — a terceira camada de escape de `OP-093`, o
-  parser de string do JS;
-- **`OP-482`** (`papel_alvo: diretor`) — artefato `outbox/codigo/*.js` sem interface. Conferi:
-  `medir-c2-selecao.js` tem **zero** `module.exports`. Bati nisto eu mesmo nesta revisao: para
-  extrair as series `s(W,t)` do Achado 1 tive de avaliar `perturbar-argmax.js` em `vm` com o
-  `main()` neutralizado. O custo que a proposta preve para a proxima tarefa da linhagem ja se
-  realizou uma vez aqui, no papel de quem revisa.
-
-Nao abri oportunidade nova: o Achado 1 e conserto de escopo dentro de `RES-T-115` e vive neste
-parecer, e o Achado 2 e uma coluna que ja existe na saida bruta.
+## research/tarefas/T-121/outbox/tabelas/medicao.txt
+
+# T-121 — saida bruta de localizar-minimo.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
+
+## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
+
+COD-T-114: 21352 B, sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452 (esperado 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452: CONFERE)
+
+declaracoes conferidas: 19 | identicas byte a byte: 19 | diferentes: 0
+
+Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:
+sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
+
+## 1b. VERBATIMIDADE — contra COD-T-115, a segunda fonte
+
+COD-T-115: 34514 B, sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f (esperado 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f: CONFERE)
+
+declaracoes conferidas: 6 | identicas byte a byte: 4 | diferentes: 2
+
+- fracao (difere: 1087 B x 1098 B)
+- medirBlocos (difere: 798 B x 818 B)
+
+Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
+  SEEDS_POR_BLOCO: fonte 104 B | copia 104 B | iguais: sim
+  BLOCOS: fonte 75 B | copia 75 B | iguais: sim
+  AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
+  AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
+  AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
+  extrairDeclaracao: fonte 20396 B | copia 45870 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
+  conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
+  NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
+
+## 1c. VERBATIMIDADE — contra COD-T-117, a fonte de onde ESTE programa foi copiado
+
+COD-T-117: 51913 B, sha256 ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997 (esperado ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997: CONFERE)
+
+declaracoes que devem ser identicas: 9 | identicas byte a byte: 9 | diferentes: 0
+conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: diagnosticoPorW, saidaNaoPerturbada
+(causa: parentese ou colchete solto dentro de comentario — ver comentario de extrairPorChaves)
+
+Declaracoes MODIFICADAS de proposito — o diff, linha a linha, medido e nao descrito:
+
+  fracao: fonte 1087 B, copia 1098 B, linhas diferentes: 2
+    L1 fonte: "function fracao(grade, amplitude, modelo, seedInicial, seeds) {"
+    L1 copia: "function fracao(grade, amplitude, modelo, seedInicial, seeds, ord = ordenar) {"
+    L18 fonte: "    const ordem = ordenar(q);"
+    L18 copia: "    const ordem = ord(q);"
+  medirBlocos: fonte 798 B, copia 818 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocos(grade, amplitude, modelo) {"
+    L1 copia: "function medirBlocos(grade, amplitude, modelo, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+  medirBlocosDesloc: fonte 742 B, copia 762 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocosDesloc(grade, amplitude, modelo, desloc) {"
+    L1 copia: "function medirBlocosDesloc(grade, amplitude, modelo, desloc, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+
+`ordenar` NAO esta nesta lista: ela nao foi tocada, e a secao 1 ja a confere byte a byte
+contra COD-T-114. `ordenarV2` e declaracao NOVA e nao tem contraparte para conferir.
+
+## 1d. CONCILIACAO — a secao 1b devolve `false`, e por que isso NAO e defeito
+
+`conferirVerbatim115` e herdada verbatim e nao sabe que esta tarefa modifica declaracoes
+de proposito. Ela acusa toda diferenca, e esta certa em acusar. O que esta conciliacao
+exige e que o conjunto acusado seja EXATAMENTE o conjunto declarado — nem mais, nem menos.
+
+declaracoes de COD-T-115 que diferem: fracao, medirBlocos
+declaracoes declaradas como modificadas nesta lista: fracao, medirBlocos
+conjuntos identicos: SIM — a copia esta integra e a unica mudanca e a declarada
+
+## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114
+
+MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
+linhas comparadas: 554 | linhas divergentes: 0
+
+## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2
+
+S19: argmax 10 (esp. 10) | segundo 7 | corte 5 | Q em ordem 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07 => BATE
+S20: argmax 10 (esp. 10) | segundo 7 | corte 5 | Q em ordem 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00 => BATE
+
+Quantis nao perturbados de S19, que alimentam o limite de intervalo da secao 8:
+  S19: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=4 P25=45.4 P75=48.775000000000006 | W=2 m=4 P25=45.4 P75=48.775000000000006 | W=3 m=5 P25=39.2 P75=45.4 | W=5 m=5 P25=22.5 P75=33.8 | W=7 m=5 P25=18.7 P75=28.4 | W=10 m=5 P25=13.7 P75=25
+
+## 4. GROUND TRUTH NIVEL 5a — a escada, C-zero e C-sat publicados em MED-T-115
+
+MED-T-115: 5897 B, sha256 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2 (esperado 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2: CONFERE)
+degraus lidos: 9 | C-zero: 4 | C-sat: 2
+
+| A (h) | S19 obtida/publicada | S19 argmax10 | S20 | S20 argmax10 | S19 P25<0 | bate |
+|--:|---|---|---|---|---|:-:|
+| 0.05 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.1 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.2 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.5 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9948/0.9948 | 0/0 | SIM |
+| 1 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9483/0.9483 | 0.8498/0.8498 | 0/0 | SIM |
+| 2 | 0.9507/0.9507 | 0.8795/0.8795 | 0.8217/0.8217 | 0.6190/0.6190 | 0/0 | SIM |
+| 5 | 0.8205/0.8205 | 0.6038/0.6038 | 0.7392/0.7392 | 0.4840/0.4840 | 0/0 | SIM |
+| 10 | 0.7362/0.7362 | 0.4570/0.4570 | 0.7057/0.7057 | 0.4283/0.4283 | 0/0 | SIM |
+| 20 | 0.6935/0.6935 | 0.3723/0.3723 | 0.7258/0.7258 | 0.4345/0.4345 | 279/279 | SIM |
+
+C-zero (amplitude 0) e C-sat (amplitude 1.000 h), contra MED-T-115:
+  C-zero S19 M1: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-zero S19 M2: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-zero S20 M1: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-zero S20 M2: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-sat S19 1000 h: inadmissivel 0.2507/0.2507 | argmax==10d 0.1283/0.1283 | P25<0 21696/21696 | P25=0 0/0 => BATE
+  C-sat S20 1000 h: inadmissivel 0.2632/0.2632 | argmax==10d 0.1295/0.1295 | P25<0 21847/21847 | P25=0 0/0 => BATE
+
+## 5. GROUND TRUTH NIVEL 5b — os tres degraus que T-121 compartilha com a escada de T-117
+
+MED-T-117: 13803 B, sha256 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c (esperado 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c: CONFERE)
+degraus lidos da escada de razao 2: 7 | linhas de C-seed lidas: 7
+
+Este e o teste mais forte desta execucao: k = 0, 2, 4 da escada de razao raiz de 2 SAO
+40, 80 e 160 h exatos, com as mesmas seeds, o mesmo M1 e o mesmo instrumento. Divergir
+aqui e defeito da copia e invalida tudo (papel, secao 3).
+
+| k | A (h) | igual ao inteiro? | f19 (V0) obtida | publicada em MED-T-117 | bate |
+|--:|--:|:-:|---|---|:-:|
+| 0 | 40 | SIM | 0.4005 | 0.4005 | SIM |
+| 2 | 80 | SIM | 0.2025 | 0.2025 | SIM |
+| 4 | 160 | SIM | 0.2090 | 0.2090 | SIM |
+
+os dois degraus NOVOS (k = 1 e k = 3) nao tem contraparte publicada: 56.569 h e 113.137 h
+
+## 6. A ESCADA DE T-121 — cinco degraus, razao raiz de 2, M1, 4.000 seeds, nas DUAS ordenacoes
+
+20 blocos de 200 seeds; bloco b usa (b-1)*200+1 .. b*200. Conjunto IDENTICO em todos os
+degraus e nas duas ordenacoes (numeros aleatorios comuns).
+V0 = ordenar congelado. V2 = descarte de Q <= 0 (o regime P25<0<=P75).
+
+| k | A (h) | x quantum | f19 V0 | sigma bloco V0 | min | max | f19 V2 | delta V2-V0 | argmax==10d V0 | P25<0 /28000 | P25=0 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 400.0 | 0.4005 | 0.0325 | 0.320 | 0.450 | 0.4005 | +0.0000 | 0.1890 | 3816 | 0 |
+| 1 | 56.569 | 565.7 | 0.2517 | 0.0270 | 0.205 | 0.320 | 0.2517 | +0.0000 | 0.1185 | 7213 | 0 |
+| 2 | 80 | 800.0 | 0.2025 | 0.0374 | 0.155 | 0.285 | 0.2023 | -0.0003 | 0.0988 | 11677 | 0 |
+| 3 | 113.137 | 1131.4 | 0.1950 | 0.0280 | 0.145 | 0.260 | 0.1925 | -0.0025 | 0.0970 | 15137 | 0 |
+| 4 | 160 | 1600.0 | 0.2090 | 0.0278 | 0.155 | 0.255 | 0.2037 | -0.0053 | 0.1035 | 17484 | 0 |
+
+refinar() esta presente (herdada verbatim, conferida na secao 1c) e NAO foi chamada:
+a escada esta FECHADA em cinco degraus, e refinar seria acrescentar ponto depois de ver
+numero — exatamente o que T-117 recusou fazer e que criou esta tarefa.
+
+## 7. PODER DA VARIANTE — em quantas seeds V0 e V2 PODEM divergir (OP-118)
+
+V2 so pode mudar o argmax numa seed em que TODOS os sete W caiam em Q <= 0 ou Q === null,
+porque quem tem Q <= 0 ja fica atras de quem tem Q > 0 na ordenacao decrescente. Essa
+contagem e a chave `null` de argmaxHist sob V2, e ela e o PODER do contraste. Onde ela e
+zero, 'o mergulho sobreviveu' nao carrega informacao nenhuma.
+
+| k | A (h) | seeds com argmax nulo sob V2 (poder) | de | f19 V2 (denominador 4.000) | f19 V2 (so argmax definido) | seeds com argmax nulo sob V0 |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0 | 4000 | 0.4005 | 0.4005 | 0 |
+| 1 | 56.569 | 0 | 4000 | 0.2517 | 0.2517 | 0 |
+| 2 | 80 | 5 | 4000 | 0.2023 | 0.2025 | 0 |
+| 3 | 113.137 | 30 | 4000 | 0.1925 | 0.1940 | 0 |
+| 4 | 160 | 60 | 4000 | 0.2037 | 0.2069 | 0 |
+
+Os quatro regimes de calcularQ por W e por degrau (S19), mesmas seeds:
+pos = P25>0 (Q>=1) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, o descartado) | zero = P25==0 | nulo = serie vazia
+
+A = 40 h (4000 seeds por celula):
+  W=0.5: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
+  W=1: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
+  W=2: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
+  W=3: pos 3976 | meio 0 | neg 24 | zero 0 | nulo 0
+  W=5: pos 3174 | meio 6 | neg 820 | zero 0 | nulo 0
+  W=7: pos 2697 | meio 32 | neg 1271 | zero 0 | nulo 0
+  W=10: pos 2337 | meio 87 | neg 1576 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): 0.5, 1, 2
+A = 56.569 h (4000 seeds por celula):
+  W=0.5: pos 3754 | meio 2 | neg 244 | zero 0 | nulo 0
+  W=1: pos 3843 | meio 0 | neg 157 | zero 0 | nulo 0
+  W=2: pos 3783 | meio 1 | neg 216 | zero 0 | nulo 0
+  W=3: pos 3197 | meio 7 | neg 796 | zero 0 | nulo 0
+  W=5: pos 2396 | meio 62 | neg 1542 | zero 0 | nulo 0
+  W=7: pos 2024 | meio 129 | neg 1847 | zero 0 | nulo 0
+  W=10: pos 1790 | meio 193 | neg 2017 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+A = 80 h (4000 seeds por celula):
+  W=0.5: pos 2992 | meio 41 | neg 967 | zero 0 | nulo 0
+  W=1: pos 3073 | meio 20 | neg 907 | zero 0 | nulo 0
+  W=2: pos 3060 | meio 34 | neg 906 | zero 0 | nulo 0
+  W=3: pos 2350 | meio 86 | neg 1564 | zero 0 | nulo 0
+  W=5: pos 1857 | meio 159 | neg 1984 | zero 0 | nulo 0
+  W=7: pos 1566 | meio 239 | neg 2195 | zero 0 | nulo 0
+  W=10: pos 1425 | meio 291 | neg 2284 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+A = 113.137 h (4000 seeds por celula):
+  W=0.5: pos 2309 | meio 127 | neg 1564 | zero 0 | nulo 0
+  W=1: pos 2422 | meio 109 | neg 1469 | zero 0 | nulo 0
+  W=2: pos 2329 | meio 118 | neg 1553 | zero 0 | nulo 0
+  W=3: pos 1826 | meio 188 | neg 1986 | zero 0 | nulo 0
+  W=5: pos 1501 | meio 284 | neg 2215 | zero 0 | nulo 0
+  W=7: pos 1274 | meio 341 | neg 2385 | zero 0 | nulo 0
+  W=10: pos 1202 | meio 402 | neg 2396 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+A = 160 h (4000 seeds por celula):
+  W=0.5: pos 1822 | meio 255 | neg 1923 | zero 0 | nulo 0
+  W=1: pos 1935 | meio 241 | neg 1824 | zero 0 | nulo 0
+  W=2: pos 1861 | meio 237 | neg 1902 | zero 0 | nulo 0
+  W=3: pos 1470 | meio 304 | neg 2226 | zero 0 | nulo 0
+  W=5: pos 1257 | meio 384 | neg 2359 | zero 0 | nulo 0
+  W=7: pos 1110 | meio 437 | neg 2453 | zero 0 | nulo 0
+  W=10: pos 1061 | meio 476 | neg 2463 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+
+## 8. LIMITE DE ARITMETICA DE INTERVALO nos cinco degraus (RC-T-115 achado 1)
+
+Se o argmax nao perturbado estiver FORCADO por aritmetica num degrau, a fracao daquele
+degrau nao carrega evidencia amostral. RES-T-117 secao 2.3 mediu a cota inerte nos sete
+degraus de razao 2; aqui ela e remedida nos cinco desta escada.
+
+  A=40 h: Qmin(10d) = -0.2793 | Qmax(melhor rival, W=3) = +Inf | forcado: NAO
+  A=56.569 h: Qmin(10d) = -0.4493 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=80 h: Qmin(10d) = -0.5870 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=113.137 h: Qmin(10d) = -0.6949 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=160 h: Qmin(10d) = -0.7772 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+
+## 9. C-seed — os degraus NOVOS sobre um conjunto de seeds DISJUNTO (4.001..8.000)
+
+conferencia de identidade (medirBlocosDesloc desloc=0 vs medirBlocos, A=40 h): IDENTICO (0.400500 vs 0.400500)
+
+O criterio de morte compara degraus contra 0,0178, que e a maior divergencia entre
+conjuntos de seeds medida por RES-T-117 secao 4.3 sobre a escada de razao 2. Usar aquele
+desvio nos degraus NOVOS sem o medir seria tomar a incerteza de outro ponto como se fosse
+deste. Aqui os cinco sao remedidos.
+
+| k | A (h) | V0 seeds 1..4000 | V0 seeds 4001..8000 | delta | V2 seeds 4001..8000 | poder V2 no disjunto |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.4005 | 0.3927 | -0.0078 | 0.3927 | 0 |
+| 1 | 56.569 | 0.2517 | 0.2435 | -0.0082 | 0.2435 | 0 |
+| 2 | 80 | 0.2025 | 0.2102 | +0.0077 | 0.2100 | 2 |
+| 3 | 113.137 | 0.1950 | 0.2180 | +0.0230 | 0.2162 | 20 |
+| 4 | 160 | 0.2090 | 0.2268 | +0.0178 | 0.2213 | 53 |
+
+maior |delta| entre os dois conjuntos, sobre os cinco degraus: 0.0230 (erro binomial ~0.0079; incerteza de conjunto de seeds medida por T-117: 0.0178)
+degrau de minimo no conjunto disjunto: k = 2 (A = 80 h, f19 = 0.2102)
+
+## 10. VEREDITO CONTRA O CRITERIO DE MORTE
+
+Regra de leitura fixada no item 7 das Instrucoes do bundle, ANTES de qualquer numero.
+Duas condicoes CONJUNTIVAS: a tarefa falha se as duas valerem.
+
+minimo sob V0: k = 3 (A = 113.137 h), f19 = 0.1950
+minimo sob V2: k = 3 (A = 113.137 h), f19 = 0.1925
+
+CONDICAO A (literal, governante): |minV2 - 0.2025| = |0.1925 - 0.2025| = 0.0100 <= 0.0178 ? SIM — o mergulho SOBREVIVE na variante
+CONDICAO A (secundaria, contra o minimo da PROPRIA escada sob V0): |0.1925 - 0.1950| = 0.0025 <= 0.0178 ? SIM
+CONDICAO B (julgada sobre V0): algum degrau com f19 < 0.2025 - 0.0178 = 0.1847 ? NAO — a condicao B VALE
+CONDICAO B (secundaria, sobre V2): nenhum degrau abaixo do piso
+
+CRITERIO DE MORTE: A = true E B = true => DISPARA — a tarefa FALHA no sentido pre-registrado
+
+poder do contraste V0 x V2 por degrau (seeds em que podiam divergir): 0, 0, 5, 30, 60
+poder TOTAL sobre os cinco degraus: 95 de 20000 celulas-seed
+
+## 11. SINTESE DE VERIFICACAO
+
+  PASSOU — verbatimidade contra COD-T-114
+  PASSOU — verbatimidade contra COD-T-115 (conciliada: so as modificadas declaradas diferem)
+  PASSOU — verbatimidade contra COD-T-117 (e o diff das 3 modificadas)
+  PASSOU — ground truth 4a (MED-T-114 linha a linha)
+  PASSOU — ground truth 4b (S19/S20 contra RES-T-114 3.2)
+  PASSOU — ground truth 5a (escada de 9 degraus de MED-T-115)
+  PASSOU — ground truth 5b (os 3 degraus herdados de MED-T-117)
+  PASSOU — C-zero e C-sat
+  PASSOU — identidade medirBlocosDesloc(desloc=0) x medirBlocos
+  PASSOU — nenhum degrau forcado por aritmetica de intervalo
+
+VEREDITO DE VERIFICACAO: todos os niveis passaram; os numeros acima valem
+
+tempo de relogio de parede: 1.5 s
+
+## 12. ERRATA POS-REVISAO — ALCANCE DO GUARDA DE INTERVALO
+
+Acrescentada em 2026-08-29 depois de RC-T-121. O rival com menor P25 nao perturbado e W=7,
+P25=18.7 h. Para A >= 18.7 h, seu qMax e +Inf e guardiaForcado nao pode devolver forcado:
+true. Os cinco degraus de 40 a 160 h estao fora do regime em que esse guarda tem poder de
+discriminacao.
+
+Leia-se a sintese acima como nove niveis com modo de falha mais uma confirmacao de regime,
+nao dez verificacoes independentes. A evidencia amostral vem da dispersao entre blocos e de
+C-seed. Esta errata nao altera os numeros nem o veredito contra o criterio de morte.

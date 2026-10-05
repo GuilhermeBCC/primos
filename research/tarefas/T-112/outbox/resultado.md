@@ -1477,7 +1477,7 @@ resultado de precedencia: NENHUMA"*, e a linha que aponta para uma e a de `fonte
 `Exclusoes`, escrita por mim. A varredura de 2026-09-07 esta numa secao `## Portao de precedencia`
 do `manifesto-montagem.md`, que eu sei por ter remontado a partir dele, e essa secao nao chega ao
 bundle — so `## Instrucoes`, `## Arquivos`, `## Exclusoes` e `## Referencias nao resolvidas` sao
-transportados. E a mesma anatomia que a secao 16 registrou contra a montagem de 2026-09-07, agora
+transportados (leitura de `montar-contexto.js` feita na etapa 0, consistente com os titulos que a etapa 3 imprime, e nao medicao desta volta). E a mesma anatomia que a secao 16 registrou contra a montagem de 2026-09-07, agora
 cometida por mim, e nao a uso para diminuir nada. Nao muda o texto da entrega: a secao 9 item 5 ja
 declara incerteza e nao afirma precedencia. Proponho a oportunidade em `outbox/propostas.md`.
 
@@ -1495,8 +1495,8 @@ nesta volta por `tr -d '\r' | sha256sum`: os cinco batem). Rodados contra o bund
   nao reescrevo `errata-r3.js`;
 - `errata-r4.js`: autoconferencia `10/10`, mas a contagem da primeira linha da tabela do defeito 3
   da secao 16 (*"1"* ocorrencia nos quatro documentos) vale para o bundle de 2026-09-07; contra o
-  novo a etapa 3 imprime `6` em `prova-contexto.md` e `2` em `instrucoes.md`, todas de texto que
-  eu escrevi descrevendo o defeito.
+  novo a etapa 3 imprime `6` em `prova-contexto.md` e `2` em `instrucoes.md`, que sao, por `grep -niE` nos dois arquivos,
+  nomes de arquivo de `RC-T-112-r4` e frases minhas que descrevem o defeito.
 
 **Uma observacao de disco, sem consequencia sobre digest.** A secao 13 da r4 dizia `CR = 0` nos
 sete arquivos da `outbox`. Hoje, `grep -c $'\r'` acusa `CR` nas copias de trabalho dos cinco
@@ -1527,7 +1527,7 @@ magnitude.
 
 | arquivo | bytes (LF) | `sha256` (LF) |
 |---|--:|---|
-| `outbox/codigo/errata-r5.js` | BYTES_R5 | `SHA_R5` |
+| `outbox/codigo/errata-r5.js` | 13.417 | `17ebca797555ea831fddad4b3f0752dbf42db961ca6e1e87f45c739c17be2418` |
 | `outbox/propostas.md` | (variavel) | uma proposta nova, de oportunidade |
 
 `outbox/resultado.md` nao se auto-hasheia (secao 13). **Nao promovi claim, nao integrei, nao

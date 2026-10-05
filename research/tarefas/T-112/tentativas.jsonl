@@ -20,3 +20,4 @@
 {"ator":"agente-1","estado":"bloqueada"}
 {"ator":"agente-1","estado":"montando_contexto","recusa":true}
 {"ator":"agente-2","estado":"montando_contexto","recusa":true}
+{"ator":"agente-4","estado":"resultado_entregue","recusa":true}

@@ -12,7 +12,7 @@ criado_em: 2026-08-24
 medido_em:
   - research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js@9df35661cbb0
-atualizado_em: 2026-09-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-371 — o disparo vivo de gargalo-espera-recente e um lote de destravamento e nao uma taxa: as 14 passagens da janela tem mediana 0,05h contra media 53,0h, seis represadas 115,7-128,1h saem em 3h24, e a complementaridade com fila-parada declarada na secao 4 de RES-T-072 nao vale
@@ -111,6 +111,17 @@ descartadas como duplicata:
 Nao ha oportunidade aberta que meca a forma da distribuicao dentro da janela.
 
 ## Decisão
+
+**Nota do planejador, 2026-10-02 (`planejador-g1`): resolvida pela saída 2; estado inalterado, encerramento formal pendente.** Conferido por comando em 2026-10-02:
+
+- `grep -n gargalo-espera-recente research/ferramentas/retrospectiva.js` -> linhas 322, 558, 724 e 738; a 724 é a definição do achado e traz `severidade: "baixa"`;
+- `grep -n 'const EMITEM' research/ferramentas/retrospectiva.js` -> linha 794, `new Set(["alta", "media"])`: `baixa` fica fora, então o achado é impresso e não abre oportunidade (linha 818 devolve em `ignoradas` com motivo `severidade baixa`);
+- `sha256sum research/ferramentas/retrospectiva.js` -> `58f89ff4...`, diferente do `aa593055...` em que `Z-090` encontrou `severidade: "media"` na linha 718;
+- `grep -n '^estado:' research/zeladoria/Z-090-*.md` -> `resolvida`; `grep -h '^estado_operacional:' research/tarefas/T-072/tarefa.md` -> `concluida`.
+
+**Artefatos que a resolvem:** `research/tarefas/T-072/outbox/` (cópia e diff do conserto, entrega `concluida`), o item `research/zeladoria/Z-090-o-conserto-de-op-371-foi-entregue-como-copia-e-diff-na-outbo.md` (aplicação ao vivo) e `research/ferramentas/retrospectiva.js` linha 724. O planejador **não** rodou `emitir()` nem a suíte contra o vivo: o segundo ponto do critério de morte (janela com lote *continuar emitindo*) está coberto por leitura de `EMITEM`, não por execução. Também não reli as seções 4 e 8 de `RES-T-072`; que o reescopo está na entrega é o que o título de `RC-T-072-r2` afirma.
+
+**O que fica de fora desta resolução:** a saída 1 (condição de forma no gatilho) não foi feita e ninguém a decidiu. Quem a propuser lê antes `OP-811` (recusada hoje, com três janelas de `bloqueada` em que a mediana acompanha a média). O comentário do vivo diz *não recalibrar W enquanto `OP-371` não estiver encerrada* (`sed -n 84,100p`): o encerramento destrava essa trava, e por isso deve ser ato de quem encerra — `revisor-integrador` ou `curador`, com `oportunidades.js encerrar --id OP-371 --artefato <um dos acima>` —, não do planejador: o protocolo só lhe dá `aceita` e `recusada`.
 
 **aceita, bloqueada.** Conferido em 2026-09-01: a tarefa que carrega este conserto (`T-072`) já
 está reescopada exatamente pela saída 2 do `Custo estimado` (evento 000010, 2026-08-25: "remover

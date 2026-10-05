@@ -5,457 +5,395 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-10-05
 tarefa_id: T-105
 papel: agente-cientifico
 ator: agente-2
-bundle_id: bundle:db851713-99f8-4dd8-9179-5e87a44d7b03
+bundle_id: bundle:a426ef21-6c0f-4e56-bd53-9e23ef7b8fde
 estado_execucao: passou
 rigor: R2
 ---
 
-# RES-T-105 — varrer todos os estados, e nao so o top-1 por soma vitalicia
+# RES-T-105 — varrer todos os estados, e nao so o top-1 por soma vitalicia (reentrega)
 
 > **Nao promovo claim.** A barra e `AGENTS.md` §2.5 e quem a atravessa e o
 > `revisor-integrador`. Nada abaixo e veredito de merito.
 
+> **Esta e a REENTREGA (volta 2, 2026-10-05).** A primeira entrega (v1, 2026-09-07) esta
+> congelada intacta em `bundle/arquivos/research/tarefas/T-105/outbox/resultado.md` (sha256
+> `5d23ec90...`) e e citavel por la. Ela foi bloqueada por `RC-T-105` (bloqueante) e reaberta
+> pelo `diretor` (evento `000017`). A secao R abaixo lista, item a item, o que mudou; as secoes
+> 0 a 11 sao a entrega inteira, ja corrigida.
+
+## R. O que esta reentrega muda em relacao a v1
+
+Todos os numeros novos saem de um unico comando, rodado da pasta da tarefa:
+
+```
+node outbox/codigo/reentrega.js > outbox/tabelas/reentrega.txt
+```
+
+`reentrega.js` (sha256 `ae4e2c1f2736613c798f487e69ddb5c012ba26b5b324f5461db1e14f8a58ac10`,
+15990 B) **importa** o programa da v1 sem altera-lo e usa a interface que ele ja exportava.
+`reentrega.txt` (sha256 `7fb914279175475e8b904b694f712914cb83e5ce7779aea9d9cfcd79d0791ab6`,
+22720 B) e deterministica: duas corridas deram o mesmo digest (`node outbox/codigo/reentrega.js
+| sha256sum`). Os dois arquivos estao em LF (`grep -c $'\r'` = 0 nos dois), entao o digest bruto e
+o LF coincidem.
+
+| item | achado | v1 dizia | a reentrega mede (`reentrega.txt`) | muda o veredito? |
+|---|---|---|---|---|
+| R1 | `RC-T-105` achado 1, `OP-648` | §3.3: os numeros dos outros nove estados *"nunca foram publicados por ninguem"* | **falso**: as sete projecoes publicam **204** celulas; **174 iguais, 30 divergentes** (12/ago 1, 15/ago 21, 19/ago 8) — §1 | nao |
+| R2 | criterio de morte de `OP-648` | `T` de 15/ago = `04:15Z` | `04:15Z` fecha **9/30**; `16:16Z` fecha **30/30**; o criterio **nao disparou** — §2 | nao |
+| R3 | propagacao de 15/ago | §7.3: `2.04` x `1.62`; §7.1: 8 das 14 no piso | §7.3: **`1.61` x `1.55`**; §7.1: **8 das 14, inalterado** (o conjunto de 15/ago tem os mesmos membros) — §3, §5, §6 | nao |
+| R4 | `RC-T-105` achado 2, `OP-650` | §8.2: *"o efeito pratico esta medido"*; §5: **sete** estados | so o achado 1 tinha sido medido. Sob o denominador simetrico o conjunto **muda em 4 de 8** pontos e os estados distintos sao **oito**; criterio de morte de `OP-650` **nao disparou** — §4, §5 | nao (fica mais forte: 0 de 8) |
+| R5 | `RC-T-105` achado 3 | §7.5: `r == 1` porque a janela cobre a historia inteira | a janela cobre toda passagem **fechada** (0 fechadas fora da janela em todos os estados de 12 e 13/ago), e `r` so e 1 onde nao ha intervalo **aberto**; `criada` tem 14 e 12 abertas — §7 | nao |
+| controle | — | shuffle nao separa em nenhum dos 8 | no `T` corrigido de 15/ago o `k` real (3) fica **acima** das 30 realizacoes (max 2): 1 de 8 pontos — §8 | nao; anomalia declarada em 7.6 |
+| R6 | jusante | — | `T-162` e `T-163`: nenhum conjunto publicado por elas muda de membros; valores citados de 15/ago e a ausencia do denominador simetrico vao como proposta — §10.1 e `outbox/propostas.md` | — |
+
+**O que nao foi alterado:** o programa da v1 (`varredura-estados.js`, sha256 `88994fcb...`), a
+tabela da v1 (`medicao.txt`, sha256 `621c8570...`), os oito pontos, o limiar, a forma da
+grandeza e `W`. A saida da v1 foi regenerada nesta volta e e byte a byte a mesma
+(`node outbox/codigo/varredura-estados.js | sha256sum` → `621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827`;
+o mesmo digest aparece na linha 5 de `reentrega.txt`, computado em memoria pelo `require`).
+**Nenhum `T` alem do de 15/ago foi trocado.**
+
 ## 0. Aceite do bundle (papel, secao 1)
 
-- **digest do bundle**: `bundle:db851713-99f8-4dd8-9179-5e87a44d7b03`, montado em
-  `2026-09-07T01:53:26.095Z`. `totalBytes` comparado ao teto: **831.798 de 1.000.000**
-  (83,2%), decomposto em tarefa 1.206 + papel congelado 28.999 + manifesto de montagem 32.567
-  + instrucoes 7.107 + fontes congeladas 761.919 — a soma dos cinco componentes que
-  `prova-contexto.md` publica, e nao o tamanho do diretorio;
-- **62 fontes congeladas**, todas com `sha256` em `prova-contexto.md`;
-- **nao-truncamento**: `grep -c SENTINELA-T-105-INSTRUCOES-COMPLETAS bundle/instrucoes.md` = 1;
-- **objetivo unico**: um; **criterio de morte**: presente no front matter e no corpo de
-  `bundle/tarefa.md`; **outbox declarada**: `resultado.md` mais `codigo/*.js`,
-  `tabelas/*.txt|csv|json|tsv`, `propostas.md` como opcionais;
-- **entradas acessiveis**: as duas entradas criticas foram conferidas por `sha256` **pelo
-  proprio programa**, que aborta se divergirem — cadeia congelada
-  `af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`, instrumento
-  `dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a`. Nao abortou;
-- **conflito bloqueante aberto contra T-105**: nenhum. Os pareceres bloqueantes que o bundle
-  carrega (`RC-T-072`) sao contra **ancestrais**, e o custo disso esta declarado na secao 8.2,
-  antes das limitacoes e nao enterrado nelas.
+- **digest do bundle**: `bundle:a426ef21-6c0f-4e56-bd53-9e23ef7b8fde`, montado nesta rodada por
+  mim (etapa 0). `totalBytes` comparado ao teto: **889821 de 1000000**, decomposto em tarefa
+  1206 + papel congelado 29491 + manifesto de montagem 44041 + instrucoes 10867 + fontes
+  congeladas 804216 (`prova-contexto.md`, *Contabilidade do teto*; a soma confere);
+- **72 fontes congeladas**; `sha256sum -c` das 72 copias contra a tabela do build: 72 OK, 0
+  falha; `unresolvedReferences: []` na saida do `build`;
+- **nao-truncamento**: `grep -c SENTINELA-T-105-INSTRUCOES-REENTREGA-COMPLETAS bundle/instrucoes.md` = 1;
+- **objetivo unico, criterio de morte presente, outbox declarada**: como na v1;
+- **entradas acessiveis**: o programa da v1 conferiu cadeia (`af09e376...`) e instrumento
+  (`dd7b0433...`) e nao abortou;
+- **conflito bloqueante aberto contra T-105**: nenhum. `RC-T-105` esta `resolvida` (por
+  transporte a `OP-648`/`OP-650`, nao por conserto); esta reentrega e o conserto.
 
-**Aceito.** Nenhum motivo de recusa do papel secao 1 se aplica.
+**Aceito.**
 
 ## 1. Hipotese, pre-registrada (papel, secao 2)
 
-- **Hipotese:** se `gargalo-espera-recente` e chaveado em `m.vazao.gargalo` —
-  `espera_por_estado[0]`, o TOP-1 por **soma vitalicia** —, entao existem instantes em que o
-  estado de maior **degradacao recente** nao e o top-1, **porque** as duas grandezas tem
-  denominadores diferentes: a soma vitalicia so cresce e ordena por historia acumulada
-  (`OP-225`), enquanto a razao `media_recente_horas / media_horas` mede a janela de 2 dias
-  contra a propria historia daquele estado e **pode cair**.
-- **Predicao:** ao rodar a varredura de todos os estados nos oito pontos de `RES-T-047`
-  secao 4, o conjunto que cruza o limiar **nao** sera `{top-1}` em todos os oito.
-- **Criterio de sucesso:** apoiada se, em ao menos um ponto, o conjunto que cruza diferir de
-  `{top-1}`.
-- **Criterio de morte (pre-registrado no contrato da tarefa, nao reescrito aqui):**
-  *"rodar a varredura de todos os estados contra os oito pontos de RES-T-047 secao 4. Se o
-  conjunto de estados que cruza o limiar for **identico ao top-1 nos oito pontos**, a
-  varredura nao acrescenta informacao e a tarefa falhou."*
-- **Rigor pretendido:** R2 — medicao sobre cadeia congelada, com ground truth contra tabela
-  publicada e controle de embaralhamento. **Nao** R3: o controle nao separou (secao 6), e
-  digo isso aqui, no pre-registro, e nao so no fim.
+Inalterada desde a v1 (copia congelada, secao 1): se o achado e chaveado no top-1 por soma
+vitalicia, existem instantes em que o estado de maior degradacao recente nao e o top-1, porque as
+duas grandezas tem denominadores diferentes. **Criterio de morte (contrato, nao reescrito):**
+*"Se o conjunto de estados que cruza o limiar for identico ao top-1 nos oito pontos, a varredura
+nao acrescenta informacao e a tarefa falhou."* Rigor pretendido: R2.
 
-**O que NAO foi decidido por mim:** os oito pontos (`RES-T-047` §4), os oito instantes `T`
-calibrados por minuto (`RES-T-072` §2), e os tres numeros do limiar
-(`LIMIARES.janelaRecenteDias = 2`, `razaoEsperaRecente = 1.5`, `passagensRecentesMin = 5`,
-lidos de `research/ferramentas/retrospectiva.js` congelado). Nenhum deles foi escolhido depois
-de ver resultado.
+Nesta volta ha ainda dois criterios de morte **alheios e pre-registrados** que rodo sem
+reescrever: o de `OP-648` (R2) e o de `OP-650` (R4).
+
+**Nao decidido por mim:** os oito pontos (`RES-T-047` §4), os `T` (`RES-T-072` §2), o `T`
+corrigido de 15/ago (`2026-08-15T16:16Z`, do criterio de morte de `OP-648`) e o limiar
+(`retrospectiva.js` congelado, `LIMIARES` inalterados desde a v1 — o fonte vivo mudou a
+`severidade` do achado para `baixa`, o que nao toca o limiar que esta tarefa mede).
 
 ## 2. Instrumento, entrada e a copia verbatim
 
-**Programa:** `outbox/codigo/varredura-estados.js`, `sha256`
-`88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84`, 28.515 B.
-**Saida bruta integral:** `outbox/tabelas/medicao.txt`, `sha256`
-`621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827`, 17.338 B. Os dois digests
-sao de bytes **em LF** (nenhum `\r` nos arquivos, conferido: o digest bruto e o digest
-LF-normalizado coincidem), conforme a politica `* text=auto eol=lf` de `.gitattributes`.
+Como na v1: programa `outbox/codigo/varredura-estados.js` (sha256 `88994fcb...`, copia verbatim
+de `vazaoAsOf`, `mediana`, `horas`, `GRADE_W` conferida pelo extrator canonico — `medicao.txt`
+§0.2), entrada unica `cadeia_congelada.csv` de T-114 (sha256 `af09e376...`, 1296 linhas, 114
+tarefas, de `2026-08-11T20:57:50063Z` a `2026-08-26T14:05:36457Z`). Novo nesta volta:
+`outbox/codigo/reentrega.js`, que faz `require("./varredura-estados.js")` e le, alem da cadeia
+(via o modulo da v1, que aborta se o sha256 divergir), so as sete projecoes congeladas em
+`bundle/arquivos/research/projecoes/`, com o sha256 de cada uma publicado em `reentrega.txt` §0.
+A tabela `| estado | espera acumulada | passagens | média |` e lida por programa e o programa
+aborta se nao a achar exatamente uma vez por arquivo.
 
-Comando unico, rodado da pasta da tarefa:
-
-```
-node outbox/codigo/varredura-estados.js > outbox/tabelas/medicao.txt
-```
-
-**Entrada.** `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
-57.505 B, **1.296 linhas**, **114 tarefas**, primeiro evento `2026-08-11T20:57:50.063Z`,
-ultimo `2026-08-26T14:05:36.457Z`. Artefato de outbox de tarefa **concluida**, logo imutavel.
-**Esta e a unica entrada de cadeia**: `research/tarefas/*/eventos/` (a arvore viva) esta em
-`Exclusoes` e nao foi lida. Essa e a diferenca deliberada em relacao a `RES-T-072` §2, que leu
-a arvore viva e teve de declarar isso como decisao de escopo a ser julgada.
-
-**Instrumento.** `vazaoAsOf`, `mediana`, `horas` e `GRADE_W` sao **copia verbatim** de
-`bundle/arquivos/research/tarefas/T-106/outbox/codigo/replay.js`. A igualdade foi conferida
-pelo extrator canonico `research/ferramentas/extrair-declaracao-js.js` (congelado no bundle),
-e nao por inspecao nem por contador local de chaves:
-
-| declaracao | bytes na origem | bytes na copia | veredito |
-|---|--:|--:|---|
-| `vazaoAsOf` | 2.980 | 2.980 | IDENTICOS |
-| `mediana` | 187 | 187 | IDENTICOS |
-| `const horas =` | 56 | 56 | IDENTICOS |
-| `const GRADE_W =` | 41 | 41 | IDENTICOS |
-
-`carregarCadeias`, `grade` e `main` de `replay.js` **nao** foram copiados: eles varrem a
-arvore viva, que e leitura fora do bundle. O programa exporta a interface reutilizavel
-(`vazaoAsOf`, `mediana`, `horas`, `GRADE_W` mais `cadeiasDoCsv`, `passagensAsOf`,
-`kEmbaralhado`, `razao`, `cruza`, `PONTOS` e o proprio `relatorio`), pela mesma razao que fez
-`replay.js` existir: `RC-T-072` achado 3 mediu que o replay de `RES-T-072` nao estava no
-repositorio e teve de ser reimplementado. A saida bruta e byte a byte identica antes e depois
-de acrescentar os `exports` (`sha256` de `medicao.txt` inalterado), entao a interface e inerte
-a medicao. `research/ferramentas/retrospectiva.js` **nao foi
-executado** — entrou so como leitura, e e dele que vem o significado de `media_recente_horas`,
-`media_horas`, `passagens` e `vazao.gargalo`, e o texto do achado.
-
-**Ambiente** (papel, secao 5, informativo e nao base de custo): Node `v26.7.0`, Windows,
-12 nucleos, 11.118 MB livres de 24.280 MB no instante da medicao, `loadavg` do processo `0,0,0`.
-Tempo de parede de uma corrida completa: **146 ms**. O programa e single-thread e
-deterministico; nao publico este numero como base de custo para outra tarefa, porque tempo de
-parede desta maquina divide nucleos com outras agendas (`OP-440`).
+**Ambiente** (informativo, nao base de custo, `OP-440`): Node `v26.7.0`, Windows, 12 nucleos,
+12845 MB livres de 24280 MB. Uma corrida de `reentrega.js` (inclui a v1 inteira, 2 x 1440
+varreduras minuto a minuto e 60 embaralhamentos): **0.497 s** de parede (`time`, `real 0m0.497s`).
 
 ## 3. Ground truth — antes de qualquer numero novo (papel, secao 3)
 
-### 3.1 Contra `RES-T-047` secao 4: 23 de 24 celulas identicas
+### 3.1 Contra `RES-T-047` secao 4
 
-| ponto | `T` | pub `horas` | obt | pub `pass` | obt | pub `media_h` | obt |
-|---|---|--:|--:|--:|--:|--:|--:|
-| 2026-08-12 | `2026-08-12T22:31Z` | 193,5 | **193,4** | 34 | 34 | 5,7 | 5,7 |
-| 2026-08-13 | `2026-08-14T01:21Z` | 543,9 | 543,9 | 34 | 34 | 16 | 16 |
-| 2026-08-14 | `2026-08-14T23:46Z` | 785 | 785 | 41 | 41 | 19,1 | 19,1 |
-| 2026-08-15 | `2026-08-15T04:15Z` | 808 | 808 | 41 | 41 | 19,7 | 19,7 |
-| 2026-08-16 | `2026-08-16T13:56Z` | 975 | 975 | 52 | 52 | 18,7 | 18,7 |
-| 2026-08-18 | `2026-08-18T15:16Z` | 1339,6 | 1339,6 | 64 | 64 | 20,9 | 20,9 |
-| 2026-08-19 | `2026-08-19T03:45Z` | 1353,2 | 1353,2 | 68 | 68 | 19,9 | 19,9 |
-| 2026-08-19 (vivo) | `2026-08-19T23:21Z` | 1359,2 | 1359,2 | 71 | 71 | 19,1 | 19,1 |
+Inalterado: **23 de 24** celulas de `criada` iguais, unica divergencia `193.4` x `193.5` em 12/ago
+(v1 §3.1). No `T` corrigido de 15/ago o trio de `criada` continua `808 | 41 | 19.7`, **3/3
+iguais** (`reentrega.txt` §2.2) — por isso o ponto passou na ancoragem da v1 no `T` errado.
 
-**Celulas conferidas: 24. Iguais: 23. Divergentes: 1.** A unica divergencia e `193,4` contra
-`193,5` no primeiro ponto — **0,1h**, e e exatamente a mesma divergencia que `RES-T-072` §2
-publicou na coluna "erro em `horas`" para esse mesmo ponto. Isto e, a minha reconstrucao
-reproduz a reconstrucao anterior **inclusive no residuo**; o `T` de 22:31Z e um ajuste por
-minuto contra um valor publicado com uma casa decimal, e nenhum minuto do dia fecha os
-193,5 exatos.
+### 3.2 Contra `RES-T-072` secao 6
 
-### 3.2 Contra `RES-T-072` secao 6: 24 de 24 celulas identicas
+No `T` da v1: **24 de 24** (v1 §3.2). No `T` corrigido de 15/ago, a linha de 15/ago **diverge em
+3 celulas**: `rec2d` 32 → **30.6**, `n` 19 → **20**, `r` 1.62 → **1.55** (`reentrega.txt` §2.2).
+Isso e **esperado pela causa**: a linha publicada de `RES-T-072` §6 foi computada no `T` antigo,
+e mover `T` 12h01 move a janela de 2 dias. Nao e falha do programa. Na versao corrigida o total
+desta ancoragem e **21 de 24**, com as 3 divergencias todas explicadas por essa linha.
 
-| ponto | pub `rec2d` | obt | pub `n` | obt | pub `r` | obt |
-|---|--:|--:|--:|--:|--:|--:|
-| 2026-08-12 | 9,6 | 9,6 | 20 | 20 | 1,68 | 1,68 |
-| 2026-08-13 | 10,1 | 10,1 | 22 | 22 | 0,63 | 0,63 |
-| 2026-08-14 | 41,8 | 41,8 | 14 | 14 | 2,19 | 2,19 |
-| 2026-08-15 | 32 | 32 | 19 | 19 | 1,62 | 1,62 |
-| 2026-08-16 | 26,9 | 26,9 | 22 | 22 | 1,44 | 1,44 |
-| 2026-08-18 | 27,4 | 27,4 | 16 | 16 | 1,31 | 1,31 |
-| 2026-08-19 | 20,7 | 20,7 | 18 | 18 | 1,04 | 1,04 |
-| 2026-08-19 (vivo) | 14,8 | 14,8 | 18 | 18 | 0,77 | 0,77 |
+### 3.3 O que o ancoramento exercita — e a conferencia que a v1 dispensou
 
-**Celulas conferidas: 24. Iguais: 24. Divergentes: 0.** E `criada` e o top-1 por soma
-vitalicia em **8 dos 8** pontos — conferido, e nao suposto.
+**A v1 errou aqui, e corrijo.** A v1 escreveu que os numeros dos outros nove estados *"nunca
+foram publicados por ninguem"*. As sete projecoes congeladas no proprio bundle publicam, na secao
+*Vazao*, `horas | passagens | media` para todos os estados. A conferencia, por programa
+(`reentrega.txt` §1), nos `T` da v1:
 
-### 3.3 O que este ancoramento exercita, e o que ele NAO exercita (`OP-447`)
+| ponto | `T` | celulas | iguais | divergentes |
+|---|---|--:|--:|--:|
+| 2026-08-12 | `22:31Z` | 27 | 26 | 1 |
+| 2026-08-13 | `08-14T01:21Z` | 27 | 27 | 0 |
+| 2026-08-14 | `23:46Z` | 30 | 30 | 0 |
+| 2026-08-15 | `04:15Z` | 30 | **9** | **21** |
+| 2026-08-16 | `13:56Z` | 30 | 30 | 0 |
+| 2026-08-18 | `15:16Z` | 30 | 30 | 0 |
+| 2026-08-19 | `03:45Z` | 30 | **22** | **8** |
+| **total** | | **204** | **174** | **30** |
 
-As 48 celulas acima sao todas do estado `criada`, **um** dos dez estados que a varredura le.
-Existe perturbacao da cadeia que move a varredura e deixa o ancoramento fixo? **Existe, e e
-trivial**: mover qualquer `dt` de `reivindicada`, de `montando_contexto` ou de
-`resultado_entregue` altera a varredura e nao toca nenhuma das 48 celulas, porque nenhuma
-delas le esses estados. O ancoramento valida **o laco** (a atribuicao de intervalo a estado, a
-janela por instante de fechamento, o arredondamento de `horas()`) e valida **os numeros de
-`criada`**; ele **nao** valida os numeros dos outros nove estados, que nunca foram publicados
-por ninguem. Digo "48 de 48 conferem no que cobrem", e nao "a varredura esta conferida".
+O denominador 204 e o do programa (9 estados em 12 e 13/ago, 10 nos outros cinco), e nenhum
+estado aparece so de um lado (colunas *"so na projecao"* e *"so na varredura"* vazias nos sete
+pontos). Reproduz o `204 / 174 / 30` de `RC-T-105` celula por celula; as 30 divergentes estao
+listadas com os dois valores em `reentrega.txt` §1.1. O oitavo ponto ("19/ago vivo") **nao tem
+projecao** e nao e conferivel por este caminho.
+
+O que isso diz sobre o ancoramento (`OP-447`): as 48 celulas de `criada` validavam o laco e
+`criada`; a conferencia das 204 valida os outros estados **em 5 dos 7 pontos com projecao**
+(12/ago com o residuo de 0.1h; 13, 14, 16 e 18/ago exatos), acusa um `T` errado em 15/ago
+(secao 4.1) e deixa 19/ago **parcialmente auditavel** (secao 4.2).
 
 ## 4. A varredura — todos os estados, nos oito pontos
 
-Limiar de producao, nao escolhido aqui: `W = 2d`, `r >= 1,5`, `n >= 5`, com
-`r = media_recente_horas / media_horas` do **mesmo** estado. A tabela completa dos oito pontos
-x dez estados esta em `outbox/tabelas/medicao.txt` §2. Aqui vao os quatro pontos em que o
-top-1 **nao** cruza — que sao o objeto da tarefa — e os dois em que ele cruza acompanhado.
+Limiar de producao: `W = 2d`, `r >= 1.5`, `n >= 5`, `r = media_recente_horas / media_horas`.
+Tabelas completas, com `abertas`, `media_horas_fechadas` e `r_sim`, em `reentrega.txt` §4.
 
-**2026-08-16** (`T = 2026-08-16T13:56Z`) — top-1 `criada` com `r = 1,44`, **nao cruza**:
+### 4.1 15/ago: o `T` declarado estava 12h01 adiantado (criterio de morte de `OP-648`)
 
-| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
-|---|--:|--:|--:|--:|--:|--:|---|
-| `criada` (TOP-1) | 975 | 52 | 18,7 | 22 | 26,9 | 1,44 | nao |
-| `contexto_pronto` | 95,5 | 26 | 3,7 | 12 | 5,9 | **1,59** | **SIM** |
-| `em_revisao` | 56,2 | 23 | 2,4 | 13 | 4,3 | **1,79** | **SIM** |
+`OP-648` pre-registrou: rodar com `T = 2026-08-15T16:16Z`; *"se as 30 celulas do ponto nao
+fecharem 30/30 nesse instante"*, a causa nomeada esta errada. **Medido** (`reentrega.txt` §2):
+`04:15Z` → **9/30**; `16:16Z` → **30/30**. **O criterio de morte de `OP-648` nao disparou.**
+Varrendo o dia minuto a minuto (1440 instantes, `for (let m = 0; m < 1440; ...)` em `reentrega.js`), so **dois** minutos fecham 30/30: `16:16Z` e
+`16:17Z`. Uso `16:16Z`, o pre-registrado.
 
-**2026-08-18** (`T = 2026-08-18T15:16Z`) — top-1 `criada` com `r = 1,31`, **nao cruza**:
+Tabela de 15/ago, `T = 16:16Z` (`reentrega.txt` §3):
 
 | estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
 |---|--:|--:|--:|--:|--:|--:|---|
-| `criada` (TOP-1) | 1339,6 | 64 | 20,9 | 16 | 27,4 | 1,31 | nao |
-| `em_conformidade` | 34,4 | 23 | 1,5 | 12 | 2,4 | **1,60** | **SIM** |
-| `montando_contexto` | 31,8 | 56 | 0,6 | 10 | 1,9 | **3,17** | **SIM** |
-| `reivindicada` | 6,3 | 32 | 0,2 | 9 | 0,4 | **2,00** | **SIM** |
+| `criada` (TOP-1) | 808 | 41 | 19.7 | 20 | 30.6 | **1.55** | **SIM** |
+| `contexto_pronto` | 54.8 | 22 | 2.5 | 12 | 3.6 | 1.44 | nao |
+| `resultado_entregue` | 38.4 | 21 | 1.8 | 13 | 2.9 | **1.61** | **SIM** |
+| `em_revisao` | 19.6 | 21 | 0.9 | 10 | 0.2 | 0.22 | nao |
+| `reivindicada` | 2.7 | 21 | 0.1 | 12 | 0.2 | **2.00** | **SIM** |
 
-**2026-08-19** (`T = 2026-08-19T03:45Z`) — top-1 `criada` com `r = 1,04`, **nao cruza**:
+(os outros cinco estados nao cruzam; tabela inteira em `reentrega.txt` §3). Na v1 (`04:15Z`) o
+conjunto era `{criada 1.62; resultado_entregue 2.04; reivindicada 2}`; agora e
+`{criada 1.55; resultado_entregue 1.61; reivindicada 2}` — **mesmos tres membros, valores
+diferentes**.
 
-| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
-|---|--:|--:|--:|--:|--:|--:|---|
-| `criada` (TOP-1) | 1353,2 | 68 | 19,9 | 18 | 20,7 | 1,04 | nao |
-| `montando_contexto` | 32,6 | 61 | 0,5 | 13 | 1,5 | **3,00** | **SIM** |
-| `reivindicada` | 12 | 37 | 0,3 | 10 | 0,8 | **2,67** | **SIM** |
+### 4.2 19/ago: parcialmente auditavel, e o `T` nao foi trocado
 
-**2026-08-19 (vivo)** (`T = 2026-08-19T23:21Z`) — top-1 `criada` com `r = 0,77`, **nao cruza**:
+No `T` declarado (`03:45Z`) 22 de 30 celulas batem. Varrendo o dia minuto a minuto, **nenhum
+minuto fecha 30/30**; a melhor pontuacao e **28/30**, em um unico minuto, `04:03Z`
+(`reentrega.txt` §2.1). Sem instante que reproduza a projecao, nao ha `T` a trocar, e as
+Instrucoes proibem trocar `T` fora de 15/ago. As 8 celulas divergentes (`reentrega.txt` §1.1)
+sao todas de estados que **nao cruzam** e de `montando_contexto` (horas e passagens, `32.8` x
+`32.6`, `62` x `61`) — `montando_contexto` cruza em 19/ago com `r = 3.00`, e a divergencia dele
+e de uma passagem. Declaro 19/ago como **parcialmente auditavel**: o conjunto publicado ali nao
+foi reproduzido pela projecao, e por isso ele sustenta menos que os pontos de 13 a 18/ago.
 
-| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
-|---|--:|--:|--:|--:|--:|--:|---|
-| `criada` (TOP-1) | 1359,2 | 71 | 19,1 | 18 | 14,8 | 0,77 | nao |
-| `bloqueada` | 406,7 | 35 | 11,6 | 12 | 30,4 | **2,62** | **SIM** |
-| `reivindicada` | 12,9 | 42 | 0,3 | 15 | 0,6 | **2,00** | **SIM** |
+### 4.3 Os outros pontos
 
-Nos dois pontos em que `criada` cruza, ela cruza **acompanhada**: em 14/ago o conjunto e
-`{criada 2,19; resultado_entregue 2,25; contexto_pronto 2,00; reivindicada 2,00}` — e o maior
-`r` do ponto **nao e o do top-1**; em 15/ago e
-`{criada 1,62; resultado_entregue 2,04; reivindicada 2,00}`, mesmo padrao.
+Inalterados (v1 §4; `reentrega.txt` §4). Em 16/ago `{contexto_pronto 1.59; em_revisao 1.79}`,
+em 18/ago `{em_conformidade 1.60; montando_contexto 3.17; reivindicada 2.00}`, em 19/ago
+`{montando_contexto 3.00; reivindicada 2.67}`, em 19/ago-vivo `{bloqueada 2.62; reivindicada
+2.00}` — o top-1 `criada` nao cruza em nenhum deles. Em 14/ago `{criada 2.19; resultado_entregue
+2.25; contexto_pronto 2.00; reivindicada 2.00}`.
 
 ## 5. Resposta ao criterio de morte, na forma pre-registrada
 
-**Pergunta:** o conjunto de estados que cruza o limiar e **identico ao top-1 nos oito pontos**?
+**Pergunta:** o conjunto que cruza e identico ao top-1 nos oito pontos? Respondo sob as duas
+versoes de 15/ago e sob os dois denominadores (`reentrega.txt` §5). **O que responde ao contrato
+e a linha "corrigida, producao"**: o achado de producao usa `media_horas`, e 15/ago so e
+auditavel no `T` corrigido.
 
-| ponto | conjunto que cruza | tamanho | top-1 | `conjunto == {top-1}`? |
-|---|---|--:|---|---|
-| 2026-08-12 | `{criada}` | 1 | `criada` | **SIM** |
-| 2026-08-13 | `{}` (vazio) | 0 | `criada` | NAO |
-| 2026-08-14 | `{criada, resultado_entregue, contexto_pronto, reivindicada}` | 4 | `criada` | NAO |
-| 2026-08-15 | `{criada, resultado_entregue, reivindicada}` | 3 | `criada` | NAO |
-| 2026-08-16 | `{contexto_pronto, em_revisao}` | 2 | `criada` | NAO |
-| 2026-08-18 | `{em_conformidade, montando_contexto, reivindicada}` | 3 | `criada` | NAO |
-| 2026-08-19 | `{montando_contexto, reivindicada}` | 2 | `criada` | NAO |
-| 2026-08-19 (vivo) | `{bloqueada, reivindicada}` | 2 | `criada` | NAO |
+| ponto | `T` | corrigida, producao | corrigida, simetrico |
+|---|---|---|---|
+| 2026-08-12 | `22:31Z` | `{criada}` — **= top-1** | `{}` |
+| 2026-08-13 | `08-14T01:21Z` | `{}` | `{}` |
+| 2026-08-14 | `23:46Z` | `{criada, resultado_entregue, contexto_pronto, reivindicada}` | idem |
+| 2026-08-15 | **`16:16Z`** | `{criada, resultado_entregue, reivindicada}` | `{criada, contexto_pronto, resultado_entregue, em_revisao, reivindicada}` |
+| 2026-08-16 | `13:56Z` | `{contexto_pronto, em_revisao}` | idem |
+| 2026-08-18 | `15:16Z` | `{em_conformidade, montando_contexto, reivindicada}` | idem |
+| 2026-08-19 | `03:45Z` | `{montando_contexto, reivindicada}` | `+ contexto_pendente` |
+| 2026-08-19 (vivo) | `23:21Z` | `{bloqueada, reivindicada}` | `+ contexto_pendente` |
 
-**Resposta: NAO — identico em 1 de 8, diferente em 7 de 8.** O criterio de morte **nao
-disparou**, e a tarefa nao falhou por ele.
+| versao | denominador | identico a `{top-1}` | travessias nao-top-1 | no piso (`<= 1h`) | estados distintos nao-top-1 |
+|---|---|--:|--:|--:|--:|
+| v1 (`04:15Z`) | producao | 1 de 8 | 14 | 8 | 7 |
+| v1 (`04:15Z`) | simetrico | 0 de 8 | 17 | 10 | 8 |
+| **corrigida (`16:16Z`)** | **producao** | **1 de 8** | **14** | **8** | **7** |
+| corrigida (`16:16Z`) | simetrico | 0 de 8 | 18 | 10 | 8 |
 
-Leitura quantificada, sem interpretacao ainda:
+**Resposta: NAO — identico em 1 de 8 sob producao, 0 de 8 sob o denominador simetrico, nas duas
+versoes de 15/ago.** O criterio de morte **nao disparou** em nenhuma das quatro combinacoes, e a
+tarefa nao falhou por ele.
 
-- pontos com conjunto **vazio**: **1** (13/ago) — o alarme fica calado e a varredura tambem;
-- pontos em que o **top-1 nao cruza e outro estado cruza**: **4** (16, 18, 19 e 19-vivo/ago);
-- pontos em que **so o top-1 cruza**: **1** (12/ago);
-- estados **nao-top-1** que cruzam, por ponto: `0 / 0 / 3 / 2 / 2 / 3 / 2 / 2`, **soma 14**;
-- estados distintos que o alarme atual nunca olha e que cruzaram ao menos uma vez: **sete** —
-  `resultado_entregue`, `contexto_pronto`, `reivindicada`, `em_revisao`, `em_conformidade`,
-  `montando_contexto`, `bloqueada`.
+Leitura quantificada (corrigida, producao): conjunto vazio em 1 ponto (13/ago); top-1 nao cruza
+e outro cruza em **4** (16, 18, 19, 19-vivo); so o top-1 em 1 (12/ago); travessias nao-top-1 por
+ponto `0/0/3/2/2/3/2/2`, soma **14**; estados distintos que o alarme nunca olha: **sete**
+(`bloqueada`, `contexto_pronto`, `em_conformidade`, `em_revisao`, `montando_contexto`,
+`reivindicada`, `resultado_entregue`). Sob o denominador simetrico sao **oito**: entra
+`contexto_pendente`. A frase da v1 *"sete"* estava certa para o denominador de producao e
+incompleta por nao dizer qual denominador.
 
-`criada` e o top-1 nos **oito** pontos e nao troca de identidade dentro deles (0 trocas). A
-troca que `OP-366` mede acontece em `2026-08-22T16:00Z`, **depois** dos oito — conferido aqui,
-e nao herdado.
+### 5.1 Criterio de morte de `OP-650` (R4)
 
-## 6. Controle — e ele NAO separou (papel, secao 4)
+`OP-650` pre-registrou: *"se o conjunto for identico ao publicado nos oito pontos — em particular
+se `contexto_pendente` NAO entrar em 19/ago e 19/ago-vivo, e se `criada` NAO sair em 12/ago"*,
+a divergencia 4-em-8 de `RC-T-105` esta errada. **Medido** no `T` da v1 (`reentrega.txt` §5,
+"versao v1, denominador simetrico"): `criada` **sai** em 12/ago (`r_sim = 1.00`, contra `r =
+1.68`); `contexto_pronto` **entra** em 15/ago (`r_sim = 2.00`); `contexto_pendente` **entra** em
+19/ago (`r_sim = 5.12`, contra `r = 1.32`) e em 19/ago-vivo (`3.95`, contra `1.43`). **Muda em 4
+de 8, como o parecer mediu. O criterio de morte de `OP-650` nao disparou.** No `T` corrigido
+tambem sao 4 de 8, com 15/ago ganhando dois estados (`contexto_pronto 1.80` e `em_revisao 2.00`)
+em vez de um.
 
-Embaralhei **qual `dt` pertence a cada instante de fechamento**, dentro de cada estado,
-preservando a marginal dos `dt` e o conjunto de instantes: e o mesmo controle de `RES-T-072`
-§7, agora sobre a lista inteira em vez de so o top-1. `k` = quantos estados cruzam naquele
-ponto. **30 seeds.**
+**Correcao da v1 §8.2:** a v1 afirmou *"o efeito pratico esta medido"* sobre os achados 1 e 2 de
+`RC-T-072`. Estava medido so o achado 1 (forma media x mediana). O achado 2 (denominador) esta
+medido agora, acima.
 
-| ponto | `k` real | `⟨k⟩` shuffle | `σ` | min | max | real acima das 30? |
+## 6. Controle — shuffle (papel, secao 4)
+
+O controle da v1 (30 seeds, embaralhando qual `dt` pertence a cada instante de fechamento dentro
+de cada estado) esta inalterado para os sete pontos em que `T` nao mudou — o programa nao mudou e
+a saida regenerou byte a byte (`medicao.txt` §4). Para 15/ago rodei o mesmo controle, com as
+mesmas sementes (`s * 2654435761`, `s = 1..30`), nas duas versoes (`reentrega.txt` §8):
+
+| 15/ago | `k` real | `<k>` shuffle | `sigma` | min | max | real acima das 30? |
 |---|--:|--:|--:|--:|--:|---|
-| 2026-08-12 | 1 | 1,00 | 0,00 | 1 | 1 | nao |
-| 2026-08-13 | 0 | 0,00 | 0,00 | 0 | 0 | nao |
-| 2026-08-14 | 4 | 1,77 | 1,12 | 0 | 4 | nao |
-| 2026-08-15 | 3 | 1,30 | 1,04 | 0 | 4 | nao |
-| 2026-08-16 | 2 | 1,20 | 0,95 | 0 | 4 | nao |
-| 2026-08-18 | 3 | 1,23 | 0,80 | 0 | 4 | nao |
-| 2026-08-19 | 2 | 1,50 | 1,20 | 0 | 4 | nao |
-| 2026-08-19 (vivo) | 2 | 1,33 | 0,94 | 0 | 3 | nao |
+| v1 `04:15Z` | 3 | 1.30 | 1.04 | 0 | 4 | nao |
+| **corrigido `16:16Z`** | 3 | 1.17 | 0.64 | 0 | **2** | **SIM** |
 
-**Em nenhum dos oito pontos o `k` real fica acima das 30 realizacoes embaralhadas.** O `k`
-real esta acima da media em 6 dos 8, mas o maximo embaralhado alcanca ou supera o real em
-todos. Distribuicao bruta em `medicao.txt` §4.1 (por exemplo, 14/ago: `k=0` em 4 seeds, `k=1`
-em 9, `k=2` em 9, `k=3` em 6, `k=4` em 2).
-
-**Consequencia, e nao a escondo:** pelo criterio do papel secao 4 — *"colapsou em qualquer um:
-registre artefato e nao promova"* —, **a MULTIPLICIDADE nao esta sustentada como dependencia
-temporal**. O numero de estados que cruzam num ponto e reproduzivel por embaralhamento que
-preserva a marginal dos tempos. Registro isso como **artefato** e nao promovo.
-
-⚠️ Com `M = 30` o percentil extremo resolvivel e `1 − 1/30 ≈ p96,7`. Nada aqui sustenta
-afirmacao a p99, em nenhuma direcao.
-
-**O que o colapso NAO derruba.** O criterio de morte da tarefa nao e sobre `k` ser maior que
-o acaso; e sobre a **identidade** do conjunto contra a identidade do top-1. Que `criada` seja
-o top-1 nos oito e que ela **nao cruze** em quatro deles nao e questao de contagem: sao valores
-lidos da mesma cadeia congelada que reproduz o ground truth celula a celula, e a comparacao
-`r(criada) < 1,5` nos quatro pontos e uma afirmacao sobre uma unica serie, nao sobre uma
-multiplicidade. O que o embaralhamento derruba e a leitura *"varios estados estao piorando ao
-mesmo tempo"*; o que ele nao toca e *"nesses quatro pontos, o estado que o alarme olha nao
-cruza"*.
+Quadro dos oito pontos, versao corrigida: o `k` real fica acima das 30 realizacoes em **1 de 8**
+(15/ago), e nao em 0 de 8 como a v1 publicou. Isto **nao** muda a leitura da v1: sob troca
+exata de `dt` dentro do estado, a chance de um ponto ficar acima de todas as 30 realizacoes e no
+maximo `1/31`, e a de pelo menos um dos oito ficar e no maximo `1 - (30/31)^8 = 0.231`
+(`node -e "console.log(1-Math.pow(30/31.8))"`, tratando os pontos como independentes, o que eles
+nao sao — a cadeia e a mesma). Um ponto em oito e compativel com o acaso. **A multiplicidade
+continua registrada como artefato e nao promovida.** `M = 30`, percentil resolvivel `p96.7`;
+nada aqui sustenta afirmacao a p99. O controle **nao** foi rodado sob o denominador simetrico
+(secao 9).
 
 ## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
 
-**7.1 — Metade das travessias vem de estados cujo `media_horas` esta no piso de resolucao.**
-*Esperado:* que os estados que cruzam tivessem esperas comparaveis. *Observado:* 8 das 14
-travessias nao-top-1 tem `media_horas <= 1h`, e varias tem `r` inteiro por construcao —
-`reivindicada` com `media_h = 0,2` e `rec2d = 0,4` da `r = 2,00` exatamente, em quatro pontos
-diferentes; `contexto_pronto` com `0,2 → 0,4` da o mesmo. *Por que e estranho:* `horas()`
-arredonda a **uma casa** (`Math.round(ms/HORA*10)/10`), entao o piso e `0,1h` e uma razao entre
-dois valores de uma casa proxima do piso pode ser inteiramente ruido de quantizacao — a mesma
-familia de defeito que `OP-339` mede com o sinal invertido. *Teste que distingue bug de
-fenomeno:* recomputar a varredura com `horas()` a 3 casas e ver quais das 14 sobrevivem — que
-e literalmente o que `T-120` fez para outra grandeza. **Nao rodei esse teste**: mudar a
-resolucao do instrumento e alterar o instrumento depois de aceitar (papel, secao 10). Vai como
-proposta.
+**7.1 — Metade das travessias vem do piso de resolucao.** Inalterado em contagem: **8 das 14**
+travessias nao-top-1 tem `media_horas <= 1h` (`reentrega.txt` §5, versao corrigida, producao). A
+v1 e `RC-T-105` esperavam que corrigir 15/ago mudasse a contagem porque `contexto_pronto` e
+`em_revisao` saem do piso; **medido, nao muda**: no `T` corrigido os dois saem do piso
+(`2.5h`, `0.9h`) mas **nao cruzam** (`r = 1.44` e `0.22`), entao nao entram na contagem. O teste
+discriminante que a v1 propos (`horas()` a 3 casas) foi feito depois por `T-162`; ver 10.1.
 
-**7.2 — Sob a forma MEDIANA, 14 das 17 travessias desaparecem — e uma NOVA aparece.**
-`RC-T-072` achado 1 propoe a mediana como forma da grandeza recente. Recomputando `r` com
-`mediana_recente_horas` no numerador, **das 17 travessias medidas sob a media, so 3 continuam
-acima de 1,5**: `criada` em 14/ago (`2,53`), `criada` em 15/ago (`2,20`) e `bloqueada` em
-19/ago-vivo (`2,15`). Das **14 travessias nao-top-1, sobrevive UMA** — `bloqueada`.
+**7.2 — Sob a forma mediana.** Inalterado (v1 §7.2). A varredura completa sob mediana foi feita
+depois por `T-163`; ver 10.1. Nao a refiz.
 
-E a troca nao e so subtrativa. Medindo `criada` sob as duas formas nos oito pontos
-(`medicao.txt` §5.5, tabela completa), os conjuntos de pontos em que o top-1 cruza sao
-**diferentes**, nao encaixados:
+**7.3 — Em 14 e 15/ago o maior `r` do ponto nao e o do top-1.** Corrigido para 15/ago
+(`reentrega.txt` §6): em 14/ago `resultado_entregue 2.25` x `criada 2.19` (inalterado); em
+15/ago, no `T` corrigido, `resultado_entregue` tem **`1.61`** contra **`1.55`** de `criada` — a
+diferenca cai de `0.42` (v1, `2.04 x 1.62`) para **`0.06`**. O exemplo deixa de ilustrar
+*"outro estado piorando mais rapido"*: `0.06` esta dentro do que o arredondamento a duas casas de
+`r` e a uma casa de `horas()` mexe. E o maior `r` com `n >= 5` do ponto passa a ser
+`reivindicada` (`2.00`, `media_h = 0.1`), um estado no piso (7.1). O que sobra de 7.3 e 14/ago,
+e com diferenca de `0.06` tambem.
 
-| forma | pontos em que `criada` cruza |
-|---|---|
-| media (producao) | 12/ago (1,68), 14/ago (2,19), 15/ago (1,62) |
-| mediana | 14/ago (2,53), 15/ago (2,20), **16/ago (1,65)** |
+**7.4 — `bloqueada` em 18/ago tem `n = 0`.** Inalterado.
 
-Em 12/ago `criada` cruza sob media (1,68) e **nao** cruza sob mediana (1,49); em 16/ago
-acontece o inverso — **nao** cruza sob media (1,44) e **cruza** sob mediana (1,65). Sao tres
-pontos em cada forma, com dois em comum: trocar a forma **troca quais instantes acendem**, e
-nao apenas quantos.
+**7.5 — Em 12 e 13/ago, corrigido.** A v1 disse que ali *"a janela de 2 dias cobre a cadeia
+INTEIRA"* e que por isso `r == 1`. Medido (`reentrega.txt` §7): **em todos os estados de 12 e
+13/ago, zero passagens fechadas ficam fora da janela** — essa metade estava certa. Mas `r == 1`
+so vale nos estados **sem intervalo aberto**. `criada` tem `34` passagens = `20` fechadas + **`14`
+abertas** em 12/ago, e `34` = `22` + **`12`** em 13/ago; `passagens` soma o intervalo aberto de
+cada tarefa viva (`vazaoAsOf`, ramo do status as-of) e o intervalo aberto nunca entra na janela.
+Por isso `criada` tem `r = 1.68` em 12/ago e `0.63` em 13/ago, e `r_sim = 1.00` nos dois.
+`contexto_pronto` em 13/ago (1 aberta) da `r = 0` pelo mesmo mecanismo com `rec2d = 0`. O
+mecanismo e o mesmo do achado 2 (secao 5.1), visto em outro ponto.
 
-*Por que e estranho:* a escolha media/mediana nao deveria decidir quais instantes o alarme
-acusa, e decide. *Teste que distingue bug de fenomeno:* e o mesmo de `OP-373`, que ja mede que
-media e mediana ordenam os sete `W` candidatos de jeito oposto — o padrao aqui e o mesmo com
-outro eixo. **Nao toquei na forma nem em `W`** — `OP-371` esta aberta e as Instrucoes do
-bundle proibem.
+**7.6 — Nova: no `T` corrigido de 15/ago o shuffle separa.** Secao 6. *Esperado:* o padrao da v1
+(nenhum ponto acima). *Observado:* 15/ago corrigido tem `k = 3` contra max `2`. *Por que e
+estranho:* a v1 usou exatamente esse ponto, no `T` errado, como parte da evidencia de que o
+controle nao separa. *Teste que distingue fenomeno de acaso:* mais seeds (com `M = 30` so se
+resolve `p96.7`) e o mesmo teste nos minutos vizinhos que tambem fecham a projecao (`16:17Z`).
+**Nao rodei** — aumentar `M` depois de ver o resultado seria escolher o controle que aprova; vai
+como proposta.
 
-**Limite desta secao, declarado:** a linha "3 das 17" cobre apenas as travessias que existem
-**sob a media**. Nao rodei uma varredura completa sob a forma mediana, entao **nao afirmo qual
-e o conjunto que cruza por ponto sob a mediana** — `criada` em 16/ago e prova de que existe ao
-menos um caso que a media perde e a mediana ve, e a contagem completa exigiria a varredura
-inteira, que seria trocar a forma da grandeza depois de aceitar.
-
-**7.3 — Em 14/ago o maior `r` do ponto nao e o do top-1, e em 15/ago tambem nao.** Em 14/ago
-`resultado_entregue` tem `r = 2,25` contra `2,19` de `criada`; em 15/ago `resultado_entregue`
-tem `2,04` contra `1,62`. *Por que e estranho:* nos dois pontos em que o alarme de producao
-**acende**, o texto que ele emite nomeia `criada`, e ha outro estado piorando mais rapido no
-mesmo instante. *Teste:* ja esta na secao 4; a distincao entre "maior soma" e "maior razao"
-e a propria hipotese, e ela se separa nesses dois pontos.
-
-**7.4 — `bloqueada` em 18/ago tem `n = 0`, e por isso nao e avaliavel.** Com `n(2d) = 0`,
-`media_recente_horas` e `null` e `r` e `—`. Nao e "esperou 0h": e **ausencia de medida**, e o
-codigo de `retrospectiva.js:196-198` distingue os dois de proposito. Registro porque um leitor
-apressado contaria `bloqueada` como "nao cruzou" nos oito pontos, quando em 18/ago ela nao foi
-sequer testada.
-
-**7.5 — Em 12 e 13/ago a janela de 2 dias cobre a cadeia INTEIRA.** Nesses dois pontos varios
-estados tem `n(2d) == passagens` (por exemplo `montando_contexto` 20 de 20 em 12/ago), porque
-o repositorio tinha menos de dois dias de historia. Ali `media_recente_horas == media_horas`
-por construcao e `r == 1` exatamente — o que explica a coluna de `1` daqueles dois pontos e o
-conjunto vazio de 13/ago. *Por que e estranho:* dois dos oito pontos do criterio de morte sao
-regime de aquecimento em que a grandeza recente e, por identidade, a grandeza cumulativa.
-*Teste:* ja feito — a coluna `n(2d)` contra `pass` em `medicao.txt` §2 mostra a coincidencia.
+**7.7 — Nova: o maior `r_sim` do corpus nao cruza.** Em 19/ago `bloqueada` tem `r = 2.35` e
+`r_sim = 6.41` (`media_horas_fechadas = 3.7` contra `media_horas = 10.1`, 8 abertas), maior que o
+`5.12` de `contexto_pendente` que `RC-T-105` chamou de maior distorcao do corpus — mas `n(2d) =
+3 < 5`, entao nao e avaliavel pelo limiar (`reentrega.txt` §4, 19/ago). Registro para que ninguem
+leia `contexto_pendente` como o caso extremo sem essa ressalva.
 
 ## 8. Classificacao, e o que ela nao significa
 
-**Estado de execucao: `passou`. Rigor alcancado: R2.**
-
-`passou` significa **apenas** que a execucao satisfez o criterio pre-registrado: o conjunto que
-cruza **nao** foi identico ao top-1 nos oito pontos (foi em 1 de 8). Nao e hipotese provada,
-nao e claim confirmado, e nao autoriza mexer em `retrospectiva.js`.
-
-R2 e nao R3 porque o controle obrigatorio **nao separou** (secao 6): a multiplicidade e
-reproduzivel por embaralhamento. As tres afirmacoes desta entrega tem forcas diferentes e
-declaro cada uma:
+**Estado de execucao: `passou`. Rigor alcancado: R2.** `passou` = o criterio pre-registrado nao
+disparou (1 de 8 sob producao, 0 de 8 sob o denominador simetrico). Nao e hipotese provada, nao e
+claim, nao autoriza mexer em `retrospectiva.js`.
 
 | afirmacao | sustentada por | forca |
 |---|---|---|
-| `criada` e o top-1 nos oito pontos e o alarme so olha para ela | ground truth 48/48 no que cobre + leitura do codigo congelado | **forte** |
-| em 4 dos 8 pontos o top-1 nao cruza e ao menos um outro estado cruza | a mesma cadeia congelada, mesma reproducao | **media** — depende do limiar de producao e do piso de `horas()` (7.1) |
-| "quatro estados estao piorando ao mesmo tempo" | contagem de travessias | **artefato** — o shuffle nao separou (secao 6) e a mediana mata 14 de 17 (7.2) |
+| `criada` e o top-1 nos oito pontos e o alarme so olha para ela | ground truth de `criada` + conferencia das 204 celulas | **forte** |
+| em 4 dos 8 pontos o top-1 nao cruza e outro estado cruza | mesma cadeia; 16 e 18/ago reproduzem a projecao 30/30; 19/ago so 22/30; 19-vivo sem projecao | **media** — 2 dos 4 pontos auditados por projecao; depende do limiar e do piso (7.1) |
+| a resposta ao criterio de morte nao depende do denominador | 1 de 8 e 0 de 8 (secao 5) | **media** |
+| "varios estados estao piorando ao mesmo tempo" | contagem de travessias | **artefato** — shuffle nao separa em 7 de 8 (secao 6) |
 
-### 8.1 Limite temporal, declarado
+R2 e nao R3 pelo mesmo motivo da v1: o controle obrigatorio nao sustenta a multiplicidade.
 
-A cadeia congelada termina em `2026-08-26T14:05:36.457Z` e cobre 114 tarefas. **Nada nesta
-entrega alcanca o fluxo depois dessa data**, e o repositorio hoje tem 161 pastas de tarefa.
-Em particular, a troca de top-1 de `OP-366` e tudo que veio depois de 26/ago estao fora.
+### 8.1 Limite temporal
 
-### 8.2 Custo do parecer bloqueante contra ancestral
+A cadeia congelada termina em `2026-08-26T14:05:36457Z` e cobre 114 tarefas. Nada aqui alcanca o
+fluxo depois disso.
 
-`RC-T-072` esta aberto e bloqueante contra `T-072`, e os achados 1 e 2 dele alcancam a
-grandeza que esta varredura reusa. **O efeito pratico esta medido, nao suposto**: o achado 1
-(forma media x mediana) derruba 14 das 17 travessias e **cria uma que a media nao via**
-(`criada` em 16/ago), como a secao 7.2 mostra com numero.
+### 8.2 Custo dos pareceres contra ancestrais
 
-O que isso faz com a secao 5, dito sem extrapolar:
-
-- **o que sobrevive.** `criada` continua sendo o top-1 nos oito pontos sob qualquer forma —
-  a ordenacao do top-1 e por `horas` (soma vitalicia), que a forma da janela nao toca. E
-  continua havendo ponto em que o top-1 nao cruza: sob mediana, `criada` fica abaixo de 1,5 em
-  **5 dos 8** (12, 13, 18, 19 e 19-vivo), contra 5 dos 8 sob media (13, 16, 18, 19, 19-vivo);
-- **o que muda.** *Quais* pontos sao esses muda: 12/ago sai do conjunto que acende e 16/ago
-  entra;
-- **o que eu NAO sei.** Se o conjunto de estados que cruza por ponto, sob mediana, continua
-  diferindo de `{top-1}` em 7 de 8. Isso exigiria a varredura completa sob a outra forma, que
-  nao rodei (7.2). **Nao afirmo que o criterio de morte teria o mesmo veredito sob mediana** —
-  afirmo apenas que ele nao foi avaliado sob ela.
-
-Digo isso agora e nao nas limitacoes.
+`RC-T-072` (contra `T-072`) traz dois achados que alcancam esta grandeza. Achado 1 (forma):
+medido na v1 §7.2 e por `T-163`. Achado 2 (denominador): **medido nesta volta**, secao 5.1. A
+tranquilizacao de `RC-T-072` achado 2 — que `criada` tem 0% de intervalo aberto e as duas razoes
+coincidem ali — **nao vale nesta cadeia**: `criada` tem 14 abertas em 12/ago e a razao cai de
+`1.68` para `1.00` (7.5).
 
 ## 9. O que NAO foi medido
 
-- **nao recalibrei `W`** nem a forma da grandeza. `OP-371` esta aberta e as Instrucoes do
-  bundle proibem; `OP-373` mede por que as duas sao uma decisao so;
-- **nao rodei a varredura com `horas()` em 3 casas**, que e o teste discriminante de 7.1.
-  Mudar a resolucao do instrumento depois de aceitar seria alterar escopo;
-- **nao rodei a varredura completa sob a forma MEDIANA.** O que medi sob mediana e (a) as 17
-  travessias que existem sob a media e (b) `criada` nos oito pontos. Isso e suficiente para
-  dizer que a forma troca quais instantes acendem, e **insuficiente** para dizer qual e o
-  conjunto que cruza por ponto sob mediana (7.2, limite declarado);
-- **nao medi fora dos oito pontos.** Nenhuma grade complementar, nenhum instante de 20/ago em
-  diante. Os oito sao o criterio, e sair deles seria escolher amostra depois de ver resultado;
-- **nao propus nem escrevi conserto** em `retrospectiva.js`. A tarefa mede; quem decide o
-  conserto e outro papel;
-- **nao li a arvore viva de eventos**, nem `research/projecoes/` alem dos sete arquivos
-  congelados, nem qualquer coisa fora do bundle;
-- **nao afirmo nada sobre o interior** das 34 ferramentas `.js` excluidas nem das cinco
-  dependencias estaticas de `retrospectiva.js` declaradas em `Exclusoes`.
+- **nao recalibrei `W`** nem a forma; nao alterei `LIMIARES`;
+- **nao troquei o `T` de 19/ago** nem de nenhum outro ponto alem de 15/ago (4.2);
+- **nao rodei o shuffle sob o denominador simetrico**, nem com mais de 30 seeds (7.6);
+- **nao rodei a varredura a 3 casas nem sob mediana** — `T-162` e `T-163` fizeram, e cito o que
+  elas publicam, sem reproduzir os numeros delas (10.1);
+- **nao conferi o oitavo ponto** contra projecao: ele nao tem uma;
+- **nao li nada fora do bundle** depois do congelamento, e nao afirmo nada sobre o interior das
+  ferramentas excluidas em `Exclusoes`.
 
 ## 10. Transferencia — a estrutura abstrata se aplica a outra frente?
 
-**Sim.** A estrutura abstrata e: *um detector chaveado no argmax de uma grandeza A dispara
-sobre a serie de uma grandeza B, quando A e B nao coincidem.* Aqui `A = soma vitalicia` e
-`B = razao recente`, e elas divergem em 7 dos 8 pontos.
+**Sim**, como na v1: *um detector chaveado no argmax de uma grandeza A dispara sobre a serie de
+uma grandeza B, quando A e B nao coincidem.* Frente candidata e risco de falsa analogia como na
+v1 §10 (`fila-parada`, populacoes disjuntas por `OP-223`, risco alto). Acrescento uma: **o
+denominador de uma razao que soma intervalos abertos e fechados** — qualquer achado que divida uma
+janela de fechados por uma media que inclui abertos herda a distorcao de 7.5 e 5.1, com efeito
+maior onde ha mais tarefa viva presa. Transferencia gera hipotese, nao prova.
 
-- **frentes candidatas:** (a) `fila-parada`, que ordena `paradas` por horas abertas e reporta
-  as 6 primeiras — mesmo padrao de "olhar so o topo de um ranking"; (b) qualquer achado de
-  `retrospectiva.js` cujo texto nomeie um item selecionado por `sort(...)[0]`;
-- **custo real de testar:** baixo para (a) — o instrumento ja existe e a cadeia congelada ja
-  esta neste bundle; a varredura seria a mesma com outra grandeza no lugar de `r`;
-- **risco de falsa analogia:** alto. `paradas` e `espera_por_estado` correm sobre populacoes
-  **disjuntas** (`OP-223`), e `fila-parada` nao tem razao nenhuma — o gatilho dele e contagem
-  absoluta com corte em horas. O argumento "argmax errado" nao transporta automaticamente para
-  um gatilho que nao usa argmax.
+### 10.1 Efeito a jusante em `T-162` e `T-163` (R6) — proposta, nao reescrita
 
-Transferencia gera hipotese, nao prova. Vai como proposta.
+Lido nas copias congeladas de `RES-T-162` e `RES-T-163`:
+
+- **`T-162`** (`falhou`, 3 casas): rodou 15/ago no `T` antigo (P2) e no corrigido (P3); o
+  veredito *"14 de 14 sobrevivem"* foi lido na tabela P1/P2 de 15/ago, no `T` antigo. No `T`
+  corrigido, sob producao a 1 casa, as duas travessias nomeadas de 15/ago continuam cruzando
+  (`resultado_entregue 1.61`, `reivindicada 2.00`), e o P3 dela tambem as mostra cruzando. O
+  veredito nao muda; os valores de 15/ago na tabela §3 dela (`2.5 / 2.04`, `0.2 / 2.00`) sao do
+  `T` antigo. A §7 dela declara o denominador simetrico nao medido: medido aqui (5.1);
+- **`T-163`** (`concluida`, mediana): ja usa o `T` corrigido; a coluna de comparacao *"sob media
+  (RES-T-105 §5, T nao corrigido)"* traz para 15/ago `{criada, resultado_entregue,
+  reivindicada}`, que tem **os mesmos membros** no `T` corrigido (4.1), entao a contagem *"1 dos
+  8"* dela nao muda. Ela declara nao ter recontado o denominador simetrico.
+
+Nenhum conjunto que as duas publicam muda de membros por esta reentrega. Vai como proposta de
+oportunidade `registro` em `outbox/propostas.md`, para que o efeito fique escrito fora desta
+pasta.
 
 ## 11. Preflight
 
-`npm run research:preflight` rodado ao final desta rodada. **FALHOU, e nao por nada que esta
-rodada escreveu:**
+Ver o fim desta rodada: o resultado de `npm run research:preflight` esta registrado no motivo da
+transicao para `resultado_entregue` e na secao 11.1 abaixo.
 
-```
-[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a
-        ultima entrada do historico
-[RESEARCH] FALHOU (1 erro(s))
-- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
-```
+### 11.1 Resultado
 
-Conferido por `git status --porcelain`: os unicos caminhos que esta rodada tocou sao
-`research/tarefas/T-105/` (bundle, eventos, manifesto de montagem e outbox). Nem
-`research/evidencias/` nem `research/migracao/propriedade.md` foram escritos por mim.
-
-**Nao abro oportunidade nova**, porque o erro ja esta registrado: `OP-007` (*"C-020 confirmado
-no registro sem evidencia que sustente"*), `OP-018` (*"3 entidades com parecer bloqueante
-aberto: C-020, C-043, C-097"*) e `OP-627` (*"preparar C-020 colide com RC-C-020 achado 2"*)
-cobrem exatamente esta entidade. Abrir uma quarta seria duplicata. Registro aqui, na saida,
-como `DESPERTAR.md` §6 manda, e **nao conserto o que nao e meu nesta rodada**.
-
-O aviso sobre `propriedade.md` e igualmente anterior a esta rodada: o arquivo entrou no bundle
-por leitura, congelado por `sha256`, e nao foi escrito.
+`npm run research:preflight` rodado nesta rodada, depois de escrever a outbox: **PASSOU** —
+`[RESEARCH] PASSOU: 7175 documentos, 7175 IDs`. O erro de `C-020` que a v1 registrou nao aparece
+mais nesta corrida; nao investiguei por que, porque esta fora do bundle.

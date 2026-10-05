@@ -1,10 +1,10 @@
 ---
-id: bundle:db851713-99f8-4dd8-9179-5e87a44d7b03:contexto
+id: bundle:a426ef21-6c0f-4e56-bd53-9e23ef7b8fde:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:db851713-99f8-4dd8-9179-5e87a44d7b03
+bundle_id: bundle:a426ef21-6c0f-4e56-bd53-9e23ef7b8fde
 ---
 
 # Contexto — T-105
@@ -1649,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -1768,6 +1768,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -2129,6 +2136,621 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
   revisor ou o curador;
 - confirmar as próprias propostas.
 
+## research/ferramentas/busca-literal.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.busca-literal
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-05
+// atualizado_em: 2026-09-05
+"use strict";
+
+// Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
+// negativo falso silencioso numa entrega viva.
+//
+// PROVENIENCIA. Nasceu em `research/tarefas/T-150/outbox/codigo/busca-literal.js` e foi
+// promovida para ca por `T-152`, DEPOIS de os dois defeitos bloqueantes que `RC-T-150` mediu
+// serem consertados. Promover antes disso teria instalado no fluxo um instrumento que emite
+// ausencia atestada FALSA — pior que o defeito que ele conserta, porque o zero passa a vir com
+// certificado. O que mudou de la para ca esta em `## O que T-152 consertou`, no fim deste
+// cabecalho.
+//
+// O DEFEITO ORIGINAL (OP-598, reproduzido nesta maquina antes desta ferramenta existir): o
+// `grep` deste ambiente (GNU grep 3.0, Git Bash sobre Windows) ABORTA por SIGABRT quando `-i` e
+// `-F` sao pedidos juntos, em qualquer grafia — `-i -F`, `-iF`, `-Fi`, `-icF`. Aborta num
+// arquivo ASCII de uma linha, antes de ler byte nenhum.
+//
+// O DANO nao e o abort, que seria barulhento. E o que acontece sob pipe: `Aborted` vai para o
+// stderr do shell, o status do pipeline vira o do ULTIMO comando (`head`, `wc -l`), e o agente
+// le ZERO LINHAS COM EXIT 0 — indistinguivel de "o termo nao aparece na fonte". Foi assim que
+// `T-120` publicou 22 termos como "zero ocorrencias" com um comando que nunca contou nada
+// (OP-599), e assim que o fechamento de merito de `T-148` quase declarou inexistente um trecho
+// que estava la, verbatim.
+//
+// POR ISSO O CONTRATO DESTA FERRAMENTA NAO E "buscar sem abortar". E: **um zero so sai daqui
+// com atestado**. Quatro guardas, e cada uma fecha um buraco diferente:
+//
+//   1. `auditarGrep` RECUSA ou CORRIGE a combinacao de flags que aborta, antes de rodar;
+//   2. `executar` detecta status 134 / SIGABRT / ENOENT e FALHA ALTO — nunca devolve lista
+//      vazia por processo que morreu. Nada aqui roda sob pipe: o processo e invocado direto e
+//      o status e lido, entao a mascara de status do pipeline nao existe;
+//   3. `buscar` exige CONTROLE POSITIVO para devolver zero, e recusa negativo sobre corpus com
+//      arquivo ilegivel. Um zero sem controle e uma afirmacao de ausencia sem prova de que o
+//      instrumento estava ligado — que e exatamente o erro de OP-598 sob outro nome;
+//   4. `varrerComRg` FALHA ALTO quando o motor externo devolve uma linha que o matcher local
+//      nao reconhece. Descartar em silencio o que os dois matchers nao confirmam produzia zero
+//      ATESTADO e falso (OP-606) — a guarda 3 assinava a ausencia que a divergencia fabricou.
+//
+// COMPONIVEL COM O LADO SEMANTICO, DE PROPOSITO. `.rag/benchmark-contexto-ponta-a-ponta.md`
+// mede que o vencedor entre nove metodos e o hibrido `RAG + grep local` (6/6 tarefas, 13/13
+// fatos), nao o literal puro nem o RAG puro: o RAG e melhor em LOCALIZAR arquivo e pior em
+// EXTRAIR fato. Entao `buscar` aceita `arquivos` — uma lista explicita de candidatos — alem de
+// `raizes`. O estagio semantico (T-151) localiza e passa a lista; este estagio extrai e
+// atesta. A composicao e uma chamada, nao uma reescrita.
+//
+// ## O que T-152 consertou, e cada linha tem medicao
+//
+//   a. OP-606 — `varrerComRg` re-testava com `casa()` cada linha que o motor devolveu e
+//      DESCARTAVA EM SILENCIO o que o JavaScript nao casasse: sem contador, sem aviso, sem
+//      campo no resultado. Reproduzido em 5 de 5 casos por dois atores independentes: `µ`
+//      (U+00B5) buscado por `μ`, `ς` por `σ`, `ſpectral` por `spectral`, e `\p{Greek}` e
+//      `\pL\(n\)` no modo regex — em todos, `rg` achava a linha e a ferramenta publicava
+//      `total_hits: 0` com `controle_positivo.passou: true`. Agora a divergencia e contada e
+//      LANCA `MOTOR_DIVERGIU`. O matcher de regex tambem passou a compilar com a flag `u`
+//      quando ela compila, o que faz `\p{Script=Greek}` e `\p{L}` casarem; `\p{Greek}` e
+//      `\pL`, grafias que so o `rg` entende, CONTINUAM divergindo — e agora divergem ALTO,
+//      que era o ponto. A tabela medida esta no comentario de `regexDe`;
+//   b. OP-607 — `auditarGrep` fazia `i += 1` incondicional depois de uma letra de valor,
+//      inclusive quando o valor vinha GRUDADO na propria palavra: `-C1 -iF` engolia o `-iF`
+//      inteiro e a guarda respondia `seguro: true` para comando que aborta com status 1536 e
+//      stderr vazio. Reproduzido em 5 de 5 grafias (`-C1`, `-A3`, `-B2`, `-m2`, `-C2`);
+//   c. RC-T-150 achado 3 — com `-ePADRAO` grudado, a correcao emitida escapava o NOME DO
+//      ARQUIVO e deixava o padrao cru (`grep -iE -ePerron paper\.tex`, `status=2, No such file
+//      or directory`). O padrao grudado agora e escapado onde ele esta;
+//   d. RC-T-150 achado 3, segunda metade — a forma CLI partia a linha por espaco, entao
+//      `-e 'direcao conhecida'` virava duas palavras e so a primeira era escapada. A partida
+//      agora respeita aspas;
+//   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
+//      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
+//      `--motor node`). A resolucao agora e memoizada por processo.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { TextDecoder } = require("node:util");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const MAX_BUFFER = 64 * 1024 * 1024;
+
+function erro(code, mensagem, extra = {}) { const e = new Error(mensagem); e.code = code; return Object.assign(e, extra); }
+
+// ---------------------------------------------------------------- caminhos e leitura
+
+// Mesma guarda de `portao-precedencia.js`: caminho relativo, sem escapar da raiz, sem NUL.
+function resolver(relativo, projectRoot = PROJECT_ROOT) {
+  if (!relativo || path.isAbsolute(relativo) || String(relativo).includes("\0")) throw erro("CAMINHO_INVALIDO", `caminho invalido: ${relativo}`);
+  const base = path.resolve(projectRoot), alvo = path.resolve(base, relativo);
+  if (alvo !== base && !alvo.startsWith(`${base}${path.sep}`)) throw erro("CAMINHO_ESCAPA", `caminho escapa do projeto: ${relativo}`);
+  return alvo;
+}
+
+function relativizar(abs, projectRoot) { return path.relative(projectRoot, abs).split(path.sep).join("/"); }
+
+// Symlink nao e seguido: um link para fora da raiz burlaria `resolver` depois da checagem.
+function arquivosEm(relativos, projectRoot, filtro) {
+  const saida = [];
+  const visitar = (alvo) => {
+    let st; try { st = fs.lstatSync(alvo); } catch { return; }
+    if (st.isSymbolicLink()) return;
+    if (st.isFile()) { if (!filtro || filtro(alvo)) saida.push(alvo); return; }
+    if (!st.isDirectory()) return;
+    for (const nome of fs.readdirSync(alvo).sort()) { if (nome !== ".git" && nome !== "node_modules") visitar(path.join(alvo, nome)); }
+  };
+  for (const rel of relativos) visitar(resolver(rel, projectRoot));
+  return [...new Set(saida)].sort();
+}
+
+// `fatal: true` de proposito. Arquivo que nao decodifica como UTF-8 nao pode sustentar
+// afirmacao de ausencia — devolver "" para ele produziria zero por ilegibilidade, que e a
+// mesma doenca de OP-598 com outra causa. Quem chama recebe a lista e decide.
+function lerUtf8(arquivo) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(arquivo)); }
+  catch { return null; }
+}
+
+// ------------------------------------------------------- GUARDA 1: auditoria de flags
+
+const LONGAS_IGNORA_CASO = new Set(["--ignore-case", "-y"]);
+const LONGAS_LITERAL = new Set(["--fixed-strings"]);
+// OP-614: --color/--colour tem valor OPCIONAL com '=', nao consome o proximo token.
+const LONGAS_COM_VALOR = new Set(["--context", "--after-context", "--before-context", "--max-count", "--regexp", "--file", "--devices", "--directories", "--binary-files", "--label", "--include", "--exclude", "--exclude-from", "--exclude-dir"]);
+// Flags curtas do GNU grep que CONSOMEM o proximo argumento. Sem esta lista, `grep -m 2 -F x`
+// leria `2` como padrao e a correcao escaparia o arquivo errado.
+const CURTAS_COM_VALOR = new Set(["e", "f", "m", "A", "B", "C", "d", "D", "--"]);
+
+// Parte uma linha de comando em argv RESPEITANDO ASPAS. `split(/\s+/)` cru quebrava
+// `-e 'direcao conhecida'` em `-e`, `'direcao` e `conhecida'`, e a correcao escapava so a
+// primeira metade — medido em RC-T-150 achado 3 sobre o comando exato que originou OP-598.
+// Passar `argv` continua sendo o caminho preferido: partir texto e sempre aproximacao.
+function partirLinha(linha) {
+  const palavras = [];
+  let atual = null, aspa = null;
+  for (const ch of String(linha)) {
+    if (aspa) { if (ch === aspa) aspa = null; else atual += ch; continue; }
+    if (ch === "'" || ch === "\"") { aspa = ch; if (atual === null) atual = ""; continue; }
+    if (/\s/.test(ch)) { if (atual !== null) { palavras.push(atual); atual = null; } continue; }
+    atual = atual === null ? ch : atual + ch;
+  }
+  if (atual !== null) palavras.push(atual);
+  return palavras;
+}
+
+// Decide se uma linha de comando `grep` cai no modo que aborta, e devolve a correcao quando
+// ela e inequivoca. NAO executa nada: e uma funcao pura sobre argv, para que um agente possa
+// conferir um comando ANTES de roda-lo, e para que o teste a exercite sem tocar no disco.
+//
+// A correcao e `-F` -> `-E` com o padrao escapado. Isso preserva a semantica LITERAL: uma
+// regex em que todo metacaractere foi escapado casa exatamente a cadeia original. Foi a rota
+// que OP-598 mediu como sa (`grep -c -i -E 'Perron'` -> 1, exit 0).
+function auditarGrep(argv) {
+  // OP-604: argv direto nao interpreta shell; uma linha textual pode esconder
+  // o status do produtor. Nao emitir correcao executavel que preserve esse pipe.
+  if (!Array.isArray(argv)) {
+    let aspa = null, escapado = false;
+    for (const ch of String(argv)) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\" && aspa !== "'") { escapado = true; continue; }
+      if (aspa) { if (ch === aspa) aspa = null; continue; }
+      if (ch === "'" || ch === '"') { aspa = ch; continue; }
+      if (ch === "|") return { seguro: false, aborta: false, pipeline: true,
+        motivo: "pipeline pode mascarar falha do produtor (OP-604); execute a busca diretamente e confira seu status antes de filtrar a saida", correcao: null };
+    }
+  }
+  const args = Array.isArray(argv) ? argv.map(String) : partirLinha(argv);
+  const inicio = args[0] === "grep" || args[0] === "egrep" || args[0] === "fgrep" ? 1 : 0;
+  const flags = { ignoraCaso: args[0] === "fgrep" ? false : false, literal: args[0] === "fgrep" };
+  const posicaoF = [], padroesE = [], soltos = [];
+  let fimDeOpcoes = false;
+
+  for (let i = inicio; i < args.length; i += 1) {
+    const a = args[i];
+    if (fimDeOpcoes || !a.startsWith("-") || a === "-") { soltos.push(i); continue; }
+    if (a === "--") { fimDeOpcoes = true; continue; }
+    if (a.startsWith("--")) {
+      const [nome, valor] = a.includes("=") ? [a.slice(0, a.indexOf("=")), a.slice(a.indexOf("=") + 1)] : [a, null];
+      if (LONGAS_IGNORA_CASO.has(nome)) flags.ignoraCaso = true;
+      if (LONGAS_LITERAL.has(nome)) { flags.literal = true; posicaoF.push({ i, tipo: "longa" }); }
+      if (nome === "--regexp") { if (valor === null) padroesE.push(i + 1); else padroesE.push({ i, embutido: true }); }
+      if (nome === "--file") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (--file): a correcao teria de reescrever o arquivo de padroes, e isso nao e inequivoco", correcao: null, flags };
+      if (valor === null && LONGAS_COM_VALOR.has(nome)) i += 1;
+      continue;
+    }
+    // grupo de flags curtas, possivelmente fundido: -icF, -Fi, -niF...
+    let consumiu = null, posValor = -1;
+    for (let k = 1; k < a.length; k += 1) {
+      const c = a[k];
+      if (c === "i" || c === "y") flags.ignoraCaso = true;
+      if (c === "F") { flags.literal = true; posicaoF.push({ i, k, tipo: "curta" }); }
+      if (c === "E" || c === "G" || c === "P") flags.literal = false;
+      if (c === "f") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (-f): correcao nao inequivoca", correcao: null, flags };
+      if (CURTAS_COM_VALOR.has(c)) { consumiu = c; posValor = k; break; }
+    }
+    // OP-607, E ESTA E A LINHA DO DEFEITO. O valor de uma flag curta vem GRUDADO na mesma
+    // palavra (`-C1`, `-m2`, `-ePADRAO`) ou no argumento SEGUINTE (`-C 1`, `-e PADRAO`). So o
+    // segundo caso consome um argumento. Pular incondicionalmente fazia `-C1 -iF` engolir o
+    // `-iF` inteiro: a conjuncao que aborta nunca era lida, e a guarda respondia `seguro: true`
+    // para comando que aborta com status 1536 e stderr vazio. 5 grafias medidas.
+    const grudado = consumiu !== null && posValor < a.length - 1;
+    if (consumiu === "e") padroesE.push(grudado ? { i, k: posValor, curtaGrudada: true } : i + 1);
+    if (consumiu && !grudado) i += 1;
+  }
+
+  const aborta = flags.ignoraCaso && flags.literal;
+  // OP-730: nao inferir locale do shell a partir do ambiente deste auditor.
+  // Inspecionar somente padroes, nunca nomes de arquivos, e nao o modo literal.
+  const expressoes = padroesE.map((p) => typeof p === "number" ? args[p]
+    : p.curtaGrudada ? args[p.i].slice(p.k + 1)
+      : args[p.i].slice(args[p.i].indexOf("=") + 1));
+  if (!expressoes.length && soltos.length) expressoes.push(args[soltos[0]]);
+  const classeMultibyte = (texto) => {
+    let classe = false, escapado = false;
+    for (const ch of String(texto || "")) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\") { escapado = true; continue; }
+      if (ch === "[") classe = true;
+      else if (ch === "]") classe = false;
+      else if (classe && ch.codePointAt(0) > 127) return true;
+    }
+    return false;
+  };
+  if (!flags.literal && expressoes.some(classeMultibyte)) return {
+    seguro: false, aborta: false, depende_locale: true, flags, correcao: null,
+    motivo: "classe acentuada depende do locale (OP-730); em C pode perder grafias UTF-8. Use alternancia explicita e controles das grafias; o auditor nao verificou o locale de execucao.",
+  };
+  if (!aborta) return { seguro: true, aborta: false, motivo: "nao combina -i com -F", correcao: null, flags };
+
+  // quais argumentos sao PADRAO? `-e X` explicito vence; sem nenhum `-e`, o primeiro solto e.
+  const alvos = padroesE.filter((p) => typeof p === "number");
+  const grudados = padroesE.filter((p) => p && typeof p === "object" && p.curtaGrudada);
+  if (padroesE.some((p) => p && typeof p === "object" && p.embutido)) return { seguro: false, aborta: true, motivo: "padrao embutido em --regexp=: correcao nao implementada", correcao: null, flags };
+  if (!alvos.length && !grudados.length && soltos.length) alvos.push(soltos[0]);
+  if (!alvos.length && !grudados.length) return { seguro: false, aborta: true, motivo: "combina -i com -F e nenhum padrao foi identificado", correcao: null, flags };
+
+  const corrigido = args.slice();
+  // A troca `F` -> `E` preserva o comprimento da palavra, entao os indices `k` guardados em
+  // `grudados` continuam validos depois dela. A ordem entre os dois lacos importa.
+  for (const { i, k, tipo } of posicaoF) {
+    if (tipo === "longa") corrigido[i] = "--extended-regexp";
+    else corrigido[i] = `${corrigido[i].slice(0, k)}E${corrigido[i].slice(k + 1)}`;
+  }
+  for (const idx of alvos) if (corrigido[idx] !== undefined) corrigido[idx] = escaparRegex(corrigido[idx]);
+  // RC-T-150 achado 3: com `-ePADRAO` o padrao e o resto da PROPRIA palavra. Antes o escape
+  // caia no argumento seguinte — o nome do arquivo — e a correcao emitida saia
+  // `grep -iE -ePerron paper\.tex`, que executada como argv da `status=2, No such file or
+  // directory`. O padrao ficava sem escapar, e com `-eC++` deixava de ser busca literal.
+  for (const { i, k } of grudados) {
+    const palavra = corrigido[i];
+    if (palavra === undefined) continue;
+    corrigido[i] = `${palavra.slice(0, k + 1)}${escaparRegex(palavra.slice(k + 1))}`;
+  }
+  // So inserir depois de usar os indices originais dos padroes.
+  if (args[0] === "fgrep") corrigido.splice(0, 1, "grep", "-E");
+
+  return {
+    seguro: false, aborta: true, flags,
+    motivo: "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+    correcao: corrigido,
+  };
+}
+
+function escaparRegex(valor) { return String(valor).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+// ---------------------------------------------------- GUARDA 2: motor e deteccao de abort
+
+// `rg` NAO e um binario nesta maquina, e essa medicao muda o desenho. `which rg` nao acha;
+// `type rg` mostra uma FUNCAO DE SHELL injetada pelo harness do agente, que executa
+// `ARGV0=rg "$CLAUDE_CODE_EXECPATH"`; `spawnSync("rg")` de Node devolve ENOENT; `Get-Command rg`
+// falha em PowerShell. Logo `rg` responde so dentro do shell bash do agente.
+//
+// Uma ferramenta que dependa de `rg` sem rota de reserva troca um modo de falha silencioso por
+// outro. Por isso a resolucao e explicita, ordenada e DECLARADA no resultado: quem le sabe
+// qual motor respondeu. O ultimo degrau, o varredor em Node, nao depende de nada externo e por
+// isso e o unico que nao pode sumir.
+//
+// MEMOIZADA POR PROCESSO (RC-T-150 achado 6). A sonda de versao e um `spawnSync`, e ela rodava
+// a cada chamada de `buscar`: mediana de 41,1 ms de piso por chamada nesta maquina, contra
+// 0,0 ms com `--motor node`. O cache so vale quando o `env` e o do proprio processo — quem
+// passa um `env` proprio esta pedindo outra resolucao e recebe uma sonda de verdade.
+const CACHE_MOTOR = new Map();
+
+function resolverMotor(preferido = "auto", env = process.env) {
+  const memoizavel = env === process.env;
+  if (memoizavel && CACHE_MOTOR.has(preferido)) return CACHE_MOTOR.get(preferido);
+  const tentar = (nome, prog, args, extra) => {
+    const r = spawnSync(prog, args, { encoding: "utf8", windowsHide: true, timeout: 30000, ...extra });
+    return r.status === 0 && /ripgrep \d/.test(r.stdout || "") ? { nome, prog, extra: extra || {}, versao: (r.stdout || "").split("\n")[0] } : null;
+  };
+  const candidatos = [];
+  if (preferido === "auto" || preferido === "rg") {
+    candidatos.push(() => { const m = tentar("rg-binario", "rg", ["--version"]); return m && { ...m, porque: "`rg` resolveu direto no PATH: binario de verdade, a rota preferida" }; });
+    candidatos.push(() => {
+      const bin = env.CLAUDE_CODE_EXECPATH;
+      if (!bin || !fs.existsSync(bin)) return null;
+      const m = tentar("rg-harness", bin, ["--version"], { env: { ...env, ARGV0: "rg" } });
+      return m && { ...m, porque: "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar" };
+    });
+  }
+  if (preferido === "auto" || preferido === "node") {
+    candidatos.push(() => ({ nome: "node", prog: null, extra: {}, versao: `node ${process.version}`, porque: "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir" }));
+  }
+  for (const c of candidatos) {
+    let m = null; try { m = c(); } catch { m = null; }
+    if (m) { if (memoizavel) CACHE_MOTOR.set(preferido, m); return m; }
+  }
+  throw erro("SEM_MOTOR", `nenhum motor de busca disponivel para --motor ${preferido}`);
+}
+
+// Existe para o teste e para quem trocar o ambiente dentro do mesmo processo. Nao e caminho de
+// uso normal: sem isto, um cache de processo longo esconderia a queda da rota do harness.
+resolverMotor.limparCache = () => CACHE_MOTOR.clear();
+
+// O MESMO ABORT TEM TRES ASSINATURAS DIFERENTES, dependendo de quem lanca o processo, e uma
+// guarda que so conheca a primeira falha exatamente onde mais importa. Medido nesta maquina
+// sobre `grep -c -i -F Perron <arquivo de uma linha>`:
+//
+//   quem lanca            | status | signal | stderr    | como se reconhece
+//   ----------------------|--------|--------|-----------|-----------------------------------
+//   bash (shell do agente)|    134 | -      | "Aborted" | 128 + 6, a convencao POSIX
+//   spawnSync do Node     |   1536 | null   | VAZIO     | 6 << 8, a convencao MSYS/Cygwin
+//   sob pipe (`| head`)   |      0 | -      | "Aborted" | NAO SE RECONHECE — o defeito de OP-598
+//
+// A linha do meio e a pior das duas visiveis: `signal` volta `null`, o stderr fica VAZIO, e
+// `1536` nao parece nada em particular. Uma ferramenta em Node que traduza "status != 0" para
+// "nenhuma ocorrencia" — que e a convencao do proprio grep, onde exit 1 significa nao casou —
+// engole o abort sem deixar rastro. E por isso que `OP-598` propor "falha se o status nao for
+// 0" nao basta: o status precisa ser CLASSIFICADO, nao so comparado.
+//
+// A terceira linha nao aparece aqui porque nada nesta ferramenta roda sob pipe: o processo e
+// invocado direto e o status e lido do proprio processo.
+function sinalDe(status, signal) {
+  if (signal) return signal;
+  if (status === null || status === undefined) return null;
+  // MSYS/Cygwin: sinal fatal N vira exit code N << 8. Sinais vao ate 64.
+  if (status > 255 && status % 256 === 0 && status >> 8 <= 64) return status >> 8;
+  // POSIX via shell: 128 + N.
+  if (status > 128 && status <= 128 + 64) return status - 128;
+  return null;
+}
+
+// Traduz um resultado de `spawnSync` em erro ALTO quando o processo morreu. E o oposto exato do
+// que o shell faz sob pipe: aqui um processo que aborta NUNCA vira lista vazia.
+function conferirProcesso(r, descricao) {
+  if (r.error) throw erro("MOTOR_INDISPONIVEL", `${descricao}: ${r.error.code || r.error.message}`);
+  const sinal = sinalDe(r.status, r.signal);
+  if (sinal !== null) throw erro("BUSCA_ABORTOU", `${descricao}: processo morreu por sinal ${sinal === 6 || sinal === "SIGABRT" ? "SIGABRT (6)" : sinal} — status bruto ${r.status}, signal ${r.signal}, stderr ${JSON.stringify((r.stderr || "").slice(0, 120))}. Zero linhas aqui NAO significa ausencia: e o defeito de OP-598, e nesta forma nem o stderr acusa.`);
+  if (r.status !== 0 && r.status !== 1) throw erro("MOTOR_FALHOU", `${descricao}: status ${r.status}, sinal ${r.signal}, stderr: ${(r.stderr || "").slice(0, 400)}`);
+  return r.stdout || "";
+}
+
+// -------------------------------------------------------------------- os dois varredores
+
+// Windows limita a linha de comando de `CreateProcess` a 32767 caracteres, e o que sai dai e
+// `ENAMETOOLONG` — que `conferirProcesso` traduz em `MOTOR_INDISPONIVEL`, isto e, uma busca que
+// NAO ACONTECEU. Medido nesta maquina em 2026-09-05, ao promover a ferramenta: varrer
+// `research/oportunidades` sao 1231 arquivos e 117.482 caracteres de argv, e o corte esta em
+// 342 arquivos / 32.626 caracteres. Ou seja, o caso de uso mais obvio da ferramenta — varrer a
+// fila de oportunidades inteira — nao rodava. Por isso a varredura vai em LOTES, e o lote e
+// medido em CARACTERES e nao em numero de arquivos: caminho longo pesa mais que caminho curto.
+const LIMITE_ARGV = 30000;
+
+function lotesDeArquivos(relativos, custoFixo) {
+  const lotes = [];
+  let atual = [], custo = custoFixo;
+  for (const rel of relativos) {
+    const peso = rel.length + 1;
+    if (atual.length && custo + peso > LIMITE_ARGV) { lotes.push(atual); atual = []; custo = custoFixo; }
+    atual.push(rel); custo += peso;
+  }
+  if (atual.length) lotes.push(atual);
+  return lotes;
+}
+
+function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const args = ["--no-heading", "--with-filename", "--line-number", "--color", "never", "--sort", "path"];
+  if (fixo) args.push("--fixed-strings");
+  if (ignorarCaso) args.push("--ignore-case");
+  else args.push("--case-sensitive");
+  for (const t of termos) args.push("-e", t);
+  args.push("--");
+  const relativos = arquivos.map((a) => relativizar(a, projectRoot));
+  const lotes = lotesDeArquivos(relativos, args.join(" ").length + motor.prog.length + 1);
+  const hits = [], divergentes = [];
+  for (const lote of lotes) {
+    const r = spawnSync(motor.prog, [...args, ...lote], { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
+    const saida = conferirProcesso(r, `rg (${motor.nome})`);
+    for (const linha of saida.split(/\r?\n/)) {
+      const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
+      if (!m) continue;
+      const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
+      // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
+      // varredor Node. Sem isso a coluna `termo` seria um chute.
+      let casou = false;
+      for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
+      if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+    }
+  }
+  // GUARDA 4 (OP-606). Ate T-152 esta linha nao existia e a divergencia virava descarte mudo:
+  // 5 casos medidos em que o motor achava e a ferramenta publicava `total_hits: 0` COM
+  // `controle_positivo.passou: true`. O falso negativo saia com certificado, que e pior que o
+  // defeito de OP-598 que esta ferramenta existe para consertar.
+  if (divergentes.length) {
+    const primeiro = divergentes[0];
+    throw erro("MOTOR_DIVERGIU", `rg (${motor.nome}): o motor devolveu ${divergentes.length} linha(s) que nenhum dos ${termos.length} termo(s) re-casou com o matcher local. Descartar em silencio produziria ZERO ATESTADO E FALSO (OP-606), entao a busca falha alto. Primeira divergencia: ${primeiro.arquivo}:${primeiro.linha} — ${JSON.stringify(primeiro.trecho)}. Causas conhecidas: dobra de caixa Unicode que o motor faz e o JavaScript nao (${"µ"}/${"μ"}, ${"ς"}/${"σ"}, ${"ſ"}/s), ou sintaxe de regex que so o motor entende. Refaça com --motor node para obter a semantica do matcher local, ou reformule a consulta.`, { divergencias: divergentes.length, exemplos: divergentes.slice(0, 5) });
+  }
+  return { hits, divergentes: divergentes.length, lotes: lotes.length };
+}
+
+// Cache de compilacao: `casa` e chamada por linha x termo, e recompilar a mesma regex por
+// linha era desperdicio puro.
+//
+// A flag `u` vem PRIMEIRO, e o que ela compra esta MEDIDO — nao suposto. Sem `u`, `\p{...}`
+// nao e classe Unicode em JavaScript: `\p` vira a letra `p` literal. Testado sobre a linha
+// `a funcao μ(n) de Moebius e o a-b`:
+//
+//   padrao              | com `u`     | sem `u`
+//   --------------------|-------------|--------
+//   \p{Script=Greek}    | true        | false
+//   \p{L}\(n\)          | true        | false
+//   \p{Letter}          | true        | false
+//   \p{Greek}           | SyntaxError | false
+//   \pL\(n\)            | SyntaxError | false
+//   a\-b                | SyntaxError | true
+//
+// Ou seja: `u` faz funcionar a forma que o JavaScript SABE expressar, e a ultima linha e a
+// razao do `catch` — sob `u` o escape `\-` e erro de sintaxe, e sem o recuo o padrao antigo
+// pararia de compilar. As duas grafias de `rg` que o JavaScript nao tem (`\p{Greek}` e `\pL`)
+// continuam divergindo, e e isso que a guarda 4 transforma em `MOTOR_DIVERGIU` em vez de
+// zero atestado: 2 dos 5 casos de OP-606 sao exatamente essas duas.
+const CACHE_REGEX = new Map();
+
+function regexDe(termo, ignorarCaso) {
+  const chave = `${ignorarCaso ? "i" : ""} ${termo}`;
+  if (CACHE_REGEX.has(chave)) return CACHE_REGEX.get(chave);
+  const base = ignorarCaso ? "i" : "";
+  let re;
+  try { re = new RegExp(termo, `${base}u`); }
+  catch { re = new RegExp(termo, base); }
+  CACHE_REGEX.set(chave, re);
+  return re;
+}
+
+function casa(linha, termo, fixo, ignorarCaso) {
+  if (fixo) { const a = ignorarCaso ? linha.toLowerCase() : linha, b = ignorarCaso ? termo.toLowerCase() : termo; return a.includes(b); }
+  return regexDe(termo, ignorarCaso).test(linha);
+}
+
+function varrerComNode({ termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const hits = [], ignorados = [];
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) { ignorados.push(relativizar(arquivo, projectRoot)); continue; }
+    const rel = relativizar(arquivo, projectRoot);
+    for (const [i, linha] of texto.split(/\r?\n/).entries()) {
+      for (const termo of termos) if (casa(linha, termo, fixo, ignorarCaso)) hits.push({ termo, arquivo: rel, linha: i + 1, trecho: linha.trim() });
+    }
+  }
+  return { hits, ignorados, divergentes: 0, lotes: 1 };
+}
+
+// ------------------------------------------------------- GUARDA 3: zero exige atestado
+
+// Um zero so vale como AUSENCIA se estiver provado que o instrumento estava ligado e leu o
+// corpus. `portao-precedencia.js` ja exige isso no portao de precedencia (`--controle
+// TERMO::ARQUIVO`); aqui a exigencia vale para toda busca, porque OP-598 mostrou que o zero
+// mentiroso nao aparece so na etapa 0.
+//
+// Quando o chamador nao declara controle, um e DERIVADO do proprio corpus: a palavra mais
+// longa da primeira linha nao vazia do primeiro arquivo legivel. Se o motor nao reencontrar
+// essa palavra no arquivo de onde ela saiu, o zero e recusado.
+function derivarControle(arquivos, projectRoot) {
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) continue;
+    for (const linha of texto.split(/\r?\n/)) {
+      const palavras = linha.match(/[\p{L}\p{N}_]{4,}/gu);
+      if (!palavras?.length) continue;
+      const termo = palavras.sort((a, b) => b.length - a.length)[0];
+      return { termo, arquivo: relativizar(arquivo, projectRoot), derivado: true };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------------------ buscar
+
+function buscar({
+  termos, raizes = [], arquivos = [], fixo = true, ignorarCaso = false,
+  controle = null, maxHits = 2000, motor: motorPedido = "auto", projectRoot = PROJECT_ROOT,
+  permitirIlegiveis = false,
+}) {
+  const consultas = (termos || []).map(String).filter((t) => t.length);
+  if (!consultas.length) throw erro("SEM_TERMO", "ao menos um termo nao vazio e obrigatorio");
+  if (!raizes.length && !arquivos.length) throw erro("SEM_CORPUS", "declare --em (raiz) ou --arquivo (lista explicita, o modo usado pelo estagio semantico)");
+
+  const alvos = [
+    ...arquivosEm(raizes, projectRoot),
+    ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
+  ];
+  const corpus = [...new Set(alvos)].sort();
+  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+
+  const motor = resolverMotor(motorPedido);
+  const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
+
+  const varredura = motor.nome === "node"
+    ? varrerComNode({ termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot })
+    : varrerComRg(motor, { termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot });
+  const hits = varredura.hits;
+
+  hits.sort((a, b) => a.arquivo.localeCompare(b.arquivo) || a.linha - b.linha || a.termo.localeCompare(b.termo));
+
+  // ATESTADO DO ZERO. Nao roda quando ha hits: se o motor achou algo, ele estava ligado.
+  let atestado = null;
+  if (!hits.length) {
+    const c = controle || derivarControle(corpus, projectRoot);
+    if (!c) throw erro("CONTROLE_IMPOSSIVEL", "zero hits e nenhum controle positivo pode ser derivado (corpus sem linha legivel). Ausencia NAO estabelecida.");
+    const reteste = motor.nome === "node"
+      ? varrerComNode({ termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits
+      : varrerComRg(motor, { termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits;
+    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0, atesta_ausencia: false, escopo: "funcionamento do instrumento no controle; nao mede equivalencia entre matchers" };
+    if (!atestado.passou) throw erro("CONTROLE_FALHOU", `controle positivo '${c.termo}' nao reapareceu em ${c.arquivo} com o motor ${motor.nome}: o instrumento nao esta lendo o corpus, e o zero NAO vale como ausencia`);
+    if (ilegiveis.length && !permitirIlegiveis) throw erro("CORPUS_ILEGIVEL", `${ilegiveis.length} arquivo(s) nao decodificam como UTF-8 e nao foram lidos (${ilegiveis.slice(0, 3).join(", ")}). Zero sobre corpus parcialmente ilegivel nao e ausencia; passe permitirIlegiveis para assumir o limite por escrito.`);
+  }
+  if (hits.length > maxHits) throw erro("HITS_ACIMA_DO_TETO", `${hits.length} hits excedem o teto ${maxHits}: restrinja a consulta em vez de ler uma lista que ninguem confere`);
+
+  return {
+    motor: motor.nome, motor_versao: motor.versao, motor_porque: motor.porque,
+    semantica_matcher: motor.nome === "node"
+      ? (fixo ? "JavaScript includes; ignorarCaso usa toLowerCase" : "JavaScript RegExp; nao equivale a regex Unicode do ripgrep")
+      : "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+    paridade_bidirecional_aferida: false,
+    consultas, modo: fixo ? "literal" : "regex", ignorar_caso: Boolean(ignorarCaso),
+    raizes, arquivos_declarados: arquivos, arquivos_varridos: corpus.length,
+    arquivos_ilegiveis: ilegiveis,
+    // Quantas linhas o motor externo devolveu e o matcher local NAO confirmou. E sempre 0 num
+    // resultado devolvido, porque qualquer valor maior lanca `MOTOR_DIVERGIU` antes daqui; o
+    // campo existe para que o leitor veja que a conferencia ACONTECEU, em vez de supor.
+    linhas_divergentes: varredura.divergentes,
+    // Em quantas invocacoes do motor externo a varredura foi partida. Fica visivel porque uma
+    // varredura de 1231 arquivos que aparece como 1 lote so pode ter estourado o limite de
+    // linha de comando e devolvido erro — e o leitor tem de poder ver a diferenca.
+    lotes_do_motor: varredura.lotes,
+    hits, total_hits: hits.length,
+    controle_positivo: atestado,
+    conclusao: hits.length
+      ? `${hits.length} ocorrencia(s) para as consultas declaradas em ${corpus.length} arquivo(s)`
+      : `zero ocorrencias devolvidas pelo motor ${motor.nome} para estas consultas em ${corpus.length} arquivo(s). Controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo}: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor.`,
+  };
+}
+
+// -------------------------------------------------------------------------------- CLI
+
+function flags(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    const k = argv[i].slice(2), v = argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+    (out[k] ||= []).push(v);
+  }
+  return out;
+}
+
+const USO = `uso:
+  busca-literal.js buscar --termo T [--termo T] (--em CAMINHO | --arquivo CAMINHO)...
+                          [--regex] [--ignorar-caso] [--controle TERMO::ARQUIVO]
+                          [--motor auto|rg|node] [--max-hits N] [--permitir-ilegiveis]
+  busca-literal.js auditar --comando "grep -icF Perron arq.md"
+  busca-literal.js motor`;
+
+function main(argv = process.argv.slice(2)) {
+  const [comando, ...resto] = argv, o = flags(resto);
+  let saida;
+  if (comando === "buscar") {
+    const c = (o.controle || [])[0];
+    const at = c ? c.indexOf("::") : -1;
+    saida = buscar({
+      termos: o.termo || [], raizes: o.em || [], arquivos: o.arquivo || [],
+      fixo: !o.regex, ignorarCaso: Boolean(o["ignorar-caso"]),
+      controle: at > 0 ? { termo: c.slice(0, at), arquivo: c.slice(at + 2) } : null,
+      maxHits: Number((o["max-hits"] || [2000])[0]), motor: (o.motor || ["auto"])[0],
+      permitirIlegiveis: Boolean(o["permitir-ilegiveis"]),
+    });
+  } else if (comando === "auditar") {
+    const cmd = (o.comando || [])[0];
+    if (!cmd || cmd === "true") throw erro("SEM_COMANDO", "auditar exige --comando \"<linha de comando grep>\"");
+    saida = auditarGrep(cmd);
+    if (saida.correcao) saida.correcao_linha = saida.correcao.join(" ");
+  } else if (comando === "motor") {
+    // Copia antes de apagar: a resolucao e memoizada por processo desde T-152, e mutar o
+    // objeto devolvido corromperia o cache para a proxima chamada dentro do mesmo processo.
+    saida = { ...resolverMotor((o.motor || ["auto"])[0]) };
+    delete saida.extra;
+  } else throw erro("INVALID_ARGUMENT", USO);
+  process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+  // Exit 2 quando a auditoria reprova, para que um script que a chame possa parar sozinho.
+  if (comando === "auditar" && !saida.seguro) process.exitCode = 2;
+}
+
+if (require.main === module) {
+  try { main(); }
+  catch (e) { process.stderr.write(`[BUSCA_LITERAL:${e.code || "ERRO"}] ${e.message}\n`); process.exitCode = 2; }
+}
+
+module.exports = { auditarGrep, buscar, conferirProcesso, derivarControle, escaparRegex, partirLinha, resolverMotor, sinalDe, varrerComNode, varrerComRg, PROJECT_ROOT };
+
 ## research/ferramentas/extrair-declaracao-js.js
 
 // research-meta
@@ -2246,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2429,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -2447,8 +3070,28 @@ Decisao revisada + evento canonico unico. Detalhe em
 ## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
-qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
+
+**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
+derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
+§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
+papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
+o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
+`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
+catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
+**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
+qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
+fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
+como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
+`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
+em codigo, mas ainda nao passou por parecer de merito e conformidade.
+
+E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
+(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
+sucessores nem retirado deles.
+
+O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
@@ -2533,6 +3176,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
@@ -2541,8 +3186,10 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Nunca faz
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
-  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
+  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
+  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 
@@ -3049,727 +3696,6 @@ bundle truncado produz execução que parece completa e não é.
 
 `operacao.manifesto_contexto` válido, com o bundle congelado por digest, entregue ao
 `agente-cientifico`.
-
-## research/migracao/propriedade.md
-
----
-id: research.migracao.propriedade.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Manifesto Canonico de Propriedade
-
-**Autor intelectual:** Guilherme Farias Lima
-
-Esta tabela e a unica fonte operacional para a propriedade de entidades durante a
-migracao. Uma entidade so pode ocupar uma fase aprovada:
-`legado`, `preparada`, `validada` ou `migrada`. Nenhuma fase paralela transfere autoridade:
-projeção do legado e encerramento de consumidor são estados da infraestrutura, não da entidade.
-
-Nenhuma entidade foi pre-migrada. Linhas devem ser adicionadas apenas depois do
-inventario e da validacao de proveniencia previstos no plano de migracao.
-
-
-## Regravacao de 2026-08-12 — 45 hashes legados
-
-Os hashes de **45** linhas foram regravados a partir do conteudo que o repositorio
-de fato guarda. Decisao do dono, registrada em `OP-026`.
-
-**A causa:** ate 12/ago a arvore de trabalho nunca tinha sido reescrita por um checkout, e
-ainda continha um estado misto de fim de linha anterior ao versionamento. O merge para `main`
-reescreveu tudo e revelou que **os valores anteriores certificavam bytes que o git nunca
-armazenou**. Medido: dos 461 hashes, 416 batiam com o blob, 42 so em CRLF, 3 em forma alguma.
-
-Os **42** da primeira classe eram artefato de fim de linha e foram regravados sem ressalva.
-
-**Os 3 separados, que nao sao artefato de fim de linha:**
-
-- `SRC-BRAIN-ROADMAP` (linha 26) — mudou de verdade: 4 commits desde o baseline. Fase `legado`, onde o hash e marco de quando o snapshot foi tomado e nao invariante vivo — era o unico aviso que o preflight ja dava antes do merge.
-
-- `PSQ-DESCOBERTA-PISO-PI2-2026-05-15` (linha 160) — o valor anterior nao correspondia a NENHUMA forma do arquivo — testadas LF, CRLF, com e sem BOM, NFC, NFD, o destino preparado e o destino sem cabecalho. O arquivo so aparece no commit inicial e nunca mudou, logo o hash foi gravado errado na origem.
-
-- `SHD-SPOKE-BIT-ORIGINAL` (linha 265) — idem: nenhuma das 8 formas testadas bate, e o arquivo nunca mudou desde o commit inicial.
-
-O que isto **nao** conserta: um hash regravado certifica o conteudo de hoje, nao prova que o
-conteudo de maio era esse. Para os dois ultimos acima, a certificacao anterior era falsa desde
-o dia em que foi escrita, e regravar torna o registro verdadeiro daqui para a frente sem
-recuperar o que se perdeu.
-
-## O limite do baseline: nada anterior a 14/jul/2026 e recuperavel do git
-
-Medido (`OP-210`): o commit inicial do repositorio, `91101954` ("Commit inicial: baseline
-versionado do projeto primos"), e datado de **14/jul/2026** e a propria mensagem declara a
-causa — `.git` estava vazio/corrompido e `brain.db` a 0 bytes antes dele. `git log --follow`
-sobre qualquer arquivo de `legacy/labs_archive/` (hoje `fontes-legadas/labs/...`) para no
-maximo nesse commit: nao existe, e nao pode existir, historico de versao anterior a ele.
-
-Isso importa porque celulas do `REGISTRY.md` datam evidencia por dia (`14/mai`, `24/mai`) —
-datas **anteriores** ao baseline. Confirmado em `complexity_analysis.js` e
-`pattern_search.js` de `ramsey_paley_clique/src/` (evidencia citada por `C-076`, `C-078` e
-`C-081`, datada de 24/mai): o `git log --follow` dos dois para exatamente no commit inicial,
-sem edicao entre ele e hoje. **O repositorio nao pode provar nem refutar que o conteudo de
-24/mai era o mesmo que o do baseline** — a hipotese rival barata ("uma versao anterior media
-outra coisa e foi editada antes de 14/jul") nao e excluivel por nenhum artefato aqui.
-
-Quem datar um artefato de `legacy/`/`fontes-legadas/` a uma data anterior a 14/jul/2026 esta
-**inferindo a partir do texto do artefato e do proprio REGISTRY**, nao lendo historico de
-versao — o git nao tem o que mostrar antes daquele dia. Isso nao invalida a data citada; move
-a carga de prova para fora do controle de versao.
-
-| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
-|---|---|---|---|---|---|---|
-| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-25T00:00:00-03:00 |
-| SRC-BRAIN-STATE | obsidian | research/linhagens/src/SRC-BRAIN-STATE.md | preparada | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-25T00:00:00-03:00 |
-| SRC-BRAIN-RETRACTIONS | obsidian | research/linhagens/src/SRC-BRAIN-RETRACTIONS.md | preparada | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-25T00:00:00-03:00 |
-| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | fontes-legadas/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-25T00:00:00-03:00 |
-| CTB-ANALISE-CUN | obsidian | research/linhagens/ctb/CTB-analise-asintotica-cun.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/analise_asintotica_cun.md | 700b63095a8cd624f109fef9ff916632cef41b4a5fa4778a26903825b7ed16bf | 2026-08-10T00:00:00-03:00 |
-| CTB-RELATORIO-C035 | obsidian | research/linhagens/ctb/CTB-relatorio-r3-c035.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/crivo_tensorial_bridge_log_beta.md | 38b9cfd0ad0060cc9c3d97c42b333e31a94c166580501b9c0f90ae64b1404f36 | 2026-08-10T00:00:00-03:00 |
-| CTB-VERIFICACAO-CUN | obsidian | research/linhagens/ctb/CTB-verificacao-cun-assintotica.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md | 2bab6b2fd57fb3729768cb67ba09e16f2b408035d72bfe76451ff552a8e91e31 | 2026-08-10T00:00:00-03:00 |
-| CTB-N-001 | obsidian | research/linhagens/ctb/CTB-N-001.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/lab/notas/N-001-cun-enunciavel-omega-fiorilli-martin.md | 952ba265285144401a63e425b83eb360f5e65081e1d7eec765bcba6f8f28e994 | 2026-08-10T00:00:00-03:00 |
-| CTB-P-001 | obsidian | research/linhagens/ctb/CTB-P-001.md | validada | fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md | 14b803aaf28255e85147f8cddd84fe835c743b463929f69a5f9e8b64149f7364 | 2026-08-10T00:00:00-03:00 |
-| IPR-COMPILADO-LITERATURA | obsidian | research/linhagens/ipr/IPR-compilado-literatura.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/compilado_literatura.md | 646498084c282ef2597ae7e5d7a99c5230649ac7c6ffe3a139adba7c59c94213 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5-INDEXACAO-COMBINADIC-CLIQUES | obsidian | research/linhagens/ipr/IPR-h5-indexacao-combinadic-cliques.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md | 5af7c48bc3397569dd0fde5f665382a34765ad6515939e044a193b3ff83c9362 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5B-NULL-GRAU-PRESERVADO-BETA | obsidian | research/linhagens/ipr/IPR-h5b-null-grau-preservado-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md | 7593e6b015bacd2eacfb9fd5db0216afc5a8b5d404c7234e65909c43ca188535 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5C-PRESSAO-EXCLUSAO-COLAPSO-BETA | obsidian | research/linhagens/ipr/IPR-h5c-pressao-exclusao-colapso-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md | 4ad88922ee7e74512a6f709259bcc08809fb0589b5a9addb3adb898631ece884 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5D-DEFICIT-LIMITE-PONTUAL-BETA | obsidian | research/linhagens/ipr/IPR-h5d-deficit-limite-pontual-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md | 6077470120a83c46f0a48f2e2fbbd462ad444c890bed98b89e0702b316fae258 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5E-BETA-MODEL-CORE-BETA | obsidian | research/linhagens/ipr/IPR-h5e-beta-model-core-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md | 33d31d259d9a8ba462d6c0ff8443693f3724720fd62fd129d900145701444397 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5F-COLAPSO-GRAFONICO-BETA | obsidian | research/linhagens/ipr/IPR-h5f-colapso-grafonico-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md | a3baad6e80fd32a5f5dd5f29b1b972f5beb70c4186a62c3cdf3a0e7839a974d3 | 2026-08-10T00:00:00-03:00 |
-| IPR-H5G-PALEY-DISCRIMINANTE-BETA | obsidian | research/linhagens/ipr/IPR-h5g-paley-discriminante-beta.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md | 3cbb3cf47c8e214dd7f5bd858782972defe14eaeb18a3e56f7693a7f9692efe3 | 2026-08-10T00:00:00-03:00 |
-| IPR-LOG-PESQUISA | obsidian | research/linhagens/ipr/IPR-log-pesquisa.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/LOG_PESQUISA.md | 9ebdc33000b23c436d3ab69444a3506b20b2a361196d5800adf9aa74e0a6be1c | 2026-08-10T00:00:00-03:00 |
-| IPR-N-001 | obsidian | research/linhagens/ipr/IPR-N-001.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-001-k4-duas-familias-delta4.md | 877e228c9b549fea01593b11e799a19f1a98b8db9308cc51d3ebb5c1c2be599a | 2026-08-10T00:00:00-03:00 |
-| IPR-N-002 | obsidian | research/linhagens/ipr/IPR-N-002.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-002-controle-de-mistura-k5-e-segundo-null.md | 8dd2010e8db8332de0c8e09481e001ac5a2a5cdde49ff30a5b016d97864e2bca | 2026-08-10T00:00:00-03:00 |
-| IPR-N-003 | obsidian | research/linhagens/ipr/IPR-N-003.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md | 086ff9b75c6a0883022ceeedb279dc940a95eb2092b8117a33af7c01e48f8287 | 2026-08-10T00:00:00-03:00 |
-| IPR-N-004 | obsidian | research/linhagens/ipr/IPR-N-004.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-004-calibracao-do-zero-e-celula-do-D001-por-construcao.md | c22da698ca4b1fa70188b5119af6fa8061485159257e3721f22fa63481061ecb | 2026-08-10T00:00:00-03:00 |
-| IPR-N-005 | obsidian | research/linhagens/ipr/IPR-N-005.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-005-triagem-tcg-randomizar-aritmetica.md | be598e7032a3fb078b2cdb34f7a74cecdb93ac2d2fb327666fea00777b7df095 | 2026-08-10T00:00:00-03:00 |
-| IPR-N-006 | obsidian | research/linhagens/ipr/IPR-N-006.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-006-desconfundir-ensemble-F-degrau-M.md | 2504610546f038fcffae46c993160e6b3caf92218d9a62b713987b630ff471fd | 2026-08-10T00:00:00-03:00 |
-| IPR-N-007 | obsidian | research/linhagens/ipr/IPR-N-007.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-007-teto-de-literatura-do-denominador-arestas-proibidas.md | 8bca63653627c8243a943378cb13fbd34a1b6df90aa7940c9d20568d5d058c81 | 2026-08-10T00:00:00-03:00 |
-| IPR-N-008 | obsidian | research/linhagens/ipr/IPR-N-008.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md | fd8525b045791244b31ab578e69a0ba92927dcc49610b2e2d91a1f6c3a1787e0 | 2026-08-10T00:00:00-03:00 |
-| IPR-PP-001 | obsidian | research/linhagens/ipr/IPR-PP-001.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/PP-001-pre-parecer-esboco-ipr-p-002.md | 6c161c29e2701070c29d85ba401943395ca33bf0087d573283d99b449dedc838 | 2026-08-10T00:00:00-03:00 |
-| IPR-PRIMOS-RAMSEY-INEVITABILIDADE-ESTRUTURAL | obsidian | research/linhagens/ipr/IPR-primos-ramsey-inevitabilidade-estrutural.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/primos_ramsey_inevitabilidade_estrutural.md | 77ec4de11c9e2923945b059825f20d4d7fe4fa3a12bd5a3c4792dc81d2f79923 | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP02 | obsidian | research/linhagens/ipr/IPR-exp02.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md | 1589c77e0539947de05d799b0f5c115f89ba329e17cdb2ea9151c917dd8213ca | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP03 | obsidian | research/linhagens/ipr/IPR-exp03.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp03_euler_product_dk_resultado.md | c3b14c3976a606933464b6b924f98e9470a4d8819b3a0dfabeae76126e42a649 | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP04 | obsidian | research/linhagens/ipr/IPR-exp04.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md | efbe0b49d1f1de41ab6ef841f5556e76e4f622079d37ec5885544bd490ec636b | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP05 | obsidian | research/linhagens/ipr/IPR-exp05.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md | e45d1f0077398add2db46a6686c41c56f5067baff1a90a483ebcf0614e760fa9 | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP06 | obsidian | research/linhagens/ipr/IPR-exp06.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md | dc5145216f748780220ad8c18d218843c7fcf46e9850ffd2d06813568a1ca9e5 | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP06B | obsidian | research/linhagens/ipr/IPR-exp06b.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md | fc229ce0951a035ea7b285e79980be9f5bd67f1990530e50f8e09cef163f573f | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP07 | obsidian | research/linhagens/ipr/IPR-exp07.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md | 7790f03f257c6372bef8646087fa3427869dc51ac301c9afdc187935bd13f92c | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP08 | obsidian | research/linhagens/ipr/IPR-exp08.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md | b694f006fecf42b3b27c0a09e3802d49d1da02c94d5c8047eba91f89a94f6ef1 | 2026-08-10T00:00:00-03:00 |
-| IPR-EXP09 | obsidian | research/linhagens/ipr/IPR-exp09.md | validada | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md | bb7742ee458672c57b8dcb69bc95e40a7e6462fb15201ea65688489b01c06188 | 2026-08-10T00:00:00-03:00 |
-| MER-N-001 | obsidian | research/linhagens/mer/MER-N-001.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-001-residuo-segunda-ordem.md | 7ef129ee494cd966d09c98520b1286c1c564c8d83afb89f0db870d67bf0659d7 | 2026-08-10T00:00:00-03:00 |
-| MER-N-002 | obsidian | research/linhagens/mer/MER-N-002.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md | 4eb3a5e2949ed6c299032db5688bc60b712741f631a09a3a3a9791509c6bb912 | 2026-08-10T00:00:00-03:00 |
-| MER-P-001 | obsidian | research/linhagens/mer/MER-P-001.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md | 1eface13430b25edb9697b920ce99441b3eb91a266d51f0f88f3a5c7dc74a2b8 | 2026-08-10T00:00:00-03:00 |
-| MER-P-002 | obsidian | research/linhagens/mer/MER-P-002.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md | 4c5856b93018b2e2d19664ca69dab5c9d4ce00c60e2a465670ab854fe5d01bb3 | 2026-08-10T00:00:00-03:00 |
-| MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
-| MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
-| MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
-| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:16.612Z |
-| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.032Z |
-| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.167Z |
-| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.314Z |
-| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.459Z |
-| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.567Z |
-| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.711Z |
-| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.872Z |
-| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.000Z |
-| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.143Z |
-| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.297Z |
-| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.454Z |
-| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.606Z |
-| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.753Z |
-| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.861Z |
-| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.969Z |
-| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.107Z |
-| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.247Z |
-| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.369Z |
-| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.512Z |
-| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.650Z |
-| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.796Z |
-| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.914Z |
-| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.361Z |
-| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.517Z |
-| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.660Z |
-| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.873Z |
-| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.009Z |
-| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.138Z |
-| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.261Z |
-| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.357Z |
-| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.475Z |
-| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.588Z |
-| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.706Z |
-| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.833Z |
-| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.958Z |
-| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.062Z |
-| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.178Z |
-| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.311Z |
-| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.473Z |
-| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.628Z |
-| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.767Z |
-| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.906Z |
-| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.051Z |
-| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.188Z |
-| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.317Z |
-| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.430Z |
-| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.160Z |
-| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.407Z |
-| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.592Z |
-| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.768Z |
-| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.892Z |
-| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.041Z |
-| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.174Z |
-| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.310Z |
-| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.450Z |
-| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.590Z |
-| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.737Z |
-| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.879Z |
-| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.025Z |
-| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.163Z |
-| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.328Z |
-| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.457Z |
-| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.597Z |
-| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.742Z |
-| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.897Z |
-| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.042Z |
-| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.187Z |
-| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.331Z |
-| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.476Z |
-| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.112Z |
-| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.241Z |
-| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.382Z |
-| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.544Z |
-| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.689Z |
-| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.818Z |
-| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.965Z |
-| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.115Z |
-| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.254Z |
-| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.386Z |
-| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.495Z |
-| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.648Z |
-| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.782Z |
-| PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
-| PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
-| PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/17_fatos.md | 3cc43c39321e417d3d94fb01d348676ec84fcc81dfd5b57b8be636c481eca3c1 | 2026-08-11T00:00:00-03:00 |
-| PSQ-PONTE-MAT-CS-README | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-readme.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/README.md | ef6376cadaa0bdd5dcb65dc4fcbef9b67cc2b8f08b2b07ec36bc54e9a9021dac | 2026-08-11T00:00:00-03:00 |
-| PSQ-PONTE-MAT-CS-RESUMO | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-resumo.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/RESUMO.md | 4a2d10944d349863e4cb3f7dba7b59c83f7dd28660738123b6861b68c18c02a1 | 2026-08-11T00:00:00-03:00 |
-| PSQ-PONTE-MAT-CS-CONEXAO-CRAMER-CRT | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md | 8ebe4f4746f60f0f7f2a616a5da42230f9b20804c3f57675f5889b9db0db4282 | 2026-08-11T00:00:00-03:00 |
-| PSQ-CONSERVACAO-JULIA-PRIMORIAL | obsidian | research/linhagens/psq/PSQ-conservacao-julia-primorial.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md | 0b366d23767811606bd93edebda7ef88c8f6351cac22f8cef498bd0c77a0ffeb | 2026-08-11T00:00:00-03:00 |
-| PSQ-JULIA-SQUAREFREE | obsidian | research/linhagens/psq/PSQ-julia-squarefree.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/julia_squarefree.md | 7c2813ea0ba367ec951e9c405b961e3d6343eaf803e1757018d2b1c23d952a74 | 2026-08-11T00:00:00-03:00 |
-| PSQ-MEDIDA-ZERO | obsidian | research/linhagens/psq/PSQ-medida-zero.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md | 2339e90cff6360780b73e1ede4e9e2a64fda90f2f757b8f450c9bd08818123f2 | 2026-08-11T00:00:00-03:00 |
-| PSQ-ANALISE-GAP-CIRCULARIDADE-COMPLETA-2026-05-15 | obsidian | research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/analise_gap_circularidade_completa_2026-05-15.md | 426a044999905f21ae9d65dc823383e82a7ea089984fcd3f01e057eefe6a6407 | 2026-08-11T00:00:00-03:00 |
-| PSQ-DESCOBERTA-PISO-PI2-2026-05-15 | obsidian | research/linhagens/psq/PSQ-descoberta-piso-pi2-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/descoberta_piso_pi2_2026-05-15.md | 358a5d28e6a7a3fe9906b171e837ab92b697e9e43fdf0474deadf3487df8bf99 | 2026-08-11T00:00:00-03:00 |
-| PSQ-PROVA-CONSERVACAO-UNINORM | obsidian | research/linhagens/psq/PSQ-prova-conservacao-uninorm.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/prova_conservacao_uninorm.md | 11e0158e6c02123b6661b73fece82dec9af4465971604213505fdf9af89d149b | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-CRUZAMENTO | obsidian | research/linhagens/psq/PSQ-resultado-cruzamento.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_cruzamento.md | 05aa7b851b0d132917812a6bbb0d5b4acee4d1fc0a1ea187701d3f266c7b77a5 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-FASE1-DECOMPOSICAO | obsidian | research/linhagens/psq/PSQ-resultado-fase1-decomposicao.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_fase1_decomposicao.md | aae0cdd9d7978084d3a856b79e984f37b2a1a35ea16a4cf849ed07545d719d39 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-FASE3-BOUND | obsidian | research/linhagens/psq/PSQ-resultado-fase3-bound.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_fase3_bound.md | 658e275d34b8d40960a09bc722834921f43e85baafbf203f6dd946b7c5247417 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-FIT-ASSINTOTICO | obsidian | research/linhagens/psq/PSQ-resultado-fit-assintotico.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_fit_assintotico.md | 4ae2b5b07f96929ff1975a74b6590ba4c42e1d8dd422523442a49d8fc93ae0ee | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-FRENTE-C-EXPLICITA | obsidian | research/linhagens/psq/PSQ-resultado-frente-c-explicita.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_frente_c_explicita.md | 8c6a2c35479e1aaa15d9413c1e74f9e92e575d971c3f563fd7e3711dcabaa12d | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-PERSPECTIVAS-NOVAS | obsidian | research/linhagens/psq/PSQ-resultado-perspectivas-novas.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md | 42ecf404faaba074d48c1a5fb8388aa7df4f28beecfaf22d70cba9be097e7725 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-PNT-FITA | obsidian | research/linhagens/psq/PSQ-resultado-pnt-fita.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_pnt_fita.md | ef06339f5449b90ac1f1b02fdeaa24348e24db98286f649974c41a37dda28953 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-PONTE | obsidian | research/linhagens/psq/PSQ-resultado-ponte.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_ponte.md | 782853eed8cab5ee9f040d838d40c54f3f9a81b3ca2d5356d8ab4081795668f3 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-RODA-VS-CORRELACAO | obsidian | research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_roda_vs_correlacao.md | 6030453fe9c69a2c3de0b419fb93b2b6d455e0f838865dea5fa212fc07a61f26 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SONDA-RH | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh.md | ee0fbe5d9744f850748f2220230bd2c3cf908bc643336619e8b01d7c3008c3a6 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SONDA-RH-1E11 | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e11.md | a5f638a553bc630713d738e244cbece40e6626b16fcd81444466066cec252a5c | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SONDA-RH-1E18 | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md | 4f6282fa24baa00cf7b1337f747b6f9457cb78dfcab09fc939b807049076d2d6 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SONDA-RH-JANELA | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-janela.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_janela.md | 746576c1e5c903b69f48807260641a35d5456a909b448ab1e3afc6204f3364a7 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SONDA-RH-STREAM | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-stream.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_stream.md | e952180cbc40eef61e7151d189db45d8422b702158474dc641e6a153fa7ea9f3 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SONDA-RH-ULTRA | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md | e0c3e7723d381056c2747b8fd4780e7381067cf456b9fbcd7ea3afa8583130eb | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-VALIDADOR-MASSIVO | obsidian | research/linhagens/psq/PSQ-resultado-validador-massivo.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_validador_massivo.md | 5d543f7d5b985e19ff83b01cce7a66ae80701c15719fe3f395d9c827b63eb3d8 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-VARIANCIA-CRT-GAP-2026-05-15 | obsidian | research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_variancia_crt_gap_2026-05-15.md | 67d44812fce7f24696e8a003be16ee8e85fa17dcfb64f0921e936132cc11aca3 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-ZQ4-MERTENS | obsidian | research/linhagens/psq/PSQ-resultado-zq4-mertens.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_zq4_mertens.md | 7e73915006a8738b4c1a29d243633b341fdb75fc37d3927a5785a194728215ca | 2026-08-11T00:00:00-03:00 |
-| PSQ-REVISAO-COMPLETA | obsidian | research/linhagens/psq/PSQ-revisao-completa.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/revisao_completa.md | bb822e0a540fce3283736cff7e21424b62407e3c50ca1378aefb7b4ebdf3f834 | 2026-08-11T00:00:00-03:00 |
-| PSQ-ROADMAP-RH | obsidian | research/linhagens/psq/PSQ-roadmap-rh.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/roadmap_rh.md | 386b6655ab416f2c116cc7e9d7e25f263c84ca309001c8b64eded316768e8cd9 | 2026-08-11T00:00:00-03:00 |
-| PSQ-FITA-BINARIA-OBJETO-FUNDAMENTAL-V1 | obsidian | research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md | validada | fontes-legadas/brain/pesquisas/ponte_mat_cs/teoria/fita_binaria_objeto_fundamental_v1.md | 6a6ad3184aab0acc3c70dd353c0c63a8247bf497f602233b657a56ecd81b01e2 | 2026-08-11T00:00:00-03:00 |
-| PSQ-COMPILADO-DESCOBERTAS | obsidian | research/linhagens/psq/PSQ-compilado-descobertas.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/COMPILADO_DESCOBERTAS.md | 642c80fedc9b7af5e436340db6019b832f4ba739f145d5263e0e7c689d3ac841 | 2026-08-11T00:00:00-03:00 |
-| PSQ-CONSOLIDADO-FASE7-SCHOOF | obsidian | research/linhagens/psq/PSQ-consolidado-fase7-schoof.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/CONSOLIDADO_FASE7_SCHOOF.md | 55ca0a202e68e01a4f39b4919e58fced50ce7677a7782caa13df881745060767 | 2026-08-11T00:00:00-03:00 |
-| PSQ-PREPRINT-SCHOOF-M2 | obsidian | research/linhagens/psq/PSQ-preprint-schoof-m2.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md | 1cb0139d06fa6aad65565262851fd03428db5a42f83925e00e4cd4b072a69bb6 | 2026-08-11T00:00:00-03:00 |
-| PSQ-R3-MOTOR-CM-E-ZEROS-SECP256K1 | obsidian | research/linhagens/psq/PSQ-r3-motor-cm-e-zeros-secp256k1.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_MOTOR_CM_E_ZEROS_SECP256K1.md | 28bdb24b8435de08052dbe91b9da9da18589f2439653a67b536edb8ba2ba2a49 | 2026-08-11T00:00:00-03:00 |
-| PSQ-R3-REVIEW | obsidian | research/linhagens/psq/PSQ-r3-review.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_REVIEW.md | 47ccf9ec23eb8a44a5a645fcd065a711d44ef910cc74028c1306a754dcbb48e6 | 2026-08-11T00:00:00-03:00 |
-| PSQ-R3-ZEROS-LE-12528A1 | obsidian | research/linhagens/psq/PSQ-r3-zeros-le-12528a1.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md | fe29a7802258657a77ac93662557b84a3096d041e646c4bb4e9fa0b917e62d35 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADOS | obsidian | research/linhagens/psq/PSQ-resultados.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/RESULTADOS.md | faeb7f914b21deb82d0286245ff5ca43770c58d4e1761660a2c447b7a0665a4a | 2026-08-11T00:00:00-03:00 |
-| PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO | obsidian | research/linhagens/psq/PSQ-primos-curva-eliptica-resumo.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/RESUMO.md | 6fef54fa1efe7ceb9daa8eb19f396152a72f2ba6819d166b3d76308fc3a4fa88 | 2026-08-11T00:00:00-03:00 |
-| PSQ-SINTESE-E-PROXIMOS-PASSOS | obsidian | research/linhagens/psq/PSQ-sintese-e-proximos-passos.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/SINTESE_E_PROXIMOS_PASSOS.md | 84c2fd9e2e2cd0a40cd9969a63ae3ca06b84d446d1b728f1ec3609e39a0efc36 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADOS-M2-EC-2026-05-14 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md | 3bcd27e773f61a61513d76a78b0ad639e151c5a6ae16daa219c0739edc8fd9c8 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADOS-M2-EC-2026-05-16 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md | 26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADOS-M2-EC-LOGDETREND-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md | d0eaecbc0d3ef217b76c504c9edc4b7449298f9b0f2440013981a95a9eb2e3d3 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADOS-M2-EC-LOGDETREND-V2-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-v2-2026-05-17.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md | a05e0051a470d48a2ed6c5e44b0b6802a0500fad8fe10caa23a03d6fe16eda1a | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADOS-NP-CM-TRANSITION-2026-05-15 | obsidian | research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md | 39a031f72f649c7a8d992218ab21f67f3b10d08b077c78e4b2bb58a78f553390 | 2026-08-11T00:00:00-03:00 |
-| PSQ-ZEROS-LE-HIPOTESE | obsidian | research/linhagens/psq/PSQ-zeros-le-hipotese.md | validada | fontes-legadas/brain/pesquisas/primos_curva_eliptica/zeros_LE_hipotese.md | 3cc961fec1f8b28d1fa5a10b15bbdce0fa2c7ff5b715f30b5bf30beee4cfed0d | 2026-08-11T00:00:00-03:00 |
-| PSQ-18-COBERTURA-MODULAR | obsidian | research/linhagens/psq/PSQ-18-cobertura-modular.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/18_cobertura_modular.md | 80ee209d50a9df540e050a7b7db25ce1cd109ca07521571a2d19a9c75d5bc6fb | 2026-08-11T00:00:00-03:00 |
-| PSQ-BACIAS-COMPOSTAS-INDUZIDAS-POR-CRT | obsidian | research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md | 23e2fc7e02fe2197d5d0a0109b5dbdb03339aa484dee23129947206b666b2336 | 2026-08-11T00:00:00-03:00 |
-| PSQ-PRIMOS-GAPS-RESUMO | obsidian | research/linhagens/psq/PSQ-primos-gaps-resumo.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md | 587bb66fe93ba780fc6ebce3ac48f44487867f49763a99bd43c983136a1bf53e | 2026-08-11T00:00:00-03:00 |
-| PSQ-PRIMOS-GAPS-CONEXAO-CRAMER-CRT | obsidian | research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md | validada | fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md | bf77b9593619e4d02683a5f8087c19b088bd7c5ec867b668b008cbc916d48afd | 2026-08-11T00:00:00-03:00 |
-| PSQ-LOG-PESQUISA | obsidian | research/linhagens/psq/PSQ-log-pesquisa.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md | f762d212eb0ad8cb1f6f069b15504d364b52a4736e28f530af2ffee48fc30e37 | 2026-08-11T00:00:00-03:00 |
-| PSQ-TEORIA-RH-RESUMO | obsidian | research/linhagens/psq/PSQ-teoria-rh-resumo.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md | 4254576d7225857d0f4533ef8e403c8680cf88cf91632bfd76dc89a842cbb7f5 | 2026-08-11T00:00:00-03:00 |
-| PSQ-APLICACOES-ELEVACAO-FRACCIONAL | obsidian | research/linhagens/psq/PSQ-aplicacoes-elevacao-fraccional.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/aplicacoes_elevacao_fraccional.md | 7bb15f1ea6b18d5c57bfa64db36e84fd7ebf29e0cc22194a0a05ca452a35d498 | 2026-08-11T00:00:00-03:00 |
-| PSQ-ARTIGO-FINAL-PRIMORIAL-DILATION | obsidian | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md | c56f85112d0464ff9459ad18da35da5118e254485bbc476cae33a44b0bc7bbc9 | 2026-08-11T00:00:00-03:00 |
-| PSQ-COMPILADO-RESULTADOS-TEORIA-RH-2026-05-15 | obsidian | research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md | c13bf897bd0dacb0c77fc7b7ba13489cc64cdb9bbb50554a39263ce46ed2f5ca | 2026-08-11T00:00:00-03:00 |
-| PSQ-CONEXAO-ZETA2-ELEVACAO | obsidian | research/linhagens/psq/PSQ-conexao-zeta2-elevacao.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/conexao_zeta2_elevacao.md | 1c6133afd363e55ba8bc2f92cb9d932e1ae11832cca938a46353f3f4745a91a9 | 2026-08-11T00:00:00-03:00 |
-| PSQ-ELEVACAO-FRACCIONAL-SELBERG | obsidian | research/linhagens/psq/PSQ-elevacao-fraccional-selberg.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/elevacao_fraccional_selberg.md | f6f67def82fd64475ab00222fe6972096b6442b19bdd6418cff9aa8edbc83e35 | 2026-08-11T00:00:00-03:00 |
-| PSQ-PROVA-CK-OK | obsidian | research/linhagens/psq/PSQ-prova-ck-ok.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md | d483311883ff8517e5be98e1f53c81362b6fdb208e82263e5f26568cf3df6bff | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-C-K-SERIE | obsidian | research/linhagens/psq/PSQ-rh-c-k-serie.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_C_k_serie.md | e0b649aca83dd8d091864584680bd31e310d63dfef9509eac8e9ce10f97254cf | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-CONSTANTE-DEBRUIJN-NEWMAN | obsidian | research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md | 0054ac8bb0198b50c76d306732f6304ab1e0b65a427b4f1265012e3582fd71be | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-ELEVACAO-FRACCIONAL-FASES | obsidian | research/linhagens/psq/PSQ-rh-elevacao-fraccional-fases.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_elevacao_fraccional_fases.md | 40584140b5c3327e3f1f0ab3c87b6de192888407ada8f3989d787cbbb458b506 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-LARGE-SIEVE-TENSORIAL | obsidian | research/linhagens/psq/PSQ-rh-large-sieve-tensorial.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_large_sieve_tensorial.md | 7f70c7c58c4410e179196c93a05639a9ea8c66ae2063b3c9e744e4b6a0f35f87 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-PONTO-CRITICO-FORMAL | obsidian | research/linhagens/psq/PSQ-rh-ponto-critico-formal.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_ponto_critico_formal.md | 1e2162414dbab540d1fd980880699afeb9d972ea1ff52b193a902e612ce3ec5f | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-QUANTUM-PRIMORIAL-CIRCUIT | obsidian | research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md | a2f6137033455adcff0be3fbb76979e3fcd09df97f4790e895ed332c0084c492 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-TERMOMETRO-ESPECTRAL | obsidian | research/linhagens/psq/PSQ-rh-termometro-espectral.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md | 09fc51ac24d54c458622c67b5379a637d38fa45a3d43f90462575ffa428ee823 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-TRACE-SELBERG-OPERADOR | obsidian | research/linhagens/psq/PSQ-rh-trace-selberg-operador.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_trace_selberg_operador.md | cba590684803091a3f9b3a333b136481a715d5ad478f6fe7c29aa030fb3daf75 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RH-VALORES-SUPERIORES-ZETA | obsidian | research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md | 3925b20f788ab29e5bff975fc3e28b5a97868f8fd9eb40d4e803f081d5593aa4 | 2026-08-11T00:00:00-03:00 |
-| PSQ-SPRINT1-RESULTADOS-VERIFICACAO | obsidian | research/linhagens/psq/PSQ-sprint1-resultados-verificacao.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/sprint1_resultados_verificacao.md | 657f54fde6dc91e7a6e4391b8999accf5add239e44bf191d4b001d8e921d8585 | 2026-08-11T00:00:00-03:00 |
-| PSQ-TEORIA-FORTE-ELEVACAO-FRACCIONAL | obsidian | research/linhagens/psq/PSQ-teoria-forte-elevacao-fraccional.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/teoria_forte_elevacao_fraccional.md | f8ce18a66b3ca10c20d9b6cf4eae98e3904a77ecec9626e20b46e739999c59d5 | 2026-08-11T00:00:00-03:00 |
-| PSQ-UNIFORMIDADE-ELLIOTT-HALBERSTAM | obsidian | research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md | validada | fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md | 7a987a0eb5429886a7072563f822a0a2b4f29ba0ccc7213ead75fd0be680276e | 2026-08-11T00:00:00-03:00 |
-| PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-README | obsidian | research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-readme.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/README.md | a5eafb0f1509a3b22996a81b9d36c3c4fd1620be7c6e5083250ff5d4247dd3a6 | 2026-08-11T00:00:00-03:00 |
-| PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-RESUMO | obsidian | research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-resumo.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/RESUMO.md | a8ddd85e8a7f0a1a279a23fb5f7f95f15c2336f2ee4000d99aa3f33666f06dcb | 2026-08-11T00:00:00-03:00 |
-| PSQ-PROVA-QUARTO-MOMENTO-2026-05-14 | obsidian | research/linhagens/psq/PSQ-prova-quarto-momento-2026-05-14.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md | 1810d46bed122b53fb5d481234eba3989aa1d8800eeb51f2410a1d2dd181ca15 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-4-CAMINHOS-PROVA-CK | obsidian | research/linhagens/psq/PSQ-resultado-4-caminhos-prova-ck.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md | 4f7a5f6c59936ddb9d96ad2b93796ec6392da1ffbd9e239d155f9c62e4207d19 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-CLT-GAUSSIANIDADE | obsidian | research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md | 93ca24a73059840c6917f8ed39c6e94740b8c46fb4124ad84ece42b885258824 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-CAMINHO-HIBRIDO | obsidian | research/linhagens/psq/PSQ-resultado-caminho-hibrido.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md | 583fd9c169a130fe3de200cb37c2ba745a160623c4a02bad474dca18548f800f | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-CANCELAMENTO-FULL-DFT | obsidian | research/linhagens/psq/PSQ-resultado-cancelamento-full-dft.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md | 0654439eaf15fc610ccdeb377786091730fbc0b00a556e3926eda7fbd0d60b2a | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-CK-K11-ESTABILIDADE | obsidian | research/linhagens/psq/PSQ-resultado-ck-k11-estabilidade.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md | 3ae0f925b268a3fe93f260419198b1ec78c91666157fdf91126c6eb658180590 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-CONEXAO-TEORIA | obsidian | research/linhagens/psq/PSQ-resultado-conexao-teoria.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md | f357ee20c5e4ef92ecabf01db9b982c328f188fe0d10c6b7d3b769e588b2658c | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-DISTRIBUICAO-EXPONENCIAL | obsidian | research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md | e8a370654b9bfd0680914a65035998fe9b37d6bb77704f0a0e63df77169515e3 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-INTERFERENCIA-DESTRUTIVA | obsidian | research/linhagens/psq/PSQ-resultado-interferencia-destrutiva.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md | 1aa991db173b6cae1d6ec7e2a054d8c28ed8a752c477f9e675d92151a9504ef8 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-LARGE-SIEVE-GRANVILLE | obsidian | research/linhagens/psq/PSQ-resultado-large-sieve-granville.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md | 58b6944b3e2c543b0855587f9312685db8ba971d1cb0097348a799952d239099 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-PROVA-RHO-NEGATIVO | obsidian | research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md | a24398c441f8e8faa4b482345659b3a6df7fad276fb828101b5ae9c1af389b64 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-QUARTO-MOMENTO-CLT | obsidian | research/linhagens/psq/PSQ-resultado-quarto-momento-clt.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md | fffd6ff921420ceb4b426764951e1459f46578afdc1fef0f1b28e42d1784db17 | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-SOMAS-CARACTERES-CK | obsidian | research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md | 326079aa41853806a366173af669594cd037224bf3c2ae0aa0cdebdedcd63cdf | 2026-08-11T00:00:00-03:00 |
-| PSQ-RESULTADO-VAUGHAN-DECOMP | obsidian | research/linhagens/psq/PSQ-resultado-vaughan-decomp.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md | 5b2273aba1fd8c4a67930295c938fcf79dd1b3746244f4e9b2e1d0e9b0cc899c | 2026-08-11T00:00:00-03:00 |
-| PSQ-PROVA-RHO-NEGATIVO | obsidian | research/linhagens/psq/PSQ-prova-rho-negativo.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/prova_rho_negativo.md | e1f572d86d64817219b46863f688c84cace6d1d94905609af04fffb89fd87472 | 2026-08-11T00:00:00-03:00 |
-| PSQ-TEOREMA-CANCELAMENTO-CRUZADO | obsidian | research/linhagens/psq/PSQ-teorema-cancelamento-cruzado.md | validada | fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/teorema_cancelamento_cruzado.md | f3622c8203ce9935593ff2c68ab5a3b0ef3c1f0a40cf1f6a6f77bbf994929c09 | 2026-08-11T00:00:00-03:00 |
-| SHD-ORGANIZACAO-TEORIAS-V2 | obsidian | research/linhagens/shd/SHD-organizacao-teorias-v2.md | validada | fontes-legadas/brain/shared/teorias/organizacao_teorias_v2.md | ecbe84677406e64b4d5d59c2648aa484eab16b24a422b108f4050cd2f9c34c34 | 2026-08-11T00:00:00-03:00 |
-| SHD-RESUMO | obsidian | research/linhagens/shd/SHD-resumo.md | validada | fontes-legadas/brain/shared/teorias/RESUMO.md | ea6afe1273c7e44dc98b5dd47ed2b31c0863239549794d90a80956a08812e02a | 2026-08-11T00:00:00-03:00 |
-| SHD-CONTRIBUICOES-ORIGINAIS-V1 | obsidian | research/linhagens/shd/SHD-contribuicoes-originais-v1.md | validada | fontes-legadas/brain/shared/teorias/contribuicoes_originais_v1.md | fefd8dadbd8ac7ced3a32ada2dbad07cb392ce8606b57418dd9d9cae6255c0ab | 2026-08-11T00:00:00-03:00 |
-| SHD-COMPILACAO-TODOS-ACHADOS | obsidian | research/linhagens/shd/SHD-compilacao-todos-achados.md | validada | fontes-legadas/brain/shared/teorias/compilacao_todos_achados.md | ae138d760e089090180d6b6ae54042b1556ed6f5f06569511065c2e2245720f1 | 2026-08-11T00:00:00-03:00 |
-| SHD-ALGORITMO-GERACAO-LINEAR-PRIMOS | obsidian | research/linhagens/shd/SHD-algoritmo-geracao-linear-primos.md | validada | fontes-legadas/brain/shared/teorias/algoritmo_geracao_linear_primos.md | 40e3e43188ca6d98c129f4ec97b40a3722195d30c73c36c8167e3b377d1d9503 | 2026-08-11T00:00:00-03:00 |
-| SHD-ALGORITMO-SEM-DIVISAO | obsidian | research/linhagens/shd/SHD-algoritmo-sem-divisao.md | validada | fontes-legadas/brain/shared/teorias/algoritmo_sem_divisao.md | 5c794a6a88ef326457388c17cbb15883b3cca73db57ada4d2733c319d7009029 | 2026-08-11T00:00:00-03:00 |
-| SHD-ARVORE-GENEALOGICA-11 | obsidian | research/linhagens/shd/SHD-arvore-genealogica-11.md | validada | fontes-legadas/brain/shared/teorias/arvore_genealogica_11.md | 18f0904501ded07c8a2e3231d3649297d6fe169a3c57880d3885fe8f61cac029 | 2026-08-11T00:00:00-03:00 |
-| SHD-BINOMIO-PRIMORIAL | obsidian | research/linhagens/shd/SHD-binomio-primorial.md | validada | fontes-legadas/brain/shared/teorias/binomio_primorial.md | 01ddf55b838d9068686b0da6b9b2199fce90e3bd8965c8178a847490e30df9a5 | 2026-08-11T00:00:00-03:00 |
-| SHD-DOMINIOS-PRIMORIAIS-V2 | obsidian | research/linhagens/shd/SHD-dominios-primoriais-v2.md | validada | fontes-legadas/brain/shared/teorias/dominios_primoriais_v2.md | 5fa7c076068f29a81667a35efba11144edeb14dd8739a7b828729769c3e9d10e | 2026-08-11T00:00:00-03:00 |
-| SHD-DNA-PRIMORIAL-TABELA4-V2 | obsidian | research/linhagens/shd/SHD-dna-primorial-tabela4-v2.md | validada | fontes-legadas/brain/shared/teorias/dna_primorial_tabela4_v2.md | c5bde4a0ab60a6229d92229740beb4e089209fb228f28aac77cae7b049236931 | 2026-08-11T00:00:00-03:00 |
-| SHD-SERIE-GEOMETRICA-PRIMORIAL-V3 | obsidian | research/linhagens/shd/SHD-serie-geometrica-primorial-v3.md | validada | fontes-legadas/brain/shared/teorias/serie_geometrica_primorial_v3.md | 1778b94a2c91630f4e776b2c5f6d12f63099af0737bb9242f7af4ad5a9bceaf5 | 2026-08-11T00:00:00-03:00 |
-| SHD-FITA-BINARIA-OBJETO-FUNDAMENTAL-V1 | obsidian | research/linhagens/shd/SHD-fita-binaria-objeto-fundamental-v1.md | validada | fontes-legadas/brain/shared/teorias/fita_binaria_objeto_fundamental_v1.md | 6a6ad3184aab0acc3c70dd353c0c63a8247bf497f602233b657a56ecd81b01e2 | 2026-08-11T00:00:00-03:00 |
-| SHD-DUALIDADE-INTEIROS-PRIMOS | obsidian | research/linhagens/shd/SHD-dualidade-inteiros-primos.md | validada | fontes-legadas/brain/shared/teorias/dualidade_inteiros_primos.md | 714ade3537e17f9b44f0301e0b1fa1d66acdeb7db45e98c032e9c9ed6c1cbfbe | 2026-08-11T00:00:00-03:00 |
-| SHD-DUAS-FORCAS-PADRAO-N | obsidian | research/linhagens/shd/SHD-duas-forcas-padrao-n.md | validada | fontes-legadas/brain/shared/teorias/duas_forcas_padrao_N.md | 9c68134c125b3ed2cbcc9292e14dee284fd23a0600a86002475b28ebdb462da5 | 2026-08-11T00:00:00-03:00 |
-| SHD-EXTRAPOLACOES-RESULTADOS | obsidian | research/linhagens/shd/SHD-extrapolacoes-resultados.md | validada | fontes-legadas/brain/shared/teorias/extrapolacoes_resultados.md | 69f8259501e0f95f6b0fa48a96fc348d3856fde88ff3631450efa70e1e788de5 | 2026-08-11T00:00:00-03:00 |
-| SHD-FATORACAO-SISTEMA-BOOLEANO-GF2 | obsidian | research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md | validada | fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md | 0b6a725f95a1e0e26ca4ee0082db570172c2514760abcda4ccbf2d1c15e62688 | 2026-08-11T00:00:00-03:00 |
-| SHD-FORMULA-CONEXAO-PRIMOS | obsidian | research/linhagens/shd/SHD-formula-conexao-primos.md | validada | fontes-legadas/brain/shared/teorias/formula_conexao_primos.md | b0aaeea76141d2a96add08fc45602d8d41477e5316191cfdf6a7df60931a6c8c | 2026-08-11T00:00:00-03:00 |
-| SHD-FORMULA-PARA-PRIMOS | obsidian | research/linhagens/shd/SHD-formula-para-primos.md | validada | fontes-legadas/brain/shared/teorias/formula_para_primos.md | 4f0dd513187421f39fcde6524dc0eb2d3c79e22bc0bff69adbe9c682caf5cdd6 | 2026-08-11T00:00:00-03:00 |
-| SHD-FORMULAS-BASES-PRIMORIAIS | obsidian | research/linhagens/shd/SHD-formulas-bases-primoriais.md | validada | fontes-legadas/brain/shared/teorias/formulas_bases_primoriais.md | 64f4cf3342ee512cebc8d774cbe7e572105a11f2fe3dd7f188c6bec3a4fa9c82 | 2026-08-11T00:00:00-03:00 |
-| SHD-IMPLICACOES-TEORIA-PRIMOS | obsidian | research/linhagens/shd/SHD-implicacoes-teoria-primos.md | validada | fontes-legadas/brain/shared/teorias/implicacoes_teoria_primos.md | 91b166ce846fb0b60c9cb674698122f34ff0113b164aa0831d557eb02098c9dc | 2026-08-11T00:00:00-03:00 |
-| SHD-LEGENDRE-ANOMALY | obsidian | research/linhagens/shd/SHD-legendre-anomaly.md | validada | fontes-legadas/brain/shared/teorias/legendre_anomaly.md | e91877bc3312243c326323730b5eb0441bb7ae901f6c1a7efc8be0cd1a7bcc57 | 2026-08-11T00:00:00-03:00 |
-| SHD-LICOES-GNFS-MATRIOSKA | obsidian | research/linhagens/shd/SHD-licoes-gnfs-matrioska.md | validada | fontes-legadas/brain/shared/teorias/licoes_gnfs_matrioska.md | a2744bad540264904d09240a313f50701bd05f0f47209e92a48793c93e0ddac5 | 2026-08-11T00:00:00-03:00 |
-| SHD-PREDICAO-SPF-CRT | obsidian | research/linhagens/shd/SHD-predicao-spf-crt.md | validada | fontes-legadas/brain/shared/teorias/predicao_spf_crt.md | f377f5b05288850ed808c18a3cdf827d43598990f91c204781bf2730834f0ae7 | 2026-08-11T00:00:00-03:00 |
-| SHD-QUADRADOS-PRIMORIAL | obsidian | research/linhagens/shd/SHD-quadrados-primorial.md | validada | fontes-legadas/brain/shared/teorias/quadrados_primorial.md | a8b9bd657359df02fa68966306285ab4e12c6c0700bf036bd34c492613b2c398 | 2026-08-11T00:00:00-03:00 |
-| SHD-SISTEMA-COORDENADAS-PRIMORIAL | obsidian | research/linhagens/shd/SHD-sistema-coordenadas-primorial.md | validada | fontes-legadas/brain/shared/teorias/sistema_coordenadas_primorial.md | c3223bf3dbac32f212ab717fff77ee7e6347fd8a09713335bac7e6cd1a8f8723 | 2026-08-11T00:00:00-03:00 |
-| SHD-SPOKE-BIT-ORIGINAL | obsidian | research/linhagens/shd/SHD-spoke-bit-original.md | validada | fontes-legadas/brain/shared/teorias/spoke_bit_original.md | b299a03fc8d9655b03879f33c9ccadc33effeced2e441496f1d15a978c9084b3 | 2026-08-11T00:00:00-03:00 |
-| SHD-VALIDACAO-PRIMORIAL-FOURIER | obsidian | research/linhagens/shd/SHD-validacao-primorial-fourier.md | validada | fontes-legadas/brain/shared/teorias/validacao_primorial_fourier.md | 21b520e5383ffaca5de14f4218be0c96d475f24da7256f0133bbbb011c99bc40 | 2026-08-11T00:00:00-03:00 |
-| SHD-VERIFICACOES-ZETA-COMPLETAS | obsidian | research/linhagens/shd/SHD-verificacoes-zeta-completas.md | validada | fontes-legadas/brain/shared/teorias/verificacoes_zeta_completas.md | 64f25e8d01e094c3fc29f38d11a2c6a72441635a272ba1028e42a9c8a23d8026 | 2026-08-11T00:00:00-03:00 |
-| SHD-BASE-DE-TUDO-HARMONICA-PRIMOS | obsidian | research/linhagens/shd/SHD-base-de-tudo-harmonica-primos.md | validada | fontes-legadas/brain/shared/teorias/legado/fundamentos/base_de_tudo_harmonica_primos.md | bfd97496a219c9b69ebc0dafc9c2fe5820682bff9d6e301f2e1f02a8869abbcf | 2026-08-11T00:00:00-03:00 |
-| SHD-ODOMETRO-SEGMENTADO | obsidian | research/linhagens/shd/SHD-odometro-segmentado.md | validada | fontes-legadas/brain/shared/algoritmos/odometro_segmentado.md | 78a3e13b43078436074955716d88b6a57285d6777ce661b682257f460eaccf6e | 2026-08-11T00:00:00-03:00 |
-| SHD-DIAGNOSTICO-CASCATA | obsidian | research/linhagens/shd/SHD-diagnostico-cascata.md | validada | fontes-legadas/brain/shared/algoritmos/em_validacao_2/diagnostico_cascata.md | c80e583ccd28e63d56b73e7f5d2c75a8d5a2ae3387ae7752dfbc71ccf6402681 | 2026-08-11T00:00:00-03:00 |
-| SHD-AVALANCHE-ANALITICA-EXPLICACAO | obsidian | research/linhagens/shd/SHD-avalanche-analitica-explicacao.md | validada | fontes-legadas/brain/shared/algoritmos/em_validacao_3/avalanche_analitica_explicacao.md | f5efefb2715fce512e86559346eb4f4d065398b27488ff56872b181e1d41b198 | 2026-08-11T00:00:00-03:00 |
-| SHD-A004080-NUMEROS-HARMONICOS | obsidian | research/linhagens/shd/SHD-a004080-numeros-harmonicos.md | validada | fontes-legadas/brain/shared/referencias/A004080_numeros_harmonicos.md | 32f745e0460ed50e75ed6d858bc892ad64375d34307f4cd39c6df102666b1192 | 2026-08-11T00:00:00-03:00 |
-| SHD-FATORACAO-HIBRIDA-CRT-VS-SIEVE | obsidian | research/linhagens/shd/SHD-fatoracao-hibrida-crt-vs-sieve.md | validada | fontes-legadas/brain/shared/referencias/fatoracao_hibrida_crt_vs_sieve.md | 5d3fef5711b748d4451613fcda0149bcc0ffc13f9ca0c587a9d3f12b4c41ae7a | 2026-08-11T00:00:00-03:00 |
-| SHD-REFERENCIAS | obsidian | research/linhagens/shd/SHD-referencias.md | validada | fontes-legadas/brain/shared/referencias/referencias.md | 64ed2a4fb093c442a59825aa4f0d48b8d281f749e84ae1ec336a7ebb30691e53 | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-P-016-RETRATACAO-C7-GATE-TAUTOLOGIA-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-016-retratacao-c7-gate-tautologia-proposta.md | validada | fontes-legadas/brain/propostas/P-016_retratacao_c7_gate_tautologia/PROPOSTA.md | eabcb3612234aea549c3ab8f9220557b55fab31d59344d2c9fdde706189f32b9 | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-P-017-RETRATACAO-PREPRINT-COORDENADAS-PRIMORIAIS-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-017-retratacao-preprint-coordenadas-primoriais-proposta.md | validada | fontes-legadas/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/PROPOSTA.md | 5a55516495610475b64d01d4ad5257d167111c508feec13ad9ce8fb6c6b647f0 | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-P-018-HIGIENE-RETROATIVA-R05-R06-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-018-higiene-retroativa-r05-r06-proposta.md | validada | fontes-legadas/brain/propostas/P-018_higiene_retroativa_R05_R06/PROPOSTA.md | a81b626ebeddec471fad0bc812d9f08b089f384d56affee66544e304906dcae7 | 2026-08-11T00:00:00-03:00 |
-| PRP-RELATORIO-FINAL | obsidian | research/linhagens/prp/PRP-relatorio-final.md | validada | fontes-legadas/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/RELATORIO_FINAL.md | 6f7e2c27b47d8e3918b22376cac33ad16d5dcac7d2cc1c33f767e6b6225fc2e3 | 2026-08-11T00:00:00-03:00 |
-| PRP-V58-MOTOR-COMPLETO | obsidian | research/linhagens/prp/PRP-v58-motor-completo.md | validada | fontes-legadas/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/V58_MOTOR_COMPLETO.md | 68a0e3602290f135a08fa3c254a246061ffd21c79475d1f99cdb620441538855 | 2026-08-11T00:00:00-03:00 |
-| PRP-V58-VALIDATION-REPORT | obsidian | research/linhagens/prp/PRP-v58-validation-report.md | validada | fontes-legadas/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/v58_validation_report.md | d12115fb73f4af0f76f960221d9e8dec0501baa357eb1a85c6a506ba3736a319 | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTA-PROVA | obsidian | research/linhagens/prp/PRP-proposta-prova.md | validada | fontes-legadas/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/PROPOSTA_PROVA.md | b679a47d949d6fbcaf670b77b8152c20d30f7945163bdafd9c010cf2c1143d2f | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-ARQUIVADAS-P-008-DENSIDADE-NULA-MULTIDIMENSIONAL-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md | be2232d9a9a42cfd7574d742f0536d4188d6842b5d7c6ee327746d8c0c359e5f | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-ARQUIVADAS-P-009-HECKE-EISENSTEIN-M2-SCALE10-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/PROPOSTA.md | 2931559a0023d787d58e9b9e130eda5d656472912fcf87c3989a715cc5d40b5d | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-ARQUIVADAS-P-012-KUMMER-CARRIES-FATORACAO-BIPARTIDA-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-012-kummer-carries-fatoracao-bipartida-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md | 3c27edfa8cd1d5ed4cb628a2b12d5ce7a27aee0e461b3e533927dbe93434e13b | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-ARQUIVADAS-P-014-PONTE-BTT-CIRCULARIDADE-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-014-ponte-btt-circularidade-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/PROPOSTA.md | 1e21583d08e64079bb4651f025525d873039e70bf115a0e9c793ef4c7e979e20 | 2026-08-11T00:00:00-03:00 |
-| PRP-PROPOSTAS-ARQUIVADAS-P-015-CORRECAO-C044-GAMMA-NICOLAS-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-015-correcao-c044-gamma-nicolas-proposta.md | validada | fontes-legadas/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/PROPOSTA.md | a57a5a6174ac6d0c7a4885b37fc6c55cad8812c0b69e146c2db2a3919c8a0392 | 2026-08-11T00:00:00-03:00 |
-| CCL-DOMINIO-FATORIAL-BETA | obsidian | research/linhagens/ccl/CCL-dominio-fatorial-beta.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/dominio_fatorial_beta.md | 7e87094cc83bbd70e7eb60cdc289616c39f64961a3c3277e88291b48506725f9 | 2026-08-11T00:00:00-03:00 |
-| CCL-TAXONOMIA-PRIMALIDADE-COMPOSICAO-V1 | obsidian | research/linhagens/ccl/CCL-taxonomia-primalidade-composicao-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/taxonomia_primalidade_composicao_v1.md | c47dc76ae3715d6c89117be16f03abe1cd94fa2a964cd169eaa7aa1fc14f7065 | 2026-08-11T00:00:00-03:00 |
-| CCL-REANALISE-ELEVACOES-DOMINIOS-ZETA-V1 | obsidian | research/linhagens/ccl/CCL-reanalise-elevacoes-dominios-zeta-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/reanalise_elevacoes_dominios_zeta_v1.md | 2a53ae9e2c3a5cfd08e9b4acedc1e0378ec9996b4651436ecaf6778186f68457 | 2026-08-11T00:00:00-03:00 |
-| CCL-REAVALIACAO-ZETA3-M2310-FUNDO-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-reavaliacao-zeta3-m2310-fundo-squarefree-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/reavaliacao_zeta3_m2310_fundo_squarefree_v1.md | 483f34849b9f631690e9db2f0a4b79de56ecf749a3f8289edf02a79cc26aa23d | 2026-08-11T00:00:00-03:00 |
-| CCL-TOPO-CUBICO-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-topo-cubico-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/topo_cubico_zeta3_v1.md | 6a73bf4b6458a25f1031ca98f55cc29670fa20b20f68e5f637e890c6003878bc | 2026-08-11T00:00:00-03:00 |
-| CCL-AJUSTE-SUPORTE-ADAPTATIVO-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/ajuste_suporte_adaptativo_zeta3_v1.md | 9af44de1cb5bc5751d02146a3230b4d5c35140ee32a8109f6fc8a9260395640d | 2026-08-11T00:00:00-03:00 |
-| CCL-COMPARATIVO-CUBICA-PROPRIA-DOMINIOS-V1 | obsidian | research/linhagens/ccl/CCL-comparativo-cubica-propria-dominios-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/comparativo_cubica_propria_dominios_v1.md | ad8636c5f7b9eadd0b4d4b91db0dc92d0876173c025c3b7814829ee02361c97d | 2026-08-11T00:00:00-03:00 |
-| CCL-EXTRAPOLACAO-CONTROLES-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-extrapolacao-controles-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/extrapolacao_controles_zeta3_v1.md | adf14c9fc9bd3e25124c0eaf04072c73dd4254150c83bcca7f932511a6b85f85 | 2026-08-11T00:00:00-03:00 |
-| CCL-KFOLD-BOLHAS-CUBICA-PROPRIA-V1 | obsidian | research/linhagens/ccl/CCL-kfold-bolhas-cubica-propria-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/kfold_bolhas_cubica_propria_v1.md | c94b33b23a9b7c92b0f7c74a81dcf741cc97c0e9b3a9b43ac5adbf1150f3a79e | 2026-08-11T00:00:00-03:00 |
-| CCL-KFOLD-INTERNO-BOLHA200-CUBICA-V1 | obsidian | research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/kfold_interno_bolha200_cubica_v1.md | 65de65b8061c1b57f4acb550569a68643c0b51d1c57b815d0ecd38efa6ea2331 | 2026-08-11T00:00:00-03:00 |
-| CCL-FRONTEIRA-M30030-COFACTOR-V1 | obsidian | research/linhagens/ccl/CCL-fronteira-m30030-cofactor-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/fronteira_m30030_cofactor_v1.md | c2156c2f46e445a3b06646e470643e76e6b518305c1aabb38081c809759c06c4 | 2026-08-11T00:00:00-03:00 |
-| CCL-MAPA-CLASSES-QUADRATICAS-COFACTOR-M2310-V1 | obsidian | research/linhagens/ccl/CCL-mapa-classes-quadraticas-cofactor-m2310-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/mapa_classes_quadraticas_cofactor_m2310_v1.md | 97a073c457b4cee659ca94a582a58e808641ade106b0c43942ef97624118c159 | 2026-08-11T00:00:00-03:00 |
-| CCL-PORQUE-QUADRATICO-M2310-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-porque-quadratico-m2310-zeta3-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/porque_quadratico_m2310_zeta3_v1.md | 1905abb97b7105cf2590396e8f60878342a4a5eabb3995672b0eb1b89aad3a62 | 2026-08-11T00:00:00-03:00 |
-| CCL-REAVALIACAO-M2310-FUNDO-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-reavaliacao-m2310-fundo-squarefree-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/reavaliacao_m2310_fundo_squarefree_v1.md | 97ad1eba84ede02a8f734ea06b77cf0cc17e120b11b096ed281cc3050acc2c9f | 2026-08-11T00:00:00-03:00 |
-| CCL-INDICE-PESQUISA | obsidian | research/linhagens/ccl/CCL-indice-pesquisa.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/INDICE_PESQUISA.md | 2edb8a2d6dc0384cb74cd4cd14c34896f4edc628d5a7813ff908ba4335ada431 | 2026-08-11T00:00:00-03:00 |
-| CCL-PESQUISA | obsidian | research/linhagens/ccl/CCL-pesquisa.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md | 74983e3b1f0015914ffdd8e723cb8e1bca280acaf98681a5fb23bc6f053db0b0 | 2026-08-11T00:00:00-03:00 |
-| CCL-ORGANIZACAO-DOMINIOS-V1 | obsidian | research/linhagens/ccl/CCL-organizacao-dominios-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/organizacao_dominios_v1.md | dbe864a170e45141062f5e2d18076ac79435fb6f0220bfdb3d2e384d1ffc8599 | 2026-08-11T00:00:00-03:00 |
-| CCL-PRIORIDADES-DOMINIOS-V2 | obsidian | research/linhagens/ccl/CCL-prioridades-dominios-v2.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/prioridades_dominios_v2.md | b9982e7808129261152e747977f63b661f22c94ea21b3f4461f6ada489cd1ccd | 2026-08-11T00:00:00-03:00 |
-| CCL-RELACAO-DOMINIOS-PRIMORIAIS-V2-COM-AMPLOS-V1 | obsidian | research/linhagens/ccl/CCL-relacao-dominios-primoriais-v2-com-amplos-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/relacao_dominios_primoriais_v2_com_amplos_v1.md | 7c61d625cb47fd9e135d4aea060a9f66b29eb3969b85ec2033e72b3137b9a85a | 2026-08-11T00:00:00-03:00 |
-| CCL-DOMINIOS-PRIMORIAIS-AMPLOS-DOCUMENTOS-40-ESTRUTURA-NATURAL-COMPARACAO- | obsidian | research/linhagens/ccl/CCL-dominios-primoriais-amplos-documentos-40-estrutura-natural-comparacao-.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/comparacao_relaxamento_squarefree_q210_q2310_q30030_v1.md | c641bda10cd5db525c7774e5ab7c41fef87154772ad5fc9a6e67f8dd4e47e548 | 2026-08-11T00:00:00-03:00 |
-| CCL-COMPATIBILIDADE-PRIMOS-PI2-V1 | obsidian | research/linhagens/ccl/CCL-compatibilidade-primos-pi2-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/compatibilidade_primos_pi2_v1.md | 44ec9c725680a1eb0eac3b23035d1b31bebb50d5dd2152dcbe68313c0ac6e1ca | 2026-08-11T00:00:00-03:00 |
-| CCL-EXPLICACAO-RESIDUAL-RESTANTE-V1 | obsidian | research/linhagens/ccl/CCL-explicacao-residual-restante-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/explicacao_residual_restante_v1.md | 3e27031e97b632e224ef295098e0610ced8d26eb1f4dab97e8ae287f895ec9a1 | 2026-08-11T00:00:00-03:00 |
-| CCL-HIERARQUIA-NATURAL-DOMINIOS-MISTOS-V1 | obsidian | research/linhagens/ccl/CCL-hierarquia-natural-dominios-mistos-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/hierarquia_natural_dominios_mistos_v1.md | 8c6bd31d690e4b07d3245009fc183bc98ddc79e95e6e30d63b090fe8b6c24398 | 2026-08-11T00:00:00-03:00 |
-| CCL-HOLDOUT-Q2-COFACTOR-COM-CONTROLES-V1 | obsidian | research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/holdout_q2_cofactor_com_controles_v1.md | c1efe47cfb66367f3f9cde719109679e3885ae4eb173e7f0c00184493250c7dc | 2026-08-11T00:00:00-03:00 |
-| CCL-INTEGRACAO-SQUAREFREE-Q2310-Q30030-V1 | obsidian | research/linhagens/ccl/CCL-integracao-squarefree-q2310-q30030-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/integracao_squarefree_q2310_q30030_v1.md | 021bdcdc46251033bc9375fe4adb2feb4cfec0f9760f1dde1d6e6bb5e53c2c6a | 2026-08-11T00:00:00-03:00 |
-| CCL-LUPA-Q30030-CANDIDATAS-V1 | obsidian | research/linhagens/ccl/CCL-lupa-q30030-candidatas-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/lupa_q30030_candidatas_v1.md | c9a1e2329ce69a5c5576651b4749cad73609c111fc5a45925ec2f3569c64e2f8 | 2026-08-11T00:00:00-03:00 |
-| CCL-MICROASSINATURAS-Q2310-V1 | obsidian | research/linhagens/ccl/CCL-microassinaturas-q2310-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/microassinaturas_q2310_v1.md | 316e6578ee98a4c4dc570dba7124f18e01db82f6da80f36df3aa0b66777e9b73 | 2026-08-11T00:00:00-03:00 |
-| CCL-RELAXAMENTO-SQUAREFREE-Q2310-V1 | obsidian | research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/relaxamento_squarefree_q2310_v1.md | 508799393e611908da066f49716158bafe4b621a72caf0d4ff46f441d3e99e9d | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-CORRIGIDO-P2-CONDICIONADO-V1 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_corrigido_p2_condicionado_v1.md | 7176f361e5bd3f1b77e1f062ec6c971b7a2e4e809de8bce29cadcaef12b451a0 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-CORRIGIDO-P2-V1 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_corrigido_p2_v1.md | 74a443e9d559a44c77c8ee9902a135a4f6eda2bb15bc0c9a250b63bc8284a247 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-P2-FEATURES-POR-CLASSE-BETA | obsidian | research/linhagens/ccl/CCL-residual-p2-features-por-classe-beta.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_p2_features_por_classe_beta.md | 0276571fec298ec73a03d8fcf1227b329a70431142be68c6022de70f689544ca | 2026-08-11T00:00:00-03:00 |
-| CCL-RESPOSTA-QUADRATICA-PRIMOS-V1 | obsidian | research/linhagens/ccl/CCL-resposta-quadratica-primos-v1.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/resposta_quadratica_primos_v1.md | a7b177f900bd11c64a170af15b7137fcb5c17f67567432a70733db19a2935438 | 2026-08-11T00:00:00-03:00 |
-| CCL-AJUSTE-SUPORTE-ADAPTATIVO-ZETA3-W8-2026-05-08 | obsidian | research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-w8-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ajuste_suporte_adaptativo_zeta3_W8_2026-05-08.md | afb0c4a9f0d64409fe39c7a8814b9ead0be0bdfc6a29204dd568393923a99dc3 | 2026-08-11T00:00:00-03:00 |
-| CCL-ATLAS-INICIAL-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-atlas-inicial-n1000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/atlas_inicial_N1000000_2026-05-08.md | dcec684d5f7378101658bc1bef0690068a40f8d54279009cb6db83e66ba88559 | 2026-08-11T00:00:00-03:00 |
-| CCL-CLASSIFICADOR-PORTAIS-HOLDOUT-TRAIN5000000-TEST100 | obsidian | research/linhagens/ccl/CCL-classificador-portais-holdout-train5000000-test100.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/classificador_portais_holdout_train5000000_test10000000_2026-05-08.md | 841012445a75dbd3264ca71c953f7c5a2094151a4aac694f5d49ab4b3d323d8b | 2026-08-11T00:00:00-03:00 |
-| CCL-DOMINIOS-PRIMORIAIS-AMPLOS-RESULTADOS-COMPARACAO-RELAXAMENTO-SQUAREFRE | obsidian | research/linhagens/ccl/CCL-dominios-primoriais-amplos-resultados-comparacao-relaxamento-squarefre.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md | 345a34d45d2e971354e4e750905bdf710263977e2bef688b497514be78aaa3f5 | 2026-08-11T00:00:00-03:00 |
-| CCL-COMPARATIVO-CUBICA-PROPRIA-DOMINIOS-MAX10000000-20 | obsidian | research/linhagens/ccl/CCL-comparativo-cubica-propria-dominios-max10000000-20.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/comparativo_cubica_propria_dominios_MAX10000000_2026-05-08.md | 5ab08ad832bda758282d442d5da3b7bcb9188ea9e7440fb3f48f6cc358f2256b | 2026-08-11T00:00:00-03:00 |
-| CCL-COMPATIBILIDADE-PRIMOS-PI2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-compatibilidade-primos-pi2-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/compatibilidade_primos_pi2_2026-05-09.md | 53e5b7345995b2f5d08a64f663cf08df8232be6c6345fe1313d70fc75ecc698b | 2026-08-11T00:00:00-03:00 |
-| CCL-CRUZAMENTO-QUADRATICO-PRODUTO-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N10000000_2026-05-08.md | 45f1bf929c9d3d29695ceb03b8c958787707ade00049a9d8ed924d3cd2aa74ff | 2026-08-11T00:00:00-03:00 |
-| CCL-CRUZAMENTO-QUADRATICO-PRODUTO-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N1000000_2026-05-08.md | ec364da0cc7012bd82f7a38b45325c31c2dea7e700720c2e380b42813011d427 | 2026-08-11T00:00:00-03:00 |
-| CCL-DOMINIO-FATORIAL-2026-05-11 | obsidian | research/linhagens/ccl/CCL-dominio-fatorial-2026-05-11.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/dominio_fatorial_2026-05-11.md | d3bf8326d8913f254818e40674b8ba5feac7d8702b9abbff093eb05c5b6adf74 | 2026-08-11T00:00:00-03:00 |
-| CCL-ELEVACAO-CUBICA-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-elevacao-cubica-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/elevacao_cubica_N10000000_2026-05-08.md | 1a5eeaa2ed5952ae911af91ab3e042a6446dfa2f6f6d15dfd59d5fc6e7a6bc2f | 2026-08-11T00:00:00-03:00 |
-| CCL-ESTABILIDADE-CRUZAMENTO-1M-10M-2026-05-08 | obsidian | research/linhagens/ccl/CCL-estabilidade-cruzamento-1m-10m-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/estabilidade_cruzamento_1M_10M_2026-05-08.md | 286a8868e1f98573cb80199f19054ba117b8f7520f092b0048c1a69de7f61d45 | 2026-08-11T00:00:00-03:00 |
-| CCL-EXTRAPOLACAO-CONTROLES-ZETA3-200-250-2026-05-08 | obsidian | research/linhagens/ccl/CCL-extrapolacao-controles-zeta3-200-250-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/extrapolacao_controles_zeta3_200_250_2026-05-08.md | 29c472ea05989d23daae582c62e321ebc81baf99520a1ea51978b1f45701c65a | 2026-08-11T00:00:00-03:00 |
-| CCL-FIBRAS-QUADRATICAS-TIPOS-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-fibras-quadraticas-tipos-n1000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/fibras_quadraticas_tipos_N1000000_2026-05-08.md | 51688e9864c5aff4ba15eaf8e61d6b8c7313305b678ed32d9a71bbe17f51a688 | 2026-08-11T00:00:00-03:00 |
-| CCL-FRONTEIRA-M30030-COFACTOR-2026-05-09 | obsidian | research/linhagens/ccl/CCL-fronteira-m30030-cofactor-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/fronteira_m30030_cofactor_2026-05-09.md | 42b9809bd644ee35aeb4d24917775b070278c107a0ce9fc5f1d627df7c52f8f6 | 2026-08-11T00:00:00-03:00 |
-| CCL-HIERARQUIA-NATURAL-DOMINIOS-MISTOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-hierarquia-natural-dominios-mistos-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/hierarquia_natural_dominios_mistos_2026-05-10.md | f96139a59ef36dd597c70c1f4b18faf02f7819845793b6137f974a9f6288ea2f | 2026-08-11T00:00:00-03:00 |
-| CCL-HOLDOUT-Q2-COFACTOR-COM-CONTROLES-2026-05-10 | obsidian | research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/holdout_q2_cofactor_com_controles_2026-05-10.md | 8e91cf7c45c5295af79e9c9b1f6046f05455d9b172d5f7dc33801fb15451c1dd | 2026-08-11T00:00:00-03:00 |
-| CCL-INTEGRACAO-SQUAREFREE-Q2310-Q30030-2026-05-09 | obsidian | research/linhagens/ccl/CCL-integracao-squarefree-q2310-q30030-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/integracao_squarefree_q2310_q30030_2026-05-09.md | e550dfd00d6734884236f8d7780729c1464dd991a7f644161b307e7888e4eaba | 2026-08-11T00:00:00-03:00 |
-| CCL-INVESTIGACAO-QUADRATICO-M2310-ZETA3-2026-05-09 | obsidian | research/linhagens/ccl/CCL-investigacao-quadratico-m2310-zeta3-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/investigacao_quadratico_m2310_zeta3_2026-05-09.md | e251e0bf6057573a3c77682d2011af60ada73721138281f39d679a6d7263829d | 2026-08-11T00:00:00-03:00 |
-| CCL-KFOLD-BOLHAS-CUBICA-PROPRIA-MAX10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-kfold-bolhas-cubica-propria-max10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_bolhas_cubica_propria_MAX10000000_2026-05-08.md | 94f180a965228744045e4759fd1cd7abfe852b3be5c80247365c53d3d683690a | 2026-08-11T00:00:00-03:00 |
-| CCL-KFOLD-INTERNO-BOLHA200-CUBICA-W8-2026-05-08 | obsidian | research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-w8-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_interno_bolha200_cubica_W8_2026-05-08.md | 7b082c05b99632127ec45a5ca8dc964c2aa2980836bc349823750533276fede8 | 2026-08-11T00:00:00-03:00 |
-| CCL-KFOLD-TEMPORAL-DOMINIOS-N10000000-B2000000-2026-05 | obsidian | research/linhagens/ccl/CCL-kfold-temporal-dominios-n10000000-b2000000-2026-05.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_temporal_dominios_N10000000_B2000000_2026-05-08.md | a5f96da80c495b83cc92c129a4c39ed1ac308d42ff0cc848980acc84543d1bd1 | 2026-08-11T00:00:00-03:00 |
-| CCL-LUPA-Q30030-CANDIDATAS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-lupa-q30030-candidatas-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/lupa_q30030_candidatas_2026-05-10.md | 1a6cc361fd971f9c3db1951043327f6f899df7488ed8b048397f6b6163f3913e | 2026-08-11T00:00:00-03:00 |
-| CCL-MAPA-CLASSES-QUADRATICAS-COFACTOR-M2310-2026-05-09 | obsidian | research/linhagens/ccl/CCL-mapa-classes-quadraticas-cofactor-m2310-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/mapa_classes_quadraticas_cofactor_m2310_2026-05-09.md | 9d6038ca21147956b817313deff332a8f9a514ba243b863f6919fc8762146294 | 2026-08-11T00:00:00-03:00 |
-| CCL-MICROASSINATURAS-Q2310-2026-05-10 | obsidian | research/linhagens/ccl/CCL-microassinaturas-q2310-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/microassinaturas_q2310_2026-05-10.md | 4cdbda9268834938ad1042e169b0e4f948da9adab0d82ba031bd02fe4d34b8a5 | 2026-08-11T00:00:00-03:00 |
-| CCL-ORGANIZACAO-DOMINIOS-2026-05-09 | obsidian | research/linhagens/ccl/CCL-organizacao-dominios-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/organizacao_dominios_2026-05-09.md | f6260db8129444004c56a387adc504442520d7e0725c51e6cc6eee81a6ef173a | 2026-08-11T00:00:00-03:00 |
-| CCL-PORQUE-QUADRATICA-CUBICA-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-porque-quadratica-cubica-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/porque_quadratica_cubica_N10000000_2026-05-08.md | c7db48cfff7f92033e8f62b3926b1ac2df6a3749bce99a915c3c584e8f44acdb | 2026-08-11T00:00:00-03:00 |
-| CCL-PRIORIDADES-DOMINIOS-V2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prioridades-dominios-v2-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/prioridades_dominios_v2_2026-05-09.md | dd0489d5f885c39ca14ffc6b1e5c0aff85c75f03a33bb0fcf252962abef0550f | 2026-08-11T00:00:00-03:00 |
-| CCL-RANKING-PORTAIS-CONDICIONADOS-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md | bd9a445cdf99d1039290c42f1d74fbf59d5adf96b3353bf50e1b90f6461078aa | 2026-08-11T00:00:00-03:00 |
-| CCL-REANALISE-ELEVACOES-DOMINIOS-ZETA-MAX10000000-2026 | obsidian | research/linhagens/ccl/CCL-reanalise-elevacoes-dominios-zeta-max10000000-2026.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/reanalise_elevacoes_dominios_zeta_MAX10000000_2026-05-08.md | 359580db2ec12adaa156efcbdb412f297fb3d671a4561e0ba42d43eb0621457b | 2026-08-11T00:00:00-03:00 |
-| CCL-REAVALIACAO-M2310-FUNDO-SQUAREFREE-2026-05-09 | obsidian | research/linhagens/ccl/CCL-reavaliacao-m2310-fundo-squarefree-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/reavaliacao_m2310_fundo_squarefree_2026-05-09.md | 9a18dfb5b6ac587062d7236ad8bfce29f869995d72a2bea8419b19488f0877b2 | 2026-08-11T00:00:00-03:00 |
-| CCL-REAVALIACAO-ZETA3-M2310-FUNDO-SQUAREFREE-2026-05-0 | obsidian | research/linhagens/ccl/CCL-reavaliacao-zeta3-m2310-fundo-squarefree-2026-05-0.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/reavaliacao_zeta3_m2310_fundo_squarefree_2026-05-09.md | 3819b7a95d955133d5a6947664f7f34940e743d6c3105394c748905e04b3a963 | 2026-08-11T00:00:00-03:00 |
-| CCL-RELACAO-DOMINIOS-PRIMORIAIS-V2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-relacao-dominios-primoriais-v2-2026-05-09.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/relacao_dominios_primoriais_v2_2026-05-09.md | 8e85caf359a5c5db2b2167f0def3c6549591cfb3979afbca463dea2ba4b84363 | 2026-08-11T00:00:00-03:00 |
-| CCL-RELAXAMENTO-SQUAREFREE-Q2310-2026-05-10 | obsidian | research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/relaxamento_squarefree_q2310_2026-05-10.md | f3e6f30bbe06c5ce9bccb57b5e443d10bb2fe9f6c0a94060bc1c1c5b8bfdd09e | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-CORRIGIDO-P2-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/residual_corrigido_p2_2026-05-10.md | 44522a6fc00297618c317808b369c69be1d123fd7501a0f7550ebf7ace06a76d | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-CORRIGIDO-P2-CONDICIONADO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/residual_corrigido_p2_condicionado_2026-05-10.md | fb45e9768ecc9ca9607d3a91e752e36025a8f5e622fc6bc308a3ec610f778444 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-P2-FEATURES-POR-CLASSE-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-p2-features-por-classe-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/residual_p2_features_por_classe_2026-05-10.md | ae156366818f9271deba0dd7aa32bb9978db642e48c7d39699f30a593fbc0cb2 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESPOSTA-QUADRATICA-PRIMOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-resposta-quadratica-primos-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/resposta_quadratica_primos_2026-05-10.md | ce6b1f4546375672f022880a1d2200153004a143ad0251342f3744884d2c0581 | 2026-08-11T00:00:00-03:00 |
-| CCL-SINTESE-EXPLICACAO-RESIDUAL-RESTANTE-2026-05-10 | obsidian | research/linhagens/ccl/CCL-sintese-explicacao-residual-restante-2026-05-10.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/sintese_explicacao_residual_restante_2026-05-10.md | 2f853837cef8c5d70a9f938522e7f22d835b4909feaf26f59df5f945bc9a0020 | 2026-08-11T00:00:00-03:00 |
-| CCL-TOPO-CUBICO-ZETA3-MAX10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-topo-cubico-zeta3-max10000000-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/topo_cubico_zeta3_MAX10000000_2026-05-08.md | 25d3cee5fb8643c5fdf7e7f59127d9c96d0d61d5dd076e8ecfff6aedc34c7ff9 | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-INICIAL-2026-05-08 | obsidian | research/linhagens/ccl/CCL-validacao-inicial-2026-05-08.md | validada | fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/validacao_inicial_2026-05-08.md | d3160b08260934e63217442b45347a973c8828afac68252874296b909600e6a5 | 2026-08-11T00:00:00-03:00 |
-| CCL-ANALISE-MOTOR-BINARIO | obsidian | research/linhagens/ccl/CCL-analise-motor-binario.md | validada | fontes-legadas/brain/concluidas/motor_binario/analise_motor_binario.md | ad05e11620a75b65223a389191833c0ad693880e73be9052db87fbd52f4c5fe6 | 2026-08-11T00:00:00-03:00 |
-| CCL-MAPA-TECNICO | obsidian | research/linhagens/ccl/CCL-mapa-tecnico.md | validada | fontes-legadas/brain/concluidas/motor_binario/mapa_tecnico.md | b253c73a752d380228154da877605c3ba648d17d602eb9769fd4d173a749ea32 | 2026-08-11T00:00:00-03:00 |
-| CCL-MOTOR-PRIMORIAL-V2 | obsidian | research/linhagens/ccl/CCL-motor-primorial-v2.md | validada | fontes-legadas/brain/concluidas/motor_binario/motor_primorial_v2.md | d752777765786fcf5701ae1ecd82c919fd6a57671c418336572af4cd0ccb7cc4 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-CRUZAMENTO-COMPLETO | obsidian | research/linhagens/ccl/CCL-resultado-cruzamento-completo.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_cruzamento_completo.md | 05aa7b851b0d132917812a6bbb0d5b4acee4d1fc0a1ea187701d3f266c7b77a5 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-PNT-FITA | obsidian | research/linhagens/ccl/CCL-resultado-pnt-fita.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_pnt_fita.md | ef06339f5449b90ac1f1b02fdeaa24348e24db98286f649974c41a37dda28953 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-PONTE-MAT-CS | obsidian | research/linhagens/ccl/CCL-resultado-ponte-mat-cs.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_ponte_mat_cs.md | 782853eed8cab5ee9f040d838d40c54f3f9a81b3ca2d5356d8ab4081795668f3 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-ZQ4-MERTENS | obsidian | research/linhagens/ccl/CCL-resultado-zq4-mertens.md | validada | fontes-legadas/brain/concluidas/motor_binario/resultado_zq4_mertens.md | 7e73915006a8738b4c1a29d243633b341fdb75fc37d3927a5785a194728215ca | 2026-08-11T00:00:00-03:00 |
-| CCL-DIAGNOSTICO | obsidian | research/linhagens/ccl/CCL-diagnostico.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/diagnostico.md | 2317e951e16b95ab882af767e59c4ed73c657dad60e363265bdd3e7010454bd3 | 2026-08-11T00:00:00-03:00 |
-| CCL-CONEXAO-CONTADORES-PRIMORIAIS | obsidian | research/linhagens/ccl/CCL-conexao-contadores-primoriais.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md | 50d541247941e584f1c665e2f76ff6ea7defe66aac91c0c97dd9e755a72c28e5 | 2026-08-11T00:00:00-03:00 |
-| CCL-DERIVACAO-S2-HIPERPLANOS | obsidian | research/linhagens/ccl/CCL-derivacao-s2-hiperplanos.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/DERIVACAO_S2_HIPERPLANOS.md | a7c670039890f961cc344a7e1b27265d1c30d665ee2df6febf5c72f1d60a5a78 | 2026-08-11T00:00:00-03:00 |
-| CCL-ONDE-ESTA-O-PADRAO | obsidian | research/linhagens/ccl/CCL-onde-esta-o-padrao.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md | e19a0eb41286972e38a66e22db74ab9747ec2117f5526d2f92f8ccc86d558b47 | 2026-08-11T00:00:00-03:00 |
-| CCL-H1-DEPENDENCIA-NAO-LINEAR-GAPS | obsidian | research/linhagens/ccl/CCL-h1-dependencia-nao-linear-gaps.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md | d72858295f71e9512ce9b6614a56ee50970c41da5d883db7da38a70297d527a2 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-100K-ZEROS | obsidian | research/linhagens/ccl/CCL-resultado-100k-zeros.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md | 7975e01825eab180dd2637e346f60c7da7e827c037b519cdc56477913e1c3657 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-F1-F2-HISTOGRAMA2D | obsidian | research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md | 3f3986c837b8c8e95e6cfa748bb4b554a9312d4e88c7c70b88bf51b4bc7cd0f7 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA | obsidian | research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md | 2a05161728fe4ddd878802cd0da4cdc98baa18d57168636ce412b5f5829b12ae | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE | obsidian | research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md | 4dab73e843df61dc65be84d750308feb7c909251f1a8b93f60c658599243b0bf | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-F5-TOMOGRAFIA-CRT | obsidian | research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md | 6374d926653ce3fa575da7705d374f0680bf5f11c0c8425dace38befc2001153 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-F7-CONTROLE-CURTOSE | obsidian | research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md | 4ddf2d56eae0ba438ac9f216e532590ccdcbc467e9629a6fecd227fc3060d666 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-HARDY-LITTLEWOOD | obsidian | research/linhagens/ccl/CCL-resultado-hardy-littlewood.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md | e265a330369e4d4300971f69f8be78fac2e1cb9b4d9da70bccf3cd7ad3f6583c | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-NUMBER-VARIANCE | obsidian | research/linhagens/ccl/CCL-resultado-number-variance.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md | 233b566ee3bd0576add8d34fe6f655ae06aac431e8df0729e794fdd4ab1311e3 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-RECONSTRUCAO-THETA | obsidian | research/linhagens/ccl/CCL-resultado-reconstrucao-theta.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md | 4d9ddc88c72c8ccc1684c66168b142a3191993fdcdec1ed77235d902c9518b24 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-TESTE-GUE-WIGNER | obsidian | research/linhagens/ccl/CCL-resultado-teste-gue-wigner.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md | 7b3b89a592a3a59320d4859b59de8640f939a6e8c5fac3f51bcaaeef753a3009 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-ZEROS-RIEMANN | obsidian | research/linhagens/ccl/CCL-resultado-zeros-riemann.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md | 515c679f0829011059716c452f7ffb6a6802c018ad2d228b69a3862e65ff93b1 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESULTADO-ZEROS-S2-MODULACAO | obsidian | research/linhagens/ccl/CCL-resultado-zeros-s2-modulacao.md | validada | fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md | 301b9e83cfb5be0e18c72cd9d6499c61b68b1f6dda01adacfb2a1279bd55dac5 | 2026-08-11T00:00:00-03:00 |
-| CCL-BINOMIO-PRIMORIAL | obsidian | research/linhagens/ccl/CCL-binomio-primorial.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/binomio_primorial.md | 84797335bf1e363d997ce514a0b8abfe567dba5bdf18fb68d02ee3fdffdb0e9e | 2026-08-11T00:00:00-03:00 |
-| CCL-CONSTANTE-QUADRATICA-6-PI2 | obsidian | research/linhagens/ccl/CCL-constante-quadratica-6-pi2.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/constante_quadratica_6_pi2.md | d0bc1a23ee0dd023db003a715248c71b5ca1bca3e351f06cdb65e4343e4ad30c | 2026-08-11T00:00:00-03:00 |
-| CCL-CONTRIBUICAO-CODEX-V1 | obsidian | research/linhagens/ccl/CCL-contribuicao-codex-v1.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/contribuicao_codex_v1.md | 05cc2876ee668238f04131e29d9626e177b759a088b58a4eb98b5661e3c3c7ea | 2026-08-11T00:00:00-03:00 |
-| CCL-PROXIMOS-PASSOS | obsidian | research/linhagens/ccl/CCL-proximos-passos.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/proximos_passos.md | e8845122539606025285b6fc25efa94c26edbdfeca3436e65fa10cf5ba03f078 | 2026-08-11T00:00:00-03:00 |
-| CCL-Q2310-PRIMOS-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-q2310-primos-squarefree-v1.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/q2310_primos_squarefree_v1.md | 0f06526a371e98692a5360da640d06fbf4d6e65da4a01270707f47b04da41a47 | 2026-08-11T00:00:00-03:00 |
-| CCL-RELACAO-QUADRADO-PRIMO | obsidian | research/linhagens/ccl/CCL-relacao-quadrado-primo.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/relacao_quadrado_primo.md | 2ad0b32829e189f16863ad327ccc55be5edf6ed10d500478812b9b657106bd7e | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-PROJECOES-QPRIMORIAL-V1 | obsidian | research/linhagens/ccl/CCL-residual-projecoes-qprimorial-v1.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/residual_projecoes_qprimorial_v1.md | 5c6d8aa98e25bb4b89087bd73e96c8335b0eb1724d718f6eb3657db6c7c9dabf | 2026-08-11T00:00:00-03:00 |
-| CCL-REVISAO-FINAL | obsidian | research/linhagens/ccl/CCL-revisao-final.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/revisao_final.md | 7680b838cecafe879c7eb45859f21be2ce1a7cdecdb4402732cc23f0c7ca6020 | 2026-08-11T00:00:00-03:00 |
-| CCL-BUSCA-DOMINIOS-2026-05-09 | obsidian | research/linhagens/ccl/CCL-busca-dominios-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/busca_dominios_2026-05-09.md | b4e7f2fc196e7cab1c49c39786c8ec6843c8a78291ed58f22ecf92f8dfb14b3c | 2026-08-11T00:00:00-03:00 |
-| CCL-INVESTIGACAO-RAZAO-2026-05-09 | obsidian | research/linhagens/ccl/CCL-investigacao-razao-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/investigacao_razao_2026-05-09.md | 7cc6afc45ffc23c89f4f996bac5776c4db559f6db894d694064c71e18a838b9c | 2026-08-11T00:00:00-03:00 |
-| CCL-P10 | obsidian | research/linhagens/ccl/CCL-p10.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p10_p17_p18_espectro_resolucao_2026-05-10.md | e71b06607af07040844700237c87b6b080f7acf8b0d40891d5fdfefdd8caa015 | 2026-08-11T00:00:00-03:00 |
-| CCL-P11 | obsidian | research/linhagens/ccl/CCL-p11.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p11_goldbach_quadratico_2026-05-10.md | 4fc377df7f26eb0f5988754e7c75c460faf831860ee1ec0420c669630a7895e8 | 2026-08-11T00:00:00-03:00 |
-| CCL-P13 | obsidian | research/linhagens/ccl/CCL-p13.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p13_inversao_p9_2026-05-10.md | b85b81ca4a7e88a0b34da194586eaf23cc47ef730edb39356bb35ce557596426 | 2026-08-11T00:00:00-03:00 |
-| CCL-P14 | obsidian | research/linhagens/ccl/CCL-p14.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p14_ponte_crt_2026-05-10.md | 3503ae3419c7f496b04e10266af119b7a5eb0984ec04589f3a104421d84d42da | 2026-08-11T00:00:00-03:00 |
-| CCL-P15 | obsidian | research/linhagens/ccl/CCL-p15.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p15_p16_c2_t3_escala_2026-05-10.md | d8e1067f9e06fa063d2ec309083478dbd670b0e199e475042122c5f0309cd5fa | 2026-08-11T00:00:00-03:00 |
-| CCL-P9 | obsidian | research/linhagens/ccl/CCL-p9.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/p9_deep_gap_sqfree_2026-05-10.md | 8bc13a2546c70aa0c007adf93d927862f0df320ac6b019c4ab60e89873f467c1 | 2026-08-11T00:00:00-03:00 |
-| CCL-PROVA-P3-P7-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p3-p7-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md | a9b729e6c661400d4069be09a6f16e589ffa8b4b5601a493a4578000c4e80902 | 2026-08-11T00:00:00-03:00 |
-| CCL-PROVA-P5-P6-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p5-p6-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/prova_p5_p6_2026-05-09.md | a46f089ea2ede39f95c7ace08a63c9fc1a975d648fea83655ca604adedeb6cc5 | 2026-08-11T00:00:00-03:00 |
-| CCL-PROVA-P9-P12-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p9-p12-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/prova_p9_p12_2026-05-09.md | 78bc0e43d06df68936932746245fec18cd8f293aae28be4b5fc7696e639b1679 | 2026-08-11T00:00:00-03:00 |
-| CCL-Q2310-PRIMOS-SQUAREFREE-2026-05-09 | obsidian | research/linhagens/ccl/CCL-q2310-primos-squarefree-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/q2310_primos_squarefree_2026-05-09.md | c680e8f5f4208f57f59601735a3fa1d5a9e063e7cf426cd7c6138d62154b4690 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESIDUAL-PROJECOES-QPRIMORIAL-2026-05-09 | obsidian | research/linhagens/ccl/CCL-residual-projecoes-qprimorial-2026-05-09.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/residual_projecoes_qprimorial_2026-05-09.md | df7fa2e3b56999a866b20935241003d934d8ea8cde4bf4ebef454c8def261dbf | 2026-08-11T00:00:00-03:00 |
-| CCL-SINTESE-EXPERIMENTAL | obsidian | research/linhagens/ccl/CCL-sintese-experimental.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md | ddb60164137efcf6c8f3071e856756ae1967f9100196e2ffa6125cc1b8d5785d | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-CONTRIBUICAO-CODEX-QUADRADO-PRIMO-2026-0 | obsidian | research/linhagens/ccl/CCL-validacao-contribuicao-codex-quadrado-primo-2026-0.md | validada | fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/validacao_contribuicao_codex_quadrado_primo_2026-05-09.md | 26c113d7237f2ffe79ac5d9e78c22f0fe78dadf78ac65a2d0c212f7c1f92d166 | 2026-08-11T00:00:00-03:00 |
-| CCL-ANALISE-ADERENCIA-FRAMEWORK | obsidian | research/linhagens/ccl/CCL-analise-aderencia-framework.md | validada | fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md | 6a69c56ca01bf65b34b226faccbe0d992c9c4505ffcf4ec046b61ba9748e02b8 | 2026-08-11T00:00:00-03:00 |
-| CCL-ANALISE-GAP-RIGIDEZ | obsidian | research/linhagens/ccl/CCL-analise-gap-rigidez.md | validada | fontes-legadas/brain/concluidas/teoria_unificada/analise_gap_rigidez.md | 1494eaabf64f642bf3803ba33e5641446d927104a3237cdff0f3c6887fb4f657 | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-COMPILADO-RH | obsidian | research/linhagens/ccl/CCL-validacao-compilado-rh.md | validada | fontes-legadas/brain/concluidas/teoria_unificada/validacao_compilado_rh.md | 0a601d14f821df158f3bffa63ebcc83dca937db201bcf9529e1d7ec62a90f53e | 2026-08-11T00:00:00-03:00 |
-| CCL-LOG-PESQUISA | obsidian | research/linhagens/ccl/CCL-log-pesquisa.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md | 19c1dccab7435cfc93ab02dc0b40e3e90873dbc42310d82981b9017e9b6713b5 | 2026-08-11T00:00:00-03:00 |
-| CCL-RESUMO | obsidian | research/linhagens/ccl/CCL-resumo.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/RESUMO.md | 389f1367b7d5f1332c9a56402d687fd0df1393871c1e946e1f852d96f6ded4d5 | 2026-08-11T00:00:00-03:00 |
-| CCL-DERIVACAO-PONTE-MULTIPLICATIVA-ADITIVA | obsidian | research/linhagens/ccl/CCL-derivacao-ponte-multiplicativa-aditiva.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/derivacao_ponte_multiplicativa_aditiva.md | 35c2ecf4a5ae6b6f6bdb04b0bfa600ee1c2f00a9bde3fd8a93abce65c7cee2ed | 2026-08-11T00:00:00-03:00 |
-| CCL-C10-ASSINATURA-HIPERPLANOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c10-assinatura-hiperplanos-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c10_assinatura_hiperplanos_2026-05-10.md | 93034553265261a7f65da550a195e569a08ebaa289791da7e11af3b4099491a4 | 2026-08-11T00:00:00-03:00 |
-| CCL-C11-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c11-assinatura-parcial-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c11_assinatura_parcial_2026-05-10.md | f83a3fac4497d045cc0a4f1afbaa7d3a1436e5adc6ec5083ccbea8cb6a2a0e62 | 2026-08-11T00:00:00-03:00 |
-| CCL-C12-ZETA-RESIDUO-CONTROLADO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c12-zeta-residuo-controlado-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c12_zeta_residuo_controlado_2026-05-10.md | 839cb18e9bdf0a4d38831b7b38bc04a0407949dd487838bd13934453ce927c91 | 2026-08-11T00:00:00-03:00 |
-| CCL-C13-ZETA-JANELAS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c13-zeta-janelas-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c13_zeta_janelas_2026-05-10.md | 781d1173a14a669768d5160759c7b70698dca16c19117d9c962d456f5e397452 | 2026-08-11T00:00:00-03:00 |
-| CCL-C14-SIGNIFICANCIA-ZETA-RESIDUO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c14-significancia-zeta-residuo-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c14_significancia_zeta_residuo_2026-05-10.md | e5b15855bb18364a09425917432677bda8c687b5d36037e5d01d3f956ae766ed | 2026-08-11T00:00:00-03:00 |
-| CCL-C15-PREDICAO-PARCIAL-GAPS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c15-predicao-parcial-gaps-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c15_predicao_parcial_gaps_2026-05-10.md | 91404a6e3230d83c048d8909e9958ed52f824c1b26b98165297416e91540e99d | 2026-08-11T00:00:00-03:00 |
-| CCL-C16-PREDICAO-MULTIESCALA-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c16-predicao-multiescala-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md | 8f0819b74c2d4d7f11c5dc1cddc06a4a9534d6cb534fb84a1597a1884921d287 | 2026-08-11T00:00:00-03:00 |
-| CCL-C17-HISTOGRAMA-HIERARQUICO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c17-histograma-hierarquico-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c17_histograma_hierarquico_2026-05-10.md | e520da648c5d14e75fcc86923365129cb3521f93dac2d5eeed3b53354ebfb701 | 2026-08-11T00:00:00-03:00 |
-| CCL-C18-SPOKE-DEAD-5M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c18-spoke-dead-5m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c18_spoke_dead_5m_2026-05-10.md | 6fd53677ea05ce95684c591d3409b2248292ada13bbf1dcbde8fbcd78f28cbdc | 2026-08-11T00:00:00-03:00 |
-| CCL-C19-SPOKE-DEAD-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c19-spoke-dead-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c19_spoke_dead_10m_2026-05-10.md | 36baff9227d2f429b70e0278b358405f573dd628ce0d101f8e10ec032b6addb5 | 2026-08-11T00:00:00-03:00 |
-| CCL-C20-CURVA-SATURACAO-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c20-curva-saturacao-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md | 58d66fd29ca94fd9a77adddd8f06a1758617da907622f25b6347dc8f2f300ea3 | 2026-08-11T00:00:00-03:00 |
-| CCL-C21-CUSTO-BENEFICIO-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c21-custo-beneficio-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md | 2bf88f9ab4e84ea5a45c0328250a7f713970845372458ccd713a6ac74bc5fdef | 2026-08-11T00:00:00-03:00 |
-| CCL-C22-TRANSFERENCIA-TEMPORAL-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c22-transferencia-temporal-10m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c22_transferencia_temporal_10m_2026-05-10.md | a7deb9eb2945f976de9150e5b88c3aa4d1d463fc6f9af6afa97dee9e034e7f41 | 2026-08-11T00:00:00-03:00 |
-| CCL-C23-BITS-POR-HIPERPLANO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c23-bits-por-hiperplano-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c23_bits_por_hiperplano_2026-05-10.md | 9439be576ff2d1e900509ca79d425895af45f603395ea10b2c4f7c554f97f07f | 2026-08-11T00:00:00-03:00 |
-| CCL-C24-BITS-POR-HIPERPLANO-50M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c24-bits-por-hiperplano-50m-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c24_bits_por_hiperplano_50m_2026-05-10.md | 1113a0066045a1e3d0b291eac2502792ec653beb68c7f03a181b7fd7a7f1ebf1 | 2026-08-11T00:00:00-03:00 |
-| CCL-C25-Q-FIXO-VS-PROPORCIONAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c25-q-fixo-vs-proporcional-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c25_q_fixo_vs_proporcional_2026-05-10.md | 71d448608b0654dd2650a4f4bf38333848686fbd6416d6dd8dd2195d65e13ac4 | 2026-08-11T00:00:00-03:00 |
-| CCL-C26-ALPHA-FIXO-10M-50M-2026-05-12 | obsidian | research/linhagens/ccl/CCL-c26-alpha-fixo-10m-50m-2026-05-12.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c26_alpha_fixo_10m_50m_2026-05-12.md | 1fe6eea0eb0311dc5798608c02a0ee5dc01d865acf72b8345f50c116e364129e | 2026-08-11T00:00:00-03:00 |
-| CCL-C27-CURVA-I-ALPHA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c27-curva-i-alpha-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md | 6abc92152ac47a466bd2fffdec6f60ba3695665cac7e2a1d5a0b8297510d72b9 | 2026-08-11T00:00:00-03:00 |
-| CCL-C28-NORMALIZACAO-ASSINATURA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c28-normalizacao-assinatura-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c28_normalizacao_assinatura_2026-05-13.md | 3ae53d25d29cfca89a4f7fb324e93b0aa16abc6d4534ec352850c66b6c711b70 | 2026-08-11T00:00:00-03:00 |
-| CCL-C29-GAPS-MASK8-CURVA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c29-gaps-mask8-curva-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c29_gaps_mask8_curva_2026-05-13.md | 89e40e0426d639a0482de2cad4f36a59d56b23182bd69c51ae7140c149ce0f9b | 2026-08-11T00:00:00-03:00 |
-| CCL-C30-CUSTO-BENEFICIO-ESTADOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c30-custo-beneficio-estados-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c30_custo_beneficio_estados_2026-05-13.md | 4a514a3dbf39a915428280549a61f41cffb30c072b2196f4206fb5019ec1f66f | 2026-08-11T00:00:00-03:00 |
-| CCL-C31-ESTABILIDADE-JANELAS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md | 38312b871da6c1cf651b2ed53c330e2219e74646596d8572adf12cc4f2423991 | 2026-08-11T00:00:00-03:00 |
-| CCL-C32-PREDICAO-GAPS-OOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c32-predicao-gaps-oos-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md | d1d53f2f51310fdd08257ebea1d2c72e3be1013bd4ae96a02e3e1c994608724d | 2026-08-11T00:00:00-03:00 |
-| CCL-C33-SENSIBILIDADE-SUAVIZACAO-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c33-sensibilidade-suavizacao-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md | 29d6c1faf329728ec933de0305f74c571f1e7f59e0dc68320089f50f4cfdcee7 | 2026-08-11T00:00:00-03:00 |
-| CCL-C34-FOLDS-ALTERNATIVOS-OOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c34-folds-alternativos-oos-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md | b3ea64f1f151089e3176a286e8d9e357af66cd7f535d141b520e4f993b32253a | 2026-08-11T00:00:00-03:00 |
-| CCL-C35-REPRODUCAO-200M-BLOCOS-PARIDADE-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c35-reproducao-200m-blocos-paridade-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md | 28fa44ff35c5dea473c46297a94effb9e279e15f27ba7ef9451028d7535dad1e | 2026-08-11T00:00:00-03:00 |
-| CCL-C36-GENERALIZACAO-TEMPORAL-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c36-generalizacao-temporal-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md | 17583521db2f8a2a08d3f1b81ae90af952abc6f437246ee606fa8bc7cf884ad8 | 2026-08-11T00:00:00-03:00 |
-| CCL-C37-DEGRADACAO-JANELAS-POSTERIORES-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c37-degradacao-janelas-posteriores-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md | e8e724878736a0cc507355d3e558e7ba94e6a4f91638271ff0a683879ed89c10 | 2026-08-11T00:00:00-03:00 |
-| CCL-C38-TREINO-FIXO-VS-DESLIZANTE-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c38-treino-fixo-vs-deslizante-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md | ead2188ebb304b1af0c0fa4b9200ce7f76a9fd3e655bd1f2dadb03e6ca47cf3b | 2026-08-11T00:00:00-03:00 |
-| CCL-C39-DECOMPOSICAO-PRIOR-CONTADORES-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c39-decomposicao-prior-contadores-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md | 42f43baee951aaca51c0cb1a678ac5e9544651b59836e14be64c97e92eabd974 | 2026-08-11T00:00:00-03:00 |
-| CCL-C40-HORIZONTE-MEMORIA-TEMPORAL-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c40-horizonte-memoria-temporal-200m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md | b7eefb8f45c594959ef1659c90b31e54db782cd38b4ba908f925869f66872df3 | 2026-08-11T00:00:00-03:00 |
-| CCL-C41-HORIZONTE-5-10-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c41-horizonte-5-10-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md | 0bd3aab62d798bf5e7633fef4945d85c71135253a0912ed1d7e77b5e6b176cdb | 2026-08-11T00:00:00-03:00 |
-| CCL-C42-SENSIBILIDADE-ALPHA-5-10-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c42-sensibilidade-alpha-5-10-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md | 276812a38c346173b0bc927ceed477ebda4a1a4aacfead9a04d7baf1d9bcd054 | 2026-08-11T00:00:00-03:00 |
-| CCL-C43-MAPA-TRANSICAO-ALPHA-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c43-mapa-transicao-alpha-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md | 95fc92361660b38ebeda815188f431976ce6694ef1a247eeb30d90c32c3d8e4b | 2026-08-11T00:00:00-03:00 |
-| CCL-C44-C46-LOTE1-FRONTEIRA-ALPHA-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c44-c46-lote1-fronteira-alpha-300m-2026-05-13.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md | bf342fe3415cb616975c300c9855fda7d211b778c66e89a50400d272407a46d8 | 2026-08-11T00:00:00-03:00 |
-| CCL-C50-CONTROLE-NEGATIVO-MASK8-300M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c50-controle-negativo-mask8-300m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md | 17d2362d7d80e42529e131bb50bf5da4b27f445df9f8d697a8d28b37bcb67c16 | 2026-08-11T00:00:00-03:00 |
-| CCL-C51-DECOMPOSICAO-MASK8-HORIZONTE-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c51-decomposicao-mask8-horizonte-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md | fcf0cae35e781d88c0cedc2bd0ac159fda0abe1d9d3e339a25a63ae7e2baddfd | 2026-08-11T00:00:00-03:00 |
-| CCL-C53-APLICAR-C57-ALPHA070-300M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c53-aplicar-c57-alpha070-300m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md | 754c9fcd8abbcdf720f523eba9bf834eb30e55118e0b13ccc382d1175b6552f3 | 2026-08-11T00:00:00-03:00 |
-| CCL-C55-PONTE-IEXCESSO-T8-T9-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c55-ponte-iexcesso-t8-t9-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md | b6a179828d4a621014f3f1cb26b311691f4d28c81b081186827841c81d272eac | 2026-08-11T00:00:00-03:00 |
-| CCL-C60-C57-SEGUNDA-ESCALA-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c60-c57-segunda-escala-200m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md | 69d726a89aae6da1f631728b83fb45edad0b14a474fd9bfe6b31e4059240784b | 2026-08-11T00:00:00-03:00 |
-| CCL-C62-C57-SEGUNDA-ESCALA-ALPHA0675-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c62-c57-segunda-escala-alpha0675-200m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md | b499ab33d6f64924e528d608f8f060566c7c7bec8b7079e3aef1a663563e4153 | 2026-08-11T00:00:00-03:00 |
-| CCL-C65-FULL-DATA-AGREGADO-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c65-full-data-agregado-200m-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md | 2f61930e3beddd1c7f212980ca62fa5dc27b72f6145042428af024af234a5d3d | 2026-08-11T00:00:00-03:00 |
-| CCL-C67-CONTROLE-ALEATORIO-AGREGADO-200M-ALPHA0675-202 | obsidian | research/linhagens/ccl/CCL-c67-controle-aleatorio-agregado-200m-alpha0675-202.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md | 9a3ff99e3dded0275fad971d185c23ccd2baf1808886584bb8a8e1c387602af6 | 2026-08-11T00:00:00-03:00 |
-| CCL-C68-CONTROLE-ALEATORIO-AGREGADO-200M-ALPHA070-2026 | obsidian | research/linhagens/ccl/CCL-c68-controle-aleatorio-agregado-200m-alpha070-2026.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md | ba05358ae4df42e6ab789c312655bff19f9ee8a28e46fe84fb5d0b11ccbe504a | 2026-08-11T00:00:00-03:00 |
-| CCL-C69-CONTROLE-ALEATORIO-AGREGADO-300M-ALPHA0675-202 | obsidian | research/linhagens/ccl/CCL-c69-controle-aleatorio-agregado-300m-alpha0675-202.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md | 65174d66323ff7e413827e654d2108951e8e0a4ad4a2cd0c569b189b30ceddfb | 2026-08-11T00:00:00-03:00 |
-| CCL-C70-CONTROLE-ALEATORIO-AGREGADO-300M-ALPHA070-2026 | obsidian | research/linhagens/ccl/CCL-c70-controle-aleatorio-agregado-300m-alpha070-2026.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md | a298596234dc43780ad90e07a47a7a187ee30974eaf265a3e666cec4fc54b596 | 2026-08-11T00:00:00-03:00 |
-| CCL-C73-CONTROLE-PRIOR-GAP-BIN-200M-ALPHA0675-2026-05- | obsidian | research/linhagens/ccl/CCL-c73-controle-prior-gap-bin-200m-alpha0675-2026-05-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md | eab61016fded3fc7a026cc78477469570ca1f0de40d7b87a8fd1613e7aaa92f2 | 2026-08-11T00:00:00-03:00 |
-| CCL-C74-CONTROLE-PRIOR-GAP-BIN-300M-ALPHA0675-2026-05- | obsidian | research/linhagens/ccl/CCL-c74-controle-prior-gap-bin-300m-alpha0675-2026-05-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md | e71980ba7892af2f27e0790d781e430b7ae52c3d532019c4b2e33cc10598f6cc | 2026-08-11T00:00:00-03:00 |
-| CCL-C52-SINTESE-ROTA-ASSINATURA-INFORMACIONAL-2026-05- | obsidian | research/linhagens/ccl/CCL-c52-sintese-rota-assinatura-informacional-2026-05-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md | f3484f194e0e9358ed63dfc9131173774fd73895fdf15b0f888d03badc71196e | 2026-08-11T00:00:00-03:00 |
-| CCL-C56-INFORMACAO-OPERACIONAL-CONTROLADA-V1-2026-05-1 | obsidian | research/linhagens/ccl/CCL-c56-informacao-operacional-controlada-v1-2026-05-1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md | 950cb83f8abda5de53033cb303024a44523201d2f3a70eb94e2f62f3c1ecd0b5 | 2026-08-11T00:00:00-03:00 |
-| CCL-C57-PROTOCOLO-ASSINATURAS-CONTROLADAS-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c57-protocolo-assinaturas-controladas-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md | f144789ac8948cbd46cf02cbca390d485b999dca927722605b7c961a682e0829 | 2026-08-11T00:00:00-03:00 |
-| CCL-C58-AUDITORIA-R3-PARCIAL-MASK8-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c58-auditoria-r3-parcial-mask8-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md | c3f0140e2a6646c691763aec0f0f6e7e5cda71f4ea0c597c4584dd05c02c19f9 | 2026-08-11T00:00:00-03:00 |
-| CCL-C63-AUDITORIA-R3-DUAS-ESCALAS-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c63-auditoria-r3-duas-escalas-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md | 77db1808ffb203d492c32e59d73966dd78304410ab9f76d31852062881669bca | 2026-08-11T00:00:00-03:00 |
-| CCL-C64-CONTROLE-LOCAL-WINDOW-SPOKE-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c64-controle-local-window-spoke-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md | 19834d709bd84f013d870a86ad74a331ba1dbfbe3823b556d3eb4e497ffdabe9 | 2026-08-11T00:00:00-03:00 |
-| CCL-C66-AUDITAR-CONTROLE-ESPERADO-VS-SEEDS-50M-2026-05 | obsidian | research/linhagens/ccl/CCL-c66-auditar-controle-esperado-vs-seeds-50m-2026-05.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md | cf1afa48a8f5e5e559537a1976970096d638ca51f9c7056d533f4b32dd0f4676 | 2026-08-11T00:00:00-03:00 |
-| CCL-C71-AUDITORIA-R3-FULL-DATA-AGREGADO-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c71-auditoria-r3-full-data-agregado-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md | 0d89829073da9bc73619d9b1e7bda290c303bc3608f069b14640e793c1e00307 | 2026-08-11T00:00:00-03:00 |
-| CCL-C72-CONSOLIDADO-FULL-DATA-AGREGADO-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c72-consolidado-full-data-agregado-2026-05-14.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md | cb6714cd8182d5774eb2cc616ade243f5c9bbc614316bb726040b9339fb33c62 | 2026-08-11T00:00:00-03:00 |
-| CCL-C72-SINTESE-PUBLICAVEL-R3-FULL-DATA-AGREGADO-2026- | obsidian | research/linhagens/ccl/CCL-c72-sintese-publicavel-r3-full-data-agregado-2026-.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md | 4a432683491b64300efc493a1b99de4cd9650df9c19023fa62b0564c205c83b3 | 2026-08-11T00:00:00-03:00 |
-| CCL-NOTACAO-CONTADORES-PRIMORIAIS-V1 | obsidian | research/linhagens/ccl/CCL-notacao-contadores-primoriais-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/notacao_contadores_primoriais_v1.md | 865bcd0d332c19b2844a9f6c9eeca6a0b125e150701312c7285230fdc69fd0b6 | 2026-08-11T00:00:00-03:00 |
-| CCL-SINTESE-CONTADORES-PRIMORIAIS-V1 | obsidian | research/linhagens/ccl/CCL-sintese-contadores-primoriais-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/sintese_contadores_primoriais_v1.md | 64f87b51b748299683d84aababe55c52aeea13325042b07b06783faeac013292 | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-ASSINATURA-PARCIAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-assinatura-parcial-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_assinatura_parcial_v1.md | 4cc2f54cf4a9cdde45d69b82eb9bed7813cc14a640a9ecbd2ac87cb9f5173075 | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-CASCATA-EXATA-V1 | obsidian | research/linhagens/ccl/CCL-teorema-cascata-exata-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_cascata_exata_v1.md | 9290e90d3a2c1a681f6a8b1ae7995867cda39bc9b2bb2d64e2692b24ddeb5c42 | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-COMPLEMENTO-HIPERPLANOS-V1 | obsidian | research/linhagens/ccl/CCL-teorema-complemento-hiperplanos-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_complemento_hiperplanos_v1.md | 2d4de369b7fddaacf1243ee3e4ecc3de529d9a7a198f5b7141041aee023a17e1 | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-CUSTO-INFORMACIONAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-custo-informacional-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_custo_informacional_v1.md | 1a7ea6c7fb08e27fdbee0e0798aecc979b1502b17e3ce5415420beca70a5fef2 | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-ENTROPIA-ASSINATURA-PARCIAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-entropia-assinatura-parcial-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_entropia_assinatura_parcial_v1.md | feac1cacddbc0be97c6f55ce7870e29bd72e3e6443b998ba2a801b262a9b58bf | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-ROTACAO-HIPERPLANOS-V1 | obsidian | research/linhagens/ccl/CCL-teorema-rotacao-hiperplanos-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_rotacao_hiperplanos_v1.md | c98f00ff87e8142d163478599d328e96e3d053a2b282f947362a3727f24ac9fc | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMAS-HIPERPLANO-ODOMETRO-V1 | obsidian | research/linhagens/ccl/CCL-teoremas-hiperplano-odometro-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teoremas_hiperplano_odometro_v1.md | d67b840c7ee219b4278640daa79996e389c8aaefc3cddcce011f5e7b3aefeed4 | 2026-08-11T00:00:00-03:00 |
-| CCL-TEOREMA-REFINAMENTO-ASSINATURA-T10-V1 | obsidian | research/linhagens/ccl/CCL-teorema-refinamento-assinatura-t10-v1.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md | 86331a139efdbbf3c69c628da62d3fed1d8cecfa45c3f03ddb93b4c1ecd453c3 | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-ENTROPIA-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-entropia-assinatura-parcial-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_entropia_assinatura_parcial_2026-05-10.md | 49070d01cc03c442cbf01be7681405013191c1e16f52738e1091b9d3bd4a0158 | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-ROTACAO-COMPLEMENTO-CASCATA-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-rotacao-complemento-cascata-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_rotacao_complemento_cascata_2026-05-10.md | cf587eb060d9d95a04a3e4d0980553380118cac783430780f1449fcebd40fe5f | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-TEOREMA-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-teorema-assinatura-parcial-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_teorema_assinatura_parcial_2026-05-10.md | 83ebdb0f00a0f00ed5391e5275eabf641ce81d38a692d097de7735e49bb0bda1 | 2026-08-11T00:00:00-03:00 |
-| CCL-VALIDACAO-TEOREMAS-2-3-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-teoremas-2-3-2026-05-10.md | validada | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/validacao_teoremas_2_3_2026-05-10.md | d2f892f9df204a6c34513007669a75a7c0839086ce11c97bf9dc3fe4a39d7e92 | 2026-08-11T00:00:00-03:00 |
-| KUM-01-TOPOLOGIA-P-ADICA-KUMMER | obsidian | research/linhagens/kum/KUM-01-topologia-p-adica-kummer.md | preparada | fontes-legadas/labs/crivagem_kummer_altas_dimensoes/01_topologia_p_adica_kummer.md | 8dccb7c6a398ed997bf02bbc095988428ffeebc70ee7c67a4b707586ebe27765 | 2026-08-14T00:00:00-03:00 |
-| KUM-LOG-PESQUISA | obsidian | research/linhagens/kum/KUM-log-pesquisa.md | preparada | fontes-legadas/labs/crivagem_kummer_altas_dimensoes/LOG_PESQUISA.md | 34efda7f9b2838bfe94a2c3de27baf5053dec67f2d4f30c27513f4a505ae775d | 2026-08-14T00:00:00-03:00 |
-| CES-N-001 | obsidian | research/linhagens/ces/CES-N-001.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/pesquisa/lab/notas/N-001-ressonador-contra-o-nulo-que-absorve-a-decomposicao-CM.md | 6abde4423378382198996ba0d1b558da9928f695917af56b78fe04bb5faaf00d | 2026-08-14T00:00:00-03:00 |
-| CES-AUDITORIA-M2-EC-2026-05-19 | obsidian | research/linhagens/ces/CES-auditoria-m2-ec-2026-05-19.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/auditoria_m2_ec_2026-05-19.md | 9d129774652b196561bc01164374e3aab8cd1ec7229d35adba1e156379819dfe | 2026-08-14T00:00:00-03:00 |
-| CES-COMPILADO-DESCOBERTAS | obsidian | research/linhagens/ces/CES-compilado-descobertas.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/COMPILADO_DESCOBERTAS.md | 642c80fedc9b7af5e436340db6019b832f4ba739f145d5263e0e7c689d3ac841 | 2026-08-14T00:00:00-03:00 |
-| CES-MOTOR-SEA-CM-KERNEL | obsidian | research/linhagens/ces/CES-motor-sea-cm-kernel.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/MOTOR_SEA_CM_KERNEL.md | 4bbeb474393d742de200a655bfb6dc79b80d7f485a2e8939575bffa2c851556f | 2026-08-14T00:00:00-03:00 |
-| CES-R3-REVIEW | obsidian | research/linhagens/ces/CES-r3-review.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/R3_REVIEW.md | 47ccf9ec23eb8a44a5a645fcd065a711d44ef910cc74028c1306a754dcbb48e6 | 2026-08-14T00:00:00-03:00 |
-| CES-RELATORIO-FINAL-ECDLP-PATTERNS | obsidian | research/linhagens/ces/CES-relatorio-final-ecdlp-patterns.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/RELATORIO_FINAL_ECDLP_PATTERNS.md | 6f7e2c27b47d8e3918b22376cac33ad16d5dcac7d2cc1c33f767e6b6225fc2e3 | 2026-08-14T00:00:00-03:00 |
-| CES-RESULTADOS-CURVE-PROFILES-2026-05-18 | obsidian | research/linhagens/ces/CES-resultados-curve-profiles-2026-05-18.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_curve_profiles_2026-05-18.md | fb036cd1fad64ed0c006396814a1c0c3a0cadb4253516b19deac8576063ff528 | 2026-08-14T00:00:00-03:00 |
-| CES-RESULTADOS-NP-CM-TRANSITION-2026-05-15 | obsidian | research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md | e8a5dc0dbd87ec597da53fb1a909ac214229e3f7e95a67f21e77e9c4b10c4f4c | 2026-08-14T00:00:00-03:00 |
-| CES-RESULTADOS-SCHOOF-256BIT-SECP256K1-2026-05-22 | obsidian | research/linhagens/ces/CES-resultados-schoof-256bit-secp256k1-2026-05-22.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_schoof_256bit_secp256k1_2026-05-22.md | b1fb90bd17cffc5b6ddb5f947df2563f8f47c12ba35c6977609db24526c44a77 | 2026-08-14T00:00:00-03:00 |
-| CES-RESULTADOS | obsidian | research/linhagens/ces/CES-resultados.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/RESULTADOS.md | faeb7f914b21deb82d0286245ff5ca43770c58d4e1761660a2c447b7a0665a4a | 2026-08-14T00:00:00-03:00 |
-| CES-SECP256K1-FLINT-256BIT | obsidian | research/linhagens/ces/CES-secp256k1-flint-256bit.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/resultados/secp256k1_flint_256bit.md | b36e93cd4f048482ec0c69858c7cf0cd3ec554d6eaf3734abf34ba71b4234b95 | 2026-08-14T00:00:00-03:00 |
-| CES-SINTESE-E-PROXIMOS-PASSOS | obsidian | research/linhagens/ces/CES-sintese-e-proximos-passos.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/SINTESE_E_PROXIMOS_PASSOS.md | 84c2fd9e2e2cd0a40cd9969a63ae3ca06b84d446d1b728f1ec3609e39a0efc36 | 2026-08-14T00:00:00-03:00 |
-| CES-VERIFY-R09-WALL-RESULTADO | obsidian | research/linhagens/ces/CES-verify-r09-wall-resultado.md | preparada | fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md | 62a1e2b203458f32eda4da9353ba8fad22d19d2571914f088ab53e36cef34549 | 2026-08-14T00:00:00-03:00 |
-| ICG-B-002 | obsidian | research/linhagens/icg/ICG-B-002.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md | 51b490d95656dc0becc69f30d94b5ffbdccfc206f7766c91da6f1ecca681748b | 2026-08-14T00:00:00-03:00 |
-| ICG-B-003 | obsidian | research/linhagens/icg/ICG-B-003.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-003-e6-varredura-y-pipeline-original.md | 17dca15ae7625a37074674028e09949ce4abc6de377070f265e38b4310a59172 | 2026-08-14T00:00:00-03:00 |
-| ICG-B-004 | obsidian | research/linhagens/icg/ICG-B-004.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-004-e7-primos-versus-p2.md | 12b333c6bc6da6e8c3d18627074364d75bd7a5f6e6811ac214ffcd9dd167bb1e | 2026-08-14T00:00:00-03:00 |
-| ICG-B-005 | obsidian | research/linhagens/icg/ICG-B-005.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md | 2bf83ebea6f30ed8ef62d75e14f900b54e8a86fbbbc0d9a2275e599b997ec949 | 2026-08-14T00:00:00-03:00 |
-| ICG-N-001 | obsidian | research/linhagens/icg/ICG-N-001.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md | 1cc8ccd74dad4b7f04688f97e89f49ba99d60b22cc3f449dd5db320c0c2aaf9d | 2026-08-14T00:00:00-03:00 |
-| ICG-N-002 | obsidian | research/linhagens/icg/ICG-N-002.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md | 1f8be012c01665ff39123ccd6deade9bbc5de63973eef896106b86953e636d96 | 2026-08-14T00:00:00-03:00 |
-| ICG-N-003 | obsidian | research/linhagens/icg/ICG-N-003.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-003-e6-varredura-y-pipeline-original.md | 83af005473e1b9eb957f38abb8d30f11ca6aa51f0fb633b9325d98a094c0cb37 | 2026-08-14T00:00:00-03:00 |
-| ICG-N-004 | obsidian | research/linhagens/icg/ICG-N-004.md | preparada | fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-004-e7-primos-versus-p2.md | 96684e40e4365c87a05c36566d10e57d3181aa75ed0623d735ed016e780bc14c | 2026-08-14T00:00:00-03:00 |
-| LGB-GAITSGORY-CONEXAO | obsidian | research/linhagens/lgb/LGB-gaitsgory-conexao.md | preparada | fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md | 9666b3abe5133842825fb786ca9111b566434be6b9a460fba68ceef5f063c6fa | 2026-08-14T00:00:00-03:00 |
-| LGB-IMPACTO-GAITSGORY-COMPLETO | obsidian | research/linhagens/lgb/LGB-impacto-gaitsgory-completo.md | preparada | fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md | 4d79d2dc33088cdde3dd0c38b211d6df9e44c7a506cd614d309fbad251d4aae5 | 2026-08-14T00:00:00-03:00 |
-| LGB-LANGLANDS-ROSETTA-STONE | obsidian | research/linhagens/lgb/LGB-langlands-rosetta-stone.md | preparada | fontes-legadas/labs/langlands_geometric_bridge/teorias/langlands_rosetta_stone.md | c4053faa0bb8f025437b880a14be404422b876ef9a46ce0ab378321c6fda9c9a | 2026-08-14T00:00:00-03:00 |
-| GEA-01-HIPOTESE-ESPECTRAL-ANEIS | obsidian | research/linhagens/gea/GEA-01-hipotese-espectral-aneis.md | preparada | fontes-legadas/labs/generalizacao_espectral_algebrica/01_hipotese_espectral_aneis.md | a8c84f9410a00423ea4f63c713daf2014e1f8ca17e256a31a60fbb7b6fc99a15 | 2026-08-15T00:00:00-03:00 |
-| GRC-01-MODELO-RUIDO-K-CENTRAL | obsidian | research/linhagens/grc/GRC-01-modelo-ruido-k-central.md | preparada | fontes-legadas/labs/generalizacao_ruido_central/01_modelo_ruido_k_central.md | adcffbf209381038b9c3d785b0f846d06492135fa659040d5921227095a8c897 | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-COMPOSICAO-J-2U-V1 | obsidian | research/linhagens/stv/STV-prova-composicao-j-2u-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md | 97d33199d6d6a8e341a3f4ee1fb29acdd1b1b6101fc4f00e36b2f7362750e21e | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-FIBRAS-DISCRIMINANTE-AB-V1 | obsidian | research/linhagens/stv/STV-prova-fibras-discriminante-ab-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md | f03ac55118f182679b36bfcf9a0d5c7683bd23039e9e528e0a3ec922bad9d843 | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-MONOMIOS-T5-G1-G2-V1 | obsidian | research/linhagens/stv/STV-prova-monomios-t5-g1-g2-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md | 1c6b36cfa91d2db9826c414c8c4c1c39db6fe454c889fbb060715482cb436af7 | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-MONOMIOS-T5-G3-V1 | obsidian | research/linhagens/stv/STV-prova-monomios-t5-g3-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md | 7b8a5aaa6a2dd4bed36d964a659b2af64dc5140e8a67685808e5a14b5aaeed36 | 2026-08-15T00:00:00-03:00 |
-| STV-NORMALIZACAO-C5-RED-TEAM | obsidian | research/linhagens/stv/STV-normalizacao-c5-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_c5_red_team.md | 1c4dc4f84bf36056962f3b7e528612f59cc74ce0e0f57c3f2b49725eec13c896 | 2026-08-15T00:00:00-03:00 |
-| STV-METRICA-MOD7-T5-RESIDUAL | obsidian | research/linhagens/stv/STV-metrica-mod7-t5-residual.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_mod7_t5_residual.md | 3a83acb23b40d40c715805d1098abd3f46338cc01714830ac0764f89c3da6292 | 2026-08-15T00:00:00-03:00 |
-| STV-ANOMALIA-MOD7-RED-TEAM | obsidian | research/linhagens/stv/STV-anomalia-mod7-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/anomalia_mod7_red_team.md | ab8f0bafdd93f98f951e1dce45e5daafc83be2e140724715eb372e651c463fba | 2026-08-15T00:00:00-03:00 |
-| STV-RED-TEAM-CADEIA-SUMV-QP-J | obsidian | research/linhagens/stv/STV-red-team-cadeia-sumv-qp-j.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md | c7f26d78b7a10db6e7dcaf1d5feafdcf372f7126d6a1daa44cdb52e869f3bf4f | 2026-08-15T00:00:00-03:00 |
-| STV-NORMALIZACAO-S512-C3-GAMMA-RED-TEAM | obsidian | research/linhagens/stv/STV-normalizacao-s512-c3-gamma-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md | 4bf87b67ccad5234171cd2334ef56ddc9ea149286e0edad33c62a8478b0f5a3f | 2026-08-15T00:00:00-03:00 |
-| STV-GAMMA-SRG-RED-TEAM | obsidian | research/linhagens/stv/STV-gamma-srg-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md | 42faf0923e114d85a739fea254d919fe40390b2b64b33449aed382e4251b8f3e | 2026-08-15T00:00:00-03:00 |
-| STV-CANCELAMENTOS-RESIDUAIS-T5-LINEAR-RED-TEAM | obsidian | research/linhagens/stv/STV-cancelamentos-residuais-t5-linear-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md | 3a5843e1e734aef6ff58455f288b5c8e0e87bb263324b8e3d6ab4af43133e3bd | 2026-08-15T00:00:00-03:00 |
-| STV-IDENTIDADES-RESIDUAIS-SRG-RED-TEAM | obsidian | research/linhagens/stv/STV-identidades-residuais-srg-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md | a0d472cf18562ec8362f7db076bd30e9d994eb69ccdd8e99c206464c9d6f4aab | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-LOCAL-R5-R4-RED-TEAM | obsidian | research/linhagens/stv/STV-prova-local-r5-r4-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md | 320aabb8bf634c15799954b5753aeae860bbbb02a7a87bc4912e750f96bd1a83 | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-R5-R4-LEGENDRE-RED-TEAM | obsidian | research/linhagens/stv/STV-prova-r5-r4-legendre-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md | 1cab8239b12b072ecf5f7b390895619ec3eb831dc887dcb36e0bdfa7091a2f7a | 2026-08-15T00:00:00-03:00 |
-| STV-ORBITAS-S3-UV-PAR-GRANDE-RED-TEAM | obsidian | research/linhagens/stv/STV-orbitas-s3-uv-par-grande-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md | 409236b0b18c47773e01b2c9536049327dc790a5a1692c86a119637ef265a5dc | 2026-08-15T00:00:00-03:00 |
-| STV-ORBITAS-ANHARMONICAS-UV-PAR-GRANDE-RED-TEAM | obsidian | research/linhagens/stv/STV-orbitas-anharmonicas-uv-par-grande-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md | 7c093b41d01cffe9739fd919036eacbf722214bff39c4cb863b711999657a6c3 | 2026-08-15T00:00:00-03:00 |
-| STV-DECOMPOSICAO-NUCLEOS-X-PAR-GRANDE-RED-TEAM | obsidian | research/linhagens/stv/STV-decomposicao-nucleos-x-par-grande-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md | b6f8d5f93c200a6335fa43356851044aaa754d440fc1adccd657db8ce9112acc | 2026-08-15T00:00:00-03:00 |
-| STV-PROVA-SOMAS-DUPLAS-KERNEL-X-RED-TEAM | obsidian | research/linhagens/stv/STV-prova-somas-duplas-kernel-x-red-team.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md | ee7513cb85ab683bad719dba9006d0b3ea0f2da3e07b4a88b9154324a581a663 | 2026-08-15T00:00:00-03:00 |
-| STV-METRICA-NAO-T5-ANOMALIA-MOD7-V1 | obsidian | research/linhagens/stv/STV-metrica-nao-t5-anomalia-mod7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md | 546593bf826f56afe7bb90c302f2ab7c10414085143f8ad970d7c0dfe0fa7b1f | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V1-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md | 37ad801c8ac56b0198c2921a6d899bb7d9003acea028321d8a11108544624b09 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V2-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v2-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md | 80ed43f5b53a296c222f9d15a05b55ae0a6de9fb6f308b2232d74922d2523225 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V3-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v3-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md | b88e1f07bf259872212221257cd5a18085c551841ffbe4097cde68bc4154e387 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V4-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v4-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md | a72a357be1276fd730de7b845c8811eee1ce7054d8c21f3aff83d8e838ef6db6 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V5-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v5-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md | 0c056914ba8394f9ec418bc6620583f6341cf4e69547f263003df53d9dd7fa00 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V6-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v6-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md | 055a8c7dedd490644649b82f31412c502857c692859447d72773cc8a44b997ec | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V7-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v7-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md | badb91113823da1631f9b29740b4131c7f8d869e14833bfd5dee0f802689cc2a | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V8-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v8-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md | aea31251c47f0fca11021fb0ac4f666ce92d2781e44ecfff7b2d1c00a19f1ddc | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V9-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v9-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md | fa21b1955aced36b9abadc3319f8c5f8272c6e76d4b99ea64c22956729058431 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V10-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v10-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md | fc1dc820b022f02eb800f4165a6efaa6ceec36d941dcba2b92c6eb1648e801f2 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V11-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v11-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md | 3c841ecc6d2be8dc0791f6be20d8fd99c710a687c8882f405f4c17bfb023e4bc | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-V12-BETA | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-v12-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md | 856f6e7908c4ca8daefc117ef0d16a74c8c67a9c6b5aa39494852654f089feed | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-COMPLEMENTO-512-MASKS-FINAL-V1 | obsidian | research/linhagens/stv/STV-mapa-complemento-512-masks-final-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md | f954dc8eb3edd37e180755464114bf8092cd07f21ee4588b0a68b05fd954ece6 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-RRRRR-VS-K5-V1-BETA | obsidian | research/linhagens/stv/STV-mapa-rrrrr-vs-k5-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_rrrrr_vs_k5_v1_beta.md | e055722ab124dba2ef2928ebac1f28db9b76853a642dc5e2f21934effe0bb503 | 2026-08-15T00:00:00-03:00 |
-| STV-MAPA-ESTRATOS-NAO-GLOBAIS-S1-309-V1 | obsidian | research/linhagens/stv/STV-mapa-estratos-nao-globais-s1-309-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md | 8a6e6d33f0b254189a1590934ca9493f0ad6be7ab6fdc2039fce2925decd9c30 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ORBITAS-RISCO-COMPLEMENTO-V1-BETA | obsidian | research/linhagens/stv/STV-refino-orbitas-risco-complemento-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md | 9f5ade38d95c5483fd12b6682609075de2827fef9fbd59ea74a59e5c77812a69 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ORBITAS-TRIANGULO-BORDAS-V1-BETA | obsidian | research/linhagens/stv/STV-refino-orbitas-triangulo-bordas-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md | 0775e97b8c7be4395bb99ca7755e757609f1815f8d7a49c99d0f728a95785da8 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-L0-ASSINATURAS-21-31-V1-BETA | obsidian | research/linhagens/stv/STV-refino-l0-assinaturas-21-31-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md | 9b3ee804b6d778e83088aae429bcd8232c8cc0ee7f66ebc1394d7f44696dc263 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-L0-ASSINATURA-41-V1-BETA | obsidian | research/linhagens/stv/STV-refino-l0-assinatura-41-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md | 86bef74cbbdfb228c736a9e8b3edef2f18829256b2661f6d352b247b3af63dac | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ASSINATURA-32-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-32-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md | d396c5157d8f8fd06e90f715eef3fdd73f87b2999ef6c58febd49d40c122f1f2 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ASSINATURA-22-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-22-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md | b4ea1854bfad75ecd4c44d159b146aed986c7f7ddaecd51b675c9e489f70d1e8 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ASSINATURA-30-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-30-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md | 9a2977d4f37b0729580ec957bdf0de12841d6ab56c57a47bd7ec8ebfc04b3441 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ASSINATURA-11-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-11-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md | e6258b3447fb8a391af72691509908e7aebdadc9bd47a044df4c18c6da729387 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ASSINATURA-12-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-12-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md | f005234a65da01d1cb4695464e48a33137313f9195c30a24762746507854b548 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-ASSINATURA-51-V1-BETA | obsidian | research/linhagens/stv/STV-refino-assinatura-51-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md | 0da2cb391b477b611dee5851a5ef3b1641d4f0249c8d634e0c4fb81347d3b342 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-BORDAS-PURAS-20-40-V1-BETA | obsidian | research/linhagens/stv/STV-refino-bordas-puras-20-40-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md | 360857e51a9d26edbf4db1fec78d4c72c37448a01f8387ccb9ecb99df5841d6b | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-EXTREMOS-10-50-V1-BETA | obsidian | research/linhagens/stv/STV-refino-extremos-10-50-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md | 0a1372a2a6ba616048f51012595ac4555337327d217bf943a3d312f04fd5ba65 | 2026-08-15T00:00:00-03:00 |
-| STV-REFINO-SALDO-V12-11-MASKS-V1-BETA | obsidian | research/linhagens/stv/STV-refino-saldo-v12-11-masks-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md | 1e11f2bf5870e7cd4e30ba19a61af6e6b804a04ff586871a5df543773a39cdb7 | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUADRATICAS-ANCORADAS-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quadraticas-ancoradas-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md | af86c7b4ec4c244fc00fe576092450d01f448d98363f0552ca852a7b49f938ba | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUADRATICAS-INTERNAS-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quadraticas-internas-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md | 05794a267aafa44dac7835134fa14b2124727493ce0f9028e2c0e36d47b9908a | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-CUBICAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-cubicas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md | 40dacfba21c0203082796dce9df32833563cf85b15d08b4bc39a1c926e8d17ec | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-CUBICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-cubicas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md | 3b38608ab00cb4b672ddc65350b3536307f4394e1d7eff9c343a5836dae73c6f | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-CUBICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-cubicas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md | f07e3cb6d02f3ce56f588a8fcfa8ae2bd8f8f788f4a055a8d9361ad0d0b01165 | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUARTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quarticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md | 5789eb6a1b950e29ddbceae205f16d21bbe86d992877031ba1d4cdad4ad36f40 | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUARTICAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quarticas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md | 18c59c1e35471969b16acfc84e310033c618e2ad6ef1bd2e86356b04d13ad220 | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUARTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quarticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md | 2805acccef847155c026380d70c80c2c328aa73b1b41cf10ecefbe50913e2623 | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUINTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quinticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md | 68ee450efebadf30b0a1e9498433dd0e9db5af674a2e7be6283285ad65648898 | 2026-08-15T00:00:00-03:00 |
-| STV-FORMULAS-QUINTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-formulas-quinticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md | e57ea1e956e15adccc40e8142f64393e3a171b6f1b15e54e14bf12b54c64b191 | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-CUBICO-FECHADO-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-cubico-fechado-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md | 46a2a6d98f258251ca6e4caabea15b38958f5f72361c931ba1ebe24f36014d50 | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-QUARTICO-48-24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quartico-48-24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md | 1a6f4c6c6e9439b8d054d634499bf6d900d03570cd54a849ca2fac099dd363ca | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-QUINTICO-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quintico-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md | c189e55858fa4e9c03e10ae87de5d0ea21eb0e68fd1353f6c567193a86f25585 | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-QUINTICO-48-24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quintico-48-24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md | 74a1eaf1152e924a0a47501f95bb217f2425c460281b3053762c05695865b222 | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-QUINTICO-48-24-12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-quintico-48-24-12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md | 462c5508ecbe812ba7bb429dd47c8b4ab1874765cbae78a45f01f7d131bad662 | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-SEXTICO-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md | 1c397430cfeadbfa7822d236413f1eb4abe9b01fb31f24a19cb7bd97562d47ed | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-SEXTICO-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md | 6fe9386b23fcade6a77a6d1fdfa880ce8568ddeb56737597279cd3e076ea5351 | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-SEXTICO-48-24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-48-24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md | 8217f47a05715a8c28240032bd6fe2cc2057596491690c69cd77b29746757d3d | 2026-08-15T00:00:00-03:00 |
-| STV-SUBTOTAL-SEXTICO-48-24-12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-subtotal-sextico-48-24-12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md | 4d63bd4bb2dc710416f9a0fed6b5c301f8696b2455e6f397d8a9486d0fd5dc0a | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-CLASSES-SUPORTE-T5-LINEAR-V1-BETA | obsidian | research/linhagens/stv/STV-classificacao-classes-suporte-t5-linear-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md | e073d46b88d78ce50556f29394a33ebd79eb5e5b6dfa2a8680e19c3c0bf0c277 | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-QUADRATICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-quadratica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md | 78370d056f4380ca573d581ca9550e00047f46fcb3bb7de038a2c5f6ed3c2a0a | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-CUBICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-cubica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md | bc53914597575cd64d2d47deab2f3b0b80bddc9639c9f5fd594b9d50c427edc7 | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-QUARTICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-quartica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md | 4bba288f484ae443714708051d3fa72c473a08d3fedec0572428978e3a93af64 | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-QUINTICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-quintica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md | a5216999b1d7a2abee437aa805edd035701d0515c9f81d48a5398fa4d56a9719 | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-SEXTICA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-sextica-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md | e3ff569c540ed5905b539a2293d1c074fab8193618f75095344031371ac4e435 | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-SETIMA-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-classificacao-setima-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md | 3d6c27255fc27c801880f5a95e1171e7fc39f4e56efe049d9f5927ec4bce9d19 | 2026-08-15T00:00:00-03:00 |
-| STV-CLASSIFICACAO-EXCECOES-AGREGADOS-E7-V1 | obsidian | research/linhagens/stv/STV-classificacao-excecoes-agregados-e7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md | 24b5fa76f92ac41dc285d6b60a115029c094e23b0eee223813068b9012d2dd0e | 2026-08-15T00:00:00-03:00 |
-| STV-DOSSIE-C6 | obsidian | research/linhagens/stv/STV-dossie-c6.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/DOSSIE_C6.md | 6700f1b4bd9442429000d9d1b4a3760d090ee5f3ba18324379cb64267d00312f | 2026-08-15T00:00:00-03:00 |
-| STV-STATUS-GLOBAL-POS-512 | obsidian | research/linhagens/stv/STV-status-global-pos-512.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/STATUS_GLOBAL_POS_512.md | 0c3cd1b840178d61b61a492f93aa1b47f82aaf1523baf84b03b2f26870b5d029 | 2026-08-15T00:00:00-03:00 |
-| STV-SCHEDULER-PESQUISA | obsidian | research/linhagens/stv/STV-scheduler-pesquisa.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md | b94408e74da03d6a4e520d10f928e0f77939dc4c2ac8b239af6feab6fef93b51 | 2026-08-15T00:00:00-03:00 |
-| STV-PLANEJAMENTO-EXTRACAO-MAXIMA | obsidian | research/linhagens/stv/STV-planejamento-extracao-maxima.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/PLANEJAMENTO_EXTRACAO_MAXIMA.md | 1993ad3c6a7c8a74aa8b98ca712a756bd7156bb7fe1d9c7c97fe23a2935e9830 | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-TAUTOLOGIA-C6-RESULTADO | obsidian | research/linhagens/stv/STV-auditoria-tautologia-c6-resultado.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md | 42c878b67768c5398538f2b9d40ed7c05f6fb3585a16fb36bc8153c9f2c4c2dd | 2026-08-15T00:00:00-03:00 |
-| STV-C6-PALEY-MODULAR-REPORT | obsidian | research/linhagens/stv/STV-c6-paley-modular-report.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md | 3f870b9a3f5ef7e3d57ab2819164394a15d805def6ad1300c66b96ae31d2846c | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-ACESSO-DICKSON-1935-T-D | obsidian | research/linhagens/stv/STV-auditoria-acesso-dickson-1935-t-d.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_ACESSO_DICKSON_1935_T_D.md | 659696d4c6f6d6561c56e533252a04e5067a35e6038e5c22b779e5b9d52960a0 | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-CAMERON-GOETHALS-SEIDEL-1978-SUBCONSTITU | obsidian | research/linhagens/stv/STV-auditoria-cameron-goethals-seidel-1978-subconstitu.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_CAMERON_GOETHALS_SEIDEL_1978_SUBCONSTITUINTES.md | c13d9c628022b03889fb2f34cad8cf30783c9177759a50f164b9f49ef8446039 | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-EVANS-PULHAM-SHEEHAN-1981 | obsidian | research/linhagens/stv/STV-auditoria-evans-pulham-sheehan-1981.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md | e0ff70190484d6fe1dad00eb6be09882d4b90d182b98376eda2311f0eb9a583e | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-PRECEDENCIA-FINAL-K5-C3-T5-PLANO | obsidian | research/linhagens/stv/STV-auditoria-precedencia-final-k5-c3-t5-plano.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md | f5c7d89dcc904961d35d83a57a33e424b4bd0759d30e3f90778ae71843829c38 | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-SELBERG-DIXON-LEMA-J | obsidian | research/linhagens/stv/STV-auditoria-selberg-dixon-lema-j.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md | 2e4adf20763a3f37bdac9c2867dd5cecebd00122af7f29f1d2758048b51d1b93 | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-CAMADA-ESTRUTURAL-REGULARIDADE-SRG-2026-07-2 | obsidian | research/linhagens/stv/STV-busca-camada-estrutural-regularidade-srg-2026-07-2.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md | 6051bb5565fc40097fb650ecea0a816ada1ed0d7a30e0a72e3c9f7107231ad6f | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-CITACOES-EPS-CICLOTOMICAS-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-citacoes-eps-ciclotomicas-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md | b96e7c42b87914e4b9a9ddb068760855692cf3ad3d642b057186033fce9fcb9e | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-DICKSON-1935-CICLOTOMIA-ORDEM5 | obsidian | research/linhagens/stv/STV-busca-dickson-1935-ciclotomia-ordem5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_DICKSON_1935_CICLOTOMIA_ORDEM5.md | 8f94298c54c84281887fa80d50cf452f93d9751564e4a5a6c53f2269663390b1 | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-EXTERNA-PRECEDENCIA-K5-C3-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-externa-precedencia-k5-c3-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md | 79cdb9f1431a1341fa0f21c8fa46c4c6faa15244b2737ec9bf2453af5143260f | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-FORMULA-K4-G2Q-2026-07-27 | obsidian | research/linhagens/stv/STV-busca-formula-k4-g2q-2026-07-27.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md | 269858799020f15bf059a0b74c8cddfc0ad12d4154b7de698a741b1fabb16999 | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-INTERSECOES-ORDEM4-PALEY-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-intersecoes-ordem4-paley-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_INTERSECOES_ORDEM4_PALEY_2026-07-23.md | c6731eb3fc57dfe83a3b650bf7361773a79a163dd78e0ef712bc18a92367973b | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-K4-G2Q-FOUR-CLIQUES-2026-07-27 | obsidian | research/linhagens/stv/STV-busca-k4-g2q-four-cliques-2026-07-27.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md | 5417ccf52e7a9b3ebcddce194595d63102037a9a9bdba5d68da3017d96ac8c60 | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-PAIRWISE-SQUARE-DIFFERENCES-2026-07-23 | obsidian | research/linhagens/stv/STV-busca-pairwise-square-differences-2026-07-23.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_PAIRWISE_SQUARE_DIFFERENCES_2026-07-23.md | a874b05e3205b73e5a1fb93b47875a065bdd51014668b95e90566bf8bc15c3d7 | 2026-08-15T00:00:00-03:00 |
-| STV-BUSCA-TERMOS-SEM-NOTACAO-K4-G2Q-2026-07-28 | obsidian | research/linhagens/stv/STV-busca-termos-sem-notacao-k4-g2q-2026-07-28.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md | 6533f9daf2e3cbc09b56deff3a59fd6b91c8eb934170819c346ef97f147595b0 | 2026-08-15T00:00:00-03:00 |
-| STV-CONSOLIDACAO-PRECEDENCIA-K5-C3-T5-2026-07-28 | obsidian | research/linhagens/stv/STV-consolidacao-precedencia-k5-c3-t5-2026-07-28.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md | c6213072fbf9c4488a6e06626526d986d42d5f7f3130fc095a2f6349f66d9efe | 2026-08-15T00:00:00-03:00 |
-| STV-FICHAMENTO-BUCHAEV-TSFASMAN-2026-QR-LENGTH-4-5 | obsidian | research/linhagens/stv/STV-fichamento-buchaev-tsfasman-2026-qr-length-4-5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md | a952b723884c39877dbed725fa6892c0db084a1e2521f544a36e3937f4546efa | 2026-08-15T00:00:00-03:00 |
-| STV-FICHAMENTO-ESTADO-DA-ARTE | obsidian | research/linhagens/stv/STV-fichamento-estado-da-arte.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_ESTADO_DA_ARTE.md | 1aa7a48bd00570ef53821b2bf0d6c858bc8134f67379c9db9cac6f65b85447f7 | 2026-08-15T00:00:00-03:00 |
-| STV-FICHAMENTO-EVANS-PULHAM-SHEEHAN-1981-K4 | obsidian | research/linhagens/stv/STV-fichamento-evans-pulham-sheehan-1981-k4.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_EVANS_PULHAM_SHEEHAN_1981_K4.md | 70f62a3072a375722b9eb4c04ba34de05c56aa3f44fe679bdad5fc1b4a309574 | 2026-08-15T00:00:00-03:00 |
-| STV-FICHAMENTO-KOVACIKOVA-2018-INDUCED-SUBGRAPHS-SRG | obsidian | research/linhagens/stv/STV-fichamento-kovacikova-2018-induced-subgraphs-srg.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_KOVACIKOVA_2018_INDUCED_SUBGRAPHS_SRG.md | a06e771050a77d03375b1145164fd2f4cab662dd7376b9225ef8c7e507dba5b6 | 2026-08-15T00:00:00-03:00 |
-| STV-PRECEDENCIA-C5-T5 | obsidian | research/linhagens/stv/STV-precedencia-c5-t5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md | 7fd0c32e925d32eb1429dc251b1bd5ffe4485d0699c6134f456c314ec7a320f8 | 2026-08-15T00:00:00-03:00 |
-| STV-TRANSCRICAO-CARLITZ-1956-EQUACAO-DIAGONAL | obsidian | research/linhagens/stv/STV-transcricao-carlitz-1956-equacao-diagonal.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_CARLITZ_1956_EQUACAO_DIAGONAL.md | 9466288421b3b41e8a861b71e739c615dd9fa2bfb438926f97dd60de4fefdc0b | 2026-08-15T00:00:00-03:00 |
-| STV-TRANSCRICAO-DICKSON-1935-COMPOSITE-E20 | obsidian | research/linhagens/stv/STV-transcricao-dickson-1935-composite-e20.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_DICKSON_1935_COMPOSITE_E20.md | 1b5958dae1f9e8535c3dc0120abbaa71fd40ec6ecf22565b2f9351bd3fd99b4e | 2026-08-15T00:00:00-03:00 |
-| STV-TRANSCRICAO-KATRE-RAJWADE-1985-ORDEM5 | obsidian | research/linhagens/stv/STV-transcricao-katre-rajwade-1985-ordem5.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1985_ORDEM5.md | 65d485026617fa42f89005fea789be4cedbfdfa34c44f2116704d322c99d1891 | 2026-08-15T00:00:00-03:00 |
-| STV-TRANSCRICAO-KATRE-RAJWADE-1987-JACOBSTHAL-ORDEM4 | obsidian | research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md | 99c4869b3d091c871cd31c495b07fb89ce08e5dbe504714d3c7d28ca75a9fd94 | 2026-08-15T00:00:00-03:00 |
-| STV-TRANSCRICAO-PARNAMI-AGRAWAL-RAJWADE-1982-AIJ-JACOB | obsidian | research/linhagens/stv/STV-transcricao-parnami-agrawal-rajwade-1982-aij-jacob.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_PARNAMI_AGRAWAL_RAJWADE_1982_AIJ_JACOBI.md | 5ad937c72050d256e0aa45b04eea597586447304c6c879d9285772bf6b115300 | 2026-08-15T00:00:00-03:00 |
-| STV-VARREDURA-CITACOES-ABLMP-K4-G2Q-2026-07-28 | obsidian | research/linhagens/stv/STV-varredura-citacoes-ablmp-k4-g2q-2026-07-28.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md | 9ddcbfc4180f5d9f4e7c00aa8d29a65db344b9fb05ffab7d83228db9a075815b | 2026-08-15T00:00:00-03:00 |
-| STV-H-001-GENUS2-A2-GOVERNS-W3 | obsidian | research/linhagens/stv/STV-h-001-genus2-a2-governs-w3.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-001_genus2_a2_governs_W3.md | 9d1ec7f9fdf85b9140fe4fa0b284360eb08548d49a267a6ee24d75e804316719 | 2026-08-15T00:00:00-03:00 |
-| STV-H-002-GENUS2-A1-SUM-GOVERNS-W3 | obsidian | research/linhagens/stv/STV-h-002-genus2-a1-sum-governs-w3.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-002_genus2_a1_sum_governs_W3.md | c873bba05c5168edfdc4d105cf96d56fb748d4d021ff0849c1d853625aa56681 | 2026-08-15T00:00:00-03:00 |
-| STV-AVANCOS | obsidian | research/linhagens/stv/STV-avancos.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/avancos.md | b1490f0d9a799befac0508c2db3c8a954d76055805fd63dfe1d3f6963479902c | 2026-08-15T00:00:00-03:00 |
-| STV-DIARIO | obsidian | research/linhagens/stv/STV-diario.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/diario.md | 1943dc943f00daa042742532d582c6126a7dbd2bf8b4e3b258d7fd582b0a1525 | 2026-08-15T00:00:00-03:00 |
-| STV-DIRECOES | obsidian | research/linhagens/stv/STV-direcoes.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/direcoes.md | 82aa5e981a75517071b5947cc5df06036b2ee041d8eec18672ec2facb3e3dce1 | 2026-08-15T00:00:00-03:00 |
-| STV-ESTADO-HISTORICO | obsidian | research/linhagens/stv/STV-estado-historico.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado-historico.md | ba7d60c60df5bcf7c4195b8ca39d8003d0e84e35ca9a815e2c337de3d9564da7 | 2026-08-15T00:00:00-03:00 |
-| STV-ESTADO | obsidian | research/linhagens/stv/STV-estado.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/estado.md | 640903a2b55f3e82f26833d36961e88c60563b832bcca1890ddebc773ab93227 | 2026-08-15T00:00:00-03:00 |
-| STV-FILA | obsidian | research/linhagens/stv/STV-fila.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/fila.md | c863aa7a68a2854ccf18eeffa6e5f7030fb7b985340c6ae5035d8ea2b05e97ac | 2026-08-15T00:00:00-03:00 |
-| STV-TEMPLATE-PROPOSTA | obsidian | research/linhagens/stv/STV-template-proposta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/TEMPLATE-proposta.md | ec1490ff3cce8443e47e5de225581edf7a0f830990cafba24be4dcd2630ca99a | 2026-08-15T00:00:00-03:00 |
-| STV-B-001 | obsidian | research/linhagens/stv/STV-B-001.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/B-001-normalizacao-v2-precedente-c075.md | 5818e6fc6f1a874b0fbce82548164cb6c9a1762b28e61262335ae19a9ce26a38 | 2026-08-15T00:00:00-03:00 |
-| STV-TEMPLATE-BRIEFING | obsidian | research/linhagens/stv/STV-template-briefing.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/TEMPLATE-briefing.md | 8b138556c11083f2105cb6610b21f2d1f0f92d6f0a01bfc85f057dc807358810 | 2026-08-15T00:00:00-03:00 |
-| STV-N-001 | obsidian | research/linhagens/stv/STV-N-001.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md | 014d558fa9edcbef63e5276a20bf6dd0f84555fe163623085e95c1f383d11b39 | 2026-08-15T00:00:00-03:00 |
-| STV-TEMPLATE-NOTA | obsidian | research/linhagens/stv/STV-template-nota.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/TEMPLATE-nota.md | b4f0e79d7d4ce9432c37552d493156b344e58d7e2ac3ce3e097d34d3ed091594 | 2026-08-15T00:00:00-03:00 |
-| STV-AUDITORIA-AGREGADOS-CORRIGIDOS-TRIVIAIS-V1 | obsidian | research/linhagens/stv/STV-auditoria-agregados-corrigidos-triviais-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md | 808aa1f09c6af83fb0216cfc1d644d25dfb227b52869f9d1531c0084098fe070 | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-BETA-FRONTEIRA-DEGENERADA-3F2-U-V1 | obsidian | research/linhagens/stv/STV-auditoria-beta-fronteira-degenerada-3f2-u-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md | 6036d2a06541f30f1482ffff71a8cf0d8f7f04c918f86828dcd7353d478a302b | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-BETA-ROTA-DIXON-GREENE-V1 | obsidian | research/linhagens/stv/STV-auditoria-beta-rota-dixon-greene-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md | 38a9c64f4f85680eba039577843fbe3bd989007fa3f352676cba8a7d66bbb52c | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-CANCELAMENTO-GRAU7-GRAU8-MULTI-PRIMOS-V1 | obsidian | research/linhagens/stv/STV-auditoria-cancelamento-grau7-grau8-multi-primos-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md | c9a23bec0d426f66fa67c8b0cb17ddd2e586cfdc85e2659618500e52d7e5f06b | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-CANCELAMENTO-GRAU8-CAUDA-P41-V1 | obsidian | research/linhagens/stv/STV-auditoria-cancelamento-grau8-cauda-p41-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md | ca3fdd9e01c88d9ecf784e02b60caa28bc2cd854bd7e6d2e8e4d8abb7e76a5d5 | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-CONGRUENCIA-CONTAGENS-PADROES-E7-E8-V1 | obsidian | research/linhagens/stv/STV-auditoria-congruencia-contagens-padroes-e7-e8-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md | 42014d1872edf6b9fed0bd2c91afa50afcd26b5fb2990a8c8c9a32698d49f611 | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-CONSTANCIA-ORBITAL-P41-SEM-BASELINE-GRAU | obsidian | research/linhagens/stv/STV-auditoria-constancia-orbital-p41-sem-baseline-grau.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md | 645770217067d14a715536a03eb5a32a9645f8443df2871308b816cbe4d4e5cd | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-FALHA-P41-SEM-BASELINE-GRAU7-V1 | obsidian | research/linhagens/stv/STV-auditoria-falha-p41-sem-baseline-grau7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md | c2415927c81c1e8cb54a362a4d7bb575077b8b9ba4cc4b6516fe9e15633435f9 | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-PROMOCAO-S512-C3-K5-V1 | obsidian | research/linhagens/stv/STV-auditoria-promocao-s512-c3-k5-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md | 4dbdcf90c8defd20937e7d70955dba55dbe3cdead1d1ca2347efe841e18b341a | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-SPLIT-IRRED-SELBERG-J-V1 | obsidian | research/linhagens/stv/STV-auditoria-split-irred-selberg-j-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md | 3d1aeb5de18d0f80fd017d79b142ca8313b3661faa3ca4bf2abbd73fed9b8059 | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-VETOR-DOMINANTE-SEM-BASELINE-GRAU7-V1 | obsidian | research/linhagens/stv/STV-auditoria-vetor-dominante-sem-baseline-grau7-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md | 7221904ff3eaf545400e43317d5be310c564a94ab1dfb524c33b6789d76758ca | 2026-08-18T00:00:00-03:00 |
-| STV-AUDITORIA-VETORES-RECORRENTES-SEM-BASELINE-GRAU7-V | obsidian | research/linhagens/stv/STV-auditoria-vetores-recorrentes-sem-baseline-grau7-v.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md | 368da3176830abb79b60dda42b08a71bbdb04dbe25fa07837ec9634d9314cade | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-NUCLEOS-RESIDUAIS-GRAU34-V1-BETA | obsidian | research/linhagens/stv/STV-diagnostico-nucleos-residuais-grau34-v1-beta.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md | 6a7aa964aa710cc144503a2e21d6aeb65394defe97082d068d1dc5f3f80c2a8a | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-QUINTICAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-quinticas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md | 0faad9502956c8d3c6130ce350aa790042e95760ffffa37a4cb3baf752e066d4 | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SETIMAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md | da36c2cea3b66bc5043c197e1ab950b2ee4325c77d0ecc22f04ed97a2ba3bb81 | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SETIMAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md | 73e47534071e5fe08690161e82aed6f8983dacdf63bedbad52c0f43ae1bc075d | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SETIMAS-TAMANHO48-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho48-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md | a7bb42b31f8cdc2b8bce75d0d73b93d9128e6e47ae9d890a0630f031b81987e2 | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SETIMAS-TAMANHO8-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-setimas-tamanho8-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md | 705ca4186e5705a06f28bca758800ef5b5a7e7b846f7b15a28615a21ca0fae28 | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SEXTICAS-PEQUENAS-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-pequenas-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md | 2e4ed76e1b5fc239d28a0a63604f508d0f80197479d293355006295eb4974bad | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SEXTICAS-TAMANHO12-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho12-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md | c13dd52d6116d1f570f458e1794e38b36fed46a3b74c7a872e72def450a4b8e1 | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-SEXTICAS-TAMANHO24-C4-GAMMA-V1 | obsidian | research/linhagens/stv/STV-diagnostico-sexticas-tamanho24-c4-gamma-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md | 64596c1bf64805d11e0fb0c5f47aa8c013ae245178e9b863561e39ff75e2b5c0 | 2026-08-18T00:00:00-03:00 |
-| STV-DIAGNOSTICO-TRACO-CUBICO-REPRESENTANTE-LEGENDRE-V1 | obsidian | research/linhagens/stv/STV-diagnostico-traco-cubico-representante-legendre-v1.md | preparada | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md | fc1b1af5fad89dd2a3587b9ed7a14168709c034bfb4e3a18c23c2f343c0404b5 | 2026-08-18T00:00:00-03:00 |
-| C-043 | obsidian | research/evidencias/brain/C-043/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
-| C-092 | obsidian | research/evidencias/brain/C-092/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:57-03:00 |
-| C-093 | obsidian | research/evidencias/brain/C-093/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
-| C-094 | obsidian | research/evidencias/brain/C-094/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
-| C-112 | obsidian | research/evidencias/brain/C-112/evidencia.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-09-06T11:14:58-03:00 |
-
-## Regras da tabela
-
-- `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
-- `Origem atual` e `research` somente na fase `migrada`.
-- `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
-- Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
-  tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
-  por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
-  migração e qualquer deriva é **erro bloqueante**.
-- `Atualizado em` usa ISO 8601 com fuso horario.
-- alterar a fase nao autoriza reescrever, renumerar ou promover claims.
 
 ## research/governanca/papeis/planejador.md
 
@@ -4461,7 +4387,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -4493,6 +4419,14 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
+    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
+    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
 No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
 normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
 conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
@@ -4508,6 +4442,93 @@ original por equivalência presumida.
 
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
+
+Dois limites, e nenhum dos dois se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
+  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
+  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
+  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
+  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
+  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
+  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
+  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
+  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
+  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
+  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
+  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
+  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
 
 ## 1-bis. Integração de linhagem — o ato que só você pode fazer
 
@@ -4835,7 +4856,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-09
 ---
 
 # Papel: zelador
@@ -4929,6 +4950,11 @@ O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a
 
 Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
 
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
+
 Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
 
 ```
@@ -4976,9 +5002,25 @@ Duas condições, e são as mesmas que valem para você:
 ## 5. O que você NÃO faz
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
-- **Não muda norma.** `AGENTS.md`, `DEC-*`, papéis e protocolos são do dono
-  (`escalada-ao-dono.md` §1). Item cujo conserto muda norma **sempre** promove — mesmo sendo
-  correção de uma vírgula;
+- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
+  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
+  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
+  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
+  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
+  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
+  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
+  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
+  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
+  leva o conserto à tarefa, onde o quórum se paga.
+
+  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
+  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
+  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
+  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
+  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
+  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
 - **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
   rodada como outro papel, promova em vez de resolver;
 - **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,
@@ -5107,7 +5149,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-09-14
 ---
 
 # Protocolo de histórico por arquivo
@@ -5188,7 +5230,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -5276,7 +5318,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -5284,6 +5327,54 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 
@@ -5323,7 +5414,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -5346,6 +5437,20 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
 - evidência nova sobre oportunidade existente entra **no documento existente**, com data.
   Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
 - o autor da oportunidade **não** preenche `## Decisão`.
@@ -5357,6 +5462,7 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
 ## research/ferramentas/retrospectiva.js
@@ -5368,7 +5474,7 @@ atualizado_em: <ISO-8601>
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-10-02
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -5842,6 +5948,11 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     oportunidades_pesquisa: {
       abertas: abertas.length,
       aceitas: pesquisaOPs.filter((o) => o.estado === "aceita" || o.estado === "em_tarefa").length,
+      // T-170: balde proprio, e nao somado a `aceitas`. `aceitas` significa "o planejador
+      // aceitou E alguem esta trabalhando"; para uma OP `sem_desfecho` a segunda metade e falsa
+      // por definicao do rotulo. Sem este campo ela nao apareceria em balde nenhum — invisivel
+      // no pulso, que e a forma exata do defeito que `DEC-006` veio acabar.
+      sem_desfecho: pesquisaOPs.filter((o) => o.estado === "sem_desfecho").length,
       idade_mediana_dias: mediana(idades),
     },
     hipoteses_pulso_anterior: anterior ? anterior.hipoteses : null,
@@ -6067,13 +6178,19 @@ function achados(m) {
   // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
   // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
   // estrutura da marginal.
+  // Severidade `baixa`, FORA de EMITEM ({alta, media}), pelo reescopo de T-072 (OP-371, saida
+  // 2 do menor conserto de RC-T-072): o unico disparo fora da amostra de RES-T-072 (seis
+  // instantes, ate 2026-08-24) era um lote de destravamento e nao uma taxa, e o gatilho nao
+  // mede a forma da janela. Ate a condicao de forma existir, este achado e registro impresso,
+  // como `gargalo-por-estado`, e nao abre oportunidade. Janela, limiar, condicao e texto nao
+  // mudaram.
   const gr = m.vazao?.gargalo;
   if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
         && gr.media_recente_horas != null && gr.media_horas > 0
         && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
     const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
     saida.push({
-      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "baixa", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
     });
   }
@@ -6330,6 +6447,14 @@ function medirEncerrados(m, hoje, dir) {
 }
 
 function medirNaoAplicado(oportunidades, root, tarefas, agora) {
+  // T-170 / `DEC-006`: `sem_desfecho` fica FORA de TERMINAIS_OP, e a omissao e declarada. Esta
+  // secao mede "achado marcado que ainda nao foi aplicado"; uma OP `sem_desfecho` e literalmente
+  // um achado que nao foi aplicado — a tarefa dela terminou e nada a resolveu —, entao ela tem
+  // de continuar aparecendo. Trata-la como terminal apagaria da retrospectiva exatamente a
+  // faixa que `DEC-006` criou para tornar visivel. O mesmo raciocinio vale para os dois outros
+  // pares `["encerrada", "recusada"]` deste arquivo (defeitos vivos por classe, e a deduplicacao
+  // de `emitir`): nos tres o par significa "decisao ja tomada", e sobre `sem_desfecho` nao ha
+  // decisao tomada. Nenhum dos tres muda.
   const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
   const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);
   const nascidas = oportunidades.filter((o) => String(o.origem || "").startsWith(MARCA));
@@ -6340,7 +6465,9 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
   // vez so, e so quando ha item `em_tarefa` para resolver — varrer 100+ tarefas para nada
   // seria custo que a secao nao paga.
   const porOP = new Map();
-  if (paradas.some((o) => o.estado === "em_tarefa")) {
+  // T-170: `sem_desfecho` entra na condicao pelo mesmo motivo que `em_tarefa` — e a faixa em que
+  // NOMEAR a tarefa muda o que o leitor faz a seguir. Sem isto a situacao sairia sem o T-NNN.
+  if (paradas.some((o) => o.estado === "em_tarefa" || o.estado === "sem_desfecho")) {
     for (const t of tarefas) {
       let corpo = "";
       // `resolve` e nao `join`: em teste o root e um diretorio temporario ABSOLUTO, e
@@ -6364,6 +6491,13 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
       situacao = `${t.tarefa} viva em \`${t.status}\``;
     } else if (o.estado === "em_tarefa") {
       situacao = "declara `em_tarefa` e nenhuma tarefa a cita";
+    } else if (o.estado === "sem_desfecho") {
+      // T-170: sem este ramo a OP cairia no padrao "aguarda triagem do planejador", que e falso
+      // duas vezes — ela ja passou pelo planejador e a triagem nao a aceita de volta
+      // (`planejar.js:224` so serve `aberta` e `aceita`). O ato que falta e sobre a propria OP.
+      situacao = t
+        ? `\`sem_desfecho\`: ${t.tarefa} terminou em \`${t.status}\` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo`
+        : "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo";
     }
     return { id: o.id, chave, nascida, idade_dias: nascida ? Math.round((agora - Date.parse(nascida)) / DIA) : null, estado: o.estado, situacao };
   });
@@ -6418,7 +6552,7 @@ function renderizar(m, a, g = null) {
     `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
     `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) no período${m.pulso.movimentos_sem_data ? ` + **${m.pulso.movimentos_sem_data}** com data ilegível no log, contados à parte por não terem período` : ""} — fonte: \`research/migracao/propriedade.log.md\``,
     `- labs com atividade de pesquisa: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} (labs com tarefa de qualquer classe: **${m.pulso.labs_ativos.n_qualquer_classe}**${m.pulso.labs_ativos.n_qualquer_classe ? ` — ${m.pulso.labs_ativos.ids_qualquer_classe.join(", ")}` : ""}) — fonte: campo \`lab\`/\`classe\` de \`tarefa.md\`, tarefa não-terminal ou terminal no período (\`OP-343\`: \`lab.log.md\` media escrita no arquivo, não pesquisa)`,
-    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
+    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas}${m.pulso.oportunidades_pesquisa.sem_desfecho ? `, **sem desfecho ${m.pulso.oportunidades_pesquisa.sem_desfecho}** (a tarefa terminou e nada as resolveu)` : ""} — fonte: front matter em \`research/oportunidades/\``,
     "",
     `<!-- pulso hipoteses_testadas=${m.pulso.hipoteses_testadas.length} periodo=${m.pulso.periodo.inicio || "inicio"}..${m.pulso.periodo.fim} -->`,
     "",
@@ -7254,12 +7388,22 @@ tarefa_id: T-072
 papel_executor: agente-cientifico
 ator: agente-1
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-10-02
 estado_execucao: passou
 rigor_alcancado: R2
 ---
 
 # RES-T-072 — o gargalo ganha limiar proprio, e a grandeza nao e `media_horas`
+
+> **Nota de reescopo, 2026-10-02.** Esta entrega foi reescopada pela saida 2 do menor conserto
+> de `RC-T-072` (transportada por `OP-371`): a alegacao de complementaridade com `fila-parada`
+> foi retirada da secao 4, a secao 8 passou a descrever o unico disparo fora da amostra como
+> lote de destravamento e nao como taxa, e `gargalo-espera-recente` desce a severidade `baixa`,
+> fora de `EMITEM` — **por enquanto so na copia** `outbox/codigo/retrospectiva.js`; o fonte
+> vivo continua com `media`. O titulo acima e o de 2026-08-24 e fica como registro: depois do
+> reescopo o limiar existe, mas o achado e registro impresso e nao gatilho acionavel. O
+> antes/depois, os comandos e o que nao foi feito estao na secao 14. **Nenhuma medicao foi
+> refeita nesta volta.**
 
 ## 0. Aceite do bundle
 
@@ -7366,15 +7510,24 @@ Nao adotei `media_horas` como gatilho, e a razao esta medida acima, nao arbitrad
 ## 4. A grandeza adotada, e o contraste obrigatorio
 
 **`media_recente_horas`**: media do `dt` das passagens pelo estado que **fecharam** na janela
-`(T - W, T]`. Duas propriedades, ambas por construcao:
+`(T - W, T]`. Uma propriedade, por construcao:
 
 1. o denominador conta so fechamentos da janela, entao **nao cresce com a historia** — que e
-   exatamente o defeito de `media_horas` (`total_ms / passagens`, `retrospectiva.js:115`);
-2. exclui intervalo **aberto** de tarefa viva. Essa exclusao e deliberada e responde ao que a
-   propria `OP-225` declara sobre a serie de contraste: o numerador de `Δhoras/Δpassagens`
-   inclui acrescimo em intervalos ja abertos, e por isso ela nao e taxa limpa. Quem enxerga
-   tarefa viva presa e o achado `fila-parada`, sobre a populacao disjunta de `paradas`
-   (OP-223) — as duas medidas ficam complementares em vez de sobrepostas.
+   exatamente o defeito de `media_horas` (`total_ms / passagens`, `retrospectiva.js:115`).
+
+> **Propriedade 2 retirada em 2026-10-02** (reescopo de T-072; saida 2 do menor conserto de
+> `RC-T-072`, transportada por `OP-371`). A redacao de 2026-08-24 listava aqui uma segunda
+> propriedade: a exclusao do intervalo aberto de tarefa viva tornaria esta medida
+> *complementar*, e nao sobreposta, ao achado `fila-parada`. **Essa alegacao esta retirada.**
+> O achado 1 de `RC-T-072`, de `agente-3`, mostra por que ela nao vale: o intervalo aberto de
+> uma tarefa represada vira intervalo fechado no instante em que ela e destravada, e entra
+> inteiro na janela recente ali. `fila-parada` ve a tarefa enquanto ela esta presa;
+> `gargalo-espera-recente` a ve quando ela e solta — nas palavras do parecer, a segunda e eco
+> atrasado e concentrado da primeira. O que permanece e so a descricao do calculo (o numerador
+> conta passagens fechadas), sem leitura de complementaridade e com a assimetria que a secao
+> 12 item 7 declara. O texto retirado esta em `outbox/tabelas/resultado-diff.txt` e na copia
+> congelada `bundle/arquivos/research/tarefas/T-072/outbox/resultado.md`, linhas 126 a 130
+> (`sed -n '126,130p'`).
 
 **Contraste obrigatorio (instrucoes; papel, secao 4).** Computei a serie de contraste de
 `OP-225` a partir do meu proprio replay, sem copiar os numeros dela:
@@ -7486,10 +7639,18 @@ marginal dos tempos.
 resolvivel e `1 - 1/30 ≈ p96,7`. Isto **nao** sustenta afirmacao a p99. O que esta medido e que
 nenhuma das 30 alcancou `k = 3`.
 
-## 8. Fora da amostra — o unico teste que nao usa os oito pontos
+## 8. Fora da amostra — um disparo, cuja janela e um lote de destravamento e nao uma taxa
 
-Avaliei o alarme ja calibrado em cinco instantes que **nao** sao pontos pre-registrados, as
-12:00Z de 20 a 24/ago, sempre sobre o estado que era o gargalo naquele instante:
+> **Secao reescrita em 2026-10-02** pelo reescopo de T-072 (saida 2 do menor conserto de
+> `RC-T-072`, transportada por `OP-371`). A tabela e a saida citada abaixo sao as de
+> 2026-08-24 e **nao foram recomputadas**; o que mudou e a leitura do disparo. Todo numero
+> acrescentado nesta secao vem de `RC-T-072` achado 1, medido por `agente-3` em 2026-08-24 com
+> replay proprio, e esta atribuido a ele: esta volta nao mediu nada. A redacao anterior esta
+> em `outbox/tabelas/resultado-diff.txt`.
+
+O alarme ja calibrado foi avaliado, em 2026-08-24, em cinco instantes que **nao** sao pontos
+pre-registrados, as 12:00Z de 20 a 24/ago, sempre sobre o estado que era o gargalo naquele
+instante:
 
 | instante | gargalo | cumulativa | recente 2d | `n` | `r` | dispara |
 |---|---|--:|--:|--:|--:|---|
@@ -7499,18 +7660,55 @@ Avaliei o alarme ja calibrado em cinco instantes que **nao** sao pontos pre-regi
 | 23/ago 12:00Z | `contexto_pendente` | 15,7h | 9,8h | 6 | 0,62 | nao |
 | 24/ago 12:00Z | `contexto_pendente` | 19,4h | — | 0 | — | nao |
 
-**Cinco amostras diarias seguidas em silencio.** E a medicao viva de hoje, por
-`node research/ferramentas/retrospectiva.js --json true`, **dispara**:
+**Cinco amostras diarias seguidas em silencio.** E a medicao viva de 2026-08-24, por
+`node research/ferramentas/retrospectiva.js --json true`, **disparou**:
 
     A espera recente em 'contexto_pendente' esta 2.72x acima da propria media historica:
     53h por passagem fechada nos ultimos 2 dia(s) (14 fechamentos) contra 19.5h de media
     cumulativa em 125 passagens.
 
-Este e um **ponto NOVO** (instrucoes, item 4): nao substitui nenhum dos oito, e o criterio de
-morte foi respondido na secao 6 sobre os oito. O que ele mostra e que entre 12:00Z e 22:30Z de
-hoje fecharam 14 passagens por `contexto_pendente` com media de 53h, enquanto a media
-cumulativa do mesmo estado (19,5h) permanecia dentro da faixa 18,7-20,9 que `OP-225` mediu.
-**A grandeza cumulativa nao teria acendido.**
+Este e um **ponto NOVO** (instrucoes da rodada 1, item 4): nao substitui nenhum dos oito, e o
+criterio de morte foi respondido na secao 6 sobre os oito. E o **unico disparo fora da
+amostra** que esta entrega tem.
+
+**Esse disparo e um lote de destravamento, e nao uma taxa.** `RC-T-072` achado 1 (`agente-3`)
+listou as 14 passagens que compoem os 53h, com o mesmo criterio de janela do codigo, e mediu a
+forma da distribuicao, que a rodada 1 desta entrega nao tinha medido:
+
+- **media 53,0h, mediana 0,05h**;
+- oito das 14 passagens esperaram `<= 0,1h` e seis esperaram `>= 115,7h`; nenhuma ficou entre
+  0,1h e 115,7h;
+- quatro das seis longas entraram no estado no mesmo segundo, `2026-08-19T12:10:00`
+  (milissegundos `.155`, `.299`, `.335`, `.379`) — carimbo de lote, nas palavras do parecer;
+- as seis longas saem em 3h24 de 24/ago, entre 18:24 e 21:48;
+- a razao sobre a mediana e `r_mediana = 0,003` (0,05h contra 19,6h), contra o limiar de 1,5;
+- a passagem #14 da lista e a propria `T-072` (115,7h). O parecer registra que sem ela a media
+  cai a 48,2h e `r = 2,46`, isto e, o disparo sobrevive, e nao usa a autoinclusao como
+  fundamento do achado.
+
+A leitura que o parecer sustenta, e que esta entrega passa a adotar: a media de 53h nao mede
+que quem passou por `contexto_pendente` naquela janela esperou mais do que a historia — a
+mediana diz que quem passou esperou 0,05h. Ela mede o **tamanho do represamento que acabou de
+ser liberado**: seis tarefas presas desde 19 e 20/ago foram soltas numa tarde, e o alarme
+acendeu **depois** que o represamento foi resolvido, nao enquanto ele existia. A mesma
+explicacao da conta, segundo o parecer, do silencio nos instantes diarios anteriores: nao houve
+destravamento em lote neles.
+
+Duas frases da redacao de 2026-08-24 ficam retiradas como apoio. *"A grandeza cumulativa nao
+teria acendido"*: o fato registrado na saida acima (media cumulativa de 19.5h) permanece, mas
+ele nao mostra que o alarme mede espera recente, porque o que acendeu foi um lote. E a
+apresentacao do ponto vivo como evidencia fora da amostra a favor do gatilho: dos seis
+instantes desta secao, cinco sao silencio e um e lote. **Esta entrega nao tem nenhum disparo
+fora da amostra que seja taxa.**
+
+O que **nao** esta afirmado aqui: que as janelas dos oito pontos de calibracao sejam lote. O
+mesmo parecer mediu a mediana de cada uma das oito e ela acompanha a media
+[relato: `RC-T-072`, secao "Contrato e execucao", linhas 53 e 54 da copia congelada, por
+`grep -n '48,4'`]: medianas 8,5 / 8,5 / 48,4 / 43,3 / 30,9 / 28,9 / 16,5 / 6,9 [relato: RC-T-072]
+contra as medias 9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8 da secao 6 [relato: RC-T-072].
+Entao ali a serie e taxa e a contagem de 3 em 8 da secao 6 nao e alcancada. O defeito e que o
+gatilho, como esta, nao distingue os dois regimes — e por isso o reescopo o tira de `EMITEM`
+ate que a condicao de forma exista (secao 14).
 
 ## 9. Anomalias, reportadas antes de interpretar (papel, secao 7)
 
@@ -7592,6 +7790,16 @@ limiar e a severidade que fariam esse registro virar achado acionavel" — e e u
 nao uma consequencia tecnica inevitavel: `baixa` deixaria o alarme mudo como o anterior. **Nao
 rodei `--emitir`**, entao nenhuma oportunidade foi criada por esta rodada.
 
+> **Ressalva de 2026-10-02 (reescopo de T-072).** O item 4 e o paragrafo acima registram a
+> escolha de 2026-08-24 e ficam como historico. O reescopo desfaz essa escolha: o achado desce
+> a `severidade: baixa`, fora de `EMITEM`, e fica como registro impresso, como
+> `gargalo-por-estado` — deixa de ser "o que acusa". **Isso esta feito so na copia**
+> `outbox/codigo/retrospectiva.js`. O fonte vivo continua com `severidade: "media"` (comando
+> na secao 14.4), entao, ate a copia ser aplicada por quem o fluxo autoriza, a consequencia
+> descrita acima **continua valendo no vivo**: uma execucao com `--emitir true` em que o achado
+> dispare abre oportunidade. O sha256, o tamanho e a contagem de insercoes citados no inicio
+> desta secao sao do fonte de 2026-08-24; o fonte de hoje e outro (secao 14.3).
+
 **Nao houve regressao nas grandezas antigas.** Comparando o JSON de antes e o de depois da
 edicao: `passagens` identico nos 11 estados; `criada` = 1672,5h / 16,2h em ambos; a lista de
 achados ganha `gargalo-espera-recente` e nao perde nenhum dos quatro anteriores.
@@ -7637,10 +7845,251 @@ pre-registrado. Nao e hipotese provada e nao e claim. Quem julga o merito e o `r
    projecao foi gerada nao esta em lugar nenhum; eu o recuperei por ajuste contra
    `(horas, passagens)`. O ajuste e exato ao minuto em sete dos oito, mas continua sendo ajuste.
 
+**Ressalvas e limitacoes acrescentadas em 2026-10-02 (reescopo de T-072).** Os itens 1 a 6
+acima sao o registro de 2026-08-24 e nao foram reescritos. Nenhum numero abaixo foi medido
+nesta volta: todos vem de `RC-T-072`, de `agente-3`.
+
+- **Sobre o item 1.** "A unica evidencia fora da amostra sao os seis instantes da secao 8":
+  desses seis, cinco sao silencio e o unico disparo e um lote de destravamento (secao 8). A
+  entrega nao tem evidencia fora da amostra de que o gatilho acende sobre taxa.
+- **Sobre o item 2.** "Quem acusa nivel absoluto e `fila-parada`" nao deve ser lido como
+  complementaridade entre os dois achados: essa alegacao foi retirada da secao 4.
+- **Sobre o item 3.** "Uma tarefa parada indefinidamente [...] jamais entra na grandeza" vale
+  so enquanto ela esta parada. No instante em que e destravada, a passagem fecha e entra
+  inteira na janela recente — e o mecanismo do lote da secao 8. "A cobertura depende de
+  `fila-parada`" descreve um vao, nao uma divisao de trabalho que funcione.
+
+7. **O numerador exclui intervalo aberto e o denominador o inclui** (`RC-T-072` achado 2,
+   `maior`). `media_recente_horas` conta so passagens fechadas; `media_horas` e
+   `total_ms / passagens`, e o bloco de `medirVazao` que trata tarefa viva soma o intervalo
+   aberto ao numerador e ao denominador da cumulativa. A razao `r` compara, portanto, duas
+   populacoes diferentes, e a secao 4 so declarava a exclusao do lado do numerador. O parecer
+   mediu, em 2026-08-24, que no gargalo `contexto_pendente` 47,1% da soma cumulativa era [relato: RC-T-072 achado 2, linha 134 da copia congelada]
+   intervalo aberto e que a razao publicada (2,71) era menor que a simetrica (4,63) [relato: RC-T-072 achado 2, linha 134]; que
+   `reivindicada` ficava muda com a publicada (1,42) e dispararia com a simetrica (2,73) [relato: RC-T-072 achado 2, linha 138]; e
+   que nos oito pontos de calibracao o gargalo e `criada`, com 0,0% de intervalo aberto, de
+   modo que as duas razoes coincidem ali e o 3 em 8 nao muda. O vies torna o alarme menos
+   sensivel quanto mais tarefa viva presa houver no estado. **Tratado so como limitacao
+   declarada**: o conserto de uma linha no denominador que o parecer oferece muda a medicao, e
+   o reescopo proibe mudar medicao.
+8. **O texto que o achado emite afirma sobre "quem passou pelo estado" o que a media nao
+   sustenta** (`RC-T-072` achado 4, `menor`). Na janela de 24/ago, oito dos 14 que passaram
+   esperaram `<= 0,1h`. O texto **nao foi alterado** — o reescopo proibe tocar o texto do
+   achado — e continua sendo impresso, agora sob severidade `baixa` na copia. Nao tratado no
+   codigo; fica como limitacao.
+9. **O replay que produziu as secoes 4 a 9 nao esta no repositorio nem na entrega**
+   (`RC-T-072` achado 3, `menor`). **Nao tratado.** O conserto que o parecer oferece e colar o
+   fonte num apendice; o programa foi escrito em diretorio temporario em 2026-08-24 e nao esta
+   no bundle desta volta, e reescreve-lo seria codigo novo de medicao, que o reescopo proibe.
+   O parecer registra que reimplementou o metodo em cerca de 40 linhas a partir da prosa da
+   secao 4 e reproduziu os 16 valores da secao 6.
+
 ## 13. Preflight
 
 `npm run research:preflight` → `[RESEARCH] PASSOU: 3509 documentos, 3509 IDs`. Nao falhou por
 nada que eu escrevi, e nao falhou por outra coisa.
+
+Registro de 2026-08-24. O preflight da volta de 2026-10-02 esta na secao 14.9.
+
+## 14. Reescopo de 2026-10-02 — antes/depois, comandos, e o que NAO foi feito
+
+Volta de execucao de `agente-1` sobre `bundle:5540a563-bf6f-4305-b958-6969fa5c720f`. Objetivo
+de `tarefa.md`: aplicar a saida 2 do menor conserto de `RC-T-072`. Os caminhos abaixo sao
+relativos a `research/tarefas/T-072/`, salvo quando comecam por `research/`.
+
+**Nenhuma medicao foi refeita.** `retrospectiva.js` nao foi executado, nenhum replay foi
+rodado, e janela, limiar, estatistica, valores e codigo de medicao nao foram alterados. Todo
+numero de fluxo acrescentado nesta volta as secoes 4, 8 e 12 e transcricao de `RC-T-072`,
+medido por `agente-3`. Os unicos comandos rodados sao de conferencia de arquivo: `sha256sum`,
+`wc`, `grep`, `diff`, `node --check`, `git apply --check` e `patch` em arvore descartavel.
+
+### 14.1 Aceite e criterio de morte, conferidos antes de editar
+
+Aceite: `sha256sum` sobre os 9 arquivos de `bundle/arquivos/` devolveu os mesmos valores da
+coluna `frozen_sha256` de `bundle/prova-contexto.md`; `bundle/contexto.md` e `bundle/tarefa.md`
+devolveram os digests do cabecalho da prova.
+
+O criterio de morte de `tarefa.md` manda nao alterar nada se as tres condicoes ja estiverem
+satisfeitas. As tres foram medidas no bundle e **nenhuma estava satisfeita**:
+
+| condicao | comando | saida |
+|---|---|---|
+| propriedade 2 ja retirada | `grep -n 'complementar' bundle/arquivos/research/tarefas/T-072/outbox/resultado.md` | linha 130, ainda afirmando que as duas medidas ficam complementares |
+| secao 8 ja classifica o disparo como lote de destravamento | `grep -n 'destravamento\|represa\|mediana'` no mesmo arquivo | zero linhas; `grep -n 'lote'` devolve so a linha 278, da secao 9.1, sobre outra coisa |
+| achado ja em `baixa`, fora de `EMITEM` | `grep -n 'chave: "gargalo-espera-recente"\|const EMITEM' bundle/arquivos/research/ferramentas/retrospectiva.js` | linha 718 com `severidade: "media"`; linha 788 com `new Set(["alta", "media"])` |
+
+Tentativa de refutar a propria leitura: `grep -c 'chave: "gargalo-espera-recente"'` no fonte
+congelado devolve 1, entao nao ha segunda definicao do achado em outro ponto; e os `grep` da
+tabela cobrem o arquivo inteiro da entrega, nao so as secoes 4 e 8, entao nao havia ressalva
+da propriedade 2 em secao posterior. Denominador: zero para estes literais, e nao "nenhuma
+frase equivalente em outra redacao". **O criterio de morte nao disparou**; o conserto era
+devido.
+
+### 14.2 Alvo 1 — `outbox/resultado.md`
+
+Antes: `sha256sum outbox/resultado.md` devolveu
+`3b992aa872543aefd6188039e9d8ae84cb52821b8b290c5d32a62ad564a3081f`, igual ao da copia
+congelada e ao valor do item A das instrucoes. Editado no lugar. O antes/depois completo,
+por `diff -u` contra a copia congelada, esta em `outbox/tabelas/resultado-diff.txt`. O que
+mudou:
+
+- front matter: `atualizado_em`;
+- nota de reescopo abaixo do titulo;
+- **secao 4**: a propriedade 2 saiu da lista, e no lugar ha a nota datada dizendo o que foi
+  retirado e por que;
+- **secao 8**: titulo e leitura reescritos; a tabela dos cinco instantes e a saida citada do
+  disparo nao mudaram;
+- **secao 10**: ressalva datada sob "Consequencia declarada da severidade";
+- **secao 12**: ressalvas datadas aos itens 1, 2 e 3, e os itens novos 7, 8 e 9;
+- **secao 13**: uma linha de remissao; **secao 14**: nova.
+
+A secao 1 e os valores medidos das secoes 2 a 7 e 11 nao foram tocados. O sha256 final deste
+arquivo e o de `resultado-diff.txt` nao podem estar escritos aqui dentro (um depende do outro
+e os dois dependem deste texto); vao no motivo da transicao de entrega.
+
+### 14.3 Alvo 2 — `outbox/codigo/retrospectiva.js`, copia corrigida, e o diff
+
+Base: `bundle/arquivos/research/ferramentas/retrospectiva.js`, sha256
+`aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e`, 1300 linhas e 83241 bytes
+(`sha256sum`, `wc -lc`). A copia foi gerada por programa a partir desses bytes, com cada troca
+exigindo exatamente uma ocorrencia do trecho de origem.
+
+Depois: sha256 `193cf91a163b7f206cd374e2af4761ca90ade24edc702f8e4c1af94f058acfba`, 1305 linhas
+e 83671 bytes (`sha256sum`, `wc -lc`).
+
+Diff: `outbox/tabelas/retrospectiva-diff.txt`, gerado por `diff -u --label
+a/research/ferramentas/retrospectiva.js --label b/research/ferramentas/retrospectiva.js
+<base> <copia>`. Contagens sobre ele: `grep -c '^@@'` devolve 2 hunks, `grep -c '^-[^-]'`
+devolve 2 linhas removidas, `grep -c '^+[^+]'` devolve 7 acrescentadas; `diff <base> <copia> |
+grep -c '^[<>]'` devolve 9. Sao tres alteracoes, e nenhuma fora do que o item C das
+instrucoes autoriza:
+
+1. **a troca pedida** — na linha da definicao do achado (718 na base, 723 na copia),
+   `severidade: "media"` virou `severidade: "baixa"`. Nada mais muda nessa linha: `chave`,
+   `tipo`, `papel_alvo` e `dono` sao os mesmos;
+2. **comentario vizinho** — cinco linhas de comentario acrescentadas imediatamente antes de
+   `const gr = m.vazao?.gargalo;`, dizendo que a severidade e `baixa`, fora de `EMITEM`, pelo
+   reescopo (`OP-371`, saida 2 de `RC-T-072`), e que janela, limiar, condicao e texto nao
+   mudaram;
+3. **`atualizado_em`** do bloco `research-meta`, de `2026-09-07` para `2026-10-02` — declarado
+   aqui e visivel no primeiro hunk do diff.
+
+`EMITEM` nao foi editado: `grep -n 'const EMITEM'` devolve a linha 788 na base e a 793 na
+copia, ambas `const EMITEM = new Set(["alta", "media"]);`, e o uso (`EMITEM.has(achado.severidade)`,
+812 na base e 817 na copia) tambem nao aparece no diff. E a troca da severidade que tira o
+achado de `EMITEM`, porque `EMITEM` e conjunto de severidades.
+
+Conferencias:
+
+- `node --check outbox/codigo/retrospectiva.js` saiu com 0;
+- o diff aplica: numa arvore descartavel contendo so a base, `git apply --check -p1` saiu com
+  0 e `patch -p1` saiu com 0, e o `sha256sum` do arquivo resultante devolveu `193cf91a...`, o
+  mesmo da copia;
+- regenerar o diff pelo comando acima e passar por `sha256sum` devolve
+  `95776ac226fa3980844f2e7f5b4ca8e4ac2530839cb214195c0d833c5c9415a5`, igual ao do arquivo
+  gravado;
+- interface: `grep -c 'module\.exports ='` e `grep -c 'require\.main === module'` devolvem 1
+  cada na copia. Sao as mesmas linhas do original; **nenhum ajuste de interface foi
+  necessario** e nenhum foi feito.
+
+### 14.4 O fonte vivo continua como estava, e a aplicacao esta pendente
+
+**`research/ferramentas/retrospectiva.js` NAO foi escrito nesta execucao.** Em
+`2026-10-02T17:33Z`, `sha256sum research/ferramentas/retrospectiva.js` devolveu
+`aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e` — igual a base — e
+`grep -n 'chave: "gargalo-espera-recente"\|const EMITEM'` nele devolveu a linha 718 com
+`severidade: "media"` e a 788 com `new Set(["alta", "media"])`.
+
+Portanto, sem atenuar: **o alarme no ar e o mesmo de antes desta volta.** O achado continua em
+`media`, dentro de `EMITEM`, e a consequencia que `OP-371` mede — um destravamento em lote que
+acenda o achado abre oportunidade numa execucao com `--emitir true` — continua valendo ate a
+copia ser aplicada.
+
+Aplicar e ato de quem o fluxo autoriza a escrever ferramenta, e **nao foi feito**: `tarefa.md`
+pede a edicao "em `research/ferramentas/retrospectiva.js`", o papel `agente-cientifico`
+(secao 10) proibe escrever fora da `outbox/`, e o item B das instrucoes resolve o conflito
+pela leitura conservadora. Esta entrega cumpre a parte do objetivo que o papel alcanca (o
+conserto escrito, verificavel e aplicavel) e deixa declarada a parte que nao alcanca. A
+pendencia vai como proposta em `outbox/propostas.md`, para nao morrer dentro desta pasta.
+
+Para quem aplicar: (1) conferir o sha256 do vivo contra `aa593055...a759e45e`; (2) se bater,
+aplicar o diff com `patch -p1` a partir da raiz, ou copiar o arquivo — os dois dao o mesmo
+resultado, medido em 14.3; (3) **se o vivo tiver divergido de novo, aplicar o diff e nao a
+copia inteira**, para nao sobrescrever edicao alheia — a familia que `OP-408` mede; (4) rodar
+a suite `research/testes/operacao.test.js`.
+
+### 14.5 Limitacoes desta volta
+
+1. **Nenhum teste de comportamento foi possivel.** A copia nao e executavel a partir da
+   outbox: `grep -c 'require("\./'` devolve 5 nela, e esses caminhos resolvem para a pasta de
+   ferramentas. A suite `research/testes/operacao.test.js` nao esta no bundle e so pode ser
+   rodada por quem aplicar a copia ao vivo. A montagem mediu zero linhas para os literais
+   `gargalo-espera-recente` e `EMITEM` nesse arquivo de testes (instrucoes, item A); isso nao
+   e "nenhum teste depende da severidade", e esta volta nao tem como dizer se algum depende.
+2. **"Registro impresso" e leitura, nao teste.** Lendo as linhas 1198 e 1289 da copia (1193 e
+   1284 da base), a projecao e o console imprimem todo achado da lista com
+   `${x.severidade}`, sem filtro por severidade na propria linha; lendo a 817, o filtro por
+   `EMITEM` esta so em `emitir`. Parece, por leitura, que o achado em `baixa` continua
+   impresso e deixa de abrir oportunidade. Nao foi executado.
+3. **Ambiguidade nao decidida: o campo `tipo`.** `tarefa.md` diz "manter
+   `gargalo-espera-recente` apenas como registro de severidade baixa". O campo `tipo` do
+   achado continua `"defeito"`; o vizinho `gargalo-por-estado` usa `tipo: "registro"`. Se
+   "registro" pede tambem `tipo: "registro"`, isso **nao foi feito**: `tarefa.md` nomeia a
+   severidade e `EMITEM`, nao o `tipo`, e as instrucoes mandam declarar em vez de editar.
+4. **Comentario e texto que ficaram como estavam.** O comentario anterior a definicao ainda
+   diz que este achado "decide se ele e defeito", e o texto emitido ainda afirma sobre "quem
+   passou" (secao 12 item 8). O primeiro nao afirma severidade `media` e nao foi tocado; o
+   segundo e proibido pelo reescopo.
+5. **Achados nao bloqueantes de `RC-T-072`**: o 2 recebeu limitacao textual (secao 12 item 7);
+   o 4 recebeu limitacao textual e nao foi tratado no codigo (item 8); o 3 **nao foi tratado**
+   (item 9).
+6. **O reescopo desiste do alarme como gatilho.** A saida 1 do parecer (condicao de forma no
+   gatilho) continua nao feita; `OP-371` a descreve.
+
+### 14.6 `OP-408`
+
+O fato que toca o criterio de morte de `OP-408` — o congelado novo difere do antigo em uma
+linha da definicao do achado, o campo `papel_alvo`, e nao em `EMITEM` — foi levado a
+`outbox/propostas.md` como oportunidade. Esta entrega nao conclui se o criterio disparou e nao
+edita `OP-408`; quem decide e o curador.
+
+### 14.7 Estado de execucao
+
+`estado_execucao: passou` no front matter passa a significar, para esta volta, **apenas** que
+a execucao do reescopo satisfez o que o papel autoriza e que o criterio de morte de `tarefa.md`
+nao disparou. Nao significa que o conserto esta no ar (14.4), nao e hipotese provada e nao e
+claim. `rigor_alcancado: R2` e o da rodada de 2026-08-24 e nao foi reavaliado: esta volta nao
+mediu nada, e a secao 8 reescrita retira o apoio fora da amostra que a rodada 1 apresentava —
+se isso muda o rigor e julgamento do `revisor-critico`, nao desta entrega.
+
+### 14.8 A estrutura abstrata deste resultado se aplica a outra frente?
+
+**Sim**, como hipotese. *Estrutura:* uma media de janela sobre intervalos **fechados** recebe
+de uma so vez, no instante do fechamento, todo intervalo que estava aberto; uma liberacao em
+lote aparece como pico de media depois que a causa acabou, e a media sozinha nao separa taxa
+de lote — a forma (mediana, maximo) separa. *Frentes candidatas:* as duas tarefas que nasceram
+desta entrega, `T-105` (varrer todos os estados) e `T-106` (calibrar a janela fora da amostra),
+que usam a mesma grandeza; e, por leitura do fonte congelado, qualquer outra media por janela
+ou por passagem em `retrospectiva.js`. *Custo real de testar:* baixo segundo o parecer — os
+`dt` ja passam pelo laco que acumula a soma, e a mediana sai de guardar o vetor. *Risco de
+falsa analogia:* nos oito pontos de calibracao o parecer mediu mediana acompanhando a media,
+entao o regime de lote pode ser raro e especifico do destravamento de 24/ago; e as duas
+tarefas nao estao neste bundle, de modo que nao se sabe aqui se ja tratam a forma.
+Transferencia gera hipotese, nao prova.
+
+### 14.9 Digests dos artefatos e preflight
+
+Convencao LF (papel, secao 6): `grep -c $'\r'` devolve 0 nos quatro arquivos textuais da
+outbox, entao os bytes em disco ja sao LF e os digests abaixo sao sobre eles.
+
+| artefato | sha256 | fonte |
+|---|---|---|
+| `outbox/codigo/retrospectiva.js` | `193cf91a163b7f206cd374e2af4761ca90ade24edc702f8e4c1af94f058acfba` | `sha256sum` |
+| `outbox/tabelas/retrospectiva-diff.txt` | `95776ac226fa3980844f2e7f5b4ca8e4ac2530839cb214195c0d833c5c9415a5` | `sha256sum` |
+| `outbox/resultado.md`, `outbox/tabelas/resultado-diff.txt`, `outbox/propostas.md` | no motivo da transicao para `resultado_entregue` | `sha256sum`, rodado depois de fechar este texto |
+
+Preflight desta volta: resultado no motivo da transicao de entrega, pela mesma razao — ele
+roda sobre este arquivo ja fechado.
 
 ## research/tarefas/T-072/outbox/propostas.md
 
@@ -7650,9 +8099,9 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
-decidido_por: agente-3
-decididas: 5
+atualizado_em: 2026-10-02
+decidido_por: agente-2
+decididas: 7
 ---
 
 # Propostas desta tarefa
@@ -7667,6 +8116,7 @@ decididas: 5
 > correcao seja de quem mediu, e nao do carimbo.
 
 ### tarefa: varrer todos os estados, e nao so o top-1 por soma vitalicia
+- decidido_por: agente-3
 
 - objetivo: o achado `gargalo-espera-recente` acusa apenas `vazao.gargalo`, que e o estado de
   maior soma **vitalicia**; medir se o estado de maior degradacao **recente** e outro, e se
@@ -7683,6 +8133,7 @@ decididas: 5
   antigo tinha de grandeza.
 
 ### tarefa: calibrar a janela `janelaRecenteDias` fora da amostra
+- decidido_por: agente-3
 
 - objetivo: `LIMIARES.janelaRecenteDias = 2` foi escolhido **depois** de ver a varredura,
   sobre os mesmos oito pontos que o validam; refazer a escolha contra pontos que nao
@@ -7699,6 +8150,7 @@ decididas: 5
   dois modos de falha conhecidos e a distancia ate cada um nao foi medida fora da amostra.
 
 ### oportunidade: o estado gargalo trocou em 22/ago e nenhum achado avisa a troca
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: conclusao-alem-da-amostra
@@ -7714,6 +8166,7 @@ decididas: 5
   um, que e a mesma anatomia de `OP-334` (migracao de escopo dentro da mesma celula).
 
 ### oportunidade: o bundle de T-072 congelou ate 19/ago com projecoes de 20 e 21/ago no disco
+- decidido_por: agente-3
 
 - tipo: registro
 - papel-alvo: montador-contexto
@@ -7729,6 +8182,7 @@ decididas: 5
   duas mede omissao **silenciosa** de fonte existente.
 
 ### oportunidade: `OP-179` reproduzida ao vivo, e as duas ferramentas do fluxo discordam do caminho
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: rastreabilidade
@@ -7753,6 +8207,74 @@ decididas: 5
 - **recusada** 3 (o estado gargalo trocou em 22/ago e nenhum achado avisa a troca): nao selecionada pelo revisor
 - **recusada** 4 (o bundle de T-072 congelou ate 19/ago com projecoes de 20 e 21/ago no disco): nao selecionada pelo revisor
 - **recusada** 5 (`OP-179` reproduzida ao vivo, e as duas ferramentas do fluxo discordam do caminho): nao selecionada pelo revisor
+
+## Propostas da volta de 2026-10-02 (reescopo de T-072), ainda nao decididas
+
+> Acrescentadas pelo executor (`agente-1`) depois da decisao acima. As cinco propostas de
+> 2026-08-24 e a decisao de `agente-3` nao foram alteradas: `diff` contra a copia congelada em
+> `bundle/arquivos/research/tarefas/T-072/outbox/propostas.md` so mostra `atualizado_em` e
+> linhas acrescentadas a partir daqui.
+
+### oportunidade: fato para o criterio de morte de `OP-408` — o congelado novo de T-072 difere do antigo em uma linha da definicao de `gargalo-espera-recente` (campo `papel_alvo`), e nao em `EMITEM`, severidade, condicao nem texto
+- decidido_por: agente-2
+
+- tipo: registro
+- papel-alvo: curador
+- porque: `OP-408` declara que e abandonada se, remontado o bundle de `T-072` sobre o
+  `retrospectiva.js` vivo, o `diff` entre o congelado novo e o antigo tocar a definicao do
+  achado `gargalo-espera-recente` ou `EMITEM`. O bundle foi remontado em 2026-10-02
+  (`bundle:5540a563-bf6f-4305-b958-6969fa5c720f`, congelado novo `aa593055...a759e45e` por
+  `sha256sum bundle/arquivos/research/ferramentas/retrospectiva.js`). A medicao da montagem,
+  transcrita em `bundle/instrucoes.md` item A com o comando
+  `diff <(sed -n '496,510p' congelado-antigo) <(sed -n '712,726p' vivo)`, acusa UMA linha: a
+  da definicao do achado, que no novo tem `papel_alvo: "planejador",` entre
+  `severidade: "media",` e `dono:` e no antigo nao tinha; o mesmo item atribui a insercao ao
+  commit `1c3e62a8` de 2026-09-02 (zeladoria `Z-043`) por `git log -S`, e registra que a
+  condicao do gatilho, o texto do achado, a linha de `EMITEM` e a do uso de `EMITEM` sairam
+  vazias no `diff`. A execucao reconferiu so o lado que esta no bundle:
+  `grep -n 'chave: "gargalo-espera-recente"' bundle/arquivos/research/ferramentas/retrospectiva.js`
+  devolve a linha 718 com `papel_alvo: "planejador"` e `severidade: "media"`, e
+  `grep -n 'const EMITEM'` devolve a 788 com `new Set(["alta", "media"])`. O congelado antigo
+  (`f565a7a6`) nao esta neste bundle, entao o lado antigo do `diff` e medicao da montagem e nao
+  foi refeito na execucao. O fato cabe em duas leituras do criterio, e nenhuma e decidida aqui:
+  na letra, o `diff` TOCA a definicao do achado; na intencao que o proprio criterio escreve
+  ("isto e, se a divergencia nao for alheia ao objeto da tarefa"), o toque e posterior a
+  medicao de `OP-408` (em 25/ago as duas regioes eram byte-identicas, pelo `diff` que ela
+  cita), veio de outra tarefa e nao alcanca os campos que `T-072` edita. O que se perde ao nao
+  registrar: `OP-408` segue `aceita` com um criterio de morte cuja condicao ja foi medida e
+  ninguem leu o resultado contra ele. Quem decide o estado de `OP-408` e o curador; esta
+  proposta nao edita `OP-408`.
+
+### oportunidade: o conserto de `OP-371` no fonte foi entregue como copia e diff na outbox de T-072 e nao esta aplicado — `research/ferramentas/retrospectiva.js` vivo continua com `severidade: "media"` em `gargalo-espera-recente`
+- decidido_por: agente-2
+
+- tipo: defeito
+- classe: residuo-de-conserto
+- papel-alvo: zelador
+- porque: `tarefa.md` de `T-072` pede "em `research/ferramentas/retrospectiva.js`, baixar
+  `gargalo-espera-recente` para severidade `baixa`", e o papel `agente-cientifico` secao 10
+  proibe escrever fora da `outbox/`. A montagem resolveu o conflito pela leitura conservadora
+  (`bundle/instrucoes.md` item B): a execucao entrega `outbox/codigo/retrospectiva.js` (copia
+  integral corrigida) e `outbox/tabelas/retrospectiva-diff.txt` (diff unificado, 2 hunks), e
+  nao escreve no vivo. Medido ao fim da execucao: `sha256sum research/ferramentas/retrospectiva.js`
+  devolve `aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e`, igual a base do
+  diff, e `grep -n 'chave: "gargalo-espera-recente"' research/ferramentas/retrospectiva.js`
+  devolve a linha 718 ainda com `severidade: "media"`. Enquanto ninguem aplicar, a consequencia
+  que `OP-371` mede continua valendo no vivo: `media` esta em `EMITEM`, e um destravamento em
+  lote que acenda o achado abre oportunidade na execucao com `--emitir true`. A sugestao de
+  `papel-alvo` e so sugestao: lendo `bundle/instrucoes.md` item A, a ultima edicao da linha do
+  achado veio de zeladoria (`Z-043`), mas quem decide a rota e quem confirma. Para quem
+  aplicar: conferir o sha256 do vivo contra a base acima; se bater, aplicar o diff com
+  `patch -p1` a partir da raiz (testado em arvore descartavel, `RES-T-072` secao 14.3); se
+  tiver divergido, aplicar o diff e nao a copia inteira, para nao sobrescrever edicao alheia;
+  depois rodar `research/testes/operacao.test.js`, que a execucao de `T-072` nao pode rodar. O
+  que se perde ao nao fazer: `T-072` pode fechar com o conserto escrito e o alarme no ar
+  igual ao de 24/ago.
+
+## Decisão de agente-2 em 2026-10-02
+
+- **encaminhada** 6 (fato para o criterio de morte de `OP-408` — o congelado novo de T-072 difere do antigo em uma linha da definicao de `gargalo-espera-recente` (campo `papel_alvo`), e nao em `EMITEM`, severidade, condicao nem texto): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **encaminhada** 7 (o conserto de `OP-371` no fonte foi entregue como copia e diff na outbox de T-072 e nao esta aplicado — `research/ferramentas/retrospectiva.js` vivo continua com `severidade: "media"` em `gargalo-espera-recente`): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
 
 ## research/tarefas/T-106/outbox/codigo/replay.js
 
@@ -9895,7 +10417,7 @@ criado_em: 2026-08-24
 medido_em:
   - research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js@9df35661cbb0
-atualizado_em: 2026-09-01
+atualizado_em: 2026-10-02
 ---
 
 # OP-371 — o disparo vivo de gargalo-espera-recente e um lote de destravamento e nao uma taxa: as 14 passagens da janela tem mediana 0,05h contra media 53,0h, seis represadas 115,7-128,1h saem em 3h24, e a complementaridade com fila-parada declarada na secao 4 de RES-T-072 nao vale
@@ -9994,6 +10516,17 @@ descartadas como duplicata:
 Nao ha oportunidade aberta que meca a forma da distribuicao dentro da janela.
 
 ## Decisão
+
+**Nota do planejador, 2026-10-02 (`planejador-g1`): resolvida pela saída 2; estado inalterado, encerramento formal pendente.** Conferido por comando em 2026-10-02:
+
+- `grep -n gargalo-espera-recente research/ferramentas/retrospectiva.js` -> linhas 322, 558, 724 e 738; a 724 é a definição do achado e traz `severidade: "baixa"`;
+- `grep -n 'const EMITEM' research/ferramentas/retrospectiva.js` -> linha 794, `new Set(["alta", "media"])`: `baixa` fica fora, então o achado é impresso e não abre oportunidade (linha 818 devolve em `ignoradas` com motivo `severidade baixa`);
+- `sha256sum research/ferramentas/retrospectiva.js` -> `58f89ff4...`, diferente do `aa593055...` em que `Z-090` encontrou `severidade: "media"` na linha 718;
+- `grep -n '^estado:' research/zeladoria/Z-090-*.md` -> `resolvida`; `grep -h '^estado_operacional:' research/tarefas/T-072/tarefa.md` -> `concluida`.
+
+**Artefatos que a resolvem:** `research/tarefas/T-072/outbox/` (cópia e diff do conserto, entrega `concluida`), o item `research/zeladoria/Z-090-o-conserto-de-op-371-foi-entregue-como-copia-e-diff-na-outbo.md` (aplicação ao vivo) e `research/ferramentas/retrospectiva.js` linha 724. O planejador **não** rodou `emitir()` nem a suíte contra o vivo: o segundo ponto do critério de morte (janela com lote *continuar emitindo*) está coberto por leitura de `EMITEM`, não por execução. Também não reli as seções 4 e 8 de `RES-T-072`; que o reescopo está na entrega é o que o título de `RC-T-072-r2` afirma.
+
+**O que fica de fora desta resolução:** a saída 1 (condição de forma no gatilho) não foi feita e ninguém a decidiu. Quem a propuser lê antes `OP-811` (recusada hoje, com três janelas de `bloqueada` em que a mediana acompanha a média). O comentário do vivo diz *não recalibrar W enquanto `OP-371` não estiver encerrada* (`sed -n 84,100p`): o encerramento destrava essa trava, e por isso deve ser ato de quem encerra — `revisor-integrador` ou `curador`, com `oportunidades.js encerrar --id OP-371 --artefato <um dos acima>` —, não do planejador: o protocolo só lhe dá `aceita` e `recusada`.
 
 **aceita, bloqueada.** Conferido em 2026-09-01: a tarefa que carrega este conserto (`T-072`) já
 está reescopada exatamente pela saída 2 do `Custo estimado` (evento 000010, 2026-08-25: "remover
@@ -11418,3 +11951,2619 @@ Ataquei a entrega por reprodução independente e por dois modelos rivais. Sobre
   —, mas evita que o resultado seja lido como surpresa;
 - **não abri oportunidade sobre o achado 1** além de `OP-461`: o menor conserto é reescrita de
   três parágrafos da própria entrega e é do executor, pela devolução, não da fila.
+
+## research/tarefas/T-105/outbox/resultado.md
+
+---
+id: RES-T-105
+tipo_documento: investigacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
+tarefa_id: T-105
+papel: agente-cientifico
+ator: agente-2
+bundle_id: bundle:db851713-99f8-4dd8-9179-5e87a44d7b03
+estado_execucao: passou
+rigor: R2
+---
+
+# RES-T-105 — varrer todos os estados, e nao so o top-1 por soma vitalicia
+
+> **Nao promovo claim.** A barra e `AGENTS.md` §2.5 e quem a atravessa e o
+> `revisor-integrador`. Nada abaixo e veredito de merito.
+
+## 0. Aceite do bundle (papel, secao 1)
+
+- **digest do bundle**: `bundle:db851713-99f8-4dd8-9179-5e87a44d7b03`, montado em
+  `2026-09-07T01:53:26.095Z`. `totalBytes` comparado ao teto: **831.798 de 1.000.000**
+  (83,2%), decomposto em tarefa 1.206 + papel congelado 28.999 + manifesto de montagem 32.567
+  + instrucoes 7.107 + fontes congeladas 761.919 — a soma dos cinco componentes que
+  `prova-contexto.md` publica, e nao o tamanho do diretorio;
+- **62 fontes congeladas**, todas com `sha256` em `prova-contexto.md`;
+- **nao-truncamento**: `grep -c SENTINELA-T-105-INSTRUCOES-COMPLETAS bundle/instrucoes.md` = 1;
+- **objetivo unico**: um; **criterio de morte**: presente no front matter e no corpo de
+  `bundle/tarefa.md`; **outbox declarada**: `resultado.md` mais `codigo/*.js`,
+  `tabelas/*.txt|csv|json|tsv`, `propostas.md` como opcionais;
+- **entradas acessiveis**: as duas entradas criticas foram conferidas por `sha256` **pelo
+  proprio programa**, que aborta se divergirem — cadeia congelada
+  `af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`, instrumento
+  `dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a`. Nao abortou;
+- **conflito bloqueante aberto contra T-105**: nenhum. Os pareceres bloqueantes que o bundle
+  carrega (`RC-T-072`) sao contra **ancestrais**, e o custo disso esta declarado na secao 8.2,
+  antes das limitacoes e nao enterrado nelas.
+
+**Aceito.** Nenhum motivo de recusa do papel secao 1 se aplica.
+
+## 1. Hipotese, pre-registrada (papel, secao 2)
+
+- **Hipotese:** se `gargalo-espera-recente` e chaveado em `m.vazao.gargalo` —
+  `espera_por_estado[0]`, o TOP-1 por **soma vitalicia** —, entao existem instantes em que o
+  estado de maior **degradacao recente** nao e o top-1, **porque** as duas grandezas tem
+  denominadores diferentes: a soma vitalicia so cresce e ordena por historia acumulada
+  (`OP-225`), enquanto a razao `media_recente_horas / media_horas` mede a janela de 2 dias
+  contra a propria historia daquele estado e **pode cair**.
+- **Predicao:** ao rodar a varredura de todos os estados nos oito pontos de `RES-T-047`
+  secao 4, o conjunto que cruza o limiar **nao** sera `{top-1}` em todos os oito.
+- **Criterio de sucesso:** apoiada se, em ao menos um ponto, o conjunto que cruza diferir de
+  `{top-1}`.
+- **Criterio de morte (pre-registrado no contrato da tarefa, nao reescrito aqui):**
+  *"rodar a varredura de todos os estados contra os oito pontos de RES-T-047 secao 4. Se o
+  conjunto de estados que cruza o limiar for **identico ao top-1 nos oito pontos**, a
+  varredura nao acrescenta informacao e a tarefa falhou."*
+- **Rigor pretendido:** R2 — medicao sobre cadeia congelada, com ground truth contra tabela
+  publicada e controle de embaralhamento. **Nao** R3: o controle nao separou (secao 6), e
+  digo isso aqui, no pre-registro, e nao so no fim.
+
+**O que NAO foi decidido por mim:** os oito pontos (`RES-T-047` §4), os oito instantes `T`
+calibrados por minuto (`RES-T-072` §2), e os tres numeros do limiar
+(`LIMIARES.janelaRecenteDias = 2`, `razaoEsperaRecente = 1.5`, `passagensRecentesMin = 5`,
+lidos de `research/ferramentas/retrospectiva.js` congelado). Nenhum deles foi escolhido depois
+de ver resultado.
+
+## 2. Instrumento, entrada e a copia verbatim
+
+**Programa:** `outbox/codigo/varredura-estados.js`, `sha256`
+`88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84`, 28.515 B.
+**Saida bruta integral:** `outbox/tabelas/medicao.txt`, `sha256`
+`621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827`, 17.338 B. Os dois digests
+sao de bytes **em LF** (nenhum `\r` nos arquivos, conferido: o digest bruto e o digest
+LF-normalizado coincidem), conforme a politica `* text=auto eol=lf` de `.gitattributes`.
+
+Comando unico, rodado da pasta da tarefa:
+
+```
+node outbox/codigo/varredura-estados.js > outbox/tabelas/medicao.txt
+```
+
+**Entrada.** `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
+57.505 B, **1.296 linhas**, **114 tarefas**, primeiro evento `2026-08-11T20:57:50.063Z`,
+ultimo `2026-08-26T14:05:36.457Z`. Artefato de outbox de tarefa **concluida**, logo imutavel.
+**Esta e a unica entrada de cadeia**: `research/tarefas/*/eventos/` (a arvore viva) esta em
+`Exclusoes` e nao foi lida. Essa e a diferenca deliberada em relacao a `RES-T-072` §2, que leu
+a arvore viva e teve de declarar isso como decisao de escopo a ser julgada.
+
+**Instrumento.** `vazaoAsOf`, `mediana`, `horas` e `GRADE_W` sao **copia verbatim** de
+`bundle/arquivos/research/tarefas/T-106/outbox/codigo/replay.js`. A igualdade foi conferida
+pelo extrator canonico `research/ferramentas/extrair-declaracao-js.js` (congelado no bundle),
+e nao por inspecao nem por contador local de chaves:
+
+| declaracao | bytes na origem | bytes na copia | veredito |
+|---|--:|--:|---|
+| `vazaoAsOf` | 2.980 | 2.980 | IDENTICOS |
+| `mediana` | 187 | 187 | IDENTICOS |
+| `const horas =` | 56 | 56 | IDENTICOS |
+| `const GRADE_W =` | 41 | 41 | IDENTICOS |
+
+`carregarCadeias`, `grade` e `main` de `replay.js` **nao** foram copiados: eles varrem a
+arvore viva, que e leitura fora do bundle. O programa exporta a interface reutilizavel
+(`vazaoAsOf`, `mediana`, `horas`, `GRADE_W` mais `cadeiasDoCsv`, `passagensAsOf`,
+`kEmbaralhado`, `razao`, `cruza`, `PONTOS` e o proprio `relatorio`), pela mesma razao que fez
+`replay.js` existir: `RC-T-072` achado 3 mediu que o replay de `RES-T-072` nao estava no
+repositorio e teve de ser reimplementado. A saida bruta e byte a byte identica antes e depois
+de acrescentar os `exports` (`sha256` de `medicao.txt` inalterado), entao a interface e inerte
+a medicao. `research/ferramentas/retrospectiva.js` **nao foi
+executado** — entrou so como leitura, e e dele que vem o significado de `media_recente_horas`,
+`media_horas`, `passagens` e `vazao.gargalo`, e o texto do achado.
+
+**Ambiente** (papel, secao 5, informativo e nao base de custo): Node `v26.7.0`, Windows,
+12 nucleos, 11.118 MB livres de 24.280 MB no instante da medicao, `loadavg` do processo `0,0,0`.
+Tempo de parede de uma corrida completa: **146 ms**. O programa e single-thread e
+deterministico; nao publico este numero como base de custo para outra tarefa, porque tempo de
+parede desta maquina divide nucleos com outras agendas (`OP-440`).
+
+## 3. Ground truth — antes de qualquer numero novo (papel, secao 3)
+
+### 3.1 Contra `RES-T-047` secao 4: 23 de 24 celulas identicas
+
+| ponto | `T` | pub `horas` | obt | pub `pass` | obt | pub `media_h` | obt |
+|---|---|--:|--:|--:|--:|--:|--:|
+| 2026-08-12 | `2026-08-12T22:31Z` | 193,5 | **193,4** | 34 | 34 | 5,7 | 5,7 |
+| 2026-08-13 | `2026-08-14T01:21Z` | 543,9 | 543,9 | 34 | 34 | 16 | 16 |
+| 2026-08-14 | `2026-08-14T23:46Z` | 785 | 785 | 41 | 41 | 19,1 | 19,1 |
+| 2026-08-15 | `2026-08-15T04:15Z` | 808 | 808 | 41 | 41 | 19,7 | 19,7 |
+| 2026-08-16 | `2026-08-16T13:56Z` | 975 | 975 | 52 | 52 | 18,7 | 18,7 |
+| 2026-08-18 | `2026-08-18T15:16Z` | 1339,6 | 1339,6 | 64 | 64 | 20,9 | 20,9 |
+| 2026-08-19 | `2026-08-19T03:45Z` | 1353,2 | 1353,2 | 68 | 68 | 19,9 | 19,9 |
+| 2026-08-19 (vivo) | `2026-08-19T23:21Z` | 1359,2 | 1359,2 | 71 | 71 | 19,1 | 19,1 |
+
+**Celulas conferidas: 24. Iguais: 23. Divergentes: 1.** A unica divergencia e `193,4` contra
+`193,5` no primeiro ponto — **0,1h**, e e exatamente a mesma divergencia que `RES-T-072` §2
+publicou na coluna "erro em `horas`" para esse mesmo ponto. Isto e, a minha reconstrucao
+reproduz a reconstrucao anterior **inclusive no residuo**; o `T` de 22:31Z e um ajuste por
+minuto contra um valor publicado com uma casa decimal, e nenhum minuto do dia fecha os
+193,5 exatos.
+
+### 3.2 Contra `RES-T-072` secao 6: 24 de 24 celulas identicas
+
+| ponto | pub `rec2d` | obt | pub `n` | obt | pub `r` | obt |
+|---|--:|--:|--:|--:|--:|--:|
+| 2026-08-12 | 9,6 | 9,6 | 20 | 20 | 1,68 | 1,68 |
+| 2026-08-13 | 10,1 | 10,1 | 22 | 22 | 0,63 | 0,63 |
+| 2026-08-14 | 41,8 | 41,8 | 14 | 14 | 2,19 | 2,19 |
+| 2026-08-15 | 32 | 32 | 19 | 19 | 1,62 | 1,62 |
+| 2026-08-16 | 26,9 | 26,9 | 22 | 22 | 1,44 | 1,44 |
+| 2026-08-18 | 27,4 | 27,4 | 16 | 16 | 1,31 | 1,31 |
+| 2026-08-19 | 20,7 | 20,7 | 18 | 18 | 1,04 | 1,04 |
+| 2026-08-19 (vivo) | 14,8 | 14,8 | 18 | 18 | 0,77 | 0,77 |
+
+**Celulas conferidas: 24. Iguais: 24. Divergentes: 0.** E `criada` e o top-1 por soma
+vitalicia em **8 dos 8** pontos — conferido, e nao suposto.
+
+### 3.3 O que este ancoramento exercita, e o que ele NAO exercita (`OP-447`)
+
+As 48 celulas acima sao todas do estado `criada`, **um** dos dez estados que a varredura le.
+Existe perturbacao da cadeia que move a varredura e deixa o ancoramento fixo? **Existe, e e
+trivial**: mover qualquer `dt` de `reivindicada`, de `montando_contexto` ou de
+`resultado_entregue` altera a varredura e nao toca nenhuma das 48 celulas, porque nenhuma
+delas le esses estados. O ancoramento valida **o laco** (a atribuicao de intervalo a estado, a
+janela por instante de fechamento, o arredondamento de `horas()`) e valida **os numeros de
+`criada`**; ele **nao** valida os numeros dos outros nove estados, que nunca foram publicados
+por ninguem. Digo "48 de 48 conferem no que cobrem", e nao "a varredura esta conferida".
+
+## 4. A varredura — todos os estados, nos oito pontos
+
+Limiar de producao, nao escolhido aqui: `W = 2d`, `r >= 1,5`, `n >= 5`, com
+`r = media_recente_horas / media_horas` do **mesmo** estado. A tabela completa dos oito pontos
+x dez estados esta em `outbox/tabelas/medicao.txt` §2. Aqui vao os quatro pontos em que o
+top-1 **nao** cruza — que sao o objeto da tarefa — e os dois em que ele cruza acompanhado.
+
+**2026-08-16** (`T = 2026-08-16T13:56Z`) — top-1 `criada` com `r = 1,44`, **nao cruza**:
+
+| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
+|---|--:|--:|--:|--:|--:|--:|---|
+| `criada` (TOP-1) | 975 | 52 | 18,7 | 22 | 26,9 | 1,44 | nao |
+| `contexto_pronto` | 95,5 | 26 | 3,7 | 12 | 5,9 | **1,59** | **SIM** |
+| `em_revisao` | 56,2 | 23 | 2,4 | 13 | 4,3 | **1,79** | **SIM** |
+
+**2026-08-18** (`T = 2026-08-18T15:16Z`) — top-1 `criada` com `r = 1,31`, **nao cruza**:
+
+| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
+|---|--:|--:|--:|--:|--:|--:|---|
+| `criada` (TOP-1) | 1339,6 | 64 | 20,9 | 16 | 27,4 | 1,31 | nao |
+| `em_conformidade` | 34,4 | 23 | 1,5 | 12 | 2,4 | **1,60** | **SIM** |
+| `montando_contexto` | 31,8 | 56 | 0,6 | 10 | 1,9 | **3,17** | **SIM** |
+| `reivindicada` | 6,3 | 32 | 0,2 | 9 | 0,4 | **2,00** | **SIM** |
+
+**2026-08-19** (`T = 2026-08-19T03:45Z`) — top-1 `criada` com `r = 1,04`, **nao cruza**:
+
+| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
+|---|--:|--:|--:|--:|--:|--:|---|
+| `criada` (TOP-1) | 1353,2 | 68 | 19,9 | 18 | 20,7 | 1,04 | nao |
+| `montando_contexto` | 32,6 | 61 | 0,5 | 13 | 1,5 | **3,00** | **SIM** |
+| `reivindicada` | 12 | 37 | 0,3 | 10 | 0,8 | **2,67** | **SIM** |
+
+**2026-08-19 (vivo)** (`T = 2026-08-19T23:21Z`) — top-1 `criada` com `r = 0,77`, **nao cruza**:
+
+| estado | `horas` | `pass` | `media_h` | `n(2d)` | `rec2d` | `r` | cruza |
+|---|--:|--:|--:|--:|--:|--:|---|
+| `criada` (TOP-1) | 1359,2 | 71 | 19,1 | 18 | 14,8 | 0,77 | nao |
+| `bloqueada` | 406,7 | 35 | 11,6 | 12 | 30,4 | **2,62** | **SIM** |
+| `reivindicada` | 12,9 | 42 | 0,3 | 15 | 0,6 | **2,00** | **SIM** |
+
+Nos dois pontos em que `criada` cruza, ela cruza **acompanhada**: em 14/ago o conjunto e
+`{criada 2,19; resultado_entregue 2,25; contexto_pronto 2,00; reivindicada 2,00}` — e o maior
+`r` do ponto **nao e o do top-1**; em 15/ago e
+`{criada 1,62; resultado_entregue 2,04; reivindicada 2,00}`, mesmo padrao.
+
+## 5. Resposta ao criterio de morte, na forma pre-registrada
+
+**Pergunta:** o conjunto de estados que cruza o limiar e **identico ao top-1 nos oito pontos**?
+
+| ponto | conjunto que cruza | tamanho | top-1 | `conjunto == {top-1}`? |
+|---|---|--:|---|---|
+| 2026-08-12 | `{criada}` | 1 | `criada` | **SIM** |
+| 2026-08-13 | `{}` (vazio) | 0 | `criada` | NAO |
+| 2026-08-14 | `{criada, resultado_entregue, contexto_pronto, reivindicada}` | 4 | `criada` | NAO |
+| 2026-08-15 | `{criada, resultado_entregue, reivindicada}` | 3 | `criada` | NAO |
+| 2026-08-16 | `{contexto_pronto, em_revisao}` | 2 | `criada` | NAO |
+| 2026-08-18 | `{em_conformidade, montando_contexto, reivindicada}` | 3 | `criada` | NAO |
+| 2026-08-19 | `{montando_contexto, reivindicada}` | 2 | `criada` | NAO |
+| 2026-08-19 (vivo) | `{bloqueada, reivindicada}` | 2 | `criada` | NAO |
+
+**Resposta: NAO — identico em 1 de 8, diferente em 7 de 8.** O criterio de morte **nao
+disparou**, e a tarefa nao falhou por ele.
+
+Leitura quantificada, sem interpretacao ainda:
+
+- pontos com conjunto **vazio**: **1** (13/ago) — o alarme fica calado e a varredura tambem;
+- pontos em que o **top-1 nao cruza e outro estado cruza**: **4** (16, 18, 19 e 19-vivo/ago);
+- pontos em que **so o top-1 cruza**: **1** (12/ago);
+- estados **nao-top-1** que cruzam, por ponto: `0 / 0 / 3 / 2 / 2 / 3 / 2 / 2`, **soma 14**;
+- estados distintos que o alarme atual nunca olha e que cruzaram ao menos uma vez: **sete** —
+  `resultado_entregue`, `contexto_pronto`, `reivindicada`, `em_revisao`, `em_conformidade`,
+  `montando_contexto`, `bloqueada`.
+
+`criada` e o top-1 nos **oito** pontos e nao troca de identidade dentro deles (0 trocas). A
+troca que `OP-366` mede acontece em `2026-08-22T16:00Z`, **depois** dos oito — conferido aqui,
+e nao herdado.
+
+## 6. Controle — e ele NAO separou (papel, secao 4)
+
+Embaralhei **qual `dt` pertence a cada instante de fechamento**, dentro de cada estado,
+preservando a marginal dos `dt` e o conjunto de instantes: e o mesmo controle de `RES-T-072`
+§7, agora sobre a lista inteira em vez de so o top-1. `k` = quantos estados cruzam naquele
+ponto. **30 seeds.**
+
+| ponto | `k` real | `⟨k⟩` shuffle | `σ` | min | max | real acima das 30? |
+|---|--:|--:|--:|--:|--:|---|
+| 2026-08-12 | 1 | 1,00 | 0,00 | 1 | 1 | nao |
+| 2026-08-13 | 0 | 0,00 | 0,00 | 0 | 0 | nao |
+| 2026-08-14 | 4 | 1,77 | 1,12 | 0 | 4 | nao |
+| 2026-08-15 | 3 | 1,30 | 1,04 | 0 | 4 | nao |
+| 2026-08-16 | 2 | 1,20 | 0,95 | 0 | 4 | nao |
+| 2026-08-18 | 3 | 1,23 | 0,80 | 0 | 4 | nao |
+| 2026-08-19 | 2 | 1,50 | 1,20 | 0 | 4 | nao |
+| 2026-08-19 (vivo) | 2 | 1,33 | 0,94 | 0 | 3 | nao |
+
+**Em nenhum dos oito pontos o `k` real fica acima das 30 realizacoes embaralhadas.** O `k`
+real esta acima da media em 6 dos 8, mas o maximo embaralhado alcanca ou supera o real em
+todos. Distribuicao bruta em `medicao.txt` §4.1 (por exemplo, 14/ago: `k=0` em 4 seeds, `k=1`
+em 9, `k=2` em 9, `k=3` em 6, `k=4` em 2).
+
+**Consequencia, e nao a escondo:** pelo criterio do papel secao 4 — *"colapsou em qualquer um:
+registre artefato e nao promova"* —, **a MULTIPLICIDADE nao esta sustentada como dependencia
+temporal**. O numero de estados que cruzam num ponto e reproduzivel por embaralhamento que
+preserva a marginal dos tempos. Registro isso como **artefato** e nao promovo.
+
+⚠️ Com `M = 30` o percentil extremo resolvivel e `1 − 1/30 ≈ p96,7`. Nada aqui sustenta
+afirmacao a p99, em nenhuma direcao.
+
+**O que o colapso NAO derruba.** O criterio de morte da tarefa nao e sobre `k` ser maior que
+o acaso; e sobre a **identidade** do conjunto contra a identidade do top-1. Que `criada` seja
+o top-1 nos oito e que ela **nao cruze** em quatro deles nao e questao de contagem: sao valores
+lidos da mesma cadeia congelada que reproduz o ground truth celula a celula, e a comparacao
+`r(criada) < 1,5` nos quatro pontos e uma afirmacao sobre uma unica serie, nao sobre uma
+multiplicidade. O que o embaralhamento derruba e a leitura *"varios estados estao piorando ao
+mesmo tempo"*; o que ele nao toca e *"nesses quatro pontos, o estado que o alarme olha nao
+cruza"*.
+
+## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
+
+**7.1 — Metade das travessias vem de estados cujo `media_horas` esta no piso de resolucao.**
+*Esperado:* que os estados que cruzam tivessem esperas comparaveis. *Observado:* 8 das 14
+travessias nao-top-1 tem `media_horas <= 1h`, e varias tem `r` inteiro por construcao —
+`reivindicada` com `media_h = 0,2` e `rec2d = 0,4` da `r = 2,00` exatamente, em quatro pontos
+diferentes; `contexto_pronto` com `0,2 → 0,4` da o mesmo. *Por que e estranho:* `horas()`
+arredonda a **uma casa** (`Math.round(ms/HORA*10)/10`), entao o piso e `0,1h` e uma razao entre
+dois valores de uma casa proxima do piso pode ser inteiramente ruido de quantizacao — a mesma
+familia de defeito que `OP-339` mede com o sinal invertido. *Teste que distingue bug de
+fenomeno:* recomputar a varredura com `horas()` a 3 casas e ver quais das 14 sobrevivem — que
+e literalmente o que `T-120` fez para outra grandeza. **Nao rodei esse teste**: mudar a
+resolucao do instrumento e alterar o instrumento depois de aceitar (papel, secao 10). Vai como
+proposta.
+
+**7.2 — Sob a forma MEDIANA, 14 das 17 travessias desaparecem — e uma NOVA aparece.**
+`RC-T-072` achado 1 propoe a mediana como forma da grandeza recente. Recomputando `r` com
+`mediana_recente_horas` no numerador, **das 17 travessias medidas sob a media, so 3 continuam
+acima de 1,5**: `criada` em 14/ago (`2,53`), `criada` em 15/ago (`2,20`) e `bloqueada` em
+19/ago-vivo (`2,15`). Das **14 travessias nao-top-1, sobrevive UMA** — `bloqueada`.
+
+E a troca nao e so subtrativa. Medindo `criada` sob as duas formas nos oito pontos
+(`medicao.txt` §5.5, tabela completa), os conjuntos de pontos em que o top-1 cruza sao
+**diferentes**, nao encaixados:
+
+| forma | pontos em que `criada` cruza |
+|---|---|
+| media (producao) | 12/ago (1,68), 14/ago (2,19), 15/ago (1,62) |
+| mediana | 14/ago (2,53), 15/ago (2,20), **16/ago (1,65)** |
+
+Em 12/ago `criada` cruza sob media (1,68) e **nao** cruza sob mediana (1,49); em 16/ago
+acontece o inverso — **nao** cruza sob media (1,44) e **cruza** sob mediana (1,65). Sao tres
+pontos em cada forma, com dois em comum: trocar a forma **troca quais instantes acendem**, e
+nao apenas quantos.
+
+*Por que e estranho:* a escolha media/mediana nao deveria decidir quais instantes o alarme
+acusa, e decide. *Teste que distingue bug de fenomeno:* e o mesmo de `OP-373`, que ja mede que
+media e mediana ordenam os sete `W` candidatos de jeito oposto — o padrao aqui e o mesmo com
+outro eixo. **Nao toquei na forma nem em `W`** — `OP-371` esta aberta e as Instrucoes do
+bundle proibem.
+
+**Limite desta secao, declarado:** a linha "3 das 17" cobre apenas as travessias que existem
+**sob a media**. Nao rodei uma varredura completa sob a forma mediana, entao **nao afirmo qual
+e o conjunto que cruza por ponto sob a mediana** — `criada` em 16/ago e prova de que existe ao
+menos um caso que a media perde e a mediana ve, e a contagem completa exigiria a varredura
+inteira, que seria trocar a forma da grandeza depois de aceitar.
+
+**7.3 — Em 14/ago o maior `r` do ponto nao e o do top-1, e em 15/ago tambem nao.** Em 14/ago
+`resultado_entregue` tem `r = 2,25` contra `2,19` de `criada`; em 15/ago `resultado_entregue`
+tem `2,04` contra `1,62`. *Por que e estranho:* nos dois pontos em que o alarme de producao
+**acende**, o texto que ele emite nomeia `criada`, e ha outro estado piorando mais rapido no
+mesmo instante. *Teste:* ja esta na secao 4; a distincao entre "maior soma" e "maior razao"
+e a propria hipotese, e ela se separa nesses dois pontos.
+
+**7.4 — `bloqueada` em 18/ago tem `n = 0`, e por isso nao e avaliavel.** Com `n(2d) = 0`,
+`media_recente_horas` e `null` e `r` e `—`. Nao e "esperou 0h": e **ausencia de medida**, e o
+codigo de `retrospectiva.js:196-198` distingue os dois de proposito. Registro porque um leitor
+apressado contaria `bloqueada` como "nao cruzou" nos oito pontos, quando em 18/ago ela nao foi
+sequer testada.
+
+**7.5 — Em 12 e 13/ago a janela de 2 dias cobre a cadeia INTEIRA.** Nesses dois pontos varios
+estados tem `n(2d) == passagens` (por exemplo `montando_contexto` 20 de 20 em 12/ago), porque
+o repositorio tinha menos de dois dias de historia. Ali `media_recente_horas == media_horas`
+por construcao e `r == 1` exatamente — o que explica a coluna de `1` daqueles dois pontos e o
+conjunto vazio de 13/ago. *Por que e estranho:* dois dos oito pontos do criterio de morte sao
+regime de aquecimento em que a grandeza recente e, por identidade, a grandeza cumulativa.
+*Teste:* ja feito — a coluna `n(2d)` contra `pass` em `medicao.txt` §2 mostra a coincidencia.
+
+## 8. Classificacao, e o que ela nao significa
+
+**Estado de execucao: `passou`. Rigor alcancado: R2.**
+
+`passou` significa **apenas** que a execucao satisfez o criterio pre-registrado: o conjunto que
+cruza **nao** foi identico ao top-1 nos oito pontos (foi em 1 de 8). Nao e hipotese provada,
+nao e claim confirmado, e nao autoriza mexer em `retrospectiva.js`.
+
+R2 e nao R3 porque o controle obrigatorio **nao separou** (secao 6): a multiplicidade e
+reproduzivel por embaralhamento. As tres afirmacoes desta entrega tem forcas diferentes e
+declaro cada uma:
+
+| afirmacao | sustentada por | forca |
+|---|---|---|
+| `criada` e o top-1 nos oito pontos e o alarme so olha para ela | ground truth 48/48 no que cobre + leitura do codigo congelado | **forte** |
+| em 4 dos 8 pontos o top-1 nao cruza e ao menos um outro estado cruza | a mesma cadeia congelada, mesma reproducao | **media** — depende do limiar de producao e do piso de `horas()` (7.1) |
+| "quatro estados estao piorando ao mesmo tempo" | contagem de travessias | **artefato** — o shuffle nao separou (secao 6) e a mediana mata 14 de 17 (7.2) |
+
+### 8.1 Limite temporal, declarado
+
+A cadeia congelada termina em `2026-08-26T14:05:36.457Z` e cobre 114 tarefas. **Nada nesta
+entrega alcanca o fluxo depois dessa data**, e o repositorio hoje tem 161 pastas de tarefa.
+Em particular, a troca de top-1 de `OP-366` e tudo que veio depois de 26/ago estao fora.
+
+### 8.2 Custo do parecer bloqueante contra ancestral
+
+`RC-T-072` esta aberto e bloqueante contra `T-072`, e os achados 1 e 2 dele alcancam a
+grandeza que esta varredura reusa. **O efeito pratico esta medido, nao suposto**: o achado 1
+(forma media x mediana) derruba 14 das 17 travessias e **cria uma que a media nao via**
+(`criada` em 16/ago), como a secao 7.2 mostra com numero.
+
+O que isso faz com a secao 5, dito sem extrapolar:
+
+- **o que sobrevive.** `criada` continua sendo o top-1 nos oito pontos sob qualquer forma —
+  a ordenacao do top-1 e por `horas` (soma vitalicia), que a forma da janela nao toca. E
+  continua havendo ponto em que o top-1 nao cruza: sob mediana, `criada` fica abaixo de 1,5 em
+  **5 dos 8** (12, 13, 18, 19 e 19-vivo), contra 5 dos 8 sob media (13, 16, 18, 19, 19-vivo);
+- **o que muda.** *Quais* pontos sao esses muda: 12/ago sai do conjunto que acende e 16/ago
+  entra;
+- **o que eu NAO sei.** Se o conjunto de estados que cruza por ponto, sob mediana, continua
+  diferindo de `{top-1}` em 7 de 8. Isso exigiria a varredura completa sob a outra forma, que
+  nao rodei (7.2). **Nao afirmo que o criterio de morte teria o mesmo veredito sob mediana** —
+  afirmo apenas que ele nao foi avaliado sob ela.
+
+Digo isso agora e nao nas limitacoes.
+
+## 9. O que NAO foi medido
+
+- **nao recalibrei `W`** nem a forma da grandeza. `OP-371` esta aberta e as Instrucoes do
+  bundle proibem; `OP-373` mede por que as duas sao uma decisao so;
+- **nao rodei a varredura com `horas()` em 3 casas**, que e o teste discriminante de 7.1.
+  Mudar a resolucao do instrumento depois de aceitar seria alterar escopo;
+- **nao rodei a varredura completa sob a forma MEDIANA.** O que medi sob mediana e (a) as 17
+  travessias que existem sob a media e (b) `criada` nos oito pontos. Isso e suficiente para
+  dizer que a forma troca quais instantes acendem, e **insuficiente** para dizer qual e o
+  conjunto que cruza por ponto sob mediana (7.2, limite declarado);
+- **nao medi fora dos oito pontos.** Nenhuma grade complementar, nenhum instante de 20/ago em
+  diante. Os oito sao o criterio, e sair deles seria escolher amostra depois de ver resultado;
+- **nao propus nem escrevi conserto** em `retrospectiva.js`. A tarefa mede; quem decide o
+  conserto e outro papel;
+- **nao li a arvore viva de eventos**, nem `research/projecoes/` alem dos sete arquivos
+  congelados, nem qualquer coisa fora do bundle;
+- **nao afirmo nada sobre o interior** das 34 ferramentas `.js` excluidas nem das cinco
+  dependencias estaticas de `retrospectiva.js` declaradas em `Exclusoes`.
+
+## 10. Transferencia — a estrutura abstrata se aplica a outra frente?
+
+**Sim.** A estrutura abstrata e: *um detector chaveado no argmax de uma grandeza A dispara
+sobre a serie de uma grandeza B, quando A e B nao coincidem.* Aqui `A = soma vitalicia` e
+`B = razao recente`, e elas divergem em 7 dos 8 pontos.
+
+- **frentes candidatas:** (a) `fila-parada`, que ordena `paradas` por horas abertas e reporta
+  as 6 primeiras — mesmo padrao de "olhar so o topo de um ranking"; (b) qualquer achado de
+  `retrospectiva.js` cujo texto nomeie um item selecionado por `sort(...)[0]`;
+- **custo real de testar:** baixo para (a) — o instrumento ja existe e a cadeia congelada ja
+  esta neste bundle; a varredura seria a mesma com outra grandeza no lugar de `r`;
+- **risco de falsa analogia:** alto. `paradas` e `espera_por_estado` correm sobre populacoes
+  **disjuntas** (`OP-223`), e `fila-parada` nao tem razao nenhuma — o gatilho dele e contagem
+  absoluta com corte em horas. O argumento "argmax errado" nao transporta automaticamente para
+  um gatilho que nao usa argmax.
+
+Transferencia gera hipotese, nao prova. Vai como proposta.
+
+## 11. Preflight
+
+`npm run research:preflight` rodado ao final desta rodada. **FALHOU, e nao por nada que esta
+rodada escreveu:**
+
+```
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a
+        ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4
+```
+
+Conferido por `git status --porcelain`: os unicos caminhos que esta rodada tocou sao
+`research/tarefas/T-105/` (bundle, eventos, manifesto de montagem e outbox). Nem
+`research/evidencias/` nem `research/migracao/propriedade.md` foram escritos por mim.
+
+**Nao abro oportunidade nova**, porque o erro ja esta registrado: `OP-007` (*"C-020 confirmado
+no registro sem evidencia que sustente"*), `OP-018` (*"3 entidades com parecer bloqueante
+aberto: C-020, C-043, C-097"*) e `OP-627` (*"preparar C-020 colide com RC-C-020 achado 2"*)
+cobrem exatamente esta entidade. Abrir uma quarta seria duplicata. Registro aqui, na saida,
+como `DESPERTAR.md` §6 manda, e **nao conserto o que nao e meu nesta rodada**.
+
+O aviso sobre `propriedade.md` e igualmente anterior a esta rodada: o arquivo entrou no bundle
+por leitura, congelado por `sha256`, e nao foi escrito.
+
+## research/tarefas/T-105/outbox/codigo/varredura-estados.js
+
+#!/usr/bin/env node
+"use strict";
+// Varredura de TODOS os estados contra os oito pontos de RES-T-047 secao 4 — T-105.
+//
+// Pergunta unica (bundle/tarefa.md): o achado `gargalo-espera-recente` de
+// research/ferramentas/retrospectiva.js e chaveado em `m.vazao.gargalo`, que e
+// `espera_por_estado[0]` — o TOP-1 por soma vitalicia. Quais estados cruzariam o limiar de
+// producao se a varredura corresse sobre a lista INTEIRA, nos oito pontos pre-registrados?
+//
+// ENTRADA UNICA: a cadeia congelada de T-114, copia congelada dentro deste bundle. O programa
+// ABORTA se o sha256 divergir. Nada aqui le research/tarefas/*/eventos/ (arvore viva), nem
+// executa research/ferramentas/retrospectiva.js — as duas coisas estao proibidas nas
+// Instrucoes do bundle.
+//
+// INSTRUMENTO: `vazaoAsOf`, `mediana`, `horas` e `GRADE_W` sao COPIA VERBATIM do bloco
+// correspondente de bundle/arquivos/research/tarefas/T-106/outbox/codigo/replay.js (sha256
+// dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a). `carregarCadeias`,
+// `grade` e `main` daquele arquivo NAO foram copiados: eles varrem a arvore viva.
+// A igualdade byte a byte e conferida pelo extrator canonico
+// research/ferramentas/extrair-declaracao-js.js (congelado no bundle) na secao 0.2 da saida.
+//
+// Uso: node outbox/codigo/varredura-estados.js > outbox/tabelas/medicao.txt
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const RAIZ = path.resolve(__dirname, "..", "..");
+const BUNDLE = path.join(RAIZ, "bundle", "arquivos");
+const CADEIA = path.join(BUNDLE, "research", "tarefas", "T-114", "outbox", "tabelas", "cadeia_congelada.csv");
+const REPLAY = path.join(BUNDLE, "research", "tarefas", "T-106", "outbox", "codigo", "replay.js");
+const EXTRATOR = path.join(BUNDLE, "research", "ferramentas", "extrair-declaracao-js.js");
+const CADEIA_SHA = "af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919";
+const REPLAY_SHA = "dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a";
+
+const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+
+// ---------------------------------------------------------------------------------------
+// Portao de entrada. Sem isto, todo numero abaixo perde o lastro do congelamento.
+// ---------------------------------------------------------------------------------------
+const cadeiaBytes = fs.readFileSync(CADEIA);
+const cadeiaSha = sha(cadeiaBytes);
+if (cadeiaSha !== CADEIA_SHA) {
+  throw new Error(`ENTRADA_DIVERGENTE: cadeia congelada tem sha256 ${cadeiaSha}, esperado ${CADEIA_SHA}`);
+}
+const replayBytes = fs.readFileSync(REPLAY);
+const replaySha = sha(replayBytes);
+if (replaySha !== REPLAY_SHA) {
+  throw new Error(`INSTRUMENTO_DIVERGENTE: replay.js tem sha256 ${replaySha}, esperado ${REPLAY_SHA}`);
+}
+
+// ---------------------------------------------------------------------------------------
+// Instrumento — copia verbatim de replay.js (T-106). Ver nota de cabecalho.
+// ---------------------------------------------------------------------------------------
+const HORA = 3_600_000;
+const DIA = 24 * HORA;
+const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
+// Mesmo arredondamento de retrospectiva.js:82, para que a comparacao case a case seja possivel.
+const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
+
+function mediana(v) {
+  if (!v.length) return null;
+  const s = [...v].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+// Grade de W pre-registrada em RES-T-106 secao 1.3.1 (identica a de RES-T-072 secao 5).
+const GRADE_W = [0.5, 1, 2, 3, 5, 7, 10];
+
+// O laco de medirVazao, com `agora = T` e todo evento posterior a T descartado.
+function vazaoAsOf(cadeias, T, gradeW = GRADE_W) {
+  const janelas = gradeW.map((w) => ({ w, ms: w * DIA }));
+  const porEstado = new Map();
+  const paradas = [];
+  const acc = (estado) => {
+    let a = porEstado.get(estado);
+    if (!a) {
+      a = { estado, total_ms: 0, passagens: 0, aberto_ms: 0, abertas: 0, rec: new Map() };
+      for (const j of janelas) a.rec.set(j.w, []);
+      porEstado.set(estado, a);
+    }
+    return a;
+  };
+
+  for (const c of cadeias) {
+    const ev = c.eventos.filter((e) => Number.isFinite(e.at) && e.at <= T);
+    if (!ev.length) continue;
+    for (let i = 0; i < ev.length - 1; i += 1) {
+      // retrospectiva.js:104 — o intervalo que sai do evento de criacao e atribuido a "criada".
+      const estado = i === 0 ? "criada" : ev[i].destino;
+      const dt = ev[i + 1].at - ev[i].at;
+      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
+      const a = acc(estado);
+      a.total_ms += dt; a.passagens += 1;
+      // retrospectiva.js:117 — janela pelo instante de FECHAMENTO.
+      const fim = ev[i + 1].at;
+      for (const j of janelas) if (fim > T - j.ms && fim <= T) a.rec.get(j.w).push(dt);
+    }
+    // Status as-of: o destino do ultimo evento sobrevivente; so o evento de criacao => "criada".
+    const status = ev.length === 1 ? "criada" : ev.at(-1).destino;
+    const ultimo = ev.at(-1).at;
+    if (!status) continue;
+    if (!TERMINAIS.has(status)) {
+      // retrospectiva.js:127-133 — o intervalo AINDA ABERTO entra na soma cumulativa.
+      const aberto = Math.max(0, T - ultimo);
+      const a = acc(status);
+      a.total_ms += aberto; a.passagens += 1; a.aberto_ms += aberto; a.abertas += 1;
+      paradas.push({ id: c.id, estado: status, horas: horas(aberto) });
+    }
+  }
+
+  paradas.sort((a, b) => b.horas - a.horas);
+  const espera = [...porEstado.values()].map((x) => {
+    const fechadas = x.passagens - x.abertas;
+    const linha = {
+      estado: x.estado,
+      horas: horas(x.total_ms),
+      passagens: x.passagens,
+      media_horas: horas(x.total_ms / x.passagens),
+      abertas: x.abertas,
+      aberto_horas: horas(x.aberto_ms),
+      // RC-T-072 achado 2: denominador simetrico, so passagens fechadas.
+      media_horas_fechadas: fechadas > 0 ? horas((x.total_ms - x.aberto_ms) / fechadas) : null,
+      janela: {},
+    };
+    for (const j of janelas) {
+      const v = x.rec.get(j.w);
+      linha.janela[j.w] = {
+        n: v.length,
+        cobertura: x.passagens ? v.length / x.passagens : null,
+        media_recente_horas: v.length ? horas(v.reduce((s, d) => s + d, 0) / v.length) : null,
+        // RC-T-072 achado 1, menor conserto: a forma da janela junto com a media.
+        mediana_recente_horas: v.length ? horas(mediana(v)) : null,
+        max_recente_horas: v.length ? horas(Math.max(...v)) : null,
+      };
+    }
+    return linha;
+  }).sort((a, b) => b.horas - a.horas);
+
+  return { em: new Date(T).toISOString(), espera_por_estado: espera, gargalo: espera[0] || null, paradas };
+}
+
+// ---------------------------------------------------------------------------------------
+// Entrada: a cadeia congelada, em vez de `carregarCadeias` (que varre a arvore viva).
+// Formato: `tarefa,ocorrido_em,estado_destino`; terceiro campo vazio no evento de criacao.
+// ---------------------------------------------------------------------------------------
+function cadeiasDoCsv(texto) {
+  const porTarefa = new Map();
+  let linhas = 0;
+  for (const bruta of texto.split(/\r?\n/)) {
+    const linha = bruta.trim();
+    if (!linha) continue;
+    linhas += 1;
+    const partes = linha.split(",");
+    const id = partes[0];
+    const at = partes[1];
+    const destino = partes[2] || "";
+    if (!porTarefa.has(id)) porTarefa.set(id, { id, eventos: [] });
+    porTarefa.get(id).eventos.push({ at: Date.parse(at), destino: destino || null });
+  }
+  // A ordem dentro de cada tarefa e a do arquivo, que e a ordem de sequencia dos eventos.
+  return { cadeias: [...porTarefa.values()], linhas };
+}
+
+// ---------------------------------------------------------------------------------------
+// Os oito pontos e os oito `T`, ambos PRE-REGISTRADOS fora desta tarefa.
+//   rotulo e (horas, passagens, media_horas): RES-T-047 secao 4, congelada no bundle.
+//   `T` calibrado por minuto: RES-T-072 secao 2, congelada no bundle.
+//   (rec2d, n, r): RES-T-072 secao 6, congelada no bundle. So para `criada`.
+// ---------------------------------------------------------------------------------------
+const PONTOS = [
+  { rotulo: "2026-08-12", T: "2026-08-12T22:31:00Z", horas: 193.5, passagens: 34, media: 5.7, rec2d: 9.6, n: 20, r: 1.68 },
+  { rotulo: "2026-08-13", T: "2026-08-14T01:21:00Z", horas: 543.9, passagens: 34, media: 16, rec2d: 10.1, n: 22, r: 0.63 },
+  { rotulo: "2026-08-14", T: "2026-08-14T23:46:00Z", horas: 785, passagens: 41, media: 19.1, rec2d: 41.8, n: 14, r: 2.19 },
+  { rotulo: "2026-08-15", T: "2026-08-15T04:15:00Z", horas: 808, passagens: 41, media: 19.7, rec2d: 32, n: 19, r: 1.62 },
+  { rotulo: "2026-08-16", T: "2026-08-16T13:56:00Z", horas: 975, passagens: 52, media: 18.7, rec2d: 26.9, n: 22, r: 1.44 },
+  { rotulo: "2026-08-18", T: "2026-08-18T15:16:00Z", horas: 1339.6, passagens: 64, media: 20.9, rec2d: 27.4, n: 16, r: 1.31 },
+  { rotulo: "2026-08-19", T: "2026-08-19T03:45:00Z", horas: 1353.2, passagens: 68, media: 19.9, rec2d: 20.7, n: 18, r: 1.04 },
+  { rotulo: "2026-08-19 (vivo)", T: "2026-08-19T23:21:00Z", horas: 1359.2, passagens: 71, media: 19.1, rec2d: 14.8, n: 18, r: 0.77 },
+];
+
+// Limiar de PRODUCAO, lido de research/ferramentas/retrospectiva.js (bundle) e nao escolhido
+// aqui: LIMIARES.janelaRecenteDias = 2, razaoEsperaRecente = 1.5, passagensRecentesMin = 5.
+const W = 2;
+const RAZAO_MIN = 1.5;
+const N_MIN = 5;
+
+const razao = (linha) => {
+  const j = linha.janela[W];
+  if (j.media_recente_horas == null || !(linha.media_horas > 0)) return null;
+  return Math.round((j.media_recente_horas / linha.media_horas) * 100) / 100;
+};
+const cruza = (linha) => {
+  const j = linha.janela[W];
+  const r = razao(linha);
+  return j.n >= N_MIN && r != null && r >= RAZAO_MIN;
+};
+
+const out = [];
+const p = (s) => out.push(s === undefined ? "" : s);
+
+// ---------------------------------------------------------------------------------------
+// Secao 0 — proveniencia e copia verbatim
+// ---------------------------------------------------------------------------------------
+const parsed = cadeiasDoCsv(cadeiaBytes.toString("utf8"));
+const cadeias = parsed.cadeias;
+p("# T-105 — varredura de todos os estados nos oito pontos de RES-T-047 secao 4");
+p();
+p("## 0.1 Proveniencia da entrada e do instrumento");
+p("cadeia congelada .......... " + path.relative(RAIZ, CADEIA).replace(/\\/g, "/"));
+p("  sha256 conferido ........ " + cadeiaSha);
+p("  bytes ................... " + cadeiaBytes.length);
+p("  linhas .................. " + parsed.linhas);
+p("  tarefas ................. " + cadeias.length);
+const todosAt = cadeias.flatMap((c) => c.eventos.map((e) => e.at)).filter(Number.isFinite);
+p("  primeiro evento ......... " + new Date(Math.min.apply(null, todosAt)).toISOString());
+p("  ultimo evento ........... " + new Date(Math.max.apply(null, todosAt)).toISOString());
+p("replay.js (instrumento) ... " + path.relative(RAIZ, REPLAY).replace(/\\/g, "/"));
+p("  sha256 conferido ........ " + replaySha);
+p();
+p("## 0.2 Copia verbatim do instrumento, pelo extrator canonico");
+p("(research/ferramentas/extrair-declaracao-js.js, congelado no bundle)");
+{
+  const extrator = require(EXTRATOR);
+  const extrai = extrator.extrairDeclaracaoJs;
+  const origem = replayBytes.toString("utf8");
+  const meu = fs.readFileSync(__filename, "utf8");
+  const textoDe = (r) => {
+    if (typeof r === "string") return r;
+    if (!r) return null;
+    return r.texto || r.declaracao || r.trecho || r.codigo || r.source || null;
+  };
+  if (typeof extrai !== "function") {
+    p("  NAO AUDITADO: o extrator canonico nao expoe funcao reconhecida (exports: " + Object.keys(extrator).join(", ") + ")");
+  } else {
+    for (const nome of ["vazaoAsOf", "mediana"]) {
+      let ta = null;
+      let tb = null;
+      try { ta = textoDe(extrai(origem, nome)); } catch (e) { ta = null; }
+      try { tb = textoDe(extrai(meu, nome)); } catch (e) { tb = null; }
+      if (typeof ta !== "string" || typeof tb !== "string") {
+        p("  " + nome + ": NAO AUDITADO — o extrator nao devolveu texto para uma das duas formas");
+        continue;
+      }
+      p("  " + nome + ": bytes " + Buffer.byteLength(ta) + " x " + Buffer.byteLength(tb) + " — " + (ta === tb ? "IDENTICOS" : "DIVERGENTES"));
+    }
+  }
+  // `horas` e `GRADE_W` sao const de uma linha; comparo o texto exato da linha.
+  const linhaDe = (txt, marca) => (txt.split("\n").map((l) => l.replace(/\r$/, "")).find((l) => l.indexOf(marca) === 0) || "").trim();
+  for (const marca of ["const horas =", "const GRADE_W ="]) {
+    const a = linhaDe(origem, marca);
+    const b = linhaDe(meu, marca);
+    p("  " + marca.slice(6).trim() + " bytes " + Buffer.byteLength(a) + " x " + Buffer.byteLength(b) + " — " + (a === b && a ? "IDENTICOS" : "DIVERGENTES"));
+  }
+}
+p();
+
+// ---------------------------------------------------------------------------------------
+// Secao 1 — GROUND TRUTH, antes de qualquer numero novo (papel, secao 3)
+// ---------------------------------------------------------------------------------------
+const asof = PONTOS.map((pt) => ({ pt, v: vazaoAsOf(cadeias, Date.parse(pt.T)) }));
+
+p("## 1. Ground truth — o estado `criada` nos oito pontos");
+p();
+p("### 1.1 Contra RES-T-047 secao 4 (horas / passagens / media_horas)");
+p();
+p("| ponto | T | pub horas | obt horas | pub pass | obt pass | pub media | obt media | confere |");
+p("|---|---|--:|--:|--:|--:|--:|--:|---|");
+let celulas1 = 0;
+let iguais1 = 0;
+for (const item of asof) {
+  const c = item.v.espera_por_estado.find((x) => x.estado === "criada");
+  const ok = [c.horas === item.pt.horas, c.passagens === item.pt.passagens, c.media_horas === item.pt.media];
+  celulas1 += 3;
+  iguais1 += ok.filter(Boolean).length;
+  p("| " + item.pt.rotulo + " | " + item.pt.T + " | " + item.pt.horas + " | " + c.horas + " | " + item.pt.passagens + " | " + c.passagens + " | " + item.pt.media + " | " + c.media_horas + " | " + (ok.every(Boolean) ? "sim" : ok.map((x) => (x ? "." : "X")).join("")) + " |");
+}
+p();
+p("celulas conferidas: " + celulas1 + " — iguais: " + iguais1 + " — divergentes: " + (celulas1 - iguais1));
+p();
+
+p("### 1.2 Contra RES-T-072 secao 6 (media_recente_horas em W=2d, n, r) — so `criada`");
+p();
+p("| ponto | pub rec2d | obt rec2d | pub n | obt n | pub r | obt r | criada e top-1? | confere |");
+p("|---|--:|--:|--:|--:|--:|--:|---|---|");
+let celulas2 = 0;
+let iguais2 = 0;
+let topCriada = 0;
+for (const item of asof) {
+  const c = item.v.espera_por_estado.find((x) => x.estado === "criada");
+  const j = c.janela[W];
+  const r = razao(c);
+  const ok = [j.media_recente_horas === item.pt.rec2d, j.n === item.pt.n, r === item.pt.r];
+  celulas2 += 3;
+  iguais2 += ok.filter(Boolean).length;
+  const eTop = item.v.gargalo.estado === "criada";
+  if (eTop) topCriada += 1;
+  p("| " + item.pt.rotulo + " | " + item.pt.rec2d + " | " + j.media_recente_horas + " | " + item.pt.n + " | " + j.n + " | " + item.pt.r + " | " + r + " | " + (eTop ? "sim" : "nao (" + item.v.gargalo.estado + ")") + " | " + (ok.every(Boolean) ? "sim" : ok.map((x) => (x ? "." : "X")).join("")) + " |");
+}
+p();
+p("celulas conferidas: " + celulas2 + " — iguais: " + iguais2 + " — divergentes: " + (celulas2 - iguais2));
+p("`criada` e o top-1 por soma vitalicia em " + topCriada + " dos 8 pontos");
+p();
+
+// ---------------------------------------------------------------------------------------
+// Secao 2 — A VARREDURA. Todos os estados, todos os pontos.
+// ---------------------------------------------------------------------------------------
+p("## 2. Varredura — todos os estados, nos oito pontos, limiar de producao");
+p("(W = " + W + "d, r >= " + RAZAO_MIN + ", n >= " + N_MIN + "; r = media_recente_horas / media_horas do MESMO estado)");
+p();
+const conjuntos = [];
+for (const item of asof) {
+  p("### " + item.pt.rotulo + "  —  T = " + item.pt.T);
+  p();
+  p("| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |");
+  p("|---|--:|--:|--:|--:|--:|--:|---|---|");
+  for (const linha of item.v.espera_por_estado) {
+    const j = linha.janela[W];
+    const r = razao(linha);
+    p("| " + linha.estado + " | " + linha.horas + " | " + linha.passagens + " | " + linha.media_horas + " | " + j.n + " | " + (j.media_recente_horas === null ? "—" : j.media_recente_horas) + " | " + (r === null ? "—" : r) + " | " + (cruza(linha) ? "**SIM**" : "nao") + " | " + (linha === item.v.espera_por_estado[0] ? "TOP-1" : "") + " |");
+  }
+  const cruzam = item.v.espera_por_estado.filter(cruza).map((x) => x.estado);
+  const top = item.v.gargalo.estado;
+  conjuntos.push({ rotulo: item.pt.rotulo, cruzam: cruzam, top: top, topCruza: cruza(item.v.gargalo) });
+  p();
+  p("conjunto que cruza: {" + (cruzam.join(", ") || "vazio") + "}  —  top-1: " + top + "  —  o top-1 cruza? " + (cruza(item.v.gargalo) ? "sim" : "nao"));
+  p();
+}
+
+// ---------------------------------------------------------------------------------------
+// Secao 3 — resposta ao criterio de morte, na forma pre-registrada
+// ---------------------------------------------------------------------------------------
+p("## 3. Criterio de morte");
+p();
+p("Pre-registrado em tarefa.md: \"Se o conjunto de estados que cruza o limiar for identico ao");
+p("top-1 nos oito pontos, a varredura nao acrescenta informacao e a tarefa falhou.\"");
+p();
+p("| ponto | conjunto que cruza | tamanho | top-1 | conjunto == {top-1}? |");
+p("|---|---|--:|---|---|");
+let identicos = 0;
+for (const c of conjuntos) {
+  const ident = c.cruzam.length === 1 && c.cruzam[0] === c.top;
+  if (ident) identicos += 1;
+  p("| " + c.rotulo + " | {" + (c.cruzam.join(", ") || "vazio") + "} | " + c.cruzam.length + " | " + c.top + " | " + (ident ? "SIM" : "NAO") + " |");
+}
+p();
+p("pontos em que o conjunto e identico ao top-1: " + identicos + " de 8");
+p("veredito do criterio de morte: " + (identicos === 8 ? "FALHOU (a varredura nao acrescenta informacao)" : "NAO FALHOU (a varredura acrescenta informacao em pelo menos um ponto)"));
+p();
+p("Contagem auxiliar, que o criterio nao pede mas a leitura exige:");
+{
+  const semTop = conjuntos.filter((c) => !c.topCruza && c.cruzam.length > 0);
+  const soTop = conjuntos.filter((c) => c.cruzam.length === 1 && c.cruzam[0] === c.top);
+  const vazios = conjuntos.filter((c) => c.cruzam.length === 0);
+  const perdidos = conjuntos.map((c) => c.cruzam.filter((e) => e !== c.top).length);
+  p("  pontos com conjunto VAZIO ......................... " + vazios.length + " (" + (vazios.map((c) => c.rotulo).join(", ") || "—") + ")");
+  p("  pontos em que o TOP-1 nao cruza mas outro cruza ... " + semTop.length + " (" + (semTop.map((c) => c.rotulo).join(", ") || "—") + ")");
+  p("  pontos em que so o top-1 cruza .................... " + soTop.length + " (" + (soTop.map((c) => c.rotulo).join(", ") || "—") + ")");
+  p("  estados NAO-top-1 que cruzam, por ponto ........... " + perdidos.join(" / ") + "  (soma " + perdidos.reduce((a, b) => a + b, 0) + ")");
+  const so = new Set(conjuntos.reduce((acc, c) => acc.concat(c.cruzam.filter((e) => e !== c.top)), []));
+  p("  estados distintos invisiveis ao alarme atual ...... {" + (Array.from(so).join(", ") || "vazio") + "}");
+}
+p();
+
+// ---------------------------------------------------------------------------------------
+// Secao 4 — controle shuffle (papel, secao 4). 30 seeds.
+// Embaralha QUAL `dt` pertence a cada instante de fechamento, DENTRO de cada estado,
+// preservando a marginal dos `dt` e o conjunto de instantes — mesmo controle de RES-T-072
+// secao 7, agora sobre a varredura inteira em vez de so o top-1.
+// ---------------------------------------------------------------------------------------
+function xorshift(seed) {
+  let x = seed >>> 0 || 1;
+  return function () {
+    x ^= x << 13; x >>>= 0;
+    x ^= x >>> 17;
+    x ^= x << 5; x >>>= 0;
+    return x / 4294967296;
+  };
+}
+
+// Reconstroi as passagens FECHADAS por estado ate T (as mesmas que alimentam a janela) e o
+// acrescimo ABERTO por estado, para poder permutar a associacao (instante de fechamento) <->
+// (dt) dentro de cada estado sem mexer em mais nada.
+function passagensAsOf(cadeias, T) {
+  const porEstado = new Map();
+  const abertoDe = new Map();
+  for (const c of cadeias) {
+    const ev = c.eventos.filter((e) => Number.isFinite(e.at) && e.at <= T);
+    if (!ev.length) continue;
+    for (let i = 0; i < ev.length - 1; i += 1) {
+      const estado = i === 0 ? "criada" : ev[i].destino;
+      const dt = ev[i + 1].at - ev[i].at;
+      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
+      if (!porEstado.has(estado)) porEstado.set(estado, []);
+      porEstado.get(estado).push({ fim: ev[i + 1].at, dt: dt });
+    }
+    const status = ev.length === 1 ? "criada" : ev.at(-1).destino;
+    if (!status || TERMINAIS.has(status)) continue;
+    const aberto = Math.max(0, T - ev.at(-1).at);
+    if (!abertoDe.has(status)) abertoDe.set(status, { ms: 0, n: 0 });
+    abertoDe.get(status).ms += aberto;
+    abertoDe.get(status).n += 1;
+  }
+  return { porEstado: porEstado, abertoDe: abertoDe };
+}
+
+function kEmbaralhado(estruturas, rnd, T) {
+  let k = 0;
+  const janelaMs = W * DIA;
+  for (const entrada of estruturas.porEstado) {
+    const estado = entrada[0];
+    const passagens = entrada[1];
+    const dts = passagens.map((x) => x.dt);
+    // Fisher-Yates dos `dt`; os instantes `fim` ficam onde estao.
+    for (let i = dts.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rnd() * (i + 1));
+      const tmp = dts[i]; dts[i] = dts[j]; dts[j] = tmp;
+    }
+    const ab = estruturas.abertoDe.get(estado) || { ms: 0, n: 0 };
+    const totalMs = dts.reduce((s, d) => s + d, 0) + ab.ms;
+    const pass = dts.length + ab.n;
+    if (!pass) continue;
+    const mediaH = horas(totalMs / pass);
+    const naJanela = [];
+    for (let i = 0; i < passagens.length; i += 1) {
+      if (passagens[i].fim > T - janelaMs && passagens[i].fim <= T) naJanela.push(dts[i]);
+    }
+    if (naJanela.length < N_MIN || !(mediaH > 0)) continue;
+    const recH = horas(naJanela.reduce((s, d) => s + d, 0) / naJanela.length);
+    const r = Math.round((recH / mediaH) * 100) / 100;
+    if (r >= RAZAO_MIN) k += 1;
+  }
+  return k;
+}
+
+const M = 30;
+p("## 4. Controle shuffle — " + M + " seeds, sobre a varredura inteira");
+p();
+p("Embaralha QUAL `dt` pertence a cada instante de fechamento, DENTRO de cada estado,");
+p("preservando a marginal dos `dt` e o conjunto de instantes. Mede `k` = quantos estados");
+p("cruzam o limiar naquele ponto. Mesmo controle de RES-T-072 secao 7, agora sobre a lista");
+p("inteira de estados em vez de so o top-1.");
+p();
+p("| ponto | k real | media k shuffle | sigma | min | max | k real acima das " + M + "? |");
+p("|---|--:|--:|--:|--:|--:|---|");
+const distribuicoes = [];
+for (let idx = 0; idx < asof.length; idx += 1) {
+  const T = Date.parse(asof[idx].pt.T);
+  const estruturas = passagensAsOf(cadeias, T);
+  const kReal = conjuntos[idx].cruzam.length;
+  const ks = [];
+  for (let s = 1; s <= M; s += 1) ks.push(kEmbaralhado(estruturas, xorshift(s * 2654435761), T));
+  const media = ks.reduce((a, b) => a + b, 0) / M;
+  const sigma = Math.sqrt(ks.reduce((a, b) => a + Math.pow(b - media, 2), 0) / M);
+  const mn = Math.min.apply(null, ks);
+  const mx = Math.max.apply(null, ks);
+  distribuicoes.push({ rotulo: asof[idx].pt.rotulo, ks: ks });
+  p("| " + asof[idx].pt.rotulo + " | " + kReal + " | " + media.toFixed(2) + " | " + sigma.toFixed(2) + " | " + mn + " | " + mx + " | " + (kReal > mx ? "SIM" : "nao") + " |");
+}
+p();
+p("M = " + M + " realizacoes; percentil extremo resolvivel = 1 - 1/" + M + " = p" + ((1 - 1 / M) * 100).toFixed(1) + ".");
+p("Nada aqui sustenta afirmacao a p99.");
+p();
+p("### 4.1 Distribuicao bruta de k por ponto (as " + M + " realizacoes)");
+for (const d of distribuicoes) {
+  const cont = {};
+  for (const k of d.ks) cont[k] = (cont[k] || 0) + 1;
+  p("  " + d.rotulo + " ".repeat(Math.max(1, 20 - d.rotulo.length)) + Object.keys(cont).sort((a, b) => a - b).map((k) => "k=" + k + ":" + cont[k]).join("  "));
+}
+p();
+
+// ---------------------------------------------------------------------------------------
+// Secao 5 — anomalias que o programa detecta sozinho (papel, secao 7)
+// ---------------------------------------------------------------------------------------
+p("## 5. Deteccao automatica de anomalia");
+p();
+p("### 5.1 Razao explosiva por denominador pequeno");
+p("(estados que cruzam com media_horas <= 1h: a razao pode ser artefato do piso de 0,1h de horas())");
+let achouPiso = false;
+for (const item of asof) {
+  for (const linha of item.v.espera_por_estado) {
+    if (cruza(linha) && linha.media_horas <= 1) {
+      achouPiso = true;
+      p("  " + item.pt.rotulo + ": " + linha.estado + " media_horas=" + linha.media_horas + " rec2d=" + linha.janela[W].media_recente_horas + " r=" + razao(linha) + " n=" + linha.janela[W].n);
+    }
+  }
+}
+if (!achouPiso) p("  nenhum estado que cruza tem media_horas <= 1h");
+p();
+p("### 5.2 Identidade do top-1 ao longo dos oito pontos");
+p("  sequencia: " + asof.map((a) => a.v.gargalo.estado).join(" / "));
+let trocas = 0;
+for (let i = 1; i < asof.length; i += 1) if (asof[i].v.gargalo.estado !== asof[i - 1].v.gargalo.estado) trocas += 1;
+p("  trocas dentro dos oito pontos: " + trocas);
+p();
+p("### 5.3 Estados presentes por ponto");
+for (const item of asof) {
+  p("  " + item.pt.rotulo + " ".repeat(Math.max(1, 20 - item.pt.rotulo.length)) + item.v.espera_por_estado.length + " estados: " + item.v.espera_por_estado.map((x) => x.estado).join(", "));
+}
+p();
+p("### 5.4 Forma da grandeza (RC-T-072 achado 1): media contra mediana, so nos estados que cruzam");
+p("| ponto | estado | rec2d media | rec2d mediana | r(media) | r(mediana) | cruza sob mediana? |");
+p("|---|---|--:|--:|--:|--:|---|");
+for (const item of asof) {
+  for (const linha of item.v.espera_por_estado) {
+    if (!cruza(linha)) continue;
+    const j = linha.janela[W];
+    const rMed = j.mediana_recente_horas != null && linha.media_horas > 0 ? Math.round((j.mediana_recente_horas / linha.media_horas) * 100) / 100 : null;
+    p("| " + item.pt.rotulo + " | " + linha.estado + " | " + j.media_recente_horas + " | " + j.mediana_recente_horas + " | " + razao(linha) + " | " + (rMed === null ? "—" : rMed) + " | " + (rMed !== null && rMed >= RAZAO_MIN ? "sim" : "nao") + " |");
+  }
+}
+p();
+p("### 5.5 `criada` (o top-1) sob as duas formas, nos oito pontos");
+p("Existe para que a leitura de 8.2 do resultado nao dependa de extrapolacao: se RC-T-072");
+p("achado 1 for resolvido a favor da mediana, e este `r` que decide se o top-1 passa a cruzar");
+p("nos pontos em que hoje nao cruza.");
+p("| ponto | media_h | rec2d media | r(media) | rec2d mediana | r(mediana) | cruza(media) | cruza(mediana) |");
+p("|---|--:|--:|--:|--:|--:|---|---|");
+for (const item of asof) {
+  const c = item.v.espera_por_estado.find((x) => x.estado === "criada");
+  const j = c.janela[W];
+  const rMed = j.mediana_recente_horas != null && c.media_horas > 0 ? Math.round((j.mediana_recente_horas / c.media_horas) * 100) / 100 : null;
+  p("| " + item.pt.rotulo + " | " + c.media_horas + " | " + j.media_recente_horas + " | " + razao(c) + " | " + j.mediana_recente_horas + " | " + (rMed === null ? "—" : rMed) + " | " + (cruza(c) ? "SIM" : "nao") + " | " + (rMed !== null && j.n >= N_MIN && rMed >= RAZAO_MIN ? "SIM" : "nao") + " |");
+}
+p();
+
+if (require.main === module) process.stdout.write(out.join("\n") + "\n");
+
+// Interface reutilizavel. `vazaoAsOf`, `mediana`, `horas` e `GRADE_W` sao a copia verbatim de
+// replay.js (T-106) e ficam expostos para que o proximo a medir nao reimplemente o instrumento
+// — que e a razao pela qual replay.js existe (RC-T-072 achado 3). `cadeiasDoCsv`,
+// `passagensAsOf` e `kEmbaralhado` sao desta tarefa: leitura de cadeia congelada em CSV,
+// reconstrucao das passagens fechadas por estado, e o controle shuffle sobre a varredura.
+// `PONTOS`, `W`, `RAZAO_MIN` e `N_MIN` sao os valores pre-registrados fora desta tarefa.
+// `relatorio` e a saida bruta ja renderizada, para quem quiser conferir sem re-executar.
+module.exports = {
+  GRADE_W: GRADE_W,
+  PONTOS: PONTOS,
+  W: W,
+  RAZAO_MIN: RAZAO_MIN,
+  N_MIN: N_MIN,
+  horas: horas,
+  mediana: mediana,
+  vazaoAsOf: vazaoAsOf,
+  cadeiasDoCsv: cadeiasDoCsv,
+  passagensAsOf: passagensAsOf,
+  kEmbaralhado: kEmbaralhado,
+  xorshift: xorshift,
+  razao: razao,
+  cruza: cruza,
+  cadeias: cadeias,
+  conjuntos: conjuntos,
+  relatorio: out.join("\n") + "\n",
+};
+
+## research/tarefas/T-105/outbox/tabelas/medicao.txt
+
+# T-105 — varredura de todos os estados nos oito pontos de RES-T-047 secao 4
+
+## 0.1 Proveniencia da entrada e do instrumento
+cadeia congelada .......... bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv
+  sha256 conferido ........ af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919
+  bytes ................... 57505
+  linhas .................. 1296
+  tarefas ................. 114
+  primeiro evento ......... 2026-08-11T20:57:50.063Z
+  ultimo evento ........... 2026-08-26T14:05:36.457Z
+replay.js (instrumento) ... bundle/arquivos/research/tarefas/T-106/outbox/codigo/replay.js
+  sha256 conferido ........ dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a
+
+## 0.2 Copia verbatim do instrumento, pelo extrator canonico
+(research/ferramentas/extrair-declaracao-js.js, congelado no bundle)
+  vazaoAsOf: bytes 2980 x 2980 — IDENTICOS
+  mediana: bytes 187 x 187 — IDENTICOS
+  horas = bytes 56 x 56 — IDENTICOS
+  GRADE_W = bytes 41 x 41 — IDENTICOS
+
+## 1. Ground truth — o estado `criada` nos oito pontos
+
+### 1.1 Contra RES-T-047 secao 4 (horas / passagens / media_horas)
+
+| ponto | T | pub horas | obt horas | pub pass | obt pass | pub media | obt media | confere |
+|---|---|--:|--:|--:|--:|--:|--:|---|
+| 2026-08-12 | 2026-08-12T22:31:00Z | 193.5 | 193.4 | 34 | 34 | 5.7 | 5.7 | X.. |
+| 2026-08-13 | 2026-08-14T01:21:00Z | 543.9 | 543.9 | 34 | 34 | 16 | 16 | sim |
+| 2026-08-14 | 2026-08-14T23:46:00Z | 785 | 785 | 41 | 41 | 19.1 | 19.1 | sim |
+| 2026-08-15 | 2026-08-15T04:15:00Z | 808 | 808 | 41 | 41 | 19.7 | 19.7 | sim |
+| 2026-08-16 | 2026-08-16T13:56:00Z | 975 | 975 | 52 | 52 | 18.7 | 18.7 | sim |
+| 2026-08-18 | 2026-08-18T15:16:00Z | 1339.6 | 1339.6 | 64 | 64 | 20.9 | 20.9 | sim |
+| 2026-08-19 | 2026-08-19T03:45:00Z | 1353.2 | 1353.2 | 68 | 68 | 19.9 | 19.9 | sim |
+| 2026-08-19 (vivo) | 2026-08-19T23:21:00Z | 1359.2 | 1359.2 | 71 | 71 | 19.1 | 19.1 | sim |
+
+celulas conferidas: 24 — iguais: 23 — divergentes: 1
+
+### 1.2 Contra RES-T-072 secao 6 (media_recente_horas em W=2d, n, r) — so `criada`
+
+| ponto | pub rec2d | obt rec2d | pub n | obt n | pub r | obt r | criada e top-1? | confere |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| 2026-08-12 | 9.6 | 9.6 | 20 | 20 | 1.68 | 1.68 | sim | sim |
+| 2026-08-13 | 10.1 | 10.1 | 22 | 22 | 0.63 | 0.63 | sim | sim |
+| 2026-08-14 | 41.8 | 41.8 | 14 | 14 | 2.19 | 2.19 | sim | sim |
+| 2026-08-15 | 32 | 32 | 19 | 19 | 1.62 | 1.62 | sim | sim |
+| 2026-08-16 | 26.9 | 26.9 | 22 | 22 | 1.44 | 1.44 | sim | sim |
+| 2026-08-18 | 27.4 | 27.4 | 16 | 16 | 1.31 | 1.31 | sim | sim |
+| 2026-08-19 | 20.7 | 20.7 | 18 | 18 | 1.04 | 1.04 | sim | sim |
+| 2026-08-19 (vivo) | 14.8 | 14.8 | 18 | 18 | 0.77 | 0.77 | sim | sim |
+
+celulas conferidas: 24 — iguais: 24 — divergentes: 0
+`criada` e o top-1 por soma vitalicia em 8 dos 8 pontos
+
+## 2. Varredura — todos os estados, nos oito pontos, limiar de producao
+(W = 2d, r >= 1.5, n >= 5; r = media_recente_horas / media_horas do MESMO estado)
+
+### 2026-08-12  —  T = 2026-08-12T22:31:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 193.4 | 34 | 5.7 | 20 | 9.6 | 1.68 | **SIM** | TOP-1 |
+| bloqueada | 14.3 | 12 | 1.2 | 12 | 1.2 | 1 | nao |  |
+| montando_contexto | 8.8 | 20 | 0.4 | 20 | 0.4 | 1 | nao |  |
+| resultado_entregue | 1.3 | 8 | 0.2 | 8 | 0.2 | 1 | nao |  |
+| contexto_pendente | 0.4 | 20 | 0 | 20 | 0 | — | nao |  |
+| reivindicada | 0.1 | 8 | 0 | 8 | 0 | — | nao |  |
+| contexto_pronto | 0 | 8 | 0 | 8 | 0 | — | nao |  |
+| executando | 0 | 8 | 0 | 8 | 0 | — | nao |  |
+| em_revisao | 0 | 8 | 0 | 8 | 0 | — | nao |  |
+
+conjunto que cruza: {criada}  —  top-1: criada  —  o top-1 cruza? sim
+
+### 2026-08-13  —  T = 2026-08-14T01:21:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 543.9 | 34 | 16 | 22 | 10.1 | 0.63 | nao | TOP-1 |
+| resultado_entregue | 22.4 | 9 | 2.5 | 9 | 2.5 | 1 | nao |  |
+| bloqueada | 14.5 | 13 | 1.1 | 13 | 1.1 | 1 | nao |  |
+| montando_contexto | 8.9 | 23 | 0.4 | 23 | 0.4 | 1 | nao |  |
+| contexto_pronto | 0.7 | 10 | 0.1 | 9 | 0 | 0 | nao |  |
+| contexto_pendente | 0.5 | 23 | 0 | 23 | 0 | — | nao |  |
+| reivindicada | 0.2 | 9 | 0 | 9 | 0 | — | nao |  |
+| em_revisao | 0.2 | 9 | 0 | 9 | 0 | — | nao |  |
+| executando | 0.1 | 9 | 0 | 9 | 0 | — | nao |  |
+
+conjunto que cruza: {vazio}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-14  —  T = 2026-08-14T23:46:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 785 | 41 | 19.1 | 14 | 41.8 | 2.19 | **SIM** | TOP-1 |
+| resultado_entregue | 33.5 | 14 | 2.4 | 6 | 5.4 | 2.25 | **SIM** |  |
+| bloqueada | 14.5 | 20 | 0.7 | 8 | 0 | 0 | nao |  |
+| montando_contexto | 9.3 | 35 | 0.3 | 15 | 0 | 0 | nao |  |
+| contexto_pronto | 2.7 | 15 | 0.2 | 6 | 0.4 | 2 | **SIM** |  |
+| em_conformidade | 2.6 | 5 | 0.5 | 5 | 0.5 | 1 | nao |  |
+| reivindicada | 2.3 | 14 | 0.2 | 6 | 0.4 | 2 | **SIM** |  |
+| contexto_pendente | 1 | 35 | 0 | 15 | 0 | — | nao |  |
+| em_revisao | 0.9 | 14 | 0.1 | 6 | 0.1 | 1 | nao |  |
+| executando | 0.4 | 14 | 0 | 6 | 0.1 | — | nao |  |
+
+conjunto que cruza: {criada, resultado_entregue, contexto_pronto, reivindicada}  —  top-1: criada  —  o top-1 cruza? sim
+
+### 2026-08-15  —  T = 2026-08-15T04:15:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 808 | 41 | 19.7 | 19 | 32 | 1.62 | **SIM** | TOP-1 |
+| resultado_entregue | 37.2 | 15 | 2.5 | 7 | 5.1 | 2.04 | **SIM** |  |
+| bloqueada | 14.5 | 20 | 0.7 | 7 | 0 | 0 | nao |  |
+| montando_contexto | 12.4 | 41 | 0.3 | 19 | 0.2 | 0.67 | nao |  |
+| contexto_pronto | 7.8 | 21 | 0.4 | 6 | 0.4 | 1 | nao |  |
+| em_conformidade | 2.6 | 5 | 0.5 | 5 | 0.5 | 1 | nao |  |
+| reivindicada | 2.3 | 15 | 0.2 | 6 | 0.4 | 2 | **SIM** |  |
+| em_revisao | 1.3 | 15 | 0.1 | 6 | 0.1 | 1 | nao |  |
+| contexto_pendente | 1.2 | 41 | 0 | 19 | 0 | — | nao |  |
+| executando | 0.7 | 15 | 0 | 6 | 0.1 | — | nao |  |
+
+conjunto que cruza: {criada, resultado_entregue, reivindicada}  —  top-1: criada  —  o top-1 cruza? sim
+
+### 2026-08-16  —  T = 2026-08-16T13:56:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 975 | 52 | 18.7 | 22 | 26.9 | 1.44 | nao | TOP-1 |
+| contexto_pronto | 95.5 | 26 | 3.7 | 12 | 5.9 | 1.59 | **SIM** |  |
+| em_revisao | 56.2 | 23 | 2.4 | 13 | 4.3 | 1.79 | **SIM** |  |
+| resultado_entregue | 50.1 | 23 | 2.2 | 12 | 1.5 | 0.68 | nao |  |
+| bloqueada | 14.9 | 21 | 0.7 | 7 | 0 | 0 | nao |  |
+| montando_contexto | 12.8 | 46 | 0.3 | 22 | 0.2 | 0.67 | nao |  |
+| em_conformidade | 6.6 | 12 | 0.6 | 10 | 0.6 | 1 | nao |  |
+| reivindicada | 2.8 | 23 | 0.1 | 11 | 0 | 0 | nao |  |
+| contexto_pendente | 1.9 | 46 | 0 | 22 | 0.1 | — | nao |  |
+| executando | 1.4 | 22 | 0.1 | 11 | 0.1 | 1 | nao |  |
+
+conjunto que cruza: {contexto_pronto, em_revisao}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-18  —  T = 2026-08-18T15:16:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 1339.6 | 64 | 20.9 | 16 | 27.4 | 1.31 | nao | TOP-1 |
+| bloqueada | 232 | 28 | 8.3 | 0 | — | — | nao |  |
+| contexto_pronto | 122.2 | 32 | 3.8 | 9 | 5.6 | 1.47 | nao |  |
+| contexto_pendente | 97.4 | 62 | 1.6 | 10 | 0.1 | 0.06 | nao |  |
+| resultado_entregue | 62.9 | 38 | 1.7 | 14 | 0.8 | 0.47 | nao |  |
+| em_revisao | 59.9 | 37 | 1.6 | 13 | 0.3 | 0.19 | nao |  |
+| em_conformidade | 34.4 | 23 | 1.5 | 12 | 2.4 | 1.6 | **SIM** |  |
+| montando_contexto | 31.8 | 56 | 0.6 | 10 | 1.9 | 3.17 | **SIM** |  |
+| reivindicada | 6.3 | 32 | 0.2 | 9 | 0.4 | 2 | **SIM** |  |
+| executando | 2 | 32 | 0.1 | 9 | 0.1 | 1 | nao |  |
+
+conjunto que cruza: {em_conformidade, montando_contexto, reivindicada}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-19  —  T = 2026-08-19T03:45:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 1353.2 | 68 | 19.9 | 18 | 20.7 | 1.04 | nao | TOP-1 |
+| bloqueada | 312.2 | 31 | 10.1 | 3 | 23.7 | 2.35 | nao |  |
+| contexto_pendente | 219.3 | 71 | 3.1 | 12 | 4.1 | 1.32 | nao |  |
+| contexto_pronto | 125.3 | 37 | 3.4 | 10 | 0.6 | 0.18 | nao |  |
+| resultado_entregue | 66.6 | 43 | 1.5 | 13 | 0.7 | 0.47 | nao |  |
+| em_revisao | 61.4 | 42 | 1.5 | 12 | 0.3 | 0.2 | nao |  |
+| em_conformidade | 36.2 | 26 | 1.4 | 8 | 0.8 | 0.57 | nao |  |
+| montando_contexto | 32.6 | 61 | 0.5 | 13 | 1.5 | 3 | **SIM** |  |
+| reivindicada | 12 | 37 | 0.3 | 10 | 0.8 | 2.67 | **SIM** |  |
+| executando | 2 | 37 | 0.1 | 10 | 0.1 | 1 | nao |  |
+
+conjunto que cruza: {montando_contexto, reivindicada}  —  top-1: criada  —  o top-1 cruza? nao
+
+### 2026-08-19 (vivo)  —  T = 2026-08-19T23:21:00Z
+
+| estado | horas | pass | media_h | n(2d) | rec2d | r | cruza | top-1 |
+|---|--:|--:|--:|--:|--:|--:|---|---|
+| criada | 1359.2 | 71 | 19.1 | 18 | 14.8 | 0.77 | nao | TOP-1 |
+| contexto_pendente | 475.6 | 82 | 5.8 | 17 | 8.3 | 1.43 | nao |  |
+| bloqueada | 406.7 | 35 | 11.6 | 12 | 30.4 | 2.62 | **SIM** |  |
+| contexto_pronto | 135.1 | 42 | 3.2 | 14 | 1.1 | 0.34 | nao |  |
+| resultado_entregue | 71.4 | 49 | 1.5 | 19 | 0.7 | 0.47 | nao |  |
+| em_revisao | 63.4 | 48 | 1.3 | 18 | 0.3 | 0.23 | nao |  |
+| em_conformidade | 48.5 | 29 | 1.7 | 11 | 1.7 | 1 | nao |  |
+| montando_contexto | 33.3 | 67 | 0.5 | 17 | 0.1 | 0.2 | nao |  |
+| reivindicada | 12.9 | 42 | 0.3 | 15 | 0.6 | 2 | **SIM** |  |
+| executando | 2 | 42 | 0 | 15 | 0 | — | nao |  |
+
+conjunto que cruza: {bloqueada, reivindicada}  —  top-1: criada  —  o top-1 cruza? nao
+
+## 3. Criterio de morte
+
+Pre-registrado em tarefa.md: "Se o conjunto de estados que cruza o limiar for identico ao
+top-1 nos oito pontos, a varredura nao acrescenta informacao e a tarefa falhou."
+
+| ponto | conjunto que cruza | tamanho | top-1 | conjunto == {top-1}? |
+|---|---|--:|---|---|
+| 2026-08-12 | {criada} | 1 | criada | SIM |
+| 2026-08-13 | {vazio} | 0 | criada | NAO |
+| 2026-08-14 | {criada, resultado_entregue, contexto_pronto, reivindicada} | 4 | criada | NAO |
+| 2026-08-15 | {criada, resultado_entregue, reivindicada} | 3 | criada | NAO |
+| 2026-08-16 | {contexto_pronto, em_revisao} | 2 | criada | NAO |
+| 2026-08-18 | {em_conformidade, montando_contexto, reivindicada} | 3 | criada | NAO |
+| 2026-08-19 | {montando_contexto, reivindicada} | 2 | criada | NAO |
+| 2026-08-19 (vivo) | {bloqueada, reivindicada} | 2 | criada | NAO |
+
+pontos em que o conjunto e identico ao top-1: 1 de 8
+veredito do criterio de morte: NAO FALHOU (a varredura acrescenta informacao em pelo menos um ponto)
+
+Contagem auxiliar, que o criterio nao pede mas a leitura exige:
+  pontos com conjunto VAZIO ......................... 1 (2026-08-13)
+  pontos em que o TOP-1 nao cruza mas outro cruza ... 4 (2026-08-16, 2026-08-18, 2026-08-19, 2026-08-19 (vivo))
+  pontos em que so o top-1 cruza .................... 1 (2026-08-12)
+  estados NAO-top-1 que cruzam, por ponto ........... 0 / 0 / 3 / 2 / 2 / 3 / 2 / 2  (soma 14)
+  estados distintos invisiveis ao alarme atual ...... {resultado_entregue, contexto_pronto, reivindicada, em_revisao, em_conformidade, montando_contexto, bloqueada}
+
+## 4. Controle shuffle — 30 seeds, sobre a varredura inteira
+
+Embaralha QUAL `dt` pertence a cada instante de fechamento, DENTRO de cada estado,
+preservando a marginal dos `dt` e o conjunto de instantes. Mede `k` = quantos estados
+cruzam o limiar naquele ponto. Mesmo controle de RES-T-072 secao 7, agora sobre a lista
+inteira de estados em vez de so o top-1.
+
+| ponto | k real | media k shuffle | sigma | min | max | k real acima das 30? |
+|---|--:|--:|--:|--:|--:|---|
+| 2026-08-12 | 1 | 1.00 | 0.00 | 1 | 1 | nao |
+| 2026-08-13 | 0 | 0.00 | 0.00 | 0 | 0 | nao |
+| 2026-08-14 | 4 | 1.77 | 1.12 | 0 | 4 | nao |
+| 2026-08-15 | 3 | 1.30 | 1.04 | 0 | 4 | nao |
+| 2026-08-16 | 2 | 1.20 | 0.95 | 0 | 4 | nao |
+| 2026-08-18 | 3 | 1.23 | 0.80 | 0 | 4 | nao |
+| 2026-08-19 | 2 | 1.50 | 1.20 | 0 | 4 | nao |
+| 2026-08-19 (vivo) | 2 | 1.33 | 0.94 | 0 | 3 | nao |
+
+M = 30 realizacoes; percentil extremo resolvivel = 1 - 1/30 = p96.7.
+Nada aqui sustenta afirmacao a p99.
+
+### 4.1 Distribuicao bruta de k por ponto (as 30 realizacoes)
+  2026-08-12          k=1:30
+  2026-08-13          k=0:30
+  2026-08-14          k=0:4  k=1:9  k=2:9  k=3:6  k=4:2
+  2026-08-15          k=0:7  k=1:12  k=2:7  k=3:3  k=4:1
+  2026-08-16          k=0:7  k=1:13  k=2:8  k=3:1  k=4:1
+  2026-08-18          k=0:4  k=1:17  k=2:8  k=4:1
+  2026-08-19          k=0:8  k=1:7  k=2:9  k=3:4  k=4:2
+  2026-08-19 (vivo)   k=0:6  k=1:12  k=2:8  k=3:4
+
+## 5. Deteccao automatica de anomalia
+
+### 5.1 Razao explosiva por denominador pequeno
+(estados que cruzam com media_horas <= 1h: a razao pode ser artefato do piso de 0,1h de horas())
+  2026-08-14: contexto_pronto media_horas=0.2 rec2d=0.4 r=2 n=6
+  2026-08-14: reivindicada media_horas=0.2 rec2d=0.4 r=2 n=6
+  2026-08-15: reivindicada media_horas=0.2 rec2d=0.4 r=2 n=6
+  2026-08-18: montando_contexto media_horas=0.6 rec2d=1.9 r=3.17 n=10
+  2026-08-18: reivindicada media_horas=0.2 rec2d=0.4 r=2 n=9
+  2026-08-19: montando_contexto media_horas=0.5 rec2d=1.5 r=3 n=13
+  2026-08-19: reivindicada media_horas=0.3 rec2d=0.8 r=2.67 n=10
+  2026-08-19 (vivo): reivindicada media_horas=0.3 rec2d=0.6 r=2 n=15
+
+### 5.2 Identidade do top-1 ao longo dos oito pontos
+  sequencia: criada / criada / criada / criada / criada / criada / criada / criada
+  trocas dentro dos oito pontos: 0
+
+### 5.3 Estados presentes por ponto
+  2026-08-12          9 estados: criada, bloqueada, montando_contexto, resultado_entregue, contexto_pendente, reivindicada, contexto_pronto, executando, em_revisao
+  2026-08-13          9 estados: criada, resultado_entregue, bloqueada, montando_contexto, contexto_pronto, contexto_pendente, reivindicada, em_revisao, executando
+  2026-08-14          10 estados: criada, resultado_entregue, bloqueada, montando_contexto, contexto_pronto, em_conformidade, reivindicada, contexto_pendente, em_revisao, executando
+  2026-08-15          10 estados: criada, resultado_entregue, bloqueada, montando_contexto, contexto_pronto, em_conformidade, reivindicada, em_revisao, contexto_pendente, executando
+  2026-08-16          10 estados: criada, contexto_pronto, em_revisao, resultado_entregue, bloqueada, montando_contexto, em_conformidade, reivindicada, contexto_pendente, executando
+  2026-08-18          10 estados: criada, bloqueada, contexto_pronto, contexto_pendente, resultado_entregue, em_revisao, em_conformidade, montando_contexto, reivindicada, executando
+  2026-08-19          10 estados: criada, bloqueada, contexto_pendente, contexto_pronto, resultado_entregue, em_revisao, em_conformidade, montando_contexto, reivindicada, executando
+  2026-08-19 (vivo)   10 estados: criada, contexto_pendente, bloqueada, contexto_pronto, resultado_entregue, em_revisao, em_conformidade, montando_contexto, reivindicada, executando
+
+### 5.4 Forma da grandeza (RC-T-072 achado 1): media contra mediana, so nos estados que cruzam
+| ponto | estado | rec2d media | rec2d mediana | r(media) | r(mediana) | cruza sob mediana? |
+|---|---|--:|--:|--:|--:|---|
+| 2026-08-12 | criada | 9.6 | 8.5 | 1.68 | 1.49 | nao |
+| 2026-08-14 | criada | 41.8 | 48.4 | 2.19 | 2.53 | sim |
+| 2026-08-14 | resultado_entregue | 5.4 | 0.7 | 2.25 | 0.29 | nao |
+| 2026-08-14 | contexto_pronto | 0.4 | 0.2 | 2 | 1 | nao |
+| 2026-08-14 | reivindicada | 0.4 | 0.1 | 2 | 0.5 | nao |
+| 2026-08-15 | criada | 32 | 43.3 | 1.62 | 2.2 | sim |
+| 2026-08-15 | resultado_entregue | 5.1 | 1.2 | 2.04 | 0.48 | nao |
+| 2026-08-15 | reivindicada | 0.4 | 0.1 | 2 | 0.5 | nao |
+| 2026-08-16 | contexto_pronto | 5.9 | 5.1 | 1.59 | 1.38 | nao |
+| 2026-08-16 | em_revisao | 4.3 | 0.2 | 1.79 | 0.08 | nao |
+| 2026-08-18 | em_conformidade | 2.4 | 1.1 | 1.6 | 0.73 | nao |
+| 2026-08-18 | montando_contexto | 1.9 | 0.1 | 3.17 | 0.17 | nao |
+| 2026-08-18 | reivindicada | 0.4 | 0.2 | 2 | 1 | nao |
+| 2026-08-19 | montando_contexto | 1.5 | 0.1 | 3 | 0.2 | nao |
+| 2026-08-19 | reivindicada | 0.8 | 0.2 | 2.67 | 0.67 | nao |
+| 2026-08-19 (vivo) | bloqueada | 30.4 | 24.9 | 2.62 | 2.15 | sim |
+| 2026-08-19 (vivo) | reivindicada | 0.6 | 0.2 | 2 | 0.67 | nao |
+
+### 5.5 `criada` (o top-1) sob as duas formas, nos oito pontos
+Existe para que a leitura de 8.2 do resultado nao dependa de extrapolacao: se RC-T-072
+achado 1 for resolvido a favor da mediana, e este `r` que decide se o top-1 passa a cruzar
+nos pontos em que hoje nao cruza.
+| ponto | media_h | rec2d media | r(media) | rec2d mediana | r(mediana) | cruza(media) | cruza(mediana) |
+|---|--:|--:|--:|--:|--:|---|---|
+| 2026-08-12 | 5.7 | 9.6 | 1.68 | 8.5 | 1.49 | SIM | nao |
+| 2026-08-13 | 16 | 10.1 | 0.63 | 8.5 | 0.53 | nao | nao |
+| 2026-08-14 | 19.1 | 41.8 | 2.19 | 48.4 | 2.53 | SIM | SIM |
+| 2026-08-15 | 19.7 | 32 | 1.62 | 43.3 | 2.2 | SIM | SIM |
+| 2026-08-16 | 18.7 | 26.9 | 1.44 | 30.9 | 1.65 | nao | SIM |
+| 2026-08-18 | 20.9 | 27.4 | 1.31 | 28.9 | 1.38 | nao | nao |
+| 2026-08-19 | 19.9 | 20.7 | 1.04 | 16.5 | 0.83 | nao | nao |
+| 2026-08-19 (vivo) | 19.1 | 14.8 | 0.77 | 6.9 | 0.36 | nao | nao |
+
+## research/revisoes/RC-T-105-a-3-3-afirma-que-os-numeros-dos-outros-nove-estados-nunca-fo.md
+
+---
+id: RC-T-105
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-105
+ator: agente-3
+severidade: bloqueante
+estado: resolvida
+origem: revisao critica avulsa
+criado_em: 2026-09-06T23:57:24-03:00
+atualizado_em: 2026-09-07T05:52:34-03:00
+---
+
+# RC-T-105 — a §3.3 afirma que os numeros dos outros nove estados nunca foram publicados por ninguem, e as sete projecoes congeladas NO PROPRIO BUNDLE os publicam: conferindo-as, o T de 15/ago erra por 12h e 21 de 27 celulas dos nove estados divergem
+
+## Contrato e execução
+
+**Prometido.** Rodar a varredura de todos os estados contra os oito pontos de `RES-T-047` §4 e
+responder se o conjunto que cruza o limiar e identico ao top-1 nos oito. **Medido.** A varredura
+existe, roda, e responde: identico em 1 de 8. **Lacuna.** A entrega ancora 48 celulas, e todas as
+48 sao do estado `criada` — um dos dez que ela le. A §3.3 declara essa limitacao com honestidade
+rara e depois a justifica com uma afirmacao de ausencia que e **falsa**, e e a falsidade dessa
+justificativa, e nao a limitacao, que produz o achado 1.
+
+Reproduzi a entrega antes de critica-la. `node outbox/codigo/varredura-estados.js` devolve
+`medicao.txt` com `sha256 621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827`,
+**identico** ao publicado na §2; o programa fecha em `88994fcb...`, tambem identico. Os digests da
+entrega estao certos e a medicao e deterministica.
+
+## Achados
+
+### 1. `bloqueante` — pergunta 9: a §3.3 afirma ausencia sobre fonte congelada no proprio bundle sem conferir o corpo dela, e conferindo-a o `T` de 15/ago erra por 12h
+
+A §3.3 escreve, sobre os outros nove estados: *"ele **nao** valida os numeros dos outros nove
+estados, que nunca foram publicados por ninguem"*. A segunda metade e afirmacao de ausencia sobre
+o corpus, e sustenta a decisao de nao ancorar nove decimos da varredura.
+
+Ela e falsa, e a fonte que a refuta esta **dentro do bundle**, incorporada pelo proprio executor
+como *"a fonte primaria dos sete primeiros dos oito pontos"*: as sete
+`bundle/arquivos/research/projecoes/retrospectiva-2026-08-{12,13,14,15,16,18,19}.md` publicam,
+na secao *"Vazao"*, uma tabela de `horas | passagens | media` para **todos os dez estados**.
+Exemplo verbatim de `retrospectiva-2026-08-16.md`:
+
+```
+| `contexto_pronto` | 95.5h | 26 | 3.7h |
+| `em_revisao`      | 56.2h | 23 | 2.4h |
+```
+
+que sao, celula por celula, as duas linhas que a §4 da entrega publica como resultado novo para
+16/ago. Pela norma do papel secao 2: *"Se a fonte congelada ja registra o fato, a alegacao de
+ausencia ou ineditismo e falsa mesmo quando a medicao nova esta correta."*
+
+**O dano nao e retorico, e por isso e `bloqueante` e nao `menor`.** Fiz a comparacao que a
+afirmacao de ausencia dispensou — 204 celulas (nove ou dez estados x tres colunas x sete pontos):
+
+| ponto | celulas divergentes |
+|---|--:|
+| 12/ago | 1 (o residuo de 0,1h ja declarado na §3.1) |
+| 13/ago | 0 |
+| 14/ago | 0 |
+| **15/ago** | **21** |
+| 16/ago | 0 |
+| 18/ago | 0 |
+| 19/ago | 8 |
+
+**TOTAL: 204 celulas, 174 iguais, 30 divergentes.**
+
+O bloco de 15/ago nao e ruido de arredondamento: `contexto_pronto` da `54,8h | 22 | 2,5h` na
+projecao congelada contra `7,8 | 21 | 0,4` na varredura; `em_revisao` da `19,6h | 21 | 0,9h`
+contra `1,3 | 15 | 0,1`. Sao fatores de 7x e 15x.
+
+**Causa, medida e nao suposta.** Varri minuto a minuto o dia 15/ago pontuando quantas das 30
+celulas a varredura reproduz:
+
+| ponto | `T` declarado | celulas | melhor `T` do dia | celulas |
+|---|---|--:|---|--:|
+| 15/ago | `2026-08-15T04:15Z` | **9/30** | `2026-08-15T16:16Z` | **30/30** |
+| 19/ago | `2026-08-19T03:45Z` | 22/30 | `2026-08-19T04:03Z` | 28/30 |
+| 16/ago | `2026-08-16T13:56Z` | **30/30** | `2026-08-16T13:56Z` | 30/30 |
+
+O `T` de 15/ago esta **12 horas e 1 minuto adiantado**. Ele passou na ancoragem porque a
+ancoragem so olha `criada`, cujos tres valores (`808 | 41 | 19,7`) sao estaveis nessa janela e
+batem nos **dois** instantes; nenhum outro estado bate no declarado. Que 16/ago feche 30/30 no
+instante declarado prova que o metodo funciona e que o erro e do ponto, nao da varredura.
+
+A entrega declara em §1 que os oito `T` *"nao foram decididos por mim"* — vieram de `RES-T-072`
+§2. **O achado nao acusa o executor de te-los inventado**; acusa a entrega de ter afirmado que a
+unica conferencia capaz de audita-los era impossivel, quando ela estava no bundle e custa um
+`grep`.
+
+**O que isso move na entrega.** A §7.3 publica *"em 15/ago `resultado_entregue` tem `2,04` contra
+`1,62` de `criada`"*. No instante correto e `1,61` contra `1,55`: a diferenca cai de `0,42` para
+`0,06`, e o exemplo deixa de ser ilustrativo. A §7.1 conta *"8 das 14 travessias nao-top-1 com
+`media_horas <= 1h`"*; em 15/ago corrigido `contexto_pronto` sai do piso (`0,4 -> 2,5`) e
+`em_revisao` tambem (`0,1 -> 0,9`), entao a contagem muda.
+
+**Menor conserto:** duas linhas, e nenhuma exige experimento novo. (a) trocar *"que nunca foram
+publicados por ninguem"* por *"que as sete projecoes congeladas publicam, e que confiro abaixo"*,
+e colar a tabela de 204 celulas — o dado ja existe no bundle; (b) recomputar a coluna de 15/ago
+com `T = 2026-08-15T16:16Z`, ou declarar o ponto como nao-auditavel. **Nao exijo medicao nova**:
+a varredura ja roda nesse instante sem tocar no programa.
+
+### 2. `maior` — a §8.2 afirma que o efeito pratico do parecer bloqueante ancestral esta "medido, nao suposto", e mede so o achado 1 dos dois que ela mesma nomeia
+
+A §8.2 abre com *"os achados 1 e 2 dele alcancam a grandeza que esta varredura reusa"* e continua
+*"**O efeito pratico esta medido, nao suposto**"*. O que segue mede exclusivamente o achado 1
+(media x mediana). O achado 2 de `RC-T-072` — *"o numerador exclui intervalo aberto e o
+denominador o inclui"* — nao reaparece em lugar nenhum da entrega, e a §9 (*"O que NAO foi
+medido"*) tambem nao o lista. Ele cai no vao entre as duas secoes: nem medido, nem declarado.
+
+Isso importa mais aqui do que noutra entrega porque `RC-T-072` achado 2 **nomeia esta tarefa pelo
+id**: *"Isso alcanca [...] o criterio de morte da tarefa `T-105` [...] com a razao simetrica o
+conjunto de hoje tem cinco estados, e nao quatro."*
+
+E o executor teve o numero na mao. `outbox/codigo/varredura-estados.js:124` calcula
+
+```js
+media_horas_fechadas: fechadas > 0 ? horas((x.total_ms - x.aberto_ms) / fechadas) : null,
+```
+
+com o comentario `// RC-T-072 achado 2: denominador simetrico, so passagens fechadas.`
+`grep -c media_horas_fechadas` no programa devolve **1**: o campo e computado uma vez e **nunca
+lido** — nao entra em `medicao.txt`, nao entra em `resultado.md`.
+
+Rodei a varredura com esse denominador, usando a interface que o proprio programa exporta:
+
+| ponto | conjunto PUBLICADO | conjunto SIMETRICO | muda? |
+|---|---|---|---|
+| 12/ago | `{criada}` | `{}` | **SIM** |
+| 13/ago | `{}` | `{}` | nao |
+| 14/ago | `{criada, resultado_entregue, contexto_pronto, reivindicada}` | idem | nao |
+| 15/ago | `{criada, resultado_entregue, reivindicada}` | `+ contexto_pronto` | **SIM** |
+| 16/ago | `{contexto_pronto, em_revisao}` | idem | nao |
+| 18/ago | `{em_conformidade, montando_contexto, reivindicada}` | idem | nao |
+| 19/ago | `{montando_contexto, reivindicada}` | `+ contexto_pendente` | **SIM** |
+| 19/ago (vivo) | `{bloqueada, reivindicada}` | `+ contexto_pendente` | **SIM** |
+
+**O conjunto muda em 4 dos 8 pontos.** Duas consequencias concretas:
+
+1. a §5 lista *"estados distintos que o alarme nunca olha e que cruzaram ao menos uma vez:
+   **sete**"*. Sob o denominador simetrico sao **oito** — falta `contexto_pendente`, que da
+   `r = 5,12` em 19/ago (contra `1,32` publicado) e `3,95` em 19/ago-vivo (contra `1,43`). E o
+   estado com maior distorcao do corpus, e e invisivel na entrega;
+2. `RC-T-072` achado 2 tranquiliza dizendo que `criada` tem *"0,0% de intervalo aberto, entao as
+   duas razoes coincidem ali"*. Sobre esta cadeia congelada isso **nao vale em 12/ago**: `criada`
+   cai de `r = 1,68` para `r = 1,00`, e o unico ponto em que o conjunto publicado e igual ao
+   top-1 fica **vazio**. A tranquilizacao herdada tambem esta errada, e a entrega nao tinha como
+   saber sem medir — mas mediu-se em uma linha.
+
+**Menor conserto:** publicar a coluna `media_horas_fechadas` que o programa ja calcula, em
+`medicao.txt` §2, com a tabela de conjuntos acima; ou, se o executor preferir nao alterar a
+saida, acrescentar o achado 2 a §9 como limite declarado. Qualquer das duas fecha o vao.
+
+### 3. `menor` — a §7.5 explica dois pontos por uma razao que o proprio caso mais visivel contradiz
+
+A §7.5 diz que em 12 e 13/ago *"a janela de 2 dias cobre a cadeia INTEIRA"*, e conclui que ali
+`media_recente_horas == media_horas` *"por construcao"* e `r == 1` exatamente. A cadeia comeca em
+`2026-08-11T20:57:50Z` e `T` de 12/ago e `22:31Z` — 25,6h depois, de fato menos de dois dias.
+
+Mas no mesmo ponto `criada` tem `pass = 34` e `n(2d) = 20`, e `r = 1,68`, nao `1`. A explicacao
+publicada nao cobre o proprio estado que a §5 usa como o unico *"SIM"* dos oito pontos. A razao
+verdadeira e outra e esta no codigo: `passagens` soma um intervalo **aberto** por tarefa viva
+(`varredura-estados.js:108`, espelhando `retrospectiva.js:180-183`), e intervalo aberto nunca
+fecha, logo nunca entra na janela recente. As 14 passagens de diferenca sao tarefas vivas em
+`criada`, nao historia fora da janela. A §7.5 escreve *"varios estados"*, o que a salva de ser
+falsa, mas o mecanismo que ela nomeia nao e o mecanismo que opera.
+
+**Menor conserto:** uma frase — trocar *"porque o repositorio tinha menos de dois dias de
+historia"* por *"nos estados sem tarefa viva; onde ha tarefa viva, `passagens` inclui o intervalo
+aberto, que nunca entra na janela"*. E o mesmo mecanismo do achado 2, visto de outro angulo.
+
+## Explicação rival
+
+**A explicacao mais barata que produz as mesmas 14 travessias nao-top-1 sem que o fluxo tenha
+nada de especial: `r` nao e comparavel entre estados, por dois vieses de estimador que andam
+juntos.** (a) `horas()` arredonda a uma casa, piso `0,1h`, e 8 das 14 travessias vem de estados
+com `media_horas <= 1h` — dai `r = 2,00` **exato** em quatro pontos distintos, que e assinatura de
+quantizacao e nao de fluxo; (b) o denominador mistura passagens fechadas e intervalos abertos com
+fracao que varia por estado (achado 2 acima), deprimindo `r` justamente onde ha tarefa viva presa.
+
+**Ela foi excluida?** Parcialmente, e a entrega merece credito pela parte que fez: a §7.1 constroi
+(a) sozinha, com numero, e declara nao ter rodado o teste discriminante; a §6 ja mostra que o `k`
+real nao se separa de 30 embaralhamentos; e a §8 classifica a leitura de multiplicidade como
+**artefato**, sem promover. Isso e o oposto de esconder. Mas (b) nao e enfrentado em lugar nenhum.
+
+**Por que ela nao derruba a conclusao central, e digo isso a favor da entrega.** Basta um ponto
+sobrevivente para o criterio de morte nao disparar, e **16/ago e esse ponto**: ali o conjunto e
+`{contexto_pronto 1,59; em_revisao 1,79}` com `media_horas` de `3,7h` e `2,4h` — ambos **longe do
+piso**, portanto imunes a (a) —, o conjunto e **identico** sob o denominador simetrico, portanto
+imune a (b), e as 30 celulas do ponto reproduzem a projecao congelada **exatamente**. O mesmo vale
+para 18/ago (30/30, conjunto identico sob os dois denominadores). A explicacao rival corroi as
+contagens e as tabelas por ponto; nao alcanca o veredito.
+
+## O que não caiu
+
+1. **A resposta ao criterio de morte.** Ela sobrevive a tudo que consegui jogar contra ela, e
+   inclusive **fortalece**: sob o denominador simetrico o conjunto e identico ao top-1 em
+   **0 de 8** em vez de 1 de 8. Nem sob a forma mediana, nem sob o denominador simetrico, nem
+   corrigindo o `T` de 15/ago o criterio dispara. **A tarefa nao falhou.**
+2. **A reproducibilidade.** `medicao.txt` e byte a byte identico ao republicado, e os dois
+   `sha256` da §2 conferem. A entrega e re-executavel por terceiro, que e exatamente o que
+   `RC-T-072` achado 3 cobrou de `T-072` e nao teve.
+3. **A ancoragem que ela declara.** As 48 celulas de `criada` conferem 47/48, e a unica
+   divergencia (`193,4` x `193,5`) e a mesma ja publicada por `RES-T-072`. Reproduz o antecessor
+   inclusive no residuo.
+4. **A honestidade sobre o controle.** A §6 declara sozinha que o shuffle **nao separou**, recusa
+   R3 por isso, e anuncia o limite `p96,7` de `M = 30` antes de qualquer leitura. Conferido: e o
+   que os numeros dizem. Isso e o oposto de escolher o controle que aprova.
+5. **A §3.3 como postura.** Apesar do achado 1, o paragrafo faz a coisa certa ao recusar dizer
+   *"a varredura esta conferida"* e dizer *"48 de 48 conferem no que cobrem"*. O defeito e a
+   justificativa falsa, nao a cautela.
+6. **A disciplina de escopo.** `W` e a forma da grandeza nao foram tocados com `OP-371` aberta,
+   e a §9 lista sete coisas nao medidas. Conferido contra `Exclusoes` do bundle: a selecao de
+   fontes nao esconde fonte que mediria a mesma coisa por outro caminho — `RC-T-072` e
+   `RC-T-114` estao **dentro**, e sao justamente os que mais atacam a entrega.
+7. **Pergunta 10 (selecao de fontes).** Nao derrubou. Li `prova-contexto.md` linha a linha: as
+   exclusoes tem motivo individual, varias declaram explicitamente o limite que criam, e a raiz
+   nao varrida (`research/tarefas/`) esta nomeada como tal. O bundle nao exclui precedente que
+   tornaria o resultado nao-inedito.
+
+## Oportunidades
+
+- **Z-057** (criada nesta rodada, proposta 3 do executor): o controle shuffle nao separa a
+  multiplicidade. `oportunidades.js` roteou-a para a **zeladoria** porque o titulo nomeia
+  `retrospectiva.js`. Registro que julgo o achado **cientifico** (`papel_alvo:
+  agente-cientifico`, classe `conclusao-alem-da-amostra`) e nao de zeladoria; nao forcei
+  `--forcar-op` para nao criar registro duplicado, e a promocao cabe ao `zelador` por
+  `zeladoria.js promover --op`;
+- **OP-642** (criada nesta rodada, proposta 4 do executor): `fila-parada` reporta so o topo de um
+  ranking, com o risco de falsa analogia declarado pelo proprio proponente;
+- **T-162** e **T-163** (criadas nesta rodada, propostas 1 e 2): resolucao de `horas()` a 3 casas,
+  e varredura completa sob a forma mediana. **Aviso registrado na confirmacao e repetido aqui:**
+  as duas recontam travessias a partir das tabelas por ponto, e a de 15/ago esta no instante
+  errado (achado 1). Corrigir `T` antes de contar, ou as duas herdam o erro;
+- **nao abro oportunidade nova para o achado 1.** Ele e conserto de duas linhas dentro desta
+  entrega, e a porta certa e a devolucao, nao a fila;
+- **`npm run research:preflight` continua falhando por `C-020`**, exatamente como a §11 da entrega
+  declara, e por nada que esta rodada escreveu. Conferido: `OP-007`, `OP-018` e `OP-627` ja cobrem
+  a entidade. Nao abro uma quarta.
+
+## research/oportunidades/OP-648-res-t-105-secao-3-3-declara-que-os-numeros-dos-outros-nove-e.md
+
+---
+id: OP-648
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aceita
+origem: T-105 / RC-T-105 achado 1 (bloqueante, agente-3)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-23
+---
+
+# OP-648 — RES-T-105 secao 3.3 declara que os numeros dos outros nove estados nunca foram publicados por ninguem, e as sete projecoes congeladas do proprio bundle os publicam: conferidas, 30 de 204 celulas divergem e o T de 15/ago esta 12h01 adiantado (9/30 celulas no instante declarado contra 30/30 em 2026-08-15T16:16Z)
+
+## Oportunidade
+
+A secao 3.3 de `RES-T-105` justifica ancorar so o estado `criada` com uma afirmacao de
+ausencia — *"os numeros dos outros nove estados [...] nunca foram publicados por ninguem"* —
+e a fonte que a refuta esta congelada dentro do proprio bundle da tarefa: as sete
+`bundle/arquivos/research/projecoes/retrospectiva-2026-08-{12,13,14,15,16,18,19}.md`
+publicam, na secao *"Vazao"*, uma tabela `horas | passagens | media` para os **dez** estados.
+Conferindo-as (204 celulas: 9-10 estados x 3 colunas x 7 pontos), 174 batem e **30 divergem**,
+concentradas em 15/ago (21) e 19/ago (8). A causa medida e o ponto, nao a varredura: o `T`
+declarado para 15/ago (`2026-08-15T04:15Z`) reproduz 9 das 30 celulas, e
+`2026-08-15T16:16Z` reproduz **30 de 30** — 12 horas e 1 minuto de adiantamento. Que 16/ago
+feche 30/30 no instante declarado mostra que o metodo funciona.
+
+## Por que vale
+
+O conserto e de duas linhas e nao exige medicao nova, mas o que ele move e publicado:
+a secao 7.3 cai de `2,04 x 1,62` para `1,61 x 1,55` (a diferenca vai de `0,42` para `0,06`,
+e o exemplo deixa de ilustrar o que dizia ilustrar), e a contagem da secao 7.1
+(*"8 das 14 travessias nao-top-1 com `media_horas <= 1h`"*) muda porque em 15/ago corrigido
+`contexto_pronto` sai do piso (`0,4 -> 2,5`) e `em_revisao` tambem (`0,1 -> 0,9`).
+
+Nao fazer custa mais do que a propria entrega: `T-162` e `T-163` foram confirmadas nesta
+mesma rodada e **as duas recontam travessias a partir das tabelas por ponto de `RES-T-105`**.
+Enquanto 15/ago estiver no instante errado, elas herdam o erro — o aviso ja esta escrito na
+secao *Oportunidades* de `RC-T-105`, mas nada no fluxo o impoe.
+
+O `T` de 15/ago nao nasceu aqui: veio de `RES-T-072` secao 2, e a secao 1 de `RES-T-105`
+declara que os oito `T` *"nao foram decididos por mim"*. O defeito nao e te-lo usado; e ter
+afirmado que a unica conferencia capaz de audita-lo era impossivel quando ela custava um
+`grep` dentro do bundle. O ponto passou na ancoragem porque a ancoragem so olha `criada`,
+cujos tres valores (`808 | 41 | 19,7`) sao estaveis na janela e batem nos **dois** instantes.
+
+## Custo estimado
+
+Baixo, e ja delimitado por quem mediu: (a) trocar a clausula de ausencia por
+*"que as sete projecoes congeladas publicam, e que confiro abaixo"* e colar a tabela de 204
+celulas — o dado ja existe no bundle; (b) recomputar a coluna de 15/ago com
+`T = 2026-08-15T16:16Z`, ou declarar o ponto como nao-auditavel. A varredura ja roda nesse
+instante sem alterar `outbox/codigo/varredura-estados.js`. O que encarece e a jusante: se
+`T-162`/`T-163` ja tiverem contado, a recontagem tambem entra.
+
+Fica **fora** desta oportunidade o achado 2 de `RC-T-105` (`maior`): `media_horas_fechadas`
+e computado em `varredura-estados.js:124` e nunca lido, e sob o denominador simetrico o
+conjunto muda em 4 dos 8 pontos, com `contexto_pendente` (o estado de maior distorcao do
+corpus, `r = 5,12` em 19/ago) invisivel na entrega. Ele esta registrado no parecer com
+menor conserto proprio e viaja com a tarefa; nao abro fila separada para ele.
+
+## Critério de morte
+
+Rodar `node outbox/codigo/varredura-estados.js` com `T = 2026-08-15T16:16Z` e comparar,
+celula a celula, contra a secao *"Vazao"* de
+`bundle/arquivos/research/projecoes/retrospectiva-2026-08-15.md`. **Se as 30 celulas do ponto
+nao fecharem 30/30 nesse instante**, a causa nomeada aqui (offset de 12h01 no `T`) esta
+errada, o conserto de duas linhas nao e suficiente, e esta oportunidade falhou como escrita —
+o defeito seria da varredura ou da projecao, nao do ponto.
+
+## Busca de duplicata
+
+`grep -ril "T-105" research/oportunidades/` devolve 8 oportunidades distintas, conferidas uma a uma:
+`OP-368`, `OP-431`, `OP-434`, `OP-443`, `OP-452` (todos sobre `propor.js`, classe e
+front matter), `OP-642` (`fila-parada` reporta so o topo de um ranking), `OP-643` (o controle
+shuffle nao separa a multiplicidade) e `OP-645` (o corpo `## Instrucoes` de `tarefa.md`
+truncado pelo reescopo de `OP-452`). **Nenhuma toca a afirmacao de ausencia da secao 3.3 nem
+o instante de 15/ago.** `RC-T-105` declara explicitamente *"nao abro oportunidade nova para o
+achado 1 [...] a porta certa e a devolucao, nao a fila"*; ela existe porque a saida que o
+codigo oferece a um parecer bloqueante em `em_revisao` e `bloqueada --oportunidade`
+(`tarefas.js`, comentario de `BLOQUEAVEIS`), e sem este registro a medicao morreria na pasta.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-105` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-105` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-105`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-105` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura da OP: 30 de 204 células medidas pelo autor, não reexecutei; (2) morte observável (`varredura-estados.js` com o `T` corrigido); (3) o dado está no bundle de `T-105`; (4) sem duplicata: `OP-643` e `OP-650` são outros achados sobre `RES-T-105`; (5) conserto de duas linhas nomeado; (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral.md
+
+---
+id: OP-650
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aceita
+origem: T-105 / RC-T-105 achado 2 (maior, agente-3)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-23
+---
+
+# OP-650 — RES-T-105 secao 8.2 afirma que o efeito do parecer ancestral esta medido e mede so 1 dos 2 achados que nomeia: media_horas_fechadas e computado em varredura-estados.js:124 e nunca lido, e sob o denominador simetrico o conjunto que cruza muda em 4 dos 8 pontos
+
+## Oportunidade
+
+A secao 8.2 de `RES-T-105` abre com *"os achados 1 e 2 dele alcancam a grandeza que esta
+varredura reusa"* e afirma *"o efeito pratico esta medido, nao suposto"*. O que segue mede
+exclusivamente o achado 1 de `RC-T-072` (media x mediana). O achado 2 — *"o numerador exclui
+intervalo aberto e o denominador o inclui"* — nao reaparece em lugar nenhum da entrega, e a
+secao 9 (*"O que NAO foi medido"*) tambem nao o lista: cai no vao entre as duas secoes, nem
+medido nem declarado.
+
+O numero estava na mao do executor. `outbox/codigo/varredura-estados.js:124` calcula
+
+```js
+media_horas_fechadas: fechadas > 0 ? horas((x.total_ms - x.aberto_ms) / fechadas) : null,
+```
+
+com o comentario `// RC-T-072 achado 2: denominador simetrico, so passagens fechadas.`
+`grep -c media_horas_fechadas` no programa devolve **1**: o campo e computado uma vez e
+**nunca lido** — nao entra em `medicao.txt` nem em `resultado.md`.
+
+Medido em `RC-T-105` pela interface que o proprio programa exporta, o conjunto que cruza o
+limiar **muda em 4 dos 8 pontos** sob o denominador simetrico:
+
+| ponto | conjunto PUBLICADO | conjunto SIMETRICO | muda? |
+|---|---|---|---|
+| 12/ago | `{criada}` | `{}` | **SIM** |
+| 13/ago | `{}` | `{}` | nao |
+| 14/ago | `{criada, resultado_entregue, contexto_pronto, reivindicada}` | idem | nao |
+| 15/ago | `{criada, resultado_entregue, reivindicada}` | `+ contexto_pronto` | **SIM** |
+| 16/ago | `{contexto_pronto, em_revisao}` | idem | nao |
+| 18/ago | `{em_conformidade, montando_contexto, reivindicada}` | idem | nao |
+| 19/ago | `{montando_contexto, reivindicada}` | `+ contexto_pendente` | **SIM** |
+| 19/ago (vivo) | `{bloqueada, reivindicada}` | `+ contexto_pendente` | **SIM** |
+
+## Por que vale
+
+Duas afirmacoes publicadas mudam, e nenhuma delas e retorica:
+
+1. a secao 5 lista *"estados distintos que o alarme nunca olha e que cruzaram ao menos uma
+   vez: **sete**"*. Sob o denominador simetrico sao **oito** — falta `contexto_pendente`, que
+   da `r = 5,12` em 19/ago (contra `1,32` publicado) e `3,95` em 19/ago-vivo (contra `1,43`).
+   E o estado de **maior distorcao do corpus**, e e invisivel na entrega;
+2. `RC-T-072` achado 2 tranquiliza dizendo que `criada` tem *"0,0% de intervalo aberto, entao
+   as duas razoes coincidem ali"*. Sobre esta cadeia congelada isso **nao vale em 12/ago**:
+   `criada` cai de `r = 1,68` para `r = 1,00`, e o unico ponto em que o conjunto publicado e
+   igual ao top-1 fica **vazio**. A tranquilizacao herdada tambem esta errada, e a entrega nao
+   tinha como saber sem medir — mas mediu-se em uma linha.
+
+O que se perde ao nao fazer: `RC-T-105` registrou o achado 2 como `maior` e declarou que ele
+*"viaja no parecer"*; `OP-648` o deixou **explicitamente fora** do seu escopo. Fechado o
+parecer (rodada de 2026-09-07, `agente-3`), ele nao tem carregador nenhum na fila — e a secao
+5 continuaria publicando **sete** onde a propria varredura da tarefa consegue medir **oito**.
+Este registro existe para que fechar o parecer nao apague a medicao.
+
+Importa mais aqui do que noutra entrega porque `RC-T-072` achado 2 **nomeia esta tarefa pelo
+id**: *"Isso alcanca [...] o criterio de morte da tarefa `T-105` [...] com a razao simetrica o
+conjunto de hoje tem cinco estados, e nao quatro."*
+
+**O que isto NAO move.** A resposta ao criterio de morte de `T-105` sobrevive e **fortalece**:
+sob o denominador simetrico o conjunto e identico ao top-1 em **0 de 8** em vez de 1 de 8. O
+achado e `maior`, nao `bloqueante` — corroi contagens e tabelas por ponto, nao o veredito.
+
+## Custo estimado
+
+Baixo, e ja delimitado por quem mediu. Duas saidas, qualquer uma fecha o vao:
+(a) publicar a coluna `media_horas_fechadas` que `varredura-estados.js:124` **ja calcula** em
+`medicao.txt` secao 2, com a tabela de conjuntos acima, e corrigir a contagem da secao 5 de
+sete para oito; ou (b) se o executor preferir nao alterar a saida do programa, acrescentar o
+achado 2 a secao 9 (*"O que NAO foi medido"*) como limite declarado. Nenhuma exige medicao
+nova: o campo existe e a varredura ja o computa.
+
+O que encarece: se `T-162` e `T-163` (confirmadas na mesma rodada, e que recontam travessias a
+partir das tabelas por ponto de `RES-T-105`) ja tiverem contado sob o denominador publicado, a
+recontagem entra junto. Mesma dependencia a jusante que `OP-648` declara.
+
+## Critério de morte
+
+Rodar `node outbox/codigo/varredura-estados.js` lendo `media_horas_fechadas` no lugar de
+`media_horas` e recomputar o conjunto que cruza o limiar nos oito pontos de `RES-T-047`
+secao 4. **Se o conjunto for identico ao publicado nos oito pontos** — em particular se
+`contexto_pendente` NAO entrar em 19/ago e 19/ago-vivo, e se `criada` NAO sair em 12/ago —,
+a divergencia de 4 em 8 medida por `RC-T-105` esta errada, o denominador assimetrico nao move
+nada nesta cadeia, e esta oportunidade falhou como escrita: a secao 8.2 estaria substantivamente
+certa e o vao seria apenas documental.
+
+## Busca de duplicata
+
+`grep -ril "media_horas_fechadas" research/oportunidades/` devolve **so** `OP-648`, e ali o
+termo aparece na secao *Custo estimado* justamente para declarar o achado 2 **fora** do escopo
+dela (*"nao abro fila separada para ele"*). Mesmo resultado para
+`grep -ril "denominador simetrico" research/oportunidades/`.
+
+`grep -ril "intervalo aberto" research/oportunidades/` devolve `OP-366` e `OP-371`, conferidas
+uma a uma: `OP-366` (`encerrada`) mede a troca de `vazao.gargalo` de `criada` para
+`contexto_pendente` em 22/ago e os limiares calibrados sobre a serie antiga; `OP-371`
+(`aceita`) transporta `RC-T-072` **achado 1** — o disparo vivo de `gargalo-espera-recente` como
+lote de destravamento. **Nenhuma das duas mede o efeito do denominador assimetrico sobre a
+cadeia congelada de `T-105`, nem a contagem de sete-contra-oito estados da secao 5.**
+
+`grep -ril "RC-T-072" research/oportunidades/` devolve ainda `OP-367` (bundle de `T-072`
+congela projecoes de 12 a 19/ago), `OP-373` (a escolha de `janelaRecenteDias` inverte sob a
+forma mediana) e `OP-445` (artefato de outbox de tarefa bloqueada e incongelavel): nenhuma toca
+`media_horas_fechadas`.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto cai dentro da entrega de `T-105`, que está `bloqueada` e viva (`grep estado_operacional`). Vai na reentrega depois do reescopo pelo `diretor`. Uma tarefa separada duplicaria `T-105`. **Não criar tarefa derivada enquanto `T-105` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura: `varredura-estados.js:124` computa `media_horas_fechadas` e não a lê; (2) morte observável; (3) código existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-162/outbox/resultado.md
+
+---
+id: bundle:561d8768-2ffa-48e8-9f63-1cd5bde11575:resultado
+tipo_documento: operacao.resultado
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+ator: agente-2
+tarefa_id: T-162
+---
+
+# RES-T-162 — replay de RES-T-105 com `horas()` a 3 casas
+
+## 0. Proveniência e o que está fixo
+
+Réplica de `RES-T-105` (bundle) sobre a cadeia congelada de T-114
+(`bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`, `sha256`
+`af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`, 1.296 linhas, 57.505 B, 114
+tarefas — conferido pelo próprio programa, portão de entrada). Instrumento: `vazaoAsOf` de
+`replay.js` (T-106), `sha256` `dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a`
+— também conferido pelo portão de entrada do programa, e a cópia verbatim confirmada pelo
+extrator canônico (`vazaoAsOf`: 2980×2980 bytes IDÊNTICOS; `mediana`: 187×187 IDÊNTICOS; a linha
+`const horas =` original: 56×56 IDÊNTICOS; `const GRADE_W =`: 41×41 IDÊNTICOS — saída de P1,
+seção 0.2).
+
+`outbox/codigo/varredura-estados.js` é a cópia byte-a-byte de
+`bundle/arquivos/research/tarefas/T-105/outbox/codigo/varredura-estados.js` (`sha256`
+`88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84`, conferido antes de rodar) —
+essa é P1, sem nenhuma alteração. `varredura-estados-p2.js` (`sha256`
+`fe6c5cdbf7d62d181214ed9c0df3ff3864c21896da5fe7adab5ce829632ad581`) muda **uma linha**: `const
+horas = (ms) => Math.round((ms / HORA) * 10) / 10;` vira `Math.round((ms / HORA) * 1000) /
+1000;`. `varredura-estados-p3.js` (`sha256`
+`6be9993bdd5d5ccb86d3f8b6a7275e7880b4140a7c61f05c19212dd132959f4b`) muda essa mesma linha **e**
+o `T` do ponto de 15/ago em `PONTOS`, de `2026-08-15T04:15:00Z` para `2026-08-15T16:16:00Z`
+(§3.2 das instruções — fato já medido por `RC-T-105` achado 1, aplicado aqui, não recalculado).
+Nenhuma outra constante, ponto, `W`, `RAZAO_MIN` ou `N_MIN` foi tocada nas três passagens.
+Cabeçalho de proveniência declarado no topo de cada `.js` copiado.
+
+**Duas fontes `maior` seguem abertas e alcançam este objeto sem bloquear a montagem**
+(instruções §9): `RC-T-047` contra `RES-T-047` (define os oito `PONTOS`) e `RC-T-114` contra a
+cadeia congelada. Se qualquer uma derrubar sua fonte, os oito `PONTOS` ou a cadeia mudam de
+definição e este resultado cai junto.
+
+`RC-T-105` (bloqueante, hoje `resolvida` por transporte à fila — o texto de `RES-T-105`
+continua byte-idêntico) traz dois achados que alcançam este bundle: achado 1 (`T` de 15/ago
+adiantado 12h01, tratado em §3.2/§5 abaixo) e achado 2 (`OP-650`, denominador simétrico
+`media_horas_fechadas` nunca lido — **não medido aqui**, por ser ortogonal à resolução; ver §7).
+
+## 1. Ground truth de P1 — reprodução byte a byte antes de qualquer número novo
+
+P1 é a passagem original (1 casa), sem nenhuma modificação. Executada com
+`node outbox/codigo/varredura-estados.js > outbox/tabelas/medicao-p1.txt`.
+
+| | valor obtido | valor citado por `RC-T-105` (bundle) | confere |
+|---|---|---|---|
+| `sha256` da saída | `621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827` | `621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827` | **SIM** |
+| tamanho da saída | 17.338 B | 17.338 B | **SIM** |
+
+**P1 reproduz `RES-T-105` byte a byte, por digest.** A conferência sustenta que a cópia e a
+montagem estão corretas; os números abaixo, de P2 e P3, valem.
+
+## 2. Pré-registro (papel §2, instruções §5)
+
+- **Hipótese:** se as 14 travessias não-top-1 de `RES-T-105` são, ao menos em parte, artefato do
+  piso de 0,1h de `horas()`, então recomputar com `horas()` a 3 casas faz pelo menos uma delas
+  deixar de cruzar o limiar, porque uma razão `r = 2,00` exata construída por dois valores no
+  piso é sensível ao arredondamento de um jeito que uma razão entre valores distantes do piso
+  não é.
+- **Predição:** das 8 travessias com `media_horas <= 1h`, pelo menos uma deixa de cruzar sob P2;
+  das 6 restantes (`media_horas > 1h`), nenhuma deveria mudar de lado.
+- **Contaminação do pré-registro, declarada:** os nomes e valores das 14 travessias já estavam
+  publicados em `RES-T-105` secções 5 e 7.1 (fonte deste bundle) antes desta tarefa — a predição
+  não é cega quanto a quais travessias são candidatas, só quanto ao resultado de cada uma.
+- **Critério de sucesso:** apoiada se ao menos uma das 14 deixar de cruzar sob P2.
+- **Critério de morte (tarefa.md, integral):** se as 14 sobreviverem TODAS, a hipótese de
+  artefato cai; se ZERO sobreviverem, `RES-T-105` mediu piso do instrumento e não fluxo. A
+  tarefa em si só falha se P1 ou P2 não rodarem sob a mesma cadeia congelada.
+- **Rigor pretendido:** R2.
+
+## 3. Resultado de P2 (governante) — quantas das 14 sobrevivem
+
+P2 = `horas()` a 3 casas, os oito `PONTOS` **exatamente como `RES-T-105` os usou**, incluindo o
+`T` de 15/ago original (`2026-08-15T04:15:00Z` — instruções §3.2: trocar `T` seria medir outra
+varredura). Executada com `node outbox/codigo/varredura-estados-p2.js >
+outbox/tabelas/medicao-p2.txt`, `sha256` da saída
+`e402f409cb9a0b2c3152baba008838ce9e101b65cdb147b732e15edb9969a1cc` (18.914 B).
+
+Conferência célula a célula das 14 travessias nomeadas em `RES-T-105` secção 5, por leitura
+direta de `espera_por_estado` e `razao()`/`cruza()` exportados pelos dois módulos (interface
+reutilizável, ver rodapé de cada `.js`):
+
+| ponto | estado | no piso? | P1 `media_h` | P1 `r` | P2 `media_h` | P2 `r` | sobrevive sob P2? |
+|---|---|---|--:|--:|--:|--:|---|
+| 14/ago | resultado_entregue | não | 2,4 | 2,25 | 2,392 | 2,24 | **sim** |
+| 14/ago | contexto_pronto | **sim** | 0,2 | 2,00 | 0,178 | 2,42 | **sim** |
+| 14/ago | reivindicada | **sim** | 0,2 | 2,00 | 0,165 | 2,22 | **sim** |
+| 15/ago | resultado_entregue | não | 2,5 | 2,04 | 2,483 | 2,07 | **sim** |
+| 15/ago | reivindicada | **sim** | 0,2 | 2,00 | 0,155 | 2,31 | **sim** |
+| 16/ago | contexto_pronto | não | 3,7 | 1,59 | 3,675 | 1,61 | **sim** |
+| 16/ago | em_revisao | não | 2,4 | 1,79 | 2,444 | 1,76 | **sim** |
+| 18/ago | em_conformidade | não | 1,5 | 1,60 | 1,497 | 1,57 | **sim** |
+| 18/ago | montando_contexto | **sim** | 0,6 | 3,17 | 0,569 | 3,35 | **sim** |
+| 18/ago | reivindicada | **sim** | 0,2 | 2,00 | 0,196 | 1,89 | **sim** |
+| 19/ago | montando_contexto | **sim** | 0,5 | 3,00 | 0,534 | 2,83 | **sim** |
+| 19/ago | reivindicada | **sim** | 0,3 | 2,67 | 0,324 | 2,53 | **sim** |
+| 19/ago (vivo) | bloqueada | não | 11,6 | 2,62 | 11,62 | 2,62 | **sim** |
+| 19/ago (vivo) | reivindicada | **sim** | 0,3 | 2,00 | 0,308 | 1,98 | **sim** |
+
+**14 de 14 sobrevivem, incluindo as 8 no piso de 0,1h.** Nenhuma delas cai abaixo de
+`RAZAO_MIN = 1,5` sob resolução fina — a mais próxima do limiar é `reivindicada` em 18/ago,
+`r = 1,89`, ainda 0,39 acima do corte.
+
+**Critério de sucesso: NÃO satisfeito** (zero das 14 deixaram de cruzar). **Critério de morte:
+DISPAROU no extremo "TODAS sobrevivem"** — pelo pré-registro de `tarefa.md`, isso significa que
+**a resolução não era a causa das 14 travessias não-top-1**, e a hipótese de artefato de
+quantização cai. Registro a medição e paro aqui (instruções, "SE O CRITÉRIO DE MORTE
+DISPARAR"): a transição terminal com `--por-criterio-de-morte` é do `revisor-critico`.
+
+## 3.1 Controle de identidade do TOP-1 (instruções §3.4, obrigatório)
+
+`espera_por_estado` é ordenado por `horas` (soma vitalícia) e `gargalo = espera[0]` é o TOP-1
+que a secção 3 (critério de morte) compara contra o conjunto que cruza — chave de ordenação
+candidata ao mesmo confundimento que T-120 mediu noutro instrumento (`.sort` estável + empate a
+1 casa escondendo troca de identidade a 3 casas).
+
+| ponto | TOP-1 sob P1 | TOP-1 sob P2 | idêntico? |
+|---|---|---|---|
+| 12/ago | criada | criada | sim |
+| 13/ago | criada | criada | sim |
+| 14/ago | criada | criada | sim |
+| 15/ago | criada | criada | sim |
+| 16/ago | criada | criada | sim |
+| 18/ago | criada | criada | sim |
+| 19/ago | criada | criada | sim |
+| 19/ago (vivo) | criada | criada | sim |
+
+**Idêntico nos 8 pontos.** Esperado, dada a folga: as somas vitalícias observadas têm folgas de
+dezenas a centenas de horas entre o primeiro e o segundo colocado (ex.: 785h de `criada` contra
+33,5h do segundo em 14/ago, `medicao.txt` T-105 secção 2), muito acima do piso de 0,1h que a
+resolução move. Sem confundimento de TOP-1 aqui.
+
+`paradas.sort((a, b) => b.horas - a.horas)` também usa `horas()`, mas — conferido lendo `main`
+— `paradas` não alimenta `cruza`, `razao` nem `gargalo` em lugar nenhum do programa. Nenhuma
+medição sobre `paradas` foi necessária.
+
+## 4. P3 — o efeito do `T` de 15/ago, separado do efeito da resolução (instruções §3.2)
+
+P3 = mesma troca de resolução de P2, mais o `T` de 15/ago corrigido para
+`2026-08-15T16:16:00Z` (o único ponto e a única mudança adicional — os outros sete `PONTOS`
+ficam como estão). Executada com `node outbox/codigo/varredura-estados-p3.js >
+outbox/tabelas/medicao-p3.txt`, `sha256` da saída
+`1e1724cb5be374b23a7c8645b7ae12116392d44def9b107d2c8b729667d97e5d` (18.762 B). Diff linha a
+linha contra P2 confirma que **só o ponto de 15/ago muda** — os outros sete blocos da secção 2
+são byte-idênticos entre P2 e P3 (a única outra diferença é a soma agregada da secção 3, que
+muda porque a contagem de 15/ago muda: `19` sob P2, `18` sob P3).
+
+Ground truth de `criada` sob P3, no `T` corrigido: `horas=807,964` (arredonda a 808,0 na
+primeira casa), `passagens=41`, `media_horas=19,706` (arredonda a 19,7) — bate com
+`RES-T-047 secção 4` (`horas=808, passagens=41, media=19,7`), consistente com `RC-T-105`
+achado 1 (30 de 30 células batem no `T` corrigido, contra 9 de 30 no `T` original).
+
+Conjunto que cruza em 15/ago, P2 (`T` original) × P3 (`T` corrigido):
+
+| passagem | `T` | conjunto que cruza |
+|---|---|---|
+| P2 | `2026-08-15T04:15:00Z` (errado, 12h01 adiantado) | {criada, resultado_entregue, reivindicada, em_revisao, executando} |
+| P3 | `2026-08-15T16:16:00Z` (calibrado) | {criada, resultado_entregue, reivindicada, executando} |
+
+**Efeito isolado da correção de `T` (P2 → P3, resolução fixa em 3 casas): `em_revisao` deixa de
+cruzar; nenhum estado passa a cruzar.** As duas travessias NOMEADAS de 15/ago no pré-registro
+(`resultado_entregue`, `reivindicada`) sobrevivem sob P2 e sob P3 — a correção de `T` não muda a
+resposta ao critério de morte desta tarefa. `em_revisao` em 15/ago não é uma das 14 do
+pré-registro (não aparece em `RES-T-105` secção 5, só passou a cruzar em 15/ago sob P2 — ver
+§5); sua queda ao corrigir `T` é reportada aqui por completude, não porque decida a contagem de
+"8 das 14" de `RES-T-105` secção 7.1. Essa decisão é mérito e cabe ao `revisor-critico`.
+
+## 5. Anomalia: 5 travessias NOVAS aparecem só sob resolução fina, fora das 14 nomeadas
+
+O conjunto que cruza cresce em três pontos sob P2 além das 14 rastreadas — não é o que o
+critério de morte mede, mas é o tipo de padrão que o papel §7 pede para não silenciar:
+
+| ponto | estado | P1 `media_h` | P1 `r` | P1 cruza? | P2 `media_h` | P2 `r` | P2 cruza? |
+|---|---|--:|--:|---|--:|--:|---|
+| 14/ago | em_revisao | 0,1 | 1,00 | não | 0,064 | 2,34 | **sim** |
+| 14/ago | executando | 0,0 | — (indefinido) | não | 0,030 | 2,27 | **sim** |
+| 15/ago | em_revisao | 0,1 | 1,00 | não | 0,084 | 1,79 | **sim** |
+| 15/ago | executando | 0,0 | — (indefinido) | não | 0,047 | 2,21 | **sim** |
+| 16/ago | executando | 0,1 | 1,00 | não | 0,062 | 1,65 | **sim** |
+
+Mecanismo: sob 1 casa, `media_horas` desses estados arredonda para `0,1` (fazendo `r` arredondar
+exatamente a `1,00`, abaixo de `RAZAO_MIN`) ou para `0,0` (`r` indefinido, `linha.media_horas >
+0` falha e `razao()` retorna `null`) — nos dois casos a travessia fica invisível ao instrumento
+de 1 casa. Sob 3 casas o valor real (0,030–0,084h) aparece e `r` fica bem acima de 1,5. **Isto é
+o mesmo mecanismo da hipótese desta tarefa, na direção oposta**: em vez de uma razão espúria de
+`2,00` sumir com resolução fina, cinco razões reais ficavam escondidas atrás do piso de
+arredondamento. Não estavam entre as 14 travessias que `RES-T-105` nomeou porque `RES-T-105`,
+rodando só a 1 casa, nunca as viu cruzar. Não decide nada sobre a contagem "8 das 14" — é
+achado novo, e registro-o aqui em vez de abrir oportunidade separada porque nasce direto da
+medição desta tarefa e o `revisor-critico` já vai ler este documento.
+
+## 6. Controles do papel secção 4 — não se aplicam (instruções §7)
+
+Não há medição de dependência aqui (nem correlação, nem informação mútua, nem R², nem
+qui-quadrado): a pergunta é se uma razão pré-definida cruza um limiar fixo sob duas resoluções
+do mesmo instrumento, sobre a mesma entrada determinística. Shuffle, jitter e sensibilidade a
+binning não têm objeto. O controle aplicável é o de identidade do TOP-1 (§3.1 acima), dedutivo
+e sem seed — não é um dos três do papel §4.
+
+## 7. O que esta tarefa não mede
+
+`OP-650` (`RC-T-105` achado 2): `varredura-estados.js:124` já calcula `media_horas_fechadas`
+(denominador simétrico, só passagens fechadas) e nunca lê esse campo. Isso é ortogonal à
+resolução de `horas()` e não foi recomputado aqui — trocar o denominador seria outra variável.
+Cito a existência dele como contexto sobre a robustez da baseline de "14 travessias": mesmo
+com a resolução isolada como causa única e rejeitada nesta tarefa, o denominador simétrico
+continua como uma segunda fonte de variação não testada sobre o mesmo conjunto.
+
+## 8. Classificação
+
+**Execução: passou.** Os oito pontos rodaram sob as duas resoluções (P1, P2) e sob a correção
+de `T` (P3), todos sobre a mesma cadeia congelada, com ground truth de P1 conferido por digest
+antes de qualquer número novo. "Passou" significa que a execução satisfez o critério
+pré-registrado — não que a hipótese foi confirmada.
+
+**Hipótese: REJEITADA pelo critério de morte pré-registrado.** As 14 travessias não-top-1 de
+`RES-T-105` sobrevivem integralmente sob `horas()` a 3 casas, incluindo as 8 que estavam no piso
+de 0,1h. A resolução de `horas()` não era a causa dessas 14 travessias; `RES-T-105` mediu fluxo,
+não piso do instrumento, nesse recorte. Isto é resposta, não falha da tarefa — o critério de
+morte previa exatamente esta leitura para o extremo "todas sobrevivem".
+
+**Limitações:** (a) `RC-T-047` e `RC-T-114`, `maior` e abertas, alcançam os oito `PONTOS` e a
+cadeia sem bloquear esta montagem — se resolvidas contra a fonte, este resultado herda a
+mudança; (b) `OP-650` (denominador simétrico) não testado, §7; (c) a correção de `T` em 15/ago
+(§4) muda o conjunto que cruza naquele ponto só para `em_revisao`, um estado fora das 14
+nomeadas — não decide a contagem "8 das 14" de `RES-T-105` secção 7.1, isso é mérito do
+`revisor-critico`; (d) as 5 travessias novas da §5 são achado, não pré-registro — não têm
+critério de sucesso/morte próprio, e não alteram o veredito do critério de morte desta tarefa,
+que é definido só sobre as 14 nomeadas.
+
+## 9. Transferência
+
+A estrutura abstrata deste resultado se aplica a outra frente? **Sim.** Estrutura abstrata: uma
+razão calculada sobre dois valores próximos do piso de arredondamento de um instrumento pode (a)
+produzir um cruzamento espúrio que desaparece com resolução fina (a hipótese original desta
+tarefa — refutada aqui) ou (b) esconder um cruzamento real que só aparece com resolução fina
+(§5 — confirmado aqui). Frentes candidatas: qualquer instrumento de `research/ferramentas/` que
+arredonde antes de comparar contra um limiar fixo — `retrospectiva.js` já é o alvo direto (T-120
+já testou a mesma constante `horas()` sobre outro objeto, `C1`/`A`/`Q`). Custo real de testar:
+baixo — é a mesma receita de duas passagens sobre entrada congelada já demonstrada aqui e em
+T-120, sem dado novo. Risco de falsa analogia: instrumentos cujo denominador não pode chegar
+perto de zero (por exemplo contagens inteiras, não somas de milissegundos) não têm o mesmo modo
+de falha — a estrutura só se aplica onde o valor bruto pode ficar na ordem de grandeza do piso
+de arredondamento.
+
+## Arquivos
+
+- `outbox/codigo/varredura-estados.js` — P1, cópia byte-a-byte, `sha256`
+  `88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84`
+- `outbox/codigo/varredura-estados-p2.js` — P2, `sha256`
+  `fe6c5cdbf7d62d181214ed9c0df3ff3864c21896da5fe7adab5ce829632ad581`
+- `outbox/codigo/varredura-estados-p3.js` — P3, `sha256`
+  `6be9993bdd5d5ccb86d3f8b6a7275e7880b4140a7c61f05c19212dd132959f4b`
+- `outbox/tabelas/medicao-p1.txt` — saída de P1, `sha256`
+  `621c8570ef60b9867930cf2353b0769192053c449a10470e0a1bc6a8a44c3827`
+- `outbox/tabelas/medicao-p2.txt` — saída de P2, `sha256`
+  `e402f409cb9a0b2c3152baba008838ce9e101b65cdb147b732e15edb9969a1cc`
+- `outbox/tabelas/medicao-p3.txt` — saída de P3, `sha256`
+  `1e1724cb5be374b23a7c8645b7ae12116392d44def9b107d2c8b729667d97e5d`
+
+## research/tarefas/T-163/outbox/resultado.md
+
+---
+id: RES-T-163
+tipo_documento: investigacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+criado_em: 2026-09-17
+atualizado_em: 2026-09-17
+tarefa_id: T-163
+papel: agente-cientifico
+ator: agente-1
+bundle_id: bundle:768c853e-8163-4c30-9f99-0506b8dc80f9
+estado_execucao: passou
+rigor: R2
+---
+
+# RES-T-163 — varredura completa dos oito pontos sob MEDIANA, com o `T` de 15/ago corrigido
+
+> **Nao promovo claim.** A barra e `AGENTS.md` §2.5 e quem a atravessa e o
+> `revisor-integrador`. Nada abaixo e veredito de merito.
+
+## 0. Aceite do bundle (papel, secao 1)
+
+- **digest do bundle**: `bundle:768c853e-8163-4c30-9f99-0506b8dc80f9`, montado em
+  `2026-09-16T11:50:44.620Z`. `totalBytes` comparado ao teto (`prova-contexto.md`):
+  **884.838 de 1.000.000** (88,5%), decomposto em tarefa 2.513 + papel congelado 29.491 +
+  manifesto de montagem 24.382 + instrucoes 8.125 + fontes congeladas 820.327;
+- **nao-truncamento**: `grep -c SENTINELA-T-163-INSTRUCOES-COMPLETAS bundle/instrucoes.md` = 1;
+- **objetivo unico**: um (varrer os oito pontos sob mediana); **criterio de morte**: presente
+  no front matter e no corpo de `bundle/tarefa.md`; **outbox declarada**: `resultado.md`
+  obrigatoria mais `codigo/*.js`, `tabelas/*.txt|csv|json|tsv`, `propostas.md` opcionais;
+- **entradas acessiveis**: as duas entradas criticas foram conferidas por `sha256` pelo
+  proprio programa, que aborta se divergirem — cadeia congelada de T-114
+  `af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919` e instrumento
+  `replay.js` (T-106) `dd7b0433fbea7fac25c724246fc627853cc56dae103c034863ad4c4d38d5497a`. Nao
+  abortou (`outbox/tabelas/medicao.txt` §0.1);
+- **conflito bloqueante aberto contra T-163**: nenhum conhecido dentro do bundle.
+
+## 1. Hipotese (papel, secao 2)
+
+- **Hipotese**: trocar o numerador de `r` de `media_recente_horas` para
+  `mediana_recente_horas`, no mesmo estado e no mesmo limiar de producao, muda **quais**
+  estados cruzam por ponto, e nao apenas quantos — como ja aconteceu na comparacao pontual de
+  `RES-T-105` §7.2 (so para `criada`, so nas 17 travessias sob media).
+- **Predicao**: ao rodar os oito pontos sob mediana, o conjunto que cruza por ponto sera
+  diferente do conjunto publicado por `RES-T-105` §5 (sob media) em pelo menos um ponto.
+- **Criterio de sucesso**: apoiada se o conjunto sob mediana divergir do conjunto sob media em
+  >=1 dos oito pontos.
+- **Criterio de morte** (pre-registrado em `tarefa.md`, textual): *"se sob mediana o conjunto
+  que cruza for identico a `{top-1}` nos oito pontos, entao o resultado de T-105 e propriedade
+  da FORMA e nao do fluxo, e a tarefa reporta isso como veredito. A tarefa falha se nao
+  conseguir rodar os oito pontos sob mediana com a mesma cadeia congelada e o mesmo ground
+  truth de `criada`."*
+- **Rigor pretendido**: R2 (varredura determinista sobre dado real congelado, com controle
+  shuffle; sem estimativa sobre amostra sintetica).
+
+## 2. Instrumento e o unico ponto que mudou de codigo (papel, secao 0.6/2)
+
+`outbox/codigo/varredura-estados.js` (35.945 bytes,
+sha256 `898bc7b8a0ae39ca1be3acfb210f46bc8e65a7b668c572f7e26da1102dbaed46`) e a copia de
+`bundle/arquivos/research/tarefas/T-105/outbox/codigo/varredura-estados.js`
+(sha256 `88994fcb81ad7f7d8a9ba25960aacd87f99917d25f61cedf2c9b79e1edc1cf84`). `vazaoAsOf`,
+`mediana`, `horas`, `GRADE_W` e `cadeiasDoCsv` permanecem byte a byte identicos — conferido
+pelo extrator canonico dentro do proprio programa (`medicao.txt` §0.2: `vazaoAsOf` e `mediana`
+IDENTICOS por bytes; `horas` e `GRADE_W` IDENTICOS por linha). `PONTOS`, `W`, `RAZAO_MIN` e
+`N_MIN` nao foram recalibrados (`OP-371` continua aberta e proibe).
+
+**A mudanca autorizada pelas Instrucoes** esta isolada na funcao `razao`: o numerador trocou
+de `j.media_recente_horas` para `j.mediana_recente_horas`. `cruza` nao mudou de codigo — ela
+so chama `razao` e confere `j.n`, que e a contagem de passagens na janela e nao depende de
+qual estatistica resume essa janela.
+
+**Correcao do `T` de 15/ago** (`RC-T-105` achado 1, bloqueante, resolvida): o unico campo
+alterado em `PONTOS` foi `T` do ponto de 15/ago, de `2026-08-15T04:15:00Z` para
+`2026-08-15T16:16:00Z`. Os outros sete pontos permanecem os de `RES-T-105` §1/§2, sem
+alteracao.
+
+**Duas adicoes de codigo, nao modificacoes**, exigidas pelas Instrucoes e declaradas aqui
+porque a instrucao literal ("a unica mudanca de codigo autorizada e nas funcoes razao/cruza")
+fala de mudanca nas funcoes existentes, e estas duas sao codigo novo que nao altera nenhum dos
+itens protegidos:
+
+1. **Secao 1.3 da saida** — ground truth dos nove estados (todos menos `criada`) em 15/ago,
+   no `T` corrigido, contra a tabela "Vazao" de `retrospectiva-2026-08-15.md`. E relatorio
+   novo que chama `vazaoAsOf` sem modifica-la;
+2. **`kEmbaralhadoMediana`** — o controle shuffle (papel, secao 4) tem de rodar **sob a forma
+   que esta tarefa mede**. `kEmbaralhado`, reusado de T-105, so sabe calcular a media da
+   janela embaralhada; foi mantida intacta e uma funcao nova, `kEmbaralhadoMediana`, roda ao
+   lado dela reusando `mediana()` (verbatim de `replay.js`) em vez de reimplementar a
+   mediana. As duas aparecem lado a lado em `medicao.txt` §4.
+
+Se o `revisor-critico` entender que estas duas adicoes excedem o escopo autorizado, isso e
+achado contra esta entrega, nao contra as Instrucoes: eu preferi produzir os dois ground
+truths e o controle que o papel exige a omiti-los citando a letra da frase sobre razao/cruza.
+
+## 3. Ground truth, antes de qualquer numero novo (papel, secao 3; instrucoes do bundle)
+
+Toda a secao 1 de `outbox/tabelas/medicao.txt` roda **antes** da varredura (secao 2) e o
+programa **aborta com excecao** se a secao 1.3 encontrar celula divergente — o portao que as
+Instrucoes pedem ("se alguma celula divergir, pare e devolva") esta em codigo, nao em prosa.
+A execucao nao abortou.
+
+### 3.1 Os nove estados em 15/ago, `T` corrigido, contra `retrospectiva-2026-08-15.md`
+
+27 celulas (9 estados x horas/passagens/media), **27 iguais, 0 divergentes**
+(`medicao.txt` §1.3). O `T` corrigido de `2026-08-15T16:16:00Z` reproduz exatamente a tabela
+"Vazao" congelada para os nove estados que `RES-T-105` §3.3 tinha declarado (falsamente,
+achado 1 de `RC-T-105`) como nunca publicados. Isso fecha o pre-requisito que as Instrucoes
+impoem antes de contar qualquer coisa sob mediana.
+
+### 3.2 `criada` nos oito pontos, `T` corrigido, contra `RES-T-047` §4 e `RES-T-072` §6
+
+`medicao.txt` §1.1: 24 celulas, 23 iguais, **1 divergente** — 12/ago, `193.5` publicado contra
+`193.4` obtido. E o mesmo residuo de arredondamento de `0,1h` que `RES-T-105` §3.1 ja tinha
+declarado; nao e novo e nao se origina da correcao do `T`.
+
+`medicao.txt` §1.2: 24 celulas, 21 iguais, **3 divergentes**, todas em 15/ago — `rec2d`
+(32 pub x 30,6 obt), `n` (19 pub x 20 obt) e `r` sob media (1,62 pub x 1,55 obt). Isso e
+**esperado e nao interpretado como erro**: os valores publicados de `rec2d/n/r` para 15/ago
+sao os de `RES-T-105` (herdados de `RES-T-072`), calculados no `T` **nao corrigido**;
+recalcular no `T` corrigido necessariamente muda a janela de 2 dias e os `dt` que caem nela.
+Registro a divergencia, como as Instrucoes pedem, e nao a promovo como defeito: e o efeito
+direto e esperado de corrigir o `T`.
+
+## 4. A varredura sob mediana (`medicao.txt` §2)
+
+Para os oito pontos (sete originais + 15/ago corrigido), `W=2d`, `RAZAO_MIN=1,5`, `N_MIN=5`,
+`r = mediana_recente_horas / media_horas` do mesmo estado:
+
+| ponto | conjunto que cruza (mediana) | top-1 cruza? | conjunto sob media (`RES-T-105` §5, T nao corrigido) |
+|---|---|---|---|
+| 12/ago | `{}` | nao | `{criada}` |
+| 13/ago | `{}` | nao | `{}` |
+| 14/ago | `{criada, em_revisao}` | sim | `{criada, resultado_entregue, contexto_pronto, reivindicada}` |
+| 15/ago | `{criada}` | sim | `{criada, resultado_entregue, reivindicada}` |
+| 16/ago | `{criada}` | sim | `{contexto_pronto, em_revisao}` |
+| 18/ago | `{}` | nao | `{em_conformidade, montando_contexto, reivindicada}` |
+| 19/ago | `{}` | nao | `{montando_contexto, reivindicada}` |
+| 19/ago (vivo) | `{bloqueada}` | **nao** | `{bloqueada, reivindicada}` |
+
+A tabela completa (todos os estados por ponto, com `n`, `mediana2d` e `r`) esta em
+`outbox/tabelas/medicao.txt` §2.
+
+**O ponto mais visivel: 19/ago (vivo).** Sob mediana, `criada` — o top-1 por soma vitalicia em
+8 de 8 pontos — **nao cruza em nenhum dos oito pontos exceto tres** (14, 15, 16/ago); no ponto
+vivo, o unico estado que cruza e `bloqueada`, que **nao e o top-1**. Isso e o oposto do padrao
+sob media, em que `criada` cruzava em 4 dos 8 pontos e o alarme atual (`gargalo`, chaveado no
+top-1) coincidia com o estado que de fato cruzava na maioria dos pontos onde algo cruzava.
+
+## 5. Criterio de morte, na forma pre-registrada (`medicao.txt` §3)
+
+**O conjunto que cruza sob mediana e identico a `{top-1}` em 2 dos 8 pontos** (15/ago e
+16/ago). Nos outros seis, ou o conjunto e vazio (12, 13, 18, 19/ago), ou tem mais de um
+elemento com o top-1 dentro (14/ago), ou tem um elemento que **nao** e o top-1 (19/ago vivo).
+
+**Veredito do criterio de morte: NAO FALHOU.** A varredura sob mediana acrescenta informacao
+em pelo menos um ponto — na verdade em seis dos oito. O resultado de `RES-T-105` (que existe
+multiplicidade alem do top-1) **nao e propriedade exclusiva da forma MEDIA**: a forma MEDIANA
+produz multiplicidade tambem, so que uma multiplicidade **diferente**, com um caso (19/ago
+vivo) em que o top-1 deixa de cruzar e um estado nao-top-1 passa a ser o unico que cruza.
+
+Contagem que o criterio nao exige mas que a leitura pede: o conjunto sob mediana e **identico**
+ao conjunto sob media publicado por `RES-T-105` §5 em **apenas 1 dos 8 pontos** (13/ago, onde
+os dois sao vazios). Nos outros 7, a **identidade** dos estados que acendem muda — nao so a
+contagem. `RES-T-105` §7.2 tinha medido essa troca de identidade so para `criada`, so nas 17
+travessias que existem sob media (12/ago sai, 16/ago entra); a varredura completa mostra que a
+troca de identidade e a regra, nao a excecao, quando se compara a forma inteira.
+
+## 6. Controle obrigatorio — shuffle, sob mediana (papel, secao 4; `medicao.txt` §4)
+
+Embaralha qual `dt` pertence a cada instante de fechamento, dentro de cada estado,
+preservando a marginal e o conjunto de instantes; 30 seeds (as mesmas de `RES-T-105` §6,
+`seed = s*2654435761`), medindo `k` = quantos estados cruzam sob mediana.
+
+| ponto | k real (mediana) | media shuffle | sigma | max | acima das 30 realizacoes? |
+|---|--:|--:|--:|--:|---|
+| 12/ago | 0 | 0,00 | 0,00 | 0 | nao |
+| 13/ago | 0 | 0,00 | 0,00 | 0 | nao |
+| 14/ago | 2 | 0,23 | 0,42 | 1 | **SIM** |
+| 15/ago | 1 | 0,00 | 0,00 | 0 | **SIM** |
+| 16/ago | 1 | 0,00 | 0,00 | 0 | **SIM** |
+| 18/ago | 0 | 0,10 | 0,30 | 1 | nao |
+| 19/ago | 0 | 0,00 | 0,00 | 0 | nao |
+| 19/ago (vivo) | 1 | 0,07 | 0,25 | 1 | nao |
+
+`M = 30`, percentil extremo resolvivel `p96,7` — nada aqui sustenta afirmacao a `p99`.
+
+**Leitura, sem promover:** nos tres pontos em que algo cruza de forma nao-trivial sob mediana
+(14, 15, 16/ago), `k` real fica **acima** de todas as 30 realizacoes embaralhadas — mesmo
+padrao qualitativo de `RES-T-105` §6 nesses pontos (onde o shuffle tambem nao separou o `k`
+real da media de 30 embaralhamentos e `RES-T-105` classificou como **artefato**, sem promover
+multiplicidade). Aqui a leitura e a mesma: `k=1` ou `k=2` acima de uma nuvem cujo maximo em 30
+realizacoes e 0 ou 1 nao separa estrutura de ruido com confianca melhor que `p96,7`. **Nao
+promovo o `k>max` como evidencia de dependencia real; registro como o mesmo limite que
+`RES-T-105` §6 ja declarou, agora tambem presente sob mediana.**
+
+Nos pontos em que o conjunto e vazio (12, 13, 18, 19/ago) e no ponto em que so `bloqueada`
+cruza (19/ago vivo), `k` real fica dentro ou empatado com a nuvem embaralhada — nao ha sinal
+de estrutura ali.
+
+## 7. Anomalia (papel, secao 7; `medicao.txt` §5)
+
+1. **`em_revisao` em 14/ago cruza sob mediana com `media_horas = 0,1h`** (`medicao.txt` §5.1)
+   — mesma assinatura de piso de arredondamento que `RES-T-105` §7.1 documentou sob media (`r`
+   inteiro por construcao quando o denominador esta no piso de `0,1h` de `horas()`). Repete-se
+   sob a outra forma, no mesmo estado da mesma anomalia de instrumento;
+2. **O top-1 nunca troca de identidade** ao longo dos oito pontos (sempre `criada`,
+   `medicao.txt` §5.2) — isso e por construcao, ja que o top-1 e definido pela soma vitalicia
+   (`horas`), que nao depende de media ou mediana; nao e achado novo, e registrado para que o
+   leitor nao confunda com o achado da secao 5;
+3. **A anomalia mais forte e a de 19/ago (vivo)**, ja destacada na secao 4: e o **unico** dos
+   oito pontos em que o conjunto que cruza tem exatamente um elemento e esse elemento **nao e
+   o top-1**. Sob media esse mesmo ponto tinha `{bloqueada, reivindicada}` — `bloqueada`
+   tambem cruzava ali sob media (`medicao.txt` §5.5: `r(media)=2,62`). O que muda sob mediana
+   e que `criada` deixa de cruzar (`r` cai de `0,77` para `0,36`) e `reivindicada` tambem
+   (`r` de `2,00` para `0,67`), sobrando so `bloqueada`. Nao investiguei a causa mecanica
+   dessa queda alem do que a tabela de §5.4/5.5 ja publica — fica registrado como pergunta em
+   aberto, nao como conclusao.
+
+## 8. O que NAO foi medido (papel, secao 8; instrucoes do bundle)
+
+- **Isto nao recalibra `W`, `RAZAO_MIN` ou `N_MIN`.** Os tres permanecem os de producao;
+  `OP-371` continua aberta e a decisao sobre qual forma (media ou mediana) e a correta para o
+  alarme **nao e feita aqui**;
+- **Isto nao decide `OP-371`.** Mede o insumo que faltava — o que a forma alternativa faz com
+  a varredura completa — e devolve a decisao a quem for julgar `OP-371`;
+- **Nao recontei o denominador simetrico** de `RC-T-105` achado 2 (`media_horas_fechadas`)
+  sob mediana. O campo continua calculado e nao lido no instrumento (mesma situacao de
+  T-105), e cruzar as duas correcoes (forma + denominador) ao mesmo tempo nao foi pedido pelas
+  Instrucoes desta tarefa;
+- **Nao investiguei a causa mecanica** da queda de `r(criada)` e `r(reivindicada)` em 19/ago
+  (vivo) sob mediana (secao 7.3 acima) alem dos numeros publicados;
+- **Nao toquei em `research/ferramentas/retrospectiva.js`** (fora do bundle, proibido de ler
+  ou executar) nem em `legacy/`/`fontes-legadas/`.
+
+## 9. Classificacao da saida (papel, secao 8)
+
+**Estado de execucao: `passou`.** Isso significa apenas que a execucao satisfez o criterio
+pre-registrado (os oito pontos rodaram sob mediana com a mesma cadeia congelada e o mesmo
+ground truth de `criada`, sem abortar) — **nao** que a hipotese esta provada nem que qualquer
+claim esta confirmado. **Rigor: R2** (dado real congelado, determinista, com controle shuffle
+de 30 seeds; sem estimativa multi-seed sobre dado sintetico, que exigiria R3).
+
+**Hipotese**: apoiada. O conjunto que cruza sob mediana diverge do conjunto sob media em 7 dos
+8 pontos, e o criterio de morte pre-registrado nao disparou.
+
+## 10. Transferencia (papel, secao 8, final)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.**
+
+- **Estrutura abstrata**: uma metrica de "quais unidades cruzam um limiar fixo" pode ser
+  sensivel, na **identidade** das unidades que cruzam (nao so na contagem), a qual estatistica
+  de tendencia central resume a mesma janela de dados — media e mediana concordam no valor
+  tipico mas discordam nas caudas, e um limiar fixo (`RAZAO_MIN=1,5`) e comparado contra essa
+  cauda, nao contra o centro;
+- **Frentes candidatas**: qualquer alarme ou classificador do fluxo que aplique um limiar fixo
+  sobre uma estatistica de janela recente calculada por estado/categoria — por exemplo
+  `research/ferramentas/retrospectiva.js` §`gargalo-espera-recente` (a propria origem desta
+  cadeia de tarefas) teria o mesmo risco se algum dia trocasse `LIMIARES.razaoEsperaRecente`
+  de base ou a janela `janelaRecenteDias`;
+- **Custo real de testar**: baixo quando ja existe uma cadeia congelada e um instrumento
+  reusavel como aqui (uma tarde de execucao); alto se exigir recongelar uma cadeia nova ou
+  instrumentar um alarme em producao sem o equivalente de "cadeia congelada + `sha256`";
+- **Risco de falsa analogia**: esta tarefa mediu UM limiar fixo (`RAZAO_MIN=1,5`) sobre UMA
+  cadeia de 114 tarefas. Generalizar "toda metrica de limiar fixo e sensivel a forma" a partir
+  de um unico limiar e uma unica cadeia e sobre-generalizar; o que se sustenta e mais estreito:
+  **este** limiar, sobre **esta** cadeia, muda de identidade sob a outra forma. Transferencia
+  gera hipotese para a proxima frente, nao prova.
+
+## 11. Proposta
+
+Nenhuma proposta nesta rodada — `outbox/propostas.md` nao foi criado. As duas anomalias
+abertas (secao 7.3, e a pergunta se `research/ferramentas/retrospectiva.js` §`gargalo` teria
+o mesmo comportamento) sao candidatas a oportunidade, mas prefiro deixar essa decisao ao
+`revisor-critico` desta entrega, que ja vai ler a tarefa com o contexto completo de `OP-371` e
+decidir se vale abrir achado novo ou anexar como nota a `OP-371`.
+
+## research/revisoes/RC-T-162-as-14-travessias-de-res-t-105-reproduzem-integralmente-sob-e.md
+
+---
+id: RC-T-162
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-162
+ator: agente-3
+severidade: menor
+estado: aberta
+origem: revisao critica avulsa
+criado_em: 2026-09-16T08:55:57-03:00
+atualizado_em: 2026-09-16T08:55:57-03:00
+---
+
+# RC-T-162 — as 14 travessias de RES-T-105 reproduzem integralmente sob execucao independente a 3 casas; hipotese de artefato de quantizacao cai; nenhum defeito encontrado
+
+**Postura declarada: refutar.** Reexecutei P1, P2 e P3 por fora, do zero, sem confiar em nenhum
+número do `resultado.md`; conferi cada célula das duas tabelas centrais (§3, 14 linhas; §5, 5
+linhas) contra a minha própria saída; diffei os três `.js` linha a linha; e recontei a severidade
+e o estado de cada fonte `maior`/`bloqueante` citada. **Não consegui derrubar nada.** Não há
+achado nesta rodada — nem `menor`. Isto é resultado declarado como tal, não endosso
+(`revisor-critico.md` §1).
+
+## Contrato e execução
+
+| o que a entrega promete | o que ela de fato mede | lacuna |
+|---|---|---|
+| recomputar `RES-T-105` sobre a mesma cadeia congelada com `horas()` a 3 casas e reportar quantas das 14 travessias não-top-1 sobrevivem | as 14, célula a célula, com P1 (1 casa) reproduzindo `RES-T-105` por digest antes de qualquer número novo | nenhuma |
+| aplicar o critério de morte pré-registrado (`tarefa.md`) | 14 de 14 sobrevivem → hipótese de artefato de quantização cai; classificado como resposta, não falha | nenhuma |
+| isolar o efeito da correção de `T` em 15/ago (P3) do efeito da resolução (P2) | diff linha a linha mostra que só o bloco de 15/ago muda entre P2 e P3; `em_revisao` deixa de cruzar, nenhum outro entra | nenhuma |
+| controle de identidade do TOP-1 (§3.1) | `criada` é TOP-1 idêntico nos 8 pontos sob P1 e P2 | nenhuma |
+| declarar o que não foi medido (§7, §8 Limitações) | nomeia `OP-650` (denominador simétrico, não testado), as duas fontes `maior` abertas que alcançam o objeto, e devolve a decisão sobre a contagem "8 das 14" de `RES-T-105` §7.1 ao `revisor-critico` | nenhuma — a devolução é a saída correta: mudar essa contagem editaria uma entrega terminal (`RES-T-105`), e essa tarefa não pediu isso |
+| não promover claim, não escrever em `legacy/`/`obsidian/` | cumprido | nenhuma |
+
+**Reprodução independente, por mim, sem usar nenhum arquivo do bundle além do código-fonte:**
+
+```
+node outbox/codigo/varredura-estados.js     → sha256 621c8570...44c3827  (17.338 B) — bate com RC-T-105 e com RES-T-105 §1
+node outbox/codigo/varredura-estados-p2.js  → sha256 e402f409...969a1cc (18.914 B) — bate com RES-T-162 §3
+node outbox/codigo/varredura-estados-p3.js  → sha256 1e1724cb...9667d97e5d (18.762 B) — bate com RES-T-162 §4
+```
+
+Os três hashes batem exatamente com o que `resultado.md` cita. `diff` dos `.js`: P1→P2 muda
+**uma linha de código** (`horas = ... *10/10` → `*1000/1000`, mais um cabeçalho de comentário);
+P2→P3 muda a mesma linha **mais** o `T` de 15/ago em `PONTOS`, byte a byte como declarado — nada
+mais.
+
+**As 14 células de §3, uma a uma, contra a minha própria saída de P1 e P2:** todas batem —
+`media_h`, `n(2d)`, `rec2d`, `r` e o veredito `sobrevive?` idênticos em cada uma das 14 linhas,
+incluindo o valor mais próximo do limiar (`reivindicada`, 18/ago, `r = 1,89` sob P2, contra
+`RAZAO_MIN = 1,5`). **As 5 células de §5**, também uma a uma: `em_revisao`/`executando` em
+14, 15 e 16/ago batem exatamente — `r` sob P1 arredonda a `1,00` (piso `0,1`) ou fica indefinido
+(piso `0,0`), e sob P2 os cinco valores ficam entre `1,65` e `2,34`, todos acima de `RAZAO_MIN`.
+
+**As citações a fontes externas à tarefa também conferem:** `RC-T-105` está `resolvida`
+(confirmado no arquivo, bate com "hoje resolvida por transporte à fila"); `RC-T-047` e
+`RC-T-114` estão `maior`/`aberta` (confirmado, bate com "duas fontes maior seguem abertas");
+o achado 1 de `RC-T-105` é sobre o `T` de 15/ago errado por 12h01 (`04:15` → `16:16`, a
+diferença exata é 12h01m) e o achado 2 é sobre `media_horas_fechadas` nunca lido (`OP-650`) —
+ambos batem palavra por palavra com o que `resultado.md` §0 e §7 citam.
+
+## Achados
+
+Nenhum. Tentei quebrar por três vias — reprodução byte a byte do código e das saídas,
+conferência célula a célula das duas tabelas centrais, e checagem cruzada de cada citação
+externa (estado, severidade, conteúdo) — e as três sobreviveram. Não há afirmação de ausência
+ou ineditismo sem profundidade declarada (pergunta 9), e a lista de exclusões do bundle
+(`prova-contexto.md`) não tira nada que mudaria a conclusão (pergunta 10): a exclusão de
+`retrospectiva.js` é justificada — não é o objeto sob teste, é o alvo de transferência futura,
+e nenhum número desta tarefa vem dele.
+
+## Explicação rival
+
+Para "14 de 14 sobrevivem": a rival mais barata seria um bug em P2/P3 que infla `r`
+artificialmente (por exemplo, um `n(2d)` diferente do de P1, ou uma constante extra tocada).
+**Excluída:** o diff de código mostra que só a linha de `horas()` (e o `T` de 15/ago em P3)
+mudou, e o `n(2d)` de cada linha das 14 é idêntico entre P1 e P2 nas células que conferi — a
+mudança de `r` vem só da resolução do denominador, como o instrumento prevê.
+
+Para "as 5 travessias novas de §5 são reais, não ruído de arredondamento na outra ponta": a
+rival seria que 3 casas decimais também produzam artefato, só que na direção oposta.
+**Não totalmente excluível por esta tarefa** — `resultado.md` já declara isso em §9 ("risco de
+falsa analogia") — mas não é achado contra esta entrega: o objeto medido (`r` real entre 1,65 e
+2,34, bem acima de `RAZAO_MIN = 1,5`) não depende de arredondar a mais uma casa, porque a folga
+entre o valor medido e o limiar já é grande a 3 casas.
+
+## O que não caiu
+
+Tudo:
+
+- os três scripts (`P1`, `P2`, `P3`) regeneram, por mim, os seis hashes que a entrega declara;
+- as 14 travessias nomeadas de `RES-T-105` sobrevivem integralmente sob 3 casas — conferido
+  célula a célula, não só por digest;
+- o controle de identidade do TOP-1 (`criada`, 8/8 pontos, P1 = P2);
+- o isolamento do efeito de `T` (P2→P3): só `em_revisao` em 15/ago muda, nada mais entra;
+- as 5 travessias novas de §5, mecanismo oposto ao de §3 (piso escondendo cruzamento real em
+  vez de fabricar um espúrio) — batem célula a célula com minha reprodução;
+- a classificação do veredito ("hipótese REJEITADA pelo critério de morte pré-registrado", não
+  "tarefa falhou") — corresponde exatamente ao `criterio_de_morte` de `tarefa.md`;
+- a linguagem: nenhuma palavra que esconda ausência de prova (`trivial`, `óbvio`, `claramente`,
+  `consequência direta`, `basta ver`) aparece no texto;
+- a devolução da contagem "8 das 14" de `RES-T-105` §7.1 para o `revisor-critico`, em vez de o
+  executor decidir por conta própria — postura correta, e é exatamente o papel deste parecer.
+
+## Oportunidades
+
+A proposta do executor (`outbox/propostas.md`) — o mesmo achado de §5, na direção oposta à
+hipótese original: `horas()` a 1 casa esconde travessias reais em `em_revisao`/`executando` em
+14, 15 e 16/ago, invisíveis a `retrospectiva.js` em produção — já foi confirmada e encaminhada
+por mim antes desta rodada de mérito: **`OP-746`**
+(`node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico`,
+corpo completo, busca de duplicata contra `OP-502` e `OP-491` — relacionadas, não duplicatas).
+Nenhuma outra oportunidade nasce desta revisão.
+
+## research/revisoes/RC-T-163-a-secao-4-afirma-que-criada-cruzava-em-4-dos-8-pontos-sob-me.md
+
+---
+id: RC-T-163
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-163
+ator: agente-2
+severidade: menor
+estado: aberta
+origem: T-163, revisao de merito por agente-2 (revisor-critico)
+criado_em: 2026-09-17T14:30:28-03:00
+atualizado_em: 2026-09-17T14:30:28-03:00
+---
+
+# RC-T-163 — a secao 4 afirma que criada cruzava em 4 dos 8 pontos sob media e na maioria dos pontos onde algo cruzava; a propria tabela da entrega (secao 3) e RES-T-105 secao 5 dao 3 de 8 e 3 de 7
+
+## Contrato e execução
+
+**Prometido** (`tarefa.md`, `bundle/instrucoes.md`): rodar a varredura completa (dez estados x
+oito pontos) sob `r = mediana_recente_horas / media_horas`, com o `T` de 15/ago corrigido
+(`RC-T-105` achado 1), e responder se o conjunto que cruza e identico a `{top-1}` nos oito
+pontos.
+
+**Medido, conferido por mim.** Reexecutei `outbox/codigo/varredura-estados.js` a partir da
+pasta da tarefa: `node outbox/codigo/varredura-estados.js` devolve saida **byte a byte
+identica** a `outbox/tabelas/medicao.txt` (`diff` vazio). Os dois `sha256` de entrada
+(`cadeia_congelada.csv` de T-114, `replay.js` de T-106) conferem contra `prova-contexto.md`. O
+`diff` entre `bundle/arquivos/.../T-105/outbox/codigo/varredura-estados.js` e o instrumento
+desta entrega confirma a alegacao da secao 2: a unica mudanca em codigo reusado e o numerador
+de `razao` (`media_recente_horas` → `mediana_recente_horas`), e as duas adicoes
+(`## 1.3` ground truth dos nove estados, `kEmbaralhadoMediana`) sao exigidas literalmente por
+`bundle/instrucoes.md` ("Ground truth... reproduza para os NOVE estados" e "Controle
+obrigatorio... sobre a varredura sob mediana") — nao sao extrapolacao de escopo, ao contrario
+do que a propria secao 2 da entrega admite como possibilidade.
+
+Conferi tambem, celula a celula contra as fontes congeladas no bundle:
+- `retrospectiva-2026-08-15.md` secao "Vazao": as 27 celulas dos nove estados no `T` corrigido
+  (`medicao.txt` §1.3) transcrevem a tabela verbatim — conferido linha a linha contra o arquivo
+  no bundle, sem divergencia;
+- `RES-T-105` §7.2 (bundle): a frase da entrega *"RES-T-105 §7.2 tinha medido essa troca de
+  identidade so para `criada`, so nas 17 travessias que existem sob media"* corresponde ao texto
+  real de `RES-T-105` §7.2, que se autolimita explicitamente (*"nao afirmo qual e o conjunto que
+  cruza por ponto sob mediana"*). Nao e afirmacao de ausencia fabricada — pergunta 9 do papel nao
+  pega aqui.
+
+**Lacuna.** Nenhuma no que foi medido e publicado nas tabelas. A lacuna esta numa frase de
+interpretacao da secao 4, que contradiz os proprios dados da entrega — achado unico abaixo.
+
+## Achados
+
+### 1. `menor` — secao 4 afirma "4 dos 8" e "maioria" para o padrao sob media; a propria tabela da entrega (secao 3) e a fonte (RES-T-105 §5/§7.2) dao 3 de 8 e 3 de 7
+
+A secao 4 escreve: *"Isso e o oposto do padrao sob media, em que `criada` cruzava em 4 dos 8
+pontos e o alarme atual (`gargalo`, chaveado no top-1) coincidia com o estado que de fato
+cruzava na maioria dos pontos onde algo cruzava."*
+
+Contagem direta da coluna "conjunto sob MEDIA" que a **propria** secao 3 da entrega publica
+(`medicao.txt` §3, tambem reproduzida em `resultado.md` §5 e no array `CONJUNTOS_MEDIA_RES_T_105`
+do instrumento desta tarefa):
+
+| ponto | `criada` esta no conjunto sob media? |
+|---|---|
+| 12/ago | sim |
+| 13/ago | nao (vazio) |
+| 14/ago | sim |
+| 15/ago | sim |
+| 16/ago | nao |
+| 18/ago | nao |
+| 19/ago | nao |
+| 19/ago (vivo) | nao |
+
+`criada` cruza em **3** dos 8 pontos (12, 14, 15/ago), nao 4. Confere exatamente com
+`RES-T-105` §7.2, que a propria entrega cita duas linhas acima na mesma secao: *"media (producao)
+| 12/ago (1,68), 14/ago (2,19), 15/ago (1,62)"* — tres valores, tres pontos.
+
+A segunda metade da frase agrava o erro: dos 8 pontos, 1 tem conjunto vazio (13/ago), logo **7**
+tem "algo que cruza". `criada` esta presente em 3 desses 7 — **43%, minoria, nao maioria**. A
+entrega descreve como coincidencia majoritaria um padrao que, pelos seus proprios numeros, e
+minoritario.
+
+**Por que e achado e nao so erro de digitacao:** a frase e a moldura interpretativa do paragrafo
+mais visivel da secao 4 (*"O ponto mais visivel: 19/ago (vivo)"*), e o contraste que ela desenha
+— alarme atual "coincidindo na maioria" sob media contra "nenhuma coincidencia" no ponto vivo sob
+mediana — fica mais dramatico do que os dados sustentam. Isso e pergunta 8 do papel (*"a
+conclusao esta mais forte do que a evidencia permite?"*): nao muda o veredito do criterio de
+morte (que depende so da tabela da secao 5/§3, correta), mas infla, num paragrafo de leitura, o
+tamanho do contraste que a entrega esta vendendo como achado central.
+
+**Nao e um segundo achado independente sobre o instrumento.** O `diff` de codigo mostra que
+`CONJUNTOS_MEDIA_RES_T_105` (a fonte correta, 3 pontos) e o texto da secao 4 (4 pontos) estao no
+mesmo arquivo `resultado.md`, escritos pela mesma pessoa na mesma entrega — e um deslize de prosa
+sobre dado que a propria entrega calculou certo tres paragrafos antes, nao erro de medicao.
+
+**Menor conserto:** trocar, na secao 4, *"`criada` cruzava em 4 dos 8 pontos"* por *"3 dos 8
+pontos (12, 14, 15/ago)"*, e *"coincidia com o estado que de fato cruzava na maioria dos pontos
+onde algo cruzava"* por *"coincidia com o estado que de fato cruzava em 3 dos 7 pontos onde algo
+cruzava — minoria, nao maioria"*. Duas edicoes de texto, nenhuma medicao nova.
+
+## Explicação rival
+
+A explicacao mais barata para a divergencia entre secao 3 (3 pontos, correto) e secao 4 (4
+pontos, errado) e contagem manual apressada ao escrever a prosa da secao 4, depois de a tabela
+da secao 3 ja estar gerada pelo programa. Nao ha sinal de que o proprio calculo esteja
+comprometido: reexecutei o instrumento e a tabela de `medicao.txt` §3 (gerada por codigo, nao por
+prosa) da 3/8 e 1/8-identico-a-media, consistente com `RES-T-105`. A explicacao rival "o erro e
+so de prosa, o numero certo esta na tabela ao lado" explica tudo o que a entrega publica e nao
+foi excluida — porque e a explicacao que o proprio achado adota. Nao ha achado adicional que essa
+rival deixaria de cobrir.
+
+## O que não caiu
+
+1. **A reproducibilidade.** `medicao.txt` e byte a byte identico entre a entrega e a minha
+   reexecucao independente do instrumento, a partir da mesma cadeia congelada e do mesmo
+   `replay.js`;
+2. **O isolamento da mudanca de codigo.** O `diff` contra o instrumento de `T-105` confirma:
+   `razao`/`cruza` sao a unica funcao reusada tocada (so o numerador), e as duas adicoes de
+   codigo sao exigidas pelas Instrucoes do bundle, nao extrapolacao;
+3. **O ground truth.** As 27 celulas dos nove estados em 15/ago (T corrigido) conferem 27/27
+   contra `retrospectiva-2026-08-15.md`; a correcao do `T` (`RC-T-105` achado 1) foi aplicada
+   exatamente como prescrito, e nada alem do `T` de 15/ago mudou em `PONTOS`;
+4. **A resposta ao criterio de morte.** Conferida na tabela da secao 3/§3 (nao na prosa da secao
+   4): o conjunto sob mediana e identico a `{top-1}` em 2 de 8 pontos, nao 8 de 8 — o criterio
+   pre-registrado nao disparou, e essa tabela nao carrega o erro do achado acima;
+5. **A honestidade de escopo.** A entrega declara, sem que eu precise exigir medicao nova, que
+   nao recontou o denominador simetrico de `RC-T-105` achado 2 sob mediana e que nao decide
+   `OP-371` — os dois limites sao reais e a entrega os nomeia antes que eu perguntasse;
+6. **Pergunta 9 (ausencia/ineditismo contra fonte congelada).** As afirmacoes de ausencia da
+   entrega (o que `RES-T-105` §7.2 nao mediu) conferem contra o texto real de `RES-T-105`,
+   presente no bundle. Nenhuma alegacao de ineditismo falsa encontrada;
+7. **Pergunta 10 (selecao de fontes).** `prova-contexto.md` lista dez exclusoes, cada uma com
+   motivo individual; nenhuma delas e fonte que mediria a mesma coisa por outro caminho ou
+   precedente que tornaria o resultado nao-inedito. `RC-T-105` e `RC-T-072` — os pareceres mais
+   hostis a linhagem que esta entrega reusa — estao dentro do bundle;
+8. **O gate de tautologia (papel, secao 3).** Nao se aplica: nao ha formula fechada de
+   quantidade aritmetica nesta entrega.
+
+## Oportunidades
+
+Nenhuma nova. As duas anomalias que a secao 11 da entrega deixou para o revisor decidir (a causa
+mecanica da queda de `r` em `bloqueada`/`19-ago-vivo`, e se `retrospectiva.js` §`gargalo`
+teria o mesmo risco de sensibilidade a forma) nao viram achado nem oportunidade nesta rodada:
+sao extensao de escopo, nao defeito, e a entrega ja as declara como pergunta em aberto na propria
+secao 8/§7.3. Registrar oportunidade para elas agora duplicaria o que `OP-371` (aberta) ja e o
+canal de decidir.

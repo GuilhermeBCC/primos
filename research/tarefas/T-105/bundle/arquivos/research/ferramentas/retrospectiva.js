@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-10-02
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -479,6 +479,11 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     oportunidades_pesquisa: {
       abertas: abertas.length,
       aceitas: pesquisaOPs.filter((o) => o.estado === "aceita" || o.estado === "em_tarefa").length,
+      // T-170: balde proprio, e nao somado a `aceitas`. `aceitas` significa "o planejador
+      // aceitou E alguem esta trabalhando"; para uma OP `sem_desfecho` a segunda metade e falsa
+      // por definicao do rotulo. Sem este campo ela nao apareceria em balde nenhum — invisivel
+      // no pulso, que e a forma exata do defeito que `DEC-006` veio acabar.
+      sem_desfecho: pesquisaOPs.filter((o) => o.estado === "sem_desfecho").length,
       idade_mediana_dias: mediana(idades),
     },
     hipoteses_pulso_anterior: anterior ? anterior.hipoteses : null,
@@ -704,13 +709,19 @@ function achados(m) {
   // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
   // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
   // estrutura da marginal.
+  // Severidade `baixa`, FORA de EMITEM ({alta, media}), pelo reescopo de T-072 (OP-371, saida
+  // 2 do menor conserto de RC-T-072): o unico disparo fora da amostra de RES-T-072 (seis
+  // instantes, ate 2026-08-24) era um lote de destravamento e nao uma taxa, e o gatilho nao
+  // mede a forma da janela. Ate a condicao de forma existir, este achado e registro impresso,
+  // como `gargalo-por-estado`, e nao abre oportunidade. Janela, limiar, condicao e texto nao
+  // mudaram.
   const gr = m.vazao?.gargalo;
   if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
         && gr.media_recente_horas != null && gr.media_horas > 0
         && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
     const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
     saida.push({
-      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "baixa", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
     });
   }
@@ -967,6 +978,14 @@ function medirEncerrados(m, hoje, dir) {
 }
 
 function medirNaoAplicado(oportunidades, root, tarefas, agora) {
+  // T-170 / `DEC-006`: `sem_desfecho` fica FORA de TERMINAIS_OP, e a omissao e declarada. Esta
+  // secao mede "achado marcado que ainda nao foi aplicado"; uma OP `sem_desfecho` e literalmente
+  // um achado que nao foi aplicado — a tarefa dela terminou e nada a resolveu —, entao ela tem
+  // de continuar aparecendo. Trata-la como terminal apagaria da retrospectiva exatamente a
+  // faixa que `DEC-006` criou para tornar visivel. O mesmo raciocinio vale para os dois outros
+  // pares `["encerrada", "recusada"]` deste arquivo (defeitos vivos por classe, e a deduplicacao
+  // de `emitir`): nos tres o par significa "decisao ja tomada", e sobre `sem_desfecho` nao ha
+  // decisao tomada. Nenhum dos tres muda.
   const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
   const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);
   const nascidas = oportunidades.filter((o) => String(o.origem || "").startsWith(MARCA));
@@ -977,7 +996,9 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
   // vez so, e so quando ha item `em_tarefa` para resolver — varrer 100+ tarefas para nada
   // seria custo que a secao nao paga.
   const porOP = new Map();
-  if (paradas.some((o) => o.estado === "em_tarefa")) {
+  // T-170: `sem_desfecho` entra na condicao pelo mesmo motivo que `em_tarefa` — e a faixa em que
+  // NOMEAR a tarefa muda o que o leitor faz a seguir. Sem isto a situacao sairia sem o T-NNN.
+  if (paradas.some((o) => o.estado === "em_tarefa" || o.estado === "sem_desfecho")) {
     for (const t of tarefas) {
       let corpo = "";
       // `resolve` e nao `join`: em teste o root e um diretorio temporario ABSOLUTO, e
@@ -1001,6 +1022,13 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
       situacao = `${t.tarefa} viva em \`${t.status}\``;
     } else if (o.estado === "em_tarefa") {
       situacao = "declara `em_tarefa` e nenhuma tarefa a cita";
+    } else if (o.estado === "sem_desfecho") {
+      // T-170: sem este ramo a OP cairia no padrao "aguarda triagem do planejador", que e falso
+      // duas vezes — ela ja passou pelo planejador e a triagem nao a aceita de volta
+      // (`planejar.js:224` so serve `aberta` e `aceita`). O ato que falta e sobre a propria OP.
+      situacao = t
+        ? `\`sem_desfecho\`: ${t.tarefa} terminou em \`${t.status}\` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo`
+        : "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo";
     }
     return { id: o.id, chave, nascida, idade_dias: nascida ? Math.round((agora - Date.parse(nascida)) / DIA) : null, estado: o.estado, situacao };
   });
@@ -1055,7 +1083,7 @@ function renderizar(m, a, g = null) {
     `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
     `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) no período${m.pulso.movimentos_sem_data ? ` + **${m.pulso.movimentos_sem_data}** com data ilegível no log, contados à parte por não terem período` : ""} — fonte: \`research/migracao/propriedade.log.md\``,
     `- labs com atividade de pesquisa: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} (labs com tarefa de qualquer classe: **${m.pulso.labs_ativos.n_qualquer_classe}**${m.pulso.labs_ativos.n_qualquer_classe ? ` — ${m.pulso.labs_ativos.ids_qualquer_classe.join(", ")}` : ""}) — fonte: campo \`lab\`/\`classe\` de \`tarefa.md\`, tarefa não-terminal ou terminal no período (\`OP-343\`: \`lab.log.md\` media escrita no arquivo, não pesquisa)`,
-    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
+    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas}${m.pulso.oportunidades_pesquisa.sem_desfecho ? `, **sem desfecho ${m.pulso.oportunidades_pesquisa.sem_desfecho}** (a tarefa terminou e nada as resolveu)` : ""} — fonte: front matter em \`research/oportunidades/\``,
     "",
     `<!-- pulso hipoteses_testadas=${m.pulso.hipoteses_testadas.length} periodo=${m.pulso.periodo.inicio || "inicio"}..${m.pulso.periodo.fim} -->`,
     "",

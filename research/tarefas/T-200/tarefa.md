@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-200
-estado_operacional: contexto_pendente
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, depois do conserto e numa raiz temporaria: `tarefas.js transition --status bloqueada --oportunidade OP-NNN` ou `--status cancelada --reason X` sem `--ator` ainda passar; ou o ator que abriu ou fechou em_revisao ainda obtiver ok em `--dry-run` para falhou ou cancelada a partir de em_revisao ou de em_conformidade; ou um revisor-integrador distinto do executor e dos juizes de merito perder em_conformidade -> falhou --por-criterio-de-morte; ou REGRA_CRITERIO_MORTE (ou qualquer texto de briefing ou papel tocado) ainda mandar o revisor-critico praticar falhou; ou um ator barrado por separacao perder a saida bloqueada (testes OP-081 e OP-714 vermelhos); ou NEXT mudar; ou `npm test` tiver fail que a corrida de controle no mesmo commit nao tem.
 criado_em: 2026-09-25T01:45:49.185Z
-atualizado_em: 2026-10-06T21:49:33.222Z
+atualizado_em: 2026-10-06T21:55:25.311Z
 ---
 
 # T-200 — fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-10-06
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
+const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, fotografiaDeReferencia, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
 const { despertar, diretorioDaRodada, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -92,6 +92,45 @@ test("OP-253: portao normaliza grafias, prova controles e limita a triagem", (t)
   assert.deepEqual(new Set(r.hits.map((h) => h.termo)), new Set(["2 ln 2", "O₂₅₆", "c₅(Γ)"]));
   assert.equal(normalizarPrecedencia("teórico de $1.5$"), normalizarPrecedencia("teorico de 1,5"));
   assert.throws(() => buscarPrecedencia({ projectRoot: root, termos: ["2 ln 2"], raizes: ["corpus"], maxHits: 0 }), /excedem o teto/);
+});
+
+test("OP-804/T-214: portao casa termo por fronteira de token, nao por prefixo de palavra", (t) => {
+  const root = temporaryRoot(t), corpus = path.join(root, "corpus");
+  fs.mkdirSync(corpus, { recursive: true });
+  fs.writeFileSync(path.join(corpus, "registry.md"), [
+    "| C-111 | sup max|psi| sobre a faixa |",
+    "MAX_P no inicio da linha",
+    "no meio, MAX_P, com virgula",
+    "no fim vem `MAX_P`",
+    "retratado: `C-013`, ver nota",
+  ].join("\n"), "utf8");
+  fs.writeFileSync(path.join(corpus, "so-prefixo.md"), "| C-111 | sup max|psi| sobre a faixa |\n", "utf8");
+  const r = buscarPrecedencia({
+    projectRoot: root, termos: ["MAX_P", "C-013"], raizes: ["corpus/registry.md"],
+    controles: [{ termo: "MAX_P", arquivo: "corpus/registry.md" }, { termo: "C-013", arquivo: "corpus/registry.md" }], maxHits: 10,
+  });
+  assert.deepEqual(r.hits.filter((h) => h.termo === "MAX_P").map((h) => h.linha), [2, 3, 4]);
+  assert.deepEqual(r.hits.filter((h) => h.termo === "C-013").map((h) => h.linha), [5]);
+  assert.equal(buscarPrecedencia({ projectRoot: root, termos: ["MAX_P"], raizes: ["corpus/so-prefixo.md"] }).total_hits, 0);
+  assert.throws(() => buscarPrecedencia({
+    projectRoot: root, termos: ["MAX_P"], raizes: ["corpus/so-prefixo.md"],
+    controles: [{ termo: "MAX_P", arquivo: "corpus/so-prefixo.md" }],
+  }), /controle positivo nao reapareceu/);
+});
+
+test("OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar", (t) => {
+  const root = temporaryRoot(t), corpus = path.join(root, "corpus");
+  fs.mkdirSync(corpus, { recursive: true });
+  fs.writeFileSync(path.join(corpus, "latex.md"), [
+    String.raw`a hipotese $\hat V(k,x)\le(k\ln k)^2/\varphi(q)$`,
+    String.raw`o termo $b\zeta_3$ do kernel`,
+    String.raw`custo $\Omega\left(n\right)$`,
+  ].join("\n"), "utf8");
+  fs.writeFileSync(path.join(corpus, "max-psi.md"), String.raw`em particular $\max\|\psi\|\le k\ln k$` + "\n", "utf8");
+  const r = buscarPrecedencia({ projectRoot: root, termos: ["ln", "zeta", "omega"], raizes: ["corpus/latex.md"], maxHits: 10 });
+  assert.deepEqual(r.hits.map((h) => `${h.termo}@${h.linha}`), ["ln@1", "zeta@2", "omega@3"]);
+  assert.equal(buscarPrecedencia({ projectRoot: root, termos: ["MAX_P"], raizes: ["corpus/max-psi.md"] }).total_hits, 0);
+  assert.equal(buscarPrecedencia({ projectRoot: root, termos: ["ln"], raizes: ["corpus/max-psi.md"] }).total_hits, 1);
 });
 
 test("OP-109: auditoria computacional nao esconde gerador ausente", () => {
@@ -229,6 +268,47 @@ test("Z-007: motivo de varias linhas volta inteiro e nao corrompe a cadeia", asy
   assert.equal(lida.state.status, "contexto_pendente", "a transicao continua valendo");
   assert.equal(lida.events.length, 2);
   assert.equal(lida.events.at(-1).payload.motivo, motivo, "o motivo volta inteiro, nao truncado na primeira linha");
+});
+
+// Z-095, medido em T-178 (evento 000011): o escritor assinava o `--reason` CRU e o leitor relia
+// o motivo aparado; um motivo terminado em "; " (lista de digests montada em laco shell) gravou
+// um evento cujo hash nunca reconfere, e a mesma chamada que aplicou `resultado_entregue`
+// deixou a tarefa ilegivel com EVENT_CHAIN_CORRUPT.
+test("Z-095: --reason com espaco nas pontas e aparado antes de assinar e a cadeia continua legivel", async (t) => {
+  const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-178", title: "Entregar", role: "agente-cientifico", instructions: "Execute.", objective: "Executar." });
+  await transitionTask(tasks, "T-178", "contexto_pendente", { reason: "  digests: a1; b2; ", ator: "zelador-teste" });
+  const lida = readTask(tasks, "T-178");
+  assert.equal(lida.state.status, "contexto_pendente");
+  assert.equal(lida.events.at(-1).payload.motivo, "digests: a1; b2;", "o motivo assinado e o motivo relido sao o mesmo texto");
+});
+
+// Z-095, segunda metade: eventos JA gravados com o motivo cru (T-178/000011) tem de voltar a
+// ser legiveis sem que ninguem reescreva o ledger a mao. O leitor confere tambem o motivo
+// exato que o escritor gravou (o corpo menos a quebra de linha final que `renderEvent` poe);
+// isso nao afrouxa a cadeia — o texto conferido continua sendo o do arquivo, byte a byte.
+test("Z-095: evento legado assinado com o motivo cru volta a reconferir, e adulteracao continua falhando", async (t) => {
+  const { eventHash, readEvents } = require("../ferramentas/tarefas.js");
+  const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-178", title: "Entregar", role: "agente-cientifico", instructions: "Execute.", objective: "Executar." });
+  await transitionTask(tasks, "T-178", "contexto_pendente", { reason: "digests: a1; b2;", ator: "zelador-teste" });
+  // Reproduz o escritor anterior ao conserto: corpo e hash com o motivo terminado em "; ".
+  const file = path.join(tasks, "T-178", "eventos", "000002-tarefa-transicao.md");
+  const [evento] = readEvents(path.join(tasks, "T-178")).slice(-1);
+  const cru = { ...evento, payload: { ...evento.payload, motivo: "digests: a1; b2; " } }; delete cru.file; delete cru.hash;
+  const hashCru = eventHash(cru);
+  const original = fs.readFileSync(file, "utf8");
+  const legado = original.replace(/^hash: [0-9a-f]{64}$/m, `hash: ${hashCru}`).replace(/digests: a1; b2;\n$/, "digests: a1; b2; \n");
+  assert.notEqual(legado, original);
+  fs.writeFileSync(file, legado);
+  const taskFile = path.join(tasks, "T-178", "tarefa.md");
+  fs.writeFileSync(taskFile, fs.readFileSync(taskFile, "utf8").split(evento.hash).join(hashCru));
+  const lida = readTask(tasks, "T-178");
+  assert.equal(lida.state.status, "contexto_pendente", "o evento legado reconfere e a tarefa volta a ser legivel");
+  assert.equal(lida.events.at(-1).payload.motivo, "digests: a1; b2; ", "o motivo devolvido e o que foi assinado");
+  // Adulterar o texto do motivo continua sendo detectado: a tolerancia e so ao texto exato.
+  fs.writeFileSync(file, legado.replace("digests: a1; b2; \n", "digests: a1; b9; \n"));
+  assert.throws(() => readTask(tasks, "T-178"), /Hash invalido/);
 });
 
 test("retomada repara projecao apos crash e entrega evento idempotente", async (t) => {
@@ -3124,6 +3204,95 @@ test("OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so par
   // A fotografia e gravada no proprio `resultado_entregue` e sobrevive ao round-trip pelo disco.
   assert.equal(entrega.event.payload.outbox_codigo_sha256, `medir.js=${sha256(Buffer.from(semInterface))}`);
   assert.equal(readTask(root, id).events.at(-1).payload.outbox_codigo_sha256, entrega.event.payload.outbox_codigo_sha256);
+});
+
+// OP-773 / OP-798 (T-210): a fotografia de OP-716 e PROSPECTIVA. Cadeia cujo ultimo
+// `resultado_entregue` foi gravado antes dela (casos reais: T-092 evento 000010, T-066 evento
+// 000015) nao tem `outbox_codigo_sha256` em evento nenhum, e a volta por bloqueio caia no portao
+// cheio sobre `.js` que a propria tarefa ja tinha publicado. A referencia passa a ser derivada dos
+// blobs de `outbox/codigo/*.js` no commit git que ACRESCENTOU o arquivo desse evento.
+//
+// Como a fixture chega a um `resultado_entregue` SEM fotografia sem forjar a cadeia: a entrega e
+// feita pela maquina de hoje com `outbox/codigo` AUSENTE -- o escritor omite a chave quando nao ha
+// `.js` (comentario de `outboxCodigoSha256` em tarefas.js), entao o evento nasce sem ela e o hash
+// encadeado e o que `transitionTask` calculou. O `.js` sem interface e escrito DEPOIS do evento e
+// ANTES do commit: o commit que acrescenta o evento carrega o blob, que e o que a cadeia antiga
+// tem no git. O que o proxy NAO reproduz: a ordem evento/arquivo dentro do commit (na cadeia
+// antiga o `.js` existia antes do evento); o portao so compara bytes do disco com o blob, e essa
+// ordem nao entra na comparacao.
+//
+// Ordem das assercoes: a sonda que o conserto abre vem primeiro -- rodado contra `tarefas.js` sem
+// o conserto, o teste cai nela, com CODIGO_SEM_INTERFACE em medir.js. Depois as negativas.
+test("OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-773", dir = path.join(root, id);
+  const git = (...args) => {
+    const r = spawnSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", "-c", "core.hooksPath=.git/sem-ganchos", ...args], { cwd: raiz, encoding: "utf8", windowsHide: true });
+    assert.equal(r.status, 0, `git ${args.join(" ")}: ${r.stderr}`);
+    return r.stdout;
+  };
+  git("init", "-q");
+  await entregar(root, id, "reentrega de cadeia anterior a fotografia", "exec-A", { somenteContexto: true });
+  const js = path.join(dir, "outbox", "codigo", "medir.js");
+  const novo = path.join(dir, "outbox", "codigo", "novo.js");
+  const semInterface = "function medir() { return 1; }\nmedir();\n";
+  const resultado = path.join(dir, "outbox", "resultado.md");
+
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: "exec-A" });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+  const primeira = await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "entrega sem outbox/codigo: o evento nasce sem fotografia" });
+  assert.equal(primeira.event.payload.outbox_codigo_sha256, undefined, "a fixture precisa de um resultado_entregue SEM fotografia");
+  fs.mkdirSync(path.dirname(js), { recursive: true });
+  fs.writeFileSync(js, semInterface);
+  git("add", "-A");
+  git("commit", "-q", "-m", "commit que acrescenta o evento de resultado_entregue e o .js publicado");
+
+  // A volta por BLOQUEIO, como T-092 e T-066.
+  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: "critico-B" });
+  await transitionTask(root, id, "bloqueada", { reason: "rito sem ator elegivel", ator: "critico-B", oportunidade: "OP-773" });
+  await transitionTask(root, id, "contexto_pendente", { reason: "bloqueio caiu", ator: "diretor-D" });
+  await transitionTask(root, id, "montando_contexto", { ator: "exec-A" });
+  await transitionTask(root, id, "contexto_pronto", { ator: "exec-A" });
+  const t2 = await transitionTask(root, id, "reivindicada", { reason: "retomando depois do bloqueio", ator: "exec-A", claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: t2.claimLease.token });
+  fs.writeFileSync(resultado, "resultado da segunda volta");
+  assert.equal(readTask(root, id).events.some((e) => e.payload.outbox_codigo_sha256), false, "nenhum evento da cadeia grava fotografia");
+  const entregarDeNovo = (reason, extra = {}) => transitionTask(root, id, "resultado_entregue", { reason, claimToken: t2.claimLease.token, ator: "exec-A", ...extra });
+
+  // (sonda) `.js` byte-identico ao blob do commit do evento: o portao pula ESTE arquivo.
+  const sonda = await entregarDeNovo("sonda da reentrega byte-identica ao blob do commit", { dryRun: true });
+  assert.equal(sonda.ok, true);
+  assert.equal(fotografiaDeReferencia(readTask(root, id).events, null), `medir.js=${sha256(Buffer.from(semInterface))}`);
+
+  // (negativa 1) `.js` sem interface que NAO estava no commit do evento -- nem solto no disco,
+  // nem acrescentado por um commit posterior: so o commit que acrescentou o evento conta.
+  fs.writeFileSync(novo, "function outro() {}\noutro();\n");
+  await assert.rejects(() => entregarDeNovo("reentrega com .js novo, fora do git"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message));
+  git("add", "-A");
+  git("commit", "-q", "-m", "commit posterior com .js novo");
+  await assert.rejects(() => entregarDeNovo("reentrega com .js novo, de commit posterior"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /novo\.js/.test(e.message));
+  fs.unlinkSync(novo);
+
+  // (negativa 2) `.js` do commit com um byte alterado no disco: o sha256 nao bate, sem isencao.
+  fs.writeFileSync(js, semInterface.replace("return 1", "return 2"));
+  await assert.rejects(() => entregarDeNovo("reentrega com um byte alterado"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message));
+  fs.writeFileSync(js, semInterface);
+
+  // (negativa 3) raiz que nao e repositorio git: falha FECHADA -- referencia vazia e portao cheio,
+  // com o mesmo `.js` byte-identico que a sonda aceitou. O `.git` e afastado e devolvido.
+  fs.renameSync(path.join(raiz, ".git"), path.join(raiz, ".git-afastado"));
+  try {
+    assert.equal(fotografiaDeReferencia(readTask(root, id).events, null), "");
+    await assert.rejects(() => entregarDeNovo("reentrega em raiz sem git"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /medir\.js/.test(e.message));
+  } finally {
+    fs.renameSync(path.join(raiz, ".git-afastado"), path.join(raiz, ".git"));
+  }
+
+  // A reentrega de verdade passa sem reescrever o `.js`, e grava a fotografia de OP-716: a volta
+  // seguinte desta cadeia ja nao depende do git.
+  const entrega = await entregarDeNovo("reentrega depois do bloqueio, .js intocado");
+  assert.equal(readTask(root, id).state.status, "resultado_entregue");
+  assert.equal(hashFile(js), sha256(Buffer.from(semInterface)), "o .js sem interface saiu intocado da reentrega");
+  assert.equal(entrega.event.payload.outbox_codigo_sha256, `medir.js=${sha256(Buffer.from(semInterface))}`);
 });
 
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {

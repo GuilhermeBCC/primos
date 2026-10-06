@@ -5,9 +5,10 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-24
+// atualizado_em: 2026-10-06
 "use strict";
 
+const { execFileSync } = require("node:child_process");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -77,8 +78,13 @@ NEXT.criada.add("cancelada");
 // posse expirou. A aresta e guardada em transitionTask: dentro do TTL ela e recusada, logo
 // nao abre uma rota geral de autotransicao nem permite que dois retomadores virem donos.
 NEXT.montando_contexto.add("montando_contexto");
-// Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
-// conclusao nao se sustenta.
+// A aresta continua no grafo (T-200 nao muda NEXT), mas deixou de ser a rota do criterio de
+// morte: quem abriu ou fechou `em_revisao` recebe QUORUM_INSUFICIENTE em `falhou` e em
+// `cancelada` (OP-639, OP-783), porque terminal fechado por um so juiz e quorum de um. O
+// critico que ve o criterio de morte disparar registra isso no parecer e fecha
+// `em_revisao -> em_conformidade`; o revisor-integrador, ator distinto, pratica
+// `em_conformidade -> falhou --por-criterio-de-morte` (REGRA_CRITERIO_MORTE de
+// montar-contexto.js; revisor-integrador.md ja lista `falhou` entre as saidas dele).
 NEXT.em_revisao.add("falhou");
 NEXT.em_revisao.add("cancelada");
 
@@ -110,8 +116,9 @@ NEXT.em_revisao.add("cancelada");
 // `contexto_pendente` nao conseguia tira-la, e sair custou tres despachos — uma montagem
 // formal sem bundle so para alcancar `bloqueada`, o bloqueio e o cancelamento pelo diretor.
 // Saida escolhida pelo planejador: (b), esta linha. NAO a (a), `contexto_pendente ->
-// cancelada` direta: `cancelada` nao esta em EXIGEM_ATOR, entao a aresta abriria cancelamento
-// sem ator registrado num estado que ja pode ter tido julgamento, e pularia a decisao que a
+// cancelada` direta: quando a escolha foi feita `cancelada` nao exigia ator (OP-721 so foi
+// fechada em T-200), entao a aresta abria cancelamento sem ator registrado num estado que ja
+// pode ter tido julgamento; e, com ator ou sem, pularia a decisao que a
 // norma da ao diretor na saida do bloqueio (FLUXO.md §3-ter, DESPERTAR.md). `criada ->
 // cancelada` se justifica porque `criada` nunca teve julgamento; `contexto_pendente` pode ter.
 // Por aqui o bloqueio continua exigindo --oportunidade (porta 3) e cancelar segue sendo ato
@@ -239,7 +246,8 @@ function validateDeliveryReady(directory, id, options = {}) {
   // o portao rodava cheio sobre `.js` que ela mesma ja tinha entregue. Por isso a fotografia
   // passou a ser gravada tambem em `resultado_entregue`, e quem chama passa aqui a do ULTIMO
   // `resultado_entregue` quando nao ha devolucao pendente (`fotografiaDeReferencia`). Primeira
-  // entrega continua sem fotografia; `resultado_entregue` gravado antes de OP-716 tambem.
+  // entrega continua sem fotografia. `resultado_entregue` gravado antes de OP-716 nao a tem no
+  // evento: desde OP-773 (T-210) ela e derivada do git (`fotografiaDoCommitDoEvento`).
   const codigoAnterior = parsePares(options.codigoAnterior);
   const codigo = path.join(directory, "outbox", "codigo");
   if (fs.existsSync(codigo)) {
@@ -370,18 +378,61 @@ function devolucaoPendente(eventos) {
   return null;
 }
 
+// OP-773 / OP-798 (T-210): a fotografia de OP-716 e prospectiva, e cadeia cujo ultimo
+// `resultado_entregue` foi gravado antes dela (T-092 evento 000010, T-066 evento 000015) nao a
+// tem em evento nenhum. A fonte, para ESSE evento e so para ele, sao os blobs de
+// `outbox/codigo/*.js` (nivel raso, como `manifestoCodigoOutbox`) no commit git que ACRESCENTOU
+// o arquivo do evento, no mesmo formato `nome=sha256;...`. Nada aqui isenta: o portao continua
+// comparando o sha256 dos bytes do DISCO com esta referencia, entao `.js` que nao estava naquele
+// commit, ou cujos bytes mudaram depois dele, segue pelo portao cheio.
+//
+// FALHA FECHADA. Sem git, raiz fora de repositorio, evento nao rastreado, mais de um commit
+// acrescentando o mesmo arquivo, commit sem `outbox/codigo`, tempo esgotado ou qualquer erro do
+// subprocesso devolvem "" -- referencia vazia e portao cheio, como antes deste conserto. Nunca
+// excecao nova. Link simbolico e subdiretorio do commit ficam de fora (so blob regular).
+//
+// O sha256 e o do BLOB, sem filtro de checkout. Onde `core.autocrlf`/`eol` converte fim de linha,
+// o disco em CRLF nao bate com o blob em LF e o arquivo NAO e isento: erra para o lado fechado.
+//
+// So chama o git quando ha `.js` no disco: sem arquivo para comparar nao ha o que isentar, e a
+// reentrega comum (sem `outbox/codigo`) nao paga subprocesso. E a unica dependencia de
+// subprocesso deste arquivo; os comandos sao de leitura (`log`, `ls-tree`, `cat-file`).
+function fotografiaDoCommitDoEvento(evento) {
+  try {
+    if (!evento?.file) return "";
+    const directory = path.dirname(path.dirname(evento.file));
+    const codigo = path.join(directory, "outbox", "codigo");
+    if (!fs.existsSync(codigo) || !fs.readdirSync(codigo).some((nome) => nome.endsWith(".js"))) return "";
+    const git = (args) => execFileSync("git", args, { cwd: directory, stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 30_000, maxBuffer: 64 * 1024 * 1024 });
+    const commits = git(["log", "--diff-filter=A", "--format=%H", "--", `eventos/${path.basename(evento.file)}`]).toString("utf8").split(/\r?\n/).filter(Boolean);
+    if (commits.length !== 1 || !/^[0-9a-f]{40,64}$/.test(commits[0])) return "";
+    const prefixo = "outbox/codigo/", pares = [];
+    for (const entrada of git(["ls-tree", "-z", commits[0], "--", prefixo]).toString("utf8").split("\0").filter(Boolean)) {
+      const campos = /^100(?:644|755) blob ([0-9a-f]{40,64})\t([\s\S]+)$/.exec(entrada);
+      if (!campos || !campos[2].startsWith(prefixo)) continue;
+      const nome = campos[2].slice(prefixo.length);
+      if (nome.includes("/") || !nome.endsWith(".js")) continue;
+      pares.push([nome, sha256(git(["cat-file", "blob", campos[1]]))]);
+    }
+    return pares.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([nome, digest]) => `${encodeURIComponent(nome)}=${digest}`).join(";");
+  } catch {
+    return "";
+  }
+}
+
 // OP-716: a fotografia de `outbox/codigo` contra a qual a reentrega e comparada. Com devolucao
 // pendente, e a dela (OP-571, a mais recente). Sem devolucao pendente -- a volta foi por
 // bloqueio ou qualquer outro caminho --, e a do ULTIMO `resultado_entregue`, e so dele: se esse
 // evento nao gravou fotografia (anterior a OP-716), nao se procura outra mais antiga, porque o
-// que esta pinado e o que a tarefa entregou por ultimo. Sem `resultado_entregue` anterior
-// (primeira entrega) devolve vazio e o portao roda cheio.
+// que esta pinado e o que a tarefa entregou por ultimo -- desde OP-773 a referencia desse MESMO
+// evento vem do commit git que o acrescentou (`fotografiaDoCommitDoEvento`), ou fica vazia. Sem
+// `resultado_entregue` anterior (primeira entrega) devolve vazio e o portao roda cheio.
 function fotografiaDeReferencia(eventos, devolucao) {
   if (devolucao?.payload?.outbox_codigo_sha256) return devolucao.payload.outbox_codigo_sha256;
   for (let i = eventos.length - 1; i >= 0; i -= 1) {
     const evento = eventos[i];
     if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === "resultado_entregue") {
-      return evento.payload.outbox_codigo_sha256 || "";
+      return evento.payload.outbox_codigo_sha256 || fotografiaDoCommitDoEvento(evento);
     }
   }
   return "";
@@ -521,7 +572,15 @@ function eventFromFile(file) {
   // 4.388 B, 856 B recuperados). E o mesmo modo de falha da allowlist abaixo, uma camada mais
   // fundo: nao e campo que some, e conteudo do mesmo campo. Quem acrescentar secao DEPOIS de
   // `## Motivo` no escritor tem de mudar este leitor junto.
-  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1]?.trim() || "Nao informado.";
+  const capturado = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1];
+  const motivo = capturado?.trim() || "Nao informado.";
+  // Z-095: ate 2026-10-06 `transitionTask` assinava o `--reason` CRU e este leitor apara.
+  // Motivo com espaco nas pontas gravou evento que nunca reconfere (T-178/000011, motivo
+  // terminado em "; "). O escritor agora apara antes de assinar; para os eventos ja gravados,
+  // guardamos tambem o texto EXATO que `renderEvent` escreveu (o corpo menos a unica quebra de
+  // linha final), e `verifyEvents` o confere quando o aparado nao reconfere. Nao afrouxa a
+  // cadeia: o texto conferido continua sendo o do arquivo, e qualquer outro byte diverge.
+  const motivoBruto = capturado?.replace(/\r?\n$/, "");
   const payload = {};
   // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
@@ -531,13 +590,16 @@ function eventFromFile(file) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
-  return {
+  const evento = {
     version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
     eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
     type: String(metadata.tipo_evento), payload,
     prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
     hash: String(metadata.hash), file,
   };
+  // Nao enumeravel: fica fora do `{ ...event }` que vai ao hash e fora da saida JSON de `show`.
+  if (motivoBruto && motivoBruto !== motivo) Object.defineProperty(evento, "motivoBruto", { value: motivoBruto, enumerable: false, writable: true });
+  return evento;
 }
 
 function readEvents(directory) {
@@ -553,7 +615,14 @@ function verifyEvents(events, expectedId = null) {
     if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
     ids.add(event.eventId);
     const unsigned = { ...event }; delete unsigned.file;
-    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
+    let confere = event.hash === eventHash(unsigned);
+    if (!confere && event.motivoBruto) {
+      // Z-095: evento gravado antes do conserto com o motivo cru. Se o texto exato do arquivo
+      // reconfere, ele e o motivo assinado, e e o que o evento devolve.
+      const exato = { ...unsigned, payload: { ...unsigned.payload, motivo: event.motivoBruto } };
+      if (event.hash === eventHash(exato)) { confere = true; event.payload.motivo = event.motivoBruto; }
+    }
+    if (event.prevHash !== previous || !confere) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
     previous = event.hash;
   });
   return { count: events.length, headHash: previous };
@@ -870,13 +939,21 @@ const EXIGEM_ATOR = new Set(["montando_contexto", "contexto_pronto", "reivindica
 // O que estas exclusoes NAO dao: um segundo ataque ao merito. O integrador confere rito, e
 // o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao registrada em
 // research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
+// OP-721 (T-200): `bloqueada` e `cancelada` ficavam fora de EXIGEM_ATOR e retornavam antes
+// de qualquer conferencia, entao as duas saidas aceitavam transicao sem --ator e gravavam
+// `ator: null` no evento. Elas agora exigem identidade, mas NAO entram em EXIGEM_ATOR:
+// `bloqueada` e a saida de quem esta barrado por separacao (OP-081, OP-714) e nao pode herdar
+// as exclusoes, e `cancelada` so herda a guarda dos terminais de merito (abaixo).
+const SAIDAS_COM_ATOR = new Set(["bloqueada", "cancelada"]);
+// OP-639/OP-783 (T-200): os dois estados de onde sai um terminal de julgamento. A partir
+// deles `cancelada` passa pela mesma guarda de `falhou`, `concluida` e `devolvida`.
+const ESTADOS_DE_JULGAMENTO = new Set(["em_revisao", "em_conformidade"]);
 function exigirSeparacao(eventos, status, ator, previous) {
-  // Bloqueio e cancelamento precisam de autoria, mas continuam saidas laterais
-  // para quem esta barrado pela separacao de papeis.
-  if ((status === "bloqueada" || status === "cancelada") && !String(ator || "").trim()) {
-    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator para registrar quem tomou a decisao.`);
+  if (SAIDAS_COM_ATOR.has(status) && !String(ator || "").trim()) {
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade o evento grava ator nulo e nao ha como conferir quem fechou ou congelou a tarefa.`);
   }
-  if (!EXIGEM_ATOR.has(status)) return;
+  const canceladaDeJulgamento = status === "cancelada" && ESTADOS_DE_JULGAMENTO.has(previous);
+  if (!EXIGEM_ATOR.has(status) && !canceladaDeJulgamento) return;
   if (!String(ator || "").trim()) {
     throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre executor, critico e integrador.`);
   }
@@ -971,11 +1048,17 @@ function exigirSeparacao(eventos, status, ator, previous) {
   if (executores.includes(ator)) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
   }
-  // Fechamentos e devolucao exigem ator distinto do juiz de merito. `em_conformidade` e o critico FECHANDO o proprio
-  // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
-  // move-la, que foi o que a primeira versao desta regra fez.
-  if ((status === "concluida" || status === "devolvida" || status === "falhou") && juizesDeMerito.includes(ator)) {
-    throw taskError("QUORUM_INSUFICIENTE", `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
+  // So os atos de RITO e os terminais exigem o terceiro ator. `em_conformidade` e o critico
+  // FECHANDO o proprio parecer e passando a bola — proibi-lo ali deixaria a tarefa sem
+  // ninguem que pudesse move-la, que foi o que a primeira versao desta regra fez.
+  //
+  // `falhou` e `cancelada` (esta, so a partir de em_revisao ou em_conformidade) entraram em
+  // T-200 (OP-639, OP-783): fechadas pelo juiz de merito sozinho, encerravam a tarefa com
+  // quorum de um. A saida `bloqueada` do critico com parecer bloqueante nao passa por aqui
+  // (retorna acima), entao OP-081 e OP-714 continuam valendo.
+  const terminalOuRito = status === "concluida" || status === "devolvida" || status === "falhou" || canceladaDeJulgamento;
+  if (terminalOuRito && juizesDeMerito.includes(ator)) {
+    throw taskError("QUORUM_INSUFICIENTE", `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode tambem julgar o rito nem fechar a tarefa em terminal (atestar a conformidade, devolver por defeito formal, falhar ou cancelar; falhou por criterio de morte e do revisor-integrador a partir de em_conformidade). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
   }
   // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao
   // inversa nao tinha guarda nenhuma, e e a que a fila percorre depois de uma devolucao:
@@ -1410,7 +1493,7 @@ async function transitionTask(root, id, status, options = {}) {
     // mesma regra que decide se a cobranca olha; fora dela a chave nao entra.
     const raizDoProjeto = path.resolve(raizAbsoluta(root), "..", "..");
     const ancoradosSha256 = (status === "reivindicada" || status === "executando") && noEscopo(raizDoProjeto) ? fotografiaAncorados(raizDoProjeto) : "";
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: String(options.reason || "").trim() || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
@@ -1457,5 +1540,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

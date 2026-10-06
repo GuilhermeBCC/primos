@@ -5,52 +5,66 @@ estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-200
-ator: codex-ator-b
+ator: agente-4
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-06
 ---
 
-# RES-T-200 — identidade nas saídas laterais e quórum no terminal de mérito
+# RES-T-200 — saidas sem ator, quorum nos terminais de merito e falhou por morte no integrador (reentrega de 2026-10-06)
 
-## Pré-registro anterior ao ensaio da cópia corrigida
+Esta e a reentrega depois do reescopo do diretor `agente-1` (eventos `000011-tarefa-reescopo.md` e `000012-tarefa-transicao.md`, por
+`ls research/tarefas/T-200/eventos` na montagem). A
+entrega de 2026-09-24 (`codex-ator-b`, sha256 `6e5e3649...` deste arquivo) esta congelada em
+`bundle/arquivos/research/tarefas/T-200/outbox/resultado.md` e nao se reaproveita: partiu de
+`tarefas.js` `c5e9933e...`, e o vivo congelado neste bundle e `0a58e4cc...`
+(bundle `bundle:8c0ef019-4d1e-4c2e-b612-9628c946efd8`).
 
-**Hipótese:** se a guarda exigir identidade para `bloqueada` e `cancelada` antes da exclusão de separação, e incluir `falhou` na guarda de quórum, então transições sem ator e o fechamento pelo juiz de mérito serão recusados, enquanto o bloqueio por ator impedido continuará disponível.
+## 1. Pre-registro (escrito antes de qualquer sonda ou corrida)
 
-**Predição:** a cópia original aceita as duas saídas sem ator e o `falhou` pelo mesmo juiz; a cópia corrigida devolve `ATOR_OBRIGATORIO` para as saídas, `QUORUM_INSUFICIENTE` para o juiz e mantém o bloqueio com ator.
+**Hipotese.** Se, na copia de `tarefas.js`, (i) `bloqueada` e `cancelada` exigirem `--ator`
+antes de qualquer retorno, sem herdar as exclusoes de separacao em `bloqueada`; (ii) `falhou`
+e `cancelada` saindo de `em_revisao` ou de `em_conformidade` passarem pela mesma guarda de
+executor e de `QUORUM_INSUFICIENTE` que hoje cobre `concluida` e `devolvida`; e (iii)
+`REGRA_CRITERIO_MORTE` de `montar-contexto.js` e o comentario de
+`NEXT.em_revisao.add("falhou")` atribuirem `falhou --por-criterio-de-morte` ao
+`revisor-integrador` a partir de `em_conformidade`, entao nenhuma clausula do criterio de
+morte dispara, porque as quatro portas sondadas passam a ler o ator e os juizes de merito
+que hoje ignoram, e nenhuma aresta de `NEXT` e tocada.
 
-**Sucesso:** essas quatro sondas, em cópias de tarefa de raiz temporária, produzem os códigos previstos; nenhuma aresta de `NEXT` muda. **Morte:** qualquer condição do `criterio_de_morte` da tarefa, incluindo regressão dos controles OP-081 e OP-714 ou falha nova em `npm test` frente ao controle. **Rigor pretendido:** R2 para o comportamento da guarda em fixture isolada; não é prova da instalação futura, que exige quórum de nível 3.
+**Predicoes (congelado -> copia), uma sonda por clausula, em raiz temporaria sob o
+scratchpad, cada celula uma chamada:**
 
-**Fontes e exclusões:** o bundle `bundle:284ec6db-81b3-45f9-9a55-8fd648a04cd2` congelou `tarefas.js`, `operacao.test.js`, catraca e OP-721/OP-639. A prova de contexto registra as dependências de runtime omitidas por teto. A execução dos comandos npm usará essas dependências no repositório como ambiente de teste, sem interpretá-las como nova fonte documental.
+| # | sonda | congelado | copia |
+|---|---|---|---|
+| S1 | `contexto_pendente -> bloqueada --oportunidade`, sem ator, dry-run | ok | ATOR_OBRIGATORIO |
+| S2 | `criada -> cancelada --reason`, sem ator, dry-run | ok | ATOR_OBRIGATORIO |
+| S3 | `em_revisao -> cancelada`, sem ator, dry-run | ok | ATOR_OBRIGATORIO |
+| S4 | `em_revisao -> falhou --por-criterio-de-morte` pelo ator que abriu `em_revisao`, dry-run | ok | QUORUM_INSUFICIENTE |
+| S5 | `em_revisao -> cancelada` pelo ator que abriu `em_revisao`, dry-run | ok | QUORUM_INSUFICIENTE |
+| S6 | `em_conformidade -> falhou --por-criterio-de-morte` pelo ator que abriu `em_revisao`, dry-run | ok | QUORUM_INSUFICIENTE |
+| S7 | idem pelo ator que fechou `em_revisao -> em_conformidade` | ok | QUORUM_INSUFICIENTE |
+| S8 | `em_conformidade -> cancelada` pelo ator que abriu `em_revisao`, dry-run | ok ou INVALID_TRANSITION (a medir se a aresta existe) | QUORUM_INSUFICIENTE ou o mesmo INVALID_TRANSITION |
+| S9 | idem pelo ator que fechou `em_revisao` | idem S8 | idem S8 |
+| S10 | `em_conformidade -> falhou --por-criterio-de-morte` por integrador distinto do executor e dos dois juizes, transicao real | ok, estado final `falhou` | ok, estado final `falhou` |
+| S11 | `em_revisao -> bloqueada --oportunidade` pelo critico que abriu, dry-run (forma de OP-081) | ok | ok |
+| S12 | `NEXT` serializado (estado -> lista ordenada de destinos) | — | identico ao congelado |
+| S13 | `REGRA_CRITERIO_MORTE` extraida por `extrair-declaracao-js.js` | contem "revisor-critico praticar" | nao atribui `falhou` ao `revisor-critico`; atribui ao `revisor-integrador` a partir de `em_conformidade` |
+| S14 | testes OP-081, OP-714 e OP-362 da copia de `operacao.test.js`, com as copias instaladas por hook | — | 3/3 verdes |
+| S15 | `npm test` com as tres copias por hook x corrida de controle sem hook, mesmo HEAD, mesma arvore | — | nenhum `fail` que o controle nao tenha |
 
-## Execução e resultado
+**Criterio de sucesso.** S1-S11 e S13 nas colunas previstas, S12 identico, S14 3/3 e S15 sem
+fail novo. **Criterio de morte** (o da tarefa, transcrito): qualquer saida sem ator ainda
+passar; o juiz de merito ainda obter ok em `falhou` ou `cancelada` a partir de `em_revisao`
+ou `em_conformidade`; o integrador distinto perder `em_conformidade -> falhou
+--por-criterio-de-morte`; `REGRA_CRITERIO_MORTE` ou texto de briefing ou papel tocado ainda
+mandar o critico praticar `falhou`; OP-081 ou OP-714 vermelhos; `NEXT` mudar; `npm test` com
+fail que o controle nao tem. **Rigor pretendido:** R2 (comportamento das guardas em fixture
+isolada, por sonda e por suite). Nao e prova de instalacao: `tarefas.js` esta em
+`ARQUIVOS_ANCORADOS` e a instalacao passa pelo quorum de nivel 3.
 
-**Estado de execução: `passou`; rigor alcançado: R2 para as portas ensaiadas.** Isso significa que os testes descritos abaixo passaram, não que o código já foi instalado ou que o quórum de nível 3 foi cumprido. A cópia corrigida está em `outbox/codigo/tarefas.js`; `outbox/codigo/operacao.test.js` traz uma fixture antiga ajustada para o terceiro ator e o teste novo T-200. Os IDs de cabeçalho das cópias são próprios da outbox; ao instalar, o integrador deve manter os IDs originais dos arquivos de destino.
-
-`node research/tarefas/T-200/outbox/codigo/ensaio-tarefas.js` compilou os dois módulos com o mesmo caminho de resolução de dependências e criou tarefas em duas raízes temporárias separadas. O digest SHA-256 em bytes da cópia congelada de `tarefas.js` foi `c5e9933edffaeedf8b2544732f9abadb97cc6dbaa709bcce7670e9d055d43cf4`, e o da cópia corrigida foi `d14b2a350d1c84fcda62587d0a74d3f68ad9b4971a0956681f98a661f5466c5a`; o comando recalcula ambos. Cada célula abaixo é o resultado de uma chamada, não uma contagem populacional:
-
-| sonda | congelada | corrigida |
-|---|---|---|
-| `contexto_pendente → bloqueada`, `--oportunidade`, sem ator, `dryRun` | `ok` | `ATOR_OBRIGATORIO` |
-| mesma aresta, ator fornecido | `ok` | `ok` |
-| `criada → cancelada`, motivo, sem ator, `dryRun` | `ok` | `ATOR_OBRIGATORIO` |
-| `em_revisao → falhou`, ator que abriu revisão, `--por-criterio-de-morte`, `dryRun` | `ok` | `QUORUM_INSUFICIENTE` |
-| guarda de `falhou` com terceiro ator | `ok` | `ok` |
-| guarda de `bloqueada` com juiz já barrado para execução | `ok` | `ok` |
-
-O ensaio usa `Module._compile` para testar a cópia de outbox contra as dependências do repositório, sem alterar `research/ferramentas/tarefas.js`. O teste da transição `falhou` é uma transição real em `dryRun` sobre tarefa temporária que percorreu montagem, reivindicação, execução, entrega e abertura de revisão. O terceiro ator foi sondado diretamente na função de separação; não houve parecer crítico escrito por ele nesse ensaio.
-
-**Controle dos testes existentes.** `npm test` sem hook retornou `tests 373`, `pass 361`, `fail 0`, `skipped 12`. O primeiro `npm test` com a cópia corrigida e o teste antigo inalterado produziu **uma** falha: `operacao.test.js` esperava que o mesmo `critico-b` fechasse `T-700` em `falhou` (saída guardada em `outbox/tabelas/operacao-antes-ajueste.txt`). Isso era exatamente a conduta que T-200 proíbe. A cópia dos testes conserva a verificação de `FALHA_SEM_RASTRO`, agora com `integrador-c`, e acrescenta a recusa `QUORUM_INSUFICIENTE` para `critico-b`.
-
-`node --require ./research/tarefas/T-200/outbox/codigo/usar-copia.js --test --test-name-pattern="T-200|OP-081|OP-714|proposta sem decisao" research/testes/operacao.test.js` passou **4/4** testes focados. `NODE_OPTIONS='--require ./research/tarefas/T-200/outbox/codigo/usar-copia.js' npm test` passou **365 de 377** testes, **zero** falhas, **12** pulados; saída integral em `outbox/tabelas/npm-test-copia.txt`. As contagens são de testes da suíte, geradas por `test/run.js` via `npm test`; a diferença de quatro testes entre os dois processos reflete a suíte que o hook carregou e não é usada como medida de cobertura do conserto. O último `npm run research:preflight` após as mudanças retornou `[RESEARCH] PASSOU: 6610 documentos, 6610 IDs` — contagem de documentos e IDs validada por `research/ferramentas/validar.js`.
-
-## Limites e integração
-
-O código vivo não foi alterado nesta etapa. A instalação de `tarefas.js` é ato do revisor-integrador, depois do parecer crítico e da verificação da catraca de nível 3. `NEXT` e as rotas de T-196 permanecem idênticos na cópia, conferido por `git diff --no-index` entre o fonte congelado e `outbox/codigo/tarefas.js`: as diferenças funcionais são a exigência de identidade antes do retorno para saídas laterais e a inclusão de `falhou` na condição do quórum.
-
-**A estrutura abstrata se aplica a outra frente? Sim.** Saídas laterais devem registrar identidade sem herdar recusas de separação que causariam bloqueio operacional; estados terminais devem testar o quórum de quem participou da decisão. A frente candidata é outra transição terminal do mesmo grafo. Custo: uma inspeção de arestas, uma fixture temporária e a suíte; risco de falsa analogia: algumas saídas terminais podem ter regra deliberadamente diferente e exigem decisão própria.
-
-## Errata operacional de 2026-09-24 após o evento 000007
-
-O comando acima que define apenas `NODE_OPTIONS` corresponde à **primeira versão** de `usar-copia.js`, antes de adaptar sua interface ao portão `CODIGO_SEM_INTERFACE`. Na versão entregue, o hook só se instala quando `T200_USE_COPY=1`. Comando regenerável no PowerShell: `$env:T200_USE_COPY='1'; $env:NODE_OPTIONS='--require ./research/tarefas/T-200/outbox/codigo/usar-copia.js'; npm test`. A corrida final com esse comando, registrada em `outbox/tabelas/npm-test-copia-final.txt`, terminou com `tests 377`, `pass 365`, `fail 0`, `skipped 12`. O comando focado também requer `$env:T200_USE_COPY='1'` antes de chamar `node --require`.
-
-O último `npm run research:preflight`, após a entrega, passou com `6620 documentos`, `6620 IDs` e **um aviso** de digest de histórico em `OP-782`, arquivo de outra rodada que esta tarefa não editou. O aviso não foi silenciosamente tratado como falha nem como correção de T-200.
+**Ajuste esperado nos testes, declarado antes:** o teste "proposta sem decisao barra a
+revisao, e falha sem rastro barra o encerramento" (`T-700`) faz o mesmo `critico-b` que abriu
+`em_revisao` fechar `falhou`; com a copia ele deve receber `QUORUM_INSUFICIENTE`. A copia do
+teste conserva `FALHA_SEM_RASTRO` e move o `falhou` para um integrador distinto, por
+`em_conformidade`. O teste OP-362 passa a pinar o texto novo. Qualquer outro teste que mude de
+estado e resultado, nao ajuste.

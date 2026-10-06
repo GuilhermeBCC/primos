@@ -1,46 +1,35 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-06T02:30:36.311Z",
-  "token": "015ea3d5-d6ee-408e-ab23-bdda5286f6ab",
+  "servida_em": "2026-10-06T06:55:07.066Z",
+  "token": "bd97c381-58c0-4698-b654-2ca13364eb56",
   "ordem": {
-    "tarefa": "T-157",
+    "tarefa": "T-153",
     "lab": null,
-    "titulo": "decompor ou reescopar T-157, bloqueada por OP-739 (aceita)",
+    "titulo": "decompor ou reescopar T-153, bloqueada por OP-741 (aceita)",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-157",
+    "pasta": "research/tarefas/T-153",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "oportunidade": "OP-739",
+    "oportunidade": "OP-741",
     "estado_da_oportunidade": "aceita",
     "bloqueio_caiu": false,
     "causas_anteriores_abertas": [],
     "causas_anteriores_vivas": [],
-    "pareceres_bloqueantes": [
-      "research/revisoes/RC-T-157-a-clausula-proposta-em-9-7-falha-o-proprio-teste-contra-o-pr.md"
-    ],
-    "pareceres_sem_critico_elegivel": [
-      "research/revisoes/RC-T-157-a-clausula-proposta-em-9-7-falha-o-proprio-teste-contra-o-pr.md"
-    ],
-    "atores_que_esgotaram_a_faixa_do_parecer": [
-      "agente-1",
-      "agente-3"
-    ],
-    "porque": "OP-739 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo ATENCAO, e isto nao esta no menu acima: research/revisoes/RC-T-157-a-clausula-proposta-em-9-7-falha-o-proprio-teste-contra-o-pr.md ja foi(ram) servido(s) a agente-1, agente-3 sem fechar, e o freio de Z-042 tirou o parecer da faixa 7 — a UNICA que o serve ao 'revisor-critico', que e o unico papel autorizado a fecha-lo. Enquanto T-157 ficar parada em 'bloqueada', nenhum critico volta a receber o parecer e ele nao pode ser fechado por ninguem. Mover T-157 para fora de 'bloqueada' zera a contagem da visita corrente e devolve o parecer ao alcance de um critico na rodada seguinte; se voce reescopar ou decompor, saiba que a contagem do freio — e nao so o merito — e parte do que essa decisao destrava.",
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-741 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-2"
   },
   "recusadas": [
     {
-      "id": "T-155",
+      "id": "T-157",
       "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
-      "id": "T-077",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-2 executou T-157 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
+      "id": "RC-T-155-r2",
+      "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
     },
     {
       "id": "T-178",

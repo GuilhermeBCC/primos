@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 842.
+Total: 843.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -43,6 +43,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-842 | `defeito` | aberta | — | T-219 (despertar sem reserva de agente-1/agente-4 e agente-3, arquiteto, 2026-10-06) | 2026-10-05 | [[research/oportunidades/OP-842-despertar-declara-escalada-por-esgotamento-em-t-219-para-age]] |
 | OP-843 | `defeito` | aberta | — | T-077 | 2026-10-05 | [[research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo]] |
 | OP-844 | `defeito` | aberta | — | T-157 (reescopo por agente-2, executor original, 2026-10-06; ressalva do proprio agente-2) | 2026-10-05 | [[research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-]] |
+| OP-845 | `defeito` | aberta | — | T-155 (revisao de merito da reentrega, RC-T-155-r2) | 2026-10-05 | [[research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir]] |
 
 ## Aceitas
 

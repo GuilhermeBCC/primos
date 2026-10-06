@@ -1,0 +1,1002 @@
+{
+  "gerado_por": "research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js",
+  "rotulo": "depois-do-conserto-variante-a-adotada",
+  "gerado_em": "2026-10-06T02:28:59.278Z",
+  "git_head": "f94518939caff13e9a98db6975f7e2f543d78cf9",
+  "corpus_e_vivo": "o repositorio muda entre corridas; os numeros valem para o git_head e o instante acima.",
+  "propriedade_md_sha256": "c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e",
+  "entidades_por_fase": {
+    "preparada": 261,
+    "validada": 374
+  },
+  "arquivos_lidos": 2732,
+  "chunks_brutos": 31308,
+  "copias_com_declaracao_byte_identica": true,
+  "por_copia": {
+    "research/tarefas/T-155/outbox/codigo/indexar-corpus.js": {
+      "arquivo_sha256_bytes_brutos": "1c8f7500812ac2d3e2acb81086891f9ce91ce6afc04a33dc1e5a9fc9728b407b",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "fontes-legadas/x.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": true
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "research/linhagens/x.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": true
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "research/linhagens/e3.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": true,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "8bab1225a856756cb01a07983b9a815ea3a183639b68a0044f5a5ce9e15da586",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 21751,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 253,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 0,
+        "decisoes_com_campo_sobrevivente": 7964,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.30525744218730033,
+        "grupos_com_mais_de_um_sobrevivente": 0,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [
+          {
+            "entidade": "CCL-ONDE-ESTA-O-PADRAO",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+            "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-100K-ZEROS",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          }
+        ],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 0,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 0,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "exemplos": []
+      }
+    },
+    "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js": {
+      "arquivo_sha256_bytes_brutos": "890f1ffaefd0342fb90e4b112182c0c91fceb1ee6a8abfe7d9ee3e519ee17bb4",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "fontes-legadas/x.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": true
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "research/linhagens/x.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": true
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "research/linhagens/e3.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": true,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "8bab1225a856756cb01a07983b9a815ea3a183639b68a0044f5a5ce9e15da586",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 21751,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 253,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 0,
+        "decisoes_com_campo_sobrevivente": 7964,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.30525744218730033,
+        "grupos_com_mais_de_um_sobrevivente": 0,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [
+          {
+            "entidade": "CCL-ONDE-ESTA-O-PADRAO",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+            "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-100K-ZEROS",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          }
+        ],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 0,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 0,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "exemplos": []
+      }
+    }
+  },
+  "exemplo_RC_T_155": "PSQ-PREPRINT-SCHOOF-M2"
+}

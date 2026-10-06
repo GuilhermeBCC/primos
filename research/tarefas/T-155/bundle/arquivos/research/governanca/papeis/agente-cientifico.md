@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -123,6 +123,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 

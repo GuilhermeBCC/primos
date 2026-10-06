@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-05
-// atualizado_em: 2026-09-15
+// atualizado_em: 2026-10-06
 "use strict";
 
 // Gerador de indice semantico sobre o CORPUS DE PRECEDENCIA, sucessor de escopo (nao de
@@ -157,11 +157,16 @@ function indicesPropriedade(ownership) {
 //      a mesma regra de `authoritativePath` em `montar-contexto.js`). Isso e o que fecha a
 //      divida: para entidade em fase `migrada`, o ponteiro que sobra e o de `research/`, nunca
 //      o de `fontes-legadas`.
-//   2. o que sobrar do grupo depois do passo 1 (duplicata sem par de propriedade reconhecido —
-//      por exemplo, um cabecalho boilerplate repetido por coincidencia, ou duas entidades
-//      cujo texto de chunk colidiu por acaso) e deduplicado GENERICAMENTE: so o primeiro
-//      elemento, na ordem de `listarArquivos()` (que e ordem alfabetica de caminho, portanto
-//      deterministica), sobrevive.
+//   2. se o grupo teve ao menos uma decisao do passo 1, o UNICO sobrevivente do digest e
+//      escolhido entre os lados autoritativos decididos: primeiro um lado tornado autoritativo
+//      por `origem_atual === "research"`, depois a ordem do grupo. Ate 2026-10-06 sobrevivia
+//      `restantes[0]`, que em grupo de 3+ membros podia ser um terceiro arquivo alheio a
+//      `propriedade.md` (RC-T-155, OP-738). Cada decisao grava em `sobrevivente` o arquivo
+//      que de fato fica: quando o mesmo texto e par de varias entidades com lados
+//      autoritativos distintos, `mantido !== sobrevivente` fica declarado na auditoria.
+//   3. grupo SEM decisao de fase (duplicata sem par de propriedade reconhecido) e deduplicado
+//      GENERICAMENTE: so o primeiro elemento, na ordem de `listarArquivos()` (que e ordem
+//      alfabetica de caminho, portanto deterministica), sobrevive.
 //
 // Nao muta os chunks recebidos; devolve uma lista nova mais o registro de decisoes, para que
 // a auditoria (`meta.dedup`) nomeie CADA remocao e o motivo, em vez de publicar so a contagem.
@@ -176,11 +181,14 @@ function deduplicarChunks(chunks, indices) {
   const porFase = [];
   let removidosGenericos = 0;
   let gruposComDuplicata = 0;
+  let gruposComMaisDeUmAutoritativo = 0;
   for (const [hash, grupo] of grupos) {
     if (grupo.length === 1) { mantidos.push(grupo[0]); continue; }
     gruposComDuplicata += 1;
     const porArquivo = new Map(grupo.map((chunk) => [chunk.arquivo, chunk]));
     const descartados = new Set();
+    const ladoResearch = new Map(); // chunk autoritativo -> true se a fase o tornou `research`
+    const decisoesDoGrupo = [];
     for (const [arquivo, chunk] of porArquivo) {
       if (descartados.has(chunk)) continue;
       const registro = indices.porLegado.get(arquivo);
@@ -190,16 +198,36 @@ function deduplicarChunks(chunks, indices) {
       const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
       const perdedor = ladoAutoritativo === chunk ? par : chunk;
       descartados.add(perdedor);
-      porFase.push({
+      ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
+      const decisao = {
         entidade: registro.entidade,
         fase: registro.fase,
         sha256_texto: hash,
         mantido: ladoAutoritativo.arquivo,
         removido: perdedor.arquivo,
-      });
+        sobrevivente: null,
+      };
+      porFase.push(decisao);
+      decisoesDoGrupo.push(decisao);
     }
+    // T-155 reentrega (RC-T-155, OP-738): um sobrevivente por digest, como antes, mas com
+    // decisao de fase no grupo ele e escolhido ENTRE os lados autoritativos decididos — nunca
+    // um terceiro membro alheio a `propriedade.md` (o defeito de `restantes[0]`). Ordem
+    // deterministica: primeiro um lado autoritativo por fase `research` (entidade migrada),
+    // para que o texto de uma entidade migrada nunca sobreviva em `fontes-legadas/`; depois a
+    // ordem do grupo (alfabetica de caminho, de `listarArquivos()`). Sem decisao de fase, o
+    // generico de antes: o primeiro na ordem do grupo.
     const restantes = grupo.filter((chunk) => !descartados.has(chunk));
-    mantidos.push(restantes[0]);
+    const candidatos = restantes.filter((chunk) => ladoResearch.has(chunk));
+    if (candidatos.length > 1) gruposComMaisDeUmAutoritativo += 1;
+    const sobrevivente = candidatos.length > 0
+      ? (candidatos.find((chunk) => ladoResearch.get(chunk)) || candidatos[0])
+      : restantes[0];
+    // A decisao registra o sobrevivente REAL do digest. Quando o mesmo texto e par de varias
+    // entidades com lados autoritativos distintos, so um deles sobrevive e as demais decisoes
+    // ficam com `mantido !== sobrevivente` declarado, nao escondido.
+    for (const decisao of decisoesDoGrupo) decisao.sobrevivente = sobrevivente.arquivo;
+    mantidos.push(sobrevivente);
     removidosGenericos += restantes.length - 1;
   }
   return {
@@ -207,6 +235,7 @@ function deduplicarChunks(chunks, indices) {
     chunksAntes: chunks.length,
     chunksDepois: mantidos.length,
     gruposComDuplicata,
+    gruposComMaisDeUmAutoritativo,
     porFase,
     removidosPorFase: porFase.length,
     removidosGenericos,
@@ -356,6 +385,7 @@ async function indexar({ limite = Infinity, prefixo = "corpus" } = {}) {
       grupos_com_duplicata: dedup.gruposComDuplicata,
       removidos_por_fase: dedup.removidosPorFase,
       removidos_genericos: dedup.removidosGenericos,
+      grupos_com_mais_de_um_autoritativo: dedup.gruposComMaisDeUmAutoritativo,
       decisoes_por_fase: dedup.porFase,
     },
     documentos: chunks.map((c) => ({

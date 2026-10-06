@@ -1,13 +1,13 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-06T01:49:46.683Z",
-  "token": "b6edef39-8032-4bbf-8743-d490eac002a0",
+  "servida_em": "2026-10-06T02:13:33.038Z",
+  "token": "4f6579ee-d49a-4799-bf8b-c3a107111932",
   "ordem": {
-    "tarefa": "T-077",
-    "titulo": "o que separa a familia A da familia B nao esta medido",
+    "tarefa": "T-155",
+    "titulo": "deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-077",
+    "pasta": "research/tarefas/T-155",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
     "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
@@ -85,12 +85,18 @@
         "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 1,
+      "de": 13,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
+    }
   },
   "recusadas": [
     {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+      "id": "T-077",
+      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
     },
     {
       "id": "RC-T-157",

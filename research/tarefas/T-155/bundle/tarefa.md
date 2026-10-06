@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se, depois da deduplicacao, o numero de chunks nao cair pelo menos 30% ao reincluir `research/linhagens`, ou se alguma entidade em fase `migrada` continuar apontando para `fontes-legadas`.
 criado_em: 2026-09-05T03:58:38.124Z
-atualizado_em: 2026-09-15T15:28:16.552Z
+atualizado_em: 2026-10-06T02:13:33.010Z
 ---
 
 # T-155 — deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`

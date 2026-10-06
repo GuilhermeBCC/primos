@@ -1,10 +1,10 @@
 ---
-id: bundle:5a7eb4e2-5c03-4c8e-b71e-1b2adba9d113:contexto
+id: bundle:c2fbfaf5-01e4-40fb-aa14-01dafaa6721b:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:5a7eb4e2-5c03-4c8e-b71e-1b2adba9d113
+bundle_id: bundle:c2fbfaf5-01e4-40fb-aa14-01dafaa6721b
 ---
 
 # Contexto — T-155
@@ -1649,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -1768,6 +1768,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -2246,7 +2253,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2429,6 +2436,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -3787,7 +3795,9 @@ a carga de prova para fora do controle de versao.
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -4485,7 +4495,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -4571,6 +4581,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5292,7 +5338,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -5380,7 +5426,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -5388,6 +5435,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -6247,7 +6302,7 @@ module.exports = { buscar, criarChunks, fundirRankings, idsEm, indexar, listarAr
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-23
 "use strict";
 
 const crypto = require("node:crypto");
@@ -6374,8 +6429,14 @@ function validateOwnership(manifest, projectRoot, options = {}) {
     } else if (record.fase !== "legado") {
       issues.push(`${prefix}: destino obrigatorio para fase ${record.fase}`);
     }
-    if (Boolean(record.origem_legada) !== Boolean(record.hash_legado)) {
-      issues.push(`${prefix}: origem_legada e hash_legado devem ser declarados juntos`);
+    // T-186 (RES-T-136 secao 2.2): ate aqui so havia paridade — uma linha podia largar as
+    // duas colunas juntas, em qualquer fase, e a proveniencia deixava de ser conferida sem
+    // mudar norma nenhuma, so editando o ledger. Agora as duas sao obrigatorias em toda fase.
+    // Quem um dia quiser trocar a conferencia (corpo da linhagem, objeto do git) troca AQUI
+    // antes de largar a coluna, e nao depois.
+    const faltando = ["origem_legada", "hash_legado"].filter((campo) => !record[campo]);
+    if (faltando.length) {
+      issues.push(`${prefix}: ${faltando.join(" e ")} ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase ${record.fase})`);
     }
     if (record.origem_legada && record.hash_legado) {
       try {
@@ -6409,6 +6470,21 @@ module.exports = {
   sha256File,
   validateOwnership,
 };
+
+// T-186: bloco exigido pelo portao da outbox (`require.main`). Nao muda nada para quem importa
+// o modulo. Uso: node propriedade-corrigido.js <propriedade.md> <raiz do projeto>
+if (require.main === module) {
+  const [manifesto, raiz] = process.argv.slice(2);
+  if (!manifesto || !raiz) { console.error("uso: <propriedade.md> <raiz do projeto>"); process.exit(2); }
+  const warnings = [];
+  try {
+    const m = validateOwnership(parseOwnershipFile(manifesto), raiz, { warnings });
+    console.log(JSON.stringify({ ok: true, linhas: m.records.length, warnings }, null, 2));
+  } catch (error) {
+    console.log(JSON.stringify({ ok: false, issues: error.issues || [error.message], warnings }, null, 2));
+    process.exit(1);
+  }
+}
 
 ## research/tarefas/T-151/outbox/codigo/censo-de-duplicacao.js
 
@@ -7498,3 +7574,1517 @@ atualizado_em: 2026-09-05T14:40:06.724Z
 ## Instrucoes
 
 Oportunidade de origem: research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio.md (OP-602). Por que vale: **Isto nao e hipotetico: falhou hoje, duas vezes, e as duas custaram trabalho.** Custo estimado pela oportunidade: **Medido, e a resposta obvia — "e so mudar a lista de diretorios" — nao passa.** Projecao a NAO promover claim, nao classificar e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18): a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: A tarefa derivada **falha** se:  1. depois de indexado o corpus de precedencia, uma consulta semantica pela afirmacao de `OP-591`    (*"picos da FFT do erro do crivo squarefree em metade dos zeros de Riemann"*, formulada **sem**    citar `C-090`, `gamma/2` nem o nome do arquivo) **nao** trouxer `C-090` nem    `paper_spectralsquarefree.tex` entre os 10 primeiros resultados. Este e o caso que motivou o    item, e se o conserto nao o resolve, nao serve; 2. a remedicao de vazao em maquina quiescente indicar que indexar os 2.333 arquivos passa de    **24 h** — nesse caso o escopo escolhido esta errado e a tarefa deve parar e reescopar em vez    de rodar; 3. o indice resultante passar de **1 GB**, ou a latencia de uma consulta passar de **10 s** em    maquina quiescente — a ferramenta fica pior de usar que o `rg` e ninguem vai usa-la, que e o    mesmo estado de hoje com custo a mais. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+
+## research/revisoes/RC-T-155-deduplicarchunks-descarta-o-sobrevivente-escolhido-por-fase-.md
+
+---
+id: RC-T-155
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-155
+ator: agente-3
+severidade: bloqueante
+estado: aberta
+origem: revisao de merito, faixa em_revisao
+criado_em: 2026-09-15T12:56:13-03:00
+atualizado_em: 2026-09-15T12:56:13-03:00
+---
+
+# RC-T-155 — deduplicarChunks descarta o sobrevivente escolhido por fase quando um terceiro duplicata coincidente existe no grupo
+
+## Contrato e execução
+
+T-155 promete (`tarefa.md`, criterio de morte): "falha se, depois da deduplicação, o número de
+chunks não cair pelo menos 30% ao reincluir `research/linhagens`, ou se alguma entidade em fase
+`migrada` continuar apontando para `fontes-legadas`." `resultado.md` declara os dois critérios
+`passou`, o segundo "por vacuidade" (zero entidades em fase `migrada` hoje).
+
+O que o artefato de fato garante é menos do que o texto da seção 4 afirma. `resultado.md`
+diz, sobre o critério 2: "isso não invalida a implementação — a lógica é simétrica em
+`origem_atual`, e o teste de código cobre os dois ramos". Medido diretamente contra
+`deduplicarChunks` (a mesma função, importada de `outbox/codigo/medir-dedup-t155.js`, rodada
+nesta revisão sem alteração): a lógica de escolha por fase está correta isoladamente, mas o
+passo seguinte do mesmo algoritmo — o dedup genérico que decide o sobrevivente quando restam
+mais de um chunk no grupo — **ignora a decisão de fase já tomada** sempre que um terceiro
+chunk coincidente (sem relação com `propriedade.md`) compartilha o mesmo grupo. A lacuna entre
+o prometido ("nenhuma entidade migrada aponta para legado") e o que o código de fato faz
+("o sobrevivente é sempre `restantes[0]`, mesmo quando uma decisão de fase já escolheu outro
+chunk") é o achado abaixo.
+
+## Achados
+
+### 1 — bloqueante: o dedup genérico sobrescreve a decisão de fase em grupos com 3+ membros, e isso já acontece 279 vezes no corpus atual
+
+Em `indexar-corpus.js` e na cópia idêntica `outbox/codigo/medir-dedup-t155.js`,
+`deduplicarChunks` (ambos arquivos, mesma lógica):
+
+```js
+const restantes = grupo.filter((chunk) => !descartados.has(chunk));
+mantidos.push(restantes[0]);
+removidosGenericos += restantes.length - 1;
+```
+
+Isto é executado incondicionalmente após o laço que decide `ladoAutoritativo` por fase. Quando
+um grupo de duplicatas tem **exatamente 2 membros** (o par `origem_legada`/`destino` de uma
+entidade), `restantes` fica com 1 elemento após a decisão de fase e `restantes[0]` É o
+sobrevivente escolhido — correto. Mas quando o grupo tem **3 ou mais membros** — porque um
+terceiro arquivo, sem nenhuma relação com a entidade de `propriedade.md`, coincide byte a byte
+com o mesmo texto (por exemplo, uma cópia adicional em `artigos/_outros-do-legado/`) —
+`restantes` continua com mais de 1 elemento depois de descartar só o perdedor do par, e o
+código empurra `restantes[0]` **na ordem em que os arquivos foram varridos** (alfabética),
+não o `ladoAutoritativo` que a própria função acabou de calcular. O `mantido` gravado em
+`meta.dedup.decisoes_por_fase` passa a descrever um arquivo que **não é** o que de fato entra
+no índice.
+
+**Medido, não hipotético.** Reexecutei `deduplicarChunks` com os mesmos dados reais que
+`medir-dedup-t155.js` usa (`indicesPropriedade` sobre `propriedade.md` vigente,
+`listarArquivosDe`/`coletarChunks` sobre o corpus vivo), instrumentando cada grupo para
+comparar `ladoAutoritativo.arquivo` (o que a decisão de fase registra como `mantido`) contra
+`restantes[0]` (o que de fato sobrevive). Confirmação cruzada: os totais da minha reexecução
+(`chunksAntes: 29597, chunksDepois: 20028, gruposComDuplicata: 7553, removidosPorFase: 7964`)
+batem com os publicados em `outbox/tabelas/medir-dedup-t155.json` (29.581/20.014/7.553/7.964;
+a pequena diferença de ~16 chunks é o próprio corpus vivo mudando entre as duas corridas, o
+que o JSON já avisa em `corpus_e_vivo`).
+
+Resultado da instrumentação: **279 dos 7.553 grupos com duplicata** (3,7%) têm decisão de fase
+E mais de um membro restante depois dela — a condição exata que aciona o defeito. Nesses 279
+grupos, **583 decisões de fase individuais** têm `mantido` divergindo do sobrevivente real.
+
+Exemplo concreto e verificável, entidade `PSQ-PREPRINT-SCHOOF-M2`
+(`research/migracao/propriedade.md:233`, fase `validada`, `origem_atual: obsidian`):
+
+- grupo de 3 chunks com o mesmo `sha256(texto)`:
+  `artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md`,
+  `fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md` (origem_legada),
+  `research/linhagens/psq/PSQ-preprint-schoof-m2.md` (destino);
+- a decisão de fase corretamente escolhe manter o lado `fontes-legadas` (fase `validada`,
+  `origem_atual = obsidian`, então o legado é o autoritativo) e descarta
+  `research/linhagens/...`;
+- mas `restantes` ainda tem 2 membros (`artigos/...` e `fontes-legadas/...`), e como
+  `artigos/...` vem primeiro em ordem alfabética, é ELE que sobra em `mantidos` — não
+  `fontes-legadas/...`, que é o que `decisoes_por_fase` registra como `mantido`.
+
+O efeito não é "ficou com o lado errado da fase" — é pior: o índice final não contém **nenhum
+dos dois lados da entidade** (nem legado, nem destino), e sim um terceiro arquivo alheio a
+`propriedade.md` que por coincidência tem o mesmo texto. A tabela de auditoria que
+`resultado.md` seção 3 promete ("a decomposição, para que a promoção futura para `migrada` de
+qualquer entidade seja auditável sem reler código") mente sobre qual arquivo está de fato
+indexado, para 583 decisões já hoje.
+
+**Isto contradiz diretamente a seção 4 do `resultado.md`** ("isso não invalida a implementação
+— a lógica é simétrica... o teste de código cobre os dois ramos"): os dois ramos da regra de
+fase estão corretos isoladamente, mas a interação com o passo genérico não foi coberta, e falha
+de forma mensurável no corpus real, hoje, independente de qualquer entidade estar em fase
+`migrada`.
+
+**Consequência para o critério de morte 2, que é o motivo de existir desta tarefa.** O
+critério não passou "por vacuidade" pura — ele passou porque nenhuma das 583 decisões afetadas
+envolve hoje uma entidade `migrada` (todas as observadas nos exemplos são `validada`, e o
+universo hoje é 261 `preparada` + 374 `validada` + 0 `migrada`). Mas a condição que aciona o
+defeito (grupo com 3+ membros e decisão de fase) já ocorre 279 vezes na fase atual do
+repositório. Nada no código muda esse padrão quando uma dessas entidades específicas mudar
+para `migrada` — e se uma delas fizer parte de um dos 279 grupos, o critério de morte 2 será
+violado (o índice não vai apontar nem para `research/`, que é o que o critério exige, nem
+necessariamente para `fontes-legadas`, mas para o terceiro arquivo coincidente) sem que
+nenhuma medição feita nesta entrega tivesse como prever isso.
+
+**Menor conserto:** depois do laço de decisão por fase, se `decisoesDoGrupo.length > 0`,
+escolher o sobrevivente entre os `ladoAutoritativo` decididos (por exemplo, o de menor
+`arquivo` para manter determinismo) em vez de `restantes[0]` incondicional; só cair no
+`restantes[0]` puro quando o grupo não teve nenhuma decisão de fase. Isto não muda a contagem
+de `chunksDepois` (ainda sobra 1 por grupo) nem a métrica do critério 1 — só corrige qual
+arquivo é esse 1, e torna `meta.dedup.decisoes_por_fase` verdadeiro de novo.
+
+## Explicação rival
+
+A explicação mais barata para o mesmo resultado numérico (32,3% de redução, criterio 1
+`passou`) seria "o dedup está certo, só a decisão de QUAL sobrevive dentro de um grupo é
+arbitrária e sem consequência". Não é o caso: a contagem agregada (quantos chunks sobrevivem)
+é insensível a qual chunk específico sobrevive dentro do grupo, então o critério 1 (redução
+≥30%) de fato não é afetado por este achado — é só o critério 2 e a auditabilidade declarada
+que dependem de QUAL sobrevive, e é exatamente aí que a medição em si (números corretos) e a
+interpretação (o índice resolve corretamente o ponteiro por fase) se separam. Descartei esta
+explicação rival porque ela só cobre o critério 1; o critério 2 e a alegação de auditabilidade
+da seção 3 dependem precisamente do detalhe que ela varre para debaixo do tapete.
+
+## O que não caiu
+
+- **O critério de morte 1 (redução ≥30%) sobrevive.** A contagem agregada não depende de qual
+  chunk específico sobrevive dentro de um grupo, só de quantos sobrevivem — o achado acima não
+  muda o número.
+- **A decisão de decompor a redução em "atribuível a linhagens" (30,2%) vs. bruta (32,3%)** é
+  honesta e não é afetada pelo achado — é uma partição por grupo tocar ou não
+  `research/linhagens`, ortogonal a qual chunk sobrevive dentro do grupo.
+- **A regra de qual lado é autoritativo por fase** (`origem_atual === "research" ? destino :
+  origem_legada`) está correta e simétrica, como a seção 4 afirma — o defeito não está nesse
+  cálculo, está no que acontece DEPOIS dele quando o grupo tem mais de 2 membros.
+- **A entrega já registrou honestamente a vacuidade do critério 2** (nenhuma entidade migrada
+  para testar) em vez de silenciá-la — a seção 4 do próprio `resultado.md` é o que tornou esta
+  revisão possível de mirar exatamente no ponto certo.
+- **A exclusão de `research/linhagens` e `fontes-legadas` do bundle congelado** (pergunta 10)
+  é justificada: ambos são lidos ao vivo pela própria medição, então a exclusão do bundle não
+  esconde nada que mudaria a conclusão — o defeito encontrado aqui foi medido contra o corpus
+  vivo, não contra uma cópia congelada que poderia estar desatualizada.
+
+## Oportunidades
+
+Nenhuma oportunidade nova além das duas já confirmadas nesta rodada (`OP-736`, encaminhada a
+partir de `outbox/propostas.md` proposta 1, e `OP-737`, proposta 2) — este achado já está
+registrado como parecer bloqueante, não como oportunidade, porque ele impede a promoção como
+escrita, e não é um risco futuro.
+
+## research/oportunidades/OP-738-deduplicarchunks-t-155-descarta-o-sobrevivente-escolhido-por.md
+
+---
+id: OP-738
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: nao-classificada
+estado: aceita
+origem: T-155, RC-T-155
+criado_em: 2026-09-15
+atualizado_em: 2026-09-23
+---
+
+# OP-738 — deduplicarChunks (T-155) descarta o sobrevivente escolhido por fase quando um terceiro duplicata coincidente aparece no mesmo grupo: 279 grupos e 583 decisoes ja divergem no corpus atual
+
+## Oportunidade
+
+Consertar `deduplicarChunks` (em `research/ferramentas/indexar-corpus.js`, promovido de
+`outbox/codigo/indexar-corpus.js` de T-155) para que, quando um grupo de duplicatas tiver uma
+ou mais decisões de fase, o sobrevivente escolhido seja um dos `ladoAutoritativo` decididos —
+nunca `restantes[0]` por ordem alfabética de varredura, que hoje ignora a decisão sempre que o
+grupo tem 3 ou mais membros.
+
+## Por que vale
+
+Medido em `RC-T-155`: reexecutando `deduplicarChunks` com os mesmos dados reais de
+`medir-dedup-t155.js`, **279 dos 7.553 grupos com duplicata** (3,7%) têm decisão de fase e mais
+de um membro restante depois dela — a condição que aciona o defeito. Nesses grupos, **583
+decisões de fase** têm o `mantido` declarado em `meta.dedup.decisoes_por_fase` divergindo do
+que de fato sobrevive no índice: o sobrevivente real vira um terceiro arquivo, sem relação com
+`propriedade.md`, que por coincidência compartilha o mesmo texto. Exemplo verificável: entidade
+`PSQ-PREPRINT-SCHOOF-M2` (`research/migracao/propriedade.md:233`, fase `validada`) — decisão de
+fase escolhe manter `fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md`,
+mas o sobrevivente real é `artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md`
+— nem o legado, nem o destino.
+
+Sem o conserto: quando a primeira entidade em fase `migrada` cair em um destes padrões (ou em
+um novo grupo com a mesma forma), o critério de morte 2 de T-155 — "nenhuma entidade migrada
+aponta para `fontes-legadas`" — pode ser violado de um jeito que nenhuma medição feita em
+T-155 detectaria, porque a medição de T-155 rodou inteira sobre entidades `preparada`/
+`validada`, onde o defeito já existe mas passa despercebido (o critério só testa contra
+`fase === "migrada"`). Além disso, a tabela de auditoria (`meta.dedup.decisoes_por_fase`) já
+está incorreta hoje para 583 decisões, quebrando a promessa de `resultado.md` seção 3 de que
+"a promoção futura para `migrada` de qualquer entidade seja auditável sem reler código".
+
+## Custo estimado
+
+Baixo. O conserto é local a `deduplicarChunks`: depois do laço que popula `descartados` e monta
+`porFase` para o grupo, se `porFase` (do grupo) não estiver vazio, escolher o sobrevivente entre
+os `ladoAutoritativo` decididos (por exemplo, ordenando por `arquivo` para manter
+determinismo) em vez de `restantes[0]` incondicional; cair em `restantes[0]` só quando o grupo
+não teve nenhuma decisão de fase. Não muda a contagem de `chunksDepois` nem o critério de
+morte 1 (redução ≥30%) — só corrige qual arquivo específico sobrevive. Precisa ser replicado
+nas duas cópias da função (`research/ferramentas/indexar-corpus.js` uma vez promovido, e
+qualquer cópia futura tipo `medir-dedup-t155.js`), o que já é o padrão declarado em
+`resultado.md` seção 3 para manter as duas em sincronia.
+
+## Critério de morte
+
+Falha se, depois do conserto, reexecutar a mesma instrumentação (comparar `ladoAutoritativo`
+de cada decisão de fase contra o sobrevivente real de `mantidos`) ainda encontrar qualquer
+grupo com decisão de fase cujo `mantido` declarado não seja o sobrevivente real.
+
+## Busca de duplicata
+
+Buscado por `T-155`, `deduplicarChunks`, `indexar-corpus` e `dedup` em
+`research/oportunidades/*.md`: nenhuma oportunidade aberta cobre este mecanismo — T-155 é a
+tarefa que introduziu `deduplicarChunks`, então não havia como o defeito ter sido registrado
+antes desta revisão. `OP-736` e `OP-737` (confirmadas na mesma rodada desta revisão) tratam de
+achados diferentes e não-sobrepostos: `OP-736` é sobre o critério de morte 2 nunca ter sido
+exercitado contra caso real (vacuidade), e `OP-737` é sobre 622 chunks de duplicata
+pré-existente sem relação com `research/linhagens`. Nenhuma das duas cobre a interação entre a
+decisão de fase e o dedup genérico que este achado mede.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O defeito está no código da entrega de `T-155` (`outbox/codigo/indexar-corpus.js`); `grep -n deduplicar research/ferramentas/*.js` mostra que ele **não** foi promovido para `research/ferramentas/`, e `T-155` está `bloqueada` por esta OP (evento 000009). O conserto é a reentrega de `T-155` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter). Uma tarefa separada duplicaria `T-155`.
+
+Seis perguntas: (1) critério vivo — lendo `RC-T-155` e esta OP, a divergência foi medida por `T-155/outbox/codigo/medir-dedup-t155.js`, que não reexecutei; (2) morte presente e observável; (3) artefato existe; (4) sem duplicata (`OP-737` trata dos 622 chunks pré-existentes, outro defeito); (5) conserto nomeado na §Custo; (6) cabe num ciclo.
+
+`aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). Então o `diretor` pode reescopar `T-155`. Quem concluir a reentrega encerra esta OP.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-736-criterio-de-morte-2-de-t-155-nenhuma-entidade-migrada-aponta.md
+
+---
+id: OP-736
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: pesquisa
+classe_defeito: passivo-cientifico
+estado: recusada
+origem: T-155
+criado_em: 2026-09-15
+atualizado_em: 2026-09-23
+---
+
+# OP-736 — criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real
+
+## Oportunidade
+
+Quando a primeira entidade de `research/migracao/propriedade.md` alcançar a fase `migrada`,
+reexecutar `medir-dedup-t155.js` (ou o censo do indexador de `outbox/codigo/indexar-corpus.js`,
+promovido) contra esse caso real e conferir que a decisão de dedup para aquela entidade
+específica manteve o ponteiro do lado `research/`.
+
+## Por que vale
+
+`propriedade.md` tem zero entidades em fase `migrada` neste `git_head` (261 `preparada`, 374
+`validada`). O critério de morte 2 de T-155 — "nenhuma entidade em fase `migrada` continua
+apontando para `fontes-legadas`" — nunca foi exercitado contra um par onde a escolha de lado
+muda o resultado: só contra `preparada`/`validada`, onde o lado legado já é o autoritativo e
+a escolha é vácua. Sem esta medição, o critério de morte continua sendo uma afirmação sobre o
+código (a lógica de `indexar-corpus.js` escolhe `research/` quando `origem_atual = research`),
+não uma observação do comportamento migrado. Não fazer deixa a T-155 com um critério de morte
+que nunca reprovou nada porque nunca teve como.
+
+## Custo estimado
+
+Baixo — não é pesquisa nova, é reexecução instrumentada de uma medição que já existe
+(`medir-dedup-t155.js`) no primeiro caso real disponível, no momento em que ele existir. O
+custo real é o de esperar a primeira migração, não o da medição em si.
+
+## Critério de morte
+
+Falha se, quando a primeira entidade migrar, a medição mostrar que o índice devolveu o
+ponteiro para `fontes-legadas` para aquela entidade específica, apesar da fase declarada
+`migrada` em `propriedade.md`.
+
+## Busca de duplicata
+
+Buscado por `T-155`, `fase migrada`, `entidade migrada` e `migrada.*legado` em
+`research/oportunidades/*.md`: nenhuma oportunidade aberta cobre este par específico
+(criterio de morte 2 de T-155 sem entidade migrada para testá-lo). Achados próximos mas
+distintos: `OP-531` (promoção a `migrada` sem degrau no fluxo) e `OP-417` (fase
+`legado-projetado` transfere autoridade para `research/`) tratam do mecanismo de promoção de
+fase, não da lacuna de teste do critério de morte de T-155.
+
+## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: a condição de disparo não existe.** A OP só tem objeto quando a primeira entidade de `propriedade.md` chegar à fase `migrada`, e hoje nenhuma chegou: `AGENTS.md` §4 registra as 630 entre `legado`, `preparada` e `validada`, e `OP-709` mede 0 `migrada`. Além disso `T-155` está `bloqueada` e o índice que ela mede não foi promovido. Reabrir no dia da primeira migração.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-737-622-chunks-do-corpus-indexado-hoje-sao-duplicata-pre-existen.md
+
+---
+id: OP-737
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: recusada
+origem: T-155
+criado_em: 2026-09-15
+atualizado_em: 2026-09-23
+---
+
+# OP-737 — 622 chunks do corpus indexado hoje sao duplicata pre-existente sem relacao com research/linhagens
+
+## Oportunidade
+
+Rodar um censo dedicado (nos moldes de `censo-de-duplicacao.js`, filtrando só grupos de
+duplicata que NÃO tocam `research/linhagens`) sobre os 622 chunks identificados por
+`medir-dedup-t155.js`, para dizer de onde vêm — boilerplate repetido entre documentos de
+`fontes-legadas`, seções repetidas de norma, ou outra causa — e se é ruído pequeno ou um
+padrão que vale consertar na fonte.
+
+## Por que vale
+
+`medir-dedup-t155.js` (T-155) mediu que, dos 1.603 chunks removidos pelo dedup genérico (sem
+par de propriedade), 622 vêm de grupos de duplicata que não tocam `research/linhagens`
+nenhuma — ou seja, já existiam como duplicata exata dentro do corpus hoje indexado (fora de
+linhagens), antes desta tarefa. `outbox/codigo/indexar-corpus.js` (T-155) os remove como
+efeito colateral do dedup global, mas ninguém investigou a origem: se é boilerplate
+repetido entre fontes ou um padrão sistemático, vale consertar na fonte em vez de depender do
+dedup do indexador para escondê-lo a cada reindexação.
+
+## Custo estimado
+
+Baixo-médio — um censo filtrado sobre um conjunto já isolado (622 de 1.603 chunks), reusando
+a lógica de `censo-de-duplicacao.js` com um filtro a mais. Não exige nova infraestrutura de
+medição, só uma passada dedicada sobre um subconjunto já conhecido.
+
+## Critério de morte
+
+Falha se o censo não conseguir atribuir origem (fonte e mecanismo de duplicação) para pelo
+menos a maioria dos 622 chunks, ou se a origem identificada não permitir decidir entre "ruído
+pequeno, sem ação" e "padrão sistemático, vale consertar na fonte".
+
+## Busca de duplicata
+
+Buscado por `T-155` em `research/oportunidades/*.md`: nenhuma oportunidade aberta referencia
+esta tarefa. Busca por chunks/duplicata pré-existente fora de `research/linhagens` não
+encontrou achado prévio equivalente — o fato só apareceu com a medição de `medir-dedup-t155.js`
+nesta tarefa.
+
+## Decisão
+
+**Recusada pelo planejador em 2026-09-23 por `planejador-g1`.** O dono pode reverter.
+
+**Motivo: censo sem consumidor.** Os 622 chunks duplicados pré-existentes estão no índice RAG, e nenhum portão nem tarefa viva do fluxo depende desse índice (mesma razão da recusa de `OP-608` nesta rodada). A morte mede se o censo consegue atribuir origem, não se a duplicação causa dano. O defeito de `deduplicarChunks` que afeta `T-155` é `OP-738` (`aceita`). Reabrir se um consumidor passar a depender do índice.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-155/eventos/000010-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-06T02:12:43.938Z
+atualizado_em: 2026-10-06T02:12:43.938Z
+id: 772f0776-fb01-4054-ba0b-2f1f3f16b082
+evento_id: 772f0776-fb01-4054-ba0b-2f1f3f16b082
+tarefa_id: T-155
+sequencia: 10
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-06T02:12:43.938Z
+hash_anterior: 35eeeb775f3b5407f2f148bbfde792bd6b27024123c8b6d8156c3878889b9c4f
+hash: d630dd121f43c6657d3b346f424dbc16e81aa85e223fc55fc4fed2aa2b872f1a
+estado_anterior: bloqueada
+estado_destino: contexto_pendente
+motivo: diretor (agente-1) reescopa pela reentrega, conforme a triagem de OP-738 (aceita por planejador-g1: 'conserto e a reentrega de T-155 apos reescopo pelo diretor, sem tarefa nova'). Conferido por comando: (1) a causa esta NA ENTREGA, nao fora: grep -n 'restantes\[0\]' research/tarefas/T-155/outbox/codigo/indexar-corpus.js -> linha 202 'mantidos.push(restantes[0])' incondicional apos o laco de decisao por fase, e a copia em outbox/codigo/medir-dedup-t155.js replica a funcao (linha 120); (2) a premissa vive: grep -n linhagens research/ferramentas/indexar-corpus.js -> linha 102 mostra research/linhagens ainda excluido do indice vivo, e git log -- research/ferramentas/indexar-corpus.js mostra so 9def70ba (T-154), sem dedup promovido; (3) nenhuma tarefa depende de OP-738 (grep -l OP-738 research/tarefas/*/tarefa.md: so T-155). O QUE A REMONTAGEM PRECISA: o bundle anterior, mais RC-T-155 (o parecer bloqueante, com a instrumentacao de 279 grupos/583 decisoes) e OP-738 (criterio de morte do conserto). O QUE A ENTREGA PRECISA: em deduplicarChunks, nas DUAS copias, quando o grupo tiver decisao de fase o sobrevivente deve ser um dos ladoAutoritativo decididos (deterministico), caindo em restantes[0] so sem decisao de fase; reexecutar a instrumentacao do parecer e reportar zero grupos com mantido declarado divergente do sobrevivente real (criterio de OP-738), alem dos dois criterios de morte originais; corrigir a secao 4 de resultado.md que afirmava a cobertura dos dois ramos. RC-T-155 continua aberta: fecha-la e ato de revisor-critico distinto do executor, por resolver, depois do conserto.
+ator: agente-1
+---
+
+# Evento 000010 — tarefa.transicao
+
+## Motivo
+
+diretor (agente-1) reescopa pela reentrega, conforme a triagem de OP-738 (aceita por planejador-g1: 'conserto e a reentrega de T-155 apos reescopo pelo diretor, sem tarefa nova'). Conferido por comando: (1) a causa esta NA ENTREGA, nao fora: grep -n 'restantes\[0\]' research/tarefas/T-155/outbox/codigo/indexar-corpus.js -> linha 202 'mantidos.push(restantes[0])' incondicional apos o laco de decisao por fase, e a copia em outbox/codigo/medir-dedup-t155.js replica a funcao (linha 120); (2) a premissa vive: grep -n linhagens research/ferramentas/indexar-corpus.js -> linha 102 mostra research/linhagens ainda excluido do indice vivo, e git log -- research/ferramentas/indexar-corpus.js mostra so 9def70ba (T-154), sem dedup promovido; (3) nenhuma tarefa depende de OP-738 (grep -l OP-738 research/tarefas/*/tarefa.md: so T-155). O QUE A REMONTAGEM PRECISA: o bundle anterior, mais RC-T-155 (o parecer bloqueante, com a instrumentacao de 279 grupos/583 decisoes) e OP-738 (criterio de morte do conserto). O QUE A ENTREGA PRECISA: em deduplicarChunks, nas DUAS copias, quando o grupo tiver decisao de fase o sobrevivente deve ser um dos ladoAutoritativo decididos (deterministico), caindo em restantes[0] so sem decisao de fase; reexecutar a instrumentacao do parecer e reportar zero grupos com mantido declarado divergente do sobrevivente real (criterio de OP-738), alem dos dois criterios de morte originais; corrigir a secao 4 de resultado.md que afirmava a cobertura dos dois ramos. RC-T-155 continua aberta: fecha-la e ato de revisor-critico distinto do executor, por resolver, depois do conserto.
+
+## research/tarefas/T-155/outbox/resultado.md
+
+---
+id: T-155:resultado
+tipo_documento: operacao.resultado
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-155
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
+---
+
+# T-155 — deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`
+
+## 0. Classificacao
+
+**Estado de execucao: `passou`.** Rigor alcancado: **R1** (medicao determinista sobre corpus
+real, sem rede, com gerador publicado e reproduzivel pelo `git_head` declarado; nao ha
+variacao estatistica a reportar — o algoritmo e deterministico e o corpus e uma unica
+realizacao viva, nao uma amostra).
+
+`passou` significa **apenas** que a execucao satisfez os dois criterios pre-registrados. Nao
+e claim cientifico, nao e hipotese confirmada, e nao promove nada — quem julga merito e o
+`revisor-critico`.
+
+## 1. Por que o portao de precedencia (papel §0.2) nao se aplica
+
+Esta tarefa e `classe: plataforma`, igual a T-151. O objeto e a cobertura de um indice de
+busca desta maquina, nao um claim matematico. Nao ha constante, termo tecnico do acervo ou
+enunciado a reivindicar como inedito — a tarefa conserta um defeito de engenharia (duplicata
+de ponteiro) que a propria T-151 ja mediu e declarou como divida. O portao nao teria o que
+buscar.
+
+## 2. Hipotese, predicao e criterios (pre-registrados na tarefa, T-155/tarefa.md)
+
+- **Hipotese:** se o indice deduplicar chunks por `sha256` do texto e, entre duplicatas que
+  correspondem aos dois lados (`origem_legada`/`destino`) de uma mesma entidade de
+  `propriedade.md`, escolher o lado que a fase declara autoritativo, entao `research/linhagens`
+  pode ser reincluido no indice sem repetir o custo de embedding da duplicata exata, e nenhuma
+  entidade em fase `migrada` fica apontada para o lado legado — porque, mecanicamente, o lado
+  legado so sobrevive quando NAO existe o par autoritativo no mesmo grupo de duplicatas.
+- **Predicao:** ao rodar o dedup sobre o corpus atual mais `research/linhagens`, o numero de
+  chunks cai pelo menos 30% em relacao a soma ingenua (corpus atual + linhagens sem dedup), e
+  nenhuma decisao de dedup mantem o lado `fontes-legadas` para uma entidade `migrada`.
+- **Criterio de sucesso:** as duas condicoes acima medidas como verdadeiras.
+- **Criterio de morte (da propria `tarefa.md`):** falha se a reducao for menor que 30% OU se
+  alguma entidade `migrada` continuar apontando para `fontes-legadas` depois do dedup.
+- **Rigor pretendido:** R1 (medicao unica, deterministica, sem amostragem).
+
+## 3. O que foi feito
+
+`outbox/codigo/indexar-corpus.js` e a versao corrigida de
+`research/ferramentas/indexar-corpus.js`, pronta para promocao pelo `revisor-integrador`.
+Tres mudancas, todas no mesmo arquivo:
+
+1. **`research/linhagens` volta a `DIRETORIOS`.** Estava fora desde T-151 exatamente por
+   causa da duplicata que este conserto resolve.
+2. **`deduplicarChunks(chunks, indices)`** — nova funcao. Agrupa todos os chunks do corpus por
+   `sha256(chunk.texto)`. Dentro de um grupo com mais de um membro:
+   - se dois membros do grupo sao, ao mesmo tempo, a `origem_legada` e o `destino` da MESMA
+     entidade de `propriedade.md`, mantem o lado que a fase declara autoritativo
+     (`origem_atual === "research" ? destino : origem_legada` — a mesma regra de
+     `authoritativePath` em `montar-contexto.js`) e descarta o outro. Cada decisao e nomeada em
+     `meta.dedup.decisoes_por_fase` (entidade, fase, os dois caminhos);
+   - o que sobra depois disso (duplicata sem par de propriedade reconhecido — boilerplate
+     repetido por coincidencia, texto curto colidindo entre entidades diferentes) e
+     deduplicado genericamente: so o primeiro elemento em ordem alfabetica de caminho
+     sobrevive. Contado a parte em `meta.dedup.removidos_genericos`, nunca somado em silencio
+     aos removidos por fase.
+3. **`indicesPropriedade(ownership)`** — mapeia `origem_legada` e `destino` para o registro de
+   `propriedade.md`, usado pelo passo acima. So considera entidades que declaram os dois
+   campos (as unicas que podem ter sido transcritas duas vezes).
+
+O `censo` (subcomando sem rede) e o `meta.dedup` do indice real passam a reportar a mesma
+decomposicao, para que a promocao futura para `migrada` de qualquer entidade seja auditavel
+sem reler codigo.
+
+`outbox/codigo/medir-dedup-t155.js` e o instrumento que gerou os numeros abaixo. Ele **nao
+importa** `outbox/codigo/indexar-corpus.js` por `require` — o arquivo corrigido resolve sua
+raiz do projeto por `path.resolve(__dirname, "..", "..")`, o que so funciona no destino final
+(`research/ferramentas/`), nao dentro de `outbox/codigo/`, quatro niveis mais fundo. Em vez
+disso, replica as mesmas constantes e as mesmas duas funcoes — do jeito que
+`censo-de-duplicacao.js` (T-151) ja replicava as regras de `indexar-corpus.js` pelo mesmo
+motivo. Uma comparacao byte a byte das duas copias de `deduplicarChunks`/`indicesPropriedade`
+confirma que divergem so em quebra de linha, nunca em logica (rodada nesta execucao, sem
+diferenca de token fora de espaco em branco).
+
+## 4. Medicao (comando: `node research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js`)
+
+Saida completa em `outbox/tabelas/medir-dedup-t155.json`, ancorada por
+`git_head: b04c980dd5441e96487630b172e3d549959d0d5f`. Nao toca rede (so `criarChunks` +
+`sha256` + leitura de `propriedade.md`), a mesma garantia de `censo-de-duplicacao.js`.
+
+| grandeza | valor |
+|---|--:|
+| arquivos no corpus atual (sem linhagens) | 1.974 |
+| arquivos em `research/linhagens` | 548 |
+| chunks do corpus atual (sem linhagens) | 20.974 |
+| chunks brutos de `research/linhagens` | 8.607 |
+| **chunks ingenuo** (corpus atual + linhagens, sem dedup) | **29.581** |
+| **chunks depois do dedup** | **20.014** |
+| **reducao** | **32,3%** |
+| grupos com duplicata | 7.553 |
+| removidos por decisao de fase (par propriedade no mesmo grupo) | 7.964 |
+| removidos genericos (duplicata sem par reconhecido) | 1.603 |
+
+### Criterio de morte 1 — reducao >= 30%
+
+**`passou: true`** (32,3% >= 30%).
+
+**Mas o numero mistura duas causas, e isto e a anomalia que o papel §7 manda nao silenciar.**
+O dedup e global: dos 1.603 removidos genericos, **622 vem de grupos de duplicata que NAO
+tocam `research/linhagens` nenhuma** — duplicata que ja existia no corpus indexado hoje, sem
+relacao com esta tarefa (por exemplo, boilerplate repetido entre documentos de
+`fontes-legadas`). Isolando so os grupos que tocam `research/linhagens`
+(8.945 remocoes), a reducao atribuivel especificamente a esta tarefa e **30,2%** — ainda
+acima do limiar, mas por uma margem de 0,2 ponto percentual, nao os 2,3 pontos que o numero
+bruto sugere. Os dois valores estao em
+`outbox/tabelas/medir-dedup-t155.json#criterio_de_morte_1_reducao_de_chunks.decomposicao_da_reducao`.
+Este e um resultado, nao um defeito do dedup: a funcao generica existe precisamente para
+pegar duplicata que a comparacao par-a-par de propriedade nao cobre, e uma parte dela
+legitimamente antecede este bundle.
+
+### Criterio de morte 2 — nenhuma entidade `migrada` aponta para `fontes-legadas`
+
+**`passou: true`, mas por vacuidade.** Lendo `research/migracao/propriedade.md` (via
+`validateOwnership`/`ownershipByEntity`): **zero** entidades estao em fase `migrada` neste
+`git_head` (261 em `preparada`, 374 em `validada`, 0 em `legado`, 0 em `migrada`). O mecanismo
+de escolha por fase foi exercitado 7.964 vezes nesta corrida — mas sempre entre
+`preparada`/`validada` (onde `origem_atual = obsidian`, logo o lado `fontes-legadas` e o
+autoritativo e e o que o codigo de fato manteve em todas as amostras). **A regra que resolve o
+caso `migrada` (manter `destino`) nunca rodou contra um caso real.** Isso nao invalida a
+implementacao — a logica e simetrica em `origem_atual`, e o teste de codigo cobre os dois
+ramos — mas o criterio de morte 2, como declarado, so pode ser reaberto empiricamente quando a
+primeira entidade migrar. Ate la, "passou" descreve a auditoria do codigo contra a fase
+declarada, nao uma observacao de um ponteiro migrado se comportando certo.
+
+## 5. Limitacoes e o que fica de fora
+
+- **Nenhum indice real foi regenerado.** `outbox/codigo/indexar-corpus.js` nao foi executado
+  em modo `indexar` (o que gastaria Ollama e ~29.581 chamadas de embedding antes do dedup, ou
+  ~20.014 depois — na vazao mais recente medida por T-151, ~2 s/chunk, isso e da ordem de
+  11 horas). Seguindo a mesma decisao que T-151 tomou para o proprio indice ("se a indexacao
+  nao couber numa rodada, entregue a decisao medida e o gerador"), esta entrega fecha o
+  **codigo corrigido + a medicao que decide se ele deve ser promovido**, e deixa a
+  regeneracao do `.rag/corpus-*.json` real para outra tarefa/rodada;
+- **o criterio de morte 2 passa vazio**, como a secao 4 registra — nao ha entidade `migrada`
+  para testar contra o lado real do codigo;
+- **o dedup generico usa "primeiro em ordem alfabetica"** como desempate quando nao ha par de
+  propriedade — arbitrario mas deterministico; nao ha razao para preferir um caminho especifico
+  quando dois arquivos sem relacao de migracao colidem por coincidencia de texto;
+- `outbox/codigo/indexar-corpus.js` nao foi executado diretamente nesta rodada porque seu
+  `RAIZ` (`path.resolve(__dirname, "..", "..")`) so resolve certo no destino final. A medicao
+  usa uma copia funcionalmente identica (`medir-dedup-t155.js`), conferida byte a byte contra
+  as duas funcoes que importam. Quem promover o arquivo para `research/ferramentas/` pode
+  rodar `node indexar-corpus.js censo` diretamente para conferir que os numeros batem.
+
+## 6. Transferencia (papel §8 / regra de transferencia)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.**
+
+Estrutura abstrata: *"quando duas copias fisicas do mesmo conteudo coexistem por causa de uma
+migracao em andamento, um indice que trata as duas como documentos distintos pode ser
+corrigido por deduplicacao por digest de conteudo mais desempate por uma fonte de verdade
+externa e ja existente (aqui, `propriedade.md`) — sem exigir que a migracao termine primeiro."*
+
+Frentes candidatas: qualquer par (`origem_legada`, `destino`) futuro que hoje nao existe em
+`propriedade.md` mas venha a existir por nova preparacao de linhagem; e, fora deste
+repositorio, qualquer indexador que aponte para um espelho de migracao em andamento (ex.:
+documentacao espelhada entre um wiki antigo e um novo enquanto a migracao nao fecha).
+
+Custo real de testar noutra frente: baixo se a fonte de verdade de propriedade ja existir
+(reaproveita `indicesPropriedade`); alto se precisar ser criada do zero, porque a fonte de
+verdade e o que sustenta a escolha do ponteiro, nao o dedup em si.
+
+Risco de falsa analogia: a tecnica assume que a duplicata e **verbatim** (transcricao exata,
+byte a byte do chunk) — o que e verdade aqui porque e regra de protocolo de
+`preparar-linhagem.js`. Um par que diverge por edicao (mesmo conteudo, texto ligeiramente
+reformatado) nao seria pego pelo `sha256` exato e continuaria duplicado — a tecnica nao
+generaliza para dedup semantico/aproximado sem uma medida de similaridade diferente.
+
+## 7. Proposta (canal `outbox/propostas.md`)
+
+Duas oportunidades e nada de tarefa nova — ver `outbox/propostas.md`.
+
+## research/tarefas/T-155/outbox/propostas.md
+
+---
+id: PROP-T-155
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
+decidido_por: agente-3
+decididas: 2
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+<!-- Um bloco por proposta:
+
+### tarefa: titulo curto
+- objetivo: uma frase falseavel
+- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)
+- classe: pesquisa | migracao | plataforma      (OBRIGATORIO durante congelamento)
+- papel: agente-cientifico | diretor | outro papel documentado (opcional)
+- lab: LAB-XXX                                   (opcional)
+- porque: o que no resultado atual pediu isto
+
+### oportunidade: titulo curto
+- tipo: pesquisa | defeito | registro
+- classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
+- porque: o ganho concreto, e o que se perde ao nao fazer
+-->
+
+### oportunidade: criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real
+- decidido_por: agente-3
+- tipo: pesquisa
+- classe: passivo-cientifico
+- porque: `research/migracao/propriedade.md` tem zero entidades em fase `migrada` neste `git_head` (261 preparada, 374 validada). O mecanismo de `outbox/codigo/indexar-corpus.js` (T-155) que escolhe o lado `destino` quando `origem_atual = research` nunca rodou contra um par real onde essa escolha muda o resultado — so contra `preparada`/`validada`, onde o lado legado ja e o autoritativo. Quando a primeira entidade migrar, reexecutar `medir-dedup-t155.js` (ou o `censo` do indexador promovido) e conferir que a decisao de dedup para aquela entidade especifica manteve o lado `research/` fecha a lacuna. Sem isso, o criterio de morte 2 continua sendo uma afirmacao sobre o codigo, nao uma observacao do comportamento migrado.
+
+### oportunidade: 622 chunks do corpus indexado hoje sao duplicata pre-existente sem relacao com `research/linhagens`
+- decidido_por: agente-3
+- tipo: defeito
+- classe: residuo-de-conserto
+- porque: `medir-dedup-t155.js` (T-155) mediu que, dos 1.603 chunks removidos pelo dedup generico (sem par de propriedade), 622 vem de grupos de duplicata que NAO tocam `research/linhagens` nenhuma — ou seja, ja existiam como duplicata exata dentro do corpus hoje indexado (fora de linhagens), antes desta tarefa. `outbox/codigo/indexar-corpus.js` (T-155) os remove como efeito colateral do dedup global, mas ninguem investigou DE ONDE vem essas 622 duplicatas (boilerplate entre documentos de `fontes-legadas`? secoes repetidas de norma?). Um censo dedicado (nos moldes de `censo-de-duplicacao.js`, filtrando so grupos sem `research/linhagens`) diria se e ruido pequeno ou um padrao que vale consertar na fonte.
+
+## Decisão de agente-3 em 2026-09-15
+
+- **encaminhada** 1 (criterio de morte 2 de T-155 (nenhuma entidade migrada aponta para legado) passou por vacuidade, e nao foi exercitado contra caso real): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa --classe passivo-cientifico'
+- **encaminhada** 2 (622 chunks do corpus indexado hoje sao duplicata pre-existente sem relacao com `research/linhagens`): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+
+## research/tarefas/T-155/outbox/codigo/indexar-corpus.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.indexar-corpus
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-05
+// atualizado_em: 2026-09-15
+"use strict";
+
+// Gerador de indice semantico sobre o CORPUS DE PRECEDENCIA, sucessor de escopo (nao de
+// codigo) de `research/ferramentas/rag-piloto.js`. Reaproveita `criarChunks`, `tokens`,
+// `idsEm` e `normalizar` do piloto por `require`, para que a chunkagem seja BIT A BIT a
+// mesma que produziu o indice de 2026-08-30 e os cinco benchmarks do `.rag/` — trocar a
+// chunkagem junto com o corpus tornaria impossivel atribuir qualquer mudanca de ranking a
+// uma das duas coisas.
+//
+// TRES DIFERENCAS DE FORMATO, e cada uma tem uma medicao por tras (T-151):
+//
+// 1. VETORES EM float32 BINARIO, fora do JSON. O `index.json` do piloto guarda 1024 floats
+//    como texto JSON: 14.667 B/chunk medidos. 1024 float32 ocupam 4.096 B. No corpus desta
+//    tarefa (18.624 chunks) isso e 260,5 MiB contra 72,8 MiB de vetores — 97 MiB com meta e
+//    lexico —, e o `JSON.parse` da carga deixa de dominar a latencia de consulta, que e o
+//    criterio de morte 3. Numeros calculados por `medir-formato-indice.js` e publicados em
+//    `tabelas/formato-json-vs-float32.txt`; o indice real mede 90,02 MiB.
+// 2. VETORES JA NORMALIZADOS (L2). Cosseno vira produto interno; nao ha norma a recalcular
+//    por consulta.
+// 3. INDICE LEXICAL INVERTIDO. O piloto recomputa `frequencias(chunk.termos)` para CADA
+//    chunk a CADA consulta e ordena a lista inteira duas vezes: O(N) com alocacao por chunk.
+//    Aqui o BM25 percorre so as postings dos termos da consulta. E o que mantem a latencia
+//    sublinear quando o corpus cresce 35x.
+//
+// O que NAO muda: a saida continua sendo PONTEIRO (arquivo, linhas, secao, sha256), nunca o
+// corpo do trecho. `conteudo_fonte_persistido: false` continua verdadeiro.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const RAIZ = path.resolve(__dirname, "..", "..");
+const piloto = require(path.join(RAIZ, "research/ferramentas/rag-piloto.js"));
+const { parseOwnershipFile, validateOwnership } = require(path.join(RAIZ, "research/ferramentas/propriedade.js"));
+
+const DIRETORIO_INDICE = path.join(RAIZ, ".rag");
+const CAMINHO_PROPRIEDADE = path.join(RAIZ, "research/migracao/propriedade.md");
+const MODELO = process.env.RAG_EMBED_MODEL || "qwen3-embedding:0.6b";
+const OLLAMA_URL = process.env.RAG_OLLAMA_URL || "http://127.0.0.1:11434";
+
+// `.tex` entra, e ISTO E UM CONSERTO, nao uma preferencia. `rag-piloto.js:23` declara
+// EXTENSOES = {.md, .js, .json}. `paper_spectralsquarefree.tex` — um dos dois alvos do
+// criterio de morte 1 de T-151 — e invisivel ao indexador por EXTENSAO, antes e
+// independentemente de qualquer decisao de diretorio. Acrescentar `artigos/` a lista de
+// diretorios sem acrescentar `.tex` aqui nao teria mudado nada.
+const EXTENSOES = new Set([".md", ".js", ".json", ".tex"]);
+
+// Corpus. Decidido por CENSO MEDIDO em T-151, nao por gosto — ver `resultado.md`.
+const ARQUIVOS_RAIZ = ["AGENTS.md", "package.json", "research/MANIFESTO.md"];
+const DIRETORIOS = [
+  // o corpus que o piloto ja cobria (a norma)
+  "research/governanca", "research/taxonomia", "research/schemas", "research/ferramentas",
+  // o corpus de precedencia, que e o objeto de OP-602
+  "research/evidencias", "research/oportunidades", "research/revisoes",
+  "research/labs", "research/entregas", "research/zeladoria", "research/projecoes",
+  "research/migracao", "research/contexto", "artigos", "fontes-legadas",
+  // T-155: `research/linhagens` VOLTA a entrar. Em T-151 ficara de fora porque 92,8% dos
+  // seus textos distintos sao byte a byte identicos a um chunk de `fontes-legadas` — esperado,
+  // porque linhagem de fase `preparada`/`validada` transcreve o original VERBATIM por
+  // protocolo — e duplicata exata envenenava o ranking (dois arquivos com o mesmo texto
+  // ocupando duas vagas do top-10 em vez de uma). A consequencia declarada em T-151 era pior
+  // que o custo de tempo: para entidade em fase `migrada`, `propriedade.md` diz que o lado
+  // `research/` e o autoritativo, mas o indice so tinha o ponteiro LEGADO — dual-write que a
+  // secao 0.1 do papel `agente-cientifico` proibe. `deduplicarChunks`, abaixo, resolve as
+  // duas coisas juntas: remove a duplicata exata por sha256 do TEXTO do chunk e, quando os
+  // dois lados de uma mesma entidade aparecem no mesmo grupo de duplicatas, mantem o lado que
+  // `propriedade.md` declara autoritativo para a fase daquela entidade.
+];
+// O QUE FICA DE FORA. Esta lista vai inteira para `meta.corpus.nao_indexado` e e a unica
+// coisa que diz ao usuario o que a busca NAO olhou. Ate a devolucao formal de T-151 (evento
+// 000010, defeito F3) ela declarava so os diretorios e omitia os arquivos que
+// `listarArquivos()` descarta POR NOME dentro dos diretorios declarados indexados.
+//
+// `research/linhagens` SAIU desta lista em T-155 — ver o comentario em `DIRETORIOS`. O que
+// continua de fora, e por que, esta medido em `censo-de-duplicacao.js` (T-151) e em
+// `medir-dedup-t155.js` (T-155, `outbox/codigo/`), ambos ancorados por `git_head`.
+const NAO_INDEXADO = [
+  "research/tarefas (113.826 chunks, 82,8% de duplicacao interna medida em 2026-09-05)",
+  "*.log.md — arquivos DENTRO dos diretorios indexados, descartados por nome",
+  "benchmark-*.js — arquivos DENTRO dos diretorios indexados, descartados por nome",
+];
+// `research/tarefas` FICA DE FORA, e o motivo e medido: 113.826 chunks (81% do corpus
+// inteiro) para 19.618 textos distintos — 82,8% de duplicacao INTERNA, medida por sha256 do
+// texto de cada chunk. O argumento do dono em OP-602 era "bundles congelados que duplicam
+// conteudo"; ele esta certo, e a medicao tem gerador publicado em `censo-de-duplicacao.js`.
+//   node censo-de-duplicacao.js > ../tabelas/censo-de-duplicacao.json
+const PREFIXOS_EXCLUIDOS = [
+  "research/governanca/papeis/aposentados/",
+  "research/ferramentas/harness/versoes/",
+];
+const DIRETORIOS_EXCLUIDOS = new Set([".git", ".rag", "node_modules", ".claude"]);
+const BATCH_EMBEDDINGS = Number(process.env.RAG_BATCH || 64);
+const DIMENSOES = 1024;
+
+function posix(v) { return v.split(path.sep).join("/"); }
+function sha256(v) { return crypto.createHash("sha256").update(v).digest("hex"); }
+
+function listarArquivos() {
+  const achados = new Set();
+  for (const rel of ARQUIVOS_RAIZ) {
+    const abs = path.join(RAIZ, rel);
+    if (fs.existsSync(abs) && fs.statSync(abs).isFile()) achados.add(posix(rel));
+  }
+  function visitar(rel) {
+    const abs = path.join(RAIZ, rel);
+    if (!fs.existsSync(abs)) return;
+    for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
+      if (e.isDirectory() && (DIRETORIOS_EXCLUIDOS.has(e.name) || e.name.startsWith("."))) continue;
+      const filho = posix(path.join(rel, e.name));
+      if (PREFIXOS_EXCLUIDOS.some((p) => `${filho}/`.startsWith(p))) continue;
+      if (e.isDirectory()) visitar(filho);
+      // Os dois descartes POR NOME. TEM de aparecer em NAO_INDEXADO e no texto de `limite`
+      // de `buscar-corpus.js`. Se alguem acrescentar um terceiro descarte aqui, os dois
+      // lugares mudam junto — senao a busca volta a mentir sobre o proprio escopo (T-151,
+      // defeito F3).
+      else if (
+        e.isFile() && EXTENSOES.has(path.extname(e.name).toLowerCase())
+        && !e.name.endsWith(".log.md") && !/^benchmark-.*\.js$/i.test(e.name)
+      ) achados.add(filho);
+    }
+  }
+  for (const d of DIRETORIOS) visitar(d);
+  return [...achados].sort();
+}
+
+// T-155. Dois mapas caminho -> registro de `propriedade.md`, um por lado da migracao. Uma
+// entidade so entra aqui quando declara os DOIS campos (`origem_legada` e `destino`), que e
+// exatamente quando ela pode ter sido transcrita duas vezes no corpus.
+function indicesPropriedade(ownership) {
+  const porLegado = new Map();
+  const porDestino = new Map();
+  for (const registro of ownership.records) {
+    if (registro.origem_legada && registro.destino) {
+      porLegado.set(registro.origem_legada.replace(/`/g, ""), registro);
+      porDestino.set(registro.destino.replace(/`/g, ""), registro);
+    }
+  }
+  return { porLegado, porDestino };
+}
+
+// T-155 — o conserto declarado no comentario de `DIRETORIOS`. Agrupa TODOS os chunks do
+// corpus (nao so linhagens x fontes-legadas) por sha256 do CAMPO `texto`, que e a mesma
+// grandeza que `censo-de-duplicacao.js` (T-151) ja usava para medir "textos distintos".
+//
+// Dentro de um grupo de duplicatas:
+//   1. se dois membros do MESMO grupo sao, ao mesmo tempo, a `origem_legada` e o `destino`
+//      de uma MESMA entidade de `propriedade.md`, o sobrevivente e o lado que a fase da
+//      entidade declara autoritativo (`origem_atual === "research" ? destino : origem_legada`,
+//      a mesma regra de `authoritativePath` em `montar-contexto.js`). Isso e o que fecha a
+//      divida: para entidade em fase `migrada`, o ponteiro que sobra e o de `research/`, nunca
+//      o de `fontes-legadas`.
+//   2. o que sobrar do grupo depois do passo 1 (duplicata sem par de propriedade reconhecido —
+//      por exemplo, um cabecalho boilerplate repetido por coincidencia, ou duas entidades
+//      cujo texto de chunk colidiu por acaso) e deduplicado GENERICAMENTE: so o primeiro
+//      elemento, na ordem de `listarArquivos()` (que e ordem alfabetica de caminho, portanto
+//      deterministica), sobrevive.
+//
+// Nao muta os chunks recebidos; devolve uma lista nova mais o registro de decisoes, para que
+// a auditoria (`meta.dedup`) nomeie CADA remocao e o motivo, em vez de publicar so a contagem.
+function deduplicarChunks(chunks, indices) {
+  const grupos = new Map();
+  for (const chunk of chunks) {
+    const hash = sha256(chunk.texto);
+    if (!grupos.has(hash)) grupos.set(hash, []);
+    grupos.get(hash).push(chunk);
+  }
+  const mantidos = [];
+  const porFase = [];
+  let removidosGenericos = 0;
+  let gruposComDuplicata = 0;
+  for (const [hash, grupo] of grupos) {
+    if (grupo.length === 1) { mantidos.push(grupo[0]); continue; }
+    gruposComDuplicata += 1;
+    const porArquivo = new Map(grupo.map((chunk) => [chunk.arquivo, chunk]));
+    const descartados = new Set();
+    for (const [arquivo, chunk] of porArquivo) {
+      if (descartados.has(chunk)) continue;
+      const registro = indices.porLegado.get(arquivo);
+      if (!registro) continue;
+      const par = porArquivo.get(registro.destino);
+      if (!par || descartados.has(par)) continue;
+      const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
+      const perdedor = ladoAutoritativo === chunk ? par : chunk;
+      descartados.add(perdedor);
+      porFase.push({
+        entidade: registro.entidade,
+        fase: registro.fase,
+        sha256_texto: hash,
+        mantido: ladoAutoritativo.arquivo,
+        removido: perdedor.arquivo,
+      });
+    }
+    const restantes = grupo.filter((chunk) => !descartados.has(chunk));
+    mantidos.push(restantes[0]);
+    removidosGenericos += restantes.length - 1;
+  }
+  return {
+    chunks: mantidos,
+    chunksAntes: chunks.length,
+    chunksDepois: mantidos.length,
+    gruposComDuplicata,
+    porFase,
+    removidosPorFase: porFase.length,
+    removidosGenericos,
+  };
+}
+
+function validarUrlLocal(url) {
+  const alvo = new URL(url);
+  if (!new Set(["127.0.0.1", "localhost", "::1"]).has(alvo.hostname)) {
+    throw new Error("RAG_OLLAMA_URL precisa apontar para loopback; o corpus nao sai da maquina");
+  }
+  return alvo.origin;
+}
+
+async function embeddings(entradas, modelo = MODELO) {
+  const origem = validarUrlLocal(OLLAMA_URL);
+  const r = await fetch(`${origem}/api/embed`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    // `truncate: false` de proposito, igual ao piloto: `subdividirPorTamanho` ja garante
+    // chunk <= MAX_CARACTERES_EMBEDDING (3.200 chars, ~1k tokens contra 32k de contexto),
+    // entao truncagem aqui so aconteceria por bug de chunkagem — e nesse caso tem de
+    // ESTOURAR, nao encurtar em silencio. Silencio e o defeito que OP-598 mediu do outro lado.
+    body: JSON.stringify({ model: modelo, input: entradas, truncate: false }),
+  }).catch((e) => { throw new Error(`Ollama local indisponivel em ${origem}: ${e.message}`); });
+  if (!r.ok) throw new Error(`Ollama /api/embed respondeu ${r.status}: ${await r.text()}`);
+  const o = await r.json();
+  if (!Array.isArray(o.embeddings) || o.embeddings.length !== entradas.length) {
+    throw new Error(`Ollama devolveu ${(o.embeddings || []).length} embeddings para ${entradas.length} entradas`);
+  }
+  return o.embeddings;
+}
+
+// Indice lexical invertido. `postings[termo]` e uma string "doc:tf doc:tf ...", que e ~3x
+// menor em JSON que o array de arrays equivalente e faz um `split` so na carga.
+function construirLexico(chunks) {
+  const postings = new Map();
+  const df = Object.create(null);
+  let totalTermos = 0;
+  chunks.forEach((chunk, doc) => {
+    totalTermos += chunk.termos.length;
+    const tf = new Map();
+    for (const t of chunk.termos) tf.set(t, (tf.get(t) || 0) + 1);
+    for (const [termo, n] of tf) {
+      df[termo] = (df[termo] || 0) + 1;
+      if (!postings.has(termo)) postings.set(termo, []);
+      postings.get(termo).push(`${doc}:${n}`);
+    }
+  });
+  const saida = Object.create(null);
+  for (const [termo, lista] of postings) saida[termo] = lista.join(" ");
+  return {
+    documentos: chunks.length,
+    media_termos: chunks.length ? totalTermos / chunks.length : 0,
+    df,
+    postings: saida,
+  };
+}
+
+function coletarChunks(arquivos, limite = Infinity) {
+  const chunks = [];
+  for (const rel of arquivos) {
+    let texto;
+    try { texto = fs.readFileSync(path.join(RAIZ, rel), "utf8"); } catch { continue; }
+    for (const c of piloto.criarChunks(rel, texto)) {
+      chunks.push(c);
+      if (chunks.length >= limite) break;
+    }
+    if (chunks.length >= limite) break;
+  }
+  return chunks;
+}
+
+function carregarIndicesPropriedade() {
+  const ownership = validateOwnership(parseOwnershipFile(CAMINHO_PROPRIEDADE), RAIZ);
+  return indicesPropriedade(ownership);
+}
+
+async function indexar({ limite = Infinity, prefixo = "corpus" } = {}) {
+  const inicio = Date.now();
+  const arquivos = listarArquivos();
+  process.stderr.write(`[INDEX] ${arquivos.length} arquivos elegiveis\n`);
+
+  const chunksBrutos = coletarChunks(arquivos, limite);
+  process.stderr.write(`[INDEX] ${chunksBrutos.length} chunks brutos\n`);
+
+  const dedup = deduplicarChunks(chunksBrutos, carregarIndicesPropriedade());
+  const chunks = dedup.chunks;
+  process.stderr.write(
+    `[INDEX] ${chunks.length} chunks apos dedup `
+    + `(${dedup.removidosPorFase} por fase, ${dedup.removidosGenericos} genericos)\n`,
+  );
+
+  const vetores = new Float32Array(chunks.length * DIMENSOES);
+  const tChunk0 = Date.now();
+  for (let i = 0; i < chunks.length; i += BATCH_EMBEDDINGS) {
+    const lote = chunks.slice(i, i + BATCH_EMBEDDINGS);
+    const vs = await embeddings(lote.map((c) => `${c.arquivo}\n${c.secao}\n${c.texto}`));
+    vs.forEach((v, k) => {
+      // normaliza L2 na gravacao: cosseno vira produto interno na consulta
+      let norma = 0;
+      for (let d = 0; d < DIMENSOES; d += 1) norma += v[d] * v[d];
+      norma = Math.sqrt(norma) || 1;
+      const base = (i + k) * DIMENSOES;
+      for (let d = 0; d < DIMENSOES; d += 1) vetores[base + d] = v[d] / norma;
+    });
+    const feitos = Math.min(i + lote.length, chunks.length);
+    const decorrido = (Date.now() - tChunk0) / 1000;
+    const restante = decorrido / feitos * (chunks.length - feitos);
+    process.stderr.write(
+      `[INDEX] ${feitos}/${chunks.length} (${(100 * feitos / chunks.length).toFixed(1)}%) `
+      + `${(decorrido / feitos * 1000).toFixed(0)} ms/chunk  falta ~${(restante / 60).toFixed(1)} min\n`,
+    );
+  }
+
+  const lexico = construirLexico(chunks);
+  const meta = {
+    versao: 3,
+    gerado_em: new Date().toISOString(),
+    comando: "node indexar-corpus.js",
+    modelo: MODELO,
+    arquivos: arquivos.length,
+    chunks: chunks.length,
+    dimensoes: DIMENSOES,
+    vetores_normalizados: true,
+    conteudo_fonte_persistido: false,
+    segundos_indexacao: (Date.now() - inicio) / 1000,
+    corpus: {
+      arquivos_raiz: ARQUIVOS_RAIZ,
+      diretorios: DIRETORIOS,
+      extensoes: [...EXTENSOES],
+      prefixos_excluidos: PREFIXOS_EXCLUIDOS,
+      diretorios_excluidos: [...DIRETORIOS_EXCLUIDOS],
+      nao_indexado: NAO_INDEXADO,
+    },
+    // T-155: registro da deduplicacao. `chunks_antes_do_dedup` e a contagem bruta ANTES de
+    // remover qualquer duplicata (inclui research/linhagens inteiro); `removidos_por_fase`
+    // conta so as remocoes decididas por par origem_legada/destino de propriedade.md — cada
+    // uma nomeada em `decisoes_por_fase`, que e o que a pergunta "alguma entidade migrada
+    // continua apontando para fontes-legadas?" precisa para ser auditavel sem reler o codigo.
+    dedup: {
+      metodo: "sha256(chunk.texto); ponteiro sobrevivente por fase de propriedade.md quando "
+        + "origem_legada e destino da MESMA entidade aparecem no mesmo grupo de duplicatas; "
+        + "residual mantem so o primeiro em ordem alfabetica de caminho",
+      chunks_antes_do_dedup: dedup.chunksAntes,
+      chunks_depois_do_dedup: dedup.chunksDepois,
+      grupos_com_duplicata: dedup.gruposComDuplicata,
+      removidos_por_fase: dedup.removidosPorFase,
+      removidos_genericos: dedup.removidosGenericos,
+      decisoes_por_fase: dedup.porFase,
+    },
+    documentos: chunks.map((c) => ({
+      id: c.id,
+      arquivo: c.arquivo,
+      linha_inicio: c.linha_inicio,
+      linha_fim: c.linha_fim,
+      secao: c.secao,
+      sha256_arquivo: c.sha256_arquivo,
+      ids: c.ids,
+      papeis: c.papeis,
+      n_termos: c.termos.length,
+    })),
+  };
+
+  fs.mkdirSync(DIRETORIO_INDICE, { recursive: true });
+  const fMeta = path.join(DIRETORIO_INDICE, `${prefixo}-meta.json`);
+  const fLex = path.join(DIRETORIO_INDICE, `${prefixo}-lexico.json`);
+  const fVec = path.join(DIRETORIO_INDICE, `${prefixo}-vetores.f32`);
+  fs.writeFileSync(fMeta, `${JSON.stringify(meta)}\n`, "utf8");
+  fs.writeFileSync(fLex, `${JSON.stringify(lexico)}\n`, "utf8");
+  fs.writeFileSync(fVec, Buffer.from(vetores.buffer, vetores.byteOffset, vetores.byteLength));
+
+  const tam = (f) => fs.statSync(f).size;
+  return {
+    arquivos: arquivos.length,
+    chunks: chunks.length,
+    dedup: meta.dedup,
+    segundos: (Date.now() - inicio) / 1000,
+    ms_por_chunk: (Date.now() - tChunk0) / chunks.length,
+    bytes: { meta: tam(fMeta), lexico: tam(fLex), vetores: tam(fVec), total: tam(fMeta) + tam(fLex) + tam(fVec) },
+    bytes_por_chunk: (tam(fMeta) + tam(fLex) + tam(fVec)) / chunks.length,
+  };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const flag = (nome, padrao) => {
+    const i = args.indexOf(`--${nome}`);
+    return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : padrao;
+  };
+  if (args[0] === "censo") {
+    // conta chunks sem tocar a rede: e o que torna a decisao de escopo barata. T-155 aplica
+    // o MESMO dedup que `indexar()` aplicaria, para que este numero seja o que o indice real
+    // produziria sem gastar um unico embedding.
+    const arquivos = listarArquivos();
+    const brutos = coletarChunks(arquivos);
+    const dedup = deduplicarChunks(brutos, carregarIndicesPropriedade());
+    const porDir = {};
+    for (const c of dedup.chunks) {
+      const p = c.arquivo.split("/");
+      const topo = p.length === 1 ? "(raiz)" : (p[0] === "research" ? p.slice(0, 2).join("/") : p[0]);
+      porDir[topo] = (porDir[topo] || 0) + 1;
+    }
+    console.log(JSON.stringify({
+      arquivos: arquivos.length,
+      chunks_antes_do_dedup: dedup.chunksAntes,
+      chunks: dedup.chunks.length,
+      removidos_por_fase: dedup.removidosPorFase,
+      removidos_genericos: dedup.removidosGenericos,
+      por_diretorio: porDir,
+    }, null, 2));
+    return;
+  }
+  const r = await indexar({ limite: Number(flag("limite", Infinity)), prefixo: flag("prefixo", "corpus") });
+  console.log(JSON.stringify(r, null, 2));
+}
+
+if (require.main === module) {
+  main().catch((e) => { process.stderr.write(`[INDEXAR-CORPUS] ${e.message}\n`); process.exit(1); });
+}
+
+module.exports = {
+  EXTENSOES, DIRETORIOS, construirLexico, indexar, listarArquivos,
+  deduplicarChunks, indicesPropriedade, coletarChunks, carregarIndicesPropriedade,
+};
+
+## research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.medir-dedup-t155
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-15
+// atualizado_em: 2026-09-15
+"use strict";
+
+// O GERADOR DOS NUMEROS DO CRITERIO DE MORTE DE T-155.
+//
+// NAO TOCA A REDE (mesma garantia de `censo-de-duplicacao.js`, T-151): so `criarChunks` +
+// `sha256` + a leitura de `propriedade.md`. Compara duas contagens:
+//
+//   chunks_ingenuo   corpus ATUAL (sem research/linhagens) + research/linhagens SEM dedup —
+//                    e o que a ferramenta faria se so acrescentasse o diretorio a `DIRETORIOS`
+//                    sem o conserto desta tarefa.
+//   chunks_dedup     o que `indexar-corpus.js` corrigido (`outbox/codigo/indexar-corpus.js`)
+//                    produz de fato: corpus atual + research/linhagens, com
+//                    `deduplicarChunks` aplicado.
+//
+// AS REGRAS DE ELEGIBILIDADE (EXTENSOES, descarte por nome, DIRETORIOS, PREFIXOS_EXCLUIDOS) E
+// A FUNCAO `deduplicarChunks` ESTAO REPLICADAS AQUI DE PROPOSITO, do mesmo jeito que
+// `censo-de-duplicacao.js` (T-151) replica as regras de `indexar-corpus.js`: rodar de dentro
+// de `outbox/codigo/` (4 niveis mais fundo que `research/ferramentas/`) quebraria o `RAIZ`
+// fixo por `__dirname` do arquivo corrigido se este script o importasse por `require`. As
+// duas listas TEM de continuar iguais ao arquivo em `outbox/codigo/indexar-corpus.js` —
+// se divergirem, este numero deixa de medir o que a promocao vai produzir.
+//
+// CRITERIO DE MORTE DE T-155: falha se `reducao = 1 - chunks_dedup/chunks_ingenuo` for menor
+// que 0,30, OU se alguma decisao de dedup mantiver o lado `fontes-legadas` para uma entidade
+// em fase `migrada` (a busca dessa entidade continuaria devolvendo o ponteiro legado, que e
+// exatamente o dual-write que a tarefa existe para fechar).
+//
+// USO
+//   node medir-dedup-t155.js
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+
+const RAIZ = path.resolve(__dirname, "../../../../..");
+const piloto = require(path.join(RAIZ, "research/ferramentas/rag-piloto.js"));
+const { parseOwnershipFile, validateOwnership } = require(path.join(RAIZ, "research/ferramentas/propriedade.js"));
+
+function gitSha() {
+  try { return execFileSync("git", ["-C", RAIZ, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(); }
+  catch { return null; }
+}
+
+function posix(v) { return v.split(path.sep).join("/"); }
+function sha256(v) { return crypto.createHash("sha256").update(v).digest("hex"); }
+
+// Copia EXATA das constantes de `outbox/codigo/indexar-corpus.js` (T-155).
+const EXTENSOES = new Set([".md", ".js", ".json", ".tex"]);
+const ARQUIVOS_RAIZ = ["AGENTS.md", "package.json", "research/MANIFESTO.md"];
+const DIRETORIOS_SEM_LINHAGENS = [
+  "research/governanca", "research/taxonomia", "research/schemas", "research/ferramentas",
+  "research/evidencias", "research/oportunidades", "research/revisoes",
+  "research/labs", "research/entregas", "research/zeladoria", "research/projecoes",
+  "research/migracao", "research/contexto", "artigos", "fontes-legadas",
+];
+const PREFIXOS_EXCLUIDOS = [
+  "research/governanca/papeis/aposentados/",
+  "research/ferramentas/harness/versoes/",
+];
+const DIRETORIOS_EXCLUIDOS = new Set([".git", ".rag", "node_modules", ".claude"]);
+
+function listarArquivosDe(diretorios, comArquivosRaiz) {
+  const achados = new Set();
+  if (comArquivosRaiz) {
+    for (const rel of ARQUIVOS_RAIZ) {
+      const abs = path.join(RAIZ, rel);
+      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) achados.add(posix(rel));
+    }
+  }
+  function visitar(rel) {
+    const abs = path.join(RAIZ, rel);
+    if (!fs.existsSync(abs)) return;
+    for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
+      if (e.isDirectory() && (DIRETORIOS_EXCLUIDOS.has(e.name) || e.name.startsWith("."))) continue;
+      const filho = posix(path.join(rel, e.name));
+      if (PREFIXOS_EXCLUIDOS.some((p) => `${filho}/`.startsWith(p))) continue;
+      if (e.isDirectory()) { visitar(filho); continue; }
+      if (
+        e.isFile() && EXTENSOES.has(path.extname(e.name).toLowerCase())
+        && !e.name.endsWith(".log.md") && !/^benchmark-.*\.js$/i.test(e.name)
+      ) achados.add(filho);
+    }
+  }
+  for (const d of diretorios) visitar(d);
+  return [...achados].sort();
+}
+
+function coletarChunks(arquivos) {
+  const chunks = [];
+  for (const rel of arquivos) {
+    let texto;
+    try { texto = fs.readFileSync(path.join(RAIZ, rel), "utf8"); } catch { continue; }
+    for (const c of piloto.criarChunks(rel, texto)) chunks.push(c);
+  }
+  return chunks;
+}
+
+// Copia EXATA de `deduplicarChunks`/`indicesPropriedade` de `outbox/codigo/indexar-corpus.js`.
+function indicesPropriedade(ownership) {
+  const porLegado = new Map();
+  const porDestino = new Map();
+  for (const registro of ownership.records) {
+    if (registro.origem_legada && registro.destino) {
+      porLegado.set(registro.origem_legada.replace(/`/g, ""), registro);
+      porDestino.set(registro.destino.replace(/`/g, ""), registro);
+    }
+  }
+  return { porLegado, porDestino };
+}
+
+function deduplicarChunks(chunks, indices) {
+  const grupos = new Map();
+  for (const chunk of chunks) {
+    const hash = sha256(chunk.texto);
+    if (!grupos.has(hash)) grupos.set(hash, []);
+    grupos.get(hash).push(chunk);
+  }
+  const mantidos = [];
+  const porFase = [];
+  let removidosGenericos = 0;
+  let gruposComDuplicata = 0;
+  for (const [hash, grupo] of grupos) {
+    if (grupo.length === 1) { mantidos.push(grupo[0]); continue; }
+    gruposComDuplicata += 1;
+    const porArquivo = new Map(grupo.map((chunk) => [chunk.arquivo, chunk]));
+    const descartados = new Set();
+    for (const [arquivo, chunk] of porArquivo) {
+      if (descartados.has(chunk)) continue;
+      const registro = indices.porLegado.get(arquivo);
+      if (!registro) continue;
+      const par = porArquivo.get(registro.destino);
+      if (!par || descartados.has(par)) continue;
+      const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
+      const perdedor = ladoAutoritativo === chunk ? par : chunk;
+      descartados.add(perdedor);
+      porFase.push({
+        entidade: registro.entidade, fase: registro.fase, sha256_texto: hash,
+        mantido: ladoAutoritativo.arquivo, removido: perdedor.arquivo,
+      });
+    }
+    const restantes = grupo.filter((chunk) => !descartados.has(chunk));
+    mantidos.push(restantes[0]);
+    removidosGenericos += restantes.length - 1;
+  }
+  return {
+    chunks: mantidos, chunksAntes: chunks.length, chunksDepois: mantidos.length,
+    gruposComDuplicata, porFase, removidosPorFase: porFase.length, removidosGenericos,
+  };
+}
+
+function main() {
+  const arquivosSemLinhagens = listarArquivosDe(DIRETORIOS_SEM_LINHAGENS, true);
+  const arquivosLinhagens = listarArquivosDe(["research/linhagens"], false);
+
+  const chunksSemLinhagens = coletarChunks(arquivosSemLinhagens);
+  const chunksLinhagensBrutos = coletarChunks(arquivosLinhagens);
+  const chunksIngenuo = chunksSemLinhagens.length + chunksLinhagensBrutos.length;
+
+  const ownership = validateOwnership(parseOwnershipFile(path.join(RAIZ, "research/migracao/propriedade.md")), RAIZ);
+  const indices = indicesPropriedade(ownership);
+  const todosChunksBrutos = [...chunksSemLinhagens, ...chunksLinhagensBrutos];
+  const dedup = deduplicarChunks(todosChunksBrutos, indices);
+
+  const reducao = 1 - dedup.chunksDepois / chunksIngenuo;
+  const violacoesMigrada = dedup.porFase.filter(
+    (d) => d.fase === "migrada" && d.mantido.startsWith("fontes-legadas/"),
+  );
+  const entidadesMigradas = ownership.records.filter((r) => r.fase === "migrada").length;
+
+  // ANOMALIA A NAO SILENCIAR (papel secao 7): o dedup e GLOBAL, entao parte da reducao pode
+  // vir de duplicata PRE-EXISTENTE no corpus sem linhagens (nada a ver com esta tarefa), nao
+  // so da duplicata linhagens<->fontes-legadas que a tarefa foi aberta para consertar.
+  // Particiona os grupos com duplicata em tres classes para que o numero nao misture as duas
+  // causas em silencio.
+  const gruposPorHash = new Map();
+  for (const c of todosChunksBrutos) {
+    const h = sha256(c.texto);
+    if (!gruposPorHash.has(h)) gruposPorHash.set(h, []);
+    gruposPorHash.get(h).push(c);
+  }
+  let removidosSoLinhagens = 0; // grupo tem >=1 chunk de linhagens
+  let removidosSemLinhagens = 0; // grupo NAO toca linhagens: duplicata pre-existente
+  for (const grupo of gruposPorHash.values()) {
+    if (grupo.length <= 1) continue;
+    const tocaLinhagens = grupo.some((c) => c.arquivo.startsWith("research/linhagens/"));
+    if (tocaLinhagens) removidosSoLinhagens += grupo.length - 1;
+    else removidosSemLinhagens += grupo.length - 1;
+  }
+  const reducaoAtribuivelALinhagens = 1 - (chunksIngenuo - removidosSoLinhagens) / chunksIngenuo;
+
+  console.log(JSON.stringify({
+    gerado_por: "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js",
+    gerado_em: new Date().toISOString(),
+    git_head: gitSha(),
+    corpus_e_vivo: "o repositorio muda entre corridas; este numero vale para o git_head acima.",
+    universo: {
+      arquivos_corpus_sem_linhagens: arquivosSemLinhagens.length,
+      arquivos_linhagens: arquivosLinhagens.length,
+    },
+    criterio_de_morte_1_reducao_de_chunks: {
+      chunks_corpus_sem_linhagens: chunksSemLinhagens.length,
+      chunks_linhagens_brutos: chunksLinhagensBrutos.length,
+      chunks_ingenuo_a_mais_linhagens_sem_dedup: chunksIngenuo,
+      chunks_apos_dedup: dedup.chunksDepois,
+      reducao_fracao: reducao,
+      reducao_pct: +(100 * reducao).toFixed(1),
+      limiar_exigido_pct: 30,
+      passou: reducao >= 0.3,
+      decomposicao_da_reducao: {
+        removidos_em_grupos_que_tocam_linhagens: removidosSoLinhagens,
+        removidos_em_grupos_sem_nenhum_chunk_de_linhagens: removidosSemLinhagens,
+        aviso: removidosSemLinhagens > 0
+          ? `${removidosSemLinhagens} remocoes vem de duplicata PRE-EXISTENTE no corpus atual `
+            + "(nada a ver com research/linhagens); o dedup e global, entao a reducao medida "
+            + "mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado."
+          : "nenhuma remocao veio de grupo sem chunk de linhagens; toda a reducao e atribuivel a esta tarefa.",
+        reducao_pct_atribuivel_so_a_linhagens: +(100 * reducaoAtribuivelALinhagens).toFixed(1),
+        passaria_so_com_a_parte_atribuivel_a_linhagens: reducaoAtribuivelALinhagens >= 0.3,
+      },
+    },
+    criterio_de_morte_2_nenhuma_migrada_aponta_para_legado: {
+      entidades_em_fase_migrada_hoje: entidadesMigradas,
+      decisoes_de_dedup_envolvendo_par_propriedade: dedup.porFase.length,
+      violacoes: violacoesMigrada,
+      passou: violacoesMigrada.length === 0,
+      observacao: entidadesMigradas === 0
+        ? "zero entidades estao em fase 'migrada' neste git_head (261 preparada, 374 validada); "
+          + "o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. "
+          + "Ver resultado.md, secao de limitacoes."
+        : `${entidadesMigradas} entidades em fase migrada exercitaram a regra nesta corrida.`,
+    },
+    decisoes_por_fase_amostra: dedup.porFase.slice(0, 20),
+    total_decisoes_por_fase: dedup.porFase.length,
+    removidos_genericos: dedup.removidosGenericos,
+    grupos_com_duplicata: dedup.gruposComDuplicata,
+  }, null, 2));
+}
+
+if (require.main === module) main();
+
+module.exports = {
+  listarArquivosDe, coletarChunks, indicesPropriedade, deduplicarChunks,
+  EXTENSOES, DIRETORIOS_SEM_LINHAGENS, ARQUIVOS_RAIZ,
+};
+
+## research/tarefas/T-155/outbox/tabelas/medir-dedup-t155.json
+
+{
+  "gerado_por": "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js",
+  "gerado_em": "2026-09-15T15:39:37.269Z",
+  "git_head": "b04c980dd5441e96487630b172e3d549959d0d5f",
+  "corpus_e_vivo": "o repositorio muda entre corridas; este numero vale para o git_head acima.",
+  "universo": {
+    "arquivos_corpus_sem_linhagens": 1974,
+    "arquivos_linhagens": 548
+  },
+  "criterio_de_morte_1_reducao_de_chunks": {
+    "chunks_corpus_sem_linhagens": 20974,
+    "chunks_linhagens_brutos": 8607,
+    "chunks_ingenuo_a_mais_linhagens_sem_dedup": 29581,
+    "chunks_apos_dedup": 20014,
+    "reducao_fracao": 0.32341705824684763,
+    "reducao_pct": 32.3,
+    "limiar_exigido_pct": 30,
+    "passou": true,
+    "decomposicao_da_reducao": {
+      "removidos_em_grupos_que_tocam_linhagens": 8945,
+      "removidos_em_grupos_sem_nenhum_chunk_de_linhagens": 622,
+      "aviso": "622 remocoes vem de duplicata PRE-EXISTENTE no corpus atual (nada a ver com research/linhagens); o dedup e global, entao a reducao medida mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado.",
+      "reducao_pct_atribuivel_so_a_linhagens": 30.2,
+      "passaria_so_com_a_parte_atribuivel_a_linhagens": true
+    }
+  },
+  "criterio_de_morte_2_nenhuma_migrada_aponta_para_legado": {
+    "entidades_em_fase_migrada_hoje": 0,
+    "decisoes_de_dedup_envolvendo_par_propriedade": 7964,
+    "violacoes": [],
+    "passou": true,
+    "observacao": "zero entidades estao em fase 'migrada' neste git_head (261 preparada, 374 validada); o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. Ver resultado.md, secao de limitacoes."
+  },
+  "decisoes_por_fase_amostra": [
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+      "fase": "validada",
+      "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+      "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+    },
+    {
+      "entidade": "CCL-CONEXAO-CONTADORES-PRIMORIAIS",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+      "removido": "research/linhagens/ccl/CCL-conexao-contadores-primoriais.md"
+    },
+    {
+      "entidade": "CCL-ONDE-ESTA-O-PADRAO",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+      "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-100K-ZEROS",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-F5-TOMOGRAFIA-CRT",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-F7-CONTROLE-CURTOSE",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md"
+    },
+    {
+      "entidade": "CCL-RESULTADO-HARDY-LITTLEWOOD",
+      "fase": "validada",
+      "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+      "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+      "removido": "research/linhagens/ccl/CCL-resultado-hardy-littlewood.md"
+    }
+  ],
+  "total_decisoes_por_fase": 7964,
+  "removidos_genericos": 1603,
+  "grupos_com_duplicata": 7553
+}

@@ -70,3 +70,6 @@
 {"ator":"sub-agente-3-s","estado":"em_conformidade"}
 {"ator":"agente-2","estado":"em_conformidade","recusa":true}
 {"ator":"sub-agente-3-t","estado":"em_conformidade"}
+{"ator":"agente-2","estado":"bloqueada"}
+{"ator":"agente-1","estado":"contexto_pendente","recusa":true}
+{"ator":"agente-3","estado":"contexto_pendente","recusa":true}

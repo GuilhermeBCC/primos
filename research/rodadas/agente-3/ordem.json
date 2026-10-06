@@ -1,27 +1,21 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-06T01:37:46.375Z",
-  "token": "8a428c8a-3ae0-43d3-9b3a-13187f29b266",
+  "servida_em": "2026-10-06T01:49:14.359Z",
+  "token": "419106d7-e381-40e9-b830-8bfdce5949cc",
   "ordem": {
-    "tarefa": "T-112",
+    "tarefa": "T-077",
     "lab": null,
-    "titulo": "gerar subator para T-112, sem ator elegivel em 'em_conformidade'",
+    "titulo": "gerar subator para T-077, sem ator elegivel em 'contexto_pendente'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-112",
-    "estado_atual": "em_conformidade",
+    "pasta": "research/tarefas/T-077",
+    "estado_atual": "contexto_pendente",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-1, agente-4, agente-3 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-y --tarefa T-112 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
-    "subator": "sub-agente-3-y",
+    "porque": "agente-1, agente-3 estao barrados por separacao em 'contexto_pendente' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-z --tarefa T-077 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-3-z",
     "ator": "agente-3",
     "oportunidades": [
-      {
-        "id": "OP-839",
-        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
-        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-832",
         "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
@@ -59,6 +53,12 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
+        "id": "OP-839",
+        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
+        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
         "id": "OP-840",
         "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
         "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
@@ -68,12 +68,32 @@
   },
   "recusadas": [
     {
-      "id": "T-219",
-      "motivo": "veredito em curso por agente-2 ate 2026-10-06T02:34:31.684Z; reservar nao julga, apenas impede trabalho duplicado"
+      "id": "RC-T-155",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
     },
     {
-      "id": "T-112",
-      "motivo": "agente-1, agente-4, agente-3 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+      "id": "RC-T-157",
+      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-080",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-155",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-157",
+      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-077",
+      "motivo": "agente-1, agente-3 foram barrados por separacao em 'contexto_pendente': sem ator elegivel (esgotamento)"
     }
   ]
 }

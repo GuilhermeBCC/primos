@@ -77,3 +77,16 @@ esgotamento declarado com veredito de terceiro em curso.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Evidência nova (2026-10-06, arquiteto)
+
+Segundo caso, em degrau não-veredito. Relato de `agente-1` e `agente-3` (rodadas com `--reservar`):
+`npm run research:despertar -- --ator agente-1 --reservar` e `--ator agente-3 --reservar` devolveram
+`T-077 diretor escalada_esgotamento` (subatores `sub-agente-1-ar` e `sub-agente-3-z`) com T-077 em
+`contexto_pendente` e o `porque` "agente-1 e agente-3 barrados por separação em `contexto_pendente`:
+sem ator elegível". Na mesma janela, a consulta sem reserva de `agente-4`
+(`node research/ferramentas/despertar.js --ator agente-4 </dev/null`) devolvia `T-077 agente-cientifico`
+— isto é, havia ator elegível. [relato: agente-1 e agente-3; a consulta de agente-4 foi rodada pelo
+arquiteto antes do lançamento]. O defeito não se limita a degrau de veredito: o cômputo de
+esgotamento parece considerar só os atores barrados, não os elegíveis existentes. Hipótese, não
+verificada no código.

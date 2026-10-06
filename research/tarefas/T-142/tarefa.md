@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-142
-estado_operacional: bloqueada
+estado_operacional: cancelada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se a amostra maior nao estreitar o intervalo abaixo de mais ou menos 10 pontos, a tarefa falha e declara o tamanho que seria necessario — porque ai o custo de medir compete com o custo de simplesmente ler os 374.
 criado_em: 2026-09-01T00:32:51.584Z
-atualizado_em: 2026-09-11T21:33:26.039Z
+atualizado_em: 2026-10-06T01:47:57.698Z
 ---
 
 # T-142 — medir com amostra maior a divisao entre prosa e nada, porque n=25 nao separa 40% de 60%

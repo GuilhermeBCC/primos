@@ -1,26 +1,43 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-06T16:19:53.542Z",
-  "token": "4ebd064a-5a9d-4616-9660-6b5a47e7beb3",
+  "servida_em": "2026-10-06T16:26:47.560Z",
+  "token": "3b86740b-e36b-4bd6-bca4-7b84d7aa7b6a",
   "ordem": {
-    "tarefa": "T-189",
+    "tarefa": "T-191",
     "lab": null,
-    "titulo": "fechar RC-T-189, que trava T-189 em 'bloqueada'",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-189",
+    "titulo": "decompor ou reescopar T-191, bloqueada por OP-766 (aceita)",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-191",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "parecer": "research/revisoes/RC-T-189-conserto-confirmado-na-fila-real-vivo-150-150-em-t-179-conse.md",
-    "parecer_id": "RC-T-189",
-    "parecer_autor": "agente-4",
-    "porque": "RC-T-189 esta 'aberta' e 'bloqueante' contra T-189, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo research/revisoes/RC-T-189-conserto-confirmado-na-fila-real-vivo-150-150-em-t-179-conse.md --ator agente-1 --motivo \"<o que mudou no mundo>\"' quando o achado caiu, ou '... retirar --arquivo research/revisoes/RC-T-189-conserto-confirmado-na-fila-real-vivo-150-150-em-t-179-conse.md --ator agente-1 --motivo \"<por que o achado nao procede>\"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.",
+    "oportunidade": "OP-766",
+    "estado_da_oportunidade": "aceita",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-766 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-1"
   },
   "recusadas": [
     {
       "id": "RC-T-155-r2",
       "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-179",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-179",
+      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
     }
   ]
 }

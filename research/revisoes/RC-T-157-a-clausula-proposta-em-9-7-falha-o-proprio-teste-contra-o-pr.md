@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-157
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-157 (degrau de merito, agente-3)
 criado_em: 2026-09-15T17:52:00-03:00
-atualizado_em: 2026-09-15T17:52:00-03:00
+atualizado_em: 2026-10-06T03:52:31-03:00
 ---
 
 # RC-T-157 — a clausula proposta em 9.7 falha o proprio teste contra o precedente que a motiva: nenhum dos quatro caminhos promovidos em T-152 satisfaz a condicao 2 tal como escrita

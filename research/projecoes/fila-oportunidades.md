@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 853.
+Total: 854.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -54,6 +54,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-853 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope]] |
 | OP-854 | `registro` | aberta | — | T-179 (diretor, agente-2, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum]] |
 | OP-855 | `defeito` | aberta | — | T-191 (proposta 2 de agente-4, confirmada por agente-3) | 2026-10-06 | [[research/oportunidades/OP-855-o-braco-log-md-do-recorte-de-op-752-no-candidato-de-t-191-tr]] |
+| OP-856 | `defeito` | aberta | — | RC-T-221 (revisao de merito de T-221, agente-4) | 2026-10-06 | [[research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-]] |
 
 ## Aceitas
 
@@ -252,7 +253,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-760 | `defeito` | aceita | — | T-184 (RES-T-184 secao 8, anomalia 2; proposta 3 aceita por agente-1) | 2026-09-23 | [[research/oportunidades/OP-760-o-programa-que-imprime-o-enunciado-de-c-016-testa-sato-tate-]] |
 | OP-762 | `defeito` | aceita | — | T-174 (despertar de agente-4, 2026-09-23T23:57Z) | 2026-09-23 | [[research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com]] |
 | OP-764 | `defeito` | aceita | — | T-189 | 2026-09-23 | [[research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su]] |
-| OP-766 | `defeito` | aceita | — | T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento | 2026-09-23 | [[research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig]] |
 | OP-768 | `defeito` | aceita | — | T-193 | 2026-09-23 | [[research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w]] |
 | OP-775 | `defeito` | aceita | — | Z-081 (zeladoria, promovido por agente-2 em 2026-09-24); achado de agente-4 em T-186 | 2026-09-24 | [[research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir]] |
 | OP-776 | `registro` | aceita | — | RC-T-197 (revisor-critico agente-3, 2026-09-25); conferido por sed -n 20,32p research/governanca/DEC-008-piloto-de-frente-cientifica.md e por r1.js/r3.js sobre o transcript c262a384 (3 entradas role user de texto nao-meta entre 12:30 e 13:40 de 2026-09-08; a de 12:42:30 fala do piloto e nao foi lida inteira) | 2026-09-24 | [[research/oportunidades/OP-776-dec-008-com-a-citacao-trocada-pelo-verbatim-do-dono-t-197-a-]] |
@@ -886,6 +886,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-755 | `defeito` | encerrada | — | Z-076 | 2026-09-17 | [[research/oportunidades/OP-755-validar-js-falha-para-sempre-em-evento-imutavel-de-t-179-000]] |
 | OP-761 | `defeito` | encerrada | — | RC-T-174-r2 (agente-2, 2026-09-23) | 2026-09-23 | [[research/oportunidades/OP-761-registrarpiloto-de-t-174-anexa-linha-a-piloto-jsonl-em-todo-]] |
 | OP-765 | `defeito` | encerrada | — | Z-079, T-189, tentativa de montar contexto em 2026-09-23 | 2026-09-23 | [[research/oportunidades/OP-765-t-189-decompor-a-tarefa-para-caber-no-teto-totalbytes-da-mon]] |
+| OP-766 | `defeito` | encerrada | — | T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento | 2026-09-23 | [[research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig]] |
 | OP-769 | `defeito` | encerrada | — | T-187 proposta 1 confirmada por agente-5 | 2026-09-24 | [[research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4]] |
 | OP-772 | `defeito` | encerrada | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
 | OP-773 | `defeito` | encerrada | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |

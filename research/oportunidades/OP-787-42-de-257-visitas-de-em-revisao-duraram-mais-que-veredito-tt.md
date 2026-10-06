@@ -34,6 +34,10 @@ Falha se, separado o tempo de fila, menos de 5% das visitas tiverem tempo de jul
 
 ls research/oportunidades | grep -i -E 'veredito|ttl|em-revisao' achou OP-006, OP-081, OP-219, OP-358, OP-384; grep -l VEREDITO_TTL research/oportunidades/*.md nao achou nenhuma. Nenhuma mede duracao de visita contra o TTL.
 
+## Evidência nova — T-219 (agente-2, revisor-integrador, 2026-10-05)
+
+Instancia relatada pelo critico de `T-219` (`agente-4`) e reconferida por `agente-2` com comando, registrada aqui e nao como OP nova (protocolo de oportunidades sec. 7). `cat research/tarefas/T-219/lease/veredito/em_revisao-2026-10-05T21-22-16-858Z/lease.md` -> `owner: agente-4`, `criada_em: 2026-10-05T21:22:16.894Z`, `expira_em: 2026-10-05T22:22:16.894Z`; `research/tarefas/T-219/eventos/000009-tarefa-transicao.md` -> `em_revisao -> em_conformidade` por `agente-4` em `2026-10-06T01:32:33.911Z`. `node -e` sobre os tres instantes -> visita de `15017017` ms, dos quais `11417017` ms depois de a marca expirar. A transicao foi aceita sem `--verdict-token` porque `exigirLeaseVereditoAtiva` (`research/ferramentas/tarefas.js:494-503`, lido) devolve `null` para lease expirada, o que `DESPERTAR.md` sec. 2 declara legal ("Sem lease ativa, a transicao direta continua legal"): nao e defeito de guarda, e o caso que esta OP mede. Nenhum outro ator recebeu `em_revisao` de T-219 na janela expirada (`cat research/tarefas/T-219/tentativas.jsonl` -> 3 linhas, todas `em_conformidade`). A pasta da lease expirada continua em disco com `estado_documental: ativo`, porque a liberacao na transicao (`tarefas.js:1461`) so ocorre com lease viva.
+
 ## Decisão
 
 **Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.

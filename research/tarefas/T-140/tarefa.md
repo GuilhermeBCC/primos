@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-140
-estado_operacional: bloqueada
+estado_operacional: cancelada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o limiar escolhido acusar qualquer caso legitimo ja existente no repositorio, ele esta errado e a tarefa falha; se a camada for escrita como APROVACAO — similaridade alta virando "conferido" — falha tambem, porque 0,6530 para uma formula inventada mostra que alta similaridade nao prova nada.
 criado_em: 2026-08-31T23:30:04.988Z
-atualizado_em: 2026-09-11T21:08:34.103Z
+atualizado_em: 2026-10-06T01:46:19.211Z
 ---
 
 # T-140 — acrescentar a camada 2, triagem de assunto por embedding, so na direcao de recusar

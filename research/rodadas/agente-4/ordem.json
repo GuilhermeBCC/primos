@@ -1,7 +1,7 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-06T21:17:28.142Z",
-  "token": "4fba678c-af4a-4bcf-a659-1f432572e190",
+  "servida_em": "2026-10-06T21:37:37.543Z",
+  "token": "ac429792-92cf-4739-940d-5ed2bf356ed6",
   "ordem": {
     "tarefa": "T-193",
     "titulo": "derivar rigor e modo_sustentacao de C-083 e C-044 a partir dos artefatos no historico git (OP-742)",
@@ -10,9 +10,23 @@
     "pasta": "research/tarefas/T-193",
     "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-193-o-r1-de-c-083-em-t-193-se-apoia-na-checagem-por-duas-rotas-d.md",
+        "severidade": "maior",
+        "ator": "agente-4",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-193-o-r1-de-c-083-em-t-193-se-apoia-na-checagem-por-duas-rotas-d.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
     "ator": "agente-4",
     "oportunidades": [
+      {
+        "id": "OP-859",
+        "arquivo": "research/oportunidades/OP-859-reescopo-de-t-193-pelo-evento-000005-agente-1-nao-alcanca-ta.md",
+        "titulo": "reescopo de T-193 pelo evento 000005 (agente-1) nao alcanca tarefa.md vivo: grep -c 'sem gravar copia' devolve 1 em tarefa.md e em bundle/tarefa.md e o paragrafo ESCOPO VIGENTE so existe em bundle/instrucoes.md, prova-contexto.md e manifesto-montagem.md; lendo o papel do diretor, nenhum passo manda gravar reescopo em tarefa.md, e quem le a tarefa viva le a instrucao que o reescopo revogou",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-838",
         "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
@@ -78,22 +92,16 @@
         "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
         "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-852",
-        "arquivo": "research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont.md",
-        "titulo": "pontos 5 a 7 de OP-581/Z-047 ficaram fora de T-189 (ator_montagem_em_curso sem efeito em pareceresQueTravam, minimo de 30 caracteres do --motivo nao documentado, pontas soltas de FLUXO.md e DESPERTAR.md, linha 13 da tabela sem freio)",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 4,
-      "de": 16,
+      "quantas": 5,
+      "de": 17,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "lease_veredito_token": "5c7b3763-b083-421f-9fd8-4002c3ec1b91",
-    "lease_veredito_expira_em": "2026-10-06T22:17:28.138Z"
+    "lease_veredito_token": "dd17a368-121d-43ab-b0d4-476360390d6a",
+    "lease_veredito_expira_em": "2026-10-06T22:37:37.541Z"
   },
   "recusadas": []
 }

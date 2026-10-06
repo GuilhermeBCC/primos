@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-193
 ator: agente-4
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: research/tarefas/T-193/outbox/resultado.md
 criado_em: 2026-10-06T18:18:49-03:00
-atualizado_em: 2026-10-06T18:18:49-03:00
+atualizado_em: 2026-10-06T18:42:23-03:00
 ---
 
 # RC-T-193 — o R1 de C-083 em T-193 se apoia na checagem por duas rotas de uma identidade algebrica, que nao e ground truth e que a mesma regra negou a C-044; recontagem propria de cliques confere omega, c01 e C_V^2 em 26 de 31 linhas e sustenta o R1 por outro caminho

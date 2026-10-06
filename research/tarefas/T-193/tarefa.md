@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-193
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se (1) algum dos quatro artefatos nomeados (legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md; legacy/brain/codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js; legacy/brain/objetivos/obj_5_fisica_termodinamica/README.md; legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/horizonte_eventos_primos.md) nao sair por git show 329f324e^:<caminho> com o sha256 do blob registrado na entrega; (2) a entrega propuser valor de rigor ou modo_sustentacao para C-083 ou C-044 sem citar linha do artefato recuperado que o sustenta; (3) a entrega escrever em legacy/, obsidian/, fontes-legadas/ ou research/evidencias/, ou restaurar arquivo no working tree. Se os artefatos existirem e ainda assim nao decidirem os campos, a entrega registra por campo o que falta, e isso e desfecho valido, nao morte
 criado_em: 2026-09-23T19:04:59.317Z
-atualizado_em: 2026-10-06T21:36:55.137Z
+atualizado_em: 2026-10-06T21:42:53.323Z
 ---
 
 # T-193 — derivar rigor e modo_sustentacao de C-083 e C-044 a partir dos artefatos no historico git (OP-742)

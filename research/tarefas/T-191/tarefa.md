@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-191
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se o instrumento instalado nao reproduzir os mesmos 41 de 41 medidos aqui sobre o acervo no momento da instalacao (numero pode mudar com o acervo; o teste e reproduzir a FORMULA, nao o numero fixo), ou se `npm test` cair depois de instalado.
 criado_em: 2026-09-17T19:50:13.616Z
-atualizado_em: 2026-10-06T16:59:40.917Z
+atualizado_em: 2026-10-06T17:03:00.886Z
 ---
 
 # T-191 — instalar RE_B2 num instrumento vivo do vinculo OP-para-tarefa

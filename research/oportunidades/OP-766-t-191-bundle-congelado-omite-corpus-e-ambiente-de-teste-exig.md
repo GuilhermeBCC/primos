@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento
 papel_alvo: diretor
 criado_em: 2026-09-23
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-06
 ---
 
 # OP-766 — T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte

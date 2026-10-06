@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-10-06
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -268,6 +268,47 @@ test("Z-007: motivo de varias linhas volta inteiro e nao corrompe a cadeia", asy
   assert.equal(lida.state.status, "contexto_pendente", "a transicao continua valendo");
   assert.equal(lida.events.length, 2);
   assert.equal(lida.events.at(-1).payload.motivo, motivo, "o motivo volta inteiro, nao truncado na primeira linha");
+});
+
+// Z-095, medido em T-178 (evento 000011): o escritor assinava o `--reason` CRU e o leitor relia
+// o motivo aparado; um motivo terminado em "; " (lista de digests montada em laco shell) gravou
+// um evento cujo hash nunca reconfere, e a mesma chamada que aplicou `resultado_entregue`
+// deixou a tarefa ilegivel com EVENT_CHAIN_CORRUPT.
+test("Z-095: --reason com espaco nas pontas e aparado antes de assinar e a cadeia continua legivel", async (t) => {
+  const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-178", title: "Entregar", role: "agente-cientifico", instructions: "Execute.", objective: "Executar." });
+  await transitionTask(tasks, "T-178", "contexto_pendente", { reason: "  digests: a1; b2; ", ator: "zelador-teste" });
+  const lida = readTask(tasks, "T-178");
+  assert.equal(lida.state.status, "contexto_pendente");
+  assert.equal(lida.events.at(-1).payload.motivo, "digests: a1; b2;", "o motivo assinado e o motivo relido sao o mesmo texto");
+});
+
+// Z-095, segunda metade: eventos JA gravados com o motivo cru (T-178/000011) tem de voltar a
+// ser legiveis sem que ninguem reescreva o ledger a mao. O leitor confere tambem o motivo
+// exato que o escritor gravou (o corpo menos a quebra de linha final que `renderEvent` poe);
+// isso nao afrouxa a cadeia — o texto conferido continua sendo o do arquivo, byte a byte.
+test("Z-095: evento legado assinado com o motivo cru volta a reconferir, e adulteracao continua falhando", async (t) => {
+  const { eventHash, readEvents } = require("../ferramentas/tarefas.js");
+  const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-178", title: "Entregar", role: "agente-cientifico", instructions: "Execute.", objective: "Executar." });
+  await transitionTask(tasks, "T-178", "contexto_pendente", { reason: "digests: a1; b2;", ator: "zelador-teste" });
+  // Reproduz o escritor anterior ao conserto: corpo e hash com o motivo terminado em "; ".
+  const file = path.join(tasks, "T-178", "eventos", "000002-tarefa-transicao.md");
+  const [evento] = readEvents(path.join(tasks, "T-178")).slice(-1);
+  const cru = { ...evento, payload: { ...evento.payload, motivo: "digests: a1; b2; " } }; delete cru.file; delete cru.hash;
+  const hashCru = eventHash(cru);
+  const original = fs.readFileSync(file, "utf8");
+  const legado = original.replace(/^hash: [0-9a-f]{64}$/m, `hash: ${hashCru}`).replace(/digests: a1; b2;\n$/, "digests: a1; b2; \n");
+  assert.notEqual(legado, original);
+  fs.writeFileSync(file, legado);
+  const taskFile = path.join(tasks, "T-178", "tarefa.md");
+  fs.writeFileSync(taskFile, fs.readFileSync(taskFile, "utf8").split(evento.hash).join(hashCru));
+  const lida = readTask(tasks, "T-178");
+  assert.equal(lida.state.status, "contexto_pendente", "o evento legado reconfere e a tarefa volta a ser legivel");
+  assert.equal(lida.events.at(-1).payload.motivo, "digests: a1; b2; ", "o motivo devolvido e o que foi assinado");
+  // Adulterar o texto do motivo continua sendo detectado: a tolerancia e so ao texto exato.
+  fs.writeFileSync(file, legado.replace("digests: a1; b2; \n", "digests: a1; b9; \n"));
+  assert.throws(() => readTask(tasks, "T-178"), /Hash invalido/);
 });
 
 test("retomada repara projecao apos crash e entrega evento idempotente", async (t) => {

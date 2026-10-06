@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-24
+// atualizado_em: 2026-10-06
 "use strict";
 
 const { execFileSync } = require("node:child_process");
@@ -566,7 +566,15 @@ function eventFromFile(file) {
   // 4.388 B, 856 B recuperados). E o mesmo modo de falha da allowlist abaixo, uma camada mais
   // fundo: nao e campo que some, e conteudo do mesmo campo. Quem acrescentar secao DEPOIS de
   // `## Motivo` no escritor tem de mudar este leitor junto.
-  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1]?.trim() || "Nao informado.";
+  const capturado = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1];
+  const motivo = capturado?.trim() || "Nao informado.";
+  // Z-095: ate 2026-10-06 `transitionTask` assinava o `--reason` CRU e este leitor apara.
+  // Motivo com espaco nas pontas gravou evento que nunca reconfere (T-178/000011, motivo
+  // terminado em "; "). O escritor agora apara antes de assinar; para os eventos ja gravados,
+  // guardamos tambem o texto EXATO que `renderEvent` escreveu (o corpo menos a unica quebra de
+  // linha final), e `verifyEvents` o confere quando o aparado nao reconfere. Nao afrouxa a
+  // cadeia: o texto conferido continua sendo o do arquivo, e qualquer outro byte diverge.
+  const motivoBruto = capturado?.replace(/\r?\n$/, "");
   const payload = {};
   // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
@@ -576,13 +584,16 @@ function eventFromFile(file) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
-  return {
+  const evento = {
     version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
     eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
     type: String(metadata.tipo_evento), payload,
     prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
     hash: String(metadata.hash), file,
   };
+  // Nao enumeravel: fica fora do `{ ...event }` que vai ao hash e fora da saida JSON de `show`.
+  if (motivoBruto && motivoBruto !== motivo) Object.defineProperty(evento, "motivoBruto", { value: motivoBruto, enumerable: false, writable: true });
+  return evento;
 }
 
 function readEvents(directory) {
@@ -598,7 +609,14 @@ function verifyEvents(events, expectedId = null) {
     if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
     ids.add(event.eventId);
     const unsigned = { ...event }; delete unsigned.file;
-    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
+    let confere = event.hash === eventHash(unsigned);
+    if (!confere && event.motivoBruto) {
+      // Z-095: evento gravado antes do conserto com o motivo cru. Se o texto exato do arquivo
+      // reconfere, ele e o motivo assinado, e e o que o evento devolve.
+      const exato = { ...unsigned, payload: { ...unsigned.payload, motivo: event.motivoBruto } };
+      if (event.hash === eventHash(exato)) { confere = true; event.payload.motivo = event.motivoBruto; }
+    }
+    if (event.prevHash !== previous || !confere) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
     previous = event.hash;
   });
   return { count: events.length, headHash: previous };
@@ -1450,7 +1468,7 @@ async function transitionTask(root, id, status, options = {}) {
     // mesma regra que decide se a cobranca olha; fora dela a chave nao entra.
     const raizDoProjeto = path.resolve(raizAbsoluta(root), "..", "..");
     const ancoradosSha256 = (status === "reivindicada" || status === "executando") && noEscopo(raizDoProjeto) ? fotografiaAncorados(raizDoProjeto) : "";
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: String(options.reason || "").trim() || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);

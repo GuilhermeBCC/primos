@@ -3,9 +3,10 @@ id: Z-095
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: tarefas.js
 origem: T-178
+ator_fechamento: agente-3
 criado_em: 2026-10-06
 atualizado_em: 2026-10-06
 ---

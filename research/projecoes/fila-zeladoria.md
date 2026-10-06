@@ -11,14 +11,14 @@ atualizado_em: 2026-10-06
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-095 | `tarefas.js` | tarefas.js transition assina o --reason sem trim e eventFromFile apara o motivo ao reler: reason terminado em espaco grava evento cujo hash nao reconfere, e T-178 (evento 000011, resultado_entregue) responde EVENT_CHAIN_CORRUPT em show e some do despertar |
+| — | — | *fila zerada* |
 
-## Fechadas: 94
+## Fechadas: 95
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -118,3 +118,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-092 | promovida | `OP-828` |
 | Z-093 | promovida | `OP-829` |
 | Z-094 | promovida | `OP-830` |
+| Z-095 | resolvida | — |

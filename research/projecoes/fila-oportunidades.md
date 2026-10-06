@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 851.
+Total: 852.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -52,6 +52,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-851 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-851-tentativas-jsonl-vivos-trazem-linhas-bloqueada-gravadas-por-]] |
 | OP-852 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont]] |
 | OP-853 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope]] |
+| OP-854 | `registro` | aberta | — | T-179 (diretor, agente-2, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum]] |
 
 ## Aceitas
 

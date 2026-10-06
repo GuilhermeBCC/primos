@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-1-ao
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 outbox/resultado.md, 9a passagem
 criado_em: 2026-09-11T20:19:36-03:00
-atualizado_em: 2026-09-11T20:19:36-03:00
+atualizado_em: 2026-10-05T23:10:23-03:00
 ---
 
 # RC-T-077-r9 — A3 e o unico controle fora das 29 e reporta so o binario: nas 36 os censos exatos que a entrega nunca computou poem E-rep e E-perfilLocalCanon em taxa 1,000 (376.992 de 376.992) e E-ordensStab em 7,162e-5

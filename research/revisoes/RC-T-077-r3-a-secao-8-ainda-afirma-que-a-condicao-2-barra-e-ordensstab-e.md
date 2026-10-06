@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-3-m
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 reentrega de 2026-09-07 apos a devolucao formal 000021
 criado_em: 2026-09-07T18:01:14-03:00
-atualizado_em: 2026-09-07T18:01:14-03:00
+atualizado_em: 2026-10-05T23:10:38-03:00
 ---
 
 # RC-T-077-r3 — a secao 8 ainda afirma que a condicao 2 barra E-ordensStab e reancora o inconclusivo na perna estatistica que a propria secao acaba de retirar

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-3-r
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 reentrega da 8a passagem, 2026-09-10, apos a devolucao formal 000051
 criado_em: 2026-09-10T23:00:27-03:00
-atualizado_em: 2026-09-10T23:00:27-03:00
+atualizado_em: 2026-10-05T23:10:39-03:00
 ---
 
 # RC-T-077-r8 — a varredura da 8a passagem declara que nao sobrou afirmacao sem a condicao do corte, e a secao 5.3 ainda diz que 3,87 por cento nao e pequeno

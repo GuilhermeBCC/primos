@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-09-11
-decidido_por: sub-agente-1-ao
-decididas: 8
+decidido_por: sub-agente-3-z
+decididas: 9
 ---
 
 # Propostas desta tarefa
@@ -74,6 +74,7 @@ decididas: 8
 - origem: T-077 (nona passagem, devolucao formal `000057`)
 
 ### oportunidade: o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md, e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar
+- decidido_por: sub-agente-3-z
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: medido em 2026-10-05 na remontagem de T-077 (decima passagem), na raiz do repositorio: `git show 6c6e575e:research/tarefas/T-077/outbox/propostas.md | sha256sum` devolve `2a2e8f0d21686f58a0f6c8a804232c2c480bf1bfd38c7f4a77eba7674f815e5a`; o evento `000060` (9a passagem, mesma transicao que OP-734 mede) declara `d22f80c0f95e53d44b4592a0ff7c8c53804c243bbb1874d77c6bbc9ca1df3a4c` como o 'depois' de `propostas.md`; o 'antes' declarado `e71765e6...` confere com `git show 9c8c86e6:... | sha256sum`. O commit `6c6e575e` e o que contem os eventos `000058`-`000060` e as mudancas de `resultado.md` e `propostas.md` da passagem (`git show --stat 6c6e575e`), e o commit seguinte que toca o arquivo e `75cc35be` (decisao da proposta 8, que o leva a `62b32da5...`). Variantes do blob `2a2e8f0d` testadas: CRLF da `1cc9aa53...`, sem o `\n` final da `79fe4cb9...`; nenhuma e `d22f80c0`. Logo o digest declarado ja divergia ANTES de `propor.js confirmar`, e a frase de OP-734 que explica a divergencia de `propostas.md` pela familia de OP-640 (reescrita legitima posterior) explica so a segunda metade do caminho. Os DOIS digests 'depois' do evento 000060 estao errados, o que reforca o mecanismo de OP-734 (nenhuma ferramenta confere digest declarado no motivo contra o arquivo) e corrige o texto dela. Nota de escopo: nao e duplicata de OP-734 — e correcao de premissa dela, e o revisor pode preferir anexar a ela em vez de criar outra; OP-640 mede outra coisa (reescrita legitima por confirmar). Papel-alvo sugerido: revisor-integrador, o mesmo de OP-734.
@@ -104,3 +105,7 @@ registrada abaixo; nenhuma outra foi criada. Defeito registrado como oportunidad
 ## Decisão de sub-agente-1-ao em 2026-09-11
 
 - **encaminhada** 8 (classe de caractere com acento em regex de varredura casa zero linhas e falha em silencio, e foi isso que deixou a varredura de completude de T-077 ler 6 de 63 linhas): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe instrumento-de-varredura'
+
+## Decisão de sub-agente-3-z em 2026-10-05
+
+- **encaminhada** 9 (o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md, e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

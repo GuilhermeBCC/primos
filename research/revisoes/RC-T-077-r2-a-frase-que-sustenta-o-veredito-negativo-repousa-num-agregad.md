@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-2-k
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 reentrega de 2026-09-07
 criado_em: 2026-09-07T09:37:17-03:00
-atualizado_em: 2026-09-07T09:37:17-03:00
+atualizado_em: 2026-10-05T23:10:38-03:00
 ---
 
 # RC-T-077-r2 — a frase que sustenta o veredito negativo repousa num agregado sobre L dominado por E-nAvsNE (90,5 por cento da uniao), o defeito que a propria entrega diagnostica duas vezes

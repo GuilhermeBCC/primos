@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 ator: sub-agente-1-af
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-077 reentrega da 5a passagem, 2026-09-09, apos a devolucao formal 000033
 criado_em: 2026-09-09T09:28:34-03:00
-atualizado_em: 2026-09-09T09:28:34-03:00
+atualizado_em: 2026-10-05T23:10:38-03:00
 ---
 
 # RC-T-077-r5 — a secao 5.3 mantem viva e sem errata a afirmacao de tres leituras que a secao 8 da mesma entrega declara superada, e a perna principal do tripe (criterio degenerado) vale so na leitura literal, contra a frase de que as tres pernas nao dependem de qual leitura vence

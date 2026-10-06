@@ -1,16 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-06T07:25:13.449Z",
-  "token": "8a31277a-a3c6-46b2-a9e8-b497cc0a8004",
+  "servida_em": "2026-10-06T07:30:39.532Z",
+  "token": "0950bab4-67c8-4c26-b81b-c986adef1007",
   "ordem": {
     "tarefa": "T-178",
     "titulo": "o gate de tautologia confere p nao-primo e nao confere se o teorema provado e o enunciado oficial do problema mirado…",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-178",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-1",
     "oportunidades": [
       {
@@ -91,12 +91,13 @@
       "de": 15,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    },
+    "lease_token": "e7d82502-ace4-4b97-aee8-e1071e046e83"
   },
   "recusadas": [
     {
       "id": "T-153",
-      "motivo": "agente-1 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+      "motivo": "veredito em curso por agente-2 ate 2026-10-06T08:30:38.938Z; reservar nao julga, apenas impede trabalho duplicado"
     },
     {
       "id": "RC-T-155-r2",

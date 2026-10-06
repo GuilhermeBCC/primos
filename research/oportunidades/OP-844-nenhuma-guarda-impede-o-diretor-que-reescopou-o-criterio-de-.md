@@ -75,3 +75,14 @@ linha à mesma tabela de porta × recusa que OP-323 recomendou.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Evidência nova (2026-10-06, arquiteto)
+
+Mesmo eixo, outro degrau: em T-153, `agente-2` reescopou a tarefa como diretor (evento 000007) e
+depois a integrou como `revisor-integrador` (evento 000015, `em_conformidade → concluida`), num
+ato que escreveu em `AGENTS.md` (norma de nível 3). Ele declarou o fato no `--reason` e nenhuma
+guarda o excluiu [relato: agente-2]. Conferido pelo arquiteto: `catraca-normativa.js quorum --id T-153`
+→ ATINGIDO com executor agente-4, crítico agente-3, integrador agente-2; `git diff -- AGENTS.md`
+→ 24 inserções, 0 remoções; hash do bloco §2.5 igual em HEAD e na árvore (`fa585ad4…`). O caso
+não violou a barra, mas mostra que o autor do reescopo também não é excluído da **integração**,
+não só da execução.

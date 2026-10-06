@@ -173,6 +173,30 @@ hipótese. Pede para o que você apresenta como **fato do repositório**.
 erro levava menos de um minuto, e os três custaram uma correção pública dentro do mesmo
 turno — mais cara em confiança do que qualquer minuto economizado.
 
+**Afirmação de AUSÊNCIA pede mais que o comando.** Dizer "isto não aparece nas fontes" é o
+caso em que nomear o comando não basta, porque um comando pode falhar em silêncio e devolver
+zero. Medido em 2026-09-04 (`OP-598`, `OP-599`) e reproduzido em 2026-10-06 (`T-153`): neste
+ambiente o `grep` aborta quando `-i` e `-F` são pedidos juntos — em qualquer grafia, `-iF`,
+`-Fi`, `-icF` — e o abort tem mais de uma cara: `134` pelo shell; `1536`, com stderr vazio, por
+`spawnSync` do Node; e, sob pipe, status `0` com ZERO LINHAS, porque o status do pipeline é o do
+último comando. `T-120` publicou 22 termos como "zero ocorrências" com um comando que nunca
+contou nada, e o comando estava nomeado, textualmente, como esta regra manda.
+
+Então, para afirmar ausência, publique três coisas além do comando:
+
+1. **o motor** que respondeu — não "grep", mas qual, com versão: um binário pode não existir,
+   ou ser outro, onde o próximo leitor rodar;
+2. **o denominador** — quantos arquivos foram varridos, sob quais raízes, e quantos foram
+   ignorados por não decodificarem. Zero sobre corpus parcialmente ilegível não é ausência;
+3. **um controle positivo** — um termo que comprovadamente está no corpus e que a mesma
+   varredura, pelo mesmo caminho, reencontrou. Ele prova que o instrumento estava lendo, não
+   que o termo está ausente; sem ele, o zero não distingue "não está lá" de "o instrumento não
+   estava lendo".
+
+`-i` com `-F` é proibido neste ambiente. Use `-i -E` com o padrão escapado como
+`busca-literal.js auditar` o devolve, ou `research/ferramentas/busca-literal.js`, que recusa a
+combinação, classifica o abort e não devolve zero sem controle positivo.
+
 ### 2.11 Afirmação sobre fonte externa nomeia a profundidade da leitura
 
 A §2.10 cobre fato do **repositório**. Esta cobre fato de **fonte externa**: o que um artigo

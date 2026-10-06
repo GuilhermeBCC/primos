@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-05
-atualizado_em: 2026-10-05
+criado_em: 2026-10-06
+atualizado_em: 2026-10-06
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-095 | `tarefas.js` | tarefas.js transition assina o --reason sem trim e eventFromFile apara o motivo ao reler: reason terminado em espaco grava evento cujo hash nao reconfere, e T-178 (evento 000011, resultado_entregue) responde EVENT_CHAIN_CORRUPT em show e some do despertar |
 
 ## Fechadas: 94
 

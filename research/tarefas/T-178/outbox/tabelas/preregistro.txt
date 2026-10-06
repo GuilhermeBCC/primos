@@ -1,0 +1,39 @@
+T-178 - pre-registro (agente-1, 2026-10-06, escrito ANTES de rodar qualquer consulta e antes da leitura integral dos dois arquivos do rito)
+bundle: bundle:3e0e4839-b335-47c0-8753-20b50434384a (41 de 41 fontes conferidas por sha256sum -c contra frozen_sha256 de prova-contexto.md)
+
+OBJETO (enunciado integral em OP-693, secao Oportunidade, congelada no bundle):
+  "nenhum passo do rito de revisao critica - revisor-critico.md e revisao-critica.md - obriga o critico a
+   comparar o enunciado efetivamente provado ou medido com o enunciado do problema que o claim diz atacar,
+   quando esse problema tem enunciado externo oficial ou canonico."
+
+HIPOTESE: se o rito (os dois arquivos congelados) for lido inteiro, entao nenhum passo mandatorio obrigara
+  a comparacao acima, porque os passos existentes testam a evidencia contra o claim interno (tautologia,
+  controles, reproducao), nao o claim contra um texto externo.
+PREDICAO: (a) as consultas abaixo devolvem hits so em linhas que nao sao passo obrigando a comparacao;
+  (b) a tabela de passos da leitura integral tem zero linhas classificadas OBRIGA.
+CRITERIO DE SUCESSO DA HIPOTESE (OP-693 sobrevive): zero passos OBRIGA na leitura integral.
+CRITERIO DE MORTE (criterio 1 da tarefa): >=1 passo OBRIGA, exibido com arquivo e linha.
+  Criterios 2 e 3 sao da tarefa derivada e NAO sao medidos aqui.
+
+REGRA DE CLASSIFICACAO DE CADA PASSO (fixada antes de ler):
+  OBRIGA     - passo mandatorio (deve/exige/obrigatorio/lista que o critico responde) cujo texto manda comparar o
+               enunciado provado/medido com o enunciado de um problema externo (oficial, canonico, da literatura)
+               que o claim diz atacar. Basta um.
+  ADJACENTE  - passo mandatorio que manda comparar evidencia com o PROPRIO claim (escopo, o que afirma, alvo), ou
+               com literatura/precedente, sem nomear o enunciado externo do problema mirado. Pegaria o erro de
+               OP-693 so se o claim ja trouxesse o enunciado externo verbatim; NAO conta como OBRIGA.
+  NAO        - passo que nao compara enunciado nenhum (forma, rito, controles numericos, estado, etc.).
+  Ambiguidade de classificacao entre OBRIGA e ADJACENTE e reportada como tal, com o trecho, e conta a favor da
+  morte (leitura conservadora: na duvida, o passo e apresentado como candidato a refutar OP-693).
+
+CONSULTAS (instrumento, executadas pelo script outbox/codigo/medir-rito.js, motor proprio em node, sobre os bytes
+  congelados, normalizando NFD sem diacriticos + minusculas, CRLF removido antes do casamento):
+  enunciado, oficial, externo, canonic, problema, alvo, escopo, afirma, literatura, conhecid, precedent,
+  verbatim, pergunta, hipotes, caso, teorema, conjectura, riemann, milenio, navier, compar, tautolog
+CONTROLES POSITIVOS (conhecidos por OP-693, que os mediu com grep em 2026-09-09):
+  "tautolog" deve casar revisor-critico.md linha 78 (titulo do gate);
+  "enunciado" deve casar revisao-critica.md linhas 19 e 22.
+  Controle que nao reaparece invalida o resultado das consultas.
+DENOMINADOR: um zero desta lista vale "zero hits para estas consultas", nunca "nenhum passo".
+  A refutacao do zero e a leitura integral (todas as 278 + 59 linhas), publicada como tabela de passos.
+RIGOR PRETENDIDO: R1 (medicao documental regeneravel sobre bytes congelados; sem prova formal).

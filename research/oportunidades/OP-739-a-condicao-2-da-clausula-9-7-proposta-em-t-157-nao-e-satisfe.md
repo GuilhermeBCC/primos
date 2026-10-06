@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-157 (RC-T-157, achado 1)
 papel_alvo: diretor
 criado_em: 2026-09-15
-atualizado_em: 2026-09-23
+atualizado_em: 2026-10-06
 ---
 
 # OP-739 — a condicao 2 da clausula 9.7 proposta em T-157 nao e satisfeita por nenhum dos quatro caminhos que T-152 promoveu, e e estruturalmente inatingivel para arquivo novo

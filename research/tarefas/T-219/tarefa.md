@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-219
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se a amplitude minima detectada em pelo menos metade das realizacoes ficar **abaixo** de `3,65 %` da amplitude de `fneg2`, o piso analitico de `RES-T-124` sec. 9-bis.1 (`21,55 %`) superestima o limite e a reentrega erra ao declarar o teste cego para a feature; a tarefa falha e esse e o registro.
 criado_em: 2026-10-05T20:54:29.710Z
-atualizado_em: 2026-10-05T21:15:55.435Z
+atualizado_em: 2026-10-05T21:22:16.858Z
 ---
 
 # T-219 — medir a curva de poder da regra dos dois conjuntos sobre `fneg2`, injetando um mergulho de amplitude conhecida, para…

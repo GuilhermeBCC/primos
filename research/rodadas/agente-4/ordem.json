@@ -1,75 +1,75 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-05T21:15:32.392Z",
-  "token": "dc16e33a-1b84-4d6b-bf9e-ded51cc2116b",
+  "servida_em": "2026-10-05T21:22:16.896Z",
+  "token": "06f3ff6c-ee9f-4d24-b319-e32321495b4b",
   "ordem": {
-    "tarefa": "T-132",
-    "lab": null,
-    "titulo": "decompor ou reescopar T-132, bloqueada por OP-531 (aceita)",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-132",
-    "estado_atual": "bloqueada",
-    "proximo_estado": null,
-    "oportunidade": "OP-531",
-    "estado_da_oportunidade": "aceita",
-    "bloqueio_caiu": false,
-    "causas_anteriores_abertas": [],
-    "causas_anteriores_vivas": [],
-    "pareceres_bloqueantes": [],
-    "pareceres_sem_critico_elegivel": [],
-    "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-531 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
-    "ator": "agente-4"
+    "tarefa": "T-219",
+    "titulo": "medir a curva de poder da regra dos dois conjuntos sobre `fneg2`, injetando um mergulho de amplitude conhecida, para…",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-219",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "ator": "agente-4",
+    "oportunidades": [
+      {
+        "id": "OP-838",
+        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
+        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-840",
+        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
+        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-830",
+        "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
+        "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-836",
+        "arquivo": "research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim.md",
+        "titulo": "a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros dos conjuntos publicados por RES-T-162 e RES-T-163, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-837",
+        "arquivo": "research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess.md",
+        "titulo": "RES-T-105 (reentrega de T-105) publica as contagens 14 travessias, sete estados e muda em 4 de 8 so no T declarado de 19/ago (03:45Z, 22/30), e no minuto que melhor reproduz a projecao (04:03Z, 28/30) contexto_pendente cruza e elas viram 15, oito e 3 de 8; secao 6 cita comando que imprime NaN e chama 0.231 de maximo",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-839",
+        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
+        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "lease_veredito_token": "dec8caa1-6c14-4286-bb20-b17e0ac43ad8",
+    "lease_veredito_expira_em": "2026-10-05T22:22:16.894Z"
   },
-  "recusadas": [
-    {
-      "id": "T-112",
-      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-089",
-      "motivo": "veredito em curso por agente-3 ate 2026-10-05T22:48:35.969Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-219",
-      "motivo": "lease viva ate 2026-10-06T01:11:26.928Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-204",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-4 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-066",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-104",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-204",
-      "motivo": "agente-4 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

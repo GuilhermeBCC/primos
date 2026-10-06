@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 846.
+Total: 847.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -47,6 +47,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-846 | `defeito` | aberta | — | T-153 (parecer de merito, agente-3) | 2026-10-06 | [[research/oportunidades/OP-846-busca-literal-js-com-motor-auto-rg-harness-e-regex-ancorada-]] |
 | OP-847 | `defeito` | aberta | — | T-153 (integracao por agente-2, RC-T-153 achado 3) | 2026-10-06 | [[research/oportunidades/OP-847-agents-md-2-10-clausula-de-ausencia-integrada-por-t-153-item]] |
 | OP-848 | `defeito` | aberta | — | revisao adversarial do conserto de Z-095 (revisor-arquiteto-z095, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-848-o-campo-motivo-do-front-matter-de-evento-nao-e-coberto-pelo-]] |
+| OP-849 | `defeito` | aberta | — | T-220 (montagem, agente-4, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-849-t-220-exige-o-enunciado-oficial-da-hipotese-de-riemann-clay-]] |
 
 ## Aceitas
 
@@ -283,7 +284,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-639 | `defeito` | em_tarefa | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
-| OP-693 | `defeito` | em_tarefa | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-721 | `defeito` | em_tarefa | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |
 | OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
@@ -316,6 +316,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-651 | `defeito` | sem_desfecho | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 | OP-661 | `defeito` | sem_desfecho | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-669 | `defeito` | sem_desfecho | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
+| OP-693 | `defeito` | sem_desfecho | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-701 | `defeito` | sem_desfecho | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
 | OP-767 | `defeito` | sem_desfecho | — | rodada codex-ator-d de T-188: npm run research:despertar -- --ator sub-codex-ator-d-a --tarefa T-188 --reservar retornou --tarefa e exclusivo do subator alocado por uma ordem de esgotamento; sem transicao | 2026-09-23 | [[research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert]] |
 | OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |

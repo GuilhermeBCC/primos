@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-220
-estado_operacional: criada
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: a tarefa falha se o gate aplicado ao claim-teste nao produzir a linha (3), ou se aceitar parafrase do enunciado externo no lugar do verbatim com fonte (criterios 2 e 3 de OP-693)
 criado_em: 2026-10-06T15:22:30.559Z
-atualizado_em: 2026-10-06T15:22:30.559Z
+atualizado_em: 2026-10-06T15:34:18.522Z
 ---
 
 # T-220 — acrescentar o gate de enunciado ao rito do revisor-critico e aplica-lo a um claim-teste com enunciado externo

@@ -1,3 +1,5 @@
 {"ator":"agente-3","estado":"montando_contexto","recusa":true}
 {"ator":"codex-ator-d","estado":"em_revisao"}
 {"ator":"agente-5","estado":"em_conformidade"}
+{"ator":"agente-1","estado":"bloqueada"}
+{"ator":"agente-2","estado":"contexto_pendente","recusa":true}

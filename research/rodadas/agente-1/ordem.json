@@ -1,17 +1,17 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-06T20:48:51.580Z",
-  "token": "0c3a9333-6069-49c1-9210-05e61b4c379a",
+  "servida_em": "2026-10-06T21:47:17.256Z",
+  "token": "a449b398-24c5-4edd-8dd7-3f640ac2c010",
   "ordem": {
-    "tarefa": "T-193",
+    "tarefa": "T-200",
     "lab": null,
-    "titulo": "decompor ou reescopar T-193, bloqueada por OP-768 (aceita)",
+    "titulo": "decompor ou reescopar T-200, bloqueada por OP-783 (aceita)",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-193",
+    "pasta": "research/tarefas/T-200",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "oportunidade": "OP-768",
+    "oportunidade": "OP-783",
     "estado_da_oportunidade": "aceita",
     "bloqueio_caiu": false,
     "causas_anteriores_abertas": [],
@@ -19,7 +19,7 @@
     "pareceres_bloqueantes": [],
     "pareceres_sem_critico_elegivel": [],
     "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-768 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
+    "porque": "OP-783 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-1"
   },
   "recusadas": [

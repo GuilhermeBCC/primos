@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: DEC-011, licao 2 (teorema certo)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-06
 ---
 
 # OP-693 — o gate de tautologia confere p nao-primo e nao confere se o teorema provado e o enunciado oficial do problema mirado: a disputa forcado vs nao-forcado de Navier-Stokes e o mesmo erro semantico em outra escala

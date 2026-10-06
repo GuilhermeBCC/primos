@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-221
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se `npm test` cair (em especial o teste "retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu" de research/testes/operacao.test.js, cuja fixture usa so o sentido TAREFA -> OP), ou se alguma OP passar a apontar para tarefa diferente da que o carimbo na `## Decisão` nomeia
 criado_em: 2026-10-06T16:52:05.007Z
-atualizado_em: 2026-10-06T20:45:38.320Z
+atualizado_em: 2026-10-06T20:47:58.465Z
 ---
 
 # T-221 — ligar retrospectiva.js (medirNaoAplicado) ao modulo de vinculo de T-191

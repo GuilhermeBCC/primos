@@ -1,0 +1,37 @@
+T-189 — pre-registro (agente-3, 2026-10-06, escrito antes de qualquer execucao de teste ou simulacao)
+Bundle: bundle:9e30d092-20e7-43c5-a159-012e40d7c786 (despertar.js congelado sha256 fd6d43d63721300d3f6b76fc1806349fb749f2c39fc49028419687b8c6669808)
+
+Hipotese: se (a) o degrau 7 gravar tentativa numa chave propria ("bloqueada:parecer") que nao
+reinicia a visita de "bloqueada", (b) o degrau 13 ganhar o freio atoresQueBateram(dir,"bloqueada")
+>= ATORES_ANTES_DE_ESCALAR, (c) o porque do degrau 7 so prometer a cadeia quando fechar o parecer
+derruba a ultima parede, e (d) pareceresQueTravam herdar os filtros de bloqueadasElegiveis, entao a
+escada deixa de repetir a mesma pasta e alcanca o degrau 15 numa fila sintetica, porque cada
+degrau passa a ter orcamento proprio e finito.
+
+Predicoes (cada uma vira um teste em outbox/codigo/freio-degrau-13.test.js):
+ P1 fila sintetica (bloqueadas de causa viva + lab sem tarefa viva), atores distintos com --reservar:
+    alguma rodada serve "dirigir <lab>" (degrau 15) e nenhuma pasta e servida mais de
+    ATORES_ANTES_DE_ESCALAR vezes seguidas.
+ P2 contadores independentes, dois sentidos: parecer servido 2x nao tira a tarefa do degrau 13;
+    degrau 13 servido 2x nao tira o parecer do degrau 7.
+ P3 orfa de OP-581 achado 2: OP encerrada + parecer servido 2x e depois fechado -> a faixa de
+    bloqueio caido (8) serve a tarefa ao diretor.
+ P4 porque condicional: com OP aberta o porque NAO promete "a causa cai" e nomeia a OP; com OP
+    encerrada e parecer unico, promete.
+ P5 filtros herdados: tarefa bloqueada por OP-378 nao e servida no degrau 7; o ator que produziu
+    o bloqueio nao recebe o parecer, salvo se for o autor do parecer (FLUXO.md degrau 7).
+ P6 separacao do degrau 7 (criterio (a) de OP-566): executor barrado, autor servido.
+
+Criterio de sucesso: P1-P5 passam contra a copia consertada E falham contra a copia congelada
+(despertar.js do bundle, inalterado); P6 passa nas duas e falha contra um mutante sem o filtro de
+executores (prova de que nao e decorativo). Ambiente: copia de research/ferramentas do bundle em
+scratchpad, com stubs para os cinco modulos excluidos (catraca-normativa, evidencia, retrospectiva,
+oportunidades, montar-contexto), declarados no resultado.
+
+Criterio de morte (de T-147, verbatim no bundle): se depois do conserto a simulacao servir a mesma
+pasta mais de ATORES_ANTES_DE_ESCALAR vezes seguidas, ou algum teste novo (P1-P5) passar contra o
+codigo de hoje, a tarefa falhou. Nao mensuravel nesta execucao (declarado antes): simulacao sobre a
+fila REAL (fora do bundle), `npm test` e `validar.js` no repositorio vivo, e a tabela de FLUXO.md
+contra PRIORIDADE do codigo vivo — ficam para quem instalar o conserto. A tabela sera conferida
+contra o PRIORIDADE da copia congelada por script.
+Rigor pretendido: R2 (testes regeneraveis com controle antes/depois e mutante).

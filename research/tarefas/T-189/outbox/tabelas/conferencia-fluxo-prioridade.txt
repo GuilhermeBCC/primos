@@ -1,0 +1,64 @@
+== antes
+{
+  "doArray": [
+    "devolvida",
+    "resultado_entregue",
+    "em_conformidade",
+    "em_revisao",
+    "executando",
+    "reivindicada",
+    "contexto_pronto",
+    "montando_contexto",
+    "contexto_pendente",
+    "criada"
+  ],
+  "daTabela": [
+    "devolvida",
+    "resultado_entregue",
+    "em_conformidade",
+    "em_revisao",
+    "executando",
+    "reivindicada",
+    "contexto_pronto",
+    "montando_contexto",
+    "contexto_pendente",
+    "criada"
+  ],
+  "iguais": true,
+  "contexto_pronto_na_tabela": 9,
+  "degraus_7_8_antes_de_contexto_pronto": true,
+  "ok": true
+}
+exit=0
+== depois
+{
+  "doArray": [
+    "devolvida",
+    "resultado_entregue",
+    "em_conformidade",
+    "em_revisao",
+    "executando",
+    "reivindicada",
+    "contexto_pronto",
+    "montando_contexto",
+    "contexto_pendente",
+    "criada"
+  ],
+  "daTabela": [
+    "devolvida",
+    "resultado_entregue",
+    "em_conformidade",
+    "em_revisao",
+    "executando",
+    "reivindicada",
+    "contexto_pronto",
+    "montando_contexto",
+    "contexto_pendente",
+    "criada"
+  ],
+  "iguais": true,
+  "contexto_pronto_na_tabela": 9,
+  "degraus_7_8_antes_de_contexto_pronto": true,
+  "ok": true
+}
+exit=0

@@ -1,0 +1,49 @@
+# T-189 — saidas de node --test (agente-3, 2026-10-06). Harness: copia de research/ferramentas do bundle + stubs (catraca-normativa, evidencia, retrospectiva, oportunidades, montar-contexto) em scratchpad; TMP/TEMP apontados ao scratchpad.
+# Comando por variante: (cd h-<v> && node --test research/testes/despertar-freio-t189.test.js)
+# antes = despertar.js congelado (sha256 fd6d43d6...); depois = outbox/codigo/despertar.js
+
+## antes
+  AssertionError [ERR_ASSERTION]: OP-9401 aberta: fechar o parecer nao reabre
+  AssertionError [ERR_ASSERTION]: degrau 15 nao alcancado em 40 rodadas: T-9101#7 T-9101#7 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13
+  AssertionError [ERR_ASSERTION]: freio do degrau 13 depois de ATORES_ANTES_DE_ESCALAR diretores
+  AssertionError [ERR_ASSERTION]: o parecer novo chega ao critico mesmo com o degrau 13 esgotado
+  AssertionError [ERR_ASSERTION]: orfa: [{"id":"T-9301","motivo":"c1, c2 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"},{"id":"planejamento","motivo":"STUB retrospectiva.regraDoVazio chamado"}]
+  AssertionError [ERR_ASSERTION]: tarefa congelada por OP-378 nao e servida no degrau 7
+ℹ fail 6
+ℹ pass 1
+ℹ sequencia P1: T-9101#7 T-9101#7 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13 T-9101#13
+ℹ tests 7
+✔ T-189 P6: separacao do degrau 7 (criterio (a) de OP-566) — executor barrado, autor servido
+✖ T-189 P1: a escada alcanca o degrau 15 (lab sem tarefa viva) em vez de repetir a mesma pasta no degrau 13
+✖ T-189 P2a: o parecer servido ATORES_ANTES_DE_ESCALAR vezes nao consome o orcamento do degrau 13
+✖ T-189 P2b: o degrau 13 servido ATORES_ANTES_DE_ESCALAR vezes nao consome o orcamento do parecer
+✖ T-189 P3: parecer servido e depois fechado nao deixa orfa a tarefa de causa caida (faixa 8 a serve)
+✖ T-189 P4: o porque do degrau 7 so promete a cadeia quando fechar o parecer derruba a ultima parede
+✖ T-189 P5: pareceresQueTravam herda os filtros de OP-378 e do ator que produziu o bloqueio (salvo o autor)
+
+## depois
+ℹ fail 0
+ℹ pass 7
+ℹ sequencia P1: T-9101#7 T-9101#7 T-9101#13 T-9101#13 T-9102#13 T-9102#13 T-9103#13 T-9103#13 T-9104#13 T-9104#13 LAB-LAB-ORFAO-T-189#15
+ℹ tests 7
+✔ T-189 P1: a escada alcanca o degrau 15 (lab sem tarefa viva) em vez de repetir a mesma pasta no degrau 13
+✔ T-189 P2a: o parecer servido ATORES_ANTES_DE_ESCALAR vezes nao consome o orcamento do degrau 13
+✔ T-189 P2b: o degrau 13 servido ATORES_ANTES_DE_ESCALAR vezes nao consome o orcamento do parecer
+✔ T-189 P3: parecer servido e depois fechado nao deixa orfa a tarefa de causa caida (faixa 8 a serve)
+✔ T-189 P4: o porque do degrau 7 so promete a cadeia quando fechar o parecer derruba a ultima parede
+✔ T-189 P5: pareceresQueTravam herda os filtros de OP-378 e do ator que produziu o bloqueio (salvo o autor)
+✔ T-189 P6: separacao do degrau 7 (criterio (a) de OP-566) — executor barrado, autor servido
+
+## mutante (depois sem o filtro de executores em pareceresQueTravam), so P6
+✖ T-189 P6 — AssertionError: quem executou nao fecha parecer contra a propria entrega (ℹ pass 0, fail 1)
+
+## frente-cientifica.test.js (modelo do bundle) no mesmo harness: 13 pass / 8 fail em AMBAS as variantes, mesmo conjunto (diff das listas vazio fora dos testes T-189)
+# as 8 falhas: 6 por 'STUB montar-contexto.lerAllowlist chamado' (modulo excluido do bundle) e 2 por 'git show 31a9b3fc:... precisa funcionar neste checkout' (sem git no harness)
+✖ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade'
+✖ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto
+✖ T-174 E3.3: frente sob lease viva nao e duplicada
+✖ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+✖ T-202 S1: subator cunhado para pai codex-* reserva com --tarefa a tarefa da escalada
+✖ T-208: a visita de em_revisao aberta por despertar --reservar nasce com lease de quem a abriu

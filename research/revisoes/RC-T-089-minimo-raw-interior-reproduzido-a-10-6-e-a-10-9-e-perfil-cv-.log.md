@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-05T22:32:51-03:00 | revisor-critico | T-089 outbox/resultado.md | criacao | parecer RC-T-089 criado para T-089 por agente-3 | 4a8242ceab89 |
+| 2 | 2026-10-05 | revisor-critico | T-089 | extensao | corpo do parecer escrito por agente-3: reproducao independente a 10^6 e 10^9, perfil CV(alpha), rival deriva pura mu*pi(X), quatro achados menores | c475ac307aeb |

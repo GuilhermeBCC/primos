@@ -30,13 +30,13 @@ secao 5, que as localiza em `LOG_PESQUISA.md:36`, `resultados_m2_ec_2026-05-16.m
 
 Ganho: quem ler a linha passa a comparar contra o valor medido. Ressalva do parecer que deve ir
 junto da nota: `RC-T-089` mediu que a deriva pura `mu*pi(X)` da `theta` `1.4158` a 10^9, entao o [relato: linha DETRENDED de deriva_fast_largo9.out, RC-T-089]
-RAW e essencialmente o expoente efetivo da deriva e nao tem significado aritmetico proprio.
+RAW acompanha de perto o expoente efetivo da deriva (diferenca 0.0210 a 10^9, `node contas.js`) e nao tem significado aritmetico proprio.
 
 Relacao com `OP-198` (aceita): ela enuncia o mesmo teto para `1.200` e propoe o mesmo teste [relato: OP-198]
 (alpha em `[-0.3, 1.5]`); `T-089` e a resposta ao criterio de morte dela (o valor subiu acima de
 1.2, logo o defeito era real). `OP-198` afirma que o `1.10` do fast era interior a grade, o que
-T-087 e T-089 mostram ser falso (`alpha=0.6000` e o ultimo ponto de `t<3000`). `OP-198` fica
-bloqueada por exigir escrita em `fontes-legadas/`; esta oportunidade pede so a nota na linhagem
+T-087 e T-089 mostram ser falso (`alpha=0.6000` e o ultimo ponto de `t<3000`). `OP-198` esta parada
+por exigir escrita em `fontes-legadas/`; esta oportunidade pede so a nota na linhagem
 em `research/`.
 
 ## Custo estimado

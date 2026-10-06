@@ -1,0 +1,274 @@
+{
+  "bundle": "C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-153\\bundle",
+  "desvios": [],
+  "tex": {
+    "sha256": "625d154837c4150fec47a9918c1a983fb3bb561cfd144123ab450141fc31d8d0",
+    "bytes": 34621,
+    "confere": true
+  },
+  "secao5": {
+    "titulo": "\\section{Flutuações Analíticas, FFT e Zeros de Riemann}",
+    "linhas": "304-354",
+    "bytes": 5011,
+    "sha256": "6cc2833a097d8c3965224ce1f844c9667bee1a1d248d414de401b8f8841d0b63",
+    "ocorrencias_Perron_por_contagem_js": 1,
+    "ocorrencias_Perron_no_arquivo_inteiro": 1
+  },
+  "numeros_do_anexo": {
+    "anexo_linha_inicial": 124,
+    "t120_linha_do_grep_icF": 573,
+    "t120_termos_contados": 22,
+    "t120_termos": [
+      "P75/P25",
+      "P75",
+      "P25",
+      "quantil",
+      "quantile",
+      "Q(W)",
+      "A(W)",
+      "mediana_t",
+      "n(W,t)",
+      "media_recente_horas",
+      "vazao.gargalo",
+      "argmax",
+      "interquartil",
+      "IQR",
+      "horas()",
+      "Math.round",
+      "arredond",
+      "0,1 h",
+      "0.1 h",
+      "resolucao",
+      "resolução",
+      "piso"
+    ],
+    "t120_linha_diz_ZERO": true,
+    "op599_titulo_diz_22": true,
+    "grafias_no_anexo": [
+      {
+        "grafia": "-iF",
+        "no_anexo": 2,
+        "na_ferramenta_cabecalho": 1
+      },
+      {
+        "grafia": "-Fi",
+        "no_anexo": 1,
+        "na_ferramenta_cabecalho": 1
+      },
+      {
+        "grafia": "-icF",
+        "no_anexo": 1,
+        "na_ferramenta_cabecalho": 1
+      }
+    ],
+    "data_2026_09_04": {
+      "op598_criado_em": "2026-09-04",
+      "op599_criado_em": "2026-09-04",
+      "anexo_diz": 2
+    },
+    "op598_assinaturas_exit": {
+      "134": 6,
+      "1536": 2
+    }
+  },
+  "recontagem_t120": {
+    "arquivos": [
+      {
+        "arquivo": "fontes-legadas/brain/REGISTRY.md",
+        "linhas": 285,
+        "sha256": "c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26"
+      },
+      {
+        "arquivo": "fontes-legadas/brain/.research/STATE.md",
+        "linhas": 70,
+        "sha256": "1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab"
+      },
+      {
+        "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+        "linhas": 21,
+        "sha256": "662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d"
+      }
+    ],
+    "t120_declarou_linhas": "REGISTRY.md 285, STATE.md 70, RETRACTIONS.md 21 (manifesto-montagem.md secao 14)",
+    "termos_zero": 21,
+    "termos_nao_zero": [
+      {
+        "termo": "P25",
+        "linhas": 8
+      }
+    ]
+  },
+  "caminho_velho": {
+    "versao_grep": "grep (GNU grep) 3.0",
+    "perron_sob_pipe": {
+      "comando": "grep -n -i -F -e 'Perron' <arquivo> | head -20",
+      "linhas_devolvidas": 0,
+      "status_shell": 0,
+      "pipestatus": "134 0",
+      "stderr": ""
+    },
+    "controle_positivo_pelo_mesmo_caminho": {
+      "comando": "grep -n -i -F -e 'FFT' <arquivo> | head -20",
+      "linhas_devolvidas": 0,
+      "status_shell": 0,
+      "pipestatus": "134 0",
+      "stderr": ""
+    },
+    "direto_iF": {
+      "argv": [
+        "grep",
+        "-c",
+        "-i",
+        "-F",
+        "Perron",
+        "<arquivo>"
+      ],
+      "status": 1536,
+      "signal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null
+    },
+    "direto_iE": {
+      "argv": [
+        "grep",
+        "-c",
+        "-i",
+        "-E",
+        "Perron",
+        "<arquivo>"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "1",
+      "stderr": "",
+      "erro": null
+    },
+    "direto_F": {
+      "argv": [
+        "grep",
+        "-c",
+        "-F",
+        "Perron",
+        "<arquivo>"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "1",
+      "stderr": "",
+      "erro": null
+    }
+  },
+  "caminho_novo": {
+    "auditoria_do_comando_velho": {
+      "seguro": false,
+      "aborta": true,
+      "flags": {
+        "ignoraCaso": true,
+        "literal": true
+      },
+      "motivo": "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+      "correcao": [
+        "-n",
+        "-i",
+        "-E",
+        "-e",
+        "Perron",
+        "secao5.tex"
+      ]
+    },
+    "auditoria_icF": {
+      "seguro": false,
+      "aborta": true,
+      "flags": {
+        "ignoraCaso": true,
+        "literal": true
+      },
+      "motivo": "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+      "correcao": [
+        "-icE",
+        "P25",
+        "REGISTRY.md"
+      ]
+    },
+    "secao5_auto": {
+      "rotulo": "Perron, secao 5, ignorar-caso, motor auto",
+      "motor": "rg-harness",
+      "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+      "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+      "arquivos_varridos": 1,
+      "arquivos_ilegiveis": [],
+      "linhas_divergentes": 0,
+      "total_hits": 1,
+      "hits": [
+        {
+          "arquivo": "secao5.tex",
+          "linha": 14,
+          "termo": "Perron"
+        }
+      ],
+      "controle_positivo": null,
+      "conclusao": "1 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+    },
+    "secao5_node": {
+      "rotulo": "Perron, secao 5, ignorar-caso, motor node",
+      "motor": "node",
+      "motor_versao": "node v26.7.0",
+      "motor_porque": "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir",
+      "arquivos_varridos": 1,
+      "arquivos_ilegiveis": [],
+      "linhas_divergentes": 0,
+      "total_hits": 1,
+      "hits": [
+        {
+          "arquivo": "secao5.tex",
+          "linha": 14,
+          "termo": "Perron"
+        }
+      ],
+      "controle_positivo": null,
+      "conclusao": "1 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+    },
+    "inteiro_node": {
+      "rotulo": "Perron, arquivo inteiro, ignorar-caso, motor node",
+      "motor": "node",
+      "motor_versao": "node v26.7.0",
+      "motor_porque": "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir",
+      "arquivos_varridos": 1,
+      "arquivos_ilegiveis": [],
+      "linhas_divergentes": 0,
+      "total_hits": 1,
+      "hits": [
+        {
+          "arquivo": "paper_spectralsquarefree.tex",
+          "linha": 317,
+          "termo": "Perron"
+        }
+      ],
+      "controle_positivo": null,
+      "conclusao": "1 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+    },
+    "ausente_com_controle": {
+      "rotulo": "termo ausente na secao 5, controle 'Perron'",
+      "motor": "node",
+      "motor_versao": "node v26.7.0",
+      "motor_porque": "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir",
+      "arquivos_varridos": 1,
+      "arquivos_ilegiveis": [],
+      "linhas_divergentes": 0,
+      "total_hits": 0,
+      "hits": [],
+      "controle_positivo": {
+        "termo": "Perron",
+        "arquivo": "secao5.tex",
+        "derivado": false,
+        "hits": 1,
+        "passou": true,
+        "atesta_ausencia": false,
+        "escopo": "funcionamento do instrumento no controle; nao mede equivalencia entre matchers"
+      },
+      "conclusao": "zero ocorrencias devolvidas pelo motor node para estas consultas em 1 arquivo(s). Controle positivo 'Perron' reencontrado em secao5.tex: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor."
+    },
+    "ausente_contagem_js": 0
+  }
+}

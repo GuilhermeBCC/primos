@@ -1,16 +1,16 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-06T06:57:04.795Z",
-  "token": "ac0b79e5-f747-4961-87e2-d3d2f3070010",
+  "servida_em": "2026-10-06T07:12:30.961Z",
+  "token": "7fd2ad68-bf6d-4e04-8e75-157c2806fc5b",
   "ordem": {
     "tarefa": "T-153",
     "titulo": "acrescentar a `AGENTS.md` §2.10 a clausula de varredura que produz ausencia",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
     "pasta": "research/tarefas/T-153",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "contexto montado e investimento feito; executar antes de montar outro",
     "ator": "agente-4",
     "oportunidades": [
       {
@@ -55,13 +55,10 @@
         "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ]
+    ],
+    "lease_token": "88fdf538-7a55-4d9a-8acc-8a1e9a7a23e0"
   },
   "recusadas": [
-    {
-      "id": "T-157",
-      "motivo": "agente-4 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
     {
       "id": "RC-T-155-r2",
       "motivo": "agente-4 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"

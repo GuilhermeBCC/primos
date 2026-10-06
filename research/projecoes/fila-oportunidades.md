@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 847.
+Total: 851.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -48,6 +48,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-847 | `defeito` | aberta | — | T-153 (integracao por agente-2, RC-T-153 achado 3) | 2026-10-06 | [[research/oportunidades/OP-847-agents-md-2-10-clausula-de-ausencia-integrada-por-t-153-item]] |
 | OP-848 | `defeito` | aberta | — | revisao adversarial do conserto de Z-095 (revisor-arquiteto-z095, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-848-o-campo-motivo-do-front-matter-de-evento-nao-e-coberto-pelo-]] |
 | OP-849 | `defeito` | aberta | — | T-220 (montagem, agente-4, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-849-t-220-exige-o-enunciado-oficial-da-hipotese-de-riemann-clay-]] |
+| OP-850 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-850-com-contadores-independentes-t-189-a-mesma-pasta-pode-ser-se]] |
+| OP-851 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-851-tentativas-jsonl-vivos-trazem-linhas-bloqueada-gravadas-por-]] |
+| OP-852 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont]] |
+| OP-853 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope]] |
 
 ## Aceitas
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-189
 ator: agente-4
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-06T13:17:35-03:00
-atualizado_em: 2026-10-06T13:17:35-03:00
+atualizado_em: 2026-10-06T13:21:55-03:00
 ---
 
 # RC-T-189 — conserto confirmado na fila real (vivo 150/150 em T-179, consertado alcanca o degrau 15 na rodada 21) mas npm test reprova Z-056 com o despertar.js da outbox: o pacote de instalacao nao cumpre o criterio de morte

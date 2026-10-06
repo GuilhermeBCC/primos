@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 852.
+Total: 853.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -53,6 +53,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-852 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont]] |
 | OP-853 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope]] |
 | OP-854 | `registro` | aberta | — | T-179 (diretor, agente-2, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum]] |
+| OP-855 | `defeito` | aberta | — | T-191 (proposta 2 de agente-4, confirmada por agente-3) | 2026-10-06 | [[research/oportunidades/OP-855-o-braco-log-md-do-recorte-de-op-752-no-candidato-de-t-191-tr]] |
 
 ## Aceitas
 

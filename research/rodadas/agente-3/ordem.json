@@ -1,7 +1,7 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-05T20:48:17.403Z",
-  "token": "2061a8e0-59ca-448f-8e4b-ca0866dd485c",
+  "servida_em": "2026-10-06T01:32:34.605Z",
+  "token": "ec76433e-6c93-4f12-a44c-4d285749d6e1",
   "ordem": {
     "tarefa": "T-089",
     "titulo": "medir se theta_EC RAW tem minimo interior quando a grade de busca em alpha e alargada",
@@ -9,10 +9,22 @@
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-089",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-838",
+        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
+        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-840",
+        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
+        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "porque": "papel_alvo declarado"
+      },
       {
         "id": "OP-827",
         "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
@@ -48,10 +60,16 @@
         "arquivo": "research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess.md",
         "titulo": "RES-T-105 (reentrega de T-105) publica as contagens 14 travessias, sete estados e muda em 4 de 8 so no T declarado de 19/ago (03:45Z, 22/30), e no minuto que melhor reproduz a projecao (04:03Z, 28/30) contexto_pendente cruza e elas viram 15, oito e 3 de 8; secao 6 cita comando que imprime NaN e chama 0.231 de maximo",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-839",
+        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
+        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "46633a78-67ee-46b4-9ac2-71ce566fb8fc",
-    "lease_veredito_expira_em": "2026-10-05T21:48:17.401Z"
+    "lease_veredito_token": "6b6ee0c3-10cf-4ac5-80e6-be22b779e0cf",
+    "lease_veredito_expira_em": "2026-10-06T02:32:34.602Z"
   },
   "recusadas": []
 }

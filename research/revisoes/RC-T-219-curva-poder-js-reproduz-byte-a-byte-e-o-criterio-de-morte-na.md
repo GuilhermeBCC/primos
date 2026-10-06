@@ -49,7 +49,7 @@ Com a injecao aditiva e deterministica, cada realizacao detecta **se e somente s
 `a > max(passo_D1_r, passo_D2_r)/A_ref` (local: o passo que chega em `k`; global: `f(k) − f(0)`).
 Nao ha aleatoriedade alem da que ja esta na curva sem injecao. Medido pela tabela acima: o menor
 limiar entre as 100 realizacoes e `19,31 %` (local, `k = 3`), `5,3x` a fracao de `f19` em D1 —
-para o criterio de morte disparar, uma realizacao teria de ter o passo `2→3` encolhido de ~`0,085`
+para o criterio de morte disparar, uma realizacao teria de ter o passo `2→3` encolhido de `0,0848` (D1 publicado)
 para menos de `0,0144` **nos dois conjuntos**, com dispersao entre conjuntos de mediana `0,0136`
 (sec. 3 da saida). O resultado era determinado pela aritmetica dos passos publicados antes da
 execucao — o que a propria entrega admite em sec. 9 (*"Os acertos eram previsiveis"*).

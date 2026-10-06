@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-05T18:22:01-03:00 | revisor-critico | RES-T-112 r5 (evento 000036) | criacao | parecer RC-T-112-r5 criado para T-112 por agente-2 | 899b1adfbc7f |
+| 2 | 2026-10-05 | revisor-critico | RES-T-112 r5 (evento 000036) | extensao | corpo do parecer preenchido por agente-2: contrato e execucao com reproducoes (errata-r5 14/14, invariancia-forma dispara false, errata-r3 8/9), tres achados menores com menor conserto, tres rivais atacados, o que nao caiu e OP-839 | da98559bf26f |

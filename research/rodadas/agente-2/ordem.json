@@ -1,17 +1,17 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-06T06:55:07.066Z",
-  "token": "bd97c381-58c0-4698-b654-2ca13364eb56",
+  "servida_em": "2026-10-06T07:06:41.204Z",
+  "token": "a9c94455-e45e-4b1b-8c5b-171dc0c8d748",
   "ordem": {
-    "tarefa": "T-153",
+    "tarefa": "T-179",
     "lab": null,
-    "titulo": "decompor ou reescopar T-153, bloqueada por OP-741 (aceita)",
+    "titulo": "decompor ou reescopar T-179, bloqueada por OP-758 (aceita)",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-153",
+    "pasta": "research/tarefas/T-179",
     "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "oportunidade": "OP-741",
+    "oportunidade": "OP-758",
     "estado_da_oportunidade": "aceita",
     "bloqueio_caiu": false,
     "causas_anteriores_abertas": [],
@@ -19,14 +19,10 @@
     "pareceres_bloqueantes": [],
     "pareceres_sem_critico_elegivel": [],
     "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-741 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
+    "porque": "OP-758 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-2"
   },
   "recusadas": [
-    {
-      "id": "T-157",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
     {
       "id": "RC-T-155-r2",
       "motivo": "agente-2 executou T-155 e nao fecha parecer contra a propria entrega; aguarda ator distinto"
@@ -42,6 +38,10 @@
     {
       "id": "T-078",
       "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-153",
+      "motivo": "bundle montado e assinado por agente-4; a etapa 0 pertence ao mesmo ator que executa, e agente-2 nao pode reivindicar contexto escolhido por outro"
     },
     {
       "id": "T-178",

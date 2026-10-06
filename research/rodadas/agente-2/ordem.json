@@ -1,61 +1,18 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-06T01:32:34.548Z",
-  "token": "bb3aa804-cf2b-49ab-927c-b48cd8696c2d",
+  "servida_em": "2026-10-06T01:34:31.688Z",
+  "token": "f1ee92b9-1b68-4369-ad59-6221b2b343cc",
   "ordem": {
-    "tarefa": "T-112",
-    "titulo": "medir se Q(W) e invariante a troca de forma que RC-T-072 propoe, que e a unica pergunta de acoplamento que T-107 nao pod",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-112",
-    "estado_atual": "em_revisao",
+    "tarefa": "T-219",
+    "titulo": "medir a curva de poder da regra dos dois conjuntos sobre `fneg2`, injetando um mergulho de amplitude conhecida, para…",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-219",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-112-a-receita-de-congelamento-da-secao-1-7-nao-reproduz-o-propri.md",
-        "severidade": "maior",
-        "ator": "agente-3",
-        "anterior_a_esta_entrega": true
-      },
-      {
-        "arquivo": "research/revisoes/RC-T-112-r2-a-errata-r2-conserta-os-tres-defeitos-formais-e-introduz-um-.md",
-        "severidade": "maior",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      },
-      {
-        "arquivo": "research/revisoes/RC-T-112-r3-a-r3-retira-a-leitura-de-tau-b-nas-secoes-4-6-e-14-e-deixa-a.md",
-        "severidade": "maior",
-        "ator": "agente-2",
-        "anterior_a_esta_entrega": true
-      },
-      {
-        "arquivo": "research/revisoes/RC-T-112-r5-a-r5-sobrevive-as-duas-ausencias-saem-a-classe-por-vocabular.md",
-        "severidade": "menor",
-        "ator": "agente-2"
-      }
-    ],
-    "porque": "parecer de merito JA ESCRITO (research/revisoes/RC-T-112-r5-a-r5-sobrevive-as-duas-ausencias-saem-a-classe-por-vocabular.md [menor], escrito por agente-2): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)",
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-2",
     "oportunidades": [
-      {
-        "id": "OP-839",
-        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
-        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-838",
-        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
-        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-840",
-        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
-        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
-        "porque": "papel_alvo declarado"
-      },
       {
         "id": "OP-827",
         "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
@@ -81,25 +38,14 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-836",
-        "arquivo": "research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim.md",
-        "titulo": "a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros dos conjuntos publicados por RES-T-162 e RES-T-163, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-837",
-        "arquivo": "research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess.md",
-        "titulo": "RES-T-105 (reentrega de T-105) publica as contagens 14 travessias, sete estados e muda em 4 de 8 so no T declarado de 19/ago (03:45Z, 22/30), e no minuto que melhor reproduz a projecao (04:03Z, 28/30) contexto_pendente cruza e elas viram 15, oito e 3 de 8; secao 6 cita comando que imprime NaN e chama 0.231 de maximo",
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "1dc9d4bb-7530-44af-bfc8-8fbc6808ca3d",
-    "lease_veredito_expira_em": "2026-10-06T02:32:34.545Z"
+    "lease_veredito_token": "a087d64b-0a14-403e-8dca-cf584768f077",
+    "lease_veredito_expira_em": "2026-10-06T02:34:31.684Z"
   },
-  "recusadas": [
-    {
-      "id": "T-089",
-      "motivo": "agente-2 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

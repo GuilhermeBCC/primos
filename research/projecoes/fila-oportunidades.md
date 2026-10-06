@@ -12,7 +12,7 @@ atualizado_em: 2026-10-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 838.
+Total: 839.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -39,6 +39,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-838 | `defeito` | aberta | — | T-124 (proposta 8 da reentrega de agente-4, confirmada por agente-2) | 2026-10-05 | [[research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f]] |
 | OP-839 | `defeito` | aberta | — | T-112 r5, proposta 5 de outbox/propostas.md (agente-4), confirmada por agente-2 | 2026-10-05 | [[research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-]] |
 | OP-840 | `defeito` | aberta | — | T-219 (RES-T-219 sec. 5 e 7; proposta 1 de outbox/propostas.md, aceita por agente-4) | 2026-10-05 | [[research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d]] |
+| OP-841 | `registro` | aberta | — | T-089 (proposta 1 do executor agente-2, confirmada por agente-3; parecer RC-T-089) | 2026-10-05 | [[research/oportunidades/OP-841-os-documentos-historicos-da-linha-m2-ec-comparam-theta-detre]] |
 
 ## Aceitas
 

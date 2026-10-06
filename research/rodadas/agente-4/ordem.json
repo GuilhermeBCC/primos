@@ -1,28 +1,25 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-05T21:22:16.896Z",
-  "token": "06f3ff6c-ee9f-4d24-b319-e32321495b4b",
+  "servida_em": "2026-10-06T01:34:31.581Z",
+  "token": "f463f1e6-6e33-4872-a965-d511b9059df3",
   "ordem": {
     "tarefa": "T-219",
-    "titulo": "medir a curva de poder da regra dos dois conjuntos sobre `fneg2`, injetando um mergulho de amplitude conhecida, para…",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "lab": null,
+    "titulo": "gerar subator para T-219, sem ator elegivel em 'em_conformidade'",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
     "pasta": "research/tarefas/T-219",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "tipo_ordem": "escalada_esgotamento",
+    "porque": "agente-1, agente-4 estao barrados por separacao em 'em_conformidade' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-4-c --tarefa T-219 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "subator": "sub-agente-4-c",
     "ator": "agente-4",
     "oportunidades": [
       {
-        "id": "OP-838",
-        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
-        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-840",
-        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
-        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
         "porque": "papel_alvo declarado"
       },
       {
@@ -44,12 +41,6 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-832",
-        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
-        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-836",
         "arquivo": "research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim.md",
         "titulo": "a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros dos conjuntos publicados por RES-T-162 e RES-T-163, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido",
@@ -66,10 +57,19 @@
         "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
         "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
         "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-840",
+        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
+        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
-    ],
-    "lease_veredito_token": "dec8caa1-6c14-4286-bb20-b17e0ac43ad8",
-    "lease_veredito_expira_em": "2026-10-05T22:22:16.894Z"
+    ]
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-219",
+      "motivo": "agente-1, agente-4 foram barrados por separacao em 'em_conformidade': sem ator elegivel (esgotamento)"
+    }
+  ]
 }

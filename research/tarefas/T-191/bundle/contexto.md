@@ -1,10 +1,10 @@
 ---
-id: bundle:251c9385-7b59-4a88-bbf1-0b41451e9f10:contexto
+id: bundle:48b97452-79f0-4d57-916d-7c6a22c6075f:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:251c9385-7b59-4a88-bbf1-0b41451e9f10
+bundle_id: bundle:48b97452-79f0-4d57-916d-7c6a22c6075f
 ---
 
 # Contexto — T-191
@@ -2868,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -3051,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -4409,7 +4410,9 @@ a carga de prova para fora do controle de versao.
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -5107,7 +5110,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -5193,6 +5196,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5914,7 +5953,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -6002,7 +6041,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -6010,6 +6050,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -6149,7 +6197,7 @@ atualizado_em: <ISO-8601>
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-10-02
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -6853,13 +6901,19 @@ function achados(m) {
   // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
   // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
   // estrutura da marginal.
+  // Severidade `baixa`, FORA de EMITEM ({alta, media}), pelo reescopo de T-072 (OP-371, saida
+  // 2 do menor conserto de RC-T-072): o unico disparo fora da amostra de RES-T-072 (seis
+  // instantes, ate 2026-08-24) era um lote de destravamento e nao uma taxa, e o gatilho nao
+  // mede a forma da janela. Ate a condicao de forma existir, este achado e registro impresso,
+  // como `gargalo-por-estado`, e nao abre oportunidade. Janela, limiar, condicao e texto nao
+  // mudaram.
   const gr = m.vazao?.gargalo;
   if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
         && gr.media_recente_horas != null && gr.media_horas > 0
         && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
     const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
     saida.push({
-      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "baixa", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
     });
   }
@@ -9072,6 +9126,54 @@ entre "T-NNN existe" e "T-NNN e o vinculo certo" para o carimbo B2.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 
+## research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md
+
+---
+id: OP-766
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aceita
+origem: T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento
+papel_alvo: diretor
+criado_em: 2026-09-23
+atualizado_em: 2026-09-24
+---
+
+# OP-766 — T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte
+
+## Oportunidade
+
+O bundle de T-191 foi congelado com `montar-contexto.js build` (`totalBytes` 893254, `unresolvedReferences` vazio), mas não incorpora o acervo `research/oportunidades/` nem o ambiente de `npm test`; a execução é restrita ao bundle, e o critério de morte exige medir o acervo no momento da instalação e rodar a suíte depois dela. O objetivo ainda exige editar arquivos vivos em `research/ferramentas/`, enquanto o papel só autoriza escrita na `outbox/`.
+
+## Por que vale
+
+Sem decomposição do trabalho em artefato de implementação, instalação por ator autorizado e verificação no ambiente vivo, a tarefa seria classificada como entregue sem satisfazer seu próprio critério de morte. O controle negativo `OP-752` está no bundle, mas dois exemplos não substituem o denominador do acervo.
+
+## Custo estimado
+
+Reescopo curto pelo diretor; a medição integral depende de acesso ao acervo vivo, e a instalação depende de um papel autorizado a escrever nos consumidores.
+
+## Critério de morte
+
+Falha se a rota reescopada ainda não puder executar, com comando e saída registrados, a fórmula de alcance de `RE_B2` no acervo do dia, o controle negativo `OP-751 -> T-050` e `npm test` após a instalação.
+
+## Busca de duplicata
+
+`rg -n '^## research/oportunidades/OP-75[12]' research/tarefas/T-191/bundle/contexto.md` encontrou somente os dois controles incorporados; a leitura de `bundle/prova-contexto.md` e `bundle/instrucoes.md` documenta o limite da montagem. Não foi feita busca exaustiva por oportunidades duplicadas depois do congelamento.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita, **sem tarefa nova**: o bundle congelado de `T-191` nao alcanca o acervo nem o ambiente de `npm test` que o criterio de morte dela exige, e o conserto é **reescopo de `T-191`** pelo `diretor` (`papel_alvo` desta oportunidade). `T-191` está `bloqueada` (`listTasks` em 2026-09-24); criar outra tarefa para o mesmo objeto duplicaria tarefa viva. Esta oportunidade continua sendo a causa do bloqueio de `T-191` e por isso **não** é recusada: recusar derrubaria a causa sem que nada tivesse mudado.
+
+Seis perguntas: (1) vivo; (2) morte observável, escrita no escopo da tarefa reescopada; (3) —; (4) sem duplicata viva além da própria `T-191`; (5) ato nomeado (reescopo); (6) cabe depois de fatiada.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
 ## research/ferramentas/metadata.js
 
 // research-meta
@@ -9333,9 +9435,10 @@ module.exports = {
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-03
+// atualizado_em: 2026-10-06
 "use strict";
 
+const { execFileSync } = require("node:child_process");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -9561,6 +9664,14 @@ function validateDeliveryReady(directory, id, options = {}) {
   // `options.codigoAnterior` vem vazio sempre que isto NAO e reentrega (primeira entrega) ou a
   // devolucao gravada e anterior a esta guarda: nesses casos nao ha o que comparar e o portao
   // roda cheio, sem excecao, para TODO arquivo.
+  //
+  // OP-716 (T-194): `devolvida` nao e o unico caminho de volta. Tarefa que volta por BLOQUEIO
+  // (T-092: `em_conformidade -> bloqueada -> contexto_pendente`) nao tinha fotografia nenhuma e
+  // o portao rodava cheio sobre `.js` que ela mesma ja tinha entregue. Por isso a fotografia
+  // passou a ser gravada tambem em `resultado_entregue`, e quem chama passa aqui a do ULTIMO
+  // `resultado_entregue` quando nao ha devolucao pendente (`fotografiaDeReferencia`). Primeira
+  // entrega continua sem fotografia. `resultado_entregue` gravado antes de OP-716 nao a tem no
+  // evento: desde OP-773 (T-210) ela e derivada do git (`fotografiaDoCommitDoEvento`).
   const codigoAnterior = parsePares(options.codigoAnterior);
   const codigo = path.join(directory, "outbox", "codigo");
   if (fs.existsSync(codigo)) {
@@ -9643,7 +9754,8 @@ function parsePares(fotografia) {
 // `devolvida`, e o que permite ao portao saber QUAL `.js` e byte-identico ao que esta MESMA
 // tarefa ja tinha na ultima vez que entrou em `resultado_entregue` — so esse pode pular a
 // exigencia de interface. Gravada no evento de `devolvida` (a fotografia mais recente antes da
-// reentrega), igual `manifestoMarkdownOutbox`.
+// reentrega), igual `manifestoMarkdownOutbox`, e desde OP-716 tambem no de `resultado_entregue`
+// (o que ali esta passou pelo portao ou herdou a isencao), para a volta por bloqueio.
 function manifestoCodigoOutbox(directory) {
   const base = path.join(directory, "outbox", "codigo");
   if (!fs.existsSync(base)) return "";
@@ -9688,6 +9800,66 @@ function devolucaoPendente(eventos) {
     if (destino === "resultado_entregue") return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
   }
   return null;
+}
+
+// OP-773 / OP-798 (T-210): a fotografia de OP-716 e prospectiva, e cadeia cujo ultimo
+// `resultado_entregue` foi gravado antes dela (T-092 evento 000010, T-066 evento 000015) nao a
+// tem em evento nenhum. A fonte, para ESSE evento e so para ele, sao os blobs de
+// `outbox/codigo/*.js` (nivel raso, como `manifestoCodigoOutbox`) no commit git que ACRESCENTOU
+// o arquivo do evento, no mesmo formato `nome=sha256;...`. Nada aqui isenta: o portao continua
+// comparando o sha256 dos bytes do DISCO com esta referencia, entao `.js` que nao estava naquele
+// commit, ou cujos bytes mudaram depois dele, segue pelo portao cheio.
+//
+// FALHA FECHADA. Sem git, raiz fora de repositorio, evento nao rastreado, mais de um commit
+// acrescentando o mesmo arquivo, commit sem `outbox/codigo`, tempo esgotado ou qualquer erro do
+// subprocesso devolvem "" -- referencia vazia e portao cheio, como antes deste conserto. Nunca
+// excecao nova. Link simbolico e subdiretorio do commit ficam de fora (so blob regular).
+//
+// O sha256 e o do BLOB, sem filtro de checkout. Onde `core.autocrlf`/`eol` converte fim de linha,
+// o disco em CRLF nao bate com o blob em LF e o arquivo NAO e isento: erra para o lado fechado.
+//
+// So chama o git quando ha `.js` no disco: sem arquivo para comparar nao ha o que isentar, e a
+// reentrega comum (sem `outbox/codigo`) nao paga subprocesso. E a unica dependencia de
+// subprocesso deste arquivo; os comandos sao de leitura (`log`, `ls-tree`, `cat-file`).
+function fotografiaDoCommitDoEvento(evento) {
+  try {
+    if (!evento?.file) return "";
+    const directory = path.dirname(path.dirname(evento.file));
+    const codigo = path.join(directory, "outbox", "codigo");
+    if (!fs.existsSync(codigo) || !fs.readdirSync(codigo).some((nome) => nome.endsWith(".js"))) return "";
+    const git = (args) => execFileSync("git", args, { cwd: directory, stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 30_000, maxBuffer: 64 * 1024 * 1024 });
+    const commits = git(["log", "--diff-filter=A", "--format=%H", "--", `eventos/${path.basename(evento.file)}`]).toString("utf8").split(/\r?\n/).filter(Boolean);
+    if (commits.length !== 1 || !/^[0-9a-f]{40,64}$/.test(commits[0])) return "";
+    const prefixo = "outbox/codigo/", pares = [];
+    for (const entrada of git(["ls-tree", "-z", commits[0], "--", prefixo]).toString("utf8").split("\0").filter(Boolean)) {
+      const campos = /^100(?:644|755) blob ([0-9a-f]{40,64})\t([\s\S]+)$/.exec(entrada);
+      if (!campos || !campos[2].startsWith(prefixo)) continue;
+      const nome = campos[2].slice(prefixo.length);
+      if (nome.includes("/") || !nome.endsWith(".js")) continue;
+      pares.push([nome, sha256(git(["cat-file", "blob", campos[1]]))]);
+    }
+    return pares.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([nome, digest]) => `${encodeURIComponent(nome)}=${digest}`).join(";");
+  } catch {
+    return "";
+  }
+}
+
+// OP-716: a fotografia de `outbox/codigo` contra a qual a reentrega e comparada. Com devolucao
+// pendente, e a dela (OP-571, a mais recente). Sem devolucao pendente -- a volta foi por
+// bloqueio ou qualquer outro caminho --, e a do ULTIMO `resultado_entregue`, e so dele: se esse
+// evento nao gravou fotografia (anterior a OP-716), nao se procura outra mais antiga, porque o
+// que esta pinado e o que a tarefa entregou por ultimo -- desde OP-773 a referencia desse MESMO
+// evento vem do commit git que o acrescentou (`fotografiaDoCommitDoEvento`), ou fica vazia. Sem
+// `resultado_entregue` anterior (primeira entrega) devolve vazio e o portao roda cheio.
+function fotografiaDeReferencia(eventos, devolucao) {
+  if (devolucao?.payload?.outbox_codigo_sha256) return devolucao.payload.outbox_codigo_sha256;
+  for (let i = eventos.length - 1; i >= 0; i -= 1) {
+    const evento = eventos[i];
+    if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === "resultado_entregue") {
+      return evento.payload.outbox_codigo_sha256 || fotografiaDoCommitDoEvento(evento);
+    }
+  }
+  return "";
 }
 
 // Mesma ancora de `raizAbsoluta`, um nivel acima: `research/tarefas` -> `research/oportunidades`.
@@ -9824,23 +9996,34 @@ function eventFromFile(file) {
   // 4.388 B, 856 B recuperados). E o mesmo modo de falha da allowlist abaixo, uma camada mais
   // fundo: nao e campo que some, e conteudo do mesmo campo. Quem acrescentar secao DEPOIS de
   // `## Motivo` no escritor tem de mudar este leitor junto.
-  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1]?.trim() || "Nao informado.";
+  const capturado = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1];
+  const motivo = capturado?.trim() || "Nao informado.";
+  // Z-095: ate 2026-10-06 `transitionTask` assinava o `--reason` CRU e este leitor apara.
+  // Motivo com espaco nas pontas gravou evento que nunca reconfere (T-178/000011, motivo
+  // terminado em "; "). O escritor agora apara antes de assinar; para os eventos ja gravados,
+  // guardamos tambem o texto EXATO que `renderEvent` escreveu (o corpo menos a unica quebra de
+  // linha final), e `verifyEvents` o confere quando o aparado nao reconfere. Nao afrouxa a
+  // cadeia: o texto conferido continua sendo o do arquivo, e qualquer outro byte diverge.
+  const motivoBruto = capturado?.replace(/\r?\n$/, "");
   const payload = {};
   // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256", "outbox_codigo_sha256"]) {
+  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256", "outbox_codigo_sha256", "ancorados_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
-  return {
+  const evento = {
     version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
     eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
     type: String(metadata.tipo_evento), payload,
     prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
     hash: String(metadata.hash), file,
   };
+  // Nao enumeravel: fica fora do `{ ...event }` que vai ao hash e fora da saida JSON de `show`.
+  if (motivoBruto && motivoBruto !== motivo) Object.defineProperty(evento, "motivoBruto", { value: motivoBruto, enumerable: false, writable: true });
+  return evento;
 }
 
 function readEvents(directory) {
@@ -9856,7 +10039,14 @@ function verifyEvents(events, expectedId = null) {
     if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
     ids.add(event.eventId);
     const unsigned = { ...event }; delete unsigned.file;
-    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
+    let confere = event.hash === eventHash(unsigned);
+    if (!confere && event.motivoBruto) {
+      // Z-095: evento gravado antes do conserto com o motivo cru. Se o texto exato do arquivo
+      // reconfere, ele e o motivo assinado, e e o que o evento devolve.
+      const exato = { ...unsigned, payload: { ...unsigned.payload, motivo: event.motivoBruto } };
+      if (event.hash === eventHash(exato)) { confere = true; event.payload.motivo = event.motivoBruto; }
+    }
+    if (event.prevHash !== previous || !confere) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
     previous = event.hash;
   });
   return { count: events.length, headHash: previous };
@@ -10079,19 +10269,58 @@ function ultimaTransicaoPara(eventos, estadoDestino) {
 // `contexto_pronto` deixava o julgador escolher todas as fontes e um terceiro ator assinar
 // por ele. Pior, `ator_montagem` passava a projetar o assinante, e o ledger gravava o
 // montador errado.
-// T-177 — quais arquivos guardados por ancora mudaram desde que ESTA tarefa entrou em
-// `executando`. O sinal e o mtime, e a escolha e deliberada: nao depende de `git` (o portao
-// nao pode ficar mudo quando um subprocesso falha), roda em qualquer raiz e e testavel sem
-// montar repositorio. O LIMITE, dito sem eufemismo: mtime e uma APROXIMACAO POR CIMA. Ele
-// acusa arquivo regravado sem mudanca de conteudo, e acusa mudanca feita por OUTRA tarefa
-// dentro da mesma janela de tempo. Erra para o lado de COBRAR o quorum caro, que e o lado
-// seguro; nao erra para o lado de dispensar.
-function arquivosNivel3Tocados(projectRoot, desdeISO) {
+// T-177 — quais arquivos guardados por ancora mudaram desde que ESTA tarefa comecou a
+// executar. Nao depende de `git` (o portao nao pode ficar mudo quando um subprocesso falha),
+// roda em qualquer raiz e e testavel sem montar repositorio.
+//
+// T-196 (OP-701) — ate aqui o sinal era SO o mtime contra a ULTIMA entrada em `executando`, e
+// o comentario dizia que ele "nao erra para o lado de dispensar". Errava, por duas rotas
+// medidas em RC-T-177-r2 e reproduzidas pelos testes `T-196 rota A/B` de
+// `research/testes/catraca-normativa.test.js`:
+//   rota A — `fs.utimesSync` rebobina o mtime de um arquivo editado de verdade, e o portao
+//            ficava mudo (exit 0 com uma linhagem);
+//   rota B — edicao na rodada 1, `devolvida`, reexecucao sem retocar: a janela reabria na
+//            rodada 2 e esquecia a edicao, sem adversario nenhum.
+// O conserto tem as duas metades que a OP nomeia:
+//   (1) CONTEUDO: a entrada em `reivindicada` e em `executando` grava `ancorados_sha256`, o
+//       sha256 de cada arquivo de ARQUIVOS_ANCORADOS; na transicao, arquivo cujo digest atual
+//       difere da PRIMEIRA fotografia gravada conta como tocado, qualquer que seja o mtime;
+//   (2) JANELA QUE NAO ESQUECE: a janela de mtime comeca na PRIMEIRA entrada em `reivindicada`
+//       ou `executando` da tarefa inteira, e nao na ultima. Nenhuma volta anterior passou por
+//       `concluida`, entao nenhuma edicao anterior foi julgada com quorum: esquece-la e dispensar.
+// O mtime continua valendo como sinal adicional (tocado = mtime na janela OU digest diferente),
+// porque e o unico sinal que alcanca tarefa cuja primeira entrada e anterior a T-196 e nao tem
+// fotografia.
+//
+// O LIMITE, dito sem eufemismo: (a) os dois sinais sao APROXIMACAO POR CIMA — acusam mudanca
+// feita por OUTRA tarefa dentro da janela, e a janela agora e mais longa; erram para o lado
+// de cobrar, que e o seguro; (b) tarefa cuja primeira entrada nao gravou fotografia (anterior
+// a T-196) so tem o mtime, e para ela a rota A continua aberta; (c) edicao feita ANTES da
+// primeira `reivindicada` (durante a montagem) entra na propria fotografia e nao e vista por
+// nenhum dos dois sinais. Nao ha, portanto, afirmacao de que o sinal nunca dispensa.
+function fotografiaAncorados(projectRoot) {
+  return ARQUIVOS_ANCORADOS.map((rel) => {
+    let digest = "ausente";
+    try { digest = sha256(fs.readFileSync(path.join(projectRoot, rel))); } catch {}
+    return `${encodeURIComponent(rel)}=${digest}`;
+  }).join(";");
+}
+
+function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = "") {
   const desde = Date.parse(desdeISO || "");
   if (!Number.isFinite(desde)) return null;
+  const antes = parsePares(fotografia);
+  const agora = antes.size ? parsePares(fotografiaAncorados(projectRoot)) : new Map();
   return ARQUIVOS_ANCORADOS.filter((rel) => {
+    if (antes.has(rel) && antes.get(rel) !== agora.get(rel)) return true;
     try { return fs.statSync(path.join(projectRoot, rel)).mtimeMs > desde; } catch { return false; }
   });
+}
+
+// T-196: o inicio da janela e a fotografia de referencia, ambos da PRIMEIRA vez, nunca da ultima.
+function janelaNivel3(eventos) {
+  const entradas = eventos.filter((e) => e.type === "tarefa.transicao" && (e.payload.estado_destino === "reivindicada" || e.payload.estado_destino === "executando"));
+  return { desde: entradas[0]?.at || null, fotografia: entradas.find((e) => e.payload.ancorados_sha256)?.payload.ancorados_sha256 || "" };
 }
 
 // A cobranca em si. Estreita de proposito: so em `concluida`, so em raiz que E copia do
@@ -10104,7 +10333,8 @@ function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
   if (status !== "concluida") return null;
   const projectRoot = path.resolve(raizAbsoluta(root), "..", "..");
   if (!noEscopo(projectRoot)) return null;
-  const tocados = arquivosNivel3Tocados(projectRoot, ultimaTransicaoPara(eventos, "executando")?.at);
+  const janela = janelaNivel3(eventos);
+  const tocados = arquivosNivel3Tocados(projectRoot, janela.desde, janela.fotografia);
   if (!tocados || !tocados.length) return { cobrado: false, tocados: tocados || [] };
   const exigido = NIVEIS[3].quorum;
   const { linhagens, papeis } = linhagensDaTarefa(projectRoot, id, { comPapel: true, extras: [{ ator, estadoAnterior: previous, estadoDestino: status }] });
@@ -10526,7 +10756,11 @@ async function transitionTask(root, id, status, options = {}) {
     const devolucaoAntesDaEntrega = status === "resultado_entregue" && previous === "executando"
       ? devolucaoPendente(current.events)
       : null;
-    if (status === "resultado_entregue") validateDeliveryReady(directory, id, { codigoAnterior: devolucaoAntesDaEntrega?.payload?.outbox_codigo_sha256 });
+    // OP-716: sem devolucao pendente, a referencia e a fotografia do ultimo `resultado_entregue`.
+    const codigoAnterior = status === "resultado_entregue" && previous === "executando"
+      ? fotografiaDeReferencia(current.events, devolucaoAntesDaEntrega)
+      : "";
+    if (status === "resultado_entregue") validateDeliveryReady(directory, id, { codigoAnterior });
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
     // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
     // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
@@ -10657,8 +10891,14 @@ async function transitionTask(root, id, status, options = {}) {
     // `"[object Object]"` no round-trip -- o hash recalculado divergiria do gravado e TODA
     // devolucao sem `.js` em outbox/codigo (a maioria) passaria a responder EVENT_CHAIN_CORRUPT.
     // Omitir a chave quando nao ha nada a comparar evita a linha vazia por completo.
-    const outboxCodigoSha256 = status === "devolvida" ? manifestoCodigoOutbox(directory) : "";
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}) }, prevHash: current.events.at(-1).hash };
+    // OP-716: tambem em `resultado_entregue`, para a reentrega que volta sem passar por `devolvida`.
+    const outboxCodigoSha256 = status === "devolvida" || status === "resultado_entregue" ? manifestoCodigoOutbox(directory) : "";
+    // T-196 (OP-701): a fotografia de conteudo dos arquivos guardados por ancora, contra a qual
+    // `exigirQuorumNivel3` compara na `concluida`. So em raiz que E copia do repositorio, pela
+    // mesma regra que decide se a cobranca olha; fora dela a chave nao entra.
+    const raizDoProjeto = path.resolve(raizAbsoluta(root), "..", "..");
+    const ancoradosSha256 = (status === "reivindicada" || status === "executando") && noEscopo(raizDoProjeto) ? fotografiaAncorados(raizDoProjeto) : "";
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: String(options.reason || "").trim() || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
@@ -10705,7 +10945,7 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });
 
 ## research/ferramentas/revisao-critica.js

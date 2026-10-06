@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -187,6 +187,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz

@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-10-02
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -709,13 +709,19 @@ function achados(m) {
   // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
   // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
   // estrutura da marginal.
+  // Severidade `baixa`, FORA de EMITEM ({alta, media}), pelo reescopo de T-072 (OP-371, saida
+  // 2 do menor conserto de RC-T-072): o unico disparo fora da amostra de RES-T-072 (seis
+  // instantes, ate 2026-08-24) era um lote de destravamento e nao uma taxa, e o gatilho nao
+  // mede a forma da janela. Ate a condicao de forma existir, este achado e registro impresso,
+  // como `gargalo-por-estado`, e nao abre oportunidade. Janela, limiar, condicao e texto nao
+  // mudaram.
   const gr = m.vazao?.gargalo;
   if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
         && gr.media_recente_horas != null && gr.media_horas > 0
         && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
     const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
     saida.push({
-      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "baixa", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
     });
   }

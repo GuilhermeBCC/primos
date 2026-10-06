@@ -1,0 +1,39 @@
+# T-191 — npm test numa copia da arvore (agente-4, 2026-10-06)
+# copia: tar da arvore viva sem .git e sem .claude para o scratchpad da sessao; TMP/TEMP apontados para o scratchpad
+# linha de base: copia sem o candidato. candidato: mesma copia + research/ferramentas/vinculo-oportunidade-tarefa.js
+#   + research/testes/vinculo-oportunidade-tarefa.test.js + uma linha em test/run.js (ARQUIVOS, depois de frente-cientifica.test.js)
+
+== base  inicio 2026-10-06T16:45:34Z  fim 2026-10-06T16:46:36Z
+ℹ tests 385
+ℹ pass 374
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+exit=1
+falhas:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+✖ a projecao cita a norma de autoridade no endereco que existe
+
+== cand  inicio 2026-10-06T16:47:07Z  fim 2026-10-06T16:48:08Z
+ℹ tests 391
+ℹ pass 380
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+exit=1
+falhas:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+✖ a projecao cita a norma de autoridade no endereco que existe
+
+== diff dos conjuntos de falha (base x candidato)
+(identicos)
+
+== testes do candidato na corrida com candidato
+✔ vinculo: RE_B2 e a mesma de T-167/T-172 (fonte e flags)
+✔ vinculo: secaoDecisao recorta da linha '## Decisão' ate o proximo '## '
+✔ vinculo: controle negativo de OP-752 — exemplo fora da Decisao nao vira vinculo
+✔ vinculo: controles positivos — grifo, crase e 'Tarefa derivada' na Decisao; carimbo no .log.md
+✔ vinculo: modo invalido e recusado
+✔ vinculo: vinculosDoAcervo le a raiz, separa T-NNN sem pasta e ignora .log.md como OP

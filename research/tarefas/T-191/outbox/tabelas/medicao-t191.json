@@ -1,0 +1,87 @@
+{
+  "medido_em": "2026-10-06T16:45:39.840Z",
+  "medidor": "research/tarefas/T-191/outbox/codigo/medir-t191.js (agente-4, T-191, etapa 1)",
+  "acervo": {
+    "antes": {
+      "arquivos_oportunidades": 1711,
+      "digest": "b8c2f682b9c1b2a89c7afafde7903292f904feafab2c26557ecb103c3a32add1"
+    },
+    "depois": {
+      "arquivos_oportunidades": 1711,
+      "digest": "b8c2f682b9c1b2a89c7afafde7903292f904feafab2c26557ecb103c3a32add1"
+    },
+    "estavel": true,
+    "oportunidades_md_lidas": 852,
+    "pastas_de_tarefa": 220
+  },
+  "congelada": {
+    "script": "research/tarefas/T-191/bundle/arquivos/research/tarefas/T-172/outbox/codigo/medir-vinculo-b2-full-acervo.js",
+    "sha256": "d1d4c4701a16662512e6aa5027594b0660ca1737b62e37197568a57d13d1a264",
+    "exit": 0,
+    "total_oportunidades_no_acervo": 852,
+    "com_carimbo_reconhecido_por_alguma_regex": 71,
+    "alcance": {
+      "regex_antiga_producao": 61,
+      "re_b2_candidata": 71,
+      "formula": "71 de 71 (candidata) vs 61 de 71 (producao)"
+    },
+    "falsos_positivos_re_b2": [],
+    "pares_re_b2": 72,
+    "re_b2_igual_ao_candidato": true
+  },
+  "candidato_texto": {
+    "pares": 72,
+    "oportunidades": 71,
+    "inexistentes": [],
+    "so_na_congelada": [],
+    "so_no_candidato": []
+  },
+  "candidato_decisao": {
+    "pares": 70,
+    "oportunidades": 69,
+    "inexistentes": [],
+    "controle_negativo_OP_751_T_050": "ausente",
+    "controle_negativo_no_modo_texto": "presente",
+    "controles_positivos": {
+      "OP-003 -> T-012": {
+        "texto": true,
+        "decisao": true
+      },
+      "OP-105 -> T-052": {
+        "texto": true,
+        "decisao": true
+      }
+    },
+    "so_na_decisao": []
+  },
+  "perdidos_pelo_recorte": [
+    {
+      "par": "OP-751 -> T-050",
+      "estado": "recusada",
+      "arquivo": "research/oportunidades/OP-751-re-b2-so-checa-t-nnn-existente-nao-se-e-o-vinculo-semanticam.md",
+      "tem_secao_decisao": true,
+      "trechos": [
+        {
+          "onde": "corpo",
+          "linha": 20,
+          "secao": "Oportunidade",
+          "texto": "aquela oportunidade. Uma redacao futura como \"Tarefa derivada: `T-050`\" dentro de um trecho"
+        }
+      ]
+    },
+    {
+      "par": "OP-790 -> T-208",
+      "estado": "aceita",
+      "arquivo": "research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit.md",
+      "tem_secao_decisao": true,
+      "trechos": [
+        {
+          "onde": "corpo",
+          "linha": 35,
+          "secao": "Busca de duplicata",
+          "texto": "Lidos `Z-085`, `RC-T-208`, `RC-T-208-r2` e `OP-624` por `Get-Content`. `OP-624` trata do ator errado na abertura da visita e foi encaminhada para T-208; esta oportunidade registra a janela introduzida pela copia de T-208, ainda nao coberta pelo teste serial."
+        }
+      ]
+    }
+  ]
+}

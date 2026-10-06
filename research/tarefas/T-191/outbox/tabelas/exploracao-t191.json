@@ -1,0 +1,29 @@
+{
+  "medido_em": "2026-10-06T16:46:01.610Z",
+  "medidor": "research/tarefas/T-191/outbox/codigo/explorar-t191.js (agente-4, T-191, exploratorio, pos-medicao)",
+  "oportunidades_md_lidas": 852,
+  "pares_decisao_so_do_log": [
+    {
+      "par": "OP-577 -> T-001",
+      "estado": "sem_desfecho",
+      "linhas_do_log": [
+        "| 6 | 2026-09-05 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-001; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 727a7ef5ee70 |",
+        "| 8 | 2026-09-05 | dono | dono, sessao 2026-09-05 | correcao | correcao: as entradas 6 e 7 registram uma criacao disparada com raiz errada (o script passou a raiz do projeto onde criar() espera research/tarefas), que gerou um T-001 orfao na raiz do repositorio, removido sem tocar em research/tarefas/T-001; estado volta a aceita e a marca 'Encaminhada para T-001' foi retirada; a tarefa sera cortada"
+      ]
+    },
+    {
+      "par": "OP-752 -> T-050",
+      "estado": "aceita",
+      "linhas_do_log": [
+        "| 1 | 2026-09-17 | sistema | T-172, revisao de integracao (agente-1) | criacao | achado em T-172, revisao de integracao (agente-1): RE_B2 ja casa vinculo semanticamente errado no acervo de hoje: OP-751 cita 'Tarefa derivada: T-050' como exemplo ilustrativo (fora da secao Decisao) e RE_B2 le isso como carimbo real | 7337b3612d42 |"
+      ]
+    }
+  ],
+  "casamentos_na_secao_decisao": 68,
+  "formas_na_secao_decisao": {
+    "Encaminhada para **`T-NNN": 9,
+    "Encaminhada para `T-NNN": 58,
+    "Tarefa derivada: `T-NNN": 1
+  },
+  "linhas_da_decisao_que_citam_outra_op": []
+}

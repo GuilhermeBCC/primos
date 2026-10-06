@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 3
 criterio_de_morte: falha se o instrumento instalado nao reproduzir os mesmos 41 de 41 medidos aqui sobre o acervo no momento da instalacao (numero pode mudar com o acervo; o teste e reproduzir a FORMULA, nao o numero fixo), ou se `npm test` cair depois de instalado.
 criado_em: 2026-09-17T19:50:13.616Z
-atualizado_em: 2026-09-24T01:40:36.093Z
+atualizado_em: 2026-10-06T16:31:21.871Z
 ---
 
 # T-191 — instalar RE_B2 num instrumento vivo do vinculo OP-para-tarefa

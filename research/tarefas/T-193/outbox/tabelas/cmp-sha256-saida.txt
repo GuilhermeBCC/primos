@@ -1,0 +1,11 @@
+git cat-file blob ec1f4bb4485bb5a702b1bc8f556d3f11e7394d9e | cmp - outbox/artefatos-recuperados/CONJECTURA_REPULSAO_FORMAL.md -> exit 0
+git cat-file blob f7f573ce8dc317e744af5008442aa483c247edd4 | cmp - outbox/artefatos-recuperados/entropia_salto_quadratico.js -> exit 0
+git cat-file blob 78d31f3b2872a42a06b2e1992cab84e88aecf16a | cmp - outbox/artefatos-recuperados/README.md -> exit 0
+git cat-file blob d1ee4393665c1d1537c63a8a06b066323c0e1f8c | cmp - outbox/artefatos-recuperados/horizonte_eventos_primos.md -> exit 0
+
+c7f9aa6ea6e5e73f2a0a83a709a65a1c5d98b4e42d4d9d1cff66135133ea6cd5 *CONJECTURA_REPULSAO_FORMAL.md
+1df359904a13e7524907f5c4e0d923c006c80f18cb5e7d76d21919330a5a83c2 *README.md
+77ca9e0fd73363e5b9af12d13150c76f2f17b1eaf7001416f9f25e5c69659067 *entropia_salto_quadratico.js
+68ca55d20084f378c6904bc1d7569557e9ee6161ec478dcb5943b10b79214d03 *horizonte_eventos_primos.md
+
+git status --short legacy obsidian fontes-legadas research/evidencias | wc -l -> 0

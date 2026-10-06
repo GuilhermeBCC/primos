@@ -1,0 +1,56 @@
+T-193 — PRE-REGISTRO (agente-3, 2026-10-06, escrito ANTES de extrair e de ler o corpo dos quatro blobs)
+
+Bundle: bundle:c1029941-7804-4a9f-bcb5-ccf4909612c9 (sha256sum -c das 50 copias: 50 OK na etapa 0).
+Autoria de toda hipotese, claim e artefato: Guilherme Farias Lima. Este documento so fixa regras de leitura.
+
+1. OBJETO
+Quatro blobs de 4dcad5c430476578a5aa6779f8776a7ff8592e62 (= 329f324e^), pinados no paragrafo ESCOPO VIGENTE de bundle/instrucoes.md:
+  A ec1f4bb4485bb5a702b1bc8f556d3f11e7394d9e  legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md
+  B f7f573ce8dc317e744af5008442aa483c247edd4  legacy/brain/codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js
+  C 78d31f3b2872a42a06b2e1992cab84e88aecf16a  legacy/brain/objetivos/obj_5_fisica_termodinamica/README.md
+  D d1ee4393665c1d1537c63a8a06b066323c0e1f8c  legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/horizonte_eventos_primos.md
+
+2. HIPOTESE (de plataforma, nao cientifica)
+Se os quatro blobs forem extraidos por git cat-file blob para outbox/artefatos-recuperados/, entao
+(a) cada copia e byte a byte igual ao blob (cmp exit 0) e tem o sha256 pinado; e
+(b) o texto deles contem linhas que decidem rigor e modo_sustentacao de C-083 e C-044, ou mostra por campo o que falta.
+Predicao: (a) quatro de quatro iguais. (b) sem predicao de valor: a regra abaixo decide, nao a expectativa.
+
+3. REGRA DE DERIVACAO (fixa antes da leitura)
+Vocabulario: research/taxonomia/estados.md (rigor R0-R4) e research/taxonomia/relacoes.md (modos de sustentacao), congelados.
+Formato de saida: o de T-127/outbox/tabelas/classificacao-derivada.tsv; a citacao e artefatos-recuperados/<nome>:L<n>.
+
+3.1 rigor
+ - Autodeclaracao do artefato ("Rigor R3", "Nivel de Rigor ...") e registrada como AUTODECLARADA, com a linha, e nao e o valor proposto por si.
+ - O valor proposto e o maior Rk cujo significado minimo em estados.md e mostrado por linha do proprio artefato:
+     R0 ideia declarada; R1 teste exploratorio; R2 sinal substancial (verificacao numerica com faixa/escala declarada, sem validacao completa);
+     R3 exige "validado no escopo e reproduzido conforme a norma": so se o artefato carregar o que torna a reproducao regeneravel
+        (script nomeado + comando ou saida); esta tarefa NAO executa codigo e por isso nao confere reproducao;
+     R4 exige prova robusta DO ENUNCIADO DO CLAIM, ou validacao independente.
+ - Prova de identidade auxiliar nao eleva o rigor do enunciado chamado de conjectura.
+ - Divergencia entre autodeclaracao e o que as linhas mostram: prevalece a leitura conservadora (a que nao promove), e a divergencia e publicada.
+ - Nenhuma linha que mostre qualquer nivel: campo "nao decidivel", com o motivo.
+
+3.2 modo_sustentacao
+ - Cada modo entra so com linha que mostre o conteudo correspondente: demonstracao_formal (prova matematica do enunciado ou de clausula nomeada),
+   evidencia_computacional (calculo/execucao com valores), argumento_teorico (derivacao heuristica nao conclusiva), referencia_* (fonte citada).
+ - demonstracao_formal de clausula auxiliar entra marcada com a clausula, nunca como prova do enunciado-alvo.
+
+3.3 C-044 e pacote de quatro leis
+ - Leio e tabelo cada lei separadamente.
+ - Se as quatro tiverem o mesmo rigor e os mesmos modos pelas linhas, proponho o valor do pacote; se divergirem, o campo do pacote e
+   "nao decidivel como campo unico" e entrego a tabela por lei. A decisao "um claim ou quatro" (T-127 secao 3) nao e desta tarefa.
+ - Registro se os artefatos trazem o expoente 3 ou 2 da 4a lei (R-12 corrige ^3 para ^2); artefato com ^3 sustenta a versao retratada, nao a corrigida.
+ - A associacao dos tres artefatos a C-044 vem de P-015 e RC-T-160, nao da celula 167; registro o que o texto deles diz sobre essa associacao.
+
+4. CRITERIO DE SUCESSO
+Apoiada (passou) se: 4/4 copias iguais ao blob e ao sha256 pinado; e cada um dos quatro campos (rigor e modo de C-083 e de C-044) sai
+com linha citada OU declarado nao decidivel com motivo.
+
+5. CRITERIO DE MORTE (o da tarefa, inalterado)
+(1) algum blob nao sair com o sha256 registrado; (2) valor proposto sem linha citada; (3) escrita em legacy/, obsidian/, fontes-legadas/
+ou research/evidencias/, ou restauracao de arquivo no working tree. Campos nao decididos pelos artefatos = desfecho valido, nao morte.
+Tentativas: uma. Se a extracao divergir, nao repito com outra rota: registro e falho por (1).
+
+6. RIGOR PRETENDIDO DESTA ENTREGA
+R1: leitura documental com proveniencia por hash; nao executa nenhum dos programas recuperados e nao reproduz numero algum.

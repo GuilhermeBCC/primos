@@ -1,0 +1,117 @@
+{
+  "tarefa": "T-193",
+  "quando_utc": "2026-10-06T20:57:02.470Z",
+  "node": "v26.7.0",
+  "commit_pai": "4dcad5c430476578a5aa6779f8776a7ff8592e62",
+  "git rev-parse 329f324e^ (execFileSync, sem shell)": "4dcad5c430476578a5aa6779f8776a7ff8592e62",
+  "pai_confere": true,
+  "alvos": [
+    {
+      "caminho_no_commit": "legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md",
+      "blob": "ec1f4bb4485bb5a702b1bc8f556d3f11e7394d9e",
+      "destino": "research/tarefas/T-193/outbox/artefatos-recuperados/CONJECTURA_REPULSAO_FORMAL.md",
+      "git rev-parse <pai>:<caminho>": "ec1f4bb4485bb5a702b1bc8f556d3f11e7394d9e",
+      "git cat-file -t <blob>": "blob",
+      "git cat-file -s <blob>": 14299,
+      "blob_perfil": {
+        "bytes": 14299,
+        "sha256": "c7f9aa6ea6e5e73f2a0a83a709a65a1c5d98b4e42d4d9d1cff66135133ea6cd5",
+        "lf": 212,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "blob_confere_pino": true,
+      "escrita": "fs.writeFileSync(destino, Buffer, { flag: 'wx' })",
+      "gravado_perfil": {
+        "bytes": 14299,
+        "sha256": "c7f9aa6ea6e5e73f2a0a83a709a65a1c5d98b4e42d4d9d1cff66135133ea6cd5",
+        "lf": 212,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "gravado_igual_ao_blob": true
+    },
+    {
+      "caminho_no_commit": "legacy/brain/codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js",
+      "blob": "f7f573ce8dc317e744af5008442aa483c247edd4",
+      "destino": "research/tarefas/T-193/outbox/artefatos-recuperados/entropia_salto_quadratico.js",
+      "git rev-parse <pai>:<caminho>": "f7f573ce8dc317e744af5008442aa483c247edd4",
+      "git cat-file -t <blob>": "blob",
+      "git cat-file -s <blob>": 12642,
+      "blob_perfil": {
+        "bytes": 12642,
+        "sha256": "77ca9e0fd73363e5b9af12d13150c76f2f17b1eaf7001416f9f25e5c69659067",
+        "lf": 293,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "blob_confere_pino": true,
+      "escrita": "fs.writeFileSync(destino, Buffer, { flag: 'wx' })",
+      "gravado_perfil": {
+        "bytes": 12642,
+        "sha256": "77ca9e0fd73363e5b9af12d13150c76f2f17b1eaf7001416f9f25e5c69659067",
+        "lf": 293,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "gravado_igual_ao_blob": true
+    },
+    {
+      "caminho_no_commit": "legacy/brain/objetivos/obj_5_fisica_termodinamica/README.md",
+      "blob": "78d31f3b2872a42a06b2e1992cab84e88aecf16a",
+      "destino": "research/tarefas/T-193/outbox/artefatos-recuperados/README.md",
+      "git rev-parse <pai>:<caminho>": "78d31f3b2872a42a06b2e1992cab84e88aecf16a",
+      "git cat-file -t <blob>": "blob",
+      "git cat-file -s <blob>": 3821,
+      "blob_perfil": {
+        "bytes": 3821,
+        "sha256": "1df359904a13e7524907f5c4e0d923c006c80f18cb5e7d76d21919330a5a83c2",
+        "lf": 88,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "blob_confere_pino": true,
+      "escrita": "fs.writeFileSync(destino, Buffer, { flag: 'wx' })",
+      "gravado_perfil": {
+        "bytes": 3821,
+        "sha256": "1df359904a13e7524907f5c4e0d923c006c80f18cb5e7d76d21919330a5a83c2",
+        "lf": 88,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "gravado_igual_ao_blob": true
+    },
+    {
+      "caminho_no_commit": "legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/horizonte_eventos_primos.md",
+      "blob": "d1ee4393665c1d1537c63a8a06b066323c0e1f8c",
+      "destino": "research/tarefas/T-193/outbox/artefatos-recuperados/horizonte_eventos_primos.md",
+      "git rev-parse <pai>:<caminho>": "d1ee4393665c1d1537c63a8a06b066323c0e1f8c",
+      "git cat-file -t <blob>": "blob",
+      "git cat-file -s <blob>": 15040,
+      "blob_perfil": {
+        "bytes": 15040,
+        "sha256": "68ca55d20084f378c6904bc1d7569557e9ee6161ec478dcb5943b10b79214d03",
+        "lf": 348,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "blob_confere_pino": true,
+      "escrita": "fs.writeFileSync(destino, Buffer, { flag: 'wx' })",
+      "gravado_perfil": {
+        "bytes": 15040,
+        "sha256": "68ca55d20084f378c6904bc1d7569557e9ee6161ec478dcb5943b10b79214d03",
+        "lf": 348,
+        "cr": 0,
+        "utf8Valido": true
+      },
+      "gravado_igual_ao_blob": true
+    }
+  ],
+  "veredito": {
+    "pai_confere": true,
+    "blobs_conferem_pino": 4,
+    "copias_iguais_ao_blob": 4,
+    "de": 4,
+    "criterio_morte_1": "nao disparou"
+  }
+}

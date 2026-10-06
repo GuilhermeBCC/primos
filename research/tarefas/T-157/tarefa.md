@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-157
-estado_operacional: contexto_pendente
+estado_operacional: resultado_entregue
 papel: zelador
 classe: plataforma
 prioridade: 3
 criterio_de_morte: A tarefa falha se: 1. escrita a clausula, um executor ainda puder justificar escrita fora da outbox sem que o caminho esteja no objetivo e no manifesto de montagem — isto e, se a clausula nao estreitar nada; 2. a rota escolhida (papel zelador ou ampliacao nomeada) tornar impossivel executar uma tarefa que precise ao mesmo tempo de medicao cientifica e de instalar ferramenta, que e a forma de T-152; 3. (OP-739, RC-T-157 achado 1) a redacao nova da condicao de congelamento, testada literalmente e por comando contra research/tarefas/T-152/manifesto-montagem.md, deixar fora de cobertura qualquer um dos quatro caminhos que T-152 escreveu — research/ferramentas/busca-literal.js e research/testes/busca-literal.test.js (inexistentes na montagem, ausentes de todas as secoes) e test/run.js e package.json (em Referencias nao resolvidas por OP-609, com sha256 pinado por transcricao em anexo); a entrega tem de publicar a tabela caminho x secao x condicao satisfeita e o comando que a gerou; 4. o conserto de 3 for obtido afrouxando 1 — por exemplo, aceitando caminho novo so porque o objetivo o menciona como assunto, e nao como caminho que a execucao escreve, ou aceitando referencia nao resolvida sem sha256 pinado no manifesto.
 criado_em: 2026-09-05T13:36:29.025Z
-atualizado_em: 2026-10-06T02:31:52.693Z
+atualizado_em: 2026-10-06T06:47:41.626Z
 ---
 
 # T-157 — escrever de onde vem a autoridade para uma tarefa escrever fora da outbox

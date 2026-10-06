@@ -5,104 +5,229 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 tarefa_id: T-157
 papel: zelador
-ator: agente-2
+ator: agente-4
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-10-06
 ---
 
-# T-157 — de onde vem a autoridade para uma tarefa escrever fora da outbox
+# T-157 — de onde vem a autoridade para uma tarefa escrever fora da outbox (reentrega)
+
+Reentrega depois do reescopo do diretor (evento congelado em
+`bundle/arquivos/research/tarefas/T-157/eventos/000010-tarefa-reescopo.md`, nome lido por
+`ls bundle/arquivos/research/tarefas/T-157/eventos`) e do bloqueio por `RC-T-157` /
+`OP-739`. Montada e executada por `agente-4`; a entrega anterior (2026-09-15, `agente-2`)
+está congelada em `bundle/arquivos/research/tarefas/T-157/outbox/resultado.md`, sha256
+`de6aa299655771ab26b7856b8b45e08643bbf25837d8afb3d83cb5e734f12242` (conferido por
+`sha256sum -c` na montagem). Tudo abaixo foi lido do bundle; nada fora dele.
 
 ## 0. Resumo
 
-**Não escrevi fora da `outbox/`.** Esta entrega é a cláusula proposta, pronta para promoção por
-quem tem autoridade de norma (revisor-integrador, sob o quórum de nível 2 que `DEC-010` exige
-para papéis) — não a edição já aplicada em `agente-cientifico.md`. A razão é mecânica, não
-prudência: o `manifesto.md` do meu próprio bundle lista `resultado.md` como a única saída
-permitida desta tarefa, e a cláusula que proponho abaixo exige, para qualquer ampliação de
-escrita, que o caminho esteja nomeado no `objetivo` da tarefa **e** congelado no
-`manifesto-montagem.md`. Nenhuma das duas condições vale para `agente-cientifico.md` dentro de
-*T-157* — o `objetivo` cita o arquivo como **alvo da edição**, não como caminho cuja escrita a
-tarefa amplia — então escrever lá agora seria exatamente o "enfeite que não estreita nada" que o
-critério de morte reprova.
+- **A condição 2 da redação anterior cobre 0 dos 4 caminhos de T-152; a redação nova cobre
+  4 de 4.** Os dois números vêm da mesma execução, `node outbox/codigo/medir-cobertura-t157.js
+  bundle` (colunas `c2_v1` e `c2_v2` de `outbox/tabelas/cobertura-t152.tsv`; contagem por
+  `awk` na §3.3). O 0 de 4 reproduz o achado 1 de `RC-T-157`.
+- **O que mudou na redação:** a condição 2 deixou de exigir "linha em Arquivos com sha256" para
+  todo caminho e passou a ter dois modos, um para caminho que **existe** na montagem (bytes
+  congelados com sha256 — em `## Arquivos`, ou transcritos no próprio manifesto sob sha256 que
+  **confere**) e outro para caminho que **não existe** (sem bytes a congelar; vale só pela lista
+  fechada). Os dois modos exigem a **lista fechada** de escrita ampliada em `## Instrucoes`.
+- **Achado novo, contra uma afirmação de `RC-T-157`:** o `## Objetivo` de T-152 **não nomeia
+  `test/run.js`** (0 ocorrências literais, coluna `obj_ocorr`). A condição 1, aplicada ao pé da
+  letra, cobre 3 dos 4 caminhos, e não 4. Ver §5.
+- **Não escrevi fora da `outbox/`.** A saída continua sendo **proposta** de cláusula:
+  `agente-cientifico.md` é norma de nível 2 e não se edita nesta tarefa (§7).
 
-## 1. O que existia, e por que não bastava
+## 1. O que a entrega anterior errou, em uma linha
 
-`agente-cientifico.md` §10 proíbe "escrever fora da `outbox/`" sem exceção escrita.
-`T-152` (executor: `agente-1`) escreveu mesmo assim — promoveu `busca-literal.js` para
-`research/ferramentas/` — e o próprio `outbox/resultado.md` daquela tarefa (§0, §8) declara a
-tensão: cumpriu ordem direta do dono, e não uma regra que o próximo executor pudesse ler.
-`RC-T-150` já tinha estabelecido, na direção oposta, que a promoção "é do revisor" — não do
-executor. `zelador.md` §2 põe `research/ferramentas/`, `test/`, `lib/`, `bin/` e
-`package.json` na fila do zelador, mas isso é uma regra de **roteamento de oportunidade**, não
-de autoridade de escrita durante execução de tarefa.
+A condição 2 anterior dizia que o caminho tem de estar "entre as fontes resolvidas, com
+`sha256`, não entre exclusões nem referências não resolvidas". Para um arquivo que **ainda não
+existe** na montagem isso é inatingível por construção (não há bytes a hashear antes da
+execução), e para um arquivo que `montar-contexto.js` recusa congelar (`OP-609`) a única forma
+de congelamento disponível — transcrição no manifesto com sha256 pinado — cai justamente na
+seção que a condição excluía. Medido em §3: a redação anterior reprova os quatro caminhos.
 
-Três fontes, três respostas diferentes para a mesma pergunta, nenhuma delas em `agente-cientifico.md`
-onde o próximo executor vai procurar. Esta tarefa fecha isso.
+## 2. A cláusula proposta (redação nova)
 
-## 2. A cláusula proposta
-
-Inserir em `research/governanca/papeis/agente-cientifico.md`, como nova seção entre `9.6` e
-`10`:
+Inserir em `research/governanca/papeis/agente-cientifico.md` como nova seção entre `9.6` e
+`10` (o número é sugestão; o texto não depende dele):
 
 ```markdown
-## 9.7 Autoridade de escrita ampliada
+## 9.7 Escrita fora da outbox: só por ampliação nomeada e congelada
 
-A proibição do §10 ("escrever fora da `outbox/`") admite uma única exceção, e ela não nasce do
-papel — nasce de nomeação explícita e verificável: a tarefa amplia a autoridade de escrita para
-um caminho concreto quando, e somente quando, **as duas condições valem ao mesmo tempo**:
+A proibição do §10 ("escrever fora da `outbox/`") admite uma única exceção. Ela não nasce do
+papel nem de ordem verbal: nasce de nomeação explícita, conferível no papel. A tarefa amplia a
+autoridade de escrita para um caminho concreto quando, e somente quando, as duas condições valem
+ao mesmo tempo:
 
-1. o caminho aparece nomeado no `objetivo` da `tarefa.md`, como caminho que a execução vai
-   escrever — não como assunto discutido nem como arquivo lido;
-2. o mesmo caminho está congelado no `manifesto-montagem.md` da tarefa (aparece entre as fontes
-   resolvidas, com `sha256`, não entre exclusões nem referências não resolvidas).
+1. **Objetivo.** O caminho aparece, literal, na seção `## Objetivo` da `tarefa.md`, como caminho
+   que a execução escreve — não como assunto discutido nem como arquivo lido. Caminho que só
+   aparece nas instruções, na proposta ou na conversa não cumpre esta condição.
 
-Sem as duas, a ampliação não existe, e escrever fora da `outbox/` continua proibido por §10 sem
-exceção — inclusive quando o executor achar o motivo bom. Achar não é o teste; as duas condições
-são.
+2. **Congelamento.** O `manifesto-montagem.md` da tarefa congela a autorização:
 
-Isto não substitui `zelador.md` §2: uma tarefa cujo único alvo é `research/ferramentas/`,
-`test/`, `lib/`, `bin/` ou `package.json` já nasce com `papel: zelador`, e a fila dele cobre o
-caso comum sem precisar de ampliação nomeada. A ampliação existe para o caso que papel único não
-cobre: uma tarefa que precisa, na mesma rodada, de medição científica **e** de instalar a
-ferramenta que a medição produziu — a forma de `T-152`. Ali nenhum papel sozinho bastava, porque
-dividir em duas tarefas teria perdido a reprodução feita contra a mesma cópia congelada; o que
-resolveu foi ordem direta do dono nomeando o caminho, e é essa saída que esta cláusula formaliza
-como regra escrita, não mais como exceção verbal repetida a cada precedente.
+   a. **Lista fechada.** Um parágrafo de `## Instrucoes` enumera os caminhos que a execução
+      escreve fora da `outbox/` e declara a enumeração exaustiva com a palavra "somente". O
+      caminho está nesse parágrafo. Caminho fora da lista não é ampliado, ainda que apareça em
+      outra seção do manifesto.
+
+   b. **Bytes, quando existem.** Se o caminho existe no disco no instante da montagem, os bytes
+      dele estão congelados com `sha256` no próprio manifesto, de um destes dois modos:
+      - uma linha de `## Arquivos` com o `sha256`; ou
+      - quando `montar-contexto.js` recusa congelá-lo (`OP-609`), uma linha de
+        `## Referencias nao resolvidas` **e** a transcrição integral dos bytes em `## Instrucoes`,
+        sob um título que nomeia o caminho, com o `sha256` declarado — e a transcrição,
+        reconstruída, confere com esse `sha256`. Referência não resolvida sem transcrição, ou
+        com `sha256` que não confere, não congela nada.
+
+   c. **Sem bytes, quando não existem.** Se o caminho não existe no disco no instante da
+      montagem, ele não aparece em `## Arquivos`, `## Exclusoes` nem
+      `## Referencias nao resolvidas` — não há bytes a congelar —, e vale somente pela lista
+      fechada (2a) mais a condição 1. Quem revisa confere a inexistência na data da montagem
+      por `git log --diff-filter=A -- <caminho>`.
+
+Sem as duas condições, a ampliação não existe e escrever fora da `outbox/` continua proibido
+pelo §10 — inclusive quando o executor achar o motivo bom. Achar não é o teste.
+
+A ampliação vale para qualquer papel executor. Ela existe para o caso que papel único não
+cobre: tarefa que precisa, na mesma rodada, de medição científica **e** de instalar a ferramenta
+que a medição produziu (a forma de `T-152`). Tarefa cujo único alvo é `research/ferramentas/`,
+`test/`, `lib/`, `bin/` ou `package.json` continua podendo nascer com `papel: zelador` pela
+fila de `zelador.md` §2, sem ampliação.
 ```
 
-E emendar o item de §10 correspondente:
+E emendar o item correspondente de §10:
 
 ```diff
 - escrever fora da `outbox/`;
-+ escrever fora da `outbox/`, exceto pela ampliação nomeada de §9.7;
++ escrever fora da `outbox/`, exceto pela ampliação nomeada e congelada de §9.7;
 ```
 
-## 3. Por que isto passa no critério de morte
+## 3. Medição: a tabela caminho × seção × condição (ramo 3 do critério de morte)
 
-O critério tem duas cláusulas de falha, e respondo as duas:
+### 3.1 Comando
 
-**"Se, escrita a cláusula, um executor ainda puder justificar escrita fora da outbox sem que o
-caminho esteja no objetivo e no manifesto, ela é enfeite e cai."** A cláusula não deixa isso
-aberto: as duas condições são conjuntas e mecanicamente conferíveis — `objetivo` é texto lido por
-qualquer revisor, e o `manifesto-montagem.md` é gerado por `montar-contexto.js`, não escrito à
-mão, então "congelado" não é alegação do executor. Um executor que citar a cláusula sem as duas
-condições satisfeitas está errado por leitura direta do texto, não por interpretação.
+```
+cd research/tarefas/T-157
+node outbox/codigo/medir-cobertura-t157.js bundle > outbox/tabelas/cobertura-t152.tsv
+```
 
-**"Falha também se a rota escolhida (papel `zelador`) tornar impossível executar uma tarefa que
-precise ao mesmo tempo de medição científica e de instalar ferramenta, [a forma de T-152]."** Por
-isso a cláusula **não** escolheu a rota de papel único: a ampliação nomeada vale para qualquer
-papel executor, contanto que as duas condições estejam satisfeitas. Uma tarefa no formato de
-`T-152` continua podendo nascer `papel: agente-cientifico` (porque o corpo do trabalho é medição)
-e ainda assim escrever no caminho de ferramenta nomeado — sem precisar fingir que o trabalho é
-zeladoria, e sem precisar de uma segunda tarefa só para a promoção.
+O script lê só `bundle/arquivos/research/tarefas/T-152/manifesto-montagem.md` e
+`bundle/arquivos/research/tarefas/T-152/tarefa.md`, corta as seções por `/^## /m` (o mesmo corte
+que o manifesto de T-152 descreve para `montar-contexto.js`), e aplica as duas redações. A
+primeira linha da saída declara o sha256 (LF) do manifesto lido:
+`bfd7a7019af056ad00e4bdcc837ffaf7389333bd375e6b663e208e9af1a039d2`, igual ao da linha do
+manifesto de montagem desta tarefa.
 
-## 4. O que não fiz, e por quê
+### 3.2 Resultado (colunas principais de `outbox/tabelas/cobertura-t152.tsv`)
 
-- **Não editei `agente-cientifico.md`.** É papel de nível 2 (`DEC-010`, citado em `zelador.md`
-  §5): três atores distintos por entrega. Eu sou um; escrever agora seria promover minha própria
-  proposta;
-- **Não escrevi em `legacy/`** — não existe mais, e não toquei `fontes-legadas/`;
-- **Não promovi claim.** A barra é de `revisor-integrador`, `AGENTS.md` §2.5;
-- **Não decidi qual seção numerar `9.7`** de forma irrevogável — se o dono ou o revisor
-  preferirem outro ponto de inserção (a própria tarefa admite isso: "ou o ponto que o dono
-  escolher"), o texto da cláusula não depende do número da seção.
+| caminho | c1: no Objetivo? | lista fechada (2a) | `## Arquivos` com sha256 | `## Referencias nao resolvidas` | anexo transcrito confere com sha256 declarado | c2 redação anterior | modo (nova) | c2 redação nova |
+|---|---|---|---|---|---|---|---|---|
+| `research/ferramentas/busca-literal.js` | SIM (1) | SIM (bloco 11) | não | não | — | **NÃO** | c (novo) | **SIM** |
+| `research/testes/busca-literal.test.js` | SIM (1) | SIM (bloco 11) | não | não | — | **NÃO** | c (novo) | **SIM** |
+| `test/run.js` | **NÃO (0)** | SIM (bloco 11) | não | 1 linha | SIM — ANEXO B, `1f5ec126…5a10`, 123 linhas | **NÃO** | b (refs + anexo) | **SIM** |
+| `package.json` | SIM (1) | SIM (bloco 11) | não | 1 linha | SIM — ANEXO A, `efaf2c78…ca8c`, 50 linhas | **NÃO** | b (refs + anexo) | **SIM** |
+
+O "bloco 11" é o parágrafo de `## Instrucoes` de T-152 que contém, literal, *"Os quatro caminhos
+autorizados por esta montagem, e SOMENTE eles, sao:"* seguido dos quatro caminhos.
+
+"Anexo confere" quer dizer: o script reconstrói os bytes da transcrição (remove o prefixo `> `
+de cada linha, junta com `\n`) e o sha256 resultante é igual ao declarado no anexo — sem newline
+final, nas duas. Isso é mais forte que "há um sha256 escrito": a transcrição foi conferida
+contra ele, nesta execução.
+
+### 3.3 Contagens
+
+```
+awk -F'\t' 'NR>3 && $1 !~ /^controle:/ {s+=($16=="SIM"); v+=($14=="SIM"); c1+=($3=="SIM")}
+  END{print "c2_v2 SIM:",s,"c2_v1 SIM:",v,"c1 SIM:",c1}' outbox/tabelas/cobertura-t152.tsv
+```
+
+saída: `c2_v2 SIM: 4 c2_v1 SIM: 0 c1 SIM: 3`.
+
+### 3.4 Controles (mesma execução, linhas `controle:` da tabela)
+
+| controle | o que testa | esperado | obtido |
+|---|---|---|---|
+| `research/revisoes/RC-T-150-…-aprovado.md` | positivo: o instrumento reconhece linha de `## Arquivos` com sha256 | `arquivos_sha256 = SIM` | SIM (e `c2_v1 = SIM`); `c2_v2 = NAO` porque não está na lista fechada — correto pela redação nova |
+| `AGENTS.md` | negativo do ramo 4: citado como referência, fora da lista fechada | `c2_v2 = NAO` | NAO |
+| `artigos/…/paper_spectralsquarefree.tex` | negativo do ramo 4: referência não resolvida cujo sha256 está pinado **em outro bundle**, sem transcrição neste manifesto | `c2_v2 = NAO` | NAO |
+| `research/testes/nucleo.test.js` | negativo do ramo 4: nomeado só como assunto, dentro de exclusão em bloco | `c2_v2 = NAO` | NAO |
+
+Limite do controle de `AGENTS.md`: a linha da tabela de referências de T-152 diz `AGENTS.md
+secao 2.10`, então a célula não é igual ao caminho e o script conta 0 linhas — o `NAO` vem da
+lista fechada, não do anexo. O controle do `.tex` é o que exercita "referência não resolvida
+sem transcrição conferida neste manifesto".
+
+## 4. O critério de morte, ramo por ramo
+
+1. **A cláusula estreita?** Sim. Para escrever fora da `outbox/` passa a ser preciso, ao mesmo
+   tempo: o caminho literal no `## Objetivo`; o caminho no parágrafo de lista fechada do
+   manifesto; e, se o caminho existe, bytes com sha256 que confere. Nenhuma dessas três peças é
+   alegação do executor: as duas primeiras são texto congelado antes da execução e a terceira é
+   um hash que o revisor recalcula. O próprio precedente mostra que estreita: pela condição 1,
+   T-152 **não** teria autoridade para escrever `test/run.js` (§5).
+2. **A rota torna impossível a forma de T-152?** Não. A ampliação vale para qualquer papel
+   executor; uma tarefa de medição com instalação nasce `agente-cientifico` e escreve nos
+   caminhos ampliados. A tabela da §3.2 mostra que o manifesto real de T-152 satisfaz a
+   condição 2 nos quatro caminhos. O que a cláusula exige a mais de uma tarefa futura nessa
+   forma é nomear **todos** os caminhos no `## Objetivo` — custo de redação, não impossibilidade.
+3. **Os quatro caminhos de T-152 ficam cobertos pela condição de congelamento?** Sim: 4 de 4
+   (§3.3), com tabela e comando publicados.
+4. **O conserto de 3 afrouxa 1?** Não, e os controles da §3.4 medem as duas formas de
+   afrouxamento que o ramo nomeia: caminho citado como assunto (`nucleo.test.js`, `AGENTS.md`)
+   reprova; referência não resolvida sem sha256 pinado e conferido **neste** manifesto
+   (`.tex`) reprova. O modo (c) para caminho novo não aceita "o objetivo menciona": exige a
+   condição 1 **e** a lista fechada **e** a ausência de qualquer linha do caminho nas três
+   seções de fontes.
+
+## 5. Anomalia: `test/run.js` não está no Objetivo de T-152
+
+`RC-T-157`, seção "O que não caiu", item 1, diz que a condição 1 "se sustenta" e que o `objetivo`
+de T-152 "nomeia os quatro caminhos". Medido nesta execução (coluna `obj_ocorr`): o `## Objetivo`
+de `bundle/arquivos/research/tarefas/T-152/tarefa.md` contém `research/ferramentas/busca-literal.js`
+(1), `research/testes/busca-literal.test.js` (1) e `package.json` (1), e **não** contém
+`test/run.js` (0). O texto do Objetivo diz que "`npm test` os roda" — o arquivo que precisa
+mudar para isso é `test/run.js`, mas ele não está nomeado ali. `test/run.js` está nomeado nas
+**instruções** do manifesto (bloco 11), não no objetivo da tarefa.
+
+Tentei refutar o zero fora do instrumento, com outra ferramenta e outras grafias: extraí a seção
+por `sed -n '/^## Objetivo/,/^## Instrucoes/p'` do mesmo `tarefa.md` congelado (263 bytes, por
+`wc -c`) e contei com `grep -c -F` cada grafia: `run.js` 0, `test/` 0, `test\` 0; controles
+positivos na mesma seção: `npm test` 1, `package.json` 1. O Objetivo fala em `npm test`, não no
+arquivo. O zero se sustenta para este Objetivo.
+
+Consequência para a cláusula: não afrouxei a condição 1 para cobrir isso. O ramo 1 do critério de
+morte exige "o caminho no objetivo **e** no manifesto"; aceitar "nas instruções" seria o
+afrouxamento que o ramo 4 proíbe. Pela cláusula proposta, T-152 tinha autoridade escrita para
+três caminhos e não para `test/run.js`; uma tarefa futura nessa forma tem de nomear os quatro no
+objetivo. Isso não muda o ramo 3, que mede só a condição de congelamento, e está declarado aqui
+para que quem julgar decida se o achado pesa contra `RC-T-157` ou contra T-152.
+
+## 6. Limites
+
+- **Existência na montagem não é medida aqui.** O bundle não tem o disco de 2026-09-05. O script
+  infere o modo pela seção em que o caminho aparece; que os dois caminhos de modo (c) não
+  existiam antes de T-152 é **[relato: RC-T-157, achado 1, e as instruções de T-152 §5, "SO ENTAO
+  PROMOVER ... existem"]**. A cláusula manda conferir por `git log --diff-filter=A -- <caminho>`,
+  que fica para quem revisar, fora do bundle.
+- **"Lista fechada" está operacionalizada como parágrafo com "autorizad" e "somente".** É o que
+  o texto da cláusula exige ("declara a enumeração exaustiva com a palavra 'somente'"), e o
+  manifesto de T-152 o satisfaz. Um manifesto que escreva a lista com outra palavra não passaria
+  — o que é o comportamento desejado para uma regra literal, mas vale registrar.
+- **O teste foi feito contra um só manifesto** (o de T-152), que é o que o ramo 3 pede. A
+  cláusula não foi testada contra outras tarefas de promoção.
+
+## 7. O que não fiz, e por quê
+
+- **Não editei `agente-cientifico.md`.** É norma de nível 2 (`zelador.md` §5, `DEC-010`): três
+  atores distintos por entrega. Esta entrega é a proposta; a promoção é de quem a integrar.
+- **Não fechei `RC-T-157`.** Fechar parecer é ato de `revisor-critico`.
+- **Não escrevi fora da `outbox/`**, não toquei `fontes-legadas/`, não promovi claim.
+- **Não li nada fora do bundle** depois do congelamento.
+
+## 8. Artefatos desta entrega
+
+| arquivo | sha256 (`sha256sum`) |
+|---|---|
+| `outbox/codigo/medir-cobertura-t157.js` | `96feedb4e54ec00662ec62060a4f1dde7b50ae9dad3550507385881e29179b65` |
+| `outbox/tabelas/cobertura-t152.tsv` | `60f833046d0c7940453282a0121cce47f13ddcd958946a6faf301a77e60e99b4` |

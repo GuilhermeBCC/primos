@@ -1,10 +1,10 @@
 ---
-id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17:contexto
+id: bundle:f554ea1e-b550-4bb3-ac8a-e37a21f7cfaa:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: zelador
-bundle_id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17
+bundle_id: bundle:f554ea1e-b550-4bb3-ac8a-e37a21f7cfaa
 ---
 
 # Contexto — T-157
@@ -2292,7 +2292,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2475,6 +2475,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -4178,7 +4179,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -4264,6 +4265,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5407,7 +5444,9 @@ a carga de prova para fora do controle de versao.
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -5649,7 +5688,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -5737,7 +5776,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -5745,6 +5785,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -5874,3 +5922,1353 @@ atualizado_em: <ISO-8601>
 | `recusada` sem motivo em `## Decisão` | erro de validação |
 | `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
+
+## research/revisoes/RC-T-157-a-clausula-proposta-em-9-7-falha-o-proprio-teste-contra-o-pr.md
+
+---
+id: RC-T-157
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-157
+ator: agente-3
+severidade: bloqueante
+estado: aberta
+origem: T-157 (degrau de merito, agente-3)
+criado_em: 2026-09-15T17:52:00-03:00
+atualizado_em: 2026-09-15T17:52:00-03:00
+---
+
+# RC-T-157 — a clausula proposta em 9.7 falha o proprio teste contra o precedente que a motiva: nenhum dos quatro caminhos promovidos em T-152 satisfaz a condicao 2 tal como escrita
+
+## Contrato e execução
+
+**O que a entrega promete.** `outbox/resultado.md` propõe uma cláusula nova (§9.7 de
+`agente-cientifico.md`) que autoriza escrever fora da `outbox/` quando, e só quando, duas
+condições valem ao mesmo tempo: (1) o caminho está nomeado no `objetivo` da `tarefa.md` como
+caminho que a execução vai escrever; (2) o mesmo caminho "está congelado no
+`manifesto-montagem.md` da tarefa (aparece entre as fontes resolvidas, com `sha256`, não entre
+exclusões nem referências não resolvidas)". §3 da entrega afirma que a cláusula **passa** no
+critério de morte porque as duas condições são "mecanicamente conferíveis" e cita explicitamente
+`T-152` como o caso que a cláusula continua cobrindo: *"Uma tarefa no formato de `T-152` continua
+podendo nascer `papel: agente-cientifico` ... e ainda assim escrever no caminho de ferramenta
+nomeado ... contanto que as duas condições estejam satisfeitas."*
+
+**O que eu medi.** Não aceitei a afirmação por leitura — apliquei a condição 2, literalmente,
+contra o artefato que a origina: `research/tarefas/T-152/manifesto-montagem.md`, o
+`manifesto-montagem.md` real da própria tarefa que `T-157` cita como precedente e que
+`outbox/resultado.md` §1 usa para justificar a cláusula. `T-152` escreveu em quatro caminhos:
+`research/ferramentas/busca-literal.js`, `research/testes/busca-literal.test.js`, `test/run.js`
+e `package.json`. Conferi cada um contra as três seções do manifesto (`Fontes incorporadas`,
+`Exclusões`, `Referências não resolvidas`):
+
+| caminho | aparece em `Fontes incorporadas` com sha256? | onde aparece de fato |
+|---|---|---|
+| `research/ferramentas/busca-literal.js` | **não** | em nenhuma seção — o caminho não existia antes da execução, só a origem na outbox de T-150 foi congelada, sob outro caminho |
+| `research/testes/busca-literal.test.js` | **não** | idem — só `.../outbox/codigo/teste-busca-literal.js` foi congelado, sob outro nome |
+| `test/run.js` | **não** | `Referências não resolvidas`, linha 395: "mesma recusa de `OP-609`" |
+| `package.json` | **não** | `Referências não resolvidas`, linha 394: "`resolveSources` classifica como propriedade não resolvida e recusa congelar (`OP-609`, aberta)" |
+
+Confirmei também a condição 1 pelos mesmos dois documentos: o `objetivo` de `T-152/tarefa.md`
+nomeia os quatro caminhos como o que passa a existir/expor após a execução — condição 1
+**se sustenta**. A condição 2 é a que falha, nos quatro casos, não em um.
+
+**A lacuna, em uma frase.** A cláusula afirma cobrir `T-152` "contanto que as duas condições
+estejam satisfeitas", mas nunca testou a condição 2 contra o manifesto real de `T-152` — e
+quando testada, nenhum dos quatro caminhos a satisfaz. A entrega mede posição defensável para a
+condição 1 e afirma, sem medir, que a condição 2 é igualmente sólida.
+
+## Achados
+
+### 1. `bloqueante` — a condição 2, como escrita, não é satisfeita por nenhum dos quatro caminhos que `T-152` promoveu, e dois deles (os arquivos novos) não podem satisfazê-la nunca, por construção
+
+**Mecanismo, para os dois caminhos novos.** `manifesto-montagem.md` é gerado **antes** da
+execução (`montar-contexto.js`, fase de montagem). Um caminho que só passa a existir **durante**
+a execução — como `research/ferramentas/busca-literal.js`, que não existia até `T-152` o criar —
+não tem bytes para hashear no momento em que o manifesto é gravado. Ele não pode, em nenhuma
+tarefa futura de forma equivalente, "aparecer entre as fontes resolvidas, com `sha256`": a seção
+lista o que existia e foi lido, não o que a tarefa vai produzir. A condição, lida ao pé da letra,
+é **estruturalmente inatingível** para qualquer arquivo genuinamente novo — e instalar arquivo
+novo é justamente o caso central que §2 da cláusula nomeia como razão de a ampliação existir
+("uma tarefa que precisa, na mesma rodada, de medição científica **e** de instalar a ferramenta
+que a medição produziu").
+
+**Mecanismo, para os dois caminhos existentes.** `test/run.js` e `package.json` existiam antes
+da execução, mas `resolveSources` os classifica como **referência não resolvida** — não como
+fonte resolvida — porque ficam fora de `research/` e ausentes de `research/migracao/
+propriedade.md` (`OP-609`, hoje `aberta`). Os bytes entram no manifesto por **transcrição em
+anexo**, com `sha256` pinado antes de qualquer medição — mecanismo real de congelamento, só que
+sob o rótulo que a condição 2 explicitamente exclui ("não entre exclusões nem referências não
+resolvidas").
+
+**Por que é `bloqueante`, e não `maior`.** Não é imprecisão de redação isolada — é a conclusão
+central da entrega, testada e derrubada pelo próprio material que a entrega cita. §3 declara que
+a cláusula é "mecanicamente conferível" precisamente para afastar a leitura frouxa ("achar não é
+o teste; as duas condições são"); pela mesma régua, a cláusula falha em conferir a si mesma
+contra o caso que a origina. Promovida como está, a próxima tarefa no formato de `T-152` — medir
+e instalar ferramenta nova no mesmo giro — não tem como satisfazer a condição 2 por leitura
+literal, e um executor que tentar vai ler o texto exatamente como a entrega pede e concluir que a
+ampliação **não** se aplica a nenhuma promoção de arquivo novo, nem à modificação de
+`package.json`/`test/run.js` sob o mesmo padrão de `OP-609` — o oposto do que a entrega afirma
+resolver.
+
+**Menor conserto.** Não escolho o desenho — isso é propor tese substituta, vedado a
+`revisor-critico` (papel §10). Registro o que falta decidir, para quem for consertar: (a) para
+caminho novo, a condição 2 precisa de outro ponto de ancoragem que não dependa de bytes
+pré-existentes — por exemplo, o próprio `objetivo` da tarefa já congelado no manifesto pode bastar
+sozinho para caminho inexistente, com a condição 2 valendo só quando o caminho **já existe**; (b)
+para caminho existente classificado como referência não resolvida por `OP-609`, a condição 2
+precisa reconhecer o `sha256` pinado por transcrição como equivalente a "congelado", já que o
+mecanismo (`resolveSources` + anexo) já produz a mesma garantia que a condição busca — só sob
+outro nome de seção. Sem (a) e (b), a cláusula é enfeite pela direção oposta à que o critério de
+morte testava: em vez de não estreitar nada, estreita **até não sobrar nada** para o caso que
+motivou a tarefa.
+
+## Explicação rival
+
+**Rival: "a condição 2 está certa, e o problema é que o `manifesto-montagem.md` de `T-152` foi
+montado sob uma regra antiga — hoje `montar-contexto.js` já congelaria os quatro caminhos
+corretamente."** Testável e falsificável: se fosse verdade, a causa estrutural do achado 1
+desapareceria com uma nova montagem. Não é o caso para os dois caminhos **novos** — nenhuma
+mudança em `resolveSources` resolve o problema de hashear um arquivo que só existe depois da
+execução, porque a montagem sempre precede a execução por desenho do fluxo (`ciclo-tarefa.md`).
+A rival explica no máximo metade do achado (os dois caminhos de `OP-609`) e não toca a outra
+metade (os dois caminhos novos) — **não derruba o achado**, e o registro da limitação real (a)
+acima continua necessário mesmo que `OP-609` feche.
+
+**Rival: "isso não importa porque a rota alternativa (`papel: zelador`) sempre cobre esse caso, e
+a ampliação nomeada é só um extra."** Falsa pela própria entrega: §3 argumenta que a rota
+`zelador` **não** cobre o caso de `T-152` ("precisa, na mesma rodada, de medição científica e de
+instalar ferramenta"), e é exatamente por isso que o segundo ramo do critério de morte da tarefa
+exige que a ampliação nomeada funcione para papel único **diferente** de `zelador`. Se a condição
+2 não é satisfazível nesse caso, o segundo ramo do critério de morte também não passa — a entrega
+só testou o primeiro ramo (não virar enfeite permissivo) e não testou o segundo (não travar o
+caso de `T-152`) contra o próprio manifesto que tinha à mão.
+
+## O que não caiu
+
+1. **A condição 1 se sustenta**, testada contra `T-152/tarefa.md`: o `objetivo` nomeia os quatro
+   caminhos como o que passa a existir/expor, não como assunto discutido.
+2. **O diagnóstico do conflito de três normas (§1) é fiel às fontes**, e conferi cada uma:
+   `T-152/outbox/resultado.md` §8 declara a tensão nos mesmos termos citados;
+   `T-150/manifesto-montagem.md:83` e `T-150/bundle/instrucoes.md:74` trazem, **textualmente**,
+   "a PROMOCAO do codigo para `research/ferramentas/` e do revisor"; `zelador.md` §2 lista
+   `research/ferramentas/`, `test/`, `lib/`, `bin/` e `package.json` na fila do zelador, como
+   regra de roteamento — não de autoridade de escrita, distinção que a entrega faz corretamente
+   e que `RC-T-152` já tinha registrado (achado 12).
+3. **A decisão de não editar `agente-cientifico.md` nesta rodada está certa**, e pela razão certa:
+   `zelador.md` §5 classifica o arquivo como norma de nível 2 (`DEC-010`), que exige três atores
+   distintos por entrega — uma rodada de zelador é ator único, e escrever agora seria promover a
+   própria proposta;
+4. **A leitura do bundle não esconde nada.** `bundle/prova-contexto.md` desta tarefa não lista
+   nenhuma exclusão nem referência não resolvida — pergunta 10 do papel respondida por ausência
+   real, não por omissão: conferi que a tabela está mesmo vazia, não que a entrega apenas disse
+   isso;
+5. **Não houve promoção de claim, nem escrita fora da `outbox/`** — a única saída permitida pelo
+   `bundle/outbox/MANIFESTO.md` é `resultado.md`, e é o único arquivo que a pasta `outbox/`
+   contém;
+6. **A crítica ao mecanismo de `T-152` (§2.5 daquela entrega, o corte de argv do Windows) e o
+   restante do histórico citado não são o objeto desta tarefa** e não precisaram ser
+   reconferidos aqui — já o foram em `RC-T-152`.
+
+## Oportunidades
+
+- Este parecer não tem proposta própria do executor a confirmar (`outbox/` de `T-157` não trouxe
+  `propostas.md`);
+- Registro, sem transformar em achado desta tarefa, um padrão de separação que a própria ordem de
+  despertar já me apontou como `OP-652`: eu (`agente-3`) confirmei a proposta que criou `T-157`
+  (`T-152/outbox/propostas.md`, "decidido_por: agente-3") e agora emito o parecer de mérito da
+  entrega que a executa. Nenhuma porta de código bloqueou isso e o papel não veda — confirmar
+  proposta não é "revisar entrega que produziu" (§10) — mas é a mesma família de caso que
+  `OP-652` já nomeia (revisor cuja sugestão foi adotada volta como crítico da entrega que a
+  adotou). Não abro oportunidade nova: é evidência adicional para quem for tratar `OP-652`, não
+  um achado sobre `T-157`.
+
+## research/oportunidades/OP-739-a-condicao-2-da-clausula-9-7-proposta-em-t-157-nao-e-satisfe.md
+
+---
+id: OP-739
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aceita
+origem: T-157 (RC-T-157, achado 1)
+papel_alvo: diretor
+criado_em: 2026-09-15
+atualizado_em: 2026-09-23
+---
+
+# OP-739 — a condicao 2 da clausula 9.7 proposta em T-157 nao e satisfeita por nenhum dos quatro caminhos que T-152 promoveu, e e estruturalmente inatingivel para arquivo novo
+
+## Oportunidade
+
+A condição 2 da cláusula `§9.7` proposta em `T-157/outbox/resultado.md` ("o caminho está
+congelado no `manifesto-montagem.md`... entre as fontes resolvidas, com `sha256`, não entre
+exclusões nem referências não resolvidas") falha, testada literalmente, contra os quatro
+caminhos que `T-152` promoveu — o próprio caso que a cláusula cita como coberto. Dois caminhos
+(`research/ferramentas/busca-literal.js`, `research/testes/busca-literal.test.js`) não existiam
+antes da execução e não aparecem em nenhuma seção do manifesto; dois (`test/run.js`,
+`package.json`) aparecem em `Referências não resolvidas` por `OP-609`, seção que a condição 2
+explicitamente exclui. Medido em `RC-T-157`, achado 1.
+
+## Por que vale
+
+Se a cláusula for promovida como está, a próxima tarefa no formato de `T-152` — medir e instalar
+ferramenta nova na mesma rodada, o caso que `§2` da cláusula nomeia como razão de existir — não
+tem como satisfazer a condição 2 por leitura literal, porque um caminho que só passa a existir
+durante a execução não pode "aparecer entre as fontes resolvidas" de um manifesto gerado antes
+da execução. O que se perde sem o conserto: a cláusula formaliza autoridade só no papel, e a
+próxima tarefa reabre exatamente a discussão que `T-157` foi criada para fechar — ou alguém a lê
+ao pé da letra e conclui, errado, que a ampliação nunca se aplica a arquivo novo.
+
+## Custo estimado
+
+Baixo: é decisão de redação de uma cláusula ainda não promovida, não código. Quem decompuser
+escolhe entre (a) dar à condição 2 um ramo que valha para caminho ainda inexistente (por exemplo,
+bastando a condição 1 quando o caminho não existe no momento da montagem) e (b) tratar
+`sha256` pinado por transcrição em anexo (o mecanismo que já cobre `package.json`/`test/run.js`
+sob `OP-609`) como equivalente a "congelado entre as fontes resolvidas".
+
+## Critério de morte
+
+Se, decomposta, a nova redação da condição 2 ainda deixar algum dos quatro caminhos de `T-152`
+fora de cobertura quando testada contra o `manifesto-montagem.md` real daquela tarefa, o conserto
+não resolveu o problema medido aqui.
+
+## Busca de duplicata
+
+Busquei por `9.7`, `ampliação nomeada` e `condição 2` em `research/oportunidades/` e
+`research/revisoes/`: nada anterior a `RC-T-157` trata desta cláusula, que só passou a existir
+com a entrega de `T-157` em 2026-09-15. Sem duplicata.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O objeto é a redação da cláusula `§9.7` **proposta** em `T-157/outbox/resultado.md`, ainda não promovida. `T-157` está `bloqueada` por esta OP (evento 000009), e o conserto é a reentrega de `T-157` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter). As duas saídas (a) e (b) estão nomeadas na §Custo.
+
+Seis perguntas: (1) critério vivo, pela leitura de `RC-T-157` achado 1; (2) morte observável: testar a redação nova contra o `manifesto-montagem.md` real de `T-152`; (3) artefato existe (`T-152`, `T-157`); (4) sem duplicata. `OP-609` é a causa de dois dos quatro caminhos estarem em referências não resolvidas e segue como está; (5) conserto nomeado em duas opções; (6) cabe num ciclo.
+
+`aceita` libera o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta`.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js.md
+
+---
+id: OP-609
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: nao-classificada
+estado: em_tarefa
+origem: T-151 (proposta 4, confirmada por agente-2)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-05
+atualizado_em: 2026-09-24
+---
+
+# OP-609 — montar-contexto.js recusa .rag/**, artigos/**, AGENTS.md e package.json por falta de linha em propriedade.md, e eles nasceram aqui
+
+## Oportunidade
+
+`montar-contexto.js` recusa congelar qualquer caminho fora de `research/` que nao conste de `research/migracao/propriedade.md` nem da raiz legada `fontes-legadas/`. `.rag/**`, `artigos/**`, `AGENTS.md` e `package.json` caem todos nessa recusa — e nenhum deles e entidade em migracao: nasceram neste repositorio.
+
+## Por que vale
+
+O custo e medido e ja se repetiu: `T-150` registrou a mesma familia sem propor conserto, e `T-151` bateu nela de novo e precisou **transcrever a mao** cinco relatorios de benchmark e a §5 de um preprint para dentro do `manifesto-montagem.md`, em vez de conge-los por hash. Transcricao manual e a forma de congelamento que o fluxo existe para eliminar. Conferido em `research/tarefas/T-151/bundle/prova-contexto.md`, secao *Referencias nao resolvidas*.
+
+## Custo estimado
+
+Baixo, e a decisao e de uma linha: ou `propriedade.md` ganha uma secao de *nascidos aqui*, ou a ferramenta passa a aceitar caminho versionado por git sem exigir registro de migracao. O que a encarece e escolher entre as duas sem enfraquecer a guarda que impede dual-write.
+
+## Critério de morte
+
+Falha se, depois do conserto, `montar-contexto.js` congelar por hash um caminho **em migracao** sem linha em `propriedade.md` — isto e, se a saida escolhida abrir a porta que a guarda existia para fechar.
+
+## Busca de duplicata
+
+Proposta 4 da outbox de `T-151`, confirmada por `agente-2` em 2026-09-05. `T-150` registrou a mesma familia de recusa e escreveu que valia propor sem propor; nenhuma oportunidade aberta foi encontrada com este objeto por este revisor, e a varredura completa da fila fica declarada como nao feita.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-24 por `planejador-g1`.** Encaminhada para `T-203`.
+
+Agrupada com `OP-771` (mesmo arquivo, mesma decisão de escopo). Premissa reconferida por `grep -n 'caminho fora de legacy/ ou obsidian/' research/ferramentas/montar-contexto.js` em 2026-09-24 (linha 358).
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real, tem critério de morte observável e não bloqueia tarefa viva. Espera vaga. `AGENTS.md` fora do congelamento atinge qualquer tarefa cujo objeto seja norma (`OP-739` herda dois caminhos em Referências não resolvidas por esta causa). A tarefa derivada deve primeiro conferir o que `OP-176` (`encerrada`, citada por `OP-711`) já liberou para `AGENTS.md` antes de mexer, porque parte do enunciado pode estar resolvida.
+
+Seis perguntas: (1) vivo pela leitura; conferir `OP-176` antes; (2) morte observável (não abrir a porta para caminho em migração); (3) código existe; (4) sem duplicata viva; (5) conserto a escolher (lista de raízes nascidas aqui); (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-152/manifesto-montagem.md
+
+---
+id: montagem:T-152:d35ed943-4e36-498c-ac69-3bd6269aef80
+tipo_documento: operacao.manifesto_contexto
+estado_documental: em_revisao
+criado_em: 2026-09-05
+atualizado_em: 2026-09-05
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-152
+papel: agente-cientifico
+tarefa_sha256: 71193e10adfa34a0b531d15d40139de10a11ff5d02a48e9f1084309d00aaa7c2
+tarefa_contrato_sha256: 97b194f1803f75fa767eb159aa79137557663d7051113b17c7a121269f2a87ff
+outbox: [resultado.md]
+outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
+---
+
+# Plano automático de contexto — T-152
+
+## Instrucoes
+
+ORIGEM: proposta 1 da outbox de T-150, confirmada por agente-1 no parecer de merito
+RC-T-150; dirigida a agente-1 por ordem direta do dono em 2026-09-05, que declarou o motivo
+("a escada tem faixas acima que levariam dezenas de rodadas") e que promover FERRAMENTA e coisa
+diferente de promover CLAIM.
+
+PORTAO DE PRECEDENCIA (§0.2 do papel) — NAO SE APLICA, E A RAZAO FICA ESCRITA. Esta tarefa e
+`classe: plataforma` e nao afirma novidade cientifica: o objeto e um arquivo .js de ferramenta e
+os pontos de instalacao dele. Nao ha claim, constante nem termo tecnico do acervo a reivindicar.
+O que substitui o portao aqui e a REPRODUCAO INDEPENDENTE dos dois defeitos, exigida abaixo.
+
+A TRAVA, E ELA E A RAZAO DE A TAREFA EXISTIR COM ESTE CUIDADO. `busca-literal.js` tem DOIS
+defeitos bloqueantes, reproduzidos por dois atores independentes (agente-1 no parecer, agente-3
+no degrau 7). Promove-la como esta instalaria no fluxo um instrumento que emite AUSENCIA
+ATESTADA FALSA — pior que o defeito de OP-598 que ela existe para consertar, porque o zero falso
+passa a vir com certificado. RC-T-150 e OP-607 registram a trava textualmente:
+"T-152 nao deve promover `busca-literal.js` enquanto os Achados 1 e 2 estiverem abertos".
+
+O QUE FAZER:
+
+1. REPRODUZIR OS DOIS, ANTES DE CONSERTAR, e por caminho proprio. Nao aceite o numero do dono,
+   nem do parecer, nem das oportunidades. OP-606: cinco casos em que `buscar` devolve
+   `total_hits: 0` com `controle_positivo.passou: true` enquanto o motor acha a linha. OP-607:
+   cinco grafias (`-C1`, `-A3`, `-B2`, `-m2`, `-C2` com `-iF`) em que `auditarGrep` responde
+   `seguro: true` para comando que aborta com status 1536 e stderr vazio. Se ALGUM nao
+   reproduzir, o criterio de morte da oportunidade correspondente disparou: publique e pare, sem
+   consertar o que nao esta quebrado.
+
+2. CONSERTAR OS DOIS. O menor conserto de cada um esta escrito nas oportunidades e no parecer;
+   a forma final e sua, e divergir deles exige medicao (§9.1 do papel). O piso: (a) o descarte
+   silencioso de `varrerComRg` deixa de ser silencioso — contador, campo no resultado, e recusa
+   quando o refiltro descarta tudo; (b) `auditarGrep` consome o argumento seguinte SO quando a
+   letra de valor for a ultima da palavra.
+
+3. CONSERTAR O TESTE DO CONTRATO. agente-3 mediu que um mutante que sempre devolve zero com
+   atestado forjado PASSA em `zero-vem-com-atestado` (Rival B de RC-T-150, confirmada). Consertar
+   o codigo sem consertar esse caso deixa a guarda sem guarda.
+
+4. TODO TESTE NOVO TEM DE FALHAR CONTRA O CODIGO DE HOJE, e a demonstracao vai na entrega.
+   Exigencia do dono, repetida de T-150. E cuide para nao repetir o defeito que RC-T-150 achado 5
+   mediu no `0/12` original: dez dos doze casos reprovavam POR CONSTRUCAO (`auditar: () => null`,
+   `motor: null`, `atestado: null`, `if (impl !== novo) return false`), nao por medirem o defeito.
+   Um caso novo tem de reprovar contra o codigo REAL de hoje, nao contra um stub que nega a
+   funcionalidade.
+
+5. SO ENTAO PROMOVER. `research/ferramentas/busca-literal.js` e
+   `research/testes/busca-literal.test.js` existem, `test/run.js` roda o segundo, e
+   `package.json` expoe `research:buscar`. Depois disso: `npm test` e
+   `npm run research:preflight` passam.
+
+6. MEDIR O QUE O PARECER DEIXOU EM ABERTO: `resolverMotor("auto")` faz sonda de versao a cada
+   chamada, piso medido de 49,1 ms (RC-T-150 achado 6). Remedir depois do conserto e dizer se
+   ainda e assim.
+
+LIMITES DE AUTORIDADE, E ELES SAO DIFERENTES DOS DE T-150 — LEIA COM CUIDADO:
+
+- A EXCECAO AO §10 DO PAPEL E ESTA TAREFA, E ELA E EXPLICITA. `agente-cientifico.md` §10 proibe
+  "escrever fora da `outbox/`", e foi por isso que T-150 deixou a ferramenta na outbox e propos a
+  promocao — conduta que RC-T-150 conferiu e aprovou. T-152 e o instrumento que o proprio fluxo
+  criou para essa promocao: o `objetivo` da tarefa NOMEIA os caminhos de destino
+  (`research/ferramentas/busca-literal.js`, `research/testes/busca-literal.test.js`,
+  `package.json` expondo `research:buscar`), e o dono, que e a autoridade de norma
+  (`zelador.md` §5), ordenou a execucao em 2026-09-05 distinguindo promover FERRAMENTA de
+  promover CLAIM. Os quatro caminhos autorizados por esta montagem, e SOMENTE eles, sao:
+  `research/ferramentas/busca-literal.js`, `research/testes/busca-literal.test.js`,
+  `test/run.js` (uma linha na lista ARQUIVOS) e `package.json` (uma linha em `scripts`).
+  O CONFLITO NAO ESTA ESCONDIDO: ele esta declarado aqui, e a tensao entre §10 do papel e o
+  objetivo da tarefa e materia de parecer, nao de silencio. Quem revisar tem os dois lados
+  escritos.
+
+- MUDAR NORMA CONTINUA NAO SENDO SEU. `AGENTS.md` §2.10 e T-153, e T-153 NAO e desta rodada.
+  Se o conserto exigir linha de norma, `zelador.md` §5 manda PROMOVER em vez de consertar: vira
+  proposta em `outbox/propostas.md`, nunca uma edicao.
+
+- NAO PROMOVA CLAIM. NAO escreva em `obsidian/`, `legacy/` nem `fontes-legadas/`.
+
+- NAO TOQUE em T-151, T-120, T-148 nem no lab de fine-structure: ha outro ator em T-151 agora.
+
+CRITERIO DE ACEITACAO: a entrega MEDE. Nao basta declarar que os defeitos foram consertados —
+a entrega mostra, para cada um dos dez casos (5 de OP-606, 5 de OP-607), o resultado ANTES e
+DEPOIS, produzido por script regeneravel, e mostra o placar da suite contra o codigo de hoje e
+contra o conserto. Onde a medicao contrariar a instrucao ou a premissa do dono, publique a
+medicao (§9.1). Se algum dos dez casos NAO reproduzir contra o codigo de hoje, isso e resultado
+e vai na entrega — nao se conserta o que nao quebrou.
+
+Use somente o bundle. Nao leia o repositorio nem escreva fora dos caminhos autorizados acima e
+da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+
+### Anexos — fontes que a ferramenta de montagem recusa congelar, transcritas
+
+Os dois caminhos abaixo estao FORA de `research/` e ausentes de `research/migracao/propriedade.md`,
+entao `resolveSources` os classifica como propriedade nao resolvida e nao os copia para
+`bundle/arquivos/`. A recusa e conhecida e esta registrada: OP-609, aberta. A montagem NAO passou
+por cima dela — o conflito esta em `Referencias nao resolvidas`, e os bytes entram por
+transcricao com `sha256` pinado ANTES de qualquer medicao, o mesmo caminho que T-148 e T-150 ja
+usaram.
+
+Forma da transcricao, e ela e uma transformacao declarada: cada linha recebe o prefixo `> `
+(linha vazia vira `>`), porque a secao `## Instrucoes` do manifesto e cortada por
+`body.split(/^## /m)` e uma linha comecando com `## ` dentro do anexo truncaria a secao em
+silencio. Para recuperar os bytes: remova de cada linha o prefixo `> `, ou o unico caractere
+`>` quando a linha for so isso, e junte com `\n`. Confira contra o `sha256` declarado antes de
+usar.
+
+#### ANEXO A — `package.json`
+
+Um dos dois pontos de instalacao. A promocao acrescenta UMA linha em `scripts`:
+`"research:buscar": "node research/ferramentas/busca-literal.js"`, na vizinhanca das outras
+`research:*`. Nenhuma outra chave muda.
+
+bytes INTEGRAIS; sha256 (CRLF->LF) = `efaf2c78a9865a666c86dcaf8316b204667dbd5694398cfe0abe9fc266a7ca8c`. Arquivo de 3713 B.
+
+> {
+>   "name": "primos",
+>   "version": "1.0.0",
+>   "private": true,
+>   "description": "Tabela e grafico da acumulacao da coluna total_inf para numeros primos.",
+>   "scripts": {
+>     "test": "node test/run.js",
+>     "research:validate": "node research/ferramentas/validar.js",
+>     "research:preflight": "npm run research:validate",
+>     "research:task": "node research/ferramentas/tarefas.js",
+>     "research:despertar": "node research/ferramentas/despertar.js",
+>     "research:planejar": "node research/ferramentas/planejar.js",
+>     "research:labs": "node research/ferramentas/labs.js",
+>     "research:propor": "node research/ferramentas/propor.js",
+>     "research:retrospectiva": "node research/ferramentas/retrospectiva.js",
+>     "research:fila": "node research/ferramentas/tarefas.js list --root research/tarefas",
+>     "research:revisao": "node research/ferramentas/revisao-critica.js",
+>     "research:context": "node research/ferramentas/montar-contexto.js",
+>     "research:context:e2e": "node research/ferramentas/benchmark-contexto-ponta-a-ponta.js",
+>     "research:historico": "node research/ferramentas/historico.js",
+>     "research:oportunidade": "node research/ferramentas/oportunidades.js",
+>     "research:zeladoria": "node research/ferramentas/zeladoria.js",
+>     "research:painel": "node research/ferramentas/painel/servidor.js",
+>     "research:project": "node research/ferramentas/projetar.js",
+>     "research:rag": "node research/ferramentas/rag-piloto.js",
+>     "research:rag:auto": "node research/ferramentas/rag-orquestrador-local.js",
+>     "research:rag:benchmark": "node research/ferramentas/benchmark-rag-piloto.js",
+>     "research:rag:index": "node research/ferramentas/rag-piloto.js indexar",
+>     "research:rag:stress": "node research/ferramentas/benchmark-rag-complexo.js",
+>     "research:search:benchmark": "node research/ferramentas/benchmark-busca-contexto.js",
+>     "research:migrate": "node research/ferramentas/migrar.js",
+>     "legado:registry": "node lib/legado-cmd.js legacy/scripts/validate_registry.js",
+>     "legado:audit": "node lib/legado-cmd.js legacy/scripts/audit.js",
+>     "legado:operacao": "node lib/legado-cmd.js legacy/labs/_governanca/ferramentas/verificar-ledgers.js",
+>     "legado:verificar": "node lib/legado-cmd.js legacy/labs/_governanca/ferramentas/verificar-loop.js",
+>     "legado:contradicoes": "node lib/legado-cmd.js legacy/labs/_governanca/ferramentas/detectar-contradicoes.js",
+>     "legado:preflight": "npm run legado:registry && npm run legado:operacao && npm run legado:audit && npm run legado:verificar && npm run legado:contradicoes",
+>     "legado:mertens-export": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-exportar-sequencia.js",
+>     "legado:mertens-analyze": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-analisar-sequencia.js",
+>     "legado:mertens-cycle": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-ciclo.js",
+>     "legado:mertens-second-order": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-ajustar-segunda-ordem.js",
+>     "legado:mertens-veredito": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-veredito.js",
+>     "legado:mertens-oraculo": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-oraculo-exato.js",
+>     "legado:mertens-nulos": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-gerar-nulos.js",
+>     "legado:mertens-confirmar": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-confirmar-preditor.js",
+>     "start": "node server.js",
+>     "table": "node gerar-tabela.js"
+>   }
+> }
+>
+
+#### ANEXO B — `test/run.js`
+
+O outro ponto de instalacao. O runner nao descobre arquivo: a lista `ARQUIVOS` e explicita de
+proposito, e o comentario de cabecalho diz por que (OP-414). A promocao acrescenta UMA entrada,
+`"research/testes/busca-literal.test.js"`, ao lado das outras seis de `research/testes/`.
+Note tambem o portao de projecoes no fim do arquivo: nenhum teste pode escrever em
+`research/projecoes/` — o teste novo tem de trabalhar em diretorio temporario.
+
+bytes INTEGRAIS; sha256 (CRLF->LF) = `1f5ec12630f758565ad3789e9a931b3ea4d46a19688939ec16e08d5bd4585a10`. Arquivo de 6177 B.
+
+> #!/usr/bin/env node
+> // Runner da suite. Existe por um motivo so: a lista de arquivos de teste incluia tres que
+> // moram DENTRO de `legacy/labs/_governanca/tests/`, e `node --test` nao carrega arquivo que
+> // nao existe — entao apagar a pasta legada quebrava `npm test` por ausencia de arquivo, nao
+> // por regressao. Registrado em `OP-414`.
+> //
+> // A regra aqui e estreita de proposito: so pula arquivo que NAO EXISTE, e diz em voz alta
+> // quais pulou. Teste que existe e falha continua reprovando. Silenciar falha seria trocar um
+> // portao por um enfeite.
+> "use strict";
+>
+> const fs = require("node:fs");
+> const path = require("node:path");
+> const crypto = require("node:crypto");
+> const { spawnSync } = require("node:child_process");
+>
+> const RAIZ = path.resolve(__dirname, "..");
+>
+> const ARQUIVOS = [
+>   "research/testes/nucleo.test.js",
+>   "research/testes/operacao.test.js",
+>   "research/testes/zeladoria.test.js",
+>   "research/testes/planejar.test.js",
+>   "research/testes/painel.test.js",
+>   "research/testes/rag-piloto.test.js",
+>   // Codigo VIVO, e por isso rodam sempre. Estiveram em DEPENDEM_DO_LEGADO ate 2026-08-26 so
+>   // porque liam entradas de `legacy/`; as entradas que importam foram preservadas em
+>   // `fontes-legadas/`, e o unico teste sem substituto se pula sozinho dizendo por que.
+>   "test/brain-file-backend.test.js",
+>   "test/registry-parser.test.js",
+> ];
+>
+> // Arquivos cujo OBJETO de teste vive dentro de `legacy/`. Enquanto a pasta existir eles rodam
+> // normalmente e reprovam como qualquer outro; quando ela sair, saem junto, porque nao sobra o
+> // que exercitar. A lista e explicita para que a dependencia fique declarada em vez de virar
+> // falha misteriosa no dia da exclusao.
+> //
+> // - os tres de `_governanca/tests` moram dentro da pasta e testam `lease-lock.js` e
+> //   `ledger-operacional.js`, que so existem la, entao nao sobra o que exercitar.
+> //
+> // `brain-file-backend` e `registry-parser` SAIRAM desta lista em 2026-08-26. Os 15 testes
+> // exercitam codigo VIVO (`brain.js`, `lib/registry-parser.js`) e nao o legado; estavam aqui
+> // so porque liam entradas de `legacy/`. Medido: `brain/REGISTRY.md` foi preservado em
+> // `fontes-legadas/` e `caminhoLegado` o encontra; `legacy/data/` nunca existe num clone limpo
+> // e o teste ja tratava a ausencia como a forma FORTE da garantia. Sobra um unico teste preso
+> // a uma CLI legada, e ele se pula sozinho dizendo por que.
+> //
+> // Deixa-los aqui custava 15 testes de codigo vivo no dia da exclusao — que e exatamente o
+> // tipo de perda silenciosa que o programa de exclusao existe para nao cometer.
+> const DEPENDEM_DO_LEGADO = [
+>   "legacy/labs/_governanca/tests/lease-lock.test.js",
+>   "legacy/labs/_governanca/tests/ledger-operacional.test.js",
+>   "legacy/labs/_governanca/tests/template_contract.test.js",
+> ];
+>
+> const legadoPresente = fs.existsSync(path.join(RAIZ, "legacy"));
+> const candidatos = legadoPresente ? [...ARQUIVOS, ...DEPENDEM_DO_LEGADO] : ARQUIVOS;
+>
+> const presentes = candidatos.filter((rel) => fs.existsSync(path.join(RAIZ, rel)));
+> const ausentes = candidatos.filter((rel) => !presentes.includes(rel));
+>
+> if (!legadoPresente) {
+>   console.log(`[suite] \`legacy/\` ausente: ${DEPENDEM_DO_LEGADO.length} arquivo(s) cujo objeto de teste vive la nao foram executados:`);
+>   for (const rel of DEPENDEM_DO_LEGADO) console.log(`  - ${rel}`);
+> }
+>
+> if (ausentes.length) {
+>   console.log(`[suite] ${ausentes.length} arquivo(s) de teste ausente(s), pulados:`);
+>   for (const rel of ausentes) console.log(`  - ${rel}`);
+> }
+>
+> if (!presentes.length) {
+>   console.error("[suite] nenhum arquivo de teste encontrado");
+>   process.exit(1);
+> }
+>
+> // A SUITE NAO PUBLICA ESTADO. Medido em 2026-08-26, por reproducao dupla: `zeladoria.js`
+> // resolvia o destino da projecao por constante de modulo e escrevia em
+> // `research/projecoes/fila-zeladoria.md` seja qual for a raiz — entao a fixture de teste `Z-001`
+> // era publicada por cima da fila real a cada `npm test`, e o autocommit deste repositorio ja
+> // absorveu mudanca acidental como rotina duas vezes (`OP-113`, `OP-170`). Projecao divergente e
+> // DEFEITO pelo `MANIFESTO.md` §4.
+> //
+> // O conserto ficou em `zeladoria.js` (F11). Este portao e outra coisa: ele nao sabe nada sobre
+> // zeladoria, e por isso o PROXIMO vazamento — de qualquer ferramenta que escreva aqui — nasce
+> // vermelho em vez de silencioso. Selo de conteudo, nao de mtime: reescrever o mesmo byte nao e
+> // vazamento, e mtime muda sem que nada mude.
+> const PROJECOES = path.join(RAIZ, "research", "projecoes");
+>
+> function selarProjecoes() {
+>   const selo = new Map();
+>   if (!fs.existsSync(PROJECOES)) return selo;
+>   for (const nome of fs.readdirSync(PROJECOES).sort()) {
+>     const arquivo = path.join(PROJECOES, nome);
+>     if (!fs.statSync(arquivo).isFile()) continue;
+>     selo.set(nome, crypto.createHash("sha256").update(fs.readFileSync(arquivo)).digest("hex"));
+>   }
+>   return selo;
+> }
+>
+> const seloAntes = selarProjecoes();
+> const r = spawnSync(process.execPath, ["--test", ...presentes], { cwd: RAIZ, stdio: "inherit" });
+> const seloDepois = selarProjecoes();
+>
+> const mexidas = [...new Set([...seloAntes.keys(), ...seloDepois.keys()])]
+>   .filter((nome) => seloAntes.get(nome) !== seloDepois.get(nome)).sort();
+>
+> if (mexidas.length) {
+>   console.error(`[suite] ${mexidas.length} projecao(oes) mudaram DURANTE a suite. Teste nao publica estado do repositorio:`);
+>   for (const nome of mexidas) {
+>     const como = !seloAntes.has(nome) ? "criada" : (!seloDepois.has(nome) ? "apagada" : "reescrita");
+>     console.error(`  - research/projecoes/${nome}  (${como})`);
+>   }
+>   console.error("[suite] leia o diff antes de mexer em codigo. Duas causas possiveis, e so uma e defeito:");
+>   console.error("[suite]   1. a ferramenta resolve o destino por constante e ignora a raiz que recebeu — e o defeito F11");
+>   console.error("[suite]      de `research/ferramentas/zeladoria.js`; conserte igual, e nos testes passe `--saida` para a raiz descartavel.");
+>   console.error("[suite]   2. outro agente regenerou a projecao de verdade enquanto a suite rodava — falso positivo, nao mude nada.");
+>   console.error("[suite] restaure com: git checkout -- research/projecoes/");
+>   process.exit(1);
+> }
+>
+> process.exit(r.status === null ? 1 : r.status);
+>
+
+#### ANEXO C — a recusa de `montar-contexto.js`, verbatim de `OP-609`
+
+Transcrito para que a razao da irresolucao dos dois anexos acima nao dependa de leitura fora do
+bundle.
+
+> `montar-contexto.js` recusa congelar qualquer caminho fora de `research/` que nao conste de
+> `research/migracao/propriedade.md` nem da raiz legada `fontes-legadas/`. `.rag/**`,
+> `artigos/**`, `AGENTS.md` e `package.json` caem todos nessa recusa — e nenhum deles e
+> entidade em migracao: nasceram neste repositorio.
+
+
+## Arquivos
+
+| entidade | caminho | sha256 | finalidade | origem_estado |
+|---|---|---|---|---|
+| SRC-BRAIN-REGISTRY | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |  |
+| SRC-BRAIN-STATE | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |  |
+| SRC-BRAIN-RETRACTIONS | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |  |
+| research.manifesto | research/MANIFESTO.md | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | perfil normativo e papel |  |
+| research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |  |
+| research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |  |
+| research.taxonomia.estados.v1 | research/taxonomia/estados.md | af9cbfbd5f4f155f7db1a2098c2529d8ea3c1a74e13080ac0d62ae01b15c66ac | perfil normativo e papel |  |
+| research.taxonomia.relacoes.v1 | research/taxonomia/relacoes.md | e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0 | perfil normativo e papel |  |
+| research.taxonomia.aliases-legado.v1 | research/taxonomia/aliases-legado.md | fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114 | perfil normativo e papel |  |
+| research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |  |
+| research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | dca455f26d0c59936bca9f323a85f9a82078dc536f747cd3150ee95cc4d7b2df | perfil normativo e papel |  |
+| research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |  |
+| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 4ebcee17dc83f3446babc44bb23a8d2cf368997779e077b897c8eda85250b437 | perfil normativo e papel |  |
+| research.schemas.evento.v1 | research/schemas/evento.schema.md | 8ba5231b6fd861ea7424c57090a602b02635fc97d68a241a0a985d12ecb2b93e | perfil normativo e papel |  |
+| research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |  |
+| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | c380b052e2785bee61685512b1e33c6a30d60532f33c81b9d20b04ec4bab0e45 | perfil normativo e papel |  |
+| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 1926a3d00a022fe9f5412e0716cde1942bb2780e8ead31800b3f1bd99bd3f112 | perfil normativo e papel |  |
+| research.ferramenta.extrair-declaracao-js | research/ferramentas/extrair-declaracao-js.js | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | perfil normativo e papel |  |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | a29dadf6408b456db895fa289c860dbb88066f60ae88150a8cc4929e96d024dd | Wikilink normativo de research/MANIFESTO.md |  |
+| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | Wikilink normativo de research/taxonomia/aliases-legado.md |  |
+| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |  |
+| research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |  |
+| research.papel.montador-contexto.v1 | research/governanca/papeis/aposentados/montador-contexto.md | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
+| research.migracao.propriedade.v1 | research/migracao/propriedade.md | 3aa7ad8aa3ffea22c53efd0cf20823835e6cef833c2e917e42243a2f2647fc5c | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
+| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.curador.v1 | research/governanca/papeis/curador.md | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | b688137baad8a4b9521353845070149b6cc1137e5425b75cc25a58924a2f0e76 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.zelador.v1 | research/governanca/papeis/zelador.md | b05a40715a870ab759a85ba8079c4ab80660a45a37aa1b3c77be18a9c2002bd5 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
+| research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
+| research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | Wikilink normativo de research/schemas/historico.schema.md |  |
+| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
+| research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| bundle:457dc79c-f0c8-4e24-88f8-f08e122fff1b:instrucoes | research/tarefas/T-150/bundle/instrucoes.md | 310b0ac9486831bd6a0028b6aa29309ee49474e4645fdb5b7c2ffb6d874a0e52 | contrato que T-150 executou; carrega no ANEXO A os bytes do corpus de regressao (paper_spectralsquarefree.tex, sha256 625d1548...) que a suite reconstroi e confere |  |
+| RC-T-150 | research/revisoes/RC-T-150-busca-literal-js-devolve-zero-com-controle-positivo-aprovado.md | 2bf6c8e4e4526c355341846aef45bf41a1b3c113fd80e31e3690982d9d9d4947 | o parecer de merito que gerou esta tarefa e que declara a trava de sequenciamento |  |
+| OP-606 | research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar.md | 830db8285703f85f599ce54246972da9dda249cfc8bf0c2b493d70cb1a04d4cf | defeito bloqueante 1, com os 5 casos a reproduzir antes de qualquer promocao |  |
+| OP-607 | research/oportunidades/OP-607-auditargrep-de-busca-literal-js-responde-seguro-true-para-co.md | 28dbfa187edaa4ec54953a0d589ddc1da4924d7d30ac744c5083db4ede563143 | defeito bloqueante 2, com as 5 grafias a reproduzir antes de qualquer promocao |  |
+| research.ferramentas.busca-literal | research/tarefas/T-150/outbox/codigo/busca-literal.js | 0ebc499fad0fd45e6cd94b6cc62898f0cdddbf9c7c2c13736ccf2d8f9743320d | o artefato a consertar e promover | bloqueada |
+| research.ferramentas.teste-busca-literal | research/tarefas/T-150/outbox/codigo/teste-busca-literal.js | 93e1a25c60782f9ff414f2dd8917b14c8ff4d84b695129862a24141b6b345a77 | a suite de 12 casos que o criterio de morte manda preservar | bloqueada |
+| T-150:outbox:resultado | research/tarefas/T-150/outbox/resultado.md | 3b17a2c31355d40c1ee251de5268ba2a8bb81c572aa9ae40f02190709ee6ef30 | o que a entrega afirma, os limites declarados e os numeros publicados | bloqueada |
+| T-150:outbox:propostas | research/tarefas/T-150/outbox/propostas.md | 2b5b1c2fd9ec14551a7969b7b604688c5338126549aa8f35c99556b9a3500c0d | a proposta que criou T-152, com o papel pedido e os limites de autoridade declarados | bloqueada |
+
+## Exclusoes
+
+| caminho | motivo |
+|---|---|
+| research/tarefas/T-150/outbox/codigo/gerar-assinaturas-do-abort.js | gerador da tabela de assinaturas do abort; T-152 nao regenera essa tabela e nao promove esse arquivo. Excluido por escopo, nao por ausencia. |
+| research/tarefas/T-150/outbox/tabelas/* | os quatro .txt/.json da entrega de T-150 (assinaturas-do-abort.txt, motor-declarado.json, suite-hoje-vs-conserto.txt, varredura-iF-no-bundle.json). Exclusao em bloco, serie inteira: sao a evidencia de T-150, ja reproduzida por caminho proprio no parecer RC-T-150, que ESTA no bundle. Nenhuma decisao desta tarefa depende deles. |
+| research/testes/*.test.js (nucleo, operacao, painel, planejar, rag-piloto, zeladoria) | serie INTEIRA dos testes do runner, excluida em bloco, e a razao e medida: montar-contexto.js exige que toda dependencia estatica de codigo esteja congelada, e cada um deles arrasta a ferramenta que exercita mais as dependencias dela — rag-piloto.test.js pediu 4 arquivos a mais, planejar.test.js pediu planejar.js e este pediu outros 7. Custo entre 200 KB e 500 KB para servir de molde. O molde nao e necessario: a forma do arquivo (cabecalho `research-meta`, `require("node:test")`, teste sobre diretorio temporario) esta no ANEXO B (test/run.js, que mostra como o runner os invoca e o portao que proibe escrever em research/projecoes/) e no cabecalho de busca-literal.js, que ESTA no bundle. Declarado aqui para que a ausencia seja escolha registrada, nao esquecimento. |
+| research/tarefas/T-150/bundle/arquivos/*, contexto.md, manifesto.md, papel.md, prova-contexto.md, tarefa.md, outbox/MANIFESTO.md | o resto do bundle congelado de T-150, em bloco: `instrucoes.md` traz o contrato e o ANEXO A, que e a unica parte de que esta tarefa depende. |
+| research/oportunidades/OP-598, OP-599, OP-603, OP-604, OP-605, OP-608, OP-609, OP-610 | vizinhas citadas por RC-T-150 e pelas duas oportunidades incorporadas, excluidas em bloco: contexto de origem, nao entrada de decisao. OP-609 e a excecao parcial e esta transcrita no ANEXO C porque explica a recusa de package.json. |
+| research/revisoes/*.md exceto RC-T-150 | serie inteira dos demais pareceres, em bloco: nenhum julga esta entrega. |
+
+## Referencias nao resolvidas
+
+| referencia | motivo |
+|---|---|
+| package.json | fora de `research/` e ausente de `research/migracao/propriedade.md`: `resolveSources` classifica como propriedade nao resolvida e recusa congelar (OP-609, aberta). Os bytes entram por transcricao no ANEXO A destas instrucoes, com sha256 (normalizacao CRLF->LF) pinado ANTES de qualquer medicao. |
+| test/run.js | mesma recusa de OP-609. Bytes transcritos no ANEXO B, com sha256 pinado. |
+| artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex | mesma recusa de OP-609. NAO transcrito de novo: os bytes ja estao congelados no ANEXO A de `research/tarefas/T-150/bundle/instrucoes.md`, que ESTA em Fontes incorporadas com sha256 proprio, e o ANEXO A de la pina o sha256 do .tex (625d154837c4150fec47a9918c1a983fb3bb561cfd144123ab450141fc31d8d0). Transcrever duas vezes o mesmo corpus custaria 34 KB para nao acrescentar nada. |
+| AGENTS.md secao 2.10 | fora de `research/`, mesma recusa. NAO e entrada desta tarefa: mudar norma e T-153, que nao e minha (`zelador.md` §5). Declarada aqui para que a ausencia seja registro e nao esquecimento. |
+
+## research/tarefas/T-152/tarefa.md
+
+---
+id: T-152
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-152
+estado_operacional: concluida
+papel: agente-cientifico
+classe: plataforma
+prioridade: 3
+criterio_de_morte: se, promovida, a suite reprovar em qualquer caso que passa hoje na outbox, ou se a resolucao de motor deixar de achar um motor (`SEM_MOTOR`) na maquina de destino, a promocao esta errada e volta.
+criado_em: 2026-09-05T02:53:12.615Z
+atualizado_em: 2026-09-05T13:59:32.067Z
+---
+
+# T-152 — promover `busca-literal.js` a ferramenta do fluxo, com teste no runner
+
+## Objetivo
+
+`research/ferramentas/busca-literal.js` e `research/testes/busca-literal.test.js` existem, `npm test` os roda, e `package.json` expoe `research:buscar`; a suite de 12 casos desta entrega continua passando depois da mudanca de caminho.
+
+## Instrucoes
+
+Proposta pelo executor de T-150, confirmada por agente-1. Motivo declarado: **o artefato desta entrega esta na outbox porque e o unico lugar onde o meu papel pode escrever** (§9.6 e §10 do papel). Enquanto ele ficar so ali, "um caminho unico e documentado que os agentes usem em vez de montar `grep` na mao" nao existe de fato: nenhum bundle o entrega, `montar-contexto.js` nao o inclui em `ferramentasDoPapel` (que le os caminhos nomeados pelo documento do papel), e `npm test` nao o exercita. A entrega mede o conserto; ela nao pode instala-lo, e fingir que instalou seria a pior das duas. CRITERIO DE MORTE: se, promovida, a suite reprovar em qualquer caso que passa hoje na outbox, ou se a resolucao de motor deixar de achar um motor (`SEM_MOTOR`) na maquina de destino, a promocao esta errada e volta. NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
+
+## research/tarefas/T-152/outbox/resultado.md
+
+---
+id: T-152:resultado
+tipo_documento: operacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-152
+papel: agente-cientifico
+ator: agente-1
+estado_execucao: passou
+rigor: R2
+criado_em: 2026-09-05
+atualizado_em: 2026-09-05
+---
+
+# T-152 — promover `busca-literal.js`, depois de consertar o que a impedia de ser promovida
+
+## 0. O resumo em cinco linhas, para quem for julgar
+
+1. **Os dois defeitos bloqueantes reproduziram, 5 de 5 e 5 de 5**, por caminho proprio, contra a
+   copia congelada. Nao aceitei numero do dono, do parecer nem das oportunidades;
+2. **consertei os dois**, mais dois achados `maior` do mesmo parecer e **um defeito novo que
+   achei ao promover** — a varredura estourava a linha de comando do Windows e a raiz mais obvia
+   do fluxo, `research/oportunidades`, devolvia erro em vez de resultado;
+3. **promovi**: `research/ferramentas/busca-literal.js`, `research/testes/busca-literal.test.js`,
+   uma linha em `test/run.js` e uma em `package.json` (`research:buscar`);
+4. **a suite de 12 casos de T-150 continua 12/12** contra a versao promovida — o primeiro ramo do
+   criterio de morte — e `resolverMotor` continua achando motor, sem `SEM_MOTOR` — o segundo;
+5. `npm test`: **301 testes, 299 passam, 0 falham, 2 pulados**. `npm run research:preflight`:
+   **PASSOU: 5002 documentos**.
+
+**A tensao de autoridade esta declarada em §8 e nao escondida.** Promover exige escrever fora da
+`outbox/`, e §10 do meu papel proibe isso. Eu escrevi, e digo ali por que e sob qual ordem — e
+digo tambem o que penso que deveria mudar para a proxima vez.
+
+---
+
+## 1. Hipotese pre-registrada
+
+- **Hipotese:** se `varrerComRg` deixar de descartar em silencio a linha que o motor achou e o
+  matcher local nao confirmou, e se `auditarGrep` parar de pular o argumento seguinte quando o
+  valor da flag vem grudado, entao os dez casos medidos por `agente-1` e `agente-3` deixam de
+  produzir ausencia atestada falsa e aprovacao de comando que aborta — **porque nos dois casos a
+  causa e local e esta numa unica expressao** (o `for` que descarta, e o `i += 1` incondicional);
+- **Predicao:** ao rodar os cinco fixtures de `OP-606` e as cinco grafias de `OP-607` contra a
+  versao consertada, nenhum devolve `total_hits: 0` com `controle_positivo.passou: true` e
+  nenhum devolve `seguro: true`; e as recusas hoje corretas continuam recusando;
+- **Criterio de sucesso:** 10 de 10 casos mudam de comportamento, **0** falhas fechadas novas, e
+  a suite de 12 casos de T-150 continua passando integralmente;
+- **Criterio de morte** (o da `tarefa.md`): se, promovida, a suite reprovar em qualquer caso que
+  passa hoje na outbox, ou se a resolucao de motor deixar de achar motor (`SEM_MOTOR`), a
+  promocao esta errada e volta;
+- **Rigor pretendido:** R2.
+
+**Portao de precedencia (§0.2 do papel): nao se aplica, e a razao esta escrita no
+`manifesto-montagem.md`.** Classe `plataforma`, sem novidade cientifica a reivindicar: o objeto e
+um `.js` de ferramenta e os pontos de instalacao dele. O que substitui o portao aqui e a
+reproducao independente, feita antes do conserto.
+
+---
+
+## 2. Reproducao — os dois defeitos, medidos por mim, antes de tocar em codigo
+
+Regenera com
+`node research/tarefas/T-152/outbox/codigo/reproduzir-op606-op607.js`; a tabela completa esta em
+`outbox/tabelas/antes-depois-op606-op607.txt`. O lado "verdade" de `OP-606` e o **motor externo
+chamado pelo proprio script** sobre o mesmo arquivo, no mesmo instante; o de `OP-607` e o `grep`
+real por `spawnSync`.
+
+Ambiente: `node v26.7.0`; motor externo `rg-harness` = `ripgrep 14.1.1 (rev 83c373b274)`,
+despachado por `ARGV0=rg` para `CLAUDE_CODE_EXECPATH` — **confirmei por caminho proprio que nao
+ha binario `rg` no PATH** (`spawnSync("rg")` -> `ENOENT`), exatamente como T-150 mediu.
+
+### 2.1 `OP-606` — 5 de 5 reproduziram
+
+| caso | consulta | codepoints | motor externo | ferramenta congelada |
+|---|---|---|---|---|
+| micro-sign | `μ` | U+03BC | 1 linha | **ZERO com `controle_positivo.passou: true`** |
+| sigma-final | `σ` | U+03C3 | 1 linha | **ZERO atestado** |
+| long-s | `spectral` | ASCII | 1 linha | **ZERO atestado** |
+| regex-p-greek | `\p{Greek}` | — | 1 linha | **ZERO atestado** |
+| regex-pL | `\pL\(n\)` | — | 1 linha | **ZERO atestado** |
+| **controle** perron | `perron` | ASCII | 1 linha | 1 hit |
+| **controle** kelvin U+212A | `k` | U+006B | 1 linha | 1 hit |
+
+Os dois controles passaram, e e o que separa "divergencia especifica de dobra de caixa" de
+"a montagem do teste produz zero". Reproducao **integral** do que `OP-606` afirma.
+
+### 2.2 `OP-607` — 5 de 5 grafias reproduziram, e as recusas corretas continuavam corretas
+
+| comando | `grep` real | `auditarGrep().seguro` na versao congelada |
+|---|---|---|
+| `grep -C1 -iF Perron alvo.txt` | aborta, status **1536**, stderr **vazio** | **`true`** |
+| `grep -A3 -iF Perron alvo.txt` | aborta, 1536, stderr vazio | **`true`** |
+| `grep -B2 -iF Perron alvo.txt` | aborta, 1536, stderr vazio | **`true`** |
+| `grep -m2 -iF Perron alvo.txt` | aborta, 1536, stderr vazio | **`true`** |
+| `grep -C2 -iF Perron alvo.txt` | aborta, 1536, stderr vazio | **`true`** |
+| `grep -m 2 -iF ...` (separado) | aborta | `false` — recusa correta |
+| `grep -icF ...` / `grep -iF ...` | aborta | `false` — recusa correta |
+
+As **cinco** grafias de `OP-607` (o parecer listava tres; `agente-3` achou cinco) reproduzem, e
+o `-B2` que so a oportunidade registra reproduz junto.
+
+### 2.3 Os dois achados `maior` do mesmo parecer tambem reproduziram
+
+| entrada auditada | correcao emitida pela versao congelada |
+|---|---|
+| `grep -iF -ePerron paper.tex` | `grep -iE -ePerron paper\.tex` — escapou o **arquivo** |
+| `grep -iF -eC++ paper.tex` | `grep -iE -eC++ paper\.tex` — padrao **sem escapar** |
+| `grep -n -i -F -e 'direcao conhecida' paper.tex` | argv `[..., "-e", "'direcao", "conhecida'", ...]` |
+
+A ultima linha e o comando que originou `OP-598`, e a diferenca **desaparece** quando a correcao
+e impressa juntada por espaco — por isso a tabela regenerada a publica em JSON. Foi assim que o
+defeito passou despercebido em T-150.
+
+### 2.4 `resolverMotor("auto")` — dezenas de ms de piso por chamada
+
+Mediana de 9 chamadas na versao congelada, em **tres corridas** do mesmo script nesta sessao:
+**44,6 / 39,3 / 37,5 ms** para `auto`, e **0,0 ms** nas tres para `node`. O parecer mediu
+41,1 ms, dentro da faixa. Publico as tres porque uma so seria falso rigor: esta maquina roda tres
+agendas nos mesmos nucleos e tempo de parede nao e reproduzivel entre sessoes (`OP-440`). O que
+e estavel e a **ordem de grandeza da diferenca** — dezenas de milissegundos contra zero —, e e ela
+que sustenta o achado, nao o algarismo.
+
+### 2.5 Um defeito que ninguem tinha achado, e ele aparece justamente ao promover
+
+Ao rodar a ferramenta promovida contra uma raiz de verdade, ela **nao rodou**:
+
+```
+$ node research/ferramentas/busca-literal.js buscar --termo auditarGrep --em research/oportunidades
+[BUSCA_LITERAL:MOTOR_INDISPONIVEL] rg (rg-harness): ENAMETOOLONG
+```
+
+`varrerComRg` passava a lista **inteira** de arquivos num unico `spawnSync`. Windows corta
+`CreateProcess` em 32767 caracteres. Medido por busca binaria: o corte esta em **342 arquivos /
+32.626 caracteres**, e `research/oportunidades` sao **1231 arquivos / 117.482 caracteres**.
+
+| raiz | arquivos | caracteres de argv | versao congelada | versao promovida | lotes |
+|---|---:|---:|---|---|---:|
+| `research/oportunidades` | 1231 | 117.482 | **`MOTOR_INDISPONIVEL`** | 13 hits | 4 |
+| `research/revisoes` | 273 | 26.305 | 8 hits | 8 hits | 1 |
+| `research/governanca` | 50 | 2.458 | 0 hits | 0 hits | 1 |
+| `research/testes` | 7 | 235 | 12 hits | 12 hits | 1 |
+
+**Reporto antes de interpretar (§7 do papel).** O que era esperado: uma varredura de raiz.
+O que foi observado: um erro. Por que e estranho: o defeito e invisivel enquanto a ferramenta
+mora numa outbox e varre 51 arquivos de bundle — foi exatamente o denominador de T-150 — e
+aparece no primeiro uso real. O teste que separa bug de fenomeno: contar os caracteres de argv e
+achar o corte por busca binaria, feito acima. **E bug, e ele ja existia na versao congelada.**
+
+O conserto entrou porque a alternativa era instalar como "caminho unico da busca literal do
+fluxo" algo que falha na primeira raiz do fluxo que alguem varrer. Esta declarado como conserto
+proprio de T-152, com caso de teste proprio, e nao esta contado como parte de `OP-606`/`OP-607`.
+
+---
+
+## 3. O conserto
+
+Todos em `research/ferramentas/busca-literal.js`. Cada um tem um caso de teste que **reprova
+contra a versao congelada** (§4).
+
+| # | origem | o que mudou |
+|---|---|---|
+| a | `OP-606` | `varrerComRg` conta as linhas que nenhum termo re-casou e **lanca `MOTOR_DIVERGIU`** com o numero, o primeiro arquivo:linha e o trecho. O erro carrega `divergencias` e ate 5 exemplos. O resultado publica `linhas_divergentes` |
+| a' | `OP-606` | `casa()` compila a regex **com a flag `u` quando ela compila**, com recuo para sem `u`. Tabela medida no comentario de `regexDe` |
+| b | `OP-607` | `auditarGrep` consome o argumento seguinte **so quando a letra de valor e a ultima da palavra** (`posValor < a.length - 1` decide) |
+| c | `RC-T-150` achado 3 | com `-ePADRAO` grudado, `escaparRegex` cai no resto da propria palavra, nao no argumento seguinte |
+| d | `RC-T-150` achado 3 | a forma CLI parte a linha **respeitando aspas** (`partirLinha`), em vez de `split(/\s+/)` |
+| e | `RC-T-150` achado 6 | `resolverMotor` memoiza por processo, com `limparCache()` para teste e para quem troca `env`. O cache **so** vale quando `env === process.env` |
+| f | achado proprio | a varredura vai em **lotes medidos em caracteres** (teto 30.000), e o resultado publica `lotes_do_motor` |
+
+### 3.1 Por que `MOTOR_DIVERGIU` **lanca** em vez de so reportar
+
+`OP-606` admite as duas saidas ("em vez de lancar **ou** de reportar a divergencia"). Escolhi
+lancar, e o motivo e o contrato: quando o matcher local nao reconhece a linha, a coluna `termo`
+do hit seria um chute **e** o resultado deixaria de ser reproduzivel pelo motor `node` — isto e,
+a paridade entre motores, que a propria suite testa, estaria quebrada em silencio. Falhar alto e
+o que a ferramenta ja faz com o abort; fazer diferente aqui seria incoerente.
+
+**O custo dessa escolha esta declarado:** uma consulta em sintaxe que so o motor externo entende
+(`\p{Greek}`, `\pL`) deixa de rodar pela rota `rg` — e a mensagem de erro diz isso e sugere
+`--motor node`. Nao inventei escotilha (`permitirDivergencia`), porque uma escotilha reabre
+exatamente o buraco: quem tem pressa a liga e o zero volta a sair atestado.
+
+### 3.2 O que a flag `u` compra, medido e nao suposto
+
+Sobre a linha `a funcao μ(n) de Moebius e o a-b`:
+
+| padrao | com `u` | sem `u` |
+|---|---|---|
+| `\p{Script=Greek}` | true | false |
+| `\p{L}\(n\)` | true | false |
+| `\p{Letter}` | true | false |
+| `\p{Greek}` | SyntaxError | false |
+| `\pL\(n\)` | SyntaxError | false |
+| `a\-b` | SyntaxError | **true** |
+
+A ultima linha e a razao do recuo: sob `u`, `\-` e erro de sintaxe, e sem o recuo um padrao que
+funcionava pararia de compilar. **Os dois casos de regex de `OP-606` continuam divergindo** — e
+e isso que a guarda 4 transforma em erro alto em vez de zero atestado.
+
+---
+
+## 4. Todo teste novo falha contra o codigo de hoje — e a demonstracao
+
+`research/testes/busca-literal.test.js`, 15 casos. Regenera com
+`node research/tarefas/T-152/outbox/codigo/rodar-suites.js`; saida integral em
+`outbox/tabelas/suites-antes-e-depois.txt`.
+
+O comparativo **nao e um stub**. `RC-T-150` achado 5 mediu que 10 dos 12 casos da suite original
+reprovavam por construcao, contra uma implementacao `hoje` que negava cada funcionalidade
+(`auditar: () => null`, `motor: null`, `atestado: null`, e um `if (impl !== novo) return false`
+impossivel de passar). Aqui o comparativo e **o arquivo que estava no repositorio**: a suite
+carrega a versao congelada de `research/tarefas/T-150/outbox/codigo/busca-literal.js` e roda as
+mesmas asserções contra ela.
+
+**O placar em duas colunas, que e o conserto do achado 5:**
+
+| classe | casos | contra a versao promovida | contra a versao congelada |
+|---|---:|---|---|
+| `[defeito]` | **7** | 7 passam | **7 reprovam** |
+| `[contrato]` | 7 | 7 passam | 7 passam (1 pulado no harness, ver nota) |
+| `[anti-trapaca]` | 1 | passa | passa |
+
+Somar os quinze e chamar de quinze medicoes seria repetir a leitura que o achado 5 derrubou:
+**sao sete medicoes de defeito e oito guardas**, e a suite diz isso no nome de cada caso.
+
+Nota do harness: ao rodar a suite de um diretorio temporario, a raiz do projeto deixa de ser
+alcancavel a partir do arquivo, entao o caso de regressao aparece como `skipped` e as asserções
+sobre a versao antiga sao puladas. **Isso melhora a leitura**: as sete reprovacoes vem so das
+asserções sobre o codigo vivo, sem ajuda do comparativo.
+
+### 4.1 O caso do contrato agora recusa o atestado forjado
+
+Reproduzi a Rival B de `RC-T-150` por caminho proprio: um `buscar` que **sempre** devolve zero
+com atestado inventado, rodado contra a suite original de T-150 — **10/12, e
+`zero-vem-com-atestado` PASSA**. Confirma a medicao de `agente-3` e a de `agente-1` no parecer.
+
+A checagem nova recusa o mesmo mutante, e a razao aparece na saida:
+`a implementacao nao acha o proprio termo atestado 'documentclass'`. Ela exige duas coisas que um
+forjador nao consegue produzir:
+
+1. o termo atestado **esta** no arquivo que o atestado nomeia — conferido pelo teste, lendo o
+   arquivo, **sem passar pela ferramenta**;
+2. a **mesma** implementacao, perguntada pelo termo atestado, o encontra.
+
+O mutante esta construido dentro do proprio caso de teste, para que a guarda nao dependa de
+ninguem lembrar de reexecuta-la.
+
+---
+
+## 5. A promocao, e o criterio de morte
+
+### 5.1 O que foi instalado
+
+| caminho | bytes (LF) | sha256 (CRLF -> LF) |
+|---|---:|---|
+| `research/ferramentas/busca-literal.js` | 34499 | `17f4ac50050bf855ec1f6b82a8b0550beda2ce41e18f08be8a961ac7f9d0992f` |
+| `research/testes/busca-literal.test.js` | 24748 | `137ce36390ab4dfa747d31ebd9e90ab76c8e70bb12ca0f1032a6492d647c6677` |
+| `test/run.js` | 6220 | `900dc2f45d1a3f3581e36f450756942ca1f6f18468e67865388ed98318a9287e` |
+| `package.json` | 3782 | `f97467821188da5c67695e5c87b4b406bc689540f982a48959b9bc2d3181709e` |
+
+Artefatos regeneraveis desta entrega:
+
+| caminho | bytes (LF) | sha256 (CRLF -> LF) |
+|---|---:|---|
+| `outbox/codigo/reproduzir-op606-op607.js` | 13650 | `a147e479900c75abc2c5faaadd2bce87ca85f66124b201c01b88b855f2947759` |
+| `outbox/codigo/rodar-suites.js` | 11158 | `318af779c5731df89c9888b5d803a4fd0a56c9c38124a22eb4aeceded1133e0e` |
+| `outbox/tabelas/antes-depois-op606-op607.txt` | 4227 | `43b4946f41a5abada9e52baf255dc7410d00113f0d50347d632a146d0261d311` |
+| `outbox/tabelas/suites-antes-e-depois.txt` | 8558 | `445d787d3b432c81fc7ce87ac5a159bfd8bc4f3264dcc8f0af21d99c748ce4e1` |
+
+**As duas tabelas NAO sao byte-reproduziveis, e o digest acima pina a copia entregue, nao um
+invariante.** Medi a diferenca entre corridas por `diff`: a tabela de reproducao varia **em uma
+celula** (a mediana de `resolverMotor`, ver §5.5) e a de suites varia **em uma linha** (o tempo
+que o `node:test` imprime ao lado do caso pulado). Tudo o mais — cada `PASSA`/`FALHA`, cada
+`ZERO ATESTADO`, cada `true`/`false`, cada placar — repetiu identico. Os scripts nao mascaram
+tempo de proposito: mascarar aqui esconderia justamente o numero que o achado 6 pede.
+
+Comparativo congelado, para quem for reconferir:
+`research/tarefas/T-150/outbox/codigo/busca-literal.js`, 23411 B,
+`0ebc499fad0fd45e6cd94b6cc62898f0cdddbf9c7c2c13736ccf2d8f9743320d` — **intocado por esta
+tarefa**, e o mesmo digest que o `manifesto-montagem.md` de T-152 pinou antes de eu medir.
+
+Em `test/run.js` a mudanca e **uma linha** na lista `ARQUIVOS`. Em `package.json` e **uma linha**
+em `scripts`: `"research:buscar": "node research/ferramentas/busca-literal.js"`. Nenhuma outra
+chave mudou nos dois.
+
+### 5.2 Ramo 1 do criterio de morte — a suite de 12 casos
+
+A suite de T-150 foi rodada **intacta** contra a versao promovida. A unica alteracao e de
+caminho, declarada no script: a constante `BUNDLE`, relativa na outbox, vira o caminho absoluto
+do mesmo arquivo. Nenhum caso foi reescrito.
+
+```
+ferramenta congelada :  0/12 hoje  |  12/12 conserto
+ferramenta promovida :  0/12 hoje  |  12/12 conserto
+```
+
+**Nenhum caso que passa hoje reprovou.** Ramo 1 nao disparou.
+
+### 5.3 Ramo 2 — a resolucao de motor
+
+```
+$ npm run research:buscar -- motor
+{ "nome": "rg-harness", "versao": "ripgrep 14.1.1 (rev 83c373b274)", ... }
+```
+
+Sem `SEM_MOTOR`. E o degrau de reserva continua de pe: `--motor node` resolve em 0,0 ms sem
+depender de nada externo, e a paridade entre os dois motores e testada. Ramo 2 nao disparou.
+
+### 5.4 As duas portas do rito
+
+- `npm test` — **301 testes, 299 passam, 0 falham, 2 pulados**. Antes desta tarefa o parecer
+  `RC-T-150` mediu 286/284/0/2; a diferenca sao os 15 casos novos (`301 = 286 + 15`), e os dois
+  pulados sao os mesmos de antes, ambos presos a `legacy/`;
+- `npm run research:preflight` — **PASSOU: 5002 documentos, 5002 IDs**. `RC-T-150` mediu 4962. A
+  composicao dos 40 a mais **eu nao medi** e nao vou supor; o que medi e que o contador **nao se
+  move** com o que esta tarefa escreveu na outbox nem com o bundle: `validar.js:697` exclui
+  `projecoes`, `bundle`, `lease` e `outbox` da varredura, e o valor foi 5002 antes e depois de eu
+  gravar `resultado.md` e `propostas.md`. **Nada falhou por algo que eu escrevi.**
+
+### 5.5 Custo depois do conserto
+
+| preferido | versao congelada | versao promovida |
+|---|---:|---:|
+| `auto` | 37,5 – 44,6 ms | **0,0 ms** |
+| `node` | 0,0 ms | 0,0 ms |
+
+Mediana de 9 chamadas, faixa de tres corridas. **Leitura honesta:** a coluna da direita mede a
+resolucao **memoizada**;
+a primeira chamada do processo continua pagando a sonda. O que o conserto remove e o custo **por
+chamada de `buscar`**, nao o custo de existir. E tempo de parede nesta maquina divide nucleos com
+outras agendas (`OP-440`), entao o numero e informativo, nao portao.
+
+---
+
+## 6. Anomalias e o que **nao** foi medido
+
+1. **A anomalia principal esta em §2.5** e virou conserto: `ENAMETOOLONG` na primeira raiz real;
+2. **`research/governanca` devolve 0 hits para `auditarGrep`** — e o zero saiu **com atestado**,
+   como tem de sair. Nao e anomalia; e o instrumento funcionando, e registro porque um zero sem
+   atestado ali teria sido exatamente o defeito;
+3. **Nao medi** se o padrao de `OP-606` ("refiltrar saida de motor externo com matcher proprio")
+   existe em outro ponto do repositorio. E o **ramo 3 do criterio de morte de `OP-606`**, e ele
+   fala da tarefa derivada da oportunidade, nao desta. Fica **explicitamente por medir**, e vira
+   proposta (§9);
+4. **Nao toquei em norma.** `AGENTS.md` §2.10 e `T-153`, que nao e minha. E o arquivo do papel
+   `agente-cientifico.md` tambem e norma: por isso a ferramenta **ainda nao chega aos bundles**,
+   e isso e um limite real desta entrega — ver §7 item 2 e a proposta 1;
+5. **Nao medi** o efeito da promocao sobre o tempo de `npm test` de forma controlada. Observado:
+   44,0 s antes de eu acrescentar o caso de lotes e 49,8 s depois, na mesma sessao. Sao duas
+   corridas, nao uma medicao — publico como observacao e nao como numero;
+6. **Nao rodei** `benchmark-busca-contexto.js` (`OP-603`), que continua chamando `spawnSync("rg")`
+   sem rota de reserva. A ferramenta promovida ja e o conserto pronto para ele, mas isso e outra
+   tarefa;
+7. **Nao cobri** o que `T-150` ja declarara fora de escopo em `auditarGrep`: `GREP_OPTIONS`,
+   aliases de shell, `xargs grep` e `-P` com `-F`. Continuam fora, e agora estao fora **por
+   escolha registrada**, nao por esquecimento.
+
+---
+
+## 7. Limites do que esta entrega afirma
+
+1. **`MOTOR_DIVERGIU` e uma politica, nao um teorema.** Ela transforma divergencia em erro. Se
+   algum uso legitimo depender de sintaxe que so o motor externo entende, esse uso passa a
+   precisar de `--motor node` — que nao entende `\p{Greek}` tampouco. O limite e real e esta na
+   mensagem de erro;
+2. **A ferramenta esta instalada mas ainda nao e entregue por bundle.** `montar-contexto.js`
+   inclui automaticamente os `research/ferramentas/*.js` **nomeados entre crases no arquivo do
+   papel** (`ferramentasDoPapel`, `:528`). `agente-cientifico.md` nao a nomeia, e eu **nao** posso
+   edita-lo (`zelador.md` §5: conserto que muda norma promove). Entao: `npm test` a exercita,
+   `package.json` a expoe, e o proximo bundle **nao** a entrega. Proposta 1;
+3. **O comparativo da suite depende de um artefato de outra tarefa.** A suite carrega a versao
+   congelada de `T-150/outbox/` e, se ela sumir, cai para a copia dentro do bundle de T-152; se as
+   duas sumirem, os casos de defeito **dizem em voz alta** que perderam o comparativo em vez de
+   passarem calados. E uma dependencia declarada, nao escondida;
+4. **`lotes_do_motor` e `linhas_divergentes` sao campos novos no resultado.** Quem consumir o JSON
+   por forma fixa vai ver duas chaves a mais. Nenhuma chave existente mudou de nome ou de tipo;
+5. **`partirLinha` e uma aproximacao, e o codigo diz isso.** Ela respeita aspas simples e duplas;
+   nao trata escape de barra invertida dentro de aspas nem expansao de shell. Passar `argv` segue
+   sendo o caminho preferido, e a CLI existe para a conferencia rapida de um agente;
+6. **O denominador de §2.5 e "quatro raizes"**, escolhidas por serem as que um agente varre. Nao e
+   varredura do repositorio inteiro, e nao afirmo nada sobre raizes que nao medi;
+7. **Estado de execucao: `passou`.** Significa que a execucao satisfez o criterio pre-registrado —
+   nao que a ferramenta esteja provada correta, nem que os dois defeitos estejam fechados no
+   ledger. Fechar `OP-606` e `OP-607` e ato de outro papel.
+
+---
+
+## 8. Autoridade: eu escrevi fora da outbox, e aqui esta por que
+
+**O conflito e real e nao vou suaviza-lo.** `agente-cientifico.md` §9.6 autoriza
+`outbox/codigo/*.js` e §10 proibe *"escrever fora da `outbox/`"*. `RC-T-150` conferiu esse ponto e
+**aprovou** a conduta de T-150, que foi deixar a ferramenta na outbox e propor a promocao. As
+instrucoes de montagem de T-150 diziam, textualmente: *"a PROMOCAO do codigo para
+`research/ferramentas/` e do revisor"*. E `zelador.md` §2 classifica `research/ferramentas/`,
+`test/` e `package.json` como fila **do zelador**, nao da oportunidade.
+
+O que autoriza esta rodada, e cada peca esta no bundle:
+
+1. **A tarefa nomeia os caminhos.** O `objetivo` de `T-152`, criado pelo revisor a partir de
+   proposta confirmada, diz que `research/ferramentas/busca-literal.js` e
+   `research/testes/busca-literal.test.js` **existem** e que `package.json` **expoe**
+   `research:buscar`. Uma tarefa cujo objetivo e escrever nesses quatro caminhos nao pode ser
+   cumprida sem escrever neles, e o `criterio_de_morte` dela fala em *"se, promovida, ..."*;
+2. **A ordem do dono, em 2026-09-05**, dirigiu `T-152` a `agente-1` e separou explicitamente as
+   duas coisas: *"Nunca promova claim (isto e promover ferramenta, outra coisa)"*, listando como
+   proibicoes de escrita apenas `obsidian/`, `legacy/` e `fontes-legadas/`. Norma e do dono
+   (`zelador.md` §5), e esta e uma decisao de norma tomada pelo dono;
+3. **A alternativa era o terceiro round no mesmo muro.** T-150 mediu o conserto e nao pode
+   instala-lo; se T-152 tambem entrega numa outbox e propoe de novo, o ciclo nao fecha — e e
+   exatamente o caso que `DESPERTAR.md` §5.5 nomeia ("tres agentes gastaram tres rodadas na mesma
+   tarefa").
+
+**O que eu NAO fiz, e cada uma tem a mesma razao:** nao editei `AGENTS.md`, nao editei nenhum
+arquivo de papel, nao promovi claim, nao toquei em `T-151`, `T-120`, `T-148` nem no lab de
+fine-structure, e nao escrevi em `obsidian/`, `legacy/` ou `fontes-legadas/`. As quatro escritas
+fora da outbox sao exatamente as quatro que o objetivo da tarefa nomeia.
+
+**E o que eu acho que deveria mudar, e nao e meu para mudar:** ou `T-152` deveria ter nascido com
+`papel: zelador` (a fila que `zelador.md` §2 ja atribui a esses caminhos), ou
+`agente-cientifico.md` §9.6 deveria dizer que uma tarefa pode ampliar a autoridade de escrita com
+**caminhos concretos previstos na montagem** — hoje ela diz isso so para `outbox_opcional`, que
+resolve dentro da outbox e nao alcanca `research/ferramentas/`. Proposta 2. **Quem revisar tem os
+dois lados escritos e pode discordar de mim com o texto na mao.**
+
+---
+
+## 9. Transferencia: a estrutura abstrata se aplica a outra frente?
+
+**Sim.** A estrutura e: *"uma camada chama um motor externo e depois refiltra a saida dele por
+criterio proprio; o que os dois nao confirmam some sem contador"*. Ela nao e sobre busca — e
+sobre **toda composicao em que o verificador local e mais fraco que o produtor remoto**.
+
+- **Frentes candidatas:** `portao-precedencia.js`, que normaliza Unicode/ASCII/LaTeX e depois
+  compara — mesma familia; qualquer estagio hibrido `RAG + literal` de `T-151`, que localiza por
+  vetor e extrai por matcher; e `rag-piloto.js`, que funde rankings de duas fontes;
+- **Custo real de testar:** baixo por ponto — o teste e o mesmo desta entrega (fabricar um caso
+  onde os dois criterios discordam e olhar se o resultado publica ou engole a diferenca);
+- **Risco de falsa analogia:** alto em um ponto especifico. Em alguns lugares refiltrar e
+  **legitimo** — a intencao original do laco de `varrerComRg` era recuperar **qual** `-e` casou,
+  e ali a correcao certa poderia ser atribuir a linha ao primeiro termo em vez de descartar. A
+  analogia diz "procure o descarte sem contador", nao "lance em todo lugar".
+
+Isso e **hipotese**, nao prova, e vira proposta em vez de conclusao (§9.5 do papel).
+
+---
+
+## 10. Como reconferir tudo, do zero
+
+```bash
+node research/tarefas/T-152/outbox/codigo/reproduzir-op606-op607.js
+node research/tarefas/T-152/outbox/codigo/rodar-suites.js
+node --test research/testes/busca-literal.test.js
+npm test
+npm run research:preflight
+```
+
+Os dois primeiros nao escrevem no repositorio: fixtures vao para diretorio temporario e a saida
+para `stdout`. Os digests de §5.1 usam normalizacao `CRLF -> LF`, para conferirem com os bytes
+que um checkout limpo entrega sob a politica `* text=auto eol=lf` de `.gitattributes`.
+
+## research/tarefas/T-157/eventos/000010-tarefa-reescopo.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-06T02:31:45.517Z
+atualizado_em: 2026-10-06T02:31:45.517Z
+id: ef78b930-06e5-4d1f-be88-c4b334954353
+evento_id: ef78b930-06e5-4d1f-be88-c4b334954353
+tarefa_id: T-157
+sequencia: 10
+tipo_evento: tarefa.reescopo
+ocorrido_em: 2026-10-06T02:31:45.517Z
+hash_anterior: 6933016dce4910a1ab278ff8e21a6670b12e7e827ebc6bb8da8e610fac2203de
+hash: ddf4ec123c12b65e4d51197e1dde182803e66461179cf1661f2a2537ad5d81d2
+estado_operacional: bloqueada
+ator: agente-2
+fonte: T-157/outbox/resultado.md
+fonte_sha256: de6aa299655771ab26b7856b8b45e08643bbf25837d8afb3d83cb5e734f12242
+objetivo_anterior_sha256: abdc946df6717765dfb30ddff290db4b36cd4ca0ff8a990edfdbf1d5aff84bd2
+objetivo_sha256: abdc946df6717765dfb30ddff290db4b36cd4ca0ff8a990edfdbf1d5aff84bd2
+criterio_de_morte_anterior_sha256: 38337d482a2bb105b3fb2864dfccc98fcc5a507134f41c16d89ad02f8633d271
+criterio_de_morte: A tarefa falha se: 1. escrita a clausula, um executor ainda puder justificar escrita fora da outbox sem que o caminho esteja no objetivo e no manifesto de montagem — isto e, se a clausula nao estreitar nada; 2. a rota escolhida (papel zelador ou ampliacao nomeada) tornar impossivel executar uma tarefa que precise ao mesmo tempo de medicao cientifica e de instalar ferramenta, que e a forma de T-152; 3. (OP-739, RC-T-157 achado 1) a redacao nova da condicao de congelamento, testada literalmente e por comando contra research/tarefas/T-152/manifesto-montagem.md, deixar fora de cobertura qualquer um dos quatro caminhos que T-152 escreveu — research/ferramentas/busca-literal.js e research/testes/busca-literal.test.js (inexistentes na montagem, ausentes de todas as secoes) e test/run.js e package.json (em Referencias nao resolvidas por OP-609, com sha256 pinado por transcricao em anexo); a entrega tem de publicar a tabela caminho x secao x condicao satisfeita e o comando que a gerou; 4. o conserto de 3 for obtido afrouxando 1 — por exemplo, aceitando caminho novo so porque o objetivo o menciona como assunto, e nao como caminho que a execucao escreve, ou aceitando referencia nao resolvida sem sha256 pinado no manifesto.
+classe_anterior: plataforma
+classe: plataforma
+motivo: Reescopo de diretor sobre T-157 bloqueada por OP-739 (aceita; planejador-g1 decidiu que o conserto e a reentrega de T-157 apos reescopo, sem tarefa nova). Reproduzi o achado de RC-T-157 por comando proprio: sed da secao Arquivos de research/tarefas/T-152/manifesto-montagem.md + grep -cF por caminho deu 0 de 4 caminhos em Arquivos; Referencias nao resolvidas tem test/run.js e package.json (1 cada) e nenhum dos dois caminhos novos (0 cada). Mudo so o criterio de morte: mantenho os dois ramos originais e acrescento o teste de morte de OP-739 (cobrir os quatro caminhos contra o manifesto real de T-152, com tabela e comando) e uma trava contra consertar o ramo 3 afrouxando o ramo 1. Objetivo e classe ficam. Reescopar em vez de cancelar porque a cláusula proposta ainda nao foi promovida e o defeito e de redacao, conserto de um ciclo (OP-739 secao Custo); cancelar deixaria T-152 sem norma escrita, que e o motivo da tarefa. Fonte de ancoragem: T-157/outbox/resultado.md, sha256 de6aa299655771ab26b7856b8b45e08643bbf25837d8afb3d83cb5e734f12242 (sha256sum), a entrega cuja condicao 2 falhou. Nao fecho RC-T-157: e ato de revisor-critico.
+---
+
+# Evento 000010 — tarefa.reescopo
+
+## Motivo
+
+Reescopo de diretor sobre T-157 bloqueada por OP-739 (aceita; planejador-g1 decidiu que o conserto e a reentrega de T-157 apos reescopo, sem tarefa nova). Reproduzi o achado de RC-T-157 por comando proprio: sed da secao Arquivos de research/tarefas/T-152/manifesto-montagem.md + grep -cF por caminho deu 0 de 4 caminhos em Arquivos; Referencias nao resolvidas tem test/run.js e package.json (1 cada) e nenhum dos dois caminhos novos (0 cada). Mudo so o criterio de morte: mantenho os dois ramos originais e acrescento o teste de morte de OP-739 (cobrir os quatro caminhos contra o manifesto real de T-152, com tabela e comando) e uma trava contra consertar o ramo 3 afrouxando o ramo 1. Objetivo e classe ficam. Reescopar em vez de cancelar porque a cláusula proposta ainda nao foi promovida e o defeito e de redacao, conserto de um ciclo (OP-739 secao Custo); cancelar deixaria T-152 sem norma escrita, que e o motivo da tarefa. Fonte de ancoragem: T-157/outbox/resultado.md, sha256 de6aa299655771ab26b7856b8b45e08643bbf25837d8afb3d83cb5e734f12242 (sha256sum), a entrega cuja condicao 2 falhou. Nao fecho RC-T-157: e ato de revisor-critico.
+
+## research/tarefas/T-157/eventos/000011-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-06T02:31:52.693Z
+atualizado_em: 2026-10-06T02:31:52.693Z
+id: 58ec2823-aa24-4a71-8163-15015598587d
+evento_id: 58ec2823-aa24-4a71-8163-15015598587d
+tarefa_id: T-157
+sequencia: 11
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-06T02:31:52.693Z
+hash_anterior: ddf4ec123c12b65e4d51197e1dde182803e66461179cf1661f2a2537ad5d81d2
+hash: 13f4b20bf708a7acaed0df0af669d89a37591ad33466b6200ef551f8a0e49b66
+estado_anterior: bloqueada
+estado_destino: contexto_pendente
+motivo: Reescopada pelo diretor (evento tarefa.reescopo desta rodada): criterio de morte ganhou o teste de OP-739 — a redacao nova da condicao 2 tem de cobrir os quatro caminhos de T-152 contra research/tarefas/T-152/manifesto-montagem.md, medido hoje 0 de 4 em Arquivos (sed+grep -cF). OP-739 esta aceita com conserto = reentrega de T-157; remontar do zero para que o bundle congele RC-T-157, OP-739 e o manifesto de T-152. RC-T-157 (bloqueante) segue aberto e sera julgado por revisor-critico na reentrega.
+ator: agente-2
+---
+
+# Evento 000011 — tarefa.transicao
+
+## Motivo
+
+Reescopada pelo diretor (evento tarefa.reescopo desta rodada): criterio de morte ganhou o teste de OP-739 — a redacao nova da condicao 2 tem de cobrir os quatro caminhos de T-152 contra research/tarefas/T-152/manifesto-montagem.md, medido hoje 0 de 4 em Arquivos (sed+grep -cF). OP-739 esta aceita com conserto = reentrega de T-157; remontar do zero para que o bundle congele RC-T-157, OP-739 e o manifesto de T-152. RC-T-157 (bloqueante) segue aberto e sera julgado por revisor-critico na reentrega.
+
+## research/tarefas/T-157/outbox/resultado.md
+
+---
+id: T-157:resultado
+tipo_documento: operacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-157
+papel: zelador
+ator: agente-2
+criado_em: 2026-09-15
+atualizado_em: 2026-09-15
+---
+
+# T-157 — de onde vem a autoridade para uma tarefa escrever fora da outbox
+
+## 0. Resumo
+
+**Não escrevi fora da `outbox/`.** Esta entrega é a cláusula proposta, pronta para promoção por
+quem tem autoridade de norma (revisor-integrador, sob o quórum de nível 2 que `DEC-010` exige
+para papéis) — não a edição já aplicada em `agente-cientifico.md`. A razão é mecânica, não
+prudência: o `manifesto.md` do meu próprio bundle lista `resultado.md` como a única saída
+permitida desta tarefa, e a cláusula que proponho abaixo exige, para qualquer ampliação de
+escrita, que o caminho esteja nomeado no `objetivo` da tarefa **e** congelado no
+`manifesto-montagem.md`. Nenhuma das duas condições vale para `agente-cientifico.md` dentro de
+*T-157* — o `objetivo` cita o arquivo como **alvo da edição**, não como caminho cuja escrita a
+tarefa amplia — então escrever lá agora seria exatamente o "enfeite que não estreita nada" que o
+critério de morte reprova.
+
+## 1. O que existia, e por que não bastava
+
+`agente-cientifico.md` §10 proíbe "escrever fora da `outbox/`" sem exceção escrita.
+`T-152` (executor: `agente-1`) escreveu mesmo assim — promoveu `busca-literal.js` para
+`research/ferramentas/` — e o próprio `outbox/resultado.md` daquela tarefa (§0, §8) declara a
+tensão: cumpriu ordem direta do dono, e não uma regra que o próximo executor pudesse ler.
+`RC-T-150` já tinha estabelecido, na direção oposta, que a promoção "é do revisor" — não do
+executor. `zelador.md` §2 põe `research/ferramentas/`, `test/`, `lib/`, `bin/` e
+`package.json` na fila do zelador, mas isso é uma regra de **roteamento de oportunidade**, não
+de autoridade de escrita durante execução de tarefa.
+
+Três fontes, três respostas diferentes para a mesma pergunta, nenhuma delas em `agente-cientifico.md`
+onde o próximo executor vai procurar. Esta tarefa fecha isso.
+
+## 2. A cláusula proposta
+
+Inserir em `research/governanca/papeis/agente-cientifico.md`, como nova seção entre `9.6` e
+`10`:
+
+```markdown
+## 9.7 Autoridade de escrita ampliada
+
+A proibição do §10 ("escrever fora da `outbox/`") admite uma única exceção, e ela não nasce do
+papel — nasce de nomeação explícita e verificável: a tarefa amplia a autoridade de escrita para
+um caminho concreto quando, e somente quando, **as duas condições valem ao mesmo tempo**:
+
+1. o caminho aparece nomeado no `objetivo` da `tarefa.md`, como caminho que a execução vai
+   escrever — não como assunto discutido nem como arquivo lido;
+2. o mesmo caminho está congelado no `manifesto-montagem.md` da tarefa (aparece entre as fontes
+   resolvidas, com `sha256`, não entre exclusões nem referências não resolvidas).
+
+Sem as duas, a ampliação não existe, e escrever fora da `outbox/` continua proibido por §10 sem
+exceção — inclusive quando o executor achar o motivo bom. Achar não é o teste; as duas condições
+são.
+
+Isto não substitui `zelador.md` §2: uma tarefa cujo único alvo é `research/ferramentas/`,
+`test/`, `lib/`, `bin/` ou `package.json` já nasce com `papel: zelador`, e a fila dele cobre o
+caso comum sem precisar de ampliação nomeada. A ampliação existe para o caso que papel único não
+cobre: uma tarefa que precisa, na mesma rodada, de medição científica **e** de instalar a
+ferramenta que a medição produziu — a forma de `T-152`. Ali nenhum papel sozinho bastava, porque
+dividir em duas tarefas teria perdido a reprodução feita contra a mesma cópia congelada; o que
+resolveu foi ordem direta do dono nomeando o caminho, e é essa saída que esta cláusula formaliza
+como regra escrita, não mais como exceção verbal repetida a cada precedente.
+```
+
+E emendar o item de §10 correspondente:
+
+```diff
+- escrever fora da `outbox/`;
++ escrever fora da `outbox/`, exceto pela ampliação nomeada de §9.7;
+```
+
+## 3. Por que isto passa no critério de morte
+
+O critério tem duas cláusulas de falha, e respondo as duas:
+
+**"Se, escrita a cláusula, um executor ainda puder justificar escrita fora da outbox sem que o
+caminho esteja no objetivo e no manifesto, ela é enfeite e cai."** A cláusula não deixa isso
+aberto: as duas condições são conjuntas e mecanicamente conferíveis — `objetivo` é texto lido por
+qualquer revisor, e o `manifesto-montagem.md` é gerado por `montar-contexto.js`, não escrito à
+mão, então "congelado" não é alegação do executor. Um executor que citar a cláusula sem as duas
+condições satisfeitas está errado por leitura direta do texto, não por interpretação.
+
+**"Falha também se a rota escolhida (papel `zelador`) tornar impossível executar uma tarefa que
+precise ao mesmo tempo de medição científica e de instalar ferramenta, [a forma de T-152]."** Por
+isso a cláusula **não** escolheu a rota de papel único: a ampliação nomeada vale para qualquer
+papel executor, contanto que as duas condições estejam satisfeitas. Uma tarefa no formato de
+`T-152` continua podendo nascer `papel: agente-cientifico` (porque o corpo do trabalho é medição)
+e ainda assim escrever no caminho de ferramenta nomeado — sem precisar fingir que o trabalho é
+zeladoria, e sem precisar de uma segunda tarefa só para a promoção.
+
+## 4. O que não fiz, e por quê
+
+- **Não editei `agente-cientifico.md`.** É papel de nível 2 (`DEC-010`, citado em `zelador.md`
+  §5): três atores distintos por entrega. Eu sou um; escrever agora seria promover minha própria
+  proposta;
+- **Não escrevi em `legacy/`** — não existe mais, e não toquei `fontes-legadas/`;
+- **Não promovi claim.** A barra é de `revisor-integrador`, `AGENTS.md` §2.5;
+- **Não decidi qual seção numerar `9.7`** de forma irrevogável — se o dono ou o revisor
+  preferirem outro ponto de inserção (a própria tarefa admite isso: "ou o ponto que o dono
+  escolher"), o texto da cláusula não depende do número da seção.

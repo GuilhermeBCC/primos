@@ -1,11 +1,11 @@
 ---
-id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17
+id: bundle:f554ea1e-b550-4bb3-ac8a-e37a21f7cfaa
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: zelador
-bundle_id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17
-assembled_at: 2026-09-15T20:28:28.047Z
+bundle_id: bundle:f554ea1e-b550-4bb3-ac8a-e37a21f7cfaa
+assembled_at: 2026-10-06T06:42:37.562Z
 tarefa_id: T-157
 papel: zelador
 limite_bytes: 1000000
@@ -27,3 +27,8 @@ limite_bytes: 1000000
 ## Outbox permitida
 
 - resultado.md
+- codigo/*.js (opcional)
+- codigo/*.sh (opcional)
+- propostas.md (opcional)
+- tabelas/*.tsv (opcional)
+- tabelas/*.txt (opcional)

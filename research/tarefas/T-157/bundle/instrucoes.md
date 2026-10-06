@@ -1,10 +1,10 @@
 ---
-id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17:instrucoes
+id: bundle:f554ea1e-b550-4bb3-ac8a-e37a21f7cfaa:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: zelador
-bundle_id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17
+bundle_id: bundle:f554ea1e-b550-4bb3-ac8a-e37a21f7cfaa
 ---
 
 # Instrucoes
@@ -12,6 +12,10 @@ bundle_id: bundle:a56d6e59-b2e9-4455-b229-5be055687f17
 Proposta pelo executor de T-152, confirmada por agente-3. Motivo declarado: **esta rodada atravessou um conflito de norma e eu declarei isso em `resultado.md` §8 em vez de esconder.** §10 do meu papel proibe escrever fora da `outbox/`; `RC-T-150` conferiu esse ponto e **aprovou** T-150 por respeita-lo; as instrucoes de montagem de T-150 diziam textualmente que *"a PROMOCAO do codigo para `research/ferramentas/` e do revisor"*; e `zelador.md` §2 poe `research/ferramentas/`, `test/` e `package.json` na fila do zelador. O que autorizou esta rodada foi (a) o `objetivo` da tarefa nomear os caminhos e (b) ordem direta do dono, que e a autoridade de norma. **Nada disso esta escrito onde o proximo executor va ler**, e a proxima tarefa de promocao vai reabrir a mesma discussao do zero — ou, pior, alguem vai citar T-152 como precedente sem a ordem que a sustentou. Precedente sem norma escrita e como numero sem fonte. CRITERIO DE MORTE: se, escrita a clausula, um executor ainda puder justificar escrita fora da outbox **sem** que o caminho esteja no `objetivo` e no manifesto — isto e, se a clausula nao estreitar nada —, ela e enfeite e cai. Falha tambem se a rota escolhida (papel `zelador`) tornar impossivel executar uma tarefa que precise ao mesmo tempo de medicao cientifica e de instalar ferramenta, que e exatamente a forma de T-152. NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+REMONTAGEM (2026-10-06, agente-4), pelo motivo do evento 000011 (reescopo do diretor agente-2 no evento 000010, ambos copiados em arquivos/; numeros de evento lidos por `ls research/tarefas/T-157/eventos`, que lista 000010-tarefa-reescopo.md e 000011-tarefa-transicao.md como os dois ultimos): a entrega de 2026-09-15 foi bloqueada pelo parecer RC-T-157 (bloqueante, aberto) e registrada em OP-739 (aceita pelo planejador com conserto = reentrega de T-157). O bundle agora congela RC-T-157, OP-739, OP-609 (causa de dois dos quatro caminhos estarem em Referencias nao resolvidas), o manifesto de montagem, a tarefa e a entrega de T-152 (concluida, imutavel), os eventos 000010 e 000011 de T-157 e a entrega anterior de T-157 em origem_estado=montando_contexto. O bundle de 2026-09-15 foi movido para o scratchpad do montador e esta registrado em Exclusoes.
+
+O QUE A REENTREGA PRECISA (do criterio de morte reescopado, de OP-739 e de RC-T-157; nao e conclusao desta montagem): (a) uma redacao da clausula de ampliacao de escrita (a da entrega anterior ou outra) que satisfaca os quatro ramos do criterio de morte ao mesmo tempo; (b) MEDIR, por comando publicado, cada um dos quatro caminhos que T-152 escreveu — research/ferramentas/busca-literal.js, research/testes/busca-literal.test.js, test/run.js, package.json — contra as secoes do arquivo congelado arquivos/research/tarefas/T-152/manifesto-montagem.md, e publicar a tabela caminho x secao x condicao satisfeita junto do comando que a gerou (ramo 3); (c) mostrar, tambem por leitura literal do texto proposto, que o conserto de (b) nao afrouxa o ramo 1: caminho mencionado so como assunto no objetivo nao basta, e referencia nao resolvida sem sha256 pinado no manifesto nao basta (ramo 4); (d) responder ao ramo 2 (tarefa com medicao cientifica e instalacao de ferramenta, forma de T-152) sem depender de ordem verbal. Se a medicao de (b) der zero ou cobertura incompleta para alguma redacao, publique o numero e tente refuta-lo fora do instrumento (por exemplo, conferindo grafia do caminho com e sem crase e com barra invertida), em vez de declarar a ausencia como verdade conferida. A saida continua sendo PROPOSTA de clausula em outbox/resultado.md: agente-cientifico.md e norma de nivel 2 e nao se edita nesta tarefa. Codigo ou tabela de apoio, se houver, vai em outbox/codigo/ e outbox/tabelas/.
 
 
 

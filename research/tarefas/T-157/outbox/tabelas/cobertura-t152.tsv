@@ -1,0 +1,11 @@
+# secoes do manifesto de T-152: Instrucoes | Arquivos | Exclusoes | Referencias nao resolvidas
+# sha256 do manifesto lido (LF): bfd7a7019af056ad00e4bdcc837ffaf7389333bd375e6b663e208e9af1a039d2
+caminho	obj_ocorr	c1_objetivo	instr_ocorr	lista_fechada_bloco	arquivos_linhas	arquivos_sha256	exclusoes_ocorr	refs_linhas	anexo	anexo_sha_declarado	anexo_linhas	anexo_confere	c2_v1	modo_v2	c2_v2
+research/ferramentas/busca-literal.js	1	SIM	4	bloco#11	0	NAO	0	0	-	-	0	-	NAO	b-novo	SIM
+research/testes/busca-literal.test.js	1	SIM	4	bloco#11	0	NAO	0	0	-	-	0	-	NAO	b-novo	SIM
+test/run.js	0	NAO	4	bloco#11	0	NAO	1	1	#### ANEXO B — `test/run.js`	1f5ec12630f758565ad3789e9a931b3ea4d46a19688939ec16e08d5bd4585a10	123	SIM(sem-nl-final)	NAO	a-refs+anexo	SIM
+package.json	1	SIM	5	bloco#11	0	NAO	1	1	#### ANEXO A — `package.json`	efaf2c78a9865a666c86dcaf8316b204667dbd5694398cfe0abe9fc266a7ca8c	50	SIM(sem-nl-final)	NAO	a-refs+anexo	SIM
+controle:research/revisoes/RC-T-150-busca-literal-js-devolve-zero-com-controle-positivo-aprovado.md	0	NAO	0	nenhum	1	SIM	0	0	-	-	0	-	SIM	a-arquivos	NAO
+controle:AGENTS.md	0	NAO	2	nenhum	0	NAO	0	0	-	-	0	-	NAO	b-novo	NAO
+controle:artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex	0	NAO	0	nenhum	0	NAO	0	1	-	-	0	-	NAO	a-refs+anexo	NAO
+controle:research/testes/nucleo.test.js	0	NAO	1	nenhum	0	NAO	0	0	-	-	0	-	NAO	b-novo	NAO

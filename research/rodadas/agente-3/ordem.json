@@ -1,18 +1,24 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-06T20:51:06.512Z",
-  "token": "a3b65b24-0210-47d8-bc96-9b52119a906d",
+  "servida_em": "2026-10-06T21:26:38.585Z",
+  "token": "d73ae2c2-d2b7-4640-aefe-746a84dbfaed",
   "ordem": {
     "tarefa": "T-193",
     "titulo": "derivar rigor e modo_sustentacao de C-083 e C-044 a partir dos artefatos no historico git (OP-742)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-193",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "reivindicada",
+    "proximo_estado": "reivindicada",
+    "porque": "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-859",
+        "arquivo": "research/oportunidades/OP-859-reescopo-de-t-193-pelo-evento-000005-agente-1-nao-alcanca-ta.md",
+        "titulo": "reescopo de T-193 pelo evento 000005 (agente-1) nao alcanca tarefa.md vivo: grep -c 'sem gravar copia' devolve 1 em tarefa.md e em bundle/tarefa.md e o paragrafo ESCOPO VIGENTE so existe em bundle/instrucoes.md, prova-contexto.md e manifesto-montagem.md; lendo o papel do diretor, nenhum passo manda gravar reescopo em tarefa.md, e quem le a tarefa viva le a instrucao que o reescopo revogou",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-786",
         "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
@@ -78,37 +84,15 @@
         "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
         "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-826",
-        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
-        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 8,
-      "de": 20,
+      "quantas": 11,
+      "de": 23,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    },
+    "lease_token": "33087174-8ff4-4dbc-a808-8897d96cf3f4"
   },
-  "recusadas": [
-    {
-      "id": "RC-T-155-r2",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-080",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-155",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
-    }
-  ]
+  "recusadas": []
 }

@@ -78,6 +78,8 @@ Conferido depois da extração: `git status --short legacy obsidian fontes-legad
 originais foi recriado. O diretor apontou este risco e ele fica aberto ao crítico: se a
 leitura literal prevalecer, a tarefa morre por (3), e nada nesta entrega o contorna.
 
+> **Errata 2026-10-06 (§9.2):** "a leitura literal" acima superestima: a letra das Instruções proibiria a cópia; a letra do critério (3) não alcança cópia fora do caminho original.
+
 ## 3. C-083 — `rigor: R1`, `modo_sustentacao: [evidencia_computacional, argumento_teorico]`
 
 Enunciado-alvo, `CONJECTURA_REPULSAO_FORMAL.md:L116-119`: existe `C > 0` tal que, para todo
@@ -98,6 +100,7 @@ congelado. Tipo: `conjectura_matematica`, herdado de `T-127` (não rederivado).
   erro < 1e-15) confere a **identidade**, e é a única checagem cruzada do documento; não há
   conferência de `ω(P_p)` contra tabela. Tomo a checagem por duas rotas como o "quando
   aplicável" de R1. Se o crítico não a aceitar para o enunciado, a leitura conservadora é R0;
+  **Errata 2026-10-06 (§9.1):** esta sustentação está substituída. A checagem por duas rotas é identidade algébrica (L35-60) e não é ground truth; o R1 passa a se apoiar na conferência independente de §9.1.
 - **autodeclaração não adotada:** L167 (*"Nível de Rigor R3"*) e L169 (*"alcançando o nível de
   rigor R3"*) — a seção valida a identidade em várias escalas (L178), não a conjectura. R3 pede
   *"reproduzido conforme a norma"*: os scripts que o texto nomeia (L169, L211-212) estão fora
@@ -163,6 +166,7 @@ Ground truth do instrumento, impresso na saída: `pi(1e6)=78498`, `pi(1e7)=66457
    primos do domínio. Esperado: no máximo 340621. Teste que distingue bug de leitura: executar o
    script recuperado e conferir a contagem contra π — não feito (pré-registro). Proposta de
    oportunidade em `outbox/propostas.md`.
+   **Errata 2026-10-06 (§9.3):** a linha do salto 2 (L43) e o T medido de L82 também saem do crivo defeituoso.
 2. **Segunda Lei da enumeração de `horizonte`** (`H_{k+1} < H_k`, L288) contra a tabela do
    mesmo arquivo (L42-44): 0 → 0,938 → 0,9539. Recalculei a entropia binária das três `p` da
    tabela (1,0; 0,6455; 0,3743) e ela reproduz os três H publicados (`b.recalculo` na saída):
@@ -187,11 +191,13 @@ o mesmo padrão em `CONJECTURA_REPULSAO_FORMAL.md` → 2).
 Não medi: não executei nenhum dos programas recuperados nem os scripts que eles citam; não
 conferi `ω(P_p)` contra tabela; não li `RATIO_REPULSAO.md`, `SEGUNDO_MOMENTO.md`, os outros
 arquivos de `obj_5` (README L76-80) nem `RC-T-127-r2`; não li outros blobs.
+> **Errata 2026-10-06 (§9.1):** `ω(P_p)`, `c_{0,1}` e `C_V^2` foram conferidos depois, por `codigo/conferir-paley-c083.js`; o que segue sem execução são os programas recuperados.
 
 Limite: os campos são **propostas** para `T-127`, derivadas só destes quatro textos e da
 regra pré-registrada. R1 de C-083 depende de aceitar a checagem por duas rotas como ground
 truth; R0 de C-044 depende da enumeração do README. Nenhum campo vira canônico por esta
 entrega. A entrega não move `OP-768` nem `OP-742`.
+> **Errata 2026-10-06 (§9.1):** o R1 de C-083 deixou de depender da checagem por duas rotas; passa a se apoiar na conferência independente de ω, `c_{0,1}` e `C_V^2` (31 de 31 linhas).
 
 ## 7. A estrutura abstrata se aplica a outra frente?
 
@@ -211,3 +217,112 @@ enunciado; a regra só vale onde a cláusula validada for distinguível.
 - `tabelas/pre-registro.txt`, `tabelas/extracao-saida.json`, `tabelas/cmp-sha256-saida.txt`,
   `tabelas/anomalias-saida.json`, `tabelas/classificacao-derivada-t193.tsv`;
 - `propostas.md` (duas oportunidades, para quem revisar decidir).
+
+## 9. Errata de 2026-10-06 — devolução do evento `000013` (integrador `agente-2`), achados de `RC-T-193`
+
+Tentativa 2. O texto das §§0-8 fica como foi entregue; as marcas *"Errata 2026-10-06"* inseridas
+nele apontam para esta seção, que prevalece onde as duas divergem. Nenhum valor de campo muda:
+C-083 continua `R1`, C-044 continua `R0`. Muda o que sustenta o R1 de C-083.
+
+### 9.1 O R1 de C-083 passa a se apoiar em conferência independente de ω, `c_{0,1}` e `C_V^2` (defeito vinculante, `RC-T-193` A1)
+
+**O defeito, conferido por leitura antes de editar:** a §3 (L97-100) e a §6 (L192-193 do texto
+original) tomavam a concordância `exc_pair` × `exc_formula` (L68, L178 da cópia) como o *"quando
+aplicável"* de R1. As duas colunas saem da mesma enumeração de cliques, e L35-60 da cópia mostram
+que coincidem para qualquer família de conjuntos: erro zero ali confere álgebra, não aritmética.
+Pela regra que a própria entrega aplicou a C-044 (§4), o artefato sozinho sustentaria R0.
+
+**A conferência que substitui.** Programa novo, regenerável a partir da outbox:
+`node research/tarefas/T-193/outbox/codigo/conferir-paley-c083.js` (`module.exports` +
+`require.main`; lê as linhas L72-102 da cópia; não executa nenhum programa recuperado e não usa as
+colunas `exc_pair`/`exc_formula`). Saída integral em `tabelas/conferencia-c083-saida.txt`, uma
+linha JSON por registro. Método, por primo:
+
+- `P_p` com `x ~ y` sse `x - y` é resíduo quadrático não nulo; `Γ` = vizinhos comuns de 0 e 1,
+  `b0 = |Γ|` conferido contra `(p-5)/4`;
+- `P_p` é arco-transitivo (`x ↦ a·x + b`, `a` resíduo quadrático), então todo clique com pelo
+  menos 2 vértices é levado a um que contém `{0,1}`, e `ω(P_p) = 2 + ω(G[Γ])`;
+- com `T = ω_tabela - 2`, branch-and-bound com cota por coloração gulosa enumera **todos** os
+  `T`-cliques de `G[Γ]` e, no mesmo percurso, detecta se algum se estende a `T+1`. Existe
+  `T`-clique e nenhum `(T+1)`-clique ⇒ `ω(P_p) = ω_tabela`, exato. `c_{0,1} = M_0` é o número de
+  `T`-cliques; `M_1(x)` é quantos contêm `x`; `C_V^2` pela definição de L26-28;
+- para `p <= 449` há uma segunda rota de ω, sem usar transitividade: clique máximo no grafo
+  inteiro (campo `omega_grafo_inteiro`, 25 linhas).
+
+**Ground truth impresso antes da tabela** (primeira linha da saída): `ω(P_5) = 2`, `ω(P_13) = 3`,
+`ω(P_17) = 3`, cada um pelas duas rotas, `"confere":true`. `P_17` é o grafo de Greenwood-Gleason
+da cota `R(4,4) > 17` e `P_5` é o pentágono [NÃO LIDO — fato clássico citado de memória; as
+duas rotas do programa o recalculam].
+
+**Resultado** (`tabelas/conferencia-c083-saida.txt`, última linha):
+`{"registro":"resumo","linhas_pedidas":31,"conferem":31,"ground_truth_confere":true}`, exit 0.
+Nas 31 linhas de `k=0` (L72-102, p de 149 a 2381): ω exato confirmado e igual ao da tabela,
+`c_{0,1}` igual ao da tabela, `C_V^2` igual ao da tabela dentro do arredondamento de 4 casas
+(tolerância 5·10⁻⁵), `b0 = (p-5)/4`, e `ΣM_1 = (ω-2)·M_0`. As colunas `meanOL` e `exc_formula`
+recalculadas a partir das contagens também batem com as 4 casas publicadas (campos `*_medido` ×
+`*_tabela` da saída). Contagem na saída: `grep -c '"confere":true,"segundos"'
+tabelas/conferencia-c083-saida.txt` → `31`; rota do grafo inteiro presente:
+`grep -o '"omega_grafo_inteiro":[0-9]*' tabelas/conferencia-c083-saida.txt | wc -l` → `25`.
+
+**Linhas não reconferidas: nenhuma das 31 de `k=0`.** As cinco que `RC-T-193` deixou de fora
+(p = 1381, 1597, 1997, 2029, 2381; L98-102) foram rodadas primeiro em processos separados, com
+log em `scratchpad/agente-3-T-193/linha-<p>.jsonl` (fora do repositório), e depois na corrida
+única que gerou a saída da outbox (`time` → 2 min 35 s). Linha mais cara, p = 2381, na corrida
+da outbox: campo `segundos` = 99,59, `nos_busca` = 32 508 259. O campo `segundos` varia entre
+corridas e é o único campo não determinístico da saída. **Fora desta conferência:** as 10 linhas
+multiescala de L189-198 (`k >= 1`, p = 509 e 613), que o enunciado L116-119 não usa (`k = 0`), e
+a coluna `exc_pair`, que é identidade.
+
+**p = 1217:** `c_{0,1} = 273` medido (L97 certa); a nota de L104 (*"omitido por `c_{0,1}=1`"*) é
+a errada. Concorda com `RC-T-193` e com `OP-858`.
+
+**O que isto sustenta e o que não sustenta.** Sustenta R1 pela letra de `estados.md`: teste
+exploratório com ground truth aplicável — os valores de ω, `c_{0,1}` e `C_V^2` que o artefato
+publica nas 31 linhas existem e estão certos. Não sustenta R2: a razão `C_V^2/ω` de 0,0054 a
+0,1089, com ω de 7 a 14 (§3, inalterado), continua compatível com qualquer `C >= 0,1089` e não
+distingue lei de crescimento. A conferência é de **dado**, não do enunciado para todo `p`.
+
+**Linha 2 de `tabelas/classificacao-derivada-t193.tsv`**, coluna `fonte_da_derivacao`: trocada
+pela justificativa acima. Texto anterior, preservado aqui na íntegra:
+
+> enunciado-alvo artefatos-recuperados/CONJECTURA_REPULSAO_FORMAL.md:L116-119 (C_V(M_1)^2 <= C*omega(P_p), C nao fixado); R1 por L70-102 e L187-198 (valores de C_V^2 em 31 primos p de 149 a 2381, k=0, e 10 linhas multiescala p=509,613) com checagem por duas rotas so da identidade (L68, L178); autodeclaracao R3 em L167/L169 nao adotada: refere-se a validacao da IDENTIDADE (L23-62), scripts L169/L211-212 fora do bundle e nao executados; argumento_teorico por L110-114 (heuristica assintotica e quasi-randomness); demonstracao_formal so da clausula auxiliar Identidade da Variancia de Extensao (L23-62), nao do enunciado; tipo herdado de T-127
+
+### 9.2 Critério de morte (3) — `RC-T-193` A2 (sugestão não vinculante, aplicada)
+
+A §2 dizia que, *"pela letra"*, a cópia na outbox faria o critério (3) disparar. Isso
+superestima: quem proíbe *"gravar cópia no working tree"* é a seção **Instruções** de
+`bundle/tarefa.md`, matéria de escopo que o evento `000005` reescopou antes da execução; a letra
+do **critério (3)** proíbe *"restaurar arquivo no working tree"*, e uma cópia sob
+`outbox/artefatos-recuperados/` não repõe nenhum dos quatro caminhos originais. Leitura
+corrigida: a letra das Instruções proibiria; a do critério (3) não alcança cópia fora do caminho
+original. O critério (3) **não disparou** pela letra dele, e não só pelo evento `000005`.
+Rodado de novo nesta tentativa: `git status --short legacy obsidian fontes-legadas
+research/evidencias | wc -l` → `0`; `test -e legacy` e `test -e obsidian` → exit 1 (ausentes).
+
+### 9.3 Anomalia 1 de §5 tem causa, e alcança o salto 2 — `RC-T-193` A3 (sugestão não vinculante, aplicada)
+
+Por leitura de `artefatos-recuperados/entropia_salto_quadratico.js`: L39 (`if (val > 1)
+universe.push(val)`) tira o candidato 1 do universo, e L64 (`idx = q * SPOKES.length + s_idx`)
+continua contando-o na posição — lendo, o índice das marcações fica deslocado de uma posição.
+Execução que confirma a causa: a de `RC-T-193` (`exec-corrigido.js` no scratchpad do revisor,
+não persistente); **esta entrega continua sem executar programa recuperado** (pré-registro).
+
+Medido nesta tentativa, com o crivo da outbox:
+`node -e "const m=require('./research/tarefas/T-193/outbox/codigo/conferir-anomalias.js');const c=m.crivo(3000);console.log(m.pi(c,49)-m.pi(c,7),m.pi(c,2209)-m.pi(c,49),m.pi(c,2209))"`
+→ `11 314 329`. O salto 1 (L42, 11 primos novos) confere; o **salto 2** (L43) publica 326
+primos novos contra `π(2209) - π(49) = 314`. Portanto L43 e o *"T medido"* 0,55 e 1,67 de
+L82-83 também são saída do crivo defeituoso, não só o salto 3 (L44). Reforça o R0 de C-044 e não
+muda nenhum campo. Causa registrada em `OP-857`.
+
+Observação do crítico, mantida como dele: a subida de H nos saltos 1-3 (anomalia 2) tem
+explicação mais simples que defeito — a entropia binária cresce enquanto `p(primo)` desce de 1
+para 0,5 —, e a contradição com a Segunda Lei não é evidência do bug.
+
+### 9.4 Arquivos acrescentados ou alterados nesta tentativa
+
+- `codigo/conferir-paley-c083.js` (novo);
+- `tabelas/conferencia-c083-saida.txt` (novo; saída de `node codigo/conferir-paley-c083.js`
+  rodado de dentro de `outbox/`);
+- `tabelas/classificacao-derivada-t193.tsv` linha 2 (C-083), coluna `fonte_da_derivacao`
+  (alterada; texto anterior em §9.1);
+- este `resultado.md`: cinco marcas de errata inseridas e esta seção (nada apagado).

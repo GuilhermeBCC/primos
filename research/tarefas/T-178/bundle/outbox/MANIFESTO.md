@@ -1,10 +1,10 @@
 ---
-id: bundle:b73d0067-4e3a-43a5-bcb8-66dd316c1871:outbox
+id: bundle:3e0e4839-b335-47c0-8753-20b50434384a:outbox
 tipo_documento: operacao.manifesto_contexto
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:b73d0067-4e3a-43a5-bcb8-66dd316c1871
+bundle_id: bundle:3e0e4839-b335-47c0-8753-20b50434384a
 ---
 
 # Outbox permitida

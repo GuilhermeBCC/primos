@@ -1,10 +1,10 @@
 ---
-id: bundle:b73d0067-4e3a-43a5-bcb8-66dd316c1871:contexto
+id: bundle:3e0e4839-b335-47c0-8753-20b50434384a:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:b73d0067-4e3a-43a5-bcb8-66dd316c1871
+bundle_id: bundle:3e0e4839-b335-47c0-8753-20b50434384a
 ---
 
 # Contexto — T-178
@@ -2868,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -3051,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -4409,7 +4410,9 @@ a carga de prova para fora do controle de versao.
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -5107,7 +5110,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -5193,6 +5196,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5914,7 +5953,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -6002,7 +6041,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -6010,6 +6050,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -6139,3 +6187,520 @@ atualizado_em: <ISO-8601>
 | `recusada` sem motivo em `## Decisão` | erro de validação |
 | `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
+
+## research/governanca/protocolos/revisao-critica.md
+
+---
+id: research.protocolo.revisao-critica.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Protocolo de revisão crítica
+
+**Escopo:** toda entrega que afirme resultado, antes de qualquer integração.
+Executado pelo [[research/governanca/papeis/revisor-critico.md]].
+
+## 1. Quando é obrigatória
+
+| entrega | revisão crítica |
+|---|:--:|
+| afirma resultado, mede quantidade ou sustenta enunciado | **obrigatória** |
+| reproduz resultado conhecido sem reivindicar novidade | obrigatória, escopo reduzido |
+| falha operacional ou devolução formal | dispensada |
+| tarefa puramente documental sem enunciado | dispensada |
+
+Dispensa é registrada com motivo. Não existe dispensa por pressa.
+
+## 2. Entrada
+
+O crítico recebe o mesmo bundle do executor, mais a entrega fechada. Não recebe — e não
+pede — o histórico de discussão da tarefa: ele julga o que está escrito, não a intenção.
+
+## 3. Sequência
+
+1. **Contrato:** o que a tarefa prometeu medir, e com qual critério de morte;
+2. **Execução:** o que foi de fato medido, e em que domínio;
+3. **Lacuna:** a distância entre 1 e 2, declarada antes de qualquer julgamento de mérito;
+4. **Nulo:** existe? foi medido no mesmo conjunto de pontos? o efeito sobrevive a ele?
+5. **Controles:** confundidor, vazamento, seleção pós-hoc, ajuste sem poder discriminante;
+6. **Linguagem:** a conclusão cabe no rigor declarado, ou excede o medido?
+7. **Tentativa de refutação:** o crítico constrói ativamente a explicação rival mais barata
+   que produziria o mesmo resultado. Se ela existir e não tiver sido excluída, é achado
+   `bloqueante`;
+8. **Sobrevivência:** o que resistiu, declarado explicitamente.
+
+## 4. Saída
+
+Um `avaliacao.revisao_critica` com, no mínimo:
+
+- `## Contrato e execução` — passos 1 a 3;
+- `## Achados` — um item por achado, com severidade e **menor conserto**;
+- `## Explicação rival` — a alternativa mais barata, e por que foi ou não excluída;
+- `## O que não caiu` — o que sobreviveu à tentativa de refutação;
+- `## Oportunidades` — o que virou item de fila em vez de bloqueio.
+
+## 5. Limites
+
+O parecer não decide destino da entrega — decide **se ela pode ser integrada como escrita**.
+Reescrever escopo é do autor; aceitar, devolver ou escalar é do integrador; mudar norma é
+do dono. O crítico que propõe a tese substituta deixou de ser crítico e vira parte
+interessada, e seu parecer perde valor por construção.
+
+## research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-.md
+
+---
+id: OP-693
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: em_tarefa
+origem: DEC-011, licao 2 (teorema certo)
+papel_alvo: planejador
+criado_em: 2026-09-09
+atualizado_em: 2026-09-09
+---
+
+# OP-693 — o gate de tautologia confere p nao-primo e nao confere se o teorema provado e o enunciado oficial do problema mirado: a disputa forcado vs nao-forcado de Navier-Stokes e o mesmo erro semantico em outra escala
+
+## Oportunidade
+
+**Enunciado falseável:** nenhum passo do rito de revisão crítica — `research/governanca/papeis/revisor-critico.md`
+e `research/governanca/protocolos/revisao-critica.md` — obriga o crítico a **comparar o enunciado
+efetivamente provado ou medido com o enunciado do problema que o claim diz atacar**, quando esse
+problema tem enunciado externo oficial ou canônico. Falsifica-se exibindo o passo, com arquivo e
+linha.
+
+**Medido em 2026-09-09, a partir da raiz do repositório:**
+
+```sh
+grep -n -i "enunciado oficial\|problema aberto\|tautolog\|teorema errado\|enunciado exato" \
+  research/governanca/protocolos/revisao-critica.md research/governanca/papeis/revisor-critico.md
+# research/governanca/papeis/revisor-critico.md:78:## 3. Gate de tautologia — o que erro zero não protege
+# (única linha; é o título do gate que testa p não-primo)
+
+grep -n -i "enunciado" research/governanca/protocolos/revisao-critica.md
+# 19 e 22 — a tabela de quando a revisão é obrigatória; nada sobre comparar com enunciado externo
+
+grep -n -i "enunciado" research/schemas/evidencia.schema.md
+# 24: alvo: <ID do enunciado>   25: tipo_enunciado: <valor canônico>   39: - `## Enunciado-alvo`
+```
+
+O schema de evidência tem a seção `## Enunciado-alvo` e o campo `alvo`, mas o alvo é um **ID
+interno**, e nada exige que ele reproduza o enunciado externo verbatim nem que o crítico declare
+**qual caso** dele foi atingido. São duas representações do mesmo fato — o que se provou e o que
+se diz ter provado — que nada compara: daí a classe `divergencia-nao-comparada`.
+
+**Por que esta é uma oportunidade e não um item de zeladoria, e foi criada com `--forcar-op`:**
+o título nomeia arquivos de norma, e o roteador de `oportunidades.js` mandaria isto para a
+zeladoria. Mas a zeladoria é de ator único e termina a rodada em zero, e mudar
+`revisor-critico.md` é alteração de norma de governança — nível 2 da escala `NIVEIS` de
+`research/ferramentas/catraca-normativa.js` (*"norma de governança"*, quórum de três rótulos
+distintos, *"rito já cobrado por tarefas.js"*; conferido no HEAD de 2026-09-09 com
+`git show HEAD:research/ferramentas/catraca-normativa.js | grep -a -n NIVEIS`, linha 57). O
+esquema responde à direção de `DEC-010`; foi entregue por `T-176`, que `falhou`, e está sendo
+refeito por `T-177`, `executando`. Só uma tarefa com parecer de mérito e conformidade dá esse
+rito. O planejador tria; o conserto é de quem a tarefa designar.
+
+## Por que vale
+
+**Alinhamento à diretriz 1 (`DEC-009` §7), e é direto:** `DEC-011` §2.b define "resolvido" como
+claim cujo `## Enunciado-alvo` **é** o enunciado oficial de um problema do milênio, ou um caso que
+o enunciado oficial nomeia. Essa definição só é conferível se alguém, no rito, compara os dois
+textos. Hoje ninguém é obrigado a fazê-lo, e a barra de `AGENTS.md` §2.5 não tem gaveta para
+isso: a condição 1 regenera, a 2 olha bloqueantes, a 3 exige refutador que tentou — mas o
+refutador não tem item de lista mandando conferir o enunciado — e a 4 é conformidade.
+
+**O caso que motiva, em `DEC-011` §3 `[fonte externa]`:** o teorema da OpenAI atinge as
+alternativas (C) e (D) do enunciado oficial de Navier–Stokes — alternativas que o próprio
+enunciado nomeia e que **admitem** força externa suave. Pela letra, é caso nomeado. A disputa
+"resolveu o problema errado" existe porque as manchetes disseram "resolveu Navier–Stokes" sem
+nomear a alternativa, e o leitor comparou a prova com o espírito sem força de (A)/(B). O gate que
+esta oportunidade pede produz exatamente as três linhas que faltaram: o enunciado oficial
+verbatim; a alternativa atingida, (C) e (D); e o que o enunciado pede e a prova não dá — (A) e
+(B) seguem abertas. Com essas linhas escritas não há disputa; sem elas, há.
+
+**O precedente interno, que já custou um R3:** o lab `c7` caiu porque a "fórmula exata" valia em
+`p` não-primo — identidade em `Z[p]`, não aritmética (`R-13`; `revisor-critico.md` §3 registra
+*"custou um R3"*). O gate de tautologia nasceu disso e pega **esse** erro: a fórmula é vazia. O
+erro desta oportunidade é o de um degrau acima: a fórmula é verdadeira e **responde a outra
+pergunta**. Nenhum controle numérico pega isso, pela mesma razão que o §3 já escreveu: os dados
+batem porque o objeto medido está errado.
+
+**O que se perde ao não fazer:** um claim pode subir a barra dizendo "ataca RH" provando um
+condicional, um caso, ou uma reformulação circular — que é o que `C-109` mediu sobre a rota de
+entropia tensorial —, e o rito não tem o passo que o obriga a dizer o que falta.
+
+**O menor conserto, para a tarefa avaliar e não para esta oportunidade decidir [juízo]:** um
+*gate de enunciado* ao lado do gate de tautologia. Quando o claim nomeia problema externo, o
+parecer `RC-*` traz três linhas: (1) o enunciado oficial **verbatim**, com fonte; (2) qual
+caso, alternativa ou conjunto de hipóteses a prova atinge; (3) **o que o enunciado oficial pede e
+a prova não dá**. O `## Enunciado-alvo` da evidência carrega (1) e (2). É um parágrafo de norma.
+O risco é o de `DEC-009` §10 — virar recitação —, e o critério de morte abaixo existe para
+medir isso.
+
+## Custo estimado
+
+**Pequeno em texto, médio em rito.** Um parágrafo em `revisor-critico.md` (e, se o integrador
+quiser campo, uma linha em `evidencia.schema.md`), passando pelo rito de nível 2: executor,
+crítico e integrador distintos. O que o torna caro é a **prova de que não é recitação**: aplicar
+o gate a um claim existente que nomeia problema externo e obter uma linha (3) que diga algo — e
+não "nada falta".
+
+## Critério de morte
+
+1. **Morre por refutação:** alguém exibe, com arquivo e linha, passo do rito que **já** obriga a
+   comparação entre enunciado provado e enunciado externo. A medição acima devolve zero; se
+   estiver errada, esta oportunidade encerra apontando a linha;
+2. **A tarefa derivada falha** se o gate for acrescentado e, aplicado a um claim-teste que nomeia
+   problema externo — o artigo 10 de `artigos/INDEX.md`, marcado *"NÃO SUBMETER"* porque o
+   teorema-âncora já é conhecido, é candidato natural —, não produzir a linha (3). Gate que não
+   acha diferença num claim que o próprio acervo já sabe que não resolve RH é recitação;
+3. **A tarefa derivada falha** se o gate aceitar paráfrase do enunciado externo no lugar do
+   verbatim com fonte. Paráfrase é onde a alternativa atingida desaparece: "resolveu
+   Navier–Stokes" no lugar de "(C) e (D), com força suave".
+
+## Busca de duplicata
+
+Buscado em 2026-09-09:
+
+```sh
+grep -li -E "enunciado oficial|teorema provado|problema mirado|gate de enunciado|enunciado-alvo" research/oportunidades/OP-*.md \
+  | grep -v '\.log\.md' | xargs -r grep -l -E '^estado: (aberta|aceita|em_tarefa|sem_desfecho)'
+# OP-160  — casa na linha 50, que cita um campo "Status: Teorema Provado e Validado" de rota legada
+#           num script que não mede; assunto diferente (validação empírica de script), não duplicata
+# OP-691, OP-692 — mesma origem (DEC-011), complementares: prova formal e programa; não normam revisão
+# OP-693 — esta
+
+# vizinhas vivas do gate de tautologia, por "tautolog|Z\[p\]|identidade formal" (parecer de 2026-09-09):
+# OP-350 [aceita] — o ramo (d) classifica teorema verdadeiro como tautologia quando o objeto existe fora dos primos
+# OP-473 [aceita] — "não é identidade formal em Z[p]" é satisfeito por qualquer fórmula não-polinomial em p
+# OP-286 [aceita] — o gate é obrigatório antes de R2+ e três entregas seguidas não o rodaram
+# as três são sobre o gate de p não-primo; nenhuma sobre comparar com enunciado externo
+```
+
+`revisor-critico.md` §3 (gate de tautologia) é o vizinho, e é complementar: ele testa se a fórmula
+é vazia; este gate testa se a fórmula responde à pergunta nomeada. `OP-691` (Lean) pega parte
+disto por construção — o tipo do teorema obriga a escrever as hipóteses —, mas só para o que for
+formalizado, e não dispensa o passo no rito.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-09 por `sub-arquiteto-a`.** Encaminhada para `T-178`.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+Seis respostas do planejador (`planejador.md` §2), 2026-09-09, `sub-arquiteto-a`. Declaro a linhagem: sou subator da sessão `arquiteto`, autora desta oportunidade e de `DEC-011`; trio por ordem direta do dono em 2026-09-09, e por isso cada resposta traz o comando que eu mesmo rodei.
+
+1. **Critérios vivos?** Sim. `grep -n -i "enunciado" research/governanca/papeis/revisor-critico.md research/governanca/protocolos/revisao-critica.md` devolve só `revisao-critica.md:19` e `:22` (tabela de quando a revisão é obrigatória) — nenhum passo compara enunciado provado com enunciado externo, logo o critério 1 não disparou. `grep -n -i "enunciado" research/schemas/evidencia.schema.md` devolve as linhas 24, 25 e 39: `alvo: <ID do enunciado>` e `## Enunciado-alvo` são ID interno, sem verbatim. **Ressalva ao critério 2:** `artigos/INDEX.md` linha 19 já diz que o artigo 10 não resolve RH ("teorema-âncora já é conhecido"); a linha (3) sobre ele é controle positivo com resposta conhecida, não teste discriminante — a tarefa não deve contar só isso como prova de que o gate não é recitação.
+2. **Critério de morte?** Sim: três, e o 1 (exibir o passo com arquivo e linha) é a medição que mata.
+3. **Artefato existe?** Sim: os dois arquivos de norma e `evidencia.schema.md` existem (lidos pelos greps acima), e `ls -d artigos/10_*` devolve `artigos/10_rh_primorial_obstructions`.
+4. **Duplicata?** Não. `grep -li -E "gate de enunciado|enunciado oficial|problema mirado" research/oportunidades/OP-*.md | grep -v '\.log\.md' | xargs -r grep -l -E '^estado: (aberta|aceita|em_tarefa|sem_desfecho)'` devolve `OP-692` (programa, do curador — objeto distinto) e `OP-693`; o mesmo padrão sobre `research/tarefas/*/tarefa.md` devolve zero.
+5. **Menor conserto nomeado?** Sim: gate de enunciado ao lado do §3 de `revisor-critico.md`, três linhas no parecer `RC-*` (enunciado oficial verbatim com fonte; caso ou alternativa atingida; o que o enunciado pede e a prova não dá), com `## Enunciado-alvo` carregando (1) e (2).
+6. **Cabe num ciclo?** Sim: um parágrafo de norma e uma aplicação a um claim-teste. `grep -a -n "revisor-critico" research/ferramentas/catraca-normativa.js` só acha o texto da âncora de `AGENTS.md` §2.5 condição 3 (linha 83): `revisor-critico.md` não é superfície ancorada, então a tarefa não espera quórum de nível 3.
+
+**Defeito de rastreabilidade registrado, sem efeito no contrato da tarefa:** a OP cita "nível 2 do esquema de `T-176` (`research/ferramentas/catraca-normativa.js:41-45`, entrega ainda em revisão)". `git show HEAD:research/ferramentas/catraca-normativa.js | sed -n '41,45p'` devolve comentário sobre âncoras; `grep -a -n -i "nivel" research/ferramentas/catraca-normativa.js` só acha "nível 3"; e `T-176` está `estado_operacional: falhou` (evento `000009`, `em_revisao` → `falhou`, ator `agente-3`), com `T-177` `executando` como "volta 2". O motivo de ser oportunidade e não zeladoria fica de pé sem essa citação: `research/ferramentas/tarefas.js:893` exige que mérito e rito venham de atores distintos, nenhum deles o executor, e é esse rito que a mudança de norma precisa.
+
+**Não faça (para a tarefa derivada):** não reescrever o gate de tautologia (§3); não aceitar paráfrase no lugar do verbatim com fonte; não tratar o artigo 10 como único teste do gate; não tocar `AGENTS.md`.
+
+## research/governanca/DEC-011-publicacao-retida-ate-um-problema-do-milenio-e-o-caso-navier-stokes.md
+
+---
+id: DEC-011
+tipo_documento: governanca.decisao
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-09
+atualizado_em: 2026-09-09
+---
+
+# DEC-011 — a publicação fica retida até um problema do milênio resolvido, e o que o caso Navier–Stokes ensina entra no fluxo por portadores
+
+O dono decidiu, em 2026-09-09, por ordem direta, depois de pedir e receber o levantamento do
+anúncio da OpenAI de 2026-09-08 sobre Navier–Stokes. **Esta é a fonte da decisão, e é a única.**
+O que a medição faz neste documento está separado por etiqueta: `[medição]` é o que foi
+conferido neste repositório por comando; `[fonte externa]` é o que foi lido na imprensa e nos
+repositórios públicos em 2026-09-09, com o endereço ao lado; `[juízo]` é inferência deste papel,
+reversível pelo dono a qualquer momento e sem justificar (`DEC-004` §5).
+
+## 0. Por que este documento é `DEC-011`
+
+Conferido em 2026-09-09, a partir da raiz do repositório:
+
+```sh
+find research -name "DEC-*.md" -not -name "*.log.md" | sort
+```
+
+Devolvia, antes deste documento, dez — `DEC-001` a `DEC-010` —, três deles fora de `research/governanca/`
+(`DEC-001` em `research/governanca/decisoes/`, `DEC-002` em `research/migracao/`, `DEC-003` em
+`research/oportunidades/`). **`DEC-011` é o primeiro livre**, tomado pelo caminho de `DEC-009` §0
+e `DEC-010` §0: primeiro livre, sem renumerar nada.
+
+## 1. As palavras do dono, verbatim
+
+Extraídas do transcript desta sessão
+(`~/.claude/projects/C--Users-guilh-projects-javascript-primos/b09454e3-4e58-43df-990e-25909ccd05d5.jsonl`)
+com o script abaixo, salvo em arquivo e rodado com `node`, que lista toda entrada do dono (papel
+`user`, não-meta, conteúdo em texto) com o carimbo UTC:
+
+```js
+const fs = require("fs");
+const T = process.env.T;
+for (const l of fs.readFileSync(T, "utf8").split("\n").filter(Boolean)) {
+  let o; try { o = JSON.parse(l); } catch { continue; }
+  if (!o.message || o.message.role !== "user" || o.isMeta) continue;
+  if (typeof o.message.content !== "string") continue;
+  console.log(o.timestamp, JSON.stringify(o.message.content));
+}
+```
+
+Saída, verbatim — três entradas, e só a terceira é decisão:
+
+| UTC | entrada do dono |
+|---|---|
+| `2026-09-09T12:51:18.650Z` | *"A OpenIA anuciou a resolução de um dos problemas do milenio, busque os detalhes"* |
+| `2026-09-09T12:59:52.422Z` | *"quais descobertas podem afetar minha pesquisa direta e indiretamente"* |
+| `2026-09-09T13:07:44.031Z` | *"não vamos submeter até ter resolvido um dos problemas do milenio..*<br>*vamos incorporar tudo que aprendemos para o projeto"* |
+
+As duas primeiras são o contexto que a terceira chama de *"tudo que aprendemos"*: o levantamento
+do caso (§3) e a leitura do que ele afeta neste projeto (§4). Toda frase deste documento que vá
+além dessas palavras é inferência deste papel e está etiquetada `[juízo]` — inclusive na §2.a,
+que lê o que "não submeter" alcança.
+
+## 2. O que fica decidido
+
+### 2.a A publicação fica retida — o que o dono disse, e a leitura `[juízo]`
+
+O dono disse *"não vamos submeter até ter resolvido um dos problemas do milenio"*. `[juízo]` Este
+papel lê "submeter" como **submeter ou publicar qualquer artefato do projeto** — preprint,
+depósito, artigo —, porque a distinção entre submeter a periódico e publicar em repositório não
+está nas palavras dele, e a leitura estreita deixaria um arXiv de fora do que ele quis reter.
+`[juízo]` Isto é o dono exercendo o item 3 da lista fechada de
+`research/governanca/protocolos/escalada-ao-dono.md` §1 — *originalidade final e publicação* —,
+que `DEC-009` §6 deixou de pé por ser *"ato para fora do repositório, com o nome do dono"*.
+`DEC-009` registrou a dúvida entre a leitura estrita e a leitura por natureza do ato e não a
+resolveu; **esta decisão também não a resolve**. `[juízo]` Ela registra que, nesta data, o dono
+exerceu a segunda: reteve o ato de publicar e lhe deu uma condição.
+
+### 2.b O que "resolvido" significa para o fluxo `[juízo]`
+
+A diretriz 3 (`DEC-009` §1) exige que a condição seja verificável **pelo fluxo**, senão a
+retenção vira espera pelo dono — que é a dependência que a diretriz proíbe. A operacionalização
+é esta, e é inferência deste papel:
+
+> um problema do milênio está **resolvido**, para efeito desta decisão, quando existe claim
+> `C-NNN` em `research/evidencias/brain/` cujo `## Enunciado-alvo` é o **enunciado oficial** de
+> um dos sete Millennium Prize Problems, tal como publicado pelo Clay Mathematics Institute —
+> ou um dos casos que **o próprio enunciado oficial** nomeia como suficiente —, e esse claim
+> passa as quatro condições de `AGENTS.md` §2.5 **com a condição 1 na modalidade de demonstração
+> formal** (`revisor-critico.md` §4: *"demonstração formal — sustenta proposição/teorema"*;
+> *"benchmark não prova teorema"*) **e rigor `R4`** — o degrau que hoje só `C-109` ocupa.
+
+Dois esclarecimentos que a definição carrega. Primeiro, **"caso que o enunciado oficial nomeia"**
+é pela letra, não pelo espírito: o precedente é o anúncio de 2026-09-08, cuja prova atinge as
+alternativas (C) e (D) do enunciado de Navier–Stokes — que o enunciado nomeia e que admitem força
+suave (§3, linha 8) —, e cuja manchete disse "resolveu Navier–Stokes" sem nomear a alternativa. A disputa
+"problema errado" é o que acontece quando ninguém escreve qual caso foi atingido e o que ficou de
+fora — `OP-693` existe por isso. Pela letra e por esta definição, (C)/(D) contam; (A)/(B), sem
+força, seguem abertas, e é isso que a terceira linha do gate escreveria. Segundo, a definição diz
+quando publicar **fica possível**; publicar continua sendo ato do dono (§2.a). O fluxo confere a
+condição; não assina.
+
+### 2.c Nada espera por isso
+
+`DEC-009` §6 item 3, verbatim: *"nada que dependa do item 3 pode ficar parado por ele. Trabalho
+que espere publicação continua sendo produzido, revisado e integrado; o que fica retido é o ato
+de publicar, não o de pesquisar."* Esta decisão herda a frase inteira. Consequência concreta: os
+artigos que `artigos/INDEX.md` marca como prontos **ficam prontos e não submetidos**, e nenhuma
+tarefa ou oportunidade pode ter "aguardando publicação" como bloqueio — a §7 mede isso.
+
+### 2.d "Incorporar tudo que aprendemos" — como
+
+O que foi aprendido está na §3 (fatos, com fonte) e na §4 (lições, `[juízo]`). Cada lição que
+deixa item aberto ganha **portador** na fila de oportunidades (§5), porque `DEC-009` §5 mediu que
+item aberto sem portador é teste impossível: *"nenhum ator podia pegá-lo por construção"*. As
+lições que não deixam item aberto dizem por quê, no lugar.
+
+## 3. O caso, com fonte `[fonte externa, lido em 2026-09-09]`
+
+| # | fato | fonte |
+|---|---|---|
+| 1 | Em 2026-09-08 a OpenAI anunciou que um modelo interno, não lançado, provou blow-up em tempo finito para Navier–Stokes 3D **com força externa suave**, energia cinética limitada, no espaço inteiro e no toro — as alternativas (C) e (D) do enunciado oficial. A formalização em Lean 4 está pública | [github.com/openai/NavierStokesAndEuler](https://github.com/openai/NavierStokesAndEuler) (README lido); [kingy.ai](https://kingy.ai/blog/navier-stokes-ai-proof-claims-dispute/) (lido) |
+| 2 | Escala declarada pela OpenAI: cerca de 10.000 agentes concorrentes, cerca de 88 h, 2,7 milhões de mensagens, cerca de 130 bilhões de tokens de saída; formalização e verificação em Lean em mais 17 h, pelo GPT-6 Astra | [OfficeChai](https://officechai.com/ai/openai-shares-solution-to-navier-stokes-problem-created-by-a-model-significantly-more-capable-than-astra/) (lido), relatando o post da OpenAI — fonte única desta linha |
+| 3 | A prova **não** foi examinada por matemáticos de fora da empresa; a OpenAI diz que não reivindica o prêmio; o Clay Mathematics Institute não se manifestou, e a regra dele exige publicação em periódico e dois anos de aceitação | [OfficeChai](https://officechai.com/ai/openai-shares-solution-to-navier-stokes-problem-created-by-a-model-significantly-more-capable-than-astra/) (lido); [kingy.ai](https://kingy.ai/blog/navier-stokes-ai-proof-claims-dispute/) (lido) |
+| 4 | Levent Alpöge (Anthropic) e Tristan Buckmaster (NYU) provaram blow-up com força suave para o meio poroso incompressível, Boussinesq 2D e Euler 3D, com Lean; primeira solução em 2026-08-15, Lean em 2026-08-22; postaram os preprints com as formalizações e anunciaram cerca de 12 h antes da OpenAI. Buckmaster diz ter acelerado o anúncio depois que a OpenAI soube do avanço. Terence Tao chamou de *"remarkable achievement"* | [Blog de Tao](https://terrytao.wordpress.com/2026/09/07/finite-time-blowup-with-smooth-forcing-term-for-the-incompressible-porous-medium-boussinesq-and-incompressible-euler-equations/) (lido); [Unite.AI](https://www.unite.ai/buckmaster-and-alpoge-post-ai-fluid-blowup-proofs-dispute-openai-contact/) (só trecho de busca); [Quanta](https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/) (lido) |
+| 5 | Buckmaster relata pressão de Sébastien Bubeck e pergunta se sessões dele no Codex alimentaram o modelo; a OpenAI nega acesso ao trabalho não publicado, diz não poder descartar dados de uso desidentificados, e reconhece a prioridade do par em Euler forçado; Bubeck nega as ameaças | [Fortune](https://fortune.com/2026/09/08/openai-says-it-cracked-navier-stokes-math-grand-challenge-buckmaster-accusation-cheating-intimidation-tao-lament/) (lido); [kingy.ai](https://kingy.ai/blog/navier-stokes-ai-proof-claims-dispute/) (lido) |
+| 6 | Charles Fefferman, autor do enunciado oficial, disse-se *"thrilled"* e nomeou Diego Córdoba e Luis Martínez-Zoroa como *"the heroes of the story"* — os que abriram o caminho que os agentes percorreram | [Quanta](https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/) (lido) |
+| 7 | Tao lamentou o uso de problemas abertos como prova de marketing e falou em *"strip-mining of open problems"* | [Fortune](https://fortune.com/2026/09/08/openai-says-it-cracked-navier-stokes-math-grand-challenge-buckmaster-accusation-cheating-intimidation-tao-lament/) (lido) |
+| 8 | O enunciado oficial (Fefferman, Clay Mathematics Institute, p. 2) pede prova de **uma** de quatro afirmações. Em (A) e (B) a força externa é tomada identicamente zero. Em (C), *breakdown* em ℝ³: *"there exist a smooth, divergence-free vector field u°(x) on ℝ³ and a smooth f(x,t)"* satisfazendo as condições de decaimento (4) e (5), para os quais não existe solução suave de energia limitada — condições (6) e (7); (D) é o análogo periódico, com (8)–(11). A força externa suave está **dentro** de (C) e (D), como parte do que se pede exibir | [PDF oficial](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf) (lido, páginas 1–3) |
+
+**Limites desta leitura, ditos sem eufemismo.** "(lido)" marca fonte lida na íntegra pelo fetch
+desta sessão; "(só trecho de busca)" marca fonte de que só o resumo do buscador chegou. O post da
+OpenAI ([openai.com/index/navier-stokes-solution](https://openai.com/index/navier-stokes-solution/))
+devolveu 403, a CNN 451, XenoSpectrum e Yahoo Tech 403, e a Nature redirecionou para login — por
+isso nenhum deles é fonte de linha nenhuma; os fatos do post chegam pelo README do GitHub, que foi
+lido, e pela OfficeChai, que o relata. Ninguém deste projeto rodou o `lake build` da OpenAI. **Nada da tabela é verificado por este projeto**, e
+esta decisão não afirma que a prova esteja certa (§6).
+
+## 4. O que o caso ensina a este projeto `[juízo]`
+
+Seis lições. Quatro deixam item aberto e ganham portador; duas não deixam, e dizem por quê.
+
+### L1 — prova formal é a régua, e a barra já a admite sem ninguém usar
+
+`AGENTS.md` §2.5, condição 1, verbatim: *"artefato regenerável — script + comando + saída, prova
+formal completa, ou fonte publicada"*. A modalidade *prova formal completa* existe na norma desde
+que a barra existe, e o texto não diz quem verifica. `[medição]`:
+
+```sh
+grep -rhn "^rigor:" research/evidencias/brain/C-*/evidencia.md | sed 's/^[0-9]*://' | sort | uniq -c
+#   3 R0   6 R1   34 R2   32 R3   1 R4
+grep -rli "prova completa\|prova formal\|demonstra[çc][aã]o formal\|theorem1_proof" research/evidencias/brain/C-*/evidencia.md
+# C-109 (R4: "Prova completa: artigos/10_rh_primorial_obstructions/theorem1_proof.md")   C-111
+grep -rli "lean 4\|lean4\|mathlib" research/labs research/governanca research/evidencias research/MANIFESTO.md AGENTS.md | grep -v DEC-011
+# research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md — nota em externas/ sobre trabalho de terceiros, não claim
+which lean lake elan
+# nenhum
+```
+
+Dois claims satisfazem a condição 1 por prova, e a prova é **escrita e auditada por humano**;
+nenhum dos 76 é verificado por máquina, e a ferramenta não está na máquina. `[juízo]` Prova
+verificada por máquina é a forma mais forte da modalidade, e é a que os dois lados do caso
+entregaram. **Portador: `OP-691`**, piloto em `c3`/`c4` da escada de Paley — a base do
+carro-chefe, *"R3 interno"* segundo `research/labs/sato-tate-vertical-cliques/lab.md:25`.
+
+### L2 — o teorema provado tem de ser o teorema mirado
+
+A prova do caso atinge (C) e (D), alternativas que o enunciado oficial nomeia e que admitem força
+suave (§3, linha 8); a manchete disse "resolveu Navier–Stokes" sem nomear a alternativa, e a disputa "problema
+errado" nasceu de comparar a prova com o espírito sem força de (A)/(B) em vez de com a letra.
+Faltaram três linhas: o enunciado verbatim, a alternativa atingida, e o que ficou de fora. Este
+projeto já morreu de erro do mesmo gênero em outra escala: o lab `c7` caiu porque a "fórmula exata" valia em `p` não-primo — identidade formal, não
+aritmética (`R-13`; `revisor-critico.md` §3 conta o custo). O gate de tautologia pega **isso**;
+não pega o passo anterior — conferir se o enunciado provado é o enunciado do problema nomeado.
+`[medição]`: `grep -n -i "enunciado oficial\|enunciado exato\|teorema errado"` sobre
+`research/governanca/papeis/revisor-critico.md` e
+`research/governanca/protocolos/revisao-critica.md` devolve **zero** linhas. **Portador:
+`OP-693`.** E a §2.b depende dele: "resolvido" só é conferível se alguém compara o
+`## Enunciado-alvo` com o enunciado oficial.
+
+### L3 — prioridade sem publicar precisa de carimbo
+
+Alpöge–Buckmaster anunciaram primeiro, com preprints e Lean públicos; a OpenAI chegou cerca de
+12 h depois e reconhece a prioridade deles em Euler forçado (§3, linhas 4 e 5); e Buckmaster diz
+ter acelerado o anúncio sob pressão, depois que a OpenAI soube do avanço. `[juízo]` O que
+sustentou a prioridade foi o artefato público e datado — e eles o tiveram publicando. Esta
+decisão retém a publicação; a lição é que **retido não pode significar sem prova de
+existência**. `[medição]`, 2026-09-09:
+
+```sh
+git remote -v
+# (vazio)
+git tag | wc -l
+# 4  — todas locais; sem remote, nenhuma está fora deste disco
+grep -rhoi "arxiv:[0-9]\{4\}\.[0-9]\{4,5\}" artigos | sort -u
+# três identificadores, todos citações a terceiros; nenhum é do projeto
+grep -rl "^originalidade: originalidade_aprovada" research/evidencias | wc -l
+# 0
+```
+
+O acervo inteiro existe em um disco, sem âncora externa de data. **Portador: `OP-694`.**
+A outra metade da lição — sessões de agente alimentarem modelos de terceiros — está fora do
+alcance de qualquer ato neste repositório, e fica registrada aqui **sem portador** por isso: não
+há oportunidade que a resolva, e fingir que há seria portador vazio.
+
+### L4 — o programa vem antes do enxame
+
+Fefferman deu o crédito a quem escreveu o programa; a OpenAI pôs o enxame sobre ele. Este
+projeto não compete em computação (§3, linha 2); o que pode ter é o programa. `[medição]`:
+
+```sh
+grep -rli "mil[eê]nio\|millennium\|clay mathematics\|clay institute" research/labs research/governanca research/MANIFESTO.md AGENTS.md | grep -v DEC-011 | wc -l
+# 0   (este documento e o log dele excluídos: citam o milênio porque nasceram da decisão)
+```
+
+Nenhum documento vivo declara qual problema do milênio o projeto mira, nem a rota. A condição da
+§2.a não tem objeto escrito. **Portador: `OP-692`**, ao `curador`: escolher o alvo com escopo
+negativo, escrever a rota a partir dos nove labs abertos, e registrar o enunciado oficial
+verbatim. **Esta decisão não escolhe o alvo** (§6).
+
+### L5 — resposta sem insight — sem portador, e por quê
+
+A crítica de Tao (§3, linha 7) é contra produzir resposta sem cadeia de evidência. A cadeia deste
+projeto — `pergunta → contexto congelado → tarefa → execução → evidência → revisão → integração →
+projeções` (`research/MANIFESTO.md`) — **é** a norma contra isso, e está em vigor. Não há item
+aberto: se alguém medir a cadeia sendo pulada, isso é oportunidade de `defeito` própria, com a
+medição, e não esta decisão.
+
+### L6 — verificar antes de anunciar — sem portador, e por quê
+
+Os dois lados do caso verificaram em Lean antes de anunciar; a disputa é sobre prioridade, não
+sobre correção. Neste projeto, a §2.b amarra "resolvido" à barra de `AGENTS.md` §2.5, e a barra
+já exige refutador que tentou e falhou (condição 3). **Esta decisão é o ato**; não há segundo.
+
+## 5. Portadores — exatamente quatro `[medição]`
+
+Criados em 2026-09-09 por `node research/ferramentas/oportunidades.js criar`, com histórico e
+projeção da fila regenerados no mesmo ato:
+
+| portador | tipo | papel_alvo | lição | o que mede |
+|---|---|---|---|---|
+| `OP-691` | `pesquisa` | `planejador` | L1 | se "prova formal completa" é atingível por este fluxo, a que custo, e o que ela pega que o gate de tautologia não pega |
+| `OP-692` | `pesquisa`, destino `lab` | `curador` | L4 | qual problema do milênio o acervo mira e qual é a rota — ou que não há rota, dito por escrito |
+| `OP-693` | `defeito`, `divergencia-nao-comparada` | `planejador` | L2 | se o rito de revisão obriga a comparar teorema provado com enunciado mirado; criada com `--forcar-op` porque muda norma e norma passa por tarefa com parecer, não por zeladoria |
+| `OP-694` | `defeito`, `passivo-cientifico` | `planejador` | L3 | se algum artefato do acervo tem prova de existência fora deste disco |
+
+Nenhum dos quatro muda de estado por este documento. Triar é do `planejador` (`DEC-004`).
+
+## 6. O que esta decisão NÃO faz
+
+- **não altera norma nenhuma.** `AGENTS.md`, `escalada-ao-dono.md`, `PAPEIS.md`, os papéis e os
+  protocolos ficam **sem uma linha mudada**. `[medição]`:
+  `node research/ferramentas/catraca-normativa.js conferir` devolve *"PASSOU"* antes e depois
+  deste documento — 26 âncoras na primeira conferência, 28 na última, e as duas novas vieram de
+  edição de **outra sessão** em `research/ferramentas/catraca-normativa.js` na mesma manhã
+  (`git status --porcelain` mostra o arquivo modificado fora desta rodada); este documento não o
+  toca;
+- **não escolhe o problema do milênio.** Escolher por dedução aqui — *"o projeto é de primos,
+  logo Riemann"* — seria o alvo sem rota que `OP-692` existe para impedir;
+- **não torna Lean obrigatório.** `OP-691` é piloto; a norma que o tornaria condição é decisão
+  de outra rodada, com parecer;
+- **não cria tarefa, não move estado de nada, não toca `artigos/INDEX.md`, não retrata nada;**
+- **não afirma que a prova da OpenAI está correta**, nem que a de Alpöge–Buckmaster está. A §3 é
+  leitura de fonte, e os limites dela estão escritos lá;
+- **não resolve a dúvida de `DEC-009` §6 item 3.** Registra o exercício do dono nesta data
+  (§2.a), e a definição da §2.b é `[juízo]` reversível;
+- **não conserta o que já estava vermelho.** `[medição]`: `node research/ferramentas/validar.js`
+  devolvia, antes deste documento, um erro (`research/evidencias/brain/C-020/evidencia.md`,
+  *"hipotese confirmada no escopo exige R3 ou R4"*) e dois avisos de digest fora do protocolo
+  (`research/migracao/propriedade.md` e `RC-T-159-r3`). Nenhum é desta rodada; esta rodada não
+  pode acrescentar nenhum.
+
+## 7. Como saber se falhou
+
+- **falha se algo for submetido antes da condição.** Medida:
+  `grep -rl "^originalidade: originalidade_aprovada" research/evidencias | wc -l` — **0** hoje, e
+  tem de continuar 0 até existir o claim da §2.b; e `grep -c -i "submetido" artigos/INDEX.md` —
+  **0** hoje;
+- **falha se a retenção virar gate.** Medida:
+  `grep -rli "aguardando publica\|aguardando submiss" research/tarefas research/oportunidades | wc -l`
+  — **0** hoje. Qualquer item não terminal que apareça aí é `DEC-009` §6 item 3 violado;
+- **falha se os portadores ficarem parados com a fila andando.** É o teste de `DEC-009` §10
+  aplicado aqui. Medida:
+  `node research/ferramentas/oportunidades.js listar --estado aberta | grep -E "OP-69[1-4]"` —
+  se as quatro seguirem `aberta` enquanto a fila anda, a autonomia não pegou o que a própria
+  decisão criou;
+- **falha se um claim contra o alvo subir sem comparar enunciados.** Enquanto `OP-693` não
+  fechar, qualquer parecer `RC-*` sobre claim que nomeie problema externo tem de trazer, em
+  prosa, o que o enunciado oficial pede e a prova não dá. Se não trouxer e o claim subir, a §2.b
+  foi lida e não usada;
+- **falha se a §2.b for usada como paráfrase.** Se "resolvido" for declarado sobre claim cujo
+  `## Enunciado-alvo` não seja o texto oficial nem um caso que o texto oficial nomeia, o erro do
+  caso Navier–Stokes se repetiu aqui, com a agravante de estar escrito para não se repetir.
+
+Nenhum desses desfechos é esta decisão errando. Todos são o que ela existe para tornar visível.

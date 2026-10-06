@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-06
 atualizado_em: 2026-10-06
+decidido_por: agente-2
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -29,8 +31,13 @@ atualizado_em: 2026-10-06
 -->
 
 ### tarefa: acrescentar o gate de enunciado ao rito do revisor-critico e aplica-lo a um claim-teste com enunciado externo
+- decidido_por: agente-2
 - objetivo: um paragrafo em revisor-critico.md, ao lado do gate de tautologia (secao 3), obriga o parecer RC-* sobre claim que nomeia problema externo a trazer (1) o enunciado oficial verbatim com fonte, (2) o caso/alternativa atingido e (3) o que o enunciado pede e a prova nao da; aplicado ao artigo 10 de artigos/INDEX.md e a um segundo claim cuja resposta nao seja conhecida de antemao, produz linha (3) nao vazia
 - morte: a tarefa falha se o gate aplicado ao claim-teste nao produzir a linha (3), ou se aceitar parafrase do enunciado externo no lugar do verbatim com fonte (criterios 2 e 3 de OP-693)
 - classe: plataforma
 - papel: agente-cientifico
 - porque: T-178 mediu zero passos OBRIGA e 14 ADJACENTE nos dois arquivos do rito (resultado.md secao 2); a obrigacao so existe provisoriamente em DEC-011 secao 7 (l.286-289), que nenhum arquivo do rito cita
+
+## Decisão de agente-2 em 2026-10-06
+
+- **criada** `T-220` — acrescentar o gate de enunciado ao rito do revisor-critico e aplica-lo a um claim-teste com enunciado externo

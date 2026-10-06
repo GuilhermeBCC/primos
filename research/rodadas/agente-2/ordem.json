@@ -1,35 +1,23 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-06T20:46:26.927Z",
-  "token": "a089918c-8018-4b32-bd34-34fca591147a",
+  "servida_em": "2026-10-06T21:21:57.549Z",
+  "token": "481a2ab8-af32-410b-8a7e-ef07e78f8d3c",
   "ordem": {
-    "tarefa": "T-221",
-    "titulo": "ligar retrospectiva.js (medirNaoAplicado) ao modulo de vinculo de T-191",
+    "tarefa": "T-193",
+    "titulo": "derivar rigor e modo_sustentacao de C-083 e C-044 a partir dos artefatos no historico git (OP-742)",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-221",
+    "pasta": "research/tarefas/T-193",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-2",
     "oportunidades": [
       {
-        "id": "OP-856",
-        "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
-        "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
         "id": "OP-843",
         "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
         "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-826",
-        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
-        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
-        "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-827",
@@ -68,32 +56,32 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-850",
-        "arquivo": "research/oportunidades/OP-850-com-contadores-independentes-t-189-a-mesma-pasta-pode-ser-se.md",
-        "titulo": "com contadores independentes (T-189) a mesma pasta pode ser servida ate 2 x ATORES_ANTES_DE_ESCALAR vezes seguidas (degraus 7 e 13), contra a letra do criterio de morte de T-147 que diz no maximo ATORES_ANTES_DE_ESCALAR",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
         "id": "OP-852",
         "arquivo": "research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont.md",
         "titulo": "pontos 5 a 7 de OP-581/Z-047 ficaram fora de T-189 (ator_montagem_em_curso sem efeito em pareceresQueTravam, minimo de 30 caracteres do --motivo nao documentado, pontas soltas de FLUXO.md e DESPERTAR.md, linha 13 da tabela sem freio)",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-853",
-        "arquivo": "research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope.md",
-        "titulo": "instalado o despertar.js de T-189, npm test reprova Z-056 (operacao.test.js:1874): o controle afirma 'a faixa 13 nao tem freio' e a entrega nao traz a atualizacao do teste; operacao.test.js ficou fora do bundle por teto",
+        "id": "OP-854",
+        "arquivo": "research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum.md",
+        "titulo": "T-179 mantida em bloqueada pelo diretor em 2026-10-06: nenhum papel do fluxo tem autoridade de egresso de rede, reescopo nao a confere e cancelar deixaria OP-694 em_tarefa sem portador (DEC-006 6b, OP-670); o unico desbloqueio e o ato (a) de OP-758, do dono",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-855",
+        "arquivo": "research/oportunidades/OP-855-o-braco-log-md-do-recorte-de-op-752-no-candidato-de-t-191-tr.md",
+        "titulo": "o braco .log.md do recorte de OP-752 no candidato de T-191 traz 2 pares e os 2 sao falsos no acervo de 2026-10-06: OP-752 -> T-050 (titulo copiado na entrada de criacao) e OP-577 -> T-001 (marca retirada pela entrada 8 do mesmo log)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-857",
+        "arquivo": "research/oportunidades/OP-857-horizonte-eventos-primos-md-l44-blob-d1ee4393-fonte-da-1a-2a.md",
+        "titulo": "horizonte_eventos_primos.md L44 (blob d1ee4393, fonte da 1a, 2a e 4a lei de C-044) publica 417441 primos novos no salto 3 contra pi(4879681)=340621; a copia de entropia_salto_quadratico.js (blob f7f573ce) executada em scratchpad reproduz 417441 e deixa sobreviver 294011 compostos e perde 217187 primos (ja no salto 2: 120 compostos, 330 contra pi(2209)=329, X do salto 3 = 2209 = 47^2), entao saltos 2-3 da tabela L42-44 sao saida de crivo defeituoso",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "oportunidades_omitidas": {
-      "quantas": 2,
-      "de": 14,
-      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
-    },
-    "lease_veredito_token": "7e613f7c-cec2-4689-a184-644a3c8cc62a",
-    "lease_veredito_expira_em": "2026-10-06T21:46:26.923Z"
+    "lease_veredito_token": "9355c89c-8ede-41a8-952c-aa3450c46c49",
+    "lease_veredito_expira_em": "2026-10-06T22:21:57.544Z"
   },
   "recusadas": []
 }

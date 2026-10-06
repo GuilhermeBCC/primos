@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-193
 papel_alvo: diretor
 criado_em: 2026-09-23
-atualizado_em: 2026-10-02
+atualizado_em: 2026-10-06
 ---
 
 # OP-768 — T-193 exige git show apos congelamento, mas proibe copia no working tree e papel restringe execucao ao bundle

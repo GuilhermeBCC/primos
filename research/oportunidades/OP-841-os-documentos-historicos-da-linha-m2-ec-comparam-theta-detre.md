@@ -17,7 +17,7 @@ atualizado_em: 2026-10-05
 A linhagem PSQ dos documentos de resultado da linha M2-EC nao traz o valor medido de `theta`
 RAW com a grade alargada; uma nota datada nela (registro historico se clarifica, nao se
 reescreve) registraria `1.3948` (`m2_ec_fast`) e `1.3950` (`m2_ec_logdetrend`) a 10^9 no lugar
-da leitura de `1.10`/`1.200` como medicao.
+da leitura de `1.10`/`1.200` como medicao [relato: T-089 tabelas e RC-T-089, reimpresso por grep RAW nos stdout do revisor].
 
 ## Por que vale
 
@@ -29,10 +29,10 @@ secao 5, que as localiza em `LOG_PESQUISA.md:36`, `resultados_m2_ec_2026-05-16.m
 `resultados_m2_ec_logdetrend_2026-05-17.md:10`] usam o teto como se fosse medicao.
 
 Ganho: quem ler a linha passa a comparar contra o valor medido. Ressalva do parecer que deve ir
-junto da nota: `RC-T-089` mediu que a deriva pura `mu*pi(X)` da `theta` `1.4158` a 10^9, entao o
+junto da nota: `RC-T-089` mediu que a deriva pura `mu*pi(X)` da `theta` `1.4158` a 10^9, entao o [relato: linha DETRENDED de deriva_fast_largo9.out, RC-T-089]
 RAW e essencialmente o expoente efetivo da deriva e nao tem significado aritmetico proprio.
 
-Relacao com `OP-198` (aceita): ela enuncia o mesmo teto para `1.200` e propoe o mesmo teste
+Relacao com `OP-198` (aceita): ela enuncia o mesmo teto para `1.200` e propoe o mesmo teste [relato: OP-198]
 (alpha em `[-0.3, 1.5]`); `T-089` e a resposta ao criterio de morte dela (o valor subiu acima de
 1.2, logo o defeito era real). `OP-198` afirma que o `1.10` do fast era interior a grade, o que
 T-087 e T-089 mostram ser falso (`alpha=0.6000` e o ultimo ponto de `t<3000`). `OP-198` fica

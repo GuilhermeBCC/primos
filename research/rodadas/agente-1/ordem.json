@@ -1,101 +1,26 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-06T06:48:22.825Z",
-  "token": "b68a62d7-772b-4398-83c7-7a3fd6cf832d",
+  "servida_em": "2026-10-06T07:02:04.914Z",
+  "token": "5fa8af32-f5c3-41ef-81cd-dce8253186d8",
   "ordem": {
-    "tarefa": "T-157",
-    "titulo": "escrever de onde vem a autoridade para uma tarefa escrever fora da outbox",
+    "tarefa": "T-155",
+    "lab": null,
+    "titulo": "fechar RC-T-155-r2, que trava T-155 em 'bloqueada'",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-157",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-157-a-clausula-proposta-em-9-7-falha-o-proprio-teste-contra-o-pr.md",
-        "severidade": "bloqueante",
-        "ator": "agente-3",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-157-a-clausula-proposta-em-9-7-falha-o-proprio-teste-contra-o-pr.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
-    "ator": "agente-1",
-    "oportunidades": [
-      {
-        "id": "OP-844",
-        "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
-        "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-838",
-        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
-        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-840",
-        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
-        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
-        "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-826",
-        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
-        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-827",
-        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
-        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-829",
-        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
-        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-830",
-        "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
-        "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-832",
-        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
-        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-836",
-        "arquivo": "research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim.md",
-        "titulo": "a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros dos conjuntos publicados por RES-T-162 e RES-T-163, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-837",
-        "arquivo": "research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess.md",
-        "titulo": "RES-T-105 (reentrega de T-105) publica as contagens 14 travessias, sete estados e muda em 4 de 8 so no T declarado de 19/ago (03:45Z, 22/30), e no minuto que melhor reproduz a projecao (04:03Z, 28/30) contexto_pendente cruza e elas viram 15, oito e 3 de 8; secao 6 cita comando que imprime NaN e chama 0.231 de maximo",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-839",
-        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
-        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-843",
-        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
-        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      }
-    ],
-    "lease_veredito_token": "f9df4de4-3918-4c93-997c-99301a82b650",
-    "lease_veredito_expira_em": "2026-10-06T07:48:22.823Z"
+    "pasta": "research/tarefas/T-155",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "parecer": "research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md",
+    "parecer_id": "RC-T-155-r2",
+    "parecer_autor": "agente-3",
+    "porque": "RC-T-155-r2 esta 'aberta' e 'bloqueante' contra T-155, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md --ator agente-1 --motivo \"<o que mudou no mundo>\"' quando o achado caiu, ou '... retirar --arquivo research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md --ator agente-1 --motivo \"<por que o achado nao procede>\"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.",
+    "ator": "agente-1"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-157",
+      "motivo": "agente-1 julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator"
+    }
+  ]
 }

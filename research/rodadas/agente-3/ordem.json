@@ -1,18 +1,18 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-06T01:49:14.359Z",
-  "token": "419106d7-e381-40e9-b830-8bfdce5949cc",
+  "servida_em": "2026-10-06T02:03:58.565Z",
+  "token": "ed1bf2fb-407c-4778-b621-8518b8a66fde",
   "ordem": {
     "tarefa": "T-077",
     "lab": null,
-    "titulo": "gerar subator para T-077, sem ator elegivel em 'contexto_pendente'",
+    "titulo": "gerar subator para T-077, sem ator elegivel em 'resultado_entregue'",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
     "pasta": "research/tarefas/T-077",
-    "estado_atual": "contexto_pendente",
+    "estado_atual": "resultado_entregue",
     "proximo_estado": null,
     "tipo_ordem": "escalada_esgotamento",
-    "porque": "agente-1, agente-3 estao barrados por separacao em 'contexto_pendente' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-z --tarefa T-077 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
+    "porque": "agente-1, agente-2, agente-3, agente-4 estao barrados por separacao em 'resultado_entregue' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator sub-agente-3-z --tarefa T-077 --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta",
     "subator": "sub-agente-3-z",
     "ator": "agente-3",
     "oportunidades": [
@@ -68,32 +68,8 @@
   },
   "recusadas": [
     {
-      "id": "RC-T-155",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "RC-T-157",
-      "motivo": "agente-1, agente-3 receberam T-157 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-080",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-155",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-157",
-      "motivo": "agente-3 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-3 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
       "id": "T-077",
-      "motivo": "agente-1, agente-3 foram barrados por separacao em 'contexto_pendente': sem ator elegivel (esgotamento)"
+      "motivo": "agente-1, agente-2, agente-3, agente-4 foram barrados por separacao em 'resultado_entregue': sem ator elegivel (esgotamento)"
     }
   ]
 }

@@ -1,0 +1,50 @@
+# T-221 — npm test numa copia da arvore (agente-1, 2026-10-06)
+# copia: tar da arvore viva sem .git e sem .claude, duas vezes (base/ e cand/), no scratchpad da sessao, iniciada 2026-10-06T20:27:00Z; TMP/TEMP/TMPDIR no scratchpad
+# tar saiu com 2 por um symlink nao criavel em research/tarefas/T-198/outbox/.lean-work/.lake/packages (File name too long); nenhum teste o le
+# cand = base + research/ferramentas/vinculo-oportunidade-tarefa.js (T-191, sha256 8c4706ec...) + research/testes/vinculo-oportunidade-tarefa.test.js (T-191)
+#   + research/ferramentas/retrospectiva.js substituido pelo candidato (outbox/codigo/retrospectiva.js) + research/testes/retrospectiva-vinculo.test.js
+#   + 2 linhas em test/run.js (ARQUIVOS, depois de frente-cientifica.test.js)
+# comando em cada copia: npm test </dev/null
+
+== base inicio 2026-10-06T20:27:41Z
+ℹ tests 385
+ℹ pass 374
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+exit=1
+fim 2026-10-06T20:29:56Z
+falhas:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+✖ a projecao cita a norma de autoridade no endereco que existe
+
+== cand inicio 2026-10-06T20:29:56Z
+ℹ tests 392
+ℹ pass 381
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+exit=1
+fim 2026-10-06T20:32:17Z
+falhas:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior
+✖ a projecao cita a norma de autoridade no endereco que existe
+
+== diff dos conjuntos de falha (base x cand): vazio
+
+== controle: retrospectiva-vinculo.test.js contra retrospectiva.js ORIGINAL (trocado na copia cand, rodado, restaurado)
+node --test research/testes/retrospectiva-vinculo.test.js -> pass 0, fail 1 (AssertionError: o ultimo carimbo da ## Decisão vence a citacao de T-100 e o carimbo anterior)
+
+== recorrida cand (2026-10-06), depois de o teste novo ganhar registrar()/module.exports/require.main (portao CODIGO_SEM_INTERFACE); mesma copia cand
+== cand2 inicio 2026-10-06T20:34:32Z
+ℹ tests 392
+ℹ pass 381
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 8
+exit=1
+fim 2026-10-06T20:35:28Z
+diff dos conjuntos de falha (base x cand recorrida): vazio
+controle repetido com o teste revisado contra retrospectiva.js ORIGINAL: pass 0, fail 1

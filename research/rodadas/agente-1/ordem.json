@@ -1,16 +1,16 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-06T17:14:24.547Z",
-  "token": "9b8fe853-0e53-49ca-9889-2cfd36e71a92",
+  "servida_em": "2026-10-06T20:21:58.247Z",
+  "token": "ff7a3256-adc7-4da9-ad15-74f2d569df9c",
   "ordem": {
     "tarefa": "T-221",
     "titulo": "ligar retrospectiva.js (medirNaoAplicado) ao modulo de vinculo de T-191",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-221",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": null,
+    "porque": "montagem interrompida no meio; retomar antes de iniciar outra",
     "ator": "agente-1",
     "oportunidades": [
       {

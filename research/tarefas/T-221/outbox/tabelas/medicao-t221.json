@@ -1,0 +1,24 @@
+{
+  "instante": "2026-10-06T20:28:23.294Z",
+  "oportunidades_lidas": 853,
+  "tarefas_lidas": 221,
+  "total_marcadas": {
+    "antes": 2,
+    "depois": 2
+  },
+  "itens": {
+    "antes": 0,
+    "depois": 0
+  },
+  "por_estado": {},
+  "p2_mesmos_ids_e_total": true,
+  "com_carimbo_decisao": 0,
+  "com_mais_de_um_carimbo": [],
+  "por_vinculo": {},
+  "mudaram": 0,
+  "p3_falhas": [],
+  "p4_avaliados": 0,
+  "p4_falhas": [],
+  "mudados": [],
+  "itens_todos": []
+}

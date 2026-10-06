@@ -1,0 +1,281 @@
+{
+  "instante": "2026-10-06T20:28:55.011Z",
+  "exploratorio": true,
+  "mesmos_ids": true,
+  "itens": 292,
+  "por_estado": {
+    "sem_desfecho": 27,
+    "aceita": 225,
+    "em_tarefa": 10,
+    "aberta": 30
+  },
+  "nomeiam_tarefa": 37,
+  "por_vinculo_nos_que_nomeiam": {
+    "carimbo": 36,
+    "null": 1
+  },
+  "mudaram": 17,
+  "mudaram_ids": [
+    "OP-007: null -> T-009",
+    "OP-008: null -> T-010",
+    "OP-053: T-058 -> T-045",
+    "OP-054: null -> T-046",
+    "OP-056: T-110 -> T-048",
+    "OP-105: T-134 -> T-052",
+    "OP-121: null -> T-055",
+    "OP-577: T-210 -> T-158",
+    "OP-581: T-189 -> T-147",
+    "OP-591: T-151 -> T-148",
+    "OP-598: T-177 -> T-150",
+    "OP-624: T-209 -> T-208",
+    "OP-626: T-170 -> T-159",
+    "OP-651: T-170 -> T-167",
+    "OP-693: T-220 -> T-178",
+    "OP-701: T-200 -> T-196",
+    "OP-767: T-209 -> T-202"
+  ],
+  "mudaram_fora_dos_que_nomeiam": [],
+  "com_mais_de_um_carimbo": [],
+  "p4_avaliados": 36,
+  "p4_falhas": [],
+  "detalhe": [
+    {
+      "id": "OP-007",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-009"
+      ],
+      "antes": null,
+      "depois": "T-009",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-009 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-008",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-010"
+      ],
+      "antes": null,
+      "depois": "T-010",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-010 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-053",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-045"
+      ],
+      "antes": "T-058",
+      "depois": "T-045",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-058 terminou em `cancelada` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-045 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-054",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-046"
+      ],
+      "antes": null,
+      "depois": "T-046",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-046 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-056",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-048"
+      ],
+      "antes": "T-110",
+      "depois": "T-048",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-110 terminou em `cancelada` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-048 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-105",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-052"
+      ],
+      "antes": "T-134",
+      "depois": "T-052",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-134 terminou em `cancelada` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-052 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-121",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-055"
+      ],
+      "antes": null,
+      "depois": "T-055",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-055 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-577",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-158"
+      ],
+      "antes": "T-210",
+      "depois": "T-158",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-210 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-158 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-581",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-147"
+      ],
+      "antes": "T-189",
+      "depois": "T-147",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-189 terminou em `bloqueada` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-147 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-591",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-148"
+      ],
+      "antes": "T-151",
+      "depois": "T-148",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-151 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-148 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-598",
+      "estado": "em_tarefa",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-150"
+      ],
+      "antes": "T-177",
+      "depois": "T-150",
+      "mudou": true,
+      "situacao_antes": "**T-177 ja e `concluida` e a oportunidade nao fechou** — a fila aponta para o passado",
+      "situacao_depois": "**T-150 ja e `cancelada` e a oportunidade nao fechou** — a fila aponta para o passado",
+      "p4": true
+    },
+    {
+      "id": "OP-624",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-208"
+      ],
+      "antes": "T-209",
+      "depois": "T-208",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-209 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-208 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-626",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-159"
+      ],
+      "antes": "T-170",
+      "depois": "T-159",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-170 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-159 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-651",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-167"
+      ],
+      "antes": "T-170",
+      "depois": "T-167",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-170 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-167 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-693",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-178"
+      ],
+      "antes": "T-220",
+      "depois": "T-178",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-220 terminou em `bloqueada` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-178 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-701",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-196"
+      ],
+      "antes": "T-200",
+      "depois": "T-196",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-200 terminou em `bloqueada` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-196 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    },
+    {
+      "id": "OP-767",
+      "estado": "sem_desfecho",
+      "vinculo": "carimbo",
+      "carimbos_decisao": [
+        "T-202"
+      ],
+      "antes": "T-209",
+      "depois": "T-202",
+      "mudou": true,
+      "situacao_antes": "`sem_desfecho`: T-209 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "situacao_depois": "`sem_desfecho`: T-202 terminou em `concluida` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo",
+      "p4": true
+    }
+  ]
+}

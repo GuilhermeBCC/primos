@@ -1,7 +1,7 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-06T02:33:29.867Z",
-  "token": "98cb363d-376e-4fe9-a3b5-372125d29510",
+  "servida_em": "2026-10-06T06:33:26.846Z",
+  "token": "17b8e9b8-7f50-4eff-b679-9557e3f50f92",
   "ordem": {
     "tarefa": "T-155",
     "titulo": "deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`",
@@ -9,18 +9,16 @@
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-155",
     "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "parecer_ja_escrito": [
-      {
-        "arquivo": "research/revisoes/RC-T-155-deduplicarchunks-descarta-o-sobrevivente-escolhido-por-fase-.md",
-        "severidade": "bloqueante",
-        "ator": "agente-3",
-        "anterior_a_esta_entrega": true
-      }
-    ],
-    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-155-deduplicarchunks-descarta-o-sobrevivente-escolhido-por-fase-.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "proximo_estado": null,
+    "porque": "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
     "ator": "agente-3",
     "oportunidades": [
+      {
+        "id": "OP-845",
+        "arquivo": "research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir.md",
+        "titulo": "indicesPropriedade de T-155 (outbox indexar-corpus.js e medir-dedup-t155.js) guarda um registro por origem_legada; 89 entidades dividem fontes-legadas/brain/REGISTRY.md e so C-112 fica, entao SRC-BRAIN-REGISTRY (32 digests em comum com o legado) nunca recebe decisao de fase e, migrada, sobrevive em fontes-legadas; o contrafactual de R.3 conta so decisoes e da 0",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-838",
         "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
@@ -88,8 +86,13 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "729959bd-e901-4a56-a0b8-9f6d2306cfe4",
-    "lease_veredito_expira_em": "2026-10-06T03:33:29.859Z"
+    "lease_veredito_token": "dad373e6-0eb5-415e-a52d-c217779449c0",
+    "lease_veredito_expira_em": "2026-10-06T07:33:26.837Z"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-077",
+      "motivo": "agente-3 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    }
+  ]
 }

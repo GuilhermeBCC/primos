@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-05T23:36:24-03:00 | revisor-critico | revisao de merito da reentrega de 2026-10-06, faixa em_revisao | criacao | parecer RC-T-155-r2 criado para T-155 por agente-3 | ae19a80f17f7 |
+| 2 | 2026-10-06 | revisor-critico | T-155 | correcao | corpo do parecer preenchido: reproducao dos numeros centrais da reentrega e achado bloqueante (porLegado sombreia 88 de 89 registros de REGISTRY.md; 32 digests de SRC-BRAIN-REGISTRY sobrevivem em fontes-legadas no contrafactual tudo-migrado) | 3adfb8fc322f |

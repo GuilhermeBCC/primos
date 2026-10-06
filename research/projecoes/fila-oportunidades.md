@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 845.
+Total: 846.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -46,6 +46,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-845 | `defeito` | aberta | — | T-155 (revisao de merito da reentrega, RC-T-155-r2) | 2026-10-05 | [[research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir]] |
 | OP-846 | `defeito` | aberta | — | T-153 (parecer de merito, agente-3) | 2026-10-06 | [[research/oportunidades/OP-846-busca-literal-js-com-motor-auto-rg-harness-e-regex-ancorada-]] |
 | OP-847 | `defeito` | aberta | — | T-153 (integracao por agente-2, RC-T-153 achado 3) | 2026-10-06 | [[research/oportunidades/OP-847-agents-md-2-10-clausula-de-ausencia-integrada-por-t-153-item]] |
+| OP-848 | `defeito` | aberta | — | revisao adversarial do conserto de Z-095 (revisor-arquiteto-z095, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-848-o-campo-motivo-do-front-matter-de-evento-nao-e-coberto-pelo-]] |
 
 ## Aceitas
 
@@ -234,7 +235,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-732 | `defeito` | aceita | — | RC-T-144 | 2026-09-14 | [[research/oportunidades/OP-732-instrucoes-md-autoriza-e-recomenda-reexecutar-git-show-cat-f]] |
 | OP-733 | `defeito` | aceita | — | T-147, papel revisor-critico, ator agente-2, RC-T-147 | 2026-09-14 | [[research/oportunidades/OP-733-t-189-nasceu-classe-pesquisa-e-prioridade-3-porque-a-propost]] |
 | OP-738 | `defeito` | aceita | — | T-155, RC-T-155 | 2026-09-15 | [[research/oportunidades/OP-738-deduplicarchunks-t-155-descarta-o-sobrevivente-escolhido-por]] |
-| OP-741 | `defeito` | aceita | — | T-153, montagem de contexto por agente-1 em 2026-09-15T01:07:31.189Z | 2026-09-15 | [[research/oportunidades/OP-741-bundle-de-t-153-monta-sem-o-anexo-com-a-redacao-pronta-de-ag]] |
 | OP-746 | `defeito` | aceita | — | T-162 | 2026-09-16 | [[research/oportunidades/OP-746-horas-a-1-casa-esconde-travessias-reais-em-vez-de-so-fabrica]] |
 | OP-750 | `defeito` | aceita | — | T-172, outbox/propostas.md item 2 | 2026-09-17 | [[research/oportunidades/OP-750-bug-de-case-sensitivity-no-log-md-medido-de-passagem-em-t-17]] |
 | OP-752 | `defeito` | aceita | — | T-172, revisao de integracao (agente-1) | 2026-09-17 | [[research/oportunidades/OP-752-re-b2-ja-casa-vinculo-semanticamente-errado-no-acervo-de-hoj]] |
@@ -872,6 +872,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-735 | `defeito` | encerrada | — | npm test isolado em research/testes/painel.test.js:1145-1160, reproduz sozinho sem nenhuma mudanca de T-154 (indexar-corpus.js/buscar-corpus.js/hibrido.js nao tocam busca-literal.js nem painel.js) | 2026-09-15 | [[research/oportunidades/OP-735-painel-test-js-espera-com-controle-positivo-no-texto-de-conc]] |
 | OP-739 | `defeito` | encerrada | — | T-157 (RC-T-157, achado 1) | 2026-09-15 | [[research/oportunidades/OP-739-a-condicao-2-da-clausula-9-7-proposta-em-t-157-nao-e-satisfe]] |
 | OP-740 | `defeito` | encerrada | — | medido em T-158 (medir-determinismo.js, outbox/tabelas/determinismo-2026-09-15.json) e revisado em RC-T-158 | 2026-09-15 | [[research/oportunidades/OP-740-t-119-varrer-piso-c1-js-diverge-entre-execucoes-com-contagem]] |
+| OP-741 | `defeito` | encerrada | — | T-153, montagem de contexto por agente-1 em 2026-09-15T01:07:31.189Z | 2026-09-15 | [[research/oportunidades/OP-741-bundle-de-t-153-monta-sem-o-anexo-com-a-redacao-pronta-de-ag]] |
 | OP-743 | `defeito` | encerrada | — | Z-074, Z-075 | 2026-09-15 | [[research/oportunidades/OP-743-t-160-busca-de-existencia-de-artefato-varre-so-o-working-tre]] |
 | OP-744 | `defeito` | encerrada | — | npm run research:preflight rodado por agente-3 no rito de conformidade de T-158, 2026-09-16 | 2026-09-15 | [[research/oportunidades/OP-744-preflight-avisa-que-rc-t-158-mudou-fora-do-protocolo-arquivo]] |
 | OP-754 | `defeito` | encerrada | — | T-179 (montagem por agente-1) | 2026-09-17 | [[research/oportunidades/OP-754-objetivo-de-tarefa-md-e-truncado-a-meio-de-palavra-t-179-cor]] |

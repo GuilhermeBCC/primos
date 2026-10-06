@@ -517,6 +517,11 @@ positivos, um por classe de grafia, todos reencontrados** — `não satisfeita` 
 `só sob ela` (agudo) **4**, `três` (circunflexo) **67**, `rotulos` (sem acento) **8**, `3,867e-2`
 (numérica) **30**. Controle que não reaparecesse invalidaria o negativo; nenhum deu zero.
 
+> **Nota de 2026-10-05 (décima passagem, `RC-T-077-r9` achado 2):** os cinco controles acima
+> misturam unidades. Segundo o parecer, por linha (`grep -c -F`) `três` dá 65 e `3,867e-2` dá 30;
+> por ocorrência (`grep -o -F … | wc -l`) `três` dá 67 e `3,867e-2` dá 32 — o `67` publicado é
+> ocorrência e o `30` é linha. Números do parecer, não reproduzidos nesta passagem; ver §0.8.
+
 As contagens acima são desta cópia **depois** de §0.7 existir — a seção varre o documento que a
 contém, e por isso ela mesma responde por parte dos hits (é o denominador correto, não o de antes
 de escrevê-la). A cópia tem **1.466** linhas e **zero** `CR` (`\r`), medido por contagem de bytes
@@ -548,6 +553,130 @@ Ela entra **não decidida**, e por isso a próxima revisão encontrará `PROPOST
 rodar `node research/ferramentas/propor.js confirmar --task-dir research/tarefas/T-077` antes de
 revisar — é a porta desenhada, não um defeito desta entrega. Incluí `- classe:` no bloco, que foi
 o motivo pelo qual a proposta 6 foi recusada em 2026-09-07.
+
+> **Errata de 2026-10-05 (décima passagem, `OP-734`):** o `sha256` de `propostas.md` publicado no
+> parágrafo acima, `d22f80c0…`, **não** é o do arquivo que esta passagem entregou. O blob da
+> passagem é `2a2e8f0d…` — ver §0.8, item 1. O parágrafo fica como registro datado.
+
+### 0.8 Décima passagem, 2026-10-05 — reabertura pelo diretor (evento `000064`), conserto de rito sem remedição
+
+Executor desta passagem: `agente-4`, que também montou o bundle (etapa 0 do papel). Esta seção é
+a única mudança de conteúdo da passagem, mais sete notas datadas inline que apontam para ela.
+**Nenhum número sobre órbitas foi produzido, nenhum artefato pinado foi tocado, o critério de morte
+segue verbatim e o veredito segue `inconclusivo`, R2.** Coordenadas de linha nesta seção referem-se
+à cópia `resultado.md@4616be6a…` (a da nona passagem, recuperável por
+`git show 6c6e575e:research/tarefas/T-077/outbox/resultado.md`), porque esta seção desloca as
+linhas de tudo o que vem depois dela.
+
+**Reconferência antes de escrever** (papel §9.1), rodada de `research/tarefas/T-077/`:
+`sha256sum` sobre os quatro arquivos da outbox devolveu `resultado.md` `4616be6a…`,
+`propostas.md` `62b32da5…`, `codigo/analise.js` `8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22`
+e `tabelas/saida_analise.txt` `67acced16292a54c70f5d22b85ae33c1c7e94ed55dc88c106589d2834664f9af`;
+`node outbox/codigo/analise.js` (`node v26.7.0`, exit 0) deu `diff` **vazio** contra a saída
+congelada, `grep -c FALHA` = **0**, e `ground_truth_ok=true` nas linhas 16 e 377. Os dois
+artefatos pinados seguem os de §0.1.
+
+**1. Errata de digest — `OP-734` e o conflito 5 do bundle.** O evento `000060` (nona passagem,
+`agente-2`) declarou dois digests "depois", e **os dois** divergem do que a passagem entregou.
+Medido por `agente-4` em 2026-10-05, na raiz do repositório:
+
+| arquivo | declarado em `000060` | real no commit da passagem (`6c6e575e`) | depois disso |
+|---|---|---|---|
+| `outbox/resultado.md` | `790c23dbaa93b57b0d40851d5201cec4821499063b3c28e268980e3270acff8d` | `4616be6acd1795e0429b07824110fc3e7b529997ace709b70baa20274e2d31ae` | igual no disco até esta passagem (`sha256sum`) |
+| `outbox/propostas.md` | `d22f80c0f95e53d44b4592a0ff7c8c53804c243bbb1874d77c6bbc9ca1df3a4c` | `2a2e8f0d21686f58a0f6c8a804232c2c480bf1bfd38c7f4a77eba7674f815e5a` | `62b32da5d3e93bb67b9f15010f55d6feed4bff04308eced3c25f92adf8009d51` após `propor.js confirmar` (commit `75cc35be`, decisão da proposta 8) |
+
+Comandos: `sha256sum outbox/resultado.md`; `git show 6c6e575e:research/tarefas/T-077/outbox/resultado.md | sha256sum`;
+`git show 6c6e575e:research/tarefas/T-077/outbox/propostas.md | sha256sum`; `git show --stat 6c6e575e`
+(o commit contém os eventos `000058`–`000060` e as mudanças de `resultado.md` e `propostas.md`
+da passagem). Os "antes" declarados conferem (`6b3117f5…` e `e71765e6…`, este por
+`git show 9c8c86e6:… | sha256sum`). Variantes do blob de `propostas.md` testadas: CRLF dá
+`1cc9aa53…`, sem o `\n` final dá `79fe4cb9…`; nenhuma é `d22f80c0…`. **O evento `000060` é final e
+não se reescreve; esta tabela é a nota viva que o corrige.** O conteúdo da nona passagem **não**
+está em disputa aqui: o que estava errado era a declaração do digest, não o texto. A metade
+nova — `propostas.md` já divergia **antes** da reescrita por `propor.js confirmar`, ao contrário
+do que o texto de `OP-734` supõe — vai como proposta 9 em `outbox/propostas.md`; não crio
+oportunidade (papel §10).
+
+O digest **desta** passagem não pode constar deste arquivo, porque escrevê-lo aqui muda o arquivo:
+ele vai no motivo da transição `resultado_entregue`, calculado por `sha256sum` **depois** da última
+edição, como o diretor pediu no evento `000064`.
+
+**2. Resposta por escrito aos seis pareceres `maior` abertos.** Estado de cada parecer lido no
+**disco**, não no corpo de outro parecer (`OP-727`): `grep -m1 '^estado:'` sobre
+`research/revisoes/RC-T-077-*.md` em 2026-10-05 dá `aberta` para `-r2`, `-r3`, `-r5`, `-r7`,
+`-r8` e `-r9`, e `resolvida` para `RC-T-077`, `-r4` e `-r6`. `RC-T-077-r8` narra ter resolvido
+`-r2` e `-r5`, e os dois seguem `aberta`; conto seis. **Não resolvo nem retiro parecer nenhum:**
+é ato de `revisor-crítico` distinto do executor. A coluna "onde" diz onde o texto corrente
+trata o achado; "não tratado" é declaração, não omissão.
+
+| parecer · achado | sev. | o que pede | onde, em `@4616be6a` | estado nesta passagem |
+|---|---|---|---|---|
+| `r2` · 1 | maior | não apoiar "não é estrutura" na união; publicar `E-nAvsNE` 4.157 de 4.592 e a fração restrita `3,200e-4` | §5.3 linhas 794, 879, 883; §8 linhas 1258-1265 | tratado em passagem anterior (`grep -n "4.157"`); o veredito não se apoia mais na união (§8, pernas) |
+| `r2` · 2 | menor | "a **segunda** também elimina" `E-rep` e `E-perfilLocalCanon`, taxa `1,000` | §8 linhas 1153-1165 | tratado (`grep -n "elimina"`) |
+| `r2` · 3 | menor | "linha 310" → 309 | linhas 726, 1358 | tratado (`grep -n "linha 309"`; `linha 310` dá zero linhas) |
+| `r2` · 4 | menor | §10 deve dizer que a proposta 7 já estava em `OP-636` | §10 linha 1435, "Registro em vez de calar" | **tratado nesta passagem** por nota datada ao lado da linha |
+| `r3` · 1 | maior | §8 nomear a leitura que sustenta "a condição 2 barra" e apoiar o `inconclusivo` em pernas que sobrevivem | §8 linhas 1166-1190 (tabela de cinco linhas) e 1294-1340 (três pernas) | tratado em passagens anteriores |
+| `r3` · 2 | menor | `R-13` é `REGISTRY.md` linha 233, não 232; `fontes-legadas/`, não `legacy/` | §7 linhas 1112-1130 | tratado na quinta passagem; o lado do bundle (`OP-662`) foi corrigido por nota no manifesto de montagem desta passagem |
+| `r3` · 3 | menor | declarar pós-medição a segunda redução de `L` (censo `≤ 13`) | tabela de §8, linha 1203 ("**P3**, pós-medição") | tratado (nona passagem) |
+| `r5` · 1 | maior | §5.3 não afirmar "três leituras" sem errata | §5.3 linhas 946-954 com erratas de 2026-09-09 e 2026-09-10 logo abaixo | tratado como registro datado com errata ao lado |
+| `r5` · 2 | maior | a perna 1 é da leitura literal só; trocar "independência" por disjunção | §8 linhas 1229-1245 e 1305-1310 | tratado (sexta passagem) |
+| `r5` · 3 | maior | declarar que a coluna "condição 2" usa corte não fixado | §8 linhas 1214-1218 | tratado; o corte segue não fixado (`OP-686`, recusada) |
+| `r5` · 4 | menor | marcar pós-medição a linha 5 da tabela de §8 | linha 1203 | tratado |
+| `r7` · 1 | maior | (a) condição do corte onde P2 "reprova"; (b) não apresentar a perna 2 como barra de um critério existencial sem derivar; (c) dizer que razão carrega o veredito sob qualquer corte | (a) §8 linhas 1246-1256 e §0.6-§0.7; (b) e (c) linhas 1254-1256 declaram o ponto **aberto** | (a) tratado; **(b) e (c) não tratados**: são mérito, e esta passagem não os decide |
+| `r7` · 2 | menor | a perna 3 e A2 dizerem o que as fibras mostram, em vez de "coincidência de cardinalidade" | A2 linha 1059; perna 3 linha 1329 | **não tratado no texto**: a leitura é de mérito; nota datada ao lado das duas linhas remete a este achado |
+| `r7` · 3 | menor | "mais 39" → número que a linha 233 da saída sustenta; A4 dizer que um dos 31 não é coluna | §8 linhas 1356-1360; A4 linhas 1086-1100 | tratado (oitava passagem; A4 nomeia `E-eVazio` como função da máscara) |
+| `r8` · 1 | maior | condição do corte nas linhas 712, 791-792, 1141 e corrigir §0.6 | §0.7 e as próprias linhas | tratado na nona passagem |
+| `r8` · 2 | menor | dizer por qual leitura `E-rep` e `E-perfilLocalCanon` saem, e pôr a taxa por rótulo de `E-ordensStab` ao lado | §8 linhas 1153-1165; a taxa de `E-ordensStab` está em §5.3 linha 799, não em §8 | **tratado nesta passagem** por nota datada em §8: a leitura é a taxa **por rótulo**, e sob ela `E-ordensStab` tem 13 alvos, `1,095e-4` (§5.3 linha 799). Não a pus na tabela de §8, que é sobre leituras de `L` |
+| `r8` · 3 | menor | errata ao lado de "4.592 só da redução pós-medição" | §5.3 e §8 ("também saem de") | tratado na nona passagem |
+| `r9` · 1 | maior | A3 reportar a taxa exata sobre `C(36,5) = 376.992` | A3 linhas 1062-1084 | **tratado nesta passagem por citação, não por medição**: nota em A3 com os números **do parecer** |
+| `r9` · 2 | menor | os controles de §0.7 em uma unidade só, com o comando | §0.7 linhas 515-518 | **tratado nesta passagem** por nota datada ao lado dos controles |
+
+**`r9` · 1, por extenso, porque é o único achado `maior` que muda o escopo de uma afirmação.**
+`RC-T-077-r9` mediu, com um bloco que lê só o módulo exportado por `analise.js`, a taxa exata sobre
+os 376.992 subconjuntos de tamanho 5 das 36: `E-rep` e `E-perfilLocalCanon` separam **376.992**
+(`1,000e+0`) — são injetivos também nas 36 —, `E-ordensStab` separa **27** (`7,162e-5`),
+`E-stabOrdem` e `E-tamanho` **12** cada e não separam o alvo, `E-grau` **4**. Os números são **do
+parecer**; esta passagem **não os reproduziu**, por ordem do diretor (sem remedição). Aceito a
+consequência de escopo que o parecer tira e que não depende de remedir: dizer que `E-rep` e
+`E-perfilLocalCanon` "também separam 5 de 31" não tem conteúdo, porque dois rótulos injetivos
+separam qualquer quinteto; o controle 5-contra-31 de A3 discrimina **só** para `E-ordensStab`.
+Isso não move o `inconclusivo`.
+
+**`r9` · 2.** O parecer mediu sobre `@4616be6a` que os cinco controles de §0.7 misturam unidades:
+por linha (`grep -c -F`) `três` dá 65 e `3,867e-2` dá 30; por ocorrência (`grep -o -F | wc -l`)
+`três` dá 67 e `3,867e-2` dá 32. O publicado (67 e 30) mistura as duas. Números **do parecer**,
+não reproduzidos aqui; a nota em §0.7 diz isso.
+
+**3. `OP-662`, `OP-653`, `OP-708`, conferidos como a ordem desta remontagem pede.**
+
+- `OP-662`: o texto corrente de §7 já usa linha 233 e `fontes-legadas/`. `grep -n "linha 232"` na
+  cópia `@4616be6a` devolve as linhas 402 (que é linha da **saída**, não do `REGISTRY`) e 1117
+  (citação da redação antiga dentro da correção); `grep -n "legacy/"` devolve 140, 1117 e 1126,
+  todas citação da redação antiga em errata ou tabela de defeito datada. Nenhuma é afirmação
+  corrente. O lado do bundle foi consertado por nota no manifesto de montagem desta passagem.
+- `OP-653`: lendo §5.3 (linhas 879-885) e §8 (linhas 1199-1203 e 1258-1265), a união `3,867e-2`
+  aparece sempre ao lado da composição (`E-nAvsNE` 4.157 de 4.592) e da fração restrita
+  `3,200e-4`, e a tabela de §8 diz qual partição cada linha mede. O instrumento — a condição 4
+  agregar sobre `L` — continua como `OP-653` o descreve; isso não é conserto desta entrega.
+- `OP-708`: varri o **documento** pelos títulos, não pela família de defeito da última devolução.
+  Comando: `grep -n '^#' outbox/resultado.md` sobre `@4616be6a`, controle positivo `### A3`
+  (reencontrado, linha 1062); 29 linhas de título na cópia (`grep -c '^#'`). Fazem afirmação sete
+  títulos (os demais rotulam conteúdo): §3.1 (`L` não é completo), §5.2 (o espaço cabe e amostrar
+  é desnecessário — decisão de método que o corpo justifica com `C(29,5) = 118.755`), A1 (critério
+  de morte insatisfazível), A2 (`|Stab|` erra em uma órbita, a 566), A3, A4 (31 constantes, 28
+  colunas) e §8 (nem `passou` nem `falhou`). Lendo cada um contra o corpo da própria seção, seis
+  concordam; o de **A3** concorda
+  com o corpo e com o bloco 4 da saída **no binário**, e é exatamente o escopo que `r9` · 1 mostra
+  vazio para dois dos três rótulos — a nota em A3 qualifica isso. Esta varredura é **leitura**, não
+  verificação mecânica: título contra corpo não se confere por `grep`.
+
+**O que esta passagem não faz:** não remede nada, não muda `L`, o nulo nem o critério de morte;
+não fixa o corte de "pequena"; não resolve, retira nem reclassifica parecer; não decide os itens
+(b) e (c) de `r7` · 1 nem `r7` · 2, que são mérito; não toca `analise.js` nem `saida_analise.txt`;
+não escreve fora da outbox. **Mudaram:** este arquivo (esta seção e as notas datadas de §0.7, A2,
+A3, §8 e §10) e `propostas.md` (proposta 9 acrescentada, não decidida — a próxima revisão
+encontrará `PROPOSTAS_PENDENTES` e deve rodar
+`node research/ferramentas/propor.js confirmar --task-dir research/tarefas/T-077`).
 
 ---
 
@@ -1058,6 +1187,9 @@ da tabela `T_O` (só 4 ou 5 valores distintos entre as 29), não descoberta.
   tipo de estabilizador é único entre as 29 são exatamente a família B** — e a sexta é a 566.
   A separação repousa inteiramente nessa coincidência de cardinalidade, e é isso que o censo
   quantifica em `13/118.755`.
+- **Nota de 2026-10-05 (décima passagem, `RC-T-077-r7` achado 2):** o parecer lê o mesmo censo
+  como o eixo de tamanho com um único empate desfeito, e não como "coincidência de
+  cardinalidade". A leitura é de mérito e esta passagem não a arbitra; ver §0.8.
 
 ### A3 — os três rótulos do estrato 2 que separam nas 29 também separam 5 de 31; o estrato 1 não foi testado nas 36
 
@@ -1082,6 +1214,14 @@ foi tocado; a segunda metade do título (estrato 1 não testável nas 36) confer
 Registro adicional, medido no bloco 5: entre as 7 de comparação, `|Stab| ≥ 6` valeria também
 para a **479** (`|Stab| = 8`) e a **491** (`|Stab| = 16`), o que degrada ainda mais a
 quase-regra de A2 no universo de 36.
+
+> **Nota de 2026-10-05 (décima passagem, `RC-T-077-r9` achado 1, `maior`):** o "também separam
+> 5 de 31" acima é verdadeiro no binário e vazio para dois dos três rótulos. Segundo o parecer,
+> sobre os `C(36,5) = 376.992` quintetos das 36, `E-rep` e `E-perfilLocalCanon` separam todos
+> (taxa `1,000e+0`, injetivos também nas 36) e `E-ordensStab` separa 27 (`7,162e-5`). Logo o
+> controle 5-contra-31 discrimina **só** para `E-ordensStab`. Números do parecer, não
+> reproduzidos nesta passagem (sem remedição, ordem do diretor no evento `000064`); o
+> `inconclusivo` não muda. Ver §0.8.
 
 ### A4 — 31 dos 104 rótulos são constantes nas 29, e 28 deles são colunas constantes das tabelas de T-053
 
@@ -1162,6 +1302,11 @@ imprimia "separa o alvo verdadeiro: **sim**" para ambos, ao lado do texto que di
 Quem os barra é a **segunda** condição, a fração nula: eles separam **todos** os 118.755 alvos,
 taxa exata `1,000`, o oposto de "pequena". Conferido por conta própria antes de editar, sobre
 os mesmos censos congelados; nenhum número mudou.
+
+> **Nota de 2026-10-05 (décima passagem, `RC-T-077-r8` achado 2):** a leitura da condição 2 que
+> elimina `E-rep` e `E-perfilLocalCanon` aqui é a taxa exata **por rótulo**, não uma das leituras
+> sobre `L` da tabela abaixo. Sob essa mesma leitura por rótulo, `E-ordensStab` separa 13 dos
+> 118.755 alvos, taxa `1,095e-4` (§5.3, tabela de taxa por rótulo). Ver §0.8.
 
 Resta `E-ordensStab`, e **o pré-registro não decide sozinho se a segunda condição o barra: as
 cinco linhas da tabela abaixo dão três partições distintas dos 118.755 alvos, duas dizem
@@ -1335,6 +1480,9 @@ o sustentam são medidas nesta entrega e **nenhuma delas depende do `3,867e-2`**
    270. O censo citado era de dois rótulos que **falham** a partição, para explicar a separação
    que **sobreviveu**; a igualdade `E-tamanho` = `E-stabOrdem` continua correta e continua onde
    pertence, que é a leitura de A2 (§6), sobre a identidade de eixos.
+   **Nota de 2026-10-05 (décima passagem, `RC-T-077-r7` achado 2):** "coincidência de
+   cardinalidade" é contestada pelo parecer, que lê o censo como o eixo de tamanho com um único
+   empate desfeito; leitura de mérito, não arbitrada aqui (§0.8).
 
 Nenhuma das três é decisão pós-medição sobre o instrumento: são propriedades do que foi medido.
 `inconclusivo` fica, apoiado nelas.
@@ -1435,6 +1583,11 @@ E a de número **7**, que não é sobre ciência e sim sobre o sinal de encerram
 `research/evidencias/`. Registro em vez de calar. Na mesma corrida há dois **avisos**, também
 alheios: `research/migracao/propriedade.md` e
 `research/revisoes/RC-T-159-r3-…md` mudaram fora do protocolo.
+
+> **Nota de 2026-10-05 (décima passagem, `RC-T-077-r2` achado 4):** a proposta 7 foi recusada
+> por duplicata — o achado já estava registrado em `OP-636` (2026-09-06, origem `T-108`), segundo
+> o parecer. "Registro em vez de calar" fica como registro datado. A proposta nova desta passagem
+> é a 9; ver §0.8.
 
 ---
 

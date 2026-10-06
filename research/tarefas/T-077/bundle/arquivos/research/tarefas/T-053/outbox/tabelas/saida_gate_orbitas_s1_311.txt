@@ -1,0 +1,607 @@
+[GROUND_TRUTH]
+grupo_ordem=48
+grupo_ordem_esperada=48 ok=true
+pares=91 esperado=91 ok=true
+classes_tamanhos={"Q1_anchor_same_vertex":4,"Q2_anchor_distinct_same_side":12,"Q3_anchor_distinct_cross":12,"Q4_anchor_edge_incident":24,"Q5_anchor_edge_disjoint":24,"Q6_edge_edge_adjacent":12,"Q7_edge_edge_disjoint":3}
+classes_batem_congelado=true
+orbitas_de_pares=7 classes_congeladas=7 ok=true
+orbita_respeita_classe=true
+p=61 |D4|=10923024 esperado=10923024 ok=true padroes_ocupados=16383
+p=73 |D4|=23319240 esperado=23319240 ok=true padroes_ocupados=16383
+p=89 |D4|=53421480 esperado=53421480 ok=true padroes_ocupados=16383
+p=97 |D4|=76405080 esperado=76405080 ok=true padroes_ocupados=16384
+p=101 |D4|=90345024 esperado=90345024 ok=true padroes_ocupados=16383
+p=109 |D4|=123854640 esperado=123854640 ok=true padroes_ocupados=16384
+p=113 |D4|=143736120 esperado=143736120 ok=true padroes_ocupados=16384
+contra_auditoria_p61_e7_e8_padroes.csv: linhas=14 celulas=56 divergencias=0
+classificacao_excecoes_agregados_e7_padroes.csv: linhas=28 celulas=112 divergencias=0
+granular_p97_estratos_sinais.csv: linhas=15 celulas=60 divergencias=0
+gate_s1_309_congelado: linhas=29 reproduzidas=29 divergencias=0
+status_ground_truth: PASSOU (falhas=0)
+
+[PREDICAO_2_W_CONSTANTE_NA_ORBITA]
+orbitas=572 pares_(orbita,primo)_checados=114688 violacoes=0 desvio_max=0
+predicao_2_confirmada=true
+
+[MULTIPLICIDADE]
+subconjuntos_possiveis=2^14=16384
+orbitas_totais_incluindo_grau_0=572
+orbitas_ao_gate_graus_1_a_14=571
+  grau_1: orbitas=2 subconjuntos=14
+  grau_2: orbitas=7 subconjuntos=91
+  grau_3: orbitas=18 subconjuntos=364
+  grau_4: orbitas=40 subconjuntos=1001
+  grau_5: orbitas=68 subconjuntos=2002
+  grau_6: orbitas=96 subconjuntos=3003
+  grau_7: orbitas=108 subconjuntos=3432
+  grau_8: orbitas=96 subconjuntos=3003
+  grau_9: orbitas=68 subconjuntos=2002
+  grau_10: orbitas=40 subconjuntos=1001
+  grau_11: orbitas=18 subconjuntos=364
+  grau_12: orbitas=7 subconjuntos=91
+  grau_13: orbitas=2 subconjuntos=14
+  grau_14: orbitas=1 subconjuntos=1
+
+[GATE_ORBITAS]
+candidatos_nivel_1_ao_gate=571
+linhas_INCOMPLETO=0   (contadas como fechamento: 0, por construcao)
+fecham_nos_quatro_primos=256
+  destes, com T_O = 0 como INTEIRO nos quatro primos=0
+  destes, com T_O = 0 como INTEIRO nos sete primos=0
+  destes, com algum T_O != 0 (fechamento nao trivial)=256
+fecham_por_grau={"1":2,"2":7,"3":18,"4":40,"5":49,"6":73,"7":30,"8":28,"9":4,"10":3,"11":1,"12":1}
+
+[GATE_AGRUPAMENTOS_SOBRE_ROTULO_DE_ORBITA]
+candidatos_nivel_2_ao_gate=27
+fecham_nos_quatro_primos=4
+  individual::n=1 -> 61:0;73:0;89:0;97:0 | T inteiros: -1442784,-2571216,-4826640,-6331440 | zero_inteiro=false
+  individual::n=2 -> 61:0;73:0;89:0;97:0 | T inteiros: -9378096,-16712904,-31373160,-41154360 | zero_inteiro=false
+  individual::n=3 -> 61:0;73:0;89:0;97:0 | T inteiros: -888384,-1969824,-4352544,-6030048 | zero_inteiro=false
+  individual::n=4 -> 61:0;73:0;89:0;97:0 | T inteiros: -2443056,-5417016,-11969496,-16582632 | zero_inteiro=false
+TOTAL_candidatos_ao_gate=598
+TOTAL_fechamentos=260
+
+[CONTROLE_ANTI_R13]
+fechamentos_a_testar=260
+colapso_trivial (T_O = 0 em todos os 7 primos)=0
+refutados_pelo_ramo_substituto (avaliacao em 101/109/113)=0
+PERSISTEM_FORA_DO_GATE=260   <- pela leitura LITERAL do criterio, isto e identidade formal
+   (a separacao entre identidade formal em Z[p] e forma fechada em Z[p,u] esta em saida_polinomialidade.txt)
+  {"candidato":"orbita_1(grau=1,|O|=8)","grau":1,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-7300608,"T_109":-9260160,"T_113":-10359360,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_2(grau=2,|O|=4)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-3650304,"T_109":-4630080,"T_113":-5179680,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_3(grau=2,|O|=12)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-10950912,"T_109":-13890240,"T_113":-15539040,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_4(grau=2,|O|=12)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":223488,"T_109":262080,"T_113":282528,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_5(grau=3,|O|=24)","grau":3,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":446976,"T_109":524160,"T_113":565056,"veredito":"PERSISTE_FORA_DO_GATE"}
+  [... 260 linhas em anti_r13_orbitas.csv]
+
+[CONTROLE_NULO_DE_EMPARELHAMENTO]
+permutacoes M=200  (piso do papel: 20)
+fechamentos_por_permutacao: media=0.010 sigma=0.099 min=0 max=1
+observado_real=260
+percentil_extremo_resolvivel=1-1/200=p99.5
+poder do nulo POR CANDIDATO que fechou no dado real:
+  orbita_1(grau=1,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_2(grau=2,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_3(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_4(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_5(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_6(grau=4,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_7(grau=3,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_8(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_9(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_10(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_11(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_12(grau=6,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_13(grau=4,|O|=2): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_14(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_15(grau=5,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_16(grau=4,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_17(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_18(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_19(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_20(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_21(grau=8,|O|=1): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_22(grau=1,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_23(grau=2,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_24(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_25(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_26(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_27(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_28(grau=5,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_29(grau=2,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_30(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_31(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_32(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_33(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_34(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_35(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_36(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_37(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_38(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_39(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_40(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_41(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_42(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_43(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_44(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_45(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_46(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_47(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_48(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_49(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_50(grau=5,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_51(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_52(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_56(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_57(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_59(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_63(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_64(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_67(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_68(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_70(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_74(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_76(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_77(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_78(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_80(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_81(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_82(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_83(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_84(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_85(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_86(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_87(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_88(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_89(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_90(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_91(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_92(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_93(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_94(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_95(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_96(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_97(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_98(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_99(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_100(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_101(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_102(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_103(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_104(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_105(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_106(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_107(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_108(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_109(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_110(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_111(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_112(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_115(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_120(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_121(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_122(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_123(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_124(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_126(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_132(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_133(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_136(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_144(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_146(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_147(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_149(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_151(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_154(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_155(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_156(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_157(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_158(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_159(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_160(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_168(grau=3,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_169(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_170(grau=5,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_171(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_172(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_173(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_174(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_176(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_178(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_179(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_180(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_181(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_182(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_183(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_192(grau=6,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_193(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_194(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_195(grau=8,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_196(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_197(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_198(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_199(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_200(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_202(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_214(grau=3,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_215(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_216(grau=5,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_217(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_218(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_219(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_220(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_221(grau=6,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_222(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_223(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_224(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_225(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_226(grau=9,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_227(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_229(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_230(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_231(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_247(grau=5,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_248(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_253(grau=9,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_260(grau=2,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_261(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_262(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_263(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_264(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_266(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_267(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_268(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_269(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_271(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_272(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_273(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_276(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_281(grau=6,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_282(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_283(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_284(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_286(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_287(grau=6,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_294(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_295(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_296(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_299(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_301(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_303(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_304(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_306(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_309(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_313(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_317(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_318(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_327(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_328(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_329(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_330(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_332(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_335(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_337(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_338(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_339(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_346(grau=9,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_347(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_348(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_350(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_370(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_371(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_372(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_374(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_375(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_377(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_379(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_380(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_394(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_395(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_396(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_397(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_398(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_400(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_403(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_405(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_406(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_408(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_411(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_431(grau=10,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_436(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_439(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_441(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_458(grau=4,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_459(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_460(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_461(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_462(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_463(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_464(grau=8,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_465(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_472(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_474(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_476(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_479(grau=8,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_491(grau=12,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_493(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_494(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_496(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_497(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_499(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_503(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_512(grau=9,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_517(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_547(grau=11,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_550(grau=6,|O|=1): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_553(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_563(grau=10,|O|=2): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_566(grau=10,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=1: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=2: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=3: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=4: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+candidatos_para_os_quais_o_nulo_tem_poder_ZERO=0 de 260
+
+[DEPENDENCIA_DE_MASSA_ALL_POSITIVE]
+N_all_positive por primo: 61:0 73:0 89:0 97:1680 101:0 109:1680 113:2520
+fechamentos_que_dependem_de_massa_all_positive=260 de 260
+  orbita_1(grau=1,|O|=8): depende=true
+  orbita_2(grau=2,|O|=4): depende=true
+  orbita_3(grau=2,|O|=12): depende=true
+  orbita_4(grau=2,|O|=12): depende=true
+  orbita_5(grau=3,|O|=24): depende=true
+  orbita_6(grau=4,|O|=6): depende=true
+  orbita_7(grau=3,|O|=8): depende=true
+  orbita_8(grau=3,|O|=24): depende=true
+  orbita_9(grau=4,|O|=24): depende=true
+  orbita_10(grau=4,|O|=24): depende=true
+  orbita_11(grau=5,|O|=24): depende=true
+  orbita_12(grau=6,|O|=4): depende=true
+  orbita_13(grau=4,|O|=2): depende=true
+  orbita_14(grau=4,|O|=8): depende=true
+  orbita_15(grau=5,|O|=8): depende=true
+  orbita_16(grau=4,|O|=6): depende=true
+  orbita_17(grau=5,|O|=24): depende=true
+  orbita_18(grau=6,|O|=12): depende=true
+  orbita_19(grau=6,|O|=12): depende=true
+  orbita_20(grau=7,|O|=8): depende=true
+  orbita_21(grau=8,|O|=1): depende=true
+  orbita_22(grau=1,|O|=6): depende=true
+  orbita_23(grau=2,|O|=24): depende=true
+  orbita_24(grau=3,|O|=12): depende=true
+  orbita_25(grau=3,|O|=12): depende=true
+  orbita_26(grau=3,|O|=12): depende=true
+  orbita_27(grau=4,|O|=24): depende=true
+  orbita_28(grau=5,|O|=6): depende=true
+  orbita_29(grau=2,|O|=24): depende=true
+  orbita_30(grau=3,|O|=48): depende=true
+  orbita_31(grau=3,|O|=48): depende=true
+  orbita_32(grau=4,|O|=48): depende=true
+  orbita_33(grau=4,|O|=24): depende=true
+  orbita_34(grau=4,|O|=48): depende=true
+  orbita_35(grau=5,|O|=48): depende=true
+  orbita_36(grau=4,|O|=24): depende=true
+  orbita_37(grau=5,|O|=48): depende=true
+  orbita_38(grau=6,|O|=24): depende=true
+  orbita_39(grau=3,|O|=12): depende=true
+  orbita_40(grau=4,|O|=48): depende=true
+  orbita_41(grau=5,|O|=24): depende=true
+  orbita_42(grau=5,|O|=24): depende=true
+  orbita_43(grau=5,|O|=24): depende=true
+  orbita_44(grau=6,|O|=48): depende=true
+  orbita_45(grau=7,|O|=12): depende=true
+  orbita_46(grau=3,|O|=12): depende=true
+  orbita_47(grau=4,|O|=24): depende=true
+  orbita_48(grau=4,|O|=24): depende=true
+  orbita_49(grau=5,|O|=24): depende=true
+  orbita_50(grau=5,|O|=12): depende=true
+  orbita_51(grau=5,|O|=24): depende=true
+  orbita_52(grau=6,|O|=24): depende=true
+  orbita_56(grau=3,|O|=12): depende=true
+  orbita_57(grau=4,|O|=48): depende=true
+  orbita_59(grau=5,|O|=24): depende=true
+  orbita_63(grau=4,|O|=24): depende=true
+  orbita_64(grau=5,|O|=48): depende=true
+  orbita_67(grau=6,|O|=24): depende=true
+  orbita_68(grau=6,|O|=48): depende=true
+  orbita_70(grau=6,|O|=24): depende=true
+  orbita_74(grau=6,|O|=24): depende=true
+  orbita_76(grau=7,|O|=12): depende=true
+  orbita_77(grau=7,|O|=12): depende=true
+  orbita_78(grau=8,|O|=24): depende=true
+  orbita_80(grau=2,|O|=12): depende=true
+  orbita_81(grau=3,|O|=24): depende=true
+  orbita_82(grau=4,|O|=12): depende=true
+  orbita_83(grau=3,|O|=48): depende=true
+  orbita_84(grau=4,|O|=48): depende=true
+  orbita_85(grau=4,|O|=48): depende=true
+  orbita_86(grau=5,|O|=48): depende=true
+  orbita_87(grau=4,|O|=24): depende=true
+  orbita_88(grau=5,|O|=48): depende=true
+  orbita_89(grau=6,|O|=24): depende=true
+  orbita_90(grau=4,|O|=24): depende=true
+  orbita_91(grau=5,|O|=24): depende=true
+  orbita_92(grau=5,|O|=24): depende=true
+  orbita_93(grau=6,|O|=24): depende=true
+  orbita_94(grau=4,|O|=24): depende=true
+  orbita_95(grau=5,|O|=48): depende=true
+  orbita_96(grau=6,|O|=24): depende=true
+  orbita_97(grau=5,|O|=48): depende=true
+  orbita_98(grau=6,|O|=48): depende=true
+  orbita_99(grau=6,|O|=48): depende=true
+  orbita_100(grau=7,|O|=48): depende=true
+  orbita_101(grau=6,|O|=12): depende=true
+  orbita_102(grau=7,|O|=24): depende=true
+  orbita_103(grau=8,|O|=12): depende=true
+  orbita_104(grau=3,|O|=24): depende=true
+  orbita_105(grau=4,|O|=24): depende=true
+  orbita_106(grau=4,|O|=24): depende=true
+  orbita_107(grau=5,|O|=24): depende=true
+  orbita_108(grau=4,|O|=48): depende=true
+  orbita_109(grau=5,|O|=48): depende=true
+  orbita_110(grau=5,|O|=48): depende=true
+  orbita_111(grau=6,|O|=48): depende=true
+  orbita_112(grau=4,|O|=48): depende=true
+  orbita_115(grau=6,|O|=48): depende=true
+  orbita_120(grau=5,|O|=24): depende=true
+  orbita_121(grau=6,|O|=24): depende=true
+  orbita_122(grau=6,|O|=24): depende=true
+  orbita_123(grau=7,|O|=24): depende=true
+  orbita_124(grau=5,|O|=48): depende=true
+  orbita_126(grau=6,|O|=48): depende=true
+  orbita_132(grau=5,|O|=24): depende=true
+  orbita_133(grau=6,|O|=24): depende=true
+  orbita_136(grau=6,|O|=48): depende=true
+  orbita_144(grau=4,|O|=12): depende=true
+  orbita_146(grau=6,|O|=12): depende=true
+  orbita_147(grau=5,|O|=48): depende=true
+  orbita_149(grau=6,|O|=48): depende=true
+  orbita_151(grau=6,|O|=24): depende=true
+  orbita_154(grau=6,|O|=24): depende=true
+  orbita_155(grau=7,|O|=24): depende=true
+  orbita_156(grau=7,|O|=24): depende=true
+  orbita_157(grau=8,|O|=24): depende=true
+  orbita_158(grau=6,|O|=24): depende=true
+  orbita_159(grau=7,|O|=48): depende=true
+  orbita_160(grau=8,|O|=24): depende=true
+  orbita_168(grau=3,|O|=4): depende=true
+  orbita_169(grau=4,|O|=8): depende=true
+  orbita_170(grau=5,|O|=4): depende=true
+  orbita_171(grau=4,|O|=24): depende=true
+  orbita_172(grau=5,|O|=24): depende=true
+  orbita_173(grau=5,|O|=24): depende=true
+  orbita_174(grau=6,|O|=24): depende=true
+  orbita_176(grau=6,|O|=24): depende=true
+  orbita_178(grau=5,|O|=24): depende=true
+  orbita_179(grau=6,|O|=24): depende=true
+  orbita_180(grau=6,|O|=24): depende=true
+  orbita_181(grau=7,|O|=24): depende=true
+  orbita_182(grau=5,|O|=24): depende=true
+  orbita_183(grau=6,|O|=48): depende=true
+  orbita_192(grau=6,|O|=8): depende=true
+  orbita_193(grau=7,|O|=8): depende=true
+  orbita_194(grau=7,|O|=8): depende=true
+  orbita_195(grau=8,|O|=8): depende=true
+  orbita_196(grau=6,|O|=24): depende=true
+  orbita_197(grau=7,|O|=24): depende=true
+  orbita_198(grau=7,|O|=24): depende=true
+  orbita_199(grau=8,|O|=24): depende=true
+  orbita_200(grau=7,|O|=24): depende=true
+  orbita_202(grau=8,|O|=24): depende=true
+  orbita_214(grau=3,|O|=4): depende=true
+  orbita_215(grau=4,|O|=24): depende=true
+  orbita_216(grau=5,|O|=12): depende=true
+  orbita_217(grau=5,|O|=24): depende=true
+  orbita_218(grau=5,|O|=24): depende=true
+  orbita_219(grau=6,|O|=48): depende=true
+  orbita_220(grau=7,|O|=12): depende=true
+  orbita_221(grau=6,|O|=8): depende=true
+  orbita_222(grau=6,|O|=24): depende=true
+  orbita_223(grau=7,|O|=24): depende=true
+  orbita_224(grau=7,|O|=24): depende=true
+  orbita_225(grau=8,|O|=24): depende=true
+  orbita_226(grau=9,|O|=4): depende=true
+  orbita_227(grau=4,|O|=8): depende=true
+  orbita_229(grau=5,|O|=24): depende=true
+  orbita_230(grau=6,|O|=24): depende=true
+  orbita_231(grau=6,|O|=24): depende=true
+  orbita_247(grau=5,|O|=4): depende=true
+  orbita_248(grau=6,|O|=24): depende=true
+  orbita_253(grau=9,|O|=12): depende=true
+  orbita_260(grau=2,|O|=3): depende=true
+  orbita_261(grau=3,|O|=24): depende=true
+  orbita_262(grau=4,|O|=12): depende=true
+  orbita_263(grau=4,|O|=24): depende=true
+  orbita_264(grau=4,|O|=24): depende=true
+  orbita_266(grau=6,|O|=12): depende=true
+  orbita_267(grau=4,|O|=12): depende=true
+  orbita_268(grau=5,|O|=24): depende=true
+  orbita_269(grau=5,|O|=24): depende=true
+  orbita_271(grau=4,|O|=12): depende=true
+  orbita_272(grau=5,|O|=48): depende=true
+  orbita_273(grau=6,|O|=24): depende=true
+  orbita_276(grau=6,|O|=48): depende=true
+  orbita_281(grau=6,|O|=6): depende=true
+  orbita_282(grau=6,|O|=24): depende=true
+  orbita_283(grau=7,|O|=24): depende=true
+  orbita_284(grau=6,|O|=12): depende=true
+  orbita_286(grau=8,|O|=24): depende=true
+  orbita_287(grau=6,|O|=6): depende=true
+  orbita_294(grau=3,|O|=12): depende=true
+  orbita_295(grau=4,|O|=48): depende=true
+  orbita_296(grau=5,|O|=24): depende=true
+  orbita_299(grau=6,|O|=48): depende=true
+  orbita_301(grau=4,|O|=48): depende=true
+  orbita_303(grau=5,|O|=48): depende=true
+  orbita_304(grau=6,|O|=48): depende=true
+  orbita_306(grau=6,|O|=48): depende=true
+  orbita_309(grau=5,|O|=48): depende=true
+  orbita_313(grau=6,|O|=48): depende=true
+  orbita_317(grau=5,|O|=24): depende=true
+  orbita_318(grau=6,|O|=48): depende=true
+  orbita_327(grau=5,|O|=24): depende=true
+  orbita_328(grau=6,|O|=48): depende=true
+  orbita_329(grau=6,|O|=48): depende=true
+  orbita_330(grau=7,|O|=48): depende=true
+  orbita_332(grau=7,|O|=48): depende=true
+  orbita_335(grau=8,|O|=48): depende=true
+  orbita_337(grau=5,|O|=24): depende=true
+  orbita_338(grau=6,|O|=48): depende=true
+  orbita_339(grau=6,|O|=48): depende=true
+  orbita_346(grau=9,|O|=24): depende=true
+  orbita_347(grau=6,|O|=48): depende=true
+  orbita_348(grau=7,|O|=48): depende=true
+  orbita_350(grau=8,|O|=48): depende=true
+  orbita_370(grau=4,|O|=12): depende=true
+  orbita_371(grau=5,|O|=24): depende=true
+  orbita_372(grau=6,|O|=12): depende=true
+  orbita_374(grau=6,|O|=48): depende=true
+  orbita_375(grau=6,|O|=48): depende=true
+  orbita_377(grau=6,|O|=24): depende=true
+  orbita_379(grau=8,|O|=24): depende=true
+  orbita_380(grau=6,|O|=24): depende=true
+  orbita_394(grau=5,|O|=24): depende=true
+  orbita_395(grau=6,|O|=24): depende=true
+  orbita_396(grau=6,|O|=24): depende=true
+  orbita_397(grau=7,|O|=24): depende=true
+  orbita_398(grau=6,|O|=48): depende=true
+  orbita_400(grau=7,|O|=48): depende=true
+  orbita_403(grau=7,|O|=48): depende=true
+  orbita_405(grau=8,|O|=48): depende=true
+  orbita_406(grau=7,|O|=48): depende=true
+  orbita_408(grau=8,|O|=48): depende=true
+  orbita_411(grau=8,|O|=24): depende=true
+  orbita_431(grau=10,|O|=24): depende=true
+  orbita_436(grau=8,|O|=12): depende=true
+  orbita_439(grau=8,|O|=48): depende=true
+  orbita_441(grau=8,|O|=24): depende=true
+  orbita_458(grau=4,|O|=3): depende=true
+  orbita_459(grau=5,|O|=24): depende=true
+  orbita_460(grau=6,|O|=12): depende=true
+  orbita_461(grau=6,|O|=12): depende=true
+  orbita_462(grau=6,|O|=12): depende=true
+  orbita_463(grau=7,|O|=24): depende=true
+  orbita_464(grau=8,|O|=6): depende=true
+  orbita_465(grau=6,|O|=24): depende=true
+  orbita_472(grau=8,|O|=48): depende=true
+  orbita_474(grau=8,|O|=12): depende=true
+  orbita_476(grau=8,|O|=24): depende=true
+  orbita_479(grau=8,|O|=6): depende=true
+  orbita_491(grau=12,|O|=3): depende=true
+  orbita_493(grau=6,|O|=24): depende=true
+  orbita_494(grau=7,|O|=12): depende=true
+  orbita_496(grau=7,|O|=12): depende=true
+  orbita_497(grau=8,|O|=24): depende=true
+  orbita_499(grau=6,|O|=24): depende=true
+  orbita_503(grau=8,|O|=24): depende=true
+  orbita_512(grau=9,|O|=24): depende=true
+  orbita_517(grau=8,|O|=24): depende=true
+  orbita_547(grau=11,|O|=12): depende=true
+  orbita_550(grau=6,|O|=1): depende=true
+  orbita_553(grau=8,|O|=12): depende=true
+  orbita_563(grau=10,|O|=2): depende=true
+  orbita_566(grau=10,|O|=6): depende=true
+  individual::n=1: depende=true
+  individual::n=2: depende=true
+  individual::n=3: depende=true
+  individual::n=4: depende=true

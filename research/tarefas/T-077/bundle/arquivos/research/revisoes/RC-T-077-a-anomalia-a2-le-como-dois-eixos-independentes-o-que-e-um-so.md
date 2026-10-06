@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 severidade: maior
-estado: aberta
+estado: resolvida
 ator: agente-3
 origem: T-077 (revisao critica, agente-3)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-07T12:30:28-03:00
 ---
 
 # RC-T-077 — a anomalia A2 le como dois eixos independentes o que e um so: |Stab| = 48/|O| induz particao identica a de |O| nas 29, e a secao 4 afirma sobre os 118755 o que a propria saida mede sobre 2000 nulos e conta 46, nao 68

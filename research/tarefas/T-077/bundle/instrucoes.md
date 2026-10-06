@@ -1,10 +1,10 @@
 ---
-id: bundle:9fc56de2-b72f-4e27-9822-0557ab95f0d7:instrucoes
+id: bundle:eea2ffaa-eae5-41e6-bea5-fa49c8bcb59e:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:9fc56de2-b72f-4e27-9822-0557ab95f0d7
+bundle_id: bundle:eea2ffaa-eae5-41e6-bea5-fa49c8bcb59e
 ---
 
 # Instrucoes
@@ -32,6 +32,30 @@ CONFLITO 2 — colisao de numeral entre dois universos de orbita do MESMO lab. O
 CONFLITO 3 — a divisibilidade que T-075 estranhou nao e fenomeno. A anomalia A1 de T-075 registra como estranho que `|O|` divida `T_O` exatamente. A definicao congelada explica: `T_O` E a soma sobre os membros da orbita, e T-053 mediu `W` constante na orbita com zero violacoes em 114.688 pares. Logo `T_O = |O| * W(p)` por construcao. Isto e `OP-250` (aberta), congelada no bundle, e importa aqui porque significa que o objeto por orbita e `W(p)`, nao `T_O`: `T_O` carrega `|O|` como fator e `W(p)` nao. Se voce for procurar rotulo que separe familias, saiba de qual dos dois esta falando.
 
 CONFLITO 4 — o portao de precedencia deste projeto mede SIMBOLO e nao FORMA. `OP-247` (aberta, congelada) mediu isso em T-075. Corri o portao por termo exato (secao "PORTAO DE PRECEDENCIA" abaixo) e o registro do que encontrei esta em `prova-contexto.md`. Ausencia de precedente nao prova originalidade e voce nao deve trata-la assim.
+
+REMONTAGEM DE 2026-10-05 (agente-4) — A ORDEM DESTA RODADA. ELA SUBSTITUI A LISTA "O QUE A ETAPA 1 DESTA RODADA TEM DE FAZER" DA REMONTAGEM DE 2026-09-07, QUE FICA ABAIXO COMO REGISTRO DATADO.
+
+Esta e a TERCEIRA montagem de T-077. A de 2026-09-07 serviu da 3a a 9a passagem do executor. A 9a passagem (evento `000060`, agente-2, 2026-09-11T22:39:50Z) entregou; `sub-agente-1-ao` abriu o merito e emitiu `RC-T-077-r9` (`maior`); `sub-agente-1-ap` fechou o merito (`000062`); `sub-agente-3-t`, como integrador, NAO atestou e bloqueou por `OP-734` (`000063`); o diretor `agente-2` reabriu para `contexto_pendente` (`000064`) com o escopo abaixo. O bundle de 2026-09-07 foi retirado de `bundle/` e guardado fora do repositorio, no scratchpad da sessao de agente-4; ele nao e fonte desta rodada.
+
+O QUE ESTA RODADA E. Uma reentrega de CONSERTO DE RITO, sem remedicao. O objeto cientifico, o conjunto `L`, o modelo nulo, o veredito (`inconclusivo`, R2) e o CRITERIO DE MORTE ficam como estao — verbatim em `tarefa.md`, nao reescrito. Nenhum numero novo e produzido sobre as orbitas.
+
+O DEFEITO QUE A REABRIU, MEDIDO NESTA MONTAGEM (comandos rodados por agente-4 em 2026-10-05, na raiz do repositorio):
+
+- `sha256sum research/tarefas/T-077/outbox/resultado.md` -> `4616be6acd1795e0429b07824110fc3e7b529997ace709b70baa20274e2d31ae`. O evento `000060` declarou `790c23dbaa93b57b0d40851d5201cec4821499063b3c28e268980e3270acff8d` como o "depois" desta passagem. E `OP-734`.
+- `git show 6c6e575e:research/tarefas/T-077/outbox/propostas.md | sha256sum` -> `2a2e8f0d21686f58a0f6c8a804232c2c480bf1bfd38c7f4a77eba7674f815e5a`. O mesmo evento `000060` declarou `d22f80c0f95e53d44b4592a0ff7c8c53804c243bbb1874d77c6bbc9ca1df3a4c` como o "depois" de `propostas.md`. O commit `6c6e575e` e o que contem os eventos `000058`-`000060` e as mudancas de `resultado.md` e `propostas.md` desta passagem (`git show --stat 6c6e575e`). O "antes" declarado (`e71765e6...`) confere com `git show 9c8c86e6:... | sha256sum`. Variantes testadas sobre o blob `2a2e8f0d`: CRLF -> `1cc9aa53...`, sem o `\n` final -> `79fe4cb9...`; nenhuma e `d22f80c0`. CONFLITO 5 desta montagem: `OP-734` atribui a divergencia de `propostas.md` somente a reescrita posterior por `propor.js confirmar` (commit `75cc35be`, que leva o arquivo a `62b32da5...`). A medicao acima mostra que o digest declarado ja divergia do blob da propria passagem ANTES da reescrita: o defeito alcanca os DOIS digests "depois" do evento `000060`, nao so o de `resultado.md`. Isto nao e resolvido aqui; vai como fato para a errata e como proposta de oportunidade.
+- Estado atual da outbox, `sha256sum` sobre os quatro arquivos: `resultado.md` `4616be6a...`, `propostas.md` `62b32da5d3e93bb67b9f15010f55d6feed4bff04308eced3c25f92adf8009d51`, `codigo/analise.js` `8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22`, `tabelas/saida_analise.txt` `67acced16292a54c70f5d22b85ae33c1c7e94ed55dc88c106589d2834664f9af`.
+
+O QUE A ETAPA 1 DESTA RODADA TEM DE FAZER, NESTA ORDEM.
+
+1. RECONFERIR ANTES DE ESCREVER. Recalcule os quatro `sha256` acima e rode `node outbox/codigo/analise.js` comparando com `outbox/tabelas/saida_analise.txt` (`diff` vazio, `grep -c FALHA` = 0). Isso nao e remedicao: e a conferencia de que os artefatos pinados seguem intactos. Divergencia aqui e o achado da rodada e vem antes de qualquer texto.
+2. ERRATA DE DIGEST (`OP-734` e CONFLITO 5). Acrescente a `outbox/resultado.md` uma secao datada desta passagem com: o digest declarado em `000060` e o real da 9a passagem para `resultado.md` (`790c23db...` declarado; `4616be6a...` real) e para `propostas.md` (`d22f80c0...` declarado; `2a2e8f0d...` no blob da passagem; `62b32da5...` depois de `propor.js confirmar`). O evento `000060` e final e nao se reescreve; a errata e a nota viva que o aponta.
+3. RESPONDER POR ESCRITO AOS SEIS PARECERES `maior` ABERTOS, congelados em `arquivos/research/revisoes/`: `RC-T-077-r2`, `-r3`, `-r5`, `-r7`, `-r8`, `-r9`. Para CADA achado de cada parecer (inclusive os `menor`), diga onde o texto corrente da entrega ja o trata — com linha e comando que localiza — ou que ele segue nao tratado, e por que. O conserto de texto que couber sem remedicao pode ser feito, com errata datada; o que exigir medicao nova fica declarado como nao feito. Voce NAO resolve nem retira parecer: isso e ato de `revisor-critico` distinto do executor. Leia `OP-727` antes: `RC-T-077-r8` narra ter resolvido `r2` e `r5`, e os dois seguem `estado: aberta` no disco; nao conte pelo corpo de `r8`.
+4. `OP-662`: a coordenada de `R-13` e `REGISTRY.md` linha 233, nao 232 (232 e `R-12`), e o prefixo e `fontes-legadas/`, nao `legacy/`. Medido nesta montagem: `grep -n "R-13\|R-12 " fontes-legadas/brain/REGISTRY.md` devolve `232:| R-12 |` e `233:| R-13 |`. Corrija a entrega (secao 7 e onde mais a coordenada aparecer) com errata datada. Esta montagem corrige as instrucoes abaixo por nota e nao reescreve o texto de 20/ago.
+5. `OP-653` e `OP-708`: confira que a entrega publica ao lado do agregado `3,867e-2` a fracao restrita por especificidade e diz qual das duas cada conclusao usa (`OP-653`); e faca a varredura de completude pelo DOCUMENTO e nao pela familia de defeito da ultima devolucao — titulo de cada secao contra a medicao da propria secao (`OP-708`). Publique o comando e o controle positivo da varredura. Use `research/ferramentas/busca-literal.js` ou alternancia explicita, nunca classe de caractere acentuada (`OP-730`, medida pela propria 9a passagem).
+6. NAO REMEDIR, NAO MUDAR CRITERIO. Nenhuma rodada nova de rotulo, nenhum nulo novo, nenhum censo novo. Se um parecer pede numero que a entrega nunca computou (por exemplo, o censo sobre as 36 de `RC-T-077-r9` achado 1), cite o numero como DO PARECER, com a fonte, e declare que esta passagem nao o reproduziu.
+7. DIGEST NO MOTIVO, POR ULTIMO. Depois da ULTIMA edicao de qualquer arquivo da outbox, rode `sha256sum` sobre cada um e copie os valores literais para o motivo da transicao `resultado_entregue`. Nenhuma edicao depois desse comando.
+
+AS FONTES NOVAS DESTA MONTAGEM: `OP-734`, `OP-727`, `OP-708`, `OP-653`, `OP-662` (todas `aceita`) e os seis pareceres acima, todos na tabela de Arquivos. `RC-T-077` (o primeiro parecer) continua congelado e hoje esta `resolvida`; `RC-T-077-r4` e `-r6` estao `resolvida` e ficam nas Exclusoes, com motivo.
 
 REMONTAGEM DE 2026-09-07 — O QUE MUDOU DESDE O BUNDLE DE 20/AGO, MEDIDO ANTES DE CONGELAR.
 
@@ -113,7 +137,7 @@ remontagem e "zero hits para estas 11 consultas nos 148 arquivos presentes em
 precedentes". A afirmacao de 20/ago sobre 243 continua registrada no bundle antigo, com a data
 dela. Ausencia de precedente NAO prova originalidade, e o executor nao deve trata-la assim.
 
-O QUE A ETAPA 1 DESTA RODADA TEM DE FAZER, E A ORDEM IMPORTA.
+O QUE A ETAPA 1 DESTA RODADA TEM DE FAZER, E A ORDEM IMPORTA. [Nota de 2026-10-05, agente-4: lista da remontagem de 2026-09-07, SUPERADA pela ordem da remontagem de 2026-10-05 acima. Fica como registro datado.]
 
 A entrega anterior nao foi anulada: teve merito julgado `maior`/nao bloqueante e foi devolvida
 por defeito FORMAL. A devolucao vincula o defeito demonstrado, nao uma redacao sugerida (papel
@@ -159,10 +183,10 @@ CRITERIO DE MORTE, verbatim da `tarefa.md`, nao reescrito: "falha se, esgotados 
 
 Leitura que a montagem registra: "esgotados os rotulos" e uma condicao que VOCE tem de tornar verificavel — liste `L` e diga por que ele e o conjunto completo dos rotulos que a enumeracao produz por orbita, ou diga explicitamente que nao e completo e qual classe ficou fora. `falhou` por criterio de morte e RESULTADO, nao fracasso.
 
-R-13 — POR QUE ELE ESTA NO BUNDLE. `legacy/brain/.research/RETRACTIONS.md` linha 21 e `legacy/brain/REGISTRY.md` linha 232 carregam a unica retratacao deste projeto que fala de orbita: `R-13` foi retratada por ERRO SEMANTICO — uma relacao que era identidade formal em `Z[p]`, sem conteudo aritmetico, e que sobreviveu a CINCO predicoes cegas out-of-sample com erro zero. O eixo que voce vai investigar (a familia A tem parte polinomial em `p`; a familia B nao) e o mesmo eixo em que `R-13` errou. Leia a linha antes de concluir qualquer coisa sobre "parte polinomial".
+R-13 — POR QUE ELE ESTA NO BUNDLE. `legacy/brain/.research/RETRACTIONS.md` linha 21 e `legacy/brain/REGISTRY.md` linha 232 [nota de 2026-10-05: a linha de `R-13` e a 233 de `fontes-legadas/brain/REGISTRY.md`; a 232 e `R-12` — `OP-662`] carregam a unica retratacao deste projeto que fala de orbita: `R-13` foi retratada por ERRO SEMANTICO — uma relacao que era identidade formal em `Z[p]`, sem conteudo aritmetico, e que sobreviveu a CINCO predicoes cegas out-of-sample com erro zero. O eixo que voce vai investigar (a familia A tem parte polinomial em `p`; a familia B nao) e o mesmo eixo em que `R-13` errou. Leia a linha antes de concluir qualquer coisa sobre "parte polinomial".
 PORTAO DE PRECEDENCIA — o que a montagem olhou, com o comando.
 
-Rodado por termo e constante exatos, nao por tema, com `node -e` lendo os tres registros congelados (`legacy/brain/REGISTRY.md`, `legacy/brain/.research/STATE.md`, `legacy/brain/.research/RETRACTIONS.md`). Termos buscados: `T_O`, `T_{O}`, `24/5`, `familia A`, `familia B`, `S4 x C2`, `S_4`, `rotulo por orbita`, `16128`, `16213`, `2879`, `2837`, `70224`, `1008`, `orbita`, `orbita` acentuado, `orbit`, `\mathcal{O}`, `|O|`, `representante`. Resultado: nenhuma das constantes aparece nos tres. `orbita`/`orbit` aparece em 3 linhas do REGISTRY (65, 136, 232) e 1 da RETRACTIONS (21). Delas, `C-087` (linha 136) e orbita de Havel-Hakimi, objeto diferente; a linha 65 e nome de pasta arquivada; `R-13` (REGISTRY 232 e RETRACTIONS 21) e a retratacao descrita acima. Nenhum claim CONFIRMADO do REGISTRY toca a particao 24/5 nem os rotulos por orbita deste universo. Ausencia registrada, nao interpretada como originalidade.
+Rodado por termo e constante exatos, nao por tema, com `node -e` lendo os tres registros congelados (`legacy/brain/REGISTRY.md`, `legacy/brain/.research/STATE.md`, `legacy/brain/.research/RETRACTIONS.md`). Termos buscados: `T_O`, `T_{O}`, `24/5`, `familia A`, `familia B`, `S4 x C2`, `S_4`, `rotulo por orbita`, `16128`, `16213`, `2879`, `2837`, `70224`, `1008`, `orbita`, `orbita` acentuado, `orbit`, `\mathcal{O}`, `|O|`, `representante`. Resultado: nenhuma das constantes aparece nos tres. `orbita`/`orbit` aparece em 3 linhas do REGISTRY (65, 136, 232 [nota de 2026-10-05: 233, `OP-662`]) e 1 da RETRACTIONS (21). Delas, `C-087` (linha 136) e orbita de Havel-Hakimi, objeto diferente; a linha 65 e nome de pasta arquivada; `R-13` (REGISTRY 232 [nota de 2026-10-05: 233, `OP-662`] e RETRACTIONS 21) e a retratacao descrita acima. Nenhum claim CONFIRMADO do REGISTRY toca a particao 24/5 nem os rotulos por orbita deste universo. Ausencia registrada, nao interpretada como originalidade.
 
 Busca adicional, fora dos tres registros, sobre os 243 arquivos de `legacy/labs/sato_tate_vertical_cliques/teorias/`: procurei as constantes `16128`, `16213`, `2879`, `2837`, `271`, `rep0x`, `orbita_28`, `orbita_221`, `orbita_226`, `orbita_550`, `orbita_563`. ZERO arquivos com qualquer hit — o universo de 14 fatores nao aparece nas teorias legadas por nenhuma dessas constantes. O que aparece la e o universo de 512 mascaras do CONFLITO 2, e as duas provas que o representam estao congeladas.
 
@@ -181,7 +205,7 @@ AS FONTES CONGELADAS QUE IMPORTAM, E PARA QUE SERVEM.
 
 O papel integral que voce executa esta em `arquivos/research/governanca/papeis/agente-cientifico.md`. O `bundle/papel.md` e um ponteiro curto e nao e o papel (`OP-143`, aberta).
 
-POR QUE OS DADOS VEM VERBATIM E NAO COMO ARQUIVO CONGELADO.
+POR QUE OS DADOS VEM VERBATIM E NAO COMO ARQUIVO CONGELADO. [Nota de 2026-10-05, agente-4: com T-053 `concluida`, os dez artefatos da outbox dela que os blocos (A)-(M) copiam passaram a ser congelaveis e estao agora tambem em `arquivos/research/tarefas/T-053/outbox/`. Os blocos verbatim abaixo ficam como estavam; se um bloco e a copia congelada divergirem, a copia congelada manda e a divergencia e achado.]
 
 `montar-contexto.js` so congela fonte sob `research/` que seja Markdown com `id` no front matter, ou caminho sob `legacy/`. As tabelas `.csv`, as saidas `.txt` e o codigo `.js` da `outbox/` de T-053 nao satisfazem nenhuma das duas portas — `OP-141`, `OP-172` e `OP-174`, todas abertas. Por isso os blocos abaixo sao COPIA VERBATIM, e cada um nomeia o arquivo de origem. Corri a extracao com `node -e` filtrando as 29 orbitas por igualdade de chave; nenhuma linha foi editada.
 

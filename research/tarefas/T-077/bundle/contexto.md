@@ -1,10 +1,10 @@
 ---
-id: bundle:9fc56de2-b72f-4e27-9822-0557ab95f0d7:contexto
+id: bundle:eea2ffaa-eae5-41e6-bea5-fa49c8bcb59e:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:9fc56de2-b72f-4e27-9822-0557ab95f0d7
+bundle_id: bundle:eea2ffaa-eae5-41e6-bea5-fa49c8bcb59e
 ---
 
 # Contexto — T-077
@@ -1649,7 +1649,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-15
 ---
 
 # Papel: agente-cientifico
@@ -1768,6 +1768,13 @@ UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
+
+Para qualquer outra busca literal de termo exato — fora do portão acima, por exemplo
+conferir se um trecho citado existe verbatim numa fonte — use `research/ferramentas/busca-literal.js`
+(`buscar --termo T --em CAMINHO --controle TERMO::ARQUIVO`), nunca `grep` cru: o `grep` deste
+ambiente aborta por SIGABRT quando `-i` e `-F` são pedidos juntos, e sob pipe isso vira "zero
+ocorrências" com exit 0 — ausência atestada falsa (`OP-598`). Um zero só sai dali com controle
+positivo.
 
 ### 0.3 O que entra no bundle
 
@@ -2137,7 +2144,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2320,6 +2327,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -2338,8 +2346,28 @@ Decisao revisada + evento canonico unico. Detalhe em
 ## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
-qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
+
+**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
+derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
+§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
+papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
+competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
+o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
+`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
+catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
+**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
+qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
+fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
+como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
+`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
+em codigo, mas ainda nao passou por parecer de merito e conformidade.
+
+E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
+(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
+sucessores nem retirado deles.
+
+O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
@@ -2424,6 +2452,8 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Faz
 
 - drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
+  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
 - fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
   `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
 - instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
@@ -2432,8 +2462,10 @@ decisao de outro papel, virou o unico lugar onde um agente podia escrever um ach
 ### Nunca faz
 
 - julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
-  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
+  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
+  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
+  norma **sempre** promove (`papeis/zelador.md` §5);
 - consertar a propria entrega de outra rodada;
 - fechar item sem tocar no arquivo.
 
@@ -3770,7 +3802,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-09-14
 ---
 
 # Protocolo de histórico por arquivo
@@ -3851,7 +3883,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -3939,7 +3971,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -3947,6 +3980,54 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
+
+### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
+
+Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
+derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
+a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
+`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
+
+- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
+  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
+  recusada, nem que não deva ser refeita;
+- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
+  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
+- **a entrada é ato com rastro, não edição à mão:**
+  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
+  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
+  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
+  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
+  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
+  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
+  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
+  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
+- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
+  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
+  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
+- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
+  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
+  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
+- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
+  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
+  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
+  recusa movê-la nomeando esta lacuna.
 
 ## 6. Projeção
 
@@ -3986,7 +4067,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -4009,6 +4090,20 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
+  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
+  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
+  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
+  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
 - evidência nova sobre oportunidade existente entra **no documento existente**, com data.
   Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
 - o autor da oportunidade **não** preenche `## Decisão`.
@@ -4020,6 +4115,7 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
 ## research/tarefas/T-053/tarefa.md
@@ -6412,11 +6508,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-077
 severidade: maior
-estado: aberta
+estado: resolvida
 ator: agente-3
 origem: T-077 (revisao critica, agente-3)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-07T12:30:28-03:00
 ---
 
 # RC-T-077 — a anomalia A2 le como dois eixos independentes o que e um so: |Stab| = 48/|O| induz particao identica a de |O| nas 29, e a secao 4 afirma sobre os 118755 o que a propria saida mede sobre 2000 nulos e conta 46, nao 68
@@ -6758,3 +6854,6311 @@ console.log("ordens 566:",rows.find(r=>r.id===566).ordens);
 console.log("|Stab| das 5:",CINCO.map(v=>rows.find(r=>r.id===v).stab).join(","));
 console.log("|Stab| das 24:",AS29.filter(v=>!CINCO.includes(v)).map(v=>rows.find(r=>r.id===v).stab).join(","));
 ```
+
+## research/oportunidades/OP-734-t-077-evento-000060-declara-sha256-790c23db-para-outbox-resu.md
+
+---
+id: OP-734
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aceita
+origem: T-077, evento research/tarefas/T-077/eventos/000060-tarefa-transicao.md (resultado_entregue, 9a passagem, ator agente-2, 2026-09-11T22:39:50.308Z)
+papel_alvo: revisor-integrador
+criado_em: 2026-09-15
+atualizado_em: 2026-09-23
+---
+
+# OP-734 — T-077 evento 000060 declara sha256 790c23db para outbox/resultado.md apos a 9a passagem e o arquivo commitado tem sha256 4616be6a, divergencia que nenhuma ferramenta nem parecer confere
+
+## Oportunidade
+
+O `motivo` do evento `research/tarefas/T-077/eventos/000060-tarefa-transicao.md` (transição
+`executando -> resultado_entregue`, ator `agente-2`, `ocorrido_em` `2026-09-11T22:39:50.308Z`)
+declara: *"MUDARAM nesta passagem: resultado.md, de `6b3117f5756db3ef29513f3970be25631b0aa5c046d495bba52f2d601180ceba`
+para `790c23dbaa93b57b0d40851d5201cec4821499063b3c28e268980e3270acff8d` (LF, zero CR, 1466 linhas)"*.
+O `sha256` real do `outbox/resultado.md` entregue nessa mesma passagem — tanto no commit git
+`6c6e575e` (que contém exatamente os três eventos 000058-000060 e as mudanças de `resultado.md`
+e `propostas.md` dessa passagem) quanto no arquivo em disco hoje, idênticos — é
+`4616be6acd1795e0429b07824110fc3e7b529997ace709b70baa20274e2d31ae`. O `sha256` "antes" (`6b3117f5…`)
+confere exatamente contra o commit anterior (`9c8c86e6`); só o "depois" diverge. O evento é
+`estado_documental: final` (imutável) e vive fora de `outbox/`, então a divergência não pode ser
+consertada por uma reentrega do executor.
+
+## Por que vale
+
+Quem julga rito (`revisor-integrador`) confere proveniência e hashes como item 1, antes de
+qualquer outro, da ordem de verificação do papel — e um evento que afirma um digest que o
+arquivo entregue não tem é exatamente o que esse item existe para pegar. Nenhuma das nove
+passagens, nove pareceres (`RC-T-077` a `RC-T-077-r9`) ou sete devoluções formais de `T-077`
+nomeou esta divergência: `RC-T-077-r9`, que reproduziu a medição inteira do zero após esta
+passagem, não cita o `sha256` de `resultado.md` em lugar nenhum. O mecanismo é geral — nenhuma
+ferramenta do fluxo confere o digest de arquivo declarado em `motivo` contra o `sha256` real do
+arquivo no momento da transição — então qualquer ator pode publicar um digest incorreto (por erro
+de cálculo, cópia ou por editar o arquivo depois de calcular o hash) sem que nada acuse. Não achei
+evidência de que o conteúdo de `resultado.md` esteja errado — o commit é atômico e único, e
+`RC-T-077-r9` já reverificou o conteúdo linha a linha depois desta passagem sem achar
+inconsistência — mas a afirmação de digest no ledger está factualmente errada, e isso não se
+resolve por si.
+
+## Custo estimado
+
+Baixo para o caso: já está medido acima, e um `revisor-critico` ou `revisor-integrador` só
+precisa decidir se recomputa o hash publicamente e registra a correção como conhecida (o evento
+não pode ser reescrito, mas uma nota datada em local vivo pode apontar para este achado). Para o
+mecanismo, uma conferência automática — recomputar o `sha256` do artefato citado contra o valor
+declarado em `motivo` sempre que a transição contiver um digest de arquivo com esse padrão — é da
+ordem de dezenas de linhas em `tarefas.js` ou num validador de preflight.
+
+## Critério de morte
+
+Morre se alguém mostrar que `4616be6acd1795e0429b07824110fc3e7b529997ace709b70baa20274e2d31ae`
+NÃO é o `sha256` de `research/tarefas/T-077/outbox/resultado.md` no commit `6c6e575e` ou no disco
+atual (refazendo `sha256sum` ou `certutil -hashfile ... SHA256` sobre o arquivo, e
+`git show 6c6e575e:research/tarefas/T-077/outbox/resultado.md | sha256sum`), ou se alguém mostrar
+que `790c23dbaa93b57b0d40851d5201cec4821499063b3c28e268980e3270acff8d` É o `sha256` de alguma
+variante legítima e declarada do mesmo conteúdo (testei bytes crus, LF+`\n` final a mais e a
+menos, BOM UTF-8 e conversão para CRLF — nenhuma bateu).
+
+## Busca de duplicata
+
+`grep -rln "790c23db" research/` (fora de `.git/`) devolve só o próprio evento `000060`.
+`grep -n "790c23db\|4616be6a\|resultado.md@" research/revisoes/RC-T-077-r9*.md` não acha nada —
+`RC-T-077-r9` não cita o hash de `resultado.md`. `grep -l` sobre `research/oportunidades/*.md`
+pelos dois hashes não acha nenhuma oportunidade existente. `OP-727` (o vizinho mais próximo, sobre
+`RC-T-077-r8` narrar um `resolver` que não aconteceu no disco) mede divergência entre narrativa e
+estado gravado, mas no parecer, não no evento de transição, e sobre outro par de arquivos.
+`OP-640` é vizinha de família (divergência de digest de artefato de `outbox/` numa entrega) mas
+**não** é duplicata: ela mede `outbox/propostas.md` sendo reescrito *depois* da entrega por
+`propor.js confirmar` — mecanismo legítimo e já explicado, e a própria T-077 tem uma instância
+dessa família (o `propostas.md` desta passagem também diverge do publicado em `000060`, de
+`e71765e6…`/`d22f80c0…` para `62b32da5…`, pela decisão `encaminhada` da proposta 8 registrada
+depois). O que esta oportunidade mede é diferente: `outbox/resultado.md` não tem processo
+posterior conhecido que o reescreva, e o digest já nasceu errado na própria declaração do evento
+— não há reescrita legítima do fluxo que explique a diferença aqui.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: `T-077` está `bloqueada` por esta OP (último evento de bloqueio, campo `oportunidade`), e o conserto é a reentrega de `T-077` depois do reescopo pelo `diretor` (`FLUXO.md` §3-ter), ou a decisão dele de cancelar ou decompor. Uma tarefa separada duplicaria `T-077`. `aceita` não trava o portão `BLOQUEIO_AINDA_ABERTO`, que só barra `aberta` (comentário de `despertar.js` perto da linha 658). **Não criar tarefa derivada enquanto `T-077` estiver viva.** Quem concluir a reentrega encerra esta OP.
+
+Seis perguntas: (1) vivo pela leitura da OP, cujo autor refez `sha256sum` sobre o disco e sobre `git show 6c6e575e:...`; não reexecutei; (2) morte observável; (3) artefato existe; (4) sem duplicata: outras OPs sobre `T-077` (`OP-653`, `OP-662`, `OP-686`, `OP-708`, `OP-727`) tratam de outros achados; (5) conserto nomeado: nota datada com o hash real, porque o evento não se reescreve; (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-727-rc-t-077-r8-declara-que-resolveu-rc-t-077-r2-e-rc-t-077-r5-n.md
+
+---
+id: OP-727
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aceita
+origem: T-077, rodada de sub-agente-1-am (revisor-critico, em_revisao), 2026-09-11
+papel_alvo: revisor-integrador
+criado_em: 2026-09-11
+atualizado_em: 2026-09-23
+---
+
+# OP-727 — RC-T-077-r8 declara que resolveu RC-T-077-r2 e RC-T-077-r5 na propria rodada, e os dois seguem estado aberta no disco, sem entrada de resolucao no historico .log.md: o revisao-critica.js resolver nao foi executado, e quem ler a lista de pareceres abertos de T-077 pelo corpo de r8 contara dois a menos
+
+## Oportunidade
+
+O corpo de `RC-T-077-r8` (secao "O que segue vivo dos pareceres anteriores") afirma sobre
+`RC-T-077-r2` e `RC-T-077-r5`: *"resolvi os dois nesta rodada, com o motivo de cada um no
+proprio parecer"*. No disco, em 2026-09-11, os dois seguem `estado: aberta`,
+`atualizado_em` igual a `criado_em`, e os historicos `.log.md` de cada um tem so as entradas de
+criacao e de preenchimento do corpo — nenhuma de `revisao-critica.js resolver`. A afirmacao de
+estado no corpo do parecer e o estado gravado divergem, e nada os compara.
+
+Medido com: `grep -E "^(estado|ator|severidade):" research/revisoes/RC-T-077-*.md` e
+`tail -n +15` dos dois `.log.md`.
+
+## Por que vale
+
+Quem julga o rito de `T-077` (agora em `em_conformidade`) decide sobre os pareceres abertos. Se
+ler pelo corpo de r8, conta **tres** abertos (r3, r7, r8); pelo disco sao **cinco** (r2, r3, r5,
+r7, r8). Dos dois lados o erro custa: fechar pelo corpo tira dois pareceres `maior` da conta sem
+ato registrado, e deixar como esta mantem aberto um achado que o ultimo critico diz ter caido.
+O mecanismo e geral: um parecer pode narrar um ato de estado que nao aconteceu, e nenhuma
+ferramenta cruza a narrativa com o frontmatter.
+
+## Custo estimado
+
+Baixo para o caso: um `revisor-critico` distinto do executor confere os achados de r2 e r5
+contra `outbox/resultado.md@sha256 6b3117f5…` e roda `resolver` ou deixa aberto, com motivo. Para
+o mecanismo, uma conferencia em `revisao-critica.js conferir` ou no preflight que procure no corpo
+de um parecer "resolvi"/"retirei" + id de parecer e compare com o `estado` do alvo seria da ordem
+de dezenas de linhas.
+
+## Critério de morte
+
+Morre se `RC-T-077-r2` ou `RC-T-077-r5` tiverem sido resolvidos por outro caminho que grava
+estado fora do frontmatter e do `.log.md` (ou seja, se `revisao-critica.js` tiver uma forma de
+resolucao que eu nao li), ou se o texto de r8 for lido como intencao e nao como ato — nesse caso
+a divergencia e de redacao e o conserto e so a errata no parecer.
+
+## Busca de duplicata
+
+`Grep` em `research/oportunidades/` por `RC-T-077-r8`, `resolvi os dois` e
+`parecer (declara|afirma) (ter )?resolvid`: nada. As que tratam de pareceres de `T-077`
+(`OP-653`, `OP-686`, `OP-708`) medem o conteudo da entrega, nao o estado dos pareceres.
+`OP-586` (parecer nao grava autor) e vizinha na classe, mas trata de outro campo.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova. O caso é um ato de `revisor-critico`: conferir `RC-T-077-r2` e `RC-T-077-r5` (ambos `estado: aberta`, `severidade: maior`, por `grep`) contra a entrega viva de `T-077` e rodar `revisao-critica.js resolver` com motivo, ou deixá-los abertos. Isso cabe no próximo julgamento de mérito da reentrega de `T-077` (bloqueada). O mecanismo (conferir corpo contra estado) é da família de `OP-619`, que ficou `aceita` nesta rodada. **Não criar tarefa derivada enquanto `T-077` estiver viva.**
+
+Seis perguntas: (1) vivo pela leitura: `grep -E "^(estado|ator|severidade):"` citado na OP; (2) morte observável; (3) —; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-708-a-varredura-de-completude-de-uma-volta-de-conserto-e-ancorad.md
+
+---
+id: OP-708
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aceita
+origem: T-077 (revisao critica RC-T-077-r6, sub-agente-1-ah)
+papel_alvo: revisor-critico
+criado_em: 2026-09-09
+atualizado_em: 2026-09-23
+---
+
+# OP-708 — a varredura de completude de uma volta de conserto e ancorada na familia de defeito que a devolucao anterior nomeou, nao no documento: em T-077 o titulo da anomalia A3 nega o que o bloco 4 da propria saida congelada mede duas linhas abaixo, e a contradicao sobreviveu a 6 passagens do executor, 5 pareceres e 4 devolucoes formais sem ser nomeada uma vez
+
+## Oportunidade
+
+A varredura que uma volta de conserto usa para provar completude é construída a partir das
+**frases do defeito nomeado pela devolução anterior**, e não a partir do documento; logo ela
+não pode alcançar defeito de outra família, e defeito de outra família se acumula sem ser
+nomeado, por quantas voltas houver.
+
+## Por que vale
+
+**Medido em `T-077`, e é o caso mais varrido do ledger.** Seis passagens do executor, cinco
+pareceres de mérito (`RC-T-077`, `-r2`, `-r3`, `-r4`, `-r5`) e quatro devoluções formais
+(`000021`, `000027`, `000033`, `000039`), todas da mesma família: *afirmação superada sobre a
+condição 2 sobrevivendo em ocorrências que a devolução anterior não enumerou*. A 6ª passagem
+chegou a institucionalizar a varredura, publicando o comando dentro do próprio resultado
+(`outbox/resultado.md` §0.4): `grep -n -iE "cinco leituras|tr[êe]s leituras|nenhuma (das )?(cinco )?leitura|degenerad"`.
+
+Toda a energia foi para essa família. **Fora dela, uma contradição direta ficou intocada:**
+`outbox/resultado.md` linha **744**, o título da anomalia A3, afirma *"nenhum rótulo do estrato
+2 separa 5 de 31"*; as linhas **746-749**, corpo da mesma seção, afirmam o oposto — *"os três
+separam 5 de 31, não apenas 5 de 24"* —, e o bloco 4 de `outbox/tabelas/saida_analise.txt`
+publica `separa_tambem_nas_36=true` para `E-rep`, `E-ordensStab` e `E-perfilLocalCanon`.
+Recomputei por disjunção de valores sobre as duas tabelas do bloco 5 (29 + 7), sem usar o
+censo do módulo: os três separam nas 36; `E-tamanho` e `E-stabOrdem` não.
+
+**A ausência é medida, não impressão:** `grep -rl "separa 5 de 31\|estrato 2 separa"` sobre
+`research/tarefas/T-077/eventos/` e `research/revisoes/` devolve **vazio**, e `grep -c "A3"`
+sobre os 43 eventos da tarefa devolve **zero** em todos. Nenhum dos cinco pareceres e nenhuma
+das quatro devoluções nomeou a linha 744 uma vez. `RC-T-077-r3` chegou a ler o corpo e escreveu
+*"A3 confere"* — leu a seção e não comparou o título com ela.
+
+O que se perde ao não fazer: o custo da volta é pago por família de defeito, não por documento,
+e o documento cresce (1.073 linhas hoje) enquanto a fração auditada por volta encolhe.
+
+## Custo estimado
+
+Baixo, e é de leitura. Duas rotas, nenhuma exige medição nova: (a) exigir que a volta de
+conserto declare qual varredura cobriu **o documento** — títulos de seção contra a medição da
+própria seção, e afirmações de ausência contra a fonte congelada que as decidiria — além da
+varredura da família nomeada; (b) na revisão de mérito, tratar título de seção como afirmação
+sujeita à pergunta 9 do papel, e não como rótulo.
+
+## Critério de morte
+
+Falha se, aplicada a rota (a) às voltas de conserto já registradas no ledger, o conjunto de
+defeitos que ela teria alcançado e que a varredura por família não alcançou for **vazio** —
+porque então a âncora na família nomeada não perde nada e o custo extra não se paga. `T-077`
+linha 744 é o primeiro elemento conhecido desse conjunto; se ele for o único em toda a
+história, a oportunidade é anedota e não defeito.
+
+## Busca de duplicata
+
+Busquei em `oportunidades.js listar --estado aberta` (116 abertas) por `devolu`, `volta`,
+`varredura`, `grep`, `passagem`, `loop`, `ciclo`, `reentrega`, `titulo`, `cabecalho`, `secao`.
+Quatro candidatas, e nenhuma cobre isto:
+
+- **`OP-616`** — *conserto de UMA FRASE pedido por parecer trava duas voltas: o crítico não
+  escreve na outbox e o executor recusa aplicar por ser 'de mérito'*. Mede **quem** aplica o
+  conserto; esta mede **o que a volta varre**;
+- **`OP-619`** — *parecer 'maior' e 'menor' não tem carregador*. Mede o resíduo que sai da
+  tarefa fechada; esta mede o resíduo que nunca chega a ser parecer;
+- **`OP-587`** — motivo de transição de entrega aceita placeholder. Outro objeto;
+- **`OP-653`**, **`OP-686`** e **`OP-662`** — as três de `T-077`, todas sobre o **instrumento da
+  condição 2** e sobre a coordenada de `R-13`. São exatamente a família que a varredura já
+  cobre, e é o contraste que esta oportunidade usa, não a duplicata dela.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga. `T-077` é o caso: 9 pareceres (`ls research/revisoes | grep RC-T-077`), 6 com `estado: aberta` e `severidade: maior` (`grep ^estado:` e `^severidade:`). O custo que esta OP descreve já foi pago várias vezes.
+
+Seis perguntas: (1) vivo; (2) morte observável sobre as voltas no ledger; (3) ledger existe; (4) sem duplicata; (5) rota (a) nomeada; (6) cabe se a tarefa medir antes de propor.
+
+## research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi.md
+
+---
+id: OP-653
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aceita
+origem: T-077 (revisao critica, sub-agente-2-k)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-23
+medido_em:
+  - research/tarefas/T-077/outbox/codigo/analise.js@8264a0f791d8
+  - research/tarefas/T-077/outbox/tabelas/saida_analise.txt@67acced16292
+---
+
+# OP-653 — a condicao 4 agrega a UNIAO sobre L e nao distingue especificidade: em T-077 E-nAvsNE sozinho responde por 4157 dos 4592 alvos da uniao (90,5 por cento) sem separar o alvo verdadeiro, e a fracao restrita a rotulos tao especificos quanto o achado e 3,2e-4 e nao 3,87e-2
+
+## Oportunidade
+
+A condição 4 do modelo nulo pré-registrado manda comparar a fração de alvos nulos que receberiam
+**algum** separador de `L`. Esse número é a taxa de erro familiar do procedimento, mas **não
+distingue especificidade**: um alvo tocado só pelo rótulo mais grosseiro de `L` conta igual a um
+alvo tocado por um rótulo cem vezes mais fino. Quando `L` contém um rótulo grosseiro, a união
+vira essencialmente o censo dele, e a conclusão que se apoia nela mede um evento maior do que o
+observado.
+
+Medido em `T-077`, reexecutando `outbox/codigo/analise.js` e refazendo o censo por força bruta
+sobre os `C(29,5) = 118.755` alvos (0 divergências contra `alvosPorRotulo` nos 104 rótulos):
+
+| quantidade | valor |
+|---|---|
+| união dos 41 rótulos estruturais não vazios (o que §5.3 publica) | **4.592** — `3,867e-2`, "1 em 26" |
+| `E-nAvsNE` sozinho | **4.157** — **90,5 %** da união, taxa exata `3,500e-2` |
+| `E-nAvsNE` separa o alvo verdadeiro? | **não** |
+| união **sem** `E-nAvsNE` | **528** — `4,446e-3` |
+| `E-ordensStab`, o achado que a varredura de fato produziu | **13** — taxa exata `1,095e-4` |
+| união restrita a rótulos de censo `≤ 13`, isto é ao menos tão específicos quanto o achado | **38** — `3,200e-4`, "1 em 3.125" |
+
+Fator **121** entre o número publicado e o comparável, e o alvo verdadeiro está entre os 38.
+Consequência concreta em `T-077`: sob `3,867e-2` a segunda condição do critério de sucesso barra
+`E-ordensStab`; sob `3,200e-4` ela não barra. O veredito `inconclusivo` da tarefa **não muda** —
+ele tem outras pernas (`L` incompleto, e a explicação de contagem pura da anomalia A2) —, mas a
+perna estatística que a entrega escreve não sustenta a frase *"não é estrutura"*.
+
+## Por que vale
+
+É o **terceiro** membro de uma família já nomeada nesta pesquisa, e os três são mecanismos
+distintos sobre o mesmo instrumento:
+
+- `OP-259` — rótulo **injetivo** contamina o **nulo**: com `E-rep` e `E-perfilLocalCanon` dentro
+  de `L`, a contagem de todo alvo nasce em 2;
+- proposta 6 da outbox de `T-077` (ainda sem `- classe:`, por isso não encaminhada) — rótulo
+  **circular** infla o **limiar**: `max_exato = 33 = n_real` e só o alvo verdadeiro o alcança,
+  logo o teste não pode reprovar;
+- **esta** — rótulo **grosseiro** domina a **união**: o teste reprova por causa de um rótulo que
+  não participou do achado.
+
+`OP-259` foi consertada removendo os dois rótulos de taxa `1,000`. Isso tratou o caso extremo e
+deixou o mediano: `E-nAvsNE`, taxa `3,5e-2`, sobreviveu à limpeza e passou a carregar 90,5 % do
+número. Ao não registrar, a próxima varredura montada com o mesmo texto de modelo nulo repete o
+padrão, e o defeito é invisível porque o agregado *parece* uma correção de multiplicidade
+correta — e é, para outra pergunta.
+
+## Custo estimado
+
+**Baixo, e aritmético.** O dado necessário já está nas saídas congeladas: o censo por rótulo é
+impresso. O conserto é publicar, ao lado do agregado, a fração restrita aos rótulos de censo
+menor ou igual ao do achado, e dizer qual das duas a conclusão usa. Para `T-077` são duas frases
+em `§5.3` e `§8` e nenhuma medição nova. Para o texto de montagem, é uma linha a mais na
+condição 4.
+
+## Critério de morte
+
+Falha se, recomputadas as varreduras já entregues que têm o formato "muitos rótulos contra um
+alvo fixo, com nulo por embaralhamento do alvo" (`T-077`, e as varreduras de candidato de
+`T-050` e `T-053`), a fração restrita a rótulos ao menos tão específicos quanto o achado ficar
+dentro de um fator 2 da união sobre `L` inteiro em **todas** elas — porque então a união não é
+dominada por rótulo grosseiro na prática, o agregado e o comparável dizem a mesma coisa, e o
+defeito é de `T-077` e não do instrumento.
+
+## Busca de duplicata
+
+Buscado em `research/oportunidades/` por `E-nAvsNE`, `condicao 4`, `modelo nulo`, `agrega`,
+`uniao` e por origem `T-077`. Encontradas e conferidas uma a uma:
+
+- **`OP-259`** — *a condição 4 agrega sobre `L` inteiro e um único rótulo **injetivo** crava a
+  contagem de todo alvo*. **Não é duplicata**: mede rótulo que separa **todos** os 118.755 e
+  contamina a **média nula**; aqui o rótulo separa 3,5 % e contamina a **união**, e sobrevive
+  exatamente à limpeza que `OP-259` motivou;
+- **`OP-258`** — critério de **morte** insatisfazível por `representante` ser injetivo. Outro
+  lado do critério, e outro mecanismo;
+- **proposta 6 da outbox de `T-077`** — inflação do **limiar** `n_real` por rótulo **circular**.
+  Irmã, e distinta: aquela é sobre o limiar não poder ser alcançado, esta sobre a união não
+  distinguir especificidade. Registro-a aqui de propósito lado a lado, para que o curador que
+  julgar fusão veja as três de uma vez;
+- **`OP-235`, `OP-250`, `OP-254`, `OP-255`** — classe "ramo de critério inalcançável por
+  construção". Parentes por classe, não por mecanismo.
+
+Não encontrei oportunidade que meça a composição da união por rótulo.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Aceita para a fila, **sem tarefa nesta rodada**: o defeito é real e tem critério de morte observável, e não bloqueia tarefa viva. Espera vaga.
+
+Seis perguntas: (1) vivo pela leitura: 4157 de 4592 alvos da união vêm de um rótulo; (2) morte observável sobre as três varreduras nomeadas (`T-050`, `T-053`, `T-077`); (3) entregas existem; (4) sem duplicata: `OP-686`, sobre o limiar de "pequena", foi recusada nesta rodada por evidência movida; (5) conserto nomeado (fração restrita por especificidade); (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-662-o-bundle-de-t-077-aponta-a-retratacao-r-13-para-registry-md-.md
+
+---
+id: OP-662
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aceita
+origem: T-077 (parecer RC-T-077-r3, 2026-09-07)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-07
+atualizado_em: 2026-09-23
+---
+
+# OP-662 — o bundle de T-077 aponta a retratacao R-13 para REGISTRY.md linha 232, que e a linha de R-12: R-13 esta na 233, e os dois caminhos citados usam o prefixo legacy/ que nao existe mais
+
+## Oportunidade
+
+A coordenada `REGISTRY.md linha 232` que o bundle de `T-077` publica para a retratacao `R-13`
+aponta para a linha de `R-12`; `R-13` esta na linha **233** do mesmo arquivo congelado. O erro
+esta em **dois** artefatos do bundle e foi copiado para a entrega:
+
+- `research/tarefas/T-077/bundle/instrucoes.md` linha 165 (varredura de precedencia):
+  *"`orbita`/`orbit` aparece em 3 linhas do REGISTRY (65, 136, 232)"* e *"`R-13` (REGISTRY 232 e
+  RETRACTIONS 21)"*;
+- `research/tarefas/T-077/bundle/prova-contexto.md`, linha de exclusao de
+  `research/evidencias/brain/R-13/retratacao.md`: *"chega por legacy/brain/.research/RETRACTIONS.md
+  linha 21 e legacy/brain/REGISTRY.md linha 232"*;
+- e daí para `research/tarefas/T-077/outbox/resultado.md` §7, linha 562.
+
+Medido por mim sobre a copia congelada
+`research/tarefas/T-077/bundle/arquivos/fontes-legadas/brain/REGISTRY.md` (285 linhas):
+
+```bash
+grep -n "rbita" research/tarefas/T-077/bundle/arquivos/fontes-legadas/brain/REGISTRY.md
+# 65:  - **Artefatos**: .../P-003_investigacao_ecdlp_orbita/
+# 136: | C-087 | ... 34 orbitas em 34 passos ...
+# 233: | R-13 | "Formula 'exata' de c5(G)/c7 ..." ...
+```
+
+`232` e a linha de `R-12` (*"4a lei de C-044: H·T ~ (ln ln X)³"*), que nao contem `orbita` nem
+`orbit` — logo o proprio trio de hits que a varredura reporta (65, 136, 232) esta errado no
+terceiro elemento. A copia viva `fontes-legadas/brain/REGISTRY.md` da o mesmo resultado, entao
+nao e deriva entre congelado e vivo.
+
+**Segundo defeito no mesmo par de frases:** o prefixo `legacy/` nao existe mais no repositorio.
+A fonte congelada e `fontes-legadas/brain/...`, e o proprio `prova-contexto.md` a resolve por
+esse caminho na tabela de Fontes incorporadas, enquanto a tabela de Exclusoes logo abaixo a
+chama de `legacy/`. O mesmo arquivo usa os dois nomes.
+
+## Por que vale
+
+O conteudo de `R-13` que `T-077` usa esta certo — `RETRACTIONS.md` linha 21 e de fato `R-13` e
+sustenta inteira a leitura de §7 (erro semantico, identidade formal em `Z[p]`, cinco predicoes
+cegas com erro zero). O que falha e a coordenada, e ela falha no lugar exato onde o projeto
+mais depende de coordenada: `R-13` e o precedente que o gate de tautologia cita, e a varredura
+de precedencia da montagem e o unico controle de ineditismo que o bundle corre. Uma varredura
+que reporta a linha errada como hit reporta tambem, implicitamente, que **conferiu** a linha —
+e nao conferiu.
+
+O custo de nao consertar: toda tarefa montada com o mesmo texto de varredura herda a
+coordenada errada, e a proxima leitura que abrir `REGISTRY.md:232` encontra `R-12`, uma
+retratacao de outro objeto, e ou desconfia do numero certo ou aceita o objeto errado. E o
+mesmo mecanismo de `OP-093` (a varredura de `R-13` cobria unicode e ASCII e nao LaTeX) num
+degrau anterior: ali faltava grafia, aqui falta conferir o hit que a varredura declara ter.
+
+## Custo estimado
+
+Baixo, e e de texto. Trocar `232` por `233` nos dois artefatos do bundle e no §7 da entrega, e
+trocar `legacy/` por `fontes-legadas/` nas duas ocorrencias de `prova-contexto.md` e na de
+`instrucoes.md`. Nenhum numero da entrega depende disso e nenhuma medicao precisa ser refeita.
+
+O que a torna mais cara que o conserto pontual: se a linha `232` foi escrita por
+`portao-precedencia.js` e nao a mao, o defeito e da ferramenta e cabe conferir se ela reporta
+o numero de linha do hit ou o da linha anterior — ai o conserto alcanca todo bundle montado por
+ela, nao so o de `T-077`.
+
+## Criterio de morte
+
+Falha se, aberta a copia congelada
+`research/tarefas/T-077/bundle/arquivos/fontes-legadas/brain/REGISTRY.md`, a linha 232 contiver
+a entrada de `R-13` — porque entao a coordenada do bundle esta certa e quem errou fui eu.
+Falha tambem se a varredura que produziu o trio `(65, 136, 232)` tiver sido corrida contra uma
+versao do arquivo com numeracao diferente da congelada e isso estiver declarado em algum lugar
+do bundle, porque entao e deriva declarada e nao afirmacao errada.
+
+## Busca de duplicata
+
+Buscado em `research/oportunidades/`: `grep -l -i "R-13"` (17 arquivos) e varredura dos titulos
+por `REGISTRY`, `retratacao`, `linha ` e `legacy`. Encontrados e descartados como objeto
+diferente:
+
+- `OP-093` — a varredura de retratacao cobre o simbolo em unicode e ASCII mas nao em LaTeX.
+  Mesma familia (controle de precedencia de `R-13` subconta), mas mede **grafia nao coberta**,
+  nao **coordenada errada de hit reportado**;
+- `OP-137` — as duas copias do ledger de retratacoes divergem em texto em 8 das 13. Mede
+  divergencia entre `REGISTRY` e `RETRACTIONS`, nao a numeracao de linha citada por um bundle;
+- `OP-033`, `OP-034`, `OP-053`, `OP-057`, `OP-127`, `OP-136` — defeitos internos do `REGISTRY`
+  (subcontagem, incoerencia de linha 101, retratacao afirmada e nao registrada). Nenhum toca a
+  citacao que a montagem de `T-077` publica;
+- `OP-247` — o portao de precedencia mede simbolo e nao forma. E sobre o **criterio** da
+  varredura; este e sobre a **coordenada** que ela reporta.
+
+Nenhuma oportunidade aberta cobre o fato medido aqui.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+Sem tarefa nova: o conserto cai dentro da entrega de `T-077`, que está `bloqueada` e viva (`grep estado_operacional`). Vai na reentrega depois do reescopo pelo `diretor`. Uma tarefa separada duplicaria `T-077`. **Não criar tarefa derivada enquanto `T-077` estiver viva.** Quem concluir a reentrega encerra esta OP. O conserto é trocar a coordenada `232` por `233` e o prefixo `legacy/` pela raiz durável, na entrega.
+
+Seis perguntas: (1) vivo pela leitura; (2) morte observável (abrir a cópia congelada, linha 232); (3) artefato existe; (4) sem duplicata; (5) conserto nomeado; (6) cabe.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/revisoes/RC-T-077-r2-a-frase-que-sustenta-o-veredito-negativo-repousa-num-agregad.md
+
+---
+id: RC-T-077-r2
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-077
+ator: sub-agente-2-k
+severidade: maior
+estado: aberta
+origem: T-077 reentrega de 2026-09-07
+criado_em: 2026-09-07T09:37:17-03:00
+atualizado_em: 2026-09-07T09:37:17-03:00
+---
+
+# RC-T-077-r2 — a frase que sustenta o veredito negativo repousa num agregado sobre L dominado por E-nAvsNE (90,5 por cento da uniao), o defeito que a propria entrega diagnostica duas vezes
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** Que a partição 24/5 das 29 órbitas sobreviventes de T-053
+não é determinada por nenhum rótulo por órbita não circular da enumeração; veredito
+`inconclusivo`, rigor R2. A afirmação operativa, escrita em §5.3 e repetida em §8, é: *"sobre o
+`L` reduzido, o rótulo estrutural achado **NÃO é estrutura** — um em cada 26 subconjuntos de
+tamanho 5 sorteados das 29 receberia a mesma sentença"*.
+
+**O que o artefato de fato mede.** Reconferi tudo por fora, e a medição é sólida. Não julgo o
+rito (isso é do integrador); julgo se a evidência sustenta a frase.
+
+| o que refiz | como | resultado |
+|---|---|---|
+| a saída congelada reproduz | `node outbox/codigo/analise.js`, `node v26.7.0`, exit 0 | `sha256` da saída `67acced1…`, **idêntico** ao de `outbox/tabelas/saida_analise.txt`; `diff` vazio; `grep -c FALHA` = 0 |
+| o pino de `analise.js` declarado em §0 | `sha256sum outbox/codigo/analise.js` | `8264a0f7…`, **bate** com o digest que a errata publica para 2026-09-07 |
+| o censo, sem usar a identidade de fibras | força bruta própria sobre **todos** os `C(29,5) = 118.755` alvos, critério de disjunção reimplementado por mim, para os **104** rótulos | **0 divergências** contra `alvosPorRotulo` da entrega |
+| `n_real` | idem, do zero | **33** (estrato 1 = **30**, estrato 2 = **3**), e os três do estrato 2 são `E-rep`, `E-ordensStab`, `E-perfilLocalCanon` |
+| os agregados de §5.3 | idem | união estrutural não vazia = **4.592** (`3,867e-2`), estrato 1 = **13** (`1,095e-4`), mudos no censo = **46 de 104**, constantes nas 29 = **31** |
+| A2 corrigida | recomputei `|Stab|` e as fibras das 29 | `|Stab| = 48/|O|` nas **29**; `E-tamanho` e `E-stabOrdem` induzem **a mesma** partição; fibras de `E-ordensStab` = `14,5,4,1,1,1,1,1,1`, e os seis singletons são exatamente `{221, 226, 28, 550, 563, 566}` |
+
+**A lacuna.** Nenhum número está errado. O que não se sustenta é a **sentença** pendurada em um
+deles. Os `3,867e-2` respondem *"algum rótulo estrutural não vazio separaria este alvo?"*. A
+frase que a entrega escreve — *"receberia **a mesma** sentença"* — supõe que esse evento é o
+mesmo que o observado, e ele não é: o achado observado é um separador de taxa exata `1,095e-4`,
+e **90,5 %** da união vem de um único rótulo 320 vezes mais grosseiro, que sequer separa o alvo
+verdadeiro. Medido abaixo.
+
+## Achados
+
+### 1 — `maior` — a união sobre `L` é dominada por `E-nAvsNE`, e a frase "não é estrutura" compara eventos diferentes
+
+**O que medi.** Decompus os `4.592` da união do estrato 2 sem os injetivos (os 41 rótulos de
+§5.3), por rótulo, sobre os 118.755 alvos:
+
+| rótulo | alvos que separa | fração da união |
+|---|---|---|
+| `E-nAvsNE` | **4.157** | **90,5 %** |
+| `E-aCanon` | 265 | — |
+| `E-suporteVsNE` | 237 | — |
+| `E-parLados` | 27 | — |
+| **`E-ordensStab`** (o achado) | **13** | — |
+| os outros 36 juntos | ≤ 9 cada | — |
+| **união** | **4.592** | 100 % |
+| união **sem** `E-nAvsNE` | **528** | `4,446e-3` |
+
+`E-nAvsNE` **não separa o alvo verdadeiro** (taxa exata `3,500e-2`, linha 253 da saída
+congelada: `E-nAvsNE|2|false|4157|118755|3.500e-2`). Ou seja: a barra contra a qual o achado é medido é erguida quase inteiramente por um
+rótulo que não participou do achado.
+
+**A estatística comparável, e ela está a um passo da que a entrega já imprime.** A pergunta que o
+achado faz é *"quantos alvos receberiam um separador **tão específico quanto** o encontrado?"*.
+Contei, sobre os mesmos 41 rótulos, a união dos alvos separados por algum rótulo de censo `≤ 13`
+(a taxa de `E-ordensStab`):
+
+- **38 de 118.755 = `3,200e-4`**, isto é **1 em 3.125** — e o alvo verdadeiro é um dos 38;
+- contra os `3,867e-2` = 1 em 26 que a entrega publica. **Fator 121.**
+
+**Por que isto é achado, e não gosto.** Não é que o agregado esteja mal calculado — ele é a taxa
+de erro familiar correta para o procedimento *"varra 41 rótulos e declare se algum separar"*. É
+que **esta entrega já sabe que agregados sobre `L` desse tipo enganam, e o diz duas vezes**: em
+`OP-259` (rótulo injetivo contamina o nulo) e na proposta 6 desta mesma outbox (rótulo circular
+infla o limiar), onde escreve, com todas as letras, que *"a medida que discrimina e a taxa EXATA
+por rotulo"*. Ao remover os dois rótulos de taxa `1,000`, a entrega tratou o caso extremo da
+doença e deixou o caso mediano — `E-nAvsNE`, taxa `3,5e-2` — carregar 90,5 % do número que
+sustenta a conclusão. A frase *"não é estrutura"* é uma afirmação **positiva de ausência**, e a
+evidência oferecida para ela mede outro evento.
+
+**O que isto invalida.** Em parte, e a parte é nomeável. **O veredito `inconclusivo` não cai** —
+ele tem outras pernas, e boas: `L` declaradamente não é completo (§3.1, lacuna (b)), e a
+explicação de contagem pura de A2 (5 das 6 órbitas de tipo de estabilizador único são a família
+B) já basta para não promover nada. O que cai é a **perna estatística**: sob a estatística
+comparável, a segunda condição de §1 **não** barra `E-ordensStab`, e §8 afirma que barra.
+
+**Menor conserto.** Não mexer no veredito e não refazer medição nenhuma — o número já é
+computável dos censos publicados. Em §5.3 e §8, trocar a frase por: *"a união sobre os 41
+rótulos estruturais é `3,867e-2`, mas `E-nAvsNE` sozinho responde por 4.157 dos 4.592 e não
+separa o alvo verdadeiro; restringindo a rótulos ao menos tão específicos quanto o achado
+(censo ≤ 13), a fração é `3,2e-4`. Sob a primeira, a condição 2 barra `E-ordensStab`; sob a
+segunda, não barra. O `inconclusivo` fica, e passa a repousar em `L` incompleto (§3.1) e na
+explicação de contagem de A2, não na estatística."*
+
+### 2 — `menor` — §8 atribui à **primeira** condição uma eliminação que é da **segunda**
+
+§8 escreve: *"A terceira elimina os 30 do estrato 1. **A primeira** elimina `E-rep` e
+`E-perfilLocalCanon`, que separam tudo."* A primeira condição de §1 é `n_real ≥ 1`, e os dois
+rótulos injetivos **a satisfazem**: eles separam o alvo verdadeiro (medido — estão entre os 3 do
+estrato 2 que compõem `n_real`). Quem os elimina é a **segunda** condição, a fração nula, cuja
+taxa exata para eles é `1,000`, o máximo possível (§4 e §5.3 da própria entrega dizem isso). A
+condição 1 não elimina rótulo nenhum; ela é de existência.
+
+É a **imagem espelhada** do defeito que a própria entrega acabou de corrigir em `RC-T-077`
+achado 3, e que ela recusou com razão: lá o parecer atribuía à condição 3 uma eliminação que é
+da condição 2; aqui a entrega atribui à condição 1 uma eliminação que é, de novo, da condição 2.
+Todas as três eliminações passam pelas condições 2 e 3.
+
+**Não toca o veredito**: os dois rótulos continuam eliminados, só que pela outra condição.
+
+**Menor conserto.** Em §8, trocar *"A primeira elimina"* por *"A segunda também elimina"* e
+acrescentar *"cuja taxa exata é `1,000`"*.
+
+### 3 — `menor` — a citação "linha 310, verbatim" aponta para uma linha que diz outra coisa
+
+§4 escreve: *"**46 dos 104** não separam alvo nenhum dos 118.755 (`saida_analise.txt` **linha
+310**, verbatim: "rotulos que nao separam alvo nenhum dos 118755: 46 de 104")"*, e §8 item 2
+repete a mesma referência.
+
+Conferido na saída congelada: o texto citado está na **linha 309**. A linha 310 é
+`alvos distintos separados por ao menos um rotulo: 118755 de 118755` — outra afirmação, também
+plausível de ler no mesmo parágrafo. **O número 46 está certo** (refiz por força bruta: 46 de
+104). O defeito é da citação, e ele importa porque este parágrafo existe justamente para
+consertar um erro de denominador do parecer anterior: uma correção que se apoia numa citação
+errada por um convida a próxima leitura a desconfiar do número certo.
+
+Conferi as demais referências de linha e **não achei outra fora do lugar**: 232, 233, 241–243,
+246, 268, 269, 270, 313–316, 327–329 e os intervalos 28–132 e 141–179 batem.
+
+**Menor conserto.** Trocar `linha 310` por `linha 309` nos dois lugares.
+
+### 4 — `menor` — a proposta 7 duplica `OP-636`, que já estava aberta, e a nota de escopo confere a oportunidade errada
+
+A proposta 7 registra o preflight vermelho por `research/evidencias/brain/C-020/evidencia.md`
+(`confirmado_no_escopo` com `R2`), commit `cbb821fd`, mais os dois avisos de digest fora do
+protocolo. Confirmei a medição: rodei `npm run research:preflight` hoje e ela reproduz exata —
+1 erro, a mesma linha, e os mesmos dois avisos.
+
+Mas `OP-636` já existia, `aberta`, criada em **2026-09-06**, origem `T-108`, `papel_alvo:
+zelador`, e o título dela diz: *"npm run research:preflight falha desde 2026-09-06T11:16Z por
+C-020, que nasceu confirmado_no_escopo com rigor R2 (validador exige R3/R4), e o mesmo commit
+cbb821fd deixou research/migracao/propriedade.md com digest fora do protocolo de historico"*. É
+o mesmo fato, o mesmo commit e até o mesmo aviso colateral.
+
+A proposta traz uma **nota de escopo** que confere duplicata contra `OP-007` e conclui que ela
+*"mede outra coisa"* — o que é verdade e é bom trabalho. O defeito é que a varredura parou em
+`OP-007` e não alcançou a oportunidade que cobre o caso, criada no dia anterior. Isto é a
+pergunta 9 do papel aplicada ao ledger interno: a alegação implícita de que o achado não estava
+registrado não foi conferida contra o corpo da fila.
+
+**Não toca o veredito nem número nenhum** — a proposta é sobre o sinal de encerramento, não
+sobre a ciência.
+
+**Menor conserto.** Nenhum na entrega: **recusei a proposta 7 por duplicata**, e o motivo fica
+aqui e no registro de decisão. Se a redação de §10 for revista, trocar *"Registro em vez de
+calar"* por *"já registrado em `OP-636` (2026-09-06, origem `T-108`)"*.
+
+## Explicação rival
+
+**Para o achado 1, construí a rival contra mim mesmo, e ela existe.** A rival mais barata é:
+*"os `3,867e-2` estão certos e a frase também, porque o teste pré-registrado é o do
+procedimento — varrer `L` e declarar se algum rótulo separar —, e a taxa de erro familiar desse
+procedimento é exatamente a união."* Isso é verdadeiro, e por isso o achado é `maior` e não
+`bloqueante`: a entrega **aplicou fielmente** a condição 4 ao `L` que declarou. O que não
+sobrevive à rival é a **frase**, não o cálculo — *"receberia a mesma sentença"* equivoca entre
+"algum separador" e "um separador tão específico quanto o achado", e a entrega tem os dois
+números impressos lado a lado sem os comparar. Por isso o conserto é de escopo e redação, e
+custa zero medição nova.
+
+**Para o achado do executor (`E-ordensStab` separa), a rival mais barata é de contagem pura, e a
+entrega a construiu, mediu e adotou** — refiz e bate: as fibras de `E-ordensStab` são
+`14,5,4,1,1,1,1,1,1`, os seis singletons são `{28, 221, 226, 550, 563, 566}`, e qualquer rótulo
+fino o bastante para singularizá-los separa a família B sem que nada aritmético participe. Não é
+achado meu porque já é dela.
+
+**Para o estrato 1, a rival é a tautologia**, declarada em §1.1 **antes** de medir e aplicada
+contra o próprio resultado em §7. Não sobra nada a construir.
+
+**A rival que eu não consegui excluir, e declaro:** se alguém sustentar que a estatística
+comparável correta não é a min-p que usei (censo ≤ 13) mas a união inteira, o achado 1 vira
+divergência de método e não defeito. Não acho que se sustente — a entrega já argumenta pela taxa
+por rótulo em dois lugares —, mas a leitura existe e não a escondo.
+
+## O que não caiu
+
+Quase tudo, e a lista importa porque esta é a segunda volta.
+
+- **Reprodutibilidade exata, incluindo o pino novo.** `node outbox/codigo/analise.js` devolve
+  saída byte a byte idêntica à congelada (`sha256` `67acced1…`), exit 0, 0 linhas `FALHA`. O
+  digest de `analise.js` que a errata de §0 publica para esta volta (`8264a0f7…`) **bate** com o
+  arquivo no disco, e a errata deixa o digest de 20/ago publicado ao lado em vez de reescrevê-lo.
+  Declarar os dois pinos era o caminho certo e foi tomado.
+- **O censo está certo, e não por concordar consigo mesmo.** Refiz a contagem **sem** a
+  identidade de fibras — força bruta sobre os 118.755 alvos, critério de disjunção reimplementado
+  — para os 104 rótulos: **zero divergências**. `n_real = 33/30/3`,
+  `E-rep = E-perfilLocalCanon = 118.755`, `E-ordensStab = 13`, `E-tamanho = E-stabOrdem = 9`,
+  união estrutural `4.592`, estrato 1 `13`, mudos `46`, constantes `31`. Todos batem.
+- **A correção de A2 (achado 1 de `RC-T-077`, `maior`) está certa e eu a confirmei por fora.**
+  `|Stab| = 48/|O|` vale nas **29**; `E-tamanho` e `E-stabOrdem` induzem **a mesma** partição
+  (conferi as fibras, não só o censo); `28` e `566` têm `|Stab| = 8` com `ordensStab`
+  `1,2,2,2,2,2,2,2` contra `1,2,2,2,2,2,4,4`; `|Stab|` da família B é `{8, 6, 12, 48, 24}` e a
+  única órbita da família A com `|Stab| ≥ 6` é a 566. A entrega recuou de "dois eixos
+  independentes" para "um eixo, reescrito", e esse é o recuo correto.
+- **A divergência que a entrega declara contra o próprio parecer (§5.3) está certa, e o parecer
+  anterior estava errado.** `RC-T-077` achado 3 afirma que a terceira condição de §1 já barra
+  `passou` sozinha; a terceira condição é "não ser função de `T_O`", e `E-ordensStab` é do
+  estrato 2. Conferi: ele aparece como estrato `2` em todas as linhas da saída. Corrigir o
+  defeito que a evidência sustenta e declarar a divergência, em vez de publicar a redação
+  sugerida, é exatamente o que o papel manda — e é o oposto de carimbar o revisor.
+- **A recusa de `passou` continua honesta, e ficou mais honesta.** A entrega diz, sem que
+  ninguém a obrigasse, que sob a letra do pré-registro as três condições de §1 seriam satisfeitas
+  e que ela mesma não toma esse caminho. Meu achado 1 **aumenta** o peso desse ponto (a
+  estatística comparável também não barra) e a entrega ainda assim não promove nada. Argumentar
+  contra o próprio interesse é o comportamento que o modelo nulo existe para premiar.
+- **A correção de denominador (68 → 46) está certa no número.** Refiz: 46 de 104 rótulos não
+  separam alvo nenhum do censo. Só a citação de linha errou (achado 3).
+- **A constância na órbita foi feita e cobre o que precisa cobrir.** O script confere 31 chaves
+  em **todos** os membros das 29 órbitas, zero variações. O estrato 2 tem 43 rótulos, e §2
+  escreve "todo rótulo do estrato 2 … 31 rótulos", o que soa contraditório — conferi os 12
+  descobertos e **não é defeito**: `tam` e `rep` são propriedades da órbita por construção,
+  `stabS4Ordem` é determinado por `stabOrdem` e `temTroca` (ambos conferidos), as paridades e os
+  pares são funções de chaves conferidas, e `grau` eu testei por fora (`popcount` constante em
+  todos os membros das 29: zero variações). Registro a imprecisão de redação sem levantá-la a
+  achado.
+- **A leitura de `R-13` (§7) é fiel e é usada contra o próprio estrato 1**, que é o uso certo.
+- **Gate de tautologia (§3 do papel): não se aplica e não foi burlado.** Nenhuma fórmula fechada
+  nova sobe a R2+; o que há de tautológico é o estrato 1, e a entrega o marca sozinha.
+- **Pergunta 10 (seleção de fontes).** Li `bundle/prova-contexto.md` inteiro: 11 exclusões e 10
+  referências não resolvidas, cada uma com motivo. Para cada exclusão perguntei se a conclusão
+  sobreviveria à fonte estar dentro. Sobrevive: os 20 histogramas e as tabelas fora do bloco (M)
+  são padrão de sinal, que esta tarefa não reenumera; `propriedade.md` é ledger de migração;
+  `RC-T-053-r2` é `menor` e mede obediência da reentrega de T-053, não rótulo por órbita. A
+  exclusão que mais me interessava — `verifica.js` de T-075 — está declarada e é justamente a que
+  a entrega **usa contra si** em §8 item 1, ao trocar "medição independente" por "reconferência
+  sobre a mesma implementação congelada". Nenhuma exclusão mediria a mesma coisa por outro
+  caminho.
+- **Pergunta 9 (ausência/ineditismo).** A entrega não afirma ausência sobre fonte externa não
+  lida; atribui o portão de precedência à montagem e escreve que ausência de precedente não é
+  originalidade. O único lugar onde uma alegação implícita de "não registrado" falha é o ledger
+  **interno**, e é o achado 4.
+- **Nada promovido.** Nenhum claim, nenhuma escrita fora da `outbox/`.
+
+## Oportunidades
+
+- **A classe do defeito da proposta 6 falta, e ela é do proponente.** Selecionei a proposta 6
+  (*a condição 4 do modelo nulo não pode reprovar quando `n_real` é inflado por rótulos
+  circulares*) — conferi a medição e ela procede: a linha 246 dá `max_exato = 33 = n_real` e o
+  único dos 118.755 alvos que alcança o limiar é o verdadeiro (linha 241); e é distinta de
+  `OP-259`, que mede contaminação do **nulo** por rótulo injetivo e não inflação do **limiar** por
+  rótulo circular. O `propor.js confirmar` a barrou por faltar `- classe:` no bloco. **Não a
+  preencho por ele**: `classe_defeito` nomeia a causa, e atribuí-la a posteriori, por quem não
+  observou, é o erro que a própria taxonomia declara querer impedir. Acrescentada a linha ao
+  bloco pelo autor, ela é encaminhável como está.
+- **A proposta 7 fica recusada por duplicata de `OP-636`** (aberta, 2026-09-06, origem `T-108`),
+  que registra o mesmo erro de preflight, o mesmo commit `cbb821fd` e o mesmo aviso sobre
+  `research/migracao/propriedade.md`. Nada a criar.
+- **O achado 1 é de classe própria e alcança `T-078`.** Registrado como **`OP-653`**
+  (`defeito`, `conclusao-alem-da-amostra`, `papel_alvo: agente-cientifico`). É o **terceiro**
+  membro da família "agregado sobre `L` engana", e os três são
+  distintos: `OP-259` mede contaminação do **nulo** por rótulo que separa tudo; a proposta 6 mede
+  inflação do **limiar** por rótulo circular; este mede que a **união** não distingue
+  especificidade e fica refém do rótulo mais grosseiro de `L`. O conserto é o mesmo para os três
+  e é barato: publicar, ao lado do agregado, a fração restrita a rótulos ao menos tão específicos
+  quanto o achado. `T-078` já pede taxa exata **por rótulo** no critério de morte, e por isso
+  nasce imune a este — vale conferir que a formulação se mantenha.
+- **`npm run research:preflight` fecha vermelho por causa alheia a esta tarefa**, e continua
+  assim: 1 erro (`C-020`) e 2 avisos (`propriedade.md`, `RC-T-159-r3`). Já coberto por `OP-636`;
+  não conserto o que não é meu nesta rodada.
+
+## Anexo — como refazer o que medi
+
+Tudo abaixo roda contra o artefato congelado, sem rede, e não escreve nada.
+
+```bash
+cd research/tarefas/T-077
+sha256sum outbox/codigo/analise.js          # 8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22
+node outbox/codigo/analise.js | sha256sum   # 67acced16292a54c70f5d22b85ae33c1c7e94ed55dc88c106589d2834664f9af
+diff outbox/tabelas/saida_analise.txt <(node outbox/codigo/analise.js)   # vazio
+sed -n '253p;268p;309p;310p' outbox/tabelas/saida_analise.txt            # achados 1 e 3
+```
+
+Censo por força bruta e a estatística comparável do achado 1. `analise.js` exporta `L`, `IDS29`
+e `FAMILIA_B` desde a interface exigida por `OP-482`, então nada precisa ser recopiado:
+
+```js
+const M = require("./outbox/codigo/analise.js");
+const { IDS29, FAMILIA_B, L } = M;
+const val = new Map();
+for (const l of L) val.set(l.id, IDS29.map((o) => JSON.stringify(l.fn(o))));
+const alvos = []; // todos os C(29,5) = 118755
+for (let a=0;a<29;a++) for (let b=a+1;b<29;b++) for (let c=b+1;c<29;c++)
+  for (let d=c+1;d<29;d++) for (let e=d+1;e<29;e++) alvos.push([a,b,c,d,e]);
+const separa = (v, S) => {
+  const dentro = new Set(S.map((i) => v[i]));
+  for (let i = 0; i < 29; i++) if (!S.includes(i) && dentro.has(v[i])) return false;
+  return true;
+};
+// censo por rotulo, comparado com M.alvosPorRotulo  -> 0 divergencias nos 104
+// uniao dos 41 estruturais nao vazios                -> 4592  (3.867e-2)
+// E-nAvsNE sozinho                                   -> 4157  (90,5 % da uniao)
+// uniao sem E-nAvsNE                                 ->  528  (4.446e-3)
+// uniao restrita a censo <= 13 (tao especifico
+//   quanto E-ordensStab), o alvo verdadeiro incluso  ->   38  (3.200e-4, 1 em 3125)
+```
+
+## research/revisoes/RC-T-077-r3-a-secao-8-ainda-afirma-que-a-condicao-2-barra-e-ordensstab-e.md
+
+---
+id: RC-T-077-r3
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-077
+ator: sub-agente-3-m
+severidade: maior
+estado: aberta
+origem: T-077 reentrega de 2026-09-07 apos a devolucao formal 000021
+criado_em: 2026-09-07T18:01:14-03:00
+atualizado_em: 2026-09-07T18:01:14-03:00
+---
+
+# RC-T-077-r3 — a secao 8 ainda afirma que a condicao 2 barra E-ordensStab e reancora o inconclusivo na perna estatistica que a propria secao acaba de retirar
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** Que a partição 24/5 das 29 órbitas sobreviventes de T-053
+não é determinada por nenhum rótulo por órbita não circular disponível na enumeração; veredito
+`inconclusivo`, rigor R2, nada promovido. Esta é a **terceira** passagem: a de 2026-09-07 que
+consertou os três defeitos formais nomeados na devolução `000021`.
+
+**O que julgo.** O mérito **desta** entrega — a que está no disco agora. Não julgo o rito (é do
+integrador) e não rejulgo o que `RC-T-077` (resolvida) e `RC-T-077-r2` (`maior`, aberta) já
+julgaram, exceto onde esta volta mexeu no texto deles.
+
+**O que refiz, por fora, antes de escrever qualquer coisa.** Reimplementei o que dava para
+reimplementar; onde usei o módulo da entrega, usei só a **definição** dos rótulos, nunca a
+medição dela.
+
+| o que refiz | como | resultado |
+|---|---|---|
+| a saída congelada reproduz | `node outbox/codigo/analise.js`, `node v26.7.0` | exit 0, `diff` vazio contra `outbox/tabelas/saida_analise.txt`, `grep -c FALHA` = **0** |
+| os dois pinos da errata de §0 | `sha256sum` | script `8264a0f791d8…`, saída `67acced16292…` — **batem** com os publicados |
+| a ação de `G = S4 × C2` | **reimplementei o grupo do zero**: gerei as 24 permutações de `S4`, o produto por `C2`, a imagem dos 14 fatores, a órbita e o estabilizador de cada representante por força bruta sobre os 48 elementos, e a ordem de cada elemento do estabilizador | `\|G\| = 48`; `\|O\|`, `\|Stab\|` e o multiconjunto de ordens batem nas **29**, **zero divergências**; `\|O\|·\|Stab\| = 48` em todas |
+| o censo, sem a identidade de fibras | força bruta própria sobre **todos** os `C(29,5) = 118.755` alvos, critério de disjunção reimplementado, para os **104** rótulos | **0 divergências** contra `alvosPorRotulo` |
+| `n_real` e os agregados | idem, do zero | `33` (`30` + `3`); estrato 2 = `E-rep`, `E-ordensStab`, `E-perfilLocalCanon`; mudos no censo **46 de 104**; constantes nas 29 **31**; união estrutural **4.592** (`3,867e-2`); estrato 1 **13** (`1,095e-4`); `max_exato = 33`, **1** alvo o alcança, média `2,04146` |
+| os quatro valores novos de §5.3 | rodei o bloco publicado **verbatim** por `node -e` da pasta da tarefa, e depois refiz os quatro por conta própria | reproduz as quatro linhas exatas: `4592 / 3.867e-2 / true`, `4157 / 3.500e-2 / false`, `528 / 4.446e-3 / true`, `38 / 3.200e-4 / true`; os 21 rótulos de censo `≤ 13` conferem |
+| os dados embutidos contra a **fonte viva** de T-053 | comparei `TAB_A`, `TAB_B` e `TAB_C` coluna a coluna contra `gate_orbitas_s1_311.csv`, `modelo_p_u2.csv` e `anomalia_36_sobreviventes.csv` vivos | 29 + 29 + 36 linhas, **0 divergências** — a afirmação de §0 se sustenta |
+| os três consertos da devolução `000021` | li o texto e conferi cada um na saída bruta | os três **entraram** (detalhe em *O que não caiu*) |
+
+**A lacuna.** Nenhum número está errado — de novo, e agora medido por um terceiro caminho. O
+que não se sustenta é a **arquitetura de §8** depois do conserto do defeito 3: a seção retirou o
+apoio da frase que sustenta *"não é `passou`"* e não retirou a frase, e depois reancorou o
+veredito exatamente no apoio retirado.
+
+## Achados
+
+### 1 — `maior` — §8 mantém "a segunda condição o barra também" e fecha reancorando o veredito no número que a mesma seção acaba de declarar não comparável
+
+**O que a entrega escreve, nesta ordem, dentro de §8:**
+
+- linha **598**: *"Resta `E-ordensStab`, e a segunda condição o barra também: **3,87 %** dos
+  alvos sorteados também receberiam um separador estrutural, e a regra pré-registrada do bundle
+  manda escrever, com essa palavra, que **não é estrutura**."*
+- linha **602** e seguintes: *"Esse `3,87 %`, porém, **não é a estatística comparável ao
+  achado**… restrita a rótulos tão específicos quanto o observado… a fração é `3,200e-4`,
+  `120,8` vezes mais rara… **o que cai é a perna estatística desta frase**, não a conclusão."*
+- linha **620**: *"`inconclusivo` fica, e fica **declaradamente apoiado numa decisão minha,
+  pós-medição**, e não na letra da regra."*
+
+**O que medi, e é o que fecha o laço.** A "decisão pós-medição" da linha 620 é, dita na própria
+§8 três parágrafos acima, a redução de `L` de 104 para 41 — e o produto dela é exatamente o
+`3,867e-2` da linha 598, o número que a linha 602 declara não comparável. Refiz os três valores
+que amarram isso:
+
+| leitura de `L` | fração | condição 2 ("fração nula pequena") |
+|---|---|---|
+| `L` literal do pré-registro, 104 rótulos, `n_real = 33` (saída linha 246) | `8,421e-6` | **satisfeita** — e §8 linha 616 diz isso com todas as letras |
+| `L` reduzido a 41, `n_real = 1` (saída linhas 313-316) | `3,867e-2` | não satisfeita — é o que a linha 598 usa |
+| restrita a censo `≤ 13`, a estatística que a própria entrega chama de comparável (§5.3, linha 406) | `3,200e-4` | **satisfeita** |
+
+Das três leituras que a entrega publica, **duas satisfazem a condição 2** e a única que não
+satisfaz é aquela cujo apoio a linha 602 retira. Logo a afirmação da linha 598 — *"a segunda
+condição o barra também"* — fica sem estatística que a sustente **dentro da própria entrega**,
+e a linha 620 devolve o veredito para o apoio já retirado.
+
+**Por que isto é achado, e não implicância de redação.** §8 é a seção que responde *"por que não
+é `passou`"*. A cadeia dela tem três elos: a terceira condição elimina os 30 circulares; a
+segunda elimina os 2 injetivos (esse elo é o conserto do defeito 1, e está certo — refiz: `E-rep`
+e `E-perfilLocalCanon` têm taxa exata `1,000`); e a segunda "barra também" `E-ordensStab`. O
+terceiro elo é o único que trata do achado que a tarefa foi buscar, e é o que caiu. A entrega
+**tem** as pernas que sobram, todas medidas por ela e conferidas por mim — `L` declaradamente
+incompleto (§3.1, lacuna (b)); a explicação de contagem pura de A2 (5 das 6 órbitas de tipo de
+estabilizador único entre as 29 são a família B, e a sexta é a 566 — refiz as fibras:
+`14,5,4,1,1,1,1,1,1`, singletons `{28, 221, 226, 550, 563, 566}`); e o argumento de que o teste
+literal **não pode reprovar** (`max_exato = 33 = n_real`, um único alvo o alcança), que torna
+aprovar nele não-evidência. **Nenhuma das três é a que §8 nomeia no fecho.**
+
+**O que isto invalida.** Em parte, e a parte é nomeável. **O veredito `inconclusivo` não cai** —
+ele é sustentado pelas três pernas acima, e o argumento do teste que não pode reprovar é
+suficiente sozinho para recusar `passou` sem afirmar que a condição 2 barra coisa alguma. Cai o
+**escopo declarado de §8**: como está escrita, ela afirma mais do que mede sobre o único rótulo
+estrutural não vazio da varredura, e atribui o veredito a um apoio que ela mesma retirou. É
+defeito de escopo, não de número — por isso `maior` e não `bloqueante`.
+
+**Relação com `RC-T-077-r2` (aberta, `maior`).** O achado 1 daquele parecer pediu duas coisas:
+publicar a decomposição por especificidade, e trocar a frase. **A primeira metade entrou** — a
+tabela de §5.3 linhas 403-406 e o bloco regenerável estão lá, e eu os reproduzi. **A segunda não
+entrou**, e o que este achado mede é o resíduo dela mais o efeito novo que o conserto parcial
+produziu na linha 620, que não existia antes. Por isso `RC-T-077-r2` **não** deve ser resolvida
+por esta entrega: o achado dela não caiu inteiro.
+
+**Menor conserto.** Nenhuma medição nova, e não escrevo a redação substituta — a tese é do
+executor. O mínimo é: (a) na linha 598, ou retirar a afirmação de que a condição 2 barra
+`E-ordensStab`, ou nomear ao lado dela **qual** das três leituras a sustenta, já que duas não
+sustentam; (b) na linha 620, nomear como apoio do `inconclusivo` uma das pernas que a própria
+entrega mede e que sobrevivem, em vez da redução de `L` cujo produto a linha 602 retira.
+
+### 2 — `menor` — §7 cita `REGISTRY.md` linha 232 para `R-13`, e a linha 232 é `R-12`
+
+§7 (*"`R-13` — a linha lida antes de concluir"*), linha **562**: *"`legacy/brain/.research/RETRACTIONS.md`
+linha 21 e `legacy/brain/REGISTRY.md` linha 232, ambos congelados no bundle: `R-13` foi retratada
+por erro semântico"*.
+
+**Conferido por mim na cópia congelada**
+(`bundle/arquivos/fontes-legadas/brain/REGISTRY.md`, 285 linhas):
+
+```bash
+grep -n "rbita" bundle/arquivos/fontes-legadas/brain/REGISTRY.md
+# 65, 136, 233   <- e nao 232
+awk 'NR==232' ...   # | R-12 | "4a lei de C-044: H*T ~ (ln ln X)^3" (parcial) | 16/jul | ...
+awk 'NR==233' ...   # | R-13 | "Formula 'exata' de c5(G)/c7 ..." | Erro **semantico** ...
+```
+
+A linha 232 é `R-12`, retratação de outro objeto. `R-13` está na **233**. A cópia viva
+`fontes-legadas/brain/REGISTRY.md` dá o mesmo, então não é deriva entre congelado e vivo.
+
+**Dois agravantes e uma atenuante.** Agravante (i): o prefixo `legacy/` **não existe mais** — a
+fonte é `fontes-legadas/`, e o próprio `prova-contexto.md` a resolve por esse caminho na tabela
+de Fontes incorporadas enquanto a chama de `legacy/` na de Exclusões. Agravante (ii): esta é
+**exatamente** a classe do defeito 3 da devolução `000021` (`linha 310` → `309`), consertado
+nesta mesma volta em dois lugares; a checagem estava saliente e não foi estendida à outra
+citação de linha do documento. Atenuante: o erro vem do **bundle** — `instrucoes.md` linha 165
+reporta o trio de hits `(65, 136, 232)` e `prova-contexto.md` repete `232` na exclusão de
+`research/evidencias/brain/R-13/retratacao.md`. O executor copiou fonte congelada.
+
+**O que isto invalida: nada da ciência.** `RETRACTIONS.md` linha 21 **é** `R-13` e sustenta
+inteira a leitura de §7 — refiz: erro semântico, identidade formal em `Z[p]`, cinco predições
+cegas com erro zero. A conclusão de §7 (não tratar a fração pequena do estrato 1 como
+evidência) sobrevive intacta e é o uso certo do precedente.
+
+**Menor conserto.** `232` → `233`, e `legacy/` → `fontes-legadas/`, na linha 562. O lado do
+bundle vai para a fila como `OP-662`.
+
+### 3 — `menor` — o corte `censo ≤ 13` é a **segunda** redução pós-medição de `L` do documento, e só a primeira é declarada como tal
+
+§5.3 linha 406 publica a linha *"os 21 com censo `≤ 13` (a taxa exata do próprio
+`E-ordensStab`) | 38 | `3,200e-4` | sim"*, e a linha **448** conclui: *"um em cada 3.125 …
+receberia um separador tão específico quanto `E-ordensStab`, **e é este o número comparável**"*.
+
+**O que medi.** O corte é definido pelo censo do rótulo vencedor (13, que é o censo de
+`E-ordensStab` — refiz), portanto é escolhido **depois** da medição; e ele move o número de
+`3,867e-2` para `3,200e-4`, isto é, `120,8` vezes na direção **favorável** ao achado. A primeira
+redução pós-medição do documento (104 → 41) é declarada como tal três vezes em §5.3 e §8, com a
+observação de que empurra na direção conservadora. A segunda não recebe o mesmo estatuto: entra
+com artigo definido, como *o* número comparável.
+
+**Atenuante, e ela é real.** A entrega **revela** a origem do corte entre parênteses (*"a taxa
+exata do próprio `E-ordensStab`"*), publica os dois números lado a lado, e a estatística é uma
+min-p legítima — conferi que a união sobre os 21 rótulos de censo `≤ 13` é de fato `38` e contém
+o alvo verdadeiro. Não é número errado nem escondido; é estatuto metodológico não declarado, no
+único documento cuja §5.3 inteira existe para separar exatamente isso.
+
+**Agravante: a rival vinha declarada e não atravessou.** `RC-T-077-r2` — a fonte desta
+estatística — encerra dizendo, sobre o próprio achado 1: *"se alguém sustentar que a estatística
+comparável correta não é a min-p que usei (censo ≤ 13) mas a união inteira, o achado 1 vira
+divergência de método e não defeito"*. A entrega adotou a estatística e não carregou a ressalva
+de quem a propôs.
+
+**O que isto invalida.** Nada do veredito e nenhum número. Invalida a força do artigo definido:
+`3,200e-4` é *uma* leitura comparável, sob um corte pós-medição, não *a* leitura.
+
+**Menor conserto.** Onde a primeira redução de `L` já é declarada pós-medição, declarar a segunda
+do mesmo modo, e trocar *"é este o número comparável"* por formulação que não exclua a leitura
+da união — que é a rival que `RC-T-077-r2` declarou não conseguir excluir.
+
+## Explicação rival
+
+Construí a mais barata contra **cada** achado meu, e uma delas quase derruba o meu achado 2.
+
+**Contra o achado 1: "§8 é seção datada, e o projeto não reescreve registro datado."** É a
+convenção que a própria entrega aplica em §9 (a errata de 2026-09-07 fica ao lado do parágrafo
+de 20/ago sem apagá-lo), e sob ela a linha 598 é registro histórico e a 602 é a correção — o
+leitor cuidadoso lê as duas e fica com a segunda. **É por isso que o achado é `maior` e não
+`bloqueante`.** O que a rival **não** cobre é a linha 620: ela é a **última** frase da cadeia, é
+onde a leitura "a última vence" desemboca, e é ela que nomeia como apoio do veredito a redução
+de `L` cujo produto a linha 602 acabou de retirar. A contradição sobrevive à leitura mais
+caridosa possível.
+
+**Contra o achado 2: "o executor copiou o bundle, e o bundle é fonte congelada."** Verdadeira, e
+por isso o lado do bundle virou `OP-662` e o achado é `menor`. O que não sobrevive: §7 se intitula
+*"a linha lida antes de concluir"*, o que afirma leitura; e a entrega acabara de consertar,
+nesta mesma volta, uma citação de linha errada por um no outro artefato. A verificação estava
+disponível e barata — `awk 'NR==232'` no arquivo que já está dentro do bundle.
+
+**Contra o achado 3: "min-p com limiar dado pelo observado é o teste padrão, não um corte
+oportunista."** É verdadeira e é forte — foi o que me impediu de subir este achado. Sobra o
+estatuto: um documento que declara três vezes a primeira redução pós-medição de `L` e nenhuma
+vez a segunda trata desigualmente dois atos do mesmo tipo, e o artigo definido de *"o número
+comparável"* fecha uma disputa que a fonte da estatística declarou aberta.
+
+**Contra o achado do executor (`E-ordensStab` separa a partição), a rival mais barata é de
+contagem pura — e a entrega a construiu, mediu e adotou contra si.** Refiz e bate: as fibras de
+`E-ordensStab` são `14,5,4,1,1,1,1,1,1` e os seis singletons são `{28, 221, 226, 550, 563, 566}`;
+qualquer rótulo fino o bastante para singularizar essas seis órbitas separa a família B sem que
+nada aritmético participe. Não é achado meu porque já era dela.
+
+**Contra o estrato 1, a rival é a tautologia**, declarada em §1.1 **antes** da medição e aplicada
+contra o próprio resultado em §7. Não sobra nada a construir.
+
+**A rival que eu não consegui excluir, e declaro.** A enumeração de órbitas vem do item (I) do
+bundle, que é `gate_orbitas_s1_311.js` verbatim — o mesmo código que produziu as tabelas de
+T-053. Reimplementei o **grupo e o estabilizador** do zero e bati nas 29, mas isso confere a
+ação sobre os representantes, não a lista de 572 órbitas nem a escolha dos 29 sobreviventes, que
+tomei como dado. Um artefato de implementação comum a T-053, T-075 e T-077 continua não
+excluído. **Não é achado**, porque a entrega declara exatamente isso em §8 item 1 e em §9 (foi o
+conserto do achado 4 de `RC-T-077`), e porque a fonte que fecharia o buraco é a mesma para todos.
+
+## O que não caiu
+
+Quase tudo, e a lista é longa de propósito: esta é a terceira volta e a entrega já foi medida
+por dois revisores antes de mim.
+
+- **Os três consertos da devolução `000021` entraram, e conferi cada um na saída bruta.**
+  (1) §8 agora diz *"A **segunda** também elimina `E-rep` e `E-perfilLocalCanon`"* — e está
+  certo: os dois separam o alvo verdadeiro (saída linhas 251-252, terceiro campo `true`), compõem
+  `n_real = 33` (linha 144) e portanto **passam** a primeira condição; quem os barra é a fração
+  nula, taxa exata `1,000`. (2) `linha 310` virou `linha 309` nos **dois** lugares (linhas 282 e
+  637 do resultado); conferi que a 309 traz o verbatim citado e a 310 diz outra coisa. (3) a
+  decomposição por especificidade está publicada em tabela, com o trecho executável que a
+  regenera. Nenhum artefato pinado foi tocado.
+- **Reprodutibilidade exata.** `node outbox/codigo/analise.js` devolve saída byte a byte idêntica
+  à congelada, exit 0, 0 linhas `FALHA`. Os dois `sha256` da errata de §0 batem com os arquivos
+  no disco, e o digest de 20/ago fica publicado ao lado em vez de reescrito.
+- **O bloco executável de §5.3 roda e reproduz verbatim.** Rodei-o por `node -e` da pasta da
+  tarefa: as quatro linhas saem idênticas às publicadas. Um número novo com fonte regenerável
+  ao lado é o oposto de número sem fonte.
+- **O censo está certo, e por um terceiro caminho.** Força bruta própria sobre os 118.755 alvos,
+  critério de disjunção reimplementado, para os 104 rótulos: **zero divergências**. Todos os
+  agregados citados batem, incluindo `46` mudos, `31` constantes e `max_exato = 33` com um único
+  alvo o alcançando.
+- **A ação de `G` está certa, e esta eu reimplementei inteira.** 48 elementos, órbita e
+  estabilizador por força bruta, ordem de cada elemento: `|O|`, `|Stab|` e o multiconjunto de
+  ordens batem nas 29, e `|O|·|Stab| = 48` em todas. `28` e `566` têm `|Stab| = 8` com
+  `1,2,2,2,2,2,2,2` contra `1,2,2,2,2,2,4,4`, como a entrega diz.
+- **A correção de A2 continua certa.** `|Stab| = 48/|O|` é o mesmo eixo de `|O|` reescrito;
+  `E-tamanho` e `E-stabOrdem` têm censo `9` e taxa `7,579e-5` idênticos. E a atribuição a T-075
+  é fiel: o resultado congelado de T-075 diz, na linha 132, *"`|O| = 6` aparece nas duas (órbita
+  28 → B, 566 → A)"*, que é literalmente o que a entrega afirma ser a mesma frase.
+- **A3 confere.** Os três rótulos do estrato 2 que separam nas 29 também separam nas 36
+  (bloco 4), e entre as 7 de comparação `|Stab| ≥ 6` valeria para a 479 (`8`) e a 491 (`16`) —
+  li as duas linhas do bloco 5. A quase-regra de A2 degrada mesmo no universo de 36.
+- **Os dados embutidos batem com a fonte viva.** Comparei `TAB_A`, `TAB_B` e `TAB_C` coluna a
+  coluna contra os três CSV vivos da outbox de T-053: 29 + 29 + 36 linhas, **0 divergências**,
+  incluindo os sete `T_O`, `base_usada`, `rank`, `livres` e o vetor de coeficientes. O bloco (I)
+  do bundle é verbatim de `gate_orbitas_s1_311.js` linhas 21-24 e 28 em diante — conferi.
+- **A errata de §9 sobre a tarefa-mãe é verdadeira hoje.** `T-053` e `T-075` estão `concluida`,
+  `RC-T-053` está `resolvida`, `RC-T-053-r2` está `aberta` com severidade `menor`. A entrega
+  declara as duas ressalvas em vez de apagá-las.
+- **A recusa de `passou` continua honesta, e é o melhor da entrega.** Ela escreve, sem que
+  ninguém a obrigue, que sob a letra do pré-registro as três condições seriam satisfeitas por
+  `E-ordensStab`, e não toma esse caminho. Meu achado 1 **aumenta** o peso disso — sob a
+  estatística que ela mesma chama de comparável, a condição 2 também não barra — e a entrega
+  ainda assim não promove nada. Argumentar contra o próprio interesse é o comportamento certo, e
+  o achado 1 é sobre a frase que ficou, não sobre a postura.
+- **A divergência declarada contra `RC-T-077` achado 3 continua certa.** A terceira condição é
+  *"não ser função de `T_O`"* e `E-ordensStab` é do estrato 2 — confirmei que ele aparece como
+  estrato `2` em todas as linhas da saída. Corrigir o defeito que a evidência sustenta e declarar
+  a divergência é o oposto de carimbar o revisor.
+- **Gate de tautologia (§3 do papel): não se aplica e não foi burlado.** Nenhuma fórmula fechada
+  nova sobe a R2+. O que há de tautológico é o estrato 1, e a entrega o marca sozinha em §1.1
+  antes de medir e o executa contra si em §7.
+- **Hierarquia de evidência.** R2 declarado, uma escala, uma configuração, censo exato sobre dado
+  congelado. `inconclusivo` cabe folgado no rigor declarado, e nada foi promovido, integrado ou
+  escrito fora da `outbox/`.
+- **Pergunta 10 (seleção de fontes).** Li `bundle/prova-contexto.md` inteiro: **12** linhas de
+  exclusão e **10** referências não resolvidas, cada uma com motivo. Para cada exclusão perguntei
+  se a conclusão sobreviveria à fonte estar dentro, e sobrevive. As duas que examinei com mais
+  cuidado: `verifica.js` de T-075 — excluída, e é justamente a fonte que a entrega usa **contra
+  si** em §8 item 1 ao trocar "medição independente" por "reconferência sobre a mesma
+  implementação congelada"; e as 146 de 148 teorias legadas, excluídas por varredura de constante
+  com o denominador declarado (148 hoje contra 243 em 20/ago) e com a ausência **registrada, não
+  interpretada como originalidade**. Nenhuma exclusão mediria o mesmo objeto por outro caminho.
+- **Pergunta 9 (ausência/ineditismo).** A entrega não afirma ausência sobre fonte externa não
+  lida: atribui o portão de precedência à montagem, escreve que ausência de precedente não é
+  originalidade, e declara em §3.1 que `L` **não** é completo, nomeando as três classes que
+  ficaram de fora. A única citação de corpo de fonte que falha é a coordenada do achado 2, e
+  falha por um, com o conteúdo certo.
+- **As 7 propostas estão decididas** (`decididas: 7`, 5 por `agente-3` em 20/ago, 6 e 7 por
+  `sub-agente-2-k` hoje). Não há proposta pendente para eu confirmar ou recusar, e não reabro
+  decisão de outro ator.
+
+## Oportunidades
+
+- **`OP-662` (`defeito`, `divergencia-nao-comparada`, `papel_alvo: agente-cientifico`), criada
+  nesta rodada** — o lado do bundle do achado 2: `instrucoes.md` linha 165 reporta o trio de hits
+  `(65, 136, 232)` e `prova-contexto.md` repete `232` para `R-13`, quando o hit está na 233 e a
+  232 é `R-12`; e os dois usam o prefixo `legacy/`, que não existe mais. Busca de duplicata
+  feita e registrada lá: `OP-093`, `OP-137`, `OP-033`, `OP-034`, `OP-053`, `OP-057`, `OP-127`,
+  `OP-136` e `OP-247` medem coisa diferente.
+- **`OP-653` já cobre o instrumento do achado 1 e eu não a duplico.** Ela registra que a condição
+  4 agrega a união sobre `L` e não distingue especificidade, com os mesmos quatro números que
+  reproduzi. Meu achado 1 é sobre o **texto de §8 depois do conserto**, não sobre o critério — e
+  o efeito novo (a linha 620 reancorando o veredito no apoio retirado) nasceu com o conserto e
+  não existia quando `OP-653` foi escrita.
+- **`RC-T-077-r2` (`maior`) fica `aberta`, e digo por quê.** Metade do conserto que o achado 1
+  dela nomeia entrou (a decomposição publicada, que reproduzi) e metade não (a frase de §8). Um
+  parecer só se resolve quando o achado cai, e este caiu pela metade. Quem fechá-lo depois de o
+  resíduo entrar deve olhar os dois pareceres juntos.
+- **`OP-636` continua cobrindo o preflight vermelho**, e §10 da entrega ainda escreve *"Registro
+  em vez de calar"* para a proposta 7 sem mencioná-la — o achado 4 de `RC-T-077-r2` já mediu isso
+  e concluiu, com razão, que não exige conserto na entrega. Não levanto de novo; registro que
+  continua verdadeiro do texto atual.
+- **`npm run research:preflight` fecha vermelho por causa alheia a esta tarefa**, e continua
+  assim nesta rodada. Já coberto por `OP-636`; não conserto o que não é meu.
+
+## Anexo — como refazer o que medi
+
+Tudo roda contra o artefato congelado, sem rede, e não escreve nada.
+
+```bash
+cd research/tarefas/T-077
+sha256sum outbox/codigo/analise.js          # 8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22
+diff outbox/tabelas/saida_analise.txt <(node outbox/codigo/analise.js)   # vazio
+awk 'NR==144||NR==246||NR==251||NR==252||NR==253||NR==268||NR==309||NR==310' outbox/tabelas/saida_analise.txt
+grep -n "rbita" bundle/arquivos/fontes-legadas/brain/REGISTRY.md   # 65, 136, 233 — achado 2
+awk 'NR==232||NR==233' bundle/arquivos/fontes-legadas/brain/REGISTRY.md
+```
+
+Grupo, estabilizador e censo por força bruta própria, sem usar `alvosPorRotulo` nem `orbs` da
+entrega para **medir** (só `L`, `IDS29` e `FAMILIA_B`, que são a definição do objeto):
+
+```js
+// G = S4 x C2 reconstruido do zero sobre os 14 fatores; para cada representante das 29:
+//   orbita  = { aplicar(rep, g) : g em G }          -> bate com E-tamanho  (0 divergencias)
+//   stab    = { g em G : aplicar(rep, g) === rep }  -> bate com E-stabOrdem (0 divergencias)
+//   ordens  = multiconjunto das ordens de stab      -> bate com E-ordensStab (0 divergencias)
+//   e |orbita| * |stab| = 48 nas 29
+// censo: para cada um dos 104 rotulos, varrer os C(29,5) = 118755 alvos e testar disjuncao
+//   entre os valores dentro e fora do alvo          -> 0 divergencias contra alvosPorRotulo
+//   n_real = 33 (30 + 3);  uniao dos 41 = 4592;  so E-nAvsNE = 4157;
+//   sem E-nAvsNE = 528;  censo<=13 (21 rotulos) = 38, com o alvo verdadeiro dentro
+```
+
+Dados embutidos contra a fonte viva de T-053 (achado nenhum — passou):
+
+```
+TAB_A x gate_orbitas_s1_311.csv        29 linhas, 0 divergencias (orbita,grau,tam,rep,T_61..T_113)
+TAB_B x modelo_p_u2.csv                29 linhas, 0 divergencias (base_usada,rank,livres,coeficientes)
+TAB_C x anomalia_36_sobreviventes.csv  36 linhas, 0 divergencias (orbita,grau,tam)
+```
+
+## research/revisoes/RC-T-077-r5-a-secao-5-3-mantem-viva-e-sem-errata-a-afirmacao-de-tres-lei.md
+
+---
+id: RC-T-077-r5
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-077
+ator: sub-agente-1-af
+severidade: maior
+estado: aberta
+origem: T-077 reentrega da 5a passagem, 2026-09-09, apos a devolucao formal 000033
+criado_em: 2026-09-09T09:28:34-03:00
+atualizado_em: 2026-09-09T09:28:34-03:00
+---
+
+# RC-T-077-r5 — a secao 5.3 mantem viva e sem errata a afirmacao de tres leituras que a secao 8 da mesma entrega declara superada, e a perna principal do tripe (criterio degenerado) vale so na leitura literal, contra a frase de que as tres pernas nao dependem de qual leitura vence
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** Que a partição 24/5 das 29 órbitas sobreviventes de T-053
+não é determinada por nenhum rótulo por órbita não circular da enumeração de T-053; veredito
+`inconclusivo`, rigor R2, nada promovido. Esta é a **quinta** passagem: a que consertou os três
+defeitos formais da devolução `000033`, todos de tabela e de citação.
+
+**O que julgo.** O mérito **desta** entrega, a que está no disco agora. Não julgo rito (é do
+integrador) e não rejulgo `RC-T-077-r2`, `RC-T-077-r3` nem `RC-T-077-r4` — as três `maior` e
+`aberta` —, exceto onde esta volta mexeu no que elas mediram.
+
+**O que refiz por fora, antes de escrever qualquer coisa.** Reimplementei do zero o que dava
+para reimplementar; onde usei o módulo que a entrega exporta, usei-o só como fonte de censo por
+rótulo, e digo em cada linha qual das duas rotas foi usada.
+
+| o que refiz | rota | resultado |
+|---|---|---|
+| a saída congelada reproduz | `node outbox/codigo/analise.js`, `node v26.7.0` | exit 0, `diff` **vazio** contra `outbox/tabelas/saida_analise.txt`, `grep -c FALHA` = **0** |
+| os dois pinos da errata de §0.1 | `sha256sum` | script `8264a0f791d8…`, saída `67acced16292…` — **batem**; `propostas.md` em `e71765e641e5…`, como o evento `000036` declara |
+| a ação de `G = S4 × C2`, o estabilizador e a **ordem de cada elemento** | **do zero**: 24 permutações de `S4` × `C2`, imagem própria dos 14 fatores, órbita e estabilizador de cada representante das 29 por força bruta sobre os 48 elementos, ordem de cada elemento por iteração até a identidade | `\|G\| = 48`; `\|O\|·\|Stab\| = 48` nas **29**, zero falhas |
+| as fibras de `E-ordensStab` nas 29 | do zero, do meu próprio multiconjunto de ordens | `14,5,4,1,1,1,1,1,1`; singletons `{28, 221, 226, 550, 563, 566}`; a família B é **5 dos 6**; `28` = `1,2,2,2,2,2,2,2` contra `566` = `1,2,2,2,2,2,4,4`; `\|Stab\| ≥ 6` dá exatamente essas 6 |
+| a decomposição do estrato 1 por censo (conserto 1 desta volta) | agregação própria sobre `alvosPorRotulo` | censo `13` → **11**, censo `3` → **1** (`A-coef0`), censo `1` → **18**; total **30** = `n_real` do estrato 1. Listei os 18, e a linha agregada *"7× `A-W(p)`, `A-base`, `A-rank`, `A-sinalT61`, e outros 8"* fecha certo |
+| a identidade das linhas 2 e 4 da tabela de §8 (conserto 2 desta volta) | agregação própria | `\|{contagem ≥ 3 no estrato 2}\| = 4592` e `\|união dos 41 não injetivos\| = 4592`, **conjuntos idênticos**, elemento a elemento; alvo verdadeiro dentro |
+| o `83 de 2.000` recomposto da fração (conserto 2 desta volta) | **recontagem própria**: reimplementei `mulberry32(20260820)` e o Fisher-Yates, refiz os 2.000 sorteios e contei | **83** exatos no estrato 2 (`0,0415`); estrato 1 = `0`; todos = `0`. A recomposição está certa, e não só forçada pela granularidade |
+| a min-p de censo `≤ 13` | agregação própria | **21** rótulos, união **38**, `3,200e-4`, alvo verdadeiro dentro |
+| a distribuição inteira de contagem sobre os 118.755 | agregação própria | `2:114163, 3:4465, 4:98, 5:11, 6:1, 7:3, 9:1, 14:1, 16:6, 17:4, 19:1, 33:1`; alvo verdadeiro = **33**, máximo = **33** alcançado por **1**, segundo maior = **19** |
+| as 21 linhas de saída que o documento cita por número | `awk 'NR==…'` | **todas** conferem: 144, 191, 241-243, 246-248, 251-253, 268-270, 275, 309, 310, 313-316 |
+| o limiar da condição 4 | `grep -n -iE "pequena\|limiar\|threshold" bundle/instrucoes.md` | **uma** linha, a 152, e ela não fixa corte nenhum. Achado 3 |
+| a seleção de fontes (pergunta 10 do papel) | li `bundle/prova-contexto.md` inteiro | 12 exclusões e 10 referências não resolvidas, cada uma com motivo; nenhuma mediria o mesmo objeto por outro caminho |
+| as propostas (§12 do meu papel) | `outbox/propostas.md` | 7 blocos, **7** `decidido_por` (5 `agente-3`, 2 `sub-agente-2-k`). Nada pendente para mim |
+
+**A lacuna.** Pela quinta vez nenhum número está errado, e desta vez a reimplementação
+independente do grupo, das ordens de elemento e do sorteio do nulo fecha também a pergunta 2 do
+papel. O que não se sustenta é o **escopo de três frases**, e as três nasceram ou sobreviveram
+nesta volta: (a) §5.3 mantém viva, sem errata, a redação de três leituras que §8 declara
+superada duas seções adiante; (b) a perna que a entrega chama de **principal** é propriedade de
+**uma** das cinco leituras, contra a frase de §8 que diz que as três pernas não dependem de qual
+vença; (c) a coluna "condição 2" da tabela nova, e o placar *"duas dizem pequena e três não"*
+que o resumo executivo republica, aplicam um corte que **nenhuma fonte define**.
+
+## Achados
+
+### 1 — `maior` — o conserto do defeito 2 desta volta entrou em quatro lugares e faltou o quinto: §5.3 ainda afirma "três leituras" e "nenhuma condição de §1 barra `E-ordensStab` sob leitura que sobreviva", que é a redação que §8 declara superada
+
+**O que a entrega escreve, e as duas passagens estão no mesmo documento.**
+
+§8, linha **749**, sobre a redação de 08/set: *"A de 2026-09-08 corrigiu isso, mas **foi longe
+demais na direção oposta**: escreveu que a condição **não** o barra 'sob nenhuma leitura que
+sobreviva', enumerou **três** leituras e rotulou a única reprovadora como '`L` reduzido
+pós-medição'"*. E a tabela das linhas 763-769 publica **cinco**, com duas reprovando por
+proveniência pré-declarada.
+
+§5.3, linhas **577-579**, texto vivo e sem errata ao lado: *"Das **três** leituras publicadas,
+duas dizem 'pequena'; a única que barra é a do `L` reduzido, cujo `3,867e-2` esta mesma §5.3
+retira logo acima como agregado não comparável. **Nenhuma condição de §1 barra `E-ordensStab`
+sob leitura que sobreviva** — e é isso, não um barramento, que o parágrafo seguinte diz
+inteiro."*
+
+**O que medi.** As três proposições dessa frase são falsas contra a medição que a própria
+entrega publica, e refiz as três:
+
+| a frase de §5.3 diz | eu medi | fonte |
+|---|---|---|
+| são **três** leituras | são cinco na enumeração de §8, e no mínimo quatro distintas (as linhas 2 e 4 são o mesmo conjunto) | tabela 763-769 |
+| a única que barra é a do `L` **reduzido** | o mesmo conjunto de 4.592 sai do estrato 2 **sem reduzir `L`** (`n_real = 3`), e confirmei a identidade elemento a elemento | saída linha 248; agregação própria |
+| **nenhuma** condição de §1 barra sob leitura que sobreviva | o nulo sorteado obrigatório do estrato 2 dá `0,0415` — recontei os 2.000 sorteios do zero e obtive **83** —, que a entrega não pode chamar de pequena sem chamar `3,867e-2` de pequena também | saída linha 191; recontagem própria |
+
+**Por que isto é achado, e não implicância.** O parágrafo de §5.3 não é ornamento: é onde a
+entrega **declara uma divergência contra `RC-T-077` achado 3 e explica por que não publica a
+redação sugerida** (papel §9.1). A justificativa dessa recusa é, literalmente, a frase superada.
+E a convenção do documento para redação superada está estabelecida por ele mesmo: §0.1 e §0.2
+receberam blocos `> **Errata de <data>**` datados, e o próprio executor, no evento `000036`,
+nomeia a linha 141 de §0.2 como registro datado *"que por isso NÃO foi reescrita — recebeu
+errata datada ao lado"*. §5.3 não foi reescrita **e** não recebeu errata: ficou fora das duas
+portas. Contra a leitura mais caridosa possível — "o leitor fica com a última" —, o documento
+tem a frase antiga em §5.3 e a nova em §8, e §5.3 vem antes.
+
+**Agravante medido:** esta é a terceira volta consecutiva em que o mesmo defeito reaparece num
+lugar que a devolução anterior não nomeou. A 4ª passagem escreveu *"O defeito 2 estava em cinco
+lugares, não nos dois que a devolução nomeou"*; a 5ª escreveu *"DEFEITO 2 ESTAVA EM QUATRO
+LUGARES"*. O instrumento estava disponível: `grep -n "leitura que sobreviva" outbox/resultado.md`
+devolve as linhas 141, 145, 578 e 749 — a 141 tem errata, a 145 **é** a errata, a 749 é a
+correção, e a **578 está sozinha**.
+
+**O que isto invalida, e em que direção.** **O veredito `inconclusivo` não cai**, e nenhum número
+se move. Cai o escopo de §5.3: a seção que declara a divergência contra um parecer anterior a
+sustenta com uma afirmação que a própria entrega já retirou, e um leitor que pare em §5.3 sai com
+o oposto do que §8 mede. É defeito de escopo e de resíduo de conserto, não de medição — por isso
+`maior` e não `bloqueante`.
+
+**Menor conserto.** Nenhuma medição nova, e não escrevo a redação substituta — a tese é do
+executor. O mínimo é uma das duas portas que o documento já usa: reescrever as linhas 577-579
+para não afirmarem o que §8 desmente, **ou** deixá-las como registro datado com o bloco de
+errata ao lado, como §0.1 e §0.2 receberam.
+
+### 2 — `maior` — a perna 1 do tripé, declarada "a perna principal", é propriedade da leitura literal e de mais nenhuma, contra a frase de §8 de que as três pernas não dependem de qual leitura vence
+
+**O que a entrega escreve.** §8, linha **781**: *"o veredito `inconclusivo` não cai — e agora ele
+não cai **sob nenhuma das cinco leituras**, porque as três pernas que o sustentam (§0.2) **não
+dependem de qual delas vença**"*. E a perna 1, linhas **819-824**: *"**O critério de sucesso
+pré-registrado é degenerado — não pode reprovar.** … `max_exato = 33 = n_real` (linha 246 da
+saída), alcançado por **um** alvo dos 118.755 … porque 30 dos 33 rótulos que compõem `n_real` são
+funções de `T_O` … **Esta é a perna principal**"*. O resumo executivo, linha **197**, generaliza:
+*"O que impede `passou` **não** é a barra do modelo nulo — sob nenhuma das cinco leituras —: é
+que a barra é **degenerada**"*.
+
+**O que medi, e é a mesma saída que a entrega cita.** A degenerescência é propriedade da linha
+246, não do critério:
+
+| leitura | `n_real` | `max_exato` | alvos que alcançam o limiar | a barra é degenerada? |
+|---|---|---|---|---|
+| `L` literal, 104 rótulos (linha 246) | 33 | **33** | 1 de 118.755 | **sim** — só o alvo verdadeiro |
+| estrato 2 pré-declarado, censo exato (linha 248) | 3 | **9** | **4.592** de 118.755 | **não** |
+| estrato 2 pré-declarado, nulo sorteado (linha 191) | 3 | 4 | **83** de 2.000 (recontei) | **não** |
+
+Sob as leituras 2 e 3, `max_exato > n_real` e milhares de alvos cruzam o limiar: o teste **pode**
+reprovar, e de fato reprova. E o mecanismo que a perna 1 invoca não existe ali: os `n_real = 3`
+do estrato 2 têm **zero** rótulos circulares, por definição do estrato (§1.1). Logo a perna 1 não
+é independente da leitura — ela é a razão para recusar `passou` **exatamente** nas duas leituras
+em que a condição 2 é satisfeita (linhas 1 e 5 da tabela), e é vazia nas outras três.
+
+**A frase que a evidência sustenta é mais fraca e mais simples, e a entrega quase a tem:** sob
+toda leitura, `passou` está barrado — nas duas em que a condição 2 é satisfeita, porque a barra é
+degenerada; nas três em que não é, porque a barra reprova. Isso é uma disjunção, não uma
+independência. O que §8 afirma é a independência.
+
+**Por que isto é achado, e não implicância.** A frase da linha 781 foi **escrita nesta volta**, e
+existe justamente para dizer que a enumeração corrigida não abalou o tripé: é a conclusão que a
+5ª passagem tira do próprio conserto. E o resumo executivo, que é o que a maioria dos leitores lê,
+a estende a *"sob nenhuma das cinco leituras"* — afirmação sobre as leituras, e falsa em três.
+
+**O que isto invalida.** **Nada do veredito, e nenhum número.** `inconclusivo` sobrevive por todas
+as rotas, e as pernas 2 (`L` incompleto, §3.1) e 3 (explicação de contagem pura, §6/A2) são de
+fato independentes da leitura — conferi as duas: §3.1 nomeia a lacuna (b), e reproduzi do zero os
+seis singletons de `E-ordensStab` com a família B sendo 5 deles. Cai o escopo das linhas 781 e
+197: a independência declarada não vale para a perna que a entrega chama de principal.
+
+**Menor conserto.** Nenhuma medição nova. O mínimo é qualificar a perna 1 pela leitura em que ela
+opera (as duas linhas em que a condição 2 é satisfeita) e trocar a afirmação de independência das
+linhas 781 e 197 pela disjunção que a tabela sustenta.
+
+### 3 — `maior` — a coluna "condição 2" da tabela nova, e o placar "duas dizem pequena e três não" que o resumo executivo republica, dependem de um limiar que nem o bundle nem §1 definem
+
+**O que medi.** `grep -n -iE "pequena|limiar|threshold"` sobre `bundle/instrucoes.md` devolve
+**uma** linha, a **152**, verbatim: *"Se a fracao de alvos nulos com contagem `>= n_real` nao for
+**pequena**, o rotulo achado NAO e estrutura, e o resultado tem de dizer isso com essa palavra."*
+Nenhum valor de corte. E §1 da entrega, linha **244**, herda a palavra sem fechá-la: *"fração de
+alvos nulos com contagem `≥ n_real` **pequena**"*.
+
+**O molde do papel congelado no bundle pede o contrário.** `bundle/papel.md` linha **301**:
+*"**Critério de sucesso:** apoiada se [métrica] atingir [limiar]"*. A lacuna `[limiar]` existe no
+molde, e o pré-registro a preencheu com um adjetivo.
+
+**A consequência é aritmética.** A tabela de §8 e o resumo executivo classificam quatro frações:
+
+| fração | fonte congelada | veredito que a entrega dá |
+|---|---|---|
+| `8,421e-6` | saída linha 246 | pequena |
+| `3,200e-4` | união censo `≤ 13`, bloco regenerável de §5.3 | pequena |
+| `3,867e-2` | saída linha 248 | não pequena |
+| `0,0415` | saída linha 191 | não pequena |
+
+O corte cai em algum ponto entre `3,2e-4` e `3,87e-2` — **duas ordens de grandeza** de intervalo
+— e nada no material pré-registrado o fixa. Sob `5e-2`, convenção comum, o placar seria **cinco a
+zero**; sob `1e-3`, três a duas; sob `1e-4`, uma a quatro. O placar publicado é julgamento
+posterior à medição, e não está declarado como tal — no documento que declara três vezes que a
+redução de `L` foi pós-medição.
+
+**Por que isto é achado, e não crítica ao bundle.** O lado do instrumento é do bundle e vai para
+a fila (`OP-686`, criada nesta rodada). O lado desta entrega é que §1 instanciou o molde do papel
+sem fechar `[limiar]` **e** a 5ª passagem construiu, sobre essa palavra aberta, uma tabela com
+coluna de veredito por linha e um placar quantitativo que o resumo executivo republica. Uma
+coluna de veredito exige regra; se a regra não existe, a coluna é opinião com aparência de
+medição — e é exatamente o que as cinco linhas parecem oferecer.
+
+**O que isto invalida.** **Não invalida o veredito**, e a direção é notável: com um corte
+declarado em `5e-2` a condição 2 seria satisfeita em todas as leituras, e a entrega **ainda
+assim** recusaria `passou` pela perna 1. Invalida o **placar**: *"duas dizem pequena e três não"*
+não é resultado de medição, e a conclusão de §8 de que *"o pré-registro não decide sozinho a
+condição 2"* tem uma razão mais forte e não escrita — o pré-registro nunca definiu a condição 2.
+
+**Menor conserto.** Nenhuma medição nova. O mínimo é declarar, ao lado da tabela, que a coluna
+"condição 2" aplica um corte não fixado por nenhuma fonte, e nomear qual corte foi usado — ou
+substituir a coluna pelas frações cruas, que são o que está medido.
+
+### 4 — `menor` — a tabela de §8 promete "a proveniência de cada uma" das cinco leituras e omite a da linha 5, que é a segunda redução pós-medição do documento
+
+§8 linha **761** abre: *"A enumeração honesta tem **cinco** leituras"*, e o resumo executivo,
+linha **196**, promete: *"§8 traz as cinco **com a proveniência de cada uma**"*. Quatro das cinco
+linhas cumprem — *"do pré-registro"* (linha 1), *"do pré-registro (§1.1)"* (linhas 2 e 3), *"`L`
+reduzido **pós-medição**"* (linha 4). A quinta, *"união restrita a censo `≤ 13`, 21 rótulos"*, não
+recebe marcador nenhum; a coluna `fonte congelada` dela diz só *"§5.3, bloco regenerável"*.
+
+**O que medi.** O corte `censo ≤ 13` é definido pelo censo do rótulo vencedor — `E-ordensStab` tem
+censo `13`, que reproduzi do zero —, logo é escolhido **depois** de medir, exatamente como a
+redução de 104 para 41. E é uma das duas linhas marcadas **satisfeita**, isto é, uma das duas que
+sustentam o placar do achado 3.
+
+**Relação com parecer aberto, e não o repito como se fosse meu.** Este é o mesmo estatuto que
+`RC-T-077-r3` achado 3 (`menor`, **aberta**) mediu em §5.3, e o resíduo daquele achado continua no
+disco: a linha **560** ainda escreve *"e é este o número comparável"*, com artigo definido. O que
+registro aqui é o lugar **novo**, criado nesta volta: a tabela que promete proveniência por linha
+e a omite na única linha pós-medição que aprova.
+
+**O que isto invalida.** Nada do veredito e nenhum número. Invalida a promessa da própria tabela,
+e trata desigualmente dois atos do mesmo tipo dentro de uma tabela que existe para separar
+proveniências.
+
+**Menor conserto.** Marcar a linha 5 como pós-medição, do mesmo modo que a linha 4 já é marcada.
+
+## Explicação rival
+
+Construí a mais barata contra **cada** achado meu, e duas quase os derrubaram.
+
+**Contra o achado 1: "§5.3 é registro datado da 4ª passagem, e o projeto não reescreve registro
+datado — §8 tem a redação viva."** É a convenção do próprio documento e foi o que me fez conferir
+antes de escrever. O que a rival não cobre: o documento aplica essa convenção com um **bloco de
+errata ao lado**, e o fez três vezes (§0.1, §0.2 e a linha `A-coef0` de §5.3), inclusive nesta
+mesma volta e por decisão explícita do executor no evento `000036`. As linhas 577-579 não
+receberam errata nem reescrita. Além disso o parágrafo não está numa seção de registro (§0.x):
+está no corpo do argumento, e é a justificativa de uma recusa ativa — a de não publicar a redação
+que `RC-T-077` achado 3 sugeriu. Achado sobrevive, e é `maior` e não `bloqueante` porque sob a
+leitura mais caridosa o leitor chega a §8.
+
+**Contra o achado 2: "'não dependem de qual delas vença' é sobre o veredito, não sobre cada
+perna: o veredito de fato não depende, porque sempre há uma perna operando."** Esta é a rival mais
+forte, e é quase a frase certa — por isso meu achado é sobre escopo e não sobre a conclusão. O que
+não sobrevive: a frase diz *"porque as três pernas … não dependem de qual delas vença"*, atribuindo
+a independência às pernas, e o resumo executivo tira dela a consequência *"sob nenhuma das cinco
+leituras"* aplicada à barra do modelo nulo, que é afirmação sobre as leituras e é falsa em três.
+Um documento que mede `max_exato = 9` contra `n_real = 3` na linha 248 não pode dizer, sem
+qualificar, que a barra é degenerada.
+
+**Contra o achado 3: "'pequena' é vaga em todo teste de significância, e a entrega publica as
+frações cruas ao lado — quem discordar do corte recalcula."** Verdadeira em parte, e é por isso que
+o achado não toca o veredito. O que não sobrevive: o molde do papel congelado no bundle pede
+`[limiar]` explicitamente (linha 301), e a 5ª passagem não deixou as frações cruas — construiu uma
+**coluna de veredito** e um **placar numérico** sobre elas, e o resumo executivo republica o placar
+como resultado. Publicar "duas contra três" a partir de um corte não declarado é dar forma de
+medição a um julgamento.
+
+**Contra o achado 4: "a linha 5 tem a proveniência no texto de §5.3, que a tabela cita."** É
+verdadeira e foi o que me impediu de subir o achado — §5.3 revela o corte entre parênteses (*"a
+taxa exata do próprio `E-ordensStab`"*). Sobra que a tabela promete a proveniência **na tabela**, e
+a promessa é reescrita no resumo executivo.
+
+**Contra o achado do executor (`E-ordensStab` separa a partição), a rival mais barata é de contagem
+pura — e a entrega a construiu, mediu e adotou contra si.** Reimplementei o grupo, o estabilizador
+e as ordens de elemento do zero: as fibras são `14,5,4,1,1,1,1,1,1`, os seis singletons são
+`{28, 221, 226, 550, 563, 566}` e a família B é 5 deles. Qualquer rótulo fino o bastante para
+singularizar essas seis órbitas separa a família B sem que nada aritmético participe, e
+`13 = 1 + C(6,5) + 6` é a conta inteira. Não é achado meu porque já era dela.
+
+**Contra o estrato 1, a rival é a tautologia**, declarada em §1.1 antes da medição e executada
+contra o próprio resultado em §7. Nada a construir.
+
+**A rival que eu não consegui excluir, e declaro.** A lista das 572 órbitas e a seleção das 29 vêm
+do item (I) do bundle, que é `gate_orbitas_s1_311.js` verbatim — o mesmo código de T-053 e T-075.
+Reimplementei a **ação, o estabilizador e as ordens** sobre os representantes e bati nas 29, mas
+tomei os representantes como dado. Um artefato de implementação comum às três tarefas continua não
+excluído. **Não é achado**, porque a entrega declara exatamente isso em §8 item 1 e em §9, e é o
+mesmo limite que `RC-T-077-r3` e `RC-T-077-r4` declararam.
+
+## O que não caiu
+
+Muito, e é preciso dizer qual: cinco passagens de conserto textual não moveram um número.
+
+- **A medição, agora por um quinto caminho.** Reimplementei do zero `G = S4 × C2` (48 elementos),
+  a órbita e o estabilizador de cada um dos 29 representantes por força bruta, e a **ordem de cada
+  elemento** do estabilizador. `|O|·|Stab| = 48` nas 29 sem falha; fibras de `E-ordensStab`
+  `14,5,4,1,1,1,1,1,1`; `28` = `1,2,2,2,2,2,2,2` contra `566` = `1,2,2,2,2,2,4,4`; `|Stab| ≥ 6`
+  seleciona exatamente `{28, 221, 226, 550, 563, 566}`. **Zero divergências** contra a entrega, e
+  a anomalia A2 confere inteira, inclusive a correção de que `|Stab|` e `|O|` são o mesmo eixo;
+- **os dois pinos `sha256` e a reprodução byte a byte**, exatamente como §0.1 declara, e
+  `propostas.md` intacta no digest que o evento `000036` publica;
+- **os três consertos desta volta, e conferi os três por conta própria.** (1) `A-coef0`: a
+  decomposição do estrato 1 por censo dá `11 + 1 + 18 = 30`, `A-coef0` é o rótulo de censo `3` e
+  **separa** o alvo verdadeiro; a linha nova da tabela de §5.3 está certa e a agregada *"e outros
+  8"* fecha em 18. (2) A identidade das linhas 2 e 4: os dois conjuntos de 4.592 são **idênticos
+  elemento a elemento**. (3) A perna 3: `E-tamanho` e `E-stabOrdem` de fato **não** separam o alvo
+  verdadeiro, `E-ordensStab` separa, e os seis singletons que a nova redação cita são os que
+  reproduzi do zero;
+- **o `83 de 2.000`, e este recontei em vez de aceitar a recomposição.** Reimplementei
+  `mulberry32(20260820)` e o Fisher-Yates, refiz os 2.000 sorteios e contei os alvos com contagem
+  `≥ 3` no estrato 2: **83**. A entrega o recompõe de `0,0415 × 2.000` e declara a recomposição —
+  ela está certa, e agora está medida;
+- **as 21 citações de linha da saída congelada**, todas conferidas por `awk`. Depois de duas voltas
+  em que citação de linha foi achado (`r2` achado 3, `r3` achado 2), nenhuma erra hoje;
+- **o conserto de `R-13`**, que `RC-T-077-r4` já conferira: `REGISTRY.md` linha 233, prefixo
+  `fontes-legadas/`. Não o repito;
+- **as pernas 2 e 3 do tripé.** §3.1 declara `L` incompleto e nomeia a lacuna (b) como a vizinhança
+  onde mora o único separador estrutural; a explicação de contagem pura é a que reproduzi do zero.
+  As duas são independentes da leitura, e o meu achado 2 é só sobre a primeira;
+- **a recusa de promover, sob cinco voltas de pressão formal.** A entrega escreve, sem que ninguém
+  a obrigue, que sob a leitura literal as três condições de §1 seriam satisfeitas por
+  `E-ordensStab`, e não toma esse caminho; e escreve que a barra que a aprovaria é degenerada.
+  Argumentar contra o próprio interesse cinco vezes seguidas é o oposto do vício que `OP-235`
+  nomeia, e os meus três achados `maior` são sobre a prosa que justifica o veredito, nunca sobre o
+  veredito;
+- **pergunta 9 (ausência/ineditismo).** A entrega não afirma ausência sobre corpo não lido:
+  atribui o portão de precedência à montagem, escreve que ausência de precedente não é
+  originalidade, declara em §3.1 que `L` **não** é completo e nomeia as três classes de fora, e
+  declara a mudança de denominador da varredura legada (148 hoje contra 243 em 20/ago) sem afirmar
+  a segunda. Nada aqui é bloqueante pela pergunta 9;
+- **pergunta 10 (seleção de fontes).** Li `bundle/prova-contexto.md` inteiro: 12 exclusões e 10
+  referências não resolvidas, cada uma com motivo. Para cada exclusão perguntei se a conclusão
+  sobreviveria à fonte estar dentro. A mais próxima é `verifica.js` de T-075, e é justamente a
+  fonte cuja ausência a entrega usa **contra si** em §8 item 1; `RC-T-053-r2` (`menor`, `aberta`)
+  está declarada; os 20 histogramas e os `.txt` restantes de T-053 não carregam rótulo por órbita.
+  Nenhuma exclusão mediria o mesmo objeto por outro caminho;
+- **gate de tautologia (§3 do meu papel): não se aplica e não foi burlado.** Nenhuma fórmula
+  fechada nova sobe a R2+. O que é tautológico é o estrato 1, e a entrega o marca em §1.1 antes de
+  medir e o executa contra si em §7;
+- **hierarquia de evidência.** R2 declarado, uma escala, uma configuração, censo exato sobre dado
+  congelado. `inconclusivo` cabe folgado no rigor declarado; nada foi promovido, integrado ou
+  escrito fora da `outbox/`;
+- **as 7 propostas estão decididas** (`decididas: 7`, 5 por `agente-3` e 2 por `sub-agente-2-k`), e
+  não há o que eu confirmar ou recusar sob §12 do meu papel;
+- **`RC-T-077-r2`, `RC-T-077-r3` e `RC-T-077-r4` não devem ser resolvidas por esta entrega**, e
+  digo o resíduo de cada uma, medido:
+  - **`r4`** — os achados 2 e 3 caíram inteiros (conferi os dois). O achado 1 pedia três coisas:
+    (a) e (b) entraram (a tabela tem as duas linhas pré-registradas e o rótulo trocado), e (c) —
+    *"reescrever as linhas 684 e 719 para não afirmarem sobre o pré-registro o que §5.1 e §5.2
+    desmentem"* — entrou em §8 e **não** entrou em §5.3, que é o lugar que o próprio `r4` cita como
+    repetição da frase. É o meu achado 1;
+  - **`r3`** — os achados 1 e 2 caíram. O achado 3 (o corte `censo ≤ 13` é a segunda redução
+    pós-medição e só a primeira é declarada como tal) **continua no disco**: linha 560, *"e é este
+    o número comparável"*, com artigo definido, e agora também na linha 5 da tabela nova, que é o
+    meu achado 4;
+  - **`r2`** — os achados 1, 2 e 3 estão materialmente atendidos (a decomposição por especificidade
+    está publicada com bloco regenerável, a atribuição de condição foi corrigida e a citação da
+    linha 309 confere). O achado 4 — a proposta 7 duplica `OP-636` e §10 confere a oportunidade
+    errada — segue verdadeiro do texto atual: §10 continua sem mencionar `OP-636`. `RC-T-077-r3` já
+    julgou que isso não exige conserto na entrega, e não o reabro; registro que é o resíduo que a
+    mantém `aberta`.
+
+  **Não fecho nenhum dos três nesta rodada**, e o motivo é o resíduo medido acima, não precaução:
+  os três têm achado que não caiu.
+
+## Oportunidades
+
+- **`OP-686` (`defeito`, `divergencia-nao-comparada`, `papel_alvo: agente-cientifico`), criada
+  nesta rodada** — o lado do instrumento do meu achado 3: a condição 4 exige a palavra "pequena" e
+  nenhuma fonte fixa o corte (`bundle/instrucoes.md` linha 152, única ocorrência), enquanto o molde
+  do papel congelado no bundle pede `[limiar]` (`bundle/papel.md` linha 301). Busca de duplicata
+  feita e registrada lá: `OP-653`, `OP-235`, `OP-258`, `OP-259`, `OP-194`, `OP-104`, `OP-132`,
+  `OP-167`, `OP-184`, `OP-190`, `OP-201`, `OP-226` e `OP-382` medem coisa diferente;
+- **`OP-653` já cobre** a especificidade do agregado da condição 4, e não a duplico: ela ataca
+  **qual** número entra na comparação, `OP-686` ataca que **não há** número contra o qual comparar;
+- **`OP-662` já cobre** a contradição do bundle sobre a linha de `R-13`. Conferi que o lado da
+  entrega foi consertado em 08/set e que o lado do bundle não é dela;
+- **não registro mais nenhuma.** Os achados 1, 2 e 4 são internos ao texto desta entrega e
+  consertáveis dentro dela; registrar seria inflar a fila com o que a devolução resolve;
+- **`npm run research:preflight` continua vermelho por causa alheia a esta tarefa**, e conferi na
+  minha rodada: `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige
+  R3 ou R4`, já coberto por `OP-636` (aberta) e `OP-661` (em_tarefa), mais avisos de digest fora do
+  protocolo. Registro em vez de calar, e não conserto o que não é meu nesta rodada.
+
+## Anexo — como refazer o que medi
+
+Tudo roda contra o artefato congelado, sem rede, e não escreve nada.
+
+```bash
+cd research/tarefas/T-077
+sha256sum outbox/codigo/analise.js outbox/tabelas/saida_analise.txt outbox/propostas.md
+diff outbox/tabelas/saida_analise.txt <(node outbox/codigo/analise.js)   # vazio
+awk 'NR==144||NR==191||NR==246||NR==248||NR==268||NR==275||NR==309' outbox/tabelas/saida_analise.txt
+grep -n -iE "pequena|limiar|threshold" bundle/instrucoes.md    # so a linha 152 — achado 3
+grep -n "leitura que sobreviva" outbox/resultado.md            # 141, 145, 578, 749 — achado 1
+```
+
+Grupo, estabilizador, ordens de elemento e recontagem do nulo por força bruta própria (só
+`IDS29`, `FAMILIA_B`, `L` e `orbs[].rep` vêm do módulo, que é a definição do objeto):
+
+```js
+// G: as 24 permutacoes de S4 x C2 aplicadas aos 14 fatores (8 ancoras A_i^s, 6 arestas E_ij).
+//   |G| = 48; para cada um dos 29 representantes, orbita e estabilizador por forca bruta,
+//   ordem de cada elemento por iteracao ate a identidade.
+//   -> |O|*|Stab| = 48 nas 29;  fibras de ordensStab = 14,5,4,1,1,1,1,1,1
+//   -> singletons {28,221,226,550,563,566};  FAMILIA_B = 5 deles;  |Stab|>=6 = os mesmos 6
+// censo por rotulo, de alvosPorRotulo:
+//   estrato 1 que separam o alvo verdadeiro: censo 13 -> 11, censo 3 -> 1 (A-coef0), censo 1 -> 18
+//   {contagem estrato 2 >= 3} e {uniao dos 41 nao injetivos}: 4592 cada, IDENTICOS
+//   censo <= 13: 21 rotulos, uniao 38, 3.200e-4, alvo verdadeiro dentro
+//   distribuicao total: 2:114163 3:4465 4:98 5:11 6:1 7:3 9:1 14:1 16:6 17:4 19:1 33:1
+// nulo sorteado, reimplementando mulberry32(20260820) + Fisher-Yates, 2000 sorteios:
+//   estrato 2 com contagem >= 3: 83 (0.0415);  estrato 1 >= 30: 0;  todos >= 33: 0
+```
+
+## research/revisoes/RC-T-077-r7-a-razao-publicada-do-inconclusivo-depende-do-corte-de-pequen.md
+
+---
+id: RC-T-077-r7
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-077
+ator: sub-agente-2-r
+severidade: maior
+estado: aberta
+origem: T-077 reentrega da 7a passagem, 2026-09-10, apos a devolucao formal 000045
+criado_em: 2026-09-10T15:36:03-03:00
+atualizado_em: 2026-09-10T15:36:03-03:00
+---
+
+# RC-T-077-r7 — a razao publicada do inconclusivo depende do corte de pequena que a propria entrega declara nao fixado, e a perna 2 nao barra passou
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** Que a partição 24/5 das 29 órbitas sobreviventes de T-053
+não fica determinada por nenhum rótulo por órbita não circular da enumeração de T-053, com
+veredito de execução `inconclusivo`, rigor R2 e nada promovido. Esta é a **sétima** passagem do
+executor (`agente-2`), a que consertou os dois defeitos formais da devolução `000045`.
+
+**O que julgo.** O mérito da cópia que está no disco agora,
+`outbox/resultado.md@sha256 a640831e93439d68533d8cdb354ad0329a64dd6d9be1d8609fac4888d818edea`
+(1194 linhas, LF, zero CR). Todas as coordenadas abaixo são dessa cópia. Não julgo rito, que é do
+integrador. Postura: refutar.
+
+**O que refiz por conta própria antes de escrever.**
+
+| o que refiz | rota | resultado |
+|---|---|---|
+| a saída congelada reproduz | `node outbox/codigo/analise.js`, `node v26.7.0` | exit 0, `diff` **vazio** contra `outbox/tabelas/saida_analise.txt`, `grep -c FALHA` = **0** |
+| os pinos de §0.1 | `sha256sum` | script `8264a0f791d8…`, saída `67acced16292…`, `propostas.md` `e71765e641e5…`: os três **batem** |
+| os dois consertos desta volta | leitura contra a saída congelada | título de A3 (linha 831) agora diz o que o bloco 4 publica (linhas 327-330); §8 e o resumo contam **três** partições. `RC-T-077-r6` caiu inteiro e **resolvi-o** nesta rodada |
+| os três conjuntos encaixados de §8 | `node` sobre `alvosPorRotulo` do módulo exportado | `P1 = 1` (o alvo verdadeiro), `P3 = 38`, `P2 = 4592`; `P1 ⊂ P3 ⊂ P2` **confere** |
+| `0,66` desvio-padrão | aritmética própria | `4592/118755 = 0,038668`, `σ = √(p(1-p)/2000) = 0,00431`, `(0,0415 − p)/σ = 0,657`. Confere |
+| a correção de §3 (28 colunas, não 31) | `node` sobre `L[i].fn` nas 29 | 31 rótulos constantes: **30** do estrato 1 (28 `coluna homonima` + `A-livres` + `A-coef5`) e **1** do estrato 2 (`E-eVazio`). §3 está certo |
+| as fibras de `E-ordensStab` contra as de `E-tamanho` | `node` sobre `L[i].fn` nas 29 | as fibras de `E-ordensStab` são **exatamente** as de `E-tamanho` com a única fibra de duas órbitas, `{28, 566}`, partida. Os seis singletons de `E-ordensStab` são **exatamente** as seis órbitas com `\|O\| ≤ 8`. É o **achado 2** |
+| a lista da linha 233 da saída | contagem por prefixo | 68 rótulos: **31** `A-` e **37** `E-`. É o **achado 3** |
+| o efeito, sobre P2, de fechar a lacuna (b) | `node` sobre `alvosPorRotulo`: alvos com **≥ 2** separadores entre os 41 estruturais não vazios, unidos aos 13 de `E-ordensStab` | `124` e `127` (`1,069e-3`). É o que sustenta o **achado 1** |
+| a seleção de fontes (pergunta 10) | `bundle/prova-contexto.md` inteiro, `bundle/manifesto.md` e o estado de `T-078` | 12 exclusões, 10 referências não resolvidas; `T-078`, a única tarefa que mediria a lacuna (b), está em `contexto_pronto` e **sem resultado**. Detalhe em *O que não caiu* |
+| as propostas (§12 do meu papel) | `outbox/propostas.md` | 7 blocos, 7 `decidido_por`. Nada pendente |
+
+**A lacuna.** Nenhum número está errado, pela sétima vez, e os dois defeitos que a devolução
+`000045` nomeou caíram. O que não se sustenta é a **razão publicada** do veredito. A entrega declara
+que o corte de "pequena" não está fixado (linhas 970-974) e escreve, na mesma seção, que sob a
+partição P2 "a barra do modelo nulo **reprova**", sem condição. As pernas que ela diz fecharem
+"as partições em que a perna 1 não alcança" não barram `passou` pelo critério de §1 como está
+escrito. O veredito sobrevive, mas sobre um apoio que a entrega tem e não usa como principal.
+
+## Achados
+
+### 1 — `maior` — a perna P2 da disjunção só "reprova" sob o corte que a entrega declara não fixado; acima de `0,0415` ela passa a aprovar, e a perna 2, que deveria cobrir esse caso, não barra um critério existencial
+
+**O que a entrega escreve.**
+
+- **Linhas 970-974**, o corte: *"O corte de 'pequena' que a última coluna usa não é fixado por esta
+  entrega […] sob um corte de `0,05`, por exemplo, `3,867e-2` e `0,0415` também sairiam
+  'pequena'."*
+- **Linhas 228-231** (resumo) e **990-993** (§8), P2 sem condição: *"Sob o estrato 2 pré-registrado
+  a barra não é degenerada e é exatamente ela que impede […] ali a condição 2 é **reprovada**"* e
+  *"na única em que não é […] a barra do modelo nulo **reprova** e nem se chega a `passou`"*.
+- **Linhas 979-980**: *"o veredito `inconclusivo` não cai — e não cai sob nenhuma das três
+  partições"*.
+- **Linhas 995-997**: *"As pernas 2 e 3 (§0.2) essas sim valem sob qualquer partição […] e são elas
+  que fecham as partições em que a perna 1 não alcança."*
+- **Linhas 1053-1056**, perna 2: *"Um `L` que não esgota não autoriza `passou` nem dispara o
+  critério de morte, que fala em 'esgotados os rótulos'"*.
+
+**O que medi, e é conta sobre o que a entrega já publica.** Sob qualquer corte acima de `0,0415`,
+e o `0,05` que a própria linha 972 oferece é um deles, a partição P2 dá, para `E-ordensStab`:
+
+| condição de §1 (linhas 379-380) | P2, estrato 2 pré-registrado em §1.1 | fonte |
+|---|---|---|
+| 1 — `n_real ≥ 1` | `n_real = 3`, e `E-ordensStab` separa o alvo verdadeiro | saída linhas 144, 176, 268 |
+| 2 — fração nula pequena | `3,867e-2` pelo censo e `0,0415` pelo sorteio: **pequena** sob esse corte | linhas 248 e 191 |
+| 3 — não ser função de `T_O` | é do estrato 2, e a própria entrega recusa que a condição 3 o elimine | resultado linhas 713-717 |
+
+A barra aí **não** é degenerada (`max_exato = 9 > n_real = 3`, 4.592 alvos a alcançam), e a
+partição é **pré-registrada** (§1.1). A perna 1 não opera, e isso é a própria entrega que diz
+(linhas 1042-1052). Então, sob esse corte, o que resta contra `passou` são as pernas 2 e 3, e:
+
+- **a perna 2 não barra `passou`.** O critério de sucesso de §1 é **existencial** (*"apoiada se
+  **existir** rótulo com…"*) e é avaliado sobre *"o conjunto `L` fixado antes de olhar"* (linha
+  377). Um membro de `L` que cumpra as três condições basta, e fixar `L` antes é exatamente o que
+  torna a incompletude irrelevante para ele. *"Esgotados os rótulos"* é palavra do **critério de
+  morte**, não do de sucesso. A perna 2 barra `falhou` e barra uma afirmação de exaustão. Nenhuma
+  das duas está em jogo aqui;
+- **e fechar a lacuna que a perna 2 nomeia empurra P2 para "pequena", não para longe dela.** A
+  classe de conjugação do estabilizador, ou o seu tipo de isomorfismo, que é a lacuna (b) de §3.1,
+  **refina** `E-ordensStab`: subgrupos conjugados, e também grupos isomorfos, têm o mesmo
+  multiconjunto de ordens de elemento. Todo refinamento de um rótulo que separa o alvo também o
+  separa. Acrescentado ao estrato 2, esse rótulo levaria `n_real` a **4** e exigiria de cada alvo
+  **dois** separadores não vazios. A nova partição fica, então, entre dois limites que medi:
+  contém os `124` alvos com ≥ 2 separadores entre os 41, mais os 13 de `E-ordensStab` (**127**,
+  `1,069e-3`), e está contida nos 4.592 de P2. A fração só pode **cair**, de `3,867e-2` até, no
+  mínimo, `1,069e-3`. É conta de conjuntos sobre o censo congelado, e não medição da classe de
+  conjugação, que ninguém fez (`T-078`);
+- **a perna 3 não é condição de §1.** *"Não em mecanismo demonstrado"* é verdade, mas §1 não exige
+  mecanismo, e *"coincidência de cardinalidade"* é o achado 2.
+
+**O que isto invalida, e em que direção.** **Não invalida o veredito.** `inconclusivo` se sustenta
+por uma razão que a entrega **já escreve** e não usa como principal: o pré-registro não decide a
+condição 2. As duas leituras pré-registradas de `L` discordam (linhas 976-979, `OP-653`), e o
+corte que as classificaria não existe em fonte nenhuma (linhas 970-974, `OP-686`). Critério
+indecidível como está escrito dá `inconclusivo`, e isso vale sob qualquer corte. O que cai é o
+**escopo** de três frases: *"não cai sob nenhuma das três partições"* como resultado da
+disjunção; *"a barra reprova"* sob P2 sem a condição do corte; e as pernas 2 e 3 como o que
+*"fecha"* as partições em que a perna 1 não alcança. Por isso `maior`, e não `bloqueante`.
+
+**Divergência declarada contra `RC-T-077-r5` achado 3.** Aquele parecer escreve que, *"com um corte
+declarado em `5e-2`"*, a entrega *"ainda assim recusaria `passou` pela perna 1"*. Sob `5e-2` a
+partição que importa é P2, e ali a perna 1 não opera, como o achado 2 do mesmo `r5` estabeleceu.
+E diverjo de `r3`, `r5` e `r6`, que aceitaram as pernas 2 e 3 como independentes da leitura. Elas
+são independentes, sim, mas a 2 não é barra para `passou`, e a 3 não é condição de §1.
+
+**Menor conserto.** Nenhuma medição nova, e não escrevo a redação substituta. O mínimo é: (a) onde
+o texto afirma que sob P2 a barra "reprova" (linhas 228-231 e 990-993), dizer que isso vale **sob o
+corte que a coluna usa** e que se inverte acima de `0,0415`, como a linha 972 já admite; (b) não
+apresentar a perna 2 como barra para `passou` sem derivar como a incompletude de `L` afeta um
+critério existencial avaliado sobre `L` fixo; (c) dizer qual razão carrega o veredito sob
+qualquer corte. Onde o texto for registro datado, a errata ao lado, como a entrega já faz.
+
+### 2 — `menor` — a perna 3 chama de "coincidência de cardinalidade" o que o censo mede como o eixo de tamanho com um único empate desfeito
+
+**O que a entrega escreve.** Linha **828** (A2): *"A separação repousa inteiramente nessa
+coincidência de cardinalidade, e é isso que o censo quantifica em `13/118.755`"*. Linha **1061**
+(perna 3): *"A separação repousa numa coincidência de cardinalidade, não em mecanismo
+demonstrado."*
+
+**O que medi**, por `node` sobre as funções de rótulo do módulo, nas 29:
+
+- as fibras de `E-ordensStab` são **idênticas** às de `E-tamanho` com a única fibra de duas órbitas
+  de `E-tamanho`, `{28, 566}`, partida em duas (`true`, comparação exaustiva das fibras);
+- os seis singletons de `E-ordensStab` (`28, 221, 226, 550, 563, 566`) são **exatamente** as seis
+  órbitas com `|O| ≤ 8` (tamanhos `6, 8, 4, 1, 2, 6`). Nas outras 23, `E-ordensStab` é `E-tamanho`
+  reescrito: `"1"` ↔ `|O| = 48`, `"1,2"` ↔ `24`, `"1,2,2,2"` ↔ `12`;
+- dos 41 rótulos estruturais não vazios, só **três** refinam `E-tamanho` (`E-tamanho`,
+  `E-stabOrdem`, `E-ordensStab`), e só `E-ordensStab` parte `{28, 566}`. Outros **26** dos 41
+  distinguem a 28 da 566, mas nenhum deles refina o tamanho.
+
+Logo, nas 29, **`E-ordensStab` separa a família B se e só se B está contida nas seis órbitas de
+`|O| ≤ 8`**. O censo `13` conta as uniões de fibras de uma **refinação da partição por tamanho**, e
+a raridade `1,095e-4` é a de B ser 5 das 6 menores órbitas. É o eixo da anomalia A2 de T-075
+(tamanho), mais **um** bit: o que separa a 28 da 566.
+
+**Por que isto é achado.** "Coincidência" nomeia acaso, e o mesmo documento mede o evento como raro
+sob o nulo (`1,095e-4` por rótulo, `3,200e-4` na união restrita, linhas 595 e 662). O conteúdo que
+a medição dá é outro: o separador estrutural que sobrevive é o tamanho com um empate desfeito. A
+entrega **tem** as duas metades desse fato. A2 diz que a 28 contra a 566 é *"só por isso que
+`E-ordensStab` separa e `E-stabOrdem` não"* (linha 822), e §8 item 3 diz que a 566 *"o força a ser
+tão fino"* (linhas 1089-1095). Mas ela não junta as duas, e rotula o resultado com a palavra que
+elas contradizem. Isso importa porque o **objetivo** da `tarefa.md` exclui justamente o tamanho
+(*"e não por tamanho nem por grau"*), e a relação do único separador com essa exclusão é a
+pergunta que a perna 3 existe para responder. Não respondo por ela.
+
+**O que isto invalida.** Nada do veredito e nenhum número. Invalida a palavra *"coincidência"* nas
+linhas 828 e 1061.
+
+**Menor conserto.** Nenhuma medição nova. A perna 3 e o fecho de A2 dizerem o que as fibras mostram,
+e a entrega tirar disso a consequência que julgar, sem que eu a escreva.
+
+### 3 — `menor` — §8 item 2 conta "mais 39" rótulos estruturais mudos no nulo sorteado, e a linha que ela cita lista 37; A4 chama de "colunas" das tabelas de T-053 um rótulo que é derivado da máscara
+
+**O que a entrega escreve.** Linhas **1087-1088**: *"mais 39 rótulos estruturais não separam
+**nenhum dos 2.000 nulos sorteados** (§4, lista da linha 233 da saída)"*.
+
+**O que medi.** A linha 233 da saída congelada lista **68** rótulos, dos quais **37** com prefixo
+`E-` e **31** com `A-` (`31 + 37 = 68`, igual à linha 232). Os 37 incluem `E-grau` e `E-tamanho`,
+que o item 1 imediatamente acima já trata. Então são **37** no total, ou **35** além do item 1, e
+nenhuma das duas leituras dá 39. Conferido pelo bloco 3: só **seis** rótulos do estrato 2 aparecem
+com separação ou taxa nula positiva (`E-rep`, `E-perfilLocalCanon`, `E-nAvsNE`, `E-suporteVsNE`,
+`E-aCanon`, `E-ordensStab`, linhas 196-231), e `43 − 6 = 37`.
+
+**E, na mesma família de contagem**, A4 (linhas **855-860**) intitula *"31 dos 104 rótulos são
+**colunas** constantes"* e fecha que isso *"é observação sobre o que as tabelas de T-053 conseguem
+e não conseguem distinguir"*. Dos 31, **30** vêm das tabelas (A)/(B): as 28 colunas homônimas mais
+`A-livres` e `A-coef5`. O 31º é `E-eVazio`, rótulo do estrato 2 derivado da máscara, que não é
+coluna de tabela nenhuma. A correção de §3 desta volta (linhas 456-463) já faz essa divisão, e A4
+não a acompanhou.
+
+**Por que registro.** São números sem fonte que a sua fonte citada desmente, e passaram pela
+varredura *"fora da família"* desta volta (§0.5), que conferiu §3, §4 e A4 e não §8 item 2. É a
+mesma anatomia que `OP-708` mede.
+
+**O que isto invalida.** Nada do veredito e nenhuma conclusão.
+
+**Menor conserto.** Trocar o 39 pelo número que a linha 233 sustenta, dizendo se conta ou não os
+dois do item 1, e fazer A4 dizer que um dos 31 não é coluna.
+
+## Explicação rival
+
+**A mais barata para o único separador estrutural sobrevivente, e ela não foi excluída — foi quase
+dita.** B são 5 das 6 menores órbitas (`|O| ≤ 8`), e `E-ordensStab` é injetivo exatamente nessas
+seis e igual ao tamanho nas outras 23. Qualquer rótulo com essas duas propriedades separaria B, e
+a raridade `13/118.755` mede o eixo de tamanho, não o tipo de estabilizador. Essa rival **não
+ameaça** o veredito `inconclusivo`: ela o reforça, e é por isso que o achado 2 é `menor`. O que ela
+ameaça é a leitura da perna 3.
+
+**A rival que construí contra o meu achado 1, e por que não se sustenta.** *"O corte natural é
+abaixo de `3,867e-2` porque a própria entrega classifica assim, e 'pequena' em contexto de 41
+rótulos exige algo como `1e-3`."* Pode ser. Mas nenhuma fonte o fixa, a entrega declara que não o
+fixa (linhas 970-974) e oferece `0,05` como corte possível. Sob o corte que ela mesma admite, a
+frase *"a barra reprova"* é falsa, e o que ela diz fechar esse caso não fecha. A rival só salvaria
+a frase fixando o corte depois de ver as frações, que é o vício que a entrega recusa na linha 974.
+
+**A rival que construí contra o meu achado 1, de outro lado: "a perna 2 é sobre look-elsewhere, não
+sobre existência".** Se o argumento fosse que um `L` maior aumentaria a fração nula e a condição 2
+ficaria mais difícil, a perna 2 seria barra. A conta mostra o contrário na direção que a entrega
+nomeia: acrescentar a lacuna (b), que refina o separador, leva a fração de `3,867e-2` para no
+máximo ela mesma e no mínimo `1,069e-3`. Um rótulo que **não** separe B alargaria a união, e aí a
+fração subiria. O efeito depende de quais rótulos entram, e a entrega não deriva nenhum. Sem
+derivação, a perna 2 não é barra.
+
+## O que não caiu
+
+- **a medição reproduz e os pinos batem.** Exit 0, `diff` vazio, 0 `FALHA`; `sha256` do script, da
+  saída e de `propostas.md` iguais aos de §0.1 e ao evento `000045`;
+- **o ground truth apareceu no output** (linhas 16 e 377, `ground_truth_ok=true`), com a checagem de
+  constância de rótulo dentro da órbita (linha 17);
+- **os dois consertos da 7ª passagem entraram, e conferi os dois.** Título de A3 (linha 831) contra o
+  bloco 4 e contra a minha disjunção nas 36; contagem por partição em §8 e no resumo, com os
+  conjuntos encaixados `1 ⊂ 38 ⊂ 4592` medidos por mim. `RC-T-077-r6` está **resolvido** nesta
+  rodada, e `RC-T-077-r4`, cujos três achados conferi caídos no texto atual, também;
+- **a correção fora da família de §3 está certa**: 28 colunas homônimas constantes, 31 rótulos
+  constantes ao todo;
+- **a disjunção, como disjunção, está certa** sob o corte que a coluna usa: P1 degenerada, P3
+  pós-medição, P2 reprovada. O achado 1 é sobre ela ser apresentada como incondicional;
+- **o gate de tautologia não se aplica**, porque não há fórmula fechada subindo a R2+. E a leitura de
+  circularidade do estrato 1, junto com a recusa de tratar o `1,095e-4` do estrato 1 como evidência
+  por causa de `R-13` (§7), é exatamente o que o gate existe para forçar;
+- **pergunta 9**: a entrega não afirma ausência sobre corpo não lido. §3.1 declara `L` incompleto e
+  nomeia as três lacunas, §9 atribui o portão de precedência à montagem e recusa ler ausência de
+  precedente como originalidade, e §7 cita `R-13` pela linha **233** conferida;
+- **pergunta 10**: conferi as 12 exclusões e as 10 referências não resolvidas de
+  `bundle/prova-contexto.md`. As tabelas CSV e o código de T-053 entram **verbatim** nos blocos
+  (A)-(I), (L), (M). Os `hist_sinais_p*.csv` caem na lacuna (c), declarada, e mais rótulos só
+  enfraqueceriam uma exaustão que a entrega não afirma. A única fonte que mediria a lacuna (b) seria
+  um resultado de `T-078`, que está em `contexto_pronto` e sem outbox de resultado. Nenhuma exclusão
+  mede o mesmo objeto por outro caminho;
+- **rigor R2** é o teto certo: uma configuração, uma escala, dado congelado;
+- **nada foi promovido**, nenhuma escrita fora da `outbox/`, `fontes-legadas/` intocada, e as 7
+  propostas estão decididas.
+
+**O que segue vivo dos pareceres anteriores, e não fecho.** `RC-T-077-r2` achado 4: §10 continua
+sem citar `OP-636` (`grep OP-636` sobre a outbox devolve vazio). `RC-T-077-r3` achado 3: a linha
+**703-704** ainda escreve *"e é este o número comparável"*, com artigo definido. `RC-T-077-r5`
+achado 3: o corte está declarado como não fixado, mas não nomeado, e o meu achado 1 é a
+consequência de veredito dele. Nenhum dos três é `bloqueante`.
+
+## Oportunidades
+
+- **Não abro oportunidade nova.** O lado do instrumento do achado 1 é o corte não definido
+  (`OP-686`) e as duas leituras de `L` (`OP-653`), as duas `aberta`. O lado desta entrega é prosa
+  de razão, alcançável dentro da própria `outbox/`. O achado 3 é mais um caso da classe que `OP-708`
+  mede (a varredura de uma volta de conserto ancorada no que foi nomeado). Registro aqui, para quem
+  julgar `OP-708`, que ele sobreviveu inclusive a uma varredura declaradamente fora da família;
+- **para `T-078`**, que é quem vai medir a lacuna (b): o achado 1 mostra que um rótulo que refine
+  `E-ordensStab` leva a fração do estrato 2 **para baixo**, a no mínimo `1,069e-3`. Uma varredura
+  que acrescente refinamentos do separador ao mesmo `L` agregado verá o agregado melhorar por
+  construção, a mesma anatomia de `OP-653`. O critério de morte da proposta que a criou já pede taxa
+  **por rótulo**, o que evita isso. Não é conserto desta entrega.
+
+## Anexo — como reproduzir este parecer
+
+De `research/tarefas/T-077/`:
+
+- **reprodução e pinos:** `node outbox/codigo/analise.js > /tmp/s.txt`,
+  `diff outbox/tabelas/saida_analise.txt /tmp/s.txt` (vazio), `grep -c FALHA` (0), e `sha256sum` de
+  `outbox/codigo/analise.js`, `outbox/tabelas/saida_analise.txt`, `outbox/resultado.md`, que devolve
+  `8264a0f7…`, `67acced1…` e `a640831e…`;
+- **achado 1, as frases:** `grep -n -E "sob um corte de|exatamente ela que impede|não cai sob nenhuma|essas sim valem|que não esgota|apoiada se existir" outbox/resultado.md`;
+- **achado 1, os limites da nova P2:** com `A = require("./outbox/codigo/analise.js")`, tome os 41
+  estruturais não vazios, conte por alvo quantos o separam, e compare `|{≥ 1}| = 4592`,
+  `|{≥ 2}| = 124` e `|{≥ 2} ∪ alvosPorRotulo.get("E-ordensStab")| = 127`;
+- **achado 2:** agrupe as 29 por `JSON.stringify(l.fn(id))` para `E-ordensStab` e `E-tamanho`,
+  parta a fibra `{28, 566}` de `E-tamanho` e compare os dois conjuntos de fibras (idênticos); os
+  singletons de `E-ordensStab` contra `A.est.get(id).tam ≤ 8` (as mesmas seis órbitas);
+- **achado 3:** `awk 'NR==233' outbox/tabelas/saida_analise.txt`, separe por vírgula e conte
+  prefixos `E-` (37) e `A-` (31).
+
+## research/revisoes/RC-T-077-r8-a-varredura-da-8a-passagem-declara-que-nao-sobrou-afirmacao-.md
+
+---
+id: RC-T-077-r8
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-077
+ator: sub-agente-3-r
+severidade: maior
+estado: aberta
+origem: T-077 reentrega da 8a passagem, 2026-09-10, apos a devolucao formal 000051
+criado_em: 2026-09-10T23:00:27-03:00
+atualizado_em: 2026-09-10T23:00:27-03:00
+---
+
+# RC-T-077-r8 — a varredura da 8a passagem declara que nao sobrou afirmacao sem a condicao do corte, e a secao 5.3 ainda diz que 3,87 por cento nao e pequeno
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** Que a partição 24/5 das 29 órbitas sobreviventes de T-053
+não fica determinada por nenhum rótulo por órbita não circular da enumeração, com veredito de
+execução `inconclusivo`, rigor R2 e nada promovido. Esta é a **oitava** passagem do executor
+(`agente-2`), a que consertou os quatro defeitos formais da devolução `000051`.
+
+**O que julgo.** O mérito da cópia no disco,
+`outbox/resultado.md@sha256 6b3117f5756db3ef29513f3970be25631b0aa5c046d495bba52f2d601180ceba`
+(1327 linhas). Todas as coordenadas abaixo são dessa cópia. Não julgo rito, que é do integrador.
+Postura: refutar.
+
+**O que refiz por conta própria antes de escrever.**
+
+| o que refiz | rota | resultado |
+|---|---|---|
+| a saída congelada reproduz | `node outbox/codigo/analise.js`, `node v26.7.0` | exit 0, `diff` **vazio** contra `outbox/tabelas/saida_analise.txt`, `grep -c FALHA` = **0** |
+| os pinos | `sha256sum` | `analise.js` `8264a0f791d8…`, saída `67acced16292…`, `propostas.md` `e71765e641e5…`: batem com §0.1 e §0.6; `resultado.md` `6b3117f5…` bate com o evento `000054` |
+| defeito 1 da devolução (§8 item 2) | linha 233 da saída, separada por vírgula | **68** nomes, **37** `E-` e **31** `A-`. O "37, ou 35 além do item 1" de §8 item 2 (linhas 1216-1221) confere |
+| defeito 2 (A4) | `node` sobre `L[i].fn` nas 29 | **31** constantes: 28 com a regra "constante nas 29", `A-livres` e `A-coef5` (saída linhas 47 e 54, regras que não declaram constância) e `E-eVazio`; mínimo de `nE` nas 29 = **1**. A4 (linhas 952-971) confere |
+| defeito 3 (§2) | leitura de `analise.js` linhas 286-300 e 344-384 | `const chaves` tem **31** entradas; `stabS4Ordem`, `tam`, `grau`, `rep` fora delas; a divisão 5 + 7 de §2 (linhas 506-523) confere com o campo que cada rótulo lê |
+| defeito 4 (condição do corte) | leitura das coordenadas que a devolução nomeou | entrou no resumo (238-244), em §8 (1081-1122) e na perna 1 (1175-1181). **Faltou em três lugares** de texto corrente: é o **achado 1** |
+| as fibras de `E-ordensStab` contra as de `E-tamanho` | `node` sobre as funções de rótulo do módulo | fibras de `E-ordensStab` `[1,5,14,4,1,1,1,1,1]`, singletons `{28,221,226,550,563,566}`; iguais às de `E-tamanho` com a única fibra dupla `{28,566}` partida (`true`); as seis singletons são exatamente as seis órbitas com `\|O\| ≤ 8` (tamanhos `6,8,4,1,2,6`). Confirma `RC-T-077-r7` achado 2 por rota própria |
+| os conjuntos encaixados | `node` sobre `alvosPorRotulo` | censo de `E-ordensStab` = **13**, contém o alvo verdadeiro; união restrita a censo `≤ 13` = **38**, e os 13 estão **dentro** dela; união dos 41 = **4.592**. Logo `1 ⊂ 13 ⊂ 38 ⊂ 4.592` |
+| quem separa o alvo verdadeiro | idem | **33** rótulos; no estrato 2, `E-rep`, `E-ordensStab`, `E-perfilLocalCanon`. Base do **achado 2** |
+| a seleção de fontes (pergunta 10) | `bundle/prova-contexto.md` §Exclusões e §Referências não resolvidas; estado de `T-078` | 12 exclusões e 10 referências não resolvidas, nenhuma mede o mesmo objeto por outro caminho; `T-078` segue `contexto_pronto`, sem outbox |
+| as propostas (§12 do meu papel) | `outbox/propostas.md` | 7 blocos, 7 `decidido_por`. Nada pendente |
+
+**A lacuna.** Nenhum número está errado, pela oitava vez, e os quatro defeitos que a devolução
+`000051` nomeou caíram onde ela os nomeou. O que não se sustenta é a afirmação de completude da
+própria volta: §0.6 (linhas 424-429) declara que a varredura não achou, **em texto corrente**,
+outra afirmação sobre P2 sem a condição do corte, e §5.3 — a seção para onde §8 manda o leitor
+**antes** (linha 1133, *"leia §5.3 antes deste parágrafo"*) — ainda afirma sem condição que a
+fração de P2 **não é pequena**. É a anatomia que `OP-708` mede, pela terceira volta seguida.
+
+## Achados
+
+### 1 — `maior` — três frases de texto corrente classificam P2 sem a condição do corte, e §0.6 declara que não sobrou nenhuma
+
+**O que a entrega escreve.**
+
+- **Linha 712** (§5.3, texto corrente, sem errata ao lado): *"**3,87 % não é pequeno**, e a redução
+  de `L` que produz esse número é decisão minha, pós-medição"*.
+- **Linhas 791-792** (§5.3, fecho da decomposição, na primeira pessoa do presente): *"a frase que
+  sustento é: **sobre o `L` reduzido, o rótulo estrutural achado NÃO é estrutura pelo agregado que
+  a condição 4 manda comparar**"*. *"Não é estrutura"* é a sentença que o passo 4 do bundle
+  (`bundle/instrucoes.md` linha 152) manda escrever quando a fração **não** é pequena: é a mesma
+  classificação de P2, com a palavra do bundle.
+- **Linhas 1140-1142** (§8): *"a fração é `8,421e-6`, **pequena**, e a condição 4 do bundle não
+  dispara; **sob essa leitura, e só sob ela**, as três condições de §1 seriam satisfeitas por
+  `E-ordensStab`"*. Seis linhas abaixo, no mesmo parágrafo (1146-1148), a entrega escreve que sob
+  corte acima de `0,0415` a condição 2 *"seria"* satisfeita também sob a estratificação — isto é,
+  que **não** é "só sob ela".
+- **Linhas 424-429** (§0.6), a afirmação de completude: *"A segunda não achou, em texto corrente,
+  outra afirmação de que P2 reprova sem a condição do corte"*, com a expressão regular
+  `reprova|n[ãa]o satisfeita|lados opostos|respostas opostas|discordam|nenhuma das tr[êe]s parti`.
+
+**O que medi.** As três frases dependem do corte que a própria entrega declara não fixado (linhas
+1081-1085, `OP-686`): sob o `0,05` que a linha 1083 oferece, `3,867e-2` **é** pequeno, o passo 4
+**não** manda escrever "não é estrutura", e as três condições de §1 são satisfeitas por
+`E-ordensStab` sob P1 **e** sob P2, como as linhas 1113-1119 dizem. A expressão regular de §0.6 não
+alcança nenhuma das três: `grep -n -iE "reprova|n[ãa]o satisfeita|lados opostos|respostas opostas|discordam|nenhuma das tr[êe]s parti"`
+não devolve as linhas 712, 792 nem 1141. A varredura foi ancorada no vocabulário da devolução
+(*reprova*, *não satisfeita*), e as três frases dizem a mesma coisa com as palavras *pequeno*,
+*estrutura* e *só*.
+
+**Por que `maior`, e não `menor`.** Porque o conserto do defeito 4 existe para que o documento
+pare de afirmar como fato uma classificação que depende de parâmetro não fixado, e §5.3 é onde o
+número de P2 é apresentado primeiro e para onde §8 remete o leitor. Um leitor que siga a ordem que
+a própria entrega recomenda encontra `"3,87 % não é pequeno"` sem condição antes de encontrar a
+condição. E a afirmação de completude de §0.6 é falsa como escrita, na volta que existe para
+consertar exatamente essa família. É defeito de escopo, não de número.
+
+**O que isto invalida.** **Não invalida o veredito** `inconclusivo`. Invalida o escopo das três
+frases e a afirmação de completude de §0.6.
+
+**Menor conserto.** Nenhuma medição nova, e não escrevo a redação. O mínimo é pôr a condição do
+corte nas linhas 712, 791-792 e 1141 (onde for registro datado, errata ao lado, como a entrega já
+faz), e corrigir a afirmação de §0.6. Para a próxima varredura: procurar pela **propriedade** —
+toda classificação de `3,867e-2` ou `0,0415` como pequena ou não pequena, e toda consequência
+dela (*"é estrutura"*, *"não é estrutura"*, *"só sob"*, *"dispara"*) —, não pelo vocabulário de
+quem devolveu.
+
+### 2 — `menor` — §8 elimina `E-rep` e `E-perfilLocalCanon` pela condição 2 lida **por rótulo**, e avalia `E-ordensStab` só pelas leituras **sobre `L`**; a leitura por rótulo de `E-ordensStab` falta na tabela e na disjunção
+
+**O que a entrega escreve.** Linhas **1019-1020**: *"A terceira elimina os 30 do estrato 1. A
+**segunda** também elimina `E-rep` e `E-perfilLocalCanon`."* Linhas **1028-1029**: *"Quem os barra é
+a **segunda** condição, a fração nula: eles separam **todos** os 118.755 alvos, taxa exata
+`1,000`"*. Em seguida (1032-1035): *"Resta `E-ordensStab`, e o pré-registro não decide sozinho se a
+segunda condição o barra"*, e a tabela de §8 (1063-1069) avalia a condição 2 por **três** partições,
+todas agregadas sobre `L` ou sobre um estrato.
+
+**O que medi.** A condição 2 de §1 (linhas 449-450) é *"fração de alvos nulos com contagem
+`≥ n_real` pequena"*: `contagem` e `n_real` são contagens de rótulos, logo a fração é propriedade
+de `L` (ou do estrato), a mesma para todo rótulo dele. Sob essa leitura ela **não** separa
+`E-rep` de `E-ordensStab`:
+
+- sob **P1** (`L` literal, `8,421e-6`), a condição 2 é satisfeita para `L` inteiro, e `E-rep` e
+  `E-perfilLocalCanon` — que separam o alvo verdadeiro (medi: estão entre os 33, e são 2 dos 3 do
+  estrato 2) e não são função de `T_O` — satisfazem as três condições tanto quanto
+  `E-ordensStab`;
+- sob **P2** com o corte da coluna, a condição 2 reprova o estrato inteiro, `E-ordensStab`
+  incluído, e *"resta `E-ordensStab`"* não segue.
+
+O que elimina os dois injetivos na linha 1028 é a **taxa exata por rótulo** (`1,000`), outra
+estatística. Aplicada a `E-ordensStab`, ela dá `1,095e-4` (tabela de §5.3, linha 686; saída linha
+268), valor que a própria entrega já usa como o da condição 2 na linha 852. Sob **todo** corte do
+intervalo que a coluna de §8 usa (entre `3,200e-4` e `3,867e-2`, linhas 1081-1083), `1,095e-4` é
+"pequena", e a leitura não é degenerada: **13** alvos, não 1. Esse conjunto de 13 é uma quarta
+partição, encaixada entre as publicadas (`1 ⊂ 13 ⊂ 38`, medi), e não aparece na tabela nem na
+disjunção de 1101-1109, que afirma cobrir "as três partições".
+
+**O que isto invalida.** **Nada do veredito**: a taxa por rótulo não é a estatística do passo 4
+do bundle (linha 152, agregada), e sob P1, onde os injetivos sobrevivem, a perna 1 (barra
+degenerada) já recusa `passou`. O que cai é a cadeia *"a segunda elimina os injetivos, resta
+`E-ordensStab`"*: ela troca de leitura da condição 2 entre uma frase e a seguinte. A redação veio
+de `RC-T-077-r2` achado 2, que a sugeriu; registro a origem porque o defeito não é do executor
+sozinho.
+
+**Menor conserto.** Dizer por qual leitura os dois injetivos saem — a taxa por rótulo, que não é a
+pré-registrada, ou a vacuidade medida em §4, que não é condição de §1 —, e, se a taxa por rótulo
+for mantida como razão, pôr a de `E-ordensStab` (`1,095e-4`, 13 alvos) na tabela de §8 com a
+proveniência dela.
+
+### 3 — `menor` — §5.3 ainda apresenta os 4.592 alvos como produto só da redução pós-medição, e §8 declara essa frase corrigida
+
+**O que a entrega escreve.** Linhas **712-713**: *"a redução de `L` que produz esse número é
+decisão minha, pós-medição — **não exigência do texto pré-registrado**"*. Linhas **732-739**: *"os
+3,87 % vêm de um `L` reduzido depois da medição [...] Mas é escolha do executor, feita depois de
+ver o resultado"*. Nenhuma errata ao lado.
+
+**O que §8 escreve sobre a mesma frase.** Linhas **1071-1074**: *"não é preciso reduzir `L` para
+chegar a esse número — a estratificação de §1.1 já chega, e ela é pré-registrada"*. Linhas
+**1136-1140**: *"essa é uma origem do número, não a única [...] Dizer que os 3,87 % são de origem
+pós-medição, e só disso, é o que a tabela de §8 acima corrige."*
+
+**O que medi.** Só leitura: a correção de 2026-09-09 (devolução `000033`, defeito 2) entrou em §8
+e no resumo e não chegou ao parágrafo de §5.3 que ela corrige, embora §8 remeta a ele
+(linha 1133). O conjunto é o mesmo nos dois caminhos — a entrega o mediu (`idênticos = true`,
+linhas 1049-1051) e eu não refiz esse ponto além de conferir `|P2| = 4.592` pela união dos 41.
+
+**O que isto invalida.** Nada do veredito e nenhum número. Deixa §5.3 afirmando sobre a
+proveniência de P2 o contrário de §8, e a proveniência de P2 é o que decide a disjunção.
+
+**Menor conserto.** Errata datada ao lado das linhas 712-713 e 732-739, remetendo à tabela de §8.
+
+## Explicação rival
+
+**A mais barata para o único separador estrutural sobrevivente não foi excluída, e reforça o
+veredito.** Refiz as fibras: `E-ordensStab` é `E-tamanho` com a única fibra dupla `{28, 566}`
+partida, e é injetivo exatamente nas seis órbitas com `|O| ≤ 8`, das quais cinco são a família B.
+Qualquer rótulo com essas duas propriedades separaria B, e a raridade `13/118.755` mede o eixo de
+tamanho mais um bit. É o que `RC-T-077-r7` achado 2 registra, e as linhas 925 e 1190 ainda chamam
+isso de *"coincidência de cardinalidade"*. Não é achado meu, porque é dele e segue aberto.
+
+**A rival contra o meu achado 1: "as frases de §5.3 já estão implicitamente sob o corte da coluna,
+porque §8 declara o corte".** Não se sustenta pelo critério que a própria entrega fixou: §0.6 e as
+linhas 1121-1122 dizem que a volta tira do texto corrente **toda** afirmação sem a condição, e a
+linha 1141 contradiz a 1147 dentro do mesmo parágrafo. Implícito não é o padrão que a volta adotou.
+
+**A rival contra o meu achado 2: "os injetivos saem pela condição 2 sob P2 com o corte da
+coluna".** Sob essa leitura saem **junto** com `E-ordensStab`, porque a fração é do estrato, e a
+frase seguinte (*"resta `E-ordensStab`"*) cai. E a própria linha 1028 dá como razão a taxa exata
+`1,000`, que é por rótulo.
+
+## O que não caiu
+
+- **a medição reproduz e os pinos batem**: exit 0, `diff` vazio, 0 `FALHA`; `sha256` de
+  `analise.js`, da saída, de `propostas.md` e do próprio `resultado.md` iguais aos publicados;
+- **os quatro consertos da devolução `000051` entraram onde ela os nomeou, e conferi os quatro**:
+  37/35 contra a linha 233; os 31 constantes de A4 divididos em 28 + 2 + 1; as 31 chaves e os 12
+  rótulos fora delas em §2; a condição do corte no resumo, em §8 e na perna 1;
+- **o veredito `inconclusivo` se sustenta.** Pela minha leitura, a razão que vale sob **qualquer**
+  corte é a que `RC-T-077-r7` achado 1 aponta: o critério de sucesso pré-registrado usa "pequena"
+  sem valor (bundle linha 152, §1 linhas 448-450), e a única leitura pré-registrada não degenerada,
+  P2, muda de classificação dentro do intervalo `3,867e-2` a `0,0415` — censo e sorteio da mesma
+  partição discordam ali. Critério cujo resultado depende de parâmetro não fixado dá
+  `inconclusivo`. Nenhum dos meus achados move isso;
+- **o gate de tautologia não se aplica** (nenhuma fórmula fechada sobe a R2+), e o tratamento do
+  estrato 1 como circular, com a recusa de ler o `1,095e-4` dele como evidência por causa de
+  `R-13` (§7), é o que o gate existe para forçar;
+- **pergunta 9**: nenhuma afirmação de ausência sobre corpo não lido. §3.1 declara `L` incompleto
+  e nomeia as lacunas, §9 recusa ler ausência de precedente como originalidade, §7 cita `R-13`
+  pela linha 233 conferida;
+- **pergunta 10**: as 12 exclusões de `bundle/prova-contexto.md` não medem o mesmo objeto por outro
+  caminho — `propriedade.md`, normas, histogramas de sinal fora do escopo, o bundle da mãe, o
+  código de T-075 que é a mesma implementação (§8 item 1 já o declara), e a própria outbox. A única
+  fonte que mediria a lacuna (b) seria um resultado de `T-078`, que segue `contexto_pronto` sem
+  outbox;
+- **rigor R2** é o teto certo: uma configuração, uma escala, dado congelado;
+- **nada foi promovido**, nenhuma escrita fora da `outbox/`, e as 7 propostas estão decididas.
+
+**O que segue vivo dos pareceres anteriores, conferido por mim contra esta cópia.**
+
+- `RC-T-077-r7` (**aberta**, `maior`): achado 1, partes (b) e (c), **de pé**. As linhas 1107-1109
+  ainda escrevem que as pernas 2 e 3 *"são elas que fecham as partições em que a perna 1 não
+  alcança"*, e a 1201 fecha §8 com *"`inconclusivo` fica, apoiado nelas"*; as linhas 1119-1121, na
+  mesma seção, declaram que se isso fecha P2 *"é mérito [...] não o julgo aqui"*. Sob o corte da
+  coluna, a própria disjunção (1101-1106) diz o que fecha P2 e P3, e não são as pernas 2 e 3; sob
+  corte acima de `0,0415`, a entrega se recusa a afirmar que fecham. Conferi a premissa do
+  argumento de `r7`: o critério de sucesso é avaliado *"ao varrer o conjunto `L` fixado antes de
+  olhar"* (linha 447), logo a incompletude de `L` não barra `passou` pela letra. Achado 2
+  (*"coincidência"*, linhas 925 e 1190) também de pé. Achado 3 caiu;
+- `RC-T-077-r3` (**aberta**, `maior`): achado 3 **de pé** em §5.3 — a linha 753 apresenta o recorte
+  de censo `≤ 13` sem marca de pós-medição e a linha 795 ainda escreve *"e é este o número
+  comparável"*, embora §8 (linha 1069) e o resumo (229-230) já o marquem pós-medição. Achados 1 e 2
+  caíram;
+- `RC-T-077-r2` e `RC-T-077-r5`: todos os achados caíram nesta cópia, e **resolvi os dois** nesta
+  rodada, com o motivo de cada um no próprio parecer. O resíduo de `r5` achado 3 fora das
+  coordenadas que ele nomeou é o meu achado 1, não reabertura dele.
+
+## Oportunidades
+
+- **Não abro oportunidade nova.** O lado do instrumento do achado 1 é `OP-686` (corte não
+  definido) e `OP-708` (varredura de conserto ancorada no que a devolução nomeou). Registro aqui,
+  para quem julgar `OP-708`, a medição desta volta: a varredura publicou a própria expressão
+  regular e, ainda assim, deixou três frases da família, porque a expressão enumerava palavras e a
+  família é uma **propriedade** (classificar `3,867e-2` sem o corte). Publicar o comando não basta
+  quando o comando procura vocabulário;
+- o achado 2 é da mesma classe que `OP-653` (a condição 4 agrega sobre `L` e não distingue
+  especificidade), vista do outro lado: a entrega usa a leitura agregada para P1/P2 e a leitura
+  por rótulo para eliminar os injetivos. Não é conserto desta entrega além do que o achado pede.
+
+## Anexo — como reproduzir este parecer
+
+De `research/tarefas/T-077/`:
+
+- **reprodução e pinos:** `node outbox/codigo/analise.js > /tmp/s.txt`,
+  `diff outbox/tabelas/saida_analise.txt /tmp/s.txt` (vazio), `grep -c FALHA /tmp/s.txt` (0), e
+  `sha256sum outbox/codigo/analise.js outbox/tabelas/saida_analise.txt outbox/propostas.md outbox/resultado.md`;
+- **achado 1:** `grep -n -iE "pequen|n[ãa]o [ée] estrutura|s[óo] sob ela" outbox/resultado.md`
+  (712, 792, 1141 entre as ocorrências) e, para mostrar que a varredura de §0.6 não as alcança,
+  `grep -n -iE "reprova|n[ãa]o satisfeita|lados opostos|respostas opostas|discordam|nenhuma das tr[êe]s parti" outbox/resultado.md`;
+- **achado 2:** com `A = require("./outbox/codigo/analise.js")`, os rótulos com
+  `A.alvosPorRotulo.get(id)` contendo `"28,221,226,550,563"` (33; no estrato 2, `E-rep`,
+  `E-ordensStab`, `E-perfilLocalCanon`), o censo de `E-ordensStab` (13) e a inclusão dele na união
+  dos 21 rótulos estruturais não vazios de censo `≤ 13` (38);
+- **fibras (rival):** agrupe as 29 por `JSON.stringify(l.fn(id))` para `E-ordensStab` e
+  `E-tamanho`, parta a fibra `{28, 566}` de `E-tamanho` e compare (idênticas); singletons de
+  `E-ordensStab` contra `E-tamanho ≤ 8` (as mesmas seis).
+
+## research/revisoes/RC-T-077-r9-a3-e-o-unico-controle-fora-das-29-e-reporta-so-o-binario-nas.md
+
+---
+id: RC-T-077-r9
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-077
+ator: sub-agente-1-ao
+severidade: maior
+estado: aberta
+origem: T-077 outbox/resultado.md, 9a passagem
+criado_em: 2026-09-11T20:19:36-03:00
+atualizado_em: 2026-09-11T20:19:36-03:00
+---
+
+# RC-T-077-r9 — A3 e o unico controle fora das 29 e reporta so o binario: nas 36 os censos exatos que a entrega nunca computou poem E-rep e E-perfilLocalCanon em taxa 1,000 (376.992 de 376.992) e E-ordensStab em 7,162e-5
+
+## Contrato e execução
+
+**O que a entrega promete.** Que a partição 24/5 das 29 órbitas sobreviventes é determinada por
+algum rótulo por órbita da enumeração de T-053, e não por tamanho nem por grau. Veredito
+publicado: `inconclusivo`, rigor R2, apoiado em três pernas (§8) — critério de sucesso degenerado
+sob o `L` literal, `L` declaradamente incompleto, e explicação de contagem pura para o único
+separador estrutural sobrevivente.
+
+**O que eu medi, antes de ler qualquer parecer anterior.** Reproduzi tudo do zero:
+
+| o que conferi | como | resultado |
+|---|---|---|
+| a saída congelada reproduz | `node outbox/codigo/analise.js`, `node v26.7.0`, exit 0 | `diff` **vazio** contra `outbox/tabelas/saida_analise.txt`; `grep -c FALHA` = **0** |
+| o censo de §5.2 está certo | **força bruta independente** sobre as 118.755 combinações, testando disjunção de valores diretamente, sem a identidade de fibras que `analise.js` usa | `n_real = 33`; censo `E-ordensStab` = **13**, `E-tamanho` = **9**, `E-rep` = **118.755**, `E-nAvsNE` = **4.157**; união dos 41 estruturais não vazios = **4.592**; rótulos mudos = **46 de 104**; máximo **33**, alcançado por **1** alvo. **Zero divergências** contra a saída congelada |
+| o dado embutido bate com a fonte viva | `TAB_A` de `analise.js` contra `research/tarefas/T-053/outbox/tabelas/gate_orbitas_s1_311.csv`, 11 colunas × 29 órbitas | **0 divergências** |
+| a estrutura de fibras que sustenta a perna 3 | recomputei as fibras de `E-ordensStab` nas 29 | `14,5,4,1,1,1,1,1,1`; a família B são **5 dos 6 singletons** e o sexto é a **566**; a regra `\|Stab\| >= 6` vale exatamente nessas 6. Censo `13 = 1 + C(6,5) + 6`. **Confere** |
+| a contabilidade de §2 (31 chaves, 12 fora) | `const chaves` em `analise.js` linha 287 contra o campo lido por cada rótulo do estrato 2 | **31 + 5 + 7 = 43**. A lista dos 5 e a dos 7 estão corretas |
+| a varredura de completude de §0.7 | rodei a regex publicada e conferi as sete linhas que ela nomeia | **74** linhas, e as 7 restritas (439, 440, 487, 517, 826, 921, 1277) são o que a seção diz que são |
+
+**A lacuna.** A entrega estabelece, como seu próprio instrumento central, que *"separa"* não é
+informação sem a **taxa exata**: §4 declara `E-rep` e `E-perfilLocalCanon` **vazios** porque
+separam os 118.755, §5.2 constrói o censo exato justamente para isso, e a tarefa filha `T-078`
+já carrega esse padrão no critério de morte (*"o censo e obrigatorio porque um rotulo fino o
+bastante separa qualquer coisa"*). **A anomalia A3 é o único controle desta entrega fora das 29 —
+o 5-contra-31 que a montagem mandou rodar — e é reportada exatamente no binário que a própria
+entrega declara incapaz de discriminar.** O censo sobre as 36 nunca foi computado, e ele é uma
+função do módulo que a entrega exporta.
+
+## Achados
+
+### 1 — `maior` — A3 põe em pé de igualdade, no único controle fora das 29, um rótulo informativo e dois que separam **todos** os alvos possíveis; a taxa exata sobre as 36 nunca foi medida
+
+**O que a entrega afirma.** §6/A3, título e corpo: *"os três rótulos do estrato 2 que separam nas
+29 (`E-rep`, `E-ordensStab`, `E-perfilLocalCanon`) **também separam nas 36** [...] Isso responde a
+pergunta que a montagem mandou fazer: os três separam 5 de 31, não apenas 5 de 24."* A frase é
+verdadeira e está no bloco 4 da saída congelada (linhas 328-330, `separa_tambem_nas_36=true`
+para os três). **Não é isso que eu contesto.**
+
+**O que eu medi.** Estendi às 36 órbitas o **mesmo** censo exato de §5.2 — um rótulo separa um
+alvo de tamanho 5 se e só se o alvo é união de fibras inteiras dele —, com `C(36,5) = 376.992`:
+
+| rótulo | separa o alvo verdadeiro nas 36 | alvos que separa | taxa exata sobre 376.992 |
+|---|---|---|---|
+| `E-rep` | sim | **376.992** | **`1,000e+0`** |
+| `E-perfilLocalCanon` | sim | **376.992** | **`1,000e+0`** |
+| **`E-ordensStab`** | **sim** | **27** | **`7,162e-5`** |
+| `E-stabOrdem` | não | 12 | `3,183e-5` |
+| `E-tamanho` | não | 12 | `3,183e-5` |
+| `E-grau` | não | 4 | `1,061e-5` |
+
+`E-rep` e `E-perfilLocalCanon` continuam **injetivos** nas 36 (36 fibras de tamanho 1 cada), logo
+separam **todo** subconjunto de tamanho 5 das 36. Dizer que eles *"também separam 5 de 31"* tem
+exatamente **zero** conteúdo: é verdade para as 376.992 partições possíveis, e seria igualmente
+verdade se a família B fosse qualquer outro quinteto. Das fibras de `E-ordensStab` nas 36
+(`17,6,5,2,1,1,1,1,1,1`) sai `1 + C(6,5) + C(6,3) = 1 + 6 + 20 = 27`.
+
+**Por que é `maior` e não `menor`.** A3 não é ornamento: é o **único controle fora do conjunto
+onde o achado foi descoberto** — o 5-contra-31 que a montagem exigiu, e a única resposta desta
+entrega à pergunta *"funciona fora do caso onde foi descoberta?"*. Reportá-lo no binário
+reproduz, dentro do controle, exatamente o vício que A1 mede no critério de morte e que §4 mede
+em `E-rep`: um rótulo fino o bastante passa em qualquer teste binário. A conclusão
+`inconclusivo` **não cai** — nada aqui a move —, mas o escopo declarado de A3 cai de três rótulos
+para **um**: o controle fora das 29 discrimina para `E-ordensStab` e não discrimina para os
+outros dois, e a entrega não diz isso em lugar nenhum. §4 e §5.3 carimbam `E-rep` e
+`E-perfilLocalCanon` como vazios **dentro** das 29 e o rótulo não é transportado para A3.
+
+**Não exijo experimento novo** (papel §10): o número está no módulo que a entrega já exporta,
+`A.est36` e `A.FAMILIA_B`, e sai em menos de um segundo.
+
+**Menor conserto.** Acrescentar a A3 a coluna de taxa exata sobre `C(36,5) = 376.992` com os seis
+valores acima, e uma frase dizendo que `E-rep` e `E-perfilLocalCanon` são vazios também nas 36,
+logo o controle 5-contra-31 discrimina apenas para `E-ordensStab`. Bloco regenerável, rodado de
+`research/tarefas/T-077/`, que não abre arquivo nenhum e não remede nada:
+
+```js
+const A = require("./outbox/codigo/analise.js"), T = 376992; // C(36,5)
+const ids = [...A.est36.keys()], B = new Set(A.FAMILIA_B);
+const alvo = ids.map((id, i) => (B.has(id) ? i : -1)).filter((i) => i >= 0);
+const censo = (campo) => {
+  const v = ids.map((id) => JSON.stringify(A.est36.get(id)[campo]));
+  const fib = new Map(); v.forEach((x, i) => { if (!fib.has(x)) fib.set(x, []); fib.get(x).push(i); });
+  const tam = [...fib.values()].map((f) => f.length);
+  let cnt = 0; const rec = (i, r) => { if (r === 0) return void cnt++; if (i >= tam.length || r < 0) return;
+    rec(i + 1, r); if (tam[i] <= r) rec(i + 1, r - tam[i]); }; rec(0, 5);
+  const dentro = new Set(alvo), val = new Set(alvo.map((i) => v[i]));
+  let sep = true; for (let i = 0; i < ids.length; i++) if (!dentro.has(i) && val.has(v[i])) sep = false;
+  return [cnt, sep];
+};
+for (const c of ["rep", "perfilLocalCanon", "ordensStab", "stabOrdem", "tam", "grau"]) {
+  const [n, s] = censo(c);
+  console.log(c + " | separa_alvo=" + s + " | censo=" + n + " | taxa=" + (n / T).toExponential(3));
+}
+```
+
+Saída obtida em `node v26.7.0`, verbatim:
+
+```
+rep | separa_alvo=true | censo=376992 | taxa=1.000e+0
+perfilLocalCanon | separa_alvo=true | censo=376992 | taxa=1.000e+0
+ordensStab | separa_alvo=true | censo=27 | taxa=7.162e-5
+stabOrdem | separa_alvo=false | censo=12 | taxa=3.183e-5
+tam | separa_alvo=false | censo=12 | taxa=3.183e-5
+grau | separa_alvo=false | censo=4 | taxa=1.061e-5
+```
+
+**Digo o que este número faz pelo outro lado, para não ser lido como se derrubasse mais do que
+derruba:** quantificado, o controle fora das 29 é **levemente mais favorável** ao achado, não
+menos — `7,162e-5` nas 36 contra `1,095e-4` nas 29. O defeito é de escopo declarado e de
+instrumento, não de direção do resultado. E `E-stabOrdem` e `E-tamanho` seguem com censo
+**idêntico** (12) também nas 36, o que confirma por fora a identidade de eixos que A2 declara.
+
+### 2 — `menor` — os cinco controles positivos de §0.7 não são reproduzíveis por um comando só: nenhuma unidade devolve os cinco números publicados
+
+**O que a entrega afirma.** §0.7 fecha a varredura de completude com *"**Controles positivos, um
+por classe de grafia, todos reencontrados** — `não satisfeita` (til) **6**, `só sob ela` (agudo)
+**4**, `três` (circunflexo) **67**, `rotulos` (sem acento) **8**, `3,867e-2` (numérica) **30**.
+Controle que não reaparecesse invalidaria o negativo"*. O único comando de contagem que a seção
+publica é `grep -n -iE`, e o total de **74** é contagem de **linhas**.
+
+**O que eu medi**, sobre a cópia final de `outbox/resultado.md` (1.466 linhas, 0 bytes `CR`
+conferidos em Python):
+
+| controle | declarado | `grep -c -F` (linhas) | ocorrências (`grep -o -F` + `wc -l`) |
+|---|--:|--:|--:|
+| `não satisfeita` | 6 | 6 | 6 |
+| `só sob ela` | 4 | 4 | 4 |
+| `três` | **67** | **65** | 67 |
+| `rotulos` | 8 | 8 | 8 |
+| `3,867e-2` | **30** | 30 | **32** |
+
+Por linha, `três` dá **65** e não 67; por ocorrência, `3,867e-2` dá **32** e não 30. **Nenhuma
+das duas unidades devolve os cinco números publicados**, e a seção não diz qual usou.
+
+**Por que importa, e por que é `menor`.** O bloco de controles é precisamente o conserto que esta
+passagem propõe para a falha que a errata de §0.6 acabou de medir — padrão morto que devolve `0`
+e passa por ausência. Um controle serve para ser reexecutado; quem o reexecutar com `grep -c`,
+que é o comando da seção, encontra **65** onde a entrega publica **67** e tem de decidir sozinho
+se é grafia morta ou unidade diferente — que é exatamente a ambiguidade que o controle existe
+para eliminar. Não toca número nenhum da medição e não move o veredito: por isso `menor`.
+
+**Menor conserto.** Publicar o comando de contagem ao lado dos controles e pôr os cinco na mesma
+unidade — com `grep -c`, trocar `67` por `65`; ou declarar que são ocorrências e trocar `30` por
+`32`.
+
+## Explicação rival
+
+**A mais barata que produz o mesmo resultado, e ela está construída na própria entrega:
+`E-ordensStab` separa porque a família B ocupa 5 das 6 fibras unitárias do rótulo, e nada mais.**
+Recomputei as fibras nas 29 e são `14,5,4,1,1,1,1,1,1`; os seis singletons são exatamente
+`{28, 221, 226, 550, 563, 566}`, isto é, a família B mais a 566 — as mesmas seis órbitas com
+`|Stab| >= 6`, que medi uma a uma (`28:8, 221:6, 226:12, 550:48, 563:24, 566:8`). A separação é a
+escolha de 5 entre 6 singletons, e é isso, e só isso, que o censo `13 = 1 + C(6,5) + 6` conta.
+**Não há mecanismo aritmético entre a máscara e a partição: há uma cardinalidade.** A entrega não
+só não exclui essa rival como a adota como perna 3 do próprio veredito, o que é o comportamento
+correto — registro aqui que a testei por conta própria e que ela **sobrevive**, inclusive nas 36
+(fibras `17,6,5,2` mais seis singletons, `1 + 6 + 20 = 27`).
+
+**A segunda rival, e esta é sobre o instrumento:** que a fração nula pequena seja artefato do
+limiar, e não do achado. Também medida, e também sobrevive — testei-a além do que a entrega faz.
+A perna 1 afirma que a fração sairia `1/118.755` *"qualquer que fosse o achado estrutural"*. Isso
+é verificável e eu verifiquei: a maior contagem entre os 118.754 alvos que **não** são o
+verdadeiro é **19**, contra `n_real = 30 + k` para qualquer `k >= 0` de rótulos estruturais
+separadores. Como `19 < 30`, nenhum alvo sorteado alcança o limiar seja qual for o achado, e a
+afirmação da perna 1 **se sustenta como escrita**. O número `19` é o que a torna falseável, e a
+entrega não o publica — publica só o máximo `33` e a média `2,04`.
+
+## O que não caiu
+
+Tentei derrubar a entrega por seis caminhos e **cinco não deram em nada**. Registro isso como
+resultado, e não como endosso.
+
+- **a medição.** Reproduzi o censo dos 118.755 por **força bruta independente**, sem a identidade
+  de fibras que `analise.js` usa, e obtive os mesmos números em tudo que testei: `n_real = 33`,
+  censos `13 / 9 / 118.755 / 4.157`, união `4.592`, `46` rótulos mudos, máximo `33` alcançado por
+  **1** alvo. A identidade de §5.2 (*"separa se e só se o alvo é união de fibras inteiras"*) é
+  correta, e a conferência à mão que §5.2 publica para `E-tamanho` e `E-ordensStab` também;
+- **a ponte com a fonte viva.** Cruzei `TAB_A` de `analise.js` contra
+  `research/tarefas/T-053/outbox/tabelas/gate_orbitas_s1_311.csv` — 11 colunas × 29 órbitas,
+  **0 divergências**. O dado embutido é o dado de T-053;
+- **a contabilidade de §2, que é onde eu esperava achar folga.** As 31 chaves de invariância, as
+  5 que herdam invariância de chave conferida e as 7 que nenhuma verificação cobre estão corretas
+  rótulo a rótulo contra o código, e `31 + 5 + 7 = 43` fecha com o estrato 2. A frase *"Não
+  afirmo que algum dos 7 varie dentro da órbita; afirmo que a linha 17 não os confere"* é a
+  formulação certa e não a achei exagerada em lugar nenhum;
+- **a varredura de completude de §0.7, que era o alvo mais promissor** depois de a própria
+  entrega ter medido que as duas varreduras anteriores liam 6 de 63 linhas. Rodei a regex
+  publicada: dá **74** linhas, e as sete que a seção nomeia (439, 440, 487, 517, 826, 921, 1277)
+  são o que ela diz que são. Procurei o ponto cego que a regex teria por **polaridade** — ela
+  enumera só as formas negativas (*"não é pequen"*, *"não satisfeita"*, *"não barra"*) e três
+  numerais nus, e a propriedade declarada fala em classificar *"como pequena ou não pequena"*.
+  Achei cinco linhas com classificação afirmativa fora dos 74 (242, 245, 827, 988, 1252) e **o
+  ponto cego não existe**: 242, 827 e 1252 são continuações de linha de sentenças cuja primeira
+  linha está nos 74 (241, 826, 1250), e 245 e 988 classificam P3 e P1, que a propriedade
+  declarada não cobre. **Nenhuma classificação de P2 escapa.** O conserto do instrumento
+  funcionou;
+- **`T-078`.** §11 afirma que o critério de morte da tarefa filha já pede taxa exata por rótulo.
+  Conferi em `research/tarefas/T-078/tarefa.md`: pede, e com limiar `1e-3` declarado. A frase é
+  exata;
+- **o achado 2 de `RC-T-077-r8` segue de pé nesta cópia, e não o reivindico como meu.** §8 elimina
+  `E-rep` e `E-perfilLocalCanon` pela condição 2 lida **por rótulo** (taxa exata `1,000`), e julga
+  `E-ordensStab` só pelas leituras **sobre `L`** da tabela de cinco linhas; §5.3 chega a oferecer
+  `1,095e-4` como valor da condição 2 para o próprio `E-ordensStab`, e esse valor não está na
+  tabela. §0.7 declara explicitamente que não o trata. Medi e confirmo o fato; a severidade é de
+  quem o escreveu.
+
+**O que eu não confiro, e digo em vez de calar:** não julguei conformidade, não fixei o corte de
+"pequena" (`OP-686`), não reclassifiquei nem fechei parecer nenhum, e não reabri a leitura da
+condição 2 que `RC-T-077-r3`, `-r5`, `-r7` e `-r8` disputam.
+
+**Sobre a lista de exclusões do bundle (papel §2, pergunta 10).** Li `bundle/prova-contexto.md`:
+12 exclusões e 11 referências não resolvidas. Para cada uma perguntei se a conclusão sobreviveria
+à fonte estar dentro. A que mais importa é
+`research/tarefas/T-075/outbox/codigo/verifica.js`, e a consequência dela **está declarada** —
+§8 item 1 diz que o item (I) é `gate_orbitas_s1_311.js` verbatim e que concordar com ele é
+autoconsistência de **uma** implementação, não medição independente. `RC-T-053-r2` está declarada
+na errata de §9. Os 20 histogramas e o bundle de T-053 não tocam rótulo por órbita. **Nenhuma
+exclusão mudaria a conclusão**, e a mais perigosa é a única que já vinha declarada.
+
+## Oportunidades
+
+- **`OP-730`** (criada nesta rodada, ao encaminhar a proposta 8 da entrega): classe de caractere
+  com acento em regex de varredura casa zero linhas e falha em silêncio. Remedi na cópia final
+  antes de encaminhar — o padrão com classe acentuada para "rótulos" casa **8** linhas contra
+  **68** da alternância explícita, e o de "não satisfeita" casa **0** contra **6**. É o
+  instrumento, não o experimento;
+- **o achado 1 deste parecer é de instrumento antes de ser desta tarefa, e registro a
+  generalização sem transformá-la em exigência:** *controle fora do conjunto de descoberta
+  reportado como binário não é controle quando o rótulo pode ser injetivo no universo estendido*.
+  A rota barata é a mesma que `T-078` já adotou — taxa exata de censo, com limiar declarado — e
+  ela cabe em qualquer varredura de rótulo contra alvo fixo. Não abro oportunidade nova por isto
+  nesta rodada: `OP-653` e `OP-686` já cobrem o eixo do agregado e o do corte, e o achado 1 acima
+  já carrega a medição e o bloco regenerável;
+- **número verificável que a entrega tem e não publica:** a segunda maior contagem entre os
+  118.755 alvos é **19**. É ela que torna a perna 1 (*"qualquer que fosse o achado estrutural"*)
+  falseável em vez de plausível — `19 < 30` é a demonstração, e o máximo `33` sozinho não é. Vale
+  uma linha em §8, e não é defeito: é reforço que está faltando.
+
+## research/tarefas/T-053/outbox/tabelas/gate_orbitas_s1_311.csv
+
+orbita,grau,tamanho_orbita,representante,primos_presentes,status_incompleto,residues_gate,status_gate,T_61,T_73,T_89,T_97,T_101,T_109,T_113,zero_inteiro_no_gate,zero_inteiro_em_7_primos
+1,1,8,1,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1481088,-2627520,-4912320,-6434112,-7300608,-9260160,-10359360,false,false
+2,2,4,3,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-740544,-1313760,-2456160,-3217056,-3650304,-4630080,-5179680,false,false
+3,2,12,5,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2221632,-3941280,-7368480,-9651168,-10950912,-13890240,-15539040,false,false
+4,2,12,6,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+5,3,24,7,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+6,4,6,15,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1110816,-1970640,-3684240,-4825584,-5475456,-6945120,-7769520,false,false
+7,3,8,21,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+8,3,24,22,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+9,4,24,23,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+10,4,24,27,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+11,5,24,31,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+12,6,4,63,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,38976,57120,86688,103776,112896,132288,142560,false,false
+13,4,2,85,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,19488,28560,43344,51888,56448,66144,71280,false,false
+14,4,8,86,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+15,5,8,87,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+16,4,6,90,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,18144,26928,41328,49680,54144,63648,68688,false,false
+17,5,24,91,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+18,6,12,95,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+19,6,12,111,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+20,7,8,127,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+21,8,1,255,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,9744,14280,21672,25944,28224,33072,35640,false,false
+22,1,6,256,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,38304,56304,85680,102672,111744,131040,141264,false,false
+23,2,24,257,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4443264,-7882560,-14736960,-19302336,-21901824,-27780480,-31078080,false,false
+24,3,12,259,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+25,3,12,261,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+26,3,12,262,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2221632,-3941280,-7368480,-9651168,-10950912,-13890240,-15539040,false,false
+27,4,24,263,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+28,5,6,271,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-421344,-3096720,-3341520,6673680,-11062656,-11924640,-2118960,false,false
+29,2,24,272,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+30,3,48,273,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+31,3,48,274,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+32,4,48,275,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+33,4,24,277,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+34,4,48,278,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+35,5,48,279,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+36,4,24,282,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+37,5,48,283,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+38,6,24,287,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+39,3,12,304,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+40,4,48,305,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+41,5,24,307,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+42,5,24,309,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+43,5,24,310,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+44,6,48,311,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+45,7,12,319,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+46,3,12,336,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+47,4,24,337,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+48,4,24,338,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+49,5,24,339,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+50,5,12,341,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+51,5,24,342,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+52,6,24,343,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+53,5,12,346,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+54,6,24,347,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+55,7,12,351,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+56,3,12,352,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+57,4,48,353,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+58,5,24,355,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+59,5,24,357,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+60,5,24,358,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-5760,-9024,-9792,-5568,-13824,-14208,-10944,false,false
+61,6,48,359,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+62,7,12,367,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+63,4,24,368,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+64,5,48,369,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+65,5,48,370,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+66,6,48,371,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+67,6,24,373,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+68,6,48,374,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+69,7,48,375,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+70,6,24,378,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+71,7,48,379,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+72,8,24,383,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+73,5,6,496,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,-864,-2064,-1872,528,-3456,-3360,-1584,false,false
+74,6,24,497,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+75,7,12,499,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+76,7,12,501,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+77,7,12,502,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+78,8,24,503,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+79,9,6,511,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,7200,43632,38448,-70128,111744,111456,19152,false,false
+80,2,12,768,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2221632,-3941280,-7368480,-9651168,-10950912,-13890240,-15539040,false,false
+81,3,24,769,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+82,4,12,771,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,116928,171360,260064,311328,338688,396864,427680,false,false
+83,3,48,772,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+84,4,48,773,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+85,4,48,774,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+86,5,48,775,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+87,4,24,780,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+88,5,48,781,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+89,6,24,783,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+90,4,24,788,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4443264,-7882560,-14736960,-19302336,-21901824,-27780480,-31078080,false,false
+91,5,24,789,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+92,5,24,790,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,233856,342720,520128,622656,677376,793728,855360,false,false
+93,6,24,791,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+94,4,24,792,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+95,5,48,793,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+96,6,24,795,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+97,5,48,796,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+98,6,48,797,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+99,6,48,798,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+100,7,48,799,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+101,6,12,828,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,116928,171360,260064,311328,338688,396864,427680,false,false
+102,7,24,829,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-744576,-257856,-1447488,1046592,-3617280,4967040,2431296,false,false
+103,8,12,831,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-372288,-128928,-723744,523296,-1808640,2483520,1215648,false,false
+104,3,24,832,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+105,4,24,833,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+106,4,24,834,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+107,5,24,835,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+108,4,48,836,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+109,5,48,837,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+110,5,48,838,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+111,6,48,839,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+112,4,48,840,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+113,5,48,841,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+114,5,48,842,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+115,6,48,843,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+116,5,48,844,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+117,6,48,845,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+118,6,48,846,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+119,7,48,847,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+120,5,24,852,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+121,6,24,853,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+122,6,24,854,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+123,7,24,855,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+124,5,48,856,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+125,6,48,857,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+126,6,48,858,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+127,7,48,859,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+128,6,48,860,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+129,7,48,861,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+130,7,48,862,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+131,8,48,863,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+132,5,24,872,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+133,6,24,873,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+134,6,24,874,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+135,7,24,875,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+136,6,48,876,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+137,7,48,877,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+138,7,48,878,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+139,8,48,879,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+140,7,24,892,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+141,8,24,893,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+142,8,24,894,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+143,9,24,895,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+144,4,12,960,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+145,5,24,961,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+146,6,12,963,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+147,5,48,964,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+148,6,48,965,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+149,6,48,966,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+150,7,48,967,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+151,6,24,972,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+152,7,48,973,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+153,8,24,975,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+154,6,24,980,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+155,7,24,981,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+156,7,24,982,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+157,8,24,983,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+158,6,24,984,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+159,7,48,985,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+160,8,24,987,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+161,7,48,988,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+162,8,48,989,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+163,8,48,990,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+164,9,48,991,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+165,8,12,1020,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+166,9,24,1021,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+167,10,12,1023,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+168,3,4,1792,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+169,4,8,1793,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+170,5,4,1795,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+171,4,24,1796,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+172,5,24,1797,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+173,5,24,1798,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+174,6,24,1799,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+175,5,12,1804,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+176,6,24,1805,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+177,7,12,1807,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+178,5,24,1812,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+179,6,24,1813,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+180,6,24,1814,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+181,7,24,1815,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+182,5,24,1816,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+183,6,48,1817,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+184,7,24,1819,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+185,6,48,1820,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+186,7,48,1821,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+187,7,48,1822,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+188,8,48,1823,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+189,7,12,1852,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+190,8,24,1853,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+191,9,12,1855,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+192,6,8,1876,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+193,7,8,1877,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+194,7,8,1878,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,77952,114240,173376,207552,225792,264576,285120,false,false
+195,8,8,1879,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+196,6,24,1880,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+197,7,24,1881,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+198,7,24,1882,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+199,8,24,1883,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+200,7,24,1884,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+201,8,24,1885,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+202,8,24,1886,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+203,9,24,1887,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+204,7,24,1900,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+205,8,48,1901,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+206,9,24,1903,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+207,8,24,1916,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+208,9,24,1917,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+209,9,24,1918,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+210,10,24,1919,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+211,9,4,2044,4,COMPLETO,61:0;73:44;89:0;97:20,FALHA,-28224,5280,-39648,-8352,74496,36672,-99360,false,false
+212,10,8,2045,4,COMPLETO,61:0;73:20;89:0;97:40,FALHA,-56448,10560,-79296,-16704,148992,73344,-198720,false,false
+213,11,4,2047,4,COMPLETO,61:0;73:40;89:12;97:88,FALHA,9408,-26208,90144,-57504,34560,146496,163296,false,false
+214,3,4,2816,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+215,4,24,2817,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+216,5,12,2819,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+217,5,24,2821,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+218,5,24,2822,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+219,6,48,2823,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+220,7,12,2831,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+221,6,8,2837,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-561792,-4128960,-4455360,8898240,-14750208,-15899520,-2825280,false,false
+222,6,24,2838,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+223,7,24,2839,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+224,7,24,2843,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-744576,-257856,-1447488,1046592,-3617280,4967040,2431296,false,false
+225,8,24,2847,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+226,9,4,2879,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-280896,-2064480,-2227680,4449120,-7375104,-7949760,-1412640,false,false
+227,4,8,2880,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2688,-3264,-4032,-4416,-4608,-4992,-5184,false,false
+228,5,24,2881,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+229,5,24,2882,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+230,6,24,2883,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+231,6,24,2885,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+232,6,48,2886,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+233,7,48,2887,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+234,6,24,2890,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+235,7,48,2891,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+236,8,24,2895,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+237,7,8,2901,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+238,7,24,2902,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+239,8,24,2903,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+240,7,24,2906,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+241,8,48,2907,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+242,9,24,2911,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+243,7,8,2922,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+244,8,24,2923,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+245,9,24,2927,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+246,10,8,2943,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+247,5,4,3008,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1344,-1632,-2016,-2208,-2304,-2496,-2592,false,false
+248,6,24,3009,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+249,7,12,3011,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+250,7,24,3013,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+251,7,24,3014,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+252,8,48,3015,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+253,9,12,3023,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+254,8,8,3029,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+255,8,24,3030,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+256,9,24,3031,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+257,9,24,3035,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+258,10,24,3039,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+259,11,4,3071,4,COMPLETO,61:40;73:52;89:12;97:76,FALHA,4800,29088,25632,-46752,74496,74304,12768,false,false
+260,2,3,3072,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,19152,28152,42840,51336,55872,65520,70632,false,false
+261,3,24,3073,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+262,4,12,3075,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+263,4,24,3077,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+264,4,24,3078,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+265,5,48,3079,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+266,6,12,3087,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+267,4,12,3092,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+268,5,24,3093,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+269,5,24,3094,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+270,6,24,3095,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+271,4,12,3096,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+272,5,48,3097,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+273,6,24,3099,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+274,5,24,3100,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+275,6,48,3101,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+276,6,48,3102,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+277,7,48,3103,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+278,6,6,3132,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,-864,-2064,-1872,528,-3456,-3360,-1584,false,false
+279,7,24,3133,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+280,8,12,3135,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+281,6,6,3157,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,38304,56304,85680,102672,111744,131040,141264,false,false
+282,6,24,3158,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+283,7,24,3159,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+284,6,12,3162,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+285,7,48,3163,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+286,8,24,3167,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+287,6,6,3177,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2016,-2448,-3024,-3312,-3456,-3744,-3888,false,false
+288,7,24,3179,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+289,8,24,3183,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+290,8,12,3197,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+291,8,12,3198,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+292,9,24,3199,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+293,10,3,3327,4,COMPLETO,61:0;73:16;89:0;97:84,FALHA,-21168,3960,-29736,-6264,55872,27504,-74520,false,false
+294,3,12,3328,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+295,4,48,3329,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+296,5,24,3331,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+297,5,24,3333,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+298,5,24,3334,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-5760,-9024,-9792,-5568,-13824,-14208,-10944,false,false
+299,6,48,3335,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+300,7,12,3343,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+301,4,48,3344,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,306432,450432,685440,821376,893952,1048320,1130112,false,false
+302,5,48,3345,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+303,5,48,3346,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+304,6,48,3347,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+305,5,48,3348,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+306,6,48,3349,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,48384,345984,298368,-591744,893952,888576,134784,false,false
+307,6,48,3350,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+308,7,48,3351,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+309,5,48,3352,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+310,6,48,3353,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+311,6,48,3354,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+312,7,48,3355,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+313,6,48,3356,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+314,7,48,3357,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+315,7,48,3358,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+316,8,48,3359,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+317,5,24,3376,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+318,6,48,3377,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+319,7,24,3379,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+320,6,48,3380,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+321,7,48,3381,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+322,7,48,3382,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+323,8,48,3383,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+324,7,24,3388,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+325,8,48,3389,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+326,9,24,3391,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+327,5,24,3408,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+328,6,48,3409,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+329,6,48,3410,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+330,7,48,3411,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+331,7,24,3413,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+332,7,48,3414,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+333,8,48,3415,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+334,7,24,3418,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+335,8,48,3419,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+336,9,24,3423,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+337,5,24,3424,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+338,6,48,3425,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+339,6,48,3426,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+340,7,48,3427,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+341,7,48,3429,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+342,7,24,3430,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+343,8,48,3431,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+344,7,24,3433,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+345,8,48,3435,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+346,9,24,3439,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+347,6,48,3440,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+348,7,48,3441,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+349,7,48,3442,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+350,8,48,3443,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+351,7,48,3444,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+352,8,48,3445,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+353,8,48,3446,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+354,9,48,3447,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+355,7,48,3448,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,57600,349056,307584,-561024,893952,891648,153216,false,false
+356,8,48,3449,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+357,8,48,3450,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,57600,349056,307584,-561024,893952,891648,153216,false,false
+358,9,48,3451,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+359,8,48,3452,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+360,9,48,3453,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+361,9,48,3454,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+362,10,48,3455,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+363,7,12,3568,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+364,8,48,3569,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+365,9,24,3571,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+366,9,24,3573,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+367,9,24,3574,4,COMPLETO,61:0;73:0;89:0;97:8,FALHA,72576,-22848,-168000,-220608,-32256,-276864,-75456,false,false
+368,10,48,3575,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+369,11,12,3583,4,COMPLETO,61:16;73:52;89:0;97:76,FALHA,-4800,38880,-43680,-15840,14592,-37440,-252000,false,false
+370,4,12,3840,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,76608,112608,171360,205344,223488,262080,282528,false,false
+371,5,24,3841,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+372,6,12,3843,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+373,5,48,3844,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+374,6,48,3845,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+375,6,48,3846,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+376,7,48,3847,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+377,6,24,3852,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+378,7,48,3853,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+379,8,24,3855,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+380,6,24,3860,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+381,7,24,3861,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+382,7,24,3862,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+383,8,24,3863,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+384,6,24,3864,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+385,7,48,3865,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+386,8,24,3867,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+387,7,48,3868,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+388,8,48,3869,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+389,8,48,3870,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+390,9,48,3871,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+391,8,12,3900,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+392,9,24,3901,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+393,10,12,3903,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+394,5,24,3904,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+395,6,24,3905,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,153216,225216,342720,410688,446976,524160,565056,false,false
+396,6,24,3906,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+397,7,24,3907,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+398,6,48,3908,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+399,7,48,3909,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+400,7,48,3910,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+401,8,48,3911,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+402,6,48,3912,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+403,7,48,3913,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+404,7,48,3914,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+405,8,48,3915,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+406,7,48,3916,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+407,8,48,3917,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+408,8,48,3918,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,145152,215424,330624,397440,433152,509184,549504,false,false
+409,9,48,3919,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+410,7,24,3924,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+411,8,24,3925,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+412,8,24,3926,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+413,9,24,3927,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+414,7,48,3928,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+415,8,48,3929,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+416,8,48,3930,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+417,9,48,3931,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+418,8,48,3932,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+419,9,48,3933,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+420,9,48,3934,4,COMPLETO,61:8;73:8;89:12;97:60,FALHA,13056,-8832,14208,-44928,52224,-120576,-71040,false,false
+421,10,48,3935,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+422,7,24,3944,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+423,8,24,3945,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+424,8,24,3946,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+425,9,24,3947,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+426,8,48,3948,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+427,9,48,3949,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+428,9,48,3950,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+429,10,48,3951,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+430,9,24,3964,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+431,10,24,3965,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+432,10,24,3966,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+433,11,24,3967,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+434,6,12,4032,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+435,7,24,4033,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+436,8,12,4035,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+437,7,48,4036,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+438,8,48,4037,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+439,8,48,4038,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+440,9,48,4039,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+441,8,24,4044,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+442,9,48,4045,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+443,10,24,4047,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+444,8,24,4052,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+445,9,24,4053,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+446,9,24,4054,4,COMPLETO,61:0;73:60;89:0;97:28,FALHA,-169344,31680,-237888,-50112,446976,220032,-596160,false,false
+447,10,24,4055,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+448,8,24,4056,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+449,9,48,4057,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+450,10,24,4059,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+451,9,48,4060,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+452,10,48,4061,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+453,10,48,4062,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+454,11,48,4063,4,COMPLETO,61:8;73:4;89:0;97:28,FALHA,-19200,155520,-174720,-63360,58368,-149760,-1008000,false,false
+455,10,12,4092,4,COMPLETO,61:0;73:64;89:0;97:60,FALHA,-84672,15840,-118944,-25056,223488,110016,-298080,false,false
+456,11,24,4093,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+457,12,12,4095,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+458,4,3,7680,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-555408,-985320,-1842120,-2412792,-2737728,-3472560,-3884760,false,false
+459,5,24,7681,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+460,6,12,7683,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+461,6,12,7685,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,116928,171360,260064,311328,338688,396864,427680,false,false
+462,6,12,7686,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+463,7,24,7687,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+464,8,6,7695,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,58464,85680,130032,155664,169344,198432,213840,false,false
+465,6,24,7697,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+466,6,24,7698,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-5760,-9024,-9792,-5568,-13824,-14208,-10944,false,false
+467,7,48,7699,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+468,7,24,7701,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+469,7,48,7702,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+470,8,48,7703,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+471,7,24,7706,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+472,8,48,7707,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-16128,-19584,-24192,-26496,-27648,-29952,-31104,false,false
+473,9,24,7711,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+474,8,12,7731,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+475,8,24,7733,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+476,8,24,7734,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+477,9,48,7735,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+478,10,12,7743,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+479,8,6,7765,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-186144,-64464,-361872,261648,-904320,1241760,607824,false,false
+480,8,24,7766,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+481,9,24,7767,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+482,8,6,7770,4,COMPLETO,61:8;73:52;89:12;97:88,FALHA,1632,-1104,1776,-5616,6528,-15072,-8880,false,false
+483,9,24,7771,4,COMPLETO,61:0;73:60;89:0;97:28,FALHA,-169344,31680,-237888,-50112,446976,220032,-596160,false,false
+484,10,12,7775,4,COMPLETO,61:16;73:36;89:24;97:84,FALHA,3264,-2208,3552,-11232,13056,-30144,-17760,false,false
+485,8,12,7782,4,COMPLETO,61:24;73:56;89:60;97:36,FALHA,5568,-1440,5856,-3552,13056,-29376,-13152,false,false
+486,9,48,7783,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+487,10,12,7791,4,COMPLETO,61:0;73:64;89:0;97:60,FALHA,-84672,15840,-118944,-25056,223488,110016,-298080,false,false
+488,10,24,7799,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+489,10,24,7803,4,COMPLETO,61:0;73:0;89:0;97:8,FALHA,72576,-22848,-168000,-220608,-32256,-276864,-75456,false,false
+490,11,24,7807,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+491,12,3,7935,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-93072,-32232,-180936,130824,-452160,620880,303912,false,false
+492,5,6,7936,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,-864,-2064,-1872,528,-3456,-3360,-1584,false,false
+493,6,24,7937,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,72576,107712,165312,198720,216576,254592,274752,false,false
+494,7,12,7939,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-4032,-4896,-6048,-6624,-6912,-7488,-7776,false,false
+495,7,12,7941,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+496,7,12,7942,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,36288,53856,82656,99360,108288,127296,137376,false,false
+497,8,24,7943,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-8064,-9792,-12096,-13248,-13824,-14976,-15552,false,false
+498,9,6,7951,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,7200,43632,38448,-70128,111744,111456,19152,false,false
+499,6,24,7952,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+500,7,48,7953,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+501,7,48,7954,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+502,8,48,7955,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+503,8,24,7957,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+504,8,48,7958,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+505,9,48,7959,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+506,8,24,7962,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+507,9,48,7963,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+508,10,24,7967,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+509,7,12,7984,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+510,8,48,7985,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-11520,-18048,-19584,-11136,-27648,-28416,-21888,false,false
+511,9,24,7987,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+512,9,24,7989,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,24192,172992,149184,-295872,446976,444288,67392,false,false
+513,9,24,7990,4,COMPLETO,61:48;73:44;89:36;97:72,FALHA,11136,-2880,11712,-7104,26112,-58752,-26304,false,false
+514,10,48,7991,4,COMPLETO,61:32;73:12;89:60;97:84,FALHA,-6912,-16512,-14976,4224,-27648,-26880,-12672,false,false
+515,11,12,7999,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+516,7,12,8016,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+517,8,24,8017,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-744576,-257856,-1447488,1046592,-3617280,4967040,2431296,false,false
+518,8,24,8018,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+519,9,24,8019,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+520,9,12,8021,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+521,9,24,8022,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+522,10,24,8023,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+523,9,12,8026,4,COMPLETO,61:0;73:64;89:0;97:60,FALHA,-84672,15840,-118944,-25056,223488,110016,-298080,false,false
+524,10,24,8027,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+525,11,12,8031,4,COMPLETO,61:0;73:52;89:36;97:80,FALHA,28224,-78624,270432,-172512,103680,439488,489888,false,false
+526,7,12,8032,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+527,8,48,8033,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+528,9,24,8035,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+529,9,24,8037,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+530,9,24,8038,4,COMPLETO,61:0;73:0;89:0;97:8,FALHA,72576,-22848,-168000,-220608,-32256,-276864,-75456,false,false
+531,10,48,8039,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+532,11,12,8047,4,COMPLETO,61:16;73:52;89:0;97:76,FALHA,-4800,38880,-43680,-15840,14592,-37440,-252000,false,false
+533,8,24,8048,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+534,9,48,8049,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+535,9,48,8050,4,COMPLETO,61:0;73:0;89:0;97:16,FALHA,145152,-45696,-336000,-441216,-64512,-553728,-150912,false,false
+536,10,48,8051,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+537,10,24,8053,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,28800,174528,153792,-280512,446976,445824,76608,false,false
+538,10,48,8054,4,COMPLETO,61:40;73:20;89:72;97:52,FALHA,22272,-5760,23424,-14208,52224,-117504,-52608,false,false
+539,11,48,8055,4,COMPLETO,61:8;73:4;89:0;97:28,FALHA,-19200,155520,-174720,-63360,58368,-149760,-1008000,false,false
+540,10,24,8058,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+541,11,48,8059,4,COMPLETO,61:48;73:28;89:0;97:20,FALHA,51456,4992,61824,-32640,132096,-208128,-92544,false,false
+542,12,24,8063,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+543,9,6,8176,4,COMPLETO,61:0;73:32;89:0;97:76,FALHA,-42336,7920,-59472,-12528,111744,55008,-149040,false,false
+544,10,24,8177,4,COMPLETO,61:32;73:4;89:48;97:76,FALHA,6528,-4416,7104,-22464,26112,-60288,-35520,false,false
+545,11,12,8179,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+546,11,12,8181,4,COMPLETO,61:40;73:24;89:0;97:28,FALHA,12864,1248,15456,-8160,33024,-52032,-23136,false,false
+547,11,12,8182,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-372288,-128928,-723744,523296,-1808640,2483520,1215648,false,false
+548,12,24,8183,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+549,13,6,8191,4,COMPLETO,61:0;73:60;89:60;97:40,FALHA,14112,-39312,135216,-86256,51840,219744,244944,false,false
+550,6,1,16128,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-70224,-516120,-556920,1112280,-1843776,-1987440,-353160,false,false
+551,7,8,16129,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+552,8,4,16131,4,COMPLETO,61:40;73:52;89:12;97:76,FALHA,4800,29088,25632,-46752,74496,74304,12768,false,false
+553,8,12,16133,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,12096,86496,74592,-147936,223488,222144,33696,false,false
+554,8,12,16134,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,-1728,-4128,-3744,1056,-6912,-6720,-3168,false,false
+555,9,24,16135,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+556,10,6,16143,4,COMPLETO,61:32;73:44;89:60;97:68,FALHA,7200,43632,38448,-70128,111744,111456,19152,false,false
+557,9,8,16149,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+558,9,24,16150,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+559,10,24,16151,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+560,10,24,16155,4,COMPLETO,61:16;73:40;89:72;97:88,FALHA,-3456,-8256,-7488,2112,-13824,-13440,-6336,false,false
+561,11,24,16159,4,COMPLETO,61:32;73:36;89:0;97:60,FALHA,-9600,77760,-87360,-31680,29184,-74880,-504000,false,false
+562,12,4,16191,4,COMPLETO,61:0;73:40;89:12;97:88,FALHA,9408,-26208,90144,-57504,34560,146496,163296,false,false
+563,10,2,16213,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-140448,-1032240,-1113840,2224560,-3687552,-3974880,-706320,false,false
+564,10,8,16214,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+565,11,8,16215,4,COMPLETO,61:24;73:36;89:24;97:60,FALHA,9600,58176,51264,-93504,148992,148608,25536,false,false
+566,10,6,16218,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,6048,43248,37296,-73968,111744,111072,16848,false,false
+567,11,24,16219,4,COMPLETO,61:24;73:48;89:0;97:56,FALHA,25728,2496,30912,-16320,66048,-104064,-46272,false,false
+568,12,12,16223,4,COMPLETO,61:8;73:20;89:36;97:44,FALHA,14400,87264,76896,-140256,223488,222912,38304,false,false
+569,12,12,16239,4,COMPLETO,61:16;73:52;89:0;97:76,FALHA,-4800,38880,-43680,-15840,14592,-37440,-252000,false,false
+570,13,8,16255,4,COMPLETO,61:0;73:12;89:24;97:84,FALHA,18816,-52416,180288,-115008,69120,292992,326592,false,false
+571,14,1,16383,4,COMPLETO,61:0;73:44;89:24;97:68,FALHA,2352,-6552,22536,-14376,8640,36624,40824,false,false
+
+## research/tarefas/T-053/outbox/tabelas/modelo_p_u2.csv
+
+orbita,grau,tamanho,fecha_no_gate,polinomio_so_em_p,base_usada,rank,livres,modelo_p_u2_prediz,modelo_exato,prediz_os_4_enumerados_depois,depende_de_u,coeficientes
+"1","1","8","FECHA","true","10","10","0","4/4","true","4/4","false","480 -376 0 96 0 0 -8 0 0 0"
+"2","2","4","FECHA","true","10","10","0","4/4","true","4/4","false","240 -188 0 48 0 0 -4 0 0 0"
+"3","2","12","FECHA","true","10","10","0","4/4","true","4/4","false","720 -564 0 144 0 0 -12 0 0 0"
+"4","2","12","FECHA","true","6","6","0","4/4","true","4/4","false","480 -216 0 24 0 0"
+"5","3","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"6","4","6","FECHA","true","10","10","0","4/4","true","4/4","false","360 -282 0 72 0 0 -6 0 0 0"
+"7","3","8","FECHA","true","6","6","0","4/4","true","4/4","false","360 -192 0 24 0 0"
+"8","3","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"9","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"10","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"11","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"12","6","4","FECHA","true","6","6","0","4/4","true","4/4","false","180 -96 0 12 0 0"
+"13","4","2","FECHA","true","6","6","0","4/4","true","4/4","false","90 -48 0 6 0 0"
+"14","4","8","FECHA","true","6","6","0","4/4","true","4/4","false","240 -48 0 0 0 0"
+"15","5","8","FECHA","true","6","6","0","4/4","true","4/4","false","240 -48 0 0 0 0"
+"16","4","6","FECHA","true","6","6","0","4/4","true","4/4","false","210 -72 0 6 0 0"
+"17","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"18","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"19","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"20","7","8","FECHA","true","6","6","0","4/4","true","4/4","false","240 -48 0 0 0 0"
+"21","8","1","FECHA","true","6","6","0","4/4","true","4/4","false","45 -24 0 3 0 0"
+"22","1","6","FECHA","true","6","6","0","4/4","true","4/4","false","240 -108 0 12 0 0"
+"23","2","24","FECHA","true","10","10","0","4/4","true","4/4","false","1440 -1128 0 288 0 0 -24 0 0 0"
+"24","3","12","FECHA","true","6","6","0","4/4","true","4/4","false","480 -216 0 24 0 0"
+"25","3","12","FECHA","true","6","6","0","4/4","true","4/4","false","480 -216 0 24 0 0"
+"26","3","12","FECHA","true","10","10","0","4/4","true","4/4","false","720 -564 0 144 0 0 -12 0 0 0"
+"27","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"28","5","6","FECHA","false","10","10","0","4/4","true","4/4","true","0 -240 480 108 -216 0 -12 24 0 0"
+"29","2","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"30","3","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"31","3","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"32","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"33","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"34","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"35","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"36","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"37","5","48","FECHA","false","6","6","0","4/4","true","4/4","true","960 -672 960 96 -192 0"
+"38","6","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"39","3","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"40","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"41","5","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"42","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"43","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"44","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"45","7","12","FECHA","false","6","6","0","4/4","true","4/4","true","240 -168 240 24 -48 0"
+"46","3","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"47","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"48","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"49","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"50","5","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"51","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"52","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"53","5","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"54","6","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"55","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"56","3","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"57","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"58","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"59","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"60","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","624 -144 96 0 0 0"
+"61","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"62","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"63","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"64","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"65","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"66","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"67","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"68","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"69","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"70","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"71","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"72","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"73","5","6","FALHA","false","6","6","0","4/4","true","4/4","true","132 -36 48 0 0 0"
+"74","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"75","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"76","7","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"77","7","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"78","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"79","9","6","FALHA","false","6","6","0","4/4","true","4/4","true","72 -84 168 12 -24 0"
+"80","2","12","FECHA","true","10","10","0","4/4","true","4/4","false","720 -564 0 144 0 0 -12 0 0 0"
+"81","3","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"82","4","12","FECHA","true","6","6","0","4/4","true","4/4","false","540 -288 0 36 0 0"
+"83","3","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"84","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"85","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"86","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"87","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"88","5","48","FECHA","false","6","6","0","4/4","true","4/4","true","960 -672 960 96 -192 0"
+"89","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"90","4","24","FECHA","true","10","10","0","4/4","true","4/4","false","1440 -1128 0 288 0 0 -24 0 0 0"
+"91","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"92","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","1080 -576 0 72 0 0"
+"93","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"94","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"95","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"96","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"97","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"98","6","48","FECHA","false","6","6","0","4/4","true","4/4","true","960 -672 960 96 -192 0"
+"99","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"100","7","48","FECHA","false","6","6","0","4/4","true","4/4","true","960 -672 960 96 -192 0"
+"101","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","540 -288 0 36 0 0"
+"102","7","24","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"103","8","12","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"104","3","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"105","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"106","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"107","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"108","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"109","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"110","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"111","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"112","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"113","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"114","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"115","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"116","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"117","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"118","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"119","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"120","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"121","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"122","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"123","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"124","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"125","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"126","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"127","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"128","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"129","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"130","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"131","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"132","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"133","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"134","6","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"135","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"136","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"137","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"138","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"139","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"140","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"141","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"142","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"143","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"144","4","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"145","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"146","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"147","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"148","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"149","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"150","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"151","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"152","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"153","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"154","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"155","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"156","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"157","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"158","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"159","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"160","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"161","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"162","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"163","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"164","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"165","8","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"166","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"167","10","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"168","3","4","FECHA","true","6","6","0","4/4","true","4/4","false","120 -24 0 0 0 0"
+"169","4","8","FECHA","true","6","6","0","4/4","true","4/4","false","360 -192 0 24 0 0"
+"170","5","4","FECHA","true","6","6","0","4/4","true","4/4","false","120 -24 0 0 0 0"
+"171","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"172","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"173","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"174","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"175","5","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"176","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"177","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"178","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"179","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"180","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"181","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"182","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"183","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"184","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"185","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"186","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"187","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"188","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"189","7","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"190","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"191","9","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"192","6","8","FECHA","true","6","6","0","4/4","true","4/4","false","360 -192 0 24 0 0"
+"193","7","8","FECHA","true","6","6","0","4/4","true","4/4","false","240 -48 0 0 0 0"
+"194","7","8","FECHA","true","6","6","0","4/4","true","4/4","false","360 -192 0 24 0 0"
+"195","8","8","FECHA","true","6","6","0","4/4","true","4/4","false","240 -48 0 0 0 0"
+"196","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"197","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"198","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"199","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"200","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"201","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"202","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"203","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"204","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"205","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"206","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"207","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"208","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"209","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"210","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"211","9","4","FALHA","false","6","6","0","4/4","true","4/4","true","96 -8 0 8 -64 64"
+"212","10","8","FALHA","false","6","6","0","4/4","true","4/4","true","192 -16 0 16 -128 128"
+"213","11","4","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"214","3","4","FECHA","true","6","6","0","4/4","true","4/4","false","120 -24 0 0 0 0"
+"215","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"216","5","12","FECHA","true","6","6","0","4/4","true","4/4","false","480 -216 0 24 0 0"
+"217","5","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"218","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"219","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"220","7","12","FECHA","false","6","6","0","4/4","true","4/4","true","240 -168 240 24 -48 0"
+"221","6","8","FECHA","false","10","10","0","4/4","true","4/4","true","0 -320 640 144 -288 0 -16 32 0 0"
+"222","6","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"223","7","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"224","7","24","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"225","8","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"226","9","4","FECHA","false","10","10","0","4/4","true","4/4","true","0 -160 320 72 -144 0 -8 16 0 0"
+"227","4","8","FECHA","true","6","6","0","4/4","true","4/4","false","240 -48 0 0 0 0"
+"228","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"229","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"230","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"231","6","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"232","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"233","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"234","6","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"235","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"236","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"237","7","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"238","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"239","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"240","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"241","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"242","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"243","7","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"244","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"245","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"246","10","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"247","5","4","FECHA","true","6","6","0","4/4","true","4/4","false","120 -24 0 0 0 0"
+"248","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"249","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"250","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"251","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"252","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"253","9","12","FECHA","false","6","6","0","4/4","true","4/4","true","240 -168 240 24 -48 0"
+"254","8","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"255","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"256","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"257","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"258","10","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"259","11","4","FALHA","false","6","6","0","4/4","true","4/4","true","48 -56 112 8 -16 0"
+"260","2","3","FECHA","true","6","6","0","4/4","true","4/4","false","120 -54 0 6 0 0"
+"261","3","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"262","4","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"263","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"264","4","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"265","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"266","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"267","4","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"268","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"269","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"270","6","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"271","4","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"272","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"273","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"274","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"275","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"276","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"277","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"278","6","6","FALHA","false","6","6","0","4/4","true","4/4","true","132 -36 48 0 0 0"
+"279","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"280","8","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"281","6","6","FECHA","true","6","6","0","4/4","true","4/4","false","240 -108 0 12 0 0"
+"282","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"283","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"284","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","480 -216 0 24 0 0"
+"285","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"286","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"287","6","6","FECHA","true","6","6","0","4/4","true","4/4","false","180 -36 0 0 0 0"
+"288","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"289","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"290","8","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"291","8","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"292","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"293","10","3","FALHA","false","6","6","0","4/4","true","4/4","true","72 -6 0 6 -48 48"
+"294","3","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"295","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"296","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"297","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"298","5","24","FALHA","false","6","6","0","4/4","true","4/4","true","624 -144 96 0 0 0"
+"299","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"300","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"301","4","48","FECHA","true","6","6","0","4/4","true","4/4","false","1920 -864 0 96 0 0"
+"302","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"303","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"304","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"305","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"306","6","48","FECHA","false","6","6","0","4/4","true","4/4","true","960 -672 960 96 -192 0"
+"307","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"308","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"309","5","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"310","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"311","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"312","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"313","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"314","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"315","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"316","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"317","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"318","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"319","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"320","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"321","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"322","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"323","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"324","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"325","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"326","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"327","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"328","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"329","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"330","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"331","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"332","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"333","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"334","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"335","8","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"336","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"337","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"338","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"339","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"340","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"341","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"342","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"343","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"344","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"345","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"346","9","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"347","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"348","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"349","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"350","8","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"351","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"352","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"353","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"354","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"355","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","576 -672 1344 96 -192 0"
+"356","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"357","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","576 -672 1344 96 -192 0"
+"358","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"359","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"360","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"361","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"362","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"363","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"364","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"365","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"366","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"367","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"368","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"369","11","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"370","4","12","FECHA","true","6","6","0","4/4","true","4/4","false","480 -216 0 24 0 0"
+"371","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"372","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"373","5","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"374","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"375","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"376","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"377","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"378","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"379","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"380","6","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"381","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"382","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"383","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"384","6","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"385","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"386","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"387","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"388","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"389","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"390","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"391","8","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"392","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"393","10","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"394","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"395","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","960 -432 0 48 0 0"
+"396","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"397","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"398","6","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"399","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"400","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"401","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"402","6","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"403","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"404","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"405","8","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"406","7","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"407","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"408","8","48","FECHA","true","6","6","0","4/4","true","4/4","false","1680 -576 0 48 0 0"
+"409","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"410","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"411","8","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"412","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"413","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"414","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"415","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"416","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"417","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"418","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"419","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"420","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"421","10","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"422","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"423","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"424","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"425","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"426","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"427","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"428","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"429","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"430","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"431","10","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"432","10","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"433","11","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"434","6","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"435","7","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"436","8","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"437","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"438","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"439","8","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"440","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"441","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"442","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"443","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"444","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"445","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"446","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","576 -48 0 48 -384 384"
+"447","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"448","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"449","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"450","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"451","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"452","10","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"453","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"454","11","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"455","10","12","FALHA","false","6","6","0","4/4","true","4/4","true","288 -24 0 24 -192 192"
+"456","11","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"457","12","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"458","4","3","FECHA","true","10","10","0","4/4","true","4/4","false","180 -141 0 36 0 0 -3 0 0 0"
+"459","5","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"460","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"461","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","540 -288 0 36 0 0"
+"462","6","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"463","7","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"464","8","6","FECHA","true","6","6","0","4/4","true","4/4","false","270 -144 0 18 0 0"
+"465","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"466","6","24","FALHA","false","6","6","0","4/4","true","4/4","true","624 -144 96 0 0 0"
+"467","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"468","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"469","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"470","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"471","7","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"472","8","48","FECHA","true","6","6","0","4/4","true","4/4","false","1440 -288 0 0 0 0"
+"473","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"474","8","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"475","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"476","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"477","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"478","10","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"479","8","6","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"480","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"481","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"482","8","6","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"483","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","576 -48 0 48 -384 384"
+"484","10","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"485","8","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"486","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"487","10","12","FALHA","false","6","6","0","4/4","true","4/4","true","288 -24 0 24 -192 192"
+"488","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"489","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"490","11","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"491","12","3","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"492","5","6","FALHA","false","6","6","0","4/4","true","4/4","true","132 -36 48 0 0 0"
+"493","6","24","FECHA","true","6","6","0","4/4","true","4/4","false","840 -288 0 24 0 0"
+"494","7","12","FECHA","true","6","6","0","4/4","true","4/4","false","360 -72 0 0 0 0"
+"495","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"496","7","12","FECHA","true","6","6","0","4/4","true","4/4","false","420 -144 0 12 0 0"
+"497","8","24","FECHA","true","6","6","0","4/4","true","4/4","false","720 -144 0 0 0 0"
+"498","9","6","FALHA","false","6","6","0","4/4","true","4/4","true","72 -84 168 12 -24 0"
+"499","6","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"500","7","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"501","7","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"502","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"503","8","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"504","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"505","9","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"506","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"507","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"508","10","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"509","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"510","8","48","FALHA","false","6","6","0","4/4","true","4/4","true","1248 -288 192 0 0 0"
+"511","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"512","9","24","FECHA","false","6","6","0","4/4","true","4/4","true","480 -336 480 48 -96 0"
+"513","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"514","10","48","FALHA","false","6","6","0","4/4","true","4/4","true","1056 -288 384 0 0 0"
+"515","11","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"516","7","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"517","8","24","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"518","8","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"519","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"520","9","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"521","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"522","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"523","9","12","FALHA","false","6","6","0","4/4","true","4/4","true","288 -24 0 24 -192 192"
+"524","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"525","11","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"526","7","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"527","8","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"528","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"529","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"530","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"531","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"532","11","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"533","8","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"534","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"535","9","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"536","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"537","10","24","FALHA","false","6","6","0","4/4","true","4/4","true","288 -336 672 48 -96 0"
+"538","10","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"539","11","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"540","10","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"541","11","48","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"542","12","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"543","9","6","FALHA","false","6","6","0","4/4","true","4/4","true","144 -12 0 12 -96 96"
+"544","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"545","11","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"546","11","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"547","11","12","FECHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"548","12","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"549","13","6","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"550","6","1","FECHA","false","10","10","0","4/4","true","4/4","true","0 -40 80 18 -36 0 -2 4 0 0"
+"551","7","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"552","8","4","FALHA","false","6","6","0","4/4","true","4/4","true","48 -56 112 8 -16 0"
+"553","8","12","FECHA","false","6","6","0","4/4","true","4/4","true","240 -168 240 24 -48 0"
+"554","8","12","FALHA","false","6","6","0","4/4","true","4/4","true","264 -72 96 0 0 0"
+"555","9","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"556","10","6","FALHA","false","6","6","0","4/4","true","4/4","true","72 -84 168 12 -24 0"
+"557","9","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"558","9","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"559","10","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"560","10","24","FALHA","false","6","6","0","4/4","true","4/4","true","528 -144 192 0 0 0"
+"561","11","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"562","12","4","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"563","10","2","FECHA","false","10","10","0","4/4","true","4/4","true","0 -80 160 36 -72 0 -4 8 0 0"
+"564","10","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"565","11","8","FALHA","false","6","6","0","4/4","true","4/4","true","96 -112 224 16 -32 0"
+"566","10","6","FECHA","false","6","6","0","4/4","true","4/4","true","120 -84 120 12 -24 0"
+"567","11","24","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"568","12","12","FALHA","false","6","6","0","4/4","true","4/4","true","144 -168 336 24 -48 0"
+"569","12","12","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"570","13","8","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+"571","14","1","FALHA","false","REJEITADO","","","0/4","false","0/4","null",""
+
+## research/tarefas/T-053/outbox/tabelas/anomalia_36_sobreviventes.csv
+
+orbita,grau,tam,fecha_em,primos,classe1,classe5,quasi_polinomio
+28,5,6,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+37,5,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+38,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+41,5,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+45,7,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+88,5,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+98,6,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+100,7,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+102,7,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+103,8,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+217,5,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+220,7,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+221,6,8,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+222,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+223,7,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+224,7,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+225,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+226,9,4,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+231,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+253,9,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+306,6,48,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+346,9,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+380,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+411,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+431,10,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+479,8,6,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+491,12,3,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+499,6,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+503,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+512,9,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+517,8,24,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+547,11,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+550,6,1,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+553,8,12,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+563,10,2,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+566,10,6,16,13;17;29;37;41;53;61;73;89;97;101;109;113;137;149;157,0/2,0/4,false
+
+## research/tarefas/T-053/outbox/tabelas/polinomialidade_orbitas.csv
+
+orbita,grau_orbita,tamanho_orbita,fecha_no_gate,eh_polinomio_em_p,grau_do_polinomio,predicoes_exatas,P_em_5,vale_em_composto,vale_em_negativo,vale_em_zero
+1,1,8,FECHA,true,3,11/11,0,true,true,true
+2,2,4,FECHA,true,3,11/11,0,true,true,true
+3,2,12,FECHA,true,3,11/11,0,true,true,true
+4,2,12,FECHA,true,2,11/11,0,true,true,true
+5,3,24,FECHA,true,2,11/11,0,true,true,true
+6,4,6,FECHA,true,3,11/11,0,true,true,true
+7,3,8,FECHA,true,2,11/11,0,true,true,true
+8,3,24,FECHA,true,2,11/11,0,true,true,true
+9,4,24,FECHA,true,2,11/11,0,true,true,true
+10,4,24,FECHA,true,2,11/11,0,true,true,true
+11,5,24,FECHA,true,2,11/11,0,true,true,true
+12,6,4,FECHA,true,2,11/11,0,true,true,true
+13,4,2,FECHA,true,2,11/11,0,true,true,true
+14,4,8,FECHA,true,1,11/11,0,true,true,true
+15,5,8,FECHA,true,1,11/11,0,true,true,true
+16,4,6,FECHA,true,2,11/11,0,true,true,true
+17,5,24,FECHA,true,1,11/11,0,true,true,true
+18,6,12,FECHA,true,2,11/11,0,true,true,true
+19,6,12,FECHA,true,1,11/11,0,true,true,true
+20,7,8,FECHA,true,1,11/11,0,true,true,true
+21,8,1,FECHA,true,2,11/11,0,true,true,true
+22,1,6,FECHA,true,2,11/11,0,true,true,true
+23,2,24,FECHA,true,3,11/11,0,true,true,true
+24,3,12,FECHA,true,2,11/11,0,true,true,true
+25,3,12,FECHA,true,2,11/11,0,true,true,true
+26,3,12,FECHA,true,3,11/11,0,true,true,true
+27,4,24,FECHA,true,2,11/11,0,true,true,true
+28,5,6,FECHA,false,,0/11,,,,
+29,2,24,FECHA,true,2,11/11,0,true,true,true
+30,3,48,FECHA,true,2,11/11,0,true,true,true
+31,3,48,FECHA,true,2,11/11,0,true,true,true
+32,4,48,FECHA,true,2,11/11,0,true,true,true
+33,4,24,FECHA,true,2,11/11,0,true,true,true
+34,4,48,FECHA,true,2,11/11,0,true,true,true
+35,5,48,FECHA,true,2,11/11,0,true,true,true
+36,4,24,FECHA,true,1,11/11,0,true,true,true
+37,5,48,FECHA,false,,0/11,,,,
+38,6,24,FECHA,false,,0/11,,,,
+39,3,12,FECHA,true,1,11/11,0,true,true,true
+40,4,48,FECHA,true,2,11/11,0,true,true,true
+41,5,24,FECHA,false,,0/11,,,,
+42,5,24,FECHA,true,2,11/11,0,true,true,true
+43,5,24,FECHA,true,2,11/11,0,true,true,true
+44,6,48,FECHA,true,2,11/11,0,true,true,true
+45,7,12,FECHA,false,,0/11,,,,
+46,3,12,FECHA,true,1,11/11,0,true,true,true
+47,4,24,FECHA,true,2,11/11,0,true,true,true
+48,4,24,FECHA,true,2,11/11,0,true,true,true
+49,5,24,FECHA,true,1,11/11,0,true,true,true
+50,5,12,FECHA,true,1,11/11,0,true,true,true
+51,5,24,FECHA,true,2,11/11,0,true,true,true
+52,6,24,FECHA,true,1,11/11,0,true,true,true
+53,5,12,FALHA,false,,0/11,,,,
+54,6,24,FALHA,false,,0/11,,,,
+55,7,12,FALHA,false,,0/11,,,,
+56,3,12,FECHA,true,1,11/11,0,true,true,true
+57,4,48,FECHA,true,1,11/11,0,true,true,true
+58,5,24,FALHA,false,,0/11,,,,
+59,5,24,FECHA,true,1,11/11,0,true,true,true
+60,5,24,FALHA,false,,0/11,,,,
+61,6,48,FALHA,false,,0/11,,,,
+62,7,12,FALHA,false,,0/11,,,,
+63,4,24,FECHA,true,1,11/11,0,true,true,true
+64,5,48,FECHA,true,1,11/11,0,true,true,true
+65,5,48,FALHA,false,,0/11,,,,
+66,6,48,FALHA,false,,0/11,,,,
+67,6,24,FECHA,true,1,11/11,0,true,true,true
+68,6,48,FECHA,true,1,11/11,0,true,true,true
+69,7,48,FALHA,false,,0/11,,,,
+70,6,24,FECHA,true,1,11/11,0,true,true,true
+71,7,48,FALHA,false,,0/11,,,,
+72,8,24,FALHA,false,,0/11,,,,
+73,5,6,FALHA,false,,0/11,,,,
+74,6,24,FECHA,true,2,11/11,0,true,true,true
+75,7,12,FALHA,false,,0/11,,,,
+76,7,12,FECHA,true,1,11/11,0,true,true,true
+77,7,12,FECHA,true,2,11/11,0,true,true,true
+78,8,24,FECHA,true,1,11/11,0,true,true,true
+79,9,6,FALHA,false,,0/11,,,,
+80,2,12,FECHA,true,3,11/11,0,true,true,true
+81,3,24,FECHA,true,2,11/11,0,true,true,true
+82,4,12,FECHA,true,2,11/11,0,true,true,true
+83,3,48,FECHA,true,2,11/11,0,true,true,true
+84,4,48,FECHA,true,2,11/11,0,true,true,true
+85,4,48,FECHA,true,2,11/11,0,true,true,true
+86,5,48,FECHA,true,2,11/11,0,true,true,true
+87,4,24,FECHA,true,2,11/11,0,true,true,true
+88,5,48,FECHA,false,,0/11,,,,
+89,6,24,FECHA,true,2,11/11,0,true,true,true
+90,4,24,FECHA,true,3,11/11,0,true,true,true
+91,5,24,FECHA,true,2,11/11,0,true,true,true
+92,5,24,FECHA,true,2,11/11,0,true,true,true
+93,6,24,FECHA,true,2,11/11,0,true,true,true
+94,4,24,FECHA,true,2,11/11,0,true,true,true
+95,5,48,FECHA,true,2,11/11,0,true,true,true
+96,6,24,FECHA,true,2,11/11,0,true,true,true
+97,5,48,FECHA,true,2,11/11,0,true,true,true
+98,6,48,FECHA,false,,0/11,,,,
+99,6,48,FECHA,true,2,11/11,0,true,true,true
+100,7,48,FECHA,false,,0/11,,,,
+101,6,12,FECHA,true,2,11/11,0,true,true,true
+102,7,24,FECHA,false,,0/11,,,,
+103,8,12,FECHA,false,,0/11,,,,
+104,3,24,FECHA,true,2,11/11,0,true,true,true
+105,4,24,FECHA,true,2,11/11,0,true,true,true
+106,4,24,FECHA,true,1,11/11,0,true,true,true
+107,5,24,FECHA,true,1,11/11,0,true,true,true
+108,4,48,FECHA,true,2,11/11,0,true,true,true
+109,5,48,FECHA,true,1,11/11,0,true,true,true
+110,5,48,FECHA,true,1,11/11,0,true,true,true
+111,6,48,FECHA,true,1,11/11,0,true,true,true
+112,4,48,FECHA,true,1,11/11,0,true,true,true
+113,5,48,FALHA,false,,0/11,,,,
+114,5,48,FALHA,false,,0/11,,,,
+115,6,48,FECHA,true,1,11/11,0,true,true,true
+116,5,48,FALHA,false,,0/11,,,,
+117,6,48,FALHA,false,,0/11,,,,
+118,6,48,FALHA,false,,0/11,,,,
+119,7,48,FALHA,false,,0/11,,,,
+120,5,24,FECHA,true,2,11/11,0,true,true,true
+121,6,24,FECHA,true,2,11/11,0,true,true,true
+122,6,24,FECHA,true,1,11/11,0,true,true,true
+123,7,24,FECHA,true,1,11/11,0,true,true,true
+124,5,48,FECHA,true,1,11/11,0,true,true,true
+125,6,48,FALHA,false,,0/11,,,,
+126,6,48,FECHA,true,1,11/11,0,true,true,true
+127,7,48,FALHA,false,,0/11,,,,
+128,6,48,FALHA,false,,0/11,,,,
+129,7,48,FALHA,false,,0/11,,,,
+130,7,48,FALHA,false,,0/11,,,,
+131,8,48,FALHA,false,,0/11,,,,
+132,5,24,FECHA,true,2,11/11,0,true,true,true
+133,6,24,FECHA,true,2,11/11,0,true,true,true
+134,6,24,FALHA,false,,0/11,,,,
+135,7,24,FALHA,false,,0/11,,,,
+136,6,48,FECHA,true,2,11/11,0,true,true,true
+137,7,48,FALHA,false,,0/11,,,,
+138,7,48,FALHA,false,,0/11,,,,
+139,8,48,FALHA,false,,0/11,,,,
+140,7,24,FALHA,false,,0/11,,,,
+141,8,24,FALHA,false,,0/11,,,,
+142,8,24,FALHA,false,,0/11,,,,
+143,9,24,FALHA,false,,0/11,,,,
+144,4,12,FECHA,true,2,11/11,0,true,true,true
+145,5,24,FALHA,false,,0/11,,,,
+146,6,12,FECHA,true,2,11/11,0,true,true,true
+147,5,48,FECHA,true,1,11/11,0,true,true,true
+148,6,48,FALHA,false,,0/11,,,,
+149,6,48,FECHA,true,1,11/11,0,true,true,true
+150,7,48,FALHA,false,,0/11,,,,
+151,6,24,FECHA,true,2,11/11,0,true,true,true
+152,7,48,FALHA,false,,0/11,,,,
+153,8,24,FALHA,false,,0/11,,,,
+154,6,24,FECHA,true,2,11/11,0,true,true,true
+155,7,24,FECHA,true,1,11/11,0,true,true,true
+156,7,24,FECHA,true,1,11/11,0,true,true,true
+157,8,24,FECHA,true,2,11/11,0,true,true,true
+158,6,24,FECHA,true,2,11/11,0,true,true,true
+159,7,48,FECHA,true,1,11/11,0,true,true,true
+160,8,24,FECHA,true,1,11/11,0,true,true,true
+161,7,48,FALHA,false,,0/11,,,,
+162,8,48,FALHA,false,,0/11,,,,
+163,8,48,FALHA,false,,0/11,,,,
+164,9,48,FALHA,false,,0/11,,,,
+165,8,12,FALHA,false,,0/11,,,,
+166,9,24,FALHA,false,,0/11,,,,
+167,10,12,FALHA,false,,0/11,,,,
+168,3,4,FECHA,true,1,11/11,0,true,true,true
+169,4,8,FECHA,true,2,11/11,0,true,true,true
+170,5,4,FECHA,true,1,11/11,0,true,true,true
+171,4,24,FECHA,true,2,11/11,0,true,true,true
+172,5,24,FECHA,true,1,11/11,0,true,true,true
+173,5,24,FECHA,true,2,11/11,0,true,true,true
+174,6,24,FECHA,true,1,11/11,0,true,true,true
+175,5,12,FALHA,false,,0/11,,,,
+176,6,24,FECHA,true,1,11/11,0,true,true,true
+177,7,12,FALHA,false,,0/11,,,,
+178,5,24,FECHA,true,1,11/11,0,true,true,true
+179,6,24,FECHA,true,2,11/11,0,true,true,true
+180,6,24,FECHA,true,2,11/11,0,true,true,true
+181,7,24,FECHA,true,1,11/11,0,true,true,true
+182,5,24,FECHA,true,1,11/11,0,true,true,true
+183,6,48,FECHA,true,1,11/11,0,true,true,true
+184,7,24,FALHA,false,,0/11,,,,
+185,6,48,FALHA,false,,0/11,,,,
+186,7,48,FALHA,false,,0/11,,,,
+187,7,48,FALHA,false,,0/11,,,,
+188,8,48,FALHA,false,,0/11,,,,
+189,7,12,FALHA,false,,0/11,,,,
+190,8,24,FALHA,false,,0/11,,,,
+191,9,12,FALHA,false,,0/11,,,,
+192,6,8,FECHA,true,2,11/11,0,true,true,true
+193,7,8,FECHA,true,1,11/11,0,true,true,true
+194,7,8,FECHA,true,2,11/11,0,true,true,true
+195,8,8,FECHA,true,1,11/11,0,true,true,true
+196,6,24,FECHA,true,2,11/11,0,true,true,true
+197,7,24,FECHA,true,2,11/11,0,true,true,true
+198,7,24,FECHA,true,1,11/11,0,true,true,true
+199,8,24,FECHA,true,1,11/11,0,true,true,true
+200,7,24,FECHA,true,1,11/11,0,true,true,true
+201,8,24,FALHA,false,,0/11,,,,
+202,8,24,FECHA,true,1,11/11,0,true,true,true
+203,9,24,FALHA,false,,0/11,,,,
+204,7,24,FALHA,false,,0/11,,,,
+205,8,48,FALHA,false,,0/11,,,,
+206,9,24,FALHA,false,,0/11,,,,
+207,8,24,FALHA,false,,0/11,,,,
+208,9,24,FALHA,false,,0/11,,,,
+209,9,24,FALHA,false,,0/11,,,,
+210,10,24,FALHA,false,,0/11,,,,
+211,9,4,FALHA,false,,1/11,,,,
+212,10,8,FALHA,false,,1/11,,,,
+213,11,4,FALHA,false,,0/11,,,,
+214,3,4,FECHA,true,1,11/11,0,true,true,true
+215,4,24,FECHA,true,2,11/11,0,true,true,true
+216,5,12,FECHA,true,2,11/11,0,true,true,true
+217,5,24,FECHA,false,,0/11,,,,
+218,5,24,FECHA,true,2,11/11,0,true,true,true
+219,6,48,FECHA,true,2,11/11,0,true,true,true
+220,7,12,FECHA,false,,0/11,,,,
+221,6,8,FECHA,false,,0/11,,,,
+222,6,24,FECHA,false,,0/11,,,,
+223,7,24,FECHA,false,,0/11,,,,
+224,7,24,FECHA,false,,0/11,,,,
+225,8,24,FECHA,false,,0/11,,,,
+226,9,4,FECHA,false,,0/11,,,,
+227,4,8,FECHA,true,1,11/11,0,true,true,true
+228,5,24,FALHA,false,,0/11,,,,
+229,5,24,FECHA,true,1,11/11,0,true,true,true
+230,6,24,FECHA,true,1,11/11,0,true,true,true
+231,6,24,FECHA,false,,0/11,,,,
+232,6,48,FALHA,false,,0/11,,,,
+233,7,48,FALHA,false,,0/11,,,,
+234,6,24,FALHA,false,,0/11,,,,
+235,7,48,FALHA,false,,0/11,,,,
+236,8,24,FALHA,false,,0/11,,,,
+237,7,8,FALHA,false,,0/11,,,,
+238,7,24,FALHA,false,,0/11,,,,
+239,8,24,FALHA,false,,0/11,,,,
+240,7,24,FALHA,false,,0/11,,,,
+241,8,48,FALHA,false,,0/11,,,,
+242,9,24,FALHA,false,,0/11,,,,
+243,7,8,FALHA,false,,0/11,,,,
+244,8,24,FALHA,false,,0/11,,,,
+245,9,24,FALHA,false,,0/11,,,,
+246,10,8,FALHA,false,,0/11,,,,
+247,5,4,FECHA,true,1,11/11,0,true,true,true
+248,6,24,FECHA,true,1,11/11,0,true,true,true
+249,7,12,FALHA,false,,0/11,,,,
+250,7,24,FALHA,false,,0/11,,,,
+251,7,24,FALHA,false,,0/11,,,,
+252,8,48,FALHA,false,,0/11,,,,
+253,9,12,FECHA,false,,0/11,,,,
+254,8,8,FALHA,false,,0/11,,,,
+255,8,24,FALHA,false,,0/11,,,,
+256,9,24,FALHA,false,,0/11,,,,
+257,9,24,FALHA,false,,0/11,,,,
+258,10,24,FALHA,false,,0/11,,,,
+259,11,4,FALHA,false,,0/11,,,,
+260,2,3,FECHA,true,2,11/11,0,true,true,true
+261,3,24,FECHA,true,1,11/11,0,true,true,true
+262,4,12,FECHA,true,1,11/11,0,true,true,true
+263,4,24,FECHA,true,2,11/11,0,true,true,true
+264,4,24,FECHA,true,2,11/11,0,true,true,true
+265,5,48,FALHA,false,,0/11,,,,
+266,6,12,FECHA,true,1,11/11,0,true,true,true
+267,4,12,FECHA,true,1,11/11,0,true,true,true
+268,5,24,FECHA,true,1,11/11,0,true,true,true
+269,5,24,FECHA,true,1,11/11,0,true,true,true
+270,6,24,FALHA,false,,0/11,,,,
+271,4,12,FECHA,true,1,11/11,0,true,true,true
+272,5,48,FECHA,true,2,11/11,0,true,true,true
+273,6,24,FECHA,true,1,11/11,0,true,true,true
+274,5,24,FALHA,false,,0/11,,,,
+275,6,48,FALHA,false,,0/11,,,,
+276,6,48,FECHA,true,1,11/11,0,true,true,true
+277,7,48,FALHA,false,,0/11,,,,
+278,6,6,FALHA,false,,0/11,,,,
+279,7,24,FALHA,false,,0/11,,,,
+280,8,12,FALHA,false,,0/11,,,,
+281,6,6,FECHA,true,2,11/11,0,true,true,true
+282,6,24,FECHA,true,1,11/11,0,true,true,true
+283,7,24,FECHA,true,1,11/11,0,true,true,true
+284,6,12,FECHA,true,2,11/11,0,true,true,true
+285,7,48,FALHA,false,,0/11,,,,
+286,8,24,FECHA,true,1,11/11,0,true,true,true
+287,6,6,FECHA,true,1,11/11,0,true,true,true
+288,7,24,FALHA,false,,0/11,,,,
+289,8,24,FALHA,false,,0/11,,,,
+290,8,12,FALHA,false,,0/11,,,,
+291,8,12,FALHA,false,,0/11,,,,
+292,9,24,FALHA,false,,0/11,,,,
+293,10,3,FALHA,false,,1/11,,,,
+294,3,12,FECHA,true,1,11/11,0,true,true,true
+295,4,48,FECHA,true,2,11/11,0,true,true,true
+296,5,24,FECHA,true,1,11/11,0,true,true,true
+297,5,24,FALHA,false,,0/11,,,,
+298,5,24,FALHA,false,,0/11,,,,
+299,6,48,FECHA,true,1,11/11,0,true,true,true
+300,7,12,FALHA,false,,0/11,,,,
+301,4,48,FECHA,true,2,11/11,0,true,true,true
+302,5,48,FALHA,false,,0/11,,,,
+303,5,48,FECHA,true,1,11/11,0,true,true,true
+304,6,48,FECHA,true,2,11/11,0,true,true,true
+305,5,48,FALHA,false,,0/11,,,,
+306,6,48,FECHA,false,,0/11,,,,
+307,6,48,FALHA,false,,0/11,,,,
+308,7,48,FALHA,false,,0/11,,,,
+309,5,48,FECHA,true,2,11/11,0,true,true,true
+310,6,48,FALHA,false,,0/11,,,,
+311,6,48,FALHA,false,,0/11,,,,
+312,7,48,FALHA,false,,0/11,,,,
+313,6,48,FECHA,true,1,11/11,0,true,true,true
+314,7,48,FALHA,false,,0/11,,,,
+315,7,48,FALHA,false,,0/11,,,,
+316,8,48,FALHA,false,,0/11,,,,
+317,5,24,FECHA,true,1,11/11,0,true,true,true
+318,6,48,FECHA,true,1,11/11,0,true,true,true
+319,7,24,FALHA,false,,0/11,,,,
+320,6,48,FALHA,false,,0/11,,,,
+321,7,48,FALHA,false,,0/11,,,,
+322,7,48,FALHA,false,,0/11,,,,
+323,8,48,FALHA,false,,0/11,,,,
+324,7,24,FALHA,false,,0/11,,,,
+325,8,48,FALHA,false,,0/11,,,,
+326,9,24,FALHA,false,,0/11,,,,
+327,5,24,FECHA,true,1,11/11,0,true,true,true
+328,6,48,FECHA,true,2,11/11,0,true,true,true
+329,6,48,FECHA,true,1,11/11,0,true,true,true
+330,7,48,FECHA,true,2,11/11,0,true,true,true
+331,7,24,FALHA,false,,0/11,,,,
+332,7,48,FECHA,true,1,11/11,0,true,true,true
+333,8,48,FALHA,false,,0/11,,,,
+334,7,24,FALHA,false,,0/11,,,,
+335,8,48,FECHA,true,1,11/11,0,true,true,true
+336,9,24,FALHA,false,,0/11,,,,
+337,5,24,FECHA,true,2,11/11,0,true,true,true
+338,6,48,FECHA,true,1,11/11,0,true,true,true
+339,6,48,FECHA,true,2,11/11,0,true,true,true
+340,7,48,FALHA,false,,0/11,,,,
+341,7,48,FALHA,false,,0/11,,,,
+342,7,24,FALHA,false,,0/11,,,,
+343,8,48,FALHA,false,,0/11,,,,
+344,7,24,FALHA,false,,0/11,,,,
+345,8,48,FALHA,false,,0/11,,,,
+346,9,24,FECHA,false,,0/11,,,,
+347,6,48,FECHA,true,1,11/11,0,true,true,true
+348,7,48,FECHA,true,1,11/11,0,true,true,true
+349,7,48,FALHA,false,,0/11,,,,
+350,8,48,FECHA,true,1,11/11,0,true,true,true
+351,7,48,FALHA,false,,0/11,,,,
+352,8,48,FALHA,false,,0/11,,,,
+353,8,48,FALHA,false,,0/11,,,,
+354,9,48,FALHA,false,,0/11,,,,
+355,7,48,FALHA,false,,0/11,,,,
+356,8,48,FALHA,false,,0/11,,,,
+357,8,48,FALHA,false,,0/11,,,,
+358,9,48,FALHA,false,,0/11,,,,
+359,8,48,FALHA,false,,0/11,,,,
+360,9,48,FALHA,false,,0/11,,,,
+361,9,48,FALHA,false,,0/11,,,,
+362,10,48,FALHA,false,,0/11,,,,
+363,7,12,FALHA,false,,0/11,,,,
+364,8,48,FALHA,false,,0/11,,,,
+365,9,24,FALHA,false,,0/11,,,,
+366,9,24,FALHA,false,,0/11,,,,
+367,9,24,FALHA,false,,0/11,,,,
+368,10,48,FALHA,false,,0/11,,,,
+369,11,12,FALHA,false,,0/11,,,,
+370,4,12,FECHA,true,2,11/11,0,true,true,true
+371,5,24,FECHA,true,1,11/11,0,true,true,true
+372,6,12,FECHA,true,1,11/11,0,true,true,true
+373,5,48,FALHA,false,,0/11,,,,
+374,6,48,FECHA,true,2,11/11,0,true,true,true
+375,6,48,FECHA,true,1,11/11,0,true,true,true
+376,7,48,FALHA,false,,0/11,,,,
+377,6,24,FECHA,true,1,11/11,0,true,true,true
+378,7,48,FALHA,false,,0/11,,,,
+379,8,24,FECHA,true,1,11/11,0,true,true,true
+380,6,24,FECHA,false,,0/11,,,,
+381,7,24,FALHA,false,,0/11,,,,
+382,7,24,FALHA,false,,0/11,,,,
+383,8,24,FALHA,false,,0/11,,,,
+384,6,24,FALHA,false,,0/11,,,,
+385,7,48,FALHA,false,,0/11,,,,
+386,8,24,FALHA,false,,0/11,,,,
+387,7,48,FALHA,false,,0/11,,,,
+388,8,48,FALHA,false,,0/11,,,,
+389,8,48,FALHA,false,,0/11,,,,
+390,9,48,FALHA,false,,0/11,,,,
+391,8,12,FALHA,false,,0/11,,,,
+392,9,24,FALHA,false,,0/11,,,,
+393,10,12,FALHA,false,,0/11,,,,
+394,5,24,FECHA,true,1,11/11,0,true,true,true
+395,6,24,FECHA,true,2,11/11,0,true,true,true
+396,6,24,FECHA,true,1,11/11,0,true,true,true
+397,7,24,FECHA,true,1,11/11,0,true,true,true
+398,6,48,FECHA,true,2,11/11,0,true,true,true
+399,7,48,FALHA,false,,0/11,,,,
+400,7,48,FECHA,true,1,11/11,0,true,true,true
+401,8,48,FALHA,false,,0/11,,,,
+402,6,48,FALHA,false,,0/11,,,,
+403,7,48,FECHA,true,1,11/11,0,true,true,true
+404,7,48,FALHA,false,,0/11,,,,
+405,8,48,FECHA,true,1,11/11,0,true,true,true
+406,7,48,FECHA,true,1,11/11,0,true,true,true
+407,8,48,FALHA,false,,0/11,,,,
+408,8,48,FECHA,true,2,11/11,0,true,true,true
+409,9,48,FALHA,false,,0/11,,,,
+410,7,24,FALHA,false,,0/11,,,,
+411,8,24,FECHA,false,,0/11,,,,
+412,8,24,FALHA,false,,0/11,,,,
+413,9,24,FALHA,false,,0/11,,,,
+414,7,48,FALHA,false,,0/11,,,,
+415,8,48,FALHA,false,,0/11,,,,
+416,8,48,FALHA,false,,0/11,,,,
+417,9,48,FALHA,false,,0/11,,,,
+418,8,48,FALHA,false,,0/11,,,,
+419,9,48,FALHA,false,,0/11,,,,
+420,9,48,FALHA,false,,0/11,,,,
+421,10,48,FALHA,false,,0/11,,,,
+422,7,24,FALHA,false,,0/11,,,,
+423,8,24,FALHA,false,,0/11,,,,
+424,8,24,FALHA,false,,0/11,,,,
+425,9,24,FALHA,false,,0/11,,,,
+426,8,48,FALHA,false,,0/11,,,,
+427,9,48,FALHA,false,,0/11,,,,
+428,9,48,FALHA,false,,0/11,,,,
+429,10,48,FALHA,false,,0/11,,,,
+430,9,24,FALHA,false,,0/11,,,,
+431,10,24,FECHA,false,,0/11,,,,
+432,10,24,FALHA,false,,0/11,,,,
+433,11,24,FALHA,false,,0/11,,,,
+434,6,12,FALHA,false,,0/11,,,,
+435,7,24,FALHA,false,,0/11,,,,
+436,8,12,FECHA,true,1,11/11,0,true,true,true
+437,7,48,FALHA,false,,0/11,,,,
+438,8,48,FALHA,false,,0/11,,,,
+439,8,48,FECHA,true,1,11/11,0,true,true,true
+440,9,48,FALHA,false,,0/11,,,,
+441,8,24,FECHA,true,1,11/11,0,true,true,true
+442,9,48,FALHA,false,,0/11,,,,
+443,10,24,FALHA,false,,0/11,,,,
+444,8,24,FALHA,false,,0/11,,,,
+445,9,24,FALHA,false,,0/11,,,,
+446,9,24,FALHA,false,,1/11,,,,
+447,10,24,FALHA,false,,0/11,,,,
+448,8,24,FALHA,false,,0/11,,,,
+449,9,48,FALHA,false,,0/11,,,,
+450,10,24,FALHA,false,,0/11,,,,
+451,9,48,FALHA,false,,0/11,,,,
+452,10,48,FALHA,false,,0/11,,,,
+453,10,48,FALHA,false,,0/11,,,,
+454,11,48,FALHA,false,,0/11,,,,
+455,10,12,FALHA,false,,1/11,,,,
+456,11,24,FALHA,false,,0/11,,,,
+457,12,12,FALHA,false,,0/11,,,,
+458,4,3,FECHA,true,3,11/11,0,true,true,true
+459,5,24,FECHA,true,2,11/11,0,true,true,true
+460,6,12,FECHA,true,2,11/11,0,true,true,true
+461,6,12,FECHA,true,2,11/11,0,true,true,true
+462,6,12,FECHA,true,1,11/11,0,true,true,true
+463,7,24,FECHA,true,1,11/11,0,true,true,true
+464,8,6,FECHA,true,2,11/11,0,true,true,true
+465,6,24,FECHA,true,2,11/11,0,true,true,true
+466,6,24,FALHA,false,,0/11,,,,
+467,7,48,FALHA,false,,0/11,,,,
+468,7,24,FALHA,false,,0/11,,,,
+469,7,48,FALHA,false,,0/11,,,,
+470,8,48,FALHA,false,,0/11,,,,
+471,7,24,FALHA,false,,0/11,,,,
+472,8,48,FECHA,true,1,11/11,0,true,true,true
+473,9,24,FALHA,false,,0/11,,,,
+474,8,12,FECHA,true,2,11/11,0,true,true,true
+475,8,24,FALHA,false,,0/11,,,,
+476,8,24,FECHA,true,1,11/11,0,true,true,true
+477,9,48,FALHA,false,,0/11,,,,
+478,10,12,FALHA,false,,0/11,,,,
+479,8,6,FECHA,false,,0/11,,,,
+480,8,24,FALHA,false,,0/11,,,,
+481,9,24,FALHA,false,,0/11,,,,
+482,8,6,FALHA,false,,0/11,,,,
+483,9,24,FALHA,false,,1/11,,,,
+484,10,12,FALHA,false,,0/11,,,,
+485,8,12,FALHA,false,,0/11,,,,
+486,9,48,FALHA,false,,0/11,,,,
+487,10,12,FALHA,false,,1/11,,,,
+488,10,24,FALHA,false,,0/11,,,,
+489,10,24,FALHA,false,,0/11,,,,
+490,11,24,FALHA,false,,0/11,,,,
+491,12,3,FECHA,false,,0/11,,,,
+492,5,6,FALHA,false,,0/11,,,,
+493,6,24,FECHA,true,2,11/11,0,true,true,true
+494,7,12,FECHA,true,1,11/11,0,true,true,true
+495,7,12,FALHA,false,,0/11,,,,
+496,7,12,FECHA,true,2,11/11,0,true,true,true
+497,8,24,FECHA,true,1,11/11,0,true,true,true
+498,9,6,FALHA,false,,0/11,,,,
+499,6,24,FECHA,false,,0/11,,,,
+500,7,48,FALHA,false,,0/11,,,,
+501,7,48,FALHA,false,,0/11,,,,
+502,8,48,FALHA,false,,0/11,,,,
+503,8,24,FECHA,false,,0/11,,,,
+504,8,48,FALHA,false,,0/11,,,,
+505,9,48,FALHA,false,,0/11,,,,
+506,8,24,FALHA,false,,0/11,,,,
+507,9,48,FALHA,false,,0/11,,,,
+508,10,24,FALHA,false,,0/11,,,,
+509,7,12,FALHA,false,,0/11,,,,
+510,8,48,FALHA,false,,0/11,,,,
+511,9,24,FALHA,false,,0/11,,,,
+512,9,24,FECHA,false,,0/11,,,,
+513,9,24,FALHA,false,,0/11,,,,
+514,10,48,FALHA,false,,0/11,,,,
+515,11,12,FALHA,false,,0/11,,,,
+516,7,12,FALHA,false,,0/11,,,,
+517,8,24,FECHA,false,,0/11,,,,
+518,8,24,FALHA,false,,0/11,,,,
+519,9,24,FALHA,false,,0/11,,,,
+520,9,12,FALHA,false,,0/11,,,,
+521,9,24,FALHA,false,,0/11,,,,
+522,10,24,FALHA,false,,0/11,,,,
+523,9,12,FALHA,false,,1/11,,,,
+524,10,24,FALHA,false,,0/11,,,,
+525,11,12,FALHA,false,,0/11,,,,
+526,7,12,FALHA,false,,0/11,,,,
+527,8,48,FALHA,false,,0/11,,,,
+528,9,24,FALHA,false,,0/11,,,,
+529,9,24,FALHA,false,,0/11,,,,
+530,9,24,FALHA,false,,0/11,,,,
+531,10,48,FALHA,false,,0/11,,,,
+532,11,12,FALHA,false,,0/11,,,,
+533,8,24,FALHA,false,,0/11,,,,
+534,9,48,FALHA,false,,0/11,,,,
+535,9,48,FALHA,false,,0/11,,,,
+536,10,48,FALHA,false,,0/11,,,,
+537,10,24,FALHA,false,,0/11,,,,
+538,10,48,FALHA,false,,0/11,,,,
+539,11,48,FALHA,false,,0/11,,,,
+540,10,24,FALHA,false,,0/11,,,,
+541,11,48,FALHA,false,,0/11,,,,
+542,12,24,FALHA,false,,0/11,,,,
+543,9,6,FALHA,false,,1/11,,,,
+544,10,24,FALHA,false,,0/11,,,,
+545,11,12,FALHA,false,,0/11,,,,
+546,11,12,FALHA,false,,0/11,,,,
+547,11,12,FECHA,false,,0/11,,,,
+548,12,24,FALHA,false,,0/11,,,,
+549,13,6,FALHA,false,,0/11,,,,
+550,6,1,FECHA,false,,0/11,,,,
+551,7,8,FALHA,false,,0/11,,,,
+552,8,4,FALHA,false,,0/11,,,,
+553,8,12,FECHA,false,,0/11,,,,
+554,8,12,FALHA,false,,0/11,,,,
+555,9,24,FALHA,false,,0/11,,,,
+556,10,6,FALHA,false,,0/11,,,,
+557,9,8,FALHA,false,,0/11,,,,
+558,9,24,FALHA,false,,0/11,,,,
+559,10,24,FALHA,false,,0/11,,,,
+560,10,24,FALHA,false,,0/11,,,,
+561,11,24,FALHA,false,,0/11,,,,
+562,12,4,FALHA,false,,0/11,,,,
+563,10,2,FECHA,false,,0/11,,,,
+564,10,8,FALHA,false,,0/11,,,,
+565,11,8,FALHA,false,,0/11,,,,
+566,10,6,FECHA,false,,0/11,,,,
+567,11,24,FALHA,false,,0/11,,,,
+568,12,12,FALHA,false,,0/11,,,,
+569,12,12,FALHA,false,,0/11,,,,
+570,13,8,FALHA,false,,0/11,,,,
+571,14,1,FALHA,false,,0/11,,,,
+
+## research/tarefas/T-053/outbox/tabelas/mecanismo_divisibilidade.csv
+
+orbita,grau,fecha,tem_modelo,anula_em_p5_u2_1,divisivel_por_p_menos_5
+1,1,FECHA,true,true,true
+2,2,FECHA,true,true,true
+3,2,FECHA,true,true,true
+4,2,FECHA,true,true,true
+5,3,FECHA,true,true,true
+6,4,FECHA,true,true,true
+7,3,FECHA,true,true,true
+8,3,FECHA,true,true,true
+9,4,FECHA,true,true,true
+10,4,FECHA,true,true,true
+11,5,FECHA,true,true,true
+12,6,FECHA,true,true,true
+13,4,FECHA,true,true,true
+14,4,FECHA,true,true,true
+15,5,FECHA,true,true,true
+16,4,FECHA,true,true,true
+17,5,FECHA,true,true,true
+18,6,FECHA,true,true,true
+19,6,FECHA,true,true,true
+20,7,FECHA,true,true,true
+21,8,FECHA,true,true,true
+22,1,FECHA,true,true,true
+23,2,FECHA,true,true,true
+24,3,FECHA,true,true,true
+25,3,FECHA,true,true,true
+26,3,FECHA,true,true,true
+27,4,FECHA,true,true,true
+28,5,FECHA,true,true,true
+29,2,FECHA,true,true,true
+30,3,FECHA,true,true,true
+31,3,FECHA,true,true,true
+32,4,FECHA,true,true,true
+33,4,FECHA,true,true,true
+34,4,FECHA,true,true,true
+35,5,FECHA,true,true,true
+36,4,FECHA,true,true,true
+37,5,FECHA,true,true,true
+38,6,FECHA,true,true,true
+39,3,FECHA,true,true,true
+40,4,FECHA,true,true,true
+41,5,FECHA,true,true,true
+42,5,FECHA,true,true,true
+43,5,FECHA,true,true,true
+44,6,FECHA,true,true,true
+45,7,FECHA,true,true,true
+46,3,FECHA,true,true,true
+47,4,FECHA,true,true,true
+48,4,FECHA,true,true,true
+49,5,FECHA,true,true,true
+50,5,FECHA,true,true,true
+51,5,FECHA,true,true,true
+52,6,FECHA,true,true,true
+53,5,FALHA,true,true,false
+54,6,FALHA,true,true,false
+55,7,FALHA,true,true,false
+56,3,FECHA,true,true,true
+57,4,FECHA,true,true,true
+58,5,FALHA,true,true,false
+59,5,FECHA,true,true,true
+60,5,FALHA,true,true,false
+61,6,FALHA,true,true,false
+62,7,FALHA,true,true,false
+63,4,FECHA,true,true,true
+64,5,FECHA,true,true,true
+65,5,FALHA,true,true,false
+66,6,FALHA,true,true,false
+67,6,FECHA,true,true,true
+68,6,FECHA,true,true,true
+69,7,FALHA,true,true,false
+70,6,FECHA,true,true,true
+71,7,FALHA,true,true,false
+72,8,FALHA,true,true,false
+73,5,FALHA,true,true,false
+74,6,FECHA,true,true,true
+75,7,FALHA,true,true,false
+76,7,FECHA,true,true,true
+77,7,FECHA,true,true,true
+78,8,FECHA,true,true,true
+79,9,FALHA,true,true,false
+80,2,FECHA,true,true,true
+81,3,FECHA,true,true,true
+82,4,FECHA,true,true,true
+83,3,FECHA,true,true,true
+84,4,FECHA,true,true,true
+85,4,FECHA,true,true,true
+86,5,FECHA,true,true,true
+87,4,FECHA,true,true,true
+88,5,FECHA,true,true,true
+89,6,FECHA,true,true,true
+90,4,FECHA,true,true,true
+91,5,FECHA,true,true,true
+92,5,FECHA,true,true,true
+93,6,FECHA,true,true,true
+94,4,FECHA,true,true,true
+95,5,FECHA,true,true,true
+96,6,FECHA,true,true,true
+97,5,FECHA,true,true,true
+98,6,FECHA,true,true,true
+99,6,FECHA,true,true,true
+100,7,FECHA,true,true,true
+101,6,FECHA,true,true,true
+102,7,FECHA,false,,
+103,8,FECHA,false,,
+104,3,FECHA,true,true,true
+105,4,FECHA,true,true,true
+106,4,FECHA,true,true,true
+107,5,FECHA,true,true,true
+108,4,FECHA,true,true,true
+109,5,FECHA,true,true,true
+110,5,FECHA,true,true,true
+111,6,FECHA,true,true,true
+112,4,FECHA,true,true,true
+113,5,FALHA,true,true,false
+114,5,FALHA,true,true,false
+115,6,FECHA,true,true,true
+116,5,FALHA,true,true,false
+117,6,FALHA,true,true,false
+118,6,FALHA,true,true,false
+119,7,FALHA,true,true,false
+120,5,FECHA,true,true,true
+121,6,FECHA,true,true,true
+122,6,FECHA,true,true,true
+123,7,FECHA,true,true,true
+124,5,FECHA,true,true,true
+125,6,FALHA,true,true,false
+126,6,FECHA,true,true,true
+127,7,FALHA,true,true,false
+128,6,FALHA,true,true,false
+129,7,FALHA,true,true,false
+130,7,FALHA,true,true,false
+131,8,FALHA,true,true,false
+132,5,FECHA,true,true,true
+133,6,FECHA,true,true,true
+134,6,FALHA,true,true,false
+135,7,FALHA,true,true,false
+136,6,FECHA,true,true,true
+137,7,FALHA,false,,
+138,7,FALHA,false,,
+139,8,FALHA,false,,
+140,7,FALHA,false,,
+141,8,FALHA,false,,
+142,8,FALHA,false,,
+143,9,FALHA,false,,
+144,4,FECHA,true,true,true
+145,5,FALHA,true,true,false
+146,6,FECHA,true,true,true
+147,5,FECHA,true,true,true
+148,6,FALHA,true,true,false
+149,6,FECHA,true,true,true
+150,7,FALHA,true,true,false
+151,6,FECHA,true,true,true
+152,7,FALHA,false,,
+153,8,FALHA,false,,
+154,6,FECHA,true,true,true
+155,7,FECHA,true,true,true
+156,7,FECHA,true,true,true
+157,8,FECHA,true,true,true
+158,6,FECHA,true,true,true
+159,7,FECHA,true,true,true
+160,8,FECHA,true,true,true
+161,7,FALHA,true,true,false
+162,8,FALHA,true,true,false
+163,8,FALHA,true,true,false
+164,9,FALHA,true,true,false
+165,8,FALHA,false,,
+166,9,FALHA,false,,
+167,10,FALHA,false,,
+168,3,FECHA,true,true,true
+169,4,FECHA,true,true,true
+170,5,FECHA,true,true,true
+171,4,FECHA,true,true,true
+172,5,FECHA,true,true,true
+173,5,FECHA,true,true,true
+174,6,FECHA,true,true,true
+175,5,FALHA,true,true,false
+176,6,FECHA,true,true,true
+177,7,FALHA,true,true,false
+178,5,FECHA,true,true,true
+179,6,FECHA,true,true,true
+180,6,FECHA,true,true,true
+181,7,FECHA,true,true,true
+182,5,FECHA,true,true,true
+183,6,FECHA,true,true,true
+184,7,FALHA,true,true,false
+185,6,FALHA,true,true,false
+186,7,FALHA,true,true,false
+187,7,FALHA,true,true,false
+188,8,FALHA,true,true,false
+189,7,FALHA,false,,
+190,8,FALHA,false,,
+191,9,FALHA,false,,
+192,6,FECHA,true,true,true
+193,7,FECHA,true,true,true
+194,7,FECHA,true,true,true
+195,8,FECHA,true,true,true
+196,6,FECHA,true,true,true
+197,7,FECHA,true,true,true
+198,7,FECHA,true,true,true
+199,8,FECHA,true,true,true
+200,7,FECHA,true,true,true
+201,8,FALHA,true,true,false
+202,8,FECHA,true,true,true
+203,9,FALHA,true,true,false
+204,7,FALHA,true,true,false
+205,8,FALHA,true,true,false
+206,9,FALHA,true,true,false
+207,8,FALHA,false,,
+208,9,FALHA,false,,
+209,9,FALHA,false,,
+210,10,FALHA,false,,
+211,9,FALHA,true,true,false
+212,10,FALHA,true,true,false
+213,11,FALHA,false,,
+214,3,FECHA,true,true,true
+215,4,FECHA,true,true,true
+216,5,FECHA,true,true,true
+217,5,FECHA,true,true,true
+218,5,FECHA,true,true,true
+219,6,FECHA,true,true,true
+220,7,FECHA,true,true,true
+221,6,FECHA,true,true,true
+222,6,FECHA,true,true,true
+223,7,FECHA,true,true,true
+224,7,FECHA,false,,
+225,8,FECHA,true,true,true
+226,9,FECHA,true,true,true
+227,4,FECHA,true,true,true
+228,5,FALHA,true,true,false
+229,5,FECHA,true,true,true
+230,6,FECHA,true,true,true
+231,6,FECHA,true,true,true
+232,6,FALHA,true,true,false
+233,7,FALHA,true,true,false
+234,6,FALHA,true,true,false
+235,7,FALHA,false,,
+236,8,FALHA,true,true,false
+237,7,FALHA,true,true,false
+238,7,FALHA,true,true,false
+239,8,FALHA,true,true,false
+240,7,FALHA,false,,
+241,8,FALHA,false,,
+242,9,FALHA,false,,
+243,7,FALHA,true,true,false
+244,8,FALHA,true,true,false
+245,9,FALHA,true,true,false
+246,10,FALHA,true,true,false
+247,5,FECHA,true,true,true
+248,6,FECHA,true,true,true
+249,7,FALHA,true,true,false
+250,7,FALHA,true,true,false
+251,7,FALHA,false,,
+252,8,FALHA,true,true,false
+253,9,FECHA,true,true,true
+254,8,FALHA,true,true,false
+255,8,FALHA,true,true,false
+256,9,FALHA,false,,
+257,9,FALHA,false,,
+258,10,FALHA,true,true,false
+259,11,FALHA,true,true,false
+260,2,FECHA,true,true,true
+261,3,FECHA,true,true,true
+262,4,FECHA,true,true,true
+263,4,FECHA,true,true,true
+264,4,FECHA,true,true,true
+265,5,FALHA,true,true,false
+266,6,FECHA,true,true,true
+267,4,FECHA,true,true,true
+268,5,FECHA,true,true,true
+269,5,FECHA,true,true,true
+270,6,FALHA,true,true,false
+271,4,FECHA,true,true,true
+272,5,FECHA,true,true,true
+273,6,FECHA,true,true,true
+274,5,FALHA,true,true,false
+275,6,FALHA,true,true,false
+276,6,FECHA,true,true,true
+277,7,FALHA,false,,
+278,6,FALHA,true,true,false
+279,7,FALHA,true,true,false
+280,8,FALHA,false,,
+281,6,FECHA,true,true,true
+282,6,FECHA,true,true,true
+283,7,FECHA,true,true,true
+284,6,FECHA,true,true,true
+285,7,FALHA,true,true,false
+286,8,FECHA,true,true,true
+287,6,FECHA,true,true,true
+288,7,FALHA,true,true,false
+289,8,FALHA,false,,
+290,8,FALHA,true,true,false
+291,8,FALHA,true,true,false
+292,9,FALHA,false,,
+293,10,FALHA,true,true,false
+294,3,FECHA,true,true,true
+295,4,FECHA,true,true,true
+296,5,FECHA,true,true,true
+297,5,FALHA,true,true,false
+298,5,FALHA,true,true,false
+299,6,FECHA,true,true,true
+300,7,FALHA,true,true,false
+301,4,FECHA,true,true,true
+302,5,FALHA,true,true,false
+303,5,FECHA,true,true,true
+304,6,FECHA,true,true,true
+305,5,FALHA,true,true,false
+306,6,FECHA,true,true,true
+307,6,FALHA,true,true,false
+308,7,FALHA,true,true,false
+309,5,FECHA,true,true,true
+310,6,FALHA,true,true,false
+311,6,FALHA,true,true,false
+312,7,FALHA,false,,
+313,6,FECHA,true,true,true
+314,7,FALHA,true,true,false
+315,7,FALHA,false,,
+316,8,FALHA,true,true,false
+317,5,FECHA,true,true,true
+318,6,FECHA,true,true,true
+319,7,FALHA,true,true,false
+320,6,FALHA,true,true,false
+321,7,FALHA,false,,
+322,7,FALHA,false,,
+323,8,FALHA,true,true,false
+324,7,FALHA,true,true,false
+325,8,FALHA,false,,
+326,9,FALHA,true,true,false
+327,5,FECHA,true,true,true
+328,6,FECHA,true,true,true
+329,6,FECHA,true,true,true
+330,7,FECHA,true,true,true
+331,7,FALHA,true,true,false
+332,7,FECHA,true,true,true
+333,8,FALHA,true,true,false
+334,7,FALHA,true,true,false
+335,8,FECHA,true,true,true
+336,9,FALHA,true,true,false
+337,5,FECHA,true,true,true
+338,6,FECHA,true,true,true
+339,6,FECHA,true,true,true
+340,7,FALHA,true,true,false
+341,7,FALHA,true,true,false
+342,7,FALHA,false,,
+343,8,FALHA,true,true,false
+344,7,FALHA,false,,
+345,8,FALHA,true,true,false
+346,9,FECHA,true,true,true
+347,6,FECHA,true,true,true
+348,7,FECHA,true,true,true
+349,7,FALHA,true,true,false
+350,8,FECHA,true,true,true
+351,7,FALHA,true,true,false
+352,8,FALHA,false,,
+353,8,FALHA,true,true,false
+354,9,FALHA,false,,
+355,7,FALHA,true,true,false
+356,8,FALHA,false,,
+357,8,FALHA,true,true,false
+358,9,FALHA,false,,
+359,8,FALHA,true,true,false
+360,9,FALHA,false,,
+361,9,FALHA,true,true,false
+362,10,FALHA,false,,
+363,7,FALHA,true,true,false
+364,8,FALHA,true,true,false
+365,9,FALHA,true,true,false
+366,9,FALHA,false,,
+367,9,FALHA,false,,
+368,10,FALHA,false,,
+369,11,FALHA,false,,
+370,4,FECHA,true,true,true
+371,5,FECHA,true,true,true
+372,6,FECHA,true,true,true
+373,5,FALHA,true,true,false
+374,6,FECHA,true,true,true
+375,6,FECHA,true,true,true
+376,7,FALHA,true,true,false
+377,6,FECHA,true,true,true
+378,7,FALHA,true,true,false
+379,8,FECHA,true,true,true
+380,6,FECHA,true,true,true
+381,7,FALHA,true,true,false
+382,7,FALHA,true,true,false
+383,8,FALHA,true,true,false
+384,6,FALHA,true,true,false
+385,7,FALHA,false,,
+386,8,FALHA,true,true,false
+387,7,FALHA,false,,
+388,8,FALHA,true,true,false
+389,8,FALHA,true,true,false
+390,9,FALHA,false,,
+391,8,FALHA,true,true,false
+392,9,FALHA,true,true,false
+393,10,FALHA,false,,
+394,5,FECHA,true,true,true
+395,6,FECHA,true,true,true
+396,6,FECHA,true,true,true
+397,7,FECHA,true,true,true
+398,6,FECHA,true,true,true
+399,7,FALHA,true,true,false
+400,7,FECHA,true,true,true
+401,8,FALHA,true,true,false
+402,6,FALHA,true,true,false
+403,7,FECHA,true,true,true
+404,7,FALHA,true,true,false
+405,8,FECHA,true,true,true
+406,7,FECHA,true,true,true
+407,8,FALHA,true,true,false
+408,8,FECHA,true,true,true
+409,9,FALHA,true,true,false
+410,7,FALHA,true,true,false
+411,8,FECHA,true,true,true
+412,8,FALHA,true,true,false
+413,9,FALHA,true,true,false
+414,7,FALHA,true,true,false
+415,8,FALHA,false,,
+416,8,FALHA,true,true,false
+417,9,FALHA,false,,
+418,8,FALHA,false,,
+419,9,FALHA,true,true,false
+420,9,FALHA,false,,
+421,10,FALHA,true,true,false
+422,7,FALHA,true,true,false
+423,8,FALHA,true,true,false
+424,8,FALHA,true,true,false
+425,9,FALHA,false,,
+426,8,FALHA,true,true,false
+427,9,FALHA,false,,
+428,9,FALHA,true,true,false
+429,10,FALHA,false,,
+430,9,FALHA,true,true,false
+431,10,FECHA,true,true,true
+432,10,FALHA,true,true,false
+433,11,FALHA,true,true,false
+434,6,FALHA,true,true,false
+435,7,FALHA,true,true,false
+436,8,FECHA,true,true,true
+437,7,FALHA,false,,
+438,8,FALHA,false,,
+439,8,FECHA,true,true,true
+440,9,FALHA,false,,
+441,8,FECHA,true,true,true
+442,9,FALHA,false,,
+443,10,FALHA,false,,
+444,8,FALHA,false,,
+445,9,FALHA,false,,
+446,9,FALHA,true,true,false
+447,10,FALHA,false,,
+448,8,FALHA,true,true,false
+449,9,FALHA,false,,
+450,10,FALHA,false,,
+451,9,FALHA,false,,
+452,10,FALHA,true,true,false
+453,10,FALHA,false,,
+454,11,FALHA,false,,
+455,10,FALHA,true,true,false
+456,11,FALHA,false,,
+457,12,FALHA,false,,
+458,4,FECHA,true,true,true
+459,5,FECHA,true,true,true
+460,6,FECHA,true,true,true
+461,6,FECHA,true,true,true
+462,6,FECHA,true,true,true
+463,7,FECHA,true,true,true
+464,8,FECHA,true,true,true
+465,6,FECHA,true,true,true
+466,6,FALHA,true,true,false
+467,7,FALHA,true,true,false
+468,7,FALHA,false,,
+469,7,FALHA,true,true,false
+470,8,FALHA,true,true,false
+471,7,FALHA,false,,
+472,8,FECHA,true,true,true
+473,9,FALHA,false,,
+474,8,FECHA,true,true,true
+475,8,FALHA,false,,
+476,8,FECHA,true,true,true
+477,9,FALHA,true,true,false
+478,10,FALHA,false,,
+479,8,FECHA,false,,
+480,8,FALHA,false,,
+481,9,FALHA,false,,
+482,8,FALHA,false,,
+483,9,FALHA,true,true,false
+484,10,FALHA,false,,
+485,8,FALHA,false,,
+486,9,FALHA,false,,
+487,10,FALHA,true,true,false
+488,10,FALHA,false,,
+489,10,FALHA,false,,
+490,11,FALHA,false,,
+491,12,FECHA,false,,
+492,5,FALHA,true,true,false
+493,6,FECHA,true,true,true
+494,7,FECHA,true,true,true
+495,7,FALHA,true,true,false
+496,7,FECHA,true,true,true
+497,8,FECHA,true,true,true
+498,9,FALHA,true,true,false
+499,6,FECHA,true,true,true
+500,7,FALHA,false,,
+501,7,FALHA,true,true,false
+502,8,FALHA,true,true,false
+503,8,FECHA,true,true,true
+504,8,FALHA,true,true,false
+505,9,FALHA,true,true,false
+506,8,FALHA,true,true,false
+507,9,FALHA,false,,
+508,10,FALHA,true,true,false
+509,7,FALHA,true,true,false
+510,8,FALHA,true,true,false
+511,9,FALHA,false,,
+512,9,FECHA,true,true,true
+513,9,FALHA,false,,
+514,10,FALHA,true,true,false
+515,11,FALHA,true,true,false
+516,7,FALHA,false,,
+517,8,FECHA,false,,
+518,8,FALHA,false,,
+519,9,FALHA,false,,
+520,9,FALHA,false,,
+521,9,FALHA,false,,
+522,10,FALHA,false,,
+523,9,FALHA,true,true,false
+524,10,FALHA,false,,
+525,11,FALHA,false,,
+526,7,FALHA,true,true,false
+527,8,FALHA,false,,
+528,9,FALHA,false,,
+529,9,FALHA,true,true,false
+530,9,FALHA,false,,
+531,10,FALHA,false,,
+532,11,FALHA,false,,
+533,8,FALHA,true,true,false
+534,9,FALHA,false,,
+535,9,FALHA,false,,
+536,10,FALHA,false,,
+537,10,FALHA,true,true,false
+538,10,FALHA,false,,
+539,11,FALHA,false,,
+540,10,FALHA,true,true,false
+541,11,FALHA,false,,
+542,12,FALHA,false,,
+543,9,FALHA,true,true,false
+544,10,FALHA,false,,
+545,11,FALHA,false,,
+546,11,FALHA,false,,
+547,11,FECHA,false,,
+548,12,FALHA,false,,
+549,13,FALHA,false,,
+550,6,FECHA,true,true,true
+551,7,FALHA,true,true,false
+552,8,FALHA,true,true,false
+553,8,FECHA,true,true,true
+554,8,FALHA,true,true,false
+555,9,FALHA,false,,
+556,10,FALHA,true,true,false
+557,9,FALHA,true,true,false
+558,9,FALHA,true,true,false
+559,10,FALHA,false,,
+560,10,FALHA,true,true,false
+561,11,FALHA,false,,
+562,12,FALHA,false,,
+563,10,FECHA,true,true,true
+564,10,FALHA,true,true,false
+565,11,FALHA,true,true,false
+566,10,FECHA,true,true,true
+567,11,FALHA,false,,
+568,12,FALHA,true,true,false
+569,12,FALHA,false,,
+570,13,FALHA,false,,
+571,14,FALHA,false,,
+
+## research/tarefas/T-053/outbox/tabelas/anti_r13_orbitas.csv
+
+candidato,residuos_fora_do_gate,T_101,T_109,T_113,veredito
+orbita_1(grau=1,|O|=8),101:0;109:0;113:0,-7300608,-9260160,-10359360,PERSISTE_FORA_DO_GATE
+orbita_2(grau=2,|O|=4),101:0;109:0;113:0,-3650304,-4630080,-5179680,PERSISTE_FORA_DO_GATE
+orbita_3(grau=2,|O|=12),101:0;109:0;113:0,-10950912,-13890240,-15539040,PERSISTE_FORA_DO_GATE
+orbita_4(grau=2,|O|=12),101:0;109:0;113:0,223488,262080,282528,PERSISTE_FORA_DO_GATE
+orbita_5(grau=3,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_6(grau=4,|O|=6),101:0;109:0;113:0,-5475456,-6945120,-7769520,PERSISTE_FORA_DO_GATE
+orbita_7(grau=3,|O|=8),101:0;109:0;113:0,225792,264576,285120,PERSISTE_FORA_DO_GATE
+orbita_8(grau=3,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_9(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_10(grau=4,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_11(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_12(grau=6,|O|=4),101:0;109:0;113:0,112896,132288,142560,PERSISTE_FORA_DO_GATE
+orbita_13(grau=4,|O|=2),101:0;109:0;113:0,56448,66144,71280,PERSISTE_FORA_DO_GATE
+orbita_14(grau=4,|O|=8),101:0;109:0;113:0,-4608,-4992,-5184,PERSISTE_FORA_DO_GATE
+orbita_15(grau=5,|O|=8),101:0;109:0;113:0,-4608,-4992,-5184,PERSISTE_FORA_DO_GATE
+orbita_16(grau=4,|O|=6),101:0;109:0;113:0,54144,63648,68688,PERSISTE_FORA_DO_GATE
+orbita_17(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_18(grau=6,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_19(grau=6,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_20(grau=7,|O|=8),101:0;109:0;113:0,-4608,-4992,-5184,PERSISTE_FORA_DO_GATE
+orbita_21(grau=8,|O|=1),101:0;109:0;113:0,28224,33072,35640,PERSISTE_FORA_DO_GATE
+orbita_22(grau=1,|O|=6),101:0;109:0;113:0,111744,131040,141264,PERSISTE_FORA_DO_GATE
+orbita_23(grau=2,|O|=24),101:0;109:0;113:0,-21901824,-27780480,-31078080,PERSISTE_FORA_DO_GATE
+orbita_24(grau=3,|O|=12),101:0;109:0;113:0,223488,262080,282528,PERSISTE_FORA_DO_GATE
+orbita_25(grau=3,|O|=12),101:0;109:0;113:0,223488,262080,282528,PERSISTE_FORA_DO_GATE
+orbita_26(grau=3,|O|=12),101:0;109:0;113:0,-10950912,-13890240,-15539040,PERSISTE_FORA_DO_GATE
+orbita_27(grau=4,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_28(grau=5,|O|=6),101:0;109:0;113:0,-11062656,-11924640,-2118960,PERSISTE_FORA_DO_GATE
+orbita_29(grau=2,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_30(grau=3,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_31(grau=3,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_32(grau=4,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_33(grau=4,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_34(grau=4,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_35(grau=5,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_36(grau=4,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_37(grau=5,|O|=48),101:0;109:0;113:0,893952,888576,134784,PERSISTE_FORA_DO_GATE
+orbita_38(grau=6,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_39(grau=3,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_40(grau=4,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_41(grau=5,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_42(grau=5,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_43(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_44(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_45(grau=7,|O|=12),101:0;109:0;113:0,223488,222144,33696,PERSISTE_FORA_DO_GATE
+orbita_46(grau=3,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_47(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_48(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_49(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_50(grau=5,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_51(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_52(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_56(grau=3,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_57(grau=4,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_59(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_63(grau=4,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_64(grau=5,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_67(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_68(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_70(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_74(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_76(grau=7,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_77(grau=7,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_78(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_80(grau=2,|O|=12),101:0;109:0;113:0,-10950912,-13890240,-15539040,PERSISTE_FORA_DO_GATE
+orbita_81(grau=3,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_82(grau=4,|O|=12),101:0;109:0;113:0,338688,396864,427680,PERSISTE_FORA_DO_GATE
+orbita_83(grau=3,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_84(grau=4,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_85(grau=4,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_86(grau=5,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_87(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_88(grau=5,|O|=48),101:0;109:0;113:0,893952,888576,134784,PERSISTE_FORA_DO_GATE
+orbita_89(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_90(grau=4,|O|=24),101:0;109:0;113:0,-21901824,-27780480,-31078080,PERSISTE_FORA_DO_GATE
+orbita_91(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_92(grau=5,|O|=24),101:0;109:0;113:0,677376,793728,855360,PERSISTE_FORA_DO_GATE
+orbita_93(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_94(grau=4,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_95(grau=5,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_96(grau=6,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_97(grau=5,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_98(grau=6,|O|=48),101:0;109:0;113:0,893952,888576,134784,PERSISTE_FORA_DO_GATE
+orbita_99(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_100(grau=7,|O|=48),101:0;109:0;113:0,893952,888576,134784,PERSISTE_FORA_DO_GATE
+orbita_101(grau=6,|O|=12),101:0;109:0;113:0,338688,396864,427680,PERSISTE_FORA_DO_GATE
+orbita_102(grau=7,|O|=24),101:0;109:0;113:0,-3617280,4967040,2431296,PERSISTE_FORA_DO_GATE
+orbita_103(grau=8,|O|=12),101:0;109:0;113:0,-1808640,2483520,1215648,PERSISTE_FORA_DO_GATE
+orbita_104(grau=3,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_105(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_106(grau=4,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_107(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_108(grau=4,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_109(grau=5,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_110(grau=5,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_111(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_112(grau=4,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_115(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_120(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_121(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_122(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_123(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_124(grau=5,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_126(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_132(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_133(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_136(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_144(grau=4,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_146(grau=6,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_147(grau=5,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_149(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_151(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_154(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_155(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_156(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_157(grau=8,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_158(grau=6,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_159(grau=7,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_160(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_168(grau=3,|O|=4),101:0;109:0;113:0,-2304,-2496,-2592,PERSISTE_FORA_DO_GATE
+orbita_169(grau=4,|O|=8),101:0;109:0;113:0,225792,264576,285120,PERSISTE_FORA_DO_GATE
+orbita_170(grau=5,|O|=4),101:0;109:0;113:0,-2304,-2496,-2592,PERSISTE_FORA_DO_GATE
+orbita_171(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_172(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_173(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_174(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_176(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_178(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_179(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_180(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_181(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_182(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_183(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_192(grau=6,|O|=8),101:0;109:0;113:0,225792,264576,285120,PERSISTE_FORA_DO_GATE
+orbita_193(grau=7,|O|=8),101:0;109:0;113:0,-4608,-4992,-5184,PERSISTE_FORA_DO_GATE
+orbita_194(grau=7,|O|=8),101:0;109:0;113:0,225792,264576,285120,PERSISTE_FORA_DO_GATE
+orbita_195(grau=8,|O|=8),101:0;109:0;113:0,-4608,-4992,-5184,PERSISTE_FORA_DO_GATE
+orbita_196(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_197(grau=7,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_198(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_199(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_200(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_202(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_214(grau=3,|O|=4),101:0;109:0;113:0,-2304,-2496,-2592,PERSISTE_FORA_DO_GATE
+orbita_215(grau=4,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_216(grau=5,|O|=12),101:0;109:0;113:0,223488,262080,282528,PERSISTE_FORA_DO_GATE
+orbita_217(grau=5,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_218(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_219(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_220(grau=7,|O|=12),101:0;109:0;113:0,223488,222144,33696,PERSISTE_FORA_DO_GATE
+orbita_221(grau=6,|O|=8),101:0;109:0;113:0,-14750208,-15899520,-2825280,PERSISTE_FORA_DO_GATE
+orbita_222(grau=6,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_223(grau=7,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_224(grau=7,|O|=24),101:0;109:0;113:0,-3617280,4967040,2431296,PERSISTE_FORA_DO_GATE
+orbita_225(grau=8,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_226(grau=9,|O|=4),101:0;109:0;113:0,-7375104,-7949760,-1412640,PERSISTE_FORA_DO_GATE
+orbita_227(grau=4,|O|=8),101:0;109:0;113:0,-4608,-4992,-5184,PERSISTE_FORA_DO_GATE
+orbita_229(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_230(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_231(grau=6,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_247(grau=5,|O|=4),101:0;109:0;113:0,-2304,-2496,-2592,PERSISTE_FORA_DO_GATE
+orbita_248(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_253(grau=9,|O|=12),101:0;109:0;113:0,223488,222144,33696,PERSISTE_FORA_DO_GATE
+orbita_260(grau=2,|O|=3),101:0;109:0;113:0,55872,65520,70632,PERSISTE_FORA_DO_GATE
+orbita_261(grau=3,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_262(grau=4,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_263(grau=4,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_264(grau=4,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_266(grau=6,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_267(grau=4,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_268(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_269(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_271(grau=4,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_272(grau=5,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_273(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_276(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_281(grau=6,|O|=6),101:0;109:0;113:0,111744,131040,141264,PERSISTE_FORA_DO_GATE
+orbita_282(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_283(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_284(grau=6,|O|=12),101:0;109:0;113:0,223488,262080,282528,PERSISTE_FORA_DO_GATE
+orbita_286(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_287(grau=6,|O|=6),101:0;109:0;113:0,-3456,-3744,-3888,PERSISTE_FORA_DO_GATE
+orbita_294(grau=3,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_295(grau=4,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_296(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_299(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_301(grau=4,|O|=48),101:0;109:0;113:0,893952,1048320,1130112,PERSISTE_FORA_DO_GATE
+orbita_303(grau=5,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_304(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_306(grau=6,|O|=48),101:0;109:0;113:0,893952,888576,134784,PERSISTE_FORA_DO_GATE
+orbita_309(grau=5,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_313(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_317(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_318(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_327(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_328(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_329(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_330(grau=7,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_332(grau=7,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_335(grau=8,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_337(grau=5,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_338(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_339(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_346(grau=9,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_347(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_348(grau=7,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_350(grau=8,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_370(grau=4,|O|=12),101:0;109:0;113:0,223488,262080,282528,PERSISTE_FORA_DO_GATE
+orbita_371(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_372(grau=6,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_374(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_375(grau=6,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_377(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_379(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_380(grau=6,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_394(grau=5,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_395(grau=6,|O|=24),101:0;109:0;113:0,446976,524160,565056,PERSISTE_FORA_DO_GATE
+orbita_396(grau=6,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_397(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_398(grau=6,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_400(grau=7,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_403(grau=7,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_405(grau=8,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_406(grau=7,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_408(grau=8,|O|=48),101:0;109:0;113:0,433152,509184,549504,PERSISTE_FORA_DO_GATE
+orbita_411(grau=8,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_431(grau=10,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_436(grau=8,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_439(grau=8,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_441(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_458(grau=4,|O|=3),101:0;109:0;113:0,-2737728,-3472560,-3884760,PERSISTE_FORA_DO_GATE
+orbita_459(grau=5,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_460(grau=6,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_461(grau=6,|O|=12),101:0;109:0;113:0,338688,396864,427680,PERSISTE_FORA_DO_GATE
+orbita_462(grau=6,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_463(grau=7,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_464(grau=8,|O|=6),101:0;109:0;113:0,169344,198432,213840,PERSISTE_FORA_DO_GATE
+orbita_465(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_472(grau=8,|O|=48),101:0;109:0;113:0,-27648,-29952,-31104,PERSISTE_FORA_DO_GATE
+orbita_474(grau=8,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_476(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_479(grau=8,|O|=6),101:0;109:0;113:0,-904320,1241760,607824,PERSISTE_FORA_DO_GATE
+orbita_491(grau=12,|O|=3),101:0;109:0;113:0,-452160,620880,303912,PERSISTE_FORA_DO_GATE
+orbita_493(grau=6,|O|=24),101:0;109:0;113:0,216576,254592,274752,PERSISTE_FORA_DO_GATE
+orbita_494(grau=7,|O|=12),101:0;109:0;113:0,-6912,-7488,-7776,PERSISTE_FORA_DO_GATE
+orbita_496(grau=7,|O|=12),101:0;109:0;113:0,108288,127296,137376,PERSISTE_FORA_DO_GATE
+orbita_497(grau=8,|O|=24),101:0;109:0;113:0,-13824,-14976,-15552,PERSISTE_FORA_DO_GATE
+orbita_499(grau=6,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_503(grau=8,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_512(grau=9,|O|=24),101:0;109:0;113:0,446976,444288,67392,PERSISTE_FORA_DO_GATE
+orbita_517(grau=8,|O|=24),101:0;109:0;113:0,-3617280,4967040,2431296,PERSISTE_FORA_DO_GATE
+orbita_547(grau=11,|O|=12),101:0;109:0;113:0,-1808640,2483520,1215648,PERSISTE_FORA_DO_GATE
+orbita_550(grau=6,|O|=1),101:0;109:0;113:0,-1843776,-1987440,-353160,PERSISTE_FORA_DO_GATE
+orbita_553(grau=8,|O|=12),101:0;109:0;113:0,223488,222144,33696,PERSISTE_FORA_DO_GATE
+orbita_563(grau=10,|O|=2),101:0;109:0;113:0,-3687552,-3974880,-706320,PERSISTE_FORA_DO_GATE
+orbita_566(grau=10,|O|=6),101:0;109:0;113:0,111744,111072,16848,PERSISTE_FORA_DO_GATE
+individual::n=1,101:0;109:0;113:0,-7188864,-9129120,-10218096,PERSISTE_FORA_DO_GATE
+individual::n=2,101:0;109:0;113:0,-46727616,-59339280,-66417624,PERSISTE_FORA_DO_GATE
+individual::n=3,101:0;109:0;113:0,-7006464,-9257664,-10541664,PERSISTE_FORA_DO_GATE
+individual::n=4,101:0;109:0;113:0,-19267776,-25458576,-28989576,PERSISTE_FORA_DO_GATE
+
+## research/tarefas/T-053/outbox/tabelas/dependencia_all_positive.csv
+
+candidato,depende_de_massa_all_positive
+orbita_1(grau=1,|O|=8),true
+orbita_2(grau=2,|O|=4),true
+orbita_3(grau=2,|O|=12),true
+orbita_4(grau=2,|O|=12),true
+orbita_5(grau=3,|O|=24),true
+orbita_6(grau=4,|O|=6),true
+orbita_7(grau=3,|O|=8),true
+orbita_8(grau=3,|O|=24),true
+orbita_9(grau=4,|O|=24),true
+orbita_10(grau=4,|O|=24),true
+orbita_11(grau=5,|O|=24),true
+orbita_12(grau=6,|O|=4),true
+orbita_13(grau=4,|O|=2),true
+orbita_14(grau=4,|O|=8),true
+orbita_15(grau=5,|O|=8),true
+orbita_16(grau=4,|O|=6),true
+orbita_17(grau=5,|O|=24),true
+orbita_18(grau=6,|O|=12),true
+orbita_19(grau=6,|O|=12),true
+orbita_20(grau=7,|O|=8),true
+orbita_21(grau=8,|O|=1),true
+orbita_22(grau=1,|O|=6),true
+orbita_23(grau=2,|O|=24),true
+orbita_24(grau=3,|O|=12),true
+orbita_25(grau=3,|O|=12),true
+orbita_26(grau=3,|O|=12),true
+orbita_27(grau=4,|O|=24),true
+orbita_28(grau=5,|O|=6),true
+orbita_29(grau=2,|O|=24),true
+orbita_30(grau=3,|O|=48),true
+orbita_31(grau=3,|O|=48),true
+orbita_32(grau=4,|O|=48),true
+orbita_33(grau=4,|O|=24),true
+orbita_34(grau=4,|O|=48),true
+orbita_35(grau=5,|O|=48),true
+orbita_36(grau=4,|O|=24),true
+orbita_37(grau=5,|O|=48),true
+orbita_38(grau=6,|O|=24),true
+orbita_39(grau=3,|O|=12),true
+orbita_40(grau=4,|O|=48),true
+orbita_41(grau=5,|O|=24),true
+orbita_42(grau=5,|O|=24),true
+orbita_43(grau=5,|O|=24),true
+orbita_44(grau=6,|O|=48),true
+orbita_45(grau=7,|O|=12),true
+orbita_46(grau=3,|O|=12),true
+orbita_47(grau=4,|O|=24),true
+orbita_48(grau=4,|O|=24),true
+orbita_49(grau=5,|O|=24),true
+orbita_50(grau=5,|O|=12),true
+orbita_51(grau=5,|O|=24),true
+orbita_52(grau=6,|O|=24),true
+orbita_56(grau=3,|O|=12),true
+orbita_57(grau=4,|O|=48),true
+orbita_59(grau=5,|O|=24),true
+orbita_63(grau=4,|O|=24),true
+orbita_64(grau=5,|O|=48),true
+orbita_67(grau=6,|O|=24),true
+orbita_68(grau=6,|O|=48),true
+orbita_70(grau=6,|O|=24),true
+orbita_74(grau=6,|O|=24),true
+orbita_76(grau=7,|O|=12),true
+orbita_77(grau=7,|O|=12),true
+orbita_78(grau=8,|O|=24),true
+orbita_80(grau=2,|O|=12),true
+orbita_81(grau=3,|O|=24),true
+orbita_82(grau=4,|O|=12),true
+orbita_83(grau=3,|O|=48),true
+orbita_84(grau=4,|O|=48),true
+orbita_85(grau=4,|O|=48),true
+orbita_86(grau=5,|O|=48),true
+orbita_87(grau=4,|O|=24),true
+orbita_88(grau=5,|O|=48),true
+orbita_89(grau=6,|O|=24),true
+orbita_90(grau=4,|O|=24),true
+orbita_91(grau=5,|O|=24),true
+orbita_92(grau=5,|O|=24),true
+orbita_93(grau=6,|O|=24),true
+orbita_94(grau=4,|O|=24),true
+orbita_95(grau=5,|O|=48),true
+orbita_96(grau=6,|O|=24),true
+orbita_97(grau=5,|O|=48),true
+orbita_98(grau=6,|O|=48),true
+orbita_99(grau=6,|O|=48),true
+orbita_100(grau=7,|O|=48),true
+orbita_101(grau=6,|O|=12),true
+orbita_102(grau=7,|O|=24),true
+orbita_103(grau=8,|O|=12),true
+orbita_104(grau=3,|O|=24),true
+orbita_105(grau=4,|O|=24),true
+orbita_106(grau=4,|O|=24),true
+orbita_107(grau=5,|O|=24),true
+orbita_108(grau=4,|O|=48),true
+orbita_109(grau=5,|O|=48),true
+orbita_110(grau=5,|O|=48),true
+orbita_111(grau=6,|O|=48),true
+orbita_112(grau=4,|O|=48),true
+orbita_115(grau=6,|O|=48),true
+orbita_120(grau=5,|O|=24),true
+orbita_121(grau=6,|O|=24),true
+orbita_122(grau=6,|O|=24),true
+orbita_123(grau=7,|O|=24),true
+orbita_124(grau=5,|O|=48),true
+orbita_126(grau=6,|O|=48),true
+orbita_132(grau=5,|O|=24),true
+orbita_133(grau=6,|O|=24),true
+orbita_136(grau=6,|O|=48),true
+orbita_144(grau=4,|O|=12),true
+orbita_146(grau=6,|O|=12),true
+orbita_147(grau=5,|O|=48),true
+orbita_149(grau=6,|O|=48),true
+orbita_151(grau=6,|O|=24),true
+orbita_154(grau=6,|O|=24),true
+orbita_155(grau=7,|O|=24),true
+orbita_156(grau=7,|O|=24),true
+orbita_157(grau=8,|O|=24),true
+orbita_158(grau=6,|O|=24),true
+orbita_159(grau=7,|O|=48),true
+orbita_160(grau=8,|O|=24),true
+orbita_168(grau=3,|O|=4),true
+orbita_169(grau=4,|O|=8),true
+orbita_170(grau=5,|O|=4),true
+orbita_171(grau=4,|O|=24),true
+orbita_172(grau=5,|O|=24),true
+orbita_173(grau=5,|O|=24),true
+orbita_174(grau=6,|O|=24),true
+orbita_176(grau=6,|O|=24),true
+orbita_178(grau=5,|O|=24),true
+orbita_179(grau=6,|O|=24),true
+orbita_180(grau=6,|O|=24),true
+orbita_181(grau=7,|O|=24),true
+orbita_182(grau=5,|O|=24),true
+orbita_183(grau=6,|O|=48),true
+orbita_192(grau=6,|O|=8),true
+orbita_193(grau=7,|O|=8),true
+orbita_194(grau=7,|O|=8),true
+orbita_195(grau=8,|O|=8),true
+orbita_196(grau=6,|O|=24),true
+orbita_197(grau=7,|O|=24),true
+orbita_198(grau=7,|O|=24),true
+orbita_199(grau=8,|O|=24),true
+orbita_200(grau=7,|O|=24),true
+orbita_202(grau=8,|O|=24),true
+orbita_214(grau=3,|O|=4),true
+orbita_215(grau=4,|O|=24),true
+orbita_216(grau=5,|O|=12),true
+orbita_217(grau=5,|O|=24),true
+orbita_218(grau=5,|O|=24),true
+orbita_219(grau=6,|O|=48),true
+orbita_220(grau=7,|O|=12),true
+orbita_221(grau=6,|O|=8),true
+orbita_222(grau=6,|O|=24),true
+orbita_223(grau=7,|O|=24),true
+orbita_224(grau=7,|O|=24),true
+orbita_225(grau=8,|O|=24),true
+orbita_226(grau=9,|O|=4),true
+orbita_227(grau=4,|O|=8),true
+orbita_229(grau=5,|O|=24),true
+orbita_230(grau=6,|O|=24),true
+orbita_231(grau=6,|O|=24),true
+orbita_247(grau=5,|O|=4),true
+orbita_248(grau=6,|O|=24),true
+orbita_253(grau=9,|O|=12),true
+orbita_260(grau=2,|O|=3),true
+orbita_261(grau=3,|O|=24),true
+orbita_262(grau=4,|O|=12),true
+orbita_263(grau=4,|O|=24),true
+orbita_264(grau=4,|O|=24),true
+orbita_266(grau=6,|O|=12),true
+orbita_267(grau=4,|O|=12),true
+orbita_268(grau=5,|O|=24),true
+orbita_269(grau=5,|O|=24),true
+orbita_271(grau=4,|O|=12),true
+orbita_272(grau=5,|O|=48),true
+orbita_273(grau=6,|O|=24),true
+orbita_276(grau=6,|O|=48),true
+orbita_281(grau=6,|O|=6),true
+orbita_282(grau=6,|O|=24),true
+orbita_283(grau=7,|O|=24),true
+orbita_284(grau=6,|O|=12),true
+orbita_286(grau=8,|O|=24),true
+orbita_287(grau=6,|O|=6),true
+orbita_294(grau=3,|O|=12),true
+orbita_295(grau=4,|O|=48),true
+orbita_296(grau=5,|O|=24),true
+orbita_299(grau=6,|O|=48),true
+orbita_301(grau=4,|O|=48),true
+orbita_303(grau=5,|O|=48),true
+orbita_304(grau=6,|O|=48),true
+orbita_306(grau=6,|O|=48),true
+orbita_309(grau=5,|O|=48),true
+orbita_313(grau=6,|O|=48),true
+orbita_317(grau=5,|O|=24),true
+orbita_318(grau=6,|O|=48),true
+orbita_327(grau=5,|O|=24),true
+orbita_328(grau=6,|O|=48),true
+orbita_329(grau=6,|O|=48),true
+orbita_330(grau=7,|O|=48),true
+orbita_332(grau=7,|O|=48),true
+orbita_335(grau=8,|O|=48),true
+orbita_337(grau=5,|O|=24),true
+orbita_338(grau=6,|O|=48),true
+orbita_339(grau=6,|O|=48),true
+orbita_346(grau=9,|O|=24),true
+orbita_347(grau=6,|O|=48),true
+orbita_348(grau=7,|O|=48),true
+orbita_350(grau=8,|O|=48),true
+orbita_370(grau=4,|O|=12),true
+orbita_371(grau=5,|O|=24),true
+orbita_372(grau=6,|O|=12),true
+orbita_374(grau=6,|O|=48),true
+orbita_375(grau=6,|O|=48),true
+orbita_377(grau=6,|O|=24),true
+orbita_379(grau=8,|O|=24),true
+orbita_380(grau=6,|O|=24),true
+orbita_394(grau=5,|O|=24),true
+orbita_395(grau=6,|O|=24),true
+orbita_396(grau=6,|O|=24),true
+orbita_397(grau=7,|O|=24),true
+orbita_398(grau=6,|O|=48),true
+orbita_400(grau=7,|O|=48),true
+orbita_403(grau=7,|O|=48),true
+orbita_405(grau=8,|O|=48),true
+orbita_406(grau=7,|O|=48),true
+orbita_408(grau=8,|O|=48),true
+orbita_411(grau=8,|O|=24),true
+orbita_431(grau=10,|O|=24),true
+orbita_436(grau=8,|O|=12),true
+orbita_439(grau=8,|O|=48),true
+orbita_441(grau=8,|O|=24),true
+orbita_458(grau=4,|O|=3),true
+orbita_459(grau=5,|O|=24),true
+orbita_460(grau=6,|O|=12),true
+orbita_461(grau=6,|O|=12),true
+orbita_462(grau=6,|O|=12),true
+orbita_463(grau=7,|O|=24),true
+orbita_464(grau=8,|O|=6),true
+orbita_465(grau=6,|O|=24),true
+orbita_472(grau=8,|O|=48),true
+orbita_474(grau=8,|O|=12),true
+orbita_476(grau=8,|O|=24),true
+orbita_479(grau=8,|O|=6),true
+orbita_491(grau=12,|O|=3),true
+orbita_493(grau=6,|O|=24),true
+orbita_494(grau=7,|O|=12),true
+orbita_496(grau=7,|O|=12),true
+orbita_497(grau=8,|O|=24),true
+orbita_499(grau=6,|O|=24),true
+orbita_503(grau=8,|O|=24),true
+orbita_512(grau=9,|O|=24),true
+orbita_517(grau=8,|O|=24),true
+orbita_547(grau=11,|O|=12),true
+orbita_550(grau=6,|O|=1),true
+orbita_553(grau=8,|O|=12),true
+orbita_563(grau=10,|O|=2),true
+orbita_566(grau=10,|O|=6),true
+individual::n=1,true
+individual::n=2,true
+individual::n=3,true
+individual::n=4,true
+
+## research/tarefas/T-053/outbox/tabelas/gate_agrupamentos_orbitas_s1_311.csv
+
+grouping,group,orbitas_no_grupo,primos_presentes,status_incompleto,residues_gate,status_gate,T_61,T_73,T_89,T_97,T_101,T_109,T_113,zero_inteiro_no_gate
+individual,n=1,2,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-1442784,-2571216,-4826640,-6331440,-7188864,-9129120,-10218096,false
+individual,n=10,40,4,COMPLETO,61:0;73:28;89:12;97:32,FALHA,439152,-374040,-1365240,-445800,-422208,-5137200,-3011400,false
+individual,n=11,18,4,COMPLETO,61:32;73:64;89:24;97:28,FALHA,-180288,596832,-394272,-555744,-205056,2887488,-1279584,false
+individual,n=12,7,4,COMPLETO,61:8;73:16;89:48;97:76,FALHA,-45072,149208,-98568,-138936,-51264,721872,-319896,false
+individual,n=13,2,4,COMPLETO,61:0;73:4;89:0;97:32,FALHA,32928,-91728,315504,-201264,120960,512736,571536,false
+individual,n=14,1,4,COMPLETO,61:0;73:44;89:24;97:68,FALHA,2352,-6552,22536,-14376,8640,36624,40824,false
+individual,n=2,7,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-9378096,-16712904,-31373160,-41154360,-46727616,-59339280,-66417624,false
+individual,n=3,18,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-888384,-1969824,-4352544,-6030048,-7006464,-9257664,-10541664,false
+individual,n=4,40,4,COMPLETO,61:0;73:0;89:0;97:0,FECHA,-2443056,-5417016,-11969496,-16582632,-19267776,-25458576,-28989576,false
+individual,n=5,68,4,COMPLETO,61:24;73:8;89:24;97:76,FALHA,1511520,617040,1836432,10261296,-2765952,-2573280,5646960,false
+individual,n=6,96,4,COMPLETO,61:8;73:12;89:36;97:68,FALHA,2267280,925560,2754648,15391944,-4148928,-3859920,8470440,false
+individual,n=7,108,4,COMPLETO,61:40;73:44;89:60;97:68,FALHA,-894336,1217856,-661440,-1166400,-984576,13088640,5131968,false
+individual,n=8,96,4,COMPLETO,61:0;73:64;89:0;97:48,FALHA,-782544,1065624,-578760,-1020600,-861504,11452560,4490472,false
+individual,n=9,68,4,COMPLETO,61:0;73:56;89:24;97:64,FALHA,878304,-748080,-2730480,-891600,-844416,-10274400,-6022800,false
+paridade,negs_impar,284,4,COMPLETO,61:40;73:40;89:48;97:84,FALHA,-983040,-2949120,-10813440,-4915200,-18874368,-14745600,-16711680,false
+paridade,negs_par,287,4,COMPLETO,61:16;73:28;89:36;97:16,FALHA,-9939984,-20370120,-42608040,-43964760,-71470656,-81583920,-85736760,false
+metade,n<=7,339,4,COMPLETO,61:16;73:64;89:36;97:28,FALHA,-11267856,-23910504,-48592200,-45611640,-88090176,-96529200,-96917592,false
+metade,n>=8,232,4,COMPLETO,61:40;73:4;89:48;97:72,FALHA,344832,591264,-4829280,-3268320,-2254848,199680,-5530848,false
+complemento,pair=1,3,4,COMPLETO,61:0;73:44;89:24;97:68,FALHA,-1440432,-2577768,-4804104,-6345816,-7180224,-9092496,-10177272,false
+complemento,pair=2,9,4,COMPLETO,61:0;73:4;89:0;97:32,FALHA,-9345168,-16804632,-31057656,-41355624,-46606656,-58826544,-65846088,false
+complemento,pair=3,25,4,COMPLETO,61:8;73:16;89:48;97:76,FALHA,-933456,-1820616,-4451112,-6168984,-7057728,-8535792,-10861560,false
+complemento,pair=4,58,4,COMPLETO,61:32;73:64;89:24;97:28,FALHA,-2623344,-4820184,-12363768,-17138376,-19472832,-22571088,-30269160,false
+complemento,pair=5,108,4,COMPLETO,61:24;73:36;89:36;97:16,FALHA,1950672,243000,471192,9815496,-3188160,-7710480,2635560,false
+complemento,pair=6,164,4,COMPLETO,61:8;73:0;89:60;97:40,FALHA,3145584,177480,24168,14500344,-4993344,-14134320,2447640,false
+complemento,pair=7,204,4,COMPLETO,61:40;73:40;89:60;97:24,FALHA,-1676880,2283480,-1240200,-2187000,-1846080,24541200,9622440,false
+faixa_central,borda,203,4,COMPLETO,61:8;73:28;89:48;97:36,FALHA,-12391728,-25780200,-52205448,-61193304,-83505600,-106736400,-114518520,false
+faixa_central,central_6_9,368,4,COMPLETO,61:48;73:40;89:36;97:64,FALHA,1468704,2460960,-1216032,12313344,-6839424,10406880,12070080,false
+
+## research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js
+
+// T-053 — gate de orbitas de D4 sob G = S4 x C2.
+//
+// Entrada: histogramas de padrao de sinal produzidos por enumera_padroes_sinais.cpp.
+// Familia de candidatos: PRE-REGISTRADA em bundle/instrucoes.md, secao "A familia de
+// candidatos". Nada aqui a reescreve.
+//
+// GROUND TRUTH primeiro (papel secao 3): antes de emitir qualquer resultado novo, o script
+//   (a) reconstroi as 3 tabelas de estratos congeladas (61/73/89/97) do histograma;
+//   (b) reproduz as 29 linhas do gate congelado mapa_estratos_nao_globais_s1_309.csv;
+//   (c) reconfere o grupo contra o congelado: 91 pares -> 7 classes Q1..Q7 nos tamanhos
+//       que auditoria_classificacao_quadratica_c4_gamma.py declara.
+// Falhou qualquer uma, nenhum resultado abaixo vale.
+
+"use strict";
+const fs = require("fs");
+const path = require("path");
+
+const RAIZ = path.resolve(__dirname, "..", "..");
+const BUNDLE = path.join(RAIZ, "bundle", "arquivos", "legacy", "labs", "sato_tate_vertical_cliques");
+const TAB = path.join(RAIZ, "outbox", "tabelas");
+const GATE_PRIMES = [61, 73, 89, 97];
+const FORA_DO_GATE = [101, 109, 113];
+const TODOS = [...GATE_PRIMES, ...FORA_DO_GATE];
+const N = 14, NMASK = 1 << N;
+const out = [];
+const say = (s) => { out.push(s); console.log(s); };
+
+// ---------------------------------------------------------------- os 14 fatores e o grupo
+// all_factors() verbatim de auditoria_classificacao_quadratica_c4_gamma.py
+const FACTORS = [];
+for (let i = 0; i < 4; i++) { FACTORS.push(["A", i, 0]); FACTORS.push(["A", i, 1]); }
+for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) FACTORS.push(["E", i, j]);
+const KEY = (f) => f.join("|");
+const INDEX = new Map(FACTORS.map((f, i) => [KEY(f), i]));
+
+// transform_factor(f, perm, swap_anchor) verbatim do mesmo modulo
+function transformFactor(f, perm, swap) {
+  const [kind, a, b] = f;
+  if (kind === "A") { let side = b; if (swap) side = 1 - side; return ["A", perm[a], side]; }
+  const i = perm[a], j = perm[b];
+  return ["E", Math.min(i, j), Math.max(i, j)];
+}
+function permutacoes(arr) {
+  if (arr.length <= 1) return [arr];
+  const r = [];
+  for (let i = 0; i < arr.length; i++) {
+    const rest = [...arr.slice(0, i), ...arr.slice(i + 1)];
+    for (const q of permutacoes(rest)) r.push([arr[i], ...q]);
+  }
+  return r;
+}
+// G = S4 x C2, ordem 48, como permutacoes dos 14 indices de fator
+const G = [];
+for (const perm of permutacoes([0, 1, 2, 3])) for (const swap of [false, true]) {
+  const img = FACTORS.map((f) => INDEX.get(KEY(transformFactor(f, perm, swap))));
+  if (img.some((v) => v === undefined)) throw new Error("acao do grupo saiu do conjunto de fatores");
+  G.push(img);
+}
+
+// ------------------------------------------------------- (c) conferencia do grupo congelado
+function classifyPair(a, b) {                       // classify_pair verbatim
+  if (a[0] === "A" && b[0] === "A") {
+    if (a[1] === b[1]) return "Q1_anchor_same_vertex";
+    return a[2] === b[2] ? "Q2_anchor_distinct_same_side" : "Q3_anchor_distinct_cross";
+  }
+  if (a[0] === "E" && b[0] === "E") {
+    const va = new Set([a[1], a[2]]), vb = new Set([b[1], b[2]]);
+    return [...va].some((v) => vb.has(v)) ? "Q6_edge_edge_adjacent" : "Q7_edge_edge_disjoint";
+  }
+  const anchor = a[0] === "A" ? a : b, edge = a[0] === "A" ? b : a;
+  return (anchor[1] === edge[1] || anchor[1] === edge[2]) ? "Q4_anchor_edge_incident" : "Q5_anchor_edge_disjoint";
+}
+const TAM_ESPERADO = { Q1_anchor_same_vertex: 4, Q2_anchor_distinct_same_side: 12,
+  Q3_anchor_distinct_cross: 12, Q4_anchor_edge_incident: 24, Q5_anchor_edge_disjoint: 24,
+  Q6_edge_edge_adjacent: 12, Q7_edge_edge_disjoint: 3 };
+
+// orbitas de mascaras sob G
+function orbitasDeMascaras() {
+  const orbId = new Int32Array(NMASK).fill(-1);
+  const orbs = [];
+  const permMask = (g, m) => { let r = 0; for (let i = 0; i < N; i++) if (m & (1 << i)) r |= (1 << g[i]); return r; };
+  for (let m = 0; m < NMASK; m++) {
+    if (orbId[m] !== -1) continue;
+    const id = orbs.length, membros = new Set();
+    for (const g of G) membros.add(permMask(g, m));
+    for (const s of membros) orbId[s] = id;
+    orbs.push({ id, rep: m, grau: popcount(m), membros: [...membros].sort((a, b) => a - b) });
+  }
+  return { orbId, orbs };
+}
+function popcount(x) { let c = 0; while (x) { x &= x - 1; c++; } return c; }
+
+// -------------------------------------------------------------------- leitura e transformada
+function lerHistograma(p) {
+  const f = path.join(TAB, `hist_sinais_p${p}.csv`);
+  const h = new Float64Array(NMASK);
+  const linhas = fs.readFileSync(f, "utf8").trim().split(/\r?\n/).slice(1);
+  let soma = 0;
+  for (const l of linhas) { const c = l.split(","); const m = +c[1], n = +c[3]; h[m] = n; soma += n; }
+  return { h, soma, linhas: linhas.length };
+}
+// Walsh-Hadamard: W[S] = sum_m h[m] * (-1)^popcount(S & m) = soma sobre D4 de prod_{f in S} chi(f)
+function wht(h) {
+  const w = Float64Array.from(h);
+  for (let len = 1; len < NMASK; len <<= 1)
+    for (let i = 0; i < NMASK; i += len << 1)
+      for (let j = i; j < i + len; j++) { const a = w[j], b = w[j + len]; w[j] = a + b; w[j + len] = a - b; }
+  return w;
+}
+const modNorm = (x, m) => { const r = x % m; return r < 0 ? r + m : r; };
+
+// elementary_coeff(n,d): coeficiente de z^d em (1+z)^(14-n)(1-z)^n
+function elementaryCoeff(n, d) {
+  let poly = new Array(N + 1).fill(0); poly[0] = 1;
+  for (let i = 0; i < N; i++) { const s = i < n ? -1 : 1; for (let k = Math.min(i + 1, N); k >= 1; k--) poly[k] += s * poly[k - 1]; }
+  return poly[d];
+}
+
+// ============================================================================ GROUND TRUTH
+say("[GROUND_TRUTH]");
+let gtFalhas = 0;
+
+// (c) grupo
+{
+  const pares = [], classes = {};
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) pares.push([FACTORS[i], FACTORS[j]]);
+  for (const [a, b] of pares) { const c = classifyPair(a, b); classes[c] = (classes[c] || 0) + 1; }
+  const tamOk = JSON.stringify(Object.keys(classes).sort().map((k) => [k, classes[k]]))
+             === JSON.stringify(Object.keys(TAM_ESPERADO).sort().map((k) => [k, TAM_ESPERADO[k]]));
+  // orbitas de pares sob G respeitam as classes (orbit_ok do congelado)
+  const { orbId } = orbitasDeMascaras();
+  let orbitaRespeitaClasse = true;
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const alvo = classifyPair(FACTORS[i], FACTORS[j]);
+    for (const g of G) { const a = FACTORS[g[i]], b = FACTORS[g[j]];
+      if (classifyPair(a, b) !== alvo) orbitaRespeitaClasse = false; }
+  }
+  const nOrbPares = new Set();
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) nOrbPares.add(orbId[(1 << i) | (1 << j)]);
+  say(`grupo_ordem=${G.length}`);
+  say(`grupo_ordem_esperada=48 ok=${G.length === 48}`);
+  say(`pares=${pares.length} esperado=91 ok=${pares.length === 91}`);
+  say(`classes_tamanhos=${JSON.stringify(classes)}`);
+  say(`classes_batem_congelado=${tamOk}`);
+  say(`orbitas_de_pares=${nOrbPares.size} classes_congeladas=7 ok=${nOrbPares.size === 7}`);
+  say(`orbita_respeita_classe=${orbitaRespeitaClasse}`);
+  if (!(tamOk && pares.length === 91 && G.length === 48 && nOrbPares.size === 7 && orbitaRespeitaClasse)) gtFalhas++;
+}
+
+// (a) tabelas de estratos congeladas
+const HIST = {}, W = {}, COUNT_NEGS = {};
+for (const p of TODOS) {
+  const { h, soma, linhas } = lerHistograma(p);
+  const esperado = (p - 2) * (p - 3) * (p - 4) * (p - 5);
+  if (soma !== esperado) { say(`FALHA soma do histograma p=${p}: ${soma} != ${esperado}`); gtFalhas++; }
+  HIST[p] = h; W[p] = wht(h);
+  const cn = new Array(N + 1).fill(0);
+  for (let m = 0; m < NMASK; m++) if (h[m]) cn[popcount(m)] += h[m];
+  COUNT_NEGS[p] = cn;
+  say(`p=${p} |D4|=${soma} esperado=${esperado} ok=${soma === esperado} padroes_ocupados=${linhas}`);
+}
+
+function conferirCongelada(arquivo, colContrib, colRes) {
+  const txt = fs.readFileSync(path.join(BUNDLE, "resultados", arquivo), "utf8").trim().split(/\r?\n/);
+  const head = txt[0].split(","); let cel = 0, bad = 0;
+  for (const l of txt.slice(1)) {
+    const c = l.split(","), r = {}; head.forEach((k, i) => r[k] = c[i]);
+    const p = +r.p, mod = +r.mod, negs = +r.negs;
+    const contribEsp = +r[colContrib], resEsp = +r[colRes];
+    const cnt = COUNT_NEGS[p][negs];
+    const contrib = cnt * (elementaryCoeff(negs, 7) + elementaryCoeff(negs, 8));
+    cel += 4;
+    if (+r.zeros !== 0) { bad++; say(`  DIVERGENCIA zeros p=${p} negs=${negs}`); }
+    if (cnt !== +r.count) { bad++; say(`  DIVERGENCIA count p=${p} negs=${negs} obtido=${cnt} congelado=${r.count}`); }
+    if (contrib !== contribEsp) { bad++; say(`  DIVERGENCIA contribuicao p=${p} negs=${negs} obtido=${contrib} congelado=${contribEsp}`); }
+    if (modNorm(contrib, mod) !== resEsp) { bad++; say(`  DIVERGENCIA residuo p=${p} negs=${negs} obtido=${modNorm(contrib, mod)} congelado=${resEsp}`); }
+  }
+  say(`${arquivo}: linhas=${txt.length - 1} celulas=${cel} divergencias=${bad}`);
+  if (bad) gtFalhas++;
+  return txt.length - 1;
+}
+let linhasCongeladas = 0;
+linhasCongeladas += conferirCongelada("contra_auditoria_p61_e7_e8_padroes.csv", "contribution_e7e8", "residue_e7e8");
+linhasCongeladas += conferirCongelada("classificacao_excecoes_agregados_e7_padroes.csv", "contribution_e7e8", "residue_e7e8");
+linhasCongeladas += conferirCongelada("granular_p97_estratos_sinais.csv", "coeff_sum_e7e8", "residue_e7e8");
+
+// (b) reproduzir as 29 linhas do gate congelado
+function groupKey(name, negs) {                      // group_key verbatim
+  if (name === "individual") return `n=${negs}`;
+  if (name === "paridade") return negs % 2 === 0 ? "negs_par" : "negs_impar";
+  if (name === "metade") return negs <= 7 ? "n<=7" : "n>=8";
+  if (name === "complemento") return `pair=${Math.min(negs, 15 - negs)}`;
+  if (name === "faixa_central") return (negs >= 6 && negs <= 9) ? "central_6_9" : "borda";
+  throw new Error(name);
+}
+const AGRUPAMENTOS = ["individual", "paridade", "metade", "complemento", "faixa_central"];
+{
+  const linhas = [];
+  for (const g of AGRUPAMENTOS) {
+    const acc = new Map();
+    for (const p of GATE_PRIMES) for (let n = 0; n <= N; n++) {
+      const cnt = COUNT_NEGS[p][n];
+      if (!cnt) continue;                            // estrato ausente: o congelado o IGNORA (OP-116)
+      const k = `${groupKey(g, n)} ${p}`;
+      acc.set(k, (acc.get(k) || 0) + cnt * (elementaryCoeff(n, 7) + elementaryCoeff(n, 8)));
+    }
+    const porGrupo = new Map();
+    for (const [k, v] of acc) { const [key, p] = k.split(" ");
+      if (!porGrupo.has(key)) porGrupo.set(key, []); porGrupo.get(key).push([+p, modNorm(v, +p - 5)]); }
+    for (const key of [...porGrupo.keys()].sort()) {
+      const res = porGrupo.get(key).sort((a, b) => a[0] - b[0]);
+      linhas.push({ grouping: g, group: key,
+        residues_gate: res.map(([p, r]) => `${p}:${r}`).join(";"),
+        status_gate: res.every(([, r]) => r === 0) ? "FECHA" : "FALHA" });
+    }
+  }
+  const congelado = fs.readFileSync(path.join(BUNDLE, "resultados", "mapa_estratos_nao_globais_s1_309.csv"), "utf8")
+    .trim().split(/\r?\n/).slice(1).map((l) => { const c = l.split(","); return { grouping: c[0], group: c[1], residues_gate: c[2], status_gate: c[3] }; });
+  let bad = 0;
+  const chave = (r) => `${r.grouping}|${r.group}`;
+  const meu = new Map(linhas.map((r) => [chave(r), r]));
+  for (const r of congelado) { const m = meu.get(chave(r));
+    if (!m || m.residues_gate !== r.residues_gate || m.status_gate !== r.status_gate) { bad++;
+      say(`  DIVERGENCIA gate ${chave(r)} obtido=${m ? m.residues_gate + "/" + m.status_gate : "AUSENTE"} congelado=${r.residues_gate}/${r.status_gate}`); } }
+  say(`gate_s1_309_congelado: linhas=${congelado.length} reproduzidas=${congelado.length - bad} divergencias=${bad}`);
+  if (bad || congelado.length !== 29) gtFalhas++;
+}
+say(`status_ground_truth: ${gtFalhas === 0 ? "PASSOU" : "FALHOU"} (falhas=${gtFalhas})`);
+if (gtFalhas) { fs.writeFileSync(path.join(TAB, "saida_gate_orbitas_s1_311.txt"), out.join("\n") + "\n"); process.exit(1); }
+say("");
+
+// ================================================================ PREDICAO 2 pre-registrada
+say("[PREDICAO_2_W_CONSTANTE_NA_ORBITA]");
+const { orbId, orbs } = orbitasDeMascaras();
+{
+  let viola = 0, checados = 0, maxDesvio = 0;
+  for (const o of orbs) { for (const p of TODOS) { const v0 = W[p][o.membros[0]];
+    for (const s of o.membros) { checados++; const d = Math.abs(W[p][s] - v0); if (d > 0) { viola++; maxDesvio = Math.max(maxDesvio, d); } } } }
+  say(`orbitas=${orbs.length} pares_(orbita,primo)_checados=${checados} violacoes=${viola} desvio_max=${maxDesvio}`);
+  say(`predicao_2_confirmada=${viola === 0}`);
+}
+say("");
+
+// ============================================================== MULTIPLICIDADE, antes de ler
+say("[MULTIPLICIDADE]");
+const orbsGate = orbs.filter((o) => o.grau >= 1);           // grau 0 = conjunto vazio, fora da familia (d = 1..14)
+const porGrau = {};
+for (const o of orbsGate) porGrau[o.grau] = (porGrau[o.grau] || 0) + 1;
+say(`subconjuntos_possiveis=2^14=${NMASK}`);
+say(`orbitas_totais_incluindo_grau_0=${orbs.length}`);
+say(`orbitas_ao_gate_graus_1_a_14=${orbsGate.length}`);
+for (let d = 1; d <= N; d++) say(`  grau_${d}: orbitas=${porGrau[d] || 0} subconjuntos=${binom(N, d)}`);
+function binom(n, k) { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); }
+say("");
+
+// ============================================================================== O GATE
+// candidato nivel 1 (familia pre-registrada, item 3): uma orbita = um candidato.
+// T_O(p) = soma sobre D4 de soma_{S em O} prod_{f em S} chi(f) = soma_{S em O} W_S(p)
+function TO(o, p) { let s = 0; const w = W[p]; for (const m of o.membros) s += w[m]; return s; }
+
+say("[GATE_ORBITAS]");
+const linhasGate = [];
+for (const o of orbsGate) {
+  const res = GATE_PRIMES.map((p) => [p, modNorm(TO(o, p), p - 5)]);
+  const inteiros = TODOS.map((p) => TO(o, p));
+  const primosPresentes = GATE_PRIMES.length;   // T_O e soma sobre TODO D4: definida em todo primo
+  const fecha = res.every(([, r]) => r === 0);
+  const zeroInteiroNoGate = GATE_PRIMES.every((p, i) => inteiros[i] === 0);
+  const zeroInteiroEm7 = inteiros.every((v) => v === 0);
+  linhasGate.push({ orbita: o.id, grau: o.grau, tamanho_orbita: o.membros.length,
+    representante: o.rep, primos_presentes: primosPresentes,
+    status_incompleto: primosPresentes === 4 ? "COMPLETO" : "INCOMPLETO",
+    residues_gate: res.map(([p, r]) => `${p}:${r}`).join(";"),
+    status_gate: primosPresentes === 4 && fecha ? "FECHA" : "FALHA",
+    T_61: inteiros[0], T_73: inteiros[1], T_89: inteiros[2], T_97: inteiros[3],
+    T_101: inteiros[4], T_109: inteiros[5], T_113: inteiros[6],
+    zero_inteiro_no_gate: zeroInteiroNoGate, zero_inteiro_em_7_primos: zeroInteiroEm7 });
+}
+const fecham = linhasGate.filter((r) => r.status_gate === "FECHA");
+const incompletas = linhasGate.filter((r) => r.status_incompleto === "INCOMPLETO");
+say(`candidatos_nivel_1_ao_gate=${linhasGate.length}`);
+say(`linhas_INCOMPLETO=${incompletas.length}   (contadas como fechamento: 0, por construcao)`);
+say(`fecham_nos_quatro_primos=${fecham.length}`);
+const fechamZero = fecham.filter((r) => r.zero_inteiro_no_gate);
+say(`  destes, com T_O = 0 como INTEIRO nos quatro primos=${fechamZero.length}`);
+say(`  destes, com T_O = 0 como INTEIRO nos sete primos=${fecham.filter((r) => r.zero_inteiro_em_7_primos).length}`);
+say(`  destes, com algum T_O != 0 (fechamento nao trivial)=${fecham.filter((r) => !r.zero_inteiro_no_gate).length}`);
+say(`fecham_por_grau=${JSON.stringify(fecham.reduce((a, r) => (a[r.grau] = (a[r.grau] || 0) + 1, a), {}))}`);
+say("");
+
+// candidato nivel 2 (item 5): os 5 agrupamentos pre-registrados sobre o rotulo de orbita (grau)
+say("[GATE_AGRUPAMENTOS_SOBRE_ROTULO_DE_ORBITA]");
+const linhasAgr = [];
+for (const g of AGRUPAMENTOS) {
+  const grupos = new Map();
+  for (const o of orbsGate) { const k = groupKey(g, o.grau); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); }
+  for (const k of [...grupos.keys()].sort()) {
+    const membros = grupos.get(k);
+    const inteiros = TODOS.map((p) => membros.reduce((s, o) => s + TO(o, p), 0));
+    const res = GATE_PRIMES.map((p, i) => [p, modNorm(inteiros[i], p - 5)]);
+    linhasAgr.push({ grouping: g, group: k, orbitas_no_grupo: membros.length, primos_presentes: 4,
+      status_incompleto: "COMPLETO", residues_gate: res.map(([p, r]) => `${p}:${r}`).join(";"),
+      status_gate: res.every(([, r]) => r === 0) ? "FECHA" : "FALHA",
+      T_61: inteiros[0], T_73: inteiros[1], T_89: inteiros[2], T_97: inteiros[3],
+      T_101: inteiros[4], T_109: inteiros[5], T_113: inteiros[6],
+      zero_inteiro_no_gate: GATE_PRIMES.every((p, i) => inteiros[i] === 0) });
+  }
+}
+const fechamAgr = linhasAgr.filter((r) => r.status_gate === "FECHA");
+say(`candidatos_nivel_2_ao_gate=${linhasAgr.length}`);
+say(`fecham_nos_quatro_primos=${fechamAgr.length}`);
+for (const r of fechamAgr) say(`  ${r.grouping}::${r.group} -> ${r.residues_gate} | T inteiros: ${r.T_61},${r.T_73},${r.T_89},${r.T_97} | zero_inteiro=${r.zero_inteiro_no_gate}`);
+say(`TOTAL_candidatos_ao_gate=${linhasGate.length + linhasAgr.length}`);
+say(`TOTAL_fechamentos=${fecham.length + fechamAgr.length}`);
+say("");
+
+// escreve tabelas
+const csv = (rows, cols) => [cols.join(",")].concat(rows.map((r) => cols.map((c) => r[c]).join(","))).join("\n") + "\n";
+fs.writeFileSync(path.join(TAB, "gate_orbitas_s1_311.csv"), csv(linhasGate,
+  ["orbita", "grau", "tamanho_orbita", "representante", "primos_presentes", "status_incompleto",
+   "residues_gate", "status_gate", "T_61", "T_73", "T_89", "T_97", "T_101", "T_109", "T_113",
+   "zero_inteiro_no_gate", "zero_inteiro_em_7_primos"]));
+fs.writeFileSync(path.join(TAB, "gate_agrupamentos_orbitas_s1_311.csv"), csv(linhasAgr,
+  ["grouping", "group", "orbitas_no_grupo", "primos_presentes", "status_incompleto", "residues_gate",
+   "status_gate", "T_61", "T_73", "T_89", "T_97", "T_101", "T_109", "T_113", "zero_inteiro_no_gate"]));
+
+// ===================================================== CONTROLE 2 (decisivo): anti-R-13
+say("[CONTROLE_ANTI_R13]");
+const todosFechamentos = [
+  ...fecham.map((r) => ({ rotulo: `orbita_${r.orbita}(grau=${r.grau},|O|=${r.tamanho_orbita})`, ...r })),
+  ...fechamAgr.map((r) => ({ rotulo: `${r.grouping}::${r.group}`, ...r })),
+];
+say(`fechamentos_a_testar=${todosFechamentos.length}`);
+let colapsam = 0, sobrevivem = 0, ramoSubstituto = 0;
+const detalhe = [];
+for (const r of todosFechamentos) {
+  const fora = FORA_DO_GATE.map((p, i) => [p, modNorm([r.T_101, r.T_109, r.T_113][i], p - 5)]);
+  // LEITURA LITERAL do criterio pre-registrado (Instrucoes, controles, item 2):
+  // "Se a igualdade persistir ali [fora do gate], o candidato e identidade formal em Z[p]".
+  // Persistir fora do gate e o COLAPSO, nao sobrevivencia. A classificacao decisiva entre
+  // "identidade formal em Z[p]" e "forma fechada num anel maior" vem do teste de
+  // polinomialidade (polinomialidade_anti_r13.js), nao daqui.
+  const zeroSempre = r.zero_inteiro_no_gate && [r.T_101, r.T_109, r.T_113].every((v) => v === 0);
+  let veredito;
+  if (zeroSempre) { veredito = "COLAPSO_TRIVIAL_T_O_IDENTICAMENTE_ZERO"; colapsam++; }
+  else if (fora.every(([, x]) => x === 0)) { veredito = "PERSISTE_FORA_DO_GATE"; sobrevivem++; ramoSubstituto++; }
+  else { veredito = "REFUTADO_FORA_DO_GATE"; ramoSubstituto++; }
+  detalhe.push({ candidato: r.rotulo, ...(r.grau !== undefined ? { grau: r.grau } : {}),
+    residuos_fora_do_gate: fora.map(([p, x]) => `${p}:${x}`).join(";"),
+    T_101: r.T_101, T_109: r.T_109, T_113: r.T_113, veredito });
+}
+say(`colapso_trivial (T_O = 0 em todos os 7 primos)=${colapsam}`);
+say(`refutados_pelo_ramo_substituto (avaliacao em 101/109/113)=${ramoSubstituto - sobrevivem}`);
+say(`PERSISTEM_FORA_DO_GATE=${sobrevivem}   <- pela leitura LITERAL do criterio, isto e identidade formal`);
+say("   (a separacao entre identidade formal em Z[p] e forma fechada em Z[p,u] esta em saida_polinomialidade.txt)");
+for (const d of detalhe.slice(0, 5)) say(`  ${JSON.stringify(d)}`);
+say(`  [... ${detalhe.length} linhas em anti_r13_orbitas.csv]`);
+fs.writeFileSync(path.join(TAB, "anti_r13_orbitas.csv"), csv(detalhe,
+  ["candidato", "residuos_fora_do_gate", "T_101", "T_109", "T_113", "veredito"]));
+say("");
+
+// ============================== CONTROLE 1: nulo de emparelhamento, COM O PODER MEDIDO
+// RC-T-050 achado 1: em T-050 este nulo teve poder EXATAMENTE ZERO. Nao herdo nem assumo:
+// meco. O analogo para orbitas e permutar o histograma entre os 16384 padroes de sinal,
+// dentro de cada primo (preserva |D4| e a marginal do padrao).
+say("[CONTROLE_NULO_DE_EMPARELHAMENTO]");
+{
+  const M = 200;
+  let seed = 20260820;
+  const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
+  const contagens = [];
+  const fechaPorCandidato = new Map(todosFechamentos.map((r) => [r.rotulo, 0]));
+  const orbsPorRotulo = new Map();
+  for (const r of fecham) orbsPorRotulo.set(`orbita_${r.orbita}(grau=${r.grau},|O|=${r.tamanho_orbita})`,
+    { tipo: "orbita", orbs: [orbs[r.orbita]] });
+  for (const r of fechamAgr) { const g = r.grouping, k = r.group;
+    orbsPorRotulo.set(`${g}::${k}`, { tipo: "agrupamento", orbs: orbsGate.filter((o) => groupKey(g, o.grau) === k) }); }
+
+  for (let it = 0; it < M; it++) {
+    const Wp = {};
+    for (const p of GATE_PRIMES) {
+      const h = Float64Array.from(HIST[p]);
+      for (let i = NMASK - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = h[i]; h[i] = h[j]; h[j] = t; }
+      Wp[p] = wht(h);
+    }
+    const somaOrb = (lista, p) => { let s = 0; for (const o of lista) for (const m of o.membros) s += Wp[p][m]; return s; };
+    let n = 0;
+    for (const o of orbsGate) if (GATE_PRIMES.every((p) => modNorm(somaOrb([o], p), p - 5) === 0)) n++;
+    for (const g of AGRUPAMENTOS) { const grupos = new Map();
+      for (const o of orbsGate) { const k = groupKey(g, o.grau); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); }
+      for (const [, lista] of grupos) if (GATE_PRIMES.every((p) => modNorm(somaOrb(lista, p), p - 5) === 0)) n++; }
+    contagens.push(n);
+    for (const [rot, info] of orbsPorRotulo)
+      if (GATE_PRIMES.every((p) => modNorm(somaOrb(info.orbs, p), p - 5) === 0)) fechaPorCandidato.set(rot, fechaPorCandidato.get(rot) + 1);
+  }
+  const media = contagens.reduce((a, b) => a + b, 0) / M;
+  const sd = Math.sqrt(contagens.reduce((a, b) => a + (b - media) ** 2, 0) / M);
+  say(`permutacoes M=${media !== null ? M : M}  (piso do papel: 20)`);
+  say(`fechamentos_por_permutacao: media=${media.toFixed(3)} sigma=${sd.toFixed(3)} min=${Math.min(...contagens)} max=${Math.max(...contagens)}`);
+  say(`observado_real=${fecham.length + fechamAgr.length}`);
+  say(`percentil_extremo_resolvivel=1-1/${M}=p${(100 * (1 - 1 / M)).toFixed(1)}`);
+  say("poder do nulo POR CANDIDATO que fechou no dado real:");
+  let semPoder = 0;
+  for (const [rot, c] of fechaPorCandidato) {
+    const frac = c / M;
+    if (c === M) semPoder++;
+    say(`  ${rot}: fecha em ${c}/${M} permutacoes (frequencia=${frac.toFixed(3)}) poder=${c === M ? "ZERO" : (1 - frac).toFixed(3)}`);
+  }
+  say(`candidatos_para_os_quais_o_nulo_tem_poder_ZERO=${semPoder} de ${fechaPorCandidato.size}`);
+}
+say("");
+
+// ================================================ dependencia de massa all-positive (S1-311)
+say("[DEPENDENCIA_DE_MASSA_ALL_POSITIVE]");
+{
+  // massa all-positive = estrato negs=0, isto e a mascara 0. Um candidato "depende" dela se
+  // remove-la do histograma muda T_O em algum primo do gate.
+  const dep = [];
+  for (const r of todosFechamentos) {
+    const info = r.orbita !== undefined ? [orbs[r.orbita]] : orbsGate.filter((o) => groupKey(r.grouping, o.grau) === r.group);
+    let muda = false;
+    for (const p of GATE_PRIMES) {
+      if (!HIST[p][0]) continue;                       // sem massa all-positive nesse primo
+      const h = Float64Array.from(HIST[p]); h[0] = 0; const w2 = wht(h);
+      let a = 0, b = 0; for (const o of info) for (const m of o.membros) { a += W[p][m]; b += w2[m]; }
+      if (a !== b) muda = true;
+    }
+    dep.push({ candidato: r.rotulo, depende_de_massa_all_positive: muda });
+  }
+  const nDep = dep.filter((d) => d.depende_de_massa_all_positive).length;
+  say(`N_all_positive por primo: ${TODOS.map((p) => `${p}:${HIST[p][0]}`).join(" ")}`);
+  say(`fechamentos_que_dependem_de_massa_all_positive=${nDep} de ${dep.length}`);
+  for (const d of dep) say(`  ${d.candidato}: depende=${d.depende_de_massa_all_positive}`);
+  fs.writeFileSync(path.join(TAB, "dependencia_all_positive.csv"), csv(dep, ["candidato", "depende_de_massa_all_positive"]));
+}
+
+fs.writeFileSync(path.join(TAB, "saida_gate_orbitas_s1_311.txt"), out.join("\n") + "\n");
+console.log("\n[saida integral gravada em outbox/tabelas/saida_gate_orbitas_s1_311.txt]");
+
+## research/tarefas/T-053/outbox/tabelas/saida_gate_orbitas_s1_311.txt
+
+[GROUND_TRUTH]
+grupo_ordem=48
+grupo_ordem_esperada=48 ok=true
+pares=91 esperado=91 ok=true
+classes_tamanhos={"Q1_anchor_same_vertex":4,"Q2_anchor_distinct_same_side":12,"Q3_anchor_distinct_cross":12,"Q4_anchor_edge_incident":24,"Q5_anchor_edge_disjoint":24,"Q6_edge_edge_adjacent":12,"Q7_edge_edge_disjoint":3}
+classes_batem_congelado=true
+orbitas_de_pares=7 classes_congeladas=7 ok=true
+orbita_respeita_classe=true
+p=61 |D4|=10923024 esperado=10923024 ok=true padroes_ocupados=16383
+p=73 |D4|=23319240 esperado=23319240 ok=true padroes_ocupados=16383
+p=89 |D4|=53421480 esperado=53421480 ok=true padroes_ocupados=16383
+p=97 |D4|=76405080 esperado=76405080 ok=true padroes_ocupados=16384
+p=101 |D4|=90345024 esperado=90345024 ok=true padroes_ocupados=16383
+p=109 |D4|=123854640 esperado=123854640 ok=true padroes_ocupados=16384
+p=113 |D4|=143736120 esperado=143736120 ok=true padroes_ocupados=16384
+contra_auditoria_p61_e7_e8_padroes.csv: linhas=14 celulas=56 divergencias=0
+classificacao_excecoes_agregados_e7_padroes.csv: linhas=28 celulas=112 divergencias=0
+granular_p97_estratos_sinais.csv: linhas=15 celulas=60 divergencias=0
+gate_s1_309_congelado: linhas=29 reproduzidas=29 divergencias=0
+status_ground_truth: PASSOU (falhas=0)
+
+[PREDICAO_2_W_CONSTANTE_NA_ORBITA]
+orbitas=572 pares_(orbita,primo)_checados=114688 violacoes=0 desvio_max=0
+predicao_2_confirmada=true
+
+[MULTIPLICIDADE]
+subconjuntos_possiveis=2^14=16384
+orbitas_totais_incluindo_grau_0=572
+orbitas_ao_gate_graus_1_a_14=571
+  grau_1: orbitas=2 subconjuntos=14
+  grau_2: orbitas=7 subconjuntos=91
+  grau_3: orbitas=18 subconjuntos=364
+  grau_4: orbitas=40 subconjuntos=1001
+  grau_5: orbitas=68 subconjuntos=2002
+  grau_6: orbitas=96 subconjuntos=3003
+  grau_7: orbitas=108 subconjuntos=3432
+  grau_8: orbitas=96 subconjuntos=3003
+  grau_9: orbitas=68 subconjuntos=2002
+  grau_10: orbitas=40 subconjuntos=1001
+  grau_11: orbitas=18 subconjuntos=364
+  grau_12: orbitas=7 subconjuntos=91
+  grau_13: orbitas=2 subconjuntos=14
+  grau_14: orbitas=1 subconjuntos=1
+
+[GATE_ORBITAS]
+candidatos_nivel_1_ao_gate=571
+linhas_INCOMPLETO=0   (contadas como fechamento: 0, por construcao)
+fecham_nos_quatro_primos=256
+  destes, com T_O = 0 como INTEIRO nos quatro primos=0
+  destes, com T_O = 0 como INTEIRO nos sete primos=0
+  destes, com algum T_O != 0 (fechamento nao trivial)=256
+fecham_por_grau={"1":2,"2":7,"3":18,"4":40,"5":49,"6":73,"7":30,"8":28,"9":4,"10":3,"11":1,"12":1}
+
+[GATE_AGRUPAMENTOS_SOBRE_ROTULO_DE_ORBITA]
+candidatos_nivel_2_ao_gate=27
+fecham_nos_quatro_primos=4
+  individual::n=1 -> 61:0;73:0;89:0;97:0 | T inteiros: -1442784,-2571216,-4826640,-6331440 | zero_inteiro=false
+  individual::n=2 -> 61:0;73:0;89:0;97:0 | T inteiros: -9378096,-16712904,-31373160,-41154360 | zero_inteiro=false
+  individual::n=3 -> 61:0;73:0;89:0;97:0 | T inteiros: -888384,-1969824,-4352544,-6030048 | zero_inteiro=false
+  individual::n=4 -> 61:0;73:0;89:0;97:0 | T inteiros: -2443056,-5417016,-11969496,-16582632 | zero_inteiro=false
+TOTAL_candidatos_ao_gate=598
+TOTAL_fechamentos=260
+
+[CONTROLE_ANTI_R13]
+fechamentos_a_testar=260
+colapso_trivial (T_O = 0 em todos os 7 primos)=0
+refutados_pelo_ramo_substituto (avaliacao em 101/109/113)=0
+PERSISTEM_FORA_DO_GATE=260   <- pela leitura LITERAL do criterio, isto e identidade formal
+   (a separacao entre identidade formal em Z[p] e forma fechada em Z[p,u] esta em saida_polinomialidade.txt)
+  {"candidato":"orbita_1(grau=1,|O|=8)","grau":1,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-7300608,"T_109":-9260160,"T_113":-10359360,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_2(grau=2,|O|=4)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-3650304,"T_109":-4630080,"T_113":-5179680,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_3(grau=2,|O|=12)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":-10950912,"T_109":-13890240,"T_113":-15539040,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_4(grau=2,|O|=12)","grau":2,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":223488,"T_109":262080,"T_113":282528,"veredito":"PERSISTE_FORA_DO_GATE"}
+  {"candidato":"orbita_5(grau=3,|O|=24)","grau":3,"residuos_fora_do_gate":"101:0;109:0;113:0","T_101":446976,"T_109":524160,"T_113":565056,"veredito":"PERSISTE_FORA_DO_GATE"}
+  [... 260 linhas em anti_r13_orbitas.csv]
+
+[CONTROLE_NULO_DE_EMPARELHAMENTO]
+permutacoes M=200  (piso do papel: 20)
+fechamentos_por_permutacao: media=0.010 sigma=0.099 min=0 max=1
+observado_real=260
+percentil_extremo_resolvivel=1-1/200=p99.5
+poder do nulo POR CANDIDATO que fechou no dado real:
+  orbita_1(grau=1,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_2(grau=2,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_3(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_4(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_5(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_6(grau=4,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_7(grau=3,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_8(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_9(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_10(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_11(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_12(grau=6,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_13(grau=4,|O|=2): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_14(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_15(grau=5,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_16(grau=4,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_17(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_18(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_19(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_20(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_21(grau=8,|O|=1): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_22(grau=1,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_23(grau=2,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_24(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_25(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_26(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_27(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_28(grau=5,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_29(grau=2,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_30(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_31(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_32(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_33(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_34(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_35(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_36(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_37(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_38(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_39(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_40(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_41(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_42(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_43(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_44(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_45(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_46(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_47(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_48(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_49(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_50(grau=5,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_51(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_52(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_56(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_57(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_59(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_63(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_64(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_67(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_68(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_70(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_74(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_76(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_77(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_78(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_80(grau=2,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_81(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_82(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_83(grau=3,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_84(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_85(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_86(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_87(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_88(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_89(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_90(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_91(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_92(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_93(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_94(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_95(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_96(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_97(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_98(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_99(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_100(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_101(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_102(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_103(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_104(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_105(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_106(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_107(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_108(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_109(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_110(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_111(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_112(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_115(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_120(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_121(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_122(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_123(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_124(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_126(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_132(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_133(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_136(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_144(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_146(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_147(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_149(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_151(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_154(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_155(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_156(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_157(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_158(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_159(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_160(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_168(grau=3,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_169(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_170(grau=5,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_171(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_172(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_173(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_174(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_176(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_178(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_179(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_180(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_181(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_182(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_183(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_192(grau=6,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_193(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_194(grau=7,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_195(grau=8,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_196(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_197(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_198(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_199(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_200(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_202(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_214(grau=3,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_215(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_216(grau=5,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_217(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_218(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_219(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_220(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_221(grau=6,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_222(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_223(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_224(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_225(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_226(grau=9,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_227(grau=4,|O|=8): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_229(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_230(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_231(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_247(grau=5,|O|=4): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_248(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_253(grau=9,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_260(grau=2,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_261(grau=3,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_262(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_263(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_264(grau=4,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_266(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_267(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_268(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_269(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_271(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_272(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_273(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_276(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_281(grau=6,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_282(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_283(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_284(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_286(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_287(grau=6,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_294(grau=3,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_295(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_296(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_299(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_301(grau=4,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_303(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_304(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_306(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_309(grau=5,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_313(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_317(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_318(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_327(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_328(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_329(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_330(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_332(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_335(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_337(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_338(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_339(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_346(grau=9,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_347(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_348(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_350(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_370(grau=4,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_371(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_372(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_374(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_375(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_377(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_379(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_380(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_394(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_395(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_396(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_397(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_398(grau=6,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_400(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_403(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_405(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_406(grau=7,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_408(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_411(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_431(grau=10,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_436(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_439(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_441(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_458(grau=4,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_459(grau=5,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_460(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_461(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_462(grau=6,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_463(grau=7,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_464(grau=8,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_465(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_472(grau=8,|O|=48): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_474(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_476(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_479(grau=8,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_491(grau=12,|O|=3): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_493(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_494(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_496(grau=7,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_497(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_499(grau=6,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_503(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_512(grau=9,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_517(grau=8,|O|=24): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_547(grau=11,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_550(grau=6,|O|=1): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_553(grau=8,|O|=12): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_563(grau=10,|O|=2): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  orbita_566(grau=10,|O|=6): fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=1: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=2: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=3: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+  individual::n=4: fecha em 0/200 permutacoes (frequencia=0.000) poder=1.000
+candidatos_para_os_quais_o_nulo_tem_poder_ZERO=0 de 260
+
+[DEPENDENCIA_DE_MASSA_ALL_POSITIVE]
+N_all_positive por primo: 61:0 73:0 89:0 97:1680 101:0 109:1680 113:2520
+fechamentos_que_dependem_de_massa_all_positive=260 de 260
+  orbita_1(grau=1,|O|=8): depende=true
+  orbita_2(grau=2,|O|=4): depende=true
+  orbita_3(grau=2,|O|=12): depende=true
+  orbita_4(grau=2,|O|=12): depende=true
+  orbita_5(grau=3,|O|=24): depende=true
+  orbita_6(grau=4,|O|=6): depende=true
+  orbita_7(grau=3,|O|=8): depende=true
+  orbita_8(grau=3,|O|=24): depende=true
+  orbita_9(grau=4,|O|=24): depende=true
+  orbita_10(grau=4,|O|=24): depende=true
+  orbita_11(grau=5,|O|=24): depende=true
+  orbita_12(grau=6,|O|=4): depende=true
+  orbita_13(grau=4,|O|=2): depende=true
+  orbita_14(grau=4,|O|=8): depende=true
+  orbita_15(grau=5,|O|=8): depende=true
+  orbita_16(grau=4,|O|=6): depende=true
+  orbita_17(grau=5,|O|=24): depende=true
+  orbita_18(grau=6,|O|=12): depende=true
+  orbita_19(grau=6,|O|=12): depende=true
+  orbita_20(grau=7,|O|=8): depende=true
+  orbita_21(grau=8,|O|=1): depende=true
+  orbita_22(grau=1,|O|=6): depende=true
+  orbita_23(grau=2,|O|=24): depende=true
+  orbita_24(grau=3,|O|=12): depende=true
+  orbita_25(grau=3,|O|=12): depende=true
+  orbita_26(grau=3,|O|=12): depende=true
+  orbita_27(grau=4,|O|=24): depende=true
+  orbita_28(grau=5,|O|=6): depende=true
+  orbita_29(grau=2,|O|=24): depende=true
+  orbita_30(grau=3,|O|=48): depende=true
+  orbita_31(grau=3,|O|=48): depende=true
+  orbita_32(grau=4,|O|=48): depende=true
+  orbita_33(grau=4,|O|=24): depende=true
+  orbita_34(grau=4,|O|=48): depende=true
+  orbita_35(grau=5,|O|=48): depende=true
+  orbita_36(grau=4,|O|=24): depende=true
+  orbita_37(grau=5,|O|=48): depende=true
+  orbita_38(grau=6,|O|=24): depende=true
+  orbita_39(grau=3,|O|=12): depende=true
+  orbita_40(grau=4,|O|=48): depende=true
+  orbita_41(grau=5,|O|=24): depende=true
+  orbita_42(grau=5,|O|=24): depende=true
+  orbita_43(grau=5,|O|=24): depende=true
+  orbita_44(grau=6,|O|=48): depende=true
+  orbita_45(grau=7,|O|=12): depende=true
+  orbita_46(grau=3,|O|=12): depende=true
+  orbita_47(grau=4,|O|=24): depende=true
+  orbita_48(grau=4,|O|=24): depende=true
+  orbita_49(grau=5,|O|=24): depende=true
+  orbita_50(grau=5,|O|=12): depende=true
+  orbita_51(grau=5,|O|=24): depende=true
+  orbita_52(grau=6,|O|=24): depende=true
+  orbita_56(grau=3,|O|=12): depende=true
+  orbita_57(grau=4,|O|=48): depende=true
+  orbita_59(grau=5,|O|=24): depende=true
+  orbita_63(grau=4,|O|=24): depende=true
+  orbita_64(grau=5,|O|=48): depende=true
+  orbita_67(grau=6,|O|=24): depende=true
+  orbita_68(grau=6,|O|=48): depende=true
+  orbita_70(grau=6,|O|=24): depende=true
+  orbita_74(grau=6,|O|=24): depende=true
+  orbita_76(grau=7,|O|=12): depende=true
+  orbita_77(grau=7,|O|=12): depende=true
+  orbita_78(grau=8,|O|=24): depende=true
+  orbita_80(grau=2,|O|=12): depende=true
+  orbita_81(grau=3,|O|=24): depende=true
+  orbita_82(grau=4,|O|=12): depende=true
+  orbita_83(grau=3,|O|=48): depende=true
+  orbita_84(grau=4,|O|=48): depende=true
+  orbita_85(grau=4,|O|=48): depende=true
+  orbita_86(grau=5,|O|=48): depende=true
+  orbita_87(grau=4,|O|=24): depende=true
+  orbita_88(grau=5,|O|=48): depende=true
+  orbita_89(grau=6,|O|=24): depende=true
+  orbita_90(grau=4,|O|=24): depende=true
+  orbita_91(grau=5,|O|=24): depende=true
+  orbita_92(grau=5,|O|=24): depende=true
+  orbita_93(grau=6,|O|=24): depende=true
+  orbita_94(grau=4,|O|=24): depende=true
+  orbita_95(grau=5,|O|=48): depende=true
+  orbita_96(grau=6,|O|=24): depende=true
+  orbita_97(grau=5,|O|=48): depende=true
+  orbita_98(grau=6,|O|=48): depende=true
+  orbita_99(grau=6,|O|=48): depende=true
+  orbita_100(grau=7,|O|=48): depende=true
+  orbita_101(grau=6,|O|=12): depende=true
+  orbita_102(grau=7,|O|=24): depende=true
+  orbita_103(grau=8,|O|=12): depende=true
+  orbita_104(grau=3,|O|=24): depende=true
+  orbita_105(grau=4,|O|=24): depende=true
+  orbita_106(grau=4,|O|=24): depende=true
+  orbita_107(grau=5,|O|=24): depende=true
+  orbita_108(grau=4,|O|=48): depende=true
+  orbita_109(grau=5,|O|=48): depende=true
+  orbita_110(grau=5,|O|=48): depende=true
+  orbita_111(grau=6,|O|=48): depende=true
+  orbita_112(grau=4,|O|=48): depende=true
+  orbita_115(grau=6,|O|=48): depende=true
+  orbita_120(grau=5,|O|=24): depende=true
+  orbita_121(grau=6,|O|=24): depende=true
+  orbita_122(grau=6,|O|=24): depende=true
+  orbita_123(grau=7,|O|=24): depende=true
+  orbita_124(grau=5,|O|=48): depende=true
+  orbita_126(grau=6,|O|=48): depende=true
+  orbita_132(grau=5,|O|=24): depende=true
+  orbita_133(grau=6,|O|=24): depende=true
+  orbita_136(grau=6,|O|=48): depende=true
+  orbita_144(grau=4,|O|=12): depende=true
+  orbita_146(grau=6,|O|=12): depende=true
+  orbita_147(grau=5,|O|=48): depende=true
+  orbita_149(grau=6,|O|=48): depende=true
+  orbita_151(grau=6,|O|=24): depende=true
+  orbita_154(grau=6,|O|=24): depende=true
+  orbita_155(grau=7,|O|=24): depende=true
+  orbita_156(grau=7,|O|=24): depende=true
+  orbita_157(grau=8,|O|=24): depende=true
+  orbita_158(grau=6,|O|=24): depende=true
+  orbita_159(grau=7,|O|=48): depende=true
+  orbita_160(grau=8,|O|=24): depende=true
+  orbita_168(grau=3,|O|=4): depende=true
+  orbita_169(grau=4,|O|=8): depende=true
+  orbita_170(grau=5,|O|=4): depende=true
+  orbita_171(grau=4,|O|=24): depende=true
+  orbita_172(grau=5,|O|=24): depende=true
+  orbita_173(grau=5,|O|=24): depende=true
+  orbita_174(grau=6,|O|=24): depende=true
+  orbita_176(grau=6,|O|=24): depende=true
+  orbita_178(grau=5,|O|=24): depende=true
+  orbita_179(grau=6,|O|=24): depende=true
+  orbita_180(grau=6,|O|=24): depende=true
+  orbita_181(grau=7,|O|=24): depende=true
+  orbita_182(grau=5,|O|=24): depende=true
+  orbita_183(grau=6,|O|=48): depende=true
+  orbita_192(grau=6,|O|=8): depende=true
+  orbita_193(grau=7,|O|=8): depende=true
+  orbita_194(grau=7,|O|=8): depende=true
+  orbita_195(grau=8,|O|=8): depende=true
+  orbita_196(grau=6,|O|=24): depende=true
+  orbita_197(grau=7,|O|=24): depende=true
+  orbita_198(grau=7,|O|=24): depende=true
+  orbita_199(grau=8,|O|=24): depende=true
+  orbita_200(grau=7,|O|=24): depende=true
+  orbita_202(grau=8,|O|=24): depende=true
+  orbita_214(grau=3,|O|=4): depende=true
+  orbita_215(grau=4,|O|=24): depende=true
+  orbita_216(grau=5,|O|=12): depende=true
+  orbita_217(grau=5,|O|=24): depende=true
+  orbita_218(grau=5,|O|=24): depende=true
+  orbita_219(grau=6,|O|=48): depende=true
+  orbita_220(grau=7,|O|=12): depende=true
+  orbita_221(grau=6,|O|=8): depende=true
+  orbita_222(grau=6,|O|=24): depende=true
+  orbita_223(grau=7,|O|=24): depende=true
+  orbita_224(grau=7,|O|=24): depende=true
+  orbita_225(grau=8,|O|=24): depende=true
+  orbita_226(grau=9,|O|=4): depende=true
+  orbita_227(grau=4,|O|=8): depende=true
+  orbita_229(grau=5,|O|=24): depende=true
+  orbita_230(grau=6,|O|=24): depende=true
+  orbita_231(grau=6,|O|=24): depende=true
+  orbita_247(grau=5,|O|=4): depende=true
+  orbita_248(grau=6,|O|=24): depende=true
+  orbita_253(grau=9,|O|=12): depende=true
+  orbita_260(grau=2,|O|=3): depende=true
+  orbita_261(grau=3,|O|=24): depende=true
+  orbita_262(grau=4,|O|=12): depende=true
+  orbita_263(grau=4,|O|=24): depende=true
+  orbita_264(grau=4,|O|=24): depende=true
+  orbita_266(grau=6,|O|=12): depende=true
+  orbita_267(grau=4,|O|=12): depende=true
+  orbita_268(grau=5,|O|=24): depende=true
+  orbita_269(grau=5,|O|=24): depende=true
+  orbita_271(grau=4,|O|=12): depende=true
+  orbita_272(grau=5,|O|=48): depende=true
+  orbita_273(grau=6,|O|=24): depende=true
+  orbita_276(grau=6,|O|=48): depende=true
+  orbita_281(grau=6,|O|=6): depende=true
+  orbita_282(grau=6,|O|=24): depende=true
+  orbita_283(grau=7,|O|=24): depende=true
+  orbita_284(grau=6,|O|=12): depende=true
+  orbita_286(grau=8,|O|=24): depende=true
+  orbita_287(grau=6,|O|=6): depende=true
+  orbita_294(grau=3,|O|=12): depende=true
+  orbita_295(grau=4,|O|=48): depende=true
+  orbita_296(grau=5,|O|=24): depende=true
+  orbita_299(grau=6,|O|=48): depende=true
+  orbita_301(grau=4,|O|=48): depende=true
+  orbita_303(grau=5,|O|=48): depende=true
+  orbita_304(grau=6,|O|=48): depende=true
+  orbita_306(grau=6,|O|=48): depende=true
+  orbita_309(grau=5,|O|=48): depende=true
+  orbita_313(grau=6,|O|=48): depende=true
+  orbita_317(grau=5,|O|=24): depende=true
+  orbita_318(grau=6,|O|=48): depende=true
+  orbita_327(grau=5,|O|=24): depende=true
+  orbita_328(grau=6,|O|=48): depende=true
+  orbita_329(grau=6,|O|=48): depende=true
+  orbita_330(grau=7,|O|=48): depende=true
+  orbita_332(grau=7,|O|=48): depende=true
+  orbita_335(grau=8,|O|=48): depende=true
+  orbita_337(grau=5,|O|=24): depende=true
+  orbita_338(grau=6,|O|=48): depende=true
+  orbita_339(grau=6,|O|=48): depende=true
+  orbita_346(grau=9,|O|=24): depende=true
+  orbita_347(grau=6,|O|=48): depende=true
+  orbita_348(grau=7,|O|=48): depende=true
+  orbita_350(grau=8,|O|=48): depende=true
+  orbita_370(grau=4,|O|=12): depende=true
+  orbita_371(grau=5,|O|=24): depende=true
+  orbita_372(grau=6,|O|=12): depende=true
+  orbita_374(grau=6,|O|=48): depende=true
+  orbita_375(grau=6,|O|=48): depende=true
+  orbita_377(grau=6,|O|=24): depende=true
+  orbita_379(grau=8,|O|=24): depende=true
+  orbita_380(grau=6,|O|=24): depende=true
+  orbita_394(grau=5,|O|=24): depende=true
+  orbita_395(grau=6,|O|=24): depende=true
+  orbita_396(grau=6,|O|=24): depende=true
+  orbita_397(grau=7,|O|=24): depende=true
+  orbita_398(grau=6,|O|=48): depende=true
+  orbita_400(grau=7,|O|=48): depende=true
+  orbita_403(grau=7,|O|=48): depende=true
+  orbita_405(grau=8,|O|=48): depende=true
+  orbita_406(grau=7,|O|=48): depende=true
+  orbita_408(grau=8,|O|=48): depende=true
+  orbita_411(grau=8,|O|=24): depende=true
+  orbita_431(grau=10,|O|=24): depende=true
+  orbita_436(grau=8,|O|=12): depende=true
+  orbita_439(grau=8,|O|=48): depende=true
+  orbita_441(grau=8,|O|=24): depende=true
+  orbita_458(grau=4,|O|=3): depende=true
+  orbita_459(grau=5,|O|=24): depende=true
+  orbita_460(grau=6,|O|=12): depende=true
+  orbita_461(grau=6,|O|=12): depende=true
+  orbita_462(grau=6,|O|=12): depende=true
+  orbita_463(grau=7,|O|=24): depende=true
+  orbita_464(grau=8,|O|=6): depende=true
+  orbita_465(grau=6,|O|=24): depende=true
+  orbita_472(grau=8,|O|=48): depende=true
+  orbita_474(grau=8,|O|=12): depende=true
+  orbita_476(grau=8,|O|=24): depende=true
+  orbita_479(grau=8,|O|=6): depende=true
+  orbita_491(grau=12,|O|=3): depende=true
+  orbita_493(grau=6,|O|=24): depende=true
+  orbita_494(grau=7,|O|=12): depende=true
+  orbita_496(grau=7,|O|=12): depende=true
+  orbita_497(grau=8,|O|=24): depende=true
+  orbita_499(grau=6,|O|=24): depende=true
+  orbita_503(grau=8,|O|=24): depende=true
+  orbita_512(grau=9,|O|=24): depende=true
+  orbita_517(grau=8,|O|=24): depende=true
+  orbita_547(grau=11,|O|=12): depende=true
+  orbita_550(grau=6,|O|=1): depende=true
+  orbita_553(grau=8,|O|=12): depende=true
+  orbita_563(grau=10,|O|=2): depende=true
+  orbita_566(grau=10,|O|=6): depende=true
+  individual::n=1: depende=true
+  individual::n=2: depende=true
+  individual::n=3: depende=true
+  individual::n=4: depende=true

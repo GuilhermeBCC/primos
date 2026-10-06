@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-089
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se os dois programas, com a grade alargada, devolverem `theta` RAW igual aos valores historicos (`1.100` e `1.200`) ate a terceira casa — porque entao os minimos ja eram interiores, a coincidencia com o teto da grade e casual, e nao ha artefato a corrigir
 criado_em: 2026-08-21T03:11:30.826Z
-atualizado_em: 2026-10-06T01:35:28.525Z
+atualizado_em: 2026-10-06T01:42:47.870Z
 ---
 
 # T-089 — medir se theta_EC RAW tem minimo interior quando a grade de busca em alpha e alargada

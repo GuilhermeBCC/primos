@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 854.
+Total: 856.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -55,6 +55,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-854 | `registro` | aberta | — | T-179 (diretor, agente-2, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum]] |
 | OP-855 | `defeito` | aberta | — | T-191 (proposta 2 de agente-4, confirmada por agente-3) | 2026-10-06 | [[research/oportunidades/OP-855-o-braco-log-md-do-recorte-de-op-752-no-candidato-de-t-191-tr]] |
 | OP-856 | `defeito` | aberta | — | RC-T-221 (revisao de merito de T-221, agente-4) | 2026-10-06 | [[research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-]] |
+| OP-857 | `defeito` | aberta | — | T-193 (proposta 1 de outbox/propostas.md, aceita por agente-4 revisor-critico) | 2026-10-06 | [[research/oportunidades/OP-857-horizonte-eventos-primos-md-l44-blob-d1ee4393-fonte-da-1a-2a]] |
+| OP-858 | `defeito` | aberta | — | T-193 (proposta 2 de outbox/propostas.md, aceita por agente-4 revisor-critico) | 2026-10-06 | [[research/oportunidades/OP-858-conjectura-repulsao-formal-md-blob-ec1f4bb4-artefato-de-c-08]] |
 
 ## Aceitas
 

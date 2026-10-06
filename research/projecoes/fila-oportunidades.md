@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 857.
+Total: 858.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -58,6 +58,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-857 | `defeito` | aberta | — | T-193 (proposta 1 de outbox/propostas.md, aceita por agente-4 revisor-critico) | 2026-10-06 | [[research/oportunidades/OP-857-horizonte-eventos-primos-md-l44-blob-d1ee4393-fonte-da-1a-2a]] |
 | OP-858 | `defeito` | aberta | — | T-193 (proposta 2 de outbox/propostas.md, aceita por agente-4 revisor-critico) | 2026-10-06 | [[research/oportunidades/OP-858-conjectura-repulsao-formal-md-blob-ec1f4bb4-artefato-de-c-08]] |
 | OP-859 | `defeito` | aberta | — | T-193 (ressalva de rito de RC-T-193 A2, julgada por agente-2 como revisor-integrador) | 2026-10-06 | [[research/oportunidades/OP-859-reescopo-de-t-193-pelo-evento-000005-agente-1-nao-alcanca-ta]] |
+| OP-860 | `defeito` | aberta | — | T-193 evento 000019 (agente-2, revisor-integrador): resto de OP-742 que T-193 nao cobria | 2026-10-06 | [[research/oportunidades/OP-860-resto-estrutural-de-op-742-sem-portador-apos-t-193-concluida]] |
 
 ## Aceitas
 
@@ -294,7 +295,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-721 | `defeito` | em_tarefa | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |
-| OP-742 | `defeito` | em_tarefa | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 
@@ -326,6 +326,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-669 | `defeito` | sem_desfecho | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
 | OP-693 | `defeito` | sem_desfecho | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
 | OP-701 | `defeito` | sem_desfecho | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
+| OP-742 | `defeito` | sem_desfecho | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-767 | `defeito` | sem_desfecho | — | rodada codex-ator-d de T-188: npm run research:despertar -- --ator sub-codex-ator-d-a --tarefa T-188 --reservar retornou --tarefa e exclusivo do subator alocado por uma ordem de esgotamento; sem transicao | 2026-09-23 | [[research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert]] |
 | OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
 | OP-819 | `defeito` | sem_desfecho | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |

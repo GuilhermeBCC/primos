@@ -1,7 +1,7 @@
 {
   "ator": "agente-2",
-  "servida_em": "2026-10-06T21:21:57.549Z",
-  "token": "481a2ab8-af32-410b-8a7e-ef07e78f8d3c",
+  "servida_em": "2026-10-06T21:43:31.089Z",
+  "token": "ba37ad34-cbb9-46a8-ab2d-eb90c1d19a97",
   "ordem": {
     "tarefa": "T-193",
     "titulo": "derivar rigor e modo_sustentacao de C-083 e C-044 a partir dos artefatos no historico git (OP-742)",
@@ -13,6 +13,12 @@
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-2",
     "oportunidades": [
+      {
+        "id": "OP-859",
+        "arquivo": "research/oportunidades/OP-859-reescopo-de-t-193-pelo-evento-000005-agente-1-nao-alcanca-ta.md",
+        "titulo": "reescopo de T-193 pelo evento 000005 (agente-1) nao alcanca tarefa.md vivo: grep -c 'sem gravar copia' devolve 1 em tarefa.md e em bundle/tarefa.md e o paragrafo ESCOPO VIGENTE so existe em bundle/instrucoes.md, prova-contexto.md e manifesto-montagem.md; lendo o papel do diretor, nenhum passo manda gravar reescopo em tarefa.md, e quem le a tarefa viva le a instrucao que o reescopo revogou",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-843",
         "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
@@ -80,8 +86,8 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "9355c89c-8ede-41a8-952c-aa3450c46c49",
-    "lease_veredito_expira_em": "2026-10-06T22:21:57.544Z"
+    "lease_veredito_token": "0b576954-1ead-4a5e-883e-c9756892572c",
+    "lease_veredito_expira_em": "2026-10-06T22:43:31.041Z"
   },
   "recusadas": []
 }

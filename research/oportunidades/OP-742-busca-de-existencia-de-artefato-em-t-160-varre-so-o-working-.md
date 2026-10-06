@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-160
 papel_alvo: diretor
 criado_em: 2026-09-15
-atualizado_em: 2026-09-23
+atualizado_em: 2026-10-06
 ---
 
 # OP-742 — busca de existencia de artefato em T-160 varre so o working tree e nunca git history: C-083 e C-044 tem artefato recuperavel em 329f324e^ e a entrega declarou os dois claims sem evidencia localizavel

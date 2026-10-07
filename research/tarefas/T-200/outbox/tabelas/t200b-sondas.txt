@@ -1,0 +1,23 @@
+sha256 {"congelado/tarefas.js":"0a58e4cc682c1ed74b146135da273e1f2cb5f5e8c0943070c8ff674611c59f49","congelado/montar-contexto.js":"c0b00150502d5113080f4fdd848c130ae8bf08147d6105eb4bd87634da7130a4","copia/tarefas.js":"ff8090b9b6a9777b9f33e9d77618e40e1c1cd7f97fcf751b9c2cdcaaa6f4602a","copia/montar-contexto.js":"f13d6d67f904867b10668aa7b25e9758b004b1dbb5070f1391b0ef76ab805f61"}
+| sonda | congelado | copia |
+|---|---|---|
+| S1 | ok | ATOR_OBRIGATORIO |
+| S2 | ok | ATOR_OBRIGATORIO |
+| S3 | ok | ATOR_OBRIGATORIO |
+| S4 | ok | QUORUM_INSUFICIENTE |
+| S5 | ok | QUORUM_INSUFICIENTE |
+| S11 | ok | ok |
+| I1_executor_cancelada_em_revisao | ok | SEPARACAO_VIOLADA |
+| I2_terceiro_falhou_em_revisao | ok | ok |
+| S6 | ok | QUORUM_INSUFICIENTE |
+| S7 | ok | QUORUM_INSUFICIENTE |
+| S8 | ok | QUORUM_INSUFICIENTE |
+| S9 | ok | QUORUM_INSUFICIENTE |
+| I3_integrador_bloqueada_em_conformidade | ok | ok |
+| S10 | ok | ok |
+| S10_estado_final | falhou | falhou |
+| S10_ator_gravado | integrador | integrador |
+S12 NEXT identico: true (sha256 congelado 1ce55320cc73f7184e170d60f50636091b2664d8dcd3c47280af4f8c966e9445, copia 1ce55320cc73f7184e170d60f50636091b2664d8dcd3c47280af4f8c966e9445)
+S13 congelado: manda_critico_praticar=true integrador_pratica_falhou=false
+S13 copia: manda_critico_praticar=false integrador_pratica_falhou=true
+montar-contexto exports identicos: true

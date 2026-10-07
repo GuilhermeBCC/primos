@@ -1,0 +1,223 @@
+✖ OP-362: briefing entrega morte ao integrador e CLI aceita a bandeira documentada (7.5798ms)
+✖ proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento (330.7719ms)
+✔ OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de oferece-la ao critico (281.7441ms)
+✔ OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada (444.616ms)
+✖ T-200: bloqueada e cancelada exigem ator; juiz de merito nao fecha falhou nem cancelada; falhou por morte e do integrador (54.9585ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1317.5018
+
+✖ failing tests:
+
+test at research\testes\operacao.test.js:1006:1
+✖ OP-362: briefing entrega morte ao integrador e CLI aceita a bandeira documentada (7.5798ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /quem pratica a transicao terminal em_conformidade -> falhou --por-criterio-de-morte e o revisor-integrador/. Input:
+  
+  '#!/usr/bin/env node\n' +
+    '// research-meta\n' +
+    '// id: research.ferramentas.montar-contexto\n' +
+    '// tipo_documento: evidencia.codigo\n' +
+    '// estado_documental: ativo\n' +
+    '// autoria: Guilherme Farias Lima\n' +
+    '// criado_em: 2026-08-04\n' +
+    '// atualizado_em: 2026-08-31\n' +
+    '"use strict";\n' +
+    '\n' +
+    'const crypto = require("node:crypto");\n' +
+    'const fs = require("node:fs");\n' +
+    'const path = require("node:path");\n' +
+    'const { execFileSync } = require("node:child_process");\n' +
+    'const { TextDecoder } = require("node:util");\n' +
+    'const { dataLocal, parseMarkdownFile } = require("./metadata.js");\n' +
+    'const { resolverPapel } = require("./papeis.js");\n' +
+    'const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");\n' +
+    'const { resolveWithin, taskContractDigest } = require("./tarefas.js");\n' +
+    'const { RAIZES: RAIZES_LEGADAS } = require("../../lib/legado.js");\n' +
+    '\n' +
+    'const DEFAULT_MAX_BYTES = 1_000_000;\n' +
+    'const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];\n' +
+    'const NORMATIVE_PATHS = [\n' +
+    '  "research/MANIFESTO.md",\n' +
+    '  "research/taxonomia/documentos.md",\n' +
+    '  "research/taxonomia/enunciados.md",\n' +
+    '  "research/taxonomia/estados.md",\n' +
+    '  "research/taxonomia/relacoes.md",\n' +
+    '  "research/taxonomia/aliases-legado.md",\n' +
+    '  "research/schemas/documento.schema.md",\n' +
+    '  "research/schemas/evidencia.schema.md",\n' +
+    '  "research/schemas/estudo.schema.md",\n' +
+    '  "research/schemas/tarefa.schema.md",\n' +
+    '  "research/schemas/evento.schema.md",\n' +
+    '  "research/governanca/protocolos/isolamento-aplicacao.md",\n' +
+    '  "research/governanca/protocolos/ciclo-tarefa.md",\n' +
+    '];\n' +
+    'const decoders = {\n' +
+    '  "utf-8": new TextDecoder("utf-8", { fatal: true }),\n' +
+    '  "utf-16le": new TextDecoder("utf-16le", { fatal: true }),\n' +
+    '  "utf-16be": new TextDecoder("utf-16be", { fatal: true }),\n' +
+    '};\n' +
+    'function bundleError(code, message) { const error = new Error(message); error.code = code; return error; }\n' +
+    'function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }\n' +
+    '// OP-153: congelar o fonte de um produtor nao estabelece QUE VERSAO produziu os numeros de um\n' +
+    '// documento base — so que o fonte hoje diz X. Gravar (ultimo commit, data) por arquivo permite\n' +
+    '// a quem le o bundle comparar contra a data do documento base e notar a lacuna, sem que o\n' +
+    '// montador precise adivinhar qual entidade e "documento base" (isso continua julgamento\n' +
+    '// humano). `execFileSync` (nao `execSync`) para nao passar por cmd.exe no Windows (OP-403: a\n' +
+    '// mesma classe de bug — string de shell interpretada — corrompeu acento circunflexo ali).\n' +
+    '// Best-effort e nunca lanca: arquivo fora do git (ex.: bundle temporario, worktree parcial) ou\n' +
+    '// git ausente do PATH resulta em provenance vazia, nao em bundle quebrado.\n' +
+    'function gitProvenance(projectRoot, actualPath) {\n' +
+    '  try {\n' +
+    '    const out = execFileSync("git", ["log", "-1", "--format=%h\\t%ad", "--date=short", "--", actualPath], { cwd: projectRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();\n' +
+    '    if (!out) return { commit: "", data: "" };\n' +
+    '    const [commit, data] = out.split("\\t");\n' +
+    '    return { commit: commit || "", data: data || "" };\n' +
+    '  } catch { return { commit: "", data: "" }; }\n' +
+    '}\n' +
+    'function stripTicks(value) { return String(value || "").replace(/`/g, "").trim().replace(/\\\\/g, "/"); }\n' +
+    'function validRelative(value, label) {\n' +
+    '  const relative = stripTicks(value);\n' +
+    '  if (!relative || path.isAbsolute(relative) || relative.includes("\\0") || relative.split("/").some((part) => !part || part === "..") || /[*?\\[\\]]/.test(relative)) throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);\n' +
+    '  return relative;\n' +
+    '}\n' +
+    'function validOutboxPolicy(value, label) {\n' +
+    '  const policy = stripTicks(value);\n' +
+    '  if (!policy.includes("*")) return validRelative(policy, label);\n' +
+    '  // Padrao e uma capacidade maior que caminho concreto. Aceitamos somente um basename\n' +
+    '  // tipado (`diretorio/*.ext`): nao ha `**`, wildcard de diretorio, extensao livre nem\n' +
+    '  // subarvore implicita. O caminho efetivo ainda passa por `validRelative` antes do match.\n' +
+    '  if (path.isAbsolute(policy) || policy.includes("\\0") || /[?\\[\\]]/.test(policy)\n' +
+    '    || policy.split("/").some((part) => !part || part === "..")\n' +
+    '    || !/^(?:[a-z0-9][a-z0-9_-]*\\/)+\\*\\.[a-z0-9][a-z0-9_-]*$/i.test(policy)) {\n' +
+    '    throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);\n' +
+    '  }\n' +
+    '  return policy;\n' +
+    '}\n' +
+    'function splitRow(line) {\n' +
+    '  const cells = []; let current = "";\n' +
+    '  for (let index = 1; index < line.length - 1; index += 1) {\n' +
+    '    if (line[index] === "|" && line[index - 1] !== "\\\\") { cells.push(current.trim().replace(/\\\\\\|/g, "|")); current = ""; }\n' +
+    '    else current += line[index];\n' +
+    '  }\n' +
+    '  cells.push(current.trim().replace(/\\\\\\|/g, "|")); return cells;\n' +
+    '}\n' +
+    'function normalize(value) { return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim().replace(/\\s+/g, "_"); }\n' +
+    'function table(body, heading) {\n' +
+    '  const section = body.split(/^## /m).find((part) => normalize(part.split(/\\r?\\n/, 1)[0]) === normalize(heading));\n' +
+    '  if (!section) return [];\n' +
+    '  const lines = section.split(/\\r?\\n/).filter((line) => line.trim().startsWith("|") && line.trim().endsWith("|"));\n' +
+    '  if (lines.length < 2) return [];\n' +
+    '  const headers = splitRow(lines[0].trim()).map(normalize); const records = [];\n' +
+    '  for (const line of lines.slice(1)) {\n' +
+    '    const cells = splitRow(line.trim()); if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;\n' +
+    '    if (cells.length === headers.length) records.push(Object.fromEntries(headers.map((key, index) => [key, cells[index]])));\n' +
+    '  }\n' +
+    '  return records;\n' +
+    '}\n' +
+    '// A flag `m` estava aqui e truncava a secao na PRIMEIRA quebra de linha: sob `m` o `$` casa fim\n' +
+    '// de LINHA, nao fim de texto, entao a quantificacao preguicosa `[\\s\\S]*?` parava ali. O\n' +
+    '// `instrucoes.md` que o bundle entrega ao executor saia cortado.\n' +
+    '//\n' +
+    '// Medido em T-033: 1760 bytes entregues contra 5336 corretos — o executor recebeu 33% do\n' +
+    '// briefing e ninguem percebeu, porque tarefa criada pelo planejador tem instrucao de UMA linha\n' +
+    '// (`planejar.criar` faz `.join(" ")`) e nela o truncamento e invisivel. So aparece quando o\n' +
+    '// manifesto estendido e escrito a mao, que foi o que a rodada 4 fez.\n' +
+    '//\n' +
+    '// Sem `m`, `$` volta a significar fim de texto; o `^` inicial vira `(?:^|\\n)` para continuar\n' +
+    '// ancorando no comeco de linha.\n' +
+    'function section(body, heading) {\n' +
+    '  const match = body.match(new RegExp(`(?:^|\\\\n)## ${heading}\\\\r?\\\\n\\\\r?\\\\n([\\\\s\\\\S]*?)(?:\\\\r?\\\\n## |$)`, "i"));\n' +
+    '  return match?.[1].trim() || "";\n' +
+    '}\n' +
+    'function textFile(file, label) {\n' +
+    '  const stat = fs.lstatSync(file); if (!stat.isFile() || stat.isSymbolicLink()) throw bundleError("INVALID_PATH", `${label} deve ser arquivo regular.`);\n' +
+    '  const rawContent = fs.readFileSync(file);\n' +
+    '  const encoding = rawContent[0] === 0xff && rawContent[1] === 0xfe\n' +
+    '    ? "utf-16le"\n' +
+    '    : rawContent[0] === 0xfe && rawContent[1] === 0xff ? "utf-16be" : "utf-8";\n' +
+    '  let text;\n' +
+    '  try { text = decoders[encoding].decode(rawContent); } catch { throw bundleError("INVALID_TEXT", `${label} nao e UTF-8 nem UTF-16 com BOM.`); }\n' +
+    '  let content = encoding === "utf-8" ? rawContent : Buffer.from(text, "utf8");\n' +
+    '  // OP-437: saida textual de programa nasce em CRLF no Windows, mas `.gitattributes`\n' +
+    '  // entrega LF no checkout. Canonicalizar somente a classe medida evita pino transitorio\n' +
+    '  // sem mudar a semantica de normas, fontes cientificas, binarios ou caminhos `-text`.\n' +
+    '  const named = stripTicks(label);\n' +
+    '  if (/^research\\/tarefas\\/T-\\d+\\/outbox\\/.+\\.(?:txt|csv|tsv|json)$/i.test(named)) {\n' +
+    '    text = text.replace(/\\r\\n/g, "\\n");\n' +
+    '    content = Buffer.from(text, "utf8");\n' +
+    '  }\n' +
+    '  const rawSha256 = sha256(rawContent), frozenSha256 = sha256(content);\n' +
+    '  // Para fonte legada transcodificada, o manifesto e o ledger continuam ancorados nos bytes\n' +
+    '  // originais. Para saida textual de outbox normalizada por OP-437, a identidade versionada e\n' +
+    '  // a forma LF congelada. A prova publica ambos e nao deixa o leitor escolher silenciosamente.\n' +
+    '  const normalizedOutbox = /^research\\/tarefas\\/T-\\d+\\/outbox\\/.+\\.(?:txt|csv|tsv|json)$/i.test(named);\n' +
+    '  return {\n' +
+    '    content, text, bytes: content.length, sha256: normalizedOutbox ? frozenSha256 : rawSha256,\n' +
+    '    rawBytes: rawContent.length, rawSha256, frozenSha256, encoding,\n' +
+    '  };\n' +
+    '}\n' +
+    'function mdFront(fields, title, body = "") {\n' +
+    '  return ["---", ...Object.entries(fields).map(([key, value]) => `${key}: ${value === null ? "null" : value}`), "---", "", `# ${title}`, "", body.trim(), ""].join("\\n");\n' +
+    '}\n' +
+    'function write(file, content) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content, { encoding: Buffer.isBuffer(content) ? undefined : "utf8", mode: 0o600 }); }\n' +
+    '\n' +
+    'function parseAssemblyManifest(file) {\n' +
+    '  const parsed = parseMarkdownFile(file), meta = parsed.metadata;\n' +
+    '  if (!meta || meta.tipo_documento !== "operacao.manifesto_contexto" || !meta.tarefa_id || !meta.papel || !meta.tarefa_sha256) throw bundleError("INVALID_MANIFEST", "Manifesto de montagem sem campos obrigatorios.");\n' +
+    '  const files = table(parsed.body, "Arquivos");\n' +
+    '  const exclusions = table(parsed.body, "Exclusoes");\n' +
+    '  // OP-175: um caminho na tabela de Arquivos ENTRA no bundle (resolveSources itera spec.files\n' +
+    '  // sem consultar Exclusoes); a mesma linha tambem aparecer em Exclusoes com motivo "mantido\n' +
+    '  // fora" afirma o oposto do que a montagem faz. Medido 4 vezes no acervo (T-049, T-063, T-086,\n' +
+    '  // T-091): em TODAS, o arquivo dito "excluido" estava, de fato, em `bundle/arquivos/`. As duas\n' +
+    '  // tabelas do mesmo `operacao.manifesto_contexto` tem de ser disjuntas por caminho — falha\n' +
+    '  // fechada aqui, na leitura do manifesto, antes de qualquer resolucao de fonte.\n' +
+    '  const arquivosPorCaminho = new Set(files.map((item) => stripTicks(item.caminho)));\n' +
+    '  const contradicoes = exclusions.map((item) => stripTicks(item.caminho)).filter((caminho) => arquivosPorCaminho.has(caminho));\n' +
+    '  if (contradicoes.length) throw bundleError("INVALID_MANIFEST", `Manifesto contradiz a si mesmo: ${contradicoes.join(", ")} aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo.`);\n' +
+    '  const unresolved = table(parsed.body, "Referencias nao resolvidas");\n' +
+    '  const crossReferences = table(parsed.body,'... 60011 more characters
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:1015:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '#!/usr/bin/env node\n// research-meta\n// id: research.ferramentas.montar-contexto\n// tipo_documento: evidencia.codigo\n// estado_documental: ativo\n// autoria: Guilherme Farias Lima\n// criado_em: 2026-08-04\n// atualizado_em: 2026-08-31\n"use strict";\n\nconst crypto = require("node:crypto");\nconst fs = require("node:fs");\nconst path = require("node:path");\nconst { execFileSync } = require("node:child_process");\nconst { TextDecoder } = require("node:util");\nconst { dataLocal, parseMarkdownFile } = require("./metadata.js");\nconst { resolverPapel } = require("./papeis.js");\nconst { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");\nconst { resolveWithin, taskContractDigest } = require("./tarefas.js");\nconst { RAIZES: RAIZES_LEGADAS } = require("../../lib/legado.js");\n\nconst DEFAULT_MAX_BYTES = 1_000_000;\nconst CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];\nconst NORMATIVE_PATHS = [\n  "research/MANIFESTO.md",\n  "research/taxonomia/documentos.md",\n  "research/taxonomia/enunciados.md",\n  "research/taxonomia/estados.md",\n  "research/taxonomia/relacoes.md",\n  "research/taxonomia/aliases-legado.md",\n  "research/schemas/documento.schema.md",\n  "research/schemas/evidencia.schema.md",\n  "research/schemas/estudo.schema.md",\n  "research/schemas/tarefa.schema.md",\n  "research/schemas/evento.schema.md",\n  "research/governanca/protocolos/isolamento-aplicacao.md",\n  "research/governanca/protocolos/ciclo-tarefa.md",\n];\nconst decoders = {\n  "utf-8": new TextDecoder("utf-8", { fatal: true }),\n  "utf-16le": new TextDecoder("utf-16le", { fatal: true }),\n  "utf-16be": new TextDecoder("utf-16be", { fatal: true }),\n};\nfunction bundleError(code, message) { const error = new Error(message); error.code = code; return error; }\nfunction sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }\n// OP-153: congelar o fonte de um produtor nao estabelece QUE VERSAO produziu os numeros de um\n// documento base — so que o fonte hoje diz X. Gravar (ultimo commit, data) por arquivo permite\n// a quem le o bundle comparar contra a data do documento base e notar a lacuna, sem que o\n// montador precise adivinhar qual entidade e "documento base" (isso continua julgamento\n// humano). `execFileSync` (nao `execSync`) para nao passar por cmd.exe no Windows (OP-403: a\n// mesma classe de bug — string de shell interpretada — corrompeu acento circunflexo ali).\n// Best-effort e nunca lanca: arquivo fora do git (ex.: bundle temporario, worktree parcial) ou\n// git ausente do PATH resulta em provenance vazia, nao em bundle quebrado.\nfunction gitProvenance(projectRoot, actualPath) {\n  try {\n    const out = execFileSync("git", ["log", "-1", "--format=%h\\t%ad", "--date=short", "--", actualPath], { cwd: projectRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();\n    if (!out) return { commit: "", data: "" };\n    const [commit, data] = out.split("\\t");\n    return { commit: commit || "", data: data || "" };\n  } catch { return { commit: "", data: "" }; }\n}\nfunction stripTicks(value) { return String(value || "").replace(/`/g, "").trim().replace(/\\\\/g, "/"); }\nfunction validRelative(value, label) {\n  const relative = stripTicks(value);\n  if (!relative || path.isAbsolute(relative) || relative.includes("\\0") || relative.split("/").some((part) => !part || part === "..") || /[*?\\[\\]]/.test(relative)) throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);\n  return relative;\n}\nfunction validOutboxPolicy(value, label) {\n  const policy = stripTicks(value);\n  if (!policy.includes("*")) return validRelative(policy, label);\n  // Padrao e uma capacidade maior que caminho concreto. Aceitamos somente um basename\n  // tipado (`diretorio/*.ext`): nao ha `**`, wildcard de diretorio, extensao livre nem\n  // subarvore implicita. O caminho efetivo ainda passa por `validRelative` antes do match.\n  if (path.isAbsolute(policy) || policy.includes("\\0") || /[?\\[\\]]/.test(policy)\n    || policy.split("/").some((part) => !part || part === "..")\n    || !/^(?:[a-z0-9][a-z0-9_-]*\\/)+\\*\\.[a-z0-9][a-z0-9_-]*$/i.test(policy)) {\n    throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);\n  }\n  return policy;\n}\nfunction splitRow(line) {\n  const cells = []; let current = "";\n  for (let index = 1; index < line.length - 1; index += 1) {\n    if (line[index] === "|" && line[index - 1] !== "\\\\") { cells.push(current.trim().replace(/\\\\\\|/g, "|")); current = ""; }\n    else current += line[index];\n  }\n  cells.push(current.trim().replace(/\\\\\\|/g, "|")); return cells;\n}\nfunction normalize(value) { return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim().replace(/\\s+/g, "_"); }\nfunction table(body, heading) {\n  const section = body.split(/^## /m).find((part) => normalize(part.split(/\\r?\\n/, 1)[0]) === normalize(heading));\n  if (!section) return [];\n  const lines = section.split(/\\r?\\n/).filter((line) => line.trim().startsWith("|") && line.trim().endsWith("|"));\n  if (lines.length < 2) return [];\n  const headers = splitRow(lines[0].trim()).map(normalize); const records = [];\n  for (const line of lines.slice(1)) {\n    const cells = splitRow(line.trim()); if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;\n    if (cells.length === headers.length) records.push(Object.fromEntries(headers.map((key, index) => [key, cells[index]])));\n  }\n  return records;\n}\n// A flag `m` estava aqui e truncava a secao na PRIMEIRA quebra de linha: sob `m` o `$` casa fim\n// de LINHA, nao fim de texto, entao a quantificacao preguicosa `[\\s\\S]*?` parava ali. O\n// `instrucoes.md` que o bundle entrega ao executor saia cortado.\n//\n// Medido em T-033: 1760 bytes entregues contra 5336 corretos — o executor recebeu 33% do\n// briefing e ninguem percebeu, porque tarefa criada pelo planejador tem instrucao de UMA linha\n// (`planejar.criar` faz `.join(" ")`) e nela o truncamento e invisivel. So aparece quando o\n// manifesto estendido e escrito a mao, que foi o que a rodada 4 fez.\n//\n// Sem `m`, `$` volta a significar fim de texto; o `^` inicial vira `(?:^|\\n)` para continuar\n// ancorando no comeco de linha.\nfunction section(body, heading) {\n  const match = body.match(new RegExp(`(?:^|\\\\n)## ${heading}\\\\r?\\\\n\\\\r?\\\\n([\\\\s\\\\S]*?)(?:\\\\r?\\\\n## |$)`, "i"));\n  return match?.[1].trim() || "";\n}\nfunction textFile(file, label) {\n  const stat = fs.lstatSync(file); if (!stat.isFile() || stat.isSymbolicLink()) throw bundleError("INVALID_PATH", `${label} deve ser arquivo regular.`);\n  const rawContent = fs.readFileSync(file);\n  const encoding = rawContent[0] === 0xff && rawContent[1] === 0xfe\n    ? "utf-16le"\n    : rawContent[0] === 0xfe && rawContent[1] === 0xff ? "utf-16be" : "utf-8";\n  let text;\n  try { text = decoders[encoding].decode(rawContent); } catch { throw bundleError("INVALID_TEXT", `${label} nao e UTF-8 nem UTF-16 com BOM.`); }\n  let content = encoding === "utf-8" ? rawContent : Buffer.from(text, "utf8");\n  // OP-437: saida textual de programa nasce em CRLF no Windows, mas `.gitattributes`\n  // entrega LF no checkout. Canonicalizar somente a classe medida evita pino transitorio\n  // sem mudar a semantica de normas, fontes cientificas, binarios ou caminhos `-text`.\n  const named = stripTicks(label);\n  if (/^research\\/tarefas\\/T-\\d+\\/outbox\\/.+\\.(?:txt|csv|tsv|json)$/i.test(named)) {\n    text = text.replace(/\\r\\n/g, "\\n");\n    content = Buffer.from(text, "utf8");\n  }\n  const rawSha256 = sha256(rawContent), frozenSha256 = sha256(content);\n  // Para fonte legada transcodificada, o manifesto e o ledger continuam ancorados nos bytes\n  // originais. Para saida textual de outbox normalizada por OP-437, a identidade versionada e\n  // a forma LF congelada. A prova publica ambos e nao deixa o leitor escolher silenciosamente.\n  const normalizedOutbox = /^research\\/tarefas\\/T-\\d+\\/outbox\\/.+\\.(?:txt|csv|tsv|json)$/i.test(named);\n  return {\n    content, text, bytes: content.length, sha256: normalizedOutbox ? frozenSha256 : rawSha256,\n    rawBytes: rawContent.length, rawSha256, frozenSha256, encoding,\n  };\n}\nfunction mdFront(fields, title, body = "") {\n  return ["---", ...Object.entries(fields).map(([key, value]) => `${key}: ${value === null ? "null" : value}`), "---", "", `# ${title}`, "", body.trim(), ""].join("\\n");\n}\nfunction write(file, content) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content, { encoding: Buffer.isBuffer(content) ? undefined : "utf8", mode: 0o600 }); }\n\nfunction parseAssemblyManifest(file) {\n  const parsed = parseMarkdownFile(file), meta = parsed.metadata;\n  if (!meta || meta.tipo_documento !== "operacao.manifesto_contexto" || !meta.tarefa_id || !meta.papel || !meta.tarefa_sha256) throw bundleError("INVALID_MANIFEST", "Manifesto de montagem sem campos obrigatorios.");\n  const files = table(parsed.body, "Arquivos");\n  const exclusions = table(parsed.body, "Exclusoes");\n  // OP-175: um caminho na tabela de Arquivos ENTRA no bundle (resolveSources itera spec.files\n  // sem consultar Exclusoes); a mesma linha tambem aparecer em Exclusoes com motivo "mantido\n  // fora" afirma o oposto do que a montagem faz. Medido 4 vezes no acervo (T-049, T-063, T-086,\n  // T-091): em TODAS, o arquivo dito "excluido" estava, de fato, em `bundle/arquivos/`. As duas\n  // tabelas do mesmo `operacao.manifesto_contexto` tem de ser disjuntas por caminho — falha\n  // fechada aqui, na leitura do manifesto, antes de qualquer resolucao de fonte.\n  const arquivosPorCaminho = new Set(files.map((item) => stripTicks(item.caminho)));\n  const contradicoes = exclusions.map((item) => stripTicks(item.caminho)).filter((caminho) => arquivosPorCaminho.has(caminho));\n  if (contradicoes.length) throw bundleError("INVALID_MANIFEST", `Manifesto contradiz a si mesmo: ${contradicoes.join(", ")} aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo.`);\n  const unresolved = table(parsed.body, "Referencias nao resolvidas");\n  const crossReferences = table(parsed.body,'... 60011 more characters,
+    expected: /quem pratica a transicao terminal em_conformidade -> falhou --por-criterio-de-morte e o revisor-integrador/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at research\testes\operacao.test.js:1951:1
+✖ proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento (330.7719ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:1975:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at research\testes\operacao.test.js:3730:1
+✖ T-200: bloqueada e cancelada exigem ator; juiz de merito nao fecha falhou nem cancelada; falhou por morte e do integrador (54.9585ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:3735:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

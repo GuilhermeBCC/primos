@@ -1,0 +1,13 @@
+✔ OP-362: briefing entrega morte ao integrador e CLI aceita a bandeira documentada (5.0844ms)
+✔ proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento (421.5392ms)
+✔ OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de oferece-la ao critico (336.6824ms)
+✔ OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada (491.118ms)
+✔ T-200: bloqueada e cancelada exigem ator; juiz de merito nao fecha falhou nem cancelada; falhou por morte e do integrador (430.0424ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1884.4974

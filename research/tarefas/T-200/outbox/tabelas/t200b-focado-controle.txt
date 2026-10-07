@@ -1,0 +1,12 @@
+✔ OP-362: briefing entrega morte ao critico e CLI aceita a bandeira documentada (7.2577ms)
+✔ proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento (333.3007ms)
+✔ OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de oferece-la ao critico (302.6471ms)
+✔ OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada (455.2815ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1273.9426

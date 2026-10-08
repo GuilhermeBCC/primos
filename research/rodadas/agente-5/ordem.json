@@ -1,51 +1,98 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-09-25T13:00:00.620Z",
-  "token": "bce9afc8-706f-4baf-b5ee-556fa301bdb2",
+  "servida_em": "2026-10-08T16:28:54.965Z",
+  "token": "c146c731-b789-4a5d-ae6e-039d5b94d36e",
   "ordem": {
-    "tarefa": "T-199",
-    "titulo": "instalar em research/ferramentas/propriedade.js e research/testes/nucleo.test.js as copias corrigidas de T-186",
-    "papel": "revisor-integrador",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-199",
-    "estado_atual": "em_conformidade",
-    "proximo_estado": null,
-    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "tarefa": "T-222",
+    "titulo": "contar 4-cliques na vizinhanca comum de uma aresta de Paley e testar se c4(Gamma_p) fecha no modulo de c5, primeiro passo de c6",
+    "papel": "agente-cientifico",
+    "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
+    "pasta": "research/tarefas/T-222",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
     "ator": "agente-5",
     "oportunidades": [
       {
-        "id": "OP-788",
-        "arquivo": "research/oportunidades/OP-788-abrir-em-revisao-por-tarefas-js-transition-sem-despertar-con.md",
-        "titulo": "abrir em_revisao por tarefas.js transition (sem despertar) continua sem lease de veredito depois de T-208",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-786",
+        "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
+        "titulo": "depois de T-202, escalada para pai fora de ^[a-z0-9][a-z0-9-]*$ recebe subator null e o porque diz 'voce e um subator', o que e falso para esse pai",
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-789",
-        "arquivo": "research/oportunidades/OP-789-t-204-contexto-pronto-assinado-e-aceito-por-tarefas-js-com-3.md",
-        "titulo": "T-204: contexto_pronto assinado e aceito por tarefas.js com 3 Referencias nao resolvidas no bundle (rg-em-lotes.js e dois arquivos do bundle de T-188, todos dentro de research/ e sem linha em propriedade.md); build saiu com exit 0",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-790",
-        "arquivo": "research/oportunidades/OP-790-t-208-abertura-de-em-revisao-e-aquisicao-da-lease-de-veredit.md",
-        "titulo": "T-208: abertura de em_revisao e aquisicao da lease de veredito nao sao atomicas",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-833",
+        "arquivo": "research/oportunidades/OP-833-coluna-dado-de-t-139-27-dos-36-existe-2026-10-05-casam-so-co.md",
+        "titulo": "coluna dado de T-139: 27 dos 36 'existe' (2026-10-05) casam so copias de recuperacao em research/tarefas/T-144/outbox/codigo e T-173/outbox (commits 7c340c49 e ca46a419), 3 so em bundle congelado e 6 em caminho vivo; o salto 9->36 e recuperacao pendente do dono, nao homonimia nem dado novo",
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-791",
-        "arquivo": "research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md",
-        "titulo": "T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)",
-        "porque": "cita ferramenta ou artefato desta ordem"
+        "id": "OP-834",
+        "arquivo": "research/oportunidades/OP-834-fronteira-igualdade-x-limiar-de-t-139-e-tipografica-vs-aprox.md",
+        "titulo": "fronteira igualdade x limiar de T-139 e tipografica (= vs aproximadamente; C-013 x C-072/C-040/C-081, C-105): o 20 avaliaveis hoje (9 contagem + 11 igualdade x existe) da recomendacao de T-139 se move com ela e a leitura fixada em C-001 so esta na secao 1 de resultado.md, nao no preregistro-aplicacao.txt; quem dimensionar a linguagem de asercao nao deve usar o 20 sem a faixa da outra leitura",
+        "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-792",
-        "arquivo": "research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento.md",
-        "titulo": "T-203: despertar --reservar de agente-3 abriu em_revisao (evento 000009, 12:28:05.159Z) sem lease_veredito_token na ordem; 43 s depois a mesma visita foi servida a agente-2 com lease de veredito (12:28:48.393Z), e os dois escreveram parecer bloqueante duplicado (RC-T-203, RC-T-203-r2) com T-208 ja concluida",
+        "id": "OP-837",
+        "arquivo": "research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess.md",
+        "titulo": "RES-T-105 (reentrega de T-105) publica as contagens 14 travessias, sete estados e muda em 4 de 8 so no T declarado de 19/ago (03:45Z, 22/30), e no minuto que melhor reproduz a projecao (04:03Z, 28/30) contexto_pendente cruza e elas viram 15, oito e 3 de 8; secao 6 cita comando que imprime NaN e chama 0.231 de maximo",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-839",
+        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
+        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-845",
+        "arquivo": "research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir.md",
+        "titulo": "indicesPropriedade de T-155 (outbox indexar-corpus.js e medir-dedup-t155.js) guarda um registro por origem_legada; 89 entidades dividem fontes-legadas/brain/REGISTRY.md e so C-112 fica, entao SRC-BRAIN-REGISTRY (32 digests em comum com o legado) nunca recebe decisao de fase e, migrada, sobrevive em fontes-legadas; o contrafactual de R.3 conta so decisoes e da 0",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-846",
+        "arquivo": "research/oportunidades/OP-846-busca-literal-js-com-motor-auto-rg-harness-e-regex-ancorada-.md",
+        "titulo": "busca-literal.js com motor auto (rg-harness) e regex ancorada em fim de linha devolve zero atestado em arquivo CRLF: 'Perron$' sobre linha 'Teorema de Perron\\r\\n' da 0 hits com controle derivado passou=true, enquanto --motor node e grep -E acham 1; instancia medida da omissao unidirecional que a guarda MOTOR_DIVERGIU nao ve (classe de OP-615)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-853",
+        "arquivo": "research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope.md",
+        "titulo": "instalado o despertar.js de T-189, npm test reprova Z-056 (operacao.test.js:1874): o controle afirma 'a faixa 13 nao tem freio' e a entrega nao traz a atualizacao do teste; operacao.test.js ficou fora do bundle por teto",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-855",
+        "arquivo": "research/oportunidades/OP-855-o-braco-log-md-do-recorte-de-op-752-no-candidato-de-t-191-tr.md",
+        "titulo": "o braco .log.md do recorte de OP-752 no candidato de T-191 traz 2 pares e os 2 sao falsos no acervo de 2026-10-06: OP-752 -> T-050 (titulo copiado na entrada de criacao) e OP-577 -> T-001 (marca retirada pela entrada 8 do mesmo log)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-856",
+        "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
+        "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-826",
+        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
+        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "lease_veredito_token": "62e3cd7e-1ad2-4b8f-a674-f76aec9d74da",
-    "lease_veredito_expira_em": "2026-09-25T14:00:00.614Z"
+    "oportunidades_omitidas": {
+      "quantas": 13,
+      "de": 25,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
+    },
+    "frente": true
   },
   "recusadas": []
 }

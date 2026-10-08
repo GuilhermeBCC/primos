@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-223
-estado_operacional: em_conformidade
+estado_operacional: falhou
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: o sistema com o invariante novo continua NAO FECHA em todo d <= 5 com os 120 primos p = 1 mod 4 em [5,1601] de RES-T-222 (fonte: tabelas/saida-executar.txt, linha 1, gerada por codigo/executar.js); ou um FECHA que tambem vale em todo q composto avaliavel (identidade formal vazia)
 criado_em: 2026-10-08T17:08:21.822Z
-atualizado_em: 2026-10-08T22:12:46.426Z
+atualizado_em: 2026-10-08T22:17:14.811Z
 ---
 
 # T-223 — separar a parte de c4(Gamma_p) que o modulo M_5 explica e ajustar o residuo contra invariantes de duas variaveis

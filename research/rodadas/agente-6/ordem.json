@@ -1,18 +1,14 @@
 {
   "ator": "agente-6",
-  "servida_em": "2026-10-08T22:15:12.834Z",
-  "reserva_pendente": {
-    "tarefa": "T-204",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-10-08T22:45:12.834Z"
-  },
+  "servida_em": "2026-10-08T22:16:09.438Z",
+  "token": "52e10c45-5989-47e2-97e0-ac47377beda5",
   "ordem": {
     "tarefa": "T-204",
     "titulo": "busca-literal.js: CORPUS_VAZIO nomeia a raiz contra a qual resolveu --em e --arquivo (OP-770)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-204",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-6",
@@ -96,20 +92,8 @@
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-204/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-204 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "a2cc73c1-8584-4e4c-a064-474bcd9528ee",
+    "lease_veredito_expira_em": "2026-10-08T23:16:09.435Z"
   },
-  "recusadas": [
-    {
-      "id": "T-223",
-      "motivo": "veredito em curso por agente-3 ate 2026-10-08T23:15:05.798Z; reservar nao julga, apenas impede trabalho duplicado"
-    },
-    {
-      "id": "T-204",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-204/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-204 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

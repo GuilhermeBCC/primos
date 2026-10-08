@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-06
-atualizado_em: 2026-10-06
+criado_em: 2026-10-08
+atualizado_em: 2026-10-08
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-096 | `research/testes/nucleo.test.js` | npm test reprova research/testes/nucleo.test.js:236 ('a projecao cita a norma de autoridade no endereco que existe'): ancora por numero de linha AGENTS.md:254 recebe a linha de 'npm run legado:*' (deriva, nao regressao de codigo) |
 
 ## Fechadas: 95
 

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-204
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: falha se, depois do conserto, o comando da raiz do repositorio contra a copia do bundle ainda sair com CORPUS_VAZIO sem nomear a raiz usada, ou se um corpus realmente vazio deixar de sair com codigo diferente de zero.
 criado_em: 2026-09-25T01:45:49.429Z
-atualizado_em: 2026-10-08T21:49:51.018Z
+atualizado_em: 2026-10-08T22:16:09.416Z
 ---
 
 # T-204 — busca-literal.js: CORPUS_VAZIO nomeia a raiz contra a qual resolveu --em e --arquivo (OP-770)

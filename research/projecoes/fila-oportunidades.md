@@ -12,7 +12,7 @@ atualizado_em: 2026-10-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 865.
+Total: 867.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -66,6 +66,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-865 | `defeito` | aberta | — | T-200 (integracao por agente-1, 2026-10-08) | 2026-10-08 | [[research/oportunidades/OP-865-t-200-concluida-como-inconclusivo-r2-com-as-copias-corrigida]] |
 | OP-866 | `defeito` | aberta | — | T-222, 2026-10-08: research/tarefas/T-222/piloto.jsonl registra agente-5 as 16:28:54Z (criada) e agente-4 as 16:29:41Z (contexto_pendente), mesma ordem de frente | 2026-10-08 | [[research/oportunidades/OP-866-despertar-reservar-leva-tarefa-nova-de-criada-a-contexto-pen]] |
 | OP-867 | `registro` | aberta | — | RC-T-222 | 2026-10-08 | [[research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos]] |
+| OP-868 | `defeito` | aberta | — | T-223 propostas.md item 1, confirmada por agente-4; reproducao: funcoes splitRow/normalize/table extraidas de copia de research/ferramentas/montar-contexto.js (linhas 81-99, cells.length === headers.length) e aplicadas a copia de T-223/manifesto-montagem.md: 63 linhas de tabela, 62 registros, c4_gamma.csv ausente | 2026-10-08 | [[research/oportunidades/OP-868-montar-contexto-js-build-descarta-em-silencio-linha-de-arqui]] |
+| OP-869 | `registro` | aberta | — | T-223 propostas.md item 2, confirmada por agente-4; reproduzido por agente-4 com implementacao propria (chi por Euler, posto por Bareiss) sobre c4 de T-222 c4cpp_primos.csv | 2026-10-08 | [[research/oportunidades/OP-869-c4-gamma-p-tambem-nao-fecha-com-o-terceiro-momento-torcido-m]] |
 
 ## Aceitas
 

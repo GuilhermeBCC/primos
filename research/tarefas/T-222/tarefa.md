@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-222
-estado_operacional: montando_contexto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 0
 criterio_de_morte: a tarefa falha se (1) as duas implementacoes de c4(Gamma_p) discordarem em algum p e a entrega nao localizar o defeito; (2) algum veredito FECHA for declarado com excesso menor que 10 ou sem o gate em q composto rodado; (3) a identidade c6 = p(p-1) c4(Gamma)/60 falhar em algum p conferido e a entrega mesmo assim usar o fator 60; (4) algum valor de exploratorio_c6/ entrar como entrada. Nenhum desfecho do ajuste (fecha ou nao fecha) e morte.
 criado_em: 2026-10-08T16:27:41.646Z
-atualizado_em: 2026-10-08T16:29:41.166Z
+atualizado_em: 2026-10-08T16:54:43.192Z
 ---
 
 # T-222 — contar 4-cliques na vizinhanca comum de uma aresta de Paley e testar se c4(Gamma_p) fecha no modulo de c5, primeiro passo de c6

@@ -186,11 +186,32 @@ do bundle.
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| STV-PREP-C6-W3 | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/preparacao_c6_w3_bloqueada.md | fe355b19d007ceefda975c09e6e22b7ee30d35a0d78db124451bdcea1f7990df | origem da tarefa: "Teste minimo futuro" passos 1-2, "Hipotese futura" (de Guilherme) e o controle CM `{1,p,p^2,u,u^2,alpha}` com 16.3.c.a. Entidade ausente do manifesto de propriedade: legado autoritativo |  |
+| STV-STATUS-GLOBAL-POS-512 | fontes-legadas/labs/sato_tate_vertical_cliques/STATUS_GLOBAL_POS_512.md | 0c3cd1b840178d61b61a492f93aa1b47f82aaf1523baf84b03b2f26870b5d029 | S_512, c3(Gamma) = S_512/3072, c5 = p(p-1)c3/40 (ground truth G2); c4(Gamma_97) = 70 e primeiro c4 nao zero em p = 97 (G3); "/60 fechado para K_6"; J(p) = 2u_p; decomposicao orbital de c4(Gamma_e) S1-238..S1-310. Fase preparada: legado autoritativo |  |
+| STV-N-001 | fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md | 014d558fa9edcbef63e5276a20bf6dd0f84555fe163623085e95c1f383d11b39 | definicoes exatas de u (impar^2 - par^2), a_x e T5 (x >= 2, + (p-3)), conferidas contra codigo. Fase preparada: legado autoritativo (a tarefa cita a copia research/, ver Exclusoes) |  |
+| RES-T-095 | research/tarefas/T-095/outbox/resultado.md | b09f55723f1b52bd499448654a01fa096ecce083ee85fe69446553426285f6cf | controle independente: metodos M0/M1/M2 de contagem de c_k(P_p), convencao de sinal, desenho do gate em q nao-primo. T-095 concluida, artefato imutavel |  |
+| T-095.dados-contagens | research/tarefas/T-095/outbox/dados-contagens.csv | 3fece13245132d3859b1c501d38c995c14120dbc1dc0b7ba2fdc829aecca2717 | ground truth G4: c6(P_p) direto por tres metodos, p = 1 mod 4, p <= 409. Usado so como conferencia da contagem propria, nunca como entrada do ajuste. T-095 concluida |  |
+| T-095.como-regenerar | research/tarefas/T-095/outbox/como-regenerar.md | f67d9d69a26fc770b617569285a9b24e7cfa18fb414d530858c7dae1d0b42897 | colunas e comandos de dados-contagens.csv (le-se o que cada coluna conta). T-095 concluida |  |
+| T-095.gate | research/tarefas/T-095/outbox/codigo-gate-tautologia.js | 76ed092c8efe83001eaa375d7a3695f940f52268143bf4c9d2b1801387cdc716 | referencia de desenho do gate (teste de representacao q = a^2+b^2 multipla); o gate desta tarefa e em Z/qZ com Jacobi, como a tarefa manda. T-095 concluida |  |
+| research.governanca.piloto-frente-admitida | research/governanca/piloto-frente-admitida.md | e3b996051aceb27b4b6908d5934e6e84931c707c0176ec6ce11b34f9c5cdadf1 | admissao da frente (T-222, DEC-008) e cotas |  |
+| DEC-012 | research/governanca/DEC-012-duas-semanas-so-de-pesquisa.md | 9734e48254aad088c4359d0aad5ade3cfcd18e50cf8616b7b3f65c9c8bbefa7f | regime da tarefa: nao alterar ferramenta nem norma |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/ (arvore inteira) | proibida pela tarefa (NAO FACA) e pelo ramo (4) do criterio de morte: nenhum valor de la entra |
+| research/linhagens/stv/STV-dossie-c6.md | proibida pela tarefa (NAO FACA) |
+| fontes-legadas/labs/sato_tate_vertical_cliques/DOSSIE_C6.md | veredito sobre W3/3F2/newform de peso 3 (sobreajuste); a tarefa proibe comparar com W3/3F2/20.3.d.a, e o dossie carrega coeficientes de c6 que nao podem virar entrada. O aviso de topo de preparacao_c6_w3_bloqueada.md ("leia o dossie antes de usar qualquer numero deste arquivo") nao se aplica: nenhum numero daquele arquivo e usado |
+| fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/ | W3/Langlands, fora do escopo pela tarefa |
+| research/linhagens/stv/STV-N-001.md | copia research/ da entidade STV-N-001 em fase preparada; a origem legada autoritativa esta congelada. Congelar as duas seria dual-write |
+| research/linhagens/stv/ (demais arquivos, inclusive STV-status-global-pos-512.md) | copias research/ de entidades em fase preparada/legado ou documentos da linhagem fora da pergunta; o legado autoritativo do que e usado esta congelado |
+| fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md | o "GATE DE TAUTOLOGIA" dele manda rodar detector_tautologia_polinomial.js, que mede se uma COLUNA e polinomio em p (OP-004/OP-346); o gate desta tarefa e o item (5) da tarefa.md, operacionalizado na secao 5 das instrucoes. SCHEDULER legado orfao |
+| fontes-legadas/labs/sato_tate_vertical_cliques/teorias/ (demais arquivos, inclusive *_c4_gamma_v1.md, bloco_*_c4_gamma_v1.md, classificacao_*_c4_gamma_v1.md) | decomposicao orbital parcial de c4(Gamma_e) por caracteres (S1-238..S1-310), resumida em STATUS_GLOBAL_POS_512.md congelado; nenhuma forma fechada de c4 a conferir; esta tarefa conta c4 direto e ajusta modulo fixado. Classe inteira excluida em bloco (OP-367) |
+| fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/, resultados/, referencias/, red_team/, pesquisa/ (exceto N-001), PLANEJAMENTO_EXTRACAO_MAXIMA.md | scripts, tabelas e auditorias do lab; os numeros usados como ground truth vem do STATUS e do N-001 congelados; a contagem e propria |
+| research/tarefas/T-095/outbox/ (codigo-ajuste.js, codigo-contagem.cpp, codigo-contagem.js, dados-ansatz.json, dados-contagens.json, propostas.md, saida-bruta.txt) | o ajuste de T-095 e sobre c_k(P_p)/(p(p-1)) em (p,a), outra base; contagens reimplementadas aqui de forma independente; o CSV congelado basta como controle |
+| research/tarefas/T-096/ a T-221/ e research/revisoes/RC-T-095*.md | regra de serie (OP-367): nenhuma conta c4(Gamma_p) nem ajusta em M_d; RC-T-095 julga o ansatz de Jacobi de T-095, nao a contagem de c6 usada como controle |
+| research/governanca/DEC-008-piloto-de-frente-cientifica.md | regime do piloto; o que vincula esta tarefa (admissao, cotas) esta em piloto-frente-admitida.md congelado |
 
 ## Referencias nao resolvidas
 

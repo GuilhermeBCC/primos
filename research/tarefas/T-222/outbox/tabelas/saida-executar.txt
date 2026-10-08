@@ -1,0 +1,74 @@
+# T-222 executar.js -- primos p=1 mod 4 em [5,1601]: 120; compostos q=1 mod 4 em [9,1001]: 170
+
+## [0] alpha: rota H (Hecke) x rota E (eta(4z)^6), N = 1601
+H = E em 251 primos impares <= 1601; divergencias: 0 []
+a(n) = 0 para n = 3 mod 4: 400 ok, falhas 0
+multiplicatividade a(mn) = a(m)a(n), gcd = 1, m,n <= 200, mn <= 1601: 4119 ok, falhas 0
+Hecke a(p^2) = a(p)^2 - chi_{-4}(p) p^2, p impar <= 40: 11 ok, falhas 0
+Ramanujan |a(p)| <= 2p: 251 ok, falhas 0
+alpha utilizavel no ajuste: SIM
+
+## [1] contagem JS
+T5 rapido = T5 BigInt em 21 primos <= 200
+contados: 290 valores de n, 11.3 s
+
+## [2] concordancia JS x C++
+concordam (S, c3, c4, T5 e divisibilidades): 290; discordam: 0; sem C++: 0 []
+
+## [3] ground truth
+G1 |S_p| = (p-5)/4: 120/120; c3(P_p) = p(p-1)(p-5)/48 (contado global por c6direto): 81/81
+G2 3072*c3(Gamma_p) = S_512 (u, T5 desta tarefa): 120/120
+G3 c4(Gamma_p) = 0 para p < 97 (10 primos) e c4(Gamma_97) = 70: OK (c4(97) = 70)
+G4 c6(P_p) global desta tarefa = c6_M0 = c6_M1 = c6_M2 de T-095: 39/39 primos comuns
+
+## [4] identidade 60*c6(P_p) = p(p-1)*c4(Gamma_p)
+confere em 81/81 primos (p de 5 a 1009); com c6 > 0: 70
+
+## [5] posto da base e ajuste exato (racionais BigInt)
+c4 [aceitacao d<=3, extensao d=4,5] d=0: parametros 5, equacoes 120, excesso 115, posto(A) 4, posto([A|y]) 5, equacoes-posto 116 -> NAO FECHA
+   nucleo (1): -2*p^0*u + 1*p^0*alpha = 0
+c4 [aceitacao d<=3, extensao d=4,5] d=1: parametros 10, equacoes 120, excesso 110, posto(A) 8, posto([A|y]) 9, equacoes-posto 112 -> NAO FECHA
+   nucleo (2): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0
+c4 [aceitacao d<=3, extensao d=4,5] d=2: parametros 15, equacoes 120, excesso 105, posto(A) 12, posto([A|y]) 13, equacoes-posto 108 -> NAO FECHA
+   nucleo (3): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0
+c4 [aceitacao d<=3, extensao d=4,5] d=3: parametros 20, equacoes 120, excesso 100, posto(A) 16, posto([A|y]) 17, equacoes-posto 104 -> NAO FECHA
+   nucleo (4): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+c4 [aceitacao d<=3, extensao d=4,5] d=4: parametros 25, equacoes 120, excesso 95, posto(A) 20, posto([A|y]) 21, equacoes-posto 100 -> NAO FECHA
+   nucleo (5): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+c4 [aceitacao d<=3, extensao d=4,5] d=5: parametros 30, equacoes 120, excesso 90, posto(A) 24, posto([A|y]) 25, equacoes-posto 96 -> NAO FECHA
+   nucleo (6): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+c4 sensibilidade p>=101 d=0: parametros 5, equacoes 109, excesso 104, posto(A) 4, posto([A|y]) 5, equacoes-posto 105 -> NAO FECHA
+   nucleo (1): -2*p^0*u + 1*p^0*alpha = 0
+c4 sensibilidade p>=101 d=1: parametros 10, equacoes 109, excesso 99, posto(A) 8, posto([A|y]) 9, equacoes-posto 101 -> NAO FECHA
+   nucleo (2): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0
+c4 sensibilidade p>=101 d=2: parametros 15, equacoes 109, excesso 94, posto(A) 12, posto([A|y]) 13, equacoes-posto 97 -> NAO FECHA
+   nucleo (3): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0
+c4 sensibilidade p>=101 d=3: parametros 20, equacoes 109, excesso 89, posto(A) 16, posto([A|y]) 17, equacoes-posto 93 -> NAO FECHA
+   nucleo (4): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+c4 sensibilidade p>=101 d=4: parametros 25, equacoes 109, excesso 84, posto(A) 20, posto([A|y]) 21, equacoes-posto 89 -> NAO FECHA
+   nucleo (5): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+c4 sensibilidade p>=101 d=5: parametros 30, equacoes 109, excesso 79, posto(A) 24, posto([A|y]) 25, equacoes-posto 85 -> NAO FECHA
+   nucleo (6): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+c3 controle positivo d=0: parametros 5, equacoes 120, excesso 115, posto(A) 4, posto([A|y]) 5, equacoes-posto 116 -> NAO FECHA
+   nucleo (1): -2*p^0*u + 1*p^0*alpha = 0
+c3 controle positivo d=1: parametros 10, equacoes 120, excesso 110, posto(A) 8, posto([A|y]) 9, equacoes-posto 112 -> NAO FECHA
+   nucleo (2): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0
+c3 controle positivo d=2: parametros 15, equacoes 120, excesso 105, posto(A) 12, posto([A|y]) 13, equacoes-posto 108 -> NAO FECHA
+   nucleo (3): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0
+c3 controle positivo d=3: parametros 20, equacoes 120, excesso 100, posto(A) 16, posto([A|y]) 16, equacoes-posto 104 -> FECHA
+   nucleo (4): -2*p^0*u + 1*p^0*alpha = 0 ; -2*p^1*u + 1*p^1*alpha = 0 ; -2*p^2*u + 1*p^2*alpha = 0 ; ...
+   solucao (livres = 0): -1193/1024*p^0*1 + -19/256*p^0*u + 5/1024*p^0*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1
+controle positivo c3 d=3: coeficientes IGUAIS aos de S_512/3072 
+
+## [6] controle nulo: c4 embaralhado entre primos, 20 seeds
+d=0: seeds que FECHAM 0/20
+d=1: seeds que FECHAM 0/20
+d=2: seeds que FECHAM 0/20
+d=3: seeds que FECHAM 0/20
+d=4: seeds que FECHAM 0/20
+d=5: seeds que FECHAM 0/20
+
+## [7] gate em q composto, Z/qZ com Jacobi, 170 valores de q
+c3 controle positivo d=3: q avaliaveis 72, vale em 0 -> nao vale em nenhum q avaliavel; primeiras falhas [9,25,45,49,65]
+
+tempo total 12.4 s

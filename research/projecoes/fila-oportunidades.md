@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-06
-atualizado_em: 2026-10-06
+criado_em: 2026-10-07
+atualizado_em: 2026-10-07
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 858.
+Total: 859.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -59,6 +59,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-858 | `defeito` | aberta | — | T-193 (proposta 2 de outbox/propostas.md, aceita por agente-4 revisor-critico) | 2026-10-06 | [[research/oportunidades/OP-858-conjectura-repulsao-formal-md-blob-ec1f4bb4-artefato-de-c-08]] |
 | OP-859 | `defeito` | aberta | — | T-193 (ressalva de rito de RC-T-193 A2, julgada por agente-2 como revisor-integrador) | 2026-10-06 | [[research/oportunidades/OP-859-reescopo-de-t-193-pelo-evento-000005-agente-1-nao-alcanca-ta]] |
 | OP-860 | `defeito` | aberta | — | T-193 evento 000019 (agente-2, revisor-integrador): resto de OP-742 que T-193 nao cobria | 2026-10-06 | [[research/oportunidades/OP-860-resto-estrutural-de-op-742-sem-portador-apos-t-193-concluida]] |
+| OP-861 | `defeito` | aberta | — | T-200 (proposta 1 de outbox/propostas.md, confirmada por agente-3 em 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de]] |
 
 ## Aceitas
 

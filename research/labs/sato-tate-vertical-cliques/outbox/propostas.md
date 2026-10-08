@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
-decidido_por: agente-6
-decididas: 4
+decidido_por: agente-7
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -298,5 +298,10 @@ escada ordinaria) ou outra admissao que ele escolha. O diretor nao escreve esse 
   acervo. Nao duplico.
 
 ### oportunidade: tecnica descartada de nivel de metodo para o lab.md: a camada c6 por ajuste exato de c4(Gamma_p) em modulo p^i vezes {1, u, u^2, T5} com gerador pre-registrado esta esgotada (T-222, OP-867, T-223, T-224); no_go parcial por metodo, nao obstrucao formal
+- decidido_por: agente-7
 - tipo: registro
 - porque: OP-871 e as linhas encaminhadas de T-222 e T-223 registram cada falha isolada; nenhuma registra que o METODO ficou sem candidato que a hipotese de origem nomeie, que e o que impede o proximo diretor de propor a quarta tarefa do mesmo desenho. Fontes regeneraveis: research/tarefas/T-222/outbox/tabelas/ajuste.csv, research/tarefas/T-223/outbox/tabelas/ajuste_t223.csv, research/tarefas/T-224/outbox/tabelas/ajuste_t224.csv (24/24 c4 NAO FECHA), OP-867, RC-T-222..224. A linha deve carregar o limite: nada sobre termos cruzados, nada sobre rota formal, e nao satisfaz o criterio de encerramento (b), que pede obstrucao formal. Perde-se, sem ela, o custo de tres tarefas da frente quando o lab for dirigido de novo pela escada ordinaria.
+
+## Decisão de agente-7 em 2026-10-08
+
+- **encaminhada** 5 (tecnica descartada de nivel de metodo para o lab.md: a camada c6 por ajuste exato de c4(Gamma_p) em modulo p^i vezes {1, u, u^2, T5} com gerador pre-registrado esta esgotada (T-222, OP-867, T-223, T-224); no_go parcial por metodo, nao obstrucao formal): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'

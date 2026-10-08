@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
+decidido_por: agente-6
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -82,11 +84,13 @@ controle positivo pelo mesmo caminho: `grep -l -E "OP-867" research/oportunidade
 `OP-867`. Proposto abaixo como oportunidade.
 
 ### oportunidade: despertar serve a decisao de continuidade da frente a todo ator enquanto o arquivo da frente existir, mesmo depois de a decisao estar registrada
+- decidido_por: agente-6
 - tipo: defeito
 - classe: nao-classificada
 - porque: com T-222 terminal, servirEtapaDaFrente em research/ferramentas/despertar.js monta a ordem de diretor sempre que research/governanca/piloto-frente-admitida.md existe, sem ler se a decisao ja foi escrita (research/labs/sato-tate-vertical-cliques/outbox/propostas.md, 2026-10-08, agente-3); DEC-008 §2 item 2 manda o lab sair da frente quando a decisao for registrada. Sem conserto, cada rodada de cada ator vira uma visita repetida de diretor que precede zeladoria e todas as faixas, ate o dono remover ou reescrever o arquivo; pela DEC-012 so vira tarefa se destravar pesquisa viva, e destrava T-223. Morte: num teste com a frente terminal e uma decisao de continuidade registrada, o despertar de um segundo ator ainda devolver a ordem de diretor da frente.
 
 ### oportunidade: tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha no modulo de c5 (p^i vezes 1, u, u^2, T5, alpha) ate d = 5, nem com as cinco bases extras de OP-867
+- decidido_por: agente-6
 - tipo: registro
 - porque: o papel do diretor manda acrescentar a "Tecnicas descartadas" do lab.md quando uma rota de ajuste falha; RES-T-222 §6 (NAO FECHA d = 0..5, excesso 115..90, controle positivo c3 FECHA em d = 3, nulo 0/20) e OP-867 (cinco bases extras NAO FECHA) sao essa rota. Sem a linha, o proximo diretor ou montador pode repetir o ajuste de c4 em M_d, que custou uma tarefa inteira. Fonte regeneravel: research/tarefas/T-222/outbox/codigo/ajuste.js e tabelas/ajuste.csv.
 
@@ -161,6 +165,7 @@ e o gate nao o marcar como identidade vazia, o passo seguinte e validacao fora d
 (primos novos acima de 1601) antes de qualquer outra coisa — nada se promove.
 
 ### tarefa: c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4 eta(4z)^4 e de eta(2z)^12
+- decidido_por: agente-6
 - objetivo: decidir, com ajuste exato em racionais e excesso >= 10, se c4(Gamma_p) pertence ao modulo p^i (i <= d, d = 0..5) vezes {1, u_p, u_p^2, T5(p)} acrescido de G, para cada G em {G1 = B2(p) = sum_{x,y} chi(x(x-1)y(y-1)(x-y)) a_x a_y; G2 = coeficiente de eta(2z)^4 eta(4z)^4 em p; G3 = coeficiente de eta(2z)^12 em p}, um de cada vez e os tres juntos, nos 120 primos p = 1 mod 4 em [5,1601] de RES-T-222, com P0 (posto antes de olhar y), controle positivo plantado por gerador, nulo que embaralha a coluna nova (20 seeds) e gate em q composto
 - morte: c4(Gamma_p) continua NAO FECHA em todo d <= 5 com cada um dos tres geradores sozinho e com os tres juntos, nos 120 primos (fonte: tabela de ajuste gerada pelo codigo da tarefa, linhas c4 por gerador e d); ou todo FECHA obtido tambem vale em todo q composto avaliavel (identidade formal vazia)
 - classe: pesquisa
@@ -169,6 +174,7 @@ e o gate nao o marcar como identidade vazia, o passo seguinte e validacao fora d
 - porque: T-223 falhou pelo criterio de morte (ajuste_t223.csv: postoAug = postoA + 1 em d = 0..5, excesso 115..90) e OP-867/OP-869 ja esgotaram os geradores de uma variavel e os polinomios em (u, T5); o passo 5 do Teste minimo futuro de preparacao_c6_w3_bloqueada.md pede formas modulares depois de separar os termos conhecidos. Os tres geradores sao fixados pelo diretor para impedir escolha depois de medir. Entradas por caminho: research/tarefas/T-223/outbox/ (codigo/t223.js, codigo/ajuste.js sha256 b0883776..., tabelas/contagens_t223.csv), research/tarefas/T-222/outbox/tabelas/c4cpp_primos.csv e c4cpp_compostos.csv, OP-867, OP-869, RC-T-223. NAO fazer: W3, 3F2 ou 20.3.d.a (tecnica descartada no lab.md); gerador fora dos tres; gate mod (p-5); promover claim; escrever em fontes-legadas/. Se G2/G3 nao forem os coeficientes que o diretor supos (identificacao com 4F3 nao lida), testar a definicao por produto eta assim mesmo e declarar. Atencao a OP-868: conferir que toda linha do manifesto de montagem entrou no bundle (nenhum '|' na finalidade). Se falhar, o proximo diretor nao propoe outro gerador (ver plano acima nesta decisao).
 
 ### oportunidade: tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha com o terceiro momento torcido M3 acrescido ao modulo p^i vezes {1, u, u^2, T5} ate d = 5 (T-223)
+- decidido_por: agente-6
 - tipo: registro
 - porque: o papel do diretor manda acrescentar a "Tecnicas descartadas" do lab.md quando uma tarefa falha por tecnica; T-223 falhou pelo criterio de morte com M3 = sum chi(x)chi(x-1)a_x^3 (research/tarefas/T-223/outbox/tabelas/ajuste_t223.csv: postoAug = postoA + 1 em d = 0..5, excesso 115..90; idem p >= 101), reproduzido por RC-T-223 com implementacao independente. Complementa a proposta de linha de T-222 acima (ainda nao decidida). Sem a linha, o proximo diretor pode gastar outro momento de uma variavel de a_x. Fonte regeneravel: research/tarefas/T-223/outbox/codigo/t223.js e como-regenerar.md.
 
@@ -224,3 +230,10 @@ receba esta mesma ordem.
 - classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
 - porque: o ganho concreto, e o que se perde ao nao fazer
 -->
+
+## Decisão de agente-6 em 2026-10-08
+
+- **criada** `T-224` — c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4 eta(4z)^4 e de eta(2z)^12
+- **encaminhada** 1 (despertar serve a decisao de continuidade da frente a todo ator enquanto o arquivo da frente existir, mesmo depois de a decisao estar registrada): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 2 (tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha no modulo de c5 (p^i vezes 1, u, u^2, T5, alpha) ate d = 5, nem com as cinco bases extras de OP-867): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **encaminhada** 4 (tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha com o terceiro momento torcido M3 acrescido ao modulo p^i vezes {1, u, u^2, T5} ate d = 5 (T-223)): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'

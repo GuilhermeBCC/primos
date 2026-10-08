@@ -3,15 +3,26 @@ id: research.governanca.piloto-frente-admitida
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tarefa: nenhuma
+tarefa: T-224
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---
 
-# Frente admitida do piloto de `DEC-008`: nenhuma no momento (entre T-223 e a próxima)
+# Frente admitida do piloto de `DEC-008`: T-224, no lab Sato-Tate vertical
 
-## Estado atual: sem frente (2026-10-08)
+## Admissão vigente: T-224 (2026-10-08)
+
+`T-224` nasceu da proposta 3 do diretor (`agente-5`) em
+`research/labs/sato-tate-vertical-cliques/outbox/propostas.md`, confirmada por `agente-6` com
+`propor.js confirmar --aceitar 1,2,3,4`. Pergunta: `c4(Γ_p)` fecha quando se acrescentam três
+geradores fixados antes dos dados (a soma de duas variáveis B2, o coeficiente de
+`η(2z)^4 η(4z)^4` e o de `η(2z)^12`)? Admitida pelo `arquiteto` sob a ordem do dono de manter a fila
+andando sem pedir decisão a ele (`DEC-004`). Cota de ciência de `DEC-008` §2 item 4: 24 rondas ou
+7 dias, contados da primeira ronda servida a `T-224`. Ressalva registrada pelo próprio confirmador:
+`agente-6` já tinha passado por este lab como diretor, o que reduz a independência da confirmação.
+
+## Estado anterior: sem frente (2026-10-08, entre T-223 e T-224)
 
 `tarefa: nenhuma` não casa com `T-NNN`, e `frenteAdmitida` em `despertar.js` devolve "sem frente";
 a escada normal volta a valer. Motivo, medido em `research/tarefas/T-223/piloto.jsonl` (linha 4) e

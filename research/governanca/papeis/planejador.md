@@ -144,6 +144,8 @@ fonte, não candidato.
   `npm run research:preflight` está vermelho;
 - as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
   atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
 - defeito continua registrado e aceito na fila; não recuse por causa da pausa;
 - sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
   isso.

@@ -1,19 +1,100 @@
 {
   "ator": "agente-3",
-  "servida_em": "2026-10-08T17:22:19.212Z",
-  "token": "2c24ba20-59b7-41fe-b9db-6b9ee011e0b3",
+  "servida_em": "2026-10-08T22:15:05.804Z",
+  "token": "8b1864da-2325-4e29-bb26-970137850cad",
   "ordem": {
-    "tarefa": "T-222",
-    "lab": "LAB-SATO-TATE-VERTICAL-CLIQUES",
-    "titulo": "dirigir LAB-SATO-TATE-VERTICAL-CLIQUES: decisao de continuidade do piloto de frente cientifica (T-222 terminal)",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/labs/sato-tate-vertical-cliques",
-    "estado_atual": "aberta",
+    "tarefa": "T-223",
+    "titulo": "separar a parte de c4(Gamma_p) que o modulo M_5 explica e ajustar o residuo contra invariantes de duas variaveis",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-223",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "agente-3",
+    "oportunidades": [
+      {
+        "id": "OP-867",
+        "arquivo": "research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos.md",
+        "titulo": "para o pre-registro de T-223: no mesmo conjunto de 120 primos de RES-T-222, c4(Gamma_p) continua NAO FECHA ao acrescentar u^3, u*T5, T5^2 (d=0..5), ao multiplicar a base por {1, (2/p)} (d=0..5) e ao separar p=1 e p=5 mod 8 (d=0..4); o gerador unico de T-223 nao deve ser gasto nesses candidatos (medido por agente-2 em RC-T-222)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-868",
+        "arquivo": "research/oportunidades/OP-868-montar-contexto-js-build-descarta-em-silencio-linha-de-arqui.md",
+        "titulo": "montar-contexto.js build descarta em silencio linha de ## Arquivos com '|' na finalidade: table() so aceita linha com o mesmo numero de celulas do cabecalho; em T-223 a linha T-222.c4_gamma.csv (7 celulas contra 5) sumiu, 63 linhas declaradas e 62 aceitas, exit 0 e unresolvedReferences vazio (reproduzido por agente-4 em copia da ferramenta)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-869",
+        "arquivo": "research/oportunidades/OP-869-c4-gamma-p-tambem-nao-fecha-com-o-terceiro-momento-torcido-m.md",
+        "titulo": "c4(Gamma_p) tambem NAO FECHA com o terceiro momento torcido M3 = sum chi(x)chi(x-1)a_x^3 acrescido a p^i*{1,u,u^2,T5} (d=0..5, 120 primos p=1 mod 4 em [5,1601]; M3 independente, posto 5(d+1)); quem escolher o proximo gerador le RES-T-223 antes de gastar momento de uma variavel de a_x",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-843",
+        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
+        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-861",
+        "arquivo": "research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de.md",
+        "titulo": "antes de instalar a copia de T-200, conferir os chamadores de transitionTask que levam a bloqueada ou cancelada sem ator fora da suite",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-830",
+        "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
+        "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-844",
+        "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
+        "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-852",
+        "arquivo": "research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont.md",
+        "titulo": "pontos 5 a 7 de OP-581/Z-047 ficaram fora de T-189 (ator_montagem_em_curso sem efeito em pareceresQueTravam, minimo de 30 caracteres do --motivo nao documentado, pontas soltas de FLUXO.md e DESPERTAR.md, linha 13 da tabela sem freio)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 8,
+      "de": 20,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+    },
     "frente": true,
-    "porque": "T-222, tarefa da frente admitida, terminou em 'concluida'; esta e a decisao de continuidade do piloto (DEC-008 §2 item 1), servida antes de todas as faixas enquanto o arquivo da frente existir",
-    "ator": "agente-3"
+    "lease_veredito_token": "9e6790b4-3f5e-43a4-8252-2490dcda8780",
+    "lease_veredito_expira_em": "2026-10-08T23:15:05.798Z"
   },
   "recusadas": []
 }

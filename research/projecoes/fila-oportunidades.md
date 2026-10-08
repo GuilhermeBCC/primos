@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-07
-atualizado_em: 2026-10-07
+criado_em: 2026-10-08
+atualizado_em: 2026-10-08
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 862.
+Total: 863.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -63,6 +63,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-862 | `defeito` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-862-copia-de-t-200-ff8090b9-o-juiz-de-merito-barrado-de-cancelad]] |
 | OP-863 | `defeito` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-863-ciclo-tarefa-md-linha-22-diz-que-em-revisao-vai-direto-a-fal]] |
 | OP-864 | `registro` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-864-o-criterio-de-morte-de-t-200-e-conjuntamente-insatisfazivel-]] |
+| OP-865 | `defeito` | aberta | — | T-200 (integracao por agente-1, 2026-10-08) | 2026-10-08 | [[research/oportunidades/OP-865-t-200-concluida-como-inconclusivo-r2-com-as-copias-corrigida]] |
 
 ## Aceitas
 

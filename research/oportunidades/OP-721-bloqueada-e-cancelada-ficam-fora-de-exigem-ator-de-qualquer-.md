@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-183
 criado_em: 2026-09-10
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-08
 ---
 
 # OP-721 — bloqueada e cancelada ficam fora de EXIGEM_ATOR: de qualquer estado de trabalho se bloqueia e cancela sem --ator, e cancelar ser ato do diretor e so norma (medido em RC-T-183)

@@ -1,43 +1,99 @@
 {
   "ator": "agente-1",
-  "servida_em": "2026-10-06T21:47:17.256Z",
-  "token": "a449b398-24c5-4edd-8dd7-3f640ac2c010",
+  "servida_em": "2026-10-08T12:37:30.105Z",
+  "token": "9b8b1adb-7e75-418d-9d93-19e6fd4fd8f1",
   "ordem": {
     "tarefa": "T-200",
-    "lab": null,
-    "titulo": "decompor ou reescopar T-200, bloqueada por OP-783 (aceita)",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "titulo": "fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
     "pasta": "research/tarefas/T-200",
-    "estado_atual": "bloqueada",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "oportunidade": "OP-783",
-    "estado_da_oportunidade": "aceita",
-    "bloqueio_caiu": false,
-    "causas_anteriores_abertas": [],
-    "causas_anteriores_vivas": [],
-    "pareceres_bloqueantes": [],
-    "pareceres_sem_critico_elegivel": [],
-    "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-783 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
-    "ator": "agente-1"
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "agente-1",
+    "oportunidades": [
+      {
+        "id": "OP-856",
+        "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
+        "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-861",
+        "arquivo": "research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de.md",
+        "titulo": "antes de instalar a copia de T-200, conferir os chamadores de transitionTask que levam a bloqueada ou cancelada sem ator fora da suite",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-862",
+        "arquivo": "research/oportunidades/OP-862-copia-de-t-200-ff8090b9-o-juiz-de-merito-barrado-de-cancelad.md",
+        "titulo": "copia de T-200 (ff8090b9): o juiz de merito barrado de cancelada em em_revisao cancela em dois passos pelo mesmo ator (em_revisao -> bloqueada -> cancelada, ok no congelado e na copia), porque bloqueada -> cancelada nao confere juizes de merito nem executor",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-863",
+        "arquivo": "research/oportunidades/OP-863-ciclo-tarefa-md-linha-22-diz-que-em-revisao-vai-direto-a-fal.md",
+        "titulo": "ciclo-tarefa.md linha 22 diz que em_revisao vai direto a falhou e que merito reprovado encerra na hora, o mesmo texto que a copia de T-200 tira do comentario de NEXT; instalada a copia, o protocolo prescreve ao juiz de em_revisao um terminal que a maquina lhe recusa",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-864",
+        "arquivo": "research/oportunidades/OP-864-o-criterio-de-morte-de-t-200-e-conjuntamente-insatisfazivel-.md",
+        "titulo": "o criterio de morte de T-200 e conjuntamente insatisfazivel com a suite congelada: a fixture de Z-071 pratica o ato que a clausula 2 manda recusar (juiz que abriu em_revisao cancela), entao todo conserto dispara a clausula 2 ou a clausula de npm test, e o objetivo (4) proibe mudar teste existente",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-843",
+        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
+        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-826",
+        "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
+        "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-830",
+        "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
+        "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 9,
+      "de": 21,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+    },
+    "lease_veredito_token": "02e0e8b1-676e-41a9-a6ba-c5698f5f3f99",
+    "lease_veredito_expira_em": "2026-10-08T13:37:30.103Z"
   },
-  "recusadas": [
-    {
-      "id": "RC-T-155-r2",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-179",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-1 nao pode reivindicar contexto escolhido por outro"
-    },
-    {
-      "id": "T-179",
-      "motivo": "agente-1 produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto"
-    }
-  ]
+  "recusadas": []
 }

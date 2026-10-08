@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: Z-055 (RC-T-108)
 papel_alvo: diretor
 criado_em: 2026-09-06
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-08
 ---
 
 # OP-639 — em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida

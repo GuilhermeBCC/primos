@@ -1,10 +1,10 @@
 ---
-id: bundle:e311528a-7615-4dd6-b31d-801fabf80ca0:instrucoes
+id: bundle:8a383682-d4ba-448d-9df7-41faf42850f8:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:e311528a-7615-4dd6-b31d-801fabf80ca0
+bundle_id: bundle:8a383682-d4ba-448d-9df7-41faf42850f8
 ---
 
 # Instrucoes
@@ -14,6 +14,10 @@ Oportunidade de origem: research/oportunidades/OP-770-*.md (reproduzida por agen
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 Nota da montagem (agente-4, 2026-09-25): a copia de busca-literal.js congelada em T-188 (T-188 concluida, portanto imutavel) tem o mesmo sha256 da ferramenta viva (31ed901c..., por sha256sum dos dois arquivos no instante da montagem, 37479 bytes cada por wc -c); lendo o codigo, o comportamento vem de `PROJECT_ROOT = path.resolve(__dirname, "..", "..")` (linha 85) usado como default de `projectRoot` em `buscar` (linha 496), e nao de divergencia entre as copias. A reproducao de OP-770 roda da raiz do repositorio com o comando literal da OP, que le research/tarefas/T-188/bundle/arquivos/research/ferramentas/busca-literal.js e research/tarefas/T-188/bundle/arquivos/research/evidencias/brain/C-074/evidencia.md; ambos estao congelados abaixo. O teste existente research/testes/busca-literal.test.js entra congelado; ele requer ../ferramentas/rg-em-lotes.js (linha 291), tambem congelado. package.json, test/run.js e AGENTS.md ficam fora (fora de research/ sem linha em propriedade.md): npm test e npm run research:preflight sao EXECUTADOS, nao lidos. Escreva o teste novo como arquivo proprio em outbox/codigo/ (node:test) apontando para a copia corrigida da outbox; a medicao antes/depois do criterio de morte pode usar copia temporaria da ferramenta em diretorio proprio da execucao, simulando a posicao de bundle.
+
+Nota da remontagem (agente-3, 2026-10-08), depois da reabertura pelo diretor (research/tarefas/T-204/eventos/000006-tarefa-transicao.md, listado por `ls eventos`; OP-789 parte 1): as tres linhas que ficaram em Referencias nao resolvidas no bundle anterior passam a usar o id do cabecalho de cada arquivo, que researchFrameworkSource de montar-contexto.js (linha 181) aceita para caminho sob research/: `research.ferramentas.busca-literal` (bloco research-meta da copia de T-188, identico a viva), `EVD-A-BRAIN-C-074` (front matter de C-074/evidencia.md) e `research.ferramenta.rg-em-lotes.v1` (bloco research-meta de rg-em-lotes.js). Conferido por comando no instante da remontagem: `sha256sum` da ferramenta viva e da copia de T-188 da 31ed901c... nos dois; `grep -a -n CORPUS_VAZIO` acha a linha 508 sem nomear raiz; `git log -1` da ferramenta viva e de 2026-09-15, entao o defeito de OP-770 (estado em_tarefa) segue no codigo. Seis fontes normativas derivaram desde 2026-09-25 (PAPEIS.md, propriedade.md, planejador.md, diretor.md, revisor-integrador.md, protocolos/oportunidades.md; `diff` contra as copias do bundle anterior): pausa de plataforma DEC-012, encerramento de oportunidade aceita pelo integrador, obrigatoriedade de Hash legado; nenhuma toca busca-literal.js nem o rito de execucao desta tarefa, e o hash foi atualizado por `montar-contexto.js refresh`. DEC-012 (linha 116) nao para tarefa de plataforma ja criada; T-204 foi criada em 2026-09-25.
+
+Nota da retomada (agente-5, 2026-10-08): montagem de agente-3 retomada pelo despertar (eventos/000008-tarefa-transicao.md) depois de expirar a posse. Conferido por comando antes do build: as 43 linhas de Arquivos batem com o disco por `sha256sum -c` (43 OK, 0 divergentes); `grep -a -n CORPUS_VAZIO research/ferramentas/busca-literal.js` ainda acha a linha 508 sem nomear raiz; `git log -1` da ferramenta continua em 99e347ad (2026-09-15). Nenhuma fonte acrescentada ou retirada; so a linha de Exclusoes da OP-867, trazida pela ordem deste despertar.
 
 
 

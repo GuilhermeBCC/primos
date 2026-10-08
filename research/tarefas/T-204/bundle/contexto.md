@@ -1,10 +1,10 @@
 ---
-id: bundle:e311528a-7615-4dd6-b31d-801fabf80ca0:contexto
+id: bundle:8a383682-d4ba-448d-9df7-41faf42850f8:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:e311528a-7615-4dd6-b31d-801fabf80ca0
+bundle_id: bundle:8a383682-d4ba-448d-9df7-41faf42850f8
 ---
 
 # Contexto — T-204
@@ -2868,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -3051,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -4409,7 +4410,9 @@ a carga de prova para fora do controle de versao.
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -4557,6 +4560,21 @@ rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
 Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
 
 ## 5. O que você escreve
 
@@ -4792,6 +4810,12 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
 
 **Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
 emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
@@ -5107,7 +5131,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -5193,6 +5217,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5914,7 +5974,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -6002,7 +6062,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -6010,6 +6071,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -6184,6 +6253,838 @@ Se, apos o conserto, o mesmo comando da raiz do repositorio contra a copia do bu
 Seis perguntas: (1) vivo — a mensagem da linha 508 de `busca-literal.js` lista os caminhos pedidos e não a raiz (`grep -a -n CORPUS_VAZIO`, 2026-09-24); (2) morte observável; (3) código existe; (4) sem duplicata (`OP-607` é outro defeito); (5) conserto nomeado; (6) cabe. Classe 2.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-188/bundle/arquivos/research/ferramentas/busca-literal.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.busca-literal
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-05
+// atualizado_em: 2026-09-05
+"use strict";
+
+// Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
+// negativo falso silencioso numa entrega viva.
+//
+// PROVENIENCIA. Nasceu em `research/tarefas/T-150/outbox/codigo/busca-literal.js` e foi
+// promovida para ca por `T-152`, DEPOIS de os dois defeitos bloqueantes que `RC-T-150` mediu
+// serem consertados. Promover antes disso teria instalado no fluxo um instrumento que emite
+// ausencia atestada FALSA — pior que o defeito que ele conserta, porque o zero passa a vir com
+// certificado. O que mudou de la para ca esta em `## O que T-152 consertou`, no fim deste
+// cabecalho.
+//
+// O DEFEITO ORIGINAL (OP-598, reproduzido nesta maquina antes desta ferramenta existir): o
+// `grep` deste ambiente (GNU grep 3.0, Git Bash sobre Windows) ABORTA por SIGABRT quando `-i` e
+// `-F` sao pedidos juntos, em qualquer grafia — `-i -F`, `-iF`, `-Fi`, `-icF`. Aborta num
+// arquivo ASCII de uma linha, antes de ler byte nenhum.
+//
+// O DANO nao e o abort, que seria barulhento. E o que acontece sob pipe: `Aborted` vai para o
+// stderr do shell, o status do pipeline vira o do ULTIMO comando (`head`, `wc -l`), e o agente
+// le ZERO LINHAS COM EXIT 0 — indistinguivel de "o termo nao aparece na fonte". Foi assim que
+// `T-120` publicou 22 termos como "zero ocorrencias" com um comando que nunca contou nada
+// (OP-599), e assim que o fechamento de merito de `T-148` quase declarou inexistente um trecho
+// que estava la, verbatim.
+//
+// POR ISSO O CONTRATO DESTA FERRAMENTA NAO E "buscar sem abortar". E: **um zero so sai daqui
+// com atestado**. Quatro guardas, e cada uma fecha um buraco diferente:
+//
+//   1. `auditarGrep` RECUSA ou CORRIGE a combinacao de flags que aborta, antes de rodar;
+//   2. `executar` detecta status 134 / SIGABRT / ENOENT e FALHA ALTO — nunca devolve lista
+//      vazia por processo que morreu. Nada aqui roda sob pipe: o processo e invocado direto e
+//      o status e lido, entao a mascara de status do pipeline nao existe;
+//   3. `buscar` exige CONTROLE POSITIVO para devolver zero, e recusa negativo sobre corpus com
+//      arquivo ilegivel. Um zero sem controle e uma afirmacao de ausencia sem prova de que o
+//      instrumento estava ligado — que e exatamente o erro de OP-598 sob outro nome;
+//   4. `varrerComRg` FALHA ALTO quando o motor externo devolve uma linha que o matcher local
+//      nao reconhece. Descartar em silencio o que os dois matchers nao confirmam produzia zero
+//      ATESTADO e falso (OP-606) — a guarda 3 assinava a ausencia que a divergencia fabricou.
+//
+// COMPONIVEL COM O LADO SEMANTICO, DE PROPOSITO. `.rag/benchmark-contexto-ponta-a-ponta.md`
+// mede que o vencedor entre nove metodos e o hibrido `RAG + grep local` (6/6 tarefas, 13/13
+// fatos), nao o literal puro nem o RAG puro: o RAG e melhor em LOCALIZAR arquivo e pior em
+// EXTRAIR fato. Entao `buscar` aceita `arquivos` — uma lista explicita de candidatos — alem de
+// `raizes`. O estagio semantico (T-151) localiza e passa a lista; este estagio extrai e
+// atesta. A composicao e uma chamada, nao uma reescrita.
+//
+// ## O que T-152 consertou, e cada linha tem medicao
+//
+//   a. OP-606 — `varrerComRg` re-testava com `casa()` cada linha que o motor devolveu e
+//      DESCARTAVA EM SILENCIO o que o JavaScript nao casasse: sem contador, sem aviso, sem
+//      campo no resultado. Reproduzido em 5 de 5 casos por dois atores independentes: `µ`
+//      (U+00B5) buscado por `μ`, `ς` por `σ`, `ſpectral` por `spectral`, e `\p{Greek}` e
+//      `\pL\(n\)` no modo regex — em todos, `rg` achava a linha e a ferramenta publicava
+//      `total_hits: 0` com `controle_positivo.passou: true`. Agora a divergencia e contada e
+//      LANCA `MOTOR_DIVERGIU`. O matcher de regex tambem passou a compilar com a flag `u`
+//      quando ela compila, o que faz `\p{Script=Greek}` e `\p{L}` casarem; `\p{Greek}` e
+//      `\pL`, grafias que so o `rg` entende, CONTINUAM divergindo — e agora divergem ALTO,
+//      que era o ponto. A tabela medida esta no comentario de `regexDe`;
+//   b. OP-607 — `auditarGrep` fazia `i += 1` incondicional depois de uma letra de valor,
+//      inclusive quando o valor vinha GRUDADO na propria palavra: `-C1 -iF` engolia o `-iF`
+//      inteiro e a guarda respondia `seguro: true` para comando que aborta com status 1536 e
+//      stderr vazio. Reproduzido em 5 de 5 grafias (`-C1`, `-A3`, `-B2`, `-m2`, `-C2`);
+//   c. RC-T-150 achado 3 — com `-ePADRAO` grudado, a correcao emitida escapava o NOME DO
+//      ARQUIVO e deixava o padrao cru (`grep -iE -ePerron paper\.tex`, `status=2, No such file
+//      or directory`). O padrao grudado agora e escapado onde ele esta;
+//   d. RC-T-150 achado 3, segunda metade — a forma CLI partia a linha por espaco, entao
+//      `-e 'direcao conhecida'` virava duas palavras e so a primeira era escapada. A partida
+//      agora respeita aspas;
+//   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
+//      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
+//      `--motor node`). A resolucao agora e memoizada por processo.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { TextDecoder } = require("node:util");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const MAX_BUFFER = 64 * 1024 * 1024;
+
+function erro(code, mensagem, extra = {}) { const e = new Error(mensagem); e.code = code; return Object.assign(e, extra); }
+
+// ---------------------------------------------------------------- caminhos e leitura
+
+// Mesma guarda de `portao-precedencia.js`: caminho relativo, sem escapar da raiz, sem NUL.
+function resolver(relativo, projectRoot = PROJECT_ROOT) {
+  if (!relativo || path.isAbsolute(relativo) || String(relativo).includes("\0")) throw erro("CAMINHO_INVALIDO", `caminho invalido: ${relativo}`);
+  const base = path.resolve(projectRoot), alvo = path.resolve(base, relativo);
+  if (alvo !== base && !alvo.startsWith(`${base}${path.sep}`)) throw erro("CAMINHO_ESCAPA", `caminho escapa do projeto: ${relativo}`);
+  return alvo;
+}
+
+function relativizar(abs, projectRoot) { return path.relative(projectRoot, abs).split(path.sep).join("/"); }
+
+// Symlink nao e seguido: um link para fora da raiz burlaria `resolver` depois da checagem.
+function arquivosEm(relativos, projectRoot, filtro) {
+  const saida = [];
+  const visitar = (alvo) => {
+    let st; try { st = fs.lstatSync(alvo); } catch { return; }
+    if (st.isSymbolicLink()) return;
+    if (st.isFile()) { if (!filtro || filtro(alvo)) saida.push(alvo); return; }
+    if (!st.isDirectory()) return;
+    for (const nome of fs.readdirSync(alvo).sort()) { if (nome !== ".git" && nome !== "node_modules") visitar(path.join(alvo, nome)); }
+  };
+  for (const rel of relativos) visitar(resolver(rel, projectRoot));
+  return [...new Set(saida)].sort();
+}
+
+// `fatal: true` de proposito. Arquivo que nao decodifica como UTF-8 nao pode sustentar
+// afirmacao de ausencia — devolver "" para ele produziria zero por ilegibilidade, que e a
+// mesma doenca de OP-598 com outra causa. Quem chama recebe a lista e decide.
+function lerUtf8(arquivo) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(arquivo)); }
+  catch { return null; }
+}
+
+// ------------------------------------------------------- GUARDA 1: auditoria de flags
+
+const LONGAS_IGNORA_CASO = new Set(["--ignore-case", "-y"]);
+const LONGAS_LITERAL = new Set(["--fixed-strings"]);
+// OP-614: --color/--colour tem valor OPCIONAL com '=', nao consome o proximo token.
+const LONGAS_COM_VALOR = new Set(["--context", "--after-context", "--before-context", "--max-count", "--regexp", "--file", "--devices", "--directories", "--binary-files", "--label", "--include", "--exclude", "--exclude-from", "--exclude-dir"]);
+// Flags curtas do GNU grep que CONSOMEM o proximo argumento. Sem esta lista, `grep -m 2 -F x`
+// leria `2` como padrao e a correcao escaparia o arquivo errado.
+const CURTAS_COM_VALOR = new Set(["e", "f", "m", "A", "B", "C", "d", "D", "--"]);
+
+// Parte uma linha de comando em argv RESPEITANDO ASPAS. `split(/\s+/)` cru quebrava
+// `-e 'direcao conhecida'` em `-e`, `'direcao` e `conhecida'`, e a correcao escapava so a
+// primeira metade — medido em RC-T-150 achado 3 sobre o comando exato que originou OP-598.
+// Passar `argv` continua sendo o caminho preferido: partir texto e sempre aproximacao.
+function partirLinha(linha) {
+  const palavras = [];
+  let atual = null, aspa = null;
+  for (const ch of String(linha)) {
+    if (aspa) { if (ch === aspa) aspa = null; else atual += ch; continue; }
+    if (ch === "'" || ch === "\"") { aspa = ch; if (atual === null) atual = ""; continue; }
+    if (/\s/.test(ch)) { if (atual !== null) { palavras.push(atual); atual = null; } continue; }
+    atual = atual === null ? ch : atual + ch;
+  }
+  if (atual !== null) palavras.push(atual);
+  return palavras;
+}
+
+// Decide se uma linha de comando `grep` cai no modo que aborta, e devolve a correcao quando
+// ela e inequivoca. NAO executa nada: e uma funcao pura sobre argv, para que um agente possa
+// conferir um comando ANTES de roda-lo, e para que o teste a exercite sem tocar no disco.
+//
+// A correcao e `-F` -> `-E` com o padrao escapado. Isso preserva a semantica LITERAL: uma
+// regex em que todo metacaractere foi escapado casa exatamente a cadeia original. Foi a rota
+// que OP-598 mediu como sa (`grep -c -i -E 'Perron'` -> 1, exit 0).
+function auditarGrep(argv) {
+  // OP-604: argv direto nao interpreta shell; uma linha textual pode esconder
+  // o status do produtor. Nao emitir correcao executavel que preserve esse pipe.
+  if (!Array.isArray(argv)) {
+    let aspa = null, escapado = false;
+    for (const ch of String(argv)) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\" && aspa !== "'") { escapado = true; continue; }
+      if (aspa) { if (ch === aspa) aspa = null; continue; }
+      if (ch === "'" || ch === '"') { aspa = ch; continue; }
+      if (ch === "|") return { seguro: false, aborta: false, pipeline: true,
+        motivo: "pipeline pode mascarar falha do produtor (OP-604); execute a busca diretamente e confira seu status antes de filtrar a saida", correcao: null };
+    }
+  }
+  const args = Array.isArray(argv) ? argv.map(String) : partirLinha(argv);
+  const inicio = args[0] === "grep" || args[0] === "egrep" || args[0] === "fgrep" ? 1 : 0;
+  const flags = { ignoraCaso: args[0] === "fgrep" ? false : false, literal: args[0] === "fgrep" };
+  const posicaoF = [], padroesE = [], soltos = [];
+  let fimDeOpcoes = false;
+
+  for (let i = inicio; i < args.length; i += 1) {
+    const a = args[i];
+    if (fimDeOpcoes || !a.startsWith("-") || a === "-") { soltos.push(i); continue; }
+    if (a === "--") { fimDeOpcoes = true; continue; }
+    if (a.startsWith("--")) {
+      const [nome, valor] = a.includes("=") ? [a.slice(0, a.indexOf("=")), a.slice(a.indexOf("=") + 1)] : [a, null];
+      if (LONGAS_IGNORA_CASO.has(nome)) flags.ignoraCaso = true;
+      if (LONGAS_LITERAL.has(nome)) { flags.literal = true; posicaoF.push({ i, tipo: "longa" }); }
+      if (nome === "--regexp") { if (valor === null) padroesE.push(i + 1); else padroesE.push({ i, embutido: true }); }
+      if (nome === "--file") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (--file): a correcao teria de reescrever o arquivo de padroes, e isso nao e inequivoco", correcao: null, flags };
+      if (valor === null && LONGAS_COM_VALOR.has(nome)) i += 1;
+      continue;
+    }
+    // grupo de flags curtas, possivelmente fundido: -icF, -Fi, -niF...
+    let consumiu = null, posValor = -1;
+    for (let k = 1; k < a.length; k += 1) {
+      const c = a[k];
+      if (c === "i" || c === "y") flags.ignoraCaso = true;
+      if (c === "F") { flags.literal = true; posicaoF.push({ i, k, tipo: "curta" }); }
+      if (c === "E" || c === "G" || c === "P") flags.literal = false;
+      if (c === "f") return { seguro: false, aborta: true, motivo: "padroes vindos de arquivo (-f): correcao nao inequivoca", correcao: null, flags };
+      if (CURTAS_COM_VALOR.has(c)) { consumiu = c; posValor = k; break; }
+    }
+    // OP-607, E ESTA E A LINHA DO DEFEITO. O valor de uma flag curta vem GRUDADO na mesma
+    // palavra (`-C1`, `-m2`, `-ePADRAO`) ou no argumento SEGUINTE (`-C 1`, `-e PADRAO`). So o
+    // segundo caso consome um argumento. Pular incondicionalmente fazia `-C1 -iF` engolir o
+    // `-iF` inteiro: a conjuncao que aborta nunca era lida, e a guarda respondia `seguro: true`
+    // para comando que aborta com status 1536 e stderr vazio. 5 grafias medidas.
+    const grudado = consumiu !== null && posValor < a.length - 1;
+    if (consumiu === "e") padroesE.push(grudado ? { i, k: posValor, curtaGrudada: true } : i + 1);
+    if (consumiu && !grudado) i += 1;
+  }
+
+  const aborta = flags.ignoraCaso && flags.literal;
+  // OP-730: nao inferir locale do shell a partir do ambiente deste auditor.
+  // Inspecionar somente padroes, nunca nomes de arquivos, e nao o modo literal.
+  const expressoes = padroesE.map((p) => typeof p === "number" ? args[p]
+    : p.curtaGrudada ? args[p.i].slice(p.k + 1)
+      : args[p.i].slice(args[p.i].indexOf("=") + 1));
+  if (!expressoes.length && soltos.length) expressoes.push(args[soltos[0]]);
+  const classeMultibyte = (texto) => {
+    let classe = false, escapado = false;
+    for (const ch of String(texto || "")) {
+      if (escapado) { escapado = false; continue; }
+      if (ch === "\\") { escapado = true; continue; }
+      if (ch === "[") classe = true;
+      else if (ch === "]") classe = false;
+      else if (classe && ch.codePointAt(0) > 127) return true;
+    }
+    return false;
+  };
+  if (!flags.literal && expressoes.some(classeMultibyte)) return {
+    seguro: false, aborta: false, depende_locale: true, flags, correcao: null,
+    motivo: "classe acentuada depende do locale (OP-730); em C pode perder grafias UTF-8. Use alternancia explicita e controles das grafias; o auditor nao verificou o locale de execucao.",
+  };
+  if (!aborta) return { seguro: true, aborta: false, motivo: "nao combina -i com -F", correcao: null, flags };
+
+  // quais argumentos sao PADRAO? `-e X` explicito vence; sem nenhum `-e`, o primeiro solto e.
+  const alvos = padroesE.filter((p) => typeof p === "number");
+  const grudados = padroesE.filter((p) => p && typeof p === "object" && p.curtaGrudada);
+  if (padroesE.some((p) => p && typeof p === "object" && p.embutido)) return { seguro: false, aborta: true, motivo: "padrao embutido em --regexp=: correcao nao implementada", correcao: null, flags };
+  if (!alvos.length && !grudados.length && soltos.length) alvos.push(soltos[0]);
+  if (!alvos.length && !grudados.length) return { seguro: false, aborta: true, motivo: "combina -i com -F e nenhum padrao foi identificado", correcao: null, flags };
+
+  const corrigido = args.slice();
+  // A troca `F` -> `E` preserva o comprimento da palavra, entao os indices `k` guardados em
+  // `grudados` continuam validos depois dela. A ordem entre os dois lacos importa.
+  for (const { i, k, tipo } of posicaoF) {
+    if (tipo === "longa") corrigido[i] = "--extended-regexp";
+    else corrigido[i] = `${corrigido[i].slice(0, k)}E${corrigido[i].slice(k + 1)}`;
+  }
+  for (const idx of alvos) if (corrigido[idx] !== undefined) corrigido[idx] = escaparRegex(corrigido[idx]);
+  // RC-T-150 achado 3: com `-ePADRAO` o padrao e o resto da PROPRIA palavra. Antes o escape
+  // caia no argumento seguinte — o nome do arquivo — e a correcao emitida saia
+  // `grep -iE -ePerron paper\.tex`, que executada como argv da `status=2, No such file or
+  // directory`. O padrao ficava sem escapar, e com `-eC++` deixava de ser busca literal.
+  for (const { i, k } of grudados) {
+    const palavra = corrigido[i];
+    if (palavra === undefined) continue;
+    corrigido[i] = `${palavra.slice(0, k + 1)}${escaparRegex(palavra.slice(k + 1))}`;
+  }
+  // So inserir depois de usar os indices originais dos padroes.
+  if (args[0] === "fgrep") corrigido.splice(0, 1, "grep", "-E");
+
+  return {
+    seguro: false, aborta: true, flags,
+    motivo: "combina -i com -F: neste ambiente (GNU grep 3.0, Git Bash sobre Windows) essa conjuncao aborta por SIGABRT antes de ler byte nenhum, e sob pipe devolve zero linhas com exit 0 (OP-598)",
+    correcao: corrigido,
+  };
+}
+
+function escaparRegex(valor) { return String(valor).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+// ---------------------------------------------------- GUARDA 2: motor e deteccao de abort
+
+// `rg` NAO e um binario nesta maquina, e essa medicao muda o desenho. `which rg` nao acha;
+// `type rg` mostra uma FUNCAO DE SHELL injetada pelo harness do agente, que executa
+// `ARGV0=rg "$CLAUDE_CODE_EXECPATH"`; `spawnSync("rg")` de Node devolve ENOENT; `Get-Command rg`
+// falha em PowerShell. Logo `rg` responde so dentro do shell bash do agente.
+//
+// Uma ferramenta que dependa de `rg` sem rota de reserva troca um modo de falha silencioso por
+// outro. Por isso a resolucao e explicita, ordenada e DECLARADA no resultado: quem le sabe
+// qual motor respondeu. O ultimo degrau, o varredor em Node, nao depende de nada externo e por
+// isso e o unico que nao pode sumir.
+//
+// MEMOIZADA POR PROCESSO (RC-T-150 achado 6). A sonda de versao e um `spawnSync`, e ela rodava
+// a cada chamada de `buscar`: mediana de 41,1 ms de piso por chamada nesta maquina, contra
+// 0,0 ms com `--motor node`. O cache so vale quando o `env` e o do proprio processo — quem
+// passa um `env` proprio esta pedindo outra resolucao e recebe uma sonda de verdade.
+const CACHE_MOTOR = new Map();
+
+function resolverMotor(preferido = "auto", env = process.env) {
+  const memoizavel = env === process.env;
+  if (memoizavel && CACHE_MOTOR.has(preferido)) return CACHE_MOTOR.get(preferido);
+  const tentar = (nome, prog, args, extra) => {
+    const r = spawnSync(prog, args, { encoding: "utf8", windowsHide: true, timeout: 30000, ...extra });
+    return r.status === 0 && /ripgrep \d/.test(r.stdout || "") ? { nome, prog, extra: extra || {}, versao: (r.stdout || "").split("\n")[0] } : null;
+  };
+  const candidatos = [];
+  if (preferido === "auto" || preferido === "rg") {
+    candidatos.push(() => { const m = tentar("rg-binario", "rg", ["--version"]); return m && { ...m, porque: "`rg` resolveu direto no PATH: binario de verdade, a rota preferida" }; });
+    candidatos.push(() => {
+      const bin = env.CLAUDE_CODE_EXECPATH;
+      if (!bin || !fs.existsSync(bin)) return null;
+      const m = tentar("rg-harness", bin, ["--version"], { env: { ...env, ARGV0: "rg" } });
+      return m && { ...m, porque: "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar" };
+    });
+  }
+  if (preferido === "auto" || preferido === "node") {
+    candidatos.push(() => ({ nome: "node", prog: null, extra: {}, versao: `node ${process.version}`, porque: "varredor em Node puro, sem dependencia externa. Mais lento e o unico que nao pode sumir" }));
+  }
+  for (const c of candidatos) {
+    let m = null; try { m = c(); } catch { m = null; }
+    if (m) { if (memoizavel) CACHE_MOTOR.set(preferido, m); return m; }
+  }
+  throw erro("SEM_MOTOR", `nenhum motor de busca disponivel para --motor ${preferido}`);
+}
+
+// Existe para o teste e para quem trocar o ambiente dentro do mesmo processo. Nao e caminho de
+// uso normal: sem isto, um cache de processo longo esconderia a queda da rota do harness.
+resolverMotor.limparCache = () => CACHE_MOTOR.clear();
+
+// O MESMO ABORT TEM TRES ASSINATURAS DIFERENTES, dependendo de quem lanca o processo, e uma
+// guarda que so conheca a primeira falha exatamente onde mais importa. Medido nesta maquina
+// sobre `grep -c -i -F Perron <arquivo de uma linha>`:
+//
+//   quem lanca            | status | signal | stderr    | como se reconhece
+//   ----------------------|--------|--------|-----------|-----------------------------------
+//   bash (shell do agente)|    134 | -      | "Aborted" | 128 + 6, a convencao POSIX
+//   spawnSync do Node     |   1536 | null   | VAZIO     | 6 << 8, a convencao MSYS/Cygwin
+//   sob pipe (`| head`)   |      0 | -      | "Aborted" | NAO SE RECONHECE — o defeito de OP-598
+//
+// A linha do meio e a pior das duas visiveis: `signal` volta `null`, o stderr fica VAZIO, e
+// `1536` nao parece nada em particular. Uma ferramenta em Node que traduza "status != 0" para
+// "nenhuma ocorrencia" — que e a convencao do proprio grep, onde exit 1 significa nao casou —
+// engole o abort sem deixar rastro. E por isso que `OP-598` propor "falha se o status nao for
+// 0" nao basta: o status precisa ser CLASSIFICADO, nao so comparado.
+//
+// A terceira linha nao aparece aqui porque nada nesta ferramenta roda sob pipe: o processo e
+// invocado direto e o status e lido do proprio processo.
+function sinalDe(status, signal) {
+  if (signal) return signal;
+  if (status === null || status === undefined) return null;
+  // MSYS/Cygwin: sinal fatal N vira exit code N << 8. Sinais vao ate 64.
+  if (status > 255 && status % 256 === 0 && status >> 8 <= 64) return status >> 8;
+  // POSIX via shell: 128 + N.
+  if (status > 128 && status <= 128 + 64) return status - 128;
+  return null;
+}
+
+// Traduz um resultado de `spawnSync` em erro ALTO quando o processo morreu. E o oposto exato do
+// que o shell faz sob pipe: aqui um processo que aborta NUNCA vira lista vazia.
+function conferirProcesso(r, descricao) {
+  if (r.error) throw erro("MOTOR_INDISPONIVEL", `${descricao}: ${r.error.code || r.error.message}`);
+  const sinal = sinalDe(r.status, r.signal);
+  if (sinal !== null) throw erro("BUSCA_ABORTOU", `${descricao}: processo morreu por sinal ${sinal === 6 || sinal === "SIGABRT" ? "SIGABRT (6)" : sinal} — status bruto ${r.status}, signal ${r.signal}, stderr ${JSON.stringify((r.stderr || "").slice(0, 120))}. Zero linhas aqui NAO significa ausencia: e o defeito de OP-598, e nesta forma nem o stderr acusa.`);
+  if (r.status !== 0 && r.status !== 1) throw erro("MOTOR_FALHOU", `${descricao}: status ${r.status}, sinal ${r.signal}, stderr: ${(r.stderr || "").slice(0, 400)}`);
+  return r.stdout || "";
+}
+
+// -------------------------------------------------------------------- os dois varredores
+
+// Windows limita a linha de comando de `CreateProcess` a 32767 caracteres, e o que sai dai e
+// `ENAMETOOLONG` — que `conferirProcesso` traduz em `MOTOR_INDISPONIVEL`, isto e, uma busca que
+// NAO ACONTECEU. Medido nesta maquina em 2026-09-05, ao promover a ferramenta: varrer
+// `research/oportunidades` sao 1231 arquivos e 117.482 caracteres de argv, e o corte esta em
+// 342 arquivos / 32.626 caracteres. Ou seja, o caso de uso mais obvio da ferramenta — varrer a
+// fila de oportunidades inteira — nao rodava. Por isso a varredura vai em LOTES, e o lote e
+// medido em CARACTERES e nao em numero de arquivos: caminho longo pesa mais que caminho curto.
+const LIMITE_ARGV = 30000;
+
+function lotesDeArquivos(relativos, custoFixo) {
+  const lotes = [];
+  let atual = [], custo = custoFixo;
+  for (const rel of relativos) {
+    const peso = rel.length + 1;
+    if (atual.length && custo + peso > LIMITE_ARGV) { lotes.push(atual); atual = []; custo = custoFixo; }
+    atual.push(rel); custo += peso;
+  }
+  if (atual.length) lotes.push(atual);
+  return lotes;
+}
+
+function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const args = ["--no-heading", "--with-filename", "--line-number", "--color", "never", "--sort", "path"];
+  if (fixo) args.push("--fixed-strings");
+  if (ignorarCaso) args.push("--ignore-case");
+  else args.push("--case-sensitive");
+  for (const t of termos) args.push("-e", t);
+  args.push("--");
+  const relativos = arquivos.map((a) => relativizar(a, projectRoot));
+  const lotes = lotesDeArquivos(relativos, args.join(" ").length + motor.prog.length + 1);
+  const hits = [], divergentes = [];
+  for (const lote of lotes) {
+    const r = spawnSync(motor.prog, [...args, ...lote], { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
+    const saida = conferirProcesso(r, `rg (${motor.nome})`);
+    for (const linha of saida.split(/\r?\n/)) {
+      const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
+      if (!m) continue;
+      const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
+      // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
+      // varredor Node. Sem isso a coluna `termo` seria um chute.
+      let casou = false;
+      for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
+      if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+    }
+  }
+  // GUARDA 4 (OP-606). Ate T-152 esta linha nao existia e a divergencia virava descarte mudo:
+  // 5 casos medidos em que o motor achava e a ferramenta publicava `total_hits: 0` COM
+  // `controle_positivo.passou: true`. O falso negativo saia com certificado, que e pior que o
+  // defeito de OP-598 que esta ferramenta existe para consertar.
+  if (divergentes.length) {
+    const primeiro = divergentes[0];
+    throw erro("MOTOR_DIVERGIU", `rg (${motor.nome}): o motor devolveu ${divergentes.length} linha(s) que nenhum dos ${termos.length} termo(s) re-casou com o matcher local. Descartar em silencio produziria ZERO ATESTADO E FALSO (OP-606), entao a busca falha alto. Primeira divergencia: ${primeiro.arquivo}:${primeiro.linha} — ${JSON.stringify(primeiro.trecho)}. Causas conhecidas: dobra de caixa Unicode que o motor faz e o JavaScript nao (${"µ"}/${"μ"}, ${"ς"}/${"σ"}, ${"ſ"}/s), ou sintaxe de regex que so o motor entende. Refaça com --motor node para obter a semantica do matcher local, ou reformule a consulta.`, { divergencias: divergentes.length, exemplos: divergentes.slice(0, 5) });
+  }
+  return { hits, divergentes: divergentes.length, lotes: lotes.length };
+}
+
+// Cache de compilacao: `casa` e chamada por linha x termo, e recompilar a mesma regex por
+// linha era desperdicio puro.
+//
+// A flag `u` vem PRIMEIRO, e o que ela compra esta MEDIDO — nao suposto. Sem `u`, `\p{...}`
+// nao e classe Unicode em JavaScript: `\p` vira a letra `p` literal. Testado sobre a linha
+// `a funcao μ(n) de Moebius e o a-b`:
+//
+//   padrao              | com `u`     | sem `u`
+//   --------------------|-------------|--------
+//   \p{Script=Greek}    | true        | false
+//   \p{L}\(n\)          | true        | false
+//   \p{Letter}          | true        | false
+//   \p{Greek}           | SyntaxError | false
+//   \pL\(n\)            | SyntaxError | false
+//   a\-b                | SyntaxError | true
+//
+// Ou seja: `u` faz funcionar a forma que o JavaScript SABE expressar, e a ultima linha e a
+// razao do `catch` — sob `u` o escape `\-` e erro de sintaxe, e sem o recuo o padrao antigo
+// pararia de compilar. As duas grafias de `rg` que o JavaScript nao tem (`\p{Greek}` e `\pL`)
+// continuam divergindo, e e isso que a guarda 4 transforma em `MOTOR_DIVERGIU` em vez de
+// zero atestado: 2 dos 5 casos de OP-606 sao exatamente essas duas.
+const CACHE_REGEX = new Map();
+
+function regexDe(termo, ignorarCaso) {
+  const chave = `${ignorarCaso ? "i" : ""} ${termo}`;
+  if (CACHE_REGEX.has(chave)) return CACHE_REGEX.get(chave);
+  const base = ignorarCaso ? "i" : "";
+  let re;
+  try { re = new RegExp(termo, `${base}u`); }
+  catch { re = new RegExp(termo, base); }
+  CACHE_REGEX.set(chave, re);
+  return re;
+}
+
+function casa(linha, termo, fixo, ignorarCaso) {
+  if (fixo) { const a = ignorarCaso ? linha.toLowerCase() : linha, b = ignorarCaso ? termo.toLowerCase() : termo; return a.includes(b); }
+  return regexDe(termo, ignorarCaso).test(linha);
+}
+
+function varrerComNode({ termos, arquivos, fixo, ignorarCaso, projectRoot }) {
+  const hits = [], ignorados = [];
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) { ignorados.push(relativizar(arquivo, projectRoot)); continue; }
+    const rel = relativizar(arquivo, projectRoot);
+    for (const [i, linha] of texto.split(/\r?\n/).entries()) {
+      for (const termo of termos) if (casa(linha, termo, fixo, ignorarCaso)) hits.push({ termo, arquivo: rel, linha: i + 1, trecho: linha.trim() });
+    }
+  }
+  return { hits, ignorados, divergentes: 0, lotes: 1 };
+}
+
+// ------------------------------------------------------- GUARDA 3: zero exige atestado
+
+// Um zero so vale como AUSENCIA se estiver provado que o instrumento estava ligado e leu o
+// corpus. `portao-precedencia.js` ja exige isso no portao de precedencia (`--controle
+// TERMO::ARQUIVO`); aqui a exigencia vale para toda busca, porque OP-598 mostrou que o zero
+// mentiroso nao aparece so na etapa 0.
+//
+// Quando o chamador nao declara controle, um e DERIVADO do proprio corpus: a palavra mais
+// longa da primeira linha nao vazia do primeiro arquivo legivel. Se o motor nao reencontrar
+// essa palavra no arquivo de onde ela saiu, o zero e recusado.
+function derivarControle(arquivos, projectRoot) {
+  for (const arquivo of arquivos) {
+    const texto = lerUtf8(arquivo);
+    if (texto === null) continue;
+    for (const linha of texto.split(/\r?\n/)) {
+      const palavras = linha.match(/[\p{L}\p{N}_]{4,}/gu);
+      if (!palavras?.length) continue;
+      const termo = palavras.sort((a, b) => b.length - a.length)[0];
+      return { termo, arquivo: relativizar(arquivo, projectRoot), derivado: true };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------------------ buscar
+
+function buscar({
+  termos, raizes = [], arquivos = [], fixo = true, ignorarCaso = false,
+  controle = null, maxHits = 2000, motor: motorPedido = "auto", projectRoot = PROJECT_ROOT,
+  permitirIlegiveis = false,
+}) {
+  const consultas = (termos || []).map(String).filter((t) => t.length);
+  if (!consultas.length) throw erro("SEM_TERMO", "ao menos um termo nao vazio e obrigatorio");
+  if (!raizes.length && !arquivos.length) throw erro("SEM_CORPUS", "declare --em (raiz) ou --arquivo (lista explicita, o modo usado pelo estagio semantico)");
+
+  const alvos = [
+    ...arquivosEm(raizes, projectRoot),
+    ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
+  ];
+  const corpus = [...new Set(alvos)].sort();
+  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+
+  const motor = resolverMotor(motorPedido);
+  const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
+
+  const varredura = motor.nome === "node"
+    ? varrerComNode({ termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot })
+    : varrerComRg(motor, { termos: consultas, arquivos: corpus, fixo, ignorarCaso, projectRoot });
+  const hits = varredura.hits;
+
+  hits.sort((a, b) => a.arquivo.localeCompare(b.arquivo) || a.linha - b.linha || a.termo.localeCompare(b.termo));
+
+  // ATESTADO DO ZERO. Nao roda quando ha hits: se o motor achou algo, ele estava ligado.
+  let atestado = null;
+  if (!hits.length) {
+    const c = controle || derivarControle(corpus, projectRoot);
+    if (!c) throw erro("CONTROLE_IMPOSSIVEL", "zero hits e nenhum controle positivo pode ser derivado (corpus sem linha legivel). Ausencia NAO estabelecida.");
+    const reteste = motor.nome === "node"
+      ? varrerComNode({ termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits
+      : varrerComRg(motor, { termos: [c.termo], arquivos: [resolver(c.arquivo, projectRoot)], fixo: true, ignorarCaso: false, projectRoot }).hits;
+    atestado = { termo: c.termo, arquivo: c.arquivo, derivado: Boolean(c.derivado), hits: reteste.length, passou: reteste.length > 0, atesta_ausencia: false, escopo: "funcionamento do instrumento no controle; nao mede equivalencia entre matchers" };
+    if (!atestado.passou) throw erro("CONTROLE_FALHOU", `controle positivo '${c.termo}' nao reapareceu em ${c.arquivo} com o motor ${motor.nome}: o instrumento nao esta lendo o corpus, e o zero NAO vale como ausencia`);
+    if (ilegiveis.length && !permitirIlegiveis) throw erro("CORPUS_ILEGIVEL", `${ilegiveis.length} arquivo(s) nao decodificam como UTF-8 e nao foram lidos (${ilegiveis.slice(0, 3).join(", ")}). Zero sobre corpus parcialmente ilegivel nao e ausencia; passe permitirIlegiveis para assumir o limite por escrito.`);
+  }
+  if (hits.length > maxHits) throw erro("HITS_ACIMA_DO_TETO", `${hits.length} hits excedem o teto ${maxHits}: restrinja a consulta em vez de ler uma lista que ninguem confere`);
+
+  return {
+    motor: motor.nome, motor_versao: motor.versao, motor_porque: motor.porque,
+    semantica_matcher: motor.nome === "node"
+      ? (fixo ? "JavaScript includes; ignorarCaso usa toLowerCase" : "JavaScript RegExp; nao equivale a regex Unicode do ripgrep")
+      : "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+    paridade_bidirecional_aferida: false,
+    consultas, modo: fixo ? "literal" : "regex", ignorar_caso: Boolean(ignorarCaso),
+    raizes, arquivos_declarados: arquivos, arquivos_varridos: corpus.length,
+    arquivos_ilegiveis: ilegiveis,
+    // Quantas linhas o motor externo devolveu e o matcher local NAO confirmou. E sempre 0 num
+    // resultado devolvido, porque qualquer valor maior lanca `MOTOR_DIVERGIU` antes daqui; o
+    // campo existe para que o leitor veja que a conferencia ACONTECEU, em vez de supor.
+    linhas_divergentes: varredura.divergentes,
+    // Em quantas invocacoes do motor externo a varredura foi partida. Fica visivel porque uma
+    // varredura de 1231 arquivos que aparece como 1 lote so pode ter estourado o limite de
+    // linha de comando e devolvido erro — e o leitor tem de poder ver a diferenca.
+    lotes_do_motor: varredura.lotes,
+    hits, total_hits: hits.length,
+    controle_positivo: atestado,
+    conclusao: hits.length
+      ? `${hits.length} ocorrencia(s) para as consultas declaradas em ${corpus.length} arquivo(s)`
+      : `zero ocorrencias devolvidas pelo motor ${motor.nome} para estas consultas em ${corpus.length} arquivo(s). Controle positivo '${atestado.termo}' reencontrado em ${atestado.arquivo}: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor.`,
+  };
+}
+
+// -------------------------------------------------------------------------------- CLI
+
+function flags(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    const k = argv[i].slice(2), v = argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+    (out[k] ||= []).push(v);
+  }
+  return out;
+}
+
+const USO = `uso:
+  busca-literal.js buscar --termo T [--termo T] (--em CAMINHO | --arquivo CAMINHO)...
+                          [--regex] [--ignorar-caso] [--controle TERMO::ARQUIVO]
+                          [--motor auto|rg|node] [--max-hits N] [--permitir-ilegiveis]
+  busca-literal.js auditar --comando "grep -icF Perron arq.md"
+  busca-literal.js motor`;
+
+function main(argv = process.argv.slice(2)) {
+  const [comando, ...resto] = argv, o = flags(resto);
+  let saida;
+  if (comando === "buscar") {
+    const c = (o.controle || [])[0];
+    const at = c ? c.indexOf("::") : -1;
+    saida = buscar({
+      termos: o.termo || [], raizes: o.em || [], arquivos: o.arquivo || [],
+      fixo: !o.regex, ignorarCaso: Boolean(o["ignorar-caso"]),
+      controle: at > 0 ? { termo: c.slice(0, at), arquivo: c.slice(at + 2) } : null,
+      maxHits: Number((o["max-hits"] || [2000])[0]), motor: (o.motor || ["auto"])[0],
+      permitirIlegiveis: Boolean(o["permitir-ilegiveis"]),
+    });
+  } else if (comando === "auditar") {
+    const cmd = (o.comando || [])[0];
+    if (!cmd || cmd === "true") throw erro("SEM_COMANDO", "auditar exige --comando \"<linha de comando grep>\"");
+    saida = auditarGrep(cmd);
+    if (saida.correcao) saida.correcao_linha = saida.correcao.join(" ");
+  } else if (comando === "motor") {
+    // Copia antes de apagar: a resolucao e memoizada por processo desde T-152, e mutar o
+    // objeto devolvido corromperia o cache para a proxima chamada dentro do mesmo processo.
+    saida = { ...resolverMotor((o.motor || ["auto"])[0]) };
+    delete saida.extra;
+  } else throw erro("INVALID_ARGUMENT", USO);
+  process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+  // Exit 2 quando a auditoria reprova, para que um script que a chame possa parar sozinho.
+  if (comando === "auditar" && !saida.seguro) process.exitCode = 2;
+}
+
+if (require.main === module) {
+  try { main(); }
+  catch (e) { process.stderr.write(`[BUSCA_LITERAL:${e.code || "ERRO"}] ${e.message}\n`); process.exitCode = 2; }
+}
+
+module.exports = { auditarGrep, buscar, conferirProcesso, derivarControle, escaparRegex, partirLinha, resolverMotor, sinalDe, varrerComNode, varrerComRg, PROJECT_ROOT };
+
+## research/tarefas/T-188/bundle/arquivos/research/evidencias/brain/C-074/evidencia.md
+
+---
+id: EVD-A-BRAIN-C-074
+tipo_documento: evidencia.dossie
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-31
+alvo: "[[research/evidencias/brain/C-074/evidencia.md#^A-BRAIN-C-074]]"
+tipo_enunciado: reproducao_resultado_conhecido
+estado_epistemico: confirmado_no_escopo
+rigor: R3
+originalidade: conhecida
+modo_sustentacao:
+  - evidencia_computacional
+  - referencia_primaria
+legado_id: C-074
+legado_status: CONFIRMED
+legado_claim_sha256: e15c00b1204dbc8e27c3bd1d5ed3863e5f1ef8d8b033b6bbae81aeeb87414e99
+legado_evidencia_sha256: 77ea06a7cef9283f0a84cd89d987f66a8c45fc836512e9dd3d649bdda32d72b0
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
+relacoes:
+  cita:
+    - '[[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]'
+---
+
+# Dossiê preparado — C-074
+
+> [!afirmacao] A-BRAIN-C-074 — reproducao_resultado_conhecido
+> Fórmula fechada c₄(P_p) via Somas de Jacobi: polinomial em (p, u) onde p=a²+b²
+> Evidência: [[research/evidencias/brain/C-074/evidencia.md]]
+^A-BRAIN-C-074
+
+## Enunciado-alvo
+
+`[[research/evidencias/brain/C-074/evidencia.md#^A-BRAIN-C-074]]` — o bloco de afirmação acima,
+transcrito verbatim da célula do `REGISTRY` e **não reescrito por este documento**.
+
+Lido em forma explícita, e esta leitura é deste dossiê e não do legado: para `p ≡ 1 mod 4`,
+escrevendo `p = a² + b²`, a contagem de 4-cliques do grafo de Paley normalizada por `p(p−1)`
+é um polinômio nas duas variáveis `(p, a)`.
+
+## Escopo
+
+**Domínio onde a afirmação é feita:** primos `p ≡ 1 mod 4`. `P_p` é o grafo de Paley
+(vértices `Z/p`, `u ~ v` sse `u − v` é resíduo quadrático).
+
+**Domínio onde ela foi medida nesta camada:** os **39** primos `p ≡ 1 mod 4` com `p ≤ 409`
+(`T-095`). A afirmação é sobre todo `p ≡ 1 mod 4`; a medição própria cobre 39 deles. A ponte
+entre os dois é o teorema de Evans–Pulham–Sheehan 1981, que é **literatura e não medição deste
+projeto** — e é por isso que o `tipo_enunciado` é `reproducao_resultado_conhecido` e a
+`originalidade` é `conhecida`.
+
+**Fora do escopo:** `c₅` e `c₆`. `T-095` mediu que o mesmo ansatz **não fecha** para eles, e
+isso é objeto de `C-075` e do bloqueio de `c₆`/`W₃`, não deste claim.
+
+## Estado legado
+
+- Status: CONFIRMED
+- Escopo: F-09
+- Data: 23/mai
+
+## Evidência registrada no legado
+
+Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos
+
+## Evidências
+
+**Duas, e elas são independentes uma da outra.**
+
+**(1) Referência primária — o que o legado declara.** A célula `Evidência` do `REGISTRY`
+registra *"Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos"*. É a fonte que
+sustenta a afirmação para todo `p ≡ 1 mod 4`. **Limite declarado:** o script citado não foi
+reexecutado por este dossiê, e os 147 primos não foram reconferidos aqui.
+
+**(2) Evidência computacional própria — `T-095`, concluída, R2.** Contagem exata de `c₄(P_p)`
+por implementação escrita neste repositório, em 39 primos `p ≤ 409`, com o sistema ajustado em
+aritmética racional exata:
+
+| grandeza | valor |
+|---|--:|
+| primos medidos | 39 |
+| monômios na base `(p, a)` | 9 |
+| equações | 39 |
+| excesso (sobredeterminação) | 30 |
+| posto | 9 |
+| resíduo | **exatamente zero em 39/39** |
+
+Forma recuperada do ajuste, **não copiada de fonte alguma**:
+
+```
+c_4/(p(p−1)) = 27/512 + (1/384)·a² − (11/768)·p + (1/1536)·p²
+             = [p² − 22p + 81 + 4a²] / 1536
+```
+
+Isto é o teorema EPS1981 **recuperado termo a termo**. Artefatos regeneráveis em
+`research/tarefas/T-095/outbox/`: `codigo-contagem.cpp`, `codigo-ajuste.js`,
+`dados-contagens.csv`, `saida-bruta.txt` e `como-regenerar.md`.
+
+## Controles e ground truth
+
+**Ground truth de instrumento.** `c₃` tem forma fechada clássica `p(p−1)(p−5)/48`. `T-095`
+conferiu a própria contagem contra ela e bateu em **39/39**. Uma contagem que erra `c₃` não
+teria como acertar `c₄`; o portão passou antes de qualquer ajuste.
+
+**Controle de robustez.** Toda janela contígua de 10 primos (o menor sistema sobredeterminado
+possível para `k=4`, excesso 1) fecha: **30/30**. O resultado não depende de um primo atípico.
+
+**Controle positivo negativo, no mesmo instrumento.** Medido em `T-095` §9.1 (L383–L389),
+com o instrumento que resolve sistemas lineares em racionais exatos — não o harness de
+descoberta abaixo. Empobrecendo a base de propósito, só com potências de `p` e sem a
+coordenada `a`, `c₄` **não fecha** — e a resposta era conhecida de antemão por fonte
+independente. O instrumento produz `FECHA` e `NÃO FECHA` em dois casos de veredito sabido, e
+acerta os dois. Era o controle que `RC-T-055` mede como ausente nesta linha. **É aqui, e não
+no harness abaixo, que `a` é medida como aritmeticamente necessária** (`RC-T-126`, achado 2).
+
+**Harness de descoberta, rodado em 2026-08-31 para este dossiê.** Motor
+`research/ferramentas/harness/motor.py`, versão `v001-9d1da09bef44`. Corpus = estado da arte
+(EPS1981 + a contagem própria + a disponibilidade de `a` como invariante); destino e critério =
+**este claim**.
+
+| corrida | corpus e métodos | status | término | passos | `toca_conjectural` | obstáculos |
+|---|---|---|---|--:|---|--:|
+| caso | com `a`, 3 métodos (inclui o terminal que declara o critério) | **`plan_found`** | `first_verified_solution` | 3 | **não** | 0 |
+| controle | sem `a` **e** sem o método terminal | **`no_verified_path`** | `frontier_exhausted` (exaustiva) | — | não | 0 |
+
+**Como ler isto, e os dois limites que `research/schemas/execucao.schema.md` obriga a declarar:**
+
+- `plan_found` **sozinho engana** — a regra do motor é evidência *não-vazia*, não evidência
+  boa. Aqui `toca_conjectural` é **falso**: nenhum dos 3 passos é conjectural, e cada um cita
+  linha de `T-095/outbox/resultado.md`. Isso diz que a rota declarada de `T-095` até este
+  claim é uma cadeia bem formada de 3 passos não-conjecturais, e nada além disso: o motor
+  compara as strings que o autor da entrada escreveu e não avalia a fórmula;
+- o controle terminou com `blocking_frontier` **vazio**, e isso **não** significa "achei o que
+  falta". O proponente é determinístico e nunca gera obstáculo. Significa: nenhuma rota
+  declarada fechou o destino quando se removem, na mesma manipulação, a asserção `P2` do
+  corpus **e** o método terminal que declara o critério.
+
+**O que este controle NÃO mede, e é preciso dizer:** `RC-T-126` (achado 2) separou as duas
+remoções — CTRL-A (só `P2` fora do corpus, os 3 métodos mantidos) e CTRL-B (`P2` mantido, só
+o método terminal removido) — e as duas, isoladas, já bastam para `no_verified_path` /
+`frontier_exhausted`. O controle acima, que remove as duas coisas juntas, não discrimina
+*"`a` é aritmeticamente necessária"* de *"cortei um elo da cadeia declarada"*. Ele mede que a
+cadeia como um todo (corpus + métodos declarados) é necessária ao veredito do harness, e isso
+é propriedade da entrada que o autor escreveu, não de `c₄(P_p)`: nem o caso nem o controle
+são controle de mérito sobre este claim (ver `Limitações`). Tampouco isolam `a`. A
+necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
+
+## Resultado esperado e obtido
+
+**Esperado**, declarado pela fonte primária antes de qualquer medição deste projeto: existe
+forma fechada polinomial em `(p, a)` para `c₄(P_p)` normalizado (EPS1981).
+
+**Obtido:** a forma foi **recuperada por ajuste exato** sobre contagem própria, com resíduo
+zero em 39/39 primos, e coincide termo a termo com a esperada. O harness, recebendo o estado da
+arte como corpus e este claim como destino, devolveu `plan_found` em 3 passos sem passo
+conjectural.
+
+**O que isto NÃO é.** Não é descoberta e não é novidade: `k=4` é resultado conhecido desde
+1981, e `T-095` declara textualmente que para `k=4` a corrida é *"validação numérica de
+`C-074`, e não descoberta"*. Não é prova: é reprodução numérica exata em domínio finito mais
+referência à demonstração publicada. O rigor `R3` do front matter se apoia nessas duas pernas
+juntas, não em nenhuma delas sozinha.
+
+## Limitações
+
+Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.
+
+**Acrescentadas ao completar o dossiê em 2026-08-31:**
+
+- **a medição própria cobre 39 primos, e a afirmação é sobre infinitos.** A universalidade vem
+  de EPS1981, não daqui. Quem citar este dossiê como se os 39 primos estabelecessem o caso geral
+  cita errado;
+- **o script `c5_frobenius_verify.js` e os 147 primos da célula legada não foram reexecutados**
+  neste dossiê. A perna (1) das Evidências é referência, não reprodução;
+- **o harness cita, não confere.** O motor exige evidência não-vazia e carrega a citação pelo
+  caminho; ele não abre o arquivo para verificar que as linhas citadas dizem o que o método
+  afirma. Quem auditar tem de abrir `T-095/outbox/resultado.md` nas linhas citadas;
+- **o corpus do harness foi declarado por quem rodou.** `frontier_exhausted` no controle é
+  relativo a esse corpus, e a mesma dependência vale para o `plan_found` do caso;
+- **executor == montador nesta tarefa** (`T-126`), contra `DESPERTAR.md` §1. Registrado no
+  evento de montagem. O parecer de mérito continua sendo de terceiro.
+
+**Acrescentada em 2026-09-11 (`T-137`, conserto de `RC-T-126` achado 1):**
+
+- **o veredito do harness é invariante à verdade do efeito declarado.** O critério de
+  sucesso é uma string que o autor da entrada também escreve como efeito do último método, e
+  o motor fecha o destino ao reencontrá-la. Medido em `RC-T-126` (achado 1) no motor
+  `v001-9d1da09bef44`, o desta corrida: trocando a forma fechada por uma falsa
+  (`[p^2 - 999p + 7 + 13a^2]/1000`) no efeito e no critério, a saída foi idêntica à do caso.
+  Em 2026-09-04 o motor da época já recusava essa troca pela conferência de números contra a
+  citação, e ainda devolvia `plan_found` idêntico para a troca de um dígito (`4a^2` por
+  `5a^2`) (`RC-T-126`, histórico, entrada 3). O motor saiu do repositório em 2026-09-10
+  (`T-181`). Quem ler `plan_found` neste dossiê lê a boa formação da entrada, não a fórmula.
+
+## Proveniência e reprodução
+
+Fonte: [[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.
+
+**Como regenerar a evidência computacional (perna 2).** Tudo em
+`research/tarefas/T-095/outbox/`: `como-regenerar.md` traz o passo a passo; `codigo-contagem.cpp`
+conta `c₃..c₆` por bitset, `codigo-ajuste.js` monta e resolve o sistema em racionais exatos, e
+`dados-contagens.csv` mais `saida-bruta.txt` são a saída bruta contra a qual conferir.
+
+**Como regenerar a corrida do harness.** O `caso.json` e o `controle.json` estão transcritos na
+entrega de `T-126` (`outbox/resultado.md`), e o comando é
+`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`. Motor versionado em
+`research/ferramentas/harness/`, versão `v001-9d1da09bef44`, com proveniência declarada em
+`research/ferramentas/harness/PROVENIENCIA.md`. A saída do motor é gitignorada por ser
+regenerável.
+
+**O que o shadow read confere.** `node research/ferramentas/migrar.js compare-claim --claim C-074`
+compara os três digests legados deste front matter contra a linha viva do `REGISTRY`. Nenhum dos
+três foi alterado ao completar o dossiê: completar acrescentou seções, não reescreveu
+transcrição.
 
 ## research/testes/busca-literal.test.js
 
@@ -6842,3 +7743,42 @@ test("[contrato] regressao de OP-598: o trecho declarado ausente e reencontrado,
   assert.ok(r.motor, "o resultado tem de nomear o motor que o produziu");
   assert.equal(r.linhas_divergentes, 0);
 });
+
+## research/ferramentas/rg-em-lotes.js
+
+// research-meta
+// id: research.ferramenta.rg-em-lotes.v1
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-14
+// atualizado_em: 2026-09-14
+"use strict";
+const { spawnSync } = require("node:child_process");
+
+// OP-612: limite conservador em unidades UTF-16, incluindo aspas e escapes do Windows.
+// API para listas de ARQUIVOS, nao diretorios. Preserva a ordem explicita do chamador:
+// rg --sort path nao reordena argumentos de arquivo explicitos (regressao OP-612).
+function rgEmLotes(args, arquivos, { cwd, limite = 30000, executar = spawnSync } = {}) {
+  const peso = (s) => 2 * String(s).length + 3;
+  const fixos = [...args, "--with-filename", "--"];
+  const custoFixo = peso("rg") + fixos.reduce((n, a) => n + peso(a), 0);
+  if (!Number.isInteger(limite) || limite <= custoFixo || limite > 30000) throw new Error("OP-612: limite de argv invalido ou argumentos fixos excessivos");
+  const lotes = [];
+  let lote = [], custo = custoFixo;
+  for (const arquivo of arquivos) {
+    if (custoFixo + peso(arquivo) > limite) throw new Error(`OP-612: argumento individual excede limite: ${arquivo}`);
+    if (custo + peso(arquivo) > limite) { lotes.push(lote); lote = []; custo = custoFixo; }
+    lote.push(arquivo); custo += peso(arquivo);
+  }
+  if (lote.length) lotes.push(lote);
+  let saida = "";
+  for (const itens of lotes) {
+    const r = executar("rg", [...fixos, ...itens], { cwd, encoding: "utf8", windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
+    if (r.error || (r.status !== 0 && r.status !== 1)) throw new Error(`rg falhou: ${r.error?.code || r.signal || r.status}: ${r.stderr || ""}`);
+    saida += r.stdout || "";
+  }
+  // Lista vazia nao pode virar busca implicita na raiz nem leitura de stdin.
+  return { saida, lotes: lotes.length };
+}
+module.exports = { rgEmLotes };

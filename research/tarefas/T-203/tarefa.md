@@ -4,20 +4,20 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-203
-estado_operacional: bloqueada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
-criterio_de_morte: falha se, depois do conserto, `build` com uma linha `## Arquivos` apontando para `test/run.js` ainda terminar com codigo 0 sem congelar o arquivo; ou se `build` congelar por hash um caminho em migracao sem linha em propriedade.md; ou se o `build` atual, antes do conserto, ja recusar a linha de test/run.js (entao o que T-186 viu foi outra coisa e a tarefa mediu o defeito errado).
+criterio_de_morte: falha se, depois do conserto, `build` com uma linha `## Arquivos` apontando para `test/run.js` ainda terminar com codigo 0 sem congelar o arquivo; ou se `build` congelar por hash um caminho em migracao sem linha em propriedade.md; ou se algum dos seis pedidos do script de ataque de OP-791 (`./research/notas/fantasma.md`, `Research/notas/fantasma.md`, `./fontes-legadas/x.md`, `Fontes-Legadas/x.md`, `.GIT/config`, `research/./notas/fantasma.md`) congelar arquivo com origem `repositorio` que resolva dentro de research/, de uma raiz legada ou de .git/; ou se o `build` atual, antes do conserto, ja recusar a linha de test/run.js (entao o que T-186 viu foi outra coisa e a tarefa mediu o defeito errado).
 criado_em: 2026-09-25T01:45:49.369Z
-atualizado_em: 2026-09-25T12:31:33.637Z
+atualizado_em: 2026-10-08T21:53:08.348Z
 ---
 
 # T-203 — montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)
 
 ## Objetivo
 
-Depois do conserto, (1) `montar-contexto.js build` congela por hash um caminho nascido neste repositorio fora de research/ (AGENTS.md, package.json, test/run.js) declarado em `## Arquivos`, e (2) quando uma linha de `## Arquivos` nao resolve, o build sai com codigo diferente de zero nomeando a linha, em vez de move-la em silencio para `Referencias nao resolvidas`.
+Depois do conserto, (1) `montar-contexto.js build` congela por hash um caminho nascido neste repositorio fora de research/ (AGENTS.md, package.json, test/run.js) declarado em `## Arquivos`; (2) quando uma linha de `## Arquivos` nao resolve, o build sai com codigo diferente de zero nomeando a linha, em vez de move-la em silencio para `Referencias nao resolvidas`; e (3) a porta `nascidoNoRepositorio` decide a raiz sobre o pedido normalizado (componente `.` rejeitado ou `path.posix.normalize`, e comparacao sem caixa ou pelo caminho resolvido), de modo que nenhum disfarce de grafia de research/, de raiz legada ou de .git/ congele com origem `repositorio` (OP-791, achado A1 de RC-T-203). A volta parte da copia ja entregue em T-203/outbox/codigo/montar-contexto.js (sha256 d13caca1...), nao do zero.
 
 ## Instrucoes
 

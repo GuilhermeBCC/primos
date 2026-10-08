@@ -1,22 +1,30 @@
 {
   "ator": "agente-6",
-  "servida_em": "2026-10-08T22:55:30.912Z",
-  "reserva_pendente": {
-    "tarefa": "T-224",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-10-08T23:25:30.912Z"
-  },
+  "servida_em": "2026-10-08T23:00:04.429Z",
+  "token": "9495fd98-6766-40f7-a448-7d80d0c3a9a3",
   "ordem": {
     "tarefa": "T-224",
     "titulo": "c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4…",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-224",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-6",
     "oportunidades": [
+      {
+        "id": "OP-870",
+        "arquivo": "research/oportunidades/OP-870-b2-p-4-t5-p-exatamente-nos-120-primos-p-1-mod-4-em-5-1601-b2.md",
+        "titulo": "b2(p) = -4 - T5(p) exatamente nos 120 primos p = 1 mod 4 em [5,1601] (b2 = coeficiente de eta(2z)^4 eta(4z)^4), e falha em 170 de 170 q compostos: o gerador G2 de T-224 esta gasto por colinearidade, e T5 tem forma modular conhecida-candidata",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-871",
+        "arquivo": "research/oportunidades/OP-871-tecnica-descartada-nova-para-o-lab-md-c4-gamma-p-nao-fecha-c.md",
+        "titulo": "tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha com B2, b2 de eta(2z)^4 eta(4z)^4 ou b3 de eta(2z)^12 acrescidos a p^i vezes {1, u, u^2, T5}, sozinhos ou juntos, ate d = 5 (T-224)",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-838",
         "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
@@ -76,37 +84,16 @@
         "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
         "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-844",
-        "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
-        "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-852",
-        "arquivo": "research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont.md",
-        "titulo": "pontos 5 a 7 de OP-581/Z-047 ficaram fora de T-189 (ator_montagem_em_curso sem efeito em pareceresQueTravam, minimo de 30 caracteres do --motivo nao documentado, pontas soltas de FLUXO.md e DESPERTAR.md, linha 13 da tabela sem freio)",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 12,
-      "de": 24,
+      "quantas": 14,
+      "de": 26,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "frente": true,
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "2 proposta(s) sem decisao em research/tarefas/T-224/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-224 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "06da5c31-d9f7-4023-bcb7-6efddcacc2c3",
+    "lease_veredito_expira_em": "2026-10-09T00:00:04.427Z"
   },
-  "recusadas": [
-    {
-      "id": "T-224",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 2 proposta(s) sem decisao em research/tarefas/T-224/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-224 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

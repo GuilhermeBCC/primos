@@ -1,16 +1,16 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-10-08T22:39:06.358Z",
-  "token": "74e0c0c8-c09b-40c8-9c40-950eac9ec1cd",
+  "servida_em": "2026-10-08T23:02:12.286Z",
+  "token": "1c8701d5-0011-4a01-a67c-adeb3359c6ee",
   "ordem": {
-    "tarefa": "T-224",
-    "titulo": "c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4…",
+    "tarefa": "T-203",
+    "titulo": "montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-224",
-    "estado_atual": "contexto_pendente",
-    "proximo_estado": "contexto_pendente",
-    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "pasta": "research/tarefas/T-203",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
     "ator": "agente-5",
     "oportunidades": [
       {
@@ -87,12 +87,32 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 16,
-      "de": 28,
+      "quantas": 15,
+      "de": 27,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    },
-    "frente": true
+    }
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-224",
+      "motivo": "agente-5 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-204",
+      "motivo": "agente-5 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "T-224",
+      "motivo": "agente-5 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "RC-T-155-r2",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-5 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

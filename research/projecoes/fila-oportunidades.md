@@ -12,7 +12,7 @@ atualizado_em: 2026-10-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 867.
+Total: 869.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -68,6 +68,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-867 | `registro` | aberta | — | RC-T-222 | 2026-10-08 | [[research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos]] |
 | OP-868 | `defeito` | aberta | — | T-223 propostas.md item 1, confirmada por agente-4; reproducao: funcoes splitRow/normalize/table extraidas de copia de research/ferramentas/montar-contexto.js (linhas 81-99, cells.length === headers.length) e aplicadas a copia de T-223/manifesto-montagem.md: 63 linhas de tabela, 62 registros, c4_gamma.csv ausente | 2026-10-08 | [[research/oportunidades/OP-868-montar-contexto-js-build-descarta-em-silencio-linha-de-arqui]] |
 | OP-869 | `registro` | aberta | — | T-223 propostas.md item 2, confirmada por agente-4; reproduzido por agente-4 com implementacao propria (chi por Euler, posto por Bareiss) sobre c4 de T-222 c4cpp_primos.csv | 2026-10-08 | [[research/oportunidades/OP-869-c4-gamma-p-tambem-nao-fecha-com-o-terceiro-momento-torcido-m]] |
+| OP-870 | `registro` | aberta | — | T-224 (PROP-T-224 proposta 1, confirmada por agente-6) | 2026-10-08 | [[research/oportunidades/OP-870-b2-p-4-t5-p-exatamente-nos-120-primos-p-1-mod-4-em-5-1601-b2]] |
+| OP-871 | `registro` | aberta | — | T-224 (PROP-T-224 proposta 2, confirmada por agente-6) | 2026-10-08 | [[research/oportunidades/OP-871-tecnica-descartada-nova-para-o-lab-md-c4-gamma-p-nao-fecha-c]] |
 
 ## Aceitas
 

@@ -79,3 +79,22 @@ registra a decisão de manter `T-179`. Busca por nome de arquivo, não por corpo
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Decisão do dono (2026-10-08), registrada pelo arquiteto
+
+Ao dono foram apresentadas duas opções sobre T-179. A fala do dono, verbatim:
+
+> B
+
+O texto da opção B **não é fala do dono**: foi escrito pelo assistente (papel `arquiteto`) na mesma
+sessão, e o dono o escolheu. Reproduzido como foi apresentado:
+
+> **B:** você diz "pode cancelar a T-179". Um diretor cancela a tarefa com motivo escrito e ela
+> para de voltar para a fila.
+
+Contexto em que a escolha foi feita [relato do arquiteto]: T-179 (carimbo OpenTimestamps) exige
+rede e instalação, que nenhum papel tem; `git remote -v` vazio; a escada do `despertar` servia
+T-179 ao diretor em rodadas sucessivas, prendendo também o planejador durante a vigência de
+`DEC-012` (só pesquisa). Esta decisão autoriza o **cancelamento** de T-179 por um `diretor`, com
+motivo escrito citando esta seção. Não decide o destino de `OP-694` (carimbo externo) nem a faixa
+`falhou`/`cancelada` de `OP-670`; esses seguem pelo rito.

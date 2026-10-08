@@ -1,19 +1,48 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-10-08T23:21:11.119Z",
-  "token": "3dddcfaf-1eb8-471e-b9f5-dae7b86d3cc8",
+  "servida_em": "2026-10-08T23:49:22.022Z",
+  "token": "32297c36-6294-43cc-81b0-1496e89b06a0",
   "ordem": {
-    "tarefa": "T-224",
-    "lab": "LAB-SATO-TATE-VERTICAL-CLIQUES",
-    "titulo": "dirigir LAB-SATO-TATE-VERTICAL-CLIQUES: decisao de continuidade do piloto de frente cientifica (T-224 terminal)",
+    "tarefa": "T-080",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-080, bloqueada por OP-797 (aceita) com OP-278 ainda aceita, OP-396 ainda aceita",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/labs/sato-tate-vertical-cliques",
-    "estado_atual": "aberta",
+    "pasta": "research/tarefas/T-080",
+    "estado_atual": "bloqueada",
     "proximo_estado": null,
-    "frente": true,
-    "porque": "T-224, tarefa da frente admitida, terminou em 'falhou'; esta e a decisao de continuidade do piloto (DEC-008 §2 item 1), servida antes de todas as faixas enquanto o arquivo da frente existir",
+    "oportunidade": "OP-797",
+    "estado_da_oportunidade": "aceita",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [
+      {
+        "id": "OP-278",
+        "estado": "aceita"
+      },
+      {
+        "id": "OP-396",
+        "estado": "aceita"
+      }
+    ],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-797 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
     "ator": "agente-5"
   },
-  "recusadas": []
+  "recusadas": [
+    {
+      "id": "T-204",
+      "motivo": "agente-5 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
+    },
+    {
+      "id": "RC-T-155-r2",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-5 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
 }

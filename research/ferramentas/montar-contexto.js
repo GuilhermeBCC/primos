@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-10-08
 "use strict";
 
 const crypto = require("node:crypto");
@@ -335,9 +335,79 @@ function entidadeLegada(projectRoot, requested) {
   return { origin: "obsidian", ...resolution };
 }
 
+// OP-609/OP-771 (T-203): quarta porta — arquivo NASCIDO NESTE REPOSITORIO fora de `research/`
+// (`AGENTS.md`, `package.json`, `test/run.js`, `lib/legado.js`, `artigos/**`, `.rag/**`).
+//
+// A regra que separa "nasceu aqui" de "em migracao sem linha" e estrutural, nao uma lista de
+// nomes: `propriedade.md` e ledger de migracao `fontes-legadas/ -> research/`, e toda linha
+// dele tem `origem_legada` sob uma raiz legada e `destino` sob `research/` (medido na montagem
+// de T-203: 635 de 635 registros). Logo um caminho so pode estar EM MIGRACAO se estiver sob
+// uma raiz legada (lado de origem) ou sob `research/` (lado de destino). Fora dos dois lados,
+// nao ha dual-write possivel, e a guarda que OP-609 manda preservar continua intacta: caminho
+// sob `research/` sem linha e sem `id` igual a entidade continua irresolvido — e agora
+// derruba o build em vez de sumir em silencio.
+//
+// Defesa contra o ledger mudar de forma: se alguma linha de `propriedade.md` passar a nomear
+// este caminho como `destino` ou `origem_legada`, ele deixa de ser "nascido aqui" e a porta
+// recusa. `.git/` e `node_modules/` ficam fora: um e o proprio mecanismo de recuperacao, o
+// outro e instalado, nao nascido aqui.
+//
+// OP-791 (T-203, segunda volta): a regra decide sobre o ARQUIVO, nao sobre a grafia do pedido.
+// A primeira volta comparava o texto cru (`requested.startsWith("research/")`), e RC-T-203
+// mediu que `./research/...`, `Research/...`, `./fontes-legadas/...`, `Fontes-Legadas/...` e
+// `.GIT/config` atravessavam: `validRelative` aceita componente `.`, e o sistema de arquivos
+// do Windows e insensivel a caixa. Tres camadas, cada uma suficiente para os seis pedidos de
+// OP-791, e as tres juntas porque cada uma cobre um buraco que as outras deixam:
+//
+//   1. o pedido tem de estar em forma canonica: `path.posix.normalize(pedido) === pedido`
+//      (recusa `./x`, `a/./b`, barra dupla);
+//   2. a primeira componente e as linhas do ledger se comparam SEM CAIXA — `Fontes-Legadas/`
+//      criado com essa caixa no disco e o mesmo lado legado para quem le no Windows;
+//   3. o caminho que vai ao disco e o resolvido: `realpathSync.native` do arquivo, relativo ao
+//      `realpathSync.native` da raiz, tem de ser IGUAL ao pedido, byte a byte. Isso recusa caixa
+//      divergente do disco (`agents.md` para `AGENTS.md`) e link/juncao que aponte para
+//      `research/`, raiz legada ou `.git/`, e repete as checagens 2 sobre o caminho real.
+//
+// Custo declarado: um pedido nao canonico de arquivo legitimamente nascido aqui (`./AGENTS.md`)
+// passa a ser recusado e derruba o build; a montagem escreve a grafia do disco.
+const RAIZES_NAO_CONGELAVEIS = [".git", "node_modules"];
+const minusculo = (valor) => String(valor).toLowerCase();
+const RAIZES_FORA_DA_PORTA = new Set(["research", ...RAIZES_LEGADAS, ...RAIZES_NAO_CONGELAVEIS].map(minusculo));
+function raizProibida(relativo) { return RAIZES_FORA_DA_PORTA.has(minusculo(relativo.split("/")[0])); }
+function nascidoNoRepositorio(projectRoot, requested, ownership) {
+  if (path.posix.normalize(requested) !== requested) return null;
+  if (raizProibida(requested)) return null;
+  const registros = Array.isArray(ownership?.records) ? ownership.records : Array.isArray(ownership) ? ownership : [];
+  const noLedger = (relativo) => registros.some((record) => minusculo(stripTicks(record.destino)) === minusculo(relativo) || minusculo(stripTicks(record.origem_legada)) === minusculo(relativo));
+  if (noLedger(requested)) return null;
+  const file = resolveWithin(projectRoot, requested, "fonte nascida no repositorio");
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return null;
+  let real;
+  try {
+    real = path.relative(fs.realpathSync.native(projectRoot), fs.realpathSync.native(file)).split(path.sep).join("/");
+  } catch { return null; }
+  if (real !== requested || raizProibida(real) || noLedger(real)) return null;
+  return { origin: "repositorio", file };
+}
+
 function resolveSources(spec, projectRoot, ownership) {
   const records = ownershipByEntity(ownership); const resolved = []; const unresolved = [...spec.unresolved]; const exclusions = [...spec.exclusions];
   const seen = new Set(), hashMismatches = [];
+  // OP-771 (T-203): linha de `## Arquivos` e fonte que a montagem DECIDIU congelar. Se ela
+  // nao resolve, o bundle sairia dizendo "congelei" sem ter congelado — o build falha nomeando
+  // a linha. `Referencias nao resolvidas` do manifesto continua existindo para o que a
+  // montagem declarou nao congelar, e aquilo nao derruba nada.
+  //
+  // Excecao preservada de proposito: outbox MUTAVEL sem `origem_estado` continua virando
+  // Exclusao + referencia nao resolvida sem derrubar o build (`fatal = false`), porque a suite
+  // viva fixa esse contrato (operacao.test.js, caso OP-336/OP-445/OP-448/OP-458, que falhou
+  // quando T-203 tornou o caso fatal). Mudar esse contrato e decisao fora do escopo de T-203.
+  const linhasIrresolvidas = [];
+  const recusar = (entidade, caminho, motivo, motivoExclusao, fatal = true) => {
+    unresolved.push({ referencia: entidade, motivo });
+    exclusions.push({ caminho, motivo: motivoExclusao });
+    if (fatal) linhasIrresolvidas.push({ entidade, caminho, motivo });
+  };
   for (const item of spec.files) {
     const entity = item.entidade?.trim(), requested = validRelative(item.caminho, "arquivo de contexto");
     if (!entity || !/^[0-9a-f]{64}$/.test(item.sha256 || "") || seen.has(requested)) throw bundleError("INVALID_MANIFEST", `Linha de arquivo invalida: ${requested}`);
@@ -346,27 +416,27 @@ function resolveSources(spec, projectRoot, ownership) {
     const outboxCandidate = owner || framework ? null : artefatoOutboxConcluida(projectRoot, requested);
     const declaredState = String(item.origem_estado || "").trim();
     if (outboxCandidate?.mutable && declaredState !== outboxCandidate.producerState) {
-      unresolved.push({ referencia: entity, motivo: `outbox mutavel em ${outboxCandidate.producerState}; declare origem_estado=${outboxCandidate.producerState} na linha do arquivo para congelar conscientemente` });
-      exclusions.push({ caminho: requested, motivo: declaredState ? `origem_estado diverge: declarado ${declaredState}, atual ${outboxCandidate.producerState}` : `origem_estado ausente; atual ${outboxCandidate.producerState}` });
+      recusar(entity, requested, `outbox mutavel em ${outboxCandidate.producerState}; declare origem_estado=${outboxCandidate.producerState} na linha do arquivo para congelar conscientemente`, declaredState ? `origem_estado diverge: declarado ${declaredState}, atual ${outboxCandidate.producerState}` : `origem_estado ausente; atual ${outboxCandidate.producerState}`, false);
       continue;
     }
     const outboxArtifact = outboxCandidate;
     const legada = owner || framework || outboxArtifact ? null : entidadeLegada(projectRoot, requested);
-    if (!owner && !framework && !outboxArtifact && !legada) {
-      // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada`. O que
-      // sobra aqui e ausencia com caminho que reivindica o lado `research/` sem registro.
-      unresolved.push({ referencia: entity, motivo: `entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: ${requested}` });
-      exclusions.push({ caminho: requested, motivo: "propriedade nao resolvida" });
+    const nascido = owner || framework || outboxArtifact || legada ? null : nascidoNoRepositorio(projectRoot, requested, ownership);
+    if (!owner && !framework && !outboxArtifact && !legada && !nascido) {
+      // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada` e
+      // `nascidoNoRepositorio`. O que sobra aqui e ausencia com caminho que reivindica o lado
+      // `research/` sem registro, ou caminho que nao existe.
+      recusar(entity, requested, `entidade ausente do manifesto de propriedade, sem id igual sob research/, fora das raizes legadas e nao nascida no repositorio: ${requested}`, "propriedade nao resolvida");
       continue;
     }
-    const origin = framework?.origin || outboxArtifact?.origin || legada?.origin || owner.origem_atual;
-    const authoritative = framework || outboxArtifact || legada ? requested : authoritativePath(owner);
-    if (!authoritative) { unresolved.push({ referencia: entity, motivo: `origem ${origin} sem caminho autoritativo` }); exclusions.push({ caminho: requested, motivo: "caminho autoritativo ausente" }); continue; }
+    const origin = framework?.origin || outboxArtifact?.origin || legada?.origin || nascido?.origin || owner.origem_atual;
+    const authoritative = framework || outboxArtifact || legada || nascido ? requested : authoritativePath(owner);
+    if (!authoritative) { recusar(entity, requested, `origem ${origin} sem caminho autoritativo`, "caminho autoritativo ausente"); continue; }
     if (requested !== authoritative && !caminhosLegadosEquivalentes(requested, authoritative)) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
     const alias = resolverAliasLegado(projectRoot, requested);
     const file = alias?.file || resolveWithin(projectRoot, requested, "fonte");
     const actualPath = alias?.actualPath || requested;
-    if (!fs.existsSync(file)) { unresolved.push({ referencia: entity, motivo: `arquivo ausente: ${requested}` }); exclusions.push({ caminho: requested, motivo: "arquivo ausente" }); continue; }
+    if (!fs.existsSync(file)) { recusar(entity, requested, `arquivo ausente: ${requested}`, "arquivo ausente"); continue; }
     const source = textFile(file, requested);
     let divergiu = false;
     if (source.sha256 !== item.sha256) {
@@ -383,6 +453,15 @@ function resolveSources(spec, projectRoot, ownership) {
     if (divergiu) continue;
     const provenance = gitProvenance(projectRoot, actualPath);
     resolved.push({ entity, path: requested, actualPath, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ultimoCommit: provenance.commit, dataUltimoCommit: provenance.data, ...source });
+  }
+  if (linhasIrresolvidas.length) {
+    const error = bundleError("CONTEXT_UNRESOLVED", [
+      `${linhasIrresolvidas.length} linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:`,
+      ...linhasIrresolvidas.map((item) => `- ${item.caminho} [${item.entidade}] ${item.motivo}`),
+      "Corrija a linha, ou mova o caminho para Exclusoes com motivo escrito: fonte declarada em Arquivos tem de ser congelada.",
+    ].join("\n"));
+    error.unresolved = linhasIrresolvidas;
+    throw error;
   }
   if (hashMismatches.length) {
     const error = bundleError("HASH_MISMATCH", [

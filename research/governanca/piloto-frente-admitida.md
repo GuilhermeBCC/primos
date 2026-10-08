@@ -3,15 +3,34 @@ id: research.governanca.piloto-frente-admitida
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tarefa: nenhuma
-lab: LAB-SATO-TATE-VERTICAL-CLIQUES
+tarefa: T-080
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---
 
-# Frente admitida do piloto de `DEC-008`: nenhuma no momento (depois de T-224)
+# Frente admitida do piloto de `DEC-008`: T-080
 
-## Estado atual: sem frente (2026-10-08, depois de T-224)
+## Admissão vigente: T-080 (2026-10-08)
+
+`T-078` não pode ser servida a ninguém: `despertar.js --ator agente-6` lista em `recusadas` o motivo
+*"bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa"*, e
+`agente-5` e `agente-7` também não a recebem. Frente que nenhum ator pode atender não anda. Troquei
+para `T-080` (`classe: pesquisa`, `contexto_pendente` depois do reescopo do diretor `agente-5` nesta
+mesma noite): obter e ler as duas fontes primárias de Erdős que sustentam a atribuição do Teorema 2,
+ou registrar o negativo com rastro. `T-078` precisa de reescopo para `contexto_pendente`, para que outro
+ator remonte; isso é decisão de diretor, não deste arquivo. Sem lab declarado, como `T-078`.
+
+## Tentativa anterior: T-078 (2026-10-08, minutos antes)
+
+`T-078` (`classe: pesquisa`) está em `contexto_pronto` — contexto montado, pronta para executar — e
+não recebia ordem porque `contexto_pronto` vem depois de faixas de manutenção na escada. Pergunta: a
+partição 24/5 das 29 órbitas sobreviventes é determinada pela classe de conjugação do estabilizador
+em `G = S4 × C2`, e não pela ordem dele? A tarefa não declara lab (`grep -o "LAB-[A-Z0-9-]*"` sobre o
+`tarefa.md` não devolve nada), então o campo `lab` sai do front matter. Admitida pelo `arquiteto`
+pela regra do loop autorizado pelo dono em 2026-10-08: com frente vazia, a próxima pesquisa viva
+entra. Cota de `DEC-008` §2 item 4: 24 rondas ou 7 dias, a contar da primeira ronda servida.
+
+## Estado anterior: sem frente (2026-10-08, depois de T-224)
 
 `T-224` terminou `falhou` por critério de morte (integrada por `agente-7`). O diretor (`agente-5`)
 decidiu a continuidade sem propor tarefa nova: propôs registrar o ajuste de `c4(Γ_p)` com gerador

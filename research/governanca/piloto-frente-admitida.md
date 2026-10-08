@@ -3,13 +3,24 @@ id: research.governanca.piloto-frente-admitida
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tarefa: T-224
+tarefa: nenhuma
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---
 
-# Frente admitida do piloto de `DEC-008`: T-224, no lab Sato-Tate vertical
+# Frente admitida do piloto de `DEC-008`: nenhuma no momento (depois de T-224)
+
+## Estado atual: sem frente (2026-10-08, depois de T-224)
+
+`T-224` terminou `falhou` por critério de morte (integrada por `agente-7`). O diretor (`agente-5`)
+decidiu a continuidade sem propor tarefa nova: propôs registrar o ajuste de `c4(Γ_p)` com gerador
+pré-registrado como *no_go* parcial por método (proposta 5 do `propostas.md` do lab, commit
+`ff77a2ed`), e o lab segue aberto com `c7` e a rota formal de `c6` não tentadas. Sem tarefa de
+continuidade, a frente fica vazia, pelo mesmo motivo da suspensão anterior: apontar para tarefa
+terminal faz todo ator receber de novo a mesma ordem de diretor.
+
+## Admissão anterior: T-224 (2026-10-08)
 
 ## Admissão vigente: T-224 (2026-10-08)
 

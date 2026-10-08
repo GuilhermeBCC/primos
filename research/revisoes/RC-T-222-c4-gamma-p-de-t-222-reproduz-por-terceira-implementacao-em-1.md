@@ -129,7 +129,11 @@ identico).
 - `c4(Gamma_p)` nos 120 primos e nos 170 compostos (estes ultimos so pela concordancia
   JS/C++ do executor, reproduzida em C++ por `cmp`; a implementacao propria nao foi rodada em `q`
   composto).
-- Fator 60 em 81/81 primos ate 1009; EXTENSAO_FATOR60.
+- Fator 60 em 81/81 primos ate 1009 [relato: `tabelas/fator60.csv` reproduzido identico por `cmp`]; e, **alem do que a entrega mediu**, nos 39 primos de
+  `(1009, 1601]` por `c6` proprio (transitividade de vertices) contra o `c4` proprio:
+  `fator60 p in (1009,1601]: confere 39 falha 0` (saida de `node proprio.js c6 $(cat grandes.txt)`
+  seguida da comparacao `60·c6 = p(p−1)·c4` em BigInt, 20 min de parede). O fator 60 fica
+  conferido nos 120 primos da faixa, nao so em 81.
 - `posto([A|y]) = posto(A) + 1` em `d = 0..5`: NAO FECHA, em aritmetica exata, por dois codigos.
 - Controle positivo `c3` fecha em `d = 3` com os coeficientes de `S_512/3072`; controle nulo 0/20
   (`nulo.csv` reproduzido identico, mesmas seeds).

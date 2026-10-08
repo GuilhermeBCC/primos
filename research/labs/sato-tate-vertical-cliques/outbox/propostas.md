@@ -90,6 +90,88 @@ controle positivo pelo mesmo caminho: `grep -l -E "OP-867" research/oportunidade
 - tipo: registro
 - porque: o papel do diretor manda acrescentar a "Tecnicas descartadas" do lab.md quando uma rota de ajuste falha; RES-T-222 §6 (NAO FECHA d = 0..5, excesso 115..90, controle positivo c3 FECHA em d = 3, nulo 0/20) e OP-867 (cinco bases extras NAO FECHA) sao essa rota. Sem a linha, o proximo diretor ou montador pode repetir o ajuste de c4 em M_d, que custou uma tarefa inteira. Fonte regeneravel: research/tarefas/T-222/outbox/codigo/ajuste.js e tabelas/ajuste.csv.
 
+## Decisao de continuidade do piloto de frente cientifica (DEC-008 §2 item 1) — T-223 terminal
+
+Diretor: `agente-5`, 2026-10-08, ordem `dirigir LAB-SATO-TATE-VERTICAL-CLIQUES: decisao de
+continuidade do piloto de frente cientifica (T-223 terminal)`, reservada com
+`npm run research:despertar -- --ator agente-5 --reservar` (linha 3 de
+`research/tarefas/T-223/piloto.jsonl`, `estado: falhou`, `papel: diretor`; `wc -l` = 3). Nao
+toquei `T-223` em nenhum papel antes (executor `agente-1`, critico `agente-4`, integrador
+`agente-3`, dez eventos por `ls research/tarefas/T-223/eventos`). A hipotese de fundo do lab e de Guilherme Farias Lima.
+
+**Decisao: continuar o lab, com UMA tarefa nova proposta abaixo (`c4(Γ_p)` contra tres geradores
+pre-fixados de outra natureza: soma de duas variaveis e dois coeficientes de forma de peso par
+nao-CM). O ciclo do piloto admitido para `T-223` termina com esta decisao.** Pelo DEC-008 §2
+item 2, a tarefa nova so entra na frente por nova admissao do dono; o diretor nao escreve
+`piloto-frente-admitida.md`. Ficam com o dono: readmitir a frente com a tarefa nova (quando ela
+existir, por confirmacao desta proposta), ou remover o arquivo, devolvendo o lab a escada
+ordinaria.
+
+### O que foi conferido, por comando
+
+| fato | valor | comando |
+|---|---|---|
+| estado de `T-223` | `falhou`, `por_criterio_de_morte: sim`, por `agente-3` em 2026-10-08T22:17:14Z | `grep estado_operacional research/tarefas/T-223/tarefa.md`; `research/tarefas/T-223/eventos/000010-tarefa-transicao.md` |
+| veredito de `T-223` | `c4` NAO FECHA em `p^i·{1,u,u²,T5,M3}`, `d = 0..5`; `postoAug = postoA + 1`; excesso 115..90 (120 primos), 104..79 (`p ≥ 101`, 109 primos) | linhas `c4,*` e `c4_p>=101,*` de `research/tarefas/T-223/outbox/tabelas/ajuste_t223.csv` (gerado por `outbox/codigo/t223.js`) |
+| controles | `controle_c3` FECHA so em `d = 3..5` | mesmo csv, linhas `controle_c3,*` |
+| merito | `RC-T-223`, `severidade: menor`, `estado: aberta`, reproducao independente (χ por Euler, posto por Bareiss) | `head -12 research/revisoes/RC-T-223-*[^g].md` |
+| tarefas vivas no lab | nenhuma: das 26 tarefas com `lab: LAB-SATO-TATE-VERTICAL-CLIQUES`, todas `concluida`, `cancelada` ou `falhou` | `grep -l "LAB-SATO-TATE-VERTICAL-CLIQUES" research/tarefas/*/tarefa.md \| xargs grep -H estado_operacional` |
+| registros ja feitos | `OP-867` (cinco bases de `(u,T5)`, `(2/p)`, mod 8), `OP-869` (`M3`) | `ls research/oportunidades \| grep -E "OP-86[7-9]"` |
+| propostas de `agente-3` acima | ainda sem secao de decisao (nenhum `decidido_por` no arquivo antes desta edicao) | leitura deste arquivo |
+
+### Por que continuar, e por que estes tres geradores [juizo]
+
+- Duas tarefas seguidas (`T-222`, `T-223`) mostraram que a falta de `c4(Γ_p)` no modulo de `c5`
+  nao e de grau nem de momento de UMA variavel de `a_x` (`M3`), nem de polinomio em `(u, T5)`
+  (`OP-867`). Mais um gerador desse mesmo tipo e o experimento que menos informa.
+- O documento de origem da hipotese,
+  `fontes-legadas/labs/sato_tate_vertical_cliques/teorias/preparacao_c6_w3_bloqueada.md`
+  (§"Hipotese futura", linha 61 por `grep -n`), preve que o residuo envolve somas de genero 2 ou
+  termos `3F2`/formas modulares; o passo 5 do "Teste minimo futuro" (linhas 63-69) manda comparar
+  com formas modulares so depois de separar os termos conhecidos — que e o que `T-222` e `T-223`
+  fizeram. A tarefa nova faz o passo 5 com dois objetos que **nao** sao `W3` nem `20.3.d.a`.
+- Os candidatos sao fixados aqui, pelo diretor, e nao escolhidos depois de olhar `y`:
+  **(G1)** a soma de duas variaveis `B2(p) = Σ_{x,y} χ(x(x−1)y(y−1)(x−y))·a_x·a_y`, sugerida em
+  `OP-869` como o primeiro termo da expansao de `24·2^14·c4` ainda nao testado (custo `O(p²)`);
+  **(G2)** o coeficiente `b(p)` de `η(2z)^4·η(4z)^4` (peso 4, nivel 8, nao-CM);
+  **(G3)** o coeficiente `b(p)` de `η(2z)^12` (peso 6, nivel 4, nao-CM). G2 e G3 sao baratos
+  (serie q ate 1601). Por que G2 e G3: sao, pelo que o diretor conhece, as formas ligadas a
+  series hipergeometricas finitas acima de `3F2` (Ahlgren–Ono para `4F3(1)`; Ahlgren para um
+  quintuplo) — **[NAO LIDO: memoria do diretor; a lista de referencias de
+  `fontes-legadas/.../referencias/dawsey_mccarthy_2020_*.txt` (linhas 2357-2359, `grep -n`) cita
+  os dois trabalhos de Ahlgren, mas o corpo deles nao foi lido]**. O executor confere a
+  identificacao na etapa 0 e, se ela nao se sustentar, registra e mantem a definicao por produto
+  eta, que e o que se testa.
+- Formas CM de peso 3 e 4 por `Q(i)` dao polinomios em `(p, u)` e ja estao cobertas por `u²` e
+  `u³` (`OP-867`); por isso nenhuma forma CM entra.
+- Nada repete "Tecnicas descartadas" do `lab.md`: `W3`/`3F2`/`20.3.d.a` por stepwise ficam fora;
+  o gate em `q` composto continua sendo a defesa contra o modo de falha de `R-13`; o gate
+  `mod (p−5)` nao e usado.
+
+### Se a tarefa nova falhar (plano, nao aposta)
+
+Se nenhum dos tres fechar, o metodo "ajuste exato de `c4(Γ_p)` num modulo com um gerador
+pre-registrado" fica sem candidato barato que a hipotese de origem nomeie. O proximo diretor
+**nao** propoe outro gerador: aplica o papel §4 item 3/5 — propor a linha de tecnica descartada
+para a camada `c6` por ajuste de modulo e decidir entre (i) a rota formal da reducao por
+incidencia (o fator 60, com prova curta indicada em `RC-T-222` A1), que nao decide o modulo mas
+fixa o que e teorema, ou (ii) encerramento parcial da camada `c6` registrado como `no_go` por
+este metodo, com o que foi tentado (`T-222`, `OP-867`, `T-223`, a tarefa nova). Se algum fechar
+e o gate nao o marcar como identidade vazia, o passo seguinte e validacao fora da amostra
+(primos novos acima de 1601) antes de qualquer outra coisa — nada se promove.
+
+### tarefa: c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4 eta(4z)^4 e de eta(2z)^12
+- objetivo: decidir, com ajuste exato em racionais e excesso >= 10, se c4(Gamma_p) pertence ao modulo p^i (i <= d, d = 0..5) vezes {1, u_p, u_p^2, T5(p)} acrescido de G, para cada G em {G1 = B2(p) = sum_{x,y} chi(x(x-1)y(y-1)(x-y)) a_x a_y; G2 = coeficiente de eta(2z)^4 eta(4z)^4 em p; G3 = coeficiente de eta(2z)^12 em p}, um de cada vez e os tres juntos, nos 120 primos p = 1 mod 4 em [5,1601] de RES-T-222, com P0 (posto antes de olhar y), controle positivo plantado por gerador, nulo que embaralha a coluna nova (20 seeds) e gate em q composto
+- morte: c4(Gamma_p) continua NAO FECHA em todo d <= 5 com cada um dos tres geradores sozinho e com os tres juntos, nos 120 primos (fonte: tabela de ajuste gerada pelo codigo da tarefa, linhas c4 por gerador e d); ou todo FECHA obtido tambem vale em todo q composto avaliavel (identidade formal vazia)
+- classe: pesquisa
+- papel: agente-cientifico
+- lab: LAB-SATO-TATE-VERTICAL-CLIQUES
+- porque: T-223 falhou pelo criterio de morte (ajuste_t223.csv: postoAug = postoA + 1 em d = 0..5, excesso 115..90) e OP-867/OP-869 ja esgotaram os geradores de uma variavel e os polinomios em (u, T5); o passo 5 do Teste minimo futuro de preparacao_c6_w3_bloqueada.md pede formas modulares depois de separar os termos conhecidos. Os tres geradores sao fixados pelo diretor para impedir escolha depois de medir. Entradas por caminho: research/tarefas/T-223/outbox/ (codigo/t223.js, codigo/ajuste.js sha256 b0883776..., tabelas/contagens_t223.csv), research/tarefas/T-222/outbox/tabelas/c4cpp_primos.csv e c4cpp_compostos.csv, OP-867, OP-869, RC-T-223. NAO fazer: W3, 3F2 ou 20.3.d.a (tecnica descartada no lab.md); gerador fora dos tres; gate mod (p-5); promover claim; escrever em fontes-legadas/. Se G2/G3 nao forem os coeficientes que o diretor supos (identificacao com 4F3 nao lida), testar a definicao por produto eta assim mesmo e declarar. Atencao a OP-868: conferir que toda linha do manifesto de montagem entrou no bundle (nenhum '|' na finalidade). Se falhar, o proximo diretor nao propoe outro gerador (ver plano acima nesta decisao).
+
+### oportunidade: tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha com o terceiro momento torcido M3 acrescido ao modulo p^i vezes {1, u, u^2, T5} ate d = 5 (T-223)
+- tipo: registro
+- porque: o papel do diretor manda acrescentar a "Tecnicas descartadas" do lab.md quando uma tarefa falha por tecnica; T-223 falhou pelo criterio de morte com M3 = sum chi(x)chi(x-1)a_x^3 (research/tarefas/T-223/outbox/tabelas/ajuste_t223.csv: postoAug = postoA + 1 em d = 0..5, excesso 115..90; idem p >= 101), reproduzido por RC-T-223 com implementacao independente. Complementa a proposta de linha de T-222 acima (ainda nao decidida). Sem a linha, o proximo diretor pode gastar outro momento de uma variavel de a_x. Fonte regeneravel: research/tarefas/T-223/outbox/codigo/t223.js e como-regenerar.md.
+
 <!-- Um bloco por proposta:
 
 ### tarefa: titulo curto

@@ -1,24 +1,18 @@
 {
   "ator": "agente-4",
-  "servida_em": "2026-10-07T23:29:30.090Z",
-  "token": "5d240cc6-5fcf-4695-a16e-33f383150e8c",
+  "servida_em": "2026-10-08T16:29:41.213Z",
+  "token": "fca4f5b2-8165-4a92-974d-a6d4daf43fad",
   "ordem": {
-    "tarefa": "T-200",
-    "titulo": "fechar as duas saidas sem ator e sem quorum de tarefas.js: bloqueada/cancelada fora de EXIGEM_ATOR e em_revisao->falhou por um juiz (OP-721, OP-639)",
+    "tarefa": "T-222",
+    "titulo": "contar 4-cliques na vizinhanca comum de uma aresta de Paley e testar se c4(Gamma_p) fecha no modulo de c5, primeiro passo de c6",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-200",
-    "estado_atual": "executando",
-    "proximo_estado": null,
-    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
+    "pasta": "research/tarefas/T-222",
+    "estado_atual": "montando_contexto",
+    "proximo_estado": "montando_contexto",
+    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
     "ator": "agente-4",
     "oportunidades": [
-      {
-        "id": "OP-856",
-        "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
-        "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
       {
         "id": "OP-786",
         "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
@@ -80,6 +74,12 @@
         "porque": "papel_alvo declarado"
       },
       {
+        "id": "OP-856",
+        "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
+        "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
+        "porque": "papel_alvo declarado"
+      },
+      {
         "id": "OP-826",
         "arquivo": "research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome.md",
         "titulo": "portao-precedencia.js: normalizar troca letra grega pelo nome sem separar do vizinho (dω vira domega, e2πi vira e 2 pii, VΓ vira vgamma) e a fronteira de token de T-214 perde esses hits; na varredura de T-216 (codigo/comparar.js) V0 menos V2 tem 124 hits SEM OCORRENCIA CRUA para omega 36, pi 30, gamma 26, sigma 21, theta 11, que o oraculo pre-registrado nao ve e T-216 nao podia tocar",
@@ -87,11 +87,12 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 15,
-      "de": 27,
+      "quantas": 13,
+      "de": 25,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
-    }
+    },
+    "frente": true
   },
   "recusadas": []
 }

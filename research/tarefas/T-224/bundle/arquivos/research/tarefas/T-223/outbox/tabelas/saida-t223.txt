@@ -1,0 +1,58 @@
+# T-223 t223.js -- primos p=1 mod 4 em [5,1601]: 120; compostos q=1 mod 4 em [9,1001]: 170
+[1] T-222 c4cpp_primos.csv: 120 linhas; gate_contagens.csv: 170; c4cpp_compostos.csv: 170
+[G1] lista de 120 primos igual a de T-222: OK
+[I] conferencias internas de a_x e M3 sobre x=2..p-1 nos 120 primos: Hasse falhas=0; a_x=2 mod 4 falhas=0; simetria s(x)=s(1/x)=s(1-x) falhas=0
+[G2] recontagem propria (S, c3, c4, T5) contra c4cpp_primos.csv de T-222: 120/120 iguais
+[G3] 3072*c3 = S_512 (u, T5 proprios): 120/120
+[G4] c4(Gamma_97)=70 e c4=0 para p<97 (10 primos): OK
+    amostra p:u:T5:M3:c4 -> 97:65:474:-22024:70  101:-99:-1570:49176:0  109:-91:1990:20888:70  197:-195:-1090:61464:1470  401:-399:13130:953592:43680  1009:-559:-3030:1181432:2278780  1601:-1599:18746:14449656:15087051
+[GT] ground truth e conferencias internas: PASSOU
+[3] gate: 170 q compostos; |S_q| e T5(q) proprios em todos os 170; c3, c4 recontados por implementacao propria nos 165 q com |S_q| <= 260, herdados de T-222 (JS=C++) nos 5 restantes; divergencias: 0; avaliaveis (com representacao): 72
+[4] P0 -- posto de B_d = p^i*{1,u,u^2,T5} e de A_d = p^i*{1,u,u^2,T5,M3}, 120 primos, ANTES de ajustar y
+    d=0: posto(B)=4 (esperado 4), posto(A)=5 (cheio=5), acrescimo=1 de 1; nucleo(A): vazio
+    d=1: posto(B)=8 (esperado 8), posto(A)=10 (cheio=10), acrescimo=2 de 2; nucleo(A): vazio
+    d=2: posto(B)=12 (esperado 12), posto(A)=15 (cheio=15), acrescimo=3 de 3; nucleo(A): vazio
+    d=3: posto(B)=16 (esperado 16), posto(A)=20 (cheio=20), acrescimo=4 de 4; nucleo(A): vazio
+    d=4: posto(B)=20 (esperado 20), posto(A)=25 (cheio=25), acrescimo=5 de 5; nucleo(A): vazio
+    d=5: posto(B)=24 (esperado 24), posto(A)=30 (cheio=30), acrescimo=6 de 6; nucleo(A): vazio
+[5] ajuste exato de y = c4(Gamma_p) em N_d (120 primos)
+    d=0: parametros=5 equacoes=120 excesso=115 posto(A)=5 posto([A|y])=6 equacoes-posto=115 -> NAO FECHA
+    d=1: parametros=10 equacoes=120 excesso=110 posto(A)=10 posto([A|y])=11 equacoes-posto=110 -> NAO FECHA
+    d=2: parametros=15 equacoes=120 excesso=105 posto(A)=15 posto([A|y])=16 equacoes-posto=105 -> NAO FECHA
+    d=3: parametros=20 equacoes=120 excesso=100 posto(A)=20 posto([A|y])=21 equacoes-posto=100 -> NAO FECHA
+    d=4: parametros=25 equacoes=120 excesso=95 posto(A)=25 posto([A|y])=26 equacoes-posto=95 -> NAO FECHA
+    d=5: parametros=30 equacoes=120 excesso=90 posto(A)=30 posto([A|y])=31 equacoes-posto=90 -> NAO FECHA
+[5s] sensibilidade so p>=101 (109 primos): d=0:NAO FECHA d=1:NAO FECHA d=2:NAO FECHA d=3:NAO FECHA d=4:NAO FECHA d=5:NAO FECHA
+[6] controle positivo 1: y = c3(Gamma_p) em N_d
+    d=0: posto(A)=5 posto([A|y])=6 excesso=115 -> NAO FECHA
+    d=1: posto(A)=10 posto([A|y])=11 excesso=110 -> NAO FECHA
+    d=2: posto(A)=15 posto([A|y])=16 excesso=105 -> NAO FECHA
+    d=3: posto(A)=20 posto([A|y])=20 excesso=100 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes de p^i*M3 todos nulos: true
+    d=4: posto(A)=25 posto([A|y])=25 excesso=95 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes de p^i*M3 todos nulos: true
+    d=5: posto(A)=30 posto([A|y])=30 excesso=90 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes de p^i*M3 todos nulos: true
+    esperado em d=3: p^3/3072 - 9p^2/512 + 433p/1536 - 1193/1024 + up/256 - 19u/256 + 5*T5/1024 (S_512/3072)
+[7] controle positivo 2: y_plant = p*M3 - 5u + T5
+    d=0: -> NAO FECHA
+    d=1: -> FECHA coef: -5*u + 1*T5 + 1*p^1*M3
+    d=2: -> FECHA coef: -5*u + 1*T5 + 1*p^1*M3
+    d=3: -> FECHA coef: -5*u + 1*T5 + 1*p^1*M3
+    d=4: -> FECHA coef: -5*u + 1*T5 + 1*p^1*M3
+    d=5: -> FECHA coef: -5*u + 1*T5 + 1*p^1*M3
+[8] controle nulo 1 (c4 embaralhado entre primos) e nulo 2 (coluna M3 embaralhada), 20 seeds
+    d=0: nulo1 fecham 0/20; nulo2 fecham 0/20
+    d=1: nulo1 fecham 0/20; nulo2 fecham 0/20
+    d=2: nulo1 fecham 0/20; nulo2 fecham 0/20
+    d=3: nulo1 fecham 0/20; nulo2 fecham 0/20
+    d=4: nulo1 fecham 0/20; nulo2 fecham 0/20
+    d=5: nulo1 fecham 0/20; nulo2 fecham 0/20
+[9] gate em q composto para as formas que FECHARAM (8)
+    controle_c3 d=3: vale em 0/72 q avaliaveis; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 d=4: vale em 0/72 q avaliaveis; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 d=5: vale em 0/72 q avaliaveis; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado d=1: vale em 72/72 q avaliaveis; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado d=2: vale em 72/72 q avaliaveis; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado d=3: vale em 72/72 q avaliaveis; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado d=4: vale em 72/72 q avaliaveis; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado d=5: vale em 72/72 q avaliaveis; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    c4: nenhuma forma fechou em d=0..5; nao ha forma de c4 a avaliar no gate
+[fim] parede 20.5 s

@@ -1,0 +1,33 @@
+forma,modulo,d,avaliaveis,vale,primeiras_falhas,veredito
+controle_c3,G1,3,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G1,4,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G1,5,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G1,1,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G1,2,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G1,3,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G1,4,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G1,5,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_c3,G2,3,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G2,4,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G2,5,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G2,1,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G2,2,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G2,3,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G2,4,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G2,5,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G3,3,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G3,4,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,G3,5,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,G3,1,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G3,2,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G3,3,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G3,4,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_plantado,G3,5,72,72,"",IDENTIDADE FORMAL VAZIA
+controle_c3,todos,3,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,todos,4,72,0,"9 25 45 49 65",nao e identidade formal
+controle_c3,todos,5,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,todos,1,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,todos,2,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,todos,3,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,todos,4,72,0,"9 25 45 49 65",nao e identidade formal
+controle_plantado,todos,5,72,0,"9 25 45 49 65",nao e identidade formal

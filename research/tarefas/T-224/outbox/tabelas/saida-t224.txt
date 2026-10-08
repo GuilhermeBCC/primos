@@ -1,0 +1,190 @@
+# T-224 t224.js -- primos p=1 mod 4 em [5,1601]: 120; compostos q=1 mod 4 em [9,1001]: 170
+[1] contagens_t223.csv 120; gate_m3.csv 170; c4cpp_primos.csv 120; c4cpp_compostos.csv 170; gate_contagens.csv 170
+[G1] lista dos 120 primos igual a contagens_t223.csv: OK
+[2] series eta ate q^1601 (rota 1: produto direto; rota 2: pentagonais)
+[I3] rota 1 = rota 2 nos 801 coeficientes de indice impar de G2 e G3: divergencias=0; coeficientes de indice par nao nulos=0
+[I4] b2(1,3,5)=1,-4,-2 (esperado 1,-4,-2); b3(1,3,5)=1,-12,54 (esperado 1,-12,54): OK
+    primeiros coeficientes impares: b2 1 -4 -2 24 -11 -44 22 8; b3 1 -12 54 -88 -99 540 -418 -648
+[I5] Hecke (informativo) G2 (k=4): multiplicatividade falhas 0/758; b(p^2)=b(p)^2-p^3 falhas 0/11; b(p)^2<=4p^3 falhas 0/251
+[I5] Hecke (informativo) G3 (k=6): multiplicatividade falhas 0/758; b(p^2)=b(p)^2-p^5 falhas 0/11; b(p)^2<=4p^5 falhas 0/251
+[I1] a_x (x=2..p-1, 120 primos): Hasse falhas=0; a_x=2 mod 4 falhas=0; T5 recalculado = coluna T5 de contagens_t223.csv: 120/120
+[G2] S, c3G, c4G, T5 de contagens_t223.csv = c4cpp_primos.csv: 120/120; u recalculado = coluna u: 120/120
+[G3] 3072*c3 = S_512 (u, T5 proprios): 120/120
+[G4] c4(Gamma_97)=70 e c4=0 para p<97 (10 primos): OK
+[I2] B2 rota 1 = rota 2 (definicao pura O(p^4), chi por Euler) nos 10 primos p<=89 (5,13,17,29,37,41,53,61,73,89): 10/10
+    amostra p:u:T5:B2:b2:b3:c4 -> 5:-3:-2:8:-2:54:0  13:5:-26:-280:22:-418:0  97:65:474:-1720:-478:-122398:70  101:-99:-1570:1800:1566:11286:0  401:-399:13130:5000:-13134:764370:43680  1009:-559:-3030:-996856:3026:-12462670:2278780  1601:-1599:18746:89608:-18750:-94625982:15087051
+[GT] ground truth G1-G4 e I1: PASSOU; conferencias por gerador: G1 PASSOU, G2 PASSOU, G3 PASSOU
+[3] gate: 170 q compostos (lista = q=1 mod 4 compostos em [9,1001]: OK); contagens de gate_m3.csv contra gate_contagens.csv e c4cpp_compostos.csv e T5(q) proprio: divergencias=0; avaliaveis: 72
+[4] P0 -- posto de B_d = p^i*{1,u,u^2,T5} e de A_d por modulo, 120 primos, ANTES de ajustar y
+    d=0 G1: posto(B)=4 (esperado 4), posto(A)=5 (cheio 5), acrescimo=1 de 1; nucleo(A): vazio
+    d=0 G2: posto(B)=4 (esperado 4), posto(A)=4 (cheio 5), acrescimo=0 de 1; nucleo(A): 4*1 + 1*T5 + 1*G2
+    d=0 G3: posto(B)=4 (esperado 4), posto(A)=5 (cheio 5), acrescimo=1 de 1; nucleo(A): vazio
+    d=0 todos: posto(B)=4 (esperado 4), posto(A)=6 (cheio 7), acrescimo=2 de 3; nucleo(A): 4*1 + 1*T5 + 1*G2
+    d=1 G1: posto(B)=8 (esperado 8), posto(A)=10 (cheio 10), acrescimo=2 de 2; nucleo(A): vazio
+    d=1 G2: posto(B)=8 (esperado 8), posto(A)=8 (cheio 10), acrescimo=0 de 2; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2
+    d=1 G3: posto(B)=8 (esperado 8), posto(A)=10 (cheio 10), acrescimo=2 de 2; nucleo(A): vazio
+    d=1 todos: posto(B)=8 (esperado 8), posto(A)=12 (cheio 14), acrescimo=4 de 6; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2
+    d=2 G1: posto(B)=12 (esperado 12), posto(A)=15 (cheio 15), acrescimo=3 de 3; nucleo(A): vazio
+    d=2 G2: posto(B)=12 (esperado 12), posto(A)=12 (cheio 15), acrescimo=0 de 3; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2
+    d=2 G3: posto(B)=12 (esperado 12), posto(A)=15 (cheio 15), acrescimo=3 de 3; nucleo(A): vazio
+    d=2 todos: posto(B)=12 (esperado 12), posto(A)=18 (cheio 21), acrescimo=6 de 9; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2
+    d=3 G1: posto(B)=16 (esperado 16), posto(A)=20 (cheio 20), acrescimo=4 de 4; nucleo(A): vazio
+    d=3 G2: posto(B)=16 (esperado 16), posto(A)=16 (cheio 20), acrescimo=0 de 4; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2 ; 4*p^3*1 + 1*p^3*T5 + 1*p^3*G2
+    d=3 G3: posto(B)=16 (esperado 16), posto(A)=20 (cheio 20), acrescimo=4 de 4; nucleo(A): vazio
+    d=3 todos: posto(B)=16 (esperado 16), posto(A)=24 (cheio 28), acrescimo=8 de 12; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2 ; 4*p^3*1 + 1*p^3*T5 + 1*p^3*G2
+    d=4 G1: posto(B)=20 (esperado 20), posto(A)=25 (cheio 25), acrescimo=5 de 5; nucleo(A): vazio
+    d=4 G2: posto(B)=20 (esperado 20), posto(A)=20 (cheio 25), acrescimo=0 de 5; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2 ; 4*p^3*1 + 1*p^3*T5 + 1*p^3*G2 ; 4*p^4*1 + 1*p^4*T5 + 1*p^4*G2
+    d=4 G3: posto(B)=20 (esperado 20), posto(A)=25 (cheio 25), acrescimo=5 de 5; nucleo(A): vazio
+    d=4 todos: posto(B)=20 (esperado 20), posto(A)=30 (cheio 35), acrescimo=10 de 15; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2 ; 4*p^3*1 + 1*p^3*T5 + 1*p^3*G2 ; 4*p^4*1 + 1*p^4*T5 + 1*p^4*G2
+    d=5 G1: posto(B)=24 (esperado 24), posto(A)=30 (cheio 30), acrescimo=6 de 6; nucleo(A): vazio
+    d=5 G2: posto(B)=24 (esperado 24), posto(A)=24 (cheio 30), acrescimo=0 de 6; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2 ; 4*p^3*1 + 1*p^3*T5 + 1*p^3*G2 ; 4*p^4*1 + 1*p^4*T5 + 1*p^4*G2 ; 4*p^5*1 + 1*p^5*T5 + 1*p^5*G2
+    d=5 G3: posto(B)=24 (esperado 24), posto(A)=30 (cheio 30), acrescimo=6 de 6; nucleo(A): vazio
+    d=5 todos: posto(B)=24 (esperado 24), posto(A)=36 (cheio 42), acrescimo=12 de 18; nucleo(A): 4*1 + 1*T5 + 1*G2 ; 4*p^1*1 + 1*p^1*T5 + 1*p^1*G2 ; 4*p^2*1 + 1*p^2*T5 + 1*p^2*G2 ; 4*p^3*1 + 1*p^3*T5 + 1*p^3*G2 ; 4*p^4*1 + 1*p^4*T5 + 1*p^4*G2 ; 4*p^5*1 + 1*p^5*T5 + 1*p^5*G2
+[5] G1: ajuste exato de y = c4(Gamma_p) em N_d(G1) (120 primos)
+    d=0: parametros=5 equacoes=120 excesso=115 posto(A)=5 posto([A|y])=6 equacoes-posto=115 -> NAO FECHA
+    d=1: parametros=10 equacoes=120 excesso=110 posto(A)=10 posto([A|y])=11 equacoes-posto=110 -> NAO FECHA
+    d=2: parametros=15 equacoes=120 excesso=105 posto(A)=15 posto([A|y])=16 equacoes-posto=105 -> NAO FECHA
+    d=3: parametros=20 equacoes=120 excesso=100 posto(A)=20 posto([A|y])=21 equacoes-posto=100 -> NAO FECHA
+    d=4: parametros=25 equacoes=120 excesso=95 posto(A)=25 posto([A|y])=26 equacoes-posto=95 -> NAO FECHA
+    d=5: parametros=30 equacoes=120 excesso=90 posto(A)=30 posto([A|y])=31 equacoes-posto=90 -> NAO FECHA
+[5s] G1: sensibilidade so p>=101 (109 primos): d=0:NAO FECHA d=1:NAO FECHA d=2:NAO FECHA d=3:NAO FECHA d=4:NAO FECHA d=5:NAO FECHA
+[6] G1: controle positivo 1, y = c3(Gamma_p)
+    d=0: posto(A)=5 posto([A|y])=6 -> NAO FECHA
+    d=1: posto(A)=10 posto([A|y])=11 -> NAO FECHA
+    d=2: posto(A)=15 posto([A|y])=16 -> NAO FECHA
+    d=3: posto(A)=20 posto([A|y])=20 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=4: posto(A)=25 posto([A|y])=25 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=5: posto(A)=30 posto([A|y])=30 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+[7] G1: controle positivo 2 (plantado) y = p*G1 - 5u + T5
+    d=0: -> NAO FECHA
+    d=1: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G1
+    d=2: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G1
+    d=3: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G1
+    d=4: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G1
+    d=5: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G1
+[5] G2: ajuste exato de y = c4(Gamma_p) em N_d(G2) (120 primos)
+    d=0: parametros=5 equacoes=120 excesso=115 posto(A)=4 posto([A|y])=5 equacoes-posto=116 -> NAO FECHA
+    d=1: parametros=10 equacoes=120 excesso=110 posto(A)=8 posto([A|y])=9 equacoes-posto=112 -> NAO FECHA
+    d=2: parametros=15 equacoes=120 excesso=105 posto(A)=12 posto([A|y])=13 equacoes-posto=108 -> NAO FECHA
+    d=3: parametros=20 equacoes=120 excesso=100 posto(A)=16 posto([A|y])=17 equacoes-posto=104 -> NAO FECHA
+    d=4: parametros=25 equacoes=120 excesso=95 posto(A)=20 posto([A|y])=21 equacoes-posto=100 -> NAO FECHA
+    d=5: parametros=30 equacoes=120 excesso=90 posto(A)=24 posto([A|y])=25 equacoes-posto=96 -> NAO FECHA
+[5s] G2: sensibilidade so p>=101 (109 primos): d=0:NAO FECHA d=1:NAO FECHA d=2:NAO FECHA d=3:NAO FECHA d=4:NAO FECHA d=5:NAO FECHA
+[6] G2: controle positivo 1, y = c3(Gamma_p)
+    d=0: posto(A)=4 posto([A|y])=5 -> NAO FECHA
+    d=1: posto(A)=8 posto([A|y])=9 -> NAO FECHA
+    d=2: posto(A)=12 posto([A|y])=13 -> NAO FECHA
+    d=3: posto(A)=16 posto([A|y])=16 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=4: posto(A)=20 posto([A|y])=20 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=5: posto(A)=24 posto([A|y])=24 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+[7] G2: controle positivo 2 (plantado) y = p*G2 - 5u + T5
+    d=0: -> NAO FECHA
+    d=1: -> FECHA coef: -5*u + 1*T5 + -4*p^1*1 + -1*p^1*T5
+    d=2: -> FECHA coef: -5*u + 1*T5 + -4*p^1*1 + -1*p^1*T5
+    d=3: -> FECHA coef: -5*u + 1*T5 + -4*p^1*1 + -1*p^1*T5
+    d=4: -> FECHA coef: -5*u + 1*T5 + -4*p^1*1 + -1*p^1*T5
+    d=5: -> FECHA coef: -5*u + 1*T5 + -4*p^1*1 + -1*p^1*T5
+[5] G3: ajuste exato de y = c4(Gamma_p) em N_d(G3) (120 primos)
+    d=0: parametros=5 equacoes=120 excesso=115 posto(A)=5 posto([A|y])=6 equacoes-posto=115 -> NAO FECHA
+    d=1: parametros=10 equacoes=120 excesso=110 posto(A)=10 posto([A|y])=11 equacoes-posto=110 -> NAO FECHA
+    d=2: parametros=15 equacoes=120 excesso=105 posto(A)=15 posto([A|y])=16 equacoes-posto=105 -> NAO FECHA
+    d=3: parametros=20 equacoes=120 excesso=100 posto(A)=20 posto([A|y])=21 equacoes-posto=100 -> NAO FECHA
+    d=4: parametros=25 equacoes=120 excesso=95 posto(A)=25 posto([A|y])=26 equacoes-posto=95 -> NAO FECHA
+    d=5: parametros=30 equacoes=120 excesso=90 posto(A)=30 posto([A|y])=31 equacoes-posto=90 -> NAO FECHA
+[5s] G3: sensibilidade so p>=101 (109 primos): d=0:NAO FECHA d=1:NAO FECHA d=2:NAO FECHA d=3:NAO FECHA d=4:NAO FECHA d=5:NAO FECHA
+[6] G3: controle positivo 1, y = c3(Gamma_p)
+    d=0: posto(A)=5 posto([A|y])=6 -> NAO FECHA
+    d=1: posto(A)=10 posto([A|y])=11 -> NAO FECHA
+    d=2: posto(A)=15 posto([A|y])=16 -> NAO FECHA
+    d=3: posto(A)=20 posto([A|y])=20 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=4: posto(A)=25 posto([A|y])=25 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=5: posto(A)=30 posto([A|y])=30 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+[7] G3: controle positivo 2 (plantado) y = p*G3 - 5u + T5
+    d=0: -> NAO FECHA
+    d=1: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G3
+    d=2: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G3
+    d=3: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G3
+    d=4: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G3
+    d=5: -> FECHA coef: -5*u + 1*T5 + 1*p^1*G3
+[5] todos: ajuste exato de y = c4(Gamma_p) em N_d(todos) (120 primos)
+    d=0: parametros=7 equacoes=120 excesso=113 posto(A)=6 posto([A|y])=7 equacoes-posto=114 -> NAO FECHA
+    d=1: parametros=14 equacoes=120 excesso=106 posto(A)=12 posto([A|y])=13 equacoes-posto=108 -> NAO FECHA
+    d=2: parametros=21 equacoes=120 excesso=99 posto(A)=18 posto([A|y])=19 equacoes-posto=102 -> NAO FECHA
+    d=3: parametros=28 equacoes=120 excesso=92 posto(A)=24 posto([A|y])=25 equacoes-posto=96 -> NAO FECHA
+    d=4: parametros=35 equacoes=120 excesso=85 posto(A)=30 posto([A|y])=31 equacoes-posto=90 -> NAO FECHA
+    d=5: parametros=42 equacoes=120 excesso=78 posto(A)=36 posto([A|y])=37 equacoes-posto=84 -> NAO FECHA
+[5s] todos: sensibilidade so p>=101 (109 primos): d=0:NAO FECHA d=1:NAO FECHA d=2:NAO FECHA d=3:NAO FECHA d=4:NAO FECHA d=5:NAO FECHA
+[6] todos: controle positivo 1, y = c3(Gamma_p)
+    d=0: posto(A)=6 posto([A|y])=7 -> NAO FECHA
+    d=1: posto(A)=12 posto([A|y])=13 -> NAO FECHA
+    d=2: posto(A)=18 posto([A|y])=19 -> NAO FECHA
+    d=3: posto(A)=24 posto([A|y])=24 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=4: posto(A)=30 posto([A|y])=30 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+    d=5: posto(A)=36 posto([A|y])=36 -> FECHA coef: -1193/1024*1 + -19/256*u + 5/1024*T5 + 433/1536*p^1*1 + 1/256*p^1*u + -9/512*p^2*1 + 1/3072*p^3*1 | coeficientes dos geradores todos nulos: true
+[7] todos: controle positivo 2 (plantado) y = G1 + G2 + G3 + p*u
+    d=0: -> NAO FECHA
+    d=1: -> FECHA coef: -4*1 + -1*T5 + 1*G1 + 1*G3 + 1*p^1*u
+    d=2: -> FECHA coef: -4*1 + -1*T5 + 1*G1 + 1*G3 + 1*p^1*u
+    d=3: -> FECHA coef: -4*1 + -1*T5 + 1*G1 + 1*G3 + 1*p^1*u
+    d=4: -> FECHA coef: -4*1 + -1*T5 + 1*G1 + 1*G3 + 1*p^1*u
+    d=5: -> FECHA coef: -4*1 + -1*T5 + 1*G1 + 1*G3 + 1*p^1*u
+[8] nulo 1 (c4 embaralhado, seeds 1..20) e nulo 2 (coluna(s) do gerador embaralhada(s), seeds base+1..base+20; no modulo todos, coluna j usa a seed 10*s'+j)
+    G1 d=0: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G1 d=1: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G1 d=2: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G1 d=3: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G1 d=4: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G1 d=5: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G2 d=0: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G2 d=1: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G2 d=2: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G2 d=3: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G2 d=4: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G2 d=5: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G3 d=0: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G3 d=1: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G3 d=2: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G3 d=3: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G3 d=4: nulo1 fecham 0/20; nulo2 fecham 0/20
+    G3 d=5: nulo1 fecham 0/20; nulo2 fecham 0/20
+    todos d=0: nulo1 fecham 0/20; nulo2 fecham 0/20
+    todos d=1: nulo1 fecham 0/20; nulo2 fecham 0/20
+    todos d=2: nulo1 fecham 0/20; nulo2 fecham 0/20
+    todos d=3: nulo1 fecham 0/20; nulo2 fecham 0/20
+    todos d=4: nulo1 fecham 0/20; nulo2 fecham 0/20
+    todos d=5: nulo1 fecham 0/20; nulo2 fecham 0/20
+[9] gate em q composto para as formas que FECHARAM (32)
+    controle_c3 G1 d=3: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G1 d=4: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G1 d=5: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G1 d=1: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G1 d=2: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G1 d=3: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G1 d=4: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G1 d=5: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_c3 G2 d=3: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G2 d=4: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G2 d=5: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G2 d=1: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G2 d=2: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G2 d=3: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G2 d=4: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G2 d=5: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G3 d=3: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G3 d=4: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 G3 d=5: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado G3 d=1: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G3 d=2: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G3 d=3: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G3 d=4: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_plantado G3 d=5: vale em 72/72; primeiras falhas  -> IDENTIDADE FORMAL VAZIA
+    controle_c3 todos d=3: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 todos d=4: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_c3 todos d=5: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado todos d=1: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado todos d=2: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado todos d=3: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado todos d=4: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    controle_plantado todos d=5: vale em 0/72; primeiras falhas 9,25,45,49,65 -> nao e identidade formal
+    c4: nenhuma forma fechou em nenhum modulo, d=0..5; nao ha forma de c4 a avaliar no gate
+[fim] parede 79.9 s

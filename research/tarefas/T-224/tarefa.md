@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-224
-estado_operacional: contexto_pendente
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: c4(Gamma_p) continua NAO FECHA em todo d <= 5 com cada um dos tres geradores sozinho e com os tres juntos, nos 120 primos (fonte: tabela de ajuste gerada pelo codigo da tarefa, linhas c4 por gerador e d); ou todo FECHA obtido tambem vale em todo q composto avaliavel (identidade formal vazia)
 criado_em: 2026-10-08T22:37:35.309Z
-atualizado_em: 2026-10-08T22:39:06.328Z
+atualizado_em: 2026-10-08T22:54:55.918Z
 ---
 
 # T-224 — c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4…

@@ -118,6 +118,7 @@ function lerCSV(f) {
 function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function embaralhar(v, seed) { const r = mulberry32(seed), w = v.slice(); for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [w[i], w[j]] = [w[j], w[i]]; } return w; }
 
+const LIM_S = 260; // teto de |S_q| para recontagem propria no gate (custo), declarado na saida
 const NOMES = ["1", "u", "u^2", "T5", "M3"];
 // linha da matriz: p^i * g, i = 0..d, g na ordem NOMES (filtrado por `gens`)
 function linha(pt, d, gens) {
@@ -190,14 +191,19 @@ function principal(argv) {
     const inv = invariantes(q);
     const reps = representacoes(q);
     const r = gateN.get(q), rc = cppQN.get(q);
-    const g = contarGamma(q, inv.chi); recontQ++;
+    // |S_q| barato; a recontagem de c3, c4 so onde |S_q| <= LIM_S (q com fator quadrado tem
+    // Jacobi = 1 em quase todas as unidades e Gamma_q quase completo: enumeracao ~ |S|^4/24)
+    let Sq = 0; for (let x = 0; x < q; x++) if (inv.chi[x] === 1 && inv.chi[(x - 1 + q) % q] === 1) Sq++;
+    let g;
+    if (Sq <= LIM_S) { g = contarGamma(q, inv.chi); recontQ++; }
+    else g = { S: Sq, c3: BigInt(r.c3G), c4: BigInt(r.c4G), herdado: true };
     const ok = r && Number(r.S) === g.S && BigInt(r.c3G) === g.c3 && BigInt(r.c4G) === g.c4 && BigInt(r.T5) === inv.T5 && rc && BigInt(rc.c4G) === g.c4;
     if (!ok) { difQ++; log(`  divergencia gate q=${q}: proprio S=${g.S} c3=${g.c3} c4=${g.c4} T5=${inv.T5}; T-222 ${JSON.stringify(r)}`); }
-    gq.push({ p: q, reps, S: g.S, c3: g.c3, c4: g.c4, T5: inv.T5, M3: inv.M3 });
+    gq.push({ p: q, reps, S: g.S, c3: g.c3, c4: g.c4, T5: inv.T5, M3: inv.M3, herdado: !!g.herdado });
   }
   const aval = gq.filter((x) => x.reps.length > 0).length;
-  log(`[3] gate: ${Q.length} q compostos; recontagem propria de S, c3, c4, T5 contra gate_contagens.csv e c4cpp_compostos.csv: ${recontQ - difQ}/${recontQ} iguais; avaliaveis (com representacao): ${aval}`);
-  fs.writeFileSync(path.join(saida, "gate_m3.csv"), "q,S,c3G,c4G,T5,M3,representacoes\n" + gq.map((x) => [x.p, x.S, x.c3, x.c4, x.T5, x.M3, `"${x.reps.map((r) => `${r.A}^2+${r.B}^2:u=${r.u}`).join(" ")}"`].join(",")).join("\n") + "\n");
+  log(`[3] gate: ${Q.length} q compostos; |S_q| e T5(q) proprios em todos os ${Q.length}; c3, c4 recontados por implementacao propria nos ${recontQ} q com |S_q| <= ${LIM_S}, herdados de T-222 (JS=C++) nos ${Q.length - recontQ} restantes; divergencias: ${difQ}; avaliaveis (com representacao): ${aval}`);
+  fs.writeFileSync(path.join(saida, "gate_m3.csv"), "q,S,c3G,c4G,T5,M3,c4_recontado,representacoes\n" + gq.map((x) => [x.p, x.S, x.c3, x.c4, x.T5, x.M3, x.herdado ? 0 : 1, `"${x.reps.map((r) => `${r.A}^2+${r.B}^2:u=${r.u}`).join(" ")}"`].join(",")).join("\n") + "\n");
   if (difQ > 0) { log("[3] FALHA na recontagem do gate -- nenhum resultado vale"); fs.writeFileSync(path.join(saida, "saida-t223.txt"), out.join("\n") + "\n"); process.exitCode = 1; return; }
 
   // ---- [4] P0: posto com e sem M3, nucleo ----

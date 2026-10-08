@@ -1,47 +1,19 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-10-08T21:51:32.374Z",
-  "token": "cdaf6930-b62a-4bf7-a14c-27bb3e03ffd5",
+  "servida_em": "2026-10-08T22:19:06.915Z",
+  "token": "3aeea8ed-9968-4630-8625-7a10d15d8f1f",
   "ordem": {
-    "tarefa": "T-203",
-    "lab": null,
-    "titulo": "decompor ou reescopar T-203, bloqueada por OP-791 (aceita)",
+    "tarefa": "T-223",
+    "lab": "LAB-SATO-TATE-VERTICAL-CLIQUES",
+    "titulo": "dirigir LAB-SATO-TATE-VERTICAL-CLIQUES: decisao de continuidade do piloto de frente cientifica (T-223 terminal)",
     "papel": "diretor",
     "arquivo_do_papel": "research/governanca/papeis/diretor.md",
-    "pasta": "research/tarefas/T-203",
-    "estado_atual": "bloqueada",
+    "pasta": "research/labs/sato-tate-vertical-cliques",
+    "estado_atual": "aberta",
     "proximo_estado": null,
-    "oportunidade": "OP-791",
-    "estado_da_oportunidade": "aceita",
-    "bloqueio_caiu": false,
-    "causas_anteriores_abertas": [],
-    "causas_anteriores_vivas": [],
-    "pareceres_bloqueantes": [],
-    "pareceres_sem_critico_elegivel": [],
-    "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-791 segue aceita (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo",
+    "frente": true,
+    "porque": "T-223, tarefa da frente admitida, terminou em 'falhou'; esta e a decisao de continuidade do piloto (DEC-008 §2 item 1), servida antes de todas as faixas enquanto o arquivo da frente existir",
     "ator": "agente-5"
   },
-  "recusadas": [
-    {
-      "id": "T-223",
-      "motivo": "lease viva ate 2026-10-09T01:47:27.273Z (owner agente-1)"
-    },
-    {
-      "id": "T-204",
-      "motivo": "agente-5 entregou esta tarefa e nao pode julga-la; aguarda ator distinto"
-    },
-    {
-      "id": "T-223",
-      "motivo": "lease viva ate 2026-10-09T01:47:27.273Z (owner agente-1)"
-    },
-    {
-      "id": "RC-T-155-r2",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-5 nao pode reivindicar contexto escolhido por outro"
-    }
-  ]
+  "recusadas": []
 }

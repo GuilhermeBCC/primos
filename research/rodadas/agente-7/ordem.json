@@ -1,28 +1,22 @@
 {
   "ator": "agente-7",
-  "servida_em": "2026-10-08T23:17:07.626Z",
-  "token": "582d3139-c3d5-4fb2-9e7f-e838b2491d0f",
+  "servida_em": "2026-10-08T23:42:03.443Z",
+  "token": "ec971a16-40f2-4288-bd6f-c82a486d802b",
   "ordem": {
-    "tarefa": "T-224",
-    "titulo": "c4(Gamma_p) contra tres geradores pre-fixados de outra natureza: B2 de duas variaveis, coeficiente de eta(2z)^4…",
+    "tarefa": "T-203",
+    "titulo": "montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)",
     "papel": "revisor-integrador",
     "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
-    "pasta": "research/tarefas/T-224",
+    "pasta": "research/tarefas/T-203",
     "estado_atual": "em_conformidade",
     "proximo_estado": null,
     "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-7",
     "oportunidades": [
       {
-        "id": "OP-870",
-        "arquivo": "research/oportunidades/OP-870-b2-p-4-t5-p-exatamente-nos-120-primos-p-1-mod-4-em-5-1601-b2.md",
-        "titulo": "b2(p) = -4 - T5(p) exatamente nos 120 primos p = 1 mod 4 em [5,1601] (b2 = coeficiente de eta(2z)^4 eta(4z)^4), e falha em 170 de 170 q compostos: o gerador G2 de T-224 esta gasto por colinearidade, e T5 tem forma modular conhecida-candidata",
-        "porque": "titulo nomeia explicitamente esta tarefa"
-      },
-      {
-        "id": "OP-871",
-        "arquivo": "research/oportunidades/OP-871-tecnica-descartada-nova-para-o-lab-md-c4-gamma-p-nao-fecha-c.md",
-        "titulo": "tecnica descartada nova para o lab.md: c4(Gamma_p) nao fecha com B2, b2 de eta(2z)^4 eta(4z)^4 ou b3 de eta(2z)^12 acrescidos a p^i vezes {1, u, u^2, T5}, sozinhos ou juntos, ate d = 5 (T-224)",
+        "id": "OP-874",
+        "arquivo": "research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j.md",
+        "titulo": "as outras tres portas de resolveSources de montar-contexto.js (researchFrameworkSource, artefatoOutboxConcluida, entidadeLegada) decidem por prefixo cru do pedido, como a nascidoNoRepositorio de T-203 volta 1 decidia; nao auditadas contra grafias './research/tarefas/T-NNN/outbox/...' e caixa trocada",
         "porque": "titulo nomeia explicitamente esta tarefa"
       },
       {
@@ -68,6 +62,12 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
+        "id": "OP-839",
+        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
+        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
         "id": "OP-844",
         "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
         "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
@@ -80,9 +80,9 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-854",
-        "arquivo": "research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum.md",
-        "titulo": "T-179 mantida em bloqueada pelo diretor em 2026-10-06: nenhum papel do fluxo tem autoridade de egresso de rede, reescopo nao a confere e cancelar deixaria OP-694 em_tarefa sem portador (DEC-006 6b, OP-670); o unico desbloqueio e o ato (a) de OP-758, do dono",
+        "id": "OP-853",
+        "arquivo": "research/oportunidades/OP-853-instalado-o-despertar-js-de-t-189-npm-test-reprova-z-056-ope.md",
+        "titulo": "instalado o despertar.js de T-189, npm test reprova Z-056 (operacao.test.js:1874): o controle afirma 'a faixa 13 nao tem freio' e a entrega nao traz a atualizacao do teste; operacao.test.js ficou fora do bundle por teto",
         "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
@@ -92,9 +92,8 @@
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "frente": true,
-    "lease_veredito_token": "0131f758-94c8-4ccc-ac8f-f6bb4b42e1bb",
-    "lease_veredito_expira_em": "2026-10-09T00:17:07.612Z"
+    "lease_veredito_token": "ac2a4ccc-2b49-47a8-ac4e-84a2b35fa419",
+    "lease_veredito_expira_em": "2026-10-09T00:42:03.438Z"
   },
   "recusadas": []
 }

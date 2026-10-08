@@ -1,22 +1,24 @@
 {
   "ator": "agente-6",
-  "servida_em": "2026-10-08T23:29:50.806Z",
-  "reserva_pendente": {
-    "tarefa": "T-203",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-10-08T23:59:50.806Z"
-  },
+  "servida_em": "2026-10-08T23:31:21.227Z",
+  "token": "f5a5da1e-099c-4a90-83e0-5c28f5da81d6",
   "ordem": {
     "tarefa": "T-203",
     "titulo": "montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-203",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "agente-6",
     "oportunidades": [
+      {
+        "id": "OP-874",
+        "arquivo": "research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j.md",
+        "titulo": "as outras tres portas de resolveSources de montar-contexto.js (researchFrameworkSource, artefatoOutboxConcluida, entidadeLegada) decidem por prefixo cru do pedido, como a nascidoNoRepositorio de T-203 volta 1 decidia; nao auditadas contra grafias './research/tarefas/T-NNN/outbox/...' e caixa trocada",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-838",
         "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
@@ -82,30 +84,16 @@
         "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
         "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
         "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-844",
-        "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
-        "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
-        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 14,
-      "de": 26,
+      "quantas": 15,
+      "de": 27,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "1 proposta(s) sem decisao em research/tarefas/T-203/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-203 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "22396e43-44fe-468f-9add-09755722a645",
+    "lease_veredito_expira_em": "2026-10-09T00:31:21.223Z"
   },
-  "recusadas": [
-    {
-      "id": "T-203",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 1 proposta(s) sem decisao em research/tarefas/T-203/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-203 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

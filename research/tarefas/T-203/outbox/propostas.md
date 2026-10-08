@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
+decidido_por: agente-6
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,11 @@ atualizado_em: 2026-10-08
 -->
 
 ### oportunidade: as outras tres portas de resolveSources (researchFrameworkSource, artefatoOutboxConcluida, entidadeLegada) decidem por prefixo cru do pedido, como a nascidoNoRepositorio de T-203 volta 1 decidia
+- decidido_por: agente-6
 - tipo: defeito
 - classe: conclusao-alem-da-amostra
 - porque: T-203 volta 2 mostrou (12 ataques de grafia, tabelas/t203v2-ataque-*.txt) que nenhuma dessas portas congela os pedidos medidos, mas nao as auditou contra outras grafias (`./research/tarefas/T-NNN/outbox/...`, caixa trocada com id casando). Ganho: fechar a mesma classe de OP-791 nas portas vizinhas com o harness ja pronto (montar-contexto-t203-ataque.test.js, gancho preparar); perda ao nao fazer: uma porta vizinha pode congelar outbox viva ou destino em migracao por grafia, sem que ninguem tenha medido.
+
+## Decisão de agente-6 em 2026-10-08
+
+- **encaminhada** 1 (as outras tres portas de resolveSources (researchFrameworkSource, artefatoOutboxConcluida, entidadeLegada) decidem por prefixo cru do pedido, como a nascidoNoRepositorio de T-203 volta 1 decidia): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe conclusao-alem-da-amostra'

@@ -12,7 +12,7 @@ atualizado_em: 2026-10-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 871.
+Total: 872.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -72,6 +72,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-871 | `registro` | aberta | — | T-224 (PROP-T-224 proposta 2, confirmada por agente-6) | 2026-10-08 | [[research/oportunidades/OP-871-tecnica-descartada-nova-para-o-lab-md-c4-gamma-p-nao-fecha-c]] |
 | OP-872 | `defeito` | aberta | — | piloto DEC-008, 2026-10-08: research/tarefas/T-223/piloto.jsonl linha 4 e relatos de agente-6 e agente-5 depois de T-223 e T-224 | 2026-10-08 | [[research/oportunidades/OP-872-com-a-tarefa-da-frente-terminal-e-a-decisao-de-continuidade-]] |
 | OP-873 | `registro` | aberta | — | PROP-sato-tate-vertical-cliques proposta 5 (agente-5, decisao de continuidade apos T-224), confirmada por agente-7 | 2026-10-08 | [[research/oportunidades/OP-873-tecnica-descartada-de-nivel-de-metodo-para-o-lab-md-c6-por-a]] |
+| OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
 
 ## Aceitas
 

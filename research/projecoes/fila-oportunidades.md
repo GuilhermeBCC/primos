@@ -12,7 +12,7 @@ atualizado_em: 2026-10-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 864.
+Total: 865.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -65,6 +65,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-864 | `registro` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-864-o-criterio-de-morte-de-t-200-e-conjuntamente-insatisfazivel-]] |
 | OP-865 | `defeito` | aberta | — | T-200 (integracao por agente-1, 2026-10-08) | 2026-10-08 | [[research/oportunidades/OP-865-t-200-concluida-como-inconclusivo-r2-com-as-copias-corrigida]] |
 | OP-866 | `defeito` | aberta | — | T-222, 2026-10-08: research/tarefas/T-222/piloto.jsonl registra agente-5 as 16:28:54Z (criada) e agente-4 as 16:29:41Z (contexto_pendente), mesma ordem de frente | 2026-10-08 | [[research/oportunidades/OP-866-despertar-reservar-leva-tarefa-nova-de-criada-a-contexto-pen]] |
+| OP-867 | `registro` | aberta | — | RC-T-222 | 2026-10-08 | [[research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos]] |
 
 ## Aceitas
 

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos.md
+criado_em: 2026-10-08
+atualizado_em: 2026-10-08
+---
+
+# Histórico — OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-08 | sistema | RC-T-222 | criacao | achado em RC-T-222: para o pre-registro de T-223: no mesmo conjunto de 120 primos de RES-T-222, c4(Gamma_p) continua NAO FECHA ao acrescentar u^3, u*T5, T5^2 (d=0..5), ao multiplicar a base por {1, (2/p)} (d=0..5) e ao separar p=1 e p=5 mod 8 (d=0..4); o gerador unico de T-223 nao deve ser gasto nesses candidatos (medido por agente-2 em RC-T-222) | d1a29bf45f01 |
+| 2 | 2026-10-08 | revisor-critico | RC-T-222 | correcao | corpo de OP-867 escrito por agente-2 (revisor-critico de T-222): tabela das cinco sondas de posto exato que nao fecham c4(Gamma_p), para o pre-registro de T-223 | faa233f5991c |

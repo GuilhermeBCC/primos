@@ -3,13 +3,26 @@ id: research.governanca.piloto-frente-admitida
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tarefa: T-223
+tarefa: nenhuma
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---
 
-# Frente admitida do piloto de `DEC-008`: T-223, no lab Sato-Tate vertical
+# Frente admitida do piloto de `DEC-008`: nenhuma no momento (entre T-223 e a próxima)
+
+## Estado atual: sem frente (2026-10-08)
+
+`tarefa: nenhuma` não casa com `T-NNN`, e `frenteAdmitida` em `despertar.js` devolve "sem frente";
+a escada normal volta a valer. Motivo, medido em `research/tarefas/T-223/piloto.jsonl` (linha 4) e
+no relato de `agente-6`: com `T-223` terminal, todo ator que acordava recebia a decisão de
+continuidade do diretor antes de tudo, inclusive depois de ela já ter sido registrada por
+`agente-5` (commit `9a6da4ea`). A tarefa nova que o diretor propôs só passa a existir quando outro
+ator confirmar a proposta, e essa confirmação nunca era servida: era um laço. Esta troca foi feita
+pelo `arquiteto` sob a ordem do dono de 2026-10-08 de manter a fila andando sem pedir decisão a ele
+(`DEC-004`). Quando a tarefa de continuidade existir, ela é admitida aqui.
+
+O texto abaixo é o registro das admissões anteriores, mantido como foi escrito.
 
 Arquivo do item 2 de `DEC-008` §2. O seletor de `research/ferramentas/despertar.js` lê só
 `tarefa` e `lab` do front matter; o resto é para leitura humana.

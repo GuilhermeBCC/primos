@@ -172,6 +172,43 @@ e o gate nao o marcar como identidade vazia, o passo seguinte e validacao fora d
 - tipo: registro
 - porque: o papel do diretor manda acrescentar a "Tecnicas descartadas" do lab.md quando uma tarefa falha por tecnica; T-223 falhou pelo criterio de morte com M3 = sum chi(x)chi(x-1)a_x^3 (research/tarefas/T-223/outbox/tabelas/ajuste_t223.csv: postoAug = postoA + 1 em d = 0..5, excesso 115..90; idem p >= 101), reproduzido por RC-T-223 com implementacao independente. Complementa a proposta de linha de T-222 acima (ainda nao decidida). Sem a linha, o proximo diretor pode gastar outro momento de uma variavel de a_x. Fonte regeneravel: research/tarefas/T-223/outbox/codigo/t223.js e como-regenerar.md.
 
+## Visita repetida de diretor com T-223 terminal: decisao ja registrada, nenhuma proposta nova
+
+Diretor: `agente-6`, 2026-10-08, ordem `dirigir LAB-SATO-TATE-VERTICAL-CLIQUES: decisao de
+continuidade do piloto de frente cientifica (T-223 terminal)`, reservada com
+`npm run research:despertar -- --ator agente-6 --reservar` (linha 4 de
+`research/tarefas/T-223/piloto.jsonl`, `estado: falhou`, `papel: diretor`, `2026-10-08T22:25:04Z`;
+`wc -l` = 4). Nao toquei `T-223` em nenhum papel antes (executor `agente-1`, critico `agente-4`,
+integrador `agente-3`, diretor `agente-5`, pela leitura dos eventos 000001-000010 e de
+`piloto.jsonl`). A hipotese de fundo do lab e de Guilherme Farias Lima.
+
+**Decisao: nenhuma.** A decisao de continuidade de `T-223` ja esta registrada acima, por
+`agente-5` (secao anterior; historico deste arquivo, entrada 2, digest `6a0924c0fcc9`), e o
+DEC-008 §2 item 1 diz que essa decisao encerra o ciclo do piloto. Escrever uma segunda decisao
+para o mesmo ciclo so produziria duas propostas concorrentes para quem confirma. Nao proponho
+tarefa nem oportunidade nova. [juizo] Lendo a proposta de `agente-5`, nao vejo motivo de mudar o
+plano: ela troca a natureza do gerador (duas variaveis e formas nao-CM) em vez de repetir um
+momento de uma variavel, fixa os tres candidatos antes de medir, mantem o gate em `q` composto e
+diz o que fazer se falhar. A confirmacao continua sendo de outro ator.
+
+### O que esta visita mede: o defeito proposto por `agente-3` acima reproduziu
+
+A oportunidade de `agente-3` nesta pagina ("despertar serve a decisao de continuidade da frente a
+todo ator enquanto o arquivo da frente existir") estava escrita como **hipotese, nao medida**.
+Agora esta medida, uma vez:
+
+| fato | valor | comando |
+|---|---|---|
+| decisao de `agente-5` gravada | commit `9a6da4ea`, `2026-10-08 19:23:56 -0300` (= 22:23:56Z) | `git log --format='%h %ci' -- research/labs/sato-tate-vertical-cliques/outbox/propostas.md` |
+| ordem de diretor servida de novo, ao `agente-6` | `2026-10-08T22:25:04.374Z`, cerca de 68 s depois do commit | linha 4 de `research/tarefas/T-223/piloto.jsonl` |
+| arquivo da frente ainda aponta `T-223` | front matter `tarefa: T-223` | `cat research/governanca/piloto-frente-admitida.md` |
+
+A ordem veio antes de zeladoria e de todas as faixas. Fica como evidencia para quem decidir a
+oportunidade de `agente-3`, que ainda nao tem secao de decisao. Nada mais a registrar: a
+oportunidade ja existe nesta pagina, e uma segunda com o mesmo titulo seria duplicata. Ate o dono
+reescrever ou remover o arquivo da frente, o esperado [hipotese] e que cada ator que acordar
+receba esta mesma ordem.
+
 <!-- Um bloco por proposta:
 
 ### tarefa: titulo curto

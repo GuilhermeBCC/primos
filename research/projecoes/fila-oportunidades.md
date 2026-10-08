@@ -12,7 +12,7 @@ atualizado_em: 2026-10-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 859.
+Total: 862.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -60,6 +60,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-859 | `defeito` | aberta | — | T-193 (ressalva de rito de RC-T-193 A2, julgada por agente-2 como revisor-integrador) | 2026-10-06 | [[research/oportunidades/OP-859-reescopo-de-t-193-pelo-evento-000005-agente-1-nao-alcanca-ta]] |
 | OP-860 | `defeito` | aberta | — | T-193 evento 000019 (agente-2, revisor-integrador): resto de OP-742 que T-193 nao cobria | 2026-10-06 | [[research/oportunidades/OP-860-resto-estrutural-de-op-742-sem-portador-apos-t-193-concluida]] |
 | OP-861 | `defeito` | aberta | — | T-200 (proposta 1 de outbox/propostas.md, confirmada por agente-3 em 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de]] |
+| OP-862 | `defeito` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-862-copia-de-t-200-ff8090b9-o-juiz-de-merito-barrado-de-cancelad]] |
+| OP-863 | `defeito` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-863-ciclo-tarefa-md-linha-22-diz-que-em-revisao-vai-direto-a-fal]] |
+| OP-864 | `registro` | aberta | — | T-200 (parecer de merito de agente-3, 2026-10-07) | 2026-10-07 | [[research/oportunidades/OP-864-o-criterio-de-morte-de-t-200-e-conjuntamente-insatisfazivel-]] |
 
 ## Aceitas
 

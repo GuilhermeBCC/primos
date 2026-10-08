@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-200
 ator: codex-ator-d
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-200
 criado_em: 2026-09-24T23:28:41-03:00
-atualizado_em: 2026-09-24T23:28:41-03:00
+atualizado_em: 2026-10-07T23:28:31-03:00
 ---
 
 # RC-T-200 — Reparo das portas deixa briefing e cancelamento terminal divergentes

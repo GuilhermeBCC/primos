@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-10-08
 "use strict";
 
 const crypto = require("node:crypto");
@@ -243,10 +243,23 @@ function validateRetractionLedger(registryRetractions, content, source = "RETRAC
 //
 // O QUE ISTO NAO FAZ: nao mexe em autoridade. O conteudo de entidade em fase `preparada`
 // continua vindo do legado. A norma NAO e `AGENTS.md` §2.4 (essa e "Todo numero cita sua
-// fonte", `AGENTS.md`:66): a regra esta em `AGENTS.md`:254, sob "## 4. Onde esta a norma", e a
+// fonte"): a regra esta em `AGENTS.md`, sob "## 4. Onde esta a norma" — a linha e MEDIDA por
+// `linhaNormaAutoridade` a cada projecao, nao escrita a mao (Z-096) —, e a
 // tabela por entidade e `research/migracao/propriedade.md`. `applyResearchOwnership` sobrepoe
 // so em `migrada`. Enumerar e dizer QUEM esta na lista; autoridade e dizer DE ONDE vem o
 // conteudo de quem esta nela. As duas se parecem e sao coisas diferentes.
+// Z-096 (2026-10-08): a projecao escrevia `AGENTS.md`:254 como literal, e cada linha acrescentada
+// acima da secao 4 tirava o endereco do lugar — segunda vez (a primeira foi 252 -> 254 em T-176).
+// Agora a linha e medida pelo TEXTO da norma; se o texto sumir, devolve null e a projecao cita a
+// secao sem numero em vez de publicar um endereco falso.
+const NORMA_AUTORIDADE = /continua autoritativo enquanto a entidade estiver em/;
+function linhaNormaAutoridade(projectRoot) {
+  const arquivo = path.join(projectRoot, "AGENTS.md");
+  if (!fs.existsSync(arquivo)) return null;
+  const indice = fs.readFileSync(arquivo, "utf8").split("\n").findIndex((linha) => NORMA_AUTORIDADE.test(linha));
+  return indice < 0 ? null : indice + 1;
+}
+
 function enumerarClaims(registry, projectRoot) {
   const dir = path.join(projectRoot, "research", "evidencias", "brain");
   const dossies = new Map();
@@ -363,6 +376,7 @@ function buildGraph(options = {}) {
       title: "Segundo Cerebro — projecao dos arquivos do projeto",
       author: "Guilherme Farias Lima",
       source_digest: projectionSourceDigest(projectRoot, manifest, fixedSources),
+      norma_autoridade_linha: linhaNormaAutoridade(projectRoot),
       stats: {
         objectives: parseObjectives(stateContent, claims).length,
         frontiers: frontiers.length,
@@ -462,7 +476,7 @@ function renderIndex(graph) {
     "> declarar parece completa.",
     "",
     "> **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua",
-    "> vindo do legado (`AGENTS.md`:254, sob \"## 4. Onde esta a norma\"; a tabela por entidade e",
+    `> vindo do legado (\`AGENTS.md\`${graph.meta.norma_autoridade_linha ? `:${graph.meta.norma_autoridade_linha}` : ""}, sob "## 4. Onde esta a norma"; a tabela por entidade e`,
     "> `research/migracao/propriedade.md`). O que esta secao mede e quem esta na lista, nao de onde",
     "> vem o texto de quem esta nela.",
     "",

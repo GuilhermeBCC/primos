@@ -26,7 +26,7 @@ autoria: Guilherme Farias Lima
 > declarar parece completa.
 
 > **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua
-> vindo do legado (`AGENTS.md`:254, sob "## 4. Onde esta a norma"; a tabela por entidade e
+> vindo do legado (`AGENTS.md`:278, sob "## 4. Onde esta a norma"; a tabela por entidade e
 > `research/migracao/propriedade.md`). O que esta secao mede e quem esta na lista, nao de onde
 > vem o texto de quem esta nela.
 

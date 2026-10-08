@@ -231,20 +231,25 @@ test("criterio de encerramento nao declara coincidencia enquanto qualquer camada
 });
 
 // `AGENTS.md` §2.4 e "Todo numero cita sua fonte"; a regra de que o legado segue autoritativo
-// enquanto a fase nao for `migrada` esta em `AGENTS.md`:254, sob "## 4. Onde esta a norma". A
+// enquanto a fase nao for `migrada` esta em `AGENTS.md`, sob "## 4. Onde esta a norma". A
 // projecao citou o endereco errado na superficie mais lida do projeto — o teste ancora o certo.
 test("a projecao cita a norma de autoridade no endereco que existe", () => {
   const agents = fs.readFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), "utf8").split("\n");
-  assert.match(agents[65], /^### 2\.4 Todo n[uú]mero cita sua fonte/, "§2.4 e sobre fonte de numero, nao sobre autoridade do legado");
-  // 2026-09-09 (T-176): 252 -> 254. O commit `08d73f8e` acrescentou 2 linhas a `AGENTS.md`
-  // 2.5 em 2026-09-08 e a ancora por NUMERO DE LINHA saiu do lugar — `npm test` estava
-  // vermelho por deriva, nao por regressao. Fica registrado porque e o defeito que a catraca
-  // de `research/ferramentas/catraca-normativa.js` evita: ancora por TEXTO reprova remocao e
-  // tolera adicao; ancora por linha faz o contrario.
-  assert.match(agents[253], /continua autoritativo enquanto a entidade estiver em/, "a norma de autoridade tem de estar em AGENTS.md:254");
+  // Historico da ancora: 252 -> 254 em 2026-09-09 (T-176), quando `08d73f8e` acrescentou 2
+  // linhas a 2.5; e de novo em 2026-10-08 (Z-096), quando a norma desceu de linha e
+  // `agents[253]` passou a ler a linha de `npm run legado:*`. Duas derivas, nenhuma regressao.
+  // A ancora agora e por TEXTO, como a catraca de `catraca-normativa.js` faz: reprova remocao
+  // e tolera adicao. O numero que a projecao publica e conferido contra a linha MEDIDA.
+  const linha24 = agents.findIndex((l) => /^### 2\.4 Todo n[uú]mero cita sua fonte/.test(l));
+  const secao4 = agents.findIndex((l) => /^## 4\. Onde est[aá] a norma/.test(l));
+  const secao5 = agents.findIndex((l, i) => i > secao4 && /^## /.test(l));
+  const norma = agents.findIndex((l) => /continua autoritativo enquanto a entidade estiver em/.test(l));
+  assert.ok(linha24 >= 0, "§2.4 (fonte de numero) tem de existir em AGENTS.md");
+  assert.ok(secao4 >= 0, "a secao 4 tem de existir em AGENTS.md");
+  assert.ok(norma > secao4 && (secao5 < 0 || norma < secao5), "a norma de autoridade tem de estar sob a secao 4, nao em §2.4");
   const index = renderIndex(buildGraph({ projectRoot: PROJECT_ROOT }));
   assert.doesNotMatch(index, /AGENTS\.md` §2\.4/, "a projecao nao pode enderecar a autoridade do legado em §2.4");
-  assert.match(index, /AGENTS\.md`:254/);
+  assert.match(index, new RegExp(`AGENTS\\.md\`:${norma + 1}\\b`), `a projecao tem de citar AGENTS.md:${norma + 1}`);
 });
 
 test("ledger de retratacoes divergente bloqueia a projecao", () => {

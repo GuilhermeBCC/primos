@@ -3,9 +3,10 @@ id: Z-096
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/testes/nucleo.test.js
 origem: T-204 (proposta do executor agente-5, confirmada por agente-6; reproduzido por agente-6 com 'node --test research/testes/nucleo.test.js': tests 24, pass 23, fail 1)
+ator_fechamento: agente-5
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---

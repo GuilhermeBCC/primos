@@ -11,14 +11,14 @@ atualizado_em: 2026-10-08
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-096 | `research/testes/nucleo.test.js` | npm test reprova research/testes/nucleo.test.js:236 ('a projecao cita a norma de autoridade no endereco que existe'): ancora por numero de linha AGENTS.md:254 recebe a linha de 'npm run legado:*' (deriva, nao regressao de codigo) |
+| — | — | *fila zerada* |
 
-## Fechadas: 95
+## Fechadas: 96
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -119,3 +119,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-093 | promovida | `OP-829` |
 | Z-094 | promovida | `OP-830` |
 | Z-095 | resolvida | — |
+| Z-096 | resolvida | — |

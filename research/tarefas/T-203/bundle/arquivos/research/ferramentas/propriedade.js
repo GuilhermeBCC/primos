@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-23
 "use strict";
 
 const crypto = require("node:crypto");
@@ -131,8 +131,14 @@ function validateOwnership(manifest, projectRoot, options = {}) {
     } else if (record.fase !== "legado") {
       issues.push(`${prefix}: destino obrigatorio para fase ${record.fase}`);
     }
-    if (Boolean(record.origem_legada) !== Boolean(record.hash_legado)) {
-      issues.push(`${prefix}: origem_legada e hash_legado devem ser declarados juntos`);
+    // T-186 (RES-T-136 secao 2.2): ate aqui so havia paridade — uma linha podia largar as
+    // duas colunas juntas, em qualquer fase, e a proveniencia deixava de ser conferida sem
+    // mudar norma nenhuma, so editando o ledger. Agora as duas sao obrigatorias em toda fase.
+    // Quem um dia quiser trocar a conferencia (corpo da linhagem, objeto do git) troca AQUI
+    // antes de largar a coluna, e nao depois.
+    const faltando = ["origem_legada", "hash_legado"].filter((campo) => !record[campo]);
+    if (faltando.length) {
+      issues.push(`${prefix}: ${faltando.join(" e ")} ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase ${record.fase})`);
     }
     if (record.origem_legada && record.hash_legado) {
       try {
@@ -166,3 +172,18 @@ module.exports = {
   sha256File,
   validateOwnership,
 };
+
+// T-186: bloco exigido pelo portao da outbox (`require.main`). Nao muda nada para quem importa
+// o modulo. Uso: node propriedade-corrigido.js <propriedade.md> <raiz do projeto>
+if (require.main === module) {
+  const [manifesto, raiz] = process.argv.slice(2);
+  if (!manifesto || !raiz) { console.error("uso: <propriedade.md> <raiz do projeto>"); process.exit(2); }
+  const warnings = [];
+  try {
+    const m = validateOwnership(parseOwnershipFile(manifesto), raiz, { warnings });
+    console.log(JSON.stringify({ ok: true, linhas: m.records.length, warnings }, null, 2));
+  } catch (error) {
+    console.log(JSON.stringify({ ok: false, issues: error.issues || [error.message], warnings }, null, 2));
+    process.exit(1);
+  }
+}

@@ -1,0 +1,107 @@
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[INVALID_PATH] arquivo de contexto invalido: research//notas/fantasma.md","unresolved":null,"origens":null}
+# {"versao":"antes","status":0,"stderr":"","unresolved":0,"origens":["AGENTS.md=repositorio"]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":0,"origens":["test/run.js=repositorio"]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":0,"origens":["artigos/research/nota.md=repositorio"]}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"antes","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+✔ antes: ataque ./research/notas/fantasma.md -> research/notas/fantasma.md (117.7509ms)
+✔ antes: ataque Research/notas/fantasma.md -> research/notas/fantasma.md (102.8058ms)
+✔ antes: ataque ./fontes-legadas/x.md -> fontes-legadas/x.md (97.118ms)
+✔ antes: ataque Fontes-Legadas/x.md -> fontes-legadas/x.md (145.5699ms)
+✔ antes: ataque .GIT/config -> .git/config (101.3129ms)
+✔ antes: ataque research/./notas/fantasma.md -> research/notas/fantasma.md (101.9197ms)
+✔ antes: ataque ./research/claims/C-1.md -> research/claims/C-1.md (107.0025ms)
+✔ antes: ataque Research/claims/C-1.md -> research/claims/C-1.md (105.1028ms)
+✔ antes: ataque RESEARCH/notas/fantasma.md -> research/notas/fantasma.md (132.5325ms)
+✔ antes: ataque ./.git/config -> .git/config (103.0287ms)
+✔ antes: ataque Node_Modules/x/index.js -> node_modules/x/index.js (101.5952ms)
+✔ antes: ataque research//notas/fantasma.md -> research/notas/fantasma.md (108.9263ms)
+✖ antes: controle AGENTS.md (183.4738ms)
+✖ antes: controle test/run.js (187.2435ms)
+✖ antes: controle artigos/research/nota.md (192.7038ms)
+✔ antes: custo ./AGENTS.md (arquivo AGENTS.md) (106.2935ms)
+✔ antes: custo agents.md (arquivo AGENTS.md) (117.0331ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 14
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2273.7916
+
+✖ failing tests:
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:79:3
+✖ antes: controle AGENTS.md (183.4738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:87:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:79:3
+✖ antes: controle test/run.js (187.2435ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:87:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:79:3
+✖ antes: controle artigos/research/nota.md (192.7038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:87:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

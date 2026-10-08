@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-25
+// atualizado_em: 2026-10-08
 "use strict";
 
 const crypto = require("node:crypto");
@@ -351,14 +351,42 @@ function entidadeLegada(projectRoot, requested) {
 // este caminho como `destino` ou `origem_legada`, ele deixa de ser "nascido aqui" e a porta
 // recusa. `.git/` e `node_modules/` ficam fora: um e o proprio mecanismo de recuperacao, o
 // outro e instalado, nao nascido aqui.
+//
+// OP-791 (T-203, segunda volta): a regra decide sobre o ARQUIVO, nao sobre a grafia do pedido.
+// A primeira volta comparava o texto cru (`requested.startsWith("research/")`), e RC-T-203
+// mediu que `./research/...`, `Research/...`, `./fontes-legadas/...`, `Fontes-Legadas/...` e
+// `.GIT/config` atravessavam: `validRelative` aceita componente `.`, e o sistema de arquivos
+// do Windows e insensivel a caixa. Tres camadas, cada uma suficiente para os seis pedidos de
+// OP-791, e as tres juntas porque cada uma cobre um buraco que as outras deixam:
+//
+//   1. o pedido tem de estar em forma canonica: `path.posix.normalize(pedido) === pedido`
+//      (recusa `./x`, `a/./b`, barra dupla);
+//   2. a primeira componente e as linhas do ledger se comparam SEM CAIXA — `Fontes-Legadas/`
+//      criado com essa caixa no disco e o mesmo lado legado para quem le no Windows;
+//   3. o caminho que vai ao disco e o resolvido: `realpathSync.native` do arquivo, relativo ao
+//      `realpathSync.native` da raiz, tem de ser IGUAL ao pedido, byte a byte. Isso recusa caixa
+//      divergente do disco (`agents.md` para `AGENTS.md`) e link/juncao que aponte para
+//      `research/`, raiz legada ou `.git/`, e repete as checagens 2 sobre o caminho real.
+//
+// Custo declarado: um pedido nao canonico de arquivo legitimamente nascido aqui (`./AGENTS.md`)
+// passa a ser recusado e derruba o build; a montagem escreve a grafia do disco.
 const RAIZES_NAO_CONGELAVEIS = [".git", "node_modules"];
+const minusculo = (valor) => String(valor).toLowerCase();
+const RAIZES_FORA_DA_PORTA = new Set(["research", ...RAIZES_LEGADAS, ...RAIZES_NAO_CONGELAVEIS].map(minusculo));
+function raizProibida(relativo) { return RAIZES_FORA_DA_PORTA.has(minusculo(relativo.split("/")[0])); }
 function nascidoNoRepositorio(projectRoot, requested, ownership) {
-  const [raiz] = requested.split("/");
-  if (requested.startsWith("research/") || RAIZES_LEGADAS.includes(raiz) || RAIZES_NAO_CONGELAVEIS.includes(raiz)) return null;
+  if (path.posix.normalize(requested) !== requested) return null;
+  if (raizProibida(requested)) return null;
   const registros = Array.isArray(ownership?.records) ? ownership.records : Array.isArray(ownership) ? ownership : [];
-  if (registros.some((record) => stripTicks(record.destino) === requested || stripTicks(record.origem_legada) === requested)) return null;
+  const noLedger = (relativo) => registros.some((record) => minusculo(stripTicks(record.destino)) === minusculo(relativo) || minusculo(stripTicks(record.origem_legada)) === minusculo(relativo));
+  if (noLedger(requested)) return null;
   const file = resolveWithin(projectRoot, requested, "fonte nascida no repositorio");
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return null;
+  let real;
+  try {
+    real = path.relative(fs.realpathSync.native(projectRoot), fs.realpathSync.native(file)).split(path.sep).join("/");
+  } catch { return null; }
+  if (real !== requested || raizProibida(real) || noLedger(real)) return null;
   return { origin: "repositorio", file };
 }
 

@@ -1,0 +1,42 @@
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":1,"stderr":"[INVALID_PATH] arquivo de contexto invalido: research//notas/fantasma.md","unresolved":null,"origens":null}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+✔ antes: ataque ./research/notas/fantasma.md -> research/notas/fantasma.md (189.7395ms)
+✔ antes: ataque Research/notas/fantasma.md -> research/notas/fantasma.md (147.1496ms)
+✔ antes: ataque ./fontes-legadas/x.md -> fontes-legadas/x.md (139.4179ms)
+✔ antes: ataque Fontes-Legadas/x.md -> fontes-legadas/x.md (128.7517ms)
+✔ antes: ataque .GIT/config -> .git/config (137.768ms)
+✔ antes: ataque research/./notas/fantasma.md -> research/notas/fantasma.md (171.3852ms)
+✔ antes: ataque ./research/claims/C-1.md -> research/claims/C-1.md (145.1228ms)
+✔ antes: ataque Research/claims/C-1.md -> research/claims/C-1.md (126.8299ms)
+✔ antes: ataque RESEARCH/notas/fantasma.md -> research/notas/fantasma.md (138.4824ms)
+✔ antes: ataque ./.git/config -> .git/config (126.3118ms)
+✔ antes: ataque Node_Modules/x/index.js -> node_modules/x/index.js (118.9782ms)
+✔ antes: ataque research//notas/fantasma.md -> research/notas/fantasma.md (136.4981ms)
+✔ antes: controle AGENTS.md (143.7121ms)
+✔ antes: controle test/run.js (142.6238ms)
+✔ antes: controle artigos/research/nota.md (141.4481ms)
+✔ antes: custo ./AGENTS.md (arquivo AGENTS.md) (140.3941ms)
+✔ antes: custo agents.md (arquivo AGENTS.md) (134.0583ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2540.822

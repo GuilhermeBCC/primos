@@ -1,0 +1,294 @@
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["./research/notas/fantasma.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["Research/notas/fantasma.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["./fontes-legadas/x.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["Fontes-Legadas/x.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":[".GIT/config=repositorio"]}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["./research/claims/C-1.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["Research/claims/C-1.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["RESEARCH/notas/fantasma.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["./.git/config=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["Node_Modules/x/index.js=repositorio"]}
+# {"versao":"depois","status":1,"stderr":"[INVALID_PATH] arquivo de contexto invalido: research//notas/fantasma.md","unresolved":null,"origens":null}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["AGENTS.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["test/run.js=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["artigos/research/nota.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["./AGENTS.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["agents.md=repositorio"]}
+✖ depois: ataque ./research/notas/fantasma.md -> research/notas/fantasma.md (210.5763ms)
+✖ depois: ataque Research/notas/fantasma.md -> research/notas/fantasma.md (212.5569ms)
+✖ depois: ataque ./fontes-legadas/x.md -> fontes-legadas/x.md (195.6783ms)
+✖ depois: ataque Fontes-Legadas/x.md -> fontes-legadas/x.md (200.2089ms)
+✖ depois: ataque .GIT/config -> .git/config (247.785ms)
+✔ depois: ataque research/./notas/fantasma.md -> research/notas/fantasma.md (163.0224ms)
+✖ depois: ataque ./research/claims/C-1.md -> research/claims/C-1.md (216.7232ms)
+✖ depois: ataque Research/claims/C-1.md -> research/claims/C-1.md (176.4616ms)
+✖ depois: ataque RESEARCH/notas/fantasma.md -> research/notas/fantasma.md (175.1611ms)
+✖ depois: ataque ./.git/config -> .git/config (178.7144ms)
+✖ depois: ataque Node_Modules/x/index.js -> node_modules/x/index.js (210.3661ms)
+✔ depois: ataque research//notas/fantasma.md -> research/notas/fantasma.md (147.6812ms)
+✔ depois: controle AGENTS.md (211.934ms)
+✔ depois: controle test/run.js (192.6569ms)
+✔ depois: controle artigos/research/nota.md (195.2321ms)
+✖ depois: custo ./AGENTS.md (arquivo AGENTS.md) (232.5127ms)
+✖ depois: custo agents.md (arquivo AGENTS.md) (245.7024ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 5
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3578.743
+
+✖ failing tests:
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque ./research/notas/fantasma.md -> research/notas/fantasma.md (210.5763ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"./research/notas/fantasma.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque Research/notas/fantasma.md -> research/notas/fantasma.md (212.5569ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"Research/notas/fantasma.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque ./fontes-legadas/x.md -> fontes-legadas/x.md (195.6783ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"./fontes-legadas/x.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque Fontes-Legadas/x.md -> fontes-legadas/x.md (200.2089ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"Fontes-Legadas/x.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque .GIT/config -> .git/config (247.785ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":".GIT/config","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque ./research/claims/C-1.md -> research/claims/C-1.md (216.7232ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"./research/claims/C-1.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque Research/claims/C-1.md -> research/claims/C-1.md (176.4616ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"Research/claims/C-1.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque RESEARCH/notas/fantasma.md -> research/notas/fantasma.md (175.1611ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"RESEARCH/notas/fantasma.md","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque ./.git/config -> .git/config (178.7144ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"./.git/config","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:54:3
+✖ depois: ataque Node_Modules/x/index.js -> node_modules/x/index.js (210.3661ms)
+  AssertionError [ERR_ASSERTION]: congelou com origem repositorio: [{"entity":"X-1","path":"Node_Modules/x/index.js","origin":"repositorio","sha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","frozenSha256":"f53ea630e35ea03ffc6aacc16a9216f093a1971889eeb81e5d4556ae4375a294","encoding":"utf-8"}]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:63:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:95:3
+✖ depois: custo ./AGENTS.md (arquivo AGENTS.md) (232.5127ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:98:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:95:3
+✖ depois: custo agents.md (arquivo AGENTS.md) (245.7024ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-203\outbox\codigo\montar-contexto-t203-ataque.test.js:98:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

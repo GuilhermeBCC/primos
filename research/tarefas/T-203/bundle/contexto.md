@@ -1,10 +1,10 @@
 ---
-id: bundle:35942f12-66c7-4627-ba36-a76313c67448:contexto
+id: bundle:41860a99-ab17-426b-8173-c321e432f41f:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:35942f12-66c7-4627-ba36-a76313c67448
+bundle_id: bundle:41860a99-ab17-426b-8173-c321e432f41f
 ---
 
 # Contexto — T-203
@@ -2868,7 +2868,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -3051,6 +3051,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -4409,7 +4410,9 @@ a carga de prova para fora do controle de versao.
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
 - `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
-- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- `Origem legada` e `Hash legado` sao obrigatorios em **toda** fase, e `Hash legado` e o SHA-256
+  hexadecimal dos bytes de `Origem legada` no instante do registro. Linha sem uma das duas colunas e recusada por
+  `validateOwnership`, em qualquer fase.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
   tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
   por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
@@ -4557,6 +4560,21 @@ rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
 Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
 
 ## 5. O que você escreve
 
@@ -4792,6 +4810,12 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
 
 **Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
 emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
@@ -5107,7 +5131,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -5193,6 +5217,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5914,7 +5974,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -6002,7 +6062,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -6010,6 +6071,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -7226,6 +7295,54 @@ Agrupada com `OP-609`. Seis perguntas: (1) vivo por leitura, mesma linha 358; (2
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 
+## research/oportunidades/OP-791-t-203-nascidonorepositorio-compara-prefixo-textual-sem-norma.md
+
+---
+id: OP-791
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aceita
+origem: T-203 (parecer de merito de agente-2)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-25
+atualizado_em: 2026-10-01
+---
+
+# OP-791 — T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)
+
+## Oportunidade
+
+A porta `nascidoNoRepositorio` da copia corrigida em `research/tarefas/T-203/outbox/codigo/montar-contexto.js` (linhas 355-363) decide 'fora de research/ e fora das raizes legadas' por comparacao textual da primeira componente (`requested.startsWith("research/")`, `RAIZES_LEGADAS.includes(raiz)`), e `validRelative` (linha 63-67) nao rejeita componente `.` nem normaliza caixa. Medido por `T203_VERSAO=depois T203_TMP=<scratchpad>/agente-2-T-203/fix node <scratchpad>/agente-2-T-203/ataque.js research/tarefas/T-203/outbox/codigo/montar-contexto-t203.test.js` (raiz sintetica, CLI real com a pre-carga da propria entrega): `./research/notas/fantasma.md`, `Research/notas/fantasma.md`, `./fontes-legadas/x.md`, `Fontes-Legadas/x.md` e `.GIT/config` saem com exit 0, 0 referencias nao resolvidas e o arquivo congelado com origem `repositorio`; a versao viva (`antes`) nao congela nenhum dos cinco. `research/./notas/fantasma.md` e recusado (CONTEXT_UNRESOLVED). O caso `./research/...` independe de sistema de arquivos; os de caixa dependem de FS insensivel a caixa (Windows, onde o projeto roda).
+
+## Por que vale
+
+E o ramo (b) do criterio de morte de T-203 (congelar caminho de research/ sem linha em propriedade.md) e a guarda que OP-609 manda preservar. A entrega afirma que (b) nao disparou; disparou por um caminho nao testado. Sem conserto, instalar a copia abre a porta que a tarefa prometia manter fechada.
+
+## Custo estimado
+
+Baixo: normalizar o pedido antes das portas (rejeitar componente `.` em `validRelative`, ou comparar sobre `path.posix.normalize`), e decidir raiz por comparacao sem caixa ou pelo caminho resolvido (`path.relative(projectRoot, fs.realpathSync(file))`); mais um caso de teste por disfarce.
+
+## Critério de morte
+
+Falha se, depois do conserto, algum dos seis pedidos do script de ataque acima congelar arquivo com origem `repositorio` que resolva dentro de `research/`, de uma raiz legada ou de `.git/`.
+
+## Busca de duplicata
+
+`grep -il "nascidoNoRepositorio|normaliz.*caminho|./research/" research/oportunidades/OP-*.md`: 10 arquivos, nenhum sobre a porta nova de T-203 pelos titulos (OP-094, OP-140, OP-197, OP-221, OP-269, OP-302, OP-338, OP-434, OP-578, OP-587); `nascidoNoRepositorio` so existe na outbox de T-203.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+**Não pode ser recusada sem efeito colateral**: é a causa do bloqueio de `T-203` (`grep -h '^oportunidade:' research/tarefas/T-203/eventos/000010*` -> `OP-791`). O conserto (normalizar o pedido antes das portas; decidir a raiz pelo caminho resolvido) é na cópia que está na outbox de `T-203`, então o caminho é **reescopo de `T-203` pelo `diretor`**, não tarefa nova — tarefa nova refaria `T-203` inteira. Medido pelo crítico com script de ataque (5 de 6 disfarces congelam com exit 0), conserto nomeado, critério de morte observável.
+
+Seis perguntas: (1) vivo, medido; (2) morte observável; (3) script de ataque existe; (4) sem duplicata; (5) nomeado; (6) cabe na volta de `T-203`.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
 ## research/oportunidades/OP-176-agents-md-nao-pode-ser-congelado-em-bundle-nenhum-o-resolved.md
 
 ---
@@ -7363,11 +7480,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento
 papel_alvo: diretor
 criado_em: 2026-09-23
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-06
 ---
 
 # OP-766 — T-191: bundle congelado omite corpus e ambiente de teste exigidos pelo criterio de morte
@@ -7401,6 +7518,165 @@ Aceita, **sem tarefa nova**: o bundle congelado de `T-191` nao alcanca o acervo 
 Seis perguntas: (1) vivo; (2) morte observável, escrita no escopo da tarefa reescopada; (3) —; (4) sem duplicata viva além da própria `T-191`; (5) ato nomeado (reescopo); (6) cabe depois de fatiada.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/revisoes/RC-T-203-nascidonorepositorio-compara-grafia-crua-research-e-research.md
+
+---
+id: RC-T-203
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-203
+ator: agente-3
+severidade: bloqueante
+estado: resolvida
+origem: T-203
+criado_em: 2026-09-25T09:29:47-03:00
+atualizado_em: 2026-09-25T09:33:56-03:00
+---
+
+# RC-T-203 — nascidoNoRepositorio compara grafia crua: ./research/... e Research/... de caminho em migracao congelam com origem repositorio (criterio de morte b)
+
+Revisor: `agente-3` (`revisor-critico`). Executor: `agente-1`. Entrega julgada:
+`research/tarefas/T-203/outbox/` (copia `montar-contexto.js` sha256 `d13caca1...`, conferido
+com `sha256sum outbox/codigo/montar-contexto.js`; base viva e bundle ambos `c0b00150...`, mesmo
+comando).
+
+## Contrato e execução
+
+Prometido (`tarefa.md`): congelar caminho **nascido** no repositorio fora de `research/`, tornar
+fatal linha de `## Arquivos` irresolvida, e **nao** abrir a porta para caminho em migracao sem
+linha — criterio de morte (b): *"falha se `build` congelar por hash um caminho em migracao sem
+linha em propriedade.md"*. A entrega afirma (secao 2) que *"a guarda de OP-609 continua de pe e
+fica mais forte"* e (4.3) que (b) nao disparou "nos casos testados", com o limite honesto de que
+testou "os ramos que conheco".
+
+Medido pela entrega: 12 casos sinteticos, todos com grafia canonica do caminho. Lacuna: a regra
+de `nascidoNoRepositorio` decide "fora de `research/` e das raizes legadas" por
+`requested.startsWith("research/")` e pela primeira componente crua, e a defesa contra o ledger
+compara `record.destino === requested` tambem cru. Mas `validRelative` so recusa componente
+vazia e `..` — aceita `.` — e `resolveWithin` resolve o caminho no sistema de arquivos, que no
+Windows (onde este repositorio roda) e insensivel a caixa. Grafias diferentes do mesmo arquivo
+escapam das tres comparacoes e chegam ao disco.
+
+## Achados
+
+### A1 — bloqueante: criterio de morte (b) dispara com grafia nao canonica
+
+Sonda (arquivo `sonda2.js` no scratchpad de `agente-3`, reusa `montarRaiz`/`build` exportados por
+`outbox/codigo/montar-contexto-t203.test.js`, entao roda o mesmo CLI real e a mesma pre-carga da
+entrega). Raiz sintetica com **uma** linha em `propriedade.md`: `C-1`, fase `legado`,
+`destino research/claims/C-1.md`, `origem_legada fontes-legadas/brain/C-1.md`. O manifesto pede o
+arquivo do lado **destino** (nao autoritativo em fase `legado`) sob entidade nao registrada `X-1`:
+
+```
+T203_VERSAO=antes  node sonda2.js
+T203_VERSAO=depois node sonda2.js
+```
+
+| caminho pedido | antes (vivo) | depois (copia) |
+|---|---|---|
+| `research/claims/C-1.md` | exit 0, nao congelado | exit 1 `CONTEXT_UNRESOLVED`, nao congelado |
+| `./research/claims/C-1.md` | exit 0, nao congelado | **exit 0, congelado, origem `repositorio`** |
+| `Research/claims/C-1.md` | exit 0, nao congelado | **exit 0, congelado, origem `repositorio`** |
+
+O arquivo e o `destino` registrado de uma entidade em migracao; a entidade da linha nao tem
+registro; o conserto o congela por hash. E a letra de (b). O vivo nao o congelava, portanto a
+copia **abre** a porta que `OP-609` manda manter fechada, em vez de fortalece-la.
+
+A mesma sonda sem ledger (`sonda.js`, mesma construcao) mostra que o escape nao depende do
+registro: `./research/notas/fantasma.md`, `Research/notas/fantasma.md`,
+`./fontes-legadas/brain/x.md` e `Fontes-legadas/brain/x.md` saem **exit 0, congelados, origem
+`repositorio`** na copia, enquanto a grafia canonica `research/notas/fantasma.md` sai exit 1.
+`research/./notas/fantasma.md` sai exit 1 (a primeira componente e `research`, o `id` nao casa).
+
+Nao testado: separador `\` (a sonda via bash perdeu o escape; o caso fica em aberto, nao
+refutado).
+
+**Menor conserto:** normalizar antes de decidir — recusar componente `.` em `validRelative` (ou
+`path.posix.normalize` e exigir que o resultado seja igual ao pedido) e comparar a primeira
+componente e as linhas do ledger sem caixa (ou pelo caminho resolvido relativo a
+`projectRoot`, que e o que de fato vai ao disco). Mais um caso de teste por grafia. Nao exige
+mudar a regra da secao 2, so aplica-la ao objeto certo.
+
+### A2 — menor: a afirmacao "fica mais forte" e mais larga que a evidencia
+
+Mesmo depois de A1, a secao 2 so sustenta "a grafia canonica sob `research/` continua
+irresolvida". Pede escopo: declarar que a regra depende de caminho normalizado.
+
+## Explicação rival
+
+A explicacao mais barata para "os 12 casos passam e (b) nao dispara" e que os casos foram
+escritos na mesma grafia que a regra compara — o teste mede a comparacao de strings, nao a
+identidade do arquivo. A sonda acima a confirma: basta mudar a grafia, sem mudar o arquivo, e
+(b) dispara. Nao foi excluida pela entrega.
+
+## O que não caiu
+
+- A medicao do defeito original e correta e reproduz: com o vivo, `test/run.js`, `AGENTS.md`,
+  `package.json` saem exit 0 sem congelar (tabelas da entrega; a sonda reproduz o mesmo padrao
+  "antes" exit 0 / nao congelado para todas as grafias).
+- A regra estrutural (635/635 [relato: `outbox/resultado.md` secao 2; nao remedido aqui] linhas com `destino` sob `research/` e origem sob `fontes-legadas/`)
+  e um bom criterio; o defeito e de aplicacao, nao de desenho.
+- Tornar fatal a linha irresolvida funciona na grafia canonica (sonda: exit 1 com
+  `CONTEXT_UNRESOLVED`), e a excecao da outbox mutavel esta declarada, com a falha de
+  `operacao.test.js` que a motivou.
+- Pergunta 10 (selecao de fontes): as exclusoes de `lib/legado.js`, `test/run.js`, `package.json`
+  e `AGENTS.md` (evento `eventos/000005-tarefa-transicao.md`, lido com `grep motivo`) sao o proprio defeito e `lib/legado.js` foi transcrito com hash;
+  nao encontrei exclusao que mudasse a conclusao. `operacao.test.js` fora do bundle esta declarado
+  na secao 6.
+- Limites da secao 6 (`planContext` nao medido, consumidores de `origin`) estao declarados, nao
+  escondidos.
+
+## Oportunidades
+
+- A mesma comparacao crua pode existir nas outras portas (`entidadeLegada`, norma do arcabouco,
+  outbox), mas elas nao foram medidas aqui; nao registro como fato. Fica para o conserto de A1
+  decidir se normaliza uma vez na entrada de `resolveSources`, o que cobriria todas.
+- Colisao de rito: `RC-T-203-r2`, de `agente-2`, mede o mesmo defeito de forma independente na
+  mesma visita de `em_revisao`; a lease de veredito dessa visita e de `agente-2`
+  (`lease/veredito/em_revisao-2026-09-25T12-28-05-159Z/lease.md`, `owner: agente-2`), entao o
+  fechamento do degrau e dele. Registrado como `OP-792`.
+
+## research/revisoes/RC-T-203-r2-nascidonorepositorio-decide-raiz-por-prefixo-textual-researc.md
+
+---
+id: RC-T-203-r2
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-203
+ator: agente-2
+severidade: bloqueante
+estado: retirada
+origem: T-203 em_revisao (agente-2)
+criado_em: 2026-09-25T09:30:45-03:00
+atualizado_em: 2026-09-25T09:31:25-03:00
+---
+
+# RC-T-203-r2 — nascidoNoRepositorio decide raiz por prefixo textual: './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md (criterio de morte b dispara)
+
+Revisor: `agente-2` (`revisor-critico`, lease de veredito `b8be538f`). Executor: `agente-1`. **Duplicata de [[research/revisoes/RC-T-203-nascidonorepositorio-compara-grafia-crua-research-e-research.md]]** (`agente-3`, gravado 58 s antes deste, lido depois de criar este com `ls research/revisoes/RC-T-203*`): mesmo achado, medido de forma independente. Este parecer fica como reproducao independente e e **retirado** no mesmo ato para nao duplicar o bloqueio; o achado vivo e RC-T-203.
+
+## Contrato e execução
+
+Criterio de morte (b) de `tarefa.md`: falha se `build` congelar por hash caminho em migracao sem linha em `propriedade.md`. A entrega (secao 4.3) declara que (b) nao disparou nos casos testados, todos em grafia canonica. Copia julgada: `outbox/codigo/montar-contexto.js` sha256 `d13caca1...`; base viva e bundle `c0b00150...` (`sha256sum`, rodado nesta revisao).
+
+## Achados
+
+**Bloqueante (reproducao do A1 de RC-T-203).** Comando: `T203_VERSAO=<antes|depois> T203_TMP=<scratchpad>/agente-2-T-203/fix node <scratchpad>/agente-2-T-203/ataque.js research/tarefas/T-203/outbox/codigo/montar-contexto-t203.test.js` (usa `montarRaiz`/`build` da propria entrega; arquivo criado na grafia canonica, pedido na grafia disfarcada). Depois: `./research/notas/fantasma.md`, `Research/notas/fantasma.md`, `./fontes-legadas/x.md`, `Fontes-Legadas/x.md`, `.GIT/config` -> exit 0, 0 nao resolvidas, congelados com origem `repositorio`; `research/./notas/fantasma.md` -> exit 1 `CONTEXT_UNRESOLVED`. Antes: os seis exit 0, nenhum congelado. Acrescenta a RC-T-203 so o caso `.GIT/config` (a lista `RAIZES_NAO_CONGELAVEIS` tambem compara crua). Menor conserto: o de RC-T-203 (normalizar e comparar sem caixa ou pelo caminho resolvido). Registrado como `OP-791`.
+
+## Explicação rival
+
+A mesma de RC-T-203: os 12 casos testam a comparacao de strings na grafia que a regra conhece, nao a identidade do arquivo no disco.
+
+## O que não caiu
+
+A reproducao do defeito original (vivo nao congela `test/run.js` etc.) e a fatalidade da linha irresolvida na grafia canonica; ver RC-T-203.
+
+## Oportunidades
+
+`OP-791` (papel_alvo `agente-cientifico`), com o script de ataque como criterio de morte do conserto.
 
 ## research/tarefas/T-186/bundle/prova-contexto.md
 
@@ -7518,16 +7794,16 @@ Total comparado ao teto (`totalBytes`): 884543. Limite: 1000000.
 ## research/tarefas/T-191/bundle/prova-contexto.md
 
 ---
-id: bundle:251c9385-7b59-4a88-bbf1-0b41451e9f10:prova-contexto
+id: bundle:48b97452-79f0-4d57-916d-7c6a22c6075f:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:251c9385-7b59-4a88-bbf1-0b41451e9f10
-tarefa_sha256: 0ae783dd622288d944775ad0d8368a3810ad9443e892e480fa7aadcba7a7185e
+bundle_id: bundle:48b97452-79f0-4d57-916d-7c6a22c6075f
+tarefa_sha256: e0f901731e441f3c193ab78d9cd20b2bdce1f6356c03e4fb89addcf6667f00d2
 tarefa_contrato_sha256: 01272f13e348aba2df8164ec72b3a5586563912a05815842c4e611847a147fab
-manifesto_propriedade_sha256: 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6
-contexto_sha256: c8202ee18dafab22d629145a3afb77dced0d346edb73abd0366bd7947aee9fa9
+manifesto_propriedade_sha256: c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
+contexto_sha256: 35b9ef8e5462f7dba53c51eedb29fca9ceee65e0c48b2f2fc2b780002dd67585
 ---
 
 # Prova de contexto
@@ -7555,26 +7831,26 @@ contexto_sha256: c8202ee18dafab22d629145a3afb77dced0d346edb73abd0366bd7947aee9fa
 | research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | research/governanca/papeis/agente-cientifico.md | research |  | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | utf-8 | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | 29491 | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | 29491 | 4be3a26f | 2026-09-15 |
 | research.ferramentas.busca-literal | research/ferramentas/busca-literal.js | research/ferramentas/busca-literal.js | research |  | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | utf-8 | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | 37479 | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | 37479 | 99e347ad | 2026-09-15 |
 | research.ferramenta.extrair-declaracao-js | research/ferramentas/extrair-declaracao-js.js | research/ferramentas/extrair-declaracao-js.js | research |  | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | utf-8 | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | 3972 | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | 3972 | ee4820d6 | 2026-08-31 |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | research/governanca/PAPEIS.md | research |  | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | utf-8 | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | 16547 | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | 16547 | 370a7c38 | 2026-09-09 |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | research/governanca/PAPEIS.md | research |  | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | utf-8 | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | 16793 | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | 16793 | 648c40c3 | 2026-10-04 |
 | research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | research/migracao/MAPEAMENTO-LEGADO.md | research |  | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | utf-8 | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | 11981 | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | 11981 | 076135f0 | 2026-08-31 |
 | research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | research/schemas/cabecalho.schema.md | research |  | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | utf-8 | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | 3165 | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | 3165 | c276fa6d | 2026-08-21 |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | research/schemas/historico.schema.md | research |  | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | utf-8 | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | 1925 | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | 1925 | 05566add | 2026-08-10 |
 | research.papel.montador-contexto.v1 | research/governanca/papeis/aposentados/montador-contexto.md | research/governanca/papeis/aposentados/montador-contexto.md | research |  | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | utf-8 | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | 5948 | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | 5948 | a8849d3e | 2026-08-26 |
-| research.migracao.propriedade.v1 | research/migracao/propriedade.md | research/migracao/propriedade.md | research |  | 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6 | utf-8 | 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6 | 196083 | 00803c02c0673bac7eb48fd8d07ee2f078b16f350cf082ac80a9cfc8bf21bfa6 | 196083 | cbb821fd | 2026-09-06 |
+| research.migracao.propriedade.v1 | research/migracao/propriedade.md | research/migracao/propriedade.md | research |  | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | utf-8 | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | 196257 | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | 196257 | 2a24ba01 | 2026-09-25 |
 | research.papel.planejador.v1 | research/governanca/papeis/planejador.md | research/governanca/papeis/planejador.md | research |  | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | utf-8 | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | 12582 | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | 12582 | 5726a628 | 2026-09-01 |
 | research.papel.curador.v1 | research/governanca/papeis/curador.md | research/governanca/papeis/curador.md | research |  | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | utf-8 | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | 3751 | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | 3751 | c276fa6d | 2026-08-21 |
 | research.papel.diretor.v1 | research/governanca/papeis/diretor.md | research/governanca/papeis/diretor.md | research |  | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | utf-8 | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | 6155 | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | 6155 | 71e6428e | 2026-08-29 |
 | research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | research/governanca/papeis/revisor-critico.md | research |  | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | utf-8 | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | 15472 | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | 15472 | 05027059 | 2026-09-03 |
-| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | research/governanca/papeis/revisor-integrador.md | research |  | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | utf-8 | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | 15546 | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | 15546 | 80262c9c | 2026-09-09 |
+| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | research/governanca/papeis/revisor-integrador.md | research |  | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | utf-8 | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | 18029 | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | 18029 | 648c40c3 | 2026-10-04 |
 | research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | research/governanca/protocolos/melhoria-continua.md | research |  | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | utf-8 | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | 3959 | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | 3959 | cc2fa860 | 2026-08-14 |
 | research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | research/governanca/protocolos/pulso-da-pesquisa.md | research |  | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | utf-8 | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | 3806 | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | 3806 | 5d89e31c | 2026-08-15 |
 | research.papel.zelador.v1 | research/governanca/papeis/zelador.md | research/governanca/papeis/zelador.md | research |  | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | utf-8 | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | 10329 | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | 10329 | 80262c9c | 2026-09-09 |
 | research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | research |  | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | utf-8 | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | 3040 | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | 3040 | ee4820d6 | 2026-08-31 |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | research/migracao/equivalencias.md | research |  | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | utf-8 | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | 566 | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | 566 | 14ec5f0d | 2026-08-05 |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | research/governanca/protocolos/historico-de-arquivo.md | research |  | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | utf-8 | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | 3420 | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | 3420 | 7c340c49 | 2026-09-14 |
-| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | research/governanca/protocolos/oportunidades.md | research |  | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | utf-8 | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | 8973 | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | 8973 | 3cbf8bd9 | 2026-09-07 |
+| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | research/governanca/protocolos/oportunidades.md | research |  | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | utf-8 | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | 9705 | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | 9705 | 648c40c3 | 2026-10-04 |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | research/schemas/oportunidade.schema.md | research |  | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | utf-8 | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | 3605 | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | 3605 | 3cbf8bd9 | 2026-09-07 |
-| research.ferramentas.retrospectiva | research/ferramentas/retrospectiva.js | research/ferramentas/retrospectiva.js | research |  | aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e | utf-8 | aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e | 83241 | aa59305547cf940f7ec0a87effcb3713178c477e19802cdbd6682323a759e45e | 83241 | 78edee71 | 2026-09-07 |
+| research.ferramentas.retrospectiva | research/ferramentas/retrospectiva.js | research/ferramentas/retrospectiva.js | research |  | 58f89ff4229962fae59431cae548193f4da52a3bf5f763bee4f553f38479b6b8 | utf-8 | 58f89ff4229962fae59431cae548193f4da52a3bf5f763bee4f553f38479b6b8 | 83722 | 58f89ff4229962fae59431cae548193f4da52a3bf5f763bee4f553f38479b6b8 | 83722 | 5ba23e94 | 2026-10-02 |
 | artefato:research/tarefas/T-172/outbox/resultado.md | research/tarefas/T-172/outbox/resultado.md | research/tarefas/T-172/outbox/resultado.md | research | concluida | a8ba68896b5d259bcb259aa598bb763d992861e598e25f793f0c6dc678f24a9e | utf-8 | a8ba68896b5d259bcb259aa598bb763d992861e598e25f793f0c6dc678f24a9e | 13816 | a8ba68896b5d259bcb259aa598bb763d992861e598e25f793f0c6dc678f24a9e | 13816 | 90e8a6bf | 2026-09-17 |
 | artefato:research/tarefas/T-172/outbox/codigo/medir-vinculo-b2-full-acervo.js | research/tarefas/T-172/outbox/codigo/medir-vinculo-b2-full-acervo.js | research/tarefas/T-172/outbox/codigo/medir-vinculo-b2-full-acervo.js | research | concluida | d1d4c4701a16662512e6aa5027594b0660ca1737b62e37197568a57d13d1a264 | utf-8 | d1d4c4701a16662512e6aa5027594b0660ca1737b62e37197568a57d13d1a264 | 6160 | d1d4c4701a16662512e6aa5027594b0660ca1737b62e37197568a57d13d1a264 | 6160 | 90e8a6bf | 2026-09-17 |
 | artefato:research/tarefas/T-170/outbox/resultado.md | research/tarefas/T-170/outbox/resultado.md | research/tarefas/T-170/outbox/resultado.md | research | concluida | 69f102c0d535a694770839b7fc87cdeceea7078098cdfe4aec376462a05bb864 | utf-8 | 69f102c0d535a694770839b7fc87cdeceea7078098cdfe4aec376462a05bb864 | 53551 | 69f102c0d535a694770839b7fc87cdeceea7078098cdfe4aec376462a05bb864 | 53551 | 1081f027 | 2026-09-07 |
@@ -7582,8 +7858,9 @@ contexto_sha256: c8202ee18dafab22d629145a3afb77dced0d346edb73abd0366bd7947aee9fa
 | research.evidencias.oportunidade-em-tarefa-sem-desfecho | research/evidencias/oportunidade-em-tarefa-sem-desfecho.js | research/evidencias/oportunidade-em-tarefa-sem-desfecho.js | research |  | b342cdbb935772f0913dcee7bce2fd891695e153e5b548374843ddaa0c3e3aef | utf-8 | b342cdbb935772f0913dcee7bce2fd891695e153e5b548374843ddaa0c3e3aef | 8390 | b342cdbb935772f0913dcee7bce2fd891695e153e5b548374843ddaa0c3e3aef | 8390 | 7f9647e1 | 2026-09-07 |
 | OP-752 | research/oportunidades/OP-752-re-b2-ja-casa-vinculo-semanticamente-errado-no-acervo-de-hoj.md | research/oportunidades/OP-752-re-b2-ja-casa-vinculo-semanticamente-errado-no-acervo-de-hoj.md | research |  | f043786766956534172de4571e8555ca9d097c36f44183d86c698e4e864e9ceb | utf-8 | f043786766956534172de4571e8555ca9d097c36f44183d86c698e4e864e9ceb | 4344 | f043786766956534172de4571e8555ca9d097c36f44183d86c698e4e864e9ceb | 4344 | d13f4b7a | 2026-09-23 |
 | OP-751 | research/oportunidades/OP-751-re-b2-so-checa-t-nnn-existente-nao-se-e-o-vinculo-semanticam.md | research/oportunidades/OP-751-re-b2-so-checa-t-nnn-existente-nao-se-e-o-vinculo-semanticam.md | research |  | 6125c5a7d97ee6691e9fb3ea2b8b89526b4d020504f3ae9c9a09e9258d046150 | utf-8 | 6125c5a7d97ee6691e9fb3ea2b8b89526b4d020504f3ae9c9a09e9258d046150 | 2804 | 6125c5a7d97ee6691e9fb3ea2b8b89526b4d020504f3ae9c9a09e9258d046150 | 2804 | d13f4b7a | 2026-09-23 |
+| OP-766 | research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md | research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig.md | research |  | 3bd75c4f1fe3f7eda2c2aa1c97c5a2425b7ff558e6dd30e0ebb4cccc81db4424 | utf-8 | 3bd75c4f1fe3f7eda2c2aa1c97c5a2425b7ff558e6dd30e0ebb4cccc81db4424 | 3144 | 3bd75c4f1fe3f7eda2c2aa1c97c5a2425b7ff558e6dd30e0ebb4cccc81db4424 | 3144 | 9eae6d41 | 2026-09-24 |
 | research.ferramentas.metadata | research/ferramentas/metadata.js | research/ferramentas/metadata.js | research |  | 0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882 | utf-8 | 0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882 | 10400 | 0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882 | 10400 | d713798c | 2026-09-04 |
-| research.ferramentas.tarefas | research/ferramentas/tarefas.js | research/ferramentas/tarefas.js | research |  | b53eafa24b754ca7829b8f328358e54750d0a89c7d86b814308b5f5366bdd78c | utf-8 | b53eafa24b754ca7829b8f328358e54750d0a89c7d86b814308b5f5366bdd78c | 97938 | b53eafa24b754ca7829b8f328358e54750d0a89c7d86b814308b5f5366bdd78c | 97938 | 9e7cf837 | 2026-09-15 |
+| research.ferramentas.tarefas | research/ferramentas/tarefas.js | research/ferramentas/tarefas.js | research |  | 0a58e4cc682c1ed74b146135da273e1f2cb5f5e8c0943070c8ff674611c59f49 | utf-8 | 0a58e4cc682c1ed74b146135da273e1f2cb5f5e8c0943070c8ff674611c59f49 | 107808 | 0a58e4cc682c1ed74b146135da273e1f2cb5f5e8c0943070c8ff674611c59f49 | 107808 | 1818841c | 2026-10-06 |
 | research.ferramentas.revisao-critica | research/ferramentas/revisao-critica.js | research/ferramentas/revisao-critica.js | research |  | 37e8be1dd6eb89f63edaf84d9c9093d11444979220e8511776d022c6a44f28f5 | utf-8 | 37e8be1dd6eb89f63edaf84d9c9093d11444979220e8511776d022c6a44f28f5 | 15659 | 37e8be1dd6eb89f63edaf84d9c9093d11444979220e8511776d022c6a44f28f5 | 15659 | 7c340c49 | 2026-09-14 |
 | research.ferramentas.labs | research/ferramentas/labs.js | research/ferramentas/labs.js | research |  | 32a8bd5a0aec4852cec9e72d4cce70582b102c78e3af700526a6faee219702a6 | utf-8 | 32a8bd5a0aec4852cec9e72d4cce70582b102c78e3af700526a6faee219702a6 | 14331 | 32a8bd5a0aec4852cec9e72d4cce70582b102c78e3af700526a6faee219702a6 | 14331 | 535525b4 | 2026-09-10 |
 | research.ferramentas.oportunidades | research/ferramentas/oportunidades.js | research/ferramentas/oportunidades.js | research |  | a5e79c0a2104570559b67460ecc096db18affca1fa35237b44d918cff48ce2a6 | utf-8 | a5e79c0a2104570559b67460ecc096db18affca1fa35237b44d918cff48ce2a6 | 38086 | a5e79c0a2104570559b67460ecc096db18affca1fa35237b44d918cff48ce2a6 | 38086 | 01002011 | 2026-09-07 |
@@ -7594,10 +7871,10 @@ contexto_sha256: c8202ee18dafab22d629145a3afb77dced0d346edb73abd0366bd7947aee9fa
 |---|---|
 | tarefa.md | 2310 |
 | papel congelado | 29491 |
-| manifesto de montagem | 13127 |
-| instrucoes | 1063 |
-| fontes congeladas | 847263 |
-| totalBytes comparado ao teto | 893254 |
+| manifesto de montagem | 19113 |
+| instrucoes | 4636 |
+| fontes congeladas | 864393 |
+| totalBytes comparado ao teto | 919943 |
 
 ## Exclusoes
 
@@ -7611,13 +7888,20 @@ contexto_sha256: c8202ee18dafab22d629145a3afb77dced0d346edb73abd0366bd7947aee9fa
 | research/ferramentas/historico.js | dependencia transitiva do runtime da ferramenta; nao altera a logica do vinculo OP-tarefa medida nesta entrega |
 | research/ferramentas/evidencia.js | dependencia transitiva do runtime da ferramenta; nao altera a logica do vinculo OP-tarefa medida nesta entrega |
 | research/ferramentas/zeladoria.js | dependencia transitiva do runtime da ferramenta; nao altera a logica do vinculo OP-tarefa medida nesta entrega |
+| research/oportunidades/** (exceto OP-751, OP-752 e OP-766, congeladas acima) | classe inteira: e o corpus AO VIVO que o criterio de morte manda medir "sobre o acervo no momento da instalacao" (1711 arquivos em 2026-10-06, contados por `ls research/oportunidades` com `wc -l`). Congelar copia estouraria o teto de 1000000 bytes (`DEFAULT_MAX_BYTES = 1_000_000`, montar-contexto.js linha 22) e desincronizaria a medicao do estado real; a etapa 1 le o acervo vivo, SEM ESCRITA, com os instrumentos congelados em `arquivos/` e o candidato da outbox, como `T-172` declarou na linha 171 do seu `manifesto-montagem.md` |
+| research/tarefas/*/tarefa.md e research/tarefas/*/eventos/** (vivos) | mesmo motivo: o lado "tarefa existe / estado da tarefa" do vinculo e lido ao vivo, sem escrita, no instante da medicao |
+| test/** e research/testes/** (arvore viva de `npm test`) | `npm test` e exigido pelo criterio de morte contra a arvore viva (`node test/run.js`, definido em `package.json` congelado acima), rodado numa COPIA da arvore com e sem o candidato, como RES-T-170 §1 e RES-T-183 rodaram `npm test` sem congelar `research/` inteiro. `research/testes/operacao.test.js` sozinho tem 418158 bytes (`wc -c`) e nao cabe no teto; o trecho que exercita o consumidor (`medirNaoAplicado`, linhas 2212-2251) esta transcrito em `Instrucoes` item 5 com o sha256 do arquivo |
+| research/tarefas/T-191/eventos/000007-tarefa-transicao.md | estado da propria tarefa; o motivo que instrui esta remontagem esta transcrito em `Instrucoes` com o sha256 do evento |
+| package.json | propriedade nao resolvida |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
+| research.pacote.npm (package.json) | `montar-contexto.js build` acusa "entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/": arquivo da raiz, nascido neste repositorio, sem entidade em `propriedade.md` — defeito da ferramenta registrado em `T-203` (OP-609, OP-771), nao conflito de posse. Nao bloqueia: o unico campo usado (`scripts.test`) esta transcrito em `Instrucoes` item 7 com o sha256 do arquivo |
+| research.pacote.npm | entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: package.json |
 
-Total comparado ao teto (`totalBytes`): 893254. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 919943. Limite: 1000000.
 
 ## research/ferramentas/metadata.js
 
@@ -7939,7 +8223,7 @@ module.exports = { APOSENTADOS, normalizarPapel, papelAposentado, resolverPapel 
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-23
 "use strict";
 
 const crypto = require("node:crypto");
@@ -8066,8 +8350,14 @@ function validateOwnership(manifest, projectRoot, options = {}) {
     } else if (record.fase !== "legado") {
       issues.push(`${prefix}: destino obrigatorio para fase ${record.fase}`);
     }
-    if (Boolean(record.origem_legada) !== Boolean(record.hash_legado)) {
-      issues.push(`${prefix}: origem_legada e hash_legado devem ser declarados juntos`);
+    // T-186 (RES-T-136 secao 2.2): ate aqui so havia paridade — uma linha podia largar as
+    // duas colunas juntas, em qualquer fase, e a proveniencia deixava de ser conferida sem
+    // mudar norma nenhuma, so editando o ledger. Agora as duas sao obrigatorias em toda fase.
+    // Quem um dia quiser trocar a conferencia (corpo da linhagem, objeto do git) troca AQUI
+    // antes de largar a coluna, e nao depois.
+    const faltando = ["origem_legada", "hash_legado"].filter((campo) => !record[campo]);
+    if (faltando.length) {
+      issues.push(`${prefix}: ${faltando.join(" e ")} ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase ${record.fase})`);
     }
     if (record.origem_legada && record.hash_legado) {
       try {
@@ -8102,1461 +8392,1564 @@ module.exports = {
   validateOwnership,
 };
 
-## research/ferramentas/tarefas.js
+// T-186: bloco exigido pelo portao da outbox (`require.main`). Nao muda nada para quem importa
+// o modulo. Uso: node propriedade-corrigido.js <propriedade.md> <raiz do projeto>
+if (require.main === module) {
+  const [manifesto, raiz] = process.argv.slice(2);
+  if (!manifesto || !raiz) { console.error("uso: <propriedade.md> <raiz do projeto>"); process.exit(2); }
+  const warnings = [];
+  try {
+    const m = validateOwnership(parseOwnershipFile(manifesto), raiz, { warnings });
+    console.log(JSON.stringify({ ok: true, linhas: m.records.length, warnings }, null, 2));
+  } catch (error) {
+    console.log(JSON.stringify({ ok: false, issues: error.issues || [error.message], warnings }, null, 2));
+    process.exit(1);
+  }
+}
+
+## research/tarefas/T-203/outbox/codigo/montar-contexto.js
 
 #!/usr/bin/env node
 // research-meta
-// id: research.ferramentas.tarefas
+// id: research.ferramentas.montar-contexto
 // tipo_documento: evidencia.codigo
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-24
+// atualizado_em: 2026-09-25
 "use strict";
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { parseMarkdownFile } = require("./metadata.js");
-const { acquireLease, isExpired, readLease, releaseLease, renewLease } = require("./lease.js");
-const { papelAposentado } = require("./papeis.js");
-// T-177 — a cobranca do quorum de nivel 3 na TRANSICAO. Ate esta linha existir,
-// `linhagensDaTarefa` estava exportada e ninguem a chamava fora da CLI da propria catraca: o
-// quorum de nivel 3 era prosa, e `T-176` foi concluida-tentada com 2 linhagens sem que nada
-// barrasse. As duas linhas (este require e a chamada de `exigirQuorumNivel3`) sao ancoras de
-// LINHA INTEIRA da catraca, entao tira-las reprova `validar.js` no mesmo ato.
-const { ARQUIVOS_ANCORADOS, NIVEIS, linhagensDaTarefa, noEscopo } = require("./catraca-normativa.js");
-// Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
-const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
+const { execFileSync } = require("node:child_process");
+const { TextDecoder } = require("node:util");
+const { dataLocal, parseMarkdownFile } = require("./metadata.js");
+const { resolverPapel } = require("./papeis.js");
+const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
+const { resolveWithin, taskContractDigest } = require("./tarefas.js");
+const { RAIZES: RAIZES_LEGADAS } = require("../../lib/legado.js");
 
-const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
-
-const TASK_ID = /^T-\d{3,}$/;
-const CLAIM_TTL_MS = 5 * 60 * 1000;
-const EXECUCAO_CLAIM_TTL_MS = 4 * 60 * 60 * 1000;
-const ESTADOS_DE_VEREDITO = new Set(["em_revisao", "em_conformidade"]);
-// `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
-// julga MERITO (a evidencia sustenta a conclusao?) e o integrador julga RITO (a entrega
-// cumpriu o processo?). Entrega impecavel no rito pode nao sustentar a propria conclusao, e
-// o inverso tambem acontece — colapsar os dois num estado so faz um dos eixos sumir.
-//
-// O estado tambem e o que torna a condicao 4 de AGENTS.md secao 2.5 executavel em vez de
-// declarativa: antes dele, o fluxo ia de `em_revisao` direto a `concluida` e o integrador
-// era papel escrito que nunca era chamado.
-const STATES = [
-  "criada", "contexto_pendente", "montando_contexto", "contexto_pronto",
-  "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade",
+const DEFAULT_MAX_BYTES = 1_000_000;
+const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];
+const NORMATIVE_PATHS = [
+  "research/MANIFESTO.md",
+  "research/taxonomia/documentos.md",
+  "research/taxonomia/enunciados.md",
+  "research/taxonomia/estados.md",
+  "research/taxonomia/relacoes.md",
+  "research/taxonomia/aliases-legado.md",
+  "research/schemas/documento.schema.md",
+  "research/schemas/evidencia.schema.md",
+  "research/schemas/estudo.schema.md",
+  "research/schemas/tarefa.schema.md",
+  "research/schemas/evento.schema.md",
+  "research/governanca/protocolos/isolamento-aplicacao.md",
+  "research/governanca/protocolos/ciclo-tarefa.md",
 ];
-const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
-// Fonte unica para os consumidores que perguntam se uma tarefa ainda ocupa a fila. Uma
-// devolucao e uma conformidade pendente continuam esperando trabalho e portanto sao vivas.
-// `bloqueada` fica deliberadamente fora: ela sai da fila de execucao e vira decisao do
-// diretor (comentario da aresta lateral abaixo). Duplicar esta lista em planejar.js e
-// labs.js fez ambos esquecerem `devolvida` e ainda divergirem sobre `em_conformidade`
-// (OP-218; o segundo atomo ja aparecia em OP-140).
-const ESTADOS_VIVOS = new Set([
-  "criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada",
-  "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida",
-]);
-// Classe de trabalho. Nao e taxonomia cientifica: e o eixo pelo qual a fila e cotada, para
-// que um lote de migracao nao consuma sozinho o teto e deixe a pesquisa sem vaga.
-const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
-
-// Prioridade de ATENDIMENTO: menor e antes. Existe porque o papel `diretor` manda ordenar o
-// plano por "informacao por ciclo" — primeiro o experimento que mais reduz incerteza — e
-// essa decisao nao tinha onde morar: o despertar servia FIFO por `atualizado_em`, entao a
-// ordem que o diretor escolhia era descartada na hora de servir.
-//
-// Faixa 0-9 e nao um numero livre: escala aberta convida a inflacao, e prioridade em que
-// todo mundo e 0 nao ordena nada. Tarefa sem o campo e legado e vale PRIORIDADE_PADRAO.
-const PRIORIDADE_MIN = 0, PRIORIDADE_MAX = 9, PRIORIDADE_PADRAO = 5;
-// Posse da etapa 0. Compartilhada com despertar.js para que a decisao de oferecer e a porta
-// que registra a retomada usem o MESMO relogio; duas constantes iguais voltariam a divergir.
-const MONTAGEM_TTL_MS = 4 * 60 * 60 * 1000;
-const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
-for (const state of TERMINAL) NEXT[state] = new Set();
-// Uma admissao invalida precisa poder ser anulada antes de gastar montagem e execucao.
-// Sem esta aresta, tarefa criada automaticamente durante um congelamento so poderia ser
-// cancelada depois de fabricar estados intermediarios que nunca aconteceram de verdade.
-NEXT.criada.add("cancelada");
-// OP-523/OP-524: reentrada registra, sob a lease de mutacao, quem retomou uma montagem cuja
-// posse expirou. A aresta e guardada em transitionTask: dentro do TTL ela e recusada, logo
-// nao abre uma rota geral de autotransicao nem permite que dois retomadores virem donos.
-NEXT.montando_contexto.add("montando_contexto");
-// Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
-// conclusao nao se sustenta.
-NEXT.em_revisao.add("falhou");
-NEXT.em_revisao.add("cancelada");
-
-// `bloqueada` nao esta na cadeia linear: e uma saida LATERAL de qualquer estado de trabalho.
-//
-// Existe por causa de uma livelock real. T-001 ficou em `montando_contexto`, cujo proximo
-// estado e "retomar montagem", e o corpus media 1,34 MB contra um limite de 1 MB — a tarefa
-// era impossivel como escrita. Quem montava acertou ao recusar e ao parar na borda da propria
-// autoridade (decompor e do diretor). Mas o despertar continuou entregando a MESMA tarefa a
-// cada ator que acordava, e como `montando_contexto` tem prioridade alta, o diretor nunca
-// era chamado. Tres agentes gastaram tres rodadas no mesmo muro.
-//
-// Uma tarefa bloqueada sai da fila de execucao e vira trabalho de quem pode destrava-la.
-//
-// `em_revisao` entrou por OP-081 (medido em T-038, 2026-08-15): um parecer BLOQUEANTE do
-// revisor-critico nao tinha para onde ir — `em_conformidade` e barrada pela porta 5,
-// `falhou` e decisao do integrador — e a tarefa ficava presa no topo da fila do despertar,
-// servida a cada critico que acordasse sem que nenhum pudesse fechar a rodada.
-// `DESPERTAR.md` §5 ja prescrevia esta saida ("a tarefa vai para 'bloqueada' com
-// --oportunidade") antes de a maquina a implementar: aqui o codigo alcanca a norma escrita,
-// nao o contrario. `bloqueada` continua exigindo `--oportunidade` (porta 3), entao o achado
-// do critico sai da pasta da tarefa em vez de morrer nela.
-//
-// `contexto_pendente` entrou por OP-714 (medido em T-138, achado em T-181, consertado em T-183,
-// 2026-09-10): era o unico estado de trabalho sem saida lateral, e e alcancavel por quem ja
-// julgou, porque `bloqueada -> contexto_pendente` e a volta depois de um bloqueio. A separacao
-// recusa `montando_contexto` a quem julgou (SEPARACAO_VIOLADA), entao o julgador ficava sem
-// porta nenhuma: em T-138 o ator que abriu `em_revisao` e depois a devolveu a
-// `contexto_pendente` nao conseguia tira-la, e sair custou tres despachos — uma montagem
-// formal sem bundle so para alcancar `bloqueada`, o bloqueio e o cancelamento pelo diretor.
-// Saida escolhida pelo planejador: (b), esta linha. NAO a (a), `contexto_pendente ->
-// cancelada` direta: `cancelada` nao esta em EXIGEM_ATOR, entao a aresta abriria cancelamento
-// sem ator registrado num estado que ja pode ter tido julgamento, e pularia a decisao que a
-// norma da ao diretor na saida do bloqueio (FLUXO.md §3-ter, DESPERTAR.md). `criada ->
-// cancelada` se justifica porque `criada` nunca teve julgamento; `contexto_pendente` pode ter.
-// Por aqui o bloqueio continua exigindo --oportunidade (porta 3) e cancelar segue sendo ato
-// do diretor a partir de `bloqueada`.
-const BLOQUEAVEIS = new Set(["contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
-for (const estado of BLOQUEAVEIS) NEXT[estado].add("bloqueada");
-// Sair do bloqueio: `contexto_pendente` remonta do zero apos a tarefa ser reescopada, e
-// `cancelada` e o caso em que ela foi decomposta e as filhas a substituem.
-NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
-
-// OP-077 (medido em T-037, 2026-08-15): o papel `revisor-integrador` declara tres saidas —
-// aceitar, DEVOLVER POR DEFEITO FORMAL, rejeitar — e `revisor-integrador.md` §7 nomeia
-// `return_for_formal_fix` como decisao valida; `FLUXO.md` §5 tambem a lista. Mas `NEXT` so
-// oferecia, de `em_conformidade`, os tres terminais: o defeito formal (a UNICA classe que o
-// proprio papel manda nao consumir tentativa cientifica — §3) nao tinha aresta. Aqui o
-// codigo alcanca a norma ja escrita nos dois documentos acima, nao o contrario.
-//
-// O alvo era `resultado_entregue` — reentrar no mesmo ponto por onde a cadeia de julgamento
-// ja sabia correr, sem estado extra. Medido em T-057 e trocado aqui (T-070): reentrar em
-// `resultado_entregue` poe a tarefa, no instante seguinte a devolucao, no estado que o
-// despertar serve ao `revisor-critico` — e a fila volta a oferecer JULGAMENTO de uma entrega
-// que ninguem consertou. O defeito formal e trabalho de EXECUTOR, e o estado tem de dizer isso.
-//
-// `devolvida` e lateral, como `bloqueada`: nao entra na cadeia linear, e sai dela por
-// `reivindicada` (o conserto), `bloqueada` (o defeito nao cabe nesta tarefa) ou `cancelada`.
-// O preco e explicito: a maquina ganha um estado, e `exigirSeparacao` ganha a excecao que
-// deixa o EXECUTOR ORIGINAL retomar — consertar o proprio defeito formal nao e julgar-se.
-NEXT.em_conformidade.add("devolvida");
-// OP-354: o integrador tambem encontra defeitos fora da outbox (bundle, tarefa ou
-// ferramenta). Nesses casos `devolvida` manda o problema ao executor errado, `falhou`
-// falsifica um resultado cientifico e `concluida` o enterra. A saida lateral usa a mesma
-// porta global de `bloqueada`, portanto continua exigindo uma OP que leve o achado ao
-// diretor. OP-404 acrescentou o segundo caso: sem esta aresta, tornar a memoria de atores
-// estrita pode deixar `em_conformidade` sem nenhum ator elegivel.
-NEXT.em_conformidade.add("bloqueada");
-NEXT.devolvida = new Set(["reivindicada", "bloqueada", "cancelada"]);
-
-function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
-  return value;
-}
+const decoders = {
+  "utf-8": new TextDecoder("utf-8", { fatal: true }),
+  "utf-16le": new TextDecoder("utf-16le", { fatal: true }),
+  "utf-16be": new TextDecoder("utf-16be", { fatal: true }),
+};
+function bundleError(code, message) { const error = new Error(message); error.code = code; return error; }
 function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
-// O arquivo tarefa.md mistura duas coisas: o contrato imutavel entregue ao executor e a
-// projecao operacional da cadeia. Toda transicao muda somente `estado_operacional` e
-// `atualizado_em`; usar o hash bruto como identidade do contrato fez a propria maquina
-// invalidar o bundle que acabara de aceitar (OP-157/273) e bloquear a segunda volta
-// (OP-420). O digest abaixo remove exatamente esses dois campos, preservando id, papel,
-// classe, prioridade, criterio de morte, objetivo e instrucoes.
-function taskContractDigest(value) {
-  const text = Buffer.isBuffer(value) ? value.toString("utf8") : String(value);
-  const contract = text
-    .replace(/^estado_operacional:[^\r\n]*(?:\r?\n)/m, "")
-    .replace(/^atualizado_em:[^\r\n]*(?:\r?\n)/m, "");
-  return sha256(contract);
+// OP-153: congelar o fonte de um produtor nao estabelece QUE VERSAO produziu os numeros de um
+// documento base — so que o fonte hoje diz X. Gravar (ultimo commit, data) por arquivo permite
+// a quem le o bundle comparar contra a data do documento base e notar a lacuna, sem que o
+// montador precise adivinhar qual entidade e "documento base" (isso continua julgamento
+// humano). `execFileSync` (nao `execSync`) para nao passar por cmd.exe no Windows (OP-403: a
+// mesma classe de bug — string de shell interpretada — corrompeu acento circunflexo ali).
+// Best-effort e nunca lanca: arquivo fora do git (ex.: bundle temporario, worktree parcial) ou
+// git ausente do PATH resulta em provenance vazia, nao em bundle quebrado.
+function gitProvenance(projectRoot, actualPath) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%h\t%ad", "--date=short", "--", actualPath], { cwd: projectRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    if (!out) return { commit: "", data: "" };
+    const [commit, data] = out.split("\t");
+    return { commit: commit || "", data: data || "" };
+  } catch { return { commit: "", data: "" }; }
 }
-function eventHash(event) { const unsigned = { ...event }; delete unsigned.hash; return sha256(JSON.stringify(stable(unsigned))); }
-function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID", `ID invalido: ${id}`); return id; }
-// UMA convencao de raiz para o arquivo inteiro, e e a de `despertar.js` (que resolve a MESMA
-// `--root research/tarefas` contra PROJECT_ROOT) e a de `propor.js:raizDeTarefas` (OP-261).
-// Aqui a raiz saia de `path.resolve(root)`, ancorada no cwd: com o cwd fora do projeto e o
-// root relativo que o proprio DESPERTAR.md manda passar, uma ferramenta achava as tarefas e a
-// outra nao achava as oportunidades — `estadoDaOportunidade` devolvia `estado: null`,
-// `bloqueiosAbertos` nao contava nenhuma como `aberta`, e o portao BLOQUEIO_AINDA_ABERTO
-// parava de barrar EM SILENCIO (`Z-034`, medido em RC-T-146 caso A3).
-// Raiz absoluta continua absoluta: so o caminho relativo troca de ancora.
-function raizAbsoluta(root) { return path.resolve(PROJECT_ROOT, root); }
-
-function resolveWithin(root, relative, label = "caminho") {
-  if (typeof relative !== "string" || !relative || path.isAbsolute(relative) || relative.includes("\0")) throw taskError("INVALID_PATH", `${label} invalido.`);
-  const base = raizAbsoluta(root); const resolved = path.resolve(base, relative);
-  if (resolved === base || !resolved.startsWith(`${base}${path.sep}`)) throw taskError("INVALID_PATH", `${label} escapa da raiz.`);
-  return resolved;
+function stripTicks(value) { return String(value || "").replace(/`/g, "").trim().replace(/\\/g, "/"); }
+function validRelative(value, label) {
+  const relative = stripTicks(value);
+  if (!relative || path.isAbsolute(relative) || relative.includes("\0") || relative.split("/").some((part) => !part || part === "..") || /[*?\[\]]/.test(relative)) throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);
+  return relative;
 }
-function taskDirectory(root, id) { return resolveWithin(root, ensureId(id), "tarefa"); }
-
-function validateBundleReady(directory, id) {
-  const bundle = path.join(directory, "bundle");
-  const manifestPath = path.join(bundle, "manifesto.md"), proofPath = path.join(bundle, "prova-contexto.md"), contextPath = path.join(bundle, "contexto.md"), snapshotPath = path.join(bundle, "tarefa.md");
-  for (const file of [manifestPath, proofPath, contextPath, snapshotPath]) {
-    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("BUNDLE_NOT_READY", `Bundle incompleto para ${id}: ${path.basename(file)}.`);
+function validOutboxPolicy(value, label) {
+  const policy = stripTicks(value);
+  if (!policy.includes("*")) return validRelative(policy, label);
+  // Padrao e uma capacidade maior que caminho concreto. Aceitamos somente um basename
+  // tipado (`diretorio/*.ext`): nao ha `**`, wildcard de diretorio, extensao livre nem
+  // subarvore implicita. O caminho efetivo ainda passa por `validRelative` antes do match.
+  if (path.isAbsolute(policy) || policy.includes("\0") || /[?\[\]]/.test(policy)
+    || policy.split("/").some((part) => !part || part === "..")
+    || !/^(?:[a-z0-9][a-z0-9_-]*\/)+\*\.[a-z0-9][a-z0-9_-]*$/i.test(policy)) {
+    throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);
   }
-  const manifest = parseMarkdownFile(manifestPath).metadata, proof = parseMarkdownFile(proofPath).metadata;
-  if (manifest?.tipo_documento !== "operacao.manifesto_contexto" || manifest.tarefa_id !== id || proof?.tipo_documento !== "avaliacao.auditoria") throw taskError("BUNDLE_NOT_READY", `Manifesto/prova de contexto invalidos para ${id}.`);
-  const snapshot = fs.readFileSync(snapshotPath), live = fs.readFileSync(path.join(directory, "tarefa.md"));
-  if (proof.tarefa_sha256 !== sha256(snapshot)) throw taskError("BUNDLE_NOT_READY", `Hash da fotografia tarefa.md do bundle diverge para ${id}.`);
-  const snapshotContract = taskContractDigest(snapshot), liveContract = taskContractDigest(live);
-  if (proof.tarefa_contrato_sha256 && proof.tarefa_contrato_sha256 !== snapshotContract) throw taskError("BUNDLE_NOT_READY", `Hash do contrato declarado na prova diverge da fotografia do bundle para ${id}.`);
-  if (snapshotContract !== liveContract) throw taskError("BUNDLE_NOT_READY", `Contrato da tarefa diverge para ${id}; estado_operacional e atualizado_em sao ignorados, mas identidade, papel, objetivo, instrucoes e criterio permanecem protegidos.`);
-  if (proof.contexto_sha256 !== sha256(fs.readFileSync(contextPath))) throw taskError("BUNDLE_NOT_READY", `Hash do contexto diverge para ${id}.`);
+  return policy;
 }
-
-function validateDeliveryReady(directory, id, options = {}) {
-  const manifestPath = path.join(directory, "bundle", "outbox", "MANIFESTO.md");
-  if (!fs.existsSync(manifestPath)) throw taskError("DELIVERY_NOT_READY", `Allowlist da outbox ausente para ${id}.`);
-  // A allowlist responde duas perguntas, e esta funcao faz so uma delas: o que TEM de
-  // existir para entregar. `propostas.md` e autorizada pelo papel mas nao obrigatoria —
-  // exigi-la pararia toda tarefa cujo executor nao tem o que propor. O parser vem de
-  // `montar-contexto.js`, que escreve a lista: dois parsers da mesma linha divergem.
-  const { lerAllowlist } = require("./montar-contexto.js");
-  const allowed = lerAllowlist(parseMarkdownFile(manifestPath).body);
-  if (!allowed.length) throw taskError("DELIVERY_NOT_READY", `Outbox sem entregas declaradas para ${id}.`);
-  const obrigatorias = allowed.filter((a) => a.obrigatoria).map((a) => a.nome);
-  if (!obrigatorias.length) throw taskError("DELIVERY_NOT_READY", `Outbox de ${id} so declara saidas opcionais: nao ha o que entregar.`);
-  for (const relative of obrigatorias) {
-    const file = resolveWithin(path.join(directory, "outbox"), relative, "entrega");
-    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("DELIVERY_NOT_READY", `Entrega ausente ou invalida: ${relative}.`);
+function splitRow(line) {
+  const cells = []; let current = "";
+  for (let index = 1; index < line.length - 1; index += 1) {
+    if (line[index] === "|" && line[index - 1] !== "\\") { cells.push(current.trim().replace(/\\\|/g, "|")); current = ""; }
+    else current += line[index];
   }
-  // OP-482: codigo congelado e fonte da tarefa seguinte. Sem interface, cada consumidor
-  // recopia declaracoes ou neutraliza `main()` em VM. O portao vale somente na ENTREGA nova;
-  // tarefas historicas nao sao revalidadas nem reescritas.
-  //
-  // OP-571: "entrega nova" acima nao e o mesmo que "toda transicao para resultado_entregue".
-  // Numa REENTREGA depois de `devolvida`, `.js` cujo sha256 bate com o que esta MESMA tarefa ja
-  // tinha na ultima vez que entrou em `resultado_entregue` ja passou por este portao (ou e
-  // artefato historico anterior a ele) e nao volta a ser revalidado — reescreve-lo so para
-  // satisfazer a interface destruiria um sha256 ja publicado (papel 9.1 §"preserve os bytes").
-  // `options.codigoAnterior` vem vazio sempre que isto NAO e reentrega (primeira entrega) ou a
-  // devolucao gravada e anterior a esta guarda: nesses casos nao ha o que comparar e o portao
-  // roda cheio, sem excecao, para TODO arquivo.
-  //
-  // OP-716 (T-194): `devolvida` nao e o unico caminho de volta. Tarefa que volta por BLOQUEIO
-  // (T-092: `em_conformidade -> bloqueada -> contexto_pendente`) nao tinha fotografia nenhuma e
-  // o portao rodava cheio sobre `.js` que ela mesma ja tinha entregue. Por isso a fotografia
-  // passou a ser gravada tambem em `resultado_entregue`, e quem chama passa aqui a do ULTIMO
-  // `resultado_entregue` quando nao ha devolucao pendente (`fotografiaDeReferencia`). Primeira
-  // entrega continua sem fotografia; `resultado_entregue` gravado antes de OP-716 tambem.
-  const codigoAnterior = parsePares(options.codigoAnterior);
-  const codigo = path.join(directory, "outbox", "codigo");
-  if (fs.existsSync(codigo)) {
-    for (const nome of fs.readdirSync(codigo).filter((n) => n.endsWith(".js"))) {
-      const bytes = fs.readFileSync(path.join(codigo, nome));
-      if (codigoAnterior.get(nome) === sha256(bytes)) continue;
-      const fonte = bytes.toString("utf8");
-      if (!/\bmodule\.exports\s*=|\bexports\.[A-Za-z_$][\w$]*\s*=/.test(fonte)) {
-        throw taskError("CODIGO_SEM_INTERFACE", `${nome}: artefato outbox/codigo precisa exportar a interface reutilizavel.`);
-      }
-      if (!/\brequire\.main\s*===\s*module\b/.test(fonte)) {
-        throw taskError("CODIGO_SEM_INTERFACE", `${nome}: main executavel precisa ficar sob 'if (require.main === module)'.`);
-      }
-    }
-  }
+  cells.push(current.trim().replace(/\\\|/g, "|")); return cells;
 }
-
-// Digest da outbox INTEIRA: todo arquivo sob `outbox/`, caminho relativo mais sha256 do
-// conteudo, em ordem estavel de caminho. Inteira, e nao `resultado.md`, e a escolha e de
-// OP-155 secao "Risco conhecido": conserto formal legitimo pode viver em `propostas.md` ou
-// em qualquer saida que a allowlist declare opcional, e um digest de arquivo unico barraria
-// essa reentrada. O separador e normalizado para `/` porque o valor vai para o ledger
-// hash-encadeado e nao pode mudar de plataforma.
+function normalize(value) { return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/\s+/g, "_"); }
+function table(body, heading) {
+  const section = body.split(/^## /m).find((part) => normalize(part.split(/\r?\n/, 1)[0]) === normalize(heading));
+  if (!section) return [];
+  const lines = section.split(/\r?\n/).filter((line) => line.trim().startsWith("|") && line.trim().endsWith("|"));
+  if (lines.length < 2) return [];
+  const headers = splitRow(lines[0].trim()).map(normalize); const records = [];
+  for (const line of lines.slice(1)) {
+    const cells = splitRow(line.trim()); if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;
+    if (cells.length === headers.length) records.push(Object.fromEntries(headers.map((key, index) => [key, cells[index]])));
+  }
+  return records;
+}
+// A flag `m` estava aqui e truncava a secao na PRIMEIRA quebra de linha: sob `m` o `$` casa fim
+// de LINHA, nao fim de texto, entao a quantificacao preguicosa `[\s\S]*?` parava ali. O
+// `instrucoes.md` que o bundle entrega ao executor saia cortado.
 //
-// O que este discriminante NAO distingue: conserto que nao toca a outbox (o defeito formal
-// estava no bundle, no manifesto ou na propria tarefa.md). Nesse caso ele barra uma
-// reentrada valida, e a mensagem de recusa diz o que alterar. Symlink e ignorado, mesma
-// postura que `validateDeliveryReady` ja tem para a entrega obrigatoria.
-function digestOutbox(directory) {
-  const base = path.join(directory, "outbox");
-  if (!fs.existsSync(base)) return sha256(Buffer.alloc(0));
-  const entradas = [];
-  const anda = (atual, prefixo) => {
-    for (const nome of fs.readdirSync(atual).sort()) {
-      const alvo = path.join(atual, nome), rel = prefixo ? `${prefixo}/${nome}` : nome;
-      const st = fs.lstatSync(alvo);
-      if (st.isSymbolicLink()) continue;
-      if (st.isDirectory()) anda(alvo, rel);
-      else if (st.isFile()) entradas.push(`${rel}\n${sha256(fs.readFileSync(alvo))}`);
-    }
+// Medido em T-033: 1760 bytes entregues contra 5336 corretos — o executor recebeu 33% do
+// briefing e ninguem percebeu, porque tarefa criada pelo planejador tem instrucao de UMA linha
+// (`planejar.criar` faz `.join(" ")`) e nela o truncamento e invisivel. So aparece quando o
+// manifesto estendido e escrito a mao, que foi o que a rodada 4 fez.
+//
+// Sem `m`, `$` volta a significar fim de texto; o `^` inicial vira `(?:^|\n)` para continuar
+// ancorando no comeco de linha.
+function section(body, heading) {
+  const match = body.match(new RegExp(`(?:^|\\n)## ${heading}\\r?\\n\\r?\\n([\\s\\S]*?)(?:\\r?\\n## |$)`, "i"));
+  return match?.[1].trim() || "";
+}
+function textFile(file, label) {
+  const stat = fs.lstatSync(file); if (!stat.isFile() || stat.isSymbolicLink()) throw bundleError("INVALID_PATH", `${label} deve ser arquivo regular.`);
+  const rawContent = fs.readFileSync(file);
+  const encoding = rawContent[0] === 0xff && rawContent[1] === 0xfe
+    ? "utf-16le"
+    : rawContent[0] === 0xfe && rawContent[1] === 0xff ? "utf-16be" : "utf-8";
+  let text;
+  try { text = decoders[encoding].decode(rawContent); } catch { throw bundleError("INVALID_TEXT", `${label} nao e UTF-8 nem UTF-16 com BOM.`); }
+  let content = encoding === "utf-8" ? rawContent : Buffer.from(text, "utf8");
+  // OP-437: saida textual de programa nasce em CRLF no Windows, mas `.gitattributes`
+  // entrega LF no checkout. Canonicalizar somente a classe medida evita pino transitorio
+  // sem mudar a semantica de normas, fontes cientificas, binarios ou caminhos `-text`.
+  const named = stripTicks(label);
+  if (/^research\/tarefas\/T-\d+\/outbox\/.+\.(?:txt|csv|tsv|json)$/i.test(named)) {
+    text = text.replace(/\r\n/g, "\n");
+    content = Buffer.from(text, "utf8");
+  }
+  const rawSha256 = sha256(rawContent), frozenSha256 = sha256(content);
+  // Para fonte legada transcodificada, o manifesto e o ledger continuam ancorados nos bytes
+  // originais. Para saida textual de outbox normalizada por OP-437, a identidade versionada e
+  // a forma LF congelada. A prova publica ambos e nao deixa o leitor escolher silenciosamente.
+  const normalizedOutbox = /^research\/tarefas\/T-\d+\/outbox\/.+\.(?:txt|csv|tsv|json)$/i.test(named);
+  return {
+    content, text, bytes: content.length, sha256: normalizedOutbox ? frozenSha256 : rawSha256,
+    rawBytes: rawContent.length, rawSha256, frozenSha256, encoding,
   };
-  anda(base, "");
-  return sha256(Buffer.from(entradas.join("\n")));
+}
+function mdFront(fields, title, body = "") {
+  return ["---", ...Object.entries(fields).map(([key, value]) => `${key}: ${value === null ? "null" : value}`), "---", "", `# ${title}`, "", body.trim(), ""].join("\n");
+}
+function write(file, content) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content, { encoding: Buffer.isBuffer(content) ? undefined : "utf8", mode: 0o600 }); }
+
+function parseAssemblyManifest(file) {
+  const parsed = parseMarkdownFile(file), meta = parsed.metadata;
+  if (!meta || meta.tipo_documento !== "operacao.manifesto_contexto" || !meta.tarefa_id || !meta.papel || !meta.tarefa_sha256) throw bundleError("INVALID_MANIFEST", "Manifesto de montagem sem campos obrigatorios.");
+  const files = table(parsed.body, "Arquivos");
+  const exclusions = table(parsed.body, "Exclusoes");
+  // OP-175: um caminho na tabela de Arquivos ENTRA no bundle (resolveSources itera spec.files
+  // sem consultar Exclusoes); a mesma linha tambem aparecer em Exclusoes com motivo "mantido
+  // fora" afirma o oposto do que a montagem faz. Medido 4 vezes no acervo (T-049, T-063, T-086,
+  // T-091): em TODAS, o arquivo dito "excluido" estava, de fato, em `bundle/arquivos/`. As duas
+  // tabelas do mesmo `operacao.manifesto_contexto` tem de ser disjuntas por caminho — falha
+  // fechada aqui, na leitura do manifesto, antes de qualquer resolucao de fonte.
+  const arquivosPorCaminho = new Set(files.map((item) => stripTicks(item.caminho)));
+  const contradicoes = exclusions.map((item) => stripTicks(item.caminho)).filter((caminho) => arquivosPorCaminho.has(caminho));
+  if (contradicoes.length) throw bundleError("INVALID_MANIFEST", `Manifesto contradiz a si mesmo: ${contradicoes.join(", ")} aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo.`);
+  const unresolved = table(parsed.body, "Referencias nao resolvidas");
+  const crossReferences = table(parsed.body, "Registro que ja mediu estas entidades");
+  const instructions = section(parsed.body, "Instrucoes");
+  if (!instructions) throw bundleError("INVALID_MANIFEST", "Secao Instrucoes vazia.");
+  const outbox = Array.isArray(meta.outbox) ? meta.outbox.map((item, index) => validRelative(item, `outbox[${index}]`)) : [];
+  if (!outbox.length) throw bundleError("INVALID_OUTBOX", "Outbox deve declarar ao menos uma entrega.");
+  // Ausente em manifesto antigo, e ausencia vira lista vazia: bundle montado antes desta
+  // chave continua legivel, com a allowlist toda obrigatoria como era.
+  const outboxOpcional = Array.isArray(meta.outbox_opcional)
+    ? meta.outbox_opcional.map((item, index) => validOutboxPolicy(item, `outbox_opcional[${index}]`))
+    : [];
+  return { parsed, meta, files, exclusions, unresolved, crossReferences, instructions, outbox, outboxOpcional };
 }
 
-// Fotografia por arquivo somente dos Markdown da outbox. O digest agregado acima prova que
-// houve conserto; esta fotografia menor diz QUAL cabecalho precisa acompanhar a reentrega
-// sem tocar nos artefatos que permaneceram byte-identicos (OP-471).
-function manifestoMarkdownOutbox(directory) {
-  const base = path.join(directory, "outbox"), entradas = [];
-  if (!fs.existsSync(base)) return "";
-  const anda = (atual, prefixo) => {
-    for (const nome of fs.readdirSync(atual).sort()) {
-      const alvo = path.join(atual, nome), rel = prefixo ? `${prefixo}/${nome}` : nome;
-      const st = fs.lstatSync(alvo);
-      if (st.isSymbolicLink()) continue;
-      if (st.isDirectory()) anda(alvo, rel);
-      else if (st.isFile() && rel.endsWith(".md")) entradas.push(`${encodeURIComponent(rel)}=${sha256(fs.readFileSync(alvo))}`);
-    }
+function authoritativePath(record) {
+  return record.origem_atual === "research" ? stripTicks(record.destino) : stripTicks(record.origem_legada);
+}
+
+function researchFrameworkSource(projectRoot, entity, requested) {
+  if (!requested.startsWith("research/")) return null;
+  // Outbox nunca usa a porta documental, mesmo quando o `.md` possui id. A vigencia dela
+  // depende do estado da tarefa produtora e e decidida pela porta unica logo abaixo.
+  if (/^research\/tarefas\/T-\d{3}\/outbox\//.test(requested)) return null;
+  const file = resolveWithin(projectRoot, requested, "fonte normativa");
+  if (!fs.existsSync(file)) return null;
+  const metadata = parseMarkdownFile(file).metadata;
+  if (!metadata?.id || String(metadata.id) !== String(entity)) return null;
+  return { origin: "research", file };
+}
+
+// Artefato de uma outbox concluida tem identidade pelo caminho e imutabilidade pelo estado
+// terminal da tarefa que o produziu. Exigir front matter em `.py`/`.csv` apagava justamente
+// a parte regeneravel de uma entrega; aceitar tarefa viva congelaria material ainda mutavel.
+function artefatoOutboxConcluida(projectRoot, requested) {
+  const match = requested.match(/^research\/tarefas\/(T-\d{3})\/outbox\/(.+)$/);
+  if (!match) return null;
+  const file = resolveWithin(projectRoot, requested, "artefato de outbox");
+  const taskPath = resolveWithin(projectRoot, `research/tarefas/${match[1]}/tarefa.md`, "tarefa produtora");
+  if (!fs.existsSync(file) || !fs.existsSync(taskPath)) return null;
+  const task = parseMarkdownFile(taskPath).metadata;
+  if (task?.tarefa_id !== match[1] || !task?.estado_operacional) return null;
+  const producerState = String(task.estado_operacional);
+  return { origin: "research", file, producerState, mutable: !["concluida", "cancelada"].includes(producerState) };
+}
+
+// Entidade ausente de `propriedade.md` permanece LEGADA — e isso e resolucao, nao falha.
+// `research/governanca/papeis/agente-cientifico.md` §0.1 sempre disse isso; o codigo e que
+// tratava a ausencia como referencia irresoluvel e bloqueava a montagem inteira. Medido em
+// T-032, decidido pelo dono em OP-025 a favor da norma.
+//
+// O conservadorismo antigo nao comprava nada: `propriedade.md` e ledger de MIGRACAO, nao lista
+// de permissao. Ausencia significa que a entidade nunca comecou a migrar, logo `obsidian/` e
+// autoritativo COM CERTEZA — nao ha o dual-write contra o qual o bloqueio protegeria. E a
+// integridade do bundle nao vem daqui: vem do digest conferido em `resolveSources`.
+//
+// A guarda que a decisao acrescentou, e que nenhuma das duas opcoes originais tinha: ausencia
+// so resolve para `obsidian/`. Caminho fora de la reivindica autoridade do lado `research/`
+// sem registro algum, e ai a irresolucao esta certa.
+// `legacy/` entrou em 2026-08-18: o commit 425706c renomeou obsidian/ -> legacy/ (3695
+// arquivos, rename puro). Os dois prefixos valem — bundles congelados guardam copias sob o
+// caminho antigo e registro historico datado nao se reescreve (AGENTS.md 2.4). OP-170.
+// `fontes-legadas/` entrou em 2026-08-26 e guarda SO as 547 origens declaradas no manifesto,
+// nao a arvore inteira: um manifesto que peca caminho legado nao declarado nao o encontra la,
+// e a irresolucao esta certa. A raiz existe para que `legacy/` possa ser apagada sem que a
+// regra de `propriedade.js` perca o objeto que ela confere.
+function partesLegadas(relative) {
+  const normalized = validRelative(relative, "caminho legado");
+  const [root, ...tail] = normalized.split("/");
+  return RAIZES_LEGADAS.includes(root) && tail.length ? { root, tail: tail.join("/") } : null;
+}
+
+function caminhosLegadosEquivalentes(left, right) {
+  const a = partesLegadas(left), b = partesLegadas(right);
+  return Boolean(a && b && a.tail === b.tail);
+}
+
+// Resolve um caminho histórico sem reescrevê-lo. O caminho pedido continua sendo o endereço
+// congelado dentro do bundle; `actualPath` registra de onde os bytes vieram hoje. O sha256 da
+// linha do manifesto continua sendo a âncora e rejeita qualquer raiz com conteúdo divergente.
+function resolverAliasLegado(projectRoot, requested) {
+  const parts = partesLegadas(requested);
+  if (!parts) return null;
+  for (const root of [parts.root, ...RAIZES_LEGADAS.filter((item) => item !== parts.root)]) {
+    const actualPath = `${root}/${parts.tail}`;
+    const file = resolveWithin(projectRoot, actualPath, "fonte legada");
+    if (fs.existsSync(file)) return { file, actualPath };
+  }
+  return { file: resolveWithin(projectRoot, requested, "fonte legada"), actualPath: requested };
+}
+
+function caminhosLegadosCitados(text) {
+  return String(text || "").match(/\b(?:legacy|obsidian|fontes-legadas)\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+\b/g) || [];
+}
+
+// OP-534/OP-538/OP-542: `tarefa.md` nomeia fontes em prosa sob o rotulo `ENTRADAS POR
+// CAMINHO:`, e ate aqui nada comparava essa lista com o que a montagem de fato congelou —
+// tres tarefas (T-131, T-133, T-135) tiveram `prova-contexto.md` declarando `Exclusoes` e
+// `Referencias nao resolvidas` VAZIAS enquanto omitiam entradas que a propria tarefa nomeou.
+// A tabela de exclusoes so registra o que foi excluido POR DECISAO; o que nunca entrou por
+// nao ter sido comparado ficava mudo. Extrai o paragrafo do rotulo ate a proxima linha em
+// maiusculas terminada em ':' (o padrao que toda `tarefa.md` observada usa para os demais
+// rotulos: 'O QUE NAO FAZER:', 'CRITERIO DE ACEITACAO:' etc.) ou o fim do texto.
+function paragrafoEntradasPorCaminho(taskText) {
+  const match = String(taskText || "").match(/ENTRADAS POR CAMINHO:([\s\S]*?)(?:\n[A-ZÀ-Ý][A-ZÀ-Ý ]{2,}:|$)/);
+  return match ? match[1] : "";
+}
+
+// So o token entre crases QUE PARECE CAMINHO conta: a mesma frase costuma backtick-quotar
+// nome de funcao para dizer "procure por isto dentro do arquivo" (`buildGraph`,
+// `applyResearchOwnership`), e funcao nao e fonte a congelar. Caminho tem barra, ou e um
+// documento raiz em maiusculas na convencao do projeto (`AGENTS.md`, `ROADMAP.md`).
+function pareceCaminho(token) {
+  return /\//.test(token) || /^[A-Z][A-Z0-9_]*\.[a-z0-9]+$/.test(token);
+}
+
+function entradasPorCaminhoDaTarefa(taskText) {
+  const paragrafo = paragrafoEntradasPorCaminho(taskText);
+  const tokens = [...paragrafo.matchAll(/`([^`]+)`/g)].map((m) => m[1].trim());
+  return [...new Set(tokens.filter(pareceCaminho))];
+}
+
+// Casamento deliberadamente frouxo pra FORA (prefixo de diretorio, `*` como coringa simples),
+// e estrito pra DENTRO: um caminho so conta como coberto se aparecer em Fontes incorporadas,
+// Exclusoes ou Referencias nao resolvidas — nunca por adivinhar que "deve ter sido por algum
+// motivo razoavel". O objetivo nao e decidir o que congelar; e parar de publicar completude
+// que a montagem nao mediu (OP-542).
+function entradaCoberta(entrada, sources) {
+  const alvo = stripTicks(entrada);
+  const diretorio = alvo.endsWith("/");
+  const regexCoringa = alvo.includes("*")
+    ? new RegExp(`^${alvo.split("*").map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`)
+    : null;
+  const bate = (candidato) => {
+    const valor = stripTicks(candidato || "");
+    if (!valor) return false;
+    if (diretorio) return valor === alvo || valor.startsWith(alvo);
+    if (regexCoringa) return regexCoringa.test(valor.split("/").pop()) || regexCoringa.test(valor);
+    return valor === alvo || valor.endsWith(`/${alvo}`);
   };
-  anda(base, "");
-  return entradas.join(";");
+  return (
+    sources.resolved.some((item) => bate(item.path) || bate(item.actualPath)) ||
+    sources.exclusions.some((item) => bate(item.caminho)) ||
+    sources.unresolved.some((item) => bate(item.referencia))
+  );
 }
 
-// Formato comum das fotografias por arquivo que `manifestoMarkdownOutbox` e
-// `manifestoCodigoOutbox` escrevem (`nome=sha256;nome2=sha256`, nome com encodeURIComponent
-// porque o separador e ';'/'=' e um caminho raro pode conter os dois). Um parser so, para as
-// duas fotografias nao divergirem por acidente de manutencao.
-function parsePares(fotografia) {
-  if (!fotografia) return new Map();
-  return new Map(String(fotografia).split(";").filter(Boolean).map((item) => {
-    const at = item.lastIndexOf("=");
-    return [decodeURIComponent(item.slice(0, at)), item.slice(at + 1)];
-  }));
+function entradasNaoCongeladas(taskText, sources) {
+  return entradasPorCaminhoDaTarefa(taskText)
+    .filter((entrada) => !entradaCoberta(entrada, sources))
+    .map((caminho) => ({ caminho, motivo: "nomeado em ENTRADAS POR CAMINHO da tarefa.md; ausente de Fontes incorporadas, Exclusoes e Referencias nao resolvidas" }));
 }
 
-// Fotografia por arquivo, so de `outbox/codigo/*.js` (nao recursiva: o portao
-// `CODIGO_SEM_INTERFACE` tambem so olha o nivel raso de `outbox/codigo`, e as duas listas tem
-// de enxergar o mesmo conjunto de arquivos). Existe para OP-571: numa REENTREGA depois de
-// `devolvida`, e o que permite ao portao saber QUAL `.js` e byte-identico ao que esta MESMA
-// tarefa ja tinha na ultima vez que entrou em `resultado_entregue` — so esse pode pular a
-// exigencia de interface. Gravada no evento de `devolvida` (a fotografia mais recente antes da
-// reentrega), igual `manifestoMarkdownOutbox`, e desde OP-716 tambem no de `resultado_entregue`
-// (o que ali esta passou pelo portao ou herdou a isencao), para a volta por bloqueio.
-function manifestoCodigoOutbox(directory) {
-  const base = path.join(directory, "outbox", "codigo");
-  if (!fs.existsSync(base)) return "";
-  return fs.readdirSync(base).filter((nome) => nome.endsWith(".js")).sort()
-    .map((nome) => `${encodeURIComponent(nome)}=${sha256(fs.readFileSync(path.join(base, nome)))}`)
-    .join(";");
-}
-
-function markdownAlterados(directory, fotografia) {
-  if (!fotografia) return [];
-  const anteriores = parsePares(fotografia);
-  const atual = parsePares(manifestoMarkdownOutbox(directory));
-  return [...atual.entries()].filter(([rel, digest]) => anteriores.get(rel) !== digest).map(([rel]) => rel);
-}
-
-function atualizarDatasOutbox(directory, relativos, data) {
-  for (const rel of relativos) {
-    const arquivo = resolveWithin(path.join(directory, "outbox"), rel, "artefato reentregue");
-    const original = fs.readFileSync(arquivo, "utf8");
-    const limite = original.indexOf("\n---", 4);
-    if (!original.startsWith("---") || limite < 0 || !/^atualizado_em:\s*\d{4}-\d{2}-\d{2}\s*$/m.test(original.slice(0, limite))) continue;
-    const atualizado = original.slice(0, limite).replace(/^atualizado_em:\s*\d{4}-\d{2}-\d{2}\s*$/m, `atualizado_em: ${data}`) + original.slice(limite);
-    if (atualizado !== original) fs.writeFileSync(arquivo, atualizado, { encoding: "utf8", mode: 0o600 });
+function equivalenciasLegadasDoBundle(projectRoot, contents, resolved) {
+  const requested = new Set([
+    ...resolved.filter((item) => item.actualPath !== item.path).map((item) => item.path),
+    ...contents.flatMap(caminhosLegadosCitados),
+  ]);
+  const aliases = [];
+  for (const historicalPath of requested) {
+    const resolution = resolverAliasLegado(projectRoot, historicalPath);
+    if (!resolution || resolution.actualPath === historicalPath || !fs.existsSync(resolution.file)) continue;
+    aliases.push({ historicalPath, actualPath: resolution.actualPath, sha256: sha256(fs.readFileSync(resolution.file)) });
   }
+  return aliases.sort((a, b) => a.historicalPath.localeCompare(b.historicalPath));
 }
 
-// A devolucao CORRENTE, e so ela. A tarefa pode ser devolvida mais de uma vez, e o que prende
-// a reentrada e a ultima: se depois da devolucao o executor ja reentregou, nao ha nada preso.
+function entidadeLegada(projectRoot, requested) {
+  const resolution = resolverAliasLegado(projectRoot, requested);
+  if (!resolution || !fs.existsSync(resolution.file)) return null;
+  // O rotulo nomeia o LADO (legado), nao o diretorio, e por isso continua `obsidian` para as
+  // tres raizes. Trocar por `fontes-legadas` desligaria em silencio a guarda de deriva de
+  // hash de `resolveSources`, que compara `origin === "obsidian"` contra `hash_legado`.
+  return { origin: "obsidian", ...resolution };
+}
+
+// OP-609/OP-771 (T-203): quarta porta — arquivo NASCIDO NESTE REPOSITORIO fora de `research/`
+// (`AGENTS.md`, `package.json`, `test/run.js`, `lib/legado.js`, `artigos/**`, `.rag/**`).
 //
-// Duas rotas, porque a historia tem as duas: a ROTA NOVA (T-070) devolve para `devolvida`, e a
-// ROTA LEGADA (OP-077) devolvia para `resultado_entregue` vindo de `em_conformidade`. Varrer
-// de tras para frente e parar na primeira entrada em qualquer um dos dois estados resolve as
-// duas sem precisar saber qual versao da maquina escreveu a cadeia: se a mais recente for
-// `devolvida`, ha devolucao pendente; se for `resultado_entregue` vindo de `executando`, o
-// executor ja reentregou e nao ha.
-function devolucaoPendente(eventos) {
-  for (let i = eventos.length - 1; i >= 0; i -= 1) {
-    const evento = eventos[i];
-    if (evento.type !== "tarefa.transicao") continue;
-    const destino = evento.payload.estado_destino;
-    if (destino === "devolvida") return evento;
-    if (destino === "resultado_entregue") return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
-  }
-  return null;
+// A regra que separa "nasceu aqui" de "em migracao sem linha" e estrutural, nao uma lista de
+// nomes: `propriedade.md` e ledger de migracao `fontes-legadas/ -> research/`, e toda linha
+// dele tem `origem_legada` sob uma raiz legada e `destino` sob `research/` (medido na montagem
+// de T-203: 635 de 635 registros). Logo um caminho so pode estar EM MIGRACAO se estiver sob
+// uma raiz legada (lado de origem) ou sob `research/` (lado de destino). Fora dos dois lados,
+// nao ha dual-write possivel, e a guarda que OP-609 manda preservar continua intacta: caminho
+// sob `research/` sem linha e sem `id` igual a entidade continua irresolvido — e agora
+// derruba o build em vez de sumir em silencio.
+//
+// Defesa contra o ledger mudar de forma: se alguma linha de `propriedade.md` passar a nomear
+// este caminho como `destino` ou `origem_legada`, ele deixa de ser "nascido aqui" e a porta
+// recusa. `.git/` e `node_modules/` ficam fora: um e o proprio mecanismo de recuperacao, o
+// outro e instalado, nao nascido aqui.
+const RAIZES_NAO_CONGELAVEIS = [".git", "node_modules"];
+function nascidoNoRepositorio(projectRoot, requested, ownership) {
+  const [raiz] = requested.split("/");
+  if (requested.startsWith("research/") || RAIZES_LEGADAS.includes(raiz) || RAIZES_NAO_CONGELAVEIS.includes(raiz)) return null;
+  const registros = Array.isArray(ownership?.records) ? ownership.records : Array.isArray(ownership) ? ownership : [];
+  if (registros.some((record) => stripTicks(record.destino) === requested || stripTicks(record.origem_legada) === requested)) return null;
+  const file = resolveWithin(projectRoot, requested, "fonte nascida no repositorio");
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return null;
+  return { origin: "repositorio", file };
 }
 
-// OP-716: a fotografia de `outbox/codigo` contra a qual a reentrega e comparada. Com devolucao
-// pendente, e a dela (OP-571, a mais recente). Sem devolucao pendente -- a volta foi por
-// bloqueio ou qualquer outro caminho --, e a do ULTIMO `resultado_entregue`, e so dele: se esse
-// evento nao gravou fotografia (anterior a OP-716), nao se procura outra mais antiga, porque o
-// que esta pinado e o que a tarefa entregou por ultimo. Sem `resultado_entregue` anterior
-// (primeira entrega) devolve vazio e o portao roda cheio.
-function fotografiaDeReferencia(eventos, devolucao) {
-  if (devolucao?.payload?.outbox_codigo_sha256) return devolucao.payload.outbox_codigo_sha256;
-  for (let i = eventos.length - 1; i >= 0; i -= 1) {
-    const evento = eventos[i];
-    if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === "resultado_entregue") {
-      return evento.payload.outbox_codigo_sha256 || "";
+function resolveSources(spec, projectRoot, ownership) {
+  const records = ownershipByEntity(ownership); const resolved = []; const unresolved = [...spec.unresolved]; const exclusions = [...spec.exclusions];
+  const seen = new Set(), hashMismatches = [];
+  // OP-771 (T-203): linha de `## Arquivos` e fonte que a montagem DECIDIU congelar. Se ela
+  // nao resolve, o bundle sairia dizendo "congelei" sem ter congelado — o build falha nomeando
+  // a linha. `Referencias nao resolvidas` do manifesto continua existindo para o que a
+  // montagem declarou nao congelar, e aquilo nao derruba nada.
+  //
+  // Excecao preservada de proposito: outbox MUTAVEL sem `origem_estado` continua virando
+  // Exclusao + referencia nao resolvida sem derrubar o build (`fatal = false`), porque a suite
+  // viva fixa esse contrato (operacao.test.js, caso OP-336/OP-445/OP-448/OP-458, que falhou
+  // quando T-203 tornou o caso fatal). Mudar esse contrato e decisao fora do escopo de T-203.
+  const linhasIrresolvidas = [];
+  const recusar = (entidade, caminho, motivo, motivoExclusao, fatal = true) => {
+    unresolved.push({ referencia: entidade, motivo });
+    exclusions.push({ caminho, motivo: motivoExclusao });
+    if (fatal) linhasIrresolvidas.push({ entidade, caminho, motivo });
+  };
+  for (const item of spec.files) {
+    const entity = item.entidade?.trim(), requested = validRelative(item.caminho, "arquivo de contexto");
+    if (!entity || !/^[0-9a-f]{64}$/.test(item.sha256 || "") || seen.has(requested)) throw bundleError("INVALID_MANIFEST", `Linha de arquivo invalida: ${requested}`);
+    seen.add(requested); const owner = records.get(entity);
+    const framework = owner ? null : researchFrameworkSource(projectRoot, entity, requested);
+    const outboxCandidate = owner || framework ? null : artefatoOutboxConcluida(projectRoot, requested);
+    const declaredState = String(item.origem_estado || "").trim();
+    if (outboxCandidate?.mutable && declaredState !== outboxCandidate.producerState) {
+      recusar(entity, requested, `outbox mutavel em ${outboxCandidate.producerState}; declare origem_estado=${outboxCandidate.producerState} na linha do arquivo para congelar conscientemente`, declaredState ? `origem_estado diverge: declarado ${declaredState}, atual ${outboxCandidate.producerState}` : `origem_estado ausente; atual ${outboxCandidate.producerState}`, false);
+      continue;
+    }
+    const outboxArtifact = outboxCandidate;
+    const legada = owner || framework || outboxArtifact ? null : entidadeLegada(projectRoot, requested);
+    const nascido = owner || framework || outboxArtifact || legada ? null : nascidoNoRepositorio(projectRoot, requested, ownership);
+    if (!owner && !framework && !outboxArtifact && !legada && !nascido) {
+      // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada` e
+      // `nascidoNoRepositorio`. O que sobra aqui e ausencia com caminho que reivindica o lado
+      // `research/` sem registro, ou caminho que nao existe.
+      recusar(entity, requested, `entidade ausente do manifesto de propriedade, sem id igual sob research/, fora das raizes legadas e nao nascida no repositorio: ${requested}`, "propriedade nao resolvida");
+      continue;
+    }
+    const origin = framework?.origin || outboxArtifact?.origin || legada?.origin || nascido?.origin || owner.origem_atual;
+    const authoritative = framework || outboxArtifact || legada || nascido ? requested : authoritativePath(owner);
+    if (!authoritative) { recusar(entity, requested, `origem ${origin} sem caminho autoritativo`, "caminho autoritativo ausente"); continue; }
+    if (requested !== authoritative && !caminhosLegadosEquivalentes(requested, authoritative)) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
+    const alias = resolverAliasLegado(projectRoot, requested);
+    const file = alias?.file || resolveWithin(projectRoot, requested, "fonte");
+    const actualPath = alias?.actualPath || requested;
+    if (!fs.existsSync(file)) { recusar(entity, requested, `arquivo ausente: ${requested}`, "arquivo ausente"); continue; }
+    const source = textFile(file, requested);
+    let divergiu = false;
+    if (source.sha256 !== item.sha256) {
+      hashMismatches.push({ caminho: requested, tipo: "manifesto", esperado: item.sha256, atual: source.sha256 });
+      divergiu = true;
+    }
+    // O `hash_legado` da fase `legado` e um marco de quando o snapshot foi tomado, nao um
+    // invariante vivo: a entidade ainda pertence ao repositorio antigo e muda por rotina.
+    // A integridade do bundle ja esta garantida pela comparacao com `item.sha256` acima.
+    if (origin === "obsidian" && owner?.hash_legado && owner.fase !== "legado" && owner.hash_legado !== source.sha256) {
+      hashMismatches.push({ caminho: requested, tipo: "marco-legado", esperado: owner.hash_legado, atual: source.sha256 });
+      divergiu = true;
+    }
+    if (divergiu) continue;
+    const provenance = gitProvenance(projectRoot, actualPath);
+    resolved.push({ entity, path: requested, actualPath, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ultimoCommit: provenance.commit, dataUltimoCommit: provenance.data, ...source });
+  }
+  if (linhasIrresolvidas.length) {
+    const error = bundleError("CONTEXT_UNRESOLVED", [
+      `${linhasIrresolvidas.length} linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:`,
+      ...linhasIrresolvidas.map((item) => `- ${item.caminho} [${item.entidade}] ${item.motivo}`),
+      "Corrija a linha, ou mova o caminho para Exclusoes com motivo escrito: fonte declarada em Arquivos tem de ser congelada.",
+    ].join("\n"));
+    error.unresolved = linhasIrresolvidas;
+    throw error;
+  }
+  if (hashMismatches.length) {
+    const error = bundleError("HASH_MISMATCH", [
+      `${hashMismatches.length} divergencia(s) de hash nas fontes:`,
+      ...hashMismatches.map((item) => `- ${item.caminho} [${item.tipo}] esperado=${item.esperado} atual=${item.atual}`),
+      "Revise o conjunto e, se a deriva for legitima, rode montar-contexto.js refresh --manifest <manifesto> --project-root <raiz>; o comando preserva instrucoes, exclusoes e linhas manuais.",
+    ].join("\n"));
+    error.mismatches = hashMismatches;
+    throw error;
+  }
+  return { resolved, unresolved, exclusions };
+}
+
+function escapeRegex(value) { return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+function refreshManifest(options) {
+  const manifestPath = path.resolve(options.manifestPath || "");
+  const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  if (!options.manifestPath || !fs.existsSync(manifestPath)) throw bundleError("INVALID_PATH", "Manifesto ausente para refresh.");
+  const spec = parseAssemblyManifest(manifestPath);
+  let content = fs.readFileSync(manifestPath, "utf8");
+  const changes = [];
+  for (const item of spec.files) {
+    const requested = validRelative(item.caminho, "arquivo de contexto");
+    const source = textFile(resolveWithin(projectRoot, requested, "fonte para refresh"), requested);
+    if (source.sha256 === item.sha256) continue;
+    const row = new RegExp(`^(\\|\\s*[^|]+\\|\\s*${escapeRegex(requested)}\\s*\\|\\s*)${item.sha256}(\\s*\\|.*\\|\\s*)$`, "m");
+    if (!row.test(content)) throw bundleError("INVALID_MANIFEST", `Linha de ${requested} nao pode ser atualizada sem reformatar o manifesto.`);
+    content = content.replace(row, `$1${source.sha256}$2`);
+    changes.push({ caminho: requested, anterior: item.sha256, atual: source.sha256 });
+  }
+  if (changes.length) fs.writeFileSync(manifestPath, content, { encoding: "utf8", mode: 0o600 });
+  return { manifest: manifestPath, changes };
+}
+
+function linkedPaths(text) {
+  const links = [];
+  for (const match of text.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
+    const target = stripTicks(match[1]);
+    // `legacy` entrou aqui em 2026-08-21: o rename de 425706c passou por `RAIZES_LEGADAS`
+    // (linha acima) e NAO por este extrator, entao link para `legacy/...` dentro de uma fonte
+    // nao era seguido e a referencia sumia do bundle em silencio. Os tres prefixos valem:
+    // `obsidian/` continua porque documento congelado ainda o cita (`AGENTS.md` §2.4).
+    if (/^(?:research|obsidian|legacy)\//.test(target)) links.push(path.extname(target) ? target : `${target}.md`);
+  }
+  return links;
+}
+
+// Dependencia relativa de codigo e parte do artefato executavel. Congelar `labs.js` sem
+// `./historico`, `./metadata` e `./tarefas` preserva texto, nao uma ferramenta carregavel
+// (OP-394). Apenas requires estaticos e relativos entram: builtins/pacotes continuam sendo
+// ambiente, e require dinamico fica visivel como limitacao em vez de ser adivinhado.
+function requireRelativos(projectRoot, sourcePath, text) {
+  const project = path.resolve(projectRoot), base = path.dirname(path.resolve(project, sourcePath));
+  const encontrados = [], resolver = (especificador, extensoes, indice) => {
+    const raw = path.resolve(base, especificador);
+    const candidatos = [raw, ...extensoes.map((ext) => `${raw}${ext}`), path.join(raw, indice)];
+    const absoluto = candidatos.find((candidate) => fs.existsSync(candidate) && fs.lstatSync(candidate).isFile());
+    if (!absoluto) return;
+    const relativo = path.relative(project, absoluto).split(path.sep).join("/");
+    if (!relativo || relativo.startsWith("../") || path.isAbsolute(relativo)) return;
+    encontrados.push(relativo);
+  };
+  if (/\.[cm]?js$/i.test(sourcePath)) {
+    for (const match of text.matchAll(/\brequire\s*\(\s*["'](\.[^"']*)["']\s*\)/g)) resolver(match[1], [".js", ".cjs", ".mjs"], "index.js");
+    for (const match of text.matchAll(/\b(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?["'](\.[^"']*)["']/g)) resolver(match[1], [".js", ".cjs", ".mjs"], "index.js");
+  } else if (/\.py$/i.test(sourcePath)) {
+    const moduloLocal = (nome) => {
+      const pontos = nome.match(/^\.+/)?.[0].length || 0;
+      const limpo = nome.slice(pontos).replace(/\./g, "/");
+      const raiz = pontos ? path.resolve(base, ...Array(Math.max(0, pontos - 1)).fill("..")) : base;
+      resolver(path.relative(base, path.join(raiz, limpo || "__init__")), [".py"], "__init__.py");
+    };
+    for (const match of text.matchAll(/^\s*from\s+([.A-Za-z_]\w*(?:\.\w+)*)\s+import\s+/gm)) moduloLocal(match[1]);
+    for (const match of text.matchAll(/^\s*import\s+([A-Za-z_]\w*(?:\.\w+)*)/gm)) moduloLocal(match[1]);
+  }
+  return [...new Set(encontrados)];
+}
+
+function validarFechoDependencias(spec, sources, projectRoot) {
+  const declaradas = new Set(spec.files.map((item) => validRelative(item.caminho, "arquivo de contexto")));
+  const excluidas = new Set(spec.exclusions.map((item) => stripTicks(item.caminho)));
+  const faltantes = [];
+  for (const source of sources.resolved) {
+    for (const dependency of requireRelativos(projectRoot, source.path, source.text)) {
+      if (!declaradas.has(dependency) && !excluidas.has(dependency)) faltantes.push({ referencia: dependency, motivo: `dependencia estatica de ${source.path} ausente de Arquivos e Exclusoes` });
     }
   }
-  return "";
+  if (faltantes.length) {
+    const error = bundleError("CONTEXT_UNRESOLVED", `O manifesto omite ${faltantes.length} dependencia(s) estatica(s) de codigo.`);
+    error.unresolved = faltantes;
+    throw error;
+  }
 }
 
-// Mesma ancora de `raizAbsoluta`, um nivel acima: `research/tarefas` -> `research/oportunidades`.
-function raizDeOportunidades(root) {
-  return path.join(path.dirname(raizAbsoluta(root)), "oportunidades");
-}
-
-function estadoDaOportunidade(root, id) {
-  const base = raizDeOportunidades(root);
-  if (!fs.existsSync(base)) return { id, estado: null };
-  const nome = fs.readdirSync(base).find((arquivo) => arquivo.startsWith(id + "-")
-    && arquivo.endsWith(".md") && !arquivo.endsWith(".log.md"));
-  if (!nome) return { id, estado: null };
-  const metadata = parseMarkdownFile(path.join(base, nome)).metadata || {};
-  return { id, estado: metadata.estado || null, arquivo: path.join(base, nome) };
-}
-
-// TODAS as causas de bloqueio ainda abertas, e nao so a ultima. `oportunidadeDoUltimoBloqueio`
-// usa `.reverse().find`, entao uma tarefa bloqueada duas vezes por oportunidades diferentes
-// passava pelo portao depois de superar so a mais recente — a anterior seguia aberta e
-// invisivel. Foi o caso que `OP-418` mediu e que `Z-006` trouxe para a zeladoria.
+// A allowlist da outbox significava DUAS coisas ao mesmo tempo: o que o executor pode
+// escrever (`validateOutboxWrite`) e o que tem de existir para entregar
+// (`validateDeliveryReady`, em `tarefas.js`). Para `resultado.md` as duas coincidem; para
+// `propostas.md` nao — o papel `agente-cientifico` manda propor ali, mas quem nao tem o
+// que propor nao pode ser barrado na entrega.
 //
-// A ordem e a das primeiras aparicoes, para a mensagem de erro nomear as causas na ordem em
-// que a tarefa esbarrou nelas.
-function bloqueiosAbertos(root, eventos) {
-  const vistos = new Set();
-  const abertas = [];
-  for (const evento of eventos) {
-    if (evento.type !== "tarefa.transicao") continue;
-    if (evento.payload.estado_destino !== "bloqueada") continue;
-    const id = String(evento.payload.oportunidade || "");
-    if (!/^OP-[0-9]{3,}$/.test(id) || vistos.has(id)) continue;
-    vistos.add(id);
-    const causa = estadoDaOportunidade(root, id);
-    if (causa.estado === "aberta") abertas.push(Object.assign({}, causa, { bloqueio: evento }));
+// Sem a distincao o executor tinha de escolher entre a allowlist e o papel. Em T-033 ele
+// escolheu a allowlist e registrou as tres propostas DENTRO do resultado: `propor.js`
+// ficou vazio, a porta PROPOSTAS_PENDENTES nunca disparou, e as propostas viraram texto
+// que ninguem era obrigado a decidir. Zero das 41 outboxes do repositorio tem
+// `propostas.md`, que e o canal desenhado para forcar essa decisao.
+// AGENTS.md secao 2.10, entregue em TODO bundle. Ela nao mora nos sete documentos de papel
+// por dois motivos medidos em 2026-08-15:
+//
+// 1. `DESPERTAR.md` secao 3 manda o agente do fluxo NAO ler `AGENTS.md` — o papel e
+//    autossuficiente por construcao, entao regra que more so la nao alcanca quem executa;
+// 2. copiar o texto nos sete papeis criaria sete copias que divergem na primeira edicao,
+//    que e a mesma classe que custou `historico.js` x `validar.js` e `lerAllowlist`.
+//
+// Fica em `mountContext` e nao em `planContext` porque manifesto escrito A MAO tambem vira
+// bundle: ali a secao `## Instrucoes` e copiada verbatim, e a regra nao entraria. Este e o
+// unico ponto por onde `instrucoes.md` e escrita.
+const REGRA_AFIRMACAO = "Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.";
+const REGRA_CRITERIO_MORTE = "Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.";
+const REGRA_TRANSFERENCIA = "Na entrega, responda por escrito: a estrutura abstrata deste resultado se aplica a outra frente? Responda sim ou nao. Se sim, registre a estrutura abstrata, as frentes candidatas, o custo real de testar e o risco de falsa analogia; transferencia gera hipotese, nao prova.";
+
+const MARCA_OPCIONAL = " (opcional)";
+
+// Saidas que o PAPEL autoriza alem do resultado, lidas do proprio documento do papel e
+// nao de uma tabela aqui. O papel e a unica norma do agente; uma lista paralela no codigo
+// divergiria dele na primeira edicao — que e exatamente o defeito que `validateNormVsCode`
+// existe para pegar em outras cinco enumeracoes.
+function saidasDoPapel(projectRoot, rolePath) {
+  const abs = path.join(projectRoot, rolePath);
+  if (!fs.existsSync(abs)) return [];
+  const achadas = new Set();
+  for (const m of fs.readFileSync(abs, "utf8").matchAll(/`outbox\/([^`\r\n]+)`/g)) {
+    try { achadas.add(validOutboxPolicy(m[1], "saida declarada pelo papel")); } catch { /* mencao em prosa, nao politica */ }
   }
-  return abertas;
+  achadas.delete("resultado.md");
+  return [...achadas].sort();
 }
 
-function oportunidadeDoUltimoBloqueio(root, eventos) {
-  const bloqueio = [...eventos].reverse().find((evento) => evento.type === "tarefa.transicao"
-    && evento.payload.estado_destino === "bloqueada"
-    && /^OP-\d{3,}$/.test(String(evento.payload.oportunidade || "")));
-  if (!bloqueio) return null;
-  const id = String(bloqueio.payload.oportunidade);
-  return Object.assign(estadoDaOportunidade(root, id), { bloqueio });
+// Ferramenta nomeada pelo proprio papel faz parte do mundo necessario para cumpri-lo. A
+// lista nasce do documento normativo, nao de uma tabela paralela por papel; o fechamento de
+// `require()` abaixo traz as dependencias. OP-213 mediu o diretor obrigado a produzir
+// propostas sem receber `propor.js`, que define o formato autorizado.
+function ferramentasDoPapel(projectRoot, rolePath) {
+  const abs = path.join(projectRoot, rolePath);
+  if (!fs.existsSync(abs)) return [];
+  return [...new Set([...fs.readFileSync(abs, "utf8").matchAll(/`(research\/ferramentas\/[a-z0-9-]+\.js)`/g)].map((m) => m[1]))].sort();
 }
 
-function requireClaimLease(directory, token) {
-  const lease = readLease(path.join(directory, "lease"));
-  if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
-  return lease;
+// `preparar-linhagem.js` grava, por documento preparado em `linhagens/<pfx>/<ID>.md`, um
+// SEGUNDO arquivo — o `.log.md` que `historico-de-arquivo.md` exige — por `fs` direto,
+// sem consultar `validateOutboxWrite`. A allowlist enumerava so o primeiro; `validate-outbox`
+// negava o segundo, e nada barrava a escrita real porque ela nunca passa por esta funcao
+// (OP-070, medido em T-035: `validate-outbox` aceitava `GEA-01-...md` e negava
+// `GEA-01-....log.md` do mesmo documento). Derivado aqui, e nao exigido de quem monta: e
+// efeito colateral automatico da ferramenta, nao escolha humana — por isso opcional
+// (`outbox_opcional`), e nao obrigatoria, exatamente como `outbox_opcional` foi desenhada em
+// OP-036 para o que "pode existir" sem barrar a entrega de quem nao o produziu.
+function companheirosDeLog(outbox) {
+  return outbox
+    .filter((item) => /^linhagens\/[^/]+\/[^/]+\.md$/.test(item))
+    .map((item) => `${item.slice(0, -3)}.log.md`);
 }
 
-// A visita faz parte do endereco: uma lease de `em_revisao` anterior a uma devolucao nao
-// pode reaparecer quando a tarefa voltar ao mesmo estado. `updatedAt` vem do ultimo evento.
-function diretorioLeaseVeredito(directory, estado, updatedAt) {
-  const visita = String(updatedAt || "sem-data").replace(/[^0-9A-Za-z]+/g, "-");
-  return path.join(directory, "lease", "veredito", `${estado}-${visita}`);
+// Parser unico da allowlist gravada em `outbox/MANIFESTO.md`. Exportado porque `tarefas.js`
+// le a mesma lista com a pergunta oposta — nao "pode escrever?" e sim "tem de existir?" —,
+// e dois parsers da mesma linha divergem.
+function lerAllowlist(body) {
+  return body.split(/\r?\n/).map((line) => line.match(/^- (.+)$/)?.[1]).filter(Boolean)
+    .map((item) => (item.endsWith(MARCA_OPCIONAL)
+      ? { nome: item.slice(0, -MARCA_OPCIONAL.length).trim(), obrigatoria: false }
+      : { nome: item.trim(), obrigatoria: true }));
 }
 
-function exigirLeaseVereditoAtiva(directory, current, options) {
-  if (!ESTADOS_DE_VEREDITO.has(current.state.status)) return null;
-  const leaseDir = diretorioLeaseVeredito(directory, current.state.status, current.state.updatedAt);
-  const lease = readLease(leaseDir);
-  if (!lease || isExpired(lease)) return null;
-  if (!options.verdictToken || options.verdictToken !== lease.token || options.ator !== lease.owner) {
-    throw taskError("VERDICT_LEASE_REQUIRED", `O veredito de ${current.state.status} esta reservado por ${lease.owner} ate ${lease.expiresAt}. Fechar esta visita exige --verdict-token da ordem e o mesmo --ator; a lease marca trabalho, nao aprovacao.`);
-  }
-  return { lease, leaseDir };
-}
+const marcar = (obrigatorias, opcionais) => [
+  ...obrigatorias.map((n) => `- ${n}`),
+  ...opcionais.map((n) => `- ${n}${MARCA_OPCIONAL}`),
+].join("\n");
 
-function renderTask(state) {
+function renderAssemblyManifest({ taskId, role, taskHash, taskContractHash, outbox, outboxOpcional = [], files, exclusions, unresolved, instructions, cruzamento = [] }) {
   return [
     "---",
-    `id: ${state.id}`,
-    "tipo_documento: operacao.tarefa",
-    "estado_documental: ativo",
-    `autoria: ${state.authorship}`,
-    `tarefa_id: ${state.id}`,
-    `estado_operacional: ${state.status}`,
-    `papel: ${state.role}`,
-    ...(state.lab ? [`lab: ${state.lab}`] : []),
-    // Emitidos SO quando existem, e isso nao e economia de bytes. `tarefa.md` e projecao, e
-    // o bundle congela o hash dela: escrever um campo novo em tarefa legada invalidaria o
-    // bundle ja montado na proxima transicao, com a mensagem BUNDLE_NOT_READY, que se le
-    // como bundle corrompido e nao como "a projecao ganhou um campo". Tarefa criada antes
-    // desta guarda continua sem `classe`; quem consome trata ausencia como legado.
-    ...(state.classe ? [`classe: ${state.classe}`] : []),
-    ...(state.prioridade === undefined || state.prioridade === null ? [] : [`prioridade: ${state.prioridade}`]),
-    ...(state.morte ? [`criterio_de_morte: ${state.morte}`] : []),
-    ...(state.isencaoMorte ? [`isencao_criterio_de_morte: ${state.isencaoMorte}`] : []),
-    `criado_em: ${state.createdAt}`,
-    `atualizado_em: ${state.updatedAt}`,
-    "---", "", `# ${state.id} — ${state.title}`, "", "## Objetivo", "", state.objective,
-    "", "## Instrucoes", "", state.instructions, "",
+    `id: montagem:${taskId}:${crypto.randomUUID()}`,
+    "tipo_documento: operacao.manifesto_contexto",
+    "estado_documental: em_revisao",
+    // Datas passaram a ser obrigatorias no schema depois que este gerador foi escrito, e
+    // ele seguiu emitindo manifesto sem elas — o validador so pegou quando um bundle real
+    // foi montado. Artefato gerado tambem obedece ao schema.
+    `criado_em: ${dataLocal()}`,
+    `atualizado_em: ${dataLocal()}`,
+    "autoria: Guilherme Farias Lima",
+    `gerado_por: ${role}`,
+    `tarefa_id: ${taskId}`,
+    `papel: ${role}`,
+    `tarefa_sha256: ${taskHash}`,
+    `tarefa_contrato_sha256: ${taskContractHash}`,
+    `outbox: [${outbox.join(", ")}]`,
+    // Chave separada, e nao um sufixo dentro de `outbox`: cada item de `outbox` passa por
+    // `validRelative`, que recusa espaco e parenteses. A marca vive so no MANIFESTO.md.
+    `outbox_opcional: [${outboxOpcional.join(", ")}]`,
+    "---", "", `# Plano automático de contexto — ${taskId}`, "",
+    "## Instrucoes", "", instructions, "",
+    "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade", "origem_estado"], files), "",
+    "## Exclusoes", "", tableMd(["caminho", "motivo"], exclusions), "",
+    "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], unresolved), "",
+    // Listado, NAO incluido: quem monta decide o que entra. Incluir automaticamente custaria
+    // um terco do teto de bundle; listar custa bytes desprezveis. Omitir custou OP-027.
+    ...(cruzamento.length ? [
+      "## Registro que ja mediu estas entidades", "",
+      "> Cruzamento do registro consigo mesmo. O executor de T-032 concluiu que um artefato nao",
+      "> existia enquanto a entrega que o localizava estava no repositorio ha dois dias (OP-027).",
+      "",
+      tableMd(["caminho", "entidades", "via", "titulo"], cruzamento), "",
+    ] : []),
   ].join("\n");
 }
 
-function renderEvent(event) {
-  const lines = [
-    "---",
-    "tipo_documento: operacao.evento",
-    "estado_documental: final",
-    "autoria: Guilherme Farias Lima",
-    "gerado_por: sistema-operacional",
-    `criado_em: ${event.at}`,
-    `atualizado_em: ${event.at}`,
-    `id: ${event.eventId}`,
-    `evento_id: ${event.eventId}`,
-    `tarefa_id: ${event.taskId}`,
-    `sequencia: ${event.seq}`,
-    `tipo_evento: ${event.type}`,
-    `ocorrido_em: ${event.at}`,
-    `hash_anterior: ${event.prevHash || "null"}`,
-    `hash: ${event.hash}`,
-  ];
-  for (const [key, value] of Object.entries(event.payload)) {
-    if (value !== null && value !== undefined && typeof value !== "object") lines.push(`${key}: ${String(value).replace(/\r?\n/g, " ")}`);
+
+// Cruzamento do registro consigo mesmo. Quando a tarefa nomeia uma entidade, quem monta precisa
+// saber que documentos JA a mediram — senao o executor remede pior, e foi o que aconteceu em
+// T-032: o bundle omitiu `research/entregas/T-009-c-020.md`, cujo titulo e "o artefato de C-020
+// existe, e o claim nao o cita", e o executor concluiu que o artefato nao existia (OP-027).
+//
+// FORMA HIBRIDA, e ela vem de duas medicoes que se corrigem:
+//
+//   por campo `alvo_entidade`   preciso, mas existe em 6 documentos no repositorio inteiro —
+//                               e T-009-c-020.md NAO tem o campo. A regra que OP-027 propos
+//                               teria perdido exatamente a entrega cuja omissao custou a rodada;
+//   por co-mencao livre         pega tudo, e custa caro: 139 KB so para C-020, ~300-400 KB para
+//                               as tres entidades de T-032, contra teto de bundle de 1 MB que ja
+//                               matou T-001 (OP-016, 1.051.945 B).
+//
+// O hibrido cobra o preco do primeiro e alcanca o que importa do segundo: campo `alvo_entidade`
+// MAIS mencao no titulo H1 de avaliacao ou entrega. Titulo e onde o documento diz de que trata;
+// mencao no corpo e ruido.
+//
+// E o resultado vai para o MANIFESTO como referencia, nunca para dentro do bundle: listar custa
+// bytes desprezveis, incluir custaria um terco do teto.
+const TIPOS_CRUZAVEIS = /^(avaliacao|investigacao)\./;
+
+function cruzarRegistro(projectRoot, entidades) {
+  if (!entidades || !entidades.length) return [];
+  const alvos = new Set(entidades.map((e) => String(e).trim()).filter(Boolean));
+  const achados = [];
+  const raizes = ["research/revisoes", "research/entregas", "research/evidencias/externas", "research/oportunidades"];
+
+  for (const raiz of raizes) {
+    const dir = path.join(projectRoot, raiz);
+    if (!fs.existsSync(dir)) continue;
+    for (const nome of fs.readdirSync(dir)) {
+      if (!nome.endsWith(".md") || nome.endsWith(".log.md")) continue;
+      const arquivo = path.join(dir, nome);
+      let parsed;
+      try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
+      const meta = parsed.metadata || {};
+      const rel = `${raiz}/${nome}`;
+
+      // (a) campo declarado — preciso e barato.
+      const porCampo = [...alvos].filter((e) => String(meta.alvo_entidade || "").includes(e));
+
+      // (b) titulo H1 — pega quem nunca teve o campo. O titulo e onde o documento declara de
+      // que trata; buscar no corpo inteiro devolveria a projecao, a fila e a retrospectiva.
+      const h1 = (parsed.body.match(/^# (.+)$/m) || [])[1] || "";
+      const porTitulo = [...alvos].filter((e) => new RegExp(`\\b${e}\\b`).test(h1));
+
+      // (c) nome do arquivo. Medido: `T-011-c-097.md` — uma das seis omissoes que a OP-027
+      // nomeia — nao tem o campo E o H1 nao cita a entidade (*"a barreira espectral e
+      // resultado proprio"*). Os dois primeiros sinais a perdiam, e ela e entrega de parecer
+      // sobre C-097. Quem batiza `T-011-c-097.md` esta declarando o alvo no nome, e o nome
+      // e tao deliberado quanto o campo — so nao e legivel por schema.
+      const base = nome.slice(0, -3).toLowerCase();
+      const porNome = [...alvos].filter((e) => new RegExp(`(^|[^a-z0-9])${e.toLowerCase()}([^a-z0-9]|$)`).test(base));
+
+      const casadas = [...new Set([...porCampo, ...porTitulo, ...porNome])];
+      if (!casadas.length) continue;
+      if (!TIPOS_CRUZAVEIS.test(String(meta.tipo_documento || "")) && !porCampo.length) continue;
+      achados.push({
+        caminho: rel,
+        entidades: casadas.join(", "),
+        via: porCampo.length ? "alvo_entidade" : (porTitulo.length ? "titulo" : "nome do arquivo"),
+        titulo: h1.slice(0, 90),
+      });
+    }
   }
-  lines.push("---", "", `# Evento ${String(event.seq).padStart(6, "0")} — ${event.type}`, "", "## Motivo", "", event.payload.motivo || "Nao informado.", "");
-  return lines.join("\n");
+  return achados.sort((a, b) => a.caminho.localeCompare(b.caminho));
 }
 
-function eventFromFile(file) {
-  const { metadata, body } = parseMarkdownFile(file);
-  if (!metadata || metadata.tipo_documento !== "operacao.evento") throw taskError("EVENT_CHAIN_CORRUPT", `Evento sem taxonomia: ${file}`);
-  // A captura vai ate o FIM DO CORPO, e `## Motivo` e a ultima secao que `eventToMarkdown`
-  // escreve — invariante do escritor, nao coincidencia. A versao anterior fechava a
-  // alternativa em `$` sob flag `m`, onde `$` ancora fim de LINHA: motivo de mais de uma linha
-  // voltava truncado na primeira, `eventHash` tinha assinado o motivo INTEIRO, o hash
-  // recalculado divergia, e a tarefa passava a responder EVENT_CHAIN_CORRUPT em `show`,
-  // `verify`, `recover` e no proprio despertar. Medido em T-107 (evento 000013: `--reason` de
-  // 4.388 B, 856 B recuperados). E o mesmo modo de falha da allowlist abaixo, uma camada mais
-  // fundo: nao e campo que some, e conteudo do mesmo campo. Quem acrescentar secao DEPOIS de
-  // `## Motivo` no escritor tem de mudar este leitor junto.
-  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1]?.trim() || "Nao informado.";
-  const payload = {};
-  // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
-  // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
-  // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
-  // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256", "outbox_codigo_sha256", "ancorados_sha256"]) {
-    if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
+// OP-483: a entidade pedida pelo chamador nao e todo o escopo que o plano acaba
+// congelando. Wikilinks e dependencias podem trazer artefatos de tarefas terminais depois
+// que a fila comeca a andar. O caminho da outbox carrega a identidade da produtora mesmo
+// quando o artefato nao tem front matter; inclui-la no cruzamento faz o parecer sobrevivente
+// aparecer como AVISO na prova, preservando a decisao de OP-196 de nao promove-lo a fonte.
+function entidadesDoCruzamento(entidades, files) {
+  const escopo = new Set((entidades || []).map((item) => String(item).trim()).filter(Boolean));
+  for (const item of files || []) {
+    const match = String(item.caminho || item.path || "").match(/^research\/tarefas\/(T-\d{3})\/outbox\//);
+    if (match) escopo.add(match[1]);
   }
-  payload.motivo = motivo;
+  return [...escopo];
+}
+
+// O plano sabia quanto ia gastar e nao dizia. `mountContext` so descobre o estouro DEPOIS,
+// com `CONTEXT_TOO_LARGE`, quando o manifesto ja esta no disco e quem monta ja escolheu as
+// fontes — e quando nao estoura, ninguem ve o quanto faltou. Medido em `T-116`: o bundle
+// fechou com 999.249 de 1.000.000 B, **751 B de folga**, e nada na saida de `plan` dizia isso.
+//
+// A repartição sai por `finalidade`, e o rateio NAO e opinativo: as quatro linhas de
+// `sobrecusto_fixo` sao exatamente as quatro parcelas que `mountContext` soma fora de
+// `sources` (`task` + papel congelado + manifesto + instrucoes), e `por_finalidade` cobre o
+// resto. Soma das duas == `total_bytes`, e a igualdade e o que torna o numero auditavel.
+//
+// `nao_escolhido_bytes` e a resposta da pergunta que originou isto: o que o executor recebeu
+// sem ter pedido. A definicao e por SUBTRACAO — tudo menos `fonte cientifica autoritativa` e
+// menos a propria `tarefa` — e nao por lista de finalidades normativas, porque a lista
+// vazaria. Medido no plano de `T-116`: `perfil normativo e papel` da 66.629 B, mas os
+// Wikilinks transitivos da norma arrastam outros 296.114 B, dos quais 199.411 B saem de um
+// unico `agente-cientifico.md`. Somar so a finalidade normativa mais o sobrecusto fixo
+// reportaria 9,5% do teto quando a medida por subtracao da 39,1% do MESMO teto — a mesma
+// cegueira que este campo existe para acabar. (Sao 89,9% do bundle, outro denominador.)
+//
+// A repartição fica em `por_finalidade` de qualquer jeito, entao quem discordar do corte
+// refaz a conta com os numeros na mao — o que nao pode acontecer e o agregado nao existir.
+function orcamentoDoPlano({ limite, taskBytes, rolePath, rendered, instructions, files, bytesPorCaminho }) {
+  const porFinalidade = {};
+  for (const file of files) porFinalidade[file.finalidade] = (porFinalidade[file.finalidade] || 0) + (bytesPorCaminho.get(file.caminho) || 0);
+  const sobrecusto = {
+    tarefa: taskBytes,
+    papel_congelado: bytesPorCaminho.get(rolePath) || 0,
+    manifesto_de_montagem: Buffer.byteLength(rendered),
+    instrucoes: Buffer.byteLength(instructions),
+  };
+  const fontes = Object.values(porFinalidade).reduce((sum, value) => sum + value, 0);
+  const fixo = Object.values(sobrecusto).reduce((sum, value) => sum + value, 0);
+  const total = fontes + fixo;
+  const naoEscolhido = total - (porFinalidade["fonte cientifica autoritativa"] || 0) - taskBytes;
+  const pct = (valor) => Number(((100 * valor) / limite).toFixed(1));
   return {
-    version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
-    eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
-    type: String(metadata.tipo_evento), payload,
-    prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
-    hash: String(metadata.hash), file,
+    limite_bytes: limite,
+    total_bytes: total,
+    folga_bytes: limite - total,
+    usado_pct: pct(total),
+    nao_escolhido_bytes: naoEscolhido,
+    nao_escolhido_pct: pct(naoEscolhido),
+    por_finalidade: porFinalidade,
+    sobrecusto_fixo: sobrecusto,
   };
 }
 
-function readEvents(directory) {
-  const eventsDir = path.join(directory, "eventos");
-  if (!fs.existsSync(eventsDir)) return [];
-  const files = fs.readdirSync(eventsDir).filter((name) => /^\d{6}-[a-z0-9_-]+\.md$/.test(name)).sort();
-  return files.map((name) => eventFromFile(path.join(eventsDir, name)));
-}
-
-function verifyEvents(events, expectedId = null) {
-  let previous = null; const ids = new Set();
-  events.forEach((event, index) => {
-    if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
-    ids.add(event.eventId);
-    const unsigned = { ...event }; delete unsigned.file;
-    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
-    previous = event.hash;
-  });
-  return { count: events.length, headHash: previous };
-}
-
-// Historia e fato; `NEXT` e politica sobre o FUTURO. Confundir os dois quebrou 8 tarefas ja
-// concluidas no dia em que `em_conformidade` entrou na maquina: elas registravam
-// `em_revisao -> concluida`, valido quando aconteceu e invalido depois, e passaram a ser
-// ilegiveis. Nenhuma delas mudou — a regua mudou.
-//
-// A integridade da historia e garantida pela CADEIA DE HASH, que `verifyEvents` confere e que
-// nenhuma alteracao de politica afeta. A continuidade (`estado_anterior` casa com o estado
-// corrente) tambem e propriedade da propria historia e continua sendo erro duro.
-//
-// O que deixa de ser erro e a transicao que hoje nao existe mais no `NEXT`. Ela fica
-// registrada como historica, para que uma auditoria consiga ve-la sem que a tarefa deixe de
-// ser legivel. Quem decide o que pode acontecer AGORA e `transitionTask`, e la `NEXT` vale
-// integralmente.
-function reduceEvents(events, expectedId = null) {
-  verifyEvents(events, expectedId);
-  if (!events.length || events[0].type !== "tarefa.criada") throw taskError("EVENT_CHAIN_CORRUPT", "Primeiro evento deve ser tarefa.criada.");
-  let status = "criada";
-  const historicas = [];
-  for (let index = 1; index < events.length; index += 1) {
-    const event = events[index];
-    if (event.type === "tarefa.reescopo") {
-      if (event.payload.estado_operacional !== status) {
-        throw taskError("EVENT_CHAIN_CORRUPT", `Reescopo no evento ${event.seq} declara estado '${event.payload.estado_operacional}', esperado '${status}'.`);
+function planContext(options) {
+  const taskDir = path.resolve(options.taskDir || "");
+  const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  const ownershipPath = path.resolve(options.ownershipPath || path.join(projectRoot, "research", "migracao", "propriedade.md"));
+  const output = path.resolve(options.output || path.join(taskDir, "manifesto-montagem.md"));
+  if (!options.taskDir || output !== path.join(taskDir, "manifesto-montagem.md")) throw bundleError("INVALID_PATH", "O plano deve ser <tarefa>/manifesto-montagem.md.");
+  const taskPath = path.join(taskDir, "tarefa.md"), task = textFile(taskPath, "tarefa.md"), taskParsed = parseMarkdownFile(taskPath);
+  const taskId = String(taskParsed.metadata?.tarefa_id || ""), role = String(options.role || taskParsed.metadata?.papel || "");
+  if (!taskId || !role) throw bundleError("INVALID_TASK", "tarefa_id e papel sao obrigatorios.");
+  const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot), records = ownershipByEntity(ownership);
+  const byPath = new Map(ownership.records.map((record) => [authoritativePath(record), record]));
+  const requestedEntities = [...new Set([...(options.includeCore === false ? [] : CORE_ENTITIES), ...(options.entities || [])])];
+  const queue = [];
+  const unresolved = [], exclusions = [], files = [], seen = new Set();
+  // Paralelo a `files` porque a tabela do manifesto nao carrega bytes e `parseAssemblyManifest`
+  // le colunas por posicao: acrescentar uma quebraria o round-trip. O tamanho ja foi lido em
+  // `textFile`; guardar aqui custa um Map e evita reler o disco para fechar o orcamento.
+  const bytesPorCaminho = new Map();
+  for (const entity of requestedEntities) {
+    const record = records.get(entity);
+    // Ausencia do manifesto e RESOLUCAO, nao falha: a entidade permanece legada, e para claim
+    // legado o portador autoritativo — o `brain/REGISTRY.md` da raiz legada — ja entra no bundle como
+    // entidade-nucleo. Pedir `--entities C-020` nao acrescenta arquivo nenhum; o enunciado ja
+    // esta congelado ali. Antes disto, a ausencia bloqueava a montagem inteira e nenhuma tarefa
+    // que tocasse claim fora do manifesto podia ser montada — medido em T-032, decidido em
+    // OP-025 a favor do §0.1 do papel `agente-cientifico`.
+    //
+    // Fica registrado em `exclusions`, e nao em silencio: o executor precisa saber que aquela
+    // entidade veio pelo nucleo e nao por arquivo proprio, senao le a ausencia de linha na
+    // tabela de arquivos como esquecimento da montagem.
+    if (!record) {
+      if (options.includeCore === false) {
+        unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto e nucleo legado excluido da montagem" });
+        continue;
       }
+      exclusions.push({ caminho: entity, motivo: "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)" });
       continue;
     }
-    if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status) {
-      throw taskError("EVENT_CHAIN_CORRUPT", `Cadeia descontinua no evento ${event.seq}: esperado partir de '${status}'.`);
+    const sourcePath = authoritativePath(record);
+    if (!sourcePath) { unresolved.push({ referencia: entity, motivo: "entidade sem caminho autoritativo" }); continue; }
+    queue.push({ entity, path: sourcePath, purpose: "fonte cientifica autoritativa" });
+  }
+  const liveRole = resolverPapel(role);
+  const rolePath = `research/governanca/papeis/${liveRole}.md`;
+  for (const sourcePath of [...NORMATIVE_PATHS, rolePath, ...ferramentasDoPapel(projectRoot, rolePath)]) {
+    const absolute = resolveWithin(projectRoot, sourcePath, "norma");
+    if (!fs.existsSync(absolute)) { exclusions.push({ caminho: sourcePath, motivo: "norma ou papel ausente" }); continue; }
+    const metadata = parseMarkdownFile(absolute).metadata;
+    if (!metadata?.id) { exclusions.push({ caminho: sourcePath, motivo: "norma sem ID" }); continue; }
+    queue.push({ entity: String(metadata.id), path: sourcePath, purpose: "perfil normativo e papel" });
+  }
+  while (queue.length) {
+    const item = queue.shift();
+    if (seen.has(item.path)) continue;
+    seen.add(item.path);
+    const absolute = resolveWithin(projectRoot, item.path, "fonte de contexto");
+    if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
+    const source = textFile(absolute, item.path);
+    files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });
+    bytesPorCaminho.set(item.path, source.bytes);
+    for (const dependency of requireRelativos(projectRoot, item.path, source.text)) {
+      if (seen.has(dependency)) continue;
+      const dependencyAbsolute = resolveWithin(projectRoot, dependency, "dependencia de codigo");
+      const metadata = parseMarkdownFile(dependencyAbsolute).metadata;
+      const artifact = artefatoOutboxConcluida(projectRoot, dependency);
+      if (!metadata?.id && !partesLegadas(dependency) && !artifact) {
+        unresolved.push({ referencia: dependency, motivo: `require relativo de ${item.path} sem research-meta` });
+        continue;
+      }
+      queue.push({ entity: String(metadata?.id || `artefato:${dependency}`), path: dependency, purpose: `dependencia estatica de ${item.path}`, originState: artifact?.mutable ? artifact.producerState : "" });
     }
-    if (!NEXT[status]?.has(event.payload.estado_destino)) {
-      historicas.push({ seq: event.seq, de: status, para: event.payload.estado_destino });
+    for (const linked of linkedPaths(source.text)) {
+      if (seen.has(linked)) continue;
+      const linkedAbsolute = resolveWithin(projectRoot, linked, "Wikilink");
+      if (!fs.existsSync(linkedAbsolute)) { unresolved.push({ referencia: linked, motivo: "Wikilink sem arquivo" }); continue; }
+      const record = byPath.get(linked);
+      const artifact = artefatoOutboxConcluida(projectRoot, linked);
+      if (artifact) {
+        const metadata = parseMarkdownFile(linkedAbsolute).metadata;
+        queue.push({ entity: String(metadata?.id || `artefato:${linked}`), path: linked, purpose: `Wikilink de ${item.path}`, originState: artifact.mutable ? artifact.producerState : "" });
+      } else if (record) queue.push({ entity: record.entidade, path: linked, purpose: `Wikilink de ${item.path}` });
+      else {
+        const metadata = linked.startsWith("research/") ? parseMarkdownFile(linkedAbsolute).metadata : null;
+        if (metadata?.id) queue.push({ entity: String(metadata.id), path: linked, purpose: `Wikilink normativo de ${item.path}` });
+        else unresolved.push({ referencia: linked, motivo: "Wikilink sem propriedade registrada" });
+      }
     }
-    status = event.payload.estado_destino;
   }
-  return { status, headHash: events.at(-1).hash, updatedAt: events.at(-1).at, transicoesHistoricas: historicas };
-}
-
-function nextId(root) {
-  const numbers = fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory() && TASK_ID.test(entry.name)).map((entry) => Number(entry.name.slice(2))) : [];
-  return `T-${String((numbers.length ? Math.max(...numbers) : 0) + 1).padStart(3, "0")}`;
-}
-function writeAtomic(file, text) { const temporary = `${file}.tmp-${crypto.randomUUID()}`; fs.writeFileSync(temporary, text, { encoding: "utf8", flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
-function appendEvent(directory, event) {
-  const slug = event.type.replace(/[^a-z0-9]+/g, "-");
-  const file = path.join(directory, "eventos", `${String(event.seq).padStart(6, "0")}-${slug}.md`);
-  fs.writeFileSync(file, renderEvent(event), { encoding: "utf8", flag: "wx", mode: 0o600 });
-}
-
-
-// Consulta por estado. Nao existia, e a ausencia era o que impedia qualquer despertar
-// automatico: nada no repositorio sabia responder "o que esta esperando trabalho".
-function listTasks(root, options = {}) {
-  const raiz = raizAbsoluta(root);
-  if (!fs.existsSync(raiz)) return [];
-  const filtro = options.status ? new Set([].concat(options.status)) : null;
-  const saida = [];
-  for (const nome of fs.readdirSync(raiz).sort()) {
-    if (!TASK_ID.test(nome)) continue;
-    let tarefa;
-    try { tarefa = readTask(root, nome); }
-    catch (error) { saida.push({ id: nome, status: null, erro: error.message }); continue; }
-    const meta = tarefa.projection.metadata;
-    if (filtro && !filtro.has(tarefa.state.status)) continue;
-    saida.push({
-      id: nome,
-      status: tarefa.state.status,
-      papel: meta.papel,
-      lab: meta.lab || null,
-      classe: meta.classe || null,
-      prioridade: meta.prioridade === undefined ? null : Number(meta.prioridade),
-      criterio_de_morte: meta.criterio_de_morte || null,
-      isencao_criterio_de_morte: meta.isencao_criterio_de_morte || null,
-      titulo: projectionFields(taskDirectory(root, nome), nome).title,
-      atualizado_em: tarefa.state.updatedAt,
-      eventos: tarefa.events.length,
-      ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
-      // OP-222: enquanto a montagem ainda nao chegou a `contexto_pronto`, o evento de
-      // entrada e a unica identidade disponivel. Projeta-la impede que dois atores
-      // recebam a mesma pasta e disputem um bundle que, por contrato, precisa nascer vazio.
-      ator_montagem_em_curso: tarefa.state.status === "montando_contexto"
-        ? atorDe(tarefa.events, "montando_contexto")
-        : null,
-      // QUANDO a montagem em curso comecou. `montando_contexto` e a unica faixa de trabalho
-      // sem lease — a de mutacao nao vale aqui, e a claim lease so nasce em `reivindicada` —,
-      // entao nao ha expiracao que devolva a pasta se o dono morrer no meio. Sem este campo
-      // o despertar nao tinha como distinguir "montagem viva" de "montagem abandonada em
-      // agosto", e T-078 ficou parada desde 2026-08-25 sem que nada a reclamasse.
-      inicio_montagem_em_curso: tarefa.state.status === "montando_contexto"
-        ? ultimaTransicaoPara(tarefa.events, "montando_contexto")?.at || null
-        : null,
-      // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
-      // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
-      // executor real deixa de ser barrado por "quem entregou nao revisa".
-      // OP-406: conjunto. A recusa na transicao chega tarde -- o agente ja trabalhou.
-      ator_entrega: executoresDe(tarefa.events),
-      // OP-220: conjunto, nao singular. `despertar.js` filtra a selecao sobre este
-      // campo; singular, ele so excluia quem julgou por ULTIMO -- a mesma cegueira
-      // das trancas, um andar acima.
-      ator_revisao: atoresDe(tarefa.events, "em_revisao"),
-      // Quem FECHOU o degrau de merito, que nem sempre e quem o abriu. Sem este campo o
-      // despertar serviria a ordem de integrador a quem acabou de afirmar que o merito esta
-      // julgado — medido em T-069 (OP-219), com agente-3 abrindo e agente-1 fechando.
-      //
-      // CONJUNTO desde 2026-08-26, pela mesma razao de `ator_revisao` duas linhas acima e
-      // com o mesmo defeito medido: singular, o campo so lembrava de quem fechou por ULTIMO,
-      // enquanto `exigirSeparacao` compara contra o conjunto de TODAS as voltas. A seleção
-      // oferecia a tarefa a quem fechou a volta 1 e a transicao estourava depois — barato
-      // antes, caro agora, porque a faixa oferecida ja inclui a montagem inteira.
-      ator_merito: atoresDe(tarefa.events, "em_conformidade", "em_revisao"),
-      // Quem BLOQUEOU o merito tambem julgou, mesmo quando outro ator abriu o degrau.
-      // Sem este conjunto T-094 oferecia o proprio conserto a quem acabara de sustentar o
-      // bloqueio, e a porta so falhava depois do trabalho (OP-466).
-      ator_bloqueio_merito: atoresDe(tarefa.events, "bloqueada", "em_revisao"),
-      // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
-      // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
-      ator_devolucao: atoresDe(tarefa.events, "devolvida"),
-      origem_reivindicacao: ultimaTransicaoPara(tarefa.events, "reivindicada")?.payload?.estado_anterior || null,
-      transicoes_historicas: tarefa.state.transicoesHistoricas || [],
-      lease: leaseAtiva(taskDirectory(root, nome)),
-    });
+  // So agora `files` contem tambem artefatos descobertos por Wikilink/require. Cruzar antes
+  // deste ponto era exatamente a janela em que um resultado terminal entrava sem o parecer
+  // aberto contra a tarefa produtora sequer ser nomeado ao executor (OP-483).
+  const cruzamento = cruzarRegistro(projectRoot, entidadesDoCruzamento(options.entities || [], files));
+  const taskInstructions = section(taskParsed.body, "Instrucoes") || section(taskParsed.body, "Instruções");
+  const instructions = [taskInstructions, "Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria."].filter(Boolean).join("\n\n");
+  const outbox = (options.outbox || ["resultado.md"]).map((item, index) => validRelative(item, `outbox[${index}]`));
+  const outboxOpcional = [...new Set([...saidasDoPapel(projectRoot, rolePath), ...companheirosDeLog(outbox)])]
+    .filter((nome) => !outbox.includes(nome));
+  if (unresolved.length && options.allowUnresolved !== true) {
+    const error = bundleError("CONTEXT_UNRESOLVED", `O contexto automatico possui ${unresolved.length} referencia(s) nao resolvida(s).`);
+    error.unresolved = unresolved;
+    throw error;
   }
-  return saida;
+  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, taskContractHash: taskContractDigest(task.content), outbox, outboxOpcional, files, exclusions, unresolved, instructions, cruzamento });
+  fs.writeFileSync(output, rendered, { encoding: "utf8", flag: options.overwrite ? "w" : "wx", mode: 0o600 });
+  return { output, taskId, role, files: files.length, orcamento: orcamentoDoPlano({ limite: Number(options.maxBytes ?? DEFAULT_MAX_BYTES), taskBytes: task.bytes, rolePath, rendered, instructions, files, bytesPorCaminho }), exclusions, unresolvedReferences: unresolved };
 }
 
-// Lease viva significa que alguem esta com a tarefa agora. O despertar precisa saber disso
-// para nao entregar a mesma tarefa a dois agentes.
-function leaseAtiva(directory) {
-  const arquivo = path.join(directory, "lease", "lease.md");
-  if (!fs.existsSync(arquivo)) return null;
-  const texto = fs.readFileSync(arquivo, "utf8");
-  const expira = (texto.match(/^expira_em:\s*(\S+)/m) || [])[1];
-  const owner = (texto.match(/^owner:\s*(\S+)/m) || [])[1];
-  if (!expira) return null;
-  const viva = Date.parse(expira) > Date.now();
-  return viva ? { owner, expira_em: expira } : null;
+function tableMd(headers, rows) {
+  const escape = (value) => String(value ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return [`| ${headers.join(" | ")} |`, `|${headers.map(() => "---").join("|")}|`, ...rows.map((row) => `| ${headers.map((header) => escape(row[header])).join(" | ")} |`)].join("\n");
 }
 
-// ---------------- item 3: separacao executor x critico ----------------
-// O ator de cada transicao fica no evento. Sem isso nao ha como checar a separacao — e a
-// checagem e o ponto: rodando sozinho, o mesmo agente executa e aprova a propria entrega,
-// que foi exatamente o vicio declarado em research/entregas/REVISAO-T008-T015.md.
-// `estadoOrigem` existe porque `resultado_entregue` passou a ter DUAS portas de entrada com
-// OP-077: a entrega normal (`executando ->`) e a devolucao por defeito formal
-// (`em_conformidade ->`). Varrendo so pelo destino, esta funcao devolve a transicao MAIS
-// RECENTE — e depois de uma devolucao essa e a do integrador, nao a do executor.
-//
-// Medido em 2026-08-15, com o roundtrip completo: sem o filtro, o executor que entregou
-// conseguia "devolver" a propria entrega passando-se por integrador, porque a guarda comparava
-// o ator contra o INTEGRADOR da devolucao anterior. Mesmo engano em `ator_entrega`, que e o
-// campo com que `despertar.js` impede "quem entregou revisa".
-function atorDe(eventos, estadoDestino, estadoOrigem = null) {
-  for (let i = eventos.length - 1; i >= 0; i -= 1) {
-    const e = eventos[i];
-    if (e.type !== "tarefa.transicao" || e.payload.estado_destino !== estadoDestino) continue;
-    if (estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
-    return e.payload.ator || null;
+function mountContext(options) {
+  const taskDir = path.resolve(options.taskDir || ""), projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  const manifestPath = path.resolve(options.manifestPath || ""), ownershipPath = path.resolve(options.ownershipPath || path.join(projectRoot, "research", "migracao", "propriedade.md"));
+  const output = path.resolve(options.output || path.join(taskDir, "bundle")); const maxBytes = Number(options.maxBytes ?? DEFAULT_MAX_BYTES);
+  if (!options.taskDir || !options.manifestPath || !Number.isInteger(maxBytes) || maxBytes <= 0) throw bundleError("INVALID_ARGUMENT", "taskDir, manifestPath e maxBytes valido sao obrigatorios.");
+  if (output !== path.join(taskDir, "bundle")) throw bundleError("INVALID_PATH", "Bundle deve ser publicado em <tarefa>/bundle.");
+  const task = textFile(path.join(taskDir, "tarefa.md"), "tarefa.md"), taskMeta = parseMarkdownFile(path.join(taskDir, "tarefa.md")).metadata;
+  const spec = parseAssemblyManifest(manifestPath);
+  if (taskMeta.tarefa_id !== spec.meta.tarefa_id || taskMeta.papel !== spec.meta.papel) throw bundleError("HASH_MISMATCH", "Tarefa/papel divergem do manifesto.");
+  const liveContractHash = taskContractDigest(task.content);
+  if (spec.meta.tarefa_contrato_sha256) {
+    if (spec.meta.tarefa_contrato_sha256 !== liveContractHash) throw bundleError("HASH_MISMATCH", "Contrato da tarefa diverge do manifesto.");
+  } else if (task.sha256 !== spec.meta.tarefa_sha256) {
+    // Manifestos anteriores ao pin de contrato guardam apenas o hash da fotografia. Se a
+    // máquina mudou estado_operacional/atualizado_em depois do plano, a fotografia congelada
+    // no bundle prova qual arquivo gerou aquele hash e permite comparar o contrato, sem
+    // afrouxar objetivo, instruções, papel ou critério de morte (OP-486, portão 1).
+    const snapshotPath = path.join(taskDir, "bundle", "tarefa.md");
+    if (!fs.existsSync(snapshotPath)) throw bundleError("HASH_MISMATCH", "Tarefa/hash divergem do manifesto e a fotografia antiga do bundle nao existe.");
+    const snapshot = textFile(snapshotPath, "fotografia da tarefa no bundle");
+    if (snapshot.sha256 !== spec.meta.tarefa_sha256 || taskContractDigest(snapshot.content) !== liveContractHash) {
+      throw bundleError("HASH_MISMATCH", "Tarefa/hash divergem do manifesto e o contrato da fotografia antiga nao coincide com a tarefa viva.");
+    }
   }
-  return null;
+  const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
+  const sources = resolveSources(spec, projectRoot, ownership);
+  validarFechoDependencias(spec, sources, projectRoot);
+  const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
+  const liveRole = resolverPapel(spec.meta.papel), rolePath = `research/governanca/papeis/${liveRole}.md`;
+  const roleSource = textFile(resolveWithin(projectRoot, rolePath, "papel integral"), rolePath);
+  // `ownershipSource` sai da soma de `totalBytes` porque ele e lido para VALIDAR, nao para
+  // entregar: nenhuma linha copia `ownershipSource` para o bundle — so `sources.resolved` vai
+  // para `arquivos/`. O que ele produz e o `sha256` do hash-pin em `prova-contexto.md`.
+  //
+  // ATENCAO, e a justificativa original errava exatamente aqui: isso NAO quer dizer que
+  // `propriedade.md` fique fora do bundle. Ele pode ser — e frequentemente e — FONTE
+  // SELECIONADA pelo plano, e ai entra por `sources` como qualquer outra. Medido no bundle real
+  // de T-042 em 2026-08-16: `research.migracao.propriedade.v1` esta na tabela de Arquivos do
+  // manifesto de montagem, o arquivo esta em `bundle/arquivos/research/migracao/propriedade.md`,
+  // e ocupa 181.935 dos 387.742 bytes de `arquivos/` — 47% de tudo que o bundle entrega.
+  //
+  // Logo o que foi removido era CONTAGEM DUPLA, e nao contagem legitima: quando `propriedade.md`
+  // e fonte, ele somava uma vez por `sources` e outra por `ownershipSource`. Quando NAO e fonte,
+  // ele de fato nao e entregue, e nao contar tambem esta certo. Os dois casos fecham — mas pelo
+  // motivo da contagem dupla, nao pelo motivo declarado antes.
+  //
+  // A distincao importa para quem ler isto depois: acreditar que `propriedade.md` nunca chega ao
+  // bundle levaria a concluir que o executor nunca o ve, e ele ve.
+  //
+  // Medido em 2026-08-15 (OP-095): `propriedade.md` estava em 181.935 B (18,2% do teto de
+  // 1.000.000 B) — acima dos 168.024 B que a propria OP-095 tinha medido horas antes, prova de
+  // que o arquivo cresce por rotina e nao pelo lote de nenhuma tarefa especifica.
+  const totalBytes = task.bytes + roleSource.bytes + manifestSource.bytes + Buffer.byteLength(spec.instructions) + sources.resolved.reduce((sum, item) => sum + item.bytes, 0);
+  if (totalBytes > maxBytes) throw bundleError("CONTEXT_TOO_LARGE", `Contexto exige ${totalBytes} bytes, acima de ${maxBytes}; nenhum conteudo foi truncado.`);
+  const bundleId = `bundle:${crypto.randomUUID()}`, assembledAt = new Date().toISOString();
+  const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");
+  const contextMd = mdFront({ id: `${bundleId}:contexto`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, `Contexto — ${taskMeta.tarefa_id}`, contextBody || "Nenhuma fonte resolvida foi incorporada.");
+  const aliasesLegados = equivalenciasLegadasDoBundle(
+    projectRoot,
+    [task.text, roleSource.text, manifestSource.text, spec.instructions, ...sources.resolved.map((item) => item.text)],
+    sources.resolved,
+  );
+  const equivalenciasLegadas = aliasesLegados.length
+    ? ["## Equivalencias de caminhos legados", "", ...aliasesLegados.map((item) => `- \`${item.historicalPath}\` -> \`${item.actualPath}\` (sha256 \`${item.sha256}\`)`)].join("\n")
+    : "";
+  // OP-534/OP-538/OP-542: comparacao MECANICA entre `ENTRADAS POR CAMINHO` de `tarefa.md` e o
+  // que a montagem de fato congelou. Nao bloqueia — decidir o que congelar continua sendo do
+  // plano, nao desta comparacao — so torna nao-silenciosa a omissao que a tabela de Exclusoes
+  // (que so registra exclusao POR DECISAO) deixava passar como "nada de fora".
+  const naoCongeladas = entradasNaoCongeladas(task.text, sources);
+  const proofBody = [
+    // `ultimo_commit`/`data_ultimo_commit` (OP-153): proveniencia do FONTE congelado, nao do
+    // documento base que o cita. Congelar o fonte atual so estabelece "o arquivo hoje faz X";
+    // se a data aqui for POSTERIOR a data do documento base do claim, isso e sinal de alarme —
+    // o numero publicado pode ter saido de uma versao anterior do arquivo, nao desta. A
+    // comparacao com a data do documento base fica para quem le a prova (o montador nao
+    // adivinha qual entidade e "documento base"); vazio quando o arquivo nao esta rastreado
+    // pelo git (best-effort, `gitProvenance` nunca lanca).
+    "## Fontes incorporadas", "", tableMd(["entidade", "path", "resolved_path", "origin", "origin_state", "manifest_sha256", "encoding", "raw_sha256", "raw_bytes", "frozen_sha256", "frozen_bytes", "ultimo_commit", "data_ultimo_commit"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, resolved_path: item.actualPath, origin: item.origin, origin_state: item.producerState || "", manifest_sha256: item.sha256, encoding: item.encoding, raw_sha256: item.rawSha256, raw_bytes: item.rawBytes, frozen_sha256: item.frozenSha256, frozen_bytes: item.bytes, ultimo_commit: item.ultimoCommit || "", data_ultimo_commit: item.dataUltimoCommit || "" }))), "",
+    "## Contabilidade do teto", "", tableMd(["componente", "bytes"], [
+      { componente: "tarefa.md", bytes: task.bytes },
+      { componente: "papel congelado", bytes: roleSource.bytes },
+      { componente: "manifesto de montagem", bytes: manifestSource.bytes },
+      { componente: "instrucoes", bytes: Buffer.byteLength(spec.instructions) },
+      { componente: "fontes congeladas", bytes: sources.resolved.reduce((sum, item) => sum + item.bytes, 0) },
+      { componente: "totalBytes comparado ao teto", bytes: totalBytes },
+    ]), "",
+    "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
+    "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
+    ...(naoCongeladas.length ? [
+      "## Entradas nomeadas na tarefa e nao congeladas", "",
+      "> Comparacao mecanica contra `ENTRADAS POR CAMINHO` de `tarefa.md` (OP-534/OP-538/OP-542): presenca aqui nao e falha da montagem, e ausencia de decisao registrada — quem ler a prova de contexto decide se a omissao muda a conclusao.", "",
+      tableMd(["caminho", "motivo"], naoCongeladas), "",
+    ] : []),
+    ...(spec.crossReferences.length ? [
+      "## Registro que ja mediu estas entidades", "",
+      "> Aviso de precedentes localizados pelo cruzamento do registro; presença aqui não é apoio nem veredito.", "",
+      tableMd(["caminho", "entidades", "via", "titulo"], spec.crossReferences), "",
+    ] : []),
+    `Total comparado ao teto (\`totalBytes\`): ${totalBytes}. Limite: ${maxBytes}.`,
+  ].join("\n");
+  const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, tarefa_contrato_sha256: taskContractDigest(task.content), manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
+  const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel, fonte_papel: rolePath, fonte_papel_sha256: roleSource.sha256 }, "Papel", `Papel autorizado: **${spec.meta.papel}**.\n\nFonte congelada integralmente de \`${rolePath}\`:\n\n${roleSource.text.trimEnd()}`);
+  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${equivalenciasLegadas}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}\n\n${REGRA_TRANSFERENCIA}`);
+  const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
+  // OP-179: este manifesto mora DENTRO do bundle, mas descreve a outbox irma do bundle.
+  // Sem nomear o destino, o executor de T-055 escreveu em bundle/outbox/ e a validacao leu
+  // a outbox real como vazia. A copia congelada e somente leitura; a entrega fica na pasta
+  // da tarefa, que e exatamente o destino retornado por validateOutboxWrite.
+  const outboxManifest = mdFront(
+    { id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId },
+    "Outbox permitida",
+    `> Grave cada saida em \`<pasta-da-tarefa>/outbox/<caminho-listado>\`. Esta pasta \`bundle/outbox/\` e uma copia congelada somente para leitura; escrever nela nao entrega o artefato.\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`,
+  );
+  const temporary = `${output}.tmp-${crypto.randomUUID()}`; fs.mkdirSync(temporary);
+  try {
+    write(path.join(temporary, "tarefa.md"), task.content); write(path.join(temporary, "papel.md"), roleMd); write(path.join(temporary, "instrucoes.md"), instructionsMd); write(path.join(temporary, "contexto.md"), contextMd); write(path.join(temporary, "prova-contexto.md"), proofMd); write(path.join(temporary, "manifesto.md"), manifestMd);
+    fs.mkdirSync(path.join(temporary, "arquivos")); fs.mkdirSync(path.join(temporary, "outbox")); write(path.join(temporary, "outbox", "MANIFESTO.md"), outboxManifest);
+    for (const source of sources.resolved) write(resolveWithin(path.join(temporary, "arquivos"), source.path, "destino congelado"), source.content);
+    if (fs.existsSync(output)) { if (fs.readdirSync(output).length) throw bundleError("OUTPUT_EXISTS", "Diretorio bundle nao esta vazio."); fs.rmdirSync(output); }
+    fs.renameSync(temporary, output);
+  } catch (error) { fs.rmSync(temporary, { recursive: true, force: true }); throw error; }
+  return { output, bundleId, totalBytes, sources: sources.resolved.map((item) => ({ entity: item.entity, path: item.path, origin: item.origin, sha256: item.sha256, frozenSha256: item.frozenSha256, encoding: item.encoding })), exclusions: sources.exclusions, unresolvedReferences: sources.unresolved, outbox: spec.outbox };
 }
 
-// OP-220: `atorDe` devolve o ator MAIS RECENTE, e isso e o certo para o EXECUTOR --
-// quem entregou por ultimo e quem responde pela entrega viva. Mas e cego para as
-// trancas de separacao, que sao POR TAREFA e nao por volta: a partir da segunda
-// devolucao, o critico e o integrador da volta 1 saem do escopo e passam a poder
-// executar o conserto que eles proprios exigiram. Medido em root temporario: com
-// critico B / integrador C na volta 1 e E / F na volta 2, `B` entrava em
-// `devolvida -> reivindicada` e a tarefa saia de devolvida.
+function validateOutboxWrite(bundlePath, relative) {
+  const allowed = lerAllowlist(parseMarkdownFile(path.join(path.resolve(bundlePath), "outbox", "MANIFESTO.md")).body);
+  const normalized = validRelative(relative, "saida");
+  const matches = (policy) => {
+    if (!policy.includes("*")) return policy === normalized;
+    const escaped = policy.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace("*", "[^/]+");
+    return new RegExp(`^${escaped}$`, "i").test(normalized);
+  };
+  if (!allowed.some((a) => matches(a.nome))) throw bundleError("OUTBOX_DENIED", `Saida nao autorizada: ${normalized}`);
+  return resolveWithin(path.join(path.dirname(path.resolve(bundlePath)), "outbox"), normalized, "saida");
+}
+function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
+function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "refresh") result = refreshManifest({ manifestPath: flags.manifest, projectRoot: flags["project-root"] }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|refresh|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
+
+module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, entidadesDoCruzamento, entradasNaoCongeladas, entradasPorCaminhoDaTarefa, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, textFileForTest: textFile, validarFechoDependencias, validateOutboxWrite };
+if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }
+
+## research/tarefas/T-203/outbox/codigo/montar-contexto-t203.test.js
+
+// research-meta
+// id: research.tarefas.T-203.outbox.montar-contexto-t203-test
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-25
+// atualizado_em: 2026-09-25
 //
-// Mesma varredura, acumulando em vez de retornar no primeiro acerto. A ordem e a
-// dos eventos (mais antigo primeiro), e duplicatas somem -- o mesmo ator julgando
-// duas voltas conta uma vez.
-function atoresDe(eventos, estadoDestino, estadoOrigem = null) {
-  const vistos = [];
-  for (const e of eventos) {
-    if (e.type !== "tarefa.transicao") continue;
-    const devolucaoLegada = estadoDestino === "devolvida"
-      && !estadoOrigem
-      && e.payload.estado_anterior === "em_conformidade"
-      && e.payload.estado_destino === "resultado_entregue";
-    if (!devolucaoLegada && e.payload.estado_destino !== estadoDestino) continue;
-    if (!devolucaoLegada && estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
-    const ator = e.payload.ator || null;
-    if (ator && !vistos.includes(ator)) vistos.push(ator);
-  }
-  return vistos;
-}
-
-// OP-435/OP-442: a assinatura da entrega pode ser feita por procuracao depois que a lease
-// venceu. Nesse caso quem reivindicou continua sendo executor, ainda que outro ator grave
-// `executando -> resultado_entregue`. A separacao precisa lembrar ambos; confiar somente no
-// assinante permitiria ao autor real julgar o proprio merito e atestar o proprio rito.
-function executoresDe(eventos) {
-  return [...new Set([
-    ...atoresDe(eventos, "reivindicada"),
-    ...atoresDe(eventos, "resultado_entregue", "executando"),
-  ])];
-}
-
-function ultimaTransicaoPara(eventos, estadoDestino) {
-  for (let i = eventos.length - 1; i >= 0; i -= 1) {
-    const evento = eventos[i];
-    if (evento.type === "tarefa.transicao" && evento.payload.estado_destino === estadoDestino) return evento;
-  }
-  return null;
-}
-
-// `contexto_pronto` e `reivindicada` gravam QUEM MONTOU o bundle. Desde a aposentadoria do
-// papel `montador-contexto` (2026-08-25) montar deixou de ser papel e virou o passo 0 do
-// papel que executa, entao esse ator e, na rota normal, o proprio executor. O registro
-// continua: proveniencia nao depende de haver exclusao para defender.
+// T-203 (OP-609, OP-771): mede `montar-contexto.js build` em raizes de projeto SINTETICAS, uma
+// por caso, pelo CLI real (codigo de saida + bundle no disco). Roda contra a ferramenta viva
+// por padrao; com T203_VERSAO=depois, carrega a copia corrigida da outbox por
+// `substituir-modulo.js` no lugar do fonte vivo, sem mover arquivo nenhum.
 //
-// `montando_contexto` entrou na lista no mesmo dia, ao ser medido que sem ele a guarda nova
-// era teatro: o congelamento do bundle acontece INTEIRO dentro de `montando_contexto`
-// (`agente-cientifico.md` §0.7 -- "so entao a tarefa transiciona"), e barrar so em
-// `contexto_pronto` deixava o julgador escolher todas as fontes e um terceiro ator assinar
-// por ele. Pior, `ator_montagem` passava a projetar o assinante, e o ledger gravava o
-// montador errado.
-// T-177 — quais arquivos guardados por ancora mudaram desde que ESTA tarefa comecou a
-// executar. Nao depende de `git` (o portao nao pode ficar mudo quando um subprocesso falha),
-// roda em qualquer raiz e e testavel sem montar repositorio.
+//   T203_VERSAO=antes  node --test montar-contexto-t203.test.js   -> documenta o defeito
+//   T203_VERSAO=depois node --test montar-contexto-t203.test.js   -> exige o conserto
 //
-// T-196 (OP-701) — ate aqui o sinal era SO o mtime contra a ULTIMA entrada em `executando`, e
-// o comentario dizia que ele "nao erra para o lado de dispensar". Errava, por duas rotas
-// medidas em RC-T-177-r2 e reproduzidas pelos testes `T-196 rota A/B` de
-// `research/testes/catraca-normativa.test.js`:
-//   rota A — `fs.utimesSync` rebobina o mtime de um arquivo editado de verdade, e o portao
-//            ficava mudo (exit 0 com uma linhagem);
-//   rota B — edicao na rodada 1, `devolvida`, reexecucao sem retocar: a janela reabria na
-//            rodada 2 e esquecia a edicao, sem adversario nenhum.
-// O conserto tem as duas metades que a OP nomeia:
-//   (1) CONTEUDO: a entrada em `reivindicada` e em `executando` grava `ancorados_sha256`, o
-//       sha256 de cada arquivo de ARQUIVOS_ANCORADOS; na transicao, arquivo cujo digest atual
-//       difere da PRIMEIRA fotografia gravada conta como tocado, qualquer que seja o mtime;
-//   (2) JANELA QUE NAO ESQUECE: a janela de mtime comeca na PRIMEIRA entrada em `reivindicada`
-//       ou `executando` da tarefa inteira, e nao na ultima. Nenhuma volta anterior passou por
-//       `concluida`, entao nenhuma edicao anterior foi julgada com quorum: esquece-la e dispensar.
-// O mtime continua valendo como sinal adicional (tocado = mtime na janela OU digest diferente),
-// porque e o unico sinal que alcanca tarefa cuja primeira entrada e anterior a T-196 e nao tem
-// fotografia.
-//
-// O LIMITE, dito sem eufemismo: (a) os dois sinais sao APROXIMACAO POR CIMA — acusam mudanca
-// feita por OUTRA tarefa dentro da janela, e a janela agora e mais longa; erram para o lado
-// de cobrar, que e o seguro; (b) tarefa cuja primeira entrada nao gravou fotografia (anterior
-// a T-196) so tem o mtime, e para ela a rota A continua aberta; (c) edicao feita ANTES da
-// primeira `reivindicada` (durante a montagem) entra na propria fotografia e nao e vista por
-// nenhum dos dois sinais. Nao ha, portanto, afirmacao de que o sinal nunca dispensa.
-function fotografiaAncorados(projectRoot) {
-  return ARQUIVOS_ANCORADOS.map((rel) => {
-    let digest = "ausente";
-    try { digest = sha256(fs.readFileSync(path.join(projectRoot, rel))); } catch {}
-    return `${encodeURIComponent(rel)}=${digest}`;
-  }).join(";");
+// T203_TMP escolhe onde criar as raizes sinteticas (padrao: os.tmpdir()).
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const { spawnSync } = require("node:child_process");
+
+const REPO = path.resolve(process.env.T203_REPO || path.join(__dirname, "..", "..", "..", "..", ".."));
+const FERRAMENTA = path.join(REPO, "research", "ferramentas", "montar-contexto.js");
+const COPIA = path.join(__dirname, "montar-contexto.js");
+const HOOK = path.join(__dirname, "substituir-modulo.js");
+const VERSAO = process.env.T203_VERSAO || "antes";
+const TMP = process.env.T203_TMP || os.tmpdir();
+const { taskContractDigest } = require(path.join(REPO, "research", "ferramentas", "tarefas.js"));
+
+const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+function escrever(raiz, rel, texto) { const f = path.join(raiz, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, texto); return f; }
+
+// linhas: [{ entidade, caminho, conteudo? }] — conteudo undefined => arquivo nao criado.
+function montarRaiz(nome, linhas, { registros = [] } = {}) {
+  const raiz = fs.mkdtempSync(path.join(TMP, `t203-${nome}-`));
+  escrever(raiz, "research/governanca/papeis/agente-cientifico.md", "---\nid: papel-sintetico\n---\n\n# Papel sintetico\n");
+  const cab = "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |\n|---|---|---|---|---|---|---|\n";
+  const corpo = registros.map((r) => {
+    const conteudo = `legado ${r.entidade}\n`;
+    escrever(raiz, r.origem_legada, conteudo);
+    return `| ${r.entidade} | obsidian | \`${r.destino}\` | legado | \`${r.origem_legada}\` | ${sha(Buffer.from(conteudo))} | 2026-09-25 |`;
+  }).join("\n");
+  escrever(raiz, "research/migracao/propriedade.md", `---\nid: propriedade-sintetica\n---\n\n# Propriedade\n\n${cab}${corpo}\n`);
+  const tarefa = "---\nid: T-900\ntipo_documento: operacao.tarefa\ntarefa_id: T-900\npapel: agente-cientifico\nestado_operacional: montando_contexto\n---\n\n# T-900 sintetica\n";
+  const taskDir = path.join(raiz, "research", "tarefas", "T-900");
+  escrever(raiz, "research/tarefas/T-900/tarefa.md", tarefa);
+  const tabela = linhas.map((l) => {
+    const hash = l.conteudo === undefined ? "0".repeat(64) : sha(fs.readFileSync(escrever(raiz, l.caminho, l.conteudo)));
+    return `| ${l.entidade} | ${l.caminho} | ${hash} | contexto |  |`;
+  }).join("\n");
+  const manifesto = [
+    "---", "id: montagem:T-900", "tipo_documento: operacao.manifesto_contexto", "tarefa_id: T-900", "papel: agente-cientifico",
+    `tarefa_sha256: ${sha(Buffer.from(tarefa))}`, `tarefa_contrato_sha256: ${taskContractDigest(tarefa)}`, "outbox: [resultado.md]", "---", "",
+    "# Montagem sintetica", "", "## Instrucoes", "", "Caso sintetico de T-203.", "",
+    "## Arquivos", "", "| entidade | caminho | sha256 | finalidade | origem_estado |", "|---|---|---|---|---|", tabela, "",
+    "## Exclusoes", "", "| caminho | motivo |", "|---|---|", "",
+    "## Referencias nao resolvidas", "", "| referencia | motivo |", "|---|---|", "",
+  ].join("\n");
+  const manifestPath = escrever(raiz, "research/tarefas/T-900/manifesto-montagem.md", manifesto);
+  return { raiz, taskDir, manifestPath };
 }
 
-function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = "") {
-  const desde = Date.parse(desdeISO || "");
-  if (!Number.isFinite(desde)) return null;
-  const antes = parsePares(fotografia);
-  const agora = antes.size ? parsePares(fotografiaAncorados(projectRoot)) : new Map();
-  return ARQUIVOS_ANCORADOS.filter((rel) => {
-    if (antes.has(rel) && antes.get(rel) !== agora.get(rel)) return true;
-    try { return fs.statSync(path.join(projectRoot, rel)).mtimeMs > desde; } catch { return false; }
+function build(caso) {
+  const env = { ...process.env };
+  const args = [];
+  if (VERSAO === "depois") { args.push("--require", HOOK); env.MC_ALVO = FERRAMENTA; env.MC_SUBSTITUTO = COPIA; }
+  args.push(FERRAMENTA, "build", "--task-dir", caso.taskDir, "--project-root", caso.raiz, "--manifest", caso.manifestPath);
+  const r = spawnSync(process.execPath, args, { encoding: "utf8", env });
+  const congelado = (rel) => fs.existsSync(path.join(caso.taskDir, "bundle", "arquivos", rel));
+  let saida = null; try { saida = JSON.parse(r.stdout); } catch { /* falhou */ }
+  const linha = { versao: VERSAO, status: r.status, stderr: r.stderr.trim().split("\n")[0], unresolved: saida?.unresolvedReferences?.length ?? null, origens: saida?.sources?.map((s) => `${s.path}=${s.origin}`) ?? null };
+  process.stdout.write(`# ${JSON.stringify(linha)}\n`);
+  return { ...r, saida, congelado };
+}
+
+function registrarTestes() {
+const NASCIDOS = [
+  { entidade: "test.run", caminho: "test/run.js", conteudo: "console.log('runner sintetico');\n" },
+  { entidade: "AGENTS", caminho: "AGENTS.md", conteudo: "# AGENTS sintetico\n" },
+  { entidade: "package", caminho: "package.json", conteudo: "{\"name\":\"sintetico\"}\n" },
+  { entidade: "lib.legado", caminho: "lib/legado.js", conteudo: "module.exports = {};\n" },
+  { entidade: "artigo.x", caminho: "artigos/x/preprint.md", conteudo: "# preprint\n" },
+];
+
+for (const linha of NASCIDOS) {
+  test(`${VERSAO}: ${linha.caminho} nascido no repositorio`, () => {
+    const caso = montarRaiz(linha.entidade, [linha]);
+    const r = build(caso);
+    if (VERSAO === "antes") {
+      // OP-771: build sai 0 e o arquivo NAO entra no bundle, so em Referencias nao resolvidas.
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.congelado(linha.caminho), false);
+      assert.equal(r.saida.unresolvedReferences.length, 1);
+    } else {
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.congelado(linha.caminho), true);
+      assert.equal(r.saida.unresolvedReferences.length, 0);
+      assert.deepEqual(r.saida.sources.map((s) => [s.path, s.origin]), [[linha.caminho, "repositorio"]]);
+    }
   });
 }
 
-// T-196: o inicio da janela e a fotografia de referencia, ambos da PRIMEIRA vez, nunca da ultima.
-function janelaNivel3(eventos) {
-  const entradas = eventos.filter((e) => e.type === "tarefa.transicao" && (e.payload.estado_destino === "reivindicada" || e.payload.estado_destino === "executando"));
-  return { desde: entradas[0]?.at || null, fotografia: entradas.find((e) => e.payload.ancorados_sha256)?.payload.ancorados_sha256 || "" };
+// A guarda de OP-609: nada que possa estar EM MIGRACAO atravessa pela porta nova.
+const GUARDAS = [
+  { nome: "research-sem-linha-e-sem-id", linhas: [{ entidade: "E-FANTASMA", caminho: "research/notas/fantasma.md", conteudo: "sem front matter\n" }] },
+  { nome: "destino-registrado-fora-de-research", linhas: [{ entidade: "OUTRA", caminho: "artigos/migrando.md", conteudo: "copia\n" }], registros: [{ entidade: "E-MIG", destino: "artigos/migrando.md", origem_legada: "fontes-legadas/migrando.md" }] },
+  { nome: "legado-nao-declarado", linhas: [{ entidade: "E-L", caminho: "fontes-legadas/nao-existe.md" }] },
+  { nome: "git-interno", linhas: [{ entidade: "E-G", caminho: ".git/config", conteudo: "[core]\n" }] },
+  { nome: "node-modules", linhas: [{ entidade: "E-N", caminho: "node_modules/x/index.js", conteudo: "module.exports=1;\n" }] },
+  { nome: "raiz-inexistente", linhas: [{ entidade: "E-A", caminho: "test/ausente.js" }] },
+];
+
+for (const g of GUARDAS) {
+  test(`${VERSAO}: guarda ${g.nome}`, () => {
+    const caso = montarRaiz(g.nome, g.linhas, { registros: g.registros });
+    const r = build(caso);
+    const caminho = g.linhas[0].caminho;
+    assert.equal(r.congelado(caminho), false, "nenhuma versao pode congelar este caminho");
+    if (VERSAO === "antes") {
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.saida.unresolvedReferences.length, 1);
+    } else {
+      assert.notEqual(r.status, 0);
+      assert.match(r.stderr, /CONTEXT_UNRESOLVED/);
+      assert.ok(r.stderr.includes(caminho), `stderr nomeia a linha: ${r.stderr}`);
+      assert.equal(fs.existsSync(path.join(caso.taskDir, "bundle")), false, "bundle nao publicado");
+    }
+  });
 }
 
-// A cobranca em si. Estreita de proposito: so em `concluida`, so em raiz que E copia do
-// repositorio, e so quando algum arquivo guardado por ancora mudou na janela de execucao.
-// Tarefa que nao toca nivel 3 transiciona como sempre transicionou — e ha teste para isso.
-// Conta so as linhagens que carregam PAPEL (achado 2 de RC-T-176: contar qualquer transicao
-// dizia ATINGIDO com tres montagens sucessivas) e soma o ator desta transicao, que ainda nao
-// tem evento no disco.
-function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
-  if (status !== "concluida") return null;
-  const projectRoot = path.resolve(raizAbsoluta(root), "..", "..");
-  if (!noEscopo(projectRoot)) return null;
-  const janela = janelaNivel3(eventos);
-  const tocados = arquivosNivel3Tocados(projectRoot, janela.desde, janela.fotografia);
-  if (!tocados || !tocados.length) return { cobrado: false, tocados: tocados || [] };
-  const exigido = NIVEIS[3].quorum;
-  const { linhagens, papeis } = linhagensDaTarefa(projectRoot, id, { comPapel: true, extras: [{ ator, estadoAnterior: previous, estadoDestino: status }] });
-  if (linhagens.length < exigido) {
-    throw taskError("QUORUM_N3_INSUFICIENTE", `${id} tocou ${tocados.length} arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) durante a execucao, e o nivel 3 exige ${exigido} linhagens independentes entre executor, critico e integrador. Contadas ${linhagens.length}: [${linhagens.join(" | ")}] (executor: ${papeis.executor?.join(" | ") || "AUSENTE"}; critico: ${papeis.critico?.join(" | ") || "AUSENTE"}; integrador: ${papeis.integrador?.join(" | ") || "AUSENTE"}). Rotulo distinto nao basta: 'sub-agente-1-x' e 'agente-1' sao a MESMA linhagem. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id ${id}'.`);
-  }
-  return { cobrado: true, tocados, linhagens };
+// Referencia declarada pela montagem em `Referencias nao resolvidas` (e nao em Arquivos)
+// continua nao derrubando o build nas duas versoes.
+test(`${VERSAO}: referencia declarada a mao nao derruba o build`, () => {
+  const caso = montarRaiz("declarada", [{ entidade: "test.run", caminho: "test/run.js", conteudo: "1;\n" }]);
+  const texto = fs.readFileSync(caso.manifestPath, "utf8").replace("## Arquivos", "## Arquivos-desligado").replace("| referencia | motivo |\n|---|---|\n", "| referencia | motivo |\n|---|---|\n| X-MANUAL | declarada pela montagem |\n");
+  fs.writeFileSync(caso.manifestPath, texto);
+  const r = build(caso);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.saida.unresolvedReferences.length, 1);
+});
 }
 
-const EXIGEM_ATOR = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
+module.exports = { montarRaiz, build, registrarTestes };
 
-// Tres exclusoes, e cada uma tem uma razao propria:
+if (require.main === module) registrarTestes();
+
+## research/tarefas/T-203/outbox/codigo/substituir-modulo.js
+
+// research-meta
+// id: research.tarefas.T-203.outbox.substituir-modulo
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-25
+// atualizado_em: 2026-09-25
 //
-//   critico     != executor    ninguem julga o merito do que produziu;
-//   integrador  != executor    ninguem atesta o rito do que produziu;
-//   integrador  != critico     merito e rito sao eixos independentes e nao saem do mesmo
-//                              ator: dois pareceres do mesmo ator sao um parecer escrito
-//                              duas vezes. Condicoes 3 e 4 de AGENTS.md secao 2.5.
-//
-// `executor != montador` foi APOSENTADA junto com o papel, e o que entrou no lugar e a
-// regra inversa: **a montagem herda as exclusoes da execucao**. Quem nao pode executar a
-// tarefa tambem nao pode montar o bundle dela. Sem esta linha um julgador escolheria as
-// fontes do conserto do proprio veredito e so seria barrado um estado depois, com o bundle
-// ja congelado — o mesmo vicio de antes, mudado de porta.
-//
-// O que estas exclusoes NAO dao: um segundo ataque ao merito. O integrador confere rito, e
-// o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao registrada em
-// research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
-function exigirSeparacao(eventos, status, ator, previous) {
-  if (!EXIGEM_ATOR.has(status)) return;
-  if (!String(ator || "").trim()) {
-    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre executor, critico e integrador.`);
-  }
-  // OP-220: TODAS as voltas, nao so a corrente. A separacao de AGENTS.md 2.5 e de
-  // PAPEIS.md e por TAREFA -- a volta 2 e conserto da volta 1, nao obra nova.
-  const devolvedores = atoresDe(eventos, "devolvida");
-  const criticoAbriu = atoresDe(eventos, "em_revisao");
-  const criticoFechou = atoresDe(eventos, "em_conformidade", "em_revisao");
-  // Quem saiu por `em_conformidade -> bloqueada` (a aresta de OP-354) julgou o rito, achou o
-  // defeito e o nomeou. Ate esta linha ele nao era registrado como julgador em lugar nenhum:
-  // o fluxo lhe oferecia montar e executar o conserto do defeito que ele mesmo apontou, e
-  // com a montagem virando etapa 0 isso deixou de ter um segundo ator no meio.
-  const bloquearamNoRito = atoresDe(eventos, "bloqueada", "em_conformidade");
-  const bloquearamNoMerito = atoresDe(eventos, "bloqueada", "em_revisao");
-  const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou,
-    ...bloquearamNoRito, ...bloquearamNoMerito];
-  // Montar e o passo 0 de executar: quem esta barrado de executar ja e barrado aqui, antes
-  // de gastar a montagem. O executor de voltas anteriores NAO e barrado — remontar o
-  // contexto do proprio conserto passou a ser exatamente o trabalho dele.
-  //
-  // As DUAS portas da montagem, e a ordem entre elas e o ponto: `montando_contexto` e onde o
-  // trabalho acontece, e e ali que o julgador tem de parar. `contexto_pronto` e so a
-  // assinatura, e ali a exigencia extra e de CONTINUIDADE — quem assina e quem montou. Sem
-  // a segunda, o julgador montava e pedia a um terceiro que carimbasse.
-  if (status === "montando_contexto" || status === "contexto_pronto") {
-    if (julgadoresDaEntrega.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, devolveu ou bloqueou pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
+// Pre-carga (`node --require`) que troca o FONTE de um modulo sem mover o arquivo: quando o
+// carregador CommonJS for compilar `MC_ALVO`, compila o texto de `MC_SUBSTITUTO` com o mesmo
+// `filename`. Assim os `require` relativos da copia corrigida resolvem como resolveriam
+// instalada, e a suite viva roda contra a copia sem que nada fora da outbox seja escrito.
+// Propaga para processos filhos via NODE_OPTIONS. Sem as duas variaveis, nao faz nada.
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const Module = require("node:module");
+
+function instalar(alvoBruto, substitutoBruto) {
+  const alvo = path.resolve(alvoBruto), substituto = path.resolve(substitutoBruto);
+  const original = Module._extensions[".js"];
+  const mesmo = (a, b) => (process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b);
+  Module._extensions[".js"] = function carregar(module, filename) {
+    if (mesmo(path.resolve(filename), alvo)) {
+      module._compile(fs.readFileSync(substituto, "utf8"), filename);
+      return;
     }
-    if (status === "contexto_pronto") {
-      const montou = atorDe(eventos, "montando_contexto");
-      if (montou && montou !== ator) {
-        throw taskError("SEPARACAO_VIOLADA", `${montou} montou este bundle e ${ator} esta assinando por ele. Quem assina 'contexto_pronto' e quem montou: assinatura de terceiro apagaria a proveniencia da selecao de fontes, que e o unico controle que sobrou no lugar de 'executor != montador'.`);
-      }
-    }
-    return;
-  }
-  // Excecao de separacao da devolucao (T-070), medida antes de ser escrita: com `devolvida`
-  // instalada e sem esta excecao, o roundtrip barrou o EXECUTOR ORIGINAL em
-  // `devolvida -> reivindicada` com SEPARACAO_VIOLADA e a mensagem "entregou esta tarefa e
-  // nao pode julga-la" — que e a regra certa aplicada ao ato errado. Consertar o defeito
-  // formal que o integrador nomeou nao e julgar a propria entrega: e refaze-la. Barrar ali
-  // deixaria a tarefa devolvida sem ninguem que pudesse move-la, que e o mesmo livelock que
-  // `bloqueada` existe para evitar.
-  //
-  // O que a excecao NAO afrouxa, e a mesma medicao mostrou que sem estas duas linhas ambos
-  // passavam: quem DEVOLVEU (integrador) e quem deu o PARECER (critico) continuam barrados.
-  // Executar dentro do proprio veredito e o vicio original — o integrador consertaria o
-  // defeito que ele mesmo nomeou, e ninguem conferiria o conserto.
-  if (status === "reivindicada") {
-    if (previous === "contexto_pronto") {
-      const montou = atorDe(eventos, "contexto_pronto");
-      if (montou && montou !== ator) {
-        throw taskError("SEPARACAO_VIOLADA", `${montou} montou e assinou este bundle; ${ator} nao pode reivindicar a execucao. Desde a aposentadoria de montador-contexto, montar e a etapa 0 do mesmo agente-cientifico que executa.`);
-      }
-    }
-    if (julgadoresDaEntrega.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode reivindicar o conserto. Quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
-    }
-    return;
-  }
-  if (status === "executando") {
-    if (julgadoresDaEntrega.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode executa-la. A separacao vale tambem depois que outro ator deu o degrau de reivindicacao.`);
-    }
-    return;
-  }
-  // A entrada NORMAL em `resultado_entregue` (`executando` -> `resultado_entregue`) e sempre
-  // o proprio executor gravando a si mesmo: nao ha quem excluir ainda. Mas OP-077 abriu uma
-  // segunda porta de entrada, `em_conformidade` -> `resultado_entregue` (devolucao por
-  // defeito formal), e ali `ator` e o revisor-integrador, nao o executor — e o executor da
-  // RODADA ANTERIOR e exatamente quem a checagem abaixo tem de barrar: sem isto, o proprio
-  // executor poderia "devolver" a propria entrega se passando por integrador.
-  if (status === "resultado_entregue" && previous !== "em_conformidade") return;
-  // OP-406, medido ao vivo em T-085: com a leitura singular, o executor da rodada 1
-  // fechava `em_conformidade -> concluida` -- terminal, e a condicao 4 de AGENTS.md 2.5 --
-  // sobre uma entrega cujas secoes 1-3 e 5-7 eram o proprio resultado.md dele, byte a byte.
-  // A excecao de T-070 nao e afetada: ela retorna ANTES desta linha, entao o executor
-  // continua podendo consertar o que o integrador devolveu. Medido: 71/71 na suite.
-  const executores = executoresDe(eventos);
-  // O merito tem DOIS degraus, e ate OP-219 a exclusao lia so o primeiro. Quem entra em
-  // `em_revisao` abre o parecer; quem fecha `em_revisao -> em_conformidade` AFIRMA que o
-  // merito esta julgado — e essa afirmacao e o ato que a condicao 3 de AGENTS.md 2.5 mede.
-  // Quando os dois nao coincidem, o segundo carimbava o veredito sem que porta nenhuma o
-  // registrasse como critico, e seguia elegivel a receber a ordem de `concluida` da MESMA
-  // tarefa: um ator, os dois eixos, quorum de um.
-  //
-  // Medido em T-069 (OP-219): evento 000008 `resultado_entregue -> em_revisao` por agente-3,
-  // evento 000009 `em_revisao -> em_conformidade` por agente-1, `RC-T-069` com
-  // `ator: agente-3` — e o despertar seguinte oferecendo `revisor-integrador` a agente-1.
-  const juizesDeMerito = [...atoresDe(eventos, "em_revisao"),
-                          ...atoresDe(eventos, "em_conformidade", "em_revisao")];
-  if (executores.includes(ator)) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
-  }
-  // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
-  // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
-  // move-la, que foi o que a primeira versao desta regra fez.
-  if ((status === "concluida" || status === "devolvida") && juizesDeMerito.includes(ator)) {
-    throw taskError("QUORUM_INSUFICIENTE", `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
-  }
-  // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao
-  // inversa nao tinha guarda nenhuma, e e a que a fila percorre depois de uma devolucao:
-  // fechada a volta, os dois papeis sao escolhidos de novo, e nada lembrava quem tinha
-  // devolvido. `DESPERTAR.md` secao 1 ja dizia "o critico nunca coincide com o integrador";
-  // aqui o codigo alcanca a norma escrita, nao o contrario.
-  //
-  // Medido tres vezes antes de ser escrito, em tres pares ator/tarefa distintos: agente-3 em
-  // T-040 (evento 000012), agente-2 em T-050 (evento 000012, 7m41s depois da propria
-  // devolucao) e agente-1 em T-062 (evento 000012, por `despertar --reservar`, que ainda
-  // sobrescreveu `ator_revisao`). Nas tres o despertar ofereceu `revisor-critico` a quem
-  // acabara de devolver como integrador, e nas tres o agente parou e levou a tarefa a
-  // `bloqueada` em vez de carimbar o proprio veredito — a separacao so se manteve porque
-  // quem recebeu a ordem a recusou a mao.
-  //
-  // A peca 1 de `OP-111` pedia um campo `ator_conformidade` para o filtro poder existir.
-  // `ator_devolucao` (T-070) ja e esse campo: a unica saida VIVA de `em_conformidade` para
-  // um estado nao-terminal e `devolvida`, entao quem devolveu e exatamente quem julgou o
-  // rito e continua no jogo. O que faltava era ler o campo.
-  //
-  // Limite conhecido, declarado e nao silenciado: a guarda tranca `em_revisao`, que e o
-  // degrau em que o papel de critico se reivindica e o unico que o `despertar --reservar`
-  // atravessa. Um ator que encontrasse a tarefa JA em `em_revisao` por mao de terceiro ainda
-  // poderia fecha-la em `em_conformidade`; fechar tambem esse degrau exigiria decidir o que
-  // fazer quando o critico da volta anterior e o unico ator restante, e isso nao foi medido.
-  // OP-220: quem devolveu em QUALQUER volta nao da o parecer de merito da seguinte.
-  // Singular, o integrador da volta 1 podia ser o critico da volta 3.
-  const devolveram = atoresDe(eventos, "devolvida");
-  if (status === "em_revisao" && devolveram.includes(ator)) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal (rito) e nao pode dar o parecer de merito da volta seguinte. O critico nunca coincide com o integrador (research/governanca/DESPERTAR.md secao 1): julgar o merito do conserto que voce mesmo exigiu tornaria decorativos o parecer e a propria devolucao. Aguarda ator distinto do executor e de ${ator}.`);
-  }
+    return original(module, filename);
+  };
 }
 
-// Z-018: `propor.js` e `planejar.js` cortavam o titulo com `.slice(0, 120)` cru. O corte caia
-// no meio da palavra e nao deixava marca, entao titulo truncado ficava indistinguivel de
-// titulo completo — medido em `T-120`, que perdeu o " A e sob Q" final, exatamente a metade
-// que nomeia as duas estatisticas comparadas, enquanto o log de confirmacao de `propor.js`
-// registrava o titulo inteiro. Aqui o corte volta ate o ultimo espaco e assina com "…", de
-// modo que quem le sabe que ha texto fora. O teto NAO mudou e nao e validado em lugar nenhum:
-// `createTask` continua aceitando titulo de qualquer tamanho, e ha tarefas de 121 a 127
-// caracteres criadas por outro caminho. Palavra unica maior que o teto cai no corte duro,
-// porque nao ha fronteira para respeitar.
-function tituloDeTarefa(titulo, max = 120) {
-  const t = String(titulo || "").trim();
-  if (t.length <= max) return t;
-  const janela = t.slice(0, max - 1);
-  const corte = janela.lastIndexOf(" ");
-  const base = corte > 0 ? janela.slice(0, corte) : janela;
-  return `${base.replace(/[\s,;:.\-]+$/, "")}…`;
+module.exports = { instalar };
+
+if (require.main === module) {
+  process.stderr.write("uso: MC_ALVO=<fonte vivo> MC_SUBSTITUTO=<copia> node --require substituir-modulo.js <programa>\n");
+  process.exitCode = 2;
+} else if (process.env.MC_ALVO && process.env.MC_SUBSTITUTO) {
+  // Carregado como pre-carga: instalar e o proposito do modulo.
+  instalar(process.env.MC_ALVO, process.env.MC_SUBSTITUTO);
 }
 
-async function createTask(root, input, options = {}) {
-  const base = raizAbsoluta(root); fs.mkdirSync(base, { recursive: true });
-  const allocatorDir = path.join(base, ".criacao-lease");
-  const lease = await acquireLease(allocatorDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  try {
-    const id = ensureId(input.id || nextId(base)); const directory = taskDirectory(base, id);
-    const title = String(input.title || "").trim(), role = String(input.role || "").trim();
-    const objective = String(input.objective || input.title || "").trim(), instructions = String(input.instructions || "").trim();
-    const authorship = String(input.authorship || "Guilherme Farias Lima").trim();
-    if (!title || !role || !objective || !instructions || !authorship) throw taskError("INVALID_ARGUMENT", "title, role, objective, instructions e authorship sao obrigatorios.");
-    // O de-para de `research/ferramentas/papeis.js` existe para LER historia, nao para escrever mais dela: as
-    // 30 tarefas que gravaram `papel: montador-contexto` sao registro datado e ficam como
-    // estao, mas tarefa NOVA nasce com papel vivo. Sem esta porta o validador nao pega —
-    // ele passou a aceitar papel aposentado justamente por causa daquelas 30.
-    if (papelAposentado(role)) throw taskError("PAPEL_APOSENTADO", `Papel '${role}' foi aposentado e nao recebe tarefa nova. Veja research/ferramentas/papeis.js e research/governanca/PAPEIS.md para o papel que absorveu o trabalho.`);
+## research/tarefas/T-203/outbox/resultado.md
 
-    // Criterio de morte na PORTA de criacao, e nao so no planejador. Enquanto a exigencia
-    // viveu apenas em planejar.js, o caminho direto (`tarefas.js create`) criou 7 tarefas sem
-    // criterio nenhum — e os papeis `planejador` e `diretor` afirmavam, por escrito, que "a
-    // ferramenta recusa sem". Duas portas, uma tranca.
-    //
-    // A isencao existe porque trabalho de plataforma as vezes nao tem medicao que o faca
-    // falhar: migrar um arquivo verbatim ou consertar um caminho quebrado ou funciona ou nao.
-    // Mas ela e NOMEADA e vai para o evento de criacao — isento com motivo e auditavel;
-    // isento em silencio e o defeito que esta guarda existe para impedir.
-    const classe = String(input.classe || "pesquisa").trim();
-    if (!CLASSES.has(classe)) throw taskError("INVALID_ARGUMENT", `classe deve ser ${[...CLASSES].join(" | ")}.`);
-    const prioridade = input.prioridade === undefined || input.prioridade === null || input.prioridade === ""
-      ? PRIORIDADE_PADRAO
-      : Number(input.prioridade);
-    if (!Number.isInteger(prioridade) || prioridade < PRIORIDADE_MIN || prioridade > PRIORIDADE_MAX) {
-      throw taskError("INVALID_ARGUMENT", `prioridade deve ser inteiro de ${PRIORIDADE_MIN} a ${PRIORIDADE_MAX} (menor e atendida antes).`);
-    }
-    const morte = String(input.morte || input.deathCriterion || "").trim().split(/\r?\n/).join(" ");
-    const isencaoMorte = String(input.isencaoMorte || "").trim().split(/\r?\n/).join(" ");
-    if (!morte && !isencaoMorte) {
-      throw taskError("SEM_CRITERIO_DE_MORTE", "Toda tarefa declara a medicao que a faz falhar: passe --morte '<medicao>'. Sem isso a tarefa nunca termina, que e a falha do loop legado. Se este trabalho genuinamente nao tem criterio, use --isencao-morte '<por que nao tem>' — a isencao fica no evento de criacao e aparece na retrospectiva.");
-    }
-    if (isencaoMorte && isencaoMorte.length < 20) throw taskError("SEM_CRITERIO_DE_MORTE", "--isencao-morte precisa dizer POR QUE esta tarefa nao tem medicao que a faca falhar, com ao menos 20 caracteres.");
-    fs.mkdirSync(directory);
-    for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
-    try {
-      const at = input.at || new Date().toISOString(); if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
-      // `lab` liga a tarefa a uma pesquisa aberta. Tarefa sem lab e legitima — trabalho
-      // de plataforma nao pertence a lab nenhum — mas so tarefa COM lab conta para decidir
-      // se aquele lab ficou sem trabalho e precisa de diretor.
-      const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, classe, prioridade, morte, isencaoMorte, status: "criada", createdAt: at, updatedAt: at };
-      writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
-      // OP-343: `lab` so vivia na projecao (`tarefa.md`), nunca no evento — sem superficie
-      // canonica que responda "de que lab e esta tarefa" quando a projecao falta ou diverge.
-      // Gravar aqui e aditivo (so entra quando `--lab` foi passado) e nao migra tarefas ja
-      // criadas: o vinculo delas, quando ausente, continua sem nascer em lugar nenhum.
-      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, ...(state.lab ? { lab: state.lab } : {}), classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
-      event.hash = eventHash(event); appendEvent(directory, event);
-      return { directory, event, state };
-    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
-  } finally { releaseLease(allocatorDir, lease.token); }
-}
+---
+id: RES-T-203
+tipo_documento: evidencia.resultado_processado
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-203
+criado_em: 2026-09-25
+atualizado_em: 2026-09-25
+---
 
-function readTask(root, id) {
-  const directory = taskDirectory(root, id); const events = readEvents(directory); const reduced = reduceEvents(events, id);
-  const parsed = parseMarkdownFile(path.join(directory, "tarefa.md"));
-  if (!parsed.metadata || parsed.metadata.tipo_documento !== "operacao.tarefa" || parsed.metadata.tarefa_id !== id || parsed.metadata.estado_operacional !== reduced.status) throw taskError("PROJECTION_MISMATCH", `tarefa.md diverge dos eventos de ${id}.`);
-  return { directory, events, state: { ...parsed.metadata, id, status: reduced.status, updatedAt: reduced.updatedAt, transicoesHistoricas: reduced.transicoesHistoricas }, projection: parsed };
-}
+# RES-T-203 — montar-contexto.js: porta para arquivo nascido no repositorio e linha de Arquivos irresolvida derruba o build
 
-function projectionFields(directory, id) {
-  const projection = parseMarkdownFile(path.join(directory, "tarefa.md"));
-  const meta = projection.metadata;
-  if (!meta || meta.tipo_documento !== "operacao.tarefa" || meta.tarefa_id !== id) throw taskError("PROJECTION_CORRUPT", `tarefa.md invalida para ${id}.`);
-  const title = projection.body.match(/^# .*? — (.*)$/m)?.[1] || id;
-  const objective = projection.body.match(/^## Objetivo\r?\n\r?\n([\s\S]*?)\r?\n## Instrucoes/m)?.[1].trim() || "";
-  const instructions = projection.body.match(/^## Instrucoes\r?\n\r?\n([\s\S]*)$/m)?.[1].trim() || "";
-  if (!objective || !instructions || !meta.papel || !meta.autoria || !meta.criado_em) throw taskError("PROJECTION_CORRUPT", `tarefa.md perdeu campos irrecuperaveis de ${id}.`);
-  return { projection, meta, title, objective, instructions };
-}
+Executor: `agente-1`. Bundle `bundle:35942f12-66c7-4627-ba36-a76313c67448`. Estado de execucao:
+**passou** (os criterios pre-registrados foram satisfeitos; ver secao 4). Isso nao e
+instalacao: a copia corrigida esta so na outbox, e instalar em `research/ferramentas/` e ato de
+outro papel.
 
-function repairTaskProjection(root, id) {
-  const directory = taskDirectory(root, id), events = readEvents(directory), reduced = reduceEvents(events, id);
-  const fields = projectionFields(directory, id);
-  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, lab: fields.meta.lab, classe: fields.meta.classe, prioridade: fields.meta.prioridade, morte: fields.meta.criterio_de_morte, isencaoMorte: fields.meta.isencao_criterio_de_morte, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
-  return readTask(root, id);
-}
+## 1. Hipotese e criterio (pre-registrados em `tarefa.md`)
 
-async function recoverTask(root, id, options = {}) {
-  const directory = taskDirectory(root, id), leaseDir = path.join(directory, "lease", "mutacao");
-  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  try { return repairTaskProjection(root, id); }
-  finally { releaseLease(leaseDir, lease.token); }
-}
+- **Hipotese:** se `resolveSources` ganhar uma porta para caminho fora de `research/` e fora das
+  raizes legadas, e se linha de `## Arquivos` irresolvida virar erro, entao `build` congela
+  `test/run.js`/`AGENTS.md`/`package.json` e deixa de publicar bundle com fonte declarada
+  faltando, sem abrir a porta para caminho em migracao.
+- **Criterio de morte (tarefa.md):** (a) depois do conserto, `build` com linha para
+  `test/run.js` ainda sai 0 sem congelar; (b) `build` congela caminho em migracao sem linha em
+  `propriedade.md`; (c) o `build` atual ja recusa a linha de `test/run.js`.
+- Rigor pretendido: R2 (reproducao por teste automatizado em raiz sintetica + caso sobre o
+  repositorio real; nao ha prova formal).
 
-// OP-452: contrato truncado nao se repara editando a projecao em silencio nem fingindo uma
-// transicao de estado. O reescopo e um evento append-only, restrito a tarefa bloqueada, e
-// ancora o texto restaurado no digest da proposta congelada que o declarou originalmente.
-async function reescoparTask(root, id, input = {}, options = {}) {
-  const directory = taskDirectory(root, id), leaseDir = path.join(directory, "lease", "mutacao");
-  const lease = await acquireLease(leaseDir, { owner: input.ator || options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  try {
-    const current = readTask(root, id);
-    if (current.state.status !== "bloqueada") throw taskError("REESCOPO_FORA_DO_BLOQUEIO", `${id} esta em ${current.state.status}; reescopo de contrato exige estado bloqueada.`);
-    const ator = String(input.ator || "").trim(), motivo = String(input.reason || input.motivo || "").trim();
-    if (!ator || !motivo) throw taskError("REESCOPO_SEM_RASTRO", "Reescopo exige --ator e --reason.");
-    const fonteRel = String(input.fonte || "").trim().split(path.sep).join("/");
-    if (!fonteRel) throw taskError("REESCOPO_SEM_FONTE", "Reescopo exige --fonte relativa a raiz de tarefas.");
-    const fonte = resolveWithin(root, fonteRel, "fonte do reescopo");
-    if (!fs.existsSync(fonte) || !fs.lstatSync(fonte).isFile() || fs.lstatSync(fonte).isSymbolicLink()) throw taskError("REESCOPO_SEM_FONTE", `Fonte ausente ou invalida: ${fonteRel}.`);
-    const fonteSha256 = sha256(fs.readFileSync(fonte));
-    const esperado = String(input.fonteSha256 || input["fonte-sha256"] || "").trim();
-    if (!esperado || esperado !== fonteSha256) throw taskError("REESCOPO_FONTE_DIVERGENTE", `Digest da fonte diverge para ${fonteRel}: esperado '${esperado || "ausente"}', medido '${fonteSha256}'.`);
+## 2. A regra que separa "nasceu aqui" de "em migracao sem linha"
 
-    const fields = projectionFields(directory, id), meta = fields.meta;
-    const objective = String(input.objective === undefined ? fields.objective : input.objective).trim();
-    const morte = String(input.morte === undefined ? (meta.criterio_de_morte || "") : input.morte).trim().split(/\r?\n/).join(" ");
-    const classe = String(input.classe === undefined ? (meta.classe || "pesquisa") : input.classe).trim();
-    if (!objective || !morte) throw taskError("REESCOPO_CONTRATO_INVALIDO", "Reescopo exige objetivo e criterio de morte nao vazios.");
-    if (!CLASSES.has(classe)) throw taskError("REESCOPO_CONTRATO_INVALIDO", `classe deve ser ${[...CLASSES].join(" | ")}.`);
-    if (objective === fields.objective && morte === String(meta.criterio_de_morte || "") && classe === String(meta.classe || "pesquisa")) {
-      throw taskError("REESCOPO_SEM_MUDANCA", `${id} ja possui o contrato informado.`);
-    }
+`propriedade.md` e ledger da migracao `fontes-legadas/ -> research/`. Medido na copia congelada
+do bundle com `node <scratchpad>/agente-1-T-203/prefixos.js <bundle>/arquivos/research`
+(usa `parseOwnershipFile` de `propriedade.js`): **635 registros; 635 `destino` sob `research/`;
+635 `origem_legada` sob `fontes-legadas/`**. Logo um caminho so pode estar em migracao se estiver
+sob uma raiz legada (lado de origem) ou sob `research/` (lado de destino).
 
-    const at = input.at || new Date().toISOString();
-    if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
-    const event = {
-      version: 1, taskId: id, seq: current.events.length + 1, eventId: input.eventId || crypto.randomUUID(), at,
-      type: "tarefa.reescopo",
-      payload: {
-        estado_operacional: current.state.status, ator, fonte: fonteRel, fonte_sha256: fonteSha256,
-        objetivo_anterior_sha256: sha256(fields.objective), objetivo_sha256: sha256(objective),
-        criterio_de_morte_anterior_sha256: sha256(String(meta.criterio_de_morte || "")), criterio_de_morte: morte,
-        classe_anterior: String(meta.classe || "pesquisa"), classe, motivo,
-      },
-      prevHash: current.events.at(-1).hash,
-    };
-    event.hash = eventHash(event); appendEvent(directory, event);
-    writeAtomic(path.join(directory, "tarefa.md"), renderTask({
-      id, title: fields.title, role: meta.papel, objective, instructions: fields.instructions,
-      authorship: meta.autoria, lab: meta.lab, classe, prioridade: meta.prioridade, morte,
-      isencaoMorte: meta.isencao_criterio_de_morte, status: current.state.status,
-      createdAt: meta.criado_em, updatedAt: at,
-    }));
-    return { event, state: readTask(root, id).state };
-  } finally { releaseLease(leaseDir, lease.token); }
-}
+Regra implementada em `nascidoNoRepositorio` (copia em `outbox/codigo/montar-contexto.js`):
+caminho **nasceu no repositorio** se e somente se (1) nao comeca com `research/`; (2) a primeira
+componente nao esta em `RAIZES` de `lib/legado.js` (`legacy`, `obsidian`, `fontes-legadas`);
+(3) a primeira componente nao e `.git` nem `node_modules`; (4) nenhuma linha de
+`propriedade.md` o nomeia como `destino` ou `origem_legada` (defesa contra o ledger mudar de
+forma); (5) o arquivo existe e e arquivo regular. A origem gravada e `repositorio`. A porta e
+consultada so depois das quatro portas existentes (dona registrada, norma do arcabouco,
+outbox, legado), entao nao muda nada que ja resolvia.
 
-async function transitionTask(root, id, status, options = {}) {
-  const directory = taskDirectory(root, id); const leaseDir = path.join(directory, "lease", "mutacao");
-  // Conferencia percorre esta MESMA funcao e para antes do primeiro efeito persistente.
-  // Nao adquire nem a lease de mutacao: perguntar se uma porta passa nao pode deixar rastro.
-  const lease = options.dryRun ? null : await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  let claimed = null;
-  try {
-    let current;
-    try { current = readTask(root, id); }
-    catch (error) {
-      if (error.code !== "PROJECTION_MISMATCH") throw error;
-      if (options.dryRun) throw error;
-      current = repairTaskProjection(root, id);
-    }
-    const existing = options.eventId && current.events.find((event) => event.eventId === options.eventId);
-    if (existing) {
-      if (existing.type !== "tarefa.transicao" || existing.payload.estado_destino !== status) throw taskError("EVENT_ID_CONFLICT", `eventId ${options.eventId} ja foi usado para outro evento.`);
-      return { event: existing, state: current.state, duplicate: true };
-    }
-    const previous = current.state.status;
-    let bloqueioSuperado = null;
-    if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
-    if (previous === "montando_contexto" && status === "montando_contexto") {
-      const ator = String(options.ator || "").trim();
-      if (!ator) throw taskError("ATOR_OBRIGATORIO", "Retomar montagem expirada exige --ator: a reentrada existe para registrar a nova posse.");
-      const entrada = ultimaTransicaoPara(current.events, "montando_contexto");
-      const inicio = Date.parse(entrada?.at || "");
-      const agora = Date.parse(options.at || new Date().toISOString());
-      // Sem carimbo confiavel a politica existente considera a posse viva. Falhar fechado
-      // evita tomar uma pasta antiga de quem talvez ainda esteja trabalhando nela.
-      if (!Number.isFinite(inicio) || !Number.isFinite(agora) || agora - inicio < MONTAGEM_TTL_MS) {
-        const dono = entrada?.payload?.ator || "ator desconhecido";
-        throw taskError("MONTAGEM_AINDA_VIVA", `montagem em curso por ${dono} desde ${entrada?.at || "data desconhecida"}; a posse de ${MONTAGEM_TTL_MS / 3600000}h ainda nao expirou.`);
-      }
-    }
-    // OP-381: se uma rodada reservou este degrau, outro ator nao pode consumir o destino
-    // enquanto o primeiro trabalha. Sem lease ativa, a transicao direta continua legal;
-    // assim tarefas antigas e operacoes manuais nao ganham dependencia retroativa.
-    const verdictLease = exigirLeaseVereditoAtiva(directory, current, options);
-    // OP-418: entrar em `bloqueada` exige uma oportunidade; sair por cima da mesma OP ainda
-    // aberta apagava a medicao e devolvia a tarefa ao mesmo obstaculo. A excecao existe para
-    // reescopo que deliberadamente contorna uma OP cara, mas precisa ficar explicita no
-    // evento com ator e motivo -- nao e uma saida silenciosa.
-    if (previous === "bloqueada" && status === "contexto_pendente") {
-      const abertas = bloqueiosAbertos(root, current.events);
-      if (abertas.length) {
-        const nomes = abertas.map((c) => c.id);
-        const bruto = String(options.superarBloqueio === true ? "true" : (options.superarBloqueio || "")).trim();
-        const nomeados = bruto.split(/[,s]+/).filter((v) => /^OP-[0-9]{3,}$/.test(v));
-        if (bruto !== "true" && !nomeados.length) {
-          throw taskError("BLOQUEIO_AINDA_ABERTO", id + " foi bloqueada por " + nomes.join(", ") + ", que continua(m) aberta(s). Resolva ou retire a(s) oportunidade(s) antes de reescopar; para sair deliberadamente por cima, use --superar-bloqueio com --ator e --reason, deixando a excecao no evento.");
-        }
-        // Com UMA causa aberta, `true` basta: nomear nao acrescenta informacao. Com duas ou
-        // mais, nomear e obrigatorio — e exatamente onde o defeito mordia, porque quem
-        // escrevia `true` estava superando tambem a causa que nem sabia existir.
-        if (!nomeados.length && nomes.length > 1) {
-          throw taskError("SUPERACAO_INCOMPLETA", id + " tem " + nomes.length + " causas de bloqueio abertas (" + nomes.join(", ") + "). Com mais de uma, --superar-bloqueio precisa nomear cada uma: superar em bloco esconderia justamente a causa que voce nao viu.");
-        }
-        if (nomeados.length) {
-          const faltando = nomes.filter((n) => !nomeados.includes(n));
-          if (faltando.length) {
-            throw taskError("SUPERACAO_INCOMPLETA", "--superar-bloqueio nao cobre " + faltando.join(", ") + ", que continua(m) aberta(s) contra " + id + ". Nomeie todas as causas abertas ou resolva as que faltam.");
-          }
-        }
-        if (!String(options.ator || "").trim() || !String(options.reason || "").trim()) {
-          throw taskError("SUPERACAO_SEM_RASTRO", "Superar o(s) bloqueio(s) aberto(s) " + nomes.join(", ") + " exige --ator e --reason: a excecao precisa dizer quem decidiu e por que a(s) causa(s) aberta(s) nao impede(m) o reescopo.");
-        }
-        bloqueioSuperado = nomes.join(",");
-      }
-    }
-    if (status === "contexto_pronto") validateBundleReady(directory, id);
-    // OP-587: uma sonda de porta nao e entrega; use --dry-run para conferir sem gravar.
-    if (status === "resultado_entregue" && /^teste[\s-]+de[\s-]+porta[.!]?$/i.test(String(options.reason || "").trim())) {
-      throw taskError("ENTREGA_SEM_RELATO", "Motivo 'teste de porta' nao descreve entrega. Use --dry-run para sondar e informe o que mudou para efetivar a entrega.");
-    }
-    if (status === "reivindicada") {
-      if (options.dryRun) {
-        const ativa = leaseAtiva(directory);
-        if (ativa) throw taskError("LEASE_BUSY", `Lease viva de ${ativa.owner || "ator desconhecido"} ate ${ativa.expira_em}.`);
-      } else claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? CLAIM_TTL_MS });
-    }
-    // `resultado_entregue` voltou a ter UMA porta de entrada, `executando ->`, desde que a
-    // devolucao passou a apontar para `devolvida` (T-070). A excecao de OP-077 — que dispensava
-    // a claim lease quando quem entrava era o integrador devolvendo — deixou de ter o que
-    // excetuar: quem entra aqui e sempre o executor, e ele segura a lease.
-    let claimLease = status === "executando" || status === "resultado_entregue"
-      ? requireClaimLease(directory, options.claimToken)
-      : null;
-    // OP-571: precisa vir ANTES do portao de interface porque so ele sabe QUAIS `.js` de
-    // outbox/codigo pulam a exigencia — os byte-identicos ao que a devolucao pendente gravou.
-    // `devolucaoAntesDaEntrega` e computada uma vez e reaproveitada abaixo (linha ~1150), na
-    // guarda DEVOLUCAO_SEM_CONSERTO que ja fazia a MESMA consulta: mesmos `current.events`,
-    // mesmo instante, resultado identico — reusar em vez de rodar `devolucaoPendente` de novo
-    // nao muda comportamento, so evita duas varreduras do mesmo historico.
-    const devolucaoAntesDaEntrega = status === "resultado_entregue" && previous === "executando"
-      ? devolucaoPendente(current.events)
-      : null;
-    // OP-716: sem devolucao pendente, a referencia e a fotografia do ultimo `resultado_entregue`.
-    const codigoAnterior = status === "resultado_entregue" && previous === "executando"
-      ? fotografiaDeReferencia(current.events, devolucaoAntesDaEntrega)
-      : "";
-    if (status === "resultado_entregue") validateDeliveryReady(directory, id, { codigoAnterior });
-    if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
-    // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
-    // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
-    if (status === "devolvida" && !String(options.reason || "").trim()) {
-      throw taskError("REASON_REQUIRED", `Motivo obrigatorio para devolver ${id} por defeito formal.`);
-    }
-    const atorEfetivo = options.ator || claimLease?.owner;
-    exigirSeparacao(current.events, status, atorEfetivo, previous);
+A guarda de `OP-609` continua de pe e fica mais forte: caminho sob `research/` sem linha e sem
+`id` igual a entidade continua irresolvido — e agora derruba o build.
 
-    // Porta 1 — proposta sem decisao. O executor pode ter proposto tarefa ou oportunidade na
-    // outbox; se a revisao passar por cima, o achado some e o canal de proposta vira teatro.
-    // Porta 6 — devolucao desfeita sem conserto. Medido quatro vezes (T-038, T-040, T-056,
-    // T-046; OP-155 e OP-211): o integrador devolve por defeito formal, ninguem toca um byte
-    // da outbox, e a cadeia de julgamento roda de novo — a devolucao e desfeita por
-    // TRANSICAO em vez de por conserto. Em T-046 a guarda estava escrita em prosa no motivo
-    // do proprio evento de devolucao e nao teve efeito nenhum, porque nenhuma linha de
-    // codigo le motivo de evento. Aqui ela e um digest comparado.
-    //
-    // Devolucao gravada ANTES desta guarda nao tem `outbox_sha256` e passa: nao ha contra o
-    // que comparar, e inventar um digest retroativo seria afirmar sobre bytes que ninguem
-    // mediu na hora. Limite conhecido, nao lacuna silenciosa.
-    // A guarda de digest (T-069) nasceu em `em_revisao` porque a rota legada devolvia direto
-    // para `resultado_entregue`: o proximo degrau da tarefa devolvida era o julgamento, e era
-    // ali que a devolucao podia ser desfeita por transicao. Com `devolvida` (T-070) a rota
-    // passou a ser `devolvida -> reivindicada -> executando -> resultado_entregue`, e o degrau
-    // em que a devolucao se desfaz virou a REENTREGA. Sem mover a guarda junto, ela ficaria
-    // orfa na rota nova: em `em_revisao` a devolucao ja nao esta pendente (o executor
-    // reentregou), e nada compararia byte nenhum.
-    //
-    // Ela nao foi MOVIDA e sim DUPLICADA de proposito: o ramo de `em_revisao` continua sendo o
-    // unico que cobre cadeia gravada antes desta mudanca, em que a devolucao aponta para
-    // `resultado_entregue`. Apagar aquele ramo abriria de novo, para as tarefas legadas, o
-    // buraco que T-069 fechou.
-    let markdownDaReentrega = [];
-    if (status === "resultado_entregue" && previous === "executando") {
-      const devolucao = devolucaoAntesDaEntrega;
-      const gravado = devolucao?.payload?.outbox_sha256;
-      if (gravado && gravado === digestOutbox(directory)) {
-        throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentregar agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
-      }
-      markdownDaReentrega = markdownAlterados(directory, devolucao?.payload?.outbox_markdown_sha256);
-    }
+## 3. O conserto (diff: +63 / -12 linhas)
 
-    if (status === "em_revisao") {
-      const devolucao = devolucaoPendente(current.events);
-      const gravado = devolucao?.payload?.outbox_sha256;
-      if (gravado && gravado === digestOutbox(directory)) {
-        throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentrar no julgamento agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
-      }
-      const pend = propostasPendentes(directory);
-      if (pend) {
-        throw taskError("PROPOSTAS_PENDENTES", `${pend.total - pend.decididas} proposta(s) sem decisao em ${pend.arquivo}. Rode 'node research/ferramentas/propor.js confirmar --task-dir ${directory} --ator <voce>' antes de revisar.`);
-      }
-    }
+`git diff --no-index --numstat bundle/arquivos/research/ferramentas/montar-contexto.js
+outbox/codigo/montar-contexto.js` -> `63 12`. Fonte base: `sha256`
+`c0b00150502d5113080f4fdd848c130ae8bf08147d6105eb4bd87634da7130a4`, o mesmo do arquivo vivo
+em 2026-09-25 (`sha256sum research/ferramentas/montar-contexto.js`, rodado duas vezes na
+execucao; nenhuma deriva). Copia corrigida: `sha256`
+`d13caca1a112480a2c54fcb30d39c3f91b55955c483f8178c6430edd8e9d9a3a` (LF; `grep -c $'\r'` = 0).
 
-    // Porta 3 — bloqueio sem achado. Tarefa bloqueada E um achado: alguem mediu por que ela
-    // nao anda, e essa medicao vale para quem for decompo-la. Sem oportunidade, o achado
-    // morre dentro da pasta da tarefa, que foi exatamente o que aconteceu com T-001 — o
-    // calculo de 1,34 MB contra 1 MB so existia num arquivo que ninguem fora dali lia.
-    if (status === "bloqueada") {
-      const op = String(options.oportunidade || "").trim();
-      if (!/^OP-\d{3,}$/.test(op)) {
-        throw taskError("BLOQUEIO_SEM_ACHADO", "Bloquear exige --oportunidade OP-NNN: registre o achado com 'node research/ferramentas/oportunidades.js criar' antes, para que o motivo do bloqueio saia da pasta da tarefa e chegue a quem pode decompo-la.");
-      }
-    }
+1. **Quarta porta** `nascidoNoRepositorio` (secao 2).
+2. **Linha de `## Arquivos` irresolvida e fatal**: `resolveSources` junta as linhas que nao
+   resolvem (propriedade nao resolvida, caminho autoritativo ausente, arquivo ausente) e, antes
+   da checagem de hash, lanca `CONTEXT_UNRESOLVED` listando `caminho [entidade] motivo` de cada
+   uma. O bundle nao e publicado. Linhas que a montagem escreveu a mao em
+   `Referencias nao resolvidas` continuam **nao** fatais (teste proprio, secao 4).
+3. **Excecao preservada, e declarada:** outbox **mutavel** sem `origem_estado` continua virando
+   Exclusao + referencia nao resolvida sem derrubar o build. A primeira versao do conserto
+   tornava esse caso fatal e a suite viva reprovou (secao 5, item 3); o contrato e fixado por
+   teste que nao e meu mudar.
+4. Mensagem da irresolucao passou a nomear as cinco portas, em vez de "fora de legacy/ ou
+   obsidian/".
 
-    // Porta 2 — falha que nao realimenta. Tarefa morta pelo PROPRIO criterio e resultado
-    // cientifico legitimo e nao gera nada; qualquer outra falha tem de deixar rastro na fila,
-    // senao o sistema esquece o que descobriu ao falhar.
-    if (status === "falhou") {
-      const porCriterio = options.porCriterioDeMorte === true || options.porCriterioDeMorte === "true";
-      const op = String(options.oportunidade || "").trim();
-      if (!porCriterio && !op) {
-        throw taskError("FALHA_SEM_RASTRO", "Falhar exige --por-criterio-de-morte (a tarefa morreu pela medicao que ela mesma declarou, e isso e resultado) OU --oportunidade OP-NNN (a falha achou algo que volta para a fila).");
-      }
-      if (op && !/^OP-\d{3,}$/.test(op)) throw taskError("FALHA_SEM_RASTRO", `--oportunidade invalida: '${op}'`);
-    }
+## 4. Medicoes antes/depois
 
-    // Portas 4 e 5 — reservar nao pode ser julgar. Medido em T-033, eventos 8, 9 e 10:
-    // `resultado_entregue -> em_revisao -> em_conformidade -> concluida` em 2,917 SEGUNDOS,
-    // tres atores distintos, nenhum trabalho entre eles. As tres agendas dispararam no mesmo
-    // instante e cada `despertar --reservar` avancou um degrau. A separacao de atores estava
-    // satisfeita — e ninguem revisou nada. Quando a tarefa fechou nao existia parecer algum
-    // contra ela; o parecer, bloqueante, apareceu 13 minutos DEPOIS do estado terminal.
-    //
-    // A separacao de atores responde 'quem', e respondia bem. Nao respondia 'o que foi feito',
-    // e para os degraus de julgamento a resposta tem de ser um artefato.
-    if (status === "em_conformidade" || status === "concluida") {
-      const { pareceresEm, parecerVigente, ultimaEntrega } = require("./revisao-critica.js");
-      const pareceres = pareceresEm(path.resolve(raizAbsoluta(root), ".."), id);
+### 4.1 Raiz sintetica (12 casos)
 
-      // Porta 4 — merito aprovado sem parecer. `em_conformidade` AFIRMA que o merito foi
-      // julgado; sem artefato a afirmacao nao tem lastro, e o que nao esta escrito ninguem
-      // contesta. So `em_conformidade` exige: `concluida` vem depois e ja herda a exigencia.
-      if (status === "em_conformidade" && !pareceres.some((p) => p.corpo_escrito)) {
-        throw taskError("PARECER_AUSENTE", `Nenhum parecer 'avaliacao.revisao_critica' com alvo_entidade ${id}. Passar a em_conformidade sem parecer e declarar merito julgado sem julgar: escreva o parecer com 'node research/ferramentas/revisao-critica.js criar --alvo ${id} --severidade bloqueante|maior|menor --titulo "<o que foi medido>"' antes de transicionar.`);
-      }
+`outbox/codigo/montar-contexto-t203.test.js`, rodando o CLI real
+(`node research/ferramentas/montar-contexto.js build ...`) em raizes criadas no scratchpad. Em
+`depois`, a pre-carga `outbox/codigo/substituir-modulo.js` compila o fonte da copia no lugar
+do vivo, sem mover arquivo.
 
-      if (status === "em_conformidade" && !pareceres.some((p) =>
-        p.corpo_escrito && p.estado !== "retirada" && parecerVigente(p, ultimaEntrega(current.events), path.resolve(raizAbsoluta(root), "../..")))) {
-        throw taskError("PARECER_DESATUALIZADO", `${id}: nenhum parecer vigente para a ultima entrega; emita o julgamento desta entrega antes de transicionar.`);
-      }
+```
+T203_VERSAO=antes  T203_TMP=<scratchpad>/agente-1-T-203/fix node --test outbox/codigo/montar-contexto-t203.test.js
+T203_VERSAO=depois T203_TMP=<scratchpad>/agente-1-T-203/fix node --test outbox/codigo/montar-contexto-t203.test.js
+```
 
-      // Porta 5 — encerrar por cima do bloqueio. Mesma regra que `validar.js` ja aplica a
-      // entidade em `propriedade.md`: enquanto houver parecer aberto E bloqueante, nao passa.
-      // Levantar o bloqueio exige resolver o parecer, nao contorna-lo. A saida e `bloqueada`,
-      // que exige --oportunidade e portanto devolve o achado a fila em vez de enterra-lo.
-      const travas = pareceres.filter((p) => p.estado === "aberta" && p.severidade === "bloqueante");
-      if (travas.length) {
-        throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer com 'node research/ferramentas/revisao-critica.js resolver --arquivo <parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"' (ou 'retirar', se o achado nao procede) depois de enactar o menor conserto, ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
-      }
-    }
-    // Porta 7 (T-177) — quorum de nivel 3 cobrado por CODIGO, e nao so por prosa. Fica ANTES
-    // do retorno de `--dry-run` de proposito: perguntar se a porta passa tem de exercer a
-    // cobranca, senao a conferencia mente sobre o portao que ela diz conferir.
-    exigirQuorumNivel3(root, id, current.events, previous, status, atorEfetivo);
-    if (options.dryRun) return { ok: true, modo: "SEM ESCREVER", id, estado_anterior: previous, estado_destino: status, ator: atorEfetivo || null };
-    // OP-426/OP-446: cinco minutos protegem a reivindicacao que ainda nao comecou, mas nao
-    // sao o orcamento da execucao. A entrada efetiva renova o MESMO token por quatro horas;
-    // tarefa mais longa ainda pode usar `lease.js renew`, sem readquirir identidade.
-    if (status === "executando") {
-      claimLease = await renewLease(path.join(directory, "lease"), options.claimToken, EXECUCAO_CLAIM_TTL_MS);
-    }
-    const ocorridoEm = options.at || new Date().toISOString();
-    if (markdownDaReentrega.length) atualizarDatasOutbox(directory, markdownDaReentrega, ocorridoEm.slice(0, 10));
-    // `outbox_codigo_sha256` so entra quando NAO vazio: o parser de front matter (`metadata.js`)
-    // le `chave:` sem valor como CONTAINER `{}`, nao como string vazia, e `String({})` viraria
-    // `"[object Object]"` no round-trip -- o hash recalculado divergiria do gravado e TODA
-    // devolucao sem `.js` em outbox/codigo (a maioria) passaria a responder EVENT_CHAIN_CORRUPT.
-    // Omitir a chave quando nao ha nada a comparar evita a linha vazia por completo.
-    // OP-716: tambem em `resultado_entregue`, para a reentrega que volta sem passar por `devolvida`.
-    const outboxCodigoSha256 = status === "devolvida" || status === "resultado_entregue" ? manifestoCodigoOutbox(directory) : "";
-    // T-196 (OP-701): a fotografia de conteudo dos arquivos guardados por ancora, contra a qual
-    // `exigirQuorumNivel3` compara na `concluida`. So em raiz que E copia do repositorio, pela
-    // mesma regra que decide se a cobranca olha; fora dela a chave nao entra.
-    const raizDoProjeto = path.resolve(raizAbsoluta(root), "..", "..");
-    const ancoradosSha256 = (status === "reivindicada" || status === "executando") && noEscopo(raizDoProjeto) ? fotografiaAncorados(raizDoProjeto) : "";
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}), ...(ancoradosSha256 ? { ancorados_sha256: ancoradosSha256 } : {}) }, prevHash: current.events.at(-1).hash };
-    event.hash = eventHash(event); appendEvent(directory, event);
-    const meta = current.projection.metadata;
-    const { title, objective, instructions } = projectionFields(directory, id);
-    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, lab: meta.lab, classe: meta.classe, prioridade: meta.prioridade, morte: meta.criterio_de_morte, isencaoMorte: meta.isencao_criterio_de_morte, status, createdAt: meta.criado_em, updatedAt: event.at }));
-    const result = { event, state: readTask(root, id).state };
-    if (claimed) result.claimLease = claimed;
-    if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
-    if (verdictLease) releaseLease(verdictLease.leaseDir, verdictLease.lease.token);
-    return result;
-  } catch (error) {
-    if (claimed) {
-      try { releaseLease(path.join(directory, "lease"), claimed.token); } catch {}
-    }
-    throw error;
-  } finally { if (lease) releaseLease(leaseDir, lease.token); }
-}
+Saidas integrais em `outbox/tabelas/t203-antes.txt` e `t203-depois.txt`: **12 de 12 passam em
+cada versao**, e cada versao afirma o seu comportamento:
 
-function parseFlags(argv) {
-  const [command, ...rest] = argv, flags = {};
-  for (let i = 0; i < rest.length; i += 1) {
-    if (!rest[i]?.startsWith("--")) throw taskError("INVALID_ARGUMENT", "Flags invalidas.");
-    const key = rest[i].slice(2), next = rest[i + 1];
-    if (next !== undefined && !next.startsWith("--")) { flags[key] = next; i += 1; }
-    else flags[key] = true;
-  }
-  return { command, flags };
-}
-async function main(argv = process.argv.slice(2)) {
-  const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
-  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], verdictToken: flags["verdict-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined, dryRun: flags["dry-run"] === true || flags["dry-run"] === "true" || flags.conferir === true || flags.conferir === "true" });
-  else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
-  else if (command === "recover") result = await recoverTask(flags.root, flags.id);
-  else if (command === "reescopo") result = await reescoparTask(flags.root, flags.id, { ator: flags.ator, reason: flags.reason, fonte: flags.fonte, fonteSha256: flags["fonte-sha256"], objective: flags.objective, morte: flags.morte, classe: flags.classe });
-  else if (command === "show") result = readTask(flags.root, flags.id);
-  else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
-  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|reescopo|show|verify --root <dir>.");
-  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-}
+| caso | antes (vivo) | depois (copia) |
+|---|---|---|
+| `test/run.js`, `AGENTS.md`, `package.json`, `lib/legado.js`, `artigos/x/preprint.md` | exit 0, arquivo **ausente** de `bundle/arquivos/`, 1 referencia nao resolvida | exit 0, arquivo **congelado**, origem `repositorio`, 0 nao resolvidas |
+| `research/notas/fantasma.md` sem linha e sem id | exit 0, nao congelado | exit 1 `CONTEXT_UNRESOLVED`, stderr nomeia o caminho, sem bundle |
+| `artigos/migrando.md` registrado como `destino` de outra entidade | exit 0, nao congelado | exit 1, nao congelado |
+| `fontes-legadas/nao-existe.md` | exit 0, nao congelado | exit 1, nao congelado |
+| `.git/config`, `node_modules/x/index.js` | exit 0, nao congelado | exit 1, nao congelado |
+| `test/ausente.js` (nao existe) | exit 0, nao congelado | exit 1, nao congelado |
+| so referencia manual em `Referencias nao resolvidas` | exit 0 | exit 0 |
 
-// `STATES`, `TERMINAL` e `NEXT` passam a sair daqui porque o painel precisa da ORDEM canonica
-// da cadeia para desenhar as colunas do processo, e a alternativa era reescrever a lista de
-// estados dentro do painel. Lista de estado repetida ja divergiu nesta arvore: OP-218 mediu
-// `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
-// `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
-// transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
-if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });
+### 4.2 Repositorio real (casos T-186, T-191, OP-176)
+
+`node <scratchpad>/agente-1-T-203/real.js <repo> <scratchpad>/agente-1-T-203/real <versao> <caso>`:
+`--project-root` e o repositorio vivo, `propriedade.md` vivo (635 linhas validadas pelo
+`validateOwnership`), mas tarefa, manifesto e bundle ficam no scratchpad — nenhum bundle
+congelado de tarefa viva foi remontado. A linha de T-186 e a mesma da prova de contexto dela
+(`test.run | test/run.js`, lida em `bundle/arquivos/research/tarefas/T-186/bundle/prova-contexto.md`
+linhas 102 e 108). Saida integral em `outbox/tabelas/t203-repositorio-real.txt`:
+
+| caso | antes | depois |
+|---|---|---|
+| T-186 `test/run.js` | exit 0, `test/run.js:ausente`, unresolved `test.run` | exit 0, `test/run.js:congelado`, sha256 `255aa2396cd1...` |
+| T-191 `package.json` | exit 0, ausente | exit 0, congelado, `689dadb9e128...` |
+| OP-176 `AGENTS.md` | exit 0, ausente | exit 0, congelado, `30ca75a3b7fd...` |
+
+Sobre T-191: `grep -c package.json` na prova de contexto congelada de T-191 da **0** — a
+montagem dela nunca declarou `package.json` em `Arquivos`. O conserto torna a linha possivel;
+nao reconstitui o que aquela montagem deixou de pedir (isso continua com `OP-766`/diretor).
+
+### 4.3 Criterio de morte
+
+- (c) **nao disparou:** o vivo sai 0 com a linha de `test/run.js` e nao congela (4.1 e 4.2) —
+  o defeito medido e o mesmo que T-186 viu.
+- (a) **nao disparou:** depois do conserto a linha congela `test/run.js` (4.1, 4.2).
+- (b) **nao disparou** nos casos testados: caminho sob `research/` sem linha, caminho nomeado
+  como `destino` no ledger e caminho legado nao declarado sao todos recusados (4.1). Limite:
+  isto testa os ramos que conheco, nao todo caminho possivel.
+
+## 5. Regressao
+
+1. `npm test` com o vivo: 378 testes, 370 passam, 0 falham, 8 pulados
+   (`outbox/tabelas/npm-test-antes.txt`).
+2. `npm test` com a copia, via `NODE_OPTIONS=--require=<outbox>/codigo/substituir-modulo.js`
+   `MC_ALVO=<repo>/research/ferramentas/montar-contexto.js MC_SUBSTITUTO=<outbox>/codigo/montar-contexto.js`:
+   378 / 370 / 0 / 8 (`outbox/tabelas/npm-test-depois.txt`).
+3. A primeira rodada de `depois`, antes da excecao da secao 3 item 3, deu **1 falha**:
+   `operacao.test.js:2768`, *"OP-336 OP-445 OP-448 OP-458: outbox mutavel exige estado
+   declarado..."*, com `CONTEXT_UNRESOLVED` lancado de `montar-contexto.js:425` — a pilha e
+   tambem a prova de que a pre-carga substituiu o fonte vivo dentro da suite.
+4. `npm run research:preflight`: `[RESEARCH] PASSOU: 6708 documentos, 6708 IDs` na rodada final (6701 numa rodada anterior da mesma sessao; o acervo cresce por outros atores), com o vivo e
+   com a pre-carga.
+
+## 6. O que nao medi, e o limite do que afirmo
+
+- Nao li `operacao.test.js` (fora do bundle pelo teto); sei so o nome e a mensagem do caso que
+  falhou. Nao sei se ha outro teste que dependa da mensagem antiga "fora de legacy/ ou
+  obsidian/" em caminho nao exercitado — a suite inteira passou, entao nenhum dos 370 depende.
+- Nao medi `planContext`: ele tem caminho proprio de irresolucao e nao foi tocado. Um `plan`
+  pode continuar produzindo manifesto que o novo `build` recusa; isso e o comportamento
+  desejado (falha na hora de congelar), mas nao foi testado.
+- Nao conferi se algum consumidor le `origin` da prova de contexto esperando so
+  `research|obsidian`. O valor novo `repositorio` passou pelo `validar.js` (preflight) e pela
+  suite; fora disso, nao sei.
+- Instalar a copia e ato de quem integra. Tarefas vivas com bundle ja congelado nao mudam.
+- `.git`/`node_modules` recusados por lista; `.rag/**` e `artigos/**` passam pela regra geral
+  (testado `artigos/x/preprint.md`; `.rag/` nao testado).
+
+## 7. Anomalia
+
+Nenhuma no objeto. Registro de conduta: a rodada foi interrompida por limite de API; as duas
+leases (claim e rodada) expiraram. A claim foi readquirida por `lease.js acquire --owner agente-1`
+com a tarefa ainda `executando` e dono `agente-1`; nenhum outro ator tocou a pasta (eventos
+000001–000007 inalterados).
+
+## 8. Transferencia
+
+**Sim**, com baixo custo e risco de falsa analogia pequeno. Estrutura abstrata: *um ledger que
+cobre so uma relacao (origem -> destino) define por complemento o que ele nao pode governar;
+recusar o complemento como "sem registro" confunde fora-do-escopo com irregular*. Candidatos:
+`validar.js`/`propriedade.js` na conferencia de Wikilinks para a raiz (OP-176 menciona o mesmo
+vao em outros consumidores) e `planContext` (secao 6). Custo: uma leitura de cada consumidor e um
+teste por porta. Transferencia gera hipotese, nao prova.
+
+## 9. Nota de reentrega da interface
+
+A primeira tentativa de `resultado_entregue` foi recusada por `CODIGO_SEM_INTERFACE`
+(`montar-contexto-t203.test.js` sem `require.main === module`). Os dois arquivos auxiliares
+passaram a exportar interface (`registrarTestes`, `instalar`) com o main protegido, e todas as
+medicoes das secoes 4 e 5 foram **rodadas de novo** depois da mudanca, com os mesmos
+resultados (12/12, 12/12, seis linhas reais, `npm test` 378/370/0/8). `sha256` finais:
+`montar-contexto-t203.test.js` `be12318a939e677de59ab00336fffcdd2fee0ab8e3f58da7bb4c77d3cac09398`,
+`substituir-modulo.js` `b047dbceb347bcf1ce76a50ad0d99e1e89efea5c2cbd19927e67e1d9ca787198`,
+`montar-contexto.js` inalterado (`d13caca1...`).
+
+## research/tarefas/T-203/outbox/tabelas/npm-test-antes.txt
+
+﹣ OP-612: lotes dos benchmarks preservam saida e ordem do rg, inclusive nomes com espacos (4.4267ms) # rg binario indisponivel
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+ℹ corpus veio de: ANEXO A do bundle de T-150
+﹣ [morte] criterio de morte 1 de T-151: consulta sem citar o gabarito traz paper_spectralsquarefree.tex no top 10, contra indice regenerado do zero nesta rodada (0.3192ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [defeito] OP-618: consulta com termo do gabarito nao sinalizava nada na versao congelada; a vivo publica `vazamento.detectado` (0.3119ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [anti-trapaca] a guarda casa por SUBSTRING em minusculas, nao por token exato -- nao da para escapar variando so a caixa (0.217ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] consulta sem nenhum termo do gabarito nunca marca vazamento.detectado (0.2241ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] a guarda NUNCA bloqueia: consulta com termo do gabarito continua devolvendo resultados (0.2499ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+ℹ OP-698 2026-09-25T07:03:13.835Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+﹣ frontend nao contem escrita nem segunda fonte estatica do grafo (0.0834ms) # legacy/index.html e o visualizador do vault legado, nao o frontend vivo (public/index.html): sai com a pasta
+﹣ CLI retorna codigo diferente de zero para Registry invalido (0.1012ms) # scripts/validate_registry.js so existe em legacy/ e nao e origem declarada: sai com a pasta
+ℹ tests 378
+ℹ suites 0
+ℹ pass 370
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 54373.8279
+
+## research/tarefas/T-203/outbox/tabelas/npm-test-depois.txt
+
+﹣ OP-612: lotes dos benchmarks preservam saida e ordem do rg, inclusive nomes com espacos (7.3345ms) # rg binario indisponivel
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+ℹ corpus veio de: ANEXO A do bundle de T-150
+﹣ [morte] criterio de morte 1 de T-151: consulta sem citar o gabarito traz paper_spectralsquarefree.tex no top 10, contra indice regenerado do zero nesta rodada (0.3606ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [defeito] OP-618: consulta com termo do gabarito nao sinalizava nada na versao congelada; a vivo publica `vazamento.detectado` (0.2935ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [anti-trapaca] a guarda casa por SUBSTRING em minusculas, nao por token exato -- nao da para escapar variando so a caixa (0.239ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] consulta sem nenhum termo do gabarito nunca marca vazamento.detectado (0.2828ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+﹣ [contrato] a guarda NUNCA bloqueia: consulta com termo do gabarito continua devolvendo resultados (0.2484ms) # Ollama indisponivel nesta rodada (ver diagnostico de before()); sem indice real nao ha o que medir
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+ℹ OP-698 2026-09-25T12:24:47.392Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+﹣ frontend nao contem escrita nem segunda fonte estatica do grafo (0.1278ms) # legacy/index.html e o visualizador do vault legado, nao o frontend vivo (public/index.html): sai com a pasta
+﹣ CLI retorna codigo diferente de zero para Registry invalido (0.1771ms) # scripts/validate_registry.js so existe em legacy/ e nao e origem declarada: sai com a pasta
+ℹ tests 378
+ℹ suites 0
+ℹ pass 370
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 58380.9855
+
+## research/tarefas/T-203/outbox/tabelas/t203-antes.txt
+
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+# {"versao":"antes","status":0,"stderr":"","unresolved":1,"origens":[]}
+✔ antes: test/run.js nascido no repositorio (151.4245ms)
+✔ antes: AGENTS.md nascido no repositorio (146.3395ms)
+✔ antes: package.json nascido no repositorio (93.2968ms)
+✔ antes: lib/legado.js nascido no repositorio (163.686ms)
+✔ antes: artigos/x/preprint.md nascido no repositorio (128.4815ms)
+✔ antes: guarda research-sem-linha-e-sem-id (117.5595ms)
+✔ antes: guarda destino-registrado-fora-de-research (157.2961ms)
+✔ antes: guarda legado-nao-declarado (101.5458ms)
+✔ antes: guarda git-interno (112.0165ms)
+✔ antes: guarda node-modules (116.0211ms)
+✔ antes: guarda raiz-inexistente (96.1117ms)
+✔ antes: referencia declarada a mao nao derruba o build (135.3982ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1624.2631
+
+## research/tarefas/T-203/outbox/tabelas/t203-depois.txt
+
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["test/run.js=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["AGENTS.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["package.json=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["lib/legado.js=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["artigos/x/preprint.md=repositorio"]}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":0,"stderr":"","unresolved":1,"origens":[]}
+✔ depois: test/run.js nascido no repositorio (159.5858ms)
+✔ depois: AGENTS.md nascido no repositorio (143.7531ms)
+✔ depois: package.json nascido no repositorio (140.7139ms)
+✔ depois: lib/legado.js nascido no repositorio (201.3545ms)
+✔ depois: artigos/x/preprint.md nascido no repositorio (124.0616ms)
+✔ depois: guarda research-sem-linha-e-sem-id (71.8508ms)
+✔ depois: guarda destino-registrado-fora-de-research (91.5072ms)
+✔ depois: guarda legado-nao-declarado (65.4512ms)
+✔ depois: guarda git-interno (103.0549ms)
+✔ depois: guarda node-modules (127.7582ms)
+✔ depois: guarda raiz-inexistente (80.1446ms)
+✔ depois: referencia declarada a mao nao derruba o build (86.922ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1503.9862
+
+## research/tarefas/T-203/outbox/tabelas/t203-repositorio-real.txt
+
+{"caso":"T-186","versao":"antes","exit":0,"stderr":"","unresolved":[{"referencia":"test.run","motivo":"entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: test/run.js"}],"sources":[],"congelados":["test/run.js:ausente"],"totalBytes":30345}
+{"caso":"T-186","versao":"depois","exit":0,"stderr":"","unresolved":[],"sources":["test/run.js=repositorio=255aa2396cd1"],"congelados":["test/run.js:congelado"],"totalBytes":36705}
+{"caso":"T-191","versao":"antes","exit":0,"stderr":"","unresolved":[{"referencia":"package","motivo":"entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: package.json"}],"sources":[],"congelados":["package.json:ausente"],"totalBytes":30345}
+{"caso":"T-191","versao":"depois","exit":0,"stderr":"","unresolved":[],"sources":["package.json=repositorio=689dadb9e128"],"congelados":["package.json:congelado"],"totalBytes":34350}
+{"caso":"OP-176","versao":"antes","exit":0,"stderr":"","unresolved":[{"referencia":"AGENTS","motivo":"entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: AGENTS.md"}],"sources":[],"congelados":["AGENTS.md:ausente"],"totalBytes":30341}
+{"caso":"OP-176","versao":"depois","exit":0,"stderr":"","unresolved":[],"sources":["AGENTS.md=repositorio=30ca75a3b7fd"],"congelados":["AGENTS.md:congelado"],"totalBytes":47835}

@@ -1,0 +1,42 @@
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[INVALID_PATH] arquivo de contexto invalido: research//notas/fantasma.md","unresolved":null,"origens":null}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["AGENTS.md=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["test/run.js=repositorio"]}
+# {"versao":"depois","status":0,"stderr":"","unresolved":0,"origens":["artigos/research/nota.md=repositorio"]}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+# {"versao":"depois","status":1,"stderr":"[CONTEXT_UNRESOLVED] 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:","unresolved":null,"origens":null}
+✔ depois: ataque ./research/notas/fantasma.md -> research/notas/fantasma.md (173.3814ms)
+✔ depois: ataque Research/notas/fantasma.md -> research/notas/fantasma.md (122.3927ms)
+✔ depois: ataque ./fontes-legadas/x.md -> fontes-legadas/x.md (130.6202ms)
+✔ depois: ataque Fontes-Legadas/x.md -> fontes-legadas/x.md (154.3268ms)
+✔ depois: ataque .GIT/config -> .git/config (122.4643ms)
+✔ depois: ataque research/./notas/fantasma.md -> research/notas/fantasma.md (130.809ms)
+✔ depois: ataque ./research/claims/C-1.md -> research/claims/C-1.md (126.7576ms)
+✔ depois: ataque Research/claims/C-1.md -> research/claims/C-1.md (127.5087ms)
+✔ depois: ataque RESEARCH/notas/fantasma.md -> research/notas/fantasma.md (141.2469ms)
+✔ depois: ataque ./.git/config -> .git/config (148.6499ms)
+✔ depois: ataque Node_Modules/x/index.js -> node_modules/x/index.js (112.1512ms)
+✔ depois: ataque research//notas/fantasma.md -> research/notas/fantasma.md (113.6523ms)
+✔ depois: controle AGENTS.md (206.8477ms)
+✔ depois: controle test/run.js (178.7945ms)
+✔ depois: controle artigos/research/nota.md (197.5322ms)
+✔ depois: custo ./AGENTS.md (arquivo AGENTS.md) (127.665ms)
+✔ depois: custo agents.md (arquivo AGENTS.md) (130.3514ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2623.9664

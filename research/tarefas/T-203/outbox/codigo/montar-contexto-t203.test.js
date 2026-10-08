@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-25
-// atualizado_em: 2026-09-25
+// atualizado_em: 2026-10-08
 //
 // T-203 (OP-609, OP-771): mede `montar-contexto.js build` em raizes de projeto SINTETICAS, uma
 // por caso, pelo CLI real (codigo de saida + bundle no disco). Roda contra a ferramenta viva
@@ -26,7 +26,8 @@ const { spawnSync } = require("node:child_process");
 
 const REPO = path.resolve(process.env.T203_REPO || path.join(__dirname, "..", "..", "..", "..", ".."));
 const FERRAMENTA = path.join(REPO, "research", "ferramentas", "montar-contexto.js");
-const COPIA = path.join(__dirname, "montar-contexto.js");
+// T203_COPIA (volta 2): mede outra copia, p.ex. a da entrega anterior congelada no bundle.
+const COPIA = path.resolve(process.env.T203_COPIA || path.join(__dirname, "montar-contexto.js"));
 const HOOK = path.join(__dirname, "substituir-modulo.js");
 const VERSAO = process.env.T203_VERSAO || "antes";
 const TMP = process.env.T203_TMP || os.tmpdir();
@@ -36,9 +37,12 @@ const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 function escrever(raiz, rel, texto) { const f = path.join(raiz, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, texto); return f; }
 
 // linhas: [{ entidade, caminho, conteudo? }] — conteudo undefined => arquivo nao criado.
-function montarRaiz(nome, linhas, { registros = [] } = {}) {
+function montarRaiz(nome, linhas, { registros = [], preparar = null } = {}) {
   const raiz = fs.mkdtempSync(path.join(TMP, `t203-${nome}-`));
   escrever(raiz, "research/governanca/papeis/agente-cientifico.md", "---\nid: papel-sintetico\n---\n\n# Papel sintetico\n");
+  // T-203 volta 2: cria arquivos na grafia CANONICA antes de as linhas (possivelmente
+  // disfarcadas) serem escritas, para o disfarce apontar para o mesmo arquivo do disco.
+  if (preparar) preparar(raiz);
   const cab = "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |\n|---|---|---|---|---|---|---|\n";
   const corpo = registros.map((r) => {
     const conteudo = `legado ${r.entidade}\n`;

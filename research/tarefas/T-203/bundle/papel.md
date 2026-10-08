@@ -1,10 +1,10 @@
 ---
-id: bundle:35942f12-66c7-4627-ba36-a76313c67448:papel
+id: bundle:41860a99-ab17-426b-8173-c321e432f41f:papel
 tipo_documento: governanca.papel
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:35942f12-66c7-4627-ba36-a76313c67448
+bundle_id: bundle:41860a99-ab17-426b-8173-c321e432f41f
 papel: agente-cientifico
 fonte_papel: research/governanca/papeis/agente-cientifico.md
 fonte_papel_sha256: 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58

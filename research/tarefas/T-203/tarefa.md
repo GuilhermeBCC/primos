@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-203
-estado_operacional: montando_contexto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: falha se, depois do conserto, `build` com uma linha `## Arquivos` apontando para `test/run.js` ainda terminar com codigo 0 sem congelar o arquivo; ou se `build` congelar por hash um caminho em migracao sem linha em propriedade.md; ou se algum dos seis pedidos do script de ataque de OP-791 (`./research/notas/fantasma.md`, `Research/notas/fantasma.md`, `./fontes-legadas/x.md`, `Fontes-Legadas/x.md`, `.GIT/config`, `research/./notas/fantasma.md`) congelar arquivo com origem `repositorio` que resolva dentro de research/, de uma raiz legada ou de .git/; ou se o `build` atual, antes do conserto, ja recusar a linha de test/run.js (entao o que T-186 viu foi outra coisa e a tarefa mediu o defeito errado).
 criado_em: 2026-09-25T01:45:49.369Z
-atualizado_em: 2026-10-08T23:02:12.267Z
+atualizado_em: 2026-10-08T23:16:18.497Z
 ---
 
 # T-203 — montar-contexto.js: caminho da raiz fora de research/ (AGENTS.md, package.json, test/) congelavel, e linha de Arquivos irresolvida falha o build (OP-609, OP-771)

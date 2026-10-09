@@ -14,6 +14,8 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
+function main() {
+
 const B = path.join(__dirname, "..", "..", "bundle");
 const prova = fs.readFileSync(path.join(B, "prova-contexto.md"), "utf8").split(/\r?\n/);
 const ini = prova.findIndex((l) => l.startsWith("| entidade | path |"));
@@ -31,3 +33,8 @@ const bid = (fs.readFileSync(path.join(B, "manifesto.md"), "utf8").match(/^bundl
 console.log(`bundle ${bid}: ${ok + ruins.length} linhas; conferem ${ok}; divergem/ausentes ${ruins.length}`);
 for (const r of ruins) console.log(r);
 process.exit(ruins.length ? 1 : 0);
+}
+
+module.exports = { main };
+
+if (require.main === module) main();

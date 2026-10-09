@@ -1,0 +1,54 @@
+Q01	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:285	ocorrencias_no_arquivo=285
+Q02	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:286	ocorrencias_no_arquivo=286
+Q03	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:288	ocorrencias_no_arquivo=288
+Q04	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:290	ocorrencias_no_arquivo=290
+Q05	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:297	ocorrencias_no_arquivo=297
+Q06	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:299	ocorrencias_no_arquivo=299
+Q07	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:303	ocorrencias_no_arquivo=303
+Q08	OK	fontes-t225/openai-math/excertos/003a.excerto.txt:304	ocorrencias_no_arquivo=304
+Q09	OK	fontes-t225/openai-math/excertos/003b.excerto.txt:81	ocorrencias_no_arquivo=81
+Q10	OK	fontes-t225/openai-math/excertos/003b.excerto.txt:813	ocorrencias_no_arquivo=813
+Q11	OK	fontes-t225/openai-math/lean-docs/003.md:12	ocorrencias_no_arquivo=12
+Q12	OK	fontes-t225/openai-math/formalization-extrato.yaml:26	ocorrencias_no_arquivo=26
+Q13	OK	fontes-legadas/brain/REGISTRY.md:30	ocorrencias_no_arquivo=30
+Q14	OK	fontes-legadas/brain/REGISTRY.md:30	ocorrencias_no_arquivo=30
+Q15	OK	fontes-legadas/brain/REGISTRY.md:130	ocorrencias_no_arquivo=130
+Q16	OK	fontes-legadas/brain/REGISTRY.md:130	ocorrencias_no_arquivo=130
+Q17	OK	fontes-legadas/brain/REGISTRY.md:125	ocorrencias_no_arquivo=125
+Q18	OK	research/evidencias/externas/MED-C081-omega-exato-ate-1493.md:49	ocorrencias_no_arquivo=49
+Q19	OK	research/evidencias/externas/MED-C081-omega-exato-ate-1493.md:130	ocorrencias_no_arquivo=130
+Q20	OK	research/evidencias/externas/MED-C081-omega-exato-ate-1493.md:173	ocorrencias_no_arquivo=173
+Q21	OK	research/evidencias/n-menor-nao-residuo.js:14	ocorrencias_no_arquivo=14
+Q22	OK	research/labs/ramsey-paley-clique/lab.md:47	ocorrencias_no_arquivo=47
+Q23	OK	research/oportunidades/OP-178-c-076-registra-algoritmo-o-p-1-88-marcado-condicional-sem-no.md:32	ocorrencias_no_arquivo=32
+Q24	OK	artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md:373	ocorrencias_no_arquivo=373
+Q25	OK	artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md:376	ocorrencias_no_arquivo=376
+Q26	OK	artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:146	ocorrencias_no_arquivo=146
+Q27	OK	artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:857	ocorrencias_no_arquivo=857
+Q28	OK	fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp:1	ocorrencias_no_arquivo=1
+Q29	OK	fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp:21	ocorrencias_no_arquivo=21
+Q30	OK	fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp:22	ocorrencias_no_arquivo=22
+Q31	OK	fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp:110	ocorrencias_no_arquivo=110
+Q32	OK	research/oportunidades/OP-333-a-nota-de-alerta-ja-publicada-na-celula-de-c-081-registry-li.md:29	ocorrencias_no_arquivo=29
+
+trechos=32 falhas=0
+
+sha256 (bytes brutos) das copias do bundle lidas:
+86acd6533b5d129e0549cd84ecde65e48f54d044966f6e81b9cd6938f255a6fa  fontes-t225/openai-math/excertos/003a.excerto.txt
+a6c32ea22ff0323457dd24e95dcab00e55606156b2d1c0ff22e841f045a88e8e  fontes-t225/openai-math/excertos/003b.excerto.txt
+41e52ed718260e6feb1db218f8e97287e703cb63c6f16e6c36f5563e6e2395ce  fontes-t225/openai-math/lean-docs/003.md
+43aa0fe2b366ff1242c96a5bf193100540da7dce4ec7dcb08ce9269c7b24ca0c  fontes-t225/openai-math/formalization-extrato.yaml
+c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26  fontes-legadas/brain/REGISTRY.md
+b04d06a4d1b8b9ab55f44f296338c428dd4725345c0ba9670ee40c0591936a26  research/evidencias/externas/MED-C081-omega-exato-ate-1493.md
+1972cfc5c6b6eb2580ba815973f16aece2f19d564f5e98816d0ce0817b57c2ed  research/evidencias/n-menor-nao-residuo.js
+b3fc2f9a5a9aec3fb9d2f09b0fd825e5be81201e31ce76263f8fc43c5828a017  research/labs/ramsey-paley-clique/lab.md
+43223225399b14c3b0752b604a2580c0fb0e3fc46ac11086d6e7b656fafc2099  research/oportunidades/OP-178-c-076-registra-algoritmo-o-p-1-88-marcado-condicional-sem-no.md
+fe34d0b436314adca858e1d3f5ba3b8aaa6c3c8ec8acee43a343833814182250  artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md
+6cfc4a11ccebb5f5fcc0f126e6e320198b0769bbf3e00d59dc7976f3eae9e828  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex
+4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e  fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
+25be12e47dda80427dbc45ed9b299f227381ad5c38c444101b52e6b0ec98df9d  research/oportunidades/OP-333-a-nota-de-alerta-ja-publicada-na-celula-de-c-081-registry-li.md
+
+varredura fontes-legadas/brain/REGISTRY.md: 286 linhas, regex /n\(p\)|n[aã]o.?res[ií]duo|nonresidue|non-residue|Ringrose|Vinogradov|menor n[aã]o/i, linhas com hit = [30,127,130]
+
+varredura fontes-legadas/brain/.research/RETRACTIONS.md: 22 linhas, regex /n\(p\)|n[aã]o.?res[ií]duo|nonresidue|non-residue|Ringrose|Vinogradov|menor n[aã]o/i, linhas com hit = []
+controle positivo (REGISTRY l.130 casa o regex): PASSOU

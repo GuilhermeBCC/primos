@@ -7,7 +7,8 @@
 // atualizado_em: 2026-10-09
 //
 // Gancho de resolucao para testar uma versao de portao-precedencia.js SEM tocar a viva.
-// Uso: T230_PORTAO_ALVO=<caminho absoluto da versao> node --require <este arquivo> <teste.js>
+// Uso: node --test-reporter=tap gancho-portao.js <versao/portao-precedencia.js> <arquivo-de-teste.js>
+// (instala o redirecionamento e carrega o arquivo de teste no mesmo processo; node:test o executa).
 // Todo require cujo pedido termine em `ferramentas/portao-precedencia.js` (ou .js omitido)
 // resolve para o alvo. Imprime em stderr o alvo e seu sha256, para o log provar qual versao rodou.
 "use strict";
@@ -16,11 +17,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 
-const alvo = process.env.T230_PORTAO_ALVO;
 const PEDIDO = /(^|[\\/])ferramentas[\\/]portao-precedencia(\.js)?$/;
 
 function instalar(caminho) {
-  if (!caminho) throw new Error("T230_PORTAO_ALVO ausente");
+  if (!caminho) throw new Error("versao alvo ausente");
   const abs = path.resolve(caminho);
   const sha = crypto.createHash("sha256").update(fs.readFileSync(abs)).digest("hex");
   process.stderr.write(`[gancho-portao] alvo=${abs} sha256=${sha}\n`);
@@ -32,6 +32,13 @@ function instalar(caminho) {
   return { alvo: abs, sha256: sha };
 }
 
-if (alvo) instalar(alvo);
+function main(argv = process.argv.slice(2)) {
+  const [versao, teste] = argv;
+  if (!versao || !teste) throw new Error("uso: gancho-portao.js <versao> <arquivo-de-teste.js>");
+  instalar(versao);
+  require(path.resolve(teste));
+}
 
-module.exports = { instalar, PEDIDO };
+module.exports = { instalar, main, PEDIDO };
+
+if (require.main === module) main();

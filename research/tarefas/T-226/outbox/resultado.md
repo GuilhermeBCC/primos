@@ -53,9 +53,9 @@ lista `k pk qk h(k) H(k) Ω(k) ncov`, e a linha de k = 25 é, verbatim:
     544| 25 97 113 258 258
 
 A legenda da tabela define as colunas: "the primorial Jacobsthal function h(k) according to
-deﬁnition 1.2" (integral l.517), e a Definição 1.2 é `h(k) = j(pk#)` (integral l.66). Então
+deﬁnition 1.2" (integral l.520), e a Definição 1.2 é `h(k) = j(pk#)` (integral l.67). Então
 **j(P_25) = h(25) = 258**, e também **H(25) = 258** (máximo sobre quaisquer 25 primos). O texto
-da §3 confirma: "H(k) = h(k) holds for k = 25, 26, 28, 29, 31, 32 only." (integral l.506–507).
+da §3 confirma: "H(k) = h(k) holds for k = 25, 26, 28, 29, 31, 32 only." (integral l.512–513).
 
 **Notação.** Ziller chama de h(k) o valor no primorial e de H(k) o máximo. openai/math 021a usa h(k)
 para o máximo (`021a.excerto.txt` l.109–114: "j(P24) = 234 < 236 = h(24)"). O critério de morte pede
@@ -161,9 +161,9 @@ Leitura:
   literatura; compatível só como aproximação local.
 - **A atribuição "(Iwaniec 1978)" não se sustenta como está nos RESUMOs.** As fontes citam Iwaniec
   como cota superior **com log**: "h(k) ≤ C (k log k)2" (Costello–Watts, integral l.28) e "h(r) ≪ r2 log r"
-  (Hajdu–Saradha, integral l.66, citando Iwaniec [5] de 1971 — referência diferente da de
-  Costello–Watts, Demonstratio Math. 1978). A forma "h(k) ≤ C k2" aparece em Costello–Watts como
-  **pergunta** de Jacobsthal (integral l.25), não como teorema. Cota superior também não é ajuste de
+  (Hajdu–Saradha, integral l.63–66, citando Iwaniec [5], Acta Arith. 19 (1971), integral l.746 — referência diferente da de
+  Costello–Watts [4], Demonstratio Math. 11 (1978), integral l.655). A forma "h(k) ≤ C k2" aparece em Costello–Watts como
+  **pergunta** de Jacobsthal (integral l.21–23), não como teorema. Cota superior também não é ajuste de
   constante: "validado analiticamente" (complexidade_np_bacias_crt/RESUMO.md l.22) e "Analítico ✅"
   (primos_gaps/RESUMO.md l.22) não têm suporte nestas fontes. Nada aqui diz se a cota quadrática foi
   provada depois (o enunciado de 021a está fora do escopo desta tarefa; T-225 tratou dele).

@@ -16,6 +16,8 @@
 const fs = require("fs");
 const path = require("path");
 
+function main() {
+
 const raiz = process.argv[2] || path.join(__dirname, "..", "..", "bundle", "arquivos");
 const OAM = "fontes-t225/openai-math/";
 const TAB = "research/tarefas/T-228/outbox/tabelas/";
@@ -101,3 +103,8 @@ out.push(`controle positivo: /sorry/i em comparator/QuasiRiemannHypothesis.lean 
 out.push(`motor: node ${process.version}, String.prototype.includes e RegExp.test por linha`);
 console.log(out.join("\n"));
 process.exit(ausentes || neg !== 0 || pos === 0 ? 2 : 0);
+}
+
+module.exports = { main };
+
+if (require.main === module) main();

@@ -3,1184 +3,1184 @@ TAP version 13
 # Subtest: OP-415/OP-416: gate declara semantica existencial e fixa os corpos de representacao multipla
 ok 1 - OP-415/OP-416: gate declara semantica existencial e fixa os corpos de representacao multipla
   ---
-  duration_ms: 4.058
+  duration_ms: 2.4998
   type: 'test'
   ...
 # Subtest: OP-437: montagem pina saida textual de programa em LF
 ok 2 - OP-437: montagem pina saida textual de programa em LF
   ---
-  duration_ms: 13.8361
+  duration_ms: 14.4047
   type: 'test'
   ...
 # Subtest: OP-098: montagem transcodifica UTF-16 com digests de origem e congelado distintos
 ok 3 - OP-098: montagem transcodifica UTF-16 com digests de origem e congelado distintos
   ---
-  duration_ms: 14.8335
+  duration_ms: 10.4771
   type: 'test'
   ...
 # Subtest: OP-253: portao normaliza grafias, prova controles e limita a triagem
 ok 4 - OP-253: portao normaliza grafias, prova controles e limita a triagem
   ---
-  duration_ms: 19.2816
+  duration_ms: 12.4087
   type: 'test'
   ...
 # Subtest: OP-804/T-214: portao casa termo por fronteira de token, nao por prefixo de palavra
 ok 5 - OP-804/T-214: portao casa termo por fronteira de token, nao por prefixo de palavra
   ---
-  duration_ms: 19.6142
+  duration_ms: 17.0577
   type: 'test'
   ...
 # Subtest: OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar
 ok 6 - OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar
   ---
-  duration_ms: 23.6198
+  duration_ms: 14.073
   type: 'test'
   ...
 # Subtest: OP-109: auditoria computacional nao esconde gerador ausente
 ok 7 - OP-109: auditoria computacional nao esconde gerador ausente
   ---
-  duration_ms: 0.5561
+  duration_ms: 0.5301
   type: 'test'
   ...
 # Subtest: OP-242: devolvedores inclui a rota legada sem confundir entrega normal
 ok 8 - OP-242: devolvedores inclui a rota legada sem confundir entrega normal
   ---
-  duration_ms: 0.2474
+  duration_ms: 0.2299
   type: 'test'
   ...
 # Subtest: lease documental usa lease/lease.md, token, renovacao e expiracao
 ok 9 - lease documental usa lease/lease.md, token, renovacao e expiracao
   ---
-  duration_ms: 52.3687
+  duration_ms: 42.7945
   type: 'test'
   ...
 # Subtest: tarefa cria estrutura completa e percorre apenas o plano operacional exato
 ok 10 - tarefa cria estrutura completa e percorre apenas o plano operacional exato
   ---
-  duration_ms: 284.6199
+  duration_ms: 185.4198
   type: 'test'
   ...
 # Subtest: salto de estado e adulteracao da cadeia falham fechados
 ok 11 - salto de estado e adulteracao da cadeia falham fechados
   ---
-  duration_ms: 45.8794
+  duration_ms: 38.9124
   type: 'test'
   ...
 # Subtest: Z-007: motivo de varias linhas volta inteiro e nao corrompe a cadeia
 ok 12 - Z-007: motivo de varias linhas volta inteiro e nao corrompe a cadeia
   ---
-  duration_ms: 37.6758
+  duration_ms: 47.2397
   type: 'test'
   ...
 # Subtest: Z-095: --reason com espaco nas pontas e aparado antes de assinar e a cadeia continua legivel
 ok 13 - Z-095: --reason com espaco nas pontas e aparado antes de assinar e a cadeia continua legivel
   ---
-  duration_ms: 34.5211
+  duration_ms: 34.3196
   type: 'test'
   ...
 # Subtest: Z-095: evento legado assinado com o motivo cru volta a reconferir, e adulteracao continua falhando
 ok 14 - Z-095: evento legado assinado com o motivo cru volta a reconferir, e adulteracao continua falhando
   ---
-  duration_ms: 67.1494
+  duration_ms: 44.5179
   type: 'test'
   ...
 # Subtest: retomada repara projecao apos crash e entrega evento idempotente
 ok 15 - retomada repara projecao apos crash e entrega evento idempotente
   ---
-  duration_ms: 100.0772
+  duration_ms: 59.1138
   type: 'test'
   ...
 # Subtest: montagem publica bundle completo; OP-104: totalBytes tem decomposicao unica
 ok 16 - montagem publica bundle completo; OP-104: totalBytes tem decomposicao unica
   ---
-  duration_ms: 161.8704
+  duration_ms: 179.3113
   type: 'test'
   ...
 # Subtest: OP-590: bundle novo preserva fonte Markdown CRLF e todos os pinos conferem
 ok 17 - OP-590: bundle novo preserva fonte Markdown CRLF e todos os pinos conferem
   ---
-  duration_ms: 96.51
+  duration_ms: 94.7587
   type: 'test'
   ...
 # Subtest: OP-534/OP-538/OP-542: ENTRADAS POR CAMINHO nao congelada aparece na prova de contexto, e coberta nao aparece
 ok 18 - OP-534/OP-538/OP-542: ENTRADAS POR CAMINHO nao congelada aparece na prova de contexto, e coberta nao aparece
   ---
-  duration_ms: 100.5665
+  duration_ms: 102.2449
   type: 'test'
   ...
 # Subtest: OP-534/OP-538/OP-542: sem entrada nomeada fora do bundle, a secao de gaps nao aparece
 ok 19 - OP-534/OP-538/OP-542: sem entrada nomeada fora do bundle, a secao de gaps nao aparece
   ---
-  duration_ms: 100.6439
+  duration_ms: 99.2246
   type: 'test'
   ...
 # Subtest: OP-233: caminho obsidian congelado resolve pela raiz legada atual e declara a equivalencia com digest
 ok 20 - OP-233: caminho obsidian congelado resolve pela raiz legada atual e declara a equivalencia com digest
   ---
-  duration_ms: 109.6878
+  duration_ms: 108.3971
   type: 'test'
   ...
 # Subtest: OP-464: remontagem recusa substituir bundle existente e preserva suas fontes
 ok 21 - OP-464: remontagem recusa substituir bundle existente e preserva suas fontes
   ---
-  duration_ms: 156.2517
+  duration_ms: 167.4958
   type: 'test'
   ...
 # Subtest: OP-486 portao 1: manifesto antigo aceita mudanca operacional somente com fotografia de contrato identico
 ok 22 - OP-486 portao 1: manifesto antigo aceita mudanca operacional somente com fotografia de contrato identico
   ---
-  duration_ms: 163.0821
+  duration_ms: 159.7845
   type: 'test'
   ...
 # Subtest: montagem nao trunca e rejeita hash, propriedade e destino divergentes antes de publicar
 ok 23 - montagem nao trunca e rejeita hash, propriedade e destino divergentes antes de publicar
   ---
-  duration_ms: 103.3647
+  duration_ms: 112.9154
   type: 'test'
   ...
 # Subtest: OP-427: build relata todas as fontes com hash divergente numa unica tentativa
 ok 24 - OP-427: build relata todas as fontes com hash divergente numa unica tentativa
   ---
-  duration_ms: 18.7769
+  duration_ms: 20.2824
   type: 'test'
   ...
 # Subtest: OP-113: refresh atualiza somente hashes e preserva o trabalho manual do manifesto
 ok 25 - OP-113: refresh atualiza somente hashes e preserva o trabalho manual do manifesto
   ---
-  duration_ms: 95.2048
+  duration_ms: 102.3438
   type: 'test'
   ...
 # Subtest: OP-231: conferir transicao percorre a porta sem evento, projecao ou claim lease
 ok 26 - OP-231: conferir transicao percorre a porta sem evento, projecao ou claim lease
   ---
-  duration_ms: 187.7369
+  duration_ms: 190.3822
   type: 'test'
   ...
 # Subtest: OP-394: ferramenta congelada fecha transitivamente os requires relativos e carrega
 ok 27 - OP-394: ferramenta congelada fecha transitivamente os requires relativos e carrega
   ---
-  duration_ms: 401.0436
+  duration_ms: 500.46
   type: 'test'
   ...
 # Subtest: OP-117: imports Python e ESM entram no fecho e manifesto manual nao pode omiti-los
 ok 28 - OP-117: imports Python e ESM entram no fecho e manifesto manual nao pode omiti-los
   ---
-  duration_ms: 296.9546
+  duration_ms: 303.3225
   type: 'test'
   ...
 # Subtest: planejador monta automaticamente nucleo, papel, normas e fonte pedida
 ok 29 - planejador monta automaticamente nucleo, papel, normas e fonte pedida
   ---
-  duration_ms: 2493.9366
+  duration_ms: 2675.8686
   type: 'test'
   ...
 # Subtest: OP-143, OP-196 e OP-213: bundle entrega papel, precedentes e ferramenta da saida
 ok 30 - OP-143, OP-196 e OP-213: bundle entrega papel, precedentes e ferramenta da saida
   ---
-  duration_ms: 2501.2302
+  duration_ms: 2911.9181
   type: 'test'
   ...
 # Subtest: CLIs sao invocaveis e persistem somente Markdown
 ok 31 - CLIs sao invocaveis e persistem somente Markdown
   ---
-  duration_ms: 488.5586
+  duration_ms: 527.5574
   type: 'test'
   ...
 # Subtest: OP-460: quem monta e assina o contexto e quem reivindica a execucao
 ok 32 - OP-460: quem monta e assina o contexto e quem reivindica a execucao
   ---
-  duration_ms: 374.4417
+  duration_ms: 361.0624
   type: 'test'
   ...
 # Subtest: OP-218: planejar e labs compartilham estados vivos, incluindo conformidade e devolucao
 ok 33 - OP-218: planejar e labs compartilham estados vivos, incluindo conformidade e devolucao
   ---
-  duration_ms: 3649.6829
+  duration_ms: 2994.8104
   type: 'test'
   ...
 # Subtest: OP-157, OP-273 e OP-420: pin separa fotografia do contrato e permite segunda volta
 ok 34 - OP-157, OP-273 e OP-420: pin separa fotografia do contrato e permite segunda volta
   ---
-  duration_ms: 260.5698
+  duration_ms: 334.2372
   type: 'test'
   ...
 # Subtest: separacao executor/critico: quem entrega nao revisa
 ok 35 - separacao executor/critico: quem entrega nao revisa
   ---
-  duration_ms: 349.9235
+  duration_ms: 427.3457
   type: 'test'
   ...
 # Subtest: transicao terminal sem ator e recusada: identidade nao conferivel e o mesmo que sem separacao
 ok 36 - transicao terminal sem ator e recusada: identidade nao conferivel e o mesmo que sem separacao
   ---
-  duration_ms: 59.2494
+  duration_ms: 54.4784
   type: 'test'
   ...
 # Subtest: despertar prioriza revisao pendente, e recusa devolve-la a quem entregou
 ok 37 - despertar prioriza revisao pendente, e recusa devolve-la a quem entregou
   ---
-  duration_ms: 624.3543
+  duration_ms: 917.232
   type: 'test'
   ...
 # Subtest: OP-227 e OP-327: duas reservas continuam a montagem antes de abrir outra tarefa
 ok 38 - OP-227 e OP-327: duas reservas continuam a montagem antes de abrir outra tarefa
   ---
-  duration_ms: 199.3204
+  duration_ms: 303.3348
   type: 'test'
   ...
 # Subtest: planejador: fila vazia de tarefas vira ordem de planejamento, e o teto segura
 ok 39 - planejador: fila vazia de tarefas vira ordem de planejamento, e o teto segura
   ---
-  duration_ms: 7.905
+  duration_ms: 10.9959
   type: 'test'
   ...
 # Subtest: triagem do planejador recusa oportunidade sem criterio de morte e duplicata
 ok 40 - triagem do planejador recusa oportunidade sem criterio de morte e duplicata
   ---
-  duration_ms: 0.3788
+  duration_ms: 0.3136
   type: 'test'
   ...
 # Subtest: OP-114: planejador nao classifica conserto como pesquisa e pulso corrige o legado pela origem
 ok 41 - OP-114: planejador nao classifica conserto como pesquisa e pulso corrige o legado pela origem
   ---
-  duration_ms: 27.3387
+  duration_ms: 28.8518
   type: 'test'
   ...
 # Subtest: OP-353: preflight tolera somente a janela curta de publicacao do historico
 ok 42 - OP-353: preflight tolera somente a janela curta de publicacao do historico
   ---
-  duration_ms: 129.9126
+  duration_ms: 150.4579
   type: 'test'
   ...
 # Subtest: OP-362: briefing entrega morte ao critico e CLI aceita a bandeira documentada
 ok 43 - OP-362: briefing entrega morte ao critico e CLI aceita a bandeira documentada
   ---
-  duration_ms: 1.2936
+  duration_ms: 0.6476
   type: 'test'
   ...
 # Subtest: lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do planejador
 ok 44 - lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do planejador
   ---
-  duration_ms: 21.9209
+  duration_ms: 19.1255
   type: 'test'
   ...
 # Subtest: OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rodada
 ok 45 - OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rodada
   ---
-  duration_ms: 156.8973
+  duration_ms: 182.7358
   type: 'test'
   ...
 # Subtest: Z-024: sem --aceitar a confirmacao para, e 'nenhuma' recusa todas explicitamente
 ok 46 - Z-024: sem --aceitar a confirmacao para, e 'nenhuma' recusa todas explicitamente
   ---
-  duration_ms: 97.8214
+  duration_ms: 97.863
   type: 'test'
   ...
 # Subtest: OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao executor
 ok 47 - OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao executor
   ---
-  duration_ms: 58.7158
+  duration_ms: 34.7415
   type: 'test'
   ...
 # Subtest: OP-138: campos de proposta acumulam continuacao sem engolir o campo seguinte nem listas
 ok 48 - OP-138: campos de proposta acumulam continuacao sem engolir o campo seguinte nem listas
   ---
-  duration_ms: 39.4981
+  duration_ms: 36.261
   type: 'test'
   ...
 # Subtest: OP-222: montagem em curso fica com o ator que entrou na faixa
 ok 49 - OP-222: montagem em curso fica com o ator que entrou na faixa
   ---
-  duration_ms: 140.1409
+  duration_ms: 189.877
   type: 'test'
   ...
 # Subtest: OP-291: classe do defeito viaja da proposta ao comando de encaminhamento
 ok 50 - OP-291: classe do defeito viaja da proposta ao comando de encaminhamento
   ---
-  duration_ms: 43.2601
+  duration_ms: 31.0887
   type: 'test'
   ...
 # Subtest: OP-443: classe default de tarefa e declarada ao confirmar
 ok 51 - OP-443: classe default de tarefa e declarada ao confirmar
   ---
-  duration_ms: 85.2981
+  duration_ms: 64.9989
   type: 'test'
   ...
 # Subtest: OP-470: recusa por gate encerrado volta ao diretor e sai por decisao append-only
 ok 52 - OP-470: recusa por gate encerrado volta ao diretor e sai por decisao append-only
   ---
-  duration_ms: 58.3766
+  duration_ms: 25.0883
   type: 'test'
   ...
 # Subtest: OP-399 e OP-400: T-085 corrige razão, quatro caminhos e direção da subcontagem
 ok 53 - OP-399 e OP-400: T-085 corrige razão, quatro caminhos e direção da subcontagem
   ---
-  duration_ms: 1.078
+  duration_ms: 0.7017
   type: 'test'
   ...
 # Subtest: OP-309 OP-310 OP-325: errata distingue programa, teto e contagem sem reescrever legado
 ok 54 - OP-309 OP-310 OP-325: errata distingue programa, teto e contagem sem reescrever legado
   ---
-  duration_ms: 0.6217
+  duration_ms: 1.1466
   type: 'test'
   ...
 # Subtest: OP-215 e OP-558: oportunidade selecionada e encaminhada; nao selecionada e recusada
 ok 55 - OP-215 e OP-558: oportunidade selecionada e encaminhada; nao selecionada e recusada
   ---
-  duration_ms: 79.1675
+  duration_ms: 42.4647
   type: 'test'
   ...
 # Subtest: OP-558: lote somente de oportunidades exige decisao explicita e grava a recusa
 ok 56 - OP-558: lote somente de oportunidades exige decisao explicita e grava a recusa
   ---
-  duration_ms: 59.5484
+  duration_ms: 45.0695
   type: 'test'
   ...
 # Subtest: OP-261: root implicito de propostas independe do cwd
 ok 57 - OP-261: root implicito de propostas independe do cwd
   ---
-  duration_ms: 1.408
+  duration_ms: 0.9445
   type: 'test'
   ...
 # Subtest: OP-548: iniciar corrige o preambulo errado copiado de tarefa vizinha, sem tocar nos blocos ja escritos
 ok 58 - OP-548: iniciar corrige o preambulo errado copiado de tarefa vizinha, sem tocar nos blocos ja escritos
   ---
-  duration_ms: 59.2589
+  duration_ms: 35.1891
   type: 'test'
   ...
 # Subtest: OP-272: secoes do template de parecer coincidem com a saida normativa
 ok 59 - OP-272: secoes do template de parecer coincidem com a saida normativa
   ---
-  duration_ms: 0.4531
+  duration_ms: 0.2848
   type: 'test'
   ...
 # Subtest: OP-418: oportunidade aberta prende a saida de bloqueada salvo superacao explicita
 ok 60 - OP-418: oportunidade aberta prende a saida de bloqueada salvo superacao explicita
   ---
-  duration_ms: 148.062
+  duration_ms: 199.3125
   type: 'test'
   ...
 # Subtest: Z-034: o portao de bloqueio le as oportunidades pela mesma raiz que despertar.js, fora do cwd
 ok 61 - Z-034: o portao de bloqueio le as oportunidades pela mesma raiz que despertar.js, fora do cwd
   ---
-  duration_ms: 54.363
+  duration_ms: 158.2811
   type: 'test'
   ...
 # Subtest: OP-564: o degrau das bloqueadas serve primeiro a tarefa cuja oportunidade ja fechou e nomeia a causa
 ok 62 - OP-564: o degrau das bloqueadas serve primeiro a tarefa cuja oportunidade ja fechou e nomeia a causa
   ---
-  duration_ms: 197.4977
+  duration_ms: 483.777
   type: 'test'
   ...
 # Subtest: OP-564: bloqueada por OP-378 continua fora do degrau, mesmo com a ordenacao nova
 ok 63 - OP-564: bloqueada por OP-378 continua fora do degrau, mesmo com a ordenacao nova
   ---
-  duration_ms: 877.4874
+  duration_ms: 1333.0966
   type: 'test'
   ...
 # Subtest: Z-035: bloqueio so 'caiu' quando NENHUMA causa anterior segue aberta, e a ordem nomeia a que ainda barra
 ok 64 - Z-035: bloqueio so 'caiu' quando NENHUMA causa anterior segue aberta, e a ordem nomeia a que ainda barra
   ---
-  duration_ms: 265.3493
+  duration_ms: 375.5681
   type: 'test'
   ...
 # Subtest: Z-036: causa anterior 'aceita' tambem impede o 'caiu', e a ordem diz que o portao nao barra mas o obstaculo continua
 ok 65 - Z-036: causa anterior 'aceita' tambem impede o 'caiu', e a ordem diz que o portao nao barra mas o obstaculo continua
   ---
-  duration_ms: 188.5796
+  duration_ms: 320.304
   type: 'test'
   ...
 # Subtest: Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da faixa barata
 ok 66 - Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da faixa barata
   ---
-  duration_ms: 199.359
+  duration_ms: 331.9498
   type: 'test'
   ...
 # Subtest: Z-041: bloqueada com causa caida vence o estoque de montagem, e a de causa viva nao
 ok 67 - Z-041: bloqueada com causa caida vence o estoque de montagem, e a de causa viva nao
   ---
-  duration_ms: 411.5445
+  duration_ms: 332.9974
   type: 'test'
   ...
 # Subtest: Z-045: parecer que trava tarefa bloqueada e servido ao critico, com o comando que a ferramenta aceita
 ok 68 - Z-045: parecer que trava tarefa bloqueada e servido ao critico, com o comando que a ferramenta aceita
   ---
-  duration_ms: 168.1316
+  duration_ms: 157.4105
   type: 'test'
   ...
 # Subtest: Z-045: o degrau nao serve parecer de tarefa terminal, e nao passa a frente de entrega esperando parecer
 ok 69 - Z-045: o degrau nao serve parecer de tarefa terminal, e nao passa a frente de entrega esperando parecer
   ---
-  duration_ms: 229.5174
+  duration_ms: 274.2884
   type: 'test'
   ...
 # Subtest: Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfomear a fila
 ok 70 - Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfomear a fila
   ---
-  duration_ms: 199.6369
+  duration_ms: 305.5801
   type: 'test'
   ...
 # Subtest: Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o caminho de volta
 ok 71 - Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o caminho de volta
   ---
-  duration_ms: 249.1983
+  duration_ms: 236.4317
   type: 'test'
   ...
 # Subtest: Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7
 ok 72 - Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7
   ---
-  duration_ms: 82.6631
+  duration_ms: 66.5013
   type: 'test'
   ...
 # Subtest: OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma
 ok 73 - OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma
   ---
-  duration_ms: 63.4666
+  duration_ms: 23.7373
   type: 'test'
   ...
 # Subtest: tarefa criada por admissao invalida pode ser cancelada sem estados ficticios
 ok 74 - tarefa criada por admissao invalida pode ser cancelada sem estados ficticios
   ---
-  duration_ms: 44.098
+  duration_ms: 27.2193
   type: 'test'
   ...
 # Subtest: proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento
 ok 75 - proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento
   ---
-  duration_ms: 338.7764
+  duration_ms: 268.5809
   type: 'test'
   ...
 # Subtest: historia e fato, NEXT e politica: mudar a maquina nao pode invalidar tarefa concluida
 ok 76 - historia e fato, NEXT e politica: mudar a maquina nao pode invalidar tarefa concluida
   ---
-  duration_ms: 2.756
+  duration_ms: 2.9708
   type: 'test'
   ...
 # Subtest: retrospectiva: 'encerrados' lista o que caiu E nomeia o que subiu (Z-043)
 ok 77 - retrospectiva: 'encerrados' lista o que caiu E nomeia o que subiu (Z-043)
   ---
-  duration_ms: 18.0286
+  duration_ms: 18.0609
   type: 'test'
   ...
 # Subtest: Z-044: todo achado que a ferramenta EMITE declara papel_alvo que existe como papel
 ok 78 - Z-044: todo achado que a ferramenta EMITE declara papel_alvo que existe como papel
   ---
-  duration_ms: 1.069
+  duration_ms: 1.3638
   type: 'test'
   ...
 # Subtest: Z-043: emitir passa papel_alvo e classe, os dois campos que createOpportunity exige
 ok 79 - Z-043: emitir passa papel_alvo e classe, os dois campos que createOpportunity exige
   ---
-  duration_ms: 0.5601
+  duration_ms: 0.6787
   type: 'test'
   ...
 # Subtest: Z-044: a oportunidade emitida sobrevive a triagem do planejador
 ok 80 - Z-044: a oportunidade emitida sobrevive a triagem do planejador
   ---
-  duration_ms: 0.233
+  duration_ms: 0.395
   type: 'test'
   ...
 # Subtest: Z-044: 'passivo-crescendo' conta FRENTES, e ruido colinear nao dispara
 ok 81 - Z-044: 'passivo-crescendo' conta FRENTES, e ruido colinear nao dispara
   ---
-  duration_ms: 0.3917
+  duration_ms: 0.4618
   type: 'test'
   ...
 # Subtest: retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu
 ok 82 - retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu
   ---
-  duration_ms: 19.9748
+  duration_ms: 19.0056
   type: 'test'
   ...
 # Subtest: retrospectiva separa morte pelo criterio de ma formulacao
 ok 83 - retrospectiva separa morte pelo criterio de ma formulacao
   ---
-  duration_ms: 0.23
+  duration_ms: 0.2811
   type: 'test'
   ...
 # Subtest: pulso: a regra do vazio exige dois zeros MEDIDOS, e funil seco e achado proprio
 ok 84 - pulso: a regra do vazio exige dois zeros MEDIDOS, e funil seco e achado proprio
   ---
-  duration_ms: 0.1626
+  duration_ms: 0.3104
   type: 'test'
   ...
 # Subtest: OP-453: esgotamento sobe ao diretor sem esconder a fila de quem ainda e elegivel
 ok 85 - OP-453: esgotamento sobe ao diretor sem esconder a fila de quem ainda e elegivel
   ---
-  duration_ms: 762.9602
+  duration_ms: 576.6633
   type: 'test'
   ...
 # Subtest: OP-452: reescopo restaura contrato bloqueado e ancora a fonte
 ok 86 - OP-452: reescopo restaura contrato bloqueado e ancora a fonte
   ---
-  duration_ms: 181.5936
+  duration_ms: 172.0689
   type: 'test'
   ...
 # Subtest: isencao de criterio de morte exige motivo e fica registrada no evento de criacao
 ok 87 - isencao de criterio de morte exige motivo e fica registrada no evento de criacao
   ---
-  duration_ms: 62.3795
+  duration_ms: 42.2581
   type: 'test'
   ...
 # Subtest: cota de migracao: lote de linhagem acima da cota nao ocupa vaga de planejamento
 ok 88 - cota de migracao: lote de linhagem acima da cota nao ocupa vaga de planejamento
   ---
-  duration_ms: 1725.0943
+  duration_ms: 1142.98
   type: 'test'
   ...
 # Subtest: prioridade ordena o atendimento, e o envelhecimento impede que a baixa passe fome
 ok 89 - prioridade ordena o atendimento, e o envelhecimento impede que a baixa passe fome
   ---
-  duration_ms: 133.6442
+  duration_ms: 128.3992
   type: 'test'
   ...
 # Subtest: vazao mede espera por estado e o que esta preso agora, e sao medidas diferentes
 ok 90 - vazao mede espera por estado e o que esta preso agora, e sao medidas diferentes
   ---
-  duration_ms: 63.9914
+  duration_ms: 78.696
   type: 'test'
   ...
 # Subtest: Z-040: a vazao separa desfecho e classe, e 'concluidas' nao conta cancelada nem falhou
 ok 91 - Z-040: a vazao separa desfecho e classe, e 'concluidas' nao conta cancelada nem falhou
   ---
-  duration_ms: 212.0593
+  duration_ms: 227.8866
   type: 'test'
   ...
 # Subtest: integracao de linhagem recusa lote cuja proveniencia divergiu do legado
 ok 92 - integracao de linhagem recusa lote cuja proveniencia divergiu do legado
   ---
-  duration_ms: 29.5503
+  duration_ms: 30.6665
   type: 'test'
   ...
 # Subtest: vizinhanca externa marca o claim sem tocar em status, e denuncia entidade inexistente
 ok 93 - vizinhanca externa marca o claim sem tocar em status, e denuncia entidade inexistente
   ---
-  duration_ms: 741.9183
+  duration_ms: 698.4217
   type: 'test'
   ...
 # Subtest: section do bundle nao trunca instrucao multilinha
 ok 94 - section do bundle nao trunca instrucao multilinha
   ---
-  duration_ms: 1.1064
+  duration_ms: 0.4708
   type: 'test'
   ...
 # Subtest: portas 4 e 5: em_conformidade exige parecer, e parecer bloqueante barra o degrau
 ok 95 - portas 4 e 5: em_conformidade exige parecer, e parecer bloqueante barra o degrau
   ---
-  duration_ms: 473.7961
+  duration_ms: 387.2902
   type: 'test'
   ...
 # Subtest: parecer de lote cobre as tarefas da faixa que nomeia
 ok 96 - parecer de lote cobre as tarefas da faixa que nomeia
   ---
-  duration_ms: 0.2873
+  duration_ms: 0.7476
   type: 'test'
   ...
 # Subtest: tres despertares seguidos nao levam a tarefa da entrega ao terminal
 ok 97 - tres despertares seguidos nao levam a tarefa da entrega ao terminal
   ---
-  duration_ms: 337.8021
+  duration_ms: 391.1797
   type: 'test'
   ...
 # Subtest: transcricao de linhagem le as quatro formas que o legado usa para declarar estado
 ok 98 - transcricao de linhagem le as quatro formas que o legado usa para declarar estado
   ---
-  duration_ms: 2.4019
+  duration_ms: 3.5953
   type: 'test'
   ...
 # Subtest: allowlist da outbox separa o que pode ser escrito do que tem de ser entregue
 ok 99 - allowlist da outbox separa o que pode ser escrito do que tem de ser entregue
   ---
-  duration_ms: 112.1285
+  duration_ms: 151.1384
   type: 'test'
   ...
 # Subtest: as saidas opcionais do bundle saem do documento do papel, e nao de uma lista no codigo
 ok 100 - as saidas opcionais do bundle saem do documento do papel, e nao de uma lista no codigo
   ---
-  duration_ms: 0.6732
+  duration_ms: 1.0939
   type: 'test'
   ...
 # Subtest: OP-249 OP-251 OP-344: allowlist aceita artefatos tipados e extensao concreta sem abrir subarvores
 ok 101 - OP-249 OP-251 OP-344: allowlist aceita artefatos tipados e extensao concreta sem abrir subarvores
   ---
-  duration_ms: 119.6885
+  duration_ms: 115.9989
   type: 'test'
   ...
 # Subtest: OP-174: bundle congela codigo e dados somente de outbox concluida
 ok 102 - OP-174: bundle congela codigo e dados somente de outbox concluida
   ---
-  duration_ms: 200.6896
+  duration_ms: 199.4789
   type: 'test'
   ...
 # Subtest: OP-336 OP-445 OP-448 OP-458: outbox mutavel exige estado declarado e aceita qualquer extensao
 ok 103 - OP-336 OP-445 OP-448 OP-458: outbox mutavel exige estado declarado e aceita qualquer extensao
   ---
-  duration_ms: 435.4836
+  duration_ms: 508.186
   type: 'test'
   ...
 # Subtest: OP-370: executor recebe a pergunta de transferencia antes de entregar
 ok 104 - OP-370: executor recebe a pergunta de transferencia antes de entregar
   ---
-  duration_ms: 92.8289
+  duration_ms: 111.8933
   type: 'test'
   ...
 # Subtest: a ordem entrega oportunidades por papel, tarefa exata ou mencao de artefato
 ok 105 - a ordem entrega oportunidades por papel, tarefa exata ou mencao de artefato
   ---
-  duration_ms: 52.6422
+  duration_ms: 32.4975
   type: 'test'
   ...
 # Subtest: o cruzamento acha as seis fontes que o bundle de T-032 omitiu, pelos tres sinais
 ok 106 - o cruzamento acha as seis fontes que o bundle de T-032 omitiu, pelos tres sinais
   ---
-  duration_ms: 248.3807
+  duration_ms: 229.4464
   type: 'test'
   ...
 # Subtest: OP-483: artefato de tarefa terminal leva seus pareceres ao aviso do bundle
 ok 107 - OP-483: artefato de tarefa terminal leva seus pareceres ao aviso do bundle
   ---
-  duration_ms: 103.0315
+  duration_ms: 65.3205
   type: 'test'
   ...
 # Subtest: OP-430: ID derivado marca toda elisao e incorpora o slug completo no sufixo
 ok 108 - OP-430: ID derivado marca toda elisao e incorpora o slug completo no sufixo
   ---
-  duration_ms: 0.8681
+  duration_ms: 1.4108
   type: 'test'
   ...
 # Subtest: OP-477/Z-012: dois despertares nao recebem a mesma zeladoria e o perdedor segue a fila
 ok 109 - OP-477/Z-012: dois despertares nao recebem a mesma zeladoria e o perdedor segue a fila
   ---
-  duration_ms: 203.2081
+  duration_ms: 188.2069
   type: 'test'
   ...
 # Subtest: OP-482: entrega JS exige interface importavel e main protegido
 ok 110 - OP-482: entrega JS exige interface importavel e main protegido
   ---
-  duration_ms: 112.8943
+  duration_ms: 76.3569
   type: 'test'
   ...
 # Subtest: OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao que a devolucao gravou
 ok 111 - OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao que a devolucao gravou
   ---
-  duration_ms: 523.037
+  duration_ms: 535.4928
   type: 'test'
   ...
-# OP-698 2026-10-09T23:01:26.565Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+# OP-698 2026-10-09T23:05:40.469Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
 # Subtest: OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao do ultimo resultado_entregue
 ok 112 - OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao do ultimo resultado_entregue
   ---
-  duration_ms: 589.5353
+  duration_ms: 717.6771
   type: 'test'
   ...
 # Subtest: OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele
 ok 113 - OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele
   ---
-  duration_ms: 1506.4038
+  duration_ms: 1837.3729
   type: 'test'
   ...
 # Subtest: intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta
 ok 114 - intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta
   ---
-  duration_ms: 60.3596
+  duration_ms: 36.2286
   type: 'test'
   ...
 # Subtest: a transcricao nao afirma ausencia: a negativa fala da varredura, nao do original
 ok 115 - a transcricao nao afirma ausencia: a negativa fala da varredura, nao do original
   ---
-  duration_ms: 30.81
+  duration_ms: 34.103
   type: 'test'
   ...
 # Subtest: OP-073: preparacao torna lastro nao-Markdown perdido explicitamente visivel
 ok 116 - OP-073: preparacao torna lastro nao-Markdown perdido explicitamente visivel
   ---
-  duration_ms: 70.5501
+  duration_ms: 43.9902
   type: 'test'
   ...
 # Subtest: historico: a data tem padrao e o escape de barra nao reinicia a numeracao
 ok 117 - historico: a data tem padrao e o escape de barra nao reinicia a numeracao
   ---
-  duration_ms: 99.369
+  duration_ms: 94.2894
   type: 'test'
   ...
 # Subtest: OP-077: em_conformidade devolve por defeito formal, com motivo e sem autodevolucao do executor
 ok 118 - OP-077: em_conformidade devolve por defeito formal, com motivo e sem autodevolucao do executor
   ---
-  duration_ms: 571.7108
+  duration_ms: 620.916
   type: 'test'
   ...
 # Subtest: o integrador que devolveu nao vira o critico da volta seguinte, nem servido nem transicionado
 ok 119 - o integrador que devolveu nao vira o critico da volta seguinte, nem servido nem transicionado
   ---
-  duration_ms: 569.0956
+  duration_ms: 549.5325
   type: 'test'
   ...
 # Subtest: quem FECHA o degrau de merito tambem e critico: nao integra nem devolve a mesma tarefa
 ok 120 - quem FECHA o degrau de merito tambem e critico: nao integra nem devolve a mesma tarefa
   ---
-  duration_ms: 404.4389
+  duration_ms: 465.1684
   type: 'test'
   ...
 # Subtest: OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de oferece-la ao critico
 ok 121 - OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de oferece-la ao critico
   ---
-  duration_ms: 293.1133
+  duration_ms: 315.3393
   type: 'test'
   ...
 # Subtest: OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada
 ok 122 - OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada
   ---
-  duration_ms: 398.9604
+  duration_ms: 477.003
   type: 'test'
   ...
 # Subtest: OP-354: em_conformidade bloqueia defeito externo somente com oportunidade
 ok 123 - OP-354: em_conformidade bloqueia defeito externo somente com oportunidade
   ---
-  duration_ms: 300.2823
+  duration_ms: 365.827
   type: 'test'
   ...
 # Subtest: OP-487: diretor pode registrar somente o achado exigido para bloquear
 ok 124 - OP-487: diretor pode registrar somente o achado exigido para bloquear
   ---
-  duration_ms: 0.4679
+  duration_ms: 1.0278
   type: 'test'
   ...
 # Subtest: OP-378: bloqueio de pesquisa congelada nao esconde bloqueio operacional seguinte
 ok 125 - OP-378: bloqueio de pesquisa congelada nao esconde bloqueio operacional seguinte
   ---
-  duration_ms: 158.8457
+  duration_ms: 207.9445
   type: 'test'
   ...
 # Subtest: OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a primeira reivindicacao
 ok 126 - OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a primeira reivindicacao
   ---
-  duration_ms: 504.2422
+  duration_ms: 683.8033
   type: 'test'
   ...
 # Subtest: quem julgou a entrega nao monta o contexto do conserto
 ok 127 - quem julgou a entrega nao monta o contexto do conserto
   ---
-  duration_ms: 301.2742
+  duration_ms: 340.4006
   type: 'test'
   ...
 # Subtest: OP-466: quem bloqueia partindo de em_revisao nao executa o proprio veredito
 ok 128 - OP-466: quem bloqueia partindo de em_revisao nao executa o proprio veredito
   ---
-  duration_ms: 312.2788
+  duration_ms: 334.7471
   type: 'test'
   ...
 # Subtest: nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, quem bloqueia
 ok 129 - nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, quem bloqueia
   ---
-  duration_ms: 445.6865
+  duration_ms: 474.8592
   type: 'test'
   ...
 # Subtest: OP-523/OP-524: montagem expirada reatribui posse uma vez e preserva a assinatura
 ok 130 - OP-523/OP-524: montagem expirada reatribui posse uma vez e preserva a assinatura
   ---
-  duration_ms: 410.335
+  duration_ms: 373.2542
   type: 'test'
   ...
 # Subtest: a ordem cabe 12 oportunidades e DIZ quantas ficaram de fora
 ok 131 - a ordem cabe 12 oportunidades e DIZ quantas ficaram de fora
   ---
-  duration_ms: 68.0227
+  duration_ms: 31.865
   type: 'test'
   ...
 # Subtest: listar filtra por papel-alvo e estado, e traduz papel aposentado
 ok 132 - listar filtra por papel-alvo e estado, e traduz papel aposentado
   ---
-  duration_ms: 347.0185
+  duration_ms: 430.5462
   type: 'test'
   ...
 # Subtest: papel aposentado nao entra por variacao de grafia nem por caminho
 ok 133 - papel aposentado nao entra por variacao de grafia nem por caminho
   ---
-  duration_ms: 31.9647
+  duration_ms: 51.9458
   type: 'test'
   ...
 # Subtest: quem bloqueou pelo rito tambem nao monta o conserto
 ok 134 - quem bloqueou pelo rito tambem nao monta o conserto
   ---
-  duration_ms: 245.7401
+  duration_ms: 307.2332
   type: 'test'
   ...
 # Subtest: OP-221, OP-241, OP-338, OP-383, OP-387, OP-390, OP-413 e OP-454: separacao sem barrar o executor original
 ok 135 - OP-221, OP-241, OP-338, OP-383, OP-387, OP-390, OP-413 e OP-454: separacao sem barrar o executor original
   ---
-  duration_ms: 1135.9482
+  duration_ms: 1155.6994
   type: 'test'
   ...
 # Subtest: diretor nao recebe o bloqueio vigente que ele proprio produziu
 ok 136 - diretor nao recebe o bloqueio vigente que ele proprio produziu
   ---
-  duration_ms: 180.1659
+  duration_ms: 210.2181
   type: 'test'
   ...
 # Subtest: OP-378 aberta ativa a restricao de despacho de pesquisa
 ok 137 - OP-378 aberta ativa a restricao de despacho de pesquisa
   ---
-  duration_ms: 5.1976
+  duration_ms: 7.4339
   type: 'test'
   ...
 # Subtest: OP-434: congelamento barra estoque de pesquisa e preserva plataforma
 ok 138 - OP-434: congelamento barra estoque de pesquisa e preserva plataforma
   ---
-  duration_ms: 204.6253
+  duration_ms: 253.6289
   type: 'test'
   ...
 # Subtest: OP-099/OP-514: historico sem progresso nao vira ordem impossivel de diretor
 ok 139 - OP-099/OP-514: historico sem progresso nao vira ordem impossivel de diretor
   ---
-  duration_ms: 448.3905
+  duration_ms: 565.3866
   type: 'test'
   ...
 # Subtest: OP-070: planContext deriva o companheiro .log.md de cada linhagens/<pfx>/<id>.md como outbox_opcional
 ok 140 - OP-070: planContext deriva o companheiro .log.md de cada linhagens/<pfx>/<id>.md como outbox_opcional
   ---
-  duration_ms: 2030.5893
+  duration_ms: 2416.4225
   type: 'test'
   ...
 # Subtest: OP-095: crescimento de propriedade.md nao move totalBytes, so o hash-pin muda
 ok 141 - OP-095: crescimento de propriedade.md nao move totalBytes, so o hash-pin muda
   ---
-  duration_ms: 188.7226
+  duration_ms: 211.8595
   type: 'test'
   ...
 # Subtest: OP-071: criado_em do preparado data o ato de preparacao, nao a origem, e a divergencia fica explicita no bloco de citacao
 ok 142 - OP-071: criado_em do preparado data o ato de preparacao, nao a origem, e a divergencia fica explicita no bloco de citacao
   ---
-  duration_ms: 33.9576
+  duration_ms: 16.9298
   type: 'test'
   ...
 # Subtest: OP-075: transcricao de cabecalho acumula o paragrafo inteiro ate a linha em branco, nao so a primeira linha fisica
 ok 143 - OP-075: transcricao de cabecalho acumula o paragrafo inteiro ate a linha em branco, nao so a primeira linha fisica
   ---
-  duration_ms: 0.2666
+  duration_ms: 0.2742
   type: 'test'
   ...
 # Subtest: OP-079: quando o rotulo casa sem valor na mesma linha, a transcricao busca o valor no bloco cercado logo abaixo
 ok 144 - OP-079: quando o rotulo casa sem valor na mesma linha, a transcricao busca o valor no bloco cercado logo abaixo
   ---
-  duration_ms: 0.618
+  duration_ms: 0.711
   type: 'test'
   ...
 # Subtest: OP-158: transcreve nivel_rigor e status_global declarados dentro da mesma cerca
 ok 145 - OP-158: transcreve nivel_rigor e status_global declarados dentro da mesma cerca
   ---
-  duration_ms: 0.0957
+  duration_ms: 0.1055
   type: 'test'
   ...
 # Subtest: OP-552: escalada por esgotamento num degrau de veredito nao cunha lease em nome do pai, e o subator consegue reservar
 ok 146 - OP-552: escalada por esgotamento num degrau de veredito nao cunha lease em nome do pai, e o subator consegue reservar
   ---
-  duration_ms: 444.2853
+  duration_ms: 533.0734
   type: 'test'
   ...
 # Subtest: OP-552: degrau de veredito NORMAL (sem escalada) continua protegido pela lease
 ok 147 - OP-552: degrau de veredito NORMAL (sem escalada) continua protegido pela lease
   ---
-  duration_ms: 376.2623
+  duration_ms: 382.068
   type: 'test'
   ...
 # Subtest: esgotamento: nao esconde a fila servivel, chega ao diretor e nao se realimenta
 ok 148 - esgotamento: nao esconde a fila servivel, chega ao diretor e nao se realimenta
   ---
-  duration_ms: 380.706
+  duration_ms: 585.089
   type: 'test'
   ...
 # Subtest: regra do vazio: pesquisa com artefato passa a frente do defeito de rastreabilidade, e o bloqueante nao sai da frente
 ok 149 - regra do vazio: pesquisa com artefato passa a frente do defeito de rastreabilidade, e o bloqueante nao sai da frente
   ---
-  duration_ms: 1.3481
+  duration_ms: 1.9149
   type: 'test'
   ...
 # Subtest: devolucao por defeito formal: a segunda volta nao deixa o executor se passar por integrador
 ok 150 - devolucao por defeito formal: a segunda volta nao deixa o executor se passar por integrador
   ---
-  duration_ms: 460.6054
+  duration_ms: 555.7337
   type: 'test'
   ...
 # Subtest: OP-139: a ordem nomeia parecer ja escrito, autor e transicao pendente
 ok 151 - OP-139: a ordem nomeia parecer ja escrito, autor e transicao pendente
   ---
-  duration_ms: 534.8607
+  duration_ms: 512.4019
   type: 'test'
   ...
 # Subtest: cada formato tem UM parser: copia divergente e a classe de defeito que reaparece
 ok 152 - cada formato tem UM parser: copia divergente e a classe de defeito que reaparece
   ---
-  duration_ms: 9.324
+  duration_ms: 6.9335
   type: 'test'
   ...
 # Subtest: todo bundle entrega a regra 2.10, porque o papel manda nao ler AGENTS.md
 ok 153 - todo bundle entrega a regra 2.10, porque o papel manda nao ler AGENTS.md
   ---
-  duration_ms: 113.929
+  duration_ms: 106.7736
   type: 'test'
   ...
 # Subtest: OP-403: papel exige Git sem shell e guarda antes/depois distinto
 ok 154 - OP-403: papel exige Git sem shell e guarda antes/depois distinto
   ---
-  duration_ms: 0.7222
+  duration_ms: 0.4932
   type: 'test'
   ...
 # Subtest: OP-495: pergunta 9 alcança ausência e ineditismo contra fonte congelada
 ok 155 - OP-495: pergunta 9 alcança ausência e ineditismo contra fonte congelada
   ---
-  duration_ms: 0.6678
+  duration_ms: 0.4653
   type: 'test'
   ...
 # Subtest: OP-511: extrator canônico ignora delimitadores em comentário e acusa mutação
 ok 156 - OP-511: extrator canônico ignora delimitadores em comentário e acusa mutação
   ---
-  duration_ms: 743.2027
+  duration_ms: 584.4481
   type: 'test'
   ...
 # Subtest: OP-417: só migrada transfere autoridade; fases órfãs são recusadas
 ok 157 - OP-417: só migrada transfere autoridade; fases órfãs são recusadas
   ---
-  duration_ms: 2.5055
+  duration_ms: 1.8341
   type: 'test'
   ...
 # Subtest: totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propriedade
 ok 158 - totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propriedade
   ---
-  duration_ms: 210.7407
+  duration_ms: 220.0016
   type: 'test'
   ...
 # Subtest: devolucao por defeito formal so e desfeita por conserto: outbox intocada barra a reentrada, outbox mudada libera
 ok 159 - devolucao por defeito formal so e desfeita por conserto: outbox intocada barra a reentrada, outbox mudada libera
   ---
-  duration_ms: 751.4694
+  duration_ms: 958.671
   type: 'test'
   ...
 # Subtest: OP-471: reentrega atualiza somente o Markdown alterado
 ok 160 - OP-471: reentrega atualiza somente o Markdown alterado
   ---
-  duration_ms: 302.0632
+  duration_ms: 435.079
   type: 'test'
   ...
 # Subtest: OP-108, OP-245, OP-357 e OP-380: parecer tem ator, conferencia sem escrita e IDs por rodada
 ok 161 - OP-108, OP-245, OP-357 e OP-380: parecer tem ator, conferencia sem escrita e IDs por rodada
   ---
-  duration_ms: 428.2641
+  duration_ms: 409.9891
   type: 'test'
   ...
 # Subtest: OP-391, OP-392, OP-393 e OP-395: lab nasce pareado e encerra atomicamente uma vez
 ok 162 - OP-391, OP-392, OP-393 e OP-395: lab nasce pareado e encerra atomicamente uma vez
   ---
-  duration_ms: 503.2445
+  duration_ms: 601.2953
   type: 'test'
   ...
 # Subtest: as cinco secoes do lab sao trocaveis, inclusive a ultima do arquivo, sem tocar nas vizinhas
 ok 163 - as cinco secoes do lab sao trocaveis, inclusive a ultima do arquivo, sem tocar nas vizinhas
   ---
-  duration_ms: 632.2216
+  duration_ms: 556.3769
   type: 'test'
   ...
 # Subtest: OP-220: as trancas de separacao lembram das voltas anteriores, nao so da corrente
 ok 164 - OP-220: as trancas de separacao lembram das voltas anteriores, nao so da corrente
   ---
-  duration_ms: 678.0328
+  duration_ms: 789.9673
   type: 'test'
   ...
 # Subtest: OP-220: a projecao expoe os juizes de TODAS as voltas, nao so a ultima
 ok 165 - OP-220: a projecao expoe os juizes de TODAS as voltas, nao so a ultima
   ---
-  duration_ms: 462.4692
+  duration_ms: 421.1028
   type: 'test'
   ...
 # Subtest: OP-406: o executor de uma rodada ANTERIOR nao fecha em_conformidade -> concluida
 ok 166 - OP-406: o executor de uma rodada ANTERIOR nao fecha em_conformidade -> concluida
   ---
-  duration_ms: 516.7168
+  duration_ms: 453.6707
   type: 'test'
   ...
 # Subtest: OP-435 e OP-442: procuracao nao apaga o executor real da separacao
 ok 167 - OP-435 e OP-442: procuracao nao apaga o executor real da separacao
   ---
-  duration_ms: 283.6892
+  duration_ms: 260.2229
   type: 'test'
   ...
 # Subtest: OP-404: em_conformidade sem ator elegivel sai por bloqueada, e nao vira insolvel
 ok 168 - OP-404: em_conformidade sem ator elegivel sai por bloqueada, e nao vira insolvel
   ---
-  duration_ms: 303.9669
+  duration_ms: 202.4012
   type: 'test'
   ...
 # Subtest: OP-404: tarefa sem ator elegivel escala ao diretor, em vez de sumir da fila
 ok 169 - OP-404: tarefa sem ator elegivel escala ao diretor, em vez de sumir da fila
   ---
-  duration_ms: 402.2434
+  duration_ms: 460.3294
   type: 'test'
   ...
 # Subtest: OP-412: evidencia movida barra a triagem, e recertificar destrava
 ok 170 - OP-412: evidencia movida barra a triagem, e recertificar destrava
   ---
-  duration_ms: 1.8288
+  duration_ms: 2.474
   type: 'test'
   ...
 # Subtest: Z-073: recertificar nunca regrava linha em migrada, e conta as que pulou
 ok 171 - Z-073: recertificar nunca regrava linha em migrada, e conta as que pulou
   ---
-  duration_ms: 0.2232
+  duration_ms: 0.1868
   type: 'test'
   ...
 # Subtest: Z-006: bloqueio anterior ainda aberto nao passa escondido atras do mais recente
 ok 172 - Z-006: bloqueio anterior ainda aberto nao passa escondido atras do mais recente
   ---
-  duration_ms: 178.903
+  duration_ms: 241.7208
   type: 'test'
   ...
 # Subtest: Z-006: uma causa aberta sozinha ainda passa por --superar-bloqueio true
 ok 173 - Z-006: uma causa aberta sozinha ainda passa por --superar-bloqueio true
   ---
-  duration_ms: 173.5043
+  duration_ms: 204.2815
   type: 'test'
   ...
 # Subtest: Z-005: o gatilho da retrospectiva e medido, e os itens manuais nao se inferem sozinhos
 ok 174 - Z-005: o gatilho da retrospectiva e medido, e os itens manuais nao se inferem sozinhos
   ---
-  duration_ms: 7.0912
+  duration_ms: 3.186
   type: 'test'
   ...
 # Subtest: Z-005: a projecao declara qual item do gatilho a produziu
 ok 175 - Z-005: a projecao declara qual item do gatilho a produziu
   ---
-  duration_ms: 1832.2856
+  duration_ms: 1664.626
   type: 'test'
   ...
 # Subtest: Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da origem
 ok 176 - Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da origem
   ---
-  duration_ms: 107.844
+  duration_ms: 97.6303
   type: 'test'
   ...
 # Subtest: Z-003: encerrar exige id valido e motivo com substancia
 ok 177 - Z-003: encerrar exige id valido e motivo com substancia
   ---
-  duration_ms: 1.4181
+  duration_ms: 0.7559
   type: 'test'
   ...
 # Subtest: Z-065: encerrar exige o artefato que resolveu, e o grava na linha do ato
 ok 178 - Z-065: encerrar exige o artefato que resolveu, e o grava na linha do ato
   ---
-  duration_ms: 62.9451
+  duration_ms: 49.825
   type: 'test'
   ...
 # Subtest: Z-065: validar cobra o artefato de 'encerrada' no ato novo, e nao reprova o acervo
 ok 179 - Z-065: validar cobra o artefato de 'encerrada' no ato novo, e nao reprova o acervo
   ---
-  duration_ms: 122.4535
+  duration_ms: 106.2217
   type: 'test'
   ...
 # Subtest: Z-004: criterio de morte que nomeia faixa exige orcamento declarado com numero
 ok 180 - Z-004: criterio de morte que nomeia faixa exige orcamento declarado com numero
   ---
-  duration_ms: 0.658
+  duration_ms: 0.6899
   type: 'test'
   ...
 # Subtest: o titulo que nomeia so ferramenta do fluxo ou norma e roteado para a zeladoria
 ok 181 - o titulo que nomeia so ferramenta do fluxo ou norma e roteado para a zeladoria
   ---
-  duration_ms: 0.7078
+  duration_ms: 0.6454
   type: 'test'
   ...
 # Subtest: o roteamento nao desvia ciencia, nem titulo ambiguo, nem titulo sem arquivo
 ok 182 - o roteamento nao desvia ciencia, nem titulo ambiguo, nem titulo sem arquivo
   ---
-  duration_ms: 0.1342
+  duration_ms: 0.1459
   type: 'test'
   ...
 # Subtest: Z-058: papel-alvo cientifico declarado bloqueia o desvio que o titulo sozinho faria
 ok 183 - Z-058: papel-alvo cientifico declarado bloqueia o desvio que o titulo sozinho faria
   ---
-  duration_ms: 0.1449
+  duration_ms: 0.358
   type: 'test'
   ...
 # Subtest: Z-010: porta batida no --reservar devolve a ordem sem reserva, e nao mata o despertar
 ok 184 - Z-010: porta batida no --reservar devolve a ordem sem reserva, e nao mata o despertar
   ---
-  duration_ms: 374.3012
+  duration_ms: 515.8691
   type: 'test'
   ...
 # Subtest: OP-112: perdedor de duas reservas concorrentes recebe a proxima tarefa
 ok 185 - OP-112: perdedor de duas reservas concorrentes recebe a proxima tarefa
   ---
-  duration_ms: 757.7478
+  duration_ms: 790.6236
   type: 'test'
   ...
 # Subtest: Z-063: a segunda chamada do mesmo ator devolve a MESMA ordem, nao uma segunda
 ok 186 - Z-063: a segunda chamada do mesmo ator devolve a MESMA ordem, nao uma segunda
   ---
-  duration_ms: 599.833
+  duration_ms: 758.2487
   type: 'test'
   ...
 # Subtest: Z-063: ordem que nao reservou nao consome a rodada
 ok 187 - Z-063: ordem que nao reservou nao consome a rodada
   ---
-  duration_ms: 439.939
+  duration_ms: 420.3371
   type: 'test'
   ...
 # Subtest: Z-071: depois de uma porta, a chamada seguinte re-serve a mesma tarefa, nao outra ordem
 ok 188 - Z-071: depois de uma porta, a chamada seguinte re-serve a mesma tarefa, nao outra ordem
   ---
-  duration_ms: 471.1601
+  duration_ms: 459.9362
   type: 'test'
   ...
 # Subtest: Z-071: tarefa vinculada que nao serve mais este ator encerra a rodada, sem outra ordem
 ok 189 - Z-071: tarefa vinculada que nao serve mais este ator encerra a rodada, sem outra ordem
   ---
-  duration_ms: 522.2488
+  duration_ms: 569.4275
   type: 'test'
   ...
 # Subtest: OP-358: duas reservas de veredito nao entregam a mesma tarefa
 ok 190 - OP-358: duas reservas de veredito nao entregam a mesma tarefa
   ---
-  duration_ms: 561.2116
+  duration_ms: 627.6481
   type: 'test'
   ...
 # Subtest: OP-381: terceiro ator nao fecha veredito reservado
 ok 191 - OP-381: terceiro ator nao fecha veredito reservado
   ---
-  duration_ms: 459.1944
+  duration_ms: 526.2825
   type: 'test'
   ...
 # Subtest: subator: a ordem de esgotamento aloca o proximo nome livre, e o pai nao escolhe
 ok 192 - subator: a ordem de esgotamento aloca o proximo nome livre, e o pai nao escolhe
   ---
-  duration_ms: 520.3497
+  duration_ms: 756.6895
   type: 'test'
   ...
 # Subtest: OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado do estado atual
 ok 193 - OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado do estado atual
   ---
-  duration_ms: 338.9909
+  duration_ms: 324.8068
   type: 'test'
   ...
 # Subtest: OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloqueia
 ok 194 - OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloqueia
   ---
-  duration_ms: 333.2925
+  duration_ms: 428.2496
   type: 'test'
   ...
 # Subtest: DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqueio e nao e descrito como tarefa a caminho
 ok 195 - DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqueio e nao e descrito como tarefa a caminho
   ---
-  duration_ms: 768.6738
+  duration_ms: 849.1552
   type: 'test'
   ...
 # Subtest: T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre
 ok 196 - T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre
   ---
-  duration_ms: 163.0454
+  duration_ms: 274.1354
   type: 'test'
   ...
 # Subtest: T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel
 ok 197 - T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel
   ---
-  duration_ms: 282.5431
+  duration_ms: 527.0337
   type: 'test'
   ...
 1..197
@@ -1191,4 +1191,4 @@ ok 197 - T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com p
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 55073.9104
+# duration_ms 59104.0091

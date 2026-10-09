@@ -63,6 +63,7 @@ function achar(f, t) {
   while (i >= 0) { hits.push(s.slice(0, i).split("\n").length); i = s.indexOf(t, i + 1); }
   return hits;
 }
+function main() {
 let ausentes = 0, negAchados = 0;
 for (const [id, f, t] of TRECHOS) {
   const h = achar(f, t); if (!h.length) ausentes++;
@@ -74,3 +75,9 @@ for (const [id, f, t] of NEGATIVOS) {
 }
 console.log(`trechos: ${TRECHOS.length}; ausentes: ${ausentes}; controles negativos achados: ${negAchados}/${NEGATIVOS.length}`);
 process.exitCode = negAchados ? 2 : ausentes ? 1 : 0;
+  return { ausentes, negAchados };
+}
+
+module.exports = { TRECHOS, NEGATIVOS, achar, main };
+
+if (require.main === module) main();

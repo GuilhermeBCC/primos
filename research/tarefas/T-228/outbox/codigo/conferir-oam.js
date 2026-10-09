@@ -16,6 +16,8 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
+function main() {
+
 const dir = process.argv[2];
 if (!dir) { console.error("uso: conferir-oam.js <dir-dos-downloads>"); process.exit(2); }
 const RAIZ = path.resolve(__dirname, "..", "..", "..", "..", "..");
@@ -113,3 +115,8 @@ fs.writeFileSync(path.join(OUT, "oam-schema-v04-status-review.txt"),
   sha(ler("v0.4.schema.json")) + "\n# linhas " + iS + "-" + (iR + 19) + " (blocos status, fidelity e review)\n\n" + numerar(sc, iS, iR + 19) + "\n");
 
 console.log(`main=${commit.sha}; comparados ${comparados}, iguais ${iguais}; status em l.${iStatus}, review em l.${iReview}`);
+}
+
+module.exports = { main };
+
+if (require.main === module) main();

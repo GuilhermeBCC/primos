@@ -36,7 +36,7 @@ critério. O texto do README não tem onde receber nota.
 ## 1. Bundle e aceite
 
 - Bundle `bundle:73b58266-1a7e-4cb2-91fc-aa272a50285e`, com `totalBytes` 797390 e teto 1000000
-  (`bundle/prova-contexto.md`, "Contabilidade do teto").
+  (`bundle/prova-contexto.md`, "Contabilidade do teto") [relato: saida de `montar-contexto.js build`, tabela de prova-contexto].
 - Aceite: `node research/tarefas/T-228/outbox/codigo/verif-bundle.js` deu
   `64 linhas; conferem 64; divergem/ausentes 0` (`tabelas/verif-bundle.txt`).
 - Trechos: `node research/tarefas/T-228/outbox/codigo/verifica-trechos.js`
@@ -80,7 +80,7 @@ congeladas, conferidas pelo trecho:
     - `OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re`, l.1182 [F-dir].
   - O bloco de revisão diz `status: unchecked` (l.1778) [F-rev].
   - Nenhuma linha do catálogo contém `sorry`: `linhas com 'sorry': 0` [F-sorry].
-    - Denominador: 1784 linhas.
+    - Denominador: 1784 linhas [relato: `linhas: 1784`, cabecalho de `oam-formalization-status-2026-10-09.txt`].
     - Controle positivo: 200 linhas com `comparator_config:` e 200 com `declaration:`
       (`tabelas/oam-formalization-status-2026-10-09.txt`).
   - Os `.lean` do comparator têm `sorry`, e isso é de propósito: são os enunciados-desafio. O
@@ -115,7 +115,7 @@ congeladas, conferidas pelo trecho:
    catálogo, na l.2, e é `status: scope: "Partial progress."`. No catálogo integral de hoje ela
    está na l.970 [F-scope], dentro do bloco `status` do arquivo.
    - O schema congelado define esse campo como *"describe the scope of the project"* [S-scope]:
-     é o projeto inteiro, com cerca de 372 famílias segundo as instruções de T-225, e não um
+     é o projeto inteiro (o catálogo do release todo), e não um
      resultado.
    - As duas entradas de `main_results` não trazem `sorry_count` nem qualquer marca de
      incompletude.
@@ -174,13 +174,13 @@ externa.*
   - Busca: `busca-literal.js`, termo `brain/README.md`, sobre `propriedade.md` e
     `fontes-legadas/`. Deu 8 hits, todos citações em prosa e nenhum em `propriedade.md`
     (`tabelas/busca-propriedade-brain-readme.json`).
-  - Motor: ripgrep 14.1.1 pela rota do harness. Denominador: 705 arquivos, 65 ilegíveis.
+  - Motor: ripgrep 14.1.1 pela rota do harness. Denominador: 705 arquivos, 65 ilegíveis [relato: campos `motor_versao`, `arquivos_varridos` e `arquivos_ilegiveis` do json].
   - Controle positivo da mesma consulta: os hits em `fontes-legadas/README.md`.
 - As duas cópias no disco não aceitam escrita:
   - `fontes-t225/git/brain-README.md` é só leitura nesta ordem, com o defeito `OP-881` aberto;
   - o bundle congelado de T-044 é imutável.
 - Varredura de `Falso Zero` sobre `fontes-legadas`, `artigos`, `research/linhagens` e
-  `fontes-t225/git` (1875 arquivos, 82 ilegíveis): só a cópia de git e o `pt/main.tex:77`
+  `fontes-t225/git` (1875 arquivos, 82 ilegíveis [relato: campos `arquivos_varridos` e `arquivos_ilegiveis` de `busca-falso-zero.json`]): só a cópia de git e o `pt/main.tex:77`
   (`tabelas/busca-falso-zero.json`).
 
 **Recomendação ao integrador.** Não aplicar em nenhuma das duas cópias. O texto da nota fica
@@ -228,6 +228,8 @@ l.93) e não dão exclusão uniforme num semiplano fixo, enquanto o release decl
 ℜs > 7/8 (l.102). Se 003 estiver correto, Vinogradov–Korobov deixa de ser o termo de comparação
 do estado da arte, e quem retomar o item 7 precisa reescrever a meta contra 7/8. Esta nota não
 reescreve o item.* [M-093] [M-102]
+
+A frase sobre Vinogradov–Korobov entra só em A5. Uma varredura de `Vinogradov` e `Korobov` nos cinco arquivos-alvo congelados (`busca-literal.js`, ripgrep 14.1.1, 5 arquivos, 0 ilegíveis, 3 hits; `tabelas/busca-vk-alvos.json`) acha o termo como comparação só em `RESUMO.md:62`. O outro hit é uma entrada de bibliografia, `paper_primorial_dilation.md:228` (Vinogradov 1965, hipótese de densidade), que não é termo de comparação.
 
 **Onde aplicar.** As duas entidades estão na fase `validada` (`PSQ-ARTIGO-FINAL-PRIMORIAL-DILATION`,
 `propriedade.md` l.253; `PSQ-TEORIA-RH-RESUMO`, l.251). O legado continua autoritativo e
@@ -307,6 +309,8 @@ Fora do objetivo: `pt/main.tex` tem o teorema correspondente na l.97, e a l.77 t
   - `node research/tarefas/T-228/outbox/codigo/verif-bundle.js` deve dar `conferem 64`;
   - `node research/tarefas/T-228/outbox/codigo/verifica-trechos.js` deve dar `trechos: 36;
     ausentes: 0` e terminar com código 0.
+
+**Nota sobre `conferir-oam.js`.** A cópia congelada no bundle (sha256 `f1776fd8…`) é a versão da etapa 0. A versão da outbox (sha256 `51284578…`) só embrulha o mesmo corpo em `main()`, com `module.exports` e `require.main === module`, porque o portão `CODIGO_SEM_INTERFACE` de `tarefas.js` exige isso. Rodada de novo sobre os mesmos downloads, ela regenerou os quatro `tabelas/oam-*.txt` byte a byte iguais às cópias do bundle (conferido com `cmp`). Os outros dois scripts receberam o mesmo embrulho, e as saídas, comparadas com `diff`, ficaram idênticas.
 
 ## 7. Propostas (em `propostas.md`)
 

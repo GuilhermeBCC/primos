@@ -29,6 +29,7 @@ function bloco(arquivo, inicio, fim) {
 const primos = [];
 for (let n = 2; primos.length < 60; n++) if (primos.every((p) => n % p)) primos.push(n);
 
+function main() {
 // --- Ziller-Morack Tabela 1 (linhas 1273-1327 do texto integral): grupos de 5 inteiros n pn h(n) omega(n) nseq
 const zim = new Map();
 for (const [, t] of bloco("ZIM-1611-03310v2-extrato.md", 1273, 1327)) {
@@ -69,3 +70,9 @@ const acima = ks.filter((k) => zim.get(k).h - 1 > 0.43 * k * k);
 console.log(`k com h(k)-1 > 0.43 k^2: ${acima.length ? acima.join(",") : "nenhum"} (de ${ks.length})`);
 console.log(`k=25: 0.43*25^2 = ${(0.43*625).toFixed(2)}; diferenca 0.43*25^2 - (h(25)-1) = ${(0.43*625-(k25.h-1)).toFixed(2)}; (h(25)-1)/25^2 = ${((k25.h-1)/625).toFixed(4)}`);
 process.exitCode = erros.length ? 2 : 0;
+  return { zim, zil, erros };
+}
+
+module.exports = { bloco, primos, main };
+
+if (require.main === module) main();

@@ -21,6 +21,11 @@ condicional à correção do manuscrito**, e esta tarefa não julga isso (instru
 A hipótese testada é de Guilherme Farias Lima (via `OP-876`): se as famílias valem, ao menos uma
 afirmação canônica do projeto sob os objetivos 1, 5 ou 6 deixa de estar de pé.
 
+**O que a evidência sustenta é mais fraco que a hipótese:** uma afirmação canônica, o texto do
+Objetivo 6 (O6-a), fica **superada na sub-faixa σ > 7/8**, e nenhuma afirmação canônica fica
+falsa. Isso basta para o critério formal (§6), mas não confirma a hipótese no sentido forte.
+Corrigido na reentrega, por RC-T-225 A2.
+
 **Predição** (escrita depois de ler os excertos de 003a e 021a, então não serve de teste): 003
 supera textos do Obj 6 só na faixa σ > 7/8; 021 contradiz a escala `0.43·π(B)²` como lei
 assintótica; 007, 011 e 012 não tocam nada.
@@ -91,20 +96,20 @@ restante é referência por linha):
 | família | afirmação (obj.) | trecho do manuscrito | trecho da afirmação do projeto | classe | escopo |
 |---|---|---|---|---|---|
 | 003 | O6-a — README, Objetivo 6 (6) | `003a:102` *"has no zero in ℜs > 7/8."*; `003a:109`: não prova RH [LIDO — excerto §1, Teorema 1.1] | `brain-README.md:83`: *impede um "Falso Zero" na reta não-crítica ($\sigma > 1/2$)*… *Isto é um framework **condicional*** | **superada** | só na faixa σ > 7/8. O projeto trata a exclusão como condicional; o manuscrito a declara incondicional nessa faixa, por método que não usa CRT. A faixa (1/2, 7/8] fica intocada |
-| 003 | O6-b — `paper_primorial_dilation.md` (6) | idem | `:14` *é geometricamente proibida pela estrutura matricial do Teorema do Resto Chinês (CRT).* (zero com σ > 1/2; resumo: "Teorema Condicional") | **superada** | idem. A implicação condicional continua de pé; o que muda é que a conclusão na faixa σ > 7/8 deixa de depender da hipótese |
-| 003 | O6-c — `artigo_final_primorial_dilation.md` (6) | idem | `:230` *é satisfeita $\forall N$ **se e só se** $\sigma \leq 1/2$.* | **superada** | idem, faixa σ > 7/8 |
-| 003 | O6-f — artigo 05 (6) | idem | `main.tex:99` *no non-trivial zero $\rho_0$ can exist with $\text{Re}(\rho_0) > 1/2$.* (condicional em C_k = O(k)) | **superada** | idem. A hipótese C_k = O(k) já está retratada (R-04, `REGISTRY:224`), o que não é objeto desta tarefa |
-| 003 | O6-i — `teoria_rh/RESUMO.md` (6) | `003a:93`: as regiões clássicas *"approach the line ℜs = 1"*; `003a:102`, semiplano fixo | `:62` *provar que CRT/IE restringe variância mais que Vinogradov-Korobov* | **superada** | o termo de comparação do próximo passo (região do tipo Vinogradov–Korobov) é superado por um semiplano fixo, se 003 estiver correto |
+| 003 | O6-b — `paper_primorial_dilation.md` (6) | idem | `:14` *é geometricamente proibida pela estrutura matricial do Teorema do Resto Chinês (CRT).* (zero com σ > 1/2; resumo: "Teorema Condicional") | **superada** | idem. A implicação condicional continua de pé; o que muda é que a conclusão na faixa σ > 7/8 deixa de depender da hipótese. **Fora da definição de canônica de `tarefa.md`** (não é claim C-NNN, retratação nem texto de objetivo); listada pelas instruções §3, não conta para o critério. |
+| 003 | O6-c — `artigo_final_primorial_dilation.md` (6) | idem | `:230` *é satisfeita $\forall N$ **se e só se** $\sigma \leq 1/2$.* | **superada** | idem, faixa σ > 7/8. **Fora da definição de canônica de `tarefa.md`** (não é claim C-NNN, retratação nem texto de objetivo); listada pelas instruções §3, não conta para o critério. |
+| 003 | O6-f — artigo 05 (6) | idem | `main.tex:99` *no non-trivial zero $\rho_0$ can exist with $\text{Re}(\rho_0) > 1/2$.* (condicional em C_k = O(k)) | **superada** | idem. A hipótese C_k = O(k) já está retratada (R-04, `REGISTRY:224`), o que não é objeto desta tarefa. **Fora da definição de canônica de `tarefa.md`** (não é claim C-NNN, retratação nem texto de objetivo); listada pelas instruções §3, não conta para o critério. |
+| 003 | O6-i — `teoria_rh/RESUMO.md` (6) | `003a:93`: as regiões clássicas *"approach the line ℜs = 1"*; `003a:102`, semiplano fixo | `:62` *provar que CRT/IE restringe variância mais que Vinogradov-Korobov* | **superada** | o termo de comparação do próximo passo (região do tipo Vinogradov–Korobov) é superado por um semiplano fixo, se 003 estiver correto (segunda cláusula da definição: cota estritamente melhor que o estado da arte apresentado). **Fora da definição de canônica de `tarefa.md`** (não é claim C-NNN, retratação nem texto de objetivo); listada pelas instruções §3, não conta para o critério. |
 | 003 | O6-e — C-109/C-110/C-111 (6) | `003a:102` | `REGISTRY:157` C-111: *Redução condicional BTT* (x^{2/3}) | complementada | C-111 (condicional) é mais forte que o que 7/8 dá. Isso é consequência clássica, não enunciada no excerto. C-109 e C-110 ficam intocados |
 | 003 | O6-i2 — análise do gap de circularidade (6) | `003a:102` | `:8` *Pode a estrutura CRT/primorial provar que Var(ψ(X)) = o(X^σ) para σ > 1/2?* | complementada | a pergunta é sobre o método (CRT); 7/8 vem de outro método |
 | 003 | O6-j — artigo 10, margem de Nicolas (6) | `003a:102` | `README.md:150`: um zero em σ > 1/2 dominaria o resíduo | complementada | o cenário fica restrito a (1/2, 7/8] |
-| 021 | O1-b — C-020, componente Frente C (1*) | `021a:87`: o Teorema 1.1 *"improves this bound"*; `lean-docs/021.md:9` h(k) ≤ Ck²/(log log 3k)² | `REGISTRY:116` *Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)* | **contradita** | só como lei assintótica: K_crit = j(P_k) − 1 ≤ h(k) − 1 ≪ k²/(log log 3k)², então K_crit/π(B)² → 0 e nenhuma constante 0.43 vale no limite. Como ajuste em faixa finita de B, fica intocada. O claim C-020 propriamente (Ressonador NP×CM) fica intocado |
-| 021 | O1-e — `complexidade_np_bacias_crt/RESUMO.md` (1*) | `021a:77-79`: Iwaniec dá ordem k² log² k; `:84-85`; `:87` | `:22` *K_crit ≈ 0.43 × π(B)²* — escala quadrática — *Validado analiticamente ✅*; `:37` *empiricamente alinhado com Iwaniec (1978)* | **contradita** | a "escala quadrática validada analiticamente" é contradita como lei assintótica. O manuscrito atribui a Iwaniec a cota k² log² k, não 0.43·k², e declara melhorá-la (para a atribuição a Iwaniec: superada) |
-| 021 | O1-f — `primos_gaps/RESUMO.md` (1*) | idem | `:22` *Escala quadrática*: K_crit ≈ 0.43 × π(B)² (Iwaniec 1978) — *Analítico ✅* | **contradita** | mesma afirmação de O1-e. O item `:53` ("comparar com Jacobsthal exatos e Ford–Green–Konyagin") é complementado pela bibliografia de 021a (`:107-131`) |
-| 021 | O1-c — `conexao_cramer_crt.md` (1*) | `021a:64-67` | `:38` *gap_real / Jacobsthal ≈ 12.5×* | complementada | o denominador ganha cota provada; a razão medida não muda |
-| 021 | O1-d — Bacias CRT (1*) | `021a:109-121`: Hajdu–Saradha (j(P24) = 234 < 236 = h(24)), Ziller até 43 fatores | `:613` *A hipótese K_crit(97) = 257 permanece plausível*; `:653` não reivindica valores exatos | complementada | os valores para k = 25 = π(97) não estão no excerto. A classe pode subir para perde-precedência: ver proposta 1 |
-| 026 | O1-g — C-050 (1*) | `026a:47-50` (Teorema 1.1); `:83-85` (Gallagher, Poisson condicional) [LIDO — texto completo] | `REGISTRY:175` *Bacias compostas seguem Poisson × S₂* | complementada | C-050 é empírico; 026 prova incondicionalmente a positividade da cauda > C log p. C-051, R-02 e R-07 ficam intocados |
-| 026 | O1-h — lab informacao-crivo-gaps (1*) | idem | `ICG-N-001`: baseline Poisson de Gallagher (condicional) | complementada | o objeto B_excesso fica intocado |
+| 021 | O1-b — C-020, componente Frente C (frente C/G, sem objetivo) | `021a:87`: o Teorema 1.1 *"improves this bound"*; `lean-docs/021.md:9` h(k) ≤ Ck²/(log log 3k)² | `REGISTRY:116` *Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)* | **contradita** | só como lei assintótica: K_crit = j(P_k) − 1 ≤ h(k) − 1 ≪ k²/(log log 3k)², então K_crit/π(B)² → 0 e nenhuma constante 0.43 vale no limite. Como ajuste em faixa finita de B, fica intocada. O claim C-020 propriamente (Ressonador NP×CM) fica intocado. Na leitura de cota superior, nada é contradito. Frente C, sem objetivo: não conta para o critério |
+| 021 | O1-e — `complexidade_np_bacias_crt/RESUMO.md` (frente C/G, sem objetivo) | `021a:77-79`: Iwaniec dá ordem k² log² k; `:84-85`; `:87` | `:22` *K_crit ≈ 0.43 × π(B)²* — escala quadrática — *Validado analiticamente ✅*; `:37` *empiricamente alinhado com Iwaniec (1978)* | **contradita** | a "escala quadrática validada analiticamente" é contradita como lei assintótica. O manuscrito atribui a Iwaniec a cota k² log² k, não 0.43·k², e declara melhorá-la (para a atribuição a Iwaniec: superada). **Leitura rival (RC-T-225 A4):** se "escala quadrática" for lida como cota superior de ordem π(B)², 021a *confirma* a afirmação, porque o manuscrito se apresenta como resposta afirmativa à pergunta h(k) ≪ k² (`021a:61`). A contradição vale só na leitura assintótica com a constante 0.43, que é a mais literal por causa do "≈". Frente C/G, sem objetivo: não conta para o critério |
+| 021 | O1-f — `primos_gaps/RESUMO.md` (frente C/G, sem objetivo) | idem | `:22` *Escala quadrática*: K_crit ≈ 0.43 × π(B)² (Iwaniec 1978) — *Analítico ✅* | **contradita** | mesma afirmação de O1-e. O item `:53` ("comparar com Jacobsthal exatos e Ford–Green–Konyagin") é complementado pela bibliografia de 021a (`:107-131`). Mesma leitura rival de O1-e: como cota superior, 021a confirma. Frente C/G, sem objetivo: não conta para o critério |
+| 021 | O1-c — `conexao_cramer_crt.md` (frente C/G, sem objetivo) | `021a:64-67` | `:38` *gap_real / Jacobsthal ≈ 12.5×* | complementada | o denominador ganha cota provada; a razão medida não muda |
+| 021 | O1-d — Bacias CRT (frente C/G, sem objetivo) | `021a:109-121`: Hajdu–Saradha (j(P24) = 234 < 236 = h(24)), Ziller até 43 fatores | `:613` *A hipótese K_crit(97) = 257 permanece plausível*; `:653` não reivindica valores exatos | complementada | os valores para k = 25 = π(97) não estão no excerto. A classe pode subir para perde-precedência: ver proposta 1 |
+| 026 | O1-g — C-050 (frente C/G, sem objetivo) | `026a:47-50` (Teorema 1.1); `:83-85` (Gallagher, Poisson condicional) [LIDO — texto completo] | `REGISTRY:175` *Bacias compostas seguem Poisson × S₂* | complementada | C-050 é empírico; 026 prova incondicionalmente a positividade da cauda > C log p. C-051, R-02 e R-07 ficam intocados |
+| 026 | O1-h — lab informacao-crivo-gaps (frente C/G, sem objetivo) | idem | `ICG-N-001`: baseline Poisson de Gallagher (condicional) | complementada | o objeto B_excesso fica intocado |
 
 **Intocadas, em bloco (123 células)** — o raciocínio por linha está no CSV:
 - **007 × tudo.** Nenhuma afirmação do projeto sobre correlações de Liouville ou Chowla. A
@@ -124,15 +129,25 @@ restante é referência por linha):
 
 ## 4. Atribuição a objetivos (declarada, porque o critério de morte depende dela)
 
-- **Obj 6:** O6-a está no texto do próprio Objetivo 6. O6-b é o preprint que esse texto nomeia
-  (`paper_primorial_dilation.md`). O6-c, O6-f, O6-i e O6-i2 são a frente "Teoria RH" e a ponte
-  CRT→RH.
-- **Obj 1 (marcado 1\*):** nenhuma das afirmações O1-b…O1-h está no texto do Objetivo 1 do
-  README (`:50-54`, desempenho de crivo). O `REGISTRY` as arquiva em F-03 e F-06, não em O-01.
-  A atribuição ao Obj 1 vem de `OP-876` (o Jacobsthal do primorial é o maior buraco entre os
-  resíduos coprimos da roda) e é **contestável**.
-- **Robustez:** o critério não depende do Obj 1. Sem as afirmações 1\*, restam 5 células
-  superadas sob o Obj 6.
+Esta seção foi reescrita na reentrega, por RC-T-225 A1 e A2.
+
+- **Obj 6.** O6-a é o texto do próprio Objetivo 6 e é a **única afirmação canônica** no sentido
+  de `tarefa.md` (claim C-NNN, retratação ou texto de objetivo) entre as células não-intocadas.
+  - O6-b é um preprint nomeado pelo texto; O6-c e O6-f são artigos; O6-i é um item de "Próximos
+    Passos" de um RESUMO. Os quatro estão **fora da definição de canônica** de `tarefa.md`: foram
+    listados pelas instruções §3 e não contam para o critério.
+  - O6-e (C-109/C-110/C-111) é canônico, mas ficou complementado ou intocado.
+- **Frentes C e G, sem objetivo.** É o caso de O1-b a O1-h, exceto O1-a. O `brain-README.md:142`
+  congelado chama as frentes de *"áreas de vanguarda não consolidadas em objetivos fixos"*.
+  - A Frente C (`:148`) e a Frente G (`:153`) não citam objetivo; só a Frente H (`:154`) se
+    declara extensão do Objetivo 6. Linhas reproduzidas com `sed -n 140,156p` na reentrega.
+  - O `REGISTRY` as arquiva em F-03 e F-06, entradas separadas de O-01.
+  - A atribuição ao Obj 1 vinha só de `OP-876`. Pela regra das instruções §3, essas células ficam
+    **registradas e não contam** para o critério. O identificador `O1-*` foi mantido para não
+    quebrar referências; a coluna `objetivo` do CSV passou a ser "frente C/G, sem objetivo".
+  - Elas continuam valendo como achado de literatura sobre as frentes C e G.
+- **O1-a** (texto do Objetivo 1) e **O5-a** (texto do Objetivo 5) são canônicos e ficaram
+  intocados.
 
 ## 5. Ausências afirmadas e o limite de cada uma
 
@@ -157,19 +172,41 @@ restante é referência por linha):
 ## 6. Critério de morte, aplicado como escrito
 
 - **Ramo 1:** a tarefa falharia se nenhuma afirmação canônica sob os Obj 1, 5 ou 6 fosse
-  classificada como superada, contradita ou perde-precedência. **Não disparou.** A tabela tem 8
-  células nessas classes: 5 no Obj 6 e 3 no Obj 1\* (`tabelas/tabela-contagem.txt`).
+  classificada como superada, contradita ou perde-precedência. **Não disparou.**
+  - A tabela tem 8 células nessas classes (`tabelas/tabela-contagem.txt`), mas só **uma** conta
+    para o critério, na contagem do parecer (recorte 3 abaixo, que este executor adota): **O6-a**, o texto do Objetivo 6, superada na sub-faixa σ > 7/8.
+  - As 3 contraditas (O1-b, O1-e, O1-f) estão nas frentes C e G, sem objetivo (§4).
+  - O6-b, O6-c, O6-f e O6-i estão fora da definição de canônica (§4).
+  - Nenhuma afirmação canônica fica falsa (RC-T-225 A2). Contagem corrigida na reentrega.
 - **Ramo 2:** falharia com mais de duas das seis famílias sem corpo lido. **Não disparou:** 0 de 6
   famílias ficaram sem corpo lido. "Corpo lido" aqui é excerto §1–§2 + referências + janelas, ou
   texto inteiro (instruções §5), e nunca o texto completo dos quatro manuscritos excertados.
-- **Estado: `passou`.**
+- **Estado: `passou`.** É estado de execução sob o critério formal; não confirma a hipótese no
+  sentido forte.
 
-**Ressalva que o revisor deve pesar.** As 5 células do Obj 6 são *superada* na faixa σ > 7/8, não
-em σ > 1/2. A classe aplicada é a das instruções §4 ("trata como aberto ou condicional algo que o
-manuscrito declara provar"). Uma leitura mais estrita, que exija que o manuscrito cubra a
-afirmação inteira, mudaria essas 5 para *complementada*. Nesse caso o critério dependeria só das
-3 contradições do Obj 1\*, cuja atribuição a objetivo é contestável (§4). Com as duas leituras
-estritas juntas, o critério de morte dispararia.
+**Ressalva: três recortes, e qual deles dispara o critério.** Reescrita na reentrega, por
+RC-T-225 A3; a versão anterior estava errada.
+
+1. **Estrito na faixa:** exigir que o manuscrito cubra a afirmação inteira (σ > 1/2).
+   - Rebaixa a *complementada* as células superadas só pela primeira cláusula da definição
+     (O6-a, O6-b, O6-c, O6-f).
+   - Não rebaixa O6-i, que é superada pela **segunda** cláusula (cota estritamente melhor que o
+     estado da arte apresentado, `003a:93` contra `003a:102`), e essa cláusula não depende de
+     cobertura.
+   - Sozinho, este recorte não dispara o critério: O6-i continua superada, no Obj 6 pela Frente H.
+2. **Sem o Obj 1*:** já aplicado acima (§4). Sozinho, não dispara: O6-a continua contando.
+3. **Restrito à definição de canônica de `tarefa.md`:** tira O6-i (e O6-b, O6-c, O6-f) da
+   contagem. Sozinho, não dispara: O6-a continua contando.
+
+Só **1 e 3 juntos** disparam o critério. Os dois juntos deixam O6-a como complementada e tiram
+O6-i, e então não sobra nenhuma célula canônica superada, contradita ou perde-precedência.
+**Nenhum dos três recortes está pré-registrado.** As instruções §4 pré-registram a classe
+*superada* com a cláusula "trata como aberto ou condicional", e a regra de empate manda a classe
+mais conservadora para o projeto. Por elas, O6-a é *superada*.
+
+O `passou` repousa, então, numa única célula canônica, superada **na sub-faixa**, e pela regra
+de empate. A explicação rival do parecer — um critério largo, que qualquer avanço parcial na
+região livre de zeros satisfaria — não está excluída.
 
 ## 7. Anomalias e limitações
 
@@ -219,3 +256,29 @@ status assintótico. Frentes candidatas:
 Custo: uma varredura do `REGISTRY` por esses rótulos e a leitura das fontes citadas. Risco de
 falsa analogia: um ajuste em faixa finita que nunca se declarou assintótico não é contradito por
 cota assintótica, e confundir as duas coisas seria o erro inverso.
+
+## 10. Reentrega depois da devolução formal (evento 000010, RC-T-225)
+
+Antes de editar, reproduzi as evidências do parecer:
+- **A1:** `sed -n 140,156p` do `brain-README.md` congelado. A l.142 diz *"não consolidadas em
+  objetivos fixos"*; só a Frente H, na l.154, cita o Objetivo 6.
+- **A3:** a cláusula de O6-i, pelos trechos `003a:93` e `003a:102`.
+- **A4:** `021a:61`, *"affirmative answer"*.
+
+Não discordo de nenhum dos três.
+
+O que mudou:
+1. A coluna `objetivo` de O1-b a O1-h virou "frente C/G, sem objetivo (registrada, nao conta)",
+   em `codigo/tabela.js` e no CSV.
+2. O6-b, O6-c, O6-f e O6-i estão marcados como fora da definição de canônica.
+3. As notas de O1-b, O1-e e O1-f registram a leitura rival da cota superior (A4).
+4. O §4 e o §6 foram reescritos: no Ramo 1 conta uma célula, O6-a; e a ressalva agora tem os
+   três recortes (A3).
+5. O topo diz o que a evidência sustenta (A2).
+
+A contagem por classe não mudou: superada 5, contradita 3, complementada 7, intocada 123. O que
+mudou foi o que conta para o critério: só `003xO6-a=superada` (`tabelas/tabela-contagem.txt`).
+`verifica-trechos.js` foi rodado de novo e deu 46 trechos, 0 ausentes e os dois controles certos.
+
+A5 é sobre o critério de morte da proposta 1, que já foi aceita. Não reescrevi a proposta. Para
+quem a executar: só há conflito com o CP-SAT se j(P_25) − 1 < 257.

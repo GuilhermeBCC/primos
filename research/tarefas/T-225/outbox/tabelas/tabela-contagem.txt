@@ -1,4 +1,5 @@
 celulas: 138 (6 familias x 23 afirmacoes)
 por classe: {"superada":5,"intocada":123,"complementada":7,"contradita":3}
 superada|contradita|perde-precedencia: 003xO6-a=superada; 003xO6-b=superada; 003xO6-c=superada; 003xO6-f=superada; 003xO6-i=superada; 021xO1-b=contradita; 021xO1-e=contradita; 021xO1-f=contradita
-criticas por objetivo (1* = atribuicao a Obj 1 via OP-876): {"6":5,"1*":3}
+criticas por objetivo/frente: {"6":5,"frente C/G, sem objetivo (registrada, nao conta)":3}
+contam para o criterio (canonicas sob Obj 1, 5, 6): 003xO6-a=superada

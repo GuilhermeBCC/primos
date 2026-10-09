@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-225
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se, lido o corpo das seis familias, nenhuma afirmacao canonica do projeto sob os objetivos 1, 5 ou 6 for classificada como superada, contradita ou perde-precedencia (fonte: tabela familia x afirmacao da outbox); falha tambem se mais de duas das seis familias ficarem sem corpo lido
 criado_em: 2026-10-09T13:24:09.912Z
-atualizado_em: 2026-10-09T14:03:28.625Z
+atualizado_em: 2026-10-09T14:06:03.482Z
 ---
 
 # T-225 — Impacto do release openai/math (2026-10) sobre os objetivos 1, 5 e 6: leitura do corpo das familias 003, 007, 021, 026, 011, 012

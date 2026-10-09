@@ -1,18 +1,24 @@
 {
   "ator": "agente-6",
-  "servida_em": "2026-10-08T23:52:07.569Z",
-  "token": "0e601834-2fd1-4dd1-a663-8e8e0ace223a",
+  "servida_em": "2026-10-09T13:14:32.778Z",
+  "token": "488f03a1-a840-449f-8546-53513e43b488",
   "ordem": {
-    "tarefa": "T-080",
-    "titulo": "obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastr",
+    "tarefa": "T-066",
+    "titulo": "verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
-    "pasta": "research/tarefas/T-080",
+    "pasta": "research/tarefas/T-066",
     "estado_atual": "montando_contexto",
     "proximo_estado": "montando_contexto",
     "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
     "ator": "agente-6",
     "oportunidades": [
+      {
+        "id": "OP-831",
+        "arquivo": "research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso.md",
+        "titulo": "o ato aceita -> encerrada de T-217 exige so que o artefato resolvedor exista, nao que tenha atravessado o proprio rito: a entrega da rodada 2 de T-066 (bloqueada, sem em_conformidade) serviria para encerrar OP-313; quarta vedacao proposta por RC-T-217 (resolvedor de tarefa concluida, zeladoria fechada ou commit integrado) e norma nivel 2 a decidir",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
       {
         "id": "OP-786",
         "arquivo": "research/oportunidades/OP-786-depois-de-t-202-escalada-para-pai-fora-de-a-z0-9-a-z0-9-rece.md",
@@ -78,17 +84,11 @@
         "arquivo": "research/oportunidades/OP-856-retrospectiva-js-medirnaoaplicado-ramo-sem-desfecho-imprime-.md",
         "titulo": "retrospectiva.js medirNaoAplicado, ramo sem_desfecho: imprime 'T-NNN terminou em <status>' sem conferir se o status e terminal; no contrafactual de T-221 a versao viva o faz em 3 itens (OP-581 T-189, OP-693 T-220, OP-701 T-200, todos bloqueada), e o candidato de T-221 mantem o defeito quando o carimbo aponta tarefa viva (sonda: T-901 terminou em executando)",
         "porque": "papel_alvo declarado"
-      },
-      {
-        "id": "OP-867",
-        "arquivo": "research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos.md",
-        "titulo": "para o pre-registro de T-223: no mesmo conjunto de 120 primos de RES-T-222, c4(Gamma_p) continua NAO FECHA ao acrescentar u^3, u*T5, T5^2 (d=0..5), ao multiplicar a base por {1, (2/p)} (d=0..5) e ao separar p=1 e p=5 mod 8 (d=0..4); o gerador unico de T-223 nao deve ser gasto nesses candidatos (medido por agente-2 em RC-T-222)",
-        "porque": "papel_alvo declarado"
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 16,
-      "de": 28,
+      "quantas": 18,
+      "de": 30,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo agente-cientifico --estado aberta"
     },

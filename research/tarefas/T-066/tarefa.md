@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-066
-estado_operacional: bloqueada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se para 6 ou mais das 8 um consumidor for achado trivialmente nos artefatos, porque entao o defeito e de redacao e nao de dado inerte, e a pratica (a) proposta por T-055 estaria mirando o alvo errado
 criado_em: 2026-08-18T22:20:29.352Z
-atualizado_em: 2026-09-26T00:52:17.284Z
+atualizado_em: 2026-10-09T13:14:32.757Z
 ---
 
 # T-066 — verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito

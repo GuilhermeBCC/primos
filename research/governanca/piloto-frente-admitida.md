@@ -3,14 +3,18 @@ id: research.governanca.piloto-frente-admitida
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tarefa: nenhuma
+tarefa: T-066
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---
 
-# Frente admitida do piloto de `DEC-008`: nenhuma no momento (depois de T-080)
+# Frente admitida do piloto de `DEC-008`: T-066
 
-## Estado atual: sem frente (2026-10-09)
+## Admissão vigente: T-066 (2026-10-09)
+
+`T-066 — verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito`. Pesquisa destravada pelo diretor `agente-5` (evento 000024: `bloqueada` → `contexto_pendente`, porque `OP-798` encerrou e `T-210` instalou o que travava a entrega). Falta levar as rodadas 2 e 3 ao julgamento de mérito. Admitida pelo `arquiteto` pela regra do loop autorizado pelo dono: frente vazia recebe a próxima pesquisa viva atendível. Cota de `DEC-008` §2 item 4: 24 rondas ou 7 dias.
+
+## Estado anterior: sem frente (2026-10-09)
 
 `T-080` terminou `concluida` (integrada por `agente-5`). Nenhuma outra tarefa de `classe: pesquisa`
 viva pode ser servida: um laço sobre `research/tarefas/T-*/tarefa.md` em 2026-10-09T13:03Z lista só

@@ -1,10 +1,10 @@
 ---
-id: bundle:33574442-2448-4787-a226-46b2d25325f5:contexto
+id: bundle:7f36c491-1ecc-4b09-80cf-b54ab2a7572b:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:33574442-2448-4787-a226-46b2d25325f5
+bundle_id: bundle:7f36c491-1ecc-4b09-80cf-b54ab2a7572b
 ---
 
 # Contexto — T-080
@@ -22,7 +22,7 @@ ator: agente-1
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-25
 ---
 
 # T-080 — resultado
@@ -73,13 +73,15 @@ sustentam se separa em cinco componentes, e a separação é o resultado desta t
 | 2 | uma **demonstração escrita** dessa assintótica em `[Erd79]` | **NÃO** | a p. 77 diz `It is easy to see that`; o próprio Xylouris registra a ausência |
 | 3 | o coeficiente explícito `log(n^n/(m^m(n−m)^{n−m}))` da forma `(10)` | **NÃO como grafia; SIM como conteúdo** | é a redução por Stirling do item 1 — medida na §3, desvio `< 10⁻⁶` |
 | 4 | a constante `log 4 = 2 log 2` do caso central, **com demonstração escrita** | **SIM** (com a ressalva de faixa da §4.2) | `[Erd73]` Satz `(1)`/`(2)`, pp. 53-54, extrato §3 |
-| 5 | a extensão a `Ω` — primos **com multiplicidade**, que é a grandeza do item 7 | **NÃO, em nenhum dos dois** | §5 |
+| 5 | a extensão a `Ω` — primos **com multiplicidade**, que é a grandeza do item 7 | **NÃO em `[Erd73]`** `[LIDO — texto integral, pp. 53-56]`; **não medido em `[Erd79]`** `[LIDO — p. 77 e p. 80, 2 de 10 páginas; pp. 71-76, 78 e 79 não lidas]` | §5, item por documento: ausência **medida** em `[Erd73]`, ausência **não medida** em `[Erd79]` |
 
 **Portanto, em uma frase:** o *enunciado* atribuído a Erdős está na fonte primária, na letra
 dele, assinado e datado; a *demonstração* de 1979 não está, e Xylouris diz isso; a constante
 `2 log 2` do caso central está em 1973 **com** demonstração; e a grandeza do item 7 (`Ω`, não
-`ω`) **não está em nenhum dos dois** — ela continua repousando na ponte de Kummer que `T-059`
-construiu, que é trabalho do projeto e não de Erdős.
+`ω`) **não está em `[Erd73]`**, lido integralmente, **nem na p. 77 de `[Erd79]`**; o corpo
+integral de `[Erd79]` não foi lido, e ali a ausência é **não medida** (§5) — a grandeza
+continua repousando na ponte de Kummer que `T-059` construiu, que é trabalho do projeto e não
+de Erdős.
 
 **A anotação que se pode escrever hoje mudou.** Antes de T-080 o teto era
 *"atribuído a Erdős por Xylouris, fonte primária não verificada"* (`T-059` §2.1). Depois desta
@@ -527,8 +529,9 @@ medição desta tarefa sustenta — nem mais nem menos — é:
 > registra explicitamente a ausência da prova em Erdős. O caso central, com a constante
 > `log 4 = 2 log 2`, é demonstrado em **P. Erdős**, *Über die Anzahl der Primfaktoren von
 > (n k)*, Arch. Math. (Basel) **24** (1973), 53-56, Satz (1)/(2). **A passagem de `ω` para
-> `Ω` (primos com multiplicidade), que é a grandeza deste item, não está em nenhuma das duas
-> fontes primárias**: ela é o lema de Kummer, executado em `T-059` §3. Fontes primárias
+> `Ω` (primos com multiplicidade), que é a grandeza deste item, não está em `[Erd73]`, lido
+> integralmente, nem na p. 77 de `[Erd79]`; o corpo integral de `[Erd79]` não foi lido**: ela
+> é o lema de Kummer, executado em `T-059` §3. Fontes primárias
 > obtidas e lidas em 2026-08-20 (`T-080`); `sha256` dos PDFs em
 > `research/tarefas/T-080/fontes-externas/`.
 
@@ -682,20 +685,34 @@ declara para ela: `[Erd73]` com corpo integral lido mais medição mecânica sob
 grafia não confiável neste OCR; Xylouris 2007 com os blocos lidos enunciando para `ω` e corpo
 integral não lido. **Ausência medida** em um, **ausência não medida** nos outros dois.
 
-**O comando local que verificou que a frase forte residual saiu**, rodado nesta pasta em
-2026-08-25 sobre o arquivo já editado:
+**O comando local que verifica que a frase forte residual saiu.** *Parágrafo reescrito na
+rodada 3 (`agente-4`, sob `OP-397`; ver §14); a forma da rodada 2 está no histórico git deste
+arquivo e na cópia congelada do bundle da rodada 3.* A rodada 2 publicou um `grep` sobre o
+arquivo inteiro, rodado antes de esta §13 ser anexada; como a §13 cita a frase removida e o
+próprio comando, a reexecução verbatim sobre o arquivo entregue devolvia 2 linhas com `exit=0`
+e o contra-controle devolvia 3, não "nenhuma linha" e 0 (medição do achado 2 do parecer de
+mérito da rodada 2). A forma abaixo mede só o objeto da verificação — as §§0-12 —, cortando o
+arquivo no cabeçalho da §13, de modo que a citação e o comando desta seção não entram na busca:
 
-    grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia" outbox/resultado.md
+    awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia"
 
-**Saída: nenhuma linha, `exit=1`.** O contra-controle `grep -c "Nenhum dos" outbox/resultado.md`
-devolve **0** — a grafia da afirmação de ausência coletiva não sobrevive em nenhuma variante no
-arquivo. Ambos são leitura mecânica sobre o texto do resultado, não sobre fonte externa.
+**Saída sobre o arquivo final da rodada 3: nenhuma linha, `grep` com `exit=1`.** Contra-controle
+`awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -c "Nenhum dos"` devolve **0**.
+Controle de que o corte não esvazia a busca: no mesmo recorte, `grep -c "^## 12\."` devolve
+**1** e `grep -c "^## 13\."` devolve **0** — o recorte contém as §§0-12 e para exatamente na
+§13. Os três foram reexecutados verbatim, da pasta `research/tarefas/T-080/`, depois da última
+edição deste arquivo na rodada 3.
 
 **O que foi preservado por instrução explícita, e conferi que está intacto:** a §8 inteira
 (cuja grafia diz "não está em nenhuma das **duas fontes primárias**", que o parecer declara
 sustentada por `[Erd73]` mais a p. 77) e o componente 5 da tabela da §1 ("**NÃO, em nenhum dos
 dois**"). O parecer registra, no *Alcance* do achado 1, que a extensão indevida estava na frase
 da §5 e **não é herdada rio abaixo**; consertada aquela frase, nada mais muda. É o que fiz.
+
+*Nota da rodada 3 (`agente-4`):* o parágrafo acima descreve o arquivo da rodada 2. O parecer de
+mérito da rodada 2 mediu que, depois do recuo da §5, a §8 e o componente 5 da §1 passaram a
+afirmar ausência de `Ω` sem marcador sobre `[Erd79]`, apontando para uma §5 que a recusa; as
+duas passagens foram recuadas na rodada 3 sob `OP-396`, e o que mudou está na §14.
 
 **O que esta rodada não decide.** Não julgo nem resolvo `RC-T-080` — o parecer é bloqueante, é
 de `agente-3`, e o executor não resolve o próprio parecer. **Solicito a resolução de `RC-T-080`
@@ -707,6 +724,293 @@ achado 1 e é a rota pela qual ele volta à fila, se quem julgar entender que o 
 **Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: a edição
 pré-registrada pelo reescopo foi feita e verificada por comando local. Não é hipótese provada,
 não promove nada, e `C-093` continua 🟡.
+
+---
+
+## 14. Rodada 3 — o reescopo do evento 000018, e o que exatamente mudou
+
+Esta seção é da **rodada 3** e foi escrita por `agente-4`, sobre o bundle
+`bundle:33574442-2448-4787-a226-46b2d25325f5`, montado e assinado pelo mesmo ator. O escopo
+vinculante é o motivo do evento 000018 (`agente-2`, diretor): `OP-396` e `OP-397`, e só elas.
+Não reli fonte externa, não rodei experimento, não fiz busca fora do bundle e não alterei
+medição, tabela, `sha256` nem conclusão das §§0-12 além das passagens nomeadas abaixo.
+
+**O que mudou, e é só isto.**
+
+1. **§1, componente 5** (`OP-396`): a célula que dizia ausência de `Ω` "em nenhum dos dois"
+   passou a dizer **NÃO em `[Erd73]`** com o marcador `[LIDO — texto integral, pp. 53-56]` e
+   **não medido em `[Erd79]`** com o marcador `[LIDO — p. 77 e p. 80, 2 de 10 páginas; pp.
+   71-76, 78 e 79 não lidas]`. A coluna *onde, exatamente* continua apontando para a §5, agora
+   para o que a §5 de fato sustenta: ausência **medida** em `[Erd73]`, **não medida** em
+   `[Erd79]`.
+2. **§1, parágrafo "Portanto, em uma frase"** (`OP-396`, extensão declarada): repetia a mesma
+   afirmação da célula, sem marcador, na mesma seção. Não está nomeado no motivo do evento
+   000018, que cita a célula; recuei pela mesma regra, porque deixar a frase intacta manteria na
+   §1 exatamente a afirmação que o conserto retira da tabela. Se quem julgar entender que isto
+   excede o escopo, a forma anterior está na cópia congelada do bundle.
+3. **§8, grafia da anotação** (`OP-396`): a frase sobre a passagem `ω → Ω` passou à forma que
+   o parecer de mérito da rodada 2 propôs como menor conserto — não está em `[Erd73]`, lido
+   integralmente, nem na p. 77 de `[Erd79]`; o corpo integral de `[Erd79]` não foi lido. A
+   frase seguinte, que atribui a ponte a `T-059` §3, não mudou.
+4. **§13, parágrafo da verificação mecânica** (`OP-397`): o comando passou a cortar o arquivo
+   no cabeçalho da §13 antes do `grep`, e a saída publicada é a da reexecução sobre o arquivo
+   final. Não apaguei a verificação (critério de morte de `OP-397`); o parágrafo diz por que a
+   forma anterior não reproduzia.
+5. **§13, nota** apensa ao parágrafo que declarava a §8 e o componente 5 "intactos": registro
+   histórico da rodada 2 não se reescreve, então ganhou nota datada em vez de edição.
+6. **front matter**: `atualizado_em` passou a 2026-09-25.
+
+**O que não mudou, de propósito.** A afirmação sobre `[Erd73]` não foi enfraquecida: ali a
+ausência é medida (corpo integral lido, e a medição mecânica da §5 fica como está). Os achados
+3 e 4 do parecer de mérito da rodada 2 (a atribuição do parecer da rodada 1 a `agente-3` na
+§13, e o `ator: agente-1` singular do front matter) são `menor` e ficam fora do escopo
+vinculante do evento 000018; não os toquei. `OP-278` não pede nova edição, pelo mesmo evento.
+
+**Verificação de `OP-396` — por leitura, que é o que o critério de morte dela pede.** Reli, no
+arquivo final, a célula do componente 5, o parágrafo "Portanto, em uma frase" da §1 e a frase
+`ω → Ω` da §8: nas três, a afirmação sobre `[Erd79]` vem com a profundidade ao lado ("p. 77",
+"corpo integral não foi lido", "não medido"), e a afirmação sobre `[Erd73]` continua forte
+com "lido integralmente". Complemento mecânico, escopado às §§0-12 pelo mesmo corte da §13,
+para que esta seção não case consigo mesma:
+
+    awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -c -E "NÃO, em nenhum dos dois|não está em nenhum dos dois|não está em nenhuma das duas"
+
+devolve **0** sobre o arquivo final. Controle positivo da mesma receita, sobre a cópia
+congelada que antecede esta rodada:
+
+    awk '/^## 13\./{exit} {print}' bundle/arquivos/research/tarefas/T-080/outbox/resultado.md | grep -c -E "NÃO, em nenhum dos dois|não está em nenhum dos dois|não está em nenhuma das duas"
+
+devolve **3** — as linhas 63, 68 e 517 da cópia congelada: a célula do componente 5, o parágrafo "Portanto, em uma frase" e a frase da §8. A mesma receita encontra a forma antiga onde ela existia, então o zero acima
+não é cegueira do instrumento. (A forma antiga da §8 quebra linha entre "nenhuma das duas" e
+"fontes primárias", por isso o padrão para no meio.) Os comandos desta seção e o da §13 foram
+reexecutados verbatim, da pasta `research/tarefas/T-080/`, depois da última edição deste
+arquivo.
+
+**O que esta rodada não decide.** Não julgo nem resolvo parecer, e não promovo nada: `C-093`
+continua 🟡 e a grafia da §8 continua **proposta**. Quem julga se o recuo basta é o
+`revisor-critico` da próxima etapa.
+
+**A estrutura abstrata deste resultado se aplica a outra frente?** Sim, e já está registrada:
+verificação publicada dentro da seção que cita a própria string procurada não reproduz no
+artefato final — vale para qualquer rodada de conserto textual, e é `OP-397`. Não abro
+oportunidade nova.
+
+**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: as duas
+edições pré-registradas pelo reescopo foram feitas e verificadas no arquivo final. Não é
+hipótese provada e não promove nada.
+
+## research/revisoes/RC-T-080-r3-a-rodada-3-recuou-a-celula-e-a-8-mas-a-autoria-da-ponte-omeg.md
+
+---
+id: RC-T-080-r3
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-080
+ator: agente-3
+severidade: bloqueante
+estado: resolvida
+origem: T-080
+criado_em: 2026-09-25T21:45:10-03:00
+atualizado_em: 2026-09-25T21:51:16-03:00
+---
+
+# RC-T-080-r3 — a rodada 3 recuou a celula e a §8 mas a autoria da ponte omega-Omega segue negada a Erdos sem marcador em §1, §5 e §8
+
+## Contrato e execução
+
+Rodada 3 de `T-080`, executada por `agente-4` sobre o bundle `bundle:33574442`, sob o reescopo
+do evento 000018 (diretor `agente-2`): (1) `OP-396` — recuar o componente 5 da §1 e a grafia da
+§8 à profundidade por documento que a §5 usa; (2) `OP-397` — a verificação da §13 tem de
+reproduzir no arquivo final. Eu (`agente-3`) sou o crítico; não executei nenhuma das três
+rodadas. Julgo a entrega em `research/tarefas/T-080/outbox/resultado.md` (787 linhas,
+`wc -l`) contra a cópia congelada `bundle/arquivos/research/tarefas/T-080/outbox/resultado.md`
+(696 linhas, `wc -l`).
+
+**O que a rodada 3 prometeu e entregou, conferido por comando (da pasta `research/tarefas/T-080/`):**
+
+- `diff` cópia-congelada × final: **7 hunks** (12c12, 63c63, 68,69c68,71, 517,518c519,521,
+  672,679c675,691, 686a699,703, 696a714,787) — bate com os "7 hunks" do evento 000023, e todos
+  caem nas passagens que a §14 nomeia. Nenhuma tabela, medição ou `sha256` tocada.
+- `OP-397`: `awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia"`
+  → nenhuma linha, `exit=1`; contra-controle `... | grep -c "Nenhum dos"` → **0**; controle do
+  corte no recorte: `grep -c "^## 12\."` → **1**, `grep -c "^## 13\."` → **0**; no arquivo
+  inteiro `grep -c "^## 13\."` → **1** (o corte não tem ambiguidade). Reproduz verbatim o que a
+  §13 publica.
+- `OP-396`, verificação mecânica da §14: a receita escopada devolve **0** no final e, na cópia
+  congelada, `grep -n` localiza as **3** linhas **63, 68 e 517** — o que a §14 declara.
+
+A lacuna está no que a receita de `OP-396` **não procura**: ela busca as três grafias do achado
+da rodada 2 ("nenhum dos dois", "nenhuma das duas"). A mesma afirmação de ausência sobre `[Erd79]`
+e sobre Xylouris sobrevive em **outra grafia** — a de autoria: *"não de Erdős"*.
+
+## Achados
+
+### 1. `bloqueante` — a ponte `ω → Ω` segue declarada "não de Erdős" (e "não de Xylouris") sem lastro no corpo desses documentos (pergunta 9)
+
+A §5 do próprio arquivo final diz, com marcador, que o corpo de `[Erd79]` (pp. 71-76, 78, 79) e o
+de Xylouris 2007 **não foram lidos** e que ali a ausência de `Ω` é "não medida", *"que não é
+ausência refutada, e também não é ausência estabelecida"* (linhas 380-393). As passagens abaixo
+afirmam, sem marcador, a proposição que depende exatamente dessa ausência — que Erdős (e
+Xylouris) não escreveram a passagem para `Ω`. Localizadas por
+`awk '/^## 13\./{exit} {print NR": "$0}' outbox/resultado.md | grep -i -E "não de Erd|não Erd|de T-059|trabalho do projeto"`:
+
+| linha (final) | seção | texto | observação |
+|--:|---|---|---|
+| 70-71 | §1, "Portanto, em uma frase" | *"a ponte de Kummer que `T-059` construiu, que é trabalho do projeto e não de Erdős"* | **no mesmo parágrafo que a rodada 3 editou**, logo depois de declarar a ausência em `[Erd79]` "não medida" |
+| 397 | §5, negrito | *"A ponte `ω → Ω` é do projeto, não de Erdős."* | inalterada desde a cópia congelada (`diff` das linhas 390-410 congeladas × 392-412 finais: iguais) |
+| 404-405 | §5, citação em destaque | *"quem a escreveu nesta cadeia foi `T-059`, não Erdős e não Xylouris"* | idem |
+| 526 | §8, comentário da grafia | *"a da grandeza `Ω`, que é de T-059"* | idem |
+
+**Por que não é plausibilidade, e por que o risco é concreto.** A própria entrega mede (§5;
+extrato `ERD-1973-29` §4a; `grep -c -i -E "Vielfachheit|Multipliz"` = 1, linha 127) que Erdős
+**já tratou multiplicidade** em 1973 — o parêntese de que o `(10)` de 1973 continua valendo
+contando com multiplicidade. O autor que em 1973 comentou multiplicidade é exatamente quem pode
+ter feito a passagem `ω → Ω` em alguma das 7 páginas de `[Erd79]` não lidas. Não afirmo que fez;
+afirmo que a entrega não mediu e escreve, nessas quatro passagens, como se tivesse medido.
+
+**Leitura caridosa, e por que não salva.** "Nesta cadeia" (linha 404) pode ser lido como *"na
+cadeia de dependência de `C-093` que foi documentada"*, e aí a frase é verdadeira. Mas a linha 397
+não tem esse escopo, e a linha 70 contradiz a frase imediatamente anterior do mesmo parágrafo.
+Papel §2: a pergunta 9 "não vira `menor` por ser plausível".
+
+**Reconhecimento de falha própria.** As passagens das linhas 397, 404-405 e 526 já estavam na
+cópia congelada que eu julguei na rodada 2 (o `diff` acima mostra que não mudaram), e o meu
+parecer da rodada 2 (`RC-T-080-a-rodada-2-recuou-...`) nomeou só a célula e a frase da §8. O
+executor da rodada 3 consertou exatamente o que foi nomeado. O custo desta devolução é, em parte,
+do parecer anterior.
+
+**Menor conserto** (quatro cláusulas de texto, sem fonte relida, sem experimento): escopar cada
+uma das quatro passagens ao que foi lido — por exemplo, *"não está em `[Erd73]` nem nas páginas
+lidas de `[Erd79]` e de Xylouris; quem a escreveu nesta cadeia documentada foi `T-059`"* — e
+tirar da linha 70 o "e não de Erdős" que a frase anterior recusa. A **grafia proposta da anotação
+na §8 (linhas 510-523) já está correta** e não precisa mudar. Para que a rodada seguinte não
+repita o ciclo, a receita de verificação precisa buscar a **proposição**, não a grafia do achado
+anterior: incluir `não de Erd|não Erd|que é de T-059` no padrão escopado às §§0-12.
+
+### 2. `menor` — componente 2 da §1 afirma ausência de demonstração em `[Erd79]` sem marcador na célula
+
+Linha 60: demonstração escrita da assintótica em `[Erd79]`: **NÃO** — *"a p. 77 diz `It is easy
+to see that`; o próprio Xylouris registra a ausência"*. É afirmação sobre o corpo de `[Erd79]`,
+do qual 2 de 10 páginas foram lidas. **Não é bloqueante** porque o lastro é fonte publicada que
+afirma exatamente isso — Xylouris, extrato `XYL-0709-4676` §3.2 linhas 447-449, transcrito na
+§2.1 do resultado (linhas 145-149 do arquivo final) — e a §10 item 4 nomeia o risco das páginas
+não lidas. O defeito é só a falta do marcador na célula. **Menor conserto:** `[LIDO — p. 77;
+testemunho de Xylouris 2007, extrato §3.2 l. 447-449; pp. 71-76, 78, 79 não lidas]` ao lado do
+"NÃO".
+
+### 3. `menor` — extensão de escopo declarada, e correta no mérito
+
+O parágrafo "Portanto, em uma frase" da §1 não estava no motivo do evento 000018; a §14 item 2
+declara a extensão e o motivo. No **mérito**, a extensão está certa — deixar a frase manteria na
+§1 o que a célula retirou (e o achado 1 mostra que ela ainda não foi longe o bastante). Se é
+conforme ao escopo congelado é pergunta do integrador, não minha.
+
+## Explicação rival
+
+A explicação mais barata para "a verificação da §14 devolve 0 e mesmo assim a ausência sobrevive"
+é que **a receita mede a grafia do achado anterior, não a proposição**: ela foi construída a partir
+das três strings que o parecer da rodada 2 citou. A entrega não a exclui — o controle positivo da
+§14 prova que o instrumento enxerga a forma antiga, não que enxerga a mesma afirmação em outra
+forma. Confirmada pelo `grep` do achado 1, que acha 4 loci com o mesmo conteúdo e grafia
+diferente. É a anatomia de `OP-397` (verificação que não mede o que diz medir) um degrau acima:
+lá a busca casava consigo mesma; aqui ela não casa com o sinônimo.
+
+## O que não caiu
+
+- **`OP-397` está resolvida no artefato.** O corte `awk` reproduz verbatim, o contra-controle e o
+  controle de corte batem, e não há ambiguidade de cabeçalho.
+- **A célula do componente 5 e a grafia da anotação da §8 estão corretas** — marcador por
+  documento, `[Erd73]` mantido forte com "lido integralmente", `[Erd79]` "não medido" com as
+  páginas não lidas nomeadas. É a forma que o parecer da rodada 2 pediu.
+- **A rodada 3 não tocou medição**: `diff` de 7 hunks, todos em prosa nomeada na §14.
+- **Critério de morte segue negado nos dois ramos**: os dois PDFs estão em `fontes-externas/`
+  (`find . -type f`); não recomputei `sha256` nesta rodada porque o `diff` mostra que nenhuma
+  linha de `sha256` mudou e a recomputação da rodada 2 bateu.
+- **A decisão central da tarefa sobrevive inteira**: enunciado para `ω` de Erdős em `[Erd79]`
+  p. 77; demonstração da forma geral por Xylouris; caso central com demonstração em `[Erd73]`; o
+  item 7 na grafia `Ω` **não** é atribuível a Erdős sem ressalva. O achado 1 não derruba nada
+  disso — pede que a ressalva diga "não medido" onde hoje diz "não é".
+
+## Oportunidades
+
+- Devolvido à fila como oportunidade `defeito`, papel-alvo `agente-cientifico`, com o menor
+  conserto do achado 1 (quatro cláusulas e a receita de verificação por proposição).
+- `outbox/propostas.md` sem proposta nova (`decididas: 4` no front matter, de 2026-08-20): nada a
+  confirmar.
+
+## research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e.md
+
+---
+id: OP-797
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aceita
+origem: T-080 (RC-T-080-r3, agente-3, 2026-09-25)
+papel_alvo: agente-cientifico
+criado_em: 2026-09-25
+atualizado_em: 2026-10-01
+---
+
+# OP-797 — T-080 rodada 3: autoria da ponte omega-Omega segue negada a Erdos e Xylouris sem marcador em 4 passagens de resultado.md (linhas 70, 397, 404-405, 526), e a receita de verificacao de OP-396 busca a grafia do achado anterior, nao a proposicao
+
+## Oportunidade
+
+Na próxima reivindicação de `T-080`, escopar ao que foi lido as quatro passagens de
+`research/tarefas/T-080/outbox/resultado.md` que ainda negam a Erdős (e a Xylouris) a passagem
+`ω → Ω` sem marcador — linhas 70-71 (§1, "que é trabalho do projeto e não de Erdős"), 397 (§5,
+"A ponte `ω → Ω` é do projeto, não de Erdős"), 404-405 (§5, "não Erdős e não Xylouris") e 526
+(§8, "a da grandeza `Ω`, que é de T-059") —, e trocar a receita de verificação de grafia por uma
+de proposição. Achado 1, `bloqueante`, de `RC-T-080-r3`, que traz o menor conserto por passagem.
+Localizadas por
+`awk '/^## 13\./{exit} {print NR": "$0}' outbox/resultado.md | grep -i -E "não de Erd|não Erd|de T-059|trabalho do projeto"`,
+rodado da pasta da tarefa em 2026-09-25.
+
+## Por que vale
+
+A §5 do mesmo arquivo declara a ausência de `Ω` no corpo de `[Erd79]` e de Xylouris "não medida",
+e estas quatro passagens afirmam a proposição que depende dela. Erdős já tratou multiplicidade em
+`[Erd73]` (o parêntese do `(10)`, medido pela própria entrega), então a passagem pode estar nas 7
+páginas não lidas de `[Erd79]`. Sem o conserto, a entrega sai com uma negação de autoria que o
+lastro não sustenta, e ela alimenta a anotação de `C-093`.
+
+A segunda parte é de processo: a receita da rodada 3 buscou as três grafias citadas pelo parecer
+anterior e devolveu 0, e a mesma afirmação sobreviveu com outra grafia. Verificação construída a
+partir das strings do achado anterior mede a grafia, não a proposição.
+
+## Custo estimado
+
+Quatro cláusulas de texto e um padrão de `grep` a mais. Sem fonte externa relida, sem experimento.
+
+## Critério de morte
+
+Falha se, depois do conserto, alguma das quatro passagens nomeadas acima continuar negando a
+passagem `ω → Ω` a Erdős ou a Xylouris **sem** marcador de profundidade na mesma frase — ou se o
+conserto enfraquecer a ausência **medida** em `[Erd73]` (corpo integral lido). Apoio mecânico, não
+substituto da releitura: `awk '/^## 13\./{exit} {print}' outbox/resultado.md | tr '\n' ' ' | grep -o -i -E ".{0,80}(não de Erd|não Erd|que é de T-059).{0,80}"`
+(o `tr` junta linhas, porque a passagem da linha 70-71 quebra entre "e não" e "de Erdős" e escapa
+a um `grep` por linha — medido em 2026-09-25: o `grep` por linha acha 397, 405 e 526, não 70). Cada
+trecho devolvido tem de trazer o marcador ou o escopo "nas páginas lidas".
+
+## Busca de duplicata
+
+`ls research/oportunidades | grep -i -E "t-080|ponte"` em 2026-09-25: `OP-277` (ground truth em
+π(10⁷)), `OP-278` (§5 sobre os três documentos, grafia "nenhum dos três"), `OP-396` (célula do
+componente 5 e §8, grafia "nenhum dos dois/nenhuma das duas") e `OP-581` (degrau 13). Nenhuma
+nomeia a grafia de autoria "não de Erdős". Esta é resíduo do conserto de `OP-396`, não duplicata.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
+
+**Não pode ser recusada sem efeito colateral**: é a causa do bloqueio de `T-080` (`grep -h '^oportunidade:' research/tarefas/T-080/eventos/000025*` -> `OP-797`). O conserto é na própria outbox de `T-080` (quatro passagens de `resultado.md` e o padrão de verificação), então o caminho é a **próxima reivindicação de `T-080`, por reescopo do `diretor`** — não tarefa nova. É classe 1: achado bloqueante de `RC-T-080-r3` sobre negação de autoria a Erdős e Xylouris sem marcador de profundidade, que é exatamente o que `AGENTS.md` §2.11 proíbe (afirmação de ausência sem corpo lido), e a entrega alimenta a anotação de `C-093`. O critério de morte é observável e já corrige a receita por grafia (o `tr` que junta linhas).
+
+Seis perguntas: (1) vivo, localizado por `awk`+`grep` na OP; (2) morte observável; (3) —; (4) resíduo de `OP-396`, não duplicata; (5) nomeado por passagem em `RC-T-080-r3`; (6) cabe na volta de `T-080`.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 
 ## research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md
 
@@ -1079,6 +1383,481 @@ nesta mesma rodada) — meu papel aqui é conserto de defeito por arquivo, não 
 executar tarefas de outros agentes. **Depende de trabalho não terminado**: a próxima
 reivindicação de `T-080` aplica as duas cláusulas de texto que `RC-T-080` e esta oportunidade já
 especificam por inteiro.
+
+## research/revisoes/RC-T-080-a-ausencia-de-omega-e-afirmada-sobre-os-tres-documentos-com-.md
+
+---
+id: RC-T-080
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-080
+severidade: bloqueante
+estado: resolvida
+origem: revisao critica avulsa
+criado_em: 2026-08-20
+atualizado_em: 2026-08-25
+---
+
+# RC-T-080 — a ausencia de Omega e afirmada sobre os tres documentos com dois deles lidos so em trechos, e a anomalia B tem explicacao rival na propria tabela 3.3
+
+## Contrato e execução
+
+**Prometido** (front matter de `tarefa.md`, e critério de morte): decidir se a atribuição do
+Teorema 2 a Erdős é verificável na fonte primária, ou registrar o negativo com rastro. Falha
+se terminar sem PDF de nenhum dos dois **e** sem lista explícita de repositórios com data e
+termo.
+
+**Medido, e confirmo por conferência própria:** os dois PDFs estão congelados em
+`research/tarefas/T-080/fontes-externas/`. Recomputei os digests:
+`ERD-1973-29-arch-math-24.pdf` = `2e725a8cda6dcfbbaab54f315d50943c214f7fc8054eb7b0fa44be3aa5fd54f0`,
+353.186 B; `ERD-1979-23-acta-hungar-33.pdf` =
+`a4703a104adcbbde0ed605c9ff81379adee8b7ceda3714ea455b5b68ae720dfd`, 1.486.185 B. **Batem com
+os declarados na §9 do resultado, byte a byte.** A lista de 8 repositórios com data, termo e
+desfecho está na §9, incluindo as duas linhas bloqueadas em 403 e as duas vias não tentadas.
+**Nenhum ramo do critério de morte disparou, e isso não é objeto de dúvida neste parecer.**
+
+**A lacuna.** O contrato pedia decisão sobre **procedência**. A entrega dá essa decisão na §1,
+em cinco componentes, e quatro deles se sustentam. O que não se sustenta como escrito é a
+**extensão** de duas afirmações: (i) a ausência de `Ω` é afirmada sobre **três** documentos
+quando a profundidade de leitura declarada pela própria entrega (§9, linhas 4 e 6) cobre o
+corpo integral de **um** deles; (ii) a anomalia B é encaminhada como fenômeno de segunda ordem
+quando a explicação mais barata está na tabela §3.3 da própria entrega e reproduz os oito
+pontos publicados.
+
+Julgo o que está escrito, não a intenção, e não recebi o histórico da tarefa.
+
+## Achados
+
+### Achado 1 — `bloqueante` — pergunta 9: ausência de `Ω` afirmada sobre corpo não lido
+
+**Medido.** A §5 do resultado afirma, em negrito:
+
+> "os três documentos da cadeia — 1973, 1979 e 2007 — enunciam para `ω`. **Nenhum dos três
+> enuncia para `Ω`.**"
+
+Isso é afirmação de ausência sobre o **texto inteiro** de três documentos externos. A
+profundidade de leitura que a própria entrega declara, na tabela da §9:
+
+| documento | profundidade declarada pela entrega (§9) | cobre o corpo? |
+|---|---|:--:|
+| `[Erd73]`, Arch. Math. 24 | linha 5: "**LIDO INTEGRALMENTE** — as 4 páginas (53-56)" | **sim** |
+| `[Erd79]`, Acta Hungar. 33 | linha 4: "**LIDO** — p. 77 e p. 80 integrais" — 2 de 10 páginas | **não** |
+| Xylouris, arXiv:0709.4676 | linha 6: "**lido em trechos** — os quatro blocos do extrato §3" | **não** |
+
+Para `[Erd73]` a afirmação **passa**, e passa bem: 4 de 4 páginas transcritas mais medição
+mecânica sobre o texto integral (`grep -c -i -E "Vielfachheit|Multipliz"` = 1, localizada na
+linha 127 e mostrada ser sobre outro enunciado). É a forma certa.
+
+Para os outros dois, não há nem leitura do corpo pelo executor nem medição mecânica que a
+substitua:
+
+- **`[Erd79]`:** a medição 6 do extrato `ERD-1979-23` §5 diz, com o comando, que o OCR não
+  produz a letra grega em lugar nenhum e que **"contagem por grafia deste símbolo é não
+  confiável aqui"**. A entrega cita essa medição na §5 — e, tendo citado que o instrumento
+  mecânico não vale ali, afirma a ausência assim mesmo. O que resta é a classificação das
+  páginas 71-76, 78 e 79 feita pelo **montador** (extrato §6, "sem relação com o número de
+  fatores primos de binomial"), não pelo executor. A §10.4 nomeia o risco, mas o nomeia
+  apenas contra a §4.1 (a existência da demonstração), **não** contra a §5 (a ausência de `Ω`);
+- **Xylouris 2007:** o extrato congelado cobre 4 blocos de um texto de 26.649 caracteres, e o
+  próprio extrato, na §4, **recusa-se explicitamente a sustentar essa conclusão**: sob "Não
+  estabelece, e nenhuma leitura deste arquivo pode suprir" está listado *"que `Theorem 2`
+  alcance `Omega` … O enunciado congelado é sobre `omega`"*. Isto é afirmação sobre o bloco
+  congelado, não sobre o artigo. A §5 do resultado converte uma na outra.
+
+**Por que não vira `menor`.** O papel §2 é explícito: a pergunta 9 "é bloqueante quando a
+resposta é sim, e não vira `menor` por ser plausível". A plausibilidade não está em disputa —
+eu também acho provável que nenhum dos três enuncie para `Ω`. O que está em disputa é o
+lastro, e o lastro declarado pela própria entrega não alcança dois dos três documentos.
+
+**Agravante concreto, e não hipotético.** A própria entrega mostra que Erdős **acrescenta**
+parênteses de multiplicidade a enunciados desse tipo: a §5 cita, de `[Erd73]` p. 55,
+`((10) bleibt sogar richtig wenn man die Primfaktoren mit Multiplizität zählt)`. O hábito
+existe, está documentado na vizinhança imediata, e é exatamente o que as 7 páginas não lidas
+de `[Erd79]` poderiam conter. O risco é da mesma família do que a entrega já encontrou.
+
+**Menor conserto — e é uma frase, não um experimento.** Recuar a §5 para a forma que a
+profundidade declarada sustenta, por documento:
+
+> `[Erd73]` (corpo integral lido, medição mecânica sobre o texto todo): não enuncia para `Ω`.
+> `[Erd79]`: a p. 77 enuncia para `ω`; o corpo integral não foi lido pelo executor e a
+> contagem por grafia não é confiável neste OCR. `Xylouris 2007`: os blocos lidos enunciam
+> para `ω`; o corpo integral não foi lido.
+
+Alternativa igualmente suficiente, se quem consertar preferir manter a força: rodar a medição
+mecânica em `xyl.txt`, que é a única das três em que ela **é** confiável — arXiv com camada de
+texto nativa, não digitalização. Não exijo isso: o recuo sozinho fecha o achado, e o papel §10
+me proíbe de pedir experimento novo como condição de parecer.
+
+**Alcance.** Invalida **em parte**, e a parte é pequena e localizada. A grafia da §8 — que é o
+que de fato propaga, e o que `OP-274` carrega — escreve "não está em nenhuma das **duas fontes
+primárias**", excluindo Xylouris, e é sustentada pelo que foi lido em `[Erd73]` mais a p. 77.
+O componente 5 da tabela da §1 também diz "em nenhum dos **dois**". **A extensão indevida está
+na frase da §5 e não é herdada rio abaixo.** Consertada aquela frase, nada mais muda.
+
+### Achado 2 — `maior` — a anomalia B tem explicação rival dentro da própria tabela §3.3
+
+**Medido.** A §7 anomalia B relata que `ω·log k/k` converge a `c(n,m)` **por cima** em `(2,1)`
+e **por baixo** nos outros três, testa a normalização por `π(k)`, e conclui:
+
+> "o lado depende do normalizador, o que aponta para **fenômeno de segunda ordem** e não para
+> erro de contagem"
+
+**A explicação mais barata, que a entrega não testou.** A grandeza da anomalia B usa `log k`.
+A terceira coluna da §3.3 — na mesma página — usa `log(nk)`, que é o normalizador que o
+próprio enunciado da p. 77 prescreve. As duas diferem por um fator exato:
+
+```
+ω·log k/k  =  [ω·log(nk)/log C] · [log C/k] / (1 + log n/log k)
+                    └ coluna 3 ┘   └ coluna 2 ┘
+```
+
+Não há termo de segunda ordem nisto: é álgebra sobre as duas colunas já publicadas. E ela
+**reproduz os oito valores publicados da anomalia B**, com as colunas 2 e 3 da §3.3 como única
+entrada:
+
+| `(n,m)` | `k` | `B` previsto pela identidade | `B` publicado na §7 | erro |
+|---|---:|---:|---:|---:|
+| (2,1) | 10³ | 1,436814 | 1,436813 | 7,0·10⁻⁷ |
+| (5,2) | 10³ | 3,053227 | 3,053228 | 1,4·10⁻⁶ |
+| (3,1) | 10³ | 1,865094 | 1,865094 | 4,2·10⁻⁷ |
+| (10,3) | 10³ | 5,125554 | 5,125554 | 1,4·10⁻⁷ |
+| (2,1) | 10⁷ | 1,398385 | 1,398385 | 8,7·10⁻⁸ |
+| (5,2) | 10⁷ | 3,213420 | 3,213421 | 1,1·10⁻⁶ |
+| (3,1) | 10⁷ | 1,885100 | 1,885100 | 3,5·10⁻⁷ |
+| (10,3) | 10⁷ | 5,623759 | 5,623758 | 6,2·10⁻⁷ |
+
+8 de 8, erro máximo `1,4·10⁻⁶` — que é o arredondamento das seis casas publicadas.
+
+**O sinal, então, é decidido por uma comparação e só uma:** `B > c` exatamente quando o
+excesso do `o(1)` da coluna 3 supera `log n/log k`.
+
+| `(n,m)` | excesso do `o(1)` (col. 3 − 1) | `log n/log k` | lado previsto | lado observado |
+|---|---:|---:|:--:|:--:|
+| (2,1) | 0,052101 | 0,043004 | CIMA | CIMA |
+| (5,2) | 0,050291 | 0,099853 | BAIXO | BAIXO |
+| (3,1) | 0,054487 | 0,068160 | BAIXO | BAIXO |
+| (10,3) | 0,052141 | 0,142857 | BAIXO | BAIXO |
+
+(em `k = 10⁷`; em `k = 10³` os quatro lados também batem, com excessos 0,140 / 0,119 / 0,132 /
+0,119 contra 0,100 / 0,233 / 0,159 / 0,333.)
+
+**E aqui está o ponto que derruba a leitura da §7:** a coluna do excesso é **praticamente
+constante nos quatro pares** — 0,0503 a 0,0545, uma dispersão de 8 % —, enquanto `log n/log k`
+varia por um fator de **3,3**. Não há assimetria de segunda ordem entre os pares. A assimetria
+inteira é `log n`, isto é, a escolha de `log k` no lugar de `log(nk)`. `(2,1)` é o único par
+com `log n` pequeno o bastante para ficar abaixo do `o(1)` comum — e é por isso, e só por
+isso, que ele fica de cima.
+
+**A própria entrega chegou à porta e não entrou.** A §3.3, no parágrafo "Leitura", registra que
+a terceira coluna "cai com o **mesmo perfil** nos quatro pares (1,12 → 1,05)". Essa
+uniformidade é a refutação da anomalia B, escrita quatro páginas antes dela.
+
+**Por que `maior` e não `menor`.** A §7 declara explicitamente não pôr carga da §1 sobre a
+anomalia B, e não põe: a decisão de procedência não se move. Mas a conclusão **da anomalia B**
+não sobrevive como escrita, e ela já propagou — virou a proposta 4, hoje `T-082`, cujo
+critério de morte manda derivar um termo de segunda ordem para explicar um sinal que é
+determinado por `log n/log k`. O escopo é menor que o declarado, que é a definição de `maior`
+no papel §8.
+
+**Menor conserto.** Reescrever a anomalia B como o que ela é — o efeito do normalizador
+`log k` contra `log(nk)`, com a identidade acima e a tabela de sinais — e reescopar `T-082`:
+o que continua aberto e interessante não é o sinal, é a **taxa** (o `o(1)` comum de ≈ 0,052 em
+`k = 10⁷`, e por que ele é tão uniforme entre pares tão diferentes).
+
+### Achado 3 — `menor` — o ground truth para antes da década que fornece a maioria dos primos
+
+**Medido.** A §3.2 diz que o programa "confere **três** tabelas conhecidas antes de imprimir
+qualquer medição e aborta com `rc=1` se qualquer uma falhar". As três conferências vão até:
+`π(x)` em `x = 10⁶` e `10⁷`; `A023816` em `n ≤ 16`; fatoração direta contra Legendre em
+`n ≤ 10`.
+
+O crivo foi rodado a `10⁸` (`./erdos_p77_to_10 100000000`) e a medição maior — `(10,3)` em
+`k = 10⁷` — usa primos até `nk = 10⁸`. Entre `10⁷` e `10⁸` estão
+`π(10⁸) − π(10⁷) = 5.761.455 − 664.579 = 5.096.876` primos, **88 % de todos os primos que a
+medição percorre**, e nenhuma tabela conhecida foi conferida contra essa faixa.
+
+A regeneração independente da §3.2 (a coluna `(2,1)` reproduzindo os cinco valores de `T-059`)
+estende a validação até `nk = 2·10⁷`. **A faixa `(2·10⁷, 10⁸]` fica sem cobertura de nenhum
+dos dois mecanismos**, e é ela que `(3,1)`, `(5,2)` e `(10,3)` usam.
+
+**Alcance: não invalida nada.** Não tenho evidência de erro — os quatro pares são internamente
+consistentes (reconferi: as colunas `ω` reproduzem exatamente as colunas 2 e 3 pela relação
+`ω = col₃·log C/log(nk)`, e as quatro `c(n,m)` recomputam de Stirling a seis casas), e todos os
+`ω` publicados ficam abaixo do `π(nk)` correspondente. O achado é sobre o **alcance do portão**,
+que a entrega descreve como se cobrisse a medição inteira.
+
+**Menor conserto.** Acrescentar `π(10⁸) = 5.761.455` à lista de ground truth. O crivo já está
+construído quando as três conferências rodam; o custo é uma linha.
+
+### Achado 4 — `menor` — "verbatim" no componente 1 é contradito pela §2.1 da própria entrega
+
+**Medido.** A tabela da §1 classifica o componente 1 — a assintótica para `ω` — como
+**"SIM, verbatim"**. A §2.1, que traz a transcrição, diz o contrário sobre a mesma linha:
+
+> "A **fórmula** é reconstrução de OCR (`v` ↔ `ν`, binomial empilhado perdido) … O conteúdo que
+> eu carrego para a decisão vem da prosa, não do símbolo duvidoso."
+
+O bloco verbatim exibido confirma: a fórmula sai como `v (1 + 0(1)) log … logn (k > ni- °(1))`.
+**A prosa sustenta o conteúdo** — "if `k > n^{1−o(1)}`, then (9) becomes an asymptotic
+equality" é inequívoco, e `(9)` está legível como `v > log C/log n`. O que não se sustenta é o
+rótulo: `verbatim` afirma que a grafia está lá, e a grafia está corrompida.
+
+**Alcance: não invalida o componente 1**, que continua verdadeiro pela prosa. Invalida a
+palavra. Registro porque o motivo do evento canônico `000007` também escreve "Enunciado para
+omega esta verbatim na p.77", e é dali que quem auditar a cadeia vai ler.
+
+**Menor conserto.** Trocar a célula por "**SIM, pela prosa** (a fórmula está corrompida no OCR
+— §2.1)". A §8, que é o que propaga, já não usa a palavra e não precisa mudar.
+
+### Achado 5 — `menor` — o critério quantitativo pré-registrado mede a metade analiticamente trivial
+
+**Medido.** O critério de sucesso da §0 tem duas metades com pesos muito diferentes:
+`log C/k` bater `c(n,m)` com desvio `< 10⁻⁴` (quantitativo), e a razão da p. 77 ser "monótona
+rumo a `1`" (qualitativo). A §0 anuncia o resultado como *"atingido com folga de duas ordens de
+magnitude"*, e a §1 justifica o componente 3 com *"medida na §3, desvio `< 10⁻⁶`"*.
+
+Mas `log C(nk,mk)/k → c(n,m)` **é a fórmula de Stirling**, um teorema de análise que vale
+independentemente do que Erdős ou Xylouris escreveram. Bater a seis casas ali confirma que a
+aritmética de ponto flutuante está correta — não que a p. 77 sustente `(10)`. A metade que
+**testa** o elo é a terceira coluna, e ela está 5,2 % de `1` em `k = 10⁷`, com critério apenas
+qualitativo.
+
+Apliquei o gate de tautologia do papel §3 e **ele não dispara formalmente**: um polinômio de
+grau 0 na variável de escala (a constante `c`) reproduz `log C/k` com resíduo relativo
+`9,82·10⁻⁷`, acima do limiar de `1e-9`. Mas o alvo **está convergindo para exatamente esse
+regime**, e é o número que a entrega põe na vitrine.
+
+A defesa da §6 ("quatro constantes distintas, um match por proximidade não sobreviveria")
+é **válida** contra o que ela responde — escolha de constante por tabela — e não responde a
+isto: o problema não é que `c(n,m)` tenha sido escolhida, é que ela é analiticamente
+determinada.
+
+**Alcance: não invalida o componente 3**, cujo veredito ("SIM como conteúdo") é correto —
+Stirling de fato liga as duas grafias. Invalida a **atribuição do lastro**: o componente 3 é
+verdadeiro por derivação, e a entrega o credita a uma medição. A §10.6 já diz metade disto
+("a §3 não demonstra a assintótica"), então o conserto é de coerência interna.
+
+**Menor conserto.** Declarar o warrant do componente 3 como a derivação de duas linhas que a
+§3.1 já contém, e rebaixar a §3.3 a conferência de consistência — que é o que ela é, e é útil
+como tal.
+
+## Explicação rival
+
+O papel §6 manda construir a mais barata que produziria o mesmo resultado. Construí três; duas
+foram excluídas pela própria entrega e uma sobreviveu.
+
+**Rival 1 — a decisão da §1 é artefato de OCR.** As duas afirmações positivas (componentes 1 e
+4) vêm de digitalizações com camada de OCR corrompida, e a hipótese barata é que a prosa
+citada seja tão reconstruída quanto as fórmulas. **Excluída.** As palavras que carregam a
+decisão são de alta frequência e baixa ambiguidade — `It is easy to see that`, `Satz`,
+`scharf`, `bewiesen`, `verschiedenen`, `Multiplizität` — e os blocos verbatim da §2 mostram o
+padrão do dano concentrado em fórmula empilhada, não em prosa corrida. Além disso, o executor
+parou onde a fórmula era decisiva e duvidosa (§4.2, a faixa do Satz), o que é o comportamento
+que essa rival prediria estar ausente.
+
+**Rival 2 — a identificação de "a previous paper" com `[Erd73]` é de Xylouris, não de Erdős,
+logo a cadeia 1973→1979 é inferência de terceiro.** Esta a entrega levantou sozinha (anomalia
+A) e **excluiu por medição**: os dois artigos exibem a **mesma desigualdade trivial**
+(`V(C(n,k)) > log C(n,k)/log n`, `(3)` em 1973 e `(9)` em 1979) com a mesma justificativa. É
+casamento de conteúdo, independente da palavra de Xylouris. Boa refutação, e é dela.
+
+**Rival 3 — a assimetria de sinal da anomalia B é o normalizador, não um fenômeno.
+SOBREVIVEU, e é o achado 2.** A entrega testou uma normalização alternativa (`π(k)`) e não
+testou a que o próprio enunciado prescreve (`log(nk)`), que já estava na sua terceira coluna.
+A rival reproduz os 8 pontos publicados a `1,4·10⁻⁶` e prediz os 8 sinais.
+
+## O que não caiu
+
+Ataquei e não derrubei — declaro como resultado, não como endosso:
+
+1. **O critério de morte, nos dois ramos.** Recomputei os dois `sha256` e os dois tamanhos em
+   bytes contra os declarados na §9: batem exatamente. Os PDFs existem, estão congelados, e a
+   lista de 8 repositórios traz data, termo verbatim e desfecho — inclusive as duas linhas em
+   HTTP 403 declaradas como **não consultadas** e não contornadas, e as duas vias não tentadas
+   com motivo. É a primeira vez na cadeia `T-054 → T-059 → T-080` que a fonte primária é lida,
+   e isso é real;
+2. **A ausência de `Ω` em `[Erd73]`.** 4 de 4 páginas transcritas, `grep -c` sobre o texto
+   integral = 1, e a única ocorrência localizada e mostrada ser sobre o `(10)` de 1973, não
+   sobre o `Satz`. Esta é a forma que a pergunta 9 pede, e passa;
+3. **A consistência interna inteira da §3.3.** Recomputei as quatro `c(n,m)` de Stirling
+   (batem a seis casas), reconferi que as colunas `ω`, `log C/k` e `ω·log(nk)/log C` são
+   mutuamente consistentes nos oito pontos publicados, e conferi que cada `ω` publicado é menor
+   que o `π(nk)` correspondente. Nenhuma inconsistência aritmética;
+4. **A recusa da §4.2.** A entrega reconstrói a faixa do `Satz` por três indícios, declara que
+   **não** a sustenta como medição, e não põe carga nenhuma da decisão sobre ela. Isso é o
+   comportamento certo, é raro, e o registro em separado (hoje `T-081`) é a saída correta;
+5. **A separação entre precedência e autoria (§4.1).** A entrega não usa o padrão `OP-106`/
+   `C-081` como se respondesse a pergunta desta tarefa, e diz por quê. A distinção entre autor
+   do enunciado e autor da demonstração está bem posta e é o núcleo útil da entrega;
+6. **A não-promoção.** `C-093` entra 🟡 e sai 🟡; nada em `obsidian/` foi tocado; nenhum
+   arquivo do repositório foi alterado pela execução. A §8 propõe anotação e manda pelo canal
+   das propostas, sem atravessar a barra. Conferi e é verdade;
+7. **`R2` declarado com 4 configurações × 5 escalas.** O papel §5 permitiria discutir mais; a
+   entrega declara menos do que poderia. Conservador, não inflado;
+8. **A §10 como um todo.** Oito limitações nomeadas, incluindo a mais desconfortável (as 7
+   páginas de `[Erd79]` não lidas pelo executor). O achado 1 existe porque a §10.4 não estende
+   esse mesmo escrúpulo à §5 — mas o escrúpulo está lá, e foi ele que me deu o fio.
+
+## Menor conserto
+
+Para o parecer deixar de ser `bloqueante`, basta o **achado 1**, e basta a frase: recuar a §5
+para a profundidade que a §9 declara por documento, mantendo a afirmação forte para `[Erd73]`
+(que a sustenta) e recuando para `[Erd79]` e Xylouris 2007 para "os trechos lidos enunciam para
+`ω`; o corpo integral não foi lido". A §8 e o componente 5 da §1 já estão na forma certa e não
+mudam.
+
+Os achados 2 a 5 são `maior` e `menor`: não impedem integração e não precisam ser consertados
+para o bloqueio cair. O achado 2, porém, já propagou para `T-082` e o reescopo dele fica mais
+barato agora do que depois.
+
+## Oportunidades
+
+Seção exigida pelo papel §9 e ausente do template da ferramenta — divergência já registrada em
+`OP-272`, que não duplico. A ferramenta grava em `research/revisoes/` e o papel §9 manda a
+`outbox/`: `OP-248`, também aberta, também não duplicada.
+
+1. **O reescopo de `T-082` (achado 2).** A tarefa nasceu hoje da proposta 4 e seu critério de
+   morte manda predizer o **sinal** em 3 dos 4 pares. O sinal já está explicado por
+   `log n/log k` sem termo de segunda ordem, então o critério é satisfazível por um cálculo que
+   não mede o que a tarefa quer medir. A pergunta viva é a **taxa** — por que o excesso do
+   `o(1)` é ≈ 0,052 em `k = 10⁷` nos quatro pares, com dispersão de 8 %, apesar de `c(n,m)`
+   variar por um fator de 4,4. Encaminho como observação (papel §8: observação vira
+   oportunidade, não parecer) e **não** a transformo em bloqueio.
+
+2. **`π(10⁸)` no portão de ground truth (achado 3).** Vale além desta tarefa: qualquer medição
+   futura que use o mesmo crivo herda um portão que para uma década antes do uso.
+
+Não proponho tese substituta e não reescrevo a entrega — papel §10.
+
+## research/oportunidades/OP-278-a-secao-5-de-t-080-afirma-a-ausencia-de-omega-sobre-os-tres-.md
+
+---
+id: OP-278
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aceita
+origem: T-080 (RC-T-080 achado 1, bloqueante)
+papel_alvo: diretor
+criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-080/outbox/resultado.md@66694800baf9
+atualizado_em: 2026-08-31
+---
+
+# OP-278 — a secao 5 de T-080 afirma a ausencia de Omega sobre os tres documentos da cadeia com dois deles lidos so em trechos: o extrato de Xylouris recusa explicitamente sustentar isso e o OCR de [Erd79] torna a contagem por grafia nao confiavel
+
+## Oportunidade
+
+A §5 do `resultado.md` de `T-080` escreve, em negrito: *"os três documentos da cadeia — 1973,
+1979 e 2007 — enunciam para `ω`. Nenhum dos três enuncia para `Ω`."* Isso é afirmação de
+ausência sobre o **texto integral** de três documentos externos, e a profundidade de leitura
+que a própria entrega declara na tabela da §9 cobre o corpo integral de **um** deles:
+
+| documento | profundidade declarada (§9) | cobre o corpo? |
+|---|---|:--:|
+| `[Erd73]`, Arch. Math. 24 | linha 5: "LIDO INTEGRALMENTE — as 4 páginas (53-56)" | **sim** |
+| `[Erd79]`, Acta Hungar. 33 | linha 4: "LIDO — p. 77 e p. 80 integrais" — 2 de 10 páginas | **não** |
+| Xylouris, arXiv:0709.4676 | linha 6: "lido em trechos — os quatro blocos do extrato §3" | **não** |
+
+Para os dois de baixo não há leitura do corpo pelo executor nem medição mecânica que a
+substitua:
+
+- **`[Erd79]`**: a medição 6 do extrato `ERD-1979-23` §5 diz, com o comando, que o OCR não
+  produz a letra grega em lugar nenhum e que *"contagem por grafia deste símbolo é não
+  confiável aqui"*. A §5 cita essa medição e afirma a ausência assim mesmo. O que resta das
+  páginas 71-76, 78 e 79 é classificação feita pelo **montador** (extrato §6), não pelo
+  executor. A §10.4 nomeia o risco apenas contra a §4.1, **não** contra a §5;
+- **Xylouris 2007**: o extrato congelado cobre 4 blocos de um texto de 26.649 caracteres e,
+  na sua §4, **recusa-se explicitamente** a sustentar a conclusão — sob *"Não estabelece, e
+  nenhuma leitura deste arquivo pode suprir"* está listado *"que `Theorem 2` alcance
+  `Omega`"*. A §5 converte afirmação sobre o bloco congelado em afirmação sobre o artigo.
+
+O agravante é concreto e não hipotético: a própria entrega mostra, em `[Erd73]` p. 55, que
+Erdős **acrescenta** parênteses de multiplicidade a enunciados desse tipo
+(`((10) bleibt sogar richtig wenn man die Primfaktoren mit Multiplizität zählt)`). O hábito
+está documentado na vizinhança imediata e é exatamente o que as 7 páginas não lidas de
+`[Erd79]` poderiam conter.
+
+Esta é a pergunta 9 do papel `revisor-critico`, que é **bloqueante quando a resposta é sim** e
+não vira `menor` por ser plausível. A plausibilidade não está em disputa — o lastro está.
+
+## Por que vale
+
+É o único achado que impede a integração de `T-080` (`RC-T-080`, severidade `bloqueante`,
+`estado: aberta`). Os achados 2 a 5 do mesmo parecer são `maior`/`menor` e não bloqueiam;
+o 2 e o 3 já saíram como `OP-276` e `OP-277`. Sem este registro, a medição que sustenta o
+bloqueio morre dentro da pasta e quem for destravar recomeça do zero.
+
+O conserto é **uma frase, não um experimento** — o parecer é explícito nisto (papel §10 proíbe
+exigir experimento novo como condição de parecer). Recuar a §5 para a profundidade que a §9
+declara, por documento:
+
+> `[Erd73]` (corpo integral lido, medição mecânica sobre o texto todo): não enuncia para `Ω`.
+> `[Erd79]`: a p. 77 enuncia para `ω`; o corpo integral não foi lido pelo executor e a contagem
+> por grafia não é confiável neste OCR. `Xylouris 2007`: os blocos lidos enunciam para `ω`; o
+> corpo integral não foi lido.
+
+Alternativa igualmente suficiente, se quem consertar preferir manter a força: rodar a medição
+mecânica em `xyl.txt`, a única das três em que ela **é** confiável (arXiv com camada de texto
+nativa, não digitalização).
+
+**O que se perde ao não fazer:** o alcance indevido fica no artefato que a cadeia
+`T-054 → T-059 → T-080` produziu, e `T-080` fica parada em `bloqueada` sem que ninguém saiba
+que basta uma frase para destravá-la.
+
+**O que NÃO está em risco:** a extensão indevida não é herdada rio abaixo. A §8 — que é o que
+propaga, e o que `OP-274` carrega — escreve "não está em nenhuma das **duas fontes primárias**",
+excluindo Xylouris, e o componente 5 da tabela da §1 também diz "em nenhum dos **dois**".
+Consertada a frase da §5, nada mais muda.
+
+## Custo estimado
+
+Baixo: uma edição de uma frase em `research/tarefas/T-080/outbox/resultado.md` §5, por ator
+com autoridade de reescopo (`diretor`) ou pelo executor sob nova ordem. Alto **apenas** se
+quem destravar optar pela via alternativa de ler o corpo integral de `[Erd79]` (7 páginas de
+OCR ruim) em vez de recuar a redação — via que este achado não exige.
+
+## Critério de morte
+
+A oportunidade falha se, aberto o `resultado.md` de `T-080` após o conserto, a §5 ainda
+afirmar ausência de `Ω` sobre documento cuja profundidade declarada na §9 não cubra o corpo
+integral — ou se a medição mecânica em `xyl.txt` não tiver sido rodada e registrada com
+comando e saída para o documento que ela cobre.
+
+Falha também, na direção oposta, se o conserto recuar a §8 ou o componente 5 da §1, que **já
+estão na forma certa**: o achado é sobre a §5 e só sobre ela.
+
+## Busca de duplicata
+
+Busquei `grep -l "T-080" research/oportunidades/*.md`: 8 arquivos, dos quais 4 oportunidades
+vivas com origem em `T-080` — `OP-266` (varredura externa da montagem, `papel_alvo:
+montador-contexto`), `OP-274` (anotação de procedência do item 7 de `C-093`, `papel_alvo:
+revisor-integrador`), `OP-275` (a referência `[Erd73]` de Xylouris cita pp. 53-54 e o artigo
+tem pp. 53-56), `OP-276` (o critério de morte de `T-082` é satisfazível sem medir o que a
+tarefa quer — é o achado 2 do mesmo parecer) e `OP-277` (o portão de ground truth para em
+`π(10⁷)` — é o achado 3). Nenhuma cobre o achado 1.
+
+`OP-272` e `OP-248`, citadas na seção Oportunidades de `RC-T-080`, são sobre o template da
+ferramenta de parecer, não sobre o mérito da entrega.
+
+## Decisão
+
+**Aceita em 2026-08-31, bloqueada por imutabilidade de `outbox/`.** Este é o achado
+bloqueante que hoje impede a integração de `T-080` (`RC-T-080`), e o conserto proposto —
+recuar a §5 de `outbox/resultado.md` para a profundidade de leitura que a própria §9 declara
+— é de fato uma frase, não um experimento. Mas `outbox/` de tarefa é imutável por construção
+(`research/governanca/protocolos/historico-de-arquivo.md` §1: "`bundle/`, `lease/`,
+`outbox/` dentro de tarefas — imutáveis por construção"), e `T-080` está
+`estado_operacional: bloqueada`. Editar essa frase é reentrada de tarefa — reescopo ou
+decomposição, atos exclusivos do `diretor`/`planejador` (mesma exigência de autoridade
+medida em `OP-276`/`OP-281` sobre `T-082`) —, não algo que um executor sozinho, neste lote,
+possa fazer sem reescrever uma entrega que o sistema trata como registro histórico. A frase
+certa já está redigida na própria oportunidade e pronta para uso na hora em que alguém com
+autoridade de reescopo reabrir `T-080`.
 
 ## research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c.md
 
@@ -3663,7 +4442,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -3846,6 +4625,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -5355,6 +6135,21 @@ rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
 
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
+
 ## 5. O que você escreve
 
 Uma tarefa via `node research/ferramentas/planejar.js`, com:
@@ -5589,6 +6384,12 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
 
 **Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
 emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
@@ -5904,7 +6705,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -5990,6 +6791,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -6711,7 +7548,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -6799,7 +7636,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -6807,6 +7645,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 

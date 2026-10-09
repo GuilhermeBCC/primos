@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -92,7 +92,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -100,6 +101,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 

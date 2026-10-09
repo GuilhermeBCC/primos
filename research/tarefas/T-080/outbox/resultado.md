@@ -9,7 +9,7 @@ ator: agente-1
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-08
 ---
 
 # T-080 — resultado
@@ -57,7 +57,7 @@ sustentam se separa em cinco componentes, e a separação é o resultado desta t
 | # | componente | está na fonte primária? | onde, exatamente |
 |--:|---|:--:|---|
 | 1 | a assintótica `ω(C(n,k)) = (1+o(1))·log(C(n,k))/log n` para `k > n^{1−o(1)}` | **SIM, verbatim** | `[Erd79]` p. 77, transcrita em `arquivos/.../ERD-1979-23-acta-hungar-33-extrato.md` §3 |
-| 2 | uma **demonstração escrita** dessa assintótica em `[Erd79]` | **NÃO** | a p. 77 diz `It is easy to see that`; o próprio Xylouris registra a ausência |
+| 2 | uma **demonstração escrita** dessa assintótica em `[Erd79]` | **NÃO** `[LIDO — p. 77; testemunho de Xylouris 2007, extrato §3.2 l. 447-449, transcrito na §2.1; pp. 71-76, 78 e 79 não lidas]` | a p. 77 diz `It is easy to see that`; o próprio Xylouris registra a ausência |
 | 3 | o coeficiente explícito `log(n^n/(m^m(n−m)^{n−m}))` da forma `(10)` | **NÃO como grafia; SIM como conteúdo** | é a redução por Stirling do item 1 — medida na §3, desvio `< 10⁻⁶` |
 | 4 | a constante `log 4 = 2 log 2` do caso central, **com demonstração escrita** | **SIM** (com a ressalva de faixa da §4.2) | `[Erd73]` Satz `(1)`/`(2)`, pp. 53-54, extrato §3 |
 | 5 | a extensão a `Ω` — primos **com multiplicidade**, que é a grandeza do item 7 | **NÃO em `[Erd73]`** `[LIDO — texto integral, pp. 53-56]`; **não medido em `[Erd79]`** `[LIDO — p. 77 e p. 80, 2 de 10 páginas; pp. 71-76, 78 e 79 não lidas]` | §5, item por documento: ausência **medida** em `[Erd73]`, ausência **não medida** em `[Erd79]` |
@@ -67,8 +67,8 @@ dele, assinado e datado; a *demonstração* de 1979 não está, e Xylouris diz i
 `2 log 2` do caso central está em 1973 **com** demonstração; e a grandeza do item 7 (`Ω`, não
 `ω`) **não está em `[Erd73]`**, lido integralmente, **nem na p. 77 de `[Erd79]`**; o corpo
 integral de `[Erd79]` não foi lido, e ali a ausência é **não medida** (§5) — a grandeza
-continua repousando na ponte de Kummer que `T-059` construiu, que é trabalho do projeto e não
-de Erdős.
+continua repousando, na cadeia documentada, na ponte de Kummer que `T-059` construiu, e a
+autoria dessa ponte só está medida nas páginas lidas `[LIDO — [Erd73] integral; [Erd79] pp. 77 e 80; Xylouris, os blocos do extrato §3]`.
 
 **A anotação que se pode escrever hoje mudou.** Antes de T-080 o teto era
 *"atribuído a Erdős por Xylouris, fonte primária não verificada"* (`T-059` §2.1). Depois desta
@@ -394,15 +394,14 @@ estabelecida — em `[Erd79]` e em Xylouris 2007. O item 7 de `C-093` é enuncia
 (`arquivos/legacy/brain/propostas_arquivadas/P-012_.../PROPOSTA.md` linha 62; preprint da Rota
 24 linha 192, `\Omega\binom{2n}{n}`).
 
-**A ponte `ω → Ω` é do projeto, não de Erdős.** Ela está construída e medida em
+**Na cadeia documentada, a ponte `ω → Ω` é do projeto: ela não aparece em `[Erd73]` `[LIDO — texto integral, pp. 53-56]` nem nas pp. 77 e 80 de `[Erd79]` `[LIDO — 2 de 10 páginas]`, e nas pp. 71-76, 78 e 79 de `[Erd79]`, não lidas, a autoria dela não foi medida.** Ela está construída e medida em
 `arquivos/research/tarefas/T-059/outbox/resultado.md` §3.1-3.4 — lema de Kummer
 `p^{v_p(C(2n,n))} ≤ 2n`, logo `Ω − ω ≤ (2+o(1))·π(√(2n)) = O(√n/log n) = o(n/log n)`, com
 `(Ω−ω)/π(n)` medido caindo `5,357·10⁻²` → `1,008·10⁻⁴` de `n = 10³` a `10⁸`. **Eu não
 reabro essa ponte e não a contesto** — ela não é objeto desta tarefa, e a medição de T-059
 segue de pé. O que eu acrescento é de **procedência**, e é o ponto:
 
-> A ponte é matemática padrão (Kummer, 1852), mas **quem a escreveu nesta cadeia foi `T-059`,
-> não Erdős e não Xylouris.** Logo, mesmo depois de T-080, o item 7 na grafia `Ω` **não** é
+> A ponte é matemática padrão (Kummer, 1852), e **quem a escreveu na cadeia documentada de `C-093` foi `T-059`; ela não está em `[Erd73]` nem nas páginas lidas de `[Erd79]` e de Xylouris** `[LIDO — [Erd73] integral; [Erd79] pp. 77 e 80; Xylouris, os blocos do extrato §3]`, **e no corpo não lido desses dois a autoria não foi medida.** Logo, mesmo depois de T-080, o item 7 na grafia `Ω` **não** é
 > atribuível a Erdős sem ressalva. O que é atribuível a Erdős é a forma `ω`.
 
 Uma nota de tamanho, para calibrar quanto isso pesa: `Ω − ω = 581` contra `Ω = 7 579 835` em
@@ -523,7 +522,7 @@ medição desta tarefa sustenta — nem mais nem menos — é:
 > `research/tarefas/T-080/fontes-externas/`.
 
 Duas coisas que essa grafia **não** diz, de propósito: não diz "teorema de Erdős (1979)" liso
-(apaga a autoria da demonstração, que é de Xylouris, e a da grandeza `Ω`, que é de T-059); e
+(apaga a autoria da demonstração, que é de Xylouris, e a procedência da grandeza `Ω`, que na cadeia documentada é de T-059 — não está em `[Erd73]` `[LIDO — texto integral]` nem nas páginas lidas de `[Erd79]` `[LIDO — pp. 77 e 80]`, e nas não lidas não foi medida); e
 não diz "fonte primária não verificada" (era o teto de T-059 e deixou de ser verdade hoje).
 
 Não escrevo em `obsidian/` e não edito o preprint: nada nesta tarefa altera arquivo do
@@ -785,3 +784,148 @@ oportunidade nova.
 **Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: as duas
 edições pré-registradas pelo reescopo foram feitas e verificadas no arquivo final. Não é
 hipótese provada e não promove nada.
+
+---
+
+## 15. Rodada 4 — o reescopo do evento 000026, e o que exatamente mudou
+
+Esta seção é da **rodada 4** e foi escrita por `agente-6`, sobre o bundle
+`bundle:7f36c491-1ecc-4b09-80cf-b54ab2a7572b`, montado e assinado pelo mesmo ator. O escopo
+vinculante é o motivo do evento 000026 (`agente-5`, diretor): o achado 1 de `RC-T-080-r3` /
+`OP-797` (quatro passagens e a receita de verificação) e a reconferência dos consertos de
+`OP-278` e `OP-396`; opcional, o achado 2 de `RC-T-080-r3`. Não reli fonte externa, não rodei
+experimento, não fiz busca fora do bundle e não alterei medição, tabela, `sha256` nem conclusão
+das §§0-12 além das passagens nomeadas abaixo.
+
+**O que mudou, e é só isto.** `diff` cópia congelada × final, da pasta `research/tarefas/T-080/`
+(`diff bundle/arquivos/research/tarefas/T-080/outbox/resultado.md outbox/resultado.md`): hunks
+`12c12`, `60c60`, `70,71c70,71`, `397c397`, `404,405c404`, `526c525` e o acréscimo desta §15.
+
+1. **front matter** (`12c12`): `atualizado_em` passou a 2026-10-08.
+2. **§1, componente 2** (`60c60`, opcional, achado 2 de `RC-T-080-r3`): ao lado do "NÃO", o
+   marcador `[LIDO — p. 77; testemunho de Xylouris 2007, extrato §3.2 l. 447-449, transcrito na
+   §2.1; pp. 71-76, 78 e 79 não lidas]`. Nada mais na célula mudou.
+3. **§1, "Portanto, em uma frase"** (`70,71c70,71`, `OP-797` passagem 1): saiu o trecho final
+   que atribuía a ponte ao projeto e a negava a Erdős, que a frase anterior do mesmo parágrafo
+   recusa; a grandeza continua repousando, **na cadeia documentada**, na ponte de Kummer de
+   `T-059`, e a autoria dessa ponte é declarada medida só nas páginas lidas, com o marcador na
+   mesma frase.
+4. **§5, negrito** (`397c397`, passagem 2): a frase curta em negrito que dava a ponte ao projeto
+   e a negava a Erdős virou "na cadeia documentada, a ponte é do projeto: não aparece em
+   `[Erd73]` `[LIDO — texto integral]` nem nas pp. 77 e 80 de `[Erd79]` `[LIDO — 2 de 10
+   páginas]`, e nas pp. 71-76, 78 e 79, não lidas, a autoria dela não foi medida".
+5. **§5, citação em destaque** (`404,405c404`, passagem 3): a frase que dizia quem escreveu a
+   ponte "nesta cadeia" e a negava a Erdős e a Xylouris virou "quem a escreveu na cadeia
+   documentada de `C-093` foi `T-059`; ela não está em `[Erd73]` nem nas páginas lidas de
+   `[Erd79]` e de Xylouris", com marcador, "e no corpo não lido desses dois a autoria não foi
+   medida". As duas frases seguintes (o item 7 na grafia `Ω` não é atribuível a Erdős sem
+   ressalva; o atribuível é a forma `ω`) não mudaram: a ressalva é necessária com ou sem a
+   leitura das páginas restantes.
+6. **§8, comentário da grafia** (`526c525`, passagem 4): o parêntese que dava a grandeza `Ω` a
+   T-059 sem escopo virou "a procedência da grandeza `Ω`, que na cadeia documentada é de T-059 —
+   não está em `[Erd73]` `[LIDO — texto integral]` nem nas páginas lidas de `[Erd79]` `[LIDO —
+   pp. 77 e 80]`, e nas não lidas não foi medida". A **grafia proposta da anotação** (o bloco
+   citado da §8) não mudou: `RC-T-080-r3` a declara correta.
+
+As formas anteriores das quatro passagens estão na cópia congelada do bundle e em
+`RC-T-080-r3`; não as repito aqui por extenso para que esta seção não reintroduza a grafia que
+as receitas abaixo procuram (lição de `OP-397`) — as receitas, de todo modo, cortam no
+cabeçalho da §13.
+
+**O que não mudou, de propósito.** A ausência em `[Erd73]` continua afirmada como **medida**,
+sem recuo: célula do componente 5 (`NÃO em [Erd73]` com `[LIDO — texto integral, pp. 53-56]`,
+linha 63), §1 linha 68 ("lido integralmente"), §5 linhas 374-378 ("é a única em que eu a
+afirmo") e as passagens novas dos itens 4 a 6, que a repetem com marcador. As §§13 e 14 são
+registro datado das rodadas 2 e 3 e não foram editadas. A primeira pessoa da §5 ("não foi lido
+por mim") é da rodada 1 e fica fora do escopo.
+
+**Verificação do item (1), por leitura, que é o que o critério de morte de `OP-797` pede.**
+Reli no arquivo final as quatro passagens (linhas 70-71, 397, 404 e 525 do final): nas
+quatro, a afirmação sobre quem escreveu a ponte vem escopada à "cadeia documentada" e
+acompanhada, **na mesma frase**, de marcador `[LIDO — ...]` e de "não foi medida" para o corpo
+não lido.
+
+**Verificação do item (2) — a receita de `OP-797`, verbatim, com o `tr` que junta linhas:**
+
+    awk '/^## 13\./{exit} {print}' outbox/resultado.md | tr '\n' ' ' | grep -o -i -E ".{0,80}(não de Erd|não Erd|que é de T-059).{0,80}"
+
+Sobre o arquivo final: **nenhum trecho**, `grep` com `exit=1`. Controle positivo, a mesma
+receita sobre `bundle/arquivos/research/tarefas/T-080/outbox/resultado.md`: **4 trechos** — as
+passagens de 70-71 (que quebra linha no meio da negação e só é achada por causa do `tr`), 397,
+404-405 e 526 da cópia congelada.
+
+**Esse zero sozinho não basta, e digo por quê:** a receita de `OP-797` ainda busca grafia — a
+negação com as três formas do padrão. Uma reescrita que trocasse a grafia sem escopar a
+proposição também a zeraria, que é a anatomia exata que `RC-T-080-r3` mediu na rodada 3. Por
+isso publico uma segunda verificação, **por proposição**,
+`outbox/codigo/verificar-ponte-por-proposicao.js`: corta no cabeçalho da §13, junta as linhas
+(tirando o `> ` de citação), quebra em frases e seleciona **toda** frase que fala da ponte
+(`ponte`, `ω → Ω`, a grandeza `Ω`, a passagem de `ω` para `Ω`) **e** de um agente (`Erd`,
+`Xylouris`, `T-059`, `projeto`), informando se a mesma frase traz marcador de profundidade
+(`LIDO`, `páginas lidas`, `não lid`, `não foi lid`, `não (foi) medid`).
+
+    node outbox/codigo/verificar-ponte-por-proposicao.js bundle/arquivos/research/tarefas/T-080/outbox/resultado.md
+    node outbox/codigo/verificar-ponte-por-proposicao.js outbox/resultado.md
+
+| arquivo | frases selecionadas | sem marcador |
+|---|--:|--:|
+| cópia congelada (controle positivo) | 7 | 5 |
+| final | 7 | 2 |
+
+Na cópia congelada, as 5 sem marcador são as passagens 2, 3 e 4 de `OP-797` e duas frases que
+não negam autoria (abaixo). A passagem 1 aparece dentro de uma "frase" longa que começa na
+tabela da §1: sem ponto final entre a tabela e o parágrafo, ela herda os marcadores da célula do
+componente 5 e a ferramenta a conta como marcada — **limite do recorte por frase, declarado**. A
+passagem 1 é coberta pela receita de `OP-797` acima (que a reencontra na cópia congelada) e pela
+leitura. No final, as 2 frases sem marcador são, lidas uma a uma:
+
+- §5: "**Eu não reabro essa ponte e não a contesto** — ela não é objeto desta tarefa, e a
+  medição de T-059 segue de pé." — declara escopo, não nega autoria a ninguém;
+- §10 item 7: "**não reabri a ponte `ω → Ω` de `T-059`** (§5)." — idem; "de `T-059`" nomeia
+  onde a ponte foi medida.
+
+Nenhuma das duas afirma que Erdős ou Xylouris não escreveram a passagem. Logo, por leitura das
+frases que a ferramenta seleciona, **zero** frases das §§0-12 negam a ponte a Erdős ou a
+Xylouris sem marcador na mesma frase. A ferramenta seleciona por tema e agente e não decide
+sozinha se uma frase nega autoria: o veredito é a leitura das frases que ela devolve, e as que
+ela devolve sem marcador estão todas listadas acima.
+
+**Verificação do item (3) — os consertos anteriores, reexecutados sobre o arquivo final.**
+
+- `OP-397` (§13): o comando da §13, verbatim, devolve **nenhuma linha**, `exit=1`;
+  contra-controle de contagem da §13 no recorte = **0**; controles do corte no recorte: §12
+  encontrada **1** vez, §13 **0** vezes; no arquivo inteiro, cabeçalho da §13 **1** vez. Segue de
+  pé.
+- `OP-396` (§14): a receita escopada da §14 devolve **0** sobre o final. Por leitura, a célula do
+  componente 5 (linha 63) e a grafia da §8 (bloco citado, linhas 511-522) continuam com o
+  marcador por documento e não foram tocadas nesta rodada (nenhum hunk do `diff` cai nelas).
+  Segue de pé.
+- `OP-278` (§5 recuada à profundidade de leitura): por leitura, a §5 afirma ausência de `Ω` só
+  sobre `[Erd73]` (linhas 374-378) e declara que não afirma ausência para as pp. 71-76, 78 e 79
+  de `[Erd79]` e que o corpo integral de Xylouris não foi lido; o único hunk desta rodada dentro
+  da §5 é o da passagem 2 (linha 397), que recua, não amplia. Segue de pé. Dois registros sobre
+  o critério de morte de `OP-278`, sem ação minha: (a) a cláusula da medição mecânica em
+  `xyl.txt` não tem correspondente nas §§0-12 (`awk '/^## 13\./{exit} {print}' outbox/resultado.md | grep -c "xyl.txt"` = **0**, GNU grep 3.0; controle positivo pelo mesmo caminho, `grep -c "Xylouris"` no mesmo recorte = **25**; o recorte exclui as §§13-15, que citam o nome);
+  como a §5 não afirma ausência sobre Xylouris, a medição não sustentaria nada ali, `xyl.txt` não
+  está no bundle desta rodada, e `RC-T-080` foi resolvido sem ela; (b) a cláusula "falha se o
+  conserto recuar a §8 ou o componente 5" foi superada pela aceitação de `OP-396` na rodada 3,
+  que recuou exatamente essas duas passagens.
+
+Todos os comandos desta seção foram reexecutados verbatim, da pasta `research/tarefas/T-080/`,
+depois da última edição deste arquivo.
+
+**O que esta rodada não decide.** Não julgo nem resolvo parecer, e não promovo nada: `C-093`
+continua 🟡 e a grafia da §8 continua **proposta**. Quem julga se o recuo basta é o
+`revisor-critico` da próxima etapa.
+
+**A estrutura abstrata deste resultado se aplica a outra frente?** Sim, e já está registrada:
+verificação de conserto construída a partir das strings do achado anterior mede a grafia, não
+a proposição (`OP-797`, segunda parte; classe de `OP-397`). A forma que esta rodada usa —
+selecionar por tema e agente, ler cada frase devolvida, com controle positivo na cópia
+anterior — vale para qualquer rodada de conserto textual. O custo de testar em outra frente é
+reescrever os dois padrões (tema, agente); o risco de falsa analogia é tratar a ferramenta como
+juiz, quando ela só seleciona. Não abro oportunidade nova.
+
+**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: as quatro
+passagens pré-registradas pelo reescopo foram escopadas e verificadas no arquivo final, por
+leitura e por duas receitas com controle positivo. Não é hipótese provada e não promove nada.

@@ -1,14 +1,14 @@
 ---
-id: bundle:33574442-2448-4787-a226-46b2d25325f5:prova-contexto
+id: bundle:7f36c491-1ecc-4b09-80cf-b54ab2a7572b:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:33574442-2448-4787-a226-46b2d25325f5
-tarefa_sha256: de97f3805cb7fced357bb1f35e4e67369daf6176d2cc25dcaf647a5e86b53057
+bundle_id: bundle:7f36c491-1ecc-4b09-80cf-b54ab2a7572b
+tarefa_sha256: b572e33a01321c86271ee361b325329b465cb72d42b445bdcf84f82702975336
 tarefa_contrato_sha256: 6582d27ccabceb307d494d24f2543b1ff08913f1e7e8bbe4bc73815980ab7652
 manifesto_propriedade_sha256: c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
-contexto_sha256: b0bbf1f919847db46f6c7b49a19fcb82621e4196dd5c8df61c608c9af8fbff51
+contexto_sha256: e56472995855f0526a516c702b8f2904ca65d072a691ae0be8208bcdc3422612
 ---
 
 # Prova de contexto
@@ -17,9 +17,13 @@ contexto_sha256: b0bbf1f919847db46f6c7b49a19fcb82621e4196dd5c8df61c608c9af8fbff5
 
 | entidade | path | resolved_path | origin | origin_state | manifest_sha256 | encoding | raw_sha256 | raw_bytes | frozen_sha256 | frozen_bytes | ultimo_commit | data_ultimo_commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T-080-resultado | research/tarefas/T-080/outbox/resultado.md | research/tarefas/T-080/outbox/resultado.md | research | montando_contexto | 675b46bb791f7bb426cdbb884a1f73a6413e1731256fc568598caddf5d2f2dac | utf-8 | 675b46bb791f7bb426cdbb884a1f73a6413e1731256fc568598caddf5d2f2dac | 42603 | 675b46bb791f7bb426cdbb884a1f73a6413e1731256fc568598caddf5d2f2dac | 42603 | 80e9ab64 | 2026-08-25 |
+| T-080-resultado | research/tarefas/T-080/outbox/resultado.md | research/tarefas/T-080/outbox/resultado.md | research | montando_contexto | a5f404b52b5ce7d7265a55363e25fb43ccd24cf4810e96e785d41a1d6edecaa2 | utf-8 | a5f404b52b5ce7d7265a55363e25fb43ccd24cf4810e96e785d41a1d6edecaa2 | 49551 | a5f404b52b5ce7d7265a55363e25fb43ccd24cf4810e96e785d41a1d6edecaa2 | 49551 | 06740e0a | 2026-09-25 |
+| RC-T-080-r3 | research/revisoes/RC-T-080-r3-a-rodada-3-recuou-a-celula-e-a-8-mas-a-autoria-da-ponte-omeg.md | research/revisoes/RC-T-080-r3-a-rodada-3-recuou-a-celula-e-a-8-mas-a-autoria-da-ponte-omeg.md | research |  | f84770260fb469db2bc1110fa9200bdaa9451d6d22097336cac67cfac64d3f68 | utf-8 | f84770260fb469db2bc1110fa9200bdaa9451d6d22097336cac67cfac64d3f68 | 9291 | f84770260fb469db2bc1110fa9200bdaa9451d6d22097336cac67cfac64d3f68 | 9291 | b0dbfb7d | 2026-09-25 |
+| OP-797 | research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e.md | research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e.md | research |  | 44037ea59119cba2c6b786283637ae2f9258112824322df56c1549c77164d23c | utf-8 | 44037ea59119cba2c6b786283637ae2f9258112824322df56c1549c77164d23c | 4639 | 44037ea59119cba2c6b786283637ae2f9258112824322df56c1549c77164d23c | 4639 | e0571757 | 2026-10-01 |
 | RC-T-080-r2 | research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md | research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md | research |  | 7965d67a4bfe18fa68d1ec5c53152f53b5132a32447d2ffa85f0c58bd9223261 | utf-8 | 7965d67a4bfe18fa68d1ec5c53152f53b5132a32447d2ffa85f0c58bd9223261 | 17131 | 7965d67a4bfe18fa68d1ec5c53152f53b5132a32447d2ffa85f0c58bd9223261 | 17131 | 8c6f0e1a | 2026-09-03 |
 | OP-396 | research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e.md | research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e.md | research |  | c3b762fafe2a6a0d5d178a042d325328680ee472e4c14b6ad8fc4d8972aad34a | utf-8 | c3b762fafe2a6a0d5d178a042d325328680ee472e4c14b6ad8fc4d8972aad34a | 6456 | c3b762fafe2a6a0d5d178a042d325328680ee472e4c14b6ad8fc4d8972aad34a | 6456 | 607dc949 | 2026-09-01 |
+| RC-T-080 | research/revisoes/RC-T-080-a-ausencia-de-omega-e-afirmada-sobre-os-tres-documentos-com-.md | research/revisoes/RC-T-080-a-ausencia-de-omega-e-afirmada-sobre-os-tres-documentos-com-.md | research |  | ce15d67ed5243f95d0ef93e040e7ed0a78428a36e7f7016c11f91640222e9708 | utf-8 | ce15d67ed5243f95d0ef93e040e7ed0a78428a36e7f7016c11f91640222e9708 | 21597 | ce15d67ed5243f95d0ef93e040e7ed0a78428a36e7f7016c11f91640222e9708 | 21597 | 9b2d8f5c | 2026-08-25 |
+| OP-278 | research/oportunidades/OP-278-a-secao-5-de-t-080-afirma-a-ausencia-de-omega-sobre-os-tres-.md | research/oportunidades/OP-278-a-secao-5-de-t-080-afirma-a-ausencia-de-omega-sobre-os-tres-.md | research |  | 2f80960fbf7b66c1b0aaeefd9985932afecf46eff70a1b4534a1e75c9fbd69c2 | utf-8 | 2f80960fbf7b66c1b0aaeefd9985932afecf46eff70a1b4534a1e75c9fbd69c2 | 7373 | 2f80960fbf7b66c1b0aaeefd9985932afecf46eff70a1b4534a1e75c9fbd69c2 | 7373 | 8a112701 | 2026-08-31 |
 | OP-397 | research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c.md | research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c.md | research |  | 2c3004abdd7d20be5ded632611d5f3c77abc825c8befecc514a1351798ea0e90 | utf-8 | 2c3004abdd7d20be5ded632611d5f3c77abc825c8befecc514a1351798ea0e90 | 5971 | 2c3004abdd7d20be5ded632611d5f3c77abc825c8befecc514a1351798ea0e90 | 5971 | 607dc949 | 2026-09-01 |
 | research.manifesto | research/MANIFESTO.md | research/MANIFESTO.md | research |  | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | utf-8 | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | 6181 | 66d0a5a69e26451cc32d4a24c953225d34ff1dce0eabb32ab04adc03531dc977 | 6181 | 71e6428e | 2026-08-29 |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | research/taxonomia/documentos.md | research |  | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | utf-8 | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | 6430 | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | 6430 | 05566add | 2026-08-10 |
@@ -37,24 +41,24 @@ contexto_sha256: b0bbf1f919847db46f6c7b49a19fcb82621e4196dd5c8df61c608c9af8fbff5
 | research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | research/governanca/papeis/agente-cientifico.md | research |  | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | utf-8 | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | 29491 | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | 29491 | 4be3a26f | 2026-09-15 |
 | research.ferramentas.busca-literal | research/ferramentas/busca-literal.js | research/ferramentas/busca-literal.js | research |  | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | utf-8 | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | 37479 | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | 37479 | 99e347ad | 2026-09-15 |
 | research.ferramenta.extrair-declaracao-js | research/ferramentas/extrair-declaracao-js.js | research/ferramentas/extrair-declaracao-js.js | research |  | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | utf-8 | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | 3972 | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | 3972 | ee4820d6 | 2026-08-31 |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | research/governanca/PAPEIS.md | research |  | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | utf-8 | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | 16547 | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | 16547 | 370a7c38 | 2026-09-09 |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | research/governanca/PAPEIS.md | research |  | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | utf-8 | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | 16793 | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | 16793 | 648c40c3 | 2026-10-04 |
 | research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | research/migracao/MAPEAMENTO-LEGADO.md | research |  | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | utf-8 | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | 11981 | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | 11981 | 076135f0 | 2026-08-31 |
 | research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | research/schemas/cabecalho.schema.md | research |  | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | utf-8 | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | 3165 | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | 3165 | c276fa6d | 2026-08-21 |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | research/schemas/historico.schema.md | research |  | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | utf-8 | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | 1925 | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | 1925 | 05566add | 2026-08-10 |
 | research.papel.montador-contexto.v1 | research/governanca/papeis/aposentados/montador-contexto.md | research/governanca/papeis/aposentados/montador-contexto.md | research |  | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | utf-8 | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | 5948 | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | 5948 | a8849d3e | 2026-08-26 |
 | research.migracao.propriedade.v1 | research/migracao/propriedade.md | research/migracao/propriedade.md | research |  | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | utf-8 | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | 196257 | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | 196257 | 2a24ba01 | 2026-09-25 |
-| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | research/governanca/papeis/planejador.md | research |  | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | utf-8 | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | 12582 | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | 12582 | 5726a628 | 2026-09-01 |
+| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | research/governanca/papeis/planejador.md | research |  | db74adb4d2c49d1e33b4368289a86be2b00bdd476ccfaee339d46539a2435c63 | utf-8 | db74adb4d2c49d1e33b4368289a86be2b00bdd476ccfaee339d46539a2435c63 | 13483 | db74adb4d2c49d1e33b4368289a86be2b00bdd476ccfaee339d46539a2435c63 | 13483 | 27fb0470 | 2026-10-07 |
 | research.papel.curador.v1 | research/governanca/papeis/curador.md | research/governanca/papeis/curador.md | research |  | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | utf-8 | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | 3751 | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | 3751 | c276fa6d | 2026-08-21 |
-| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | research/governanca/papeis/diretor.md | research |  | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | utf-8 | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | 6155 | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | 6155 | 71e6428e | 2026-08-29 |
+| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | research/governanca/papeis/diretor.md | research |  | 4f75874a7d773190f0d6c3641680e9b3140155e41a6c381f731c975fb3e510bf | utf-8 | 4f75874a7d773190f0d6c3641680e9b3140155e41a6c381f731c975fb3e510bf | 6553 | 4f75874a7d773190f0d6c3641680e9b3140155e41a6c381f731c975fb3e510bf | 6553 | 27fb0470 | 2026-10-07 |
 | research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | research/governanca/papeis/revisor-critico.md | research |  | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | utf-8 | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | 15472 | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | 15472 | 05027059 | 2026-09-03 |
-| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | research/governanca/papeis/revisor-integrador.md | research |  | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | utf-8 | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | 15546 | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | 15546 | 80262c9c | 2026-09-09 |
+| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | research/governanca/papeis/revisor-integrador.md | research |  | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | utf-8 | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | 18029 | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | 18029 | 648c40c3 | 2026-10-04 |
 | research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | research/governanca/protocolos/melhoria-continua.md | research |  | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | utf-8 | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | 3959 | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | 3959 | cc2fa860 | 2026-08-14 |
 | research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | research/governanca/protocolos/pulso-da-pesquisa.md | research |  | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | utf-8 | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | 3806 | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | 3806 | 5d89e31c | 2026-08-15 |
 | research.papel.zelador.v1 | research/governanca/papeis/zelador.md | research/governanca/papeis/zelador.md | research |  | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | utf-8 | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | 10329 | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | 10329 | 80262c9c | 2026-09-09 |
 | research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | research |  | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | utf-8 | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | 3040 | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | 3040 | ee4820d6 | 2026-08-31 |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | research/migracao/equivalencias.md | research |  | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | utf-8 | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | 566 | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | 566 | 14ec5f0d | 2026-08-05 |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | research/governanca/protocolos/historico-de-arquivo.md | research |  | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | utf-8 | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | 3420 | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | 3420 | 7c340c49 | 2026-09-14 |
-| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | research/governanca/protocolos/oportunidades.md | research |  | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | utf-8 | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | 8973 | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | 8973 | 3cbf8bd9 | 2026-09-07 |
+| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | research/governanca/protocolos/oportunidades.md | research |  | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | utf-8 | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | 9705 | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | 9705 | 648c40c3 | 2026-10-04 |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | research/schemas/oportunidade.schema.md | research |  | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | utf-8 | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | 3605 | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | 3605 | 3cbf8bd9 | 2026-09-07 |
 
 ## Contabilidade do teto
@@ -63,27 +67,26 @@ contexto_sha256: b0bbf1f919847db46f6c7b49a19fcb82621e4196dd5c8df61c608c9af8fbff5
 |---|---|
 | tarefa.md | 1958 |
 | papel congelado | 29491 |
-| manifesto de montagem | 12442 |
-| instrucoes | 2601 |
-| fontes congeladas | 521718 |
-| totalBytes comparado ao teto | 568210 |
+| manifesto de montagem | 14809 |
+| instrucoes | 4001 |
+| fontes congeladas | 576326 |
+| totalBytes comparado ao teto | 626585 |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| fontes-legadas/brain/REGISTRY.md | entidade-nucleo retirada: reescopo textual, nenhuma classificacao de claim sera lida ou refeita (C-093 entra e sai como esta) |
-| fontes-legadas/brain/.research/STATE.md | entidade-nucleo retirada: reescopo textual, nenhum estado cientifico sera alterado |
-| fontes-legadas/brain/.research/RETRACTIONS.md | entidade-nucleo retirada: reescopo textual, nenhuma retratacao sera julgada |
-| research/tarefas/T-080/fontes-externas/ | fontes externas (2 PDFs e 2 extratos com historicos) deliberadamente excluidas: o evento 000018 proibe reler fonte externa; o conserto recua redacao, nao amplia leitura |
-| research/revisoes/RC-T-080-a-ausencia-de-omega-e-afirmada-sobre-os-tres-documentos-com-.md | parecer da rodada 1, resolvido; o evento 000018 declara OP-278/achado 1 da rodada 1 enderecados pela rodada 2 |
-| research/oportunidades/OP-278-a-secao-5-de-t-080-afirma-a-ausencia-de-omega-sobre-os-tres-.md | o evento 000018 declara que OP-278 nao pede nova edicao |
-| research/tarefas/T-080/outbox/propostas.md | proposta da rodada 1, fora do escopo textual da rodada 3 |
-| research/tarefas/T-080/eventos/ | ledger da tarefa; o motivo do evento 000018 que define o escopo esta citado verbatim nas Instrucoes |
+| fontes-legadas/brain/REGISTRY.md | entidade-nucleo retirada: conserto de redacao, nenhuma classificacao de claim sera lida ou refeita (C-093 entra e sai como esta) |
+| fontes-legadas/brain/.research/STATE.md | entidade-nucleo retirada: conserto de redacao, nenhum estado cientifico sera alterado |
+| fontes-legadas/brain/.research/RETRACTIONS.md | entidade-nucleo retirada: conserto de redacao, nenhuma retratacao sera julgada |
+| research/tarefas/T-080/fontes-externas/ | 2 PDFs e 2 extratos com historicos deliberadamente excluidos: o evento 000026 poe fonte externa nova fora de escopo e o conserto recua redacao ao que ja foi lido; a profundidade de leitura de cada documento ja esta declarada em resultado.md §5 |
+| research/revisoes/*.log.md e research/oportunidades/*.log.md de RC-T-080 e OP-278/396/397/797 | historicos companheiros: registram o porque das mudancas dos documentos, nao o conteudo que delimita o conserto |
+| research/tarefas/T-080/outbox/propostas.md | propostas da rodada 1 (decididas: 4, 2026-08-20), fora do escopo textual da rodada 4 |
+| research/tarefas/T-080/eventos/ | ledger da tarefa; o motivo do evento 000026 que define o escopo esta citado verbatim nas Instrucoes |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
 
-Total comparado ao teto (`totalBytes`): 568210. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 626585. Limite: 1000000.

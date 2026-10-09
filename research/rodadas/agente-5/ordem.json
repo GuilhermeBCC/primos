@@ -1,40 +1,100 @@
 {
   "ator": "agente-5",
-  "servida_em": "2026-10-09T13:12:50.467Z",
-  "token": "14340597-909b-4569-8e34-e22806b290bf",
+  "servida_em": "2026-10-09T13:24:47.638Z",
+  "token": "33c7df44-b925-4db6-890e-c49c19885ecd",
   "ordem": {
     "tarefa": "T-066",
-    "lab": null,
-    "titulo": "decompor ou reescopar T-066, bloqueada por OP-798 (encerrada) com OP-313 ainda aceita",
-    "papel": "diretor",
-    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "titulo": "verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
     "pasta": "research/tarefas/T-066",
-    "estado_atual": "bloqueada",
+    "estado_atual": "em_conformidade",
     "proximo_estado": null,
-    "oportunidade": "OP-798",
-    "estado_da_oportunidade": "encerrada",
-    "bloqueio_caiu": false,
-    "causas_anteriores_abertas": [],
-    "causas_anteriores_vivas": [
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "agente-5",
+    "oportunidades": [
       {
-        "id": "OP-313",
-        "estado": "aceita"
+        "id": "OP-831",
+        "arquivo": "research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso.md",
+        "titulo": "o ato aceita -> encerrada de T-217 exige so que o artefato resolvedor exista, nao que tenha atravessado o proprio rito: a entrega da rodada 2 de T-066 (bloqueada, sem em_conformidade) serviria para encerrar OP-313; quarta vedacao proposta por RC-T-217 (resolvedor de tarefa concluida, zeladoria fechada ou commit integrado) e norma nivel 2 a decidir",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-843",
+        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
+        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-861",
+        "arquivo": "research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de.md",
+        "titulo": "antes de instalar a copia de T-200, conferir os chamadores de transitionTask que levam a bloqueada ou cancelada sem ator fora da suite",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-830",
+        "arquivo": "research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-.md",
+        "titulo": "5 linhas 'o original declara:' das linhagens CTB (CTB-N-001, CTB-P-001, CTB-ANALISE-CUN, CTB-RELATORIO-C035, CTB-VERIFICACAO-CUN) entraram em 006e821b sem ferramenta rastreada que escreva a string; proveniencia a registrar nas linhagens",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-832",
+        "arquivo": "research/oportunidades/OP-832-bundle-de-t-215-congelou-sem-as-7-fontes-de-t-212-resultado-.md",
+        "titulo": "bundle de T-215 congelou sem as 7 fontes de T-212 (resultado, propostas, modelo.js, contagem.js, grade.js, contagem_saida.txt, grade_pre_registrada.json) porque a montagem nao declarou origem_estado=falhou; montar-contexto.js build devolveu bundle com 7 referencias nao resolvidas e contexto_pronto aceitou, entao T-215 precisa voltar a contexto_pendente e ser remontada",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-844",
+        "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
+        "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-852",
+        "arquivo": "research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont.md",
+        "titulo": "pontos 5 a 7 de OP-581/Z-047 ficaram fora de T-189 (ator_montagem_em_curso sem efeito em pareceresQueTravam, minimo de 30 caracteres do --motivo nao documentado, pontas soltas de FLUXO.md e DESPERTAR.md, linha 13 da tabela sem freio)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-854",
+        "arquivo": "research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum.md",
+        "titulo": "T-179 mantida em bloqueada pelo diretor em 2026-10-06: nenhum papel do fluxo tem autoridade de egresso de rede, reescopo nao a confere e cancelar deixaria OP-694 em_tarefa sem portador (DEC-006 6b, OP-670); o unico desbloqueio e o ato (a) de OP-758, do dono",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-855",
+        "arquivo": "research/oportunidades/OP-855-o-braco-log-md-do-recorte-de-op-752-no-candidato-de-t-191-tr.md",
+        "titulo": "o braco .log.md do recorte de OP-752 no candidato de T-191 traz 2 pares e os 2 sao falsos no acervo de 2026-10-06: OP-752 -> T-050 (titulo copiado na entrada de criacao) e OP-577 -> T-001 (marca retirada pela entrada 8 do mesmo log)",
+        "porque": "cita ferramenta ou artefato desta ordem"
       }
     ],
-    "pareceres_bloqueantes": [],
-    "pareceres_sem_critico_elegivel": [],
-    "atores_que_esgotaram_a_faixa_do_parecer": [],
-    "porque": "OP-798 esta encerrada, mas OP-313 (aceita), causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar",
-    "ator": "agente-5"
-  },
-  "recusadas": [
-    {
-      "id": "RC-T-155-r2",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    "oportunidades_omitidas": {
+      "quantas": 7,
+      "de": 19,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e agente-5 nao pode reivindicar contexto escolhido por outro"
-    }
-  ]
+    "frente": true,
+    "lease_veredito_token": "c229cdd1-dc2b-4176-b75f-91cb9a15c012",
+    "lease_veredito_expira_em": "2026-10-09T14:24:47.632Z"
+  },
+  "recusadas": []
 }

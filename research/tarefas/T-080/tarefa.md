@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-080
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se terminar sem PDF obtido de nenhum dos dois E sem lista explicita dos repositorios consultados com data e termo de busca, que e o mesmo negativo mal fundado que fez nascer `OP-082` e o mesmo criterio pre-registrado de T-059
 criado_em: 2026-08-20T11:57:28.081Z
-atualizado_em: 2026-10-09T00:04:04.173Z
+atualizado_em: 2026-10-09T00:09:06.059Z
 ---
 
 # T-080 — obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastr

@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: openai/math CONTENTS.md (2026-10-06/07), filtrado em 2026-10-09 com grep -i -E sobre 372 familias
 papel_alvo: agente-cientifico
 criado_em: 2026-10-09

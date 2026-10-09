@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: encerrada
 origem: T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24)
 criado_em: 2026-09-24
-atualizado_em: 2026-09-24
+atualizado_em: 2026-10-09
 ---
 
 # OP-770 — busca-literal.js copiado para um bundle resolve --em e --arquivo contra a raiz da copia, nao contra o cwd, e sai com CORPUS_VAZIO sem dizer qual raiz usou

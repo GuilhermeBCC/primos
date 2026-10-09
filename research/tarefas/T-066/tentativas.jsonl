@@ -8,3 +8,4 @@
 {"ator":"sub-agente-2-v","estado":"montando_contexto","recusa":true}
 {"ator":"agente-1","estado":"montando_contexto","recusa":true}
 {"ator":"agente-2","estado":"montando_contexto","recusa":true}
+{"ator":"agente-5","estado":"bloqueada"}

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-08
-atualizado_em: 2026-10-08
+criado_em: 2026-10-09
+atualizado_em: 2026-10-09
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-08
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 872.
+Total: 873.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -73,6 +73,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-872 | `defeito` | aberta | — | piloto DEC-008, 2026-10-08: research/tarefas/T-223/piloto.jsonl linha 4 e relatos de agente-6 e agente-5 depois de T-223 e T-224 | 2026-10-08 | [[research/oportunidades/OP-872-com-a-tarefa-da-frente-terminal-e-a-decisao-de-continuidade-]] |
 | OP-873 | `registro` | aberta | — | PROP-sato-tate-vertical-cliques proposta 5 (agente-5, decisao de continuidade apos T-224), confirmada por agente-7 | 2026-10-08 | [[research/oportunidades/OP-873-tecnica-descartada-de-nivel-de-metodo-para-o-lab-md-c6-por-a]] |
 | OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
+| OP-875 | `defeito` | aberta | — | T-204, RC-T-204 achado 1; reproduzido por agente-6; ferramenta viva d494c481 instalada por agente-7 em 2026-10-09 | 2026-10-09 | [[research/oportunidades/OP-875-busca-literal-js-instalado-por-t-204-a-dica-de-cwd-em-corpus]] |
 
 ## Aceitas
 
@@ -156,7 +157,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-382 | `defeito` | aceita | ok | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
 | OP-389 | `defeito` | aceita | **movida** | T-086 | 2026-08-25 | [[research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica]] |
 | OP-396 | `defeito` | aceita | **movida** | T-080 rodada 2, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e]] |
-| OP-397 | `defeito` | aceita | **movida** | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
 | OP-407 | `registro` | aceita | — | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |
 | OP-408 | `defeito` | aceita | **movida** | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-419 | `defeito` | aceita | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |
@@ -288,7 +288,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-793 | `defeito` | aceita | — | T-203 (faixa 7, agente-4, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-793-faixa-7-do-despertar-nao-reserva-o-parecer-rc-t-203-servido-]] |
 | OP-794 | `defeito` | aceita | — | T-207, proposta 1 do executor (manifesto-montagem.md, bloco PREMISSA), confirmada por agente-1 como revisor-critico em 2026-09-25 | 2026-09-25 | [[research/oportunidades/OP-794-c5-frobenius-verify-js-citado-pela-celula-canonica-de-c-074-]] |
 | OP-795 | `defeito` | aceita | — | Z-088 (zeladoria, agente-2, 2026-09-25); T-209 | 2026-09-25 | [[research/oportunidades/OP-795-tarefa-de-papel-zelador-nao-tem-saida-tipada-na-outbox-zelad]] |
-| OP-797 | `defeito` | aceita | — | T-080 (RC-T-080-r3, agente-3, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e]] |
 | OP-799 | `defeito` | aceita | — | T-076 (RC-T-076-r2, revisao critica da volta de 2026-09-26, agente-3) | 2026-10-01 | [[research/oportunidades/OP-799-log-md-de-sato-tate-vertical-cliques-e-recuperavel-do-git-gi]] |
 | OP-800 | `defeito` | aceita | — | T-210 (agente-2, executor; resultado.md secao 7) | 2026-10-01 | [[research/oportunidades/OP-800-depois-de-t-210-a-referencia-derivada-do-git-para-resultado-]] |
 | OP-802 | `defeito` | aceita | — | rodada de agente-4 em T-119 (2026-10-01): OP-786 veio na ordem do despertar como oportunidade aberta | 2026-10-01 | [[research/oportunidades/OP-802-o-arquivo-de-op-786-tem-dois-front-matters-id-op-786-nas-lin]] |
@@ -303,12 +302,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-823 | `defeito` | aceita | — | T-212 (medicao de agente-3 em copia isolada: rival.js e slope.js no scratchpad da rodada, sobre a reexecucao de contagem.js; a revisao de merito de T-212 ficou com agente-2) | 2026-10-04 | [[research/oportunidades/OP-823-criterio-de-morte-por-tendencia-monotona-com-n-em-2-de-3-k-s]] |
 | OP-825 | `registro` | aceita | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
-| OP-609 | `defeito` | em_tarefa | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
-| OP-771 | `defeito` | em_tarefa | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -331,6 +328,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-581 | `defeito` | sem_desfecho | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-591 | `pesquisa` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
 | OP-602 | `defeito` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
+| OP-609 | `defeito` | sem_desfecho | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-624 | `defeito` | sem_desfecho | — | T-148, rodada de agente-3 em 2026-09-06T13:15:49Z | 2026-09-06 | [[research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente]] |
 | OP-626 | `defeito` | sem_desfecho | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
 | OP-639 | `defeito` | sem_desfecho | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
@@ -342,6 +340,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-721 | `defeito` | sem_desfecho | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |
 | OP-742 | `defeito` | sem_desfecho | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
 | OP-767 | `defeito` | sem_desfecho | — | rodada codex-ator-d de T-188: npm run research:despertar -- --ator sub-codex-ator-d-a --tarefa T-188 --reservar retornou --tarefa e exclusivo do subator alocado por uma ordem de esgotamento; sem transicao | 2026-09-23 | [[research/oportunidades/OP-767-t-188-subator-alocado-por-escalada-foi-recusado-pelo-despert]] |
+| OP-771 | `defeito` | sem_desfecho | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 | OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
 | OP-819 | `defeito` | sem_desfecho | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
 
@@ -720,6 +719,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-393 | `defeito` | encerrada | — | T-048 (RES-T-048 4.4 M2), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-393-labs-js-encerrar-nao-e-guardado-por-estado-lab-ja-encerrado-]] |
 | OP-394 | `defeito` | encerrada | — | T-048 (RES-T-048 1), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-394-montar-contexto-congela-ferramenta-sem-fechar-transitivament]] |
 | OP-395 | `defeito` | encerrada | — | T-048 (RES-T-048 4.4 M4), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-395-labs-js-187-grava-origem-literal-labs-js-atualizar-em-todos-]] |
+| OP-397 | `defeito` | encerrada | **movida** | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
 | OP-398 | `defeito` | encerrada | — | T-085 rodada 2, despertar de agente-2 em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-398-a-exclusao-executor-x-critico-le-so-o-executor-mais-recente-]] |
 | OP-399 | `defeito` | encerrada | **movida** | T-085 rodada 2, proposta 6 confirmada por agente-3 | 2026-08-25 | [[research/oportunidades/OP-399-res-t-085-5-1-declara-tres-ordens-de-magnitude-entre-os-dois]] |
 | OP-400 | `defeito` | encerrada | **movida** | T-085 rodada 2, resolucao de RC-T-085 por agente-3 | 2026-08-25 | [[research/oportunidades/OP-400-achados-2-maior-e-3-menor-de-rc-t-085-seguem-de-pe-no-texto-]] |
@@ -909,6 +909,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-772 | `defeito` | encerrada | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
 | OP-773 | `defeito` | encerrada | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |
 | OP-792 | `defeito` | encerrada | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |
+| OP-797 | `defeito` | encerrada | — | T-080 (RC-T-080-r3, agente-3, 2026-09-25) | 2026-09-25 | [[research/oportunidades/OP-797-t-080-rodada-3-autoria-da-ponte-omega-omega-segue-negada-a-e]] |
 | OP-798 | `defeito` | encerrada | — | T-066 (rodada 3, agente-4, transicao para resultado_entregue) | 2026-09-25 | [[research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad]] |
 | OP-803 | `defeito` | encerrada | — | T-119 (proposta 4 de outbox/propostas.md, executor agente-4, confirmada por agente-2 em 2026-10-01) | 2026-10-01 | [[research/oportunidades/OP-803-rc-t-119-esta-resolvida-e-os-achados-2-maior-e-3-menor-dela-]] |
 | OP-804 | `defeito` | encerrada | — | T-092 outbox/propostas.md proposta 7 (executor agente-2, segunda volta), confirmada por agente-1 como revisor-critico em 2026-10-02 | 2026-10-02 | [[research/oportunidades/OP-804-portao-precedencia-js-casa-o-termo-por-includes-sobre-o-text]] |

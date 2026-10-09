@@ -12,7 +12,7 @@ atualizado_em: 2026-10-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 878.
+Total: 879.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -79,6 +79,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-878 | `registro` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-878-anotar-nos-textos-do-obj-6-que-a-faixa-sigma-7-8-e-declarada]] |
 | OP-879 | `pesquisa` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-879-corolario-1-2-de-openai-math-003-n-p-c-log-p-a-contra-o-que-]] |
 | OP-880 | `defeito` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-880-portao-precedencia-js-normaliza-sigma-1-2-para-sigma-1-2-e-c]] |
+| OP-881 | `defeito` | aberta | — | T-225 (conformidade, integrador-T225-s1) | 2026-10-09 | [[research/oportunidades/OP-881-fontes-t225-na-raiz-50-arquivos-de-fonte-externa-sem-cabecal]] |
 
 ## Aceitas
 

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-226
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
-criterio_de_morte: a tarefa falha se nenhuma das tres fontes, lida no corpo, publicar j(P_25) ou h(25); se publicar e j(P_25) - 1 = 257, a hipotese aberta do lab perde precedencia; se j(P_25) - 1 != 257, o K_crit(97) >= 257 do CP-SAT fica em conflito com a literatura e vira defeito
+criterio_de_morte: a tarefa falha se nenhuma das tres fontes, lida no corpo, publicar j(P_25) ou h(25); se publicar e j(P_25) - 1 = 257, a hipotese aberta do lab perde precedencia; se j(P_25) - 1 < 257, o K_crit(97) >= 257 do CP-SAT fica em conflito com a literatura e vira defeito; se j(P_25) - 1 > 257, a cota do CP-SAT fica compativel e nao fechada (registrar o valor)
 criado_em: 2026-10-09T13:57:34.334Z
-atualizado_em: 2026-10-09T13:57:34.334Z
+atualizado_em: 2026-10-09T22:49:11.485Z
 ---
 
 # T-226 — Conferir K_crit(97) e a serie K_crit(B) contra j(P_k) publicado (Hajdu-Saradha, Ziller, Costello-Watts)

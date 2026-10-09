@@ -787,8 +787,8 @@ escopo é **reentregar sem recontar**. Bundle desta rodada:
   `dd5b42a8b3c11d4842cd19227d9dd1c602a3a85a6684aaf2b93858f5a85a8d3f`; `grep -c $'\r' $F` →
   `0`, então o digest vale em LF e em bytes brutos.
 - Prefixo da rodada 2: `git show 75ad5a9b:research/tarefas/T-066/outbox/resultado.md`
-  tem `sha256` `28684b85...6e8b`... conferido por extenso como
-  `28684b853d0ce4316df5eefc2eae5a8cc5aae43dc9da63f3db6fdf9d24e87c42` e 40883 bytes
+  tem `sha256` `28684b853d0ce4316df5eefc2eae5a8cc5aae43dc9da63f3db6fdf9d24e87c42`
+  (`sha256sum`) e 40883 bytes
   (`wc -c`); `head -c 40883 outbox/resultado.md | cmp -` contra ele → `PREFIXO_R2_IDENTICO`.
   As §0–§12 continuam os bytes da rodada 2.
 

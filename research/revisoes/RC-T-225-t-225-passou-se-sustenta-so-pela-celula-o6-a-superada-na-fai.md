@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-225
 ator: critico-T225-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-225
 criado_em: 2026-10-09T10:55:54-03:00
-atualizado_em: 2026-10-09T10:55:54-03:00
+atualizado_em: 2026-10-09T11:07:00-03:00
 ---
 
 # RC-T-225 — T-225 passou se sustenta so pela celula O6-a superada na faixa sigma maior que 7/8; as 3 contradicoes do Obj 1 nao contam (frentes C e G fora dos objetivos)

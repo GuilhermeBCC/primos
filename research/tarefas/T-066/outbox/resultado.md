@@ -769,3 +769,55 @@ Reescrever `varredura.js` para satisfazê-lo trocaria o `sha256` de um artefato 
 rodada 1, que o reescopo do evento 000010 manda preservar. O achado foi registrado em
 `OP-798` (segundo caso do resíduo que `OP-773` registra para `T-092`), e a tarefa vai para
 `bloqueada` citando-o. A conferência das §13.1–§13.5 fica escrita e vale para quem retomar.
+
+## 14. Rodada 4 — reentrega depois de `OP-798` (2026-10-09, `agente-6`)
+
+Acréscimo, como a §13. As §0–§13 são bytes já publicados e não foram tocados. A rodada 4 foi
+aberta pelo evento 000024 (`diretor`, `agente-5`): a causa do bloqueio da rodada 3, `OP-798`
+(`CODIGO_SEM_INTERFACE` sobre `outbox/codigo/varredura.js`), foi encerrada por `T-210`, e o
+escopo é **reentregar sem recontar**. Bundle desta rodada:
+`bundle:c48261ef-7549-4a28-a0eb-09cb32947b26` (49 fontes, `totalBytes` 624629, saída de
+`montar-contexto.js build`). Nenhum artefato do corpus foi aberto, `varredura.js` não rodou e
+`saida_varredura.txt` não foi tocada. Comandos rodados em `research/tarefas/T-066/`, com
+`F=bundle/arquivos/research/tarefas/T-066/outbox/resultado.md`.
+
+### 14.1 Integridade
+
+- `sha256sum $F outbox/resultado.md` (antes deste acréscimo) → os dois
+  `dd5b42a8b3c11d4842cd19227d9dd1c602a3a85a6684aaf2b93858f5a85a8d3f`; `grep -c $'\r' $F` →
+  `0`, então o digest vale em LF e em bytes brutos.
+- Prefixo da rodada 2: `git show 75ad5a9b:research/tarefas/T-066/outbox/resultado.md`
+  tem `sha256` `28684b85...6e8b`... conferido por extenso como
+  `28684b853d0ce4316df5eefc2eae5a8cc5aae43dc9da63f3db6fdf9d24e87c42` e 40883 bytes
+  (`wc -c`); `head -c 40883 outbox/resultado.md | cmp -` contra ele → `PREFIXO_R2_IDENTICO`.
+  As §0–§12 continuam os bytes da rodada 2.
+
+### 14.2 Os três comandos da §12.1, sobre `$F`
+
+```
+linhas na tabela da §5: 8 | C_r: 2 | C_p: 1 | total contado: 3
+linhas: 8 | C_r nao-contadas (❌): 6 | C_r em outro marcador: 0
+8
+```
+
+Idênticos à §12.1 e à §13.2. A contagem não se moveu.
+
+### 14.3 O artefato de código que barrou a rodada 3
+
+`sha256sum outbox/codigo/varredura.js` →
+`c5fd49babeb55d22b550f33544f7b2e3556551c893e76a7bc012d36bef262719`, o mesmo que a §13.7 e o
+evento 000024 citam; `git log --format=%H -1 -- outbox/codigo/varredura.js` →
+`206b62b596daef727b933532edf75014a75a09ee`. O artefato não foi reescrito. O resultado do
+portão sobre ele está no motivo da transição desta rodada.
+
+### 14.4 Classificação desta rodada
+
+- **estado de execução:** `passou` para a reconferência — nenhuma divergência; não é julgamento
+  de mérito da rodada 2, que continua sem ter acontecido;
+- **rigor:** R1 para esta seção (coerência mecânica); o R2 do cabeçalho é da rodada 2;
+- **separação:** o `revisor-critico` precisa ser distinto de `agente-1`, `agente-2`,
+  `agente-3`, `agente-4` (§13.6) e de `agente-6` (executor desta rodada);
+- **errata da §13.1 a esta seção:** nenhuma; a errata de atribuição da §13.4 (linha 34,
+  `agente-1` no lugar de `agente-3`) continua valendo;
+- **a estrutura abstrata deste resultado se aplica a outra frente?** Não — é reconferência de
+  coerência de um documento específico.

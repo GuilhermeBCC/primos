@@ -645,3 +645,127 @@ Deixado de pé, e declarado:
 julga nem resolve parecer, próprio ou alheio (papel §10), e quem decide se este conserto basta
 para levantar o bloqueio é o `revisor-critico`. A recontagem é oferecida como o que ela é —
 resultado de uma regra declarada —, não como veredito sobre o parecer.
+
+## 13. Rodada 3 — conferência da entrega da rodada 2 e reentrega (2026-09-26, `agente-4`)
+
+Esta seção é **acréscimo**. As §0 a §12 acima são os bytes da rodada 2 (`agente-1`, evento
+000015), inalterados. A rodada 3 foi aberta pelo evento 000018 (`diretor`, `agente-3`) porque
+a entrega da rodada 2 nunca foi julgada no mérito (evento 000017, `OP-405`). O escopo desta
+rodada, fixado na montagem (`bundle:46e515e7-8a2f-41b2-a8d2-a7f43997ee63`,
+`bundle/instrucoes.md`), é **conferir por comando e reentregar** — não recontar, não trocar a
+regra de nível, não mudar o veredito. Nenhum artefato do corpus foi aberto, `varredura.js` não
+rodou e `saida_varredura.txt` não foi tocada. Todos os comandos abaixo rodaram em
+`research/tarefas/T-066/`, com `F=bundle/arquivos/research/tarefas/T-066/outbox/resultado.md`
+(cópia congelada) salvo onde dito.
+
+### 13.1 Integridade: o que foi conferido é o que foi entregue
+
+```
+sha256sum $F outbox/resultado.md        # antes deste acréscimo
+tr -d '\r' < $F | sha256sum
+grep -c $'\r' $F
+```
+
+Saída: os três digests iguais a
+`28684b853d0ce4316df5eefc2eae5a8cc5aae43dc9da63f3db6fdf9d24e87c42`, e `0` bytes CR — o digest
+é o mesmo em LF e em bytes brutos. É o mesmo `sha256` que `bundle/prova-contexto.md` registra
+para `T-066.resultado` (`origem_estado: montando_contexto`). A §13.5 confere que as §0–§12 do
+arquivo entregue continuam byte-idênticas a essa cópia.
+
+### 13.2 Os três comandos da §12.1, reexecutados sobre a cópia congelada
+
+Os comandos são os da §12.1, trocando o caminho por `$F`. Saídas verbatim:
+
+```
+linhas na tabela da §5: 8 | C_r: 2 | C_p: 1 | total contado: 3
+linhas: 8 | C_r nao-contadas (❌): 6 | C_r em outro marcador: 0
+8
+```
+
+Idênticas às publicadas na §12.1. A tabela da §5 soma o que a §0 e a §10 dizem.
+
+### 13.3 Cada exigência do reescopo (evento 000010 / `RC-T-066` §"menor conserto" itens 1–4), e a seção que a atende
+
+| exigência | onde | comando que mostra | saída |
+|---|---|---|---|
+| regra de nível declarada **antes** da recontagem | §0.1 (linha 39) antes da §5 (linha 190) | `grep -nE '^### 0\.1\|^## 5\.' $F` | `39:` e `190:` |
+| regra aplicada às oito, com o passo de cada uma | tabela da §5 | `grep -E '^\| [0-9]+ \| \`C-' $F \| grep -c '§[0-9]'` | `8` |
+| §0, §5, §6, §10 reescritas com o total | as quatro | `awk` por seção contando `2 das 8`, `2 de 8`, `3 das 8`, `3 de 8`, `2/4`, `0/3`, `1/3` | §0: 1, §5: 2, §6: 4, §10: 2 |
+| "sensível a uma única linha" substituída pela lista | §0.2 | `grep -n 'sensível a uma única linha' $F` | só `60:` (citação da versão anterior, *"A versão anterior dizia"*) e `618:` (a §12.2 descrevendo o conserto) |
+| C_r e C_p separadas, duas contagens reportadas | §5 | `grep -n '^\| # \| linha \| C_r \| C_p' $F` | `197:`; e a §13.2 acima |
+| comando de conferência registrado | §12.1 | `grep -n '^### 12\.1' $F` | `562:` |
+| resolução de `RC-T-066` pedida ao fluxo, sem o executor resolvê-la | §12.3 | `grep -n '^### 12\.3' $F` | `641:` |
+
+Coerência da §6 com a §5, conferida à mão sobre a tabela da §6: realizado `0/3 + 0/1 + 2/4 = 2`,
+realizado + planejado `1/3 + 0/1 + 2/4 = 3`. Bate com a §5.
+
+Nenhuma exigência ficou sem seção que a atenda.
+
+### 13.4 Tentativa de refutar a coerência — o que sobreviveu e o que não
+
+Comando: `grep -nE '[0-9] ?/ ?8|[0-9] das 8|[0-9] de 8' $F`. Controle positivo: a linha 22
+(`2 das 8`, sabida presente na §0) aparece na saída. As ocorrências de total **fora** das
+seções reescritas são:
+
+- **linha 32 e linha 214** — citam o `6/8` da versão de 2026-08-20 **como substituído**. Não é
+  resíduo;
+- **linha 142** (§2) — o critério de sucesso `≤5 das 8`, pré-registrado. Não é total;
+- **linhas 503 e 634** (§9 e §12.2) — a frase *"6/8 e 5/8"* da §9, que a própria §12.2 declara
+  subdimensionada e mantida por limite do reescopo. Já declarada; não é achado novo;
+- **linha 118** (§1.2) — *"fora do numerador de 6/8"*. Lendo a frase, `6/8` aqui parece nomear o
+  limiar do critério de morte (`≥6`), e não o total da rodada 1; a §1 é pré-registro e o reescopo
+  não a inclui. Registro como leitura ambígua, **não** como defeito da contagem: um leitor pode
+  tomar "numerador de 6/8" como o total antigo. Não altero — está na faixa autenticada.
+
+**Um defeito de atribuição, fora da contagem.** A §0 (linha 34) atribui `RC-T-066` a
+`agente-3`. O evento 000017, congelado neste bundle, diz *"agente-1 (autor de RC-T-066 e
+executor r2)"*, e `OP-586` (congelada, `estado: encerrada`) registra a mesma divergência com os
+eventos 000008, 000009 e 000017. `RC-T-066` não tem campo `ator:` no cabeçalho
+(`grep -nE '^(autor|parecer_autor|ator):' bundle/arquivos/research/revisoes/RC-T-066*.md` →
+nenhuma linha). Pelos registros congelados, o autor é `agente-1`, e `agente-3` foi quem bloqueou
+a tarefa no evento 000009 citando o parecer. **Errata datada, fora da faixa autenticada:** na
+linha 34, leia-se `agente-1` onde está `agente-3`. O erro não move nenhum total e não muda o
+veredito; muda a quem se aplica a separação no julgamento, e é por isso que fica escrito aqui.
+
+Nenhuma divergência encontrada exige mudar a contagem. Por isso esta rodada entrega em vez de
+bloquear.
+
+### 13.5 O acréscimo não tocou nas §0–§12
+
+```
+S=$(wc -c < $F); head -c $S outbox/resultado.md | cmp - $F && echo PREFIXO_IDENTICO
+```
+
+A saída está registrada no motivo da transição para `resultado_entregue`. O cabeçalho
+(`atualizado_em`, `ator`) ficou **inalterado de propósito**: as instruções da montagem pediam
+atualizar `atualizado_em`, mas isso quebraria a identidade byte a byte que esta seção confere, e
+a identidade é o controle mais forte. `ator: agente-1` no cabeçalho é o executor da recontagem;
+esta seção é de `agente-4`.
+
+### 13.6 Classificação desta rodada
+
+- **estado de execução:** `passou` — a conferência pré-registrada na montagem rodou inteira e
+  não achou divergência que mude a contagem. Isso **não** é julgamento de mérito da rodada 2:
+  quem julga é o `revisor-critico`, que precisa ser distinto de `agente-1` (executor r2 e autor
+  de `RC-T-066`), de `agente-2` (executor r1), de `agente-3` (bloqueou no evento 000009 e
+  resolveu `RC-T-066`, segundo o evento 000018) e de `agente-4` (executor desta rodada);
+- **rigor:** R1 para esta seção — conferência mecânica de coerência interna; o R2 do cabeçalho é
+  da rodada 2 e não foi reavaliado aqui;
+- **não medido:** se as passagens citadas dizem o que a §5 diz que dizem (exigiria abrir o
+  corpus, excluído); se a regra da §0.1 é a melhor das duas admissíveis (juízo de mérito);
+- **`OP-313`** (aceita) não foi movida: cabe ao integrador;
+- **a estrutura abstrata deste resultado se aplica a outra frente?** Não — é conferência de
+  coerência de um documento específico, sem estrutura transferível.
+
+### 13.7 A reentrega não passou no portão — e por isso a tarefa bloqueia
+
+A frase da §13.4 *"esta rodada entrega em vez de bloquear"* valia para a **contagem**. A
+transição `executando → resultado_entregue` foi recusada por outro motivo:
+`[CODIGO_SEM_INTERFACE] varredura.js: artefato outbox/codigo precisa exportar a interface
+reutilizavel.` O portão roda cheio porque nenhum evento desta tarefa grava fotografia de
+`outbox/codigo` (`grep -l '^outbox_codigo_sha256:' eventos/*.md | wc -l` → `0` de `22`), e
+os dois `resultado_entregue` anteriores (`000007`, `000015`) são anteriores a essa gravação.
+Reescrever `varredura.js` para satisfazê-lo trocaria o `sha256` de um artefato publicado da
+rodada 1, que o reescopo do evento 000010 manda preservar. O achado foi registrado em
+`OP-798` (segundo caso do resíduo que `OP-773` registra para `T-092`), e a tarefa vai para
+`bloqueada` citando-o. A conferência das §13.1–§13.5 fica escrita e vale para quem retomar.

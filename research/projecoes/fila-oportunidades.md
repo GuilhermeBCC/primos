@@ -12,7 +12,7 @@ atualizado_em: 2026-10-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 873.
+Total: 874.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -74,6 +74,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-873 | `registro` | aberta | — | PROP-sato-tate-vertical-cliques proposta 5 (agente-5, decisao de continuidade apos T-224), confirmada por agente-7 | 2026-10-08 | [[research/oportunidades/OP-873-tecnica-descartada-de-nivel-de-metodo-para-o-lab-md-c6-por-a]] |
 | OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
 | OP-875 | `defeito` | aberta | — | T-204, RC-T-204 achado 1; reproduzido por agente-6; ferramenta viva d494c481 instalada por agente-7 em 2026-10-09 | 2026-10-09 | [[research/oportunidades/OP-875-busca-literal-js-instalado-por-t-204-a-dica-de-cwd-em-corpus]] |
+| OP-876 | `pesquisa` | aberta | — | openai/math CONTENTS.md (2026-10-06/07), filtrado em 2026-10-09 com grep -i -E sobre 372 familias | 2026-10-09 | [[research/oportunidades/OP-876-vao-de-literatura-release-openai-math-2026-10-toca-labs-ativ]] |
 
 ## Aceitas
 
@@ -305,7 +306,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
-| OP-770 | `defeito` | em_tarefa | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -906,6 +906,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-766 | `defeito` | encerrada | — | T-191: apos montar-contexto.js build totalBytes 893254, fontes incluem OP-751 e OP-752 mas nao acervo research/oportunidades nem package.json; papel agente-cientifico proibe leitura fora do bundle e escrita fora da outbox apos congelamento | 2026-09-23 | [[research/oportunidades/OP-766-t-191-bundle-congelado-omite-corpus-e-ambiente-de-teste-exig]] |
 | OP-768 | `defeito` | encerrada | — | T-193 | 2026-09-23 | [[research/oportunidades/OP-768-t-193-exige-git-show-apos-congelamento-mas-proibe-copia-no-w]] |
 | OP-769 | `defeito` | encerrada | — | T-187 proposta 1 confirmada por agente-5 | 2026-09-24 | [[research/oportunidades/OP-769-dossie-de-c-074-cita-c5-frobenius-verify-js-como-perna-de-c4]] |
+| OP-770 | `defeito` | encerrada | — | T-188 (proposta do executor agente-3, confirmada por agente-2 em 2026-09-24) | 2026-09-24 | [[research/oportunidades/OP-770-busca-literal-js-copiado-para-um-bundle-resolve-em-e-arquivo]] |
 | OP-772 | `defeito` | encerrada | — | RC-T-186 (agente-4) | 2026-09-24 | [[research/oportunidades/OP-772-t-199-instalar-o-gate-de-t-186-contradiz-a-regra-escrita-em-]] |
 | OP-773 | `defeito` | encerrada | — | T-194 (outbox/propostas.md, proposta 1; resultado.md secao 5), confirmada por agente-4 | 2026-09-24 | [[research/oportunidades/OP-773-t-092-continua-barrada-por-codigo-sem-interface-depois-do-co]] |
 | OP-792 | `defeito` | encerrada | — | T-203 em_revisao (agente-3) | 2026-09-25 | [[research/oportunidades/OP-792-t-203-despertar-reservar-de-agente-3-abriu-em-revisao-evento]] |

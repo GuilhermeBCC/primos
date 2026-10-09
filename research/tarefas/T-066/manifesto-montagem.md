@@ -3,7 +3,7 @@ id: montagem:T-066:cf965b69-5b84-4b06-bf46-c6ee1ce3569f
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-09-25
-atualizado_em: 2026-09-25
+atualizado_em: 2026-10-09
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-066
@@ -40,28 +40,28 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |  |
 | research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | c380b052e2785bee61685512b1e33c6a30d60532f33c81b9d20b04ec4bab0e45 | perfil normativo e papel |  |
 | research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58 | perfil normativo e papel |  |
-| research.ferramentas.busca-literal | research/ferramentas/busca-literal.js | 31ed901cd96c32a21cb92f489dfd16d9630b558d8f106f21696f9458adeef876 | perfil normativo e papel |  |
+| research.ferramentas.busca-literal | research/ferramentas/busca-literal.js | d494c4811ea192bea48b2b3464f0db4f02c0b1347388da6881c28cea86cb1ca1 | perfil normativo e papel |  |
 | research.ferramenta.extrair-declaracao-js | research/ferramentas/extrair-declaracao-js.js | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | perfil normativo e papel |  |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | f19be1a434f4bf73d34425a8f345bb429136c6e26601085ebae932a6c5b0a6a2 | Wikilink normativo de research/MANIFESTO.md |  |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | 99226f19366b2bb6124b07d6aea5325a10b8dd6928ed41d08dddd48789b46335 | Wikilink normativo de research/MANIFESTO.md |  |
 | research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 3c51b382ffb5fbdbce2559028de845971b2eb274181decf066c92c0175485676 | Wikilink normativo de research/taxonomia/aliases-legado.md |  |
 | research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |  |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |  |
 | research.papel.montador-contexto.v1 | research/governanca/papeis/aposentados/montador-contexto.md | db6bd782fd478eff2fe55a2062dfe9bb6c2c2f21bdfe51eaa40afe64c84a7875 | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
 | research.migracao.propriedade.v1 | research/migracao/propriedade.md | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
-| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | 189578670f0e19216dd0b7d56378123d5b61a98ee9fb157caec1dc43f63060cc | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | db74adb4d2c49d1e33b4368289a86be2b00bdd476ccfaee339d46539a2435c63 | Wikilink normativo de research/governanca/PAPEIS.md |  |
 | research.papel.curador.v1 | research/governanca/papeis/curador.md | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | Wikilink normativo de research/governanca/PAPEIS.md |  |
-| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | cd2927f3022bee9123543b79d53080a8186b017242e4ebd87836cdb5395dd857 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 4f75874a7d773190f0d6c3641680e9b3140155e41a6c381f731c975fb3e510bf | Wikilink normativo de research/governanca/PAPEIS.md |  |
 | research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | d8c4d5ab825478315f2c1feba9b6a46f5c66c0e2652bade1c200c5b31548de69 | Wikilink normativo de research/governanca/PAPEIS.md |  |
-| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | 5d9c215a03ffd5fb18944d9743c24905dcd76799ada11ccef698906bd5cf9da1 | Wikilink normativo de research/governanca/PAPEIS.md |  |
+| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | 10e3a28e0dbe2062632443d8c255f3f7f9e1240095b07f488b3f0276a6009dbb | Wikilink normativo de research/governanca/PAPEIS.md |  |
 | research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | Wikilink normativo de research/governanca/PAPEIS.md |  |
 | research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | Wikilink normativo de research/governanca/PAPEIS.md |  |
 | research.papel.zelador.v1 | research/governanca/papeis/zelador.md | c000dc683daf0a028426462ab088a8856a6d1afae2171d46ee518f49f34be592 | Wikilink normativo de research/governanca/PAPEIS.md |  |
 | research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | cfa35552cf89b04158d670a0fbb3f70cc14e8de4ba589c0956889e6040e831e5 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
-| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 90b8b161c1b53345d47e09c45d79c740bb27d1109b608f82081c40a4c3f8e203 | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
+| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
-| T-066.resultado | research/tarefas/T-066/outbox/resultado.md | 28684b853d0ce4316df5eefc2eae5a8cc5aae43dc9da63f3db6fdf9d24e87c42 | entrega da rodada 2 (agente-1, evento 000015) que esta rodada confere e leva a em_revisao | montando_contexto |
+| T-066.resultado | research/tarefas/T-066/outbox/resultado.md | dd5b42a8b3c11d4842cd19227d9dd1c602a3a85a6684aaf2b93858f5a85a8d3f | entrega das rodadas 2/3 (agente-1 evento 000015; secao 13 de agente-4, evento 000023) que a rodada 4 reentrega sem recontar | montando_contexto |
 | PROP-T-066 | research/tarefas/T-066/outbox/propostas.md | 67217625f11cf2d52b59a0e35cd427a40764f0317675f6e6e5f4ed44a34fa034 | propostas da rodada 1, ja decididas no evento 000008; congeladas para a outbox nao parecer vazia de historico | montando_contexto |
 | RC-T-066 | research/revisoes/RC-T-066-o-6-8-nao-sobrevive-as-proprias-exclusoes-da-entrega-c-040-e.md | acae79173e007405e591db21f3a766410f4c5d8d3309b639f6bccbccfefe9ba1 | parecer (resolvido) cujos achados 1,2,3,5 a rodada 2 declara consertar |  |
 | OP-313 | research/oportunidades/OP-313-o-6-8-de-t-066-nao-sobrevive-as-exclusoes-a-e-c-da-propria-e.md | 1f868b218aeb5158b8f040229772d0e3f3373c3f5150e9055ea6c01fcf1b6aa3 | defeito de origem e criterio de aceitacao do conserto |  |
@@ -71,6 +71,10 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | 04325360-6b1e-414e-a7ce-d3a0f55cf9b6 | research/tarefas/T-066/eventos/000015-tarefa-transicao.md | 91ef1d5d9d8b1a5ad77bbc00951980abe90769ff69869f4e2a2bc50ec53e2b4e | entrega da rodada 2 |  |
 | 99a8b995-eacb-457e-84fe-a3684fdb91d0 | research/tarefas/T-066/eventos/000017-tarefa-transicao.md | 0fc58b23877ab3d2336a2d7ed0951690b194c85e2fec207148f54cb49932a016 | bloqueio sem julgamento de merito (OP-405) |  |
 | 0af42837-62e8-487f-bf60-355d3aa3118a | research/tarefas/T-066/eventos/000018-tarefa-transicao.md | 2dd865cbce4eb5cdffc89b2ef6eb9c1ec09f452ceaea200f36eef3425a75b2b7 | reabertura do diretor que define esta rodada |  |
+| ac1c8fe5-c28c-46b6-95f6-a95349cd53a8 | research/tarefas/T-066/eventos/000023-tarefa-transicao.md | 4b3cadf39ab30f3fe38736eb62dd1d3fa48906c0f66cdc94e36227c9cf1e0420 | bloqueio da rodada 3 por CODIGO_SEM_INTERFACE (OP-798) |  |
+| dcef03e5-19a2-473a-8934-816a92a1c6fa | research/tarefas/T-066/eventos/000024-tarefa-transicao.md | 14b1d1545bd1021426aa71f3563c95d91a233abbfe3cea387f17fff6389e5927 | reabertura do diretor que define a rodada 4 |  |
+| OP-798 | research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad.md | 966b76c5c5c8d4fef38e1fc987095e216f5d67d7a5d5bbbaa929c36417b9c3b7 | causa do bloqueio da rodada 3, encerrada por T-210 |  |
+| OP-831 | research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso.md | d439f82e6e6c0aeb51b7e0d332a9a13b5a1cd01ba7a604fd6ea597e313b3ab5f | oportunidade roteada pela ordem que nomeia T-066 (encerramento de OP-313) |  |
 
 ## Exclusoes
 
@@ -82,9 +86,9 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research/tarefas/T-066/outbox/codigo/varredura.js | reexecucao proibida pelo reescopo do evento 000010; os comandos da secao 12.1 leem so resultado.md |
 | research/tarefas/T-066/outbox/tabelas/saida_varredura.txt | saida mecanica preservada, nao reaberta nem editada |
 | corpus original de T-066 (93 artefatos hasheados na secao 3 do resultado) | deliberadamente excluido, como na montagem de 2026-08-25 |
-| research/tarefas/T-066/eventos/ (demais eventos 000001-000009, 000011-000014, 000016, 000019) | transicoes de rotina/reserva; o conteudo decisivo delas esta citado nos quatro eventos congelados e no resultado |
+| research/tarefas/T-066/eventos/ (demais eventos 000001-000009, 000011-000014, 000016, 000019-000022, 000025) | transicoes de rotina/reserva; o conteudo decisivo delas esta citado nos quatro eventos congelados e no resultado |
 | research/tarefas/T-066/manifesto-montagem.md de 2026-08-25 (id montagem:T-066:aa4a1f6d-...) | substituido por este plano; preservado no historico do git |
-| research/oportunidades/OP-786..OP-791, OP-784, OP-785, OP-789, OP-795 | oportunidades roteadas pela ordem de despertar por papel_alvo ou citacao de ferramenta; tratam de lease/subator/montagem/outras tarefas, lendo os titulos, nenhuma toca o objeto de T-066 (as oito linhas do passivo de T-055) |
+| research/oportunidades/OP-786..OP-791, OP-784, OP-785, OP-789, OP-795; e na rodada 4 OP-829, OP-833, OP-834, OP-837, OP-839, OP-845, OP-846, OP-853, OP-855, OP-856 e as 18 omitidas pela ordem | oportunidades roteadas pela ordem de despertar por papel_alvo ou citacao de ferramenta; tratam de lease/subator/montagem/outras tarefas, lendo os titulos, nenhuma toca o objeto de T-066 (as oito linhas do passivo de T-055) |
 
 ## Referencias nao resolvidas
 

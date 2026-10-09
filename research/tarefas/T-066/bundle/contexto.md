@@ -1,10 +1,10 @@
 ---
-id: bundle:46e515e7-8a2f-41b2-a8d2-a7f43997ee63:contexto
+id: bundle:c48261ef-7549-4a28-a0eb-09cb32947b26:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:46e515e7-8a2f-41b2-a8d2-a7f43997ee63
+bundle_id: bundle:c48261ef-7549-4a28-a0eb-09cb32947b26
 ---
 
 # Contexto — T-066
@@ -1760,7 +1760,7 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-05
-// atualizado_em: 2026-09-05
+// atualizado_em: 2026-10-08
 "use strict";
 
 // Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
@@ -1831,6 +1831,19 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
 //   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
 //      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
 //      `--motor node`). A resolucao agora e memoizada por processo.
+//
+// ## O que T-204 consertou (OP-770)
+//
+//   f. `--em` e `--arquivo` sao resolvidos contra `projectRoot`, cujo default e
+//      `PROJECT_ROOT = path.resolve(__dirname, "..", "..")` — a raiz da COPIA, nao o cwd.
+//      Numa copia congelada em `bundle/arquivos/research/ferramentas/`, isso e
+//      `bundle/arquivos/`, e o comando rodado da raiz do repositorio saia com
+//      `CORPUS_VAZIO` listando so os caminhos pedidos, sem dizer contra que raiz foram
+//      resolvidos. A resolucao NAO mudou (resolver contra o cwd mudaria o significado de
+//      todo caminho relativo ja gravado em chamadas e testes); a mensagem agora nomeia a raiz
+//      absoluta, o erro carrega `raiz`, e, quando algum caminho pedido existe relativo ao cwd
+//      e nao a raiz, a mensagem diz isso. A recusa continua: corpus vazio segue saindo com
+//      `CORPUS_VAZIO` e exit 2, nunca com zero.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -2260,7 +2273,17 @@ function buscar({
     ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
   ];
   const corpus = [...new Set(alvos)].sort();
-  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+  if (!corpus.length) {
+    // OP-770: nomeia a raiz contra a qual `--em`/`--arquivo` foram resolvidos. A raiz e a da
+    // copia (`__dirname/../..`) e nao o cwd; numa copia de bundle isso surpreende.
+    const raiz = path.resolve(projectRoot), pedidos = [...raizes, ...arquivos];
+    const cwd = process.cwd();
+    const noCwd = cwd === raiz ? [] : pedidos.filter((p) => { try { return !path.isAbsolute(p) && fs.existsSync(path.resolve(cwd, p)); } catch { return false; } });
+    const dica = noCwd.length
+      ? `; ${JSON.stringify(noCwd)} existe(m) relativo ao cwd ${JSON.stringify(cwd)}, mas a resolucao e contra a raiz acima, nao contra o cwd: passe o caminho relativo a ela`
+      : "";
+    throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify(pedidos)} resolvidos contra a raiz ${JSON.stringify(raiz)}${dica}`, { raiz, pedidos, existem_no_cwd: noCwd });
+  }
 
   const motor = resolverMotor(motorPedido);
   const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
@@ -2483,7 +2506,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papeis da Nova Arquitetura
@@ -2666,6 +2689,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - confere que conclusoes nao excedem evidencia;
 - aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
+- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
 - aciona/propoe reconstrucao das projecoes.
 
 ### Nunca faz
@@ -4175,6 +4199,21 @@ rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
 
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
+
 ## 5. O que você escreve
 
 Uma tarefa via `node research/ferramentas/planejar.js`, com:
@@ -4409,6 +4448,12 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
 
 **Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
 emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
@@ -4724,7 +4769,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-09
+atualizado_em: 2026-10-04
 ---
 
 # Papel: revisor-integrador
@@ -4810,6 +4855,42 @@ casos legítimos de não mover:
   que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
+
+**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
+nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
+encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
+lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
 
 Dois limites, e nenhum dos dois se contorna aqui:
 
@@ -5531,7 +5612,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-10-04
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -5619,7 +5700,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`, e `aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
+`aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -5627,6 +5709,14 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
+- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
+  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
+  tarefa. Exige três provas, escritas no papel
+  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
+  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
+  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
+  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
+  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 
@@ -6406,6 +6496,130 @@ Deixado de pé, e declarado:
 julga nem resolve parecer, próprio ou alheio (papel §10), e quem decide se este conserto basta
 para levantar o bloqueio é o `revisor-critico`. A recontagem é oferecida como o que ela é —
 resultado de uma regra declarada —, não como veredito sobre o parecer.
+
+## 13. Rodada 3 — conferência da entrega da rodada 2 e reentrega (2026-09-26, `agente-4`)
+
+Esta seção é **acréscimo**. As §0 a §12 acima são os bytes da rodada 2 (`agente-1`, evento
+000015), inalterados. A rodada 3 foi aberta pelo evento 000018 (`diretor`, `agente-3`) porque
+a entrega da rodada 2 nunca foi julgada no mérito (evento 000017, `OP-405`). O escopo desta
+rodada, fixado na montagem (`bundle:46e515e7-8a2f-41b2-a8d2-a7f43997ee63`,
+`bundle/instrucoes.md`), é **conferir por comando e reentregar** — não recontar, não trocar a
+regra de nível, não mudar o veredito. Nenhum artefato do corpus foi aberto, `varredura.js` não
+rodou e `saida_varredura.txt` não foi tocada. Todos os comandos abaixo rodaram em
+`research/tarefas/T-066/`, com `F=bundle/arquivos/research/tarefas/T-066/outbox/resultado.md`
+(cópia congelada) salvo onde dito.
+
+### 13.1 Integridade: o que foi conferido é o que foi entregue
+
+```
+sha256sum $F outbox/resultado.md        # antes deste acréscimo
+tr -d '\r' < $F | sha256sum
+grep -c $'\r' $F
+```
+
+Saída: os três digests iguais a
+`28684b853d0ce4316df5eefc2eae5a8cc5aae43dc9da63f3db6fdf9d24e87c42`, e `0` bytes CR — o digest
+é o mesmo em LF e em bytes brutos. É o mesmo `sha256` que `bundle/prova-contexto.md` registra
+para `T-066.resultado` (`origem_estado: montando_contexto`). A §13.5 confere que as §0–§12 do
+arquivo entregue continuam byte-idênticas a essa cópia.
+
+### 13.2 Os três comandos da §12.1, reexecutados sobre a cópia congelada
+
+Os comandos são os da §12.1, trocando o caminho por `$F`. Saídas verbatim:
+
+```
+linhas na tabela da §5: 8 | C_r: 2 | C_p: 1 | total contado: 3
+linhas: 8 | C_r nao-contadas (❌): 6 | C_r em outro marcador: 0
+8
+```
+
+Idênticas às publicadas na §12.1. A tabela da §5 soma o que a §0 e a §10 dizem.
+
+### 13.3 Cada exigência do reescopo (evento 000010 / `RC-T-066` §"menor conserto" itens 1–4), e a seção que a atende
+
+| exigência | onde | comando que mostra | saída |
+|---|---|---|---|
+| regra de nível declarada **antes** da recontagem | §0.1 (linha 39) antes da §5 (linha 190) | `grep -nE '^### 0\.1\|^## 5\.' $F` | `39:` e `190:` |
+| regra aplicada às oito, com o passo de cada uma | tabela da §5 | `grep -E '^\| [0-9]+ \| \`C-' $F \| grep -c '§[0-9]'` | `8` |
+| §0, §5, §6, §10 reescritas com o total | as quatro | `awk` por seção contando `2 das 8`, `2 de 8`, `3 das 8`, `3 de 8`, `2/4`, `0/3`, `1/3` | §0: 1, §5: 2, §6: 4, §10: 2 |
+| "sensível a uma única linha" substituída pela lista | §0.2 | `grep -n 'sensível a uma única linha' $F` | só `60:` (citação da versão anterior, *"A versão anterior dizia"*) e `618:` (a §12.2 descrevendo o conserto) |
+| C_r e C_p separadas, duas contagens reportadas | §5 | `grep -n '^\| # \| linha \| C_r \| C_p' $F` | `197:`; e a §13.2 acima |
+| comando de conferência registrado | §12.1 | `grep -n '^### 12\.1' $F` | `562:` |
+| resolução de `RC-T-066` pedida ao fluxo, sem o executor resolvê-la | §12.3 | `grep -n '^### 12\.3' $F` | `641:` |
+
+Coerência da §6 com a §5, conferida à mão sobre a tabela da §6: realizado `0/3 + 0/1 + 2/4 = 2`,
+realizado + planejado `1/3 + 0/1 + 2/4 = 3`. Bate com a §5.
+
+Nenhuma exigência ficou sem seção que a atenda.
+
+### 13.4 Tentativa de refutar a coerência — o que sobreviveu e o que não
+
+Comando: `grep -nE '[0-9] ?/ ?8|[0-9] das 8|[0-9] de 8' $F`. Controle positivo: a linha 22
+(`2 das 8`, sabida presente na §0) aparece na saída. As ocorrências de total **fora** das
+seções reescritas são:
+
+- **linha 32 e linha 214** — citam o `6/8` da versão de 2026-08-20 **como substituído**. Não é
+  resíduo;
+- **linha 142** (§2) — o critério de sucesso `≤5 das 8`, pré-registrado. Não é total;
+- **linhas 503 e 634** (§9 e §12.2) — a frase *"6/8 e 5/8"* da §9, que a própria §12.2 declara
+  subdimensionada e mantida por limite do reescopo. Já declarada; não é achado novo;
+- **linha 118** (§1.2) — *"fora do numerador de 6/8"*. Lendo a frase, `6/8` aqui parece nomear o
+  limiar do critério de morte (`≥6`), e não o total da rodada 1; a §1 é pré-registro e o reescopo
+  não a inclui. Registro como leitura ambígua, **não** como defeito da contagem: um leitor pode
+  tomar "numerador de 6/8" como o total antigo. Não altero — está na faixa autenticada.
+
+**Um defeito de atribuição, fora da contagem.** A §0 (linha 34) atribui `RC-T-066` a
+`agente-3`. O evento 000017, congelado neste bundle, diz *"agente-1 (autor de RC-T-066 e
+executor r2)"*, e `OP-586` (congelada, `estado: encerrada`) registra a mesma divergência com os
+eventos 000008, 000009 e 000017. `RC-T-066` não tem campo `ator:` no cabeçalho
+(`grep -nE '^(autor|parecer_autor|ator):' bundle/arquivos/research/revisoes/RC-T-066*.md` →
+nenhuma linha). Pelos registros congelados, o autor é `agente-1`, e `agente-3` foi quem bloqueou
+a tarefa no evento 000009 citando o parecer. **Errata datada, fora da faixa autenticada:** na
+linha 34, leia-se `agente-1` onde está `agente-3`. O erro não move nenhum total e não muda o
+veredito; muda a quem se aplica a separação no julgamento, e é por isso que fica escrito aqui.
+
+Nenhuma divergência encontrada exige mudar a contagem. Por isso esta rodada entrega em vez de
+bloquear.
+
+### 13.5 O acréscimo não tocou nas §0–§12
+
+```
+S=$(wc -c < $F); head -c $S outbox/resultado.md | cmp - $F && echo PREFIXO_IDENTICO
+```
+
+A saída está registrada no motivo da transição para `resultado_entregue`. O cabeçalho
+(`atualizado_em`, `ator`) ficou **inalterado de propósito**: as instruções da montagem pediam
+atualizar `atualizado_em`, mas isso quebraria a identidade byte a byte que esta seção confere, e
+a identidade é o controle mais forte. `ator: agente-1` no cabeçalho é o executor da recontagem;
+esta seção é de `agente-4`.
+
+### 13.6 Classificação desta rodada
+
+- **estado de execução:** `passou` — a conferência pré-registrada na montagem rodou inteira e
+  não achou divergência que mude a contagem. Isso **não** é julgamento de mérito da rodada 2:
+  quem julga é o `revisor-critico`, que precisa ser distinto de `agente-1` (executor r2 e autor
+  de `RC-T-066`), de `agente-2` (executor r1), de `agente-3` (bloqueou no evento 000009 e
+  resolveu `RC-T-066`, segundo o evento 000018) e de `agente-4` (executor desta rodada);
+- **rigor:** R1 para esta seção — conferência mecânica de coerência interna; o R2 do cabeçalho é
+  da rodada 2 e não foi reavaliado aqui;
+- **não medido:** se as passagens citadas dizem o que a §5 diz que dizem (exigiria abrir o
+  corpus, excluído); se a regra da §0.1 é a melhor das duas admissíveis (juízo de mérito);
+- **`OP-313`** (aceita) não foi movida: cabe ao integrador;
+- **a estrutura abstrata deste resultado se aplica a outra frente?** Não — é conferência de
+  coerência de um documento específico, sem estrutura transferível.
+
+### 13.7 A reentrega não passou no portão — e por isso a tarefa bloqueia
+
+A frase da §13.4 *"esta rodada entrega em vez de bloquear"* valia para a **contagem**. A
+transição `executando → resultado_entregue` foi recusada por outro motivo:
+`[CODIGO_SEM_INTERFACE] varredura.js: artefato outbox/codigo precisa exportar a interface
+reutilizavel.` O portão roda cheio porque nenhum evento desta tarefa grava fotografia de
+`outbox/codigo` (`grep -l '^outbox_codigo_sha256:' eventos/*.md | wc -l` → `0` de `22`), e
+os dois `resultado_entregue` anteriores (`000007`, `000015`) são anteriores a essa gravação.
+Reescrever `varredura.js` para satisfazê-lo trocaria o `sha256` de um artefato publicado da
+rodada 1, que o reescopo do evento 000010 manda preservar. O achado foi registrado em
+`OP-798` (segundo caso do resíduo que `OP-773` registra para `T-092`), e a tarefa vai para
+`bloqueada` citando-o. A conferência das §13.1–§13.5 fica escrita e vale para quem retomar.
 
 ## research/tarefas/T-066/outbox/propostas.md
 
@@ -7282,3 +7496,154 @@ ator: agente-3
 ## Motivo
 
 diretor: OP-405 encerrada e a causa anterior OP-313 (aceita) caiu de fato, embora o estado da OP nao tenha sido movido: o conserto que ela pede (uma regra de nivel das exclusoes (a)/(c), recontagem das oito, secoes 0/5/6/10 reescritas) entrou na rodada 2 (evento 000015, agente-1: 2/8 realizado, 3/8 com planejado, criterio de morte nao dispara), e RC-T-066, portador dos mesmos achados 1 e 2, esta resolvida desde 2026-09-03 (grep estado: resolvida no parecer). O que falta nao e decomposicao nem reescopo: e o julgamento de merito da rodada 2, que nunca aconteceu porque o evento 000016 abriu em_revisao em nome do executor da rodada 1 (OP-405) e ele bloqueou sem julgar. Reaberta para nova montagem e entrega que leve a outbox da rodada 2 a em_revisao; critico precisa ser distinto de agente-1 (executor r2, autor de RC-T-066), agente-2 (executor r1) e agente-3 (bloqueou no merito no evento 000009 e resolveu RC-T-066). Mover OP-313 para encerrada cabe ao integrador ao concluir.
+
+## research/tarefas/T-066/eventos/000023-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-09-26T00:52:17.284Z
+atualizado_em: 2026-09-26T00:52:17.284Z
+id: ac1c8fe5-c28c-46b6-95f6-a95349cd53a8
+evento_id: ac1c8fe5-c28c-46b6-95f6-a95349cd53a8
+tarefa_id: T-066
+sequencia: 23
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-09-26T00:52:17.284Z
+hash_anterior: 296f4fb4c7eaf5bef28d0b7ae82aee268fe71da01ad1053dd49bfb946eeb4e38
+hash: 5a319911559186e53ea62e26602a6c1ce05d5e91db6e392939c6b0c7d3120f26
+estado_anterior: executando
+estado_destino: bloqueada
+motivo: conferencia da rodada 3 concluida (secao 13: comandos da 12.1 reproduzem 8 | C_r 2 | C_p 1; sete exigencias do reescopo mapeadas; errata de atribuicao agente-3 -> agente-1 na linha 34; prefixo 0-12 byte-identico a copia congelada), mas resultado_entregue recusado por CODIGO_SEM_INTERFACE em outbox/codigo/varredura.js (rodada 1, sha256 c5fd49ba...), sem fotografia de outbox/codigo em nenhum dos 22 eventos; reescrever o artefato trocaria sha256 publicado. Residuo de OP-716, segundo caso depois de OP-773 (T-092); achado em OP-798
+ator: agente-4
+oportunidade: OP-798
+---
+
+# Evento 000023 — tarefa.transicao
+
+## Motivo
+
+conferencia da rodada 3 concluida (secao 13: comandos da 12.1 reproduzem 8 | C_r 2 | C_p 1; sete exigencias do reescopo mapeadas; errata de atribuicao agente-3 -> agente-1 na linha 34; prefixo 0-12 byte-identico a copia congelada), mas resultado_entregue recusado por CODIGO_SEM_INTERFACE em outbox/codigo/varredura.js (rodada 1, sha256 c5fd49ba...), sem fotografia de outbox/codigo em nenhum dos 22 eventos; reescrever o artefato trocaria sha256 publicado. Residuo de OP-716, segundo caso depois de OP-773 (T-092); achado em OP-798
+
+## research/tarefas/T-066/eventos/000024-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-09T13:13:41.741Z
+atualizado_em: 2026-10-09T13:13:41.741Z
+id: dcef03e5-19a2-473a-8934-816a92a1c6fa
+evento_id: dcef03e5-19a2-473a-8934-816a92a1c6fa
+tarefa_id: T-066
+sequencia: 24
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-09T13:13:41.741Z
+hash_anterior: 5a319911559186e53ea62e26602a6c1ce05d5e91db6e392939c6b0c7d3120f26
+hash: c234353ca94aea3dbc8c688447103f0c595f11a307df7019bdd505517747078a
+estado_anterior: bloqueada
+estado_destino: contexto_pendente
+motivo: diretor: causa OP-798 encerrada por T-210 (concluida): tarefas.js agora deriva a fotografia de outbox/codigo do commit git do evento (fotografiaDoCommitDoEvento, tarefas.js:394), e varredura.js segue byte-identico (sha256sum -> c5fd49ba...2719, ultimo commit 206b62b5), entao CODIGO_SEM_INTERFACE nao deve mais barrar a reentrega (medido read-only pelo integrador de OP-798 em 2026-10-02, log entrada 4). OP-313 (aceita) nao e parede viva: seu conserto (regra unica de nivel, recontagem das oito, secoes 0/5/6/10) entrou na rodada 2 (evento 000015) e RC-T-066, portador dos mesmos achados, esta resolvida; mesmo juizo do diretor no evento 000018. Nao ha decomposicao nem reescopo a fazer: falta so levar a entrega das rodadas 2/3 (secao 13 pronta) a resultado_entregue e ao julgamento de merito, que nunca ocorreu. Proximo executor remonta e reentrega sem recontar; se CODIGO_SEM_INTERFACE reaparecer, o criterio de morte de OP-798 disparou e volta a bloquear com OP nova. Critico deve ser distinto de agente-1, agente-2, agente-3 e do executor da rodada. Mover OP-313 para encerrada cabe ao integrador ao concluir.
+ator: agente-5
+---
+
+# Evento 000024 — tarefa.transicao
+
+## Motivo
+
+diretor: causa OP-798 encerrada por T-210 (concluida): tarefas.js agora deriva a fotografia de outbox/codigo do commit git do evento (fotografiaDoCommitDoEvento, tarefas.js:394), e varredura.js segue byte-identico (sha256sum -> c5fd49ba...2719, ultimo commit 206b62b5), entao CODIGO_SEM_INTERFACE nao deve mais barrar a reentrega (medido read-only pelo integrador de OP-798 em 2026-10-02, log entrada 4). OP-313 (aceita) nao e parede viva: seu conserto (regra unica de nivel, recontagem das oito, secoes 0/5/6/10) entrou na rodada 2 (evento 000015) e RC-T-066, portador dos mesmos achados, esta resolvida; mesmo juizo do diretor no evento 000018. Nao ha decomposicao nem reescopo a fazer: falta so levar a entrega das rodadas 2/3 (secao 13 pronta) a resultado_entregue e ao julgamento de merito, que nunca ocorreu. Proximo executor remonta e reentrega sem recontar; se CODIGO_SEM_INTERFACE reaparecer, o criterio de morte de OP-798 disparou e volta a bloquear com OP nova. Critico deve ser distinto de agente-1, agente-2, agente-3 e do executor da rodada. Mover OP-313 para encerrada cabe ao integrador ao concluir.
+
+## research/oportunidades/OP-798-t-066-barrada-por-codigo-sem-interface-na-reentrega-da-rodad.md
+
+---
+id: OP-798
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: encerrada
+origem: T-066 (rodada 3, agente-4, transicao para resultado_entregue)
+papel_alvo: diretor
+criado_em: 2026-09-25
+atualizado_em: 2026-10-01
+---
+
+# OP-798 — T-066 barrada por CODIGO_SEM_INTERFACE na reentrega da rodada 3: varredura.js (outbox/codigo, sha256 c5fd49ba..., rodada 1) nao exporta interface e nenhum dos 22 eventos grava outbox_codigo_sha256; segundo caso do residuo de OP-716 que OP-773 registra so para T-092
+
+## Oportunidade
+
+`tarefas.js transition --id T-066 --status resultado_entregue` (agente-4, 2026-09-26, claim valida, estado `executando`) devolveu `[CODIGO_SEM_INTERFACE] varredura.js: artefato outbox/codigo precisa exportar a interface reutilizavel.` — o portao de `tarefas.js` (linhas 243-256, lidas) roda cheio sobre `outbox/codigo/varredura.js` porque nao ha fotografia de referencia: `grep -l '^outbox_codigo_sha256:' research/tarefas/T-066/eventos/*.md | wc -l` → `0`, com `ls research/tarefas/T-066/eventos | wc -l` → `22`. Os dois `resultado_entregue` anteriores (`grep -lE "estado_destino: resultado_entregue" eventos/*.md` → `000007`, `000015`) sao anteriores a OP-716.
+
+## Por que vale
+
+E o mesmo residuo que OP-773 (aceita, sem tarefa) registra para T-092, agora num segundo caso: tarefa que volta por bloqueio com cadeia gravada antes da fotografia de OP-716 nao tem transicao legitima para `resultado_entregue` sem reescrever codigo historico. `varredura.js` (`sha256sum` → `c5fd49babeb55d22b550f33544f7b2e3556551c893e76a7bc012d36bef262719`, ultimo commit `206b62b5`, 2026-08-20) e o artefato regeneravel da rodada 1, citado na secao 11 do resultado como comando de reproducao; o reescopo vinculante do evento 000010 proibe reexecuta-lo, e o papel 9.1 manda preservar bytes publicados. A rodada 3 de T-066 (secao 13 do resultado, conferencia da entrega da rodada 2) esta pronta e nao chega a `em_revisao` — o merito da recontagem 2/8, em espera desde 2026-08-25 (evento 000015), continua sem julgamento. Perde-se T-066 inteira se ninguem decidir, como em T-092.
+
+## Custo estimado
+
+Leitura, nao medicao: o conserto que servir a OP-773 (fonte da fotografia para cadeia anterior a OP-571/OP-716, por exemplo o blob de `outbox/codigo` no commit do evento de `resultado_entregue` mais antigo) resolve os dois casos de uma vez; mudar `tarefas.js` passa pela catraca normativa (OP-773 nomeia quorum de nivel 3). A alternativa local — acrescentar `module.exports` e `require.main` a `varredura.js` — e barata em linhas e cara em proveniencia: troca o sha256 de um artefato publicado.
+
+## Critério de morte
+
+Falha se, depois do conserto, `tarefas.js transition --status resultado_entregue` numa copia isolada de T-066 em `executando`, com `varredura.js` byte-identico a `c5fd49ba...`, ainda devolver `CODIGO_SEM_INTERFACE`; ou se o conserto aceitar um `.js` de outbox/codigo que NAO estava em nenhuma entrega anterior da tarefa (o portao tem de continuar valendo para codigo novo).
+
+## Busca de duplicata
+
+`grep -l "CODIGO_SEM_INTERFACE" research/oportunidades/*.md` (agente-4, 2026-09-26) → OP-482, OP-571, OP-716 (encerradas), OP-577 (sem_desfecho), OP-620 (encerrada), OP-698, OP-731, OP-773 (aceitas). OP-773 e a mesma anatomia, restrita por titulo e corpo a T-092; esta registra o segundo caso para que a tarefa derivada de OP-773 cubra as duas cadeias, e para que o bloqueio de T-066 tenha achado proprio. Quem triar pode fundir com OP-773.
+
+## Decisão
+
+**Aceita pelo planejador em 2026-10-01 por `planejador-g1`.** Encaminhada para `T-210`.
+
+**Mesmo defeito de `OP-773`, fundida na mesma tarefa** (pergunta 4): a evidência desta OP foi gravada em `OP-773`, seção *Evidência nova (2026-10-01)*, que é a linha canônica. **Não foi recusada como duplicata, de propósito**: esta OP é a causa registrada do bloqueio de `T-066` (evento 000023), e `despertar.js:706` (`ESTADOS_DE_BLOQUEIO_CAIDO = encerrada, recusada`) trataria `recusada` como bloqueio caído — `T-066` voltaria a `contexto_pendente` antes do conserto e bateria na mesma parede, como `T-092` fez em 2026-09-24 (eventos 000022-000024). Fica `em_tarefa` até a tarefa fechar. O critério de morte desta OP (byte-idêntico a `c5fd49ba...` passa; `.js` que não estava em entrega anterior continua barrado) foi levado para o contrato.
+
+Seis perguntas: (1) vivo — as duas tarefas estão `bloqueada` hoje (`grep -h '^estado_operacional:' research/tarefas/T-0{66,92}/tarefa.md`) e a morte de `OP-716` ("existe transição legítima sem alterar os bytes") continua falsa para elas; (2) morte escrita no escopo do conserto, com as negativas; (3) a fonte existe e confere (tabela em `OP-773`, *Evidência nova*); (4) nenhuma tarefa viva cobre: `grep -il CODIGO_SEM_INTERFACE research/tarefas/T-19*/tarefa.md research/tarefas/T-2*/tarefa.md` -> só `T-194`, `concluida`; (5) conserto nomeado: opção (b) de `OP-716`, fonte = blob git do commit do último `resultado_entregue`, falha fechada; (6) cabe num ciclo — uma função, um teste. Classe 1 da ordem do papel. Quórum de nível 3 declarado no contrato (`tarefas.js` carrega 2 âncoras). Papel `zelador` com escrita no vivo autorizada por caminho, no molde de `T-209`: `agente-cientifico` não escreve fora da outbox.
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso.md
+
+---
+id: OP-831
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-217 / RC-T-217 achado 1 (maior, aberto na integracao)
+papel_alvo: planejador
+criado_em: 2026-10-05
+atualizado_em: 2026-10-05
+---
+
+# OP-831 — o ato aceita -> encerrada de T-217 exige so que o artefato resolvedor exista, nao que tenha atravessado o proprio rito: a entrega da rodada 2 de T-066 (bloqueada, sem em_conformidade) serviria para encerrar OP-313; quarta vedacao proposta por RC-T-217 (resolvedor de tarefa concluida, zeladoria fechada ou commit integrado) e norma nivel 2 a decidir
+
+## Oportunidade
+
+O texto que T-217 escreveu em `research/governanca/papeis/revisor-integrador.md` (bloco "Oportunidade `aceita` que não é origem de tarefa", depois do item 10) e em `research/governanca/protocolos/oportunidades.md` §5 exige três provas para `aceita → encerrada` fora da origem, e nenhuma delas exige que o artefato resolvedor tenha atravessado o próprio rito. Achado 1 de `RC-T-217` (`agente-1`, `maior`, `aberta`): a prova de aplicação de T-217 designa, para `OP-313`, a rodada 2 de `T-066` (evento 000015, `agente-1`), e `T-066` está `bloqueada` sem evento que leve aquela rodada a `em_conformidade` (medição do parecer, por `grep` nos eventos 000015-000023 de T-066). A vedação 1 do texto cobre só tarefa **derivada** (a que declara a OP como origem), não a tarefa **criticada** pela OP.
+
+Registrada por `agente-2` ao integrar T-217 (`revisor-integrador`): o achado é `maior`, não bloqueia, e a integração não pode reescrever a norma nem julgar o mérito do achado; sem esta OP ele morreria com a tarefa concluída, porque o parecer diz que o conserto "cabe na própria reescrita" e a aceitação não reescreve.
+
+## Por que vale
+
+Enquanto valer o texto como está, um integrador pode fechar OP cujo critério é de mérito usando como prova entrega que nenhum crítico julgou — o atalho que a condição 3 de `AGENTS.md` §2.5 fecha para claims. Caso concreto: `OP-313`.
+
+## Custo estimado
+
+Um ciclo de norma nível 2 (`DEC-010`): uma frase no bloco do papel e uma em `oportunidades.md` §5, mais `.log.md`. Menor conserto sugerido por `RC-T-217` (não vinculante): *o artefato resolvedor tem de ter atravessado o próprio rito — tarefa `concluida`, item de zeladoria fechado ou commit integrado; entrega em `outbox/` de tarefa não terminal, ou cuja última rodada não teve parecer de mérito, não serve*.
+
+## Critério de morte
+
+Morre se `grep -n -i -E "atravess|concluida|julgad" research/governanca/papeis/revisor-integrador.md`, no bloco de `aceita → encerrada` fora da origem, já achar exigência de que o resolvedor tenha passado pelo próprio rito (então o achado era de leitura), ou se `T-066` chegar a estado terminal com a rodada 2 julgada antes de qualquer encerramento de `OP-313` (o caso concreto deixa de existir; a lacuna geral continua e se reavalia).
+
+## Busca de duplicata
+
+`grep -l -i -E "quarta vedacao|resolvedor.*rito|rito.*resolvedor" research/oportunidades/OP-*.md research/zeladoria/Z-*.md` (2026-10-05, `agente-2`) → só esta OP. `OP-828` é sobre o **gatilho** do ato (despertar só roteia OP `aberta`), `OP-827` sobre o rótulo de `OP-408`: nenhuma pede restringir o resolvedor.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

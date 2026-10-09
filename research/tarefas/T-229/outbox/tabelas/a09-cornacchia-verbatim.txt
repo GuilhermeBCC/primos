@@ -1,0 +1,7 @@
+ground_truth pi(min(PMAX,10^6)) = 78498 (esperado 78498 se PMAX>=10^6)
+faixa: p = 1 mod 3, 7 <= p <= 1000000
+primos_na_faixa = 39231
+g_cubo = 13042
+cornacchia_false_total = 33553
+cornacchia_false_com_g_cubo = 13042
+cornacchia_false_com_g_nao_cubo = 20511

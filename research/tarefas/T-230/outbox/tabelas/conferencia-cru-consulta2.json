@@ -1,0 +1,533 @@
+{
+ "padrao": "(?:σ|\\\\sigma)\\s*\\$?\\s*(>=|<=|!=|>|<|=|≥|≤|≠|\\\\geq?|\\\\leq?|\\\\neq?)\\s*\\$?\\s*(?:1\\/2|\\\\frac\\s*\\{\\s*1\\s*\\}\\s*\\{\\s*2\\s*\\}|\\\\tfrac12|\\\\frac12)",
+ "sobram": 46,
+ "sobram_com_maior_cru": 46,
+ "perdidos": 18,
+ "perdidos_com_maior_cru": 0,
+ "detalhe": {
+  "sobram": [
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "artigos/05_riemann_geometric_constraint/en/main.tex",
+    "linha": 50,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "artigos/05_riemann_geometric_constraint/en/main.tex",
+    "linha": 50,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "artigos/10_rh_primorial_obstructions/README.md",
+    "linha": 150,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "artigos/10_rh_primorial_obstructions/README.md",
+    "linha": 150,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "linha": 14,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "linha": 14,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "linha": 164,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "linha": 164,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 13,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 13,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 100,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 100,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 210,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 210,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 222,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 222,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 230,
+    "comparadores_crus": [
+     "\\leq",
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 230,
+    "comparadores_crus": [
+     "\\leq",
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 335,
+    "comparadores_crus": [
+     "=",
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 335,
+    "comparadores_crus": [
+     "=",
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 341,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 341,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md",
+    "linha": 49,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md",
+    "linha": 49,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-t225/git/brain-README.md",
+    "linha": 83,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-t225/git/brain-README.md",
+    "linha": 83,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+    "linha": 211,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+    "linha": 211,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+    "linha": 39,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+    "linha": 39,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 44,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 44,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 131,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 131,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 241,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 241,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 253,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 253,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 261,
+    "comparadores_crus": [
+     "\\leq",
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 261,
+    "comparadores_crus": [
+     "\\leq",
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 366,
+    "comparadores_crus": [
+     "=",
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 366,
+    "comparadores_crus": [
+     "=",
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 372,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 372,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md",
+    "linha": 80,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md",
+    "linha": 80,
+    "comparadores_crus": [
+     ">"
+    ]
+   }
+  ],
+  "perdidos": [
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 287,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+    "linha": 287,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+    "linha": 36,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+    "linha": 36,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+    "linha": 92,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+    "linha": 92,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+    "linha": 118,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+    "linha": 118,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 318,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 318,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+    "linha": 143,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+    "linha": 143,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+    "linha": 67,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+    "linha": 67,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+    "linha": 123,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+    "linha": 123,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+    "linha": 149,
+    "comparadores_crus": [
+     "="
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+    "linha": 149,
+    "comparadores_crus": [
+     "="
+    ]
+   }
+  ]
+ }
+}

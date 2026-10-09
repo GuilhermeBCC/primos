@@ -1,0 +1,27 @@
+# T-228 etapa 0 — lean/formalization.yaml de openai/math@main, 2026-10-09 (gerado por outbox/codigo/conferir-oam.js)
+sha256 do arquivo integral: 5a8a164259591208886cd018416e61552665265ec9e20cff636f9d51117c2278; linhas: 1784
+
+## bloco status (nivel do arquivo inteiro, nao por resultado)
+  969| status:
+  970|   scope: "Partial progress."
+  971|   # Entries use source-qualified declaration names and the files containing them.
+  972|   main_results:
+
+## entradas main_results das duas declaracoes do criterio de morte
+ 1521|     - comparator_config: ComparatorChallenges/QuasiRiemannHypothesis.json
+ 1522|       declaration: OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re
+ 1523|       file: OAI/NumberTheory/DirichletL/Nonvanishing.lean
+ 1181|     - comparator_config: ComparatorChallenges/DirichletSevenEighths.json
+ 1182|       declaration: OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re
+ 1183|       file: OAI/NumberTheory/DirichletL/Nonvanishing.lean
+
+## bloco review
+ 1777| review:
+ 1778|   status: unchecked
+
+## contagens por linha (RegExp.test, sem distincao de caixa; motor: node v26.7.0)
+linhas com 'sorry': 0
+linhas com 'incomplete' ou 'partial': 1
+linhas com 'scope:': 1
+controle positivo — linhas com 'comparator_config:': 200
+controle positivo — linhas com 'declaration:': 200

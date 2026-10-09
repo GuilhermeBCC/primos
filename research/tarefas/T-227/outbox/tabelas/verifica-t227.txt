@@ -1,0 +1,143 @@
+## A. ground truth
+pi(1000000) = 78498 (tabela 78498) OK
+pi(10000000) = 664579 (tabela 664579) OK
+pi(97) = 25; pi(5000) = 669
+
+## B. trechos verbatim (arquivo:linha contem o trecho, byte a byte apos CRLF->LF)
+OK     fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:22 "**K_crit ≈ 0.43 × π(B)²** — escala quadrática da muralha NP | Validado analiticamente ✅"
+OK     fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:23 "**K_crit(97) ≥ 257** — confirmado por CP-SAT (vs 250 do annealing)"
+OK     fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:37 "**Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)"
+OK     fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:46 "**Escalar B**: rodar Grupo D para B=500, B=1000 e mapear K_crit(B)"
+OK     fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:48 "**Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes"
+OK     fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md:22 "**Escala quadrática**: K_crit ≈ 0.43 × π(B)² (Iwaniec 1978) | Analítico ✅"
+OK     fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md:59 "Falta comparação formal com valores conhecidos de Jacobsthal"
+OK     fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md:66 "Compartilha a escala quadrática K_crit e o solver CP-SAT"
+OK     fontes-legadas/brain/REGISTRY.md:116 "Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)"
+OK     fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md:69 "A diferença Δ = 1 é **universal** na escala testada."
+OK     fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md:72 "Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que n
+OK     fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md:74 "São medidas de complexidade diferentes"
+OK     fontes-legadas/brain/ROADMAP.md:152 "K~0.43·π²"
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:23 "at the critical boundary $K_{crit} = j(P_n\\#) - 1$"
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:76 "The ratio $K_{crit}/n^2$ is bounded and decreasing from 0.583 to 0.411 over the range $n 
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:76 "confirming the quadratic upper bound $K_{crit}(n) = O(n^2)$ consistent with Iwaniec's the
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:178 "The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}."
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:203 "\\bibitem{Iwaniec78} H.~Iwaniec. On the problem of Jacobsthal. \\textit{Demonstratio Math
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:10 "We prove h(k) ≪ k2/(log log(3k))2, giving an affirmative answer to"
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:61 "the following bound, which gives an affirmative answer and a further iterated-logarithmic
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:69 "In particular the theorem gives a uniform quadratic bound"
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:77 "Iwaniec’s work on"
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:78 "the error term in the linear sieve gave an estimate of order k2 log2 k when the prime div
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:84 "Iwaniec’s shifted-sieve argument removed two logarithmic factors and"
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:85 "established h(k) ≪ k2 log2 k for arbitrary prime sets [15, Theorem and Corollary, p. 226]
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:87 "Theorem 1.1 improves this bound and, in particular, reaches the quadratic scale asked for
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:730 "[15] Henryk Iwaniec. On the problem of Jacobsthal. Demonstratio Mathematica, 11(1):225–"
+OK     fontes-t225/openai-math/lean-docs/021.md:9 "The formalization proves the paper's strengthened Jacobsthal bound $h(k)\\le Ck^2/(\\log\
+OK     fontes-t225/openai-math/lean-docs/021.md:9 "the optimal order of growth is not determined."
+OK     fontes-t225/openai-math/formalization-extrato.yaml:2 "scope: \"Partial progress.\""
+OK     fontes-t225/openai-math/formalization-extrato.yaml:26 "status: unchecked"
+OK     research/revisoes/RC-T-225-t-225-passou-se-sustenta-so-pela-celula-o6-a-superada-na-fai.md:106 "superior de ordem π(B)²\". Nessa leitura, 021a **confirma** a afirmação."
+OK     fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md:611 "K_crit(97) >= 257."
+
+## C. qualificadores de faixa (janela +-3 linhas em torno de cada linha com 0.43, e arquivo inteiro)
+### [proprio] fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md (61 linhas; linhas com 0.43 em contexto K: 22)
+  B<=97 / B=97 / ate B=97: arquivo=1 [45] janela=0 []
+  faixa / range / intervalo: arquivo=0 [] janela=0 []
+  finito / finite: arquivo=0 [] janela=0 []
+  ajuste / fit / ajustad: arquivo=0 [] janela=0 []
+  escala testada / tested: arquivo=0 [] janela=0 []
+  n = 6..25: arquivo=0 [] janela=0 []
+### [proprio] fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md (76 linhas; linhas com 0.43 em contexto K: 22)
+  B<=97 / B=97 / ate B=97: arquivo=1 [52] janela=0 []
+  faixa / range / intervalo: arquivo=0 [] janela=0 []
+  finito / finite: arquivo=0 [] janela=0 []
+  ajuste / fit / ajustad: arquivo=0 [] janela=0 []
+  escala testada / tested: arquivo=0 [] janela=0 []
+  n = 6..25: arquivo=0 [] janela=0 []
+### [proprio] fontes-legadas/brain/REGISTRY.md (286 linhas; linhas com 0.43 em contexto K: 116)
+  B<=97 / B=97 / ate B=97: arquivo=0 [] janela=0 []
+  faixa / range / intervalo: arquivo=3 [130,150,151] janela=0 []
+  finito / finite: arquivo=3 [130,211,213] janela=0 []
+  ajuste / fit / ajustad: arquivo=5 [70,134,166,206,210] janela=0 []
+  escala testada / tested: arquivo=4 [90,268,269,270] janela=0 []
+  n = 6..25: arquivo=0 [] janela=0 []
+### [proprio] research/evidencias/brain/C-020/evidencia.md (151 linhas; linhas com 0.43 em contexto K: 40, 89)
+  B<=97 / B=97 / ate B=97: arquivo=0 [] janela=0 []
+  faixa / range / intervalo: arquivo=0 [] janela=0 []
+  finito / finite: arquivo=0 [] janela=0 []
+  ajuste / fit / ajustad: arquivo=0 [] janela=0 []
+  escala testada / tested: arquivo=3 [109,130,132] janela=0 []
+  n = 6..25: arquivo=0 [] janela=0 []
+### [vizinho] fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md (116 linhas; linhas com 0.43 em contexto K: 72)
+  B<=97 / B=97 / ate B=97: arquivo=0 [] janela=0 []
+  faixa / range / intervalo: arquivo=0 [] janela=0 []
+  finito / finite: arquivo=0 [] janela=0 []
+  ajuste / fit / ajustad: arquivo=0 [] janela=0 []
+  escala testada / tested: arquivo=4 [23,69,112,113] janela=1 [69]
+  n = 6..25: arquivo=0 [] janela=0 []
+### [vizinho] fontes-legadas/brain/ROADMAP.md (160 linhas; linhas com 0.43 em contexto K: 152)
+  B<=97 / B=97 / ate B=97: arquivo=0 [] janela=0 []
+  faixa / range / intervalo: arquivo=13 [14,33,34,35,37,38,40,41,44,45,65,66,...] janela=0 []
+  finito / finite: arquivo=5 [14,36,43,44,66] janela=0 []
+  ajuste / fit / ajustad: arquivo=7 [28,30,36,37,43,65,70] janela=0 []
+  escala testada / tested: arquivo=3 [36,42,69] janela=0 []
+  n = 6..25: arquivo=0 [] janela=0 []
+### [vizinho] artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex (211 linhas; linhas com 0.43 em contexto K: nenhuma)
+  B<=97 / B=97 / ate B=97: arquivo=1 [71] janela=0 []
+  faixa / range / intervalo: arquivo=1 [76] janela=0 []
+  finito / finite: arquivo=0 [] janela=0 []
+  ajuste / fit / ajustad: arquivo=0 [] janela=0 []
+  escala testada / tested: arquivo=3 [23,51,129] janela=0 []
+  n = 6..25: arquivo=1 [76] janela=0 []
+
+### controles positivos
+OK     escala testada / tested reencontrado em fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md:69
+OK     faixa / range / intervalo reencontrado em artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:76
+OK     n = 6..25 reencontrado em artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:76
+OK     escala testada / tested reencontrado em research/evidencias/brain/C-020/evidencia.md (arquivo)
+
+## D. contas
+tabela tab:validation do draft: 10 linhas (esperado 10)
+  draft:59 n=6 B=13 K_crit=21 razao K_crit/n^2=0.5833
+  draft:60 n=7 B=17 K_crit=25 razao K_crit/n^2=0.5102
+  draft:61 n=8 B=19 K_crit=33 razao K_crit/n^2=0.5156
+  draft:62 n=9 B=23 K_crit=39 razao K_crit/n^2=0.4815
+  draft:63 n=10 B=29 K_crit=45 razao K_crit/n^2=0.4500
+  draft:64 n=11 B=31 K_crit=57 razao K_crit/n^2=0.4711
+  draft:65 n=14 B=43 K_crit=89 razao K_crit/n^2=0.4541
+  draft:66 n=15 B=47 K_crit=99 razao K_crit/n^2=0.4400
+  draft:67 n=20 B=71 K_crit=173 razao K_crit/n^2=0.4325
+  draft:68 n=25 B=97 K_crit=257 razao K_crit/n^2=0.4112
+razao monotona decrescente em n? NAO (o draft:76 diz "decreasing")
+minimos quadrados K = c*n^2 sobre as 10 linhas: c = 0.4246
+B=97: pi(97)^2 = 625; 0.43*pi(97)^2 = 268.75; K_crit(97)>=257 da razao 257/625 = 0.4112
+B=5000: pi(5000) = 669; 0.43*pi(5000)^2 = 192451 (resultados_np_cm:72 diz "~192K"); 5000/97 = 51.5
+faixa das razoes no draft: [0.4112, 0.5833]
+
+## E. varredura do bundle inteiro: linhas com [.,]43 (qualquer digito antes) e contexto K_crit/K~/pi
+  fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:22
+  fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md:72
+  fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md:22
+  fontes-legadas/brain/REGISTRY.md:116
+  fontes-legadas/brain/ROADMAP.md:152
+  research/evidencias/brain/C-020/evidencia.md:40
+  research/evidencias/brain/C-020/evidencia.md:89
+  research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-.md:13
+  research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-.md:17
+  research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-.md:21
+  research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-.md:29
+  research/revisoes/RC-T-225-t-225-passou-se-sustenta-so-pela-celula-o6-a-superada-na-fai.md:110
+  research/revisoes/RC-T-225-t-225-passou-se-sustenta-so-pela-celula-o6-a-superada-na-fai.md:195
+  research/tarefas/T-225/outbox/propostas.md:35
+  research/tarefas/T-225/outbox/propostas.md:41
+  research/tarefas/T-225/outbox/propostas.md:44
+  research/tarefas/T-225/outbox/propostas.md:65
+  research/tarefas/T-225/outbox/resultado.md:30
+  research/tarefas/T-225/outbox/resultado.md:106
+  research/tarefas/T-225/outbox/resultado.md:107
+  research/tarefas/T-225/outbox/resultado.md:108
+  research/tarefas/T-225/outbox/resultado.md:235
+arquivos varridos: 59; ilegiveis (U+FFFD ou erro): 0; linhas: 22
+controle positivo E (primos_gaps/RESUMO.md:22 casa os dois padroes): OK
+
+motor: node v26.7.0
+FALHAS: 0

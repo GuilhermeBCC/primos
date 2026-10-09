@@ -1,0 +1,51 @@
+OK  M-102 fontes-t225/openai-math/excertos/003a.excerto.txt:102
+OK  M-102b fontes-t225/openai-math/excertos/003a.excerto.txt:103,458
+OK  M-093 fontes-t225/openai-math/excertos/003a.excerto.txt:93
+OK  M-109 fontes-t225/openai-math/excertos/003a.excerto.txt:109
+OK  C-003 fontes-t225/openai-math/CONTENTS-familias.txt:2
+OK  R-ver fontes-t225/openai-math/README-openai-math.md:7
+OK  R-iss fontes-t225/openai-math/README-openai-math.md:9
+OK  L-gives fontes-t225/openai-math/lean-docs/003.md:10
+OK  L-apps fontes-t225/openai-math/lean-docs/003.md:12
+OK  L-cmp-z fontes-t225/openai-math/lean-docs/003.md:22
+OK  L-cmp-d fontes-t225/openai-math/lean-docs/003.md:23
+OK  Q-stmt fontes-t225/openai-math/comparator/QuasiRiemannHypothesis.lean:6
+OK  D-stmt fontes-t225/openai-math/comparator/DirichletSevenEighths.lean:8
+OK  F-scope research/tarefas/T-228/outbox/tabelas/oam-formalization-status-2026-10-09.txt:6
+OK  F-qrh research/tarefas/T-228/outbox/tabelas/oam-formalization-status-2026-10-09.txt:12
+OK  F-dir research/tarefas/T-228/outbox/tabelas/oam-formalization-status-2026-10-09.txt:15
+OK  F-rev research/tarefas/T-228/outbox/tabelas/oam-formalization-status-2026-10-09.txt:20
+OK  F-sorry research/tarefas/T-228/outbox/tabelas/oam-formalization-status-2026-10-09.txt:23
+OK  S-scope research/tarefas/T-228/outbox/tabelas/oam-schema-v04-status-review.txt:10
+OK  S-sorry research/tarefas/T-228/outbox/tabelas/oam-schema-v04-status-review.txt:15
+OK  S-rev research/tarefas/T-228/outbox/tabelas/oam-schema-v04-status-review.txt:94
+OK  K-main research/tarefas/T-228/outbox/tabelas/oam-comparator-readme-2026-10-09.txt:11
+OK  K-supp research/tarefas/T-228/outbox/tabelas/oam-comparator-readme-2026-10-09.txt:16
+OK  O-main research/tarefas/T-228/outbox/tabelas/oam-conferencia-2026-10-09.txt:4
+OK  O-iguais research/tarefas/T-228/outbox/tabelas/oam-conferencia-2026-10-09.txt:20
+OK  A1-a fontes-t225/git/brain-README.md:83
+OK  A1-b fontes-t225/git/brain-README.md:83
+OK  A2 artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md:14
+OK  A3 fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md:230
+OK  A4-thm artigos/05_riemann_geometric_constraint/en/main.tex:97
+OK  A4 artigos/05_riemann_geometric_constraint/en/main.tex:99
+OK  A5 fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md:62
+OK  RC-A2 research/revisoes/RC-T-225-t-225-passou-se-sustenta-so-pela-celula-o6-a-superada-na-fai.md:31
+OK  RC-rival research/revisoes/RC-T-225-t-225-passou-se-sustenta-so-pela-celula-o6-a-superada-na-fai.md:142
+OK  OP-878 research/oportunidades/OP-878-anotar-nos-textos-do-obj-6-que-a-faixa-sigma-7-8-e-declarada.md:25
+OK  estrutura artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md:15 == ""
+OK  estrutura artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md:16 == "---"
+OK  estrutura artigos/05_riemann_geometric_constraint/en/main.tex:100 == "\\end{thm}"
+OK  estrutura artigos/05_riemann_geometric_constraint/en/main.tex:101 == "\\begin{proof}"
+OK  A2-abs artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md:5
+trechos: 36; ausentes: 0
+controle negativo (trecho fabricado 'has no zero in ℜs > 3/4.' em 003a): 0
+controle positivo ('7/8' em 003a, linhas): 10
+varredura retirada/refutacao /retract|withdraw|errat|refut|incorrect|flaw/i em fontes-t225/openai-math/CONTENTS-familias.txt (33 linhas): []
+varredura retirada/refutacao /retract|withdraw|errat|refut|incorrect|flaw/i em fontes-t225/openai-math/README-openai-math.md (52 linhas): []
+varredura retirada/refutacao /retract|withdraw|errat|refut|incorrect|flaw/i em fontes-t225/openai-math/lean-docs/003.md (26 linhas): []
+controle positivo da mesma varredura: /quasi-riemann/i em CONTENTS-familias -> [2,3,4,5,6]
+varredura /sorry|incomplete|partial/i em fontes-t225/openai-math/lean-docs/003.md (26 linhas): []
+varredura /sorry|incomplete|partial/i em fontes-t225/openai-math/formalization-extrato.yaml (27 linhas): [2]
+controle positivo: /sorry/i em comparator/QuasiRiemannHypothesis.lean -> [7]
+motor: node v26.7.0, String.prototype.includes e RegExp.test por linha

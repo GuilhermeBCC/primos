@@ -1,0 +1,13 @@
+ground_truth pi(10^6) = 78498 (esperado 78498) OK
+ground_truth n(13) = 2 (esperado 2) OK
+ground_truth n(73) = 5 (esperado 5) OK
+ground_truth n(1009) = 11 (esperado 11) OK
+ground_truth n(7) = 3 (esperado 3) OK
+cornacchia_porte_devolve_false_quando_g_e_cubo = 13042
+cornacchia_porte_devolve_false_quando_g_nao_e_cubo = 20511
+faixa: primos p = 1 mod 3, 7 <= p <= 1000000
+primos_na_faixa = 39231
+g_menor_nao_residuo_e_cubo (w = 1, Cornacchia cai no fallback O(sqrt p)) = 13042
+fracao = 0.3324
+primeiros_exemplos = 43:g=2, 103:g=3, 109:g=2, 151:g=3, 157:g=2, 229:g=2, 271:g=3, 277:g=2, 283:g=2, 307:g=2
+max_n(p)_na_faixa = 37 em p = 515761

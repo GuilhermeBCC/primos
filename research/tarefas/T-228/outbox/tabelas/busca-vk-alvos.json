@@ -1,0 +1,46 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "Vinogradov",
+    "Korobov"
+  ],
+  "modo": "literal",
+  "ignorar_caso": false,
+  "raizes": [
+    "research/tarefas/T-228/bundle/arquivos/fontes-t225/git/brain-README.md",
+    "research/tarefas/T-228/bundle/arquivos/artigos",
+    "research/tarefas/T-228/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 5,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-228/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 228,
+      "trecho": "6. Vinogradov, A. I. (1965). The density hypothesis for Dirichlet L-series. *Izv. Akad. Nauk SSSR*, 29, 903-934."
+    },
+    {
+      "termo": "Korobov",
+      "arquivo": "research/tarefas/T-228/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 62,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-228/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 62,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    }
+  ],
+  "total_hits": 3,
+  "controle_positivo": null,
+  "conclusao": "3 ocorrencia(s) para as consultas declaradas em 5 arquivo(s)"
+}

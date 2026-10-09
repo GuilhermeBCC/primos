@@ -1,0 +1,102 @@
+[gancho-portao] alvo=C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\bundle\arquivos\research\ferramentas\portao-precedencia.js sha256=ad1fba36b2cd49288b45b2764438c67e48adcff4e86a213c110bb3fd4e176dc9
+TAP version 13
+# Subtest: OP-880/T-230: consulta efetiva preserva o comparador
+not ok 1 - OP-880/T-230: consulta efetiva preserva o comparador
+  ---
+  duration_ms: 3.926
+  type: 'test'
+  location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    efetiva de "σ > 1/2"
+    + actual - expected
+    
+    + 'sigma 1 2'
+    - 'sigma > 1 2'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'sigma > 1 2'
+  actual: 'sigma 1 2'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia-comparadores.test.js:32:12)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
+not ok 2 - OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
+  ---
+  duration_ms: 14.8232
+  type: 'test'
+  location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'sigma 1 2'
+    - 'sigma > 1 2'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'sigma > 1 2'
+  actual: 'sigma 1 2'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia-comparadores.test.js:53:12)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+not ok 3 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+  ---
+  duration_ms: 0.3221
+  type: 'test'
+  location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    "σ ≥ 1/2"
+    + actual - expected
+    
+    + 'sigma 1 2'
+    - 'sigma ≥ 1 2'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'sigma ≥ 1 2'
+  actual: 'sigma 1 2'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia-comparadores.test.js:66:30)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
+ok 4 - OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
+  ---
+  duration_ms: 0.6474
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25.583

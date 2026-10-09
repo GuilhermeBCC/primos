@@ -1,0 +1,50 @@
+--- bundle/arquivos/research/ferramentas/portao-precedencia.js	2026-10-09 19:57:30.493969000 -0300
++++ outbox/codigo/portao-precedencia.js	2026-10-09 20:00:16.379719400 -0300
+@@ -5,7 +5,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-31
+-// atualizado_em: 2026-08-31
++// atualizado_em: 2026-10-09
+ "use strict";
+ 
+ const fs = require("node:fs");
+@@ -16,16 +16,37 @@
+ const SUBSCRITOS = Object.fromEntries(Array.from("₀₁₂₃₄₅₆₇₈₉").map((c, i) => [c, String(i)]));
+ const GREGAS = { "π": "pi", "γ": "gamma", "Γ": "gamma", "ω": "omega", "Ω": "omega", "θ": "theta", "Θ": "theta", "σ": "sigma", "Σ": "sigma" };
+ 
++// OP-880 (T-230): comparador e parte do termo. Antes, o filtro final apagava `>`, `<` e `=`, a
++// consulta efetiva de `sigma > 1/2` virava `sigma 1 2` e casava linha com `sigma = 1/2`.
++// Agora cada comparador vira um token canonico, na consulta e na linha (as duas passam por
++// aqui), e a fronteira de token de T-214 faz o resto. Tokens canonicos: > < = ≥ ≤ ≠.
++// Negados unicode (≠ ≮ ≯ ≰ ≱) decompoem em NFKD para o comparador positivo + U+0338, e a
++// remocao de marcas os inverteria; por isso passam por um marcador de uso privado que
++// atravessa o NFKD intacto. Setas (`=>`, `->`, `<=>`, `==>`, `<--`...) nao sao comparadores e
++// continuam descartadas, como antes. `<-` nao e seta aqui (ambiguo com `x<-1`).
++const COMPARADORES_LATEX = { geqslant: "≥", geqq: "≥", geq: "≥", ge: "≥", leqslant: "≤", leqq: "≤", leq: "≤", le: "≤", neq: "≠", ne: "≠", gt: ">", lt: "<", nless: "≮", ngtr: "≯", nleq: "≰", ngeq: "≱" };
++const NEGADOS = { "≠": "", "≮": "", "≯": "", "≰": "", "≱": "" };
++const DESNEGADOS = Object.fromEntries(Object.entries(NEGADOS).map(([c, m]) => [m, c]));
++const ENTIDADES = { gt: ">", lt: "<", ge: "≥", le: "≤", ne: "≠" };
++
+ function normalizar(valor) {
+   return String(valor || "")
++    .replace(/\\(geqslant|leqslant|geqq|leqq|geq|leq|neq|nless|ngtr|nleq|ngeq|ge|le|ne|gt|lt)(?![A-Za-z])/g, (_, cmd) => ` ${COMPARADORES_LATEX[cmd]} `)
++    .replace(/&(gt|lt|ge|le|ne);/gi, (_, ent) => ` ${ENTIDADES[ent.toLowerCase()]} `)
++    .replace(/[≠≮≯≰≱]/g, (c) => ` ${NEGADOS[c]} `)
+     .replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/gi, "$1/$2")
+     .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUBSCRITOS[c])
+     .replace(/[πγΓωΩθΘσΣ]/g, (c) => GREGAS[c])
+     .replace(/\\([A-Za-z]+)/g, " $1 ")
+     .normalize("NFKD").replace(/\p{M}/gu, "")
++    .replace(/[-]/g, (m) => DESNEGADOS[m])
++    .replace(/<=+>|<-+>|=+>|-+>|\|->|<==+|<--+/g, " ")
++    .replace(/>=/g, " ≥ ").replace(/<=/g, " ≤ ").replace(/!=|=\/=/g, " ≠ ").replace(/==+/g, " = ")
++    .replace(/[⩾]/g, " ≥ ").replace(/[⩽]/g, " ≤ ")
++    .replace(/[<>=≤≥≠≮≯≰≱]/g, " $& ")
+     .replace(/(\d),(\d)/g, "$1.$2")
+     .replace(/([\p{L}])(\d)/gu, "$1 $2").replace(/(\d)([\p{L}])/gu, "$1 $2")
+-    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ");
++    .toLowerCase().replace(/[^\p{L}\p{N}<>=≤≥≠≮≯≰≱]+/gu, " ").trim().replace(/\s+/g, " ");
+ }
+ 
+ function resolver(relativo, projectRoot = PROJECT_ROOT) {

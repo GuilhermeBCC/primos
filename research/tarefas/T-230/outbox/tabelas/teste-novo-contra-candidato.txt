@@ -1,0 +1,35 @@
+[gancho-portao] alvo=C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia.js sha256=91eb894baf842c216149ea54e5274fcbd73341747293e57ea37dde0e0a0a5499
+TAP version 13
+# Subtest: OP-880/T-230: consulta efetiva preserva o comparador
+ok 1 - OP-880/T-230: consulta efetiva preserva o comparador
+  ---
+  duration_ms: 4.355
+  type: 'test'
+  ...
+# Subtest: OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
+ok 2 - OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
+  ---
+  duration_ms: 7.0691
+  type: 'test'
+  ...
+# Subtest: OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+ok 3 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+  ---
+  duration_ms: 0.5689
+  type: 'test'
+  ...
+# Subtest: OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
+ok 4 - OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
+  ---
+  duration_ms: 0.1443
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18.0419

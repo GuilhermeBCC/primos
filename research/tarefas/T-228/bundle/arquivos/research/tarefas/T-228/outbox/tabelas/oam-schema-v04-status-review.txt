@@ -1,0 +1,105 @@
+# trecho de mathlib-initiative/formalization.yaml@main schema/v0.4.schema.json (commit 99c678e569c7c4c0772db297c5ddd5e4c9b6322e), 2026-10-09; sha256 do arquivo integral 25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce
+# linhas 234-335 (blocos status, fidelity e review)
+
+  234|     "status": {
+  235|       "type": "object",
+  236|       "description": "project status",
+  237|       "properties": {
+  238|         "scope": {
+  239|           "type": "string",
+  240|           "description": "describe the scope of the project"
+  241|         },
+  242|         "sorry_count": {
+  243|           "type": "integer",
+  244|           "minimum": 0,
+  245|           "description": "number of unresolved sorries in the proof development, excluding deliberate placeholders in Comparator challenge modules"
+  246|         },
+  247|         "sorry_in_definitions": {
+  248|           "type": "integer",
+  249|           "minimum": 0,
+  250|           "description": "number of unresolved sorries in proof-development definitions, excluding deliberate definition holes in Comparator challenge modules"
+  251|         },
+  252|         "axioms": {
+  253|           "type": "array",
+  254|           "items": { "type": "string" },
+  255|           "description": "list all axioms used (including standard axioms such as `Quot.sound`)"
+  256|         },
+  257|         "main_results": {
+  258|           "type": "array",
+  259|           "description": "list the main results of the project",
+  260|           "items": {
+  261|             "type": "object",
+  262|             "properties": {
+  263|               "declaration": {
+  264|                 "type": "string",
+  265|                 "description": "declaration proving this main result"
+  266|               },
+  267|               "file": {
+  268|                 "type": "string",
+  269|                 "description": "file containing the declaration"
+  270|               },
+  271|               "sorry_count": {
+  272|                 "type": "integer",
+  273|                 "minimum": 0,
+  274|                 "description": "number of unresolved sorries in the proved declaration, excluding the deliberate placeholder in its Comparator challenge module"
+  275|               },
+  276|               "axioms": {
+  277|                 "type": "array",
+  278|                 "items": { "type": "string" },
+  279|                 "description": "axioms used for this result"
+  280|               },
+  281|               "comparator_config": {
+  282|                 "type": "string",
+  283|                 "description": "path to the comparator (leanprover/comparator) JSON config that verifies this result"
+  284|               },
+  285|               "literature_dependencies": {
+  286|                 "type": "array",
+  287|                 "description": "results this result relies on but does not prove, assumed from the literature",
+  288|                 "items": {
+  289|                   "type": "object",
+  290|                   "properties": {
+  291|                     "statement": {
+  292|                       "type": "string",
+  293|                       "description": "the result being relied on"
+  294|                     },
+  295|                     "source": {
+  296|                       "type": "string",
+  297|                       "description": "the specific source it comes from (reference a `sources` entry)"
+  298|                     }
+  299|                   }
+  300|                 }
+  301|               }
+  302|             }
+  303|           }
+  304|         }
+  305|       }
+  306|     },
+  307|     "fidelity": {
+  308|       "type": "object",
+  309|       "properties": {
+  310|         "divergences": {
+  311|           "type": "string",
+  312|           "description": "places the formalization deviates from sources: generalizations, weakened hypotheses, renamed lemmas, etc."
+  313|         }
+  314|       }
+  315|     },
+  316|     "review": {
+  317|       "type": "object",
+  318|       "description": "review status",
+  319|       "required": ["status"],
+  320|       "properties": {
+  321|         "status": {
+  322|           "type": "string",
+  323|           "minLength": 1,
+  324|           "description": "unchecked | agent-reviewed | self-assessed | peer-reviewed | author-verified | other/freeform"
+  325|         },
+  326|         "reviewers": {
+  327|           "type": "array",
+  328|           "items": { "type": "string" }
+  329|         },
+  330|         "notes": {
+  331|           "type": "string",
+  332|           "description": "more details on the review process"
+  333|         }
+  334|       }
+  335|     },

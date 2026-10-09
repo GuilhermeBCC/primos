@@ -1,0 +1,871 @@
+ The Quasi-Riemann Hypothesis
+
+ OpenAI
+ October 5, 2026
+
+ Abstract
+
+ We establish the quasi-Riemann hypothesis by proving that every Dirichlet L-function,
+including Riemann’s zeta function, has no zeros in the half-plane Re s > 11/12. More
+generally√, we prove the same zero-free half-plane for every finite-order Hecke L-function over
+K = Q( −3). In particular, this rules out the existence of Landau–Siegel zeros.
+
+Contents
+
+1 Introduction 1
+
+2 Outline of the argument 3
+
+3 From the mean-square estimate to the zero-free region 11
+
+4 Poisson summation and the dual mean square 12
+
+5 Iteration of the dual mean-square estimate 18
+
+6 Proof of the completed mean-square estimate 22
+
+7 Proof of the transfer proposition 29
+
+A Arithmetic identities and theta calculations 35
+
+B Separating variables in smooth weights 44
+
+1 Introduction
+
+For a primitive Dirichlet character χ of conductor q, the associated Dirichlet L-function is defined
+for Re s > 1 by the formula
+
+ χ(n)
+ L(s, χ) = ns , Re s > 1,
+
+ n≥1
+
+and admits a meromorphic continuation to s ∈ C [22, §4.6]. When χ is the trivial character,
+L(s, χ) recovers the Riemann zeta function ζ(s) [41].
+
+ The zeros of Dirichlet L-functions are of significant interest, such as for their role in governing
+the distribution of primes in arithmetic progressions. The Generalized Riemann Hypothesis
+predicts that all zeros of L(s, χ) in the critical strip 0 < Re s < 1 satisfy Re s = 1/2. For ζ(s),
+the weaker assertion that there exists ε > 0 such that ζ(s) has no zeros in Re s > 1 − ε is called
+a quasi-Riemann Hypothesis (e.g., in [2, §1], [34, p. 274], and [4, §2]). For Dirichlet L-functions,
+we consider the analogous assertion with a single ε > 0 valid for every primitive character χ,
+independently o√f both conductor and height.
+
+ Let K = Q( −3). The main result of this paper is the following.
+
+ 1
+Theorem 1.1. Every finite-order Hecke L-function over K has no zeros in the half-plane Re s >
+11/12. Thus every Dirichlet L-function, including ζ(s), has no zeros for Re s > 11/12.
+
+ Section 3 proves the theorem assuming Proposition 3.1, whose proof is completed in Sec-
+tion 5.6.
+
+ Theorem 1.1 is a natural intermediate step toward the stronger zero-free region Re s > 7/8
+established in [36, Theorem 1.1]. For simplicity, we have isolated Theorem 1.1 and its proof
+here. By a standard explicit-formula argument (see [6, Chapters 19–20]), Theorem 1.1 gives the
+following quantitative form of the prime number theorem in arithmetic progressions.
+
+Corollary 1.2. Let π(x; q, a) count the primes p ≤ x with p ≡ a (mod q). Write φ for Euler’s
+totient function. For x ≥ 2,
+
+ 1 x dt ≪ x11/12 log x,
+ sup π(x; q, a) −
+ φ(q) 2 log t
+ 1≤q≤x
+
+ (a,q)=1
+
+where the implied constant is absolute and effective.
+
+ Theorem 1.1 has a number of additional arithmetic consequences. By the zero-free-region
+method originating with Rodosski˘ı [42], in the form recorded in [33, Theorem 13.12], the least
+quadratic nonresidue modulo an odd prime p is bounded by a fixed power of log p, which in
+particular proves Vinogradov’s conjecture [49] that this nonresidue is ≪ε pε for every ε > 0.
+See also Bhargava, Ivanyos, Mittal, and Saxena [3, Theorem 6.7] for this consequence of a
+fixed zero-free half-plane. From a computational number theory perspective, this bound allows
+square roots modulo p to be extracted deterministically in time polynomial in log p using the
+Tonelli–Shanks algorithm (see [11, §2.9]). Theorem 1.1 also yields a deterministic polynomial-
+time implementation of Miller’s primality test [32]; note that polynomial-time primality testing
+was previously known unconditionally via the Agrawal–Kayal–Saxena algorithm [1]. For negative
+fundamental discriminants D, Littlewood’s short Euler-product argument [29], applied to the
+fixed zero-free half-plane in Theorem 1.1, together with Dirichlet’s class-number formula (see [6,
+Chapter 6]), yields the effective class-number bound h(D) ≫ |D|/ log log |D|, with an absolute
+computable implied constant. The class-group computations of Elsenhans, Klüners, and Nicolae
+[8, Theorem 2], building on Weinberger [50], give a complete list of imaginary quadratic fields
+with class-group exponent dividing two when there are no Landau–Siegel zeros. Together with
+Grube’s characterization of idoneal numbers and his reduction to fundamental discriminants [15]
+(see [23, Theorem 6 and §2.3]), this shows that Theorem 1.1 confirms the completeness of Euler’s
+list of 65 idoneal numbers.
+
+1.1 Prior work
+
+There is a long line of work establishing zero-free regions for Dirichlet L-functions. Hadamard
+
+and de la Vallée Poussin proved the Prime Number Theorem in 1896 by establishing that ζ(s) has
+
+no zeros on the line Re s = 1 [16, 46]. De la Vallée Poussin subsequently obtained a quantitative
+
+zero-free region to the left of this line [47]. For nonprincipal primitive Dirichlet characters, the
+
+classical zero-free-region theorem of Grönwall and Titchmarsh [14, 45], in the modern form given
+
+in [22, Theorem 5.26] (see also [6, Chapter 14]), gives an absolute, effective constant c0 > 0 such
+
+that c0
+
+ L(σ + it, χ) ̸= 0 if σ > 1 − log(q(|t| + 3)) , (1.1)
+
+with at most one exception for each primitive character. Any exception is a simple real zero,
+can occur only if χ is quadratic, and is called a Landau–Siegel zero. Theorem 1.1 rules out the
+existence of such a zero.
+
+ 2
+There are two parameters in (1.1): the conductor q and the height |t|. Even when q is fixed,
+
+its width tends to zero with the height. Vinogradov and Korobov developed methods [48, 24] to
+
+prove that c1
+ |t|)2/3(log
+ ζ(σ + it) ̸= 0 if σ > 1 − (log log |t|)1/3 , |t| ≥ 3, (1.2)
+
+for an absolute c1 > 0 (Ford [9] gives an explicit value of c1). The assertion of Theorem 1.1 is a
+half-plane of fixed width, independent of both conductor and height.
+
+ As we will see in the outline, the proof of Theorem 1.1 draws on modern developments in
+character large sieves and metaplectic theta series. In particular, the connection between cubic
+Gauss sums and cubic theta coefficients [26, 38] links the argument to work on Patterson’s
+conjecture by Heath-Brown and Patterson [20], Heath-Brown [19], and Dunn and Radziwiłł [7].
+The recursive large-sieve arguments also build on Heath-Brown’s proof of the quadratic large
+sieve inequality [18].
+
+1.2 Organization
+
+Section 2 gives a high-level outline of the argument. Section 3 deduces the zero-free region from
+a mean-square estimate for twisted Möbius sums. Section 4 reduces this estimate to a dual
+mean square with cubic Gauss-sum coefficients. Section 5 states the completed mean-square
+and transfer estimates, combines them into a recursive inequality, and proves the required mean-
+square bound. Sections 6 and 7 prove the completed estimate and the bounds for the remaining
+cube-divisor sums, respectively. Appendix A supplies the arithmetic identities and the detailed
+theta calculation. Appendix B records the smooth separation lemma used throughout.
+
+1.3 Notation
+
+Write O = OK = Z[ω], where ω = e2πi/3. For a ∈ K, write NK/Q(a) = aa = |a|2 for its norm.
+For a nonzero integral ideal a ⊆ O, write NK/Q(a) = #(O/a). We use 1C for the indicator of a
+condition C. For a prime ideal represented by p and a nonzero element or ideal a, write vp(a) for
+its exponent in the prime factorization of a.
+
+ We use standard asymptotic notation, writing f = O(g) or f ≪ g when |f | ≤ Cg, where
+g ≥ 0 and C > 0 is an absolute constant unless otherwise specified. Subscripts indicate possible
+dependence of the implied constant: for example, f ≪ν,W,ε g means |f | ≤ Cν,W,εg, where the
+constant may depend on ν, W, ε but is uniform in all other varying parameters. For nonnegative
+f, g, we write f ≍ g when f ≪ g and g ≪ f . A dyadic norm range is an interval R ≤ NK/Q(a) <
+2R; a sum over dyadic scales uses R = 2j.
+
+ We use D ≥ 2 as an ambient size parameter; in the main argument, it is the original norm
+scale introduced in the outline below. Auxiliary scales may vary within ranges bounded by fixed
+powers of D. We write
+
+ A ≼ B if A ≪ε DεB for every ε > 0,
+
+uniformly in the varying parameters over their stated ranges. Implied constants may also depend
+on the fixed data specified in each statement.
+
+2 Outline of the argument
+
+In this section, we sketch the proof of Theorem 1.1, suppressing various coprimality conditions,
+local factors, and details of smoothing. The precise statements appear in Sections 3–7.
+
+ 3
+2.1 Step 1: Reduction to power-saving estimates for twisted Möbius sums
+
+Fix a finite-order Hecke character ν of K. Let LK(s, ν) be the corresponding Hecke L-function.
+We extend ν by zero to ideals not coprime to its conductor. We will deduce Theorem 1.1 from
+a power-saving estimate for ν-twisted Möbius sums.
+
+ Let µ denote the ideal Möbius function on K. All original ideal sums run over nonzero
+integral ideals. As in Section 3, the ideals in these sums are understood to be prime to 2, 3, and
+the conductor of ν. For a norm scale D > 0, consider
+
+ A1(D) = µ(n)ν(n)W (NK/Q(n)/D),
+
+ n
+
+where W ∈ Cc∞((0, ∞); C) is a smooth cutoff function. Thus A1(D) is a smoothed ν-twisted
+Möbius sum over ideals of norm comparable to D, with roughly D terms. We seek a power
+saving over this size: for a fixed δ > 0 and every ε > 0,
+
+A1(D) ≪ν,W,ε D1−δ+ε for every W ∈ Cc∞((0, ∞); C). (2.1)
+
+The implication from (2.1) to a zero-free half-plane is the smoothed Hecke version of the classical
+
+relation between Möbius sums and zero-free regions. In the zeta-function case, the equivalence
+between the Riemann Hypothesis and the bound n≤x µ(n) ≪ε x1/2+ε is due to Littlewood [28];
+see also [31, §1]. Section 3 gives the complete argument needed here.
+
+2.2 Step 2: Embedding the sum in a family
+
+In order to estimate A1(D), we embed it into a family of such sums, parametrized by u ∈ OK,
+by introducing a sextic twist. We call an element of O primary if it is congruent to 1 modulo 3.
+The ring O = Z[ω] is Euclidean, so it has unique factorization and every ideal is principal; for an
+ideal coprime to 3, multiplying any generator by a unique unit gives n ≡ 1 (mod 3), since the
+six units represent the six invertible residue classes modulo 3. For a primary element n, we write
+µ(n) = µ((n)) and ν(n) = ν((n)); divisor sums count each ideal divisor once, using its primary
+generator. For an ideal n prime to 6, use its unique primary generator n and write
+
+ χn(u) = χn(u) = (u/n)6.
+
+Here (u/n)6 is the sextic residue symbol, extended by zero when (u, n) ̸= 1.1 We also write (u/n)2
+and (u/n)3 for the quadratic and cubic residue symbols, defined by the same convention with 6
+replaced by 2 and 3, respectively. When (n, 6) = 1, they equal χn(u)3 and χn(u)2. Restrictions
+that keep these symbols defined are understood when omitted in the outline. The family is
+
+ Au(D) = µ(n)ν(n)χn(u)W (NK/Q(n)/D). (2.2)
+
+ n
+
+Fix 0 < ϑ ≤ 1/10. The crucial estimate, Proposition 3.1, is that
+
+ |Au(D)|2 ≪ν,W,ϑ,ε D1+εH, H = D1+ϑ. (2.3)
+
+0<NK/Q(u)≤H
+
+In a mean square, we call the variable in the outer sum the row and the variable in the inner
+sum the column. In (2.3) these are u and n, respectively. Up to the factor of Dε, (2.3) can be
+
+thought of as saying that the family {Au(D)} exhibits “square-root cancellation” on average (in
+the L2 sense) over u.
+
+ 1For a primary prime p ∤ 6 and p ∤ u, (u/p)6 is the unique sixth root of unity congruent to u(NK/Q(p)−1)/6
+modulo p; set (u/p)6 = 0 when p | u. Extend multiplicatively in the denominator to define χn(u) = (u/n)6 for
+primary n coprime to 6. For the unit ideal, χ1(u) = 1 for every u, including u = 0.
+
+4
+ The mean-square estimate (2.3) gives the desired power saving for A1(D) because Ap6(D) ≈
+A1(D) for many primes p. For a primary prime p with Y /2 < NK/Q(p) ≤ Y , the identity
+χn(p6) = 1p∤n leaves only OW (D/Y ) differing terms and hence gives
+
+ Ap6(D) = A1(D) + OW (D/Y ). (2.4)
+
+By Landau’s prime ideal theorem [27] (see [22, Theorem 5.33]), there are ≍ Y / log Y choices of
+
+such p. Taking Y = H1/6, considering the contribution of such terms to (2.3) and using (2.4)
+
+gives
+
+ |A1(D)|2 ≪ D1+εH5/6 + D2H−1/3. (2.5)
+
+With H = D1+ϑ, this gives A1(D) ≪ D11/12+5ϑ/12+ε for every fixed 0 < ϑ ≤ 1/10. Choosing
+ϑ sufficiently small for each requested exponent loss yields A1(D) ≪ν,W,ε D11/12+ε. Therefore it
+
+remains to establish (2.3).
+
+2.3 Step 3: Poisson summation
+
+We turn to the task of proving the mean-square estimate (2.3). Now that we have introduced
+the row variable u, we can apply Poisson summation in this variable. This introduces sextic
+Gauss sums, arising from the Fourier transforms of the sextic characters. Upon application of
+the Gauss–Jacobi identities, these sextic Gauss sums absorb the factor of µ and turn into cubic
+Gauss sums. We interpret the resulting cubic Gauss sums as coefficients of Kubota’s cubic theta
+function. In the next step, we use the automorphy of this theta function. For now, we explain
+the appearance of these Gauss sums in more detail.
+
+ Define the additive character
+
+ √
+ e(z) = exp(4πi Im z/ 3) (z ∈ C).
+
+For a squarefree Eisenstein integer n ≡ 1 (mod 3) prime to 6 and an integer j, define the
+normalized Gauss sums
+
+ γj(n) = 1 χn (x)j e(x/n). (2.6)
+
+ NK/Q(n) x mod n
+
+For j = −1, we interpret χn−1 as the conjugate character χn.
+ Consider the classical identity
+
+ 2
+ −1 1 x e2πix/m ,
+ =√
+ m m m
+ x mod m
+
+where m is an odd squarefree positive integer and the symbols are Jacobi symbols. We would
+
+like a similar decomposition for µ instead of −1 . Following the work of Hasse [17, pp. 443–445]
+ m
+
+and Heath-Brown [19, (2)], we derive the following identity in Appendix A.1, valid for squarefree
+
+primary n away from a fixed set of excluded primes:
+
+ µ(n)γ−1(n) = χn(−1)G(n)−1α(n)γ2(n), n G(n) = χn(4)γ3(n).
+ α(n) = ,
+ |n|
+
+Here G(n) is a fixed ray-class factor. The factor γ−1(n) comes from Poisson summation; as
+promised, it combines with µ(n) to produce the cubic coefficient α(n)γ2(n) (up to ray-class
+factors). Further details are given in Section 4.
+
+ We call the sums obtained after applying Poisson summation dual sums.2 Rearranging these
+dual sums reduces the problem of estimating u |Au(D)|2 to estimating the following family of
+
+ 2For this terminology, see [40, p. 440], [25, §2.3], and [10, arXiv abstract].
+
+ 5
+column sums (for clarity, we have suppressed auxiliary twists and coprimality conditions):
+
+ Bh(X) = α(n)γ2(n)ξ(n)χn(h)U (NK/Q(n)/X). (2.7)
+
+ n∈O
+ n≡1 (3)
+
+ n squarefree
+
+Here h is the new row variable, Fourier dual to u, while U is a smooth weight restricting the
+
+column variable n to norm comparable to X. We choose ξ to be either νη or νη, where η ranges
+over a finite set of ray class characters of fixed modulus.3 For each choice of ξ, this defines a
+
+family of sums Bh(X).
+ After treating the diagonal and separating the smooth weights, we roughly get that
+
+ |Au(D)|2 ≼ DH + H |Bh(D)|2. (2.8)
+ D
+ 0<NK/Q(u)≤H 0<NK/Q(h)≪H
+
+Here H ≍ D2/H is the dual norm scale. This schematic comparison suppresses the common
+factors arising when the square is expanded. Thus the desired estimate is
+
+ |Bh(D)|2 ≼ D2. (2.9)
+
+ 0<NK/Q(h)≪H
+
+2.4 Step 4: Relation to cubic Gauss sums and Kubota’s cubic theta function
+
+To estimate (2.9), we first identify the cubic Gauss coefficients with Fourier coefficients of a theta
+function. Its transformation law applies to a sum with extra cube factors, which we will remove
+in Step 5.
+
+ Let θ(z, v) be Kubota’s cubic theta function on hyperbolic three-space (z ∈ C, v ∈ R>0),
+obtained as a residue of a cubic metaplectic Eisenstein series [26, 38]. We use the normalization
+of [7, §5.1, (5.6)–(5.8)], recalled below in (6.1).
+
+ Put λ = 1 + 2ω. For primary elements n, b ∈ O = Z[ω], with n squarefree and (nb, 6) = 1, let
+cθ(nb3) denote the Fourier coefficient of θ indexed by λ−3nb3 in its expansion in z. Patterson’s
+formula [38, Theorem 8.1], recorded in [7, (5.7)], gives
+
+ cθ(nb3) = 35/2|b| χn(λ)2γ2(n). (2.10)
+
+Taking b = 1 in (2.10) and substituting into (2.7) yields
+
+ Bh(X) = 3−5/2 cθ(n)α(n)χn(λ)2ξ(n)χn(h)U (NK/Q(n)/X). (2.11)
+
+ n∈O
+ n≡1 (3)
+
+ n squarefree
+
+Thus (2.11) expresses Bh(X) as a smoothed, twisted sum of the squarefree-index coefficients of
+θ. This connection was used by Heath-Brown and Patterson to study Kummer sums [20].
+
+ To use the summation formula for theta coefficients, we embed the sum (2.11) in a completed
+sum, by including terms indexed by nb3. This use of cube completion follows Dunn and Radziwiłł
+[7, Lemma 5.4 and Proposition 5.3], with the underlying theta coefficients given by Patterson
+[38, Theorem 8.1]. For fixed h, ξ, and U , define
+
+ 1 cθ(nb3)α(nb3)χnb3 (λ)2ξ(nb3)χnb3 (h)U (NK/Q(nb3)/X).
+Th (X ) := √ (2.12)
+ 35/2 X
+ n,b∈O
+
+ n,b≡1 (3)
+
+ n squarefree
+
+ 3The ray class group modulo an ideal m is the group of fractional ideals prime to m, modulo principal ideals
+generated by elements congruent to 1 modulo m. A ray class character is a character of this finite group. For an
+element prime to m, its ray class means the class of its principal ideal.
+
+ 6
+The b = 1 terms are exactly X−1/2Bh(X); the other terms supply the cube indices in the theta
+expansion. The first goal is to bound the mean square of Th(X) over h.
+
+ The automorphy of θ gives a summation formula that transforms the completed column
+sum Th(X), with the row h held fixed, into dual sums of theta coefficients with new smooth
+weights and character twists. A cusp is represented by a boundary point in K ∪ {∞}. A cusp
+expansion is the Fourier expansion in the horizontal variable after a change of coordinates taking
+infinity to that point. We call its Fourier coefficients cusp coefficients. Our starting point is a
+variant (established in Appendix A.2) of the theta transformation of Dunn and Radziwiłł [7, §5],
+extending work of Patterson [38] and Yoshimoto [51]. The key point is how the character twists
+change. Suppose for illustration that h is squarefree and primary, with (h, 6) = 1. Then, by
+Proposition 6.2, the transformed expression is a finite linear combination of sums of the form
+
+ dθ(m)α(m) χh(m)3V∗♯ NK/Q(m)X . (2.13)
+ 0≠ m∈O NK/Q(m) NK/Q(h)2
+
+The dual column index is m, while h remains the row index. Here dθ(m) denotes the coefficient
+at the Fourier index λ−4m in a cusp expansion of θ, and V∗♯ is the transform in (6.6), applied to
+
+V∗(y) = y1/2U (y). We have suppressed a finite sum over these cusp expansions, fixed periodic
+
+twists, bounded prefactors, and fixed scale constants. Within each fixed ray class of h, the coef-
+
+ficient sequences and transformed weights are independent of h by Lemma 6.3. Proposition 6.2
+gives the precise formula, writing d(ℓ) for the cusp coefficient at ℓ = λ−4m.
+
+ Since V∗♯ decays rapidly at infinity, the effective norm range in (2.13) is NK/Q(m) ≪
+NK/Q(h)2/X, in place of the original range NK/Q(nb3) ≍ X. These dual sums arise from the
+theta transformation and involve theta coefficients on the transformed scale, now twisted by
+
+the quadratic character χ3h. This character arises because, at each prime p | h, the Fourier and
+
+theta factors combine as
+
+ χp−1χp−2 = χp−3 = χ3p. (2.14)
+
+Now a key point is that since χp3 is quadratic, Goldmakher and Louvel’s quadratic large sieve [13,
+Theorem 1.1 and Corollary 1.2] (a generalization of Heath-Brown’s quadratic large sieve [18] to
+
+number fields) bounds the mean square of the sums in (2.13) as h varies. For squarefree quadratic
+
+families with row and column norm ranges M, L, the quadratic large sieve gives the factor M +L,
+
+up to (M L)ε. Crucially, this avoids the additional term (M L)2/3 in Blomer, Goldmakher, and
+
+Louvel’s general higher-order large sieve [5, Theorem 1.3].
+
+We then apply Cauchy–Schwarz in the cube variable and the quadratic large sieve in the
+
+squarefree column variable to estimate the mean square of Th(X). The details are given in the
+proof of Proposition 5.2, which gives, for H, X ≥ 1,
+
+ |Th(X)|2 ≪ε,ξ,U (HX)ε H2 . (2.15)
+ H+
+0<NK/Q(h)≪H
+ X
+
+ √
+At X = D and H ≤ D, the heuristic comparison Bh(D) ≈ D Th(D) would therefore give the
+desired D2 bound. The remaining task is to justify the corresponding mean-square bound by
+
+removing the cube factors.
+
+2.5 Step 5: Removing the cube factors
+
+We now pass from a mean-square bound for Th(X) to one for X−1/2Bh(X), with both averages
+taken over h. Note that one cannot simply discard the terms with b ̸= 1, because the contributions
+from different b can cancel. We begin by undoing the addition of cube factors using Möbius
+inversion. Related completions appear in Patterson [38, Theorem 6.1] and Heath-Brown [19,
+§3], with explicit removal of the cube factors by Möbius inversion in Dunn and Radziwiłł [7,
+Proposition 5.3 and (8.2)].
+
+ 7
+ Fix h and ξ, and write Ph(X) = X−1/2Bh(X) for the b = 1 part of Th(X). Substituting the
+coefficient formula (2.10) into (2.12) gives
+
+ Th(X) = wh(b) Ph X , (2.16)
+ NK/Q(b) NK/Q(b)3
+ b∈O
+
+ b≡1 (3)
+
+where wh(b) = α(b) 3ξ(b)3χb(h)3.
+
+ (2.17)
+
+Each factor in (2.17) is completely multiplicative in b. Thus wh(bc) = wh(b)wh(c) even when b, c
+share prime factors, and |wh(b)| ≤ 1. Möbius inversion (cf. [22, §1.3]) gives
+
+ Ph(X) = µ(d)wh(d) Th X . (2.18)
+ NK/Q(d) NK/Q(d)3
+ d∈O
+
+ d≡1 (3)
+
+Indeed, substituting (2.16) into (2.18) and grouping by the total cube index b gives the factor
+
+wh(b) d|b µ(d), which is 1 for b = 1 and 0 otherwise.
+ The objective is now an estimate for Ph, rather than for the completed sum Th. For the
+
+simplified family and the parameter ranges arising from Step 3, the required bound is
+
+ |Ph(X)|2 ≪ε,ξ,U (HX)εX. (2.19)
+
+ 0<NK/Q(h)≪H
+
+ √
+Since Bh(X) = X Ph(X), this is equivalent to a bound of size X2, up to the same small power,
+
+for the mean square of Bh(X).
+ For 1 ≤ Hc ≤ X1/3, let Ph,≤Hc(X) be the part of (2.18) with NK/Q(d) ≤ Hc. Applying
+
+weighted Cauchy–Schwarz for each fixed h, then summing over h and using (2.15), gives
+
+ |Ph,≤Hc (X)|2
+
+ 0<NK/Q(h)≪H
+
+ 1 1 |Th X/NK/Q(d)3 |2
+ ≤
+ NK/Q(d)≤Hc NK/Q(d) 0<NK/Q(h)≪H
+ NK/Q(e)≤Hc NK/Q(e)
+
+ 1 H + H2NK/Q(d)3 ≼ H + H2Hc3 .
+ ≼ NK/Q(d)≤Hc NK/Q(d) X X
+
+Thus H + H2Hc3
+ X
+ |Ph,≤Hc (X)|2 ≪ε,ξ,U (HX)ε . (2.20)
+
+ 0<NK/Q(h)≪H
+
+For H ≤ X, the estimate (2.20) is within the target (2.19) provided H2Hc3/X ≤ X. Thus we
+apply the completed mean-square bound directly only up to the cutoff
+
+ Hc = min X1/3, X 2/3
+ H
+ . (2.21)
+
+At the basic scales from Step 3,
+
+ X ≍ D, H ≍ D1−ϑ, Hc ≍ D2ϑ/3.
+
+The inverse sum can extend to NK/Q(d) ≍ D1/3, so we must still control the larger divisors.
+
+ 8
+ Write τdiv(b) for the number of nonzero integral ideal divisors of (b). Let Ph,>Hc(X) denote
+the terms with NK/Q(d) > Hc in (2.18), and put Lb = X/NK/Q(b)3. Substituting (2.16) into the
+
+truncated inversion formula for Ph,>Hc(X) obtained from (2.18), and grouping by b = dc, gives
+
+ Ph,>Hc (X) = µ(d)wh(d)wh(c) Ph X
+ NK/Q(d)NK/Q(c) NK/Q(dc)3
+ NK/Q(d)>Hc c
+
+ = β0(b)χb(h)3 Ph(Lb),
+ NK/Q(b)
+ NK/Q(b)>Hc
+
+where all indices are primary and
+
+ β0(b) = α(b) 3ξ(b)3 µ(d), |β0(b)| ≤ τdiv(b).
+
+ d|b
+ NK/Q(d)>Hc
+
+The support of U restricts NK/Q(b) ≪U X1/3. Weighted Cauchy–Schwarz for each h, followed
+by summation, gives
+
+ |Ph,>Hc (X)|2 ≤ τdiv(b) τdiv(b) |Ph(Lb)|2
+ b NK/Q(b) NK/Q(b)
+ 0<NK/Q(h)≪H b 0<NK/Q(h)≪H
+ (2.22)
+
+ ≼ sup |Ph(Lb)|2.
+
+ b 0<NK/Q(h)≪H
+
+Put aξ(n) = α(n)γ2(n)ξ(n). Write
+
+ 1 ∗ 2
+
+ E(H, X) := aξ(n)χn(h)U (NK/Q(n)/X) .
+ X
+ 0<NK/Q(h)≪H n
+
+A star restricts an index to squarefree primary elements. By (2.7) and the definition of Ph, we
+
+have 1
+ E(H, X) =
+ |Bh(X)|2 = |Ph (X )|2 .
+ X
+ 0<NK/Q(h)≪H 0<NK/Q(h)≪H
+
+At the scales from Step 3, our goal is to prove
+
+ E(H, X) ≼ X. (2.23)
+
+At X = D, this is precisely the bound (2.9) for the mean square of Bh(D). Substitution
+into the Poisson comparison (2.8) then gives the required original mean-square estimate (2.3).
+Combining (2.20) for Ph,≤Hc (the terms with NK/Q(d) ≤ Hc) and (2.22) for Ph,>Hc (the terms
+with NK/Q(d) > Hc), with the cutoff (2.21), gives
+
+ E(H, X) ≼ X + sup E(H, Lb).
+
+ b: 1≤Lb≤X/Hc3
+
+It therefore remains to prove E(H, Lb) ≼ X for 1 < Lb ≤ X/Hc3. Here the row range H stays
+fixed, and the required bound is still of size X even though the column scale has decreased to
+Lb.
+
+ We now expand the square and apply Poisson summation in h as before; we now record
+the proof in terms of E(H, Lb). The Gauss-sum coefficients become Möbius coefficients, and
+
+ 9
+the new row variable y has norm at most about Lb2/H. After separating the weights, this gives
+
+schematically
+
+ E(H, Lb) ≼ X + H |M (y)|2,
+ L2b
+ 0<NK/Q(y)≪L2b /H
+
+ ∗
+
+ M (y) = µ(n)ξ1(n)χn(y)U1(NK/Q(n)/Lb).
+
+ NK/Q(n)≍Lb
+
+Here ξ1 is another fixed ray class character and U1 is a smooth compactly supported weight
+produced by separating the variables. The term X includes the diagonal and zero-frequency
+
+contributions, using H ≤ X.
+ Since Lb = X/NK/Q(b)3 ≤ X, we may enlarge the nonnegative sum over y to
+
+ NK/Q(y) ≪ Y, Y = XLb ≥ L2b .
+ HH
+
+The purpose of this enlargement is that a second application of Poisson summation gives a shorter
+
+row range:
+
+ H′ = Lb2 = HLb .
+ YX
+
+The coefficients return to cubic Gauss-sum coefficients, and
+
+ |M (y)|2 ≼ Y Lb + Y E′(H′, Lb).
+
+ 0<NK/Q(y)≪Y
+
+Here E′ has the same form as E, with possibly different smooth weights and fixed characters;
+Y Lb accounts for the zero-frequency contribution. Consequently,
+
+ E(H, Lb) ≼ X + X E′ HLb , Lb , E(H, Lb) ≼ 1 + E′(HLb/X, Lb) .
+ Lb X X Lb
+
+Thus it suffices to prove
+
+ E′ HLb , Lb ≼ Lb.
+ X
+
+This is the original type of estimate at smaller parameters:
+
+ (H′, X′) = H X H′ H
+ NK/Q(b)3 , NK/Q(b)3 , = .
+ X′ X
+
+Both scales decrease while their ratio stays fixed. The factor X/Lb in the preceding inequality is
+exactly what converts the new target bound Lb into the required bound X. These two Poisson
+summations give the transfer estimate: a bound for the remaining mean square in terms of
+new mean squares of the same type. For related uses of an enlarged summation range, see
+Goldmakher–Louvel [13, Lemma 4.4 and the proof of Theorem 4.1], following Heath-Brown [18,
+Lemma 9].
+
+ Combining the bounds (2.20) and (2.22) from the first part of Step 5 with the transfer
+estimate above gives the recursive bound
+
+ E(H, X) ≼ 1 + sup E′(H′, X′) X′ = Lb, H′ = HLb .
+ X′ , X
+ X NK/Q(b)>Hc
+
+ Lb>1
+
+For each b in this supremum, the cutoff (2.21) gives H′ < H(H/X)2 ≪ D−2ϑH. Since H′/X′ =
+H/X, the same contraction applies at every step. After Oϑ(1) steps, every resulting mean square
+either has an empty remainder or has row parameter at most 1, where counting gives the desired
+
+ 10
+bound at its reduced scales. Applying the recursive inequality back through these steps proves
+(2.23) for the original E(H, X), completing the sketch of the proof.
+
+ The preceding sketch suppresses auxiliary twists and common factors for the purpose of
+illustration. To carry out this argument with the auxiliary twists included, we use the family
+
+ 1 ∗ ∗ aξ(n)χn(k)χn(f )4U (NK/Q(n)/X) 2
+
+E(H, X, F ) = XF
+
+ NK/Q(f )≍F 0<NK/Q(k)≪H n
+
+and prove E(H, X, F ) ≼ XF in the parameter ranges of Proposition 5.1. Unlike the sketch above,
+the full argument must also handle the common factors and the resulting dyadic ranges. The
+precise family is defined in (4.9), and Proposition 5.4 states the transfer estimate. Combining it
+with the bounds for the two parts of the inverse sum in Step 5 reduces the row range at each
+step. Section 5 proves the desired bound by a finite iteration, following the admissible-exponent
+method of Heath-Brown [18, Lemma 8 and §8], [19, Lemma 9]; see also [13, Theorem 4.1] and
+[5, §3.2].
+
+3 From the mean-square estimate to the zero-free region
+
+We first carry out Steps 1 and 2 of the outline: extract cancellation in A1(D) from a mean-square
+estimate for the family, then use a Mellin transform to deduce nonvanishing. Fix a finite-order
+Hecke character ν of K and a finite set S of prime ideals that contains all prime ideals above
+2 or 3, as well as all prime ideals dividing the conductor of ν. For an ideal or element a, write
+(a, S) = 1 if no prime ideal in S divides a. An ideal is supported on S if all its prime factors
+[... linhas omitidas 708-3246 do texto integral ...]
+References
+
+ [1] M. Agrawal, N. Kayal, and N. Saxena, PRIMES is in P, Ann. of Math. (2) 160 (2004), no. 2,
+ 781–793.
+
+ [2] S. Bettin and S. M. Gonek, The θ = ∞ conjecture implies the Riemann hypothesis, Mathe-
+ matika 63 (2017), no. 1, 29–33. doi:10.1112/S0025579316000139.
+
+ [3] V. Bhargava, G. Ivanyos, R. Mittal, and N. Saxena, Irreducibility and deterministic r-th
+ root finding over finite fields, in Proceedings of ISSAC 2017, ACM, 2017, 37–44.
+
+ [4] G. Bhowmik and I. Z. Ruzsa, Average Goldbach and the quasi-Riemann hypothesis, Anal.
+ Math. 44 (2018), no. 1, 51–56.
+
+ [5] V. Blomer, L. Goldmakher, and B. Louvel, L-functions with n-th-order twists, Int. Math.
+ Res. Not. (2014), no. 7, 1925–1955. doi:10.1093/imrn/rns257.
+
+ [6] H. Davenport, Multiplicative Number Theory, 3rd ed., revised by H. L. Montgomery, Grad-
+ uate Texts in Mathematics 74, Springer, New York, 2000.
+
+ [7] A. Dunn and M. Radziwiłł, Bias in cubic Gauss sums: Patterson’s conjecture, Ann. of Math.
+ (2) 200 (2024), no. 3, 967–1057. doi:10.4007/annals.2024.200.3.3.
+
+ 46
+ [8] A.-S. Elsenhans, J. Klüners, and F. Nicolae, Imaginary quadratic number fields with class
+ groups of small exponent, Acta Arith. 193 (2020), no. 3, 217–233.
+
+ [9] K. Ford, Zero-free regions for the Riemann zeta function, in Number Theory for the Mil-
+ lennium, II (Urbana, IL, 2000), A K Peters, Natick, MA, 2002, 25–56. Corrected version:
+ arXiv:1910.08205.
+
+[10] E. Frenkel, R. Langlands, and B. C. Ngô, Formule des traces et fonctorialité: le début d’un
+ programme, Ann. Sci. Math. Québec 34 (2010), no. 2, 199–243. arXiv:1003.4578.
+
+[11] S. D. Galbraith, Mathematics of Public Key Cryptography, Cambridge University Press,
+ 2012.
+
+[12] P. Gao and L. Zhao, Mean squares of quadratic twists of the Möbius function, J. Number
+ Theory 247 (2023), 1–14. doi:10.1016/j.jnt.2022.12.007.
+
+[13] L. Goldmakher and B. Louvel, A quadratic large sieve inequality over number fields, Math.
+ Proc. Cambridge Philos. Soc. 154 (2013), no. 2, 193–212. doi:10.1017/S0305004112000370.
+
+[14] T. H. Grönwall, Sur les séries de Dirichlet correspondant à des caractères complexes, Rend.
+ Circ. Mat. Palermo 35 (1913), 145–159. doi:10.1007/BF03015596.
+
+[15] F. Grube, Ueber einige Euler’sche Sätze aus der Theorie der quadratischen Formen, Z. Math.
+ Phys. 19 (1874), 492–519.
+
+[16] J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmé-
+ tiques, Bull. Soc. Math. France 24 (1896), 199–220. doi:10.24033/bsmf.545.
+
+[17] H. Hasse, Vorlesungen über Zahlentheorie, Grundlehren der mathematischen
+ Wissenschaften 59, Springer, Berlin, 1950. doi:10.1007/978-3-642-52795-1.
+
+[18] D. R. Heath-Brown, A mean value estimate for real character sums, Acta Arith. 72 (1995),
+ no. 3, 235–275.
+
+[19] D. R. Heath-Brown, Kummer’s conjecture for cubic Gauss sums, Israel J. Math. 120 (2000),
+ 97–124. doi:10.1007/s11856-000-1273-y.
+
+[20] D. R. Heath-Brown and S. J. Patterson, The distribution of Kummer sums at prime argu-
+ ments, J. Reine Angew. Math. 310 (1979), 111–130. doi:10.1515/crll.1979.310.111.
+
+[21] E. Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der
+ Primzahlen, I, II, Math. Z. 1 (1918), 357–376; 6 (1920), 11–51.
+
+[22] H. Iwaniec and E. Kowalski, Analytic Number Theory, American Mathematical Soci-
+ ety Colloquium Publications 53, American Mathematical Society, Providence, RI, 2004.
+ doi:10.1090/coll/053.
+
+[23] E. Kani, Idoneal numbers and some generalizations, Ann. Sci. Math. Québec 35 (2011),
+ no. 2, 197–227.
+
+[24] N. M. Korobov, Estimates of trigonometric sums and their applications, Uspekhi Mat. Nauk
+ 13 (1958), no. 4(82), 185–192 (Russian). Math-Net.Ru: rm7458.
+
+[25] E. Kowalski, Y. Lin, Ph. Michel, and W. Sawin, Periodic twists of GL3-automorphic forms,
+ Forum Math. Sigma 8 (2020), e15. doi:10.1017/fms.2020.7. Author version.
+
+[26] T. Kubota, On automorphic functions and the reciprocity law in a number field, Lectures in
+ Mathematics, Department of Mathematics, Kyoto University, No. 2, Kinokuniya Book-Store,
+ Tokyo, 1969. Kyoto University repository.
+
+ 47
+[27] E. Landau, Neuer Beweis des Primzahlsatzes und Beweis des Primidealsatzes, Math. Ann.
+ 56 (1903), 645–670. doi:10.1007/BF01444310.
+
+[28] J. E. Littlewood, Quelques conséquences de l’hypothèse que la fonction ζ(s) de Riemann
+ n’a pas de zéros dans le demi-plan R(s) > 1/2, C. R. Acad. Sci. Paris 154 (1912), 263–266.
+ √
+
+[29] J. E. Littlewood, On the class-number of the corpus P ( −k), Proc. London Math. Soc. (2)
+ 27 (1928), no. 1, 358–372.
+
+[30] R. F. Lu, A. Zaman, and H. Zhao, Numerical computations concerning Landau–Siegel zeros,
+ preprint, 2026. arXiv:2602.03626.
+
+[31] H. Maier and H. L. Montgomery, The sum of the Möbius function, Bull. London Math. Soc.
+ 41 (2009), no. 2, 213–226. doi:10.1112/blms/bdn119.
+
+[32] G. L. Miller, Riemann’s hypothesis and tests for primality, J. Comput. System Sci. 13 (1976),
+ no. 3, 300–317.
+
+[33] H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory,
+ Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
+
+[34] M. Ram Murty and A. Sankaranarayanan, Averages of exponential twists of the Liouville
+ function, Forum Math. 14 (2002), no. 2, 273–291.
+
+[35] NIST Digital Library of Mathematical Functions, §10.43, equation (10.43.19).
+ https://dlmf.nist.gov/10.43.E19.
+
+[36] OpenAI, The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8, OpenAI
+ Math Release preprint OAI:The-Quasi-Riemann-Hypothesis-September-30-2026, 2026.
+
+[37] A. Page, On the number of primes in an arithmetic progression, Proc. London Math. Soc.
+ (2) 39 (1935), 116–141. doi:10.1112/plms/s2-39.1.116.
+
+[38] S. J. Patterson, A cubic analogue of the theta series, J. Reine Angew. Math. 296 (1977),
+ 125–161. doi:10.1515/crll.1977.296.125.
+
+[39] I. Petrow and M. P. Young, A generalized cubic moment and the Petersson formula for
+ newforms, Math. Ann. 373 (2019), nos. 1–2, 287–353.
+
+[40] I. Petrow and M. P. Young, The Weyl bound for Dirichlet L-functions of cube-free conductor,
+ Ann. of Math. (2) 192 (2020), no. 2, 437–486. doi:10.4007/annals.2020.192.2.3.
+
+[41] B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsber.
+ Königl. Preuss. Akad. Wiss. Berlin (1859), 671–680. Original text and English translation.
+
+[42] K. A. Rodosski˘ı, On non-residues and zeros of L-functions, Izv. Akad. Nauk SSSR Ser. Mat.
+ 20 (1956), no. 3, 303–306 (Russian).
+
+[43] C. L. Siegel, Über die Classenzahl quadratischer Zahlkörper, Acta Arith. 1 (1935), 83–86.
+ doi:10.4064/aa-1-1-83-86.
+
+[44] T. Tatuzawa, On a theorem of Siegel, Japan. J. Math. 21 (1951), 163–178.
+ doi:10.4099/jjm1924.21.0_163.
+
+[45] E. C. Titchmarsh, A divisor problem, Rend. Circ. Mat. Palermo 54 (1930), 414–429; cor-
+ rection, 57 (1933), 478–479. doi:10.1007/BF03021203; correction.
+
+ 48
+[46] C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers.
+ Première partie: La fonction ζ(s) de Riemann et les nombres premiers en général, Ann. Soc.
+ Sci. Bruxelles, deuxième partie, 20 (1896), 183–256.
+
+[47] C.-J. de la Vallée Poussin, Sur la fonction ζ(s) de Riemann et le nombre des nombres
+ premiers inférieurs à une limite donnée, Mém. Couronnés Autres Mém. Acad. Roy. Sci.
+ Lettres Beaux-Arts Belgique, collection in-8◦, 59 (1899), 1–74. doi:10.3406/marb.1899.2449.
+
+[48] I. M. Vinogradov, A new estimate of the function ζ(1 + it), Izv. Akad. Nauk SSSR Ser. Mat.
+ 22 (1958), no. 2, 161–164 (Russian). Math-Net.Ru: im3962.
+
+[49] I. M. Vinogradov, Selected Works, edited by L. D. Faddeev et al., Springer, Berlin, 1985.
+[50] P. J. Weinberger, Exponents of the class groups of complex quadratic fields, Acta Arith. 22
+
+ (1973), 117–124. doi:10.4064/aa-22-2-117-124.
+[51] A. Yoshimoto, On the cubic theta function, Nagoya Math. J. 105 (1987), 153–167.
+
+ 49
+

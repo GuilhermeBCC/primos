@@ -1,0 +1,1315 @@
+ The joint Dickman law for consecutive integers
+
+ OpenAI
+ September 24, 2026
+
+ Abstract
+
+ Let P+(n) denote the largest prime factor of n. We prove that log P+(n)/ log n and
+log P+(n + 1)/ log n are asymptotically independent in ordinary natural density, with Dickman
+marginals. This resolves the Erdo˝s–Pomerance joint Dickman conjecture positively and implies
+that the ordering P+(n) < P+(n + 1) has natural density 1/2.
+
+Contents
+
+1 Introduction 2
+
+2 Large-prime labels and their short averages 6
+
+3 Arithmetic preliminaries at an auxiliary log scale 14
+
+4 Amplifying a mixed correlation 26
+
+5 From mixed amplification to an independent-site kernel 36
+
+6 A second moment for the latent rows 42
+
+7 Smoothing channels on logarithmic and residue space 50
+
+8 Integral approximation by endpoint features 56
+
+9 Sampling the integral cut comparison 67
+
+10 Vanishing of the main energy 72
+
+11 Marginals, the joint law, and the ordering corollary 77
+
+References 81
+
+ 1
+1 Introduction
+
+For an integer n ≥ 2, let P+(n) denote its largest prime divisor, and put P+(1) = 1. The Dickman–
+de Bruijn function ρ is the continuous function on [0, ∞) determined by
+
+ ρ(u) = 1 (0 ≤ u ≤ 1), uρ′(u) = −ρ(u − 1) (u > 1).
+
+The classical theory of smooth numbers, beginning with Dickman and developed by Ramaswami
+and de Bruijn [4, 6, 22], gives
+
+ 1 #{n ≤ X : P+(n) ≤ Xa} −→ ρ(1/a) (0 < a ≤ 1).
+ X
+
+Our result identifies the joint law at two consecutive integers.
+
+Theorem 1.1 (Joint Dickman law). For every fixed a, b ∈ (0, 1),
+
+lim 1 #{2 ≤ n ≤ X : P+(n) ≤ na, P+(n + 1) ≤ nb} = ρ(1/a)ρ(1/b).
+ X
+X→∞
+
+Here the limit is taken over all real X, with ordinary, unweighted counting.
+
+ Thus log P+(n)/ log n and log P+(n + 1)/ log n have, in natural density, independent limiting
+distributions with distribution function a → ρ(1/a), continuously extended to [0, 1]. Section 11
+proves the corresponding law with fixed thresholds Xa, Xb, derives the displayed moving-threshold
+statement, and identifies this continuous limiting law. Inclusion–exclusion using the fixed-threshold
+law and its marginals gives the upper-tail independence conjecture of Erdo˝s and Pomerance [7,
+p. 311].
+
+ The comparison conjecture usually attributed to Erdo˝s and Turán is a consequence, rather than
+a separate main theorem.
+
+Corollary 1.2. One has
+
+ lim 1 #{2 ≤ n ≤ X : P+(n) < P+(n + 1)} = 1 .
+ X 2
+ X→∞
+
+The reverse ordering has the same natural density.
+
+ The limiting marginal is continuous, so its product measure gives zero mass to the diagonal;
+symmetry then gives the corollary. In particular, no quantitative separation estimate is needed for
+this deduction.
+
+1.1 Previous work
+
+Erdo˝s and Pomerance [7] formulated the joint independence problem and proved that each ordering
+has positive lower natural density. Their explicit lower bound was 0.0099. They also proved that for
+every ε > 0, some δ > 0 makes the number of integers n < X satisfying X−δ < P+(n)/P+(n + 1) <
+Xδ less than εX for all sufficiently large X [7, Theorem 1]. The lower-density bound was increased
+to 0.05544 by de la Bretèche, Pomerance and Tenenbaum [5, Section 3], and to 0.05866 by an
+observation of Fouvry recorded in the same section. Wang [27, 28] obtained 0.1063 and 0.1356, and
+Lü and Wang [15] obtained 0.2017. Yang’s recent preprint [30, Theorem 1.4] gives 0.280 for both
+orderings. These are bounds on lower natural densities; they do not assert that a natural density
+exists.
+
+ 2
+ For the joint law itself, Teräväinen [26, Theorem 1.14] proved the predicted product in logarith-
+mic density. That is, for fixed 0 < a, b < 1, the indicator in Theorem 1.1, averaged with weight 1/n
+and normalization 1/ log X, tends to ρ(1/a)ρ(1/b). His Theorem 1.16 gives logarithmic density
+1/2 for the ordering, while Theorem 1.19 proves positive lower natural density for every nonde-
+generate rectangle of normalized largest-prime-factor values inside (0, 1)2. Tao and Teräväinen [24,
+Remark 3.3, equation (50)] then obtained the joint product law for ordinary averages outside an
+exceptional set of scales of logarithmic density zero; their Corollary 1.16 gives the corresponding or-
+dering result. Wang [29] proved the ordinary joint law under the Elliott–Halberstam conjecture for
+friable integers. Jiang, Lü and Wang [13] established averaged-over-shift forms of the conjectures, a
+different conclusion from a result at the fixed shift one.
+
+ The more recent work of Tao and Teräväinen [25, Theorem 1.8] gives a quantitative joint law
+outside an exceptional set of scales, with uniformity in the smoothness parameters and a power
+saving in log X. Theorem 1.1 concerns fixed parameters and has no exceptional scales; it does
+not assert their quantitative error term or their uniformity for growing parameters. Relative to
+the results just described, the distinction is therefore the unconditional ordinary limit at every
+sufficiently large scale, not a new marginal distribution or a logarithmically averaged independence
+statement.
+
+1.2 Method and organization
+
+We first replace the largest prime factor by finitely many prime counts. For a fixed integer J ≥ 2,
+divide the primes in (x1/J, x] into bins Bk,x = (xk/J, x(k+1)/J], 1 ≤ k < J. If ΩE(n) counts prime
+
+factors in E with multiplicity, a choice of unit complex numbers ζk defines the bin character
+
+ J −1 ΩBk,x (n)
+ k
+ ∏ f x (n) = ζ .
+
+ k=1
+
+Let gx be defined by a second arbitrary phase vector, and let Fx = fx − µ, where µ is the limiting
+mean of fx. Finite Fourier inversion reduces the joint law to the mixed decorrelation
+
+ 1 ∑ gx (n) Fx (n + 1) −→ 0.
+ x
+ n<x
+
+Here x runs through integer scales. The two phase vectors may differ. This freedom gives indepen-
+
+dence of the two count vectors.
+
+Two properties of these functions connect the beginning and end of the proof. First, every
+
+fixed positive integer multiplier has all its prime factors below the bins once x is large. Thus
+
+Fx(un) = Fx(n) and gx(un) = gx(n) for each fixed u. Second, Fx has cancellation in averages over
+
+growing intervals that remain short relative to the original scale. Let B be the auxiliary parameter
+
+and let T = T(B) → ∞ be the growing shift scale. If PB is a finite set of primes with min PB → ∞,
+
+define p−v/B
+ 2
+ ∏ GB,v (n) = 1 + , v ≥ 0.
+
+ p∈PB
+
+ p|n
+
+For any interval IB of LB → ∞ consecutive integer shifts, and fixed 0 < s0 < s1, positive integer D,
+residue r (mod D), and v ≥ 0, Section 2 proves
+
+ 2
+
+ lim lim sup ∑ 1 1 ∑ Fx(n + i)GB,v(n + i) = 0.
+
+ B→∞ x→∞ Tx s0Tx≤n≤s1Tx LB i∈IB
+ i≡r (mod D)
+
+ 3
+At fixed B the shift interval is short relative to x, while the base points have size Tx. This is the
+scale produced by the divisor substitution below.
+
+ The centered function Fx is not multiplicative. On the relevant ranges n = OB(x), the bin
+counts take values in a fixed finite set. This permits interpolation by a fixed finite family of real,
+nonnegative multiplicative functions. After resolving the residue condition by Dirichlet characters,
+the real short-interval theorem of Matomäki and Radziwiłł [16, Theorem 1] compares the principal
+components with long means whose centered combination vanishes. The complex theorem of
+Matomäki, Radziwiłł and Tao [17, Theorem A.1, corrected version] controls the nonprincipal twists.
+The rest of the proof must reduce the mixed correlation to this particular cancellation statement.
+
+ Suppose, then, that the mixed correlation stays nonzero along a sequence of scales. The
+profinite integers Z encode compatible residue classes modulo all positive integers and carry Haar
+probability measure. Passing to a subsequence gives a bounded profile W(t, w) on (0, ∞) × Z. Its
+integral against each fixed compactly supported continuous test Φ(t, w) is the subsequential limit
+of the mixed averages weighted by Φ(n/x, n), with n in the second argument viewed through
+its residues. A fixed nonnegative compactly supported smooth cutoff ϕ can be chosen so that
+
+ ϕ(t)W(t, w) dt dw ̸= 0, where dt is Lebesgue measure and dw is Haar measure.
+ For an integer n, the amplifier defines DB(n) as a nonnegative weighted count of factorizations
+
+n = am and n + 1 = cla, restricted by eB < c < e2B and Tc < a < 2Tc. At fixed B its coefficient
+list is finite, and the same formula defines a function on Z depending only on residues at primes
+above a cutoff tending to infinity. The construction gives DB Haar mean at least d0 > 0 for large
+B and bounded L2 norm. To prove these bounds, the argument passes to a comparison model
+in which each site prime is assigned by an independent fair coin to the coefficient divisor or
+the remaining factor. The first and second moments are analyzed through one split and two
+conditionally independent splits of the same site prime sets. For each fixed B, Φ(t, w) = ϕ(t)DB(w)
+is an allowed profile test, so along the selected subsequence
+
+lim 1 ∑ ϕ(n/ x) gx (n) Fx (n + 1)DB(n) = ϕ(t)W(t, w)DB(w) dt dw.
+ x
+x→∞ n≥1
+
+Independence from every fixed residue coordinate and L2 approximation of ϕW show that the
+
+right-hand side has absolute value bounded away from zero as B → ∞.
+
+For fixed B and large x, writing n = am in this weighted average replaces gx(n) by gx(m). For
+
+each fixed pair (c, m), the remaining terms form a sum over a satisfying c | am + 1, with nonnegative
+
+divisor and smooth weights multiplying Fx(am + 1). Cauchy–Schwarz in (c, m) removes the unit-
+
+modulus factor gx(m) and squares this inner sum. The resulting normalized quadratic energy has
+
+a positive lower bound, while its equal-coefficient diagonal tends to zero in the same iterated limit.
+
+A positive contribution therefore remains from distinct indices a, b. Section 4 proves these moment
+
+and energy claims.
+
+For such a pair, c divides both am + 1 and bm + 1. Thus m is a unit modulo c and a − b = jc,
+
+with 0 < |j| < T by the coefficient windows. Writing la = (am + 1)/c and lb = (bm + 1)/c, the
+
+exact substitution
+
+ n′ = bla, n′ + j = alb
+
+turns the label product into Fx(n′)Fx(n′ + j) by invariance under the fixed multipliers a, b, c. The
+new endpoints have size Tx. The off-diagonal energy is therefore a weighted graph of ordinary
+additive shifts. Its edge weights depend on endpoint prime sets and on additional residue data
+from each divisor representation.
+
+ Group the new endpoints into blocks N + i, 1 ≤ i ≤ M, with M = ⌈C6T⌉ for a fixed large C6,
+and put s = N/(Tx). Section 5 couples the actual auxiliary-prime divisibility sets at these positions
+
+ 4
+to independent model sets Si, each formed by including every auxiliary prime p independently
+with probability 1/p, and averages the extra residue weight of each representation. This compares
+the arithmetic graph with an endpoint kernel Lik(Si, Sk; s) in expected cut norm. Here cut norm
+is the largest absolute normalized pairing with two real vectors bounded by one, chosen after
+the matrix is known. Section 6 controls representation multiplicity and provides the averaged
+second-moment bounds needed for sampling.
+
+ The aim is now to replace this endpoint kernel by products of functions of its two endpoints.
+For an endpoint type S, let b be the product obtained by retaining each prime independently with
+probability 1/2. The features used in the comparison are
+
+Vl (S) = | 1 | Psplit log b ∈ Il S ,
+ Il B
+
+where the Il form a fixed coarse partition of a compact logarithmic interval, chosen for a desired
+accuracy. The channel estimates in Section 7 show that fair splitting suppresses residue dependence
+and makes logarithmic outputs uniformly approximable on this partition. Fourier detection of
+a − b = jc then lets Section 8 apply arithmetic estimates to the coefficient c and these channel
+estimates to the endpoints. The resulting comparison has the form
+
+∑ cl,B(j, s)Vl(Si)Vl(Sk), j = k − i,
+
+ l
+
+where i, k are the endpoint positions. The scalar coefficients separate an arithmetic factor in |j| from
+a smooth factor in the normalized lag |j|/T and the common block origin s. The number of features
+is fixed, while their values and the coefficients may depend on B.
+
+ The feature comparison first holds after integration against separate functions of the two
+independent endpoint sets. The actual labels need not have this single-site form, and an optimizing
+test can depend on the whole configuration. Section 9 upgrades the comparison to expected cut
+norm by approximating an optimizing cut with a small sample of columns. Finally, polynomial
+approximation of each log-window indicator expresses Vl, up to a small mean-square error, as a
+fixed finite combination of
+
+∏ Esplit e−v log b/B | S = 1 + p−v/B .
+ 2
+ p∈S
+
+At an integer endpoint these are exactly GB,v. The arithmetic lag factor is approximated in mean
+over lags by a fixed periodic function. For a fixed small δ > 0 chosen for the desired accuracy,
+subdivide each position block into a fixed number of intervals whose lengths grow with T and are
+at most δT. Within each interval pair, the normalized lag varies by at most 2δ. Approximating the
+smooth lag factor there and resolving the periodic factor into fixed residue classes turns the feature
+energy, up to a controlled error, into products of the weighted short averages already controlled
+in Section 2. Their vanishing contradicts the positive energy. Sections 10 and 11 complete this
+argument and the passage from bin events to the joint law.
+
+ The divisor amplification and graph comparison have close antecedents in Tao’s logarithmic
+correlation argument [23], the prime-divisibility graphs of Helfgott and Radziwiłł [12], Pilatte’s
+product-of-primes amplification [21], and the mixed-function decoupling of Tao and Teräväinen [25,
+Section 3.1]. The present rough-divisor graph and its endpoint comparison are proved locally. The
+sampling argument likewise builds on the cut-based methods of Frieze and Kannan [10], Alon,
+Fernandez de la Vega, Kannan and Karpinski [1, Lemma 3], and Borgs, Chayes, Lovász, Sós and
+
+ 5
+Vesztergombi [2, Theorem 4.6]. Because the kernels here vary with B and can be large, the proof
+establishes the moment bounds needed before applying bounded-differences concentration [18].
+
+ The arithmetic estimates are developed in Section 3 using Selberg–Delange theory, character
+estimates and upper-bound sieves in the forms recorded by Granville and Koukoulopoulos [11],
+Koukoulopoulos [14], and Ford [8, 9]. The minor-arc input in Section 8 is the exponential-sum
+estimate of Montgomery and Vaughan [20]. Throughout the proof, the original scale x tends
+to infinity before the auxiliary scale B. Bin data, feature degrees, residue moduli and divisor
+multipliers are fixed in that inner limit. The contradiction applies to a subsequence of every
+possible bad sequence of original scales, and hence yields the full ordinary limit.
+
+2 Large-prime labels and their short averages
+
+We encode the large prime factors by two independently chosen multiplicative labels. Their one-
+variable distributions have limits independent of fixed residue conditions. We establish those
+limits and the weighted short-average estimate needed to prove that the two labels decorrelate at
+consecutive integers. In the short-average estimate the original counting scale x tends to infinity
+before the auxiliary parameter B does. The scale x > 1 is real unless a statement explicitly restricts
+it to integers.
+
+2.1 Labels and their one-variable distributions
+
+Fix an integer J ≥ 2. For 1 ≤ k < J put
+
+ Bk,x = (xk/J, x(k+1)/J]. (2.1)
+
+If E is a set of primes, ΩE(n) denotes the number of prime factors of n belonging to E, counted with
+multiplicity. Fix complex numbers ζ1, . . . , ζ J−1 and ξ1, . . . , ξ J−1 of absolute value one, independent
+of x, with no relation required between the two vectors. Define the completely multiplicative
+function fx by
+
+ ζk, p ∈ Bk,x, 1 ≤ k < J, J−1 ΩBk,x (n)
+ 1, p ∈/ 1≤k<J Bk,x. k
+fx(p) = ∏ f x (n)= ζ . (2.2)
+
+ k=1
+
+Define the completely multiplicative label associated with (ξk) by
+
+ J −1 ΩBk,x (n)
+ k
+ ∏ gx (n)= ξ . (2.3)
+
+ k=1
+
+Both labels have absolute value one. For every fixed C > 0, every integer n ≤ Cx has at most J
+
+prime factors in the union of the bins, once x is sufficiently large in terms of C, J. Indeed, J + 1 such
+factors would have product exceeding x1+1/J > Cx.
+
+Lemma 2.1 (One-variable distribution). For every fixed 0 < α < β < ∞, positive integer q, and residue
+class a (mod q), the distribution of
+
+ ΩBk,x (n) 1≤k<J
+
+among the integers αx < n ≤ βx, n ≡ a (mod q), normalized to have mass one, converges as x → ∞. Its
+limit depends only on J, and not on α, β, q, a.
+
+ 6
+Consequently there is a number µ = µ(J, ζ1, . . . , ζ J−1) with |µ| ≤ 1 such that
+
+ lim −∑ q fx(n) = µ. (2.4)
+ (β α)x
+ x→∞ αx<n≤βx
+
+ n≡a (mod q)
+
+The same assertion holds for gx, with a mean µg depending only on J and the vector (ξk)kJ−=11. Write
+
+ Fx(n) = fx(n) − µ. (2.5)
+
+Then |Fx(n)| ≤ 2, and for every fixed positive integer u,
+
+ Fx(un) = Fx(n), gx(un) = gx(n) (n ≥ 1) (2.6)
+
+for all sufficiently large x in terms of u, J.
+
+Proof. We prove convergence by computing all mixed factorial moments of the bin counts. We first
+
+record the elementary prime estimates used in this calculation. Put ϑ(z) = ∑p≤z log p. For z ≥ 2
+
+we have z log p
+ log z , p
+ ϑ(z) ≪ z, π(z) ≪ ∑ = log z + O(1). (2.7)
+
+ p≤z
+
+Indeed, the primes in (m, 2m] divide (2mm), givin√g ϑ(2m) − ϑ(m) ≪ m. Dyadic summation proves
+the first estimate, and separating the primes at z proves the second. Moreover,
+
+ ∑ log p = ∑ ϑ(z1/ν) ≪ z,
+ pν≤z
+ 1≤ν≤log2 z
+
+ √
+because the terms with ν ≥ 2 are O( z log z). Expanding log n over prime powers now gives
+
+ ∑ log n = ∑ log p ⌊z/pν⌋ = z ∑ log p + O(z).
+ p
+ n≤z pν≤z p≤z
+
+The floor errors use the preceding prime-power bound, and the terms with ν ≥ 2 use
+
+∑p ∑ν≥2(log p)/pν < ∞. Integral comparison on the left proves the third estimate in (2.7).
+Partial summation yields
+
+ ∑ xs < p≤xt 1 −→ log(t/s) (0 < s < t fixed), (2.8)
+ p
+
+as well as ∑p≤z 1/p = log log z + O(1).
+ The number of integers n ≤ βx divisible by p2 for some prime p > x1/J is at most
+
+ ∑ βx 1 √ = o(x).
+ p2 + Oβ( x)
+
+ p>x1/J
+
+This remains negligible relative to the size of any one fixed progression in the lemma. We may
+
+therefore replace multiplicity counts by counts of distinct primes.
+ For the mixed factorial moments of these distinct-prime counts, write (b)r = b(b − 1) · · · (b −
+
+r + 1) and (b)0 = 1. Fix nonnegative integers r1, . . . , rJ−1, and let r = r1 + · · · + rJ−1. The case
+r = 0 is immediate. For r > 0, a term in the factorial-moment expansion selects, in order, rk distinct
+
+ 7
+primes from bin k, for each k. Denote their product by d; only d ≤ βx can contribute. The number
+
+of such selections is OJ,β,r(x/ log x). To see this, fix every selected prime except one, and write d1
+for their product. If the last prime has any admissible choice, its upper bound βx/d1 exceeds x1/J.
+The prime-counting upper bound therefore gives at most
+
+ OJ,β x
+ d1 log x
+
+choices. Summing this bound over the other primes costs a bounded product of reciprocal prime
+
+sums over the bins. We may drop distinctness and product restrictions when taking this upper
+
+bound.
+
+For sufficiently large x, every selected prime is coprime to q. The Chinese remainder theorem
+
+then gives
+
+ #{αx < n ≤ βx : n ≡ a (mod q), d | n} = (β − α)x + O(1).
+ qd
+
+The sum of the errors over all selections is o(x). After normalization, the factorial moment is
+consequently the reciprocal sum over the selections with d ≤ βx, up to o(1).
+
+ In the variable v = log p/ log x, (2.8) says that the reciprocal prime measure on bin k converges
+to dv/v on (k/J, (k + 1)/J]. The product restriction is
+
+ ∑ selected v ≤ 1 + log β .
+ log x
+ primes
+
+The limiting product measure is absolutely continuous, so the boundary ∑ v = 1 has measure
+
+zero. Repeated selections do not change the limit: their reciprocal contribution is bounded by a
+constant times ∑p>x1/J p−2 = o(1). Returning from distinct-prime counts to multiplicity counts also
+
+costs o(1) in the normalized moment, because the exceptional set has size o(x) and the counts are
+
+bounded.
+
+List the selected bin indices as k1, . . . , kr, with rk occurrences of k. We have proved the explicit
+
+limit J−1
+
+ lim ∑ ∏ q k=1 ΩBk,x (n) rk
+ (β − α)x αx<n≤βx
+ x→∞
+
+ n≡a (mod q) (2.9)
+
+ = ∏ vi∈(ki/J,(ki+1)/J] (1≤i≤r) r dvi .
+ v1 +···+vr ≤1 i=1 vi
+
+For r = 0, both sides are one. The right-hand side depends only on J and the multi-index (rk). All
+count vectors lie in a fixed finite set, and mixed factorial polynomials span the functions on that set.
+
+The asserted distributional convergence follows.
+
+Taking the expectation of the function (bk) → ∏k ζ bk gives (2.4); using the vector (ξk) gives the
+ k
+mean µg. Finally, if every prime factor of u is at most x1/J, then fx(u) = gx(u) = 1. Complete
+
+multiplicativity of fx and gx proves (2.6).
+
+ The centered function Fx is not asserted to be multiplicative. Its eventual invariance under each
+fixed multiplier is the exact property in (2.6) that will be used below.
+
+ The same distributional limit holds for averages over 1 ≤ n ≤ x. Indeed, apply the lemma
+to any fixed function of the count vector on αx < n ≤ x, then let α ↓ 0; that function is bounded
+on the finite set of possible vectors, so the omitted interval has normalized contribution O(α). In
+
+ 8
+particular, the limit in (2.9) is unchanged when its normalized progression sum is replaced by
+x−1 ∑1≤n≤x ∏k(ΩBk,x (n))rk . This gives (2.4) on the initial segment as well. A fixed shift of the integer
+argument changes only a bounded number of terms after nonpositive arguments are omitted, so
+
+the label means have the same limits after such a shift.
+
+2.2 The mixed correlation and its short-average input
+
+The joint law will follow by finite Fourier inversion from the following statement for the two
+independently chosen phase vectors. The factor Fx(n + 1) is centered, while gx(n) has absolute
+value one.
+
+Proposition 2.2 (Mixed decorrelation). For every fixed integer J ≥ 2 and every pair of fixed phase vectors
+(ζk)kJ−=11 and (ξk)kJ−=11 of absolute value one, the corresponding labels satisfy
+
+1∑ lim gx (n) Fx (n + 1) = 0, (2.10)
+x
+x→∞
+ 1≤n<x
+
+where Fx = fx − µ and the limit is through all integer scales.
+
+ After establishing the short-average input below, we will suppose that the average in (2.10)
+stays a fixed positive distance from zero along a sequence and derive a contradiction. The input is
+used in Section 10 at the final step of the proof.
+
+ For each auxiliary parameter B, let PB be a finite set of primes, and suppose that min PB → ∞ as
+B → ∞. An empty set may be allowed by interpreting its minimum as +∞ and its product as one.
+For a fixed real v ≥ 0, define
+
+∏ GB,v(m) = 1 + 1 p−v/B . (2.11)
+ 22
+ p|m
+
+ p∈PB
+
+This is a real, nonnegative, 1-bounded multiplicative function. For fixed B it is periodic, with
+
+period dividing ∏p∈PB p. To see its fair-split meaning, put SB(m) = {p ∈ PB : p | m} and form
+a random product b by including each prime of SB(m) independently with probability 1/2. The
+
+empty product is one. Independence gives
+
+GB,v(m) = Esplit exp − v log b .
+ B
+
+These are the fair-split averages used to approximate the endpoint features in Section 10.
+
+Lemma 2.3 (Weighted short averages of the centered labels). Let T = T(B) → ∞, let LB be positive
+integers tending to infinity, and let aB be any integer for each B. Fix 0 < s0 < s1 < ∞, a positive integer D,
+a residue r (mod D), and v ≥ 0. Then
+
+ ∑ ∑ 11 aB+LB 2
+ LB
+lim lim sup 1i≡r (D) Fx(n + i)GB,v(n + i) = 0. (2.12)
+B→∞ x→∞ Tx s0Tx≤n≤s1Tx
+ i=aB +1
+
+For each fixed B all the arguments of the arithmetic functions are positive once x is sufficiently large. The
+same conclusion holds if the inner upper limit is taken along any sequence x → ∞.
+
+ 9
+ The proof interpolates the centered function of the finitely many bin counts by real, nonnegative
+multiplicative functions. Once the residue of the origin n is fixed, the congruence on i becomes a
+fixed residue condition on the argument m = n + i. Resolving that condition by Dirichlet characters
+produces two different tasks. For the principal character, short averages must be compared with
+long means whose centered linear combination vanishes. For a nonprincipal character, the short
+averages themselves must be small. We record the two published inputs for these tasks and prove
+the required distance estimate before returning to the weighted lemma.
+
+2.3 The short-interval inputs
+For a bounded arithmetic function g and H > 0, set
+
+ AH g(z) 1 ∑ g(n), ∑ LX g1
+ = H = X g(n).
+ z<n≤z+H
+ X<n≤2X
+
+For a 1-bounded multiplicative function g, define
+
+ D(g, nit; X)2 = ∑ 1 − Re( g( p) p−it ) , M(g; X) = inf D(g, nit; X)2. (2.13)
+
+ p≤X p |t|≤X
+
+ We use the following two forms of the short-interval theorems. Their uniformity in the multi-
+plicative function is part of the statements.
+
+Theorem 2.4 (Real short-interval comparison). There is a function r(H) tending to zero as H → ∞
+such that, for every real multiplicative function g : N → [−1, 1] and 2 ≤ H ≤ X,
+
+ 1 2X (2.14)
+ X
+ |AHg(z) − LXg|2 dz ≤ r(H).
+
+ X
+
+ This is a consequence of the uniform exceptional-set estimate in [16, Theorem 1], using bound-
+edness to pass to mean square. The terms in that estimate depending on X can be absorbed into
+r(H) because X ≥ H.
+
+Theorem 2.5 (Complex short averages). For every multiplicative function g : N → C with |g| ≤ 1 and
+X ≥ H ≥ 10,
+
+1 2X log log H 2 (2.15)
+X log H
+ |AH g(z)|2 dz ≪ (1 + M(g; X))e−M(g;X) + + (log X)−1/50,
+
+ X
+
+with an absolute implied constant.
+
+This is [17, Theorem A.1], in the revised version with the corrected proof of Proposition A.3.
+
+That proof permits the factor e−M; we use the weaker (1 + M)e−M, which also covers M < 1. Thus
+
+divergence of the minimum over |t| ≤ X suffices for our application.
+
+The preceding statements also hold with integer origins, at the cost of an error tending to zero
+
+with H. Indeed, for |g| ≤ 1,
+
+ |AHg(z) − AHg(⌊z⌋)| ≤ 2
+ H.
+
+Integrating over unit intervals proves the claim, with O(1/X) errors at the endpoints. Changing a
+short interval endpoint by a bounded amount similarly costs O(1/H).
+
+ 10
+2.4 A uniform estimate for the character twists
+
+Lemma 2.6 (Fixed nonprincipal characters). Fix J ≥ 2, positive constants c, C, a nonprincipal Dirichlet
+character χ of modulus qχ, and a finite set E of primes. Suppose that, for each x, hx is a 1-bounded
+multiplicative function satisfying
+
+ hx(p) = χ(p) (p ≤ x1/J, p ∈/ E).
+
+With X = cx, one has
+
+ inf D(hx, nit; X)2 −→ ∞ (x → ∞). (2.16)
+
+ |t|≤CX
+
+The assertion is uniform over all the functions hx with this prime agreement. The threshold for x may depend
+on J, c, C, χ, E.
+
+Proof. Put y = x1/J and σ = 1 + 1/ log x. For large x we have y < X. Since the summands defining
+
+the distance are nonnegative, we can restrict to p ≤ y and delete E and the primes dividing the
+
+modulus of χ. Deleting those finitely many primes costs only a constant in the lower bounds below.
+
+We record a prime-sum comparison, uniform in any factors of absolute value at most one.
+
+Replacing the weight 1/p on p ≤ y by p−σ on all primes has absolute error OJ(1). Below y, the
+
+error is at most 1 log p
+ log x p
+ ∑ = OJ (1).
+
+ p≤y
+
+For the tail, partial summation and the prime-counting bound in (2.7) give
+
+ ∑ p−σ ≪ ∞ u−1−1/ log x du = ∞ e−v dv = OJ (1).
+ y log u 1/ J v
+ p>y
+
+The prime-power terms in the logarithm of either a zeta or a Dirichlet L Euler product are also
+uniformly O(1) for σ > 1.
+
+ For |t| ≤ 1 it follows that
+
+ Re ∑ χ( p) p−it = log |L(σ + it, χ)| + OJ(1) ≤ CJ,χ.
+ p≤y p
+
+Here we used only an upper bound for the logarithm: a nonprincipal Dirichlet L-function has
+
+no pole at 1 and is bounded on the compact region under consideration. Since (2.8) and the
+
+accompanying partial-summation estimate give ∑p≤y 1/p = log log x + OJ(1), this proves a lower
+
+bound log log x − OJ,χ,E(1) for this frequency range.
+ For |t| > 1, let m be the order of χ on the units. The elementary inequality |1 − zm| ≤ m|1 − z|,
+
+for |z| = 1, gives
+
+ 1 − Re(χ(p)p−it) ≥ 1 1 − Re(p−imt) (p ∤ qχ).
+ m2
+
+The Vinogradov–Korobov bound, with any fixed logarithmic exponent strictly between 2/3 and 1,
+
+gives
+
+ |ζ(σ + iu)| ≪ (log(|u| + 3))3/4 (σ ≥ 1, |u| ≥ 1). (2.17)
+
+The bound on the line 1 follows from [8, (1.2)]. Its extension to the right can be seen by applying
+the Phragmén–Lindelöf principle in 1 ≤ σ ≤ 2 to
+
+ s −1 ζ (s) .
+ s +1 (log(s + 3))3/4
+
+ 11
+The pole at 1 is removed, the logarithmic power has an analytic branch in this strip, and both
+vertical boundaries are bounded. For | Im s| ≥ 1, the removed rational factor is bounded away
+from zero, which gives (2.17). For σ ≥ 2 the same estimate follows from absolute convergence.
+Applying the prime-sum comparison just proved, we obtain uniformly for 1 < |t| ≤ CX,
+
+ ∑ 1 − Re( p−imt ) = log log x − log |ζ(σ + imt)| + OJ (1)
+ p
+ p≤y
+
+ ≥ 1 log log x − OJ,c,C,χ(1).
+ 4
+
+Combining the two frequency ranges proves
+
+ D(hx, nit; X)2 ≥ 1 log log x − OJ,c,C,χ,E(1) (|t| ≤ CX),
+ 4m2
+
+which implies (2.16).
+
+2.5 Proof of the weighted short-average lemma
+
+Proof of Lemma 2.3. Teräväinen [26, Section 4, proof of Theorem 1.11] uses real multiplicative gener-
+
+ating functions for large-prime counts and recovers event coefficients from them. Here the finite
+
+count range gives a pointwise tensor interpolation of the centered function of all bin counts by
+
+completely multiplicative functions. We prove this interpolation with coefficients independent
+
+of B, x. Choose J + 1 distinct numbers in (0, 1]. The Vandermonde matrix whose entries are their
+
+powers of orders 0, . . . , J is invertible. Taking tensor products over the J − 1 count coordinates
+
+shows that there are finitely many complex constants cℓ and vectors zℓ = (zℓ,1, . . . , zℓ,J−1) ∈ (0, 1]J−1
+
+such that J−1 J−1
+
+ ∏ ∑ ∏ ζbk− µ = cℓ zℓb,kk (0 ≤ bk ≤ J). (2.18)
+ k
+
+ k=1 ℓ k=1
+
+The coefficients and vectors depend only on the fixed labels and J. Define
+
+ ∏ hℓ,x(m) = J−1 zℓΩ,kBk,x (m).
+
+ k=1
+
+Each hℓ,x is real, nonnegative, 1-bounded, and completely multiplicative. On every interval
+m ≤ CBx with CB fixed for fixed B, the identity Fx(m) = ∑ℓ cℓhℓ,x(m) holds for all sufficiently large
+x.
+
+ We next prove the needed estimate for each fixed residue class of the integer argument. For
+a class r′ (mod D), put d = gcd(r′, D) and q = D/d, and write m = dk. Then m ≡ r′ (mod D)
+is equivalent to k ≡ r′/d (mod q), a unit class modulo q. For all sufficiently large B, no prime
+factor of d belongs to PB, so GB,v(dk) = GB,v(k). For fixed B and sufficiently large x, (2.6) also gives
+Fx(dk) = Fx(k), and the same equality holds for every interpolant hℓ,x.
+
+ By character orthogonality, the restricted k-sum is a fixed linear combination of sums of
+
+ hℓ,x(k)GB,v(k)χ(k), χ (mod q). (2.19)
+
+All these functions are 1-bounded and multiplicative. The sum length after division by d is
+HB = LB/d. Normalization by LB is d−1 times normalization by HB. Changing integer endpoints
+introduces an error OD(L−B 1).
+
+ 12
+ Consider first the principal character χ0 (mod q). The functions in (2.19) are then real, so
+Theorem 2.4 applies to each interpolant. Although their individual long means need not vanish,
+their centered linear combination does. More precisely, on any dyadic interval [X, 2X] with X = cBx
+and cB > 0 fixed for fixed B,
+
+ ∑ ∑ ℓ 1 Fx (k)GB,v (k)χ0 (k) −→
+ cℓLX(hℓ,xGB,vχ0) = X 0.
+
+ X<k≤2X
+
+To justify the last limit, split the sum into residue classes modulo the fixed common period of GB,v
+and χ0, and apply Lemma 2.1 to every class. The number and the sizes of these residue classes
+may depend on B; they are fixed in this x-limit. The mean square of the centered short average
+
+thus has inner upper limit at most a fixed multiple of r(HB), where the multiple depends on the
+
+interpolation coefficients and D, but not on B.
+ For a nonprincipal χ, the function in (2.19) equals χ(p) at all primes p ≤ x1/J outside the finite
+
+set PB. Lemma 2.6 therefore applies for each fixed B, with X = cBx and the frequency range |t| ≤ X.
+
+For all sufficiently large B we have HB ≥ 10, so Theorem 2.5 applies once x is sufficiently large.
+Taking the inner upper limit in (2.15) leaves at most a constant times (log log HB/ log HB)2. This
+tends to zero as B → ∞. There are only finitely many interpolants and characters, so the same
+
+holds after their linear combination.
+
+ Finally, for a given origin n, the condition i ≡ r (mod D) in (2.12) is the condition m = n + i ≡
+n + r (mod D). There are only D possible argument residues r′, and it suffices to sum the bounds
+
+just proved for these possibilities. After m = dk, the short-interval origin is (n + aB)/d. For fixed B
+
+and all sufficiently large x,
+
+ s0T x ≤ n + aB ≤ 2s1 T x.
+ 2d d d
+
+Choose a dyadic cover of the fixed scaled interval [s0T/(2d), 2s1T/d]. It gives intervals [cB,jx, 2cB,jx]
+
+with every cB,j > 0 fixed in the inner x-limit, and with a number of intervals bounded in terms of
+
+s0, s1, D independently of B. Their scales are comparable to Tx/d. Mapping the origins to their
+integer parts has multiplicity at most d + 1, and replacing an origin by its integer part costs O(HB−1).
+The integer-origin version of the preceding estimates consequently applies. Normalizing by Tx
+
+instead of the length of each dyadic range changes only fixed factors. Since HB = LB/d → ∞ for
+every d | D, this proves (2.12).
+
+All assertions used an unrestricted upper limit as x → ∞; restricting that upper limit to a
+
+subsequence preserves them.
+
+2.6 A profile of a nonzero mixed correlation
+
+We begin the proof by supposing that Proposition 2.2 fails. Fix an offending J and pair of phase
+
+vectors. Boundedness permits passing to a subsequence on which the mixed correlation has a
+
+nonzero limit: 1
+ x
+ lim ∑ gx (n) Fx (n + 1) ̸= 0. (2.20)
+
+ x→∞ 1≤n<x
+
+The arithmetic amplification in the following sections will contradict this limit; Section 10 completes
+the argument.
+
+ Let Z be the profinite integers, with Haar probability measure dw, and identify every integer
+with its natural image in Z. On (0, ∞) × Z define the locally finite measures
+
+ ∑ λx=1 δ(n/x,n), ∑ νx= 1 gx(n)Fx(n + 1)δ(n/x,n).
+ x x
+ n≥1 n≥1
+
+ 13
+Unweighted scale counting gives λx → dt dw against compactly supported continuous tests.
+This follows first for a continuous test in t times a residue-class indicator in w by progression
+counting, and then for every compactly supported continuous test by uniform approximation.
+Also |νx| ≤ 2λx. The resulting uniform variation bounds on compact sets, weak compactness
+on a countable exhaustion, and a diagonal extraction give a further subsequence along which νx
+converges against these tests to a locally finite complex measure ν.
+
+ For every compactly supported continuous Φ, the weak convergences give
+
+ ∞
+
+ Φ dν = lim Φ dνx ≤ 2 lim |Φ| dλx = 2 |Φ(t, w)| dw dt.
+
+ x→∞ x→∞ 0 Z
+
+The dual characterization of variation implies |ν| ≤ 2 dt dw. The Radon–Nikodym theorem there-
+fore gives a measurable function
+
+ W : (0, ∞) × Z −→ C, |W(t, w)| ≤ 2 almost everywhere, (2.21)
+
+such that 1 ∞
+ x 0
+ lim ∑ gx (n) Fx (n + 1)Φ(n/x, n) = Φ(t, w)W(t, w) dw dt (2.22)
+
+ x→∞ n≥1 Z
+
+for every compactly supported continuous Φ on the product. Here and henceforth limits in x may
+use the fixed subsequence.
+
+ Boundedness also permits replacing the compactly supported continuous tests in (2.22) by the
+indicator of 0 < t < 1: truncate near 0, approximate the remaining interval at its endpoints, and use
+the uniform bound on both weighted counting measures and W. Equation (2.20) therefore implies
+
+ 1
+
+ W(t, w) dw dt ̸= 0.
+
+ 0Z
+
+Approximating this interval indicator by nonnegative smooth functions supported in (0, 1), we can
+fix a real nonnegative ϕ ∈ Cc∞((0, ∞)) with
+
+ ∞
+
+ β∗ = 0Z ϕ(t)W(t, w) dw dt > 0. (2.23)
+
+The rest of the proof derives a contradiction from this fixed profile and bump. Every auxiliary
+choice will be made after J, fx, gx, Fx, W, ϕ and the subsequence have been fixed.
+
+[... linhas omitidas 887-973 do texto integral ...]
+
+has a convergent Taylor series and has value Gz(1) at u = 0. Truncated Perron inversion, followed
+by a contour around the cut to the left of 1, integrates its jth Taylor term against Yeu log Yuj−z.
+Hankel’s reciprocal-gamma formula gives the factor (log Y)z−j−1/Γ(z − j). Taylor’s remainder,
+integrated on that contour, is OH(Y(log Y)z−H−2). For completeness, the contour may have right
+edge 1 + 1/ log Y, height exp(c log Y), left edge 1 − c′/ log Y, and small circular part of radius
+1/ log Y. The classical zero-free region for ζ permits fixed sufficiently small c, c′ > 0; the other
+contour pieces and the Perron truncation error are OH(Y exp(−c′′ log Y)(log Y)OH(1)) and are
+
+absorbed in the displayed remainder. The local expansion just described also identifies c0(z) =
+
+Gz(1)/Γ(z).
+
+[... linhas omitidas 987-990 do texto integral ...]
+
+The same cancellation of t√he linear local term bounds Gz,χ uniformly in χ on ℜs ≥ 0.9. Write
+LY = log Y and Θ = exp(c LY), and use the rectangle
+
+ 1 − c′/ LY ≤ ℜs ≤ 1 + 1/LY, | Im s| ≤ Θ.
+
+The classical Dirichlet zero-free region excludes zeros in this rectangle except possibly a real zero of
+
+a real primitive character inducing χ. Siegel’s bound states that for every fixed ε > 0 such a zero
+
+obeys 1 − β ≫ε d−ε ; see [14, Theorems 12.3 and 12.10] for etvheenzteuraol-lfyrelaerrgeegriothnaanncd′/e√xcLeYp,tiuonniafol-rzmerloy
+bound. Choose ε< 1/(2C). Since d ≤ LYC, this distance is
+
+[... linhas omitidas 1004-1067 do texto integral ...]
+
+ |hz(v)| (1 − zp−1+ϵ0 )−1 (log P0)C0 .
+ v1−ϵ0
+ ∑ ∏ v = p≤P0 ≪
+
+Indeed pϵ0 ≤ e in the product, its logarithm is bounded by a constant times ∑p≤P0 p−1+ϵ0 plus
+a bounded sum of square terms, and Mertens’ estimate bounds that first sum by O(log log P0).
+
+Increasing the absolute constant C0 if necessary gives the displayed assertion for both values of z.
+Since (log v)k ≤ k!ϵ0−kvϵ0, it also gives
+
+ ∑ |hz(v)| (log v)k ≪k (log P0 )C0 +k .
+ v
+[... linhas omitidas 1081-1117 do texto integral ...]
+is ∏p≤P0 (1 + z/p)−1. Combining it with the Euler product for c0(z) gives
+
+ C0,z ( P0 ) = 1 ∏ (1 − 1/p)z ∏ (1 + z/p)(1 − 1/p)z.
+ Γ(z)
+ p≤P0 p>P0
+
+The second product tends to one, and Mertens’ product formula proves its stated asymptotic and
+
+positivity.
+ For a nonprincipal c√haracter, use the same convolution with hz(v)χ(v) and the second estimate
+
+of Lemma 3.1. On v ≤ Y we have log(Y/v) ≥ LY/2 and, for all large B, d ≤ B15 ≤ (log(Y/v))18.
+Take an arbitrarily large fixed saving exponent in that lem√ma. The factor ∑v |hz(v)|/v ≪ (log P0)C0
+[... linhas omitidas 1131-1152 do texto integral ...]
+ mB(s) −→ m(s) = cAs−1/2 (0 < s < 4), fz,B(s) −→ czsz−1 (0 < s < 3.3),
+
+where e−γE /2 e−γE z
+ Γ(1/2) , 4zΓ(z) .
+ cA = cz =
+
+Here Qz,B ∼ (4R)−z by Mertens’ estimate. To check the derivative assertion directly, the j = 0 term
+has the stated limit after normalization. Every term with j ≥ 1, as well as the Pz′,B part, gains at
+least one power of B−1 relative to that term on a fixed compact interval, with only a fixed power
+
+of log P0 lost. The same reasoning applies after any fixed number of s-derivatives. Moreover the
+leading term dominates uniformly for Bs ≥ B0.89: each ratio of a lower-order term to it is bounded
+by a fixed power of log P0 divided by a positive power of Bs. Consequently fz,B(s) ≪ sz−1 for
+[... linhas omitidas 1166-1243 do texto integral ...]
+
+(3.3) for arbitrary endpoint conventions and arbitrarily short or partial intervals. No relative error
+
+for a short interval is asserted or needed.
+ If δ < 1/R, the event s ≤ δ forces the product to be empty, so its probability is Qz,B ≪ R−z. If
+
+1/R ≤ δ ≤ 1, the event forces all primes with log p > δB to be absent. Mertens’ product estimate
+
+therefore bounds its probability by
+
+ ∏ (1 − z/p) ≪ δz.
+
+ eδB < p≤e4B
+[... linhas omitidas 1257-1266 do texto integral ...]
+3.2 Upper sieve bounds with reducing local weights
+
+We state precisely the classical upper-sieve input, in its event-space form. For a fixed positive
+
+integer k, choose once a bound Pk > 2k depending only on k. For a sieve bound Z ≥ 2, let
+RZ ⊂ {p : Pk < p ≤ Z} be the set of retained primes. Suppose their forbidden local densities obey
+0 ≤ θp ≤ k/p. Mertens’ theorem then gives the upper dimension condition
+
+ ∏ (1 − θp)−1 ≤ log z k (2 ≤ y ≤ z).
+ log y
+p∈RZ (1 + Ok(1/ log y))
+y<p≤z
+
+[... linhas omitidas 1280-1547 do texto integral ...]
+of such s. The one-form case and independent two-variable case have the same conclusion with
+their respective scale bounds. All modified local weights lie in [0, 1], so dropping those above Z
+
+preserves the direction of the bound, even for the positive tilt.
+
+ 24
+ For a prefix g < 1, take Q = {p ∈ P : log p ≤ Bg}; for g = 1 take all of P. Mertens’ estimate
+
+gives
+
+ ∑ 1 = gℓ + o(ℓ).
+ p
+ p∈Q
+[... linhas omitidas 1561-1589 do texto integral ...]
+ ∑ 1 = log(B/Y) + Oc(1).
+ p
+ p∈Q
+
+ p≤Z
+
+When Y ≤ cB this is Mertens’ estimate with upper endpoint ecB. When cB < Y < B the sum is
+zero and log(B/Y) = Oc(1), which gives the same formula. Exponential Markov at the threshold
+0.4 log(B/Y) − C∗ gives, relative to the appropriate base scale,
+
+ Oc exp −sC∗ + 0.4s + 1 (e−s − 1) log(B/Y) .
+ 2
+
+[... linhas omitidas 1603-1833 do texto integral ...]
+primes is
+
+ qY wY (n) , ∏ qY = 1 − 1 , wY (n) = ∏ 1 1/4 .
+ n P0 < p≤eU 4p − 1/(4p)
+ p|n
+
+Set wY(n) = 0 for other integers. Since Y/2 ≤ U ≤ Y and U ≥ L, Mertens’ estimate gives
+
+ qY ≪ (L/U)1/4 ≪ (L/Y)1/4, qY ≤ 1.
+
+ Let cs > 0 be an admissible exponent for the one-dimensional upper sieve of Section 3, with a
+remainder O(N.8) on intervals of length N. Choose a fixed c > 0 sufficiently small that c ≤ 1/4 and
+2c < cs, and put Z = ecY. Then Z ≤ eU and, since X ≥ eY/2, Z ≤ Xcs. Dropping squarefreeness, the
+[... linhas omitidas 1847-1862 do texto integral ...]
+
+ ∏ ∏ D =
+ (1 − 1/p) p
+
+ p≤min(P0,Z) P0 < p≤Z
+
+If Z ≥ P0, the relation 1 − ap = 3/4 + O(1/p) and Mertens’ estimate imply
+
+ D ≪c 1 L 3/4 .
+ L
+ Y
+
+Consequently qYD ≪c 1/Y. If Z < P0, ordinary rough exclusion instead gives D ≪ 1/ log Z =
+[... linhas omitidas 1876-2372 do texto integral ...]
+
+Proof. Replace all truncated weights by their untruncated majorants. For fixed pairwise coprime
+a, b, c, the two endpoint congruences have Haar probability 1/(ab). At a prime p ∈ P not dividing
+abc, the three residue weights have distinct zero classes 0, −j, b/c for u. Here p > |j|, and b/c ̸≡ −j
+(mod p) follows from a = b + jc. Their local mean is 1 − 3/(2p). At primes dividing abc discard the
+local reducing factors; this changes the Euler-product bound by at most exp(O(∑p|abc 1/p)) = O(1),
+since that sum is O(B/P0). Independence over primes and Mertens’ formula give
+
+ R3/2 ∏ (1 − 3/(2p)) ≪ 1.
+ p∈P
+
+On a dyadic box c ≍ X, the denominator is ab ≍ T2X2. The three-form estimate (3.8) bounds its
+contribution before the factor 1/B by O(Σ(j)/T). There are O(B) boxes. This proves the assertion
+[... linhas omitidas 2386-2736 do texto integral ...]
+ For a coefficient v the normalizing factor is
+
+ ∏ Ξ(v) = R1/2 1− 1 .
+ 2p
+ p∈P \P (v)
+
+The full product with no exclusions is bounded by Mertens’ estimate. Furthermore log v = O(B)
+
+and every prime of v exceeds P0, so
+
+ ∑ 1 ≪ B
+ p P0 .
+ p|v
+[... linhas omitidas 2750-2804 do texto integral ...]
+ Qg = {p ∈ P : log p ≤ Bg}, Q1 = P,
+
+and write ωg(v) = |P (v) ∩ Qg|, with the same notation for a prime set. Regularity gives
+
+ (g/2 − τ)ℓ ≤ ωg(v) ≤ (g/2 + τ)ℓ
+
+for each of the first and alternative coefficients, and for each regular first remainder. Mertens’
+
+estimate, on this fixed grid, gives
+
+ ∑ 1 = gℓ + o(ℓ).
+ p
+ p∈Qg
+[... linhas omitidas 2818-2897 do texto integral ...]
+ 2
+
+This bound is uniform in that remainder set. We may condition on it and sum over these y while
+the remainder at the other endpoint still has its independent tilted law.
+
+ 45
+Availability of a fixed numeric addition. The entropy bounds count the possible omitted prime
+sets. To control large additions, we also need the probability that each numerically specified
+product is present in the other remainder set. The next bound keeps the first remainder’s regularity
+requirement in this probability. For a fixed squarefree z in this class, with P (z) ⊂ Qg \ P (a), its
+inclusion probability in Ta is
+
+ ∏ ∏ 1 = 2−ω(z) 1 −1 2−ω(z)
+[... linhas omitidas 2911-3062 do texto integral ...]
+constant times 3/2 −
+ p
+ N∏ 1 − λ + O(N.8).
+ P0 < p≤ Zsieve
+ p∤e1 d1 y
+
+The first term is NB(g−2∆)(λ−3/2)+o(1), by Mertens’ estimate. Indeed the reciprocal sum in that
+
+product is (g − 2∆) log B − log log P0 + O(1) = (g − 2∆) log B + o(log B), and the sum of the
+
+squared reciprocals is negligible. Discarding the small-prime conditions costs at most powers of
+log P0 relative to their possible sieve factors, and those powers are Bo(1); alternatively, the displayed
+
+[... linhas omitidas 3076-3102 do texto integral ...]
+
+coefficient primes.
+
+ 48
+Combining the bounds and choosing parameters. Condition on the first remainder at the b
+endpoint. If it is not regular its contribution vanishes. If it is regular, enumerate the choices of
+d1, y by the two entropy bounds with ry, and enumerate e1 by (6.4). For each such choice, sum
+the availability bound (6.5) using (6.6). Independence of the other first remainder justifies this
+conditioning, and every bound is uniform in the conditioned regular remainder. Thus we may
+average it out without any additional factor.
+
+ A direct expansion of H gives the exact identity
+
+F0 (rz ) − I1/2(1/2 − rz) = 1 H(2rz) (0 ≤ rz ≤ 1/2).
+ 2
+
+The three combinatorial factors have entropy exponents gH(2rz)/2, gH(2ry)/2, and gH(2ry)/2.
+Adding the probability and sieve exponents therefore bounds the contribution of one class, one
+orientation, and one count pair, with both first-remainder regularity indicators, by
+
+≪ 1 Bg[ H(2rz )+H(2ry )−1−h0 ]+3∆+rmin +ε L (τ )+o(1)
+ |j|
+ (6.7)
+ 1
+≤ |j| Bκ1 +3∆+rmin +ε L (τ)+o(1) .
+
+The tolerance error here includes the preceding τ log 2 and the finitely many entropy and rate
+perturbations. The last inequality uses H ≤ log 2 and 0 < g ≤ 1. If the bracket in the first exponent
+is negative, multiplying it by g still gives a nonpositive number; otherwise its maximum is at most
+2 log 2 − 1 − h0 = κ1.
+
+ Here is an explicit consistent order of choices. First choose L large enough that 6∆ log 2 < .004
+and 3∆ < .01. Next choose a fixed rmin < .01. Finally make τ small enough that the small-addition
+[... linhas omitidas 3136-3740 do texto integral ...]
+ 1
+
+ kBB S1(α)S2(−α)S3(−jα) dα.
+
+ 0
+
+The elementary product formula and Mertens’ estimate give
+
+0 ≤ kB ≤ EK0(S) = R1/2 ∏ (1 − 1/(2p)) ≪ 1,
+ p∈P
+
+uniformly in the truncation constant. By (3.5), (3.6), and Parseval,
+
+[... linhas omitidas 3754-4967 do texto integral ...]
+phase vectors.
+
+11 Marginals, the joint law, and the ordering corollary
+
+Proposition 2.2 separates every pair of bin characters. Finite Fourier inversion therefore separates
+bin events, including smoothness at rational powers of the counting scale. The factorial-moment
+limits from Section 2 identify their marginals with the Dickman law. We then obtain the fixed-scale
+joint law through every real counting endpoint, pass to the moving thresholds in Theorem 1.1, and
+deduce the comparison corollary from the continuous limiting distribution.
+
+ 77
+11.1 Finite Fourier inversion
+
+[... linhas omitidas 4981-5011 do texto integral ...]
+ If c, d ∈ (0, 1) are rational, choose J so that both are grid points. For m ≤ x, the condition
+P+(m) ≤ xc is exactly the vanishing of all counts in bins with lower endpoint at least xc. Hence the
+joint smoothness event with thresholds xc, xd has a limiting density equal to the product of its two
+
+marginal limits. The next calculation identifies those limits.
+
+11.2 The Dickman marginal
+
+We recover the classical marginal law, originating with Dickman and developed by Ramaswami
+and de Bruijn [4, 6, 22], from the factorial moments already computed for the bin counts.
+
+Lemma 11.1 (Dickman marginal). For every fixed c ∈ (0, 1),
+
+lim 1 #{1 ≤ m ≤ x : P+(m) ≤ xc} = ρ(1/c). (11.2)
+ x
+x→∞
+
+The limit is through all real x.
+[... linhas omitidas 5030-5232 do texto integral ...]
+References
+
+ [1] Noga Alon, W. Fernandez de la Vega, Ravi Kannan, and Marek Karpinski. Random sampling
+ and approximation of MAX-CSPs. Journal of Computer and System Sciences, 67(2):212–243, 2003.
+ doi: 10.1016/S0022-0000(03)00008-4.
+
+ [2] Christian Borgs, Jennifer T. Chayes, László Lovász, Vera T. Sós, and Katalin Vesztergombi.
+ Convergent sequences of dense graphs I: Subgraph frequencies, metric properties and testing.
+ Advances in Mathematics, 219(6):1801–1851, 2008. doi: 10.1016/j.aim.2008.07.008.
+
+ 81
+ [3] Telma Caputti. A note on the extension of Lipschitz functions. Revista de la Unión Matemática
+ Argentina, 31:122–129, 1984. URL https://inmabb.criba.edu.ar/revuma/pdf/v31n3/p122-129.
+ pdf.
+
+ [4] N. G. de Bruijn. On the number of positive integers ≤ x and free of
+ prime factors > y. Proceedings of the Koninklijke Nederlandse Akademie van Weten-
+ schappen, Series A, 54(1):50–60, 1951. URL https://research.tue.nl/en/publications/
+ on-the-number-of-positive-integers-leq-x-and-free-of-prime-factor/.
+
+ [5] Régis de la Bretèche, Carl Pomerance, and Gérald Tenenbaum. Products of ratios of consecutive
+ integers. The Ramanujan Journal, 9(1–2):131–138, 2005. URL https://tenenb.perso.math.cnrs.
+ fr/PPP/AB.pdf.
+
+ [6] Karl Dickman. On the frequency of numbers containing prime factors of a certain relative
+ magnitude. Arkiv för Matematik, Astronomi och Fysik, 22A(10):1–14, 1930.
+
+ [7] Paul Erdo˝s and Carl Pomerance. On the largest prime factors of n and n + 1. Aequationes
+ Mathematicae, 17:311–321, 1978. URL https://www.renyi.hu/~p_erdos/1978-29.pdf.
+
+ [8] Kevin Ford. Zero-free regions for the Riemann zeta function. In M. A. Bennett, B. C. Berndt,
+ N. Boston, H. G. Diamond, A. J. Hildebrand, and W. Philipp, editors, Number Theory for the
+ Millennium, II, pages 25–56. A K Peters, Ltd., Natick, MA, 2002. URL https://arxiv.org/abs/
+ 1910.08205v5. Corrected version: arXiv:1910.08205v5, 18 February 2025.
+
+ [9] Kevin Ford. Sieve methods lecture notes, spring 2023. Lecture notes, University of Illinois
+ Urbana–Champaign, 2023. URL https://ford126.web.illinois.edu/sieve2023.pdf.
+
+[10] Alan Frieze and Ravi Kannan. Quick approximation to matrices and applications. Combinator-
+ ica, 19:175–220, 1999. doi: 10.1007/s004930050052.
+
+[11] Andrew Granville and Dimitris Koukoulopoulos. Beyond the LSD method for the partial
+ sums of multiplicative functions. The Ramanujan Journal, 49(2):287–319, 2019. doi: 10.1007/
+ s11139-018-0119-3. URL https://dms.umontreal.ca/~koukoulo/documents/publications/
+ LSD.pdf.
+
+[12] Harald Andrés Helfgott and Maksym Radziwiłł. Expansion, divisibility and parity, 2021. URL
+ https://arxiv.org/abs/2103.06853v2. Version 2, 13 April 2021.
+
+[13] Yujiao Jiang, Guangshi Lü, and Zhiwei Wang. Averaged forms of two conjectures of Erdo˝s
+ and Pomerance, and their applications. Advances in Mathematics, 409:108592, 2022. doi:
+ 10.1016/j.aim.2022.108592. Part A, 42 pp.
+
+[14] Dimitris Koukoulopoulos. The Distribution of Prime Numbers, volume 203 of Graduate Studies
+ in Mathematics. American Mathematical Society, Providence, RI, 2019. ISBN 978-1-4704-
+ 4754-0. doi: 10.1090/gsm/203. URL https://dms.umontreal.ca/~koukoulo/documents/
+ publications/primes.pdf. Theorem locators refer to the author’s publicly available preliminary
+ version.
+
+[15] Xiaodong Lü and Zhiwei Wang. On the largest prime factors of consecutive integers. Monat-
+ shefte für Mathematik, 206(2):403–418, 2025. URL https://hal.science/hal-01797939.
+
+ 82
+[16] Kaisa Matomäki and Maksym Radziwiłł. Multiplicative functions in short intervals. Annals of
+ Mathematics, 183(3):1015–1056, 2016. doi: 10.4007/annals.2016.183.3.6. URL https://arxiv.org/
+ abs/1501.04585v4.
+
+[17] Kaisa Matomäki, Maksym Radziwiłł, and Terence Tao. An averaged form of Chowla’s
+ conjecture. Algebra & Number Theory, 9(9):2167–2196, 2015. doi: 10.2140/ant.2015.9.2167.
+ URL https://arxiv.org/abs/1503.05121v3. Appendix A is used in the corrected version,
+ arXiv:1503.05121v3, 1 March 2022.
+
+[18] Colin McDiarmid. On the method of bounded differences. In Johannes Siemons, editor, Surveys
+ in Combinatorics, 1989, volume 141 of London Mathematical Society Lecture Note Series, pages
+ 148–188. Cambridge University Press, Cambridge, 1989. doi: 10.1017/CBO9781107359949.
+ 008. URL https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-1989/
+ on-the-method-of-bounded-differences/AABA597B562BDA7D89C6077E302694FB.
+
+[19] E. J. McShane. Extension of range of functions. Bulletin of the American Mathematical Society, 40
+ (12):837–842, 1934. doi: 10.1090/S0002-9904-1934-05978-0.
+
+[20] H. L. Montgomery and R. C. Vaughan. Exponential sums with multiplicative coefficients.
+ Inventiones Mathematicae, 43(1):69–82, 1977. doi: 10.1007/BF01390204. URL https://link.
+ springer.com/article/10.1007/BF01390204.
+
+[21] Cédric Pilatte. Improved bounds for the two-point logarithmic Chowla conjecture, 2023. URL
+ https://arxiv.org/abs/2310.19357v3. Version 3, 25 August 2026.
+
+[22] V. Ramaswami. On the number of positive integers less than x and free of prime divisors
+ greater than xc. Bulletin of the American Mathematical Society, 55(12):1122–1127, 1949. doi:
+ 10.1090/S0002-9904-1949-09337-0.
+
+[23] Terence Tao. The logarithmically averaged Chowla and Elliott conjectures for two-point
+ correlations. Forum of Mathematics, Pi, 4:e8, 2016. doi: 10.1017/fmp.2016.6. 36 pp.
+
+[24] Terence Tao and Joni Teräväinen. The structure of correlations of multiplicative functions at
+ almost all scales, with applications to the Chowla and Elliott conjectures. Algebra & Number
+ Theory, 13(9):2103–2150, 2019. doi: 10.2140/ant.2019.13.2103. URL https://arxiv.org/abs/1809.
+ 02518v2.
+
+[25] Terence Tao and Joni Teräväinen. Quantitative correlations and some problems on prime
+ factors of consecutive integers, 2026. URL https://arxiv.org/abs/2512.01739v2. Version 2, 25
+ April 2026.
+
+[26] Joni Teräväinen. On binary correlations of multiplicative functions. Forum of Mathematics,
+ Sigma, 6:e10, 2018. doi: 10.1017/fms.2018.10. URL https://arxiv.org/abs/1710.01195v2. 41 pp.
+
+[27] Zhiwei Wang. On the largest prime factors of consecutive integers in short intervals. Proceedings
+ of the American Mathematical Society, 145(8):3211–3220, 2017.
+
+[28] Zhiwei Wang. Sur les plus grands facteurs premiers d’entiers consécutifs. Mathematika, 64(2):
+ 343–379, 2018. doi: 10.1112/S0025579317000547. URL https://arxiv.org/abs/1706.02980v1.
+
+[29] Zhiwei Wang. Three conjectures on P+(n) and P+(n + 1) hold under the Elliott–Halberstam
+ conjecture for friable integers. Journal of Number Theory, 223:1–11, 2021. doi: 10.1016/j.jnt.2020.
+ 12.013.
+
+ 83
+[30] Zhiyuan Yang. An improvement on the largest prime factors of consecutive integers. Preprint,
+ arXiv:2607.16032v1, 2026. URL https://arxiv.org/abs/2607.16032v1. 17 July 2026.
+
+ 84
+

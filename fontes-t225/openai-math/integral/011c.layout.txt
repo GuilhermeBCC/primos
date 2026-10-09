@@ -1,0 +1,2971 @@
+     Prime Predecessors with an Even Number of Prime Factors
+
+                                                      OpenAI
+
+                                              September 17, 2026
+
+                                                                Abstract
+             We prove that there are infinitely many primes p for which p − 1 is squarefree and has an
+        even number of prime factors. Equivalently, there are infinitely many primes p with µ(p − 1) = 1.
+
+1 Introduction
+
+Let Ω(n) be the number of prime factors of n, counted with multiplicity, and let ω(n) count
+its distinct prime factors. We prove the following affirmative answer to the parity question for
+predecessors of primes.
+
+Theorem 1.1. There are infinitely many primes p such that p − 1 is squarefree and Ω(p − 1) is
+even. In particular, there are infinitely many such primes under either convention for counting
+prime factors.
+
+    The squarefreeness condition is useful rather than cosmetic: it removes the ambiguity between
+the two counting conventions. Writing p = 2u + 1, we will construct nonnegative weights on odd
+integers u for which Ω(u) is odd. These weights have enough bilinear distribution to detect prime
+values of 2u + 1, and their nonsquarefree part is negligible at the scale of the detected prime mass.
+
+Relation to earlier work. Prime-factor parity is a classical obstruction in sieve theory: congru-
+ence information alone need not distinguish the two Liouville signs. The role of additional bilinear
+information is illustrated by the asymptotic sieve of Friedlander and Iwaniec [2, Section 1]. Work on
+smooth shifted primes, including Baker and Harman [1] and Lichtman [3], provides related context
+for imposing multiplicative restrictions on a prime’s predecessor. The parity condition here is a
+different restriction; we do not deduce it from smoothness alone.
+
+    Our structural inputs are the dilation-graph transference, ideal-kernel, weighted-sieve, and proxy
+estimates of the companion paper Weighted dilation graphs, smooth shifted primes and totient
+fibers [4], hereafter S. Their hypotheses and the conclusions needed here are stated where they enter
+the proof. We do not reprove those results.
+
+    S’s shifted-correlation argument uses a rough integer in a designated long factor slot and unsigned
+marked weights. Neither smoothness of the predecessor nor that unsigned statement gives the
+parity conclusion of Theorem 1.1. The new work is to permit a prime in the long slot and the same
+group-supported Liouville sign at both endpoints. We prove both extensions here.
+
+The two analytic extensions. First, a logarithmic-phase estimate gives arbitrary fixed logarith-
+mic cancellation in a prime Dirichlet polynomial of positive-power length at all sufficiently large
+logarithmic heights up to x2. A quantitative power-sum iteration supplies the weak high-height
+
+                                                                1
+zero-free strip needed for this estimate. The growing degree and all its constants are kept explicit
+enough for the application.
+
+    Second, the sign of a shared dilation occurs twice in a lifted correlation and cancels by complete
+multiplicativity. This observation allows the graph reduction to retain a parity-sensitive weight.
+The comparison terms are controlled by local Fourier energy: a small-prime factor restricts difficult
+frequencies to a sparse set, the new prime estimate treats its large frequencies, and a prescribed
+character–Mellin discrepancy treats its small frequencies. The resulting correlation estimate implies
+a Type II theorem for the nonnegative parity-selecting weight.
+
+    The common-sign cancellation and the prime-slot estimate are stated separately, so their use is
+not tied to the final sieve. In the extraction argument, ordinary congruence distribution handles the
+initial sieve; the stronger Type II statement justifies replacing prime and roughness indicators by
+bounded local-density proxies. An upper bound for balanced semiprimes then leaves positive prime
+mass.
+
+Organization. Section 2 fixes conventions and records the classical inputs. Section 3 proves the
+prime-polynomial estimate, Lemma 3.1, and Section 4 proves the twisted correlation, Theorem 4.1.
+Section 5 constructs the weights. Their Type II and congruence distribution are Theorems 6.1
+and 7.1, proved in Sections 6 and 7. Section 8 extracts the required primes. All auxiliary constants
+are fixed before x tends to infinity; in particular, the final proxy precision is chosen only after the
+required discrepancy exponent. We make this order explicit at the steps where it matters.
+
+2 Conventions and classical estimates
+
+Throughout the proof,                 T = log L,                  √     e(t) = exp(2πit).
+           x −→ ∞, L = log x,                        W = exp( L),
+
+A logarithmic power always has a fixed exponent, chosen before x tends to infinity. The implied
+constants may depend on all previously fixed parameters. No effective threshold for x is asserted.
+The letters p and q in explicitly indicated prime sums range over primes; general factorization
+variables are positive integers. We put P −(1) = ∞, where P −(n) is the least prime factor of
+n > 1, and write τ (n) for its divisor function. The notation n ≍ Y restricts n to a fixed constant
+enlargement of a dyad [Y, 2Y ). All such enlargements remain bounded independently of x. Dirichlet
+characters are extended by zero on nonunits.
+
+    We use the following classical estimates in the forms recorded in S [4, Section 2]. This explicit
+list fixes their uniformity; it does not require any distribution theorem beyond the stated ranges.
+
+Proposition 2.1 (Prime estimates). The prime number theorem holds with an error smaller than
+every fixed negative logarithmic power. Mertens’ estimates give
+
+     1                                                      1        e−γE
+       = log log y + O(1),                                  1− ∼ ,
+                                                            p log y
+p≤y p                                                p≤y
+
+where γE is Euler’s constant. For fixed A, C > 0, uniformly for r ≤ (log y)C and (a, r) = 1, the
+Siegel–Walfisz estimate is
+
+                                                     Li(y)           y
+#{p ≤ y : p ≡ a (mod r)} = φ(r) + OA,C (log y)A .
+
+Its constants need not be effective.
+
+                                                  2
+    All short intervals used with the prime number theorem have either a fixed logarithmic-length
+interpretation in a fixed positive-power band, or relative length a fixed negative power of L; the
+absolute error above is made sufficiently small before taking their differences. We never assume a
+relative prime asymptotic on every arbitrarily short interval.
+
+Proposition 2.2 (Large sieve and moment bounds). For arbitrary coefficients supported on the
+integers of an interval of length H,
+
+     r     ∗                                       2
+
+     φ(r)              anχ(n) ≪ (H + 1 + R2) |an|2.
+
+r≤R        χ mod r  n                                                  n
+
+The asterisk denotes primitive characters. For every fixed integer k ≥ 0 there is Ck such that
+
+     τ (n)k ≪k Y (log(2Y ))Ck ,                            τ (n)k  ≪k  (log(2Y ))Ck .
+                                                             n
+n≤Y                                                   n≤Y
+
+If P (t) = n≤Y cnnit, then on any real interval I of length H,
+
+           |P (t)|2 dt ≪ (H + Y log(2Y )) |cn|2.
+
+        I                                                  n
+
+For a set T ⊂ I with mutual spacing at least one,
+
+     |P (t)|2 ≪ (H + 1 + Y log(2Y ))(log(2Y ))2 |cn|2.
+
+t∈T                                                                    n
+
+The constants in the last two estimates are absolute, independently of how the coefficients were
+formed.
+
+    These are Theorem 2.3 and Lemmas 2.5–2.6 of S. In particular, the fixed-moment estimate applies
+to a convolution of a fixed number of logarithmically bounded sequences, giving coefficient-square
+mass U LO(1) on a dyad of size U . With reciprocal-index normalization the bound is LO(1)/U .
+For the one growing power used later, we instead prove a factorial coefficient bound and use the
+coefficient-independent mean-square inequality.
+
+Proposition 2.3 (Derivative tests). Let f be real-valued on an interval containing H consecutive
+integers. If f ′ is monotone and remains in [j + λ, j + 1 − λ] for an integer j and 0 < λ ≤ 1/2, then
+
+                                                         e(f (n)) ≪ λ−1.
+
+                                                                          n
+
+If instead f is twice continuously differentiable and λ ≤ |f ′′| ≤ Cλ throughout the interval, then
+                                                                    √
+
+                                                 e(f (n)) ≪C H λ + λ−1/2.
+
+                                                               n
+
+Both estimates apply on every subinterval satisfying their hypotheses.
+
+    This is the form of S, Lemma 2.7. The distance from integers in the first test is part of the
+hypothesis, not merely a lower bound on the absolute derivative.
+
+    We will repeatedly separate smooth functions in logarithmic coordinates. The following elemen-
+tary version of S, Lemma 2.8, explains the order in which frequency cutoffs and accuracies may be
+chosen.
+
+                                 3
+Lemma 2.4 (Smooth separation). Let F be smooth and supported on a fixed bounded box in Rb, with
+b fixed. Suppose all derivatives of order j are bounded by CjLC(j+1). Fourier inversion separates its
+variables with integrated absolute coefficient mass LO(1). There is a fixed exponent C′ > 0, depending
+on b, C, such that truncating each frequency at LC′ makes an error OA(L−A) for every fixed A > 0.
+The exponent C′ is fixed before A.
+
+Proof. Integration by parts gives, for each fixed j, an integrable tail bounded by a constant times
+LC(j+1)(1 + |ξ|)−j. Using a fixed j > b first bounds the full integral by a fixed logarithmic power.
+Outside |ξ| ≥ LC′ the same calculation gives
+
+                                                   Oj LC(j+1)−C′(j−b) .
+
+Fix C′ > C and then increase j for any prescribed A. The Fourier phase factors into one-dimensional
+phases. Applied to normalized logarithmic coordinates, these are multiplicative power twists.
+
+     The fixed-dimension condition in Lemma 2.4 will not be used with a growing-dimensional box.
+In the allocation argument there are O(T ) separate one-dimensional transitions, each with a fixed
+Fourier integral norm. Their product costs only exp(O(T )) = LO(1); a telescoping estimate controls
+their combined tails.
+
+     The weighted block sieve and local-density proxies are stated in the prime-extraction section,
+where their particular coefficient bounds and precision dependence are needed. The generic dilation-
+graph results are likewise stated at their application in the shifted correlation section. These are
+the only nonclassical imported ingredients of the proof.
+
+3 A long prime polynomial
+
+The correlation argument will require cancellation in a prime polynomial at frequencies as large
+as x2. We prove the required estimate here, including the dependence on a growing degree in the
+
+elementary mean-value argument. Throughout this section, L = log x and T = log L.
+
+Lemma 3.1 (Long prime polynomial). Fix 0 < τ < η < 1, C > 0, and A > 0. There is a constant
+B0 = B0(τ, η, C, A) such that, uniformly for
+
+xτ ≤ N ≤ xη,               q ≤ LC ,  LB0 ≤ |t| ≤ x2,
+2
+
+every Dirichlet character χ modulo q and every interval I ⊂ [N, 2N ] satisfy
+
+         χ(p)p−1+it ≪τ,η,C,A L−A.                                             (3.1)
+
+     p∈I
+
+    The proof proceeds from a quantitative power-sum estimate to cancellation for a logarithmic
+phase, then to a high-height zero-free strip, and finally to primes by Mellin inversion. We first
+establish a power-sum estimate with sufficient uniformity in its degree. For integers k ≥ 2, s ≥ 1,
+and M ≥ 1, let Js,k(M ) count the solutions of
+
+s    s
+
+     uji = vij (1 ≤ j ≤ k),          1 ≤ ui, vi ≤ M.
+
+i=1  i=1
+
+                           4
+Writing K = k(k + 1)/2 and
+
+                                        M k                 
+
+                             f (α) = e αjnj ,
+
+                                        n=1 j=1
+
+orthogonality gives Js,k(M ) = [0,1]k |f (α)|2s dα.
+    The argument uses the classical Vinogradov mean-value method in Linnik’s p-adic form; see
+
+Wooley [5, Section 2, pp. 1583–1585] for an exposition. We derive the required degree-uniform
+quantitative estimate below, without invoking the modern efficient-congruencing theorem of that
+paper.
+
+Lemma 3.2 (A quantitative power-sum bound). There are absolute constants C1, C2 > 0 such that,
+for every integer k ≥ 2, some integer s with k ≤ s ≤ C1k4 satisfies
+
+Js,k(M ) ≤ exp(C1kC2 )M 2s−K+1/100                                 (M ≥ 1).  (3.2)
+
+Proof. We iterate estimates
+
+                             Js,k(M ) ≤ CsM Es ,     Es = 2s − K + ϵs,       (3.3)
+
+starting with s = k, Ck = 1, and ϵk = K. The iteration sends s to s + k and ϵs to (1 − 1/k)ϵs.
+    Choose a sufficiently large absolute constant A1. If M 1/k < A1k6, then log M ≪ k log(2k), and
+
+the trivial bound Ju,k(M ) ≤ M 2u costs at most
+
+                             M K ≤ exp O(k3 log(2k))                         (3.4)
+
+relative to every proposed estimate with exponent 2u − K + ϵ, ϵ ≥ 0. Thus it suffices to treat
+M 1/k ≥ A1k6. The prime number theorem in Proposition 2.1, after enlarging A1, supplies a fixed
+list of 2k3 + 5 primes r in [M 1/k, 2M 1/k], all greater than k.
+
+    At moment s + k, call a tuple degenerate if it has fewer than k distinct coordinates. There are
+at most ks+kM k−1 such tuples. If G is their exponential sum, its contribution on one side of the
+equations is at most
+
+                                            |G| |f |s+k ≤ ks+kM k−1Js+k,k(M )1/2.
+
+                                                    [0,1]k
+
+The contribution with a degenerate tuple on either side is therefore at most twice this quantity.
+    For a nondegenerate solution, select k distinct coordinates on each side and permute them to
+
+the first k positions. This costs at most (s + k)2k. The product of the two Vandermonde products
+is a nonzero integer of absolute value at most M k(k−1). Fewer than k2(k − 1) + 1 primes of size at
+least M 1/k can divide it. Hence some prime r in our list makes these first k coordinates distinct
+modulo r on each side.
+
+    For such a prime put
+
+                                                                        
+
+                                                          k        k
+
+Fr(α) =                                              e αj zij .
+
+                             1≤z1 ,...,zk ≤M         j=1 i=1
+
+                             zi̸≡zj (mod r) (i≠ j)
+
+The relevant number of solutions is bounded by
+
+                             (s + k)2k               |Fr|2|f |2s.
+
+                                        r [0,1]k
+
+                                                  5
+The integrands are nonnegative. Write f = a mod r fa, where fa is restricted to n ≡ a (mod r).
+
+Hölder’s inequality gives
+
+                                           |f |2s ≤ r2s−1           |fa|2s.
+
+                                                           a mod r
+
+    Fix a. In the system counted by |Fr|2|fa|2s, translate all variables by −a. Translation preserves
+the equations for the first k powers by the binomial formula. The remaining s variables on either
+
+side are multiples of r, so the first lists z, z′ obey
+
+                              k            k
+
+                                    zij ≡ (zi′)j (mod rj)               (1 ≤ j ≤ k).                         (3.5)
+
+                              i=1       i=1
+
+There are at most M k choices for the first list. For each such list, there are at most k!rK−k choices
+
+for the second. To see this, lift the prescribed jth sum modulo rj to a residue modulo rk. The
+
+number of choices for all lifts is  k      rk−j  =  rK −k .  For  each  full  vector  of  sums  modulo  rk,  Newton’s
+                                    j=1
+
+identities determine the multiset of roots modulo r, since r > k. There are at most k! orderings.
+
+The Jacobian of the power sums has determinant
+
+                                                       k! (zj′ − zi′),
+
+                                                                                i<j
+
+up to sign, and is invertible modulo r. Each ordering therefore lifts uniquely from modulus r to
+modulus rk: at each stage the next digits are the unique solution of the corresponding linear system
+modulo r. Finally, an interval of M integers contains at most one representative of any residue
+modulo rk, because M ≤ rk.
+
+    After both first lists are fixed, divide the remaining variables by r. They range over a common
+interval of at most ⌈M/r⌉ integers and have prescribed differences of power sums. Translation to
+an initial interval changes only these prescribed differences. The count is a Fourier coefficient of
+the nonnegative function |f |2s at that shorter length, and consequently is at most Js,k(⌈M/r⌉).
+Summing over a accounts for the final factor r, and gives
+
+Js+k,k(M ) ≤ 2ks+kM k−1Js+k,k(M )1/2                                                                         (3.6)
+
+                                 +  (s  +  k)2k (2k3   +  5)k!  max   r2s+K −k M  k Js,k (⌈M /r⌉).
+
+                                                                   r
+
+Insert (3.3). Since Es ≥ 0, rounding costs at most 2Es, and the exponent of r becomes
+
+                                    2s + K − k − Es = k2 − ϵs ≥ 0.
+
+Replacing r by at most 2M 1/k therefore gives the exponent
+
+                           k  + Es  +   k2    − ϵs  =  2(s + k) − K     + (1 − 1/k)ϵs.
+                                              k
+
+                           √
+The inequality J ≤ a J + b implies J ≤ 2a2 + 2b. The exponent 2k − 2 from a2 is admissible: the
+
+target exponent starts at 2k, and at each step its increase is 2k − ϵs/k ≥ 2k − K/k > 0. Thus the
+
+asserted iteration holds. Its constants can be chosen with
+
+log Cs+k ≤ log(1 + Cs) + O (s + k) log(2k) + k log(s + k) + k3 log(2k) ,
+
+including (3.4).
+    After O(k log(2k)) steps, ϵs = K(1 − 1/k)(s−k)/k ≤ 1/100. Then s = O(k2 log(2k)) ≤ C1k4, and
+
+summing the displayed costs gives log Cs ≤ C1kC2 for absolute constants. Increasing the exponent
+
+from ϵs to 1/100 proves the Lemma.
+
+                                                          6
+Lemma 3.3 (A logarithmic phase on progressions). Fix C > 0. There is an absolute constant
+C3 > 0 such that, for sufficiently large x in terms of C, the following holds uniformly:
+
+                    exp(L/T 2) ≤ N ′ ≤ 2x5, q ≤ LC , exp(L/(2T 2)) ≤ |v| ≤ 4x3.
+
+For every residue a (mod q) and every interval I ⊂ [N ′, 2N ′],
+
+                                                        niv ≪ N ′ exp(−L/T C3).  (3.7)
+                                                                   q             (3.8)
+
+                                                               n∈I
+                                                        n≡a (mod q)
+
+Proof. Put H = N ′/q and y = log |v|/ log H. Then
+
+                                    log H ≥ L/T 2 − CT ≫ L/T 2, y ≪ T 2.
+
+Writing n = q(b + a/q), with 0 ≤ a < q, reduces the sum, up to a factor of modulus one, to
+   b∈I(b + a/q)iv, where I is an interval of integers and H ≤ b + a/q ≤ 2H.
+    If y < 4/5, the derivative of v log(b + a/q)/(2π) is monotone, has magnitude comparable to
+
+|v|/H, and has magnitude less than 1/2. The monotone first derivative estimate in Proposition 2.3
+therefore bounds the sum by O(H/|v|). The lower bound on |v| makes this smaller than (3.7).
+
+    Suppose now that y ≥ 4/5. Set
+
+                                            M = ⌊H3/4⌋, k = ⌈4y + 8⌉.
+
+Averaging the sum over forward shifts 1 ≤ h ≤ M changes it by O(M ): a shift changes an interval
+at only O(h) endpoints. For b ∈ I, Taylor expansion gives
+
+v   log(b   +  h  +  a/q)  =  v   log(b  +  a/q)  +   k            +  O(H −2 ),                (−1)j−1v
+2π                            2π                                                 αj(b) = 2πj(b + a/q)j .
+                                                         αj (b)hj
+
+                                                     j=1
+
+Indeed the remainder is O(|v|(M/H)k+1) = O(Hy−(k+1)/4) = O(H−9/4), uniformly even as k grows.
+
+Thus, with
+
+                                                     M k             
+
+                                         S(α) = e αjhj ,
+
+                                                     h=1 j=1
+
+the original sum is bounded by
+
+                                  1 |S(α(b))| + O(M + H−1).                      (3.9)
+                                  M
+
+                                       b∈I
+
+Partition the coefficient torus [0, 1)k into boxes with side length M −j in coordinate j. Each box
+
+contains at most
+
+                                                  exp(O(k))H 4/5                 (3.10)
+
+of the vectors α(b) (mod 1). For this it suffices to use the coordinate j = ⌈y + 3/20⌉, which lies
+between 1 and k. Before reduction modulo one, this coordinate has magnitude O(H−3/20), is
+
+monotone, and has derivative of magnitude at least
+
+                                       |v|        ≥  exp(−O(k))H y−j −1 .
+                                  2π(2H )j +1
+
+                                                     7
+A coordinate interval of length M −j on the torus pulls back to at most two intervals in b. Their
+total length is at most exp(O(k))H1+j/4−y. Here the floor in M costs exp(O(k)), while
+
+                                        j 3y 23 5 1
+                                   y− ≥ − ≥ > .
+
+                                        4 4 80 16 5
+
+Counting integer points proves (3.10).
+    Let s be supplied by Lemma 3.2. We also need the following bound for suprema over boxes Q:
+
+                     sup |S(α)|2s ≤ exp(O(sk + k))M K Js,k(M ).                           (3.11)
+
+                  Q α∈Q
+
+To prove it, rescale each box to [0, 1]k. Iterating the one-dimensional fundamental theorem of
+calculus gives, for any smooth function F on that cube,
+
+                                   sup |F | ≤                   |∂ϵF |.
+
+                                               ϵ∈{0,1}k [0,1]k
+
+Hölder’s inequality bounds the 2sth power of the right-hand side by 2k(2s−1) times the sum of the
+
+corresponding 2sth moments. For the rescaled S, every mixed derivative has coefficients bounded
+
+in modulus by (2π)k: each differentiation in coordinate j introduces the factor 2πihj/M j. On
+
+summing over the boxes, change of variables contributes M K. Orthogonality then bounds the
+
+full-torus moment of every such derivative by (2π)2skJs,k(M ). This proves (3.11), with constants
+
+controlled at the growing degree.
+
+Apply Hölder’s inequality to the sum in (3.9), and use (3.10), (3.11), and (3.2). Since |I| ≪ H,
+
+the result is  1       |S(α(b))| ≪ H exp(O(kC4 ))H−1/5M 1/100 1/(2s)
+
+               M                                                                          (3.12)
+
+                  b∈I
+
+for an absolute constant C4. We have k ≪ T 2 and s ≪ T 8, whereas
+
+                       1                       1                77
+                       − log H + log M ≤ − log H.
+                       5                  100                   400
+
+Every fixed power of T is o(L/T 2). Thus the right-hand side of (3.12) is at most H exp(−c1L/T 10)
+for some absolute c1 > 0, once x is sufficiently large. The errors in (3.9) are smaller. Increasing a
+fixed exponent C3 > 10 absorbs c1 and proves the Lemma.
+
+    We write D(s, χ) for the Dirichlet L-function, to distinguish it from L = log x. Characters need
+not be primitive. Periodicity gives n≤u χ(n) = cχu + O(q), where cχ = q−1 a mod q χ(a). Partial
+summation therefore continues D(s, χ) meromorphically to Re s > 0, with only the possible simple
+
+pole at s = 1, and gives, for σ = Re s in a fixed compact subinterval of (0, ∞),
+
+               D(s, χ) =                χ(n)  +   cχY 1−s  +O   q(1 + |s|)Y −σ  .         (3.13)
+                                         ns        s−1
+                                   n≤Y
+
+Lemma 3.4 (A bound near the line Re s = 1). Fix C > 0 and put r∗ = T 4/L. Uniformly for
+
+q ≤ LC ,
+
+               log |D(σ + iv, χ)| ≪C T 2          |σ − 1| ≤ 10r∗,        1 ≤ |v| ≤ 3x3 .  (3.14)
+                                                                         2
+
+                                                  8
+Proof. First suppose |v| ≤ exp(L/(2T 2)), and use Y = exp(2L/T 2) in (3.13). Absolute summation
+
+gives
+
+                                    n−σ ≪ (1 + log Y ) max(1, Y 1−σ) ≤ exp(O(T 2)).
+
+                             n≤Y
+
+Since |s − 1| ≥ 1/2, the pole term has the same bound. The error is at most
+
+                                            exp         3L    +  O(T 2  +  CT)  ,
+                                                     − 2T 2
+
+and hence is negligible.
+    For exp(L/(2T 2)) < |v| ≤ 3x3, take Y = x5. The terms with n ≤ exp(L/T 2) again contribute
+
+exp(O(T 2)) in absolute value. On a dyadic interval above this threshold, sum (3.7), with phase
+
+−v, over the residue classes modulo q, including their character coefficients. The factors q and 1/q
+cancel. Partial summation with n−σ bounds that dyad by
+
+                                               exp(−L/T C3) exp(O(T 4)).
+
+There are O(L) dyads, and the same bound applies to a final partial dyad. Their total is negligible,
+since L/T C3 exceeds every fixed power of T . Finally, the pole term and remainder in (3.13) are
+
+bounded respectively by
+
+                             exp        L   +  O(T 4)      ,        exp −2L + O(T 4 + CT ) .
+                                    − 2T 2
+
+This proves (3.14).
+
+Lemma 3.5 (Local logarithmic derivative). Fix C > 0, let q ≤ LC, and put s0 = 1 + r∗ + iv, where
+
+1  ≤  |v|  ≤  5  x3.  There  is  a  radius  R  with  4r∗   ≤  R ≤ 5r∗,  with  no   zero  on  its  boundary,  for  which
+              2
+
+                      D′                          s  1  ρ  +  OC (T 2/r∗)       (|s − s0| ≤ 2r∗),                 (3.15)
+                         (s, χ) =                    −
+                                    |ρ−s0|<R
+                      D
+
+away from zeros. The sum counts zeros with multiplicity and has OC(T 2) terms.
+
+Proof. For large x, the disk |s − s0| ≤ 8r∗ avoids the possible pole at s = 1 and lies in the region of
+Lemma 3.4. At its center the Euler product gives
+
+                                 |D(s0, χ)| ≥     (1  +   p−1−r∗ )−1    =  ζ(2 + 2r∗)  ≫  r∗.
+                                                                           ζ(1 + r∗)
+                                               p
+
+Thus log |D(s0, χ)| ≥ −O(T ). Jensen’s formula, using the radius 8r∗ and the upper bound OC(T 2),
+shows that the disk of radius 5r∗ contains OC(T 2) zeros. Choose R ∈ [4r∗, 5r∗] so that none lies on
+its boundary.
+
+    Use centered coordinates z = s − s0, and write a = ρ − s0 for each zero in |z| < R. Divide
+D(s0 + z, χ) by the disk Blaschke factors
+
+                                                                R(z − a)
+                                                     Ba(z) = R2 − az ,
+
+repeated with multiplicity. The quotient G is holomorphic and nonvanishing on the closed disk, and
+
+has the same boundary modulus as D. Maximum modulus gives log |G| ≤ M0 throughout the disk
+for some M0 = OC(T 2). Since |Ba(0)| < 1, log |G(0)| ≥ −O(T ).
+
+                                                                 9
+    Let h be an analytic logarithm of G. The positive harmonic function M0 − Re h has value
+OC(T 2) at the center. The Poisson formula, or its derivative together with Harnack’s inequality on
+
+concentric disks, gives
+                                           |h′(z)| ≪C T 2/r∗ (|z| ≤ 2r∗).
+
+Restoring the factors uses         Ba′ (z)
+                                   Ba
+                                            =  z  1  a  +  R2  a      .
+                                                  −            −   az
+
+The second term is O(1/r∗) on |z| ≤ 2r∗, uniformly in |a| < R. There are OC(T 2) such terms, giving
+
+exactly (3.15).
+
+Lemma 3.6 (A zero-free strip at large height). For each fixed C > 0 there is c = c(C) > 0 such
+that every character of modulus at most LC has no zero in
+
+                            Re s ≥ 1 − cT 2/L, 1 ≤ | Im s| ≤ x3.                          (3.16)
+
+Moreover,
+
+                 D′                cT 2                            1                  x3
+                    (s, χ)  ≪C  L  1 − ≤ Re s ≤ 1 + , 2 ≤ | Im s| ≤ .                     (3.17)
+                 D                 2L                             L                   2
+
+Proof. For σ > 1, the Euler products and the inequality 3 + 4 cos θ + cos(2θ) = 2(1 + cos θ)2 ≥ 0 give
+
+                     0 ≤ −3 ζ′ (σ) − 4 Re D′ (σ + iv, χ) − Re D′ (σ + 2iv, χ2).           (3.18)
+                            ζ      D                                  D
+
+Indeed this follows term by term in the absolutely convergent prime-power expansions; primes
+dividing the modulus contribute only the positive zeta term. Also −ζ′/ζ(σ) = 1/(σ − 1) + O(1) near
+
+1.
+    Suppose ρ = β + iv were a zero in (3.16), and set σ = 1 + 20cT 2/L. Apply Lemma 3.5 at
+
+heights v and 2v. The evaluation points lie in the respective inner disks, and ρ lies in the first zero
+sum, because T 2/L = o(r∗). No zero has real part greater than 1, by the absolutely convergent
+Euler product. All terms in the zero sums therefore contribute nonpositively to the negative real
+logarithmic derivatives. Retaining the term at ρ, and using 0 < σ − β ≤ 21cT 2/L, bounds the
+
+right-hand side of (3.18) by
+
+                            34                    L            17                L
+                            20c − 21c + OC(1)  T2 =        −          +  OC (1)  T2.
+                                                             420c
+
+Here the errors are OC(T 2/r∗) = OC(L/T 2). Choosing a sufficiently small fixed c > 0 gives a
+contradiction.
+
+     For s in the region of (3.17), apply the local formula centered at 1 + r∗ + i Im s. Every zero in
+its sum has absolute imaginary part between 1 and x3, since 2 ≤ | Im s| ≤ x3/2 and r∗ = o(1). By
+(3.16), its horizontal distance from s is at least cT 2/(2L). The OC(T 2) zero terms and the local
+error therefore total OC(L), proving (3.17).
+
+Proof of Lemma 3.1. We first establish the analogous bound with the von Mangoldt weight. Let
+δ = L−A−4. Smooth the indicator of I/N ⊂ [1, 2] by convolution with a nonnegative smooth kernel
+
+of width δ. This gives 0 ≤ g ≤ 1, supported in [1/2, 3], whose difference from the indicator is
+supported within O(δ) of its endpoints, and with ∥g(j)∥∞ ≪j δ−j. The construction also applies
+when I is shorter than δN . Since Λ(n) ≤ log n, the error in replacing the interval by g(n/N ) is
+
+                                                log(3N )   = O(L−A−2),                    (3.19)
+                                O (δN + 1)
+                                                  N
+
+                                                  10
+uniformly in I.
+
+     Define the Mellin transform by
+
+                                        g(z) = ∞ g(w)wz dw .
+                                                                  w
+                                                 0
+
+On every fixed bounded real-part strip, integration by parts gives
+
+                     |g(u + iv)| ≪j L(j+1)(A+5)(1 + |v|)−j.                                       (3.20)
+
+Also |g(u + iv)| ≪ 1 there, by absolute integration. Mellin inversion and the absolutely convergent
+logarithmic derivative on Re z = 1/L yield
+
+                Λ(n)χ(n)n−1+itg(n/N ) = 1           1/L+i∞                  D′               dz.  (3.21)
+                                                                          − (1 − it + z, χ)
+                                                             g(z)N z
+                                              2πi 1/L−i∞                      D
+             n
+
+On this full line, absolute convergence gives
+
+                 D′                                     Λ(n)          ζ′
+                    (1 + 1/L + iu, χ)         ≤      n1+1/L = − ζ (1 + 1/L) ≪ L,
+                 D
+                                                 n
+
+at every height u.
+
+    Choose a fixed C5 > A + 6 and put H0 = LC5. Then choose a fixed integration-by-parts order j
+large enough that (3.20) makes the two tails with | Im z| > H0 in (3.21) O(L−A−2). Explicitly their
+
+bound is
+                                                Oj L1+(j+1)(A+5)H01−j ,
+
+since N 1/L ≪ 1. Fix B0 > C5 + 2. For LB0 ≤ |t| ≤ x2, every point in the rectangle
+
+                     cT 2                            1         | Im z| ≤ H0
+                     − ≤ Re z ≤ ,
+                     2L                             L
+
+has                                                                       x3
+                                                                          2
+                     2  ≤            |  −  t  +  Im z|  ≤  x2  +  H0  <                           (3.22)
+
+for large x. Thus Lemma 3.6 applies throughout the rectangle. There are no zeros or poles of
+
+the logarithmic derivative inside it; in particular, the possible principal-character pole at z = it is
+
+outside it.
+
+     Shift the truncated contour to Re z = −cT 2/(2L). The horizontal edges are O(L−A−2), by (3.17)
+
+and (3.20), increasing the already fixed order j if necessary. On the new vertical segment,
+
+                     |N z| = exp          cT 2 log N       ≪ exp(−cτ T 2/2).
+                                        −
+                                                 2L
+
+Its remaining factors and length cost at most a fixed power of L. Since exp(−cτ T 2/2) is smaller
+than every prescribed fixed power of L−1, the shifted integral is O(L−A−2). Together with (3.19),
+
+this proves, uniformly for all subintervals I ⊂ [N, 2N ],
+
+                                        Λ(n)χ(n)n−1+it ≪ L−A−2.                                   (3.23)
+
+                        n∈I
+
+    Prime pow√ers of exponent at least two contribute in absolute value at most O(N −1/2(log(3N ))2):
+there are O( N log(3N )) possible bases and exponents with N ≤ pa ≤ 2N , and every summand
+has size O(log(3N )/N ). This is smaller than every fixed power of L−1 in the present range.
+Removing them from (3.23) gives the same uniform bound for p∈I (log p)χ(p)p−1+it. Finally,
+partial summation against 1/ log u, whose value and total variation on [N, 2N ] are Oτ (1/L), removes
+
+the logarithmic weight and proves (3.1).
+
+                                                     11
+4 A prime-slot shifted correlation with a common parity twist
+
+We prove the shifted-correlation estimate needed below. The graph transference and residual ideal
+operator are imported from [4]; the replacement of a long rough-integer factor by a prime factor,
+and the common parity twist, are proved here.
+
+4.1 Groups, marked weights, and the assertion
+
+Fix
+               0 < a < b < c < d < 0.47, c0, C0, v−, v+ > 0, 0 < q0 < 1, ℓ ≥ 1.
+
+The integer ℓ is fixed. Let S, B index pairwise disjoint groups of primes Pg, with
+
+                            c0T ≤ |S|, |B| ≤ C0T,  v− ≤ Vg :=            1                       (4.1)
+              Pg ⊂ [exp(La), exp(Lb)] (g ∈ S),                           p ≤ v+,
+                                                                   p∈Pg
+
+                                                         Pg ⊂ [exp(Lc), exp(Ld)]       (g ∈ B).
+
+Each big group is the set of all primes in an interval. Put P = g Pg, sP = |S| + |B|, and, for n ≥ 1,
+
+              n∗ =        pvp(n),  ωg(n) =               1p|n,     ωP (n) = ωg(n).
+
+                    p∈/P                           p∈Pg                              g
+
+For the graph definitions below, extend ωg and ωP to all n ∈ Z by these same divisibility formulas,
+
+including the convention that every prime divides zero. For a vector t = (tg) of nonnegative integers
+
+define                                             (ωg (n))tg
+                                                      Vgtg
+              Wt(n) = q0ωP (n)−      g tg                       ,  Wℓ = W(ℓ,...,ℓ).              (4.2)
+
+                                           g
+
+Here (u)t = u(u − 1) · · · (u − t + 1), and (u)0 = 1. An ordered marked list has tg distinct prime
+divisors from each Pg. If b is a function of these lists, define
+
+                    Wtb(n) = q0ωP (n)− g tg              Vg−tg                     b.
+
+                                                   g            marked lists at n
+
+Equivalently, this is Wt(n) times the average of b over its lists, with value zero when no such list
+exists. If tg ≤ tmax and |b| ≤ 1, then
+
+                                   |Wtb(n)| ≤ Wt(n) ≤ LC(tmax).                                  (4.3)
+
+Indeed q0u−t(u)tVg−t is bounded uniformly in integers u ≥ t, with a bound depending only on tmax
+and the fixed group data, and there are O(T ) groups.
+
+    Use the same choice at both endpoints in
+
+                          ε(n) = 1 or ε(n) = (−1) p∈P vp(n).                                     (4.4)
+
+In either case ε is completely multiplicative, real, and of modulus one. An invariant endpoint core
+
+has the form
+
+                    F (n) =          αmχ0(m)miσ0 1p∈Ip, p primepiσ1 cr.                          (4.5)
+
+                             mpr=n∗
+
+Fix 0 < τ < η < 1/4. Here Ip ⊂ [xτ , xη] is an interval, |αm|, |cr| ≤ LC , αm = 0 unless P −(m) > W ,
+and the modulus of χ0 and |σ0|, |σ1| are at most LC. The constants in this section may depend on
+
+these fixed bounds. The word invariant refers to the identity F (vn) = F (n) whenever v∗ = 1.
+
+                                                   12
+Theorem 4.1 (Twisted prime-slot correlation). Let F, G have the form (4.5), with possibly different
+coefficients, characters, intervals, and frequencies, subject to fixed bounds as above. For every fixed
+D0 > 0 there is a fixed B > 0 with the following property. Suppose that the sequence α in F satisfies
+
+            αmχ(m)m−1+it ≤ L−B                   I ⊂ [1, x2] an interval,                 (4.6)
+                                                 mod(χ) ≤ LB, |t| ≤ LB .
+       m∈I
+
+There is no discrepancy requirement on G. Uniformly for xL−C ≤ Z ≤ xLC, integers 0 < |k| ≤ LC,
+
+|a1|, |a2| ≤ LC, and smooth functions ψ supported in a fixed compact subinterval of (0, ∞) with
+∥ψ(j)∥∞ ≪j LC(j+1), one has
+
+       ψ(z/Z) zia1(z  +  k)ia2 F  (z)G(z  +  k)Wℓ(z)Wℓ(z  +  k)ε(z)ε(z  +  k)  ≪  L−D0 .  (4.7)
+           z
+z>0
+
+z+k>0
+
+The exponent B depends only on D0 and the displayed fixed data.
+
+    The proof uses a residual operator made up of one raw term and signed comparison terms.
+Transference makes the residual pairing small; after the shared dilation is removed, the raw term is
+the correlation in (4.7), because the common sign cancels. Each comparison has two independent
+large free products, allowing a Fourier estimate. We will bound these comparisons and subtract
+them from the residual pairing.
+
+4.2 The graph inputs
+
+We give the operator definitions to specify their normalizations. For a sufficiently large fixed integer
+
+J, put M = J + ℓ and µg(p) = 1/(pVg). A pattern ν specifies Cg ⊂ {1, . . . , J} with Cg = ∅ in small
+groups and |Cg| ≤ m0 in big groups. Put tg = ℓ + |Cg|. The first J slots outside Cg are shared
+between the endpoints. To form the dilation D, take their labels and independent auxiliary labels of
+
+law µg in the slots of Cg. Thus D contains J labels from each group, counted with multiplicity. The
+coefficient Kν may depend only on the ordered big-group source and target labels and the auxiliary
+big-group free labels.
+
+    A physical state at n ∈ Z consists of M ordered, distinct divisors from each group. Each state
+has mass g Vg−M , with counting measure in n. For a row transition from n to n′ = n + kD, retain
+the shared labels and sum over all physical target lists with coefficient g Vg−tg . Auxiliary free labels
+are forbidden from both endpoint lists; they may coincide with one another. The row multiplier is
+
+                      Kν Diζ q0(ωP (n)−M sP )/2q0(ωP (n′)−M sP )/2.                       (4.8)
+
+The operator Aζ is the sum of these row operations, averaged over independent permutations of the
+M slots in every group at each endpoint. In particular the joint normalization of the two lists in
+group g is Vg−M−tg .
+
+    The ideal operator acts on the probability space of the ordered big-group lists, with independent
+coordinates of law µg; repetitions are permitted. It retains the same shared slots and samples both
+the unshared target slots and the auxiliary slots independently. If DB is the big-group part of D,
+its multiplier is KνDBiζe(ΘDB). The sum, symmetrized at both ends, is Tζ(Θ).
+
+Proposition 4.2 (Transference input). The following are the Local Transference Theorem, its
+Endpoint Pairing Corollary, and the Absolute Physical Bounds Lemma of [4, Section 3, Theorem 3.5,
+
+                                             13
+Corollary 3.11, and Lemma 3.4]. Assume ν sup |Kν| ≤ LC1, where m0, C1 are fixed independently
+of J. For every fixed E > 0 there is an Eid > 0, depending only on E and the group data, such that
+
+                                 sup ∥Tζ (Θ)∥2→2 ≤ L−Eid
+
+                                 Θ∈R
+
+implies the following conclusion for all sufficiently large fixed J. Let I = [X, 2X) with xγ ≤ X ≤ x1/γ
+
+for some fixed γ > 0. If f is supported on positions in I, is independent of the chosen marks, and
+
+                                            √                ∥f ∥, ∥g∥ ≤ X1/2LC3 ,
+                       sup |f | ≤ exp(O( L)),
+
+then
+
+                                 |⟨f, Aζ g⟩| ≪ XL−E+2C3 .                                           (4.9)
+
+The lower bound for J may depend on m0, C1; the threshold for x may also depend on J, the
+fixed exponent bounding |k|, and γ. There is no additional restriction on ζ beyond the ideal norm
+
+hypothesis. The operator obtained by taking absolute values of all transition coefficients has row and
+column sums at most LCabs, with Cabs independent of J .
+
+Proposition 4.3 (Residual ideal family and comparison kernels). The following are the Resid-
+
+ual Ideal Operator Theorem and Comparison Kernel Lemma of [4, Section 4, Theorem 4.1 and
+
+Lemma 4.3]. For every prescribed Eid > 0 and fixed C4 ≥ 0, there are fixed m0, J0, C1 such that, for
+
+each fixed J ≥ J0, a family consisting of the raw pattern Cg = ∅, K0 = 1, and signed comparison
+
+patterns satisfies
+
+                          sup |Kν | ≤ LC1,                 sup ∥Tζ (Θ)∥2→2 ≤ L−Eid .                (4.10)
+
+                       ν                                   Θ∈R
+                                                         |ζ |≤LC4
+
+The family is independent of the individual values of Θ, ζ, and all its defining parameters are
+independent of J.
+
+     Split the big groups into two blocks. Every comparison frees nonempty sets of probes A, B in the
+respective blocks and has coefficient
+
+                                 −(−1)|A|+|B|KA(DA, XA)KB(DB, XB).                                  (4.11)
+
+Here DA, DB are the free products, XA is the corresponding target-mark product, and XB the
+corresponding source-mark product. No shared label or final ℓ mark enters these kernels. For a slot
+set Λ, their exact form is
+
+      KΛ(D, X)      =            1log D∈Ij 1log X∈Ij              χ(D)χ(X ),  Ij = [jh, (j + 1)h),  (4.12)
+                                         νΛj
+                       j:νΛj ≥ξ                       χ  primitive
+
+                                                      cond(χ)≤Q
+
+where νΛj is the probability of the indicated cell under the independent slot laws. The quantities
+Q, h−1, ξ−1 are fixed powers of L, with h ≤ 1. There are at most Q2 characters and Om0(1 + T Ld/h)
+nonempty cells, and
+
+                                 sup |KΛ| ≤ Q2ξ−1, sup ED|KΛ(D, X)| ≤ Q2.
+
+                                                                                         X
+
+More precisely, the parameters can be chosen, independently of J, so that for any fixed A0 > 0, any
+tuple tests f (XB), g(XA), and every θ ∈ R, |ζ| ≤ LC4,
+
+      E f (XB)g(XA) (XAXB)iζ e(θXAXB)                                                               (4.13)
+                           − KA(DA, XA)KB(DB, XB)(DADB)iζ e(θDADB) ≤ L−A0 ∥f ∥2∥g∥2.
+
+                                                         14
+All four label tuples in this expectation are independent. The tests need not be functions only of
+their products. Expanding the two kernels in (4.11), including all patterns, has total coefficient mass
+and number of terms bounded by fixed powers of L.
+
+    These are precisely the graph inputs we use. In particular, (4.12) consists of two global character
+and cell expansions, not one expansion for each group.
+
+4.3 Endpoint norms and removal of the shared dilation
+
+We now prove Theorem 4.1 using these contracts. Write τ (v) for the divisor-counting function. The
+
+pointwise estimate
+
+                                                 |F (n)| ≪ LC′τ (n∗)2                                                    (4.14)
+
+follows by counting the three-factor decompositions in (4.5); the same estimate holds for G. On
+
+physical states the function
+
+                                     F (n)ε(n)q0(ωP (n)−MsP )/2
+
+is independent of the chosen marks, and its damping is at most one. For a fixed physical list of
+
+product P , one has n∗ | n/P . Consequently Proposition 2.2 gives, uniformly on a fixed enlargement
+
+of a position dyad,
+
+                               |F (n)|2 ≪ LC′                    τ (v)4 ≪ (X/P )LC′′ .
+
+                       n≍X                              v≪X/P
+                        P |n
+
+The normalized reciprocal sum of the admissible lists is at most
+
+                                                                          M
+
+                                     Vg−M            1  ≤             1        = 1.
+                                                     P
+                                                                p∈Pg pVg  
+
+                               g              lists        g
+
+Here P ≤ exp(OJ (T Ld)) = xo(1), so X/P is in the ordinary divisor-moment range. We have proved
+
+                                     ∥F εq0(ωP −MsP )/2∥n≍X ≪ X1/2LC3 ,                                                  (4.15)
+
+with C3 independent of J and of the subsequent kernel choices. Bounded smooth factors do not
+affect th√is independence. Moreover, both m and p in (4.5) are W -rough for large x. There are at
+most O( L) prime factors above W in n ≍ x1+o(1), counted with multiplicity. Assigning each such
+
+factor to m, p, or the remaining factor shows
+
+                                     |F (n)|  ≤              √  =           √                                            (4.16)
+                                                                   exp(O( L)).
+                                                 LC′ 3O( L)
+
+This proves every endpoint hypothesis of Proposition 4.2.
+    Consider the physical pairing with extra cutoff, harmonic measure, and phases
+
+ψ  (n/(Z  D))  D−i(a1  +a2  )  nia1  (n′)ia2  F  (n)G(n′   )ε(n)ε(n′  )q0(ωP  (n)−M  sP  )/2  q0(ωP  (n′  )−M  sP  )/2.  (4.17)
+       n
+
+The row operation itself contributes the other two half-damping factors in (4.8). Summation over
+
+states, auxiliary draws, and patterns is understood in (4.17), with the row coefficient Kν.
+    Here n ≍ ZD = x1+o(1) and |n′ − n| = xo(1). Split n among O(L) dyads [X, 2X) and restrict n′
+
+to a fixed enlargement of each dyad. As in Lemma 2.4, Fourier inversion of u → ψ(eu) separates
+
+the cutoff into powers of n and D; put the bounded factor X/n in the first vector and divide the
+
+pairing by X. The total Fourier integral mass is a fixed power of L, independent of J.
+
+                                                           15
+    We specify a useful quantifier here. If the logarithmic cutoff derivatives are bounded by
+Oj(LCψ(j+1)), fix an exponent F0 > Cψ + 2 before forming the ideal family. Integration by parts
+gives, for each fixed N ,
+
+                     |ψ ◦ exp(v)| dv ≪N LCψ(N+1)−F0(N−1).
+
+            |v|>LF0
+
+Thus this same cutoff exponent permits arbitrary saving by increasing N . Choose C4 to contain
+a1 + a2 and all frequencies in the truncated integral. By (4.15) and (4.16), choose E large enough for
+the desired saving after the fixed Fourier and dyadic costs; then choose Eid, the residual family, and
+finally J. The Fourier tail is bounded using the absolute row and column bounds of Proposition 4.2;
+its accuracy can be increased after the family and J have been fixed without changing F0 or C4. It
+follows that the sum of the residual pairings is O(L−D) for any prescribed fixed D.
+
+    We next identify each individual pairing. Write D = DRDC, where DR is the shared product
+and DC the free product, and put n = DRw, n′ = DRw′. Then w′ = w + kDC . Away from overlaps
+of shared labels with one another or with the divisors of w, w′, the number of shared labels in group
+g is M − tg, and
+
+                                              ωg(DRw) − M = ωg(w) − tg.
+
+The full damping therefore leaves exactly the two damping factors of Wt(w)Wt(w′). The identity
+
+                                               Vg−M −tg = Vg−(M −tg)Vg−2tg
+
+and 1/n = 1/(DRw) turn the shared labels into independent draws of law µg, leaving the normal-
+izations for the two unshared marked lists. The cores are unchanged. The sign identity is exact,
+even when overlaps occur:
+
+       ε(DRw)ε(DRw′) = ε(DR)2ε(w)ε(w′) = ε(w)ε(w′).                                                (4.18)
+
+The phases and cutoff in (4.17) become
+
+            ψ(w/(ZDC )) (w/DC )ia1 (w′/DC )ia2 /(DRw).
+
+Since the outer vectors were mark-independent, the initial symmetrizations do not alter this
+computation. After summing the shared labels, the pairing for pattern ν is, up to negligible error,
+
+                    ψ(w/(Z    DC        ))  (w/DC  )ia1  (w′  /DC  )ia2  F  (w)G(w′  )ε(w)ε(w′  )
+                           w
+Efree
+
+       w>0
+       w′=w+kDC >0
+
+                    · Wt(w)Wt(w′)EmarksKν .                                                        (4.19)
+
+The final expectation means averaging over the unshared marked lists.
+
+    For completeness, all discarded restrictions have superpolynomial logarithmic saving. Conditional
+on w, w′, the free labels, and earlier shared draws, at most OJ (L) prime values are excluded from
+a shared draw. Every atom is O(exp(−La)). When bounding actual overlapping configurations,
+unshared physical marks still divide w, w′; ignoring damping changes their weight by at most
+q0−2MsP = LOJ (1). Equations (4.3) and (4.14), followed by Cauchy–Schwarz and fixed divisor
+moments on the two translated intervals, bound the remaining harmonic sum by LOJ(1). Shared
+overlaps thus cost LOJ (1) exp(−La).
+
+    If an auxiliary free label p′ belongs to an unshared endpoint list, then p′ | DC and hence p′ | w, w′.
+Set w = p′y. The new shift kDC/p′ is integral, the invariant cores are unchanged, and the harmonic
+
+                                            16
+measure supplies 1/p′. Applying the same divisor moments at scale ZDC/p′ bounds this contribution
+by LOJ (1)/p′. There are OJ (T ) free slots and p′ ≥ exp(Lc). This bounds all free exclusions. After
+summing the fixed-power coefficient costs, the error in (4.19) is OA(L−A) for every fixed A. For the
+
+raw pattern, DC = 1, t = (ℓ, . . . , ℓ), and (4.19) is exactly the left side of (4.7). It remains to bound
+
+the comparisons.
+
+4.4 Comparison multipliers and minor arcs
+
+Expand the two kernels in a comparison using (4.12). Their four factors are bounded weights on
+
+DA, DB and on the big unshared marks at the respective endpoints, times a total coefficient cost
+LO(1). The free products are restricted to logarithmic cells of width at most one. Let their lower
+endpoints be U1, U2, put H′ = U1U2, and set Y = ZH′. Then
+
+U1, U2 ≥ exp(Lc − O(1)), H′ ≤ exp(O(T Ld)), Y = x1+o(1).                              (4.20)
+
+The positions w, w′ in (4.19) are comparable to Y . Logarithmic Fourier separation of the smooth
+cutoff and phases therefore reduces it, with total cost LO(1)/Y , to expressions
+
+E b1(DA)b2(DB) U (w)V(w + kDADB),                            |b1|, |b2| ≤ 1.          (4.21)
+
+                               w
+
+An endpoint here is its core times ε, a power twist of fixed log-power frequency, Wtb with b depending
+only on big marks, and a smooth size cutoff at Y . Fixed divisor moments give
+
+                            |U (w)|2 + |V(w)|2 ≪ Y LC5.                               (4.22)
+
+                       w          w
+
+They also control the Fourier-separation tails to arbitrary accuracy.
+    The Fourier multiplier of (4.21) is
+
+                       m(θ) = E b1(DA)b2(DB)e(kθDADB), |m(θ)| ≤ 1.
+
+For a selected product D with at most m0 slots per group, unique factorization gives
+
+                                        1   kg !                LC6                   (4.23)
+                       P(D = n) = n g Vgkg                   ≤.
+                                                             n
+                                            p∈Pg vp(n)!
+
+Thus a bounded test collapsed onto product values n ≍ Ui has squared coefficient norm O(LC6/Ui).
+    We use the integer bilinear estimate of [4, Section 4, Lemma 4.2]: for coefficients on intervals of
+
+lengths O(U ), O(V ), and α = u/r + β with (u, r) = 1, |β| ≤ r−2,
+
+   anbte(αnt) ≪ ∥a∥2∥b∥2[U + (1 + V /r){U + r log(2r)}]1/2.
+
+n,t
+
+Arbitrary missing coefficients and translated containing intervals are allowed. Together with (4.23),
+
+this bounds |m(θ)| by
+
+                       LC7  1 1 log(2r) r log(2r) 1/2
+                            ++              +                                         (4.24)
+                            U2 r     U1           H′
+
+whenever r is a Dirichlet-approximation denominator for kθ.
+
+                                     17
+     Choose such an approximation with maximum denominator ⌊H′/LC′⌋. If r > LC′, all terms in
+(4.24) save an arbitrarily large fixed log power when C′ is sufficiently large, by (4.20). If r ≤ LC′,
+
+then θ belongs, after accounting for |k| ≤ LC, to an arc
+
+                          h           ≤  LCarc    1 ≤ r ≤ LCarc , h mod r,                       (4.25)
+                      θ−                 H′ ,
+                          r R/Z
+
+for a sufficiently large fixed Carc. The letters h, r in (4.25) denote the resulting rational center,
+rather than necessarily the original approximation. There are a fixed logarithmic power of arcs.
+Parseval and (4.22) dispose of their complement. On the arcs, Cauchy–Schwarz shows that it suffices
+to prove, for every fixed A > 0 and every arc center h/r,
+
+                               |U (h/r + β)|2 dβ ≪A Y L−A,          H = H′/LCarc .               (4.26)
+
+Here U(θ) =              |β|≤1/H
+
+             w U (w)e(θw), H → ∞, and H = xo(1).
+
+4.5 The endpoint on a major arc
+
+Choose a small group gs and a designated one of its ℓ ≥ 1 marks. Because the mark weight b uses
+
+only big marks, removing this prime gives, unless a prime in gs divides w twice,
+
+                             Wtb(w)      =   1          Wtb−egs (w/ps).                          (4.27)
+                                            Vgs
+                                                  ps|w
+
+                                                  ps ∈Pgs
+
+The equality includes damping: removing ps decreases both ωP and g tg by one. On the excluded
+set both weights are bounded by fixed log powers. Since w∗ | w/p2s on a multiple of ps2, divisor
+moments show that the endpoint error has squared norm
+
+                          ≪ Y LC8                 ps−2 ≪ Y LC8 exp(−La).                         (4.28)
+
+                                         ps ∈Pgs
+
+Its Fourier energy is negligible by Parseval.
+    The factors m, p in (4.5) contain no group prime. After (4.27), write w = mpspr′. Complete
+
+multiplicativity gives ε(w) = ε(ps)ε(r′); the remaining marked weight and cr∗′ are functions of r′
+alone. They have a fixed log-power bound, so may be absorbed into one residual coefficient.
+
+    To remove the rational center, fix d′ = (r′, r) and put q = r/d′. The first three factors m, ps, p
+are units modulo r for all large x, and r′/d′ is a unit modulo q. On units the exact character
+
+expansion is
+
+                                                      1    ∗
+
+e(hv/q) =             ch,q (χ)χ(v ),     ch,q(χ) = φ(q)             e(hv/q)χ(v), |ch,q(χ)| ≤ 1.  (4.29)
+
+             χ mod q                                       v mod q
+
+Apply this with v = mpsp(r′/d′). The gcd restriction and χ(r′/d′) go into the residual coefficient.
+Summing over d′ and all characters costs a fixed power of L and includes the principal and imprimitive
+
+characters. The product of the new character on m with χ0 is a character of fixed log-power modulus.
+It is therefore enough to bound the energy at zero of
+
+aw = ψ1(w/Y )wiv1                        αmχm(m)miσ0 bs(ps)1p∈Ip, p primeχp(p)piσ1 dr′ .         (4.30)
+
+                             mpspr′=w
+
+Here ps ∈ Pgs, |bs| ≪ 1, |dr′| ≤ LC9, and all characters, frequencies and smooth-cutoff derivatives
+have fixed log-power bounds. The sign on ps and 1/Vgs are included in bs. In particular,
+
+                                            |aw|2 ≪ Y LC10 .                                     (4.31)
+
+                                         w
+
+                                                  18
+4.6 Local Fourier energy and Mellin polynomials
+
+We include the scale conversion from [4, Section 5, equation (5.16)] with its proof, as its normalization
+is useful here.
+
+Lemma 4.4 (Local Mellin energy). Let aw be supported on w ≍ Y , where Y = x1+o(1), and let
+H = xo(1) tend to infinity. For every fixed j ≥ 1,
+
+         |a(β)|2 dβ  ≪j   1   (1 + H|t|/Y )−j                  2  H                                                                   2               (4.32)
+                          Y                                       Y
+|β|≤1/H                      R                    awwit dt +                                                                                |aw |2 .
+
+                                               w                                                                                          w
+
+Proof. Take a smooth bump K of integral one, supported sufficiently near zero that its Fourier
+
+transform, with convention K(ξ) = K(u)e(−ξu) du, has modulus at least 1/2 on [−1, 1]. Plancherel
+
+gives
+
+                                                                                                                                   2
+
+                     |a(β)|2 dβ ≪ H−2          awK((w − v)/H) dv.
+
+         |β|≤1/H                        Rw
+
+Only v ≍ Y contributes. Keep this restriction when replacing the kernel by K(v log(w/v)/H). On
+the union of their supports, |w − v| ≪ H, and their arguments differ by O(H/Y ). Cauchy–Schwarz
+over the O(H) possible integers w, followed by integration over the O(H) centers for each w, bounds
+the normalized squared error by (H/Y )2 w |aw|2.
+
+    Put h0 = H/Y , v = Y exp(u), and Pa(t) = w awwit. Fourier inversion for the new kernel gives
+
+   awK(v log(w/v)/H) =              h0    e−uK(h0e−ut/(2π))v−itPa(t) dt.
+                                    2π
+w                                       R
+
+Insert a fixed smooth compact cutoff in u equal to one on the required range. The Fourier transform
+in u of the resulting amplitude e−uK(h0e−ut/(2π)) is bounded by
+
+                             Cj(1 + |s|)−2(1 + h0|t|)−j,
+
+by two integrations by parts and the Schwartz bounds for K. Expand that amplitude in its u-Fourier
+transform, apply Minkowski in s and Plancherel in u, and use dv ≪ Y du. The normalization is
+H−2Y h20 = Y −1. Increasing the decay order if necessary proves (4.32).
+
+    Apply this lemma to (4.30). The error term is OA(Y L−A) for every fixed A, by (4.31). Dirichlet-
+polynomial mean squares imply, on every dyadic time scale R ≥ 1,
+
+            Y −2                    |Pa(t)|2dt ≪ (1 + R/Y )LC11.                                                                                      (4.33)
+
+                          R≤|t|≤2R
+
+Consequently, with T0 = LY /H, the part |t| > T0 of the first term in (4.32) is at most
+
+         Y LC11      (2r L)−j            2r L  ≪j Y LC11−j(1 + L/H).
+                                    1+
+                     r≥0
+                                          H
+
+It is OA(Y L−A) on taking j large enough.
+    Split the four variables in (4.30) into dyads. There are O(L4) relevant boxes, and their product
+
+scales are comparable to Y . Write
+
+Pa(t) =     1        (w/Y )ψ1(w/Y ) wi(t+v1)              (the four coefficients).
+  Y         w
+         w                                     mpspr′=w
+
+                                        19
+Fourier-separate the parenthesized function in log(w/Y ). On every box the fourfold collapsed
+reciprocal coefficients have squared norm ≪ LC12/Y , by a fixed divisor moment. Hence centered
+mean squares give a bound LC13 for the integral of their squared polynomial on any translate of
+
+[−T0, T0]. Minkowski therefore bounds a separating-frequency tail by a fixed log power times the
+square of the L1 mass of that tail. Integration by parts makes it arbitrarily small at a fixed log-power
+
+cutoff. This proves the claimed separation also for unbounded tail frequencies. Retained shifts
+
+enlarge the time interval to at most [−2T0, 2T0], since Y /H exceeds every fixed log power.
+
+After absorbing these shifts into t and the fixed frequencies, it suffices to prove, for arbitrary
+
+fixed A′ > 0,
+
+                                               |Ps(t)Pl(t)R(t)|2dt ≪ L−A′,                   (4.34)
+
+                                   |t|≤2LY /H
+
+where
+
+                    Ps(t) =        bs(ps)p−s 1+it,
+
+                             ps≍P
+
+                    Pl(t) =               χp(p)p−1+iσ1+it,
+
+                             p≍P ′, p∈Ip
+                               p prime
+
+                                                                             
+
+                    R(t) =              αmχm(m)m−1+iσ0+it               dr′ (r′)−1+it .
+
+                                m≍M1                                r′≍R1
+
+The small primes retain their group restriction, and each dyad is intersected with its original interval.
+Their sizes satisfy
+
+                 1  exp(La)  ≤  P  ≤  exp(Lb),       xτ /2 ≤ P ′ ≤ xη,     P M1P ′R1 ≍ Y.    (4.35)
+                 2
+
+For any subproduct of these four polynomials, collapsed as              n≍U cnnit, a fixed divisor moment
+                                                                                                              (4.36)
+gives
+
+                                                  |cn|2 ≪ LC14 /U.
+
+                                               n
+
+Only four convolution factors are involved: all remaining marked weights have already entered the
+single bounded coefficient dr′.
+
+4.7 Exceptional times and completion of the proof
+
+First consider |Ps(t)| ≤ L−As. The polynomial PlR has size Y /P , and
+
+                                               Y /P  =  H        −→ ∞
+
+                                          2LY /H 2LP
+
+by b < c and (4.20). Its mean square on the entire time interval is LO(1), by (4.36). Choose As
+sufficiently large to bound this part of (4.34).
+
+    Let J be the integer unit intervals meeting {|t| ≤ 2LY /H : |Ps(t)| > L−As}. We establish
+
+                                |J | ≤ exp O(Lb + L1−a log L) = Y o(1).                      (4.37)
+
+Put j0 = ⌊log Y / log(2P )⌋. Unique factorization shows directly that the squared coefficient norm of
+
+Psj0 is at most                                             j0
+
+                                      
+
+                                j0!           |bs(ps)|2p−s 2 ≤ j0!(C/P )j0 .               (4.38)
+
+                                         ps≍P
+
+                                                        20
+Indeed for each multiset of j0 primes, one of the two multinomial coefficients in its squared coefficient
+is at most j0!. This argument remains valid when j0 grows; no growing-order divisor-moment
+estimate is being used.
+
+    Select a point with |Ps| > L−As in each occupied interval. Split the intervals into three classes
+according to their integer index modulo three, so the chosen points in a class are separated by at
+least one. The indices of Psj0 are at most Y , and the time range is contained in [−Y, Y ] for large x.
+The separated-point mean-square inequality and (4.38) give
+
+|J | ≪ Y LC15 j0!(CL2As /P )j0 .
+
+Since Y P −j0 ≤ 2P 2j0, log P ≤ Lb, and j0 = O(L1−a), this proves (4.37).
+    We next prove the sparse mean-square estimate
+
+     sup |R(t)|2 ≪ LC16 .                                                             (4.39)
+
+I∈J t∈I
+
+Collapse R(t) = n≍U cnnit, where                                    |cn|2 ≪ LC14 /U.
+                    U = M1R1 ≍ Y /(P P ′) ≥ Y 1−η−o(1) > Y 0.6,
+                                                                 n
+
+Choose a maximizing point on each closed unit interval and again split into three separated classes.
+The Gram matrix of the evaluation vectors (niti)n≍U has entries n≍U ni(ti−tj). For 1 ≤ |∆| ≤ c∗U ,
+with a sufficiently small fixed c∗ > 0, the derivative of ∆ log n/(2π) is monotone, has magnitude
+comparable to |∆|/U , and is bounded away from nonzero integers. The first derivative test of
+
+Proposition 2.3 gives O(U/|∆|). For c∗U ≤ |∆| ≪ Y , the second derivative test gives
+
+O |∆| + U/ |∆| = O(Y 1/2).
+
+The diagonal entry is O(U ). Thus all entries are bounded by
+
+O  U              + Y 1/2 .
+
+   1 + |ti − tj|
+
+Separation and (4.37) bound an absolute row sum by
+
+                                         O U log Y + |J |Y 1/2 = O(U log Y ).
+
+The operator norm is bounded by this row sum. Multiplying by |cn|2 proves (4.39).
+     On the exceptional intervals, |Ps(t)| ≪ 1. Prescribe a sufficiently large saving for Pl, and apply
+
+Lemma 3.1. Choose B1 larger than its frequency threshold and the fixed exponent bounding |σ1|.
+For |t| ≥ LB1 in the present range, the lemma applies to t + σ1: it is above the required logarithmic
+threshold and
+
+                                             |t + σ1| ≤ 2LY /H + |σ1| < x2.
+
+It bounds Pl by an arbitrarily large negative log power. Equation (4.39) then proves the required
+integral bound for these times.
+
+     For |t| ≤ LB1, use (4.6) on the m-polynomial in R. Its dyad lies below x2; the character modulus
+and shifted frequency are fixed log powers. All other factors have fixed log-power absolute bounds.
+Choosing B last, larger than these modulus and frequency exponents and with 2B > B1 + C17 + A′,
+makes this last integral O(L−A′). This proves (4.34), hence (4.26).
+
+     The major-arc estimate, the minor-arc estimate, and Parseval now bound every comparison
+(4.19) by an arbitrarily large negative log power, after paying the fixed number of arcs, kernel
+expansions, and Fourier integrals. Their sum has the same bound. Subtracting it from the controlled
+residual pairing leaves the raw pattern, which is (4.7). This completes the proof of Theorem 4.1.
+
+      21
+Remark 4.5 (Order of choices). The endpoint norm exponent and the original Fourier cutoff exponent
+are fixed from the input data. Then choose the physical accuracy E, ideal accuracy Eid, ideal
+frequency range C4, all kernel parameters, and finally a sufficiently large fixed J. Once this family is
+fixed, choose the minor-arc and major-arc accuracies, the prime-polynomial accuracy and threshold
+B1, and last the discrepancy exponent B. Any stronger Fourier-tail saving required by these choices
+is obtained by more integrations by parts at the already fixed cutoff exponent. No kernel parameter
+or frequency range has to be changed after choosing J.
+
+5 Candidate weights and their mass
+
+The ordinary bands Qj give an even number of prime slots and allow the candidate to be split near
+a prescribed size. The smaller groups Pg supply the graph marks and the odd parity restriction.
+Separating the two families keeps these roles independent.
+
+    We now fix the prime groups used in the remainder of the proof. All constants in this section
+depend only on the following fixed geometry and on the function Ψ. In particular, they are
+independent of the parameters κ, b1 and of the proxy precision chosen later.
+
+    Choose a fixed even integer r0 sufficiently large that
+
+                                (r0  − 1)c1     ≥  c2  + 1,  c2s′   <     1
+                                      2                                    ,
+
+                                                                          4
+
+where                  6             3             9                      1
+                                                                                  ,
+       c1 = 1,  c2  =   ,    c3  =    ,     c4  =   ,        s′ =   r0(c1 + c2)         sj = s′2−jL.  (5.1)
+                       5             2             5
+
+Let jx be the largest nonnegative integer with c1sjx ≥ 20T , and let Qj consist of the primes
+
+with c1sj ≤ log p ≤ c2sj, for 0 ≤ j ≤ jx. For each j such that [c3sj, c4sj] is contained in either
+[L1/10, L1/5] or [L3/10, L2/5], take the primes whose logarithms belong to [c3sj, c4sj] as one group
+
+Pg. As before, P is the union of these groups and n∗ is the part of n supported outside P.
+
+    These intervals are mutually disjoint, including between the Qj and the Pg: indeed c2 < c3 <
+c4 < 2c1 and c4/2 < c1. The number of groups in a logarithmic range [La, Lb] is (b−a)T / log 2+O(1).
+
+The prime number theorem and partial summation give, uniformly in the indices,
+
+                             1           6                                1          6
+       VQ,j :=                  = log + o(1),                Vg :=           = log + o(1).            (5.2)
+                             p           5                                p          5
+                       p∈Qj                                         p∈Pg
+
+The uniformity follows because the smallest logarithmic endpoint tends to infinity. Thus the
+group hypotheses of Theorem 4.1 hold with (a, b, c, d) = (1/10, 1/5, 3/10, 2/5). Every prime in our
+construction is at least L20 once x is sufficiently large. The classical prime estimates used here and
+below are those in [4, Section “Notation and preliminary estimates”].
+
+    Take q0 = 1/2 and ℓ = 1 in the marked weights, so explicitly
+
+                                     W1(n) =           q0ωg(n)−1ωg(n) .
+                                                              Vg
+                                                   g
+
+For a positive integer v, let a(v) be the number of ordered prime tuples with product v, with r0
+slots in every Qj, divided by (r0!)jx+1. Repetitions are allowed. Fix a nonnegative smooth function
+
+Ψ supported in [1, 2] and positive on a nonempty open subinterval of (1, 2). Define
+
+                     E (u) = (−1) p∈P vp(u),               A0(u) = W1(u)a(u∗),                        (5.3)
+                                      1 − E(u)
+                                                           XA = A(u)Ψ(u/x).
+                    A(u) = A0(u) 2 ,
+                                                                        u
+
+                                                       22
+Here vp(u) denotes the exponent of p in u. If ep are the exponents of an integer in the support of a,
+
+then                                 jx
+
+                           a(v) =               1  ,                 ep = r0.
+
+                                     j=0 p∈Qj ep!              p∈Qj
+
+In particular 0 ≤ a(v) ≤ 1. The function k → kq0k−1 is bounded on the nonnegative integers, and
+there are O(T ) groups with Vg bounded away from zero. Consequently
+
+                                     0 ≤ A(u) ≤ A0(u) ≤ LC0                                             (5.4)
+
+for a fixed C0. The ordinary part of a supported integer has exactly r0(jx + 1) prime factors counted
+with multiplicity. This number is even, whereas the parity projection in A selects an odd number of
+group-prime factors. Thus
+
+      A(u) > 0 =⇒ Ω(u) is odd, Ω(2u) is even.                                                           (5.5)
+
+5.1 Harmonic measures and the group tail
+
+Set                                      jx    VQr0,j ,
+
+      HQ =                      a(v)     j=0 r0!               HP    =           W1(r) .                (5.6)
+                                      =                                             r
+                                  v
+                           v                                            r: r∗=1
+
+Since jx + 1 = O(T ), Equation (5.2) gives L−C ≤ HQ ≤ LC for a fixed C. For one group introduce
+
+                                  Zg(q) =                1+    q         .
+
+                                             p∈Pg            p−1
+
+The factor of HP associated with this group is
+
+                           Hg  =  Zg′ (q0)  =  Zg (q0 )           p  −  1     .                         (5.7)
+                                    Vg           Vg                     1+  q0
+                                                            p∈Pg
+
+This follows by expanding the Euler product: each occurring prime has harmonic mass k≥1 p−k =
+1/(p − 1), and differentiation chooses one of the distinct prime divisors as its mark. Because q0 ≤ 1,
+the sum on the right of Equation (5.7) is at least Vg. The same sum is bounded above, and Zg(q0)
+is bounded above, by constants uniform in g. Hence
+
+     1 ≤ Zg(q0) ≤ Hg ≤ C,  HP = Hg,             1 ≤ HP ≤ LC ,                         1 + q0    ≤ HP .  (5.8)
+                                                                                           p−1
+                                        g                                        p∈P
+
+    Normalize a(v)/v and W1(r)/r by HQ and HP , respectively, and draw the two parts independently.
+The Q-measure can equivalently be sampled by drawing every ordered slot independently with law
+1/(pVQ,j) in band j. The group measure is a product of the normalized measures belonging to
+Equation (5.7). Write V and R for these two random integers and U = V R.
+
+    In one group the unnormalized harmonic mass of total multiplicity one is exactly Vg/Vg = 1.
+The contribution to multiplicity two from two distinct primes is
+
+                                                                           
+
+                           2q0           1   =  q0       Vg2  −            1
+                           Vg            pq     Vg                          p2  .
+                                p<q∈Pg                             p∈Pg
+
+                                                23
+It is bounded below by a positive constant for sufficiently large x. Since Hg ≤ C, each group therefore
+
+has both even and odd total multiplicity with probability at least a fixed δ0 > 0. Conditioning on
+
+all groups except one proves
+
+                                            P E(R) = −1 ≥ δ0.                            (5.9)
+
+The bound is independent of the number of groups.
+
+Lemma 5.1 (Tail of the group part). There is a fixed C such that, for each fixed σ > 0,
+
+                                           W1(r) ≤ LC exp(−σL3/5)
+                                     r>xσ r
+
+                                     r∗=1
+
+for all sufficiently large x.
+
+Proof. Put δ = L−2/5. The mass in one group after inserting rδ is
+
+                                     1  +      q0         1               1          .
+                                           p1−δ −                                  q0
+                               p∈Pg                    1  Vg  p∈Pg  p1−δ  −  1  +
+
+Every group prime satisfies pδ ≤ e, so this expression is bounded above by a fixed constant, using
+
+Equation (5.2). Multiplying over O(T ) groups gives r∗=1 W1(r)r−1+δ ≤ LC . For r > xσ, the extra
+factor is at least xσδ = exp(σL3/5), proving the assertion.
+
+5.2 Localization at the target size
+
+Lemma 5.2 (Total candidate mass). There is a fixed CA such that
+
+                                       x                      XA ≫ xL−CA .
+                               XA ≍ L HQHP ,
+
+The implied constants and CA depend only on the fixed geometry and on Ψ.
+
+Proof. The exact probability identity is
+
+                               XA = HQHP E U Ψ(U/x) 1{E(R)=−1} .                         (5.10)
+
+Leave one ordered slot in Q0 free and condition on every other variable. On the support of Ψ(U/x),
+its logarithm must lie in an interval of length log 2. Uniformly in the location of such an interval,
+its normalized harmonic prime mass in Q0 is O(1/L). For example, after intersecting with Q0, the
+interval is contained in [y, 2y] with log y ≍ L, and the prime number theorem bounds the reciprocal
+prime sum there by O(1/L). Since U ≤ 2x on the effective support, this proves the upper bound.
+
+    For the lower bound let
+
+                               mj    =  c1  +  c2  sj  ,      ∆ = (c2 − c1)s′L.
+                                            2
+
+The infinite midpoint sum satisfies r0 j≥0 mj = L, by the choice of s′. Choose a fixed integer J0
+such that
+
+                                                          r0c2sj < ∆/24.
+
+                                                                       j>J0
+
+For sufficiently large x we have jx > J0. Restrict all slots in 0 ≤ j ≤ J0, except the free slot in
+Q0, to fixed small neighborhoods of their respective midpoints, choosing the widths so that their
+
+                                                          24
+total logarithmic deviation is less than ∆/24. There are only finitely many restrictions, each with
+harmonic probability bounded below by a positive constant by the prime number theorem. Their
+joint probability is therefore bounded below.
+
+    Independently, require E(R) = −1 and log R ≤ ∆/12. Equations (5.8) and (5.9), together with
+Lemma 5.1 applied to the fixed positive number ∆/(12L), show that these two requirements have
+probability at least δ0/2 for sufficiently large x. No restrictions are needed on the remaining Q-slots.
+Their total logarithm and the infinite midpoint sum for their bands both lie between zero and ∆/24.
+Consequently, if B is the logarithm of the product of all variables except the free prime, then on the
+event just described
+
+                                                 |B − (L − m0)| < ∆/6.
+
+    Choose 1 < α < β < 2 with Ψ(t) ≥ cΨ > 0 throughout [α, β]. For the free prime it is enough to
+require
+
+                                       log p ∈ [L + log α − B, L + log β − B].
+
+This interval has the fixed positive length log(β/α). Its endpoints lie strictly inside [c1s0, c2s0]
+with distance ≫ ∆ from the boundary, since m0 is its midpoint and ∆ its full width. The prime
+number theorem and partial summation give harmonic mass ≫ 1/L for the interval, uniformly in
+the conditioned variables. On it U ≥ αx and Ψ(U/x) ≥ cΨ. Equation (5.10) now gives the lower
+bound. Finally HQ ≥ L−C and HP ≥ 1 imply the stated fixed-power lower bound for XA.
+
+5.3 Squarefree predecessors
+
+Lemma 5.3 (Squarefree loss). The mass of nonsquarefree predecessors satisfies
+
+                  A(u)Ψ(u/x) = o(XA/L).
+
+         u≥1
+2u not squarefree
+
+Proof. In one Q-band the probability that two given slots coincide is
+
+               1     ≤  L−20  ≪ L−20.
+            p2VQ2,j     VQ,j
+   p∈Qj
+
+The number of pairs of slots within bands is O(T ), so the probability of any repeated Q-prime is
+O(T L−20).
+
+    For completeness, fix p ∈ Pg and write Zg,p(q) = q′∈Pg, q′̸=p(1 + q/(q′ − 1)). The unnormalized
+mass of integers in this group that are divisible by p is
+
+   Zg,p(q0) + q0Zg′ ,p(q0)    ≪  1
+                                  .
+            Vg(p − 1)            p
+
+The bound follows from the uniform group harmonic masses; division by Hg ≥ 1 preserves it.
+Conditional on the set of distinct prime divisors, the exponent of an occurring prime has distribution
+proportional to p−k, k ≥ 1. The conditional probability that its exponent is at least two is therefore
+
+exactly 1/p. Thus the probability of a square from the group part is
+
+≪       1   ≤ e−L1/10       Vg ≪ T e−L1/10 .
+        p2
+   p∈P                   g
+
+                     25
+All bands and groups are disjoint, and all their primes are odd. It follows that 2U is not squarefree
+with probability O(T L−20) under the unrestricted harmonic measure. Using Equation (5.10) and
+dropping parity and size localization gives the upper bound
+
+                                   2x∥Ψ∥∞HQHP O(T L−20) ≪ xHQHP T L−20.
+
+By Lemma 5.2, its ratio to XA/L is O(T L−18) = o(1), as required.
+
+6 Bilinear distribution
+
+We retain the groups, ordinary prime bands, and weights of the preceding section. In particular,
+every ordinary slot contains a prime, there are r0 labelled slots in each Qj, and
+
+      sj = s′2−jL,       20T ≤ sjx < 40T,  (r0  − 1)c1                 ≥  c2  + 1.
+                                                 2
+
+The smooth allocation and change of variables below follow the Type II method of [4]. We give the
+argument for the present all-prime weight and its parity twist, using Theorem 4.1 for the resulting
+correlations.
+
+Theorem 6.1 (Type II distribution). Fix D∗, b∗, C > 0. Let U, V be dyadic scales such that
+
+                    U V ≍ x,  xb∗ ≤ U, V ≤ x1−b∗ ,
+
+and let K ⊂ [U, 2U ) and J ⊂ [V, 2V ) be intervals. Suppose |αm|, |βn| ≤ LC and αm = 0 unless
+P −(m) > W . There is a fixed B, depending only on these fixed data and on the fixed weight
+
+and cutoff data, for which the following holds. Assume that the sequence αm1m∈K satisfies (4.6);
+explicitly, assume
+
+           αm1m∈K χ(m)m−1+it ≤ L−B           I ⊂ [1, x2] an interval,                       (6.1)
+                                           mod(χ) ≤ LB, |t| ≤ LB .
+      m∈I
+
+Then
+
+                        αmβnA(u)Ψ(u/x) ≪ xL−D∗.                                             (6.2)
+
+      m∈K, n∈J, u≥1
+          mn=2u+1
+
+The estimate is uniform in the intervals and coefficient sequences satisfying these assumptions. No
+discrepancy or smoothness assumption is imposed on β.
+
+Proof. Extend the actually restricted sequences by zero, and write them again as α and β. Thus α
+in every subsequent convolution is the sequence appearing in (6.1). By A = A0(1 − E)/2, it suffices
+to prove the assertion with A0(u)ε(u), for each of the two choices
+
+                         ε = 1 or ε = E.
+
+The choice will be the same at the two endpoints of each correlation.
+
+                              26
+Removing a large group-prime part. Choose a fixed band index j∗∗ so large that
+
+               τ = c1s′2−j∗∗ > 0,   η = c2s′2−j∗∗ < min(b∗/4, 1/4).                                                    (6.3)
+
+For sufficiently large x, this band is present. Designate one of its labelled slots, whose prime therefore
+lies in [xτ , xη]. This merely names an existing slot in the weight.
+
+    Put uP = u/u∗. We first discard uP > xb∗/√4. For u ≍ x, the part of 2u + 1 supported on primes
+exceeding W has at most O(L/ log W )√= O( L) prime factors with multiplicity. Its number of
+divisors is consequently at most exp(O( L)), since a + 1 ≤ 2a for a ≥ 1. This bounds the possible
+
+rough divisors m. The tail bound in Lemma 5.1, with d = 2/5, gives
+
+               |αmβn|A0(u)|Ψ(u/x)|
+
+mn=2u+1, u≍x
+    uP >xb∗/4
+
+                      √  a(v)                W1(r) ≪ xLO(1) exp                                 −  b∗  L1−d  +     √   . (6.4)
+≪ xLO(1) exp(O( L))                             r                                                               O( L)
+                         vv                                                                        4
+                                    r>xb∗ /4
+                                      r∗=1
+
+To obtain the first inequality, write u = vr, use vr ≍ x to bound 1 ≪ x/(vr), and then drop the
+product restriction. The harmonic ordinary-slot mass is HQ = LO(1). Since 1 − d > 1/2, (6.4) is
+OH (xL−H ) for every fixed H. The same conclusion will hold whenever we reinstate these discarded
+
+tuples with a multiplier of absolute value at most one.
+
+A smooth allocation with bounded residual. Set                                                                         (6.5)
+                                                        E = U L−K0 ,
+
+where the fixed positive constant K0 will be chosen below. Put the entire group-prime part and the
+designated prime into h. Process all remaining ordinary slots by increasing band index, in a fixed
+order within each band, assigning each slot either to e or to h. Write these slots as p1, . . . , pN , with
+band indices j(i); here N = r0(jx + 1) − 1 = O(T ).
+
+    Fix a smooth function γ : R → [0, 1] equal to zero on (−∞, 0] and to one on [1, ∞). At slot i,
+with residual target Ri, assign the prime to e with weight
+
+                                                      γ Ri − log pi
+                                                               sj(i)
+
+and to h with the complementary weight. Start with R1 = log E, and subtract log pi from the
+residual precisely when the slot is assigned to e.
+
+    For a tuple surviving the preceding deletion, the product withheld from allocation is at most
+xb∗/2. Since u ≍ x and U ≤ x1−b∗, its available logarithms satisfy, for large x,
+
+                                                                                             N
+
+                                                  0 < log E ≤ log pi.
+
+                                                                                           i=1
+
+Every branch of positive weight has the invariant
+
+                                 N                                    (1 ≤ i ≤ N + 1).                                 (6.6)
+
+               0 ≤ Ri ≤ log pt + (c2 + 1)sjx
+
+                                t=i
+
+                                    27
+Indeed, taking a slot requires Ri > log pi, so preserves both nonnegativity and the upper bound
+after subtracting that logarithm. Skipping a slot in band j requires
+
+                              Ri < log pi + sj ≤ (c2 + 1)sj.
+
+If j < jx, the next band has at least r0 − 1 available slots and therefore total logarithm at least
+(r0 − 1)c1sj/2 ≥ (c2 + 1)sj. These slots are all still unprocessed. If j = jx, the error term in (6.6)
+supplies the bound directly. This proves the invariant by induction, including the terminal step.
+
+     The geometric sum of all unprocessed band scales is O(sj(i)). Thus (6.6) also places every
+argument (Ri − log pi)/sj(i) in one fixed compact interval, independently of K0. At termination,
+
+              0 ≤ log(E/e) = RN+1 ≤ (c2 + 1)sjx.
+
+Choose once and for all Cs > 40(c2 + 1). Every surviving branch has
+
+                                  EL−Cs ≤ e ≤ E.                                  (6.7)
+
+This choice of Cs is independent of K0.
+    Choose a fixed smooth ρ : R → [0, 1] of compact support which equals one throughout the
+
+possible argument interval, and put
+
+                              f1 = ργ, f0 = ρ(1 − γ).
+
+The allocation is unchanged on the retained tuples. On any tuple the sum of its full branch weights
+is at most one, since f0 + f1 = ρ ≤ 1 at every node of the choice tree. We may consequently impose
+(6.7) and reinstate all discarded tuples, with the same negligible error (6.4).
+
+Separation and its uniform cost. Use the Fourier convention
+
+              f (ξ) = f (t)e−iξt dt,           f (t) = f (ξ)eiξt dξ ,
+                                                                     2π
+                             R                        R
+
+and set                                        dξ             dξ
+
+              CF = max 1, |f0(ξ)| 2π , |f1(ξ)| 2π .
+
+For a fixed branch δ = (δ1, . . . , δN ) ∈ {0, 1}N , Fourier inversion of its N transitions has total
+variation at most CFN . Summing over the branches costs at most
+
+                                  (2CF )N ≤ LCf                                   (6.8)
+
+for a fixed exponent, increased below to include the fixed cutoff Ψ. In particular this exponent is
+independent of K0. Truncating each transition variable at |ξi| ≤ L has total error at most
+
+                                  2N N CM CFN−1L−M                                (6.9)
+
+for any fixed M , by the union bound on the complementary integration regions and the rapid
+
+decay of a single Fourier factor. The constant CM occurs only once in each term of this estimate.
+Increasing M therefore does not increase the exponent arising from CFN .
+
+    To see the separated phases explicitly, use Ri = log E − t<i δt log pt. The product of the Fourier
+
+phases is
+
+         exp               N  ξi   N           σt  =  − ξt     −  δt        ξi .  (6.10)
+                                                        sj(t)              sj(i)
+              i log E                 ptiσt ,
+              i=1 sj(i)
+                                  t=1                                 i>t
+
+                                      28
+The dependence on E is entirely in the scalar of modulus one. Since i s−j(1i) = O(T −1), the retained
+frequencies satisfy |σt| = O(L/T ). Fourier inversion of the fixed smooth function t → Ψ(et) likewise
+separates Ψ(eh/x), with bounded integral norm; truncation at a fixed power of L has arbitrary
+logarithmic accuracy. Its contribution is a factor hiϱ, a factor eiϱ absorbed into the coefficient of e,
+
+and a scalar of modulus one.
+
+    All these errors can be summed before Cauchy–Schwarz. The original m, n restrictions still
+
+imply u ≍ x, and the unmodified factorization mass is bounded by
+
+                                 |αmβn|A0(u) ≪ LO(1) τ (v) ≪ xLO(1).
+
+                   mn=2u+1                            v≍x
+                       u≍x
+
+Here and below τ is the divisor function. The same estimate applies to the labelled-slot sum with its
+original factorial normalization. Combining it with (6.9) proves an error OH (xL−H ) for arbitrary
+fixed H, without changing the fixed exponent in (6.8).
+
+    Consequently the required sum is, up to these errors, a sum and integral of total variation at
+most LCf of expressions
+
+                   B′ = ae(e)βn                  αmah(h),
+
+                            e,n        mn=2eh+1                                         (6.11)
+
+                ah(h) = hiϱε(h)W1(h)H(h∗),            H(t) =        1p∈Qj∗∗ piσcr.
+
+                                                              pr=t
+
+The original m, n restrictions are in α, β, and the e range (6.7) is in ae. The prime in H is the
+designated prime. Its phase can be taken to be zero at this stage; we allow a bounded-power
+frequency σ in the notation. All phases in (6.11) have fixed logarithmic-power bounds.
+
+    Both ae and cr are bounded coefficients. In fact, for a fixed branch and a fixed product,
+disjointness of the bands determines the prime multiset in every band. There are at most r0!
+assignments to the relevant labelled slots of any one band, even when primes repeat. Distributing
+the original factorial normalizations between the two coefficients only improves the resulting bound
+
+                   |ae(e)|, |cr| ≤ (r0!)jx+1 ≤ LCa ,  |ah(h)| ≤ LChτ (h∗).              (6.12)
+
+The last bound comes from summing over the designated prime divisor of h∗. The exponents Ca, Ch
+are fixed independently of K0 and of the Fourier error accuracy. Only ordinary-band primes were
+assigned to e, so its removal leaves the marked group weight and the sign exactly on h, as used in
+(6.11).
+
+Cauchy–Schwarz and the diagonal. Choose bounded nonnegative smooth majorants ηe, ηn,
+equal to at least one on the e, n ranges. We can arrange
+
+supp  ηe  ⊂  [  1  L−Cs  ,  2],  supp ηn ⊂ [1/2, 3],  ∥ηe(j)∥∞ + ∥ηn(j)∥∞ ≪j LCη(j+1),
+                2
+
+where Cη depends only on Cs. There are O(EV ) pairs (e, n) in the original ranges. Hence (6.12)
+and Cauchy–Schwarz give
+
+                                                                                    2
+
+      |B′|2 ≪ EV LCp N ,         N = ηe(e/E)ηn(n/V )                    αmah(h) .       (6.13)
+
+                                       e,n                    mn=2eh+1
+
+Here Cp is fixed independently of K0.
+
+                                            29
+    The diagonal m = m′ in the square forces h = h′. Collecting by v = mn and then using (6.12)
+gives
+
+         Ndiag ≪ LCd                          τ (v)             τ  v−1 2
+                                                                    2e
+                             v≍x                     e|(v−1)/2
+                            v odd
+
+                ≤ LCd τ (v)τ (v − 1)3 ≪ xLCd′ .                               (6.14)
+
+                      v≍x
+
+The final estimate follows from Cauchy–Schwarz and the fixed second and sixth moments of τ in
+
+Proposition 2.2. Enlarging the e divisor set  in this calculation makes Cd′   independent of K0. Since
+EV ≍ xL−K0, the diagonal contribution to      the right side of (6.13) is at  most x2L−K0+Cp+Cd′ . We
+
+now fix
+
+         K0 > 2(D∗ + Cf + 1) + Cp + Cd′ .                                     (6.15)
+
+It remains to obtain an arbitrarily strong logarithmic saving for the off-diagonal part of N with this
+fixed K0.
+
+The off-diagonal change of variables. A pair of representations in the expanded square satisfies
+                                         mn = 2eh + 1, m′n = 2eh′ + 1.
+
+The first identity gives (n, 2e) = 1. Subtracting the two identities therefore gives a unique integer k
+
+with
+
+         m′ − m = 2ek, h′ − h = kn, z = m′h, z + k = mh′.                     (6.16)
+
+Indeed mh′ − m′h = k(mn − 2eh) = k. On the off-diagonal k ≠ 0, and the lower support bound for
+
+e gives
+
+                      0 < |k| ≪ LK0+Cs .                                      (6.17)
+
+    For completeness, this parametrization is reversible for both signs of k. Start from positive
+factorizations z = m′h, z + k = mh′, require m′ ≡ m (mod 2|k|), and put
+
+         e=     m′ − m                        > 0,      n=    2eh + 1  .      (6.18)
+
+                      2k                                           m
+
+The first quantity is an integer. The determinant identity implies
+
+                m(h′ − h) = k(2eh + 1).
+
+Since P −(m) > W and k has the fixed logarithmic-power bound (6.17), we have (m, k) = 1 for large
+x. Thus n is a positive integer and h′ − h = kn. Substituting m′ = m + 2ek recovers m′n = 2eh′ + 1.
+
+Every reconstructed variable is unique. Applying the size cutoffs in (6.13) therefore gives an exact
+
+bijection, with no additional multiplicity or divisibility condition.
+    Both m, m′ are odd and coprime to k. With qk = 2|k|, their congruence is imposed exactly by
+
+         1m′≡m  (mod  qk )  =                   1                χ(m)χ(m′).   (6.19)
+                                              φ(qk)
+                                                     χ  (mod  qk )
+
+The normalized character sum has total coefficient mass one.
+
+                                              30
+The pulled-back cutoffs. On the supports above, h ≍ x/e and m′ ≍ U . Thus z ≍ U x/e lies
+between fixed constant multiples of xLK0 and xLK0+Cs. Insert a smooth dyadic partition in z,
+
+retaining an outer cutoff ψZ(z/Z) in every piece. Only O(1 + T ) dyads are needed, and all have
+Z = xLO(1).
+
+    For a fixed k, Z, put
+
+     t1 = log(m/U ), t2 = log(m′/U ), t3 = log(z/Z).
+
+The arguments of the two majorants are exactly
+
+     e m′ − m     U                             (et2 − et1 ),
+     =         =
+     E 2kE 2kE
+
+     n 1 (m′ − m)z 1                                                     (6.20)
+        =                                       +
+     VV        kmm′                                m
+
+     = Z et3 (e−t1 − e−t2 ) + 1 e−t1 .
+        kU V                                          UV
+
+On a fixed compact box in these coordinates, every log-coordinate derivative of the first expression
+is Oj(U/(|k|E)), and every derivative of the second is
+
+               Z                                1
+           Oj           +                             .
+               |k|U V U V
+
+All these quantities are bounded by fixed powers of L after (6.15). The chain rule and the derivative
+bounds for ηe, ηn therefore give, for each multi-index ν,
+
+        ∥∂ν bk,Z ∥∞ ≪ν LC0(|ν|+1)                                        (6.21)
+
+for the pulled-back product of majorants, multiplied by fixed smooth buffers in t1, t2, t3. Choose
+these buffers to equal one on the original m, m′ dyads and on the support of the outer z cutoff. This
+
+places bk,Z on a fixed compact box and leaves the sequence α unchanged. The majorants vanish in
+neighborhoods of nonpositive e/E and n/V , so extending the product by zero across those regions
+
+is smooth. Positivity in (6.18) is thereby imposed by the same cutoffs.
+
+    This is the fixed-dimensional setting of Lemma 2.4. Choose a fixed C8 larger than the slope
+required in (6.21), and put P = LC8. Repeated integration by parts in these three coordinates gives
+
+     |bk,Z (ξ)| ≪j (1 + |ξ|/P )−j,                 |bk,Z (ξ)| dξ ≪ P 3,
+
+                                                R3
+
+and
+
+             |bk,Z (ξ)| dξ ≪j P 3L3−j.                                   (6.22)
+
+     |ξ|>P L
+
+Consequently the cutoffs separate into phases miξ1(m′)iξ2ziξ3 at fixed logarithmic-power cost and
+
+with fixed logarithmic-power frequencies. Scalars involving U and Z have modulus one.
+    To justify the tails absolutely, an endpoint convolution is bounded by LO(1)τ (v∗)2: there are
+
+at most τ3(v∗) ≤ τ (v∗)2 triples mpr = v∗. Including the bounded group weights and dropping the
+
+congruence, Cauchy–Schwarz and the fixed fourth divisor moment in Proposition 2.2 give
+
+     LO(1) τ (z)2τ (z + k)2 ≪ ZLO(1).                                    (6.23)
+
+               z≍Z
+
+Here |k| ≪ LO(1) = o(Z) and both positions are positive. This estimate controls (6.22), after
+summing over all k and Z, to arbitrary logarithmic accuracy by increasing j. The fixed exponent
+C8 need not increase with that accuracy.
+
+                  31
+Identifying the two endpoints. Fix one character in (6.19) and one retained Fourier term.
+Before the character and Fourier factors, the coefficient from the expanded square is
+
+                                                    αmαm′ ah(h)ah(h′).
+Define invariant cores, for positive integers v, by
+
+                         F0(v) =          αmχ(m)mi(ϱ−ξ2)1p∈Qj∗∗ p−iσcr,
+
+                                  mpr=v∗                                    (6.24)
+
+                         G0(v) =          αmχ(m)mi(ξ1+ϱ)1p∈Qj∗∗ p−iσcr.
+
+                                  mpr=v∗
+
+Both cores contain the original restricted sequence α. All group primes are below W , whereas m, m′
+have no prime factor at most W . Therefore
+
+                         z∗ = m′h∗,       (z + k)∗ = mh′∗,                  (6.25)
+
+W1(z) = W1(h), W1(z + k) = W1(h′), ε(z) = ε(h), ε(z + k) = ε(h′).
+
+Using also h = z/m′ and h′ = (z + k)/m, direct expansion shows that the separated sum is precisely
+
+       ψZ (z/Z)zi(ϱ+ξ3)(z + k)−iϱF0(z)G0(z + k)W1(z)W1(z + k)ε(z)ε(z + k).  (6.26)
+
+  z>0
+z+k>0
+
+For example, conjugating the first core supplies αm′χ(m′)(m′)i(ξ2−ϱ)H(h∗), while the second core
+supplies αmχ(m)mi(ξ1+ϱ)H(h′∗). The remaining powers in (6.26) give exactly hiϱ(h′)−iϱziξ3. Thus
+the discrepancy-bearing first core has the required coefficient α, with its conjugation occurring
+outside that core.
+
+    Every hypothesis of Theorem 4.1 is now satisfied. The designated slot is a prime in the fixed
+range (6.3); the residual coefficients are bounded by (6.12); the character modulus 2|k| and all
+frequencies have fixed logarithmic-power bounds; and the two endpoints have the same allowed sign.
+Finally, set
+
+                                                      ψZ (t) = tψZ (t).
+
+Then ψZ(z/Z) = (Z/z)ψZ(z/Z). Consequently (6.26) is exactly Z times a harmonic correlation
+covered by that theorem. For any prescribed D0 it is therefore
+
+                                          O(ZL−D0 ),                        (6.27)
+
+provided the discrepancy exponent B is chosen sufficiently large after all the fixed bounds and D0.
+
+Completing the parameter choices. Here is an explicit ordering of the choices. First fix the
+
+weight geometry, b∗, D∗, C, the designated band, the allocation functions, and the cutoff. These
+
+determine the exponents
+
+                                  Cs, Ca, Ch, Cf , Cp, Cd′ .
+
+Fix K0 by (6.15). This fixes the derivative and frequency bounds after Cauchy–Schwarz, the Fourier
+scale P , and exponents Kk, Kz, Csep such that there are at most LKk shifts, Z ≤ xLKz , and the
+total post-Cauchy separation cost, including the dyads, is at most LCsep. These exponents are all
+
+fixed.
+
+    Choose Aoff > 0 so that
+
+                         −K0 + Cp − Aoff < −2(D∗ + Cf + 1),
+
+                                          32
+and then choose
+
+                               D0 > Aoff + Kk + Kz + Csep + 2.
+
+Choose the differentiation orders in the Fourier tail estimates large enough for the same error target.
+Theorem 4.1 now supplies a sufficiently large fixed B. Summing (6.27) over shifts, dyads, characters,
+and the retained Fourier integrals gives
+
+                                                     |Noff | ≪ xL−Aoff .
+
+Together with (6.14), (6.15), and (6.13), this proves |B′| ≪ xL−D∗−Cf −1. The total pre-Cauchy
+variation LCf and the arbitrarily small previously discarded errors prove (6.2) for each choice of ε,
+and hence for A.
+
+Remark 6.2 (Precision in subsequent proxy replacements). Theorem 6.1 permits the actual interval
+restriction to be included in α, and it asks only for boundedness of the other coefficient. Thus
+it can be applied a second time after exchanging the two factors, even if the first coefficient has
+already been replaced by a nonsmooth bounded proxy. On O(L) contributing factor dyads, its total
+error is O(xL−D∗+1). The lower bound XA ≫ xL−CA in Lemma 5.2 makes this o(XA/L) whenever
+D∗ > CA + 2.
+
+    In particular, if a later proxy construction has coefficients bounded by one independently of its
+logarithmic cell precision S1, use that coefficient bound when making all the choices above. First fix
+K0, the shifted-correlation accuracy, and finally the discrepancy exponent B; only afterwards choose
+the proxy precision S1 > 2B + 3. Neither Cf nor the coefficient or diagonal exponents depends
+on S1. Increasing S1 therefore changes only how large x must be and does not reopen any earlier
+choice.
+
+7 Distribution in congruence classes
+
+For an odd squarefree integer d define
+
+                         r(d) =                   A(u)Ψ(u/x) − XA .                 (7.1)
+                                                                 φ(d)
+                                        u≥1
+
+                                 2u+1≡0 (mod d)
+
+The following estimate supplies the distribution needed by the sieve. Its proof uses only the prime
+slot in Q0, the weight bounds already proved, and the classical Siegel–Walfisz and multiplicative
+large sieve estimates in [4, Section “Notation and preliminary estimates”].
+
+Theorem 7.1 (Congruence distribution). For every fixed 0 < ϑ < 1/2 and D > 0,
+
+                                       |r(d)| ≪ϑ,D xL−D + XAL−18.
+
+                            d≤xϑ
+                 d odd and squarefree
+
+The constants may depend on the fixed weight geometry and Ψ, but not on any later proxy precision.
+No effective bound on the threshold for x is asserted.
+
+Proof. Write Q = xϑ and w(u) = A(u)Ψ(u/x). The congruence in Equation (7.1) is the single unit
+class ad ≡ −2−1 (mod d). Character orthogonality gives the exact identity
+
+                 r(d) =  1              χ(ad)     w(u)χ(u) −  1              w(u).  (7.2)
+
+                         φ(d)  χ mod d         u              φ(d)  (u,d)>1
+
+                               χ̸=χ0
+
+                                                  33
+We first bound the correction in the second term. Mertens’ estimate implies
+
+                    µ2(h)    ≤         1+  1       ≪ L.                                    (7.3)
+
+              h≤Q      φ(h)     p≤Q        p−1
+
+For a fixed u in the effective support of w, we have x ≤ u ≤ 2x and every prime divisor of u is at
+least L20. Writing a squarefree d divisible by p as ph, and then using a union bound, gives
+
+              1     ≤        1         µ2(h)               1 ≪ L−18.
+                                               ≪L
+              φ(d)          p − 1 φ(h)                  p−1
+d≤Q                    p|u      h≤Q                p|u
+
+d squarefree
+
+(d,u)>1
+
+For the last inequality, u has at most log(2x)/(20T ) distinct prime divisors. Since w ≥ 0, the total
+principal correction is therefore O(XAL−18).
+
+    To treat the nonprincipal characters, delete one designated ordered slot of Q0 from the definition
+of a. Retain the original divisor (r0!)jx+1 in the resulting coefficient, denoted by a−(v). If the
+
+residual exponents are ep, then
+
+                    a−(v) = 1 jx           11
+                                              ≤,
+                                r0 j=0 p∈Qj ep! r0
+
+with r0 − 1 slots in Q0 and r0 slots in every other band, and a−(v) = 0 off this support. Partitioning
+ordered tuples by the deleted prime gives, including when primes repeat,
+
+                       a(v) = a−(v/p).
+
+                                    p∈Q0
+                                     p|v
+
+The Q0-primes lie outside P, so removing that slot changes neither W1 nor E. Consequently
+
+A(u) = b(r),           b(r)  =  W1(r)  1  − E(r)  a−(r∗),    |b(r)| ≤ LB0,                 (7.4)
+                                            2
+              pr=u
+              p∈Q0
+
+where B0 is fixed by the weight geometry.
+
+    Split p, r into dyads of sizes P, R. Only O(L) pairs of dyads contribute, and on these P R ≍ x.
+Since xc1s′ ≤ p ≤ xc2s′, there is a fixed c > 0, depending only on Equation (5.1), such that
+
+                                P, R ≥ xc                                                  (7.5)
+
+for every contributing pair and all sufficiently large x. For example any c < min(c1s′, 1 − c2s′)
+suffices.
+
+    Every character modulo an odd squarefree d is induced by a unique primitive character χf of
+conductor f | d. Write d = f h; then (f, h) = 1 and φ(d) = φ(f )φ(h). For such an induced character,
+
+                                       χ(pr) = χf (p)χf (r)1{(p,h)=1}1{(r,h)=1}.
+The nonprincipal characters have f > 1; there is no multiplicity in this parametrization. After
+
+                                34
+applying the triangle inequality in Equation (7.2), it remains to bound sums of the form
+
+                      1                             1      ∗
+
+h≤Q                   φ(h)      1<f ≤Q/h          φ(f )  χf mod f
+
+h odd and squarefree        f odd and squarefree
+
+                                (f,h)=1                                                             (7.6)
+
+                                                    ·              b(r)χf (pr)1{(pr,h)=1}Ψ(pr/x) .
+
+                                                       p∈Q0, p≍P
+                                                            r≍R
+
+Here and below the asterisk denotes primitive characters. Modulus restrictions may be discarded in
+
+nonnegative majorants, which will be useful when applying the large sieve.
+    Choose a fixed K later, and first consider the conductors f > LK. Put ψ(v) = Ψ(ev) and
+
+ψ(t) = ψ(v)e−itv dv. Fourier inversion gives
+
+              R
+
+                          1               ψ(t)x−itpitrit dt,         |ψ(t)| dt ≪Ψ 1.
+          Ψ(pr/x) =
+                                2π R                               R
+
+There is no frequency truncation error. For fixed h, t, define
+
+          Ph(χ, t) =                      χ(p)pit,         Rh(χ, t) =           b(r)χ(r)rit.
+
+                               p∈Q0, p≍P                                 r≍R
+                                 (p,h)=1                               (r,h)=1
+
+Their coefficient squared norms are at most O(P ) and O(RL2B0), respectively, uniformly in h, t.
+On a conductor dyad F < f ≤ 2F , Cauchy–Schwarz followed by the primitive multiplicative large
+sieve therefore yields
+
+            1               ∗                                 LB0
+          φ(f )                 |Ph(χf , t)Rh(χf , t)| ≪ F
+                                                                   (P + F 2)(R + F 2)P R
+
+F <f ≤2F              χf mod f
+
+                                                           ≪ xLB0 1 + √1 + √1 + √F .                (7.7)
+                                                                        F P Rx
+
+Indeed 1/φ(f ) ≪ F −1f /φ(f ) on this dyad, giving exactly the large sieve’s primitive-character
+weight. The masks 1(p,h)=1, 1(r,h)=1 do not enlarge the coefficient norms.
+
+    Integrate against |ψ|, sum the conductor and factor dyads, and use Equation (7.3) for the
+remaining h-sum. Since F ≤ Q, Equations (7.5) and (7.7) give a total at most
+
+                                xLB2 L−K + x−c/2 + xϑ−1/2                                           (7.8)
+
+for a fixed B2 independent of K. One can use dyads intersected with f > LK, so their lower
+endpoints are at least LK/2. In particular the summation over h costs a logarithmic factor, not a
+factor Q. Taking K > B2 + D + 2 makes Equation (7.8) O(xL−D), because ϑ < 1/2.
+
+    It remains to consider 1 < f ≤ 2LK. For fixed r ≍ R, apply Siegel–Walfisz to the nonprincipal
+character χf on the prime interval Q0 ∩ [P, 2P ). Since P ≥ xc, the modulus is bounded by a fixed
+power of log P . Summing the residue-class estimate against χf and asking for a stronger initial
+saving absorbs the at most φ(f ) classes. Partial summation, using the uniformly bounded supremum
+
+and total variation of p → Ψ(pr/x) on this interval, gives, for any fixed M ,
+
+                                      χf (p)Ψ(pr/x) ≪K,M P L−M .                                    (7.9)
+
+                                p∈Q0
+                                p≍P
+
+                                                       35
+This use of Siegel–Walfisz includes possible exceptional real characters; its potentially ineffective
+constants cause no problem.
+
+    Imposing (p, h) = 1 deletes only O(1) terms in Equation (7.9): each deleted prime is at least
+xc, while h ≤ xϑ, so there are at most ϑ/c + O(1) such primes. Thus the inner double sum in
+Equation (7.6) is at most
+
+                                  RLB0 P L−M + O(1) ≪ xLB0−M + x1−cLB0 .
+
+The other mask, (r, h) = 1, only decreases this absolute bound. For the small conductors,
+
+                                            1          ∗
+
+                                            φ(f )            1 ≪ LK .
+
+                                1<f ≤2LK           χf mod f
+
+Combining this with Equation (7.3) and the number of factor dyads bounds the small-conductor
+
+contribution by
+
+                                xLB3+K−M + x1−cLB3+K                                            (7.10)
+
+for a fixed B3 independent of K, M . Choose M > B3 + K + D + 2. Equation (7.10) is then
+O(xL−D). Together with the large-conductor estimate and the principal correction, this proves the
+
+theorem.
+
+8 Prime extraction
+
+Put Nu = 2u + 1 and ax(u) = A(u)Ψ(u/x), so that ax(u) ≥ 0 and XA = u ax(u). Throughout
+this section the band geometry, the even integer r0, the damping q0 = 1/2, and Ψ are the fixed data
+of the weight construction. In particular, Lemma 5.2 gives
+
+                            x                  XA ≫ xL−CA ,            HP ≥ 1.                  (8.1)
+                    XA ≍ L HQHP ,
+
+We use the Type II and congruence distribution results proved above, together with the following
+explicitly stated sieve and proxy inputs.
+
+8.1 Sieve and proxy inputs
+
+Lemma 8.1 (Block sieve, imported). Consider finitely many objects with nonnegative weights and,
+at some primes p ≤ z, designated bad conditions. Suppose that for every squarefree product d of these
+primes, including d = 1, the weight on which all conditions indexed by p | d hold is Xg(d) + r(d).
+Here X ≥ 0, g is multiplicative, and, for fixed η0 > 0 and C, one has
+
+                 0 ≤ g(p) ≤ 1 − η0,                     g(p) ≤ C (w > 1).
+
+                                               w<p≤w2
+
+For every sufficiently large even integer h, the weight avoiding all the bad conditions equals
+
+                                                                          
+
+                 X       (1  −  g(p))(1  +  O(e−h))    +                                      (8.2)
+                                                          O               |r(d)| .
+                                                             
+                                                                                  
+
+                    p≤z                                       d≤z4h+2     
+
+                                                             d squarefree
+
+The products and sums use only the designated primes. Constants depend only on the two density
+bounds, and are uniform when h grows. For h = 2 there is an upper bound by a fixed constant times
+the displayed main term, plus the same remainder sum.
+
+                                                   36
+    The upper and lower inclusion–exclusion polynomials have coefficients of absolute value at most
+one, supported on squarefree d ≤ z4h+2. The upper polynomial is nonnegative. Its overcount is
+bounded by the nonnegative difference between the upper and lower polynomials; that difference also
+has coefficients of absolute value at most one and the same support bound.
+
+    This is the Block sieve, Lemma 2.9 of [4]. Its coefficient bound, its growing-h uniformity, and
+its fixed-depth upper bound will each be used below. No sieve assertion about the present weight
+is included in the import: its required remainder estimates come from Theorem 7.1 or from the
+explicit box count below.
+
+    Define
+
+                   V (y) = (1 − 1/p), V1(y) =                        (1 − 1/(p − 1)),
+
+                      p≤y                                     3≤p≤y
+
+                                         1                                                 (8.3)
+
+                      S=2             1 − (p − 1)2      > 0.
+
+                                 p≥3
+
+Mertens’ estimate and the convergent quotient product give
+
+                                e−γE                    V1(y) ∼ SV (y),                    (8.4)
+                      V (y) ∼ ,
+
+                                log y
+
+where γE is Euler’s constant.
+
+    Here are the proxy estimates we use. For the moment let 0 < κ < 1/50 and 0 < b1 < 1/2 − κ
+be arbitrary fixed numbers, and let (γ, γ′] range over a fixed finite partition of (b1, 1/2 − κ]. On
+[xb1/4, x1−b1/4] consider the tests
+
+                      Ipr(m) = 1m prime,                Iγ (m) = 1P −(m)>xγ .
+
+For a fixed precision S1 > 0, partition the logarithmic axis into cells of width ∆L = L−S1. On every
+full cell CY = (Y, e∆LY ] meeting the ambient interval, put
+
+cI (CY  )  =  #{m  ∈   m∈CY I(m)      >       ,     BI (m) = cI (CY )1P −(m)>W (m ∈ CY ).  (8.5)
+                      CY : P −(m)        W}
+
+Even if a later factor range cuts a cell, both counts in this definition are taken on the full cell. Range
+restrictions are applied only after the ratio has been defined.
+
+Lemma 8.2 (Proxy estimates, imported). For sufficiently large x, the denominators in (8.5) are
+positive and 0 ≤ cI ≤ 1. For every fixed B > 0, every fixed S1 > 2B + 3, and every interval K
+inside a dyad in the stated factor ranges, the sequence
+
+                                              αm = (I(m) − BI (m))1m∈K
+vanishes outside P −(m) > W , has absolute value at most one, and satisfies
+
+                                           αmχ(m)m−1+it ≤ L−B                              (8.6)
+
+                                      m∈J
+
+for every interval J ⊂ [1, x2], every Dirichlet character of modulus at most LB, and every |t| ≤ LB.
+
+Write
+
+                                      Bκ = [x1/2−2κ, x1/2+2κ].
+
+                                                    37
+There is an absolute constant Cpr such that
+
+                       cpr(m)    ≤       Cpr               (m ∈ Bκ).                           (8.7)
+                                       LV (W )
+
+The constant is independent of κ and S1; the threshold for x may depend on all fixed parameters.
+     For w > γ > 0, set
+
+                          1                  1                       i<l(dti/ti) .
+                  Dγ(w) = w + l!                                   w − i<l ti                  (8.8)
+                                                 ti≥γ (1≤i<l)
+                                 l≥2                i<l ti≤w−γ
+
+This sum is locally finite and nonnegative, and is jointly continuous on compact subsets of w > γ > 0,
+including the thresholds w = lγ. If mn = Nu on the support of Ψ(u/x) and log n/L ∈ (γ, γ′], then
+
+                  cγ (m)      ≤  supγ≤t≤γ′ Dγ (1 −             t)  +  o(1)                     (8.9)
+                                             LV (W )                       .
+
+Here the parameters are restricted to a compact subset of w > γ > 0, as holds for the bins under
+consideration. For fixed sufficiently small b > 0,
+
+                  1/2                        dα
+
+                  b Dα(1 − α) α = Db(1) − 1,                                                   (8.10)
+                                                                                               (8.11)
+                                 Db(1)           ≤   e−γE  (1  +   O(e−c/b))
+                                                       b
+
+with an absolute c > 0. The endpoint of the integral is interpreted by its left limit.
+
+The discrepancy assertion and the density assertions are, respectively, Lemmas 7.3 and 7.4 of [4],
+
+in the section “Extracting primes with smooth predecessors.” These results concern ordinary integer
+
+cells; their hypotheses contain no candidate weight. In particular they apply to the present A. The
+
+exact bound cI ≤ 1 also follows directly because each test selects a subset of the W -rough integers
+
+in its cell. Thus the coefficient bounds of both BI and I − BI do not depend on the precision S1.
+
+In (8.9),
+
+           log m  =1−  log n  + O(1/L),              log m
+                                                             − γ ≥ 2κ + O(1/L),
+           L           L
+                                                       L
+
+which verifies the required separation from w = γ. Every little-oh assertion in the proxy estimates
+
+is taken only after its parameters have been fixed.
+
+8.2 A uniform positive pair bound
+
+We first prove an upper bound that uses only the original weight geometry. This establishes the
+
+constant needed to choose κ without referring to b1, the Type II discrepancy exponent, or the
+eventual proxy precision.
+
+    Choose a sufficiently large fixed integer j′ and a fixed θ in the gap
+
+           c2s′2−j′ < θ < c1s′2−j′+1,                     1                r0c2s′2−j  ≤  1     (8.12)
+                                                 10θ ≤ ,                                    .
+                                                                      j≥j′
+                                                         20                              25
+
+Such choices exist because c2 < 2c1, and all endpoints decrease geometrically. Call Qj with j ≥ j′
+the micro bands and those with j < j′ the macro bands.
+
+                                                 38
+Lemma 8.3 (Assignment and mask majorant). An assignment a consists of the complete ordered
+r0-tuples in all the micro bands and one prime mark from each Pg. Let D1 = D1(a) be their product,
+with multiplicities retained, and put
+
+                                        jx 1              Vg−1.
+                                λa = j=j′ r0!
+                                                       g
+
+For sufficiently large x,
+
+                   D1 ≤ x1/20,         λa  ≪       HQ,             λa ≪ x1/20HQ.  (8.13)
+                                       D1
+                                a                               a
+
+For each assignment, ban every odd non-P prime at most xθ not dividing D1, and independently
+
+ban each P prime not dividing D1 with probability 1 − q0. With expectation over this finite random
+
+mask,
+
+                   A(u) ≤ A0(u) ≤ λa1D1|u Ea1u is divisible by no banned prime.   (8.14)
+
+                                                   a
+
+The constants in (8.13) depend only on the fixed weight geometry and j′.
+
+Proof. The product of the micro entries is at most x1/25 by (8.12). There are O(T ) marks and every
+mark is at most exp(L2/5), so their product is exp(O(T L2/5)) = xo(1). This proves the asserted
+
+bound for D1, including assignments with repeated micro entries. Write
+
+                                HQmic  =   jx    1               r0  .
+                                          j=j′  r0!             1
+                                                       
+                                                                p
+                                                          p∈Qj
+
+Summing the reciprocal product of the marks gives g(Vg−1 p∈Pg p−1) = 1. Consequently
+  a λa/D1 = HQmic ≪ HQ: only finitely many fixed band factors, bounded above and below,
+
+have been omitted from HQ. The last assertion in (8.13) follows by multiplying by the bound for
+D1.
+
+    To prove the majorant, fix u with A0(u) > 0 and a compatible choice of ordered micro entries
+and marks. The band gap in (8.12) implies that all non-P prime factors of u below xθ are among
+these micro entries, whereas every macro prime exceeds xθ. All group primes are below xθ for
+
+sufficiently large x. The only random survival conditions are therefore at the distinct unmarked
+
+group-prime divisors of u. There are exactly ωP (u) − sP of them, so the survival probability is
+q0ωP (u)−sP , even when marked or unmarked primes occur to higher powers.
+
+    Summing one mark per group with normalization g Vg−1 recovers the factor W1(u). For a
+fixed prime multiset in any band, the number of ordered r0-tuples divided by r0! is 1/ p vp! ≤ 1.
+Summing the normalized compatible micro lists retains their exact contribution to a(u∗); dropping
+the remaining macro-list contribution can only increase it. Thus the compatible assignments already
+
+dominate A0(u). Incompatible assignments contribute nonnegative terms, proving (8.14).
+
+Lemma 8.4 (Positive dyadic pair estimate). There is a constant Cbox, depending only on the
+
+fixed weight data and the choices in (8.12), such that, on every dyadic box with M1M2 ≍ x and
+
+Mi ≪ x0.54,
+
+                                                   ax(u) ≤ CboxXAV (W )2.         (8.15)
+
+                           M1≤m<2M1, M2≤n<2M2
+                           mn=Nu, P −(m),P −(n)>W
+
+The fixed constants in the size comparisons can be taken to cover all boxes meeting mn = 2u + 1
+
+with u ∈ [x, 2x].
+
+                                                   39
+Proof. Use Lemma 8.3 and bound Ψ by its fixed supremum. Fix an assignment and a mask. Since
+D1 is odd, D1 | u implies mn ≡ 1 (mod D1). We count all pairs in the box with this congruence,
+dropping both the parity of mn and the remaining support restriction on u.
+
+    For every odd prime l ≤ xθ not dividing D1, impose the bad condition mn ≡ 0 (mod l) when
+l ≤ W , and the bad condition mn ≡ 1 (mod l) when l is banned. There are 2l − 1 pairs of residues
+with product zero and l − 1 with product one; the two sets are disjoint. Hence the local number
+and density of bad residue pairs are
+
+              ν(l) = (2l − 1)1l≤W + (l − 1)1l banned,                                        ν(l)  (8.16)
+                                                                                    g(l) = l2 .
+
+In particular g(l) ≤ 7/9 and g(l) ≤ 3/l. These give uniform density hypotheses for Lemma 8.1,
+independent of the assignment and mask.
+
+    There are exactly φ(D1) residue pairs with product one modulo D1: choose the first unit and
+then its unique inverse. This statement does not require D1 to be squarefree. For a squarefree d
+built from the sieving primes, the Chinese remainder theorem gives exactly φ(D1)ν(d) pairs modulo
+D1d, where ν is multiplicative. Each pair of classes contributes
+
+                       M1M2    +  O  1 + M1 + M2                                 .
+                       (D1d)2                D1d
+
+Thus the base mass is M1M2φ(D1)/D12, with local density g(d). Since ν(d) ≤ dτ (d)2, the lattice
+remainders satisfy
+
+                                          |ra(d)| ≪ τ (d)2{M1 + M2 + D1d}.
+
+Use the h = 2 upper bound in Lemma 8.1, whose level is D = (xθ)10. Fixed divisor-moment bounds
+
+give
+
+                       |ra(d)| ≪ LC0{(M1 + M2)D + D1D2}                                            (8.17)
+
+                  d≤D
+
+for a fixed C0. This includes d = 1 and is uniform in the mask.
+
+    We next compare the sieve product with Mertens products. For l ≤ W banned by the mask,
+its factor is 1 − 3/l + 2/l2; for an allowed l ≤ W it is (1 − 1/l)2. For W < l ≤ xθ outside D1, all
+primes are non-group primes and banned, and the factor is 1 − 1/l + 1/l2. Comparing these factors,
+allowing a convergent product of 1 + O(l−2) and the fixed factor at 2, gives
+
+              (1 − g(l)) ≪ V (W )2V (xθ) (1 − 1/l)−3                                (1 − 1/l)−1.   (8.18)
+
+      3≤l≤xθ                         l|D1              l∈P, l∤D1
+        l∤D1                                           l allowed
+
+Every prime dividing D1 is at least L20, and log D1 = O(L), so
+                                                            1 L−19
+                                                               ≪.
+                                                            l log L
+
+                                                                           l|D1
+
+Its correction product in (8.18) is therefore uniformly bounded. Independence of the mask gives
+
+              Ea             (1 − 1/l)−1 =        1 + q0
+                                                       l−1
+                  l∈P, l∤D1                 l∈P
+                                                  1 + q0
+                  l allowed                 l∤D1       l−1
+
+                                     ≤                                              ≤ HP .
+
+                                         l∈P
+
+                                     40
+For the last inequality, the group factor in HP is
+
+                                   1 + q0 1                    1
+                                                                      ,
+                                          p − 1 Vg p∈Pg p − 1 + q0
+        p∈Pg
+
+and the final factor is at least one.
+    Since φ(D1)/D12 ≤ 1/D1, summing the main term over assignments with Lemma 8.3 gives
+
+        ≪ xV (W )2V (xθ)HQHP ≪ XAV (W )2.                                                   (8.19)
+
+Here V (xθ) ≍ L−1, with θ already fixed, and we used (8.1). It remains essential to sum the errors
+over assignments as well. From (8.13),
+
+                                      λaD1 ≤ x1/10O(HQ).
+
+                                   a
+
+Since D ≤ x1/20 and Mi ≪ x0.54,
+
+   λa |ra(d)| ≪ LC0 HQ{x1/20(M1 + M2)D + x1/10D2}                                           (8.20)
+
+a d≤D
+
+                     ≪ LC0 HQ(x0.64 + x0.20) = o(XAV (W )2).
+
+Indeed XAV (W )2 ≍ xHQHP /L2 and HP ≥ 1. This proves (8.15). Every constant used here
+depends only on the original weight data and j′, θ.
+
+For later use, a dyadic decomposition of Bκ and Lemma 8.4 imply
+
+Rκ :=                                        ax(u) ≤ C1(κL + 1)XAV (W )2.                   (8.21)
+
+        mn=Nu, m,n∈Bκ
+        P −(m),P −(n)>W
+
+There are O(κL + 1) first-factor dyads because the interval has logarithmic length 4κL, and only
+O(1) second-factor dyads per first-factor dyad because mn ∈ [2x + 1, 4x + 1]. Enlarging partially
+intersected boxes is legitimate by positivity. For κ < 1/50 all their sides are O(x0.54). Consequently
+C1 is independent of κ, b1, S1. Fix, at this point, the constant
+
+                                          Cbal = Cp2rC1,                                    (8.22)
+
+enlarging it if necessary to absorb the fixed dyadic conventions.
+
+8.3 Parameter choice and test replacement
+
+Choose 0 < κ < 1/50 so small that
+
+                                          Cbalκ < S/4.                                      (8.23)
+
+Next choose b1 > 0 sufficiently small, with b1 < 1/100, to satisfy the presieve and subtraction
+conditions below. The constants in those conditions do not depend on a later proxy precision. Set
+
+                                         1κ          b∗ = b1/3.
+                                   ϑ= − ,
+
+                                         22
+
+By continuity in Lemma 8.2, a sufficiently fine fixed partition of (b1, 1/2 − κ] satisfies
+
+         sup                       Dγ (1  −  t)  log(γ′/γ)  ≤  Db1 (1)  −  1  +  1          (8.24)
+                                                                                    .
+(γ,γ′]  γ≤t≤γ′
+                                                                                 10
+
+                                                 41
+In fact these sums converge to  1/2−κ  Dα  (1  −  α)  dα/α:  on  this  fixed  compact  range,  replacing  γ
+                                b1
+
+and t by the same point changes the continuous integrand uniformly by a quantity tending to zero
+
+with the mesh. Positivity and (8.10) then give (8.24).
+
+Prescribe a Type II saving D∗ > CA + 4 and a congruence saving Dcg > CA + 4. Apply
+
+Theorem 6.1 with b∗ and coefficient bound one, obtaining its required fixed discrepancy exponent
+
+B. Only now fix S1 > 2B + 3 and define the proxies by (8.5). All these parameters, including any
+
+prime number theorem accuracies in the proxy inputs, are fixed before x tends to infinity.
+
+Lemma 8.5 (Replacement on the required factor ranges). In all factor sums used below, a test I on
+either factor of mn = Nu can be replaced by BI with total error o(XA/L), provided the coefficient
+on the other factor has absolute value at most one. This holds also when that other coefficient is a
+proxy.
+
+Proof. For the unbalanced sums, the prime factor n is in (xb1, x1/2−κ], and the complementary
+factor lies between fixed positive multiples of x1/2+κ and x1−b1. For the balanced sums both factors
+
+are in Bκ. Thus every contributing factor dyad, after intersecting with its actual interval, has scale
+between xb1/3 and x1−b1/3 for sufficiently large x. The actual factor ranges also lie inside the ambient
+
+proxy interval. The fixed gaps in these exponent inequalities absorb all dyadic endpoint constants.
+
+     On a dyad use (I − BI )1K as the first sequence in Theorem 6.1, where K is the actual summation
+interval. Lemma 8.2 supplies its rough support, coefficient bound, and discrepancy. Exchange the
+
+factor names when the test is on the second factor. The theorem requires only boundedness of the
+
+companion sequence, so a nonsmooth proxy is permitted. There are O(L) contributing dyadic pairs
+for each of the fixed finitely many tests. The total error is therefore O(xL−D∗+1) = o(XA/L) by
+(8.1). The full-cell normalization is retained when K cuts a cell. In particular, neither B nor the
+
+coefficient exponent used in the Type II theorem depends on S1.
+
+8.4 Presieving and unbalanced composites
+
+For odd squarefree d write, as in the congruence theorem,
+
+                                r(d) =            ax(u)  −   XA .
+                                                             φ(d)
+                                           d|Nu
+
+Theorem 7.1, with the already fixed ϑ, Dcg, gives
+
+                                         |r(d)| ≪ xL−Dcg + XAL−18 = o(XA/L).                   (8.25)
+
+                             d≤xϑ
+                   d odd and squarefree
+
+Lemma 8.6 (Initial sifted mass). For sufficiently small fixed b1,
+
+                                ax(u)  ≥  SXA     e−γE (1 − O(e−c/b1 )) + o(1) .               (8.26)
+                                            L      b1
+                   P −(Nu)>xb1
+
+Proof. Apply Lemma 8.1 to the nonnegative weights ax(u), with bad condition p | Nu at odd primes
+p ≤ z = xb1. Its density is g(p) = 1/(p − 1), at most 1/2; the sums of these densities over (w, w2]
+
+are bounded. Take                                     1
+
+                                           h=2     40b1  .
+
+                                                  42
+Making b1 small ensures that this even integer is sufficiently large for the two-sided sieve. Its level
+
+satisfies                             1
+                     b1(4h + 2) ≤ 5 + 2b1 < ϑ.
+
+Thus (8.25) supplies the full remainder sum. Since Nu is odd, avoiding the specified odd primes is
+exactly P −(Nu) > xb1. Finally use (8.4) and e−h = O(e−c/b1) in (8.2).
+
+Lemma 8.7 (Conditional small-prime sieve). For each fixed bin (γ, γ′] of the chosen partition,
+
+                                         ax(u) = XAV1(W ){log(γ′/γ) + o(1)}.  (8.27)
+
+                xγ <n≤xγ′ n|Nu
+                 n prime P −(Nu)>W
+
+Proof. Fix such a prime n. For each odd squarefree d supported on primes at most W , one has
+n > W for sufficiently large x, and
+
+                       ax(u)  =  (n   XA            +        r(nd).
+                                     − 1)φ(d)
+                nd|Nu
+
+Apply Lemma 8.1 on the objects with n | Nu, using base mass XA/(n − 1), local density 1/(p − 1),
+and h = 2⌈T 2⌉. Its stated growing-h uniformity applies; the level for d is
+
+                                                                     √
+                                      DW = W 4h+2 = exp(O( L T 2)) = xo(1).
+
+Every product nd used is at most x1/2−κ+o(1) < xϑ.
+
+Crucially, the map (n, d) → nd is injective, since n is the unique prime divisor of nd exceeding
+
+W . This remains true when the sums are taken over all the disjoint bins. The sieve polynomials have
+
+coefficients of absolute value at most one, so the sum of the remainders over all n and d is bounded
+
+by the single sum (8.25), with no divisor multiplicity. It is o(XAV1(W )), since V1(W ) ≍ L−1/2. The
+
+main terms are                                                  1
+                                                                −
+                XAV1(W )(1  +  O(e−h))                       n      .
+                                                                   1
+                                              xγ <n≤xγ′
+
+                                                    n prime
+
+Partial summation from the prime number theorem gives the last sum as log(γ′/γ) + o(1), proving
+
+the result.
+
+Lemma 8.8 (Removal of unbalanced composites). The weight of prime values Nu, together with
+composite values whose least prime factor exceeds x1/2−κ, is at least
+
+                                 SXA                                          (8.28)
+                                  2L
+
+for sufficiently large x after b1 is chosen sufficiently small.
+
+Proof. If a presieved composite has least prime factor n ∈ (xγ, xγ′], every prime factor of m = Nu/n
+is at least n > xγ. This includes a repeated occurrence of n. Its weight is therefore bounded above
+
+by the sum over mn = Nu of Iγ(m)1xγ<n≤xγ′, n primeax(u). Other divisors counted by this sum
+merely increase the upper bound.
+
+    Replace Iγ by Bγ using Lemma 8.5, and use (8.9). Because n > W , P −(m) > W is equivalent to
+P −(Nu) > W ; no coprimality between m and n is needed. Lemma 8.7 and (8.4) bound the weight
+removed for this bin by
+
+                SXA   sup Dγ(1 − t) log(γ′/γ) + o(1)                   ,
+                  L
+                     γ≤t≤γ′
+
+                                 43
+apart from the total o(XA/L) replacement error. Summing over the fixed mesh and using (8.24)
+bounds the total removed weight by
+
+                                  SXA   {Db1   (1)  −  1  +  1/10  +  o(1)}.
+                                    L
+
+Subtract this from Lemma 8.6. By (8.11), the coefficient of SXA/L left over is at least
+
+                                  1  −  1   −  O(b1−1e−c/b1 )   +  o(1).
+                                        10
+
+Choose b1 so small that this is greater than 1/2 for sufficiently large x. This choice also satisfies the
+initial sieve conditions. The surviving presieved values are exactly among the two classes in the
+assertion, so their weight proves (8.28).
+
+8.5 Balanced composites and the conclusion
+
+Lemma 8.9 (Balanced composite bound). With the constant fixed in (8.22), the weight of composite
+Nu with P −(Nu) > x1/2−κ is at most
+
+                                  Cbal(κ    +  1/L) XA       +  o(XA/L).                 (8.29)
+                                                      L
+
+Proof. Such a composite has exactly two prime factors counted with multiplicity: three would give
+Nu > x3(1/2−κ) > 4x + 1. Both factors lie in Bκ for sufficiently large x, since the larger one is at
+most (4x + 1)x−1/2+κ < x1/2+2κ. Ordered prime pairs cover every such composite at least once;
+
+distinct primes give two pairs and a repeated prime gives one. Thus their total weight is bounded by
+
+                                              Ipr(m)Ipr(n)ax(u).
+
+                                     mn=Nu
+                                     m,n∈Bκ
+
+Use the exact identity
+
+Ipr(m)Ipr(n) − Bpr(m)Bpr(n) = (Ipr − Bpr)(m)Ipr(n) + Bpr(m)(Ipr − Bpr)(n).
+
+Lemma 8.5 applies to the two terms in turn, exchanging factor roles in the second. Both companion
+
+sequences have absolute value at most one, independently of S1. The resulting positive proxy sum
+
+is, by (8.7), at most
+
+                                      Cp2r                         ax(u).                (8.30)
+                                  L2V (W )2
+                                               mn=Nu, m,n∈Bκ
+
+                                               P −(m),P −(n)>W
+
+Apply (8.21) and (8.22), and add the o(XA/L) replacement error. This proves (8.29).
+
+Proof of Theorem 1.1. Combining Lemmas 8.8 and 8.9 gives
+
+                                  ax(u) ≥   S                         XA ≫ XA ,
+                                            2 − Cbalκ − o(1)           LL
+                        Nu prime
+
+by (8.23). Lemma 5.3 removes only o(XA/L) from this mass. Consequently there is a supported u
+with 2u + 1 prime and 2u squarefree.
+
+    For completeness, the support condition counts prime factors with their multiplicities. The
+ordinary part u∗ has r0(jx + 1) prime factors, an even number because r0 is even. The factor
+
+                                                    44
+(1 − E(u))/2 in A(u) imposes an odd total multiplicity on the group-prime part. Hence Ω(u) is odd.
+Every supported u is odd, so Ω(2u) = 1 + Ω(u) is even. On the retained squarefree predecessors
+this is also an even number of distinct prime factors. Finally u ∈ [x, 2x] wherever ax(u) > 0; the
+resulting primes exceed x for arbitrarily large x, proving infinitude.
+
+     The order of choices is intrinsic to the argument: the original weight data and the micro-band
+choices determine Cbox and Cbal; then come κ, b1, the finite mesh, the distribution savings and
+their discrepancy exponent, and finally S1. All thresholds for x are imposed afterwards. In
+particular the absolute prime-proxy constant and the coefficient bound one, rather than any
+precision-dependent regularity, are what make this order valid.
+
+References
+
+[1] R. C. Baker and G. Harman, Shifted primes without large prime factors, Acta Arith. 83 (1998),
+     no. 4, 331–361. doi:10.4064/aa-83-4-331-361.
+
+[2] J. Friedlander and H. Iwaniec, Asymptotic sieve for primes, Ann. of Math. (2) 148 (1998), no. 3,
+    1041–1065. doi:10.2307/121035; arXiv:math/9811186v1.
+
+[3] J. D. Lichtman, Primes in arithmetic progressions to large moduli, and shifted primes without
+    large prime factors, arXiv:2211.09641v1, 14 November 2022.
+
+[4] OpenAI, Weighted dilation graphs, smooth shifted primes and totient fibers, OpenAI Math
+     Release preprint OAI:Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-
+     September-24-2026, 2026.
+
+[5] T. D. Wooley, Vinogradov’s mean value theorem via efficient congruencing, Ann. of Math. (2)
+    175 (2012), 1575–1627. doi:10.4007/annals.2012.175.3.12.
+
+                                                               45
+

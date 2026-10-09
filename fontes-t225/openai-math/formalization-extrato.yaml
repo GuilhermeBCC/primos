@@ -1,0 +1,26 @@
+status:
+  scope: "Partial progress."
+  # Entries use source-qualified declaration names and the files containing them.
+
+    - comparator_config: ComparatorChallenges/DirichletSevenEighths.json
+      declaration: OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re
+      file: OAI/NumberTheory/DirichletL/Nonvanishing.lean
+
+    - comparator_config: ComparatorChallenges/HeckeSevenEighths.json
+      declaration: OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re
+      file: OAI/NumberTheory/DirichletL/Hecke/Nonvanishing.lean
+
+    - comparator_config: ComparatorChallenges/Jacobsthal.json
+      declaration: OAI.Erdos970.Erdos970Final.erdos_970_quadratic
+      file: OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean
+
+    - comparator_config: ComparatorChallenges/QuasiRiemannHypothesis.json
+      declaration: OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re
+      file: OAI/NumberTheory/DirichletL/Nonvanishing.lean
+
+    - comparator_config: ComparatorChallenges/SiegelZeros.json
+      declaration: OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap
+      file: OAI/NumberTheory/SiegelZeros/Conclusions/Theorem.lean
+
+review:
+  status: unchecked

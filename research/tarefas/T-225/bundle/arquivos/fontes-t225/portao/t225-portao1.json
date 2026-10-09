@@ -1,0 +1,284 @@
+{
+  "consultas": [
+    {
+      "original": "Jacobsthal",
+      "efetiva": "jacobsthal",
+      "code_points": [
+        "U+004A",
+        "U+0061",
+        "U+0063",
+        "U+006F",
+        "U+0062",
+        "U+0073",
+        "U+0074",
+        "U+0068",
+        "U+0061",
+        "U+006C"
+      ]
+    },
+    {
+      "original": "zero-free",
+      "efetiva": "zero free",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+002D",
+        "U+0066",
+        "U+0072",
+        "U+0065",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "zero livre",
+      "efetiva": "zero livre",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0020",
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "7/8",
+      "efetiva": "7 8",
+      "code_points": [
+        "U+0037",
+        "U+002F",
+        "U+0038"
+      ]
+    },
+    {
+      "original": "Chowla",
+      "efetiva": "chowla",
+      "code_points": [
+        "U+0043",
+        "U+0068",
+        "U+006F",
+        "U+0077",
+        "U+006C",
+        "U+0061"
+      ]
+    },
+    {
+      "original": "Liouville",
+      "efetiva": "liouville",
+      "code_points": [
+        "U+004C",
+        "U+0069",
+        "U+006F",
+        "U+0075",
+        "U+0076",
+        "U+0069",
+        "U+006C",
+        "U+006C",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Poisson-Dirichlet",
+      "efetiva": "poisson dirichlet",
+      "code_points": [
+        "U+0050",
+        "U+006F",
+        "U+0069",
+        "U+0073",
+        "U+0073",
+        "U+006F",
+        "U+006E",
+        "U+002D",
+        "U+0044",
+        "U+0069",
+        "U+0072",
+        "U+0069",
+        "U+0063",
+        "U+0068",
+        "U+006C",
+        "U+0065",
+        "U+0074"
+      ]
+    },
+    {
+      "original": "Dickman",
+      "efetiva": "dickman",
+      "code_points": [
+        "U+0044",
+        "U+0069",
+        "U+0063",
+        "U+006B",
+        "U+006D",
+        "U+0061",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "Erdős-Pomerance",
+      "efetiva": "erdos pomerance",
+      "code_points": [
+        "U+0045",
+        "U+0072",
+        "U+0064",
+        "U+0151",
+        "U+0073",
+        "U+002D",
+        "U+0050",
+        "U+006F",
+        "U+006D",
+        "U+0065",
+        "U+0072",
+        "U+0061",
+        "U+006E",
+        "U+0063",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Cramér",
+      "efetiva": "cramer",
+      "code_points": [
+        "U+0043",
+        "U+0072",
+        "U+0061",
+        "U+006D",
+        "U+00E9",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "quasi",
+      "efetiva": "quasi",
+      "code_points": [
+        "U+0071",
+        "U+0075",
+        "U+0061",
+        "U+0073",
+        "U+0069"
+      ]
+    },
+    {
+      "original": "σ > 1/2",
+      "efetiva": "sigma 1 2",
+      "code_points": [
+        "U+03C3",
+        "U+0020",
+        "U+003E",
+        "U+0020",
+        "U+0031",
+        "U+002F",
+        "U+0032"
+      ]
+    },
+    {
+      "original": "Mertens",
+      "efetiva": "mertens",
+      "code_points": [
+        "U+004D",
+        "U+0065",
+        "U+0072",
+        "U+0074",
+        "U+0065",
+        "U+006E",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "Landau-Siegel",
+      "efetiva": "landau siegel",
+      "code_points": [
+        "U+004C",
+        "U+0061",
+        "U+006E",
+        "U+0064",
+        "U+0061",
+        "U+0075",
+        "U+002D",
+        "U+0053",
+        "U+0069",
+        "U+0065",
+        "U+0067",
+        "U+0065",
+        "U+006C"
+      ]
+    },
+    {
+      "original": "Siegel",
+      "efetiva": "siegel",
+      "code_points": [
+        "U+0053",
+        "U+0069",
+        "U+0065",
+        "U+0067",
+        "U+0065",
+        "U+006C"
+      ]
+    },
+    {
+      "original": "livre de zeros",
+      "efetiva": "livre de zeros",
+      "code_points": [
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065",
+        "U+0020",
+        "U+0064",
+        "U+0065",
+        "U+0020",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0073"
+      ]
+    }
+  ],
+  "raizes": [
+    "fontes-legadas/brain/REGISTRY.md",
+    "fontes-legadas/brain/.research/RETRACTIONS.md",
+    "fontes-legadas/brain/.research/STATE.md"
+  ],
+  "arquivos_varridos": 3,
+  "controles": [
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    },
+    {
+      "termo": "C-109",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "linha": 5,
+      "trecho": "R-02 | mai/2026 | \"δ→0 ⟹ Cramér\" | δ→0 é trivial (convergência floor)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 116,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 222,
+      "trecho": "| R-02 | \"Conjectura: δ→0 ⟹ Cramér\" | mai | δ→0 é trivial (convergência floor) | — |"
+    }
+  ],
+  "total_hits": 3,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}

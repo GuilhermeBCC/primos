@@ -1,0 +1,996 @@
+{
+  "consultas": [
+    {
+      "original": "Jacobsthal",
+      "efetiva": "jacobsthal",
+      "code_points": [
+        "U+004A",
+        "U+0061",
+        "U+0063",
+        "U+006F",
+        "U+0062",
+        "U+0073",
+        "U+0074",
+        "U+0068",
+        "U+0061",
+        "U+006C"
+      ]
+    },
+    {
+      "original": "zero-free",
+      "efetiva": "zero free",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+002D",
+        "U+0066",
+        "U+0072",
+        "U+0065",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "zero livre",
+      "efetiva": "zero livre",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0020",
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "livre de zeros",
+      "efetiva": "livre de zeros",
+      "code_points": [
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065",
+        "U+0020",
+        "U+0064",
+        "U+0065",
+        "U+0020",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "7/8",
+      "efetiva": "7 8",
+      "code_points": [
+        "U+0037",
+        "U+002F",
+        "U+0038"
+      ]
+    },
+    {
+      "original": "Chowla",
+      "efetiva": "chowla",
+      "code_points": [
+        "U+0043",
+        "U+0068",
+        "U+006F",
+        "U+0077",
+        "U+006C",
+        "U+0061"
+      ]
+    },
+    {
+      "original": "Liouville",
+      "efetiva": "liouville",
+      "code_points": [
+        "U+004C",
+        "U+0069",
+        "U+006F",
+        "U+0075",
+        "U+0076",
+        "U+0069",
+        "U+006C",
+        "U+006C",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Poisson-Dirichlet",
+      "efetiva": "poisson dirichlet",
+      "code_points": [
+        "U+0050",
+        "U+006F",
+        "U+0069",
+        "U+0073",
+        "U+0073",
+        "U+006F",
+        "U+006E",
+        "U+002D",
+        "U+0044",
+        "U+0069",
+        "U+0072",
+        "U+0069",
+        "U+0063",
+        "U+0068",
+        "U+006C",
+        "U+0065",
+        "U+0074"
+      ]
+    },
+    {
+      "original": "Dickman",
+      "efetiva": "dickman",
+      "code_points": [
+        "U+0044",
+        "U+0069",
+        "U+0063",
+        "U+006B",
+        "U+006D",
+        "U+0061",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "Pomerance",
+      "efetiva": "pomerance",
+      "code_points": [
+        "U+0050",
+        "U+006F",
+        "U+006D",
+        "U+0065",
+        "U+0072",
+        "U+0061",
+        "U+006E",
+        "U+0063",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Landau-Siegel",
+      "efetiva": "landau siegel",
+      "code_points": [
+        "U+004C",
+        "U+0061",
+        "U+006E",
+        "U+0064",
+        "U+0061",
+        "U+0075",
+        "U+002D",
+        "U+0053",
+        "U+0069",
+        "U+0065",
+        "U+0067",
+        "U+0065",
+        "U+006C"
+      ]
+    },
+    {
+      "original": "σ > 1/2",
+      "efetiva": "sigma 1 2",
+      "code_points": [
+        "U+03C3",
+        "U+0020",
+        "U+003E",
+        "U+0020",
+        "U+0031",
+        "U+002F",
+        "U+0032"
+      ]
+    },
+    {
+      "original": "\\sigma > 1/2",
+      "efetiva": "sigma 1 2",
+      "code_points": [
+        "U+005C",
+        "U+0073",
+        "U+0069",
+        "U+0067",
+        "U+006D",
+        "U+0061",
+        "U+0020",
+        "U+003E",
+        "U+0020",
+        "U+0031",
+        "U+002F",
+        "U+0032"
+      ]
+    },
+    {
+      "original": "quasi-Riemann",
+      "efetiva": "quasi riemann",
+      "code_points": [
+        "U+0071",
+        "U+0075",
+        "U+0061",
+        "U+0073",
+        "U+0069",
+        "U+002D",
+        "U+0052",
+        "U+0069",
+        "U+0065",
+        "U+006D",
+        "U+0061",
+        "U+006E",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "Vinogradov",
+      "efetiva": "vinogradov",
+      "code_points": [
+        "U+0056",
+        "U+0069",
+        "U+006E",
+        "U+006F",
+        "U+0067",
+        "U+0072",
+        "U+0061",
+        "U+0064",
+        "U+006F",
+        "U+0076"
+      ]
+    },
+    {
+      "original": "Korobov",
+      "efetiva": "korobov",
+      "code_points": [
+        "U+004B",
+        "U+006F",
+        "U+0072",
+        "U+006F",
+        "U+0062",
+        "U+006F",
+        "U+0076"
+      ]
+    }
+  ],
+  "raizes": [
+    "research/linhagens/psq",
+    "research/evidencias/brain",
+    "research/labs/mertens-oscilacao-segunda-ordem",
+    "research/labs/informacao-crivo-gaps",
+    "fontes-legadas/brain/pesquisas/teoria_rh",
+    "fontes-legadas/labs/mertens_oscilacao_segunda_ordem",
+    "fontes-legadas/labs/informacao_crivo_gaps",
+    "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+    "artigos/05_riemann_geometric_constraint/en/main.tex",
+    "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "artigos/10_rh_primorial_obstructions/README.md",
+    "artigos/10_rh_primorial_obstructions/literatura_17.md",
+    "fontes-t225/git/brain-README.md",
+    "fontes-legadas/brain/REGISTRY.md",
+    "fontes-legadas/brain/.research/RETRACTIONS.md"
+  ],
+  "arquivos_varridos": 405,
+  "controles": [
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "passou": true
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "passou": true
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "artigos/05_riemann_geometric_constraint/en/main.tex",
+      "linha": 50,
+      "trecho": "The Riemann Hypothesis (RH) conjectures that all non-trivial zeros of the Zeta function lie on the critical line $\\text{Re}(\\rho) = 1/2$. In this paper, we present a conditional framework for RH by demonstrating that its failure would demand a macroscopic prime density fluctuation that violates the geometric rigidity imposed by the Chinese Remainder Theorem (CRT). By modeling prime distribution as a deterministic result of Primorial Inclusion-Exclusion, and assuming the Tensorial Uniformity Conjecture ($C_k = O(k)$, cf.\\ \\cite{henrique2026uniformity}), we argue that the maximum mechanical fluctuation capacity of the integer matrix is limited to $\\mathcal{O}(X^{1/2} \\ln^2 X)$. A false zero ($\\sigma > 1/2$) analytically demands a density wave of magnitude $X^\\sigma / |\\rho_0|$, which for large $X$ exceeds the mechanical capacity, creating a geometric contradiction. We formalize this as the Theorem of Geometric Contradiction and discuss the conditions under which it yields RH."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "artigos/05_riemann_geometric_constraint/en/main.tex",
+      "linha": 50,
+      "trecho": "The Riemann Hypothesis (RH) conjectures that all non-trivial zeros of the Zeta function lie on the critical line $\\text{Re}(\\rho) = 1/2$. In this paper, we present a conditional framework for RH by demonstrating that its failure would demand a macroscopic prime density fluctuation that violates the geometric rigidity imposed by the Chinese Remainder Theorem (CRT). By modeling prime distribution as a deterministic result of Primorial Inclusion-Exclusion, and assuming the Tensorial Uniformity Conjecture ($C_k = O(k)$, cf.\\ \\cite{henrique2026uniformity}), we argue that the maximum mechanical fluctuation capacity of the integer matrix is limited to $\\mathcal{O}(X^{1/2} \\ln^2 X)$. A false zero ($\\sigma > 1/2$) analytically demands a density wave of magnitude $X^\\sigma / |\\rho_0|$, which for large $X$ exceeds the mechanical capacity, creating a geometric contradiction. We formalize this as the Theorem of Geometric Contradiction and discuss the conditions under which it yields RH."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "artigos/10_rh_primorial_obstructions/README.md",
+      "linha": 150,
+      "trecho": "e **(ii)** o **resíduo** $X_n - 2e^\\gamma/\\sqrt{\\ln N}$ permanecer **limitado** — um zero em $\\sigma>1/2$ faria"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "artigos/10_rh_primorial_obstructions/README.md",
+      "linha": 150,
+      "trecho": "e **(ii)** o **resíduo** $X_n - 2e^\\gamma/\\sqrt{\\ln N}$ permanecer **limitado** — um zero em $\\sigma>1/2$ faria"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 14,
+      "trecho": "Neste artigo, estabelecemos que a quebra da simetria de Riemann (a existência de um zero $\\\\sigma > 1/2$) é geometricamente proibida pela estrutura matricial do Teorema do Resto Chinês (CRT)."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 14,
+      "trecho": "Neste artigo, estabelecemos que a quebra da simetria de Riemann (a existência de um zero $\\\\sigma > 1/2$) é geometricamente proibida pela estrutura matricial do Teorema do Resto Chinês (CRT)."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 164,
+      "trecho": "O coeficiente de variação de $0.047\\%$ confirma que a purificação é **independente do spoke**: nenhuma classe de resíduos é privilegiada. Um zero com $\\sigma > 1/2$ exigiria \"buracos\" (spokes com excesso de compostos *squarefull*), que não são observados."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 164,
+      "trecho": "O coeficiente de variação de $0.047\\%$ confirma que a purificação é **independente do spoke**: nenhuma classe de resíduos é privilegiada. Um zero com $\\sigma > 1/2$ exigiria \"buracos\" (spokes com excesso de compostos *squarefull*), que não são observados."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 228,
+      "trecho": "6. Vinogradov, A. I. (1965). The density hypothesis for Dirichlet L-series. *Izv. Akad. Nauk SSSR*, 29, 903-934."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 116,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 197,
+      "trecho": "módulos ALÉM do alcance de Bombieri-Vinogradov (q > √x)."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 427,
+      "trecho": "C_7 = 8.21 é um LOWER BOUND do máximo real (pode ser maior)."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 448,
+      "trecho": "| 7 | 8.21 | 1.17 |"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 470,
+      "trecho": "**§28:** 3 seeds para k=7,8,9"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 62,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    },
+    {
+      "termo": "Korobov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 62,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 13,
+      "trecho": "Apresentamos uma teoria unificada que conecta a engenharia de crivos primordiais à física quântica e à Hipótese de Riemann. Partindo da observação empírica de que conhecer os primos até $X$ permite determinar todos os primos até $X^2$ (a **Elevação Quadrática**), derivamos uma cadeia de consequências que atravessa cinco domínios: (1) a termodinâmica do Gás Primónico de Julia, com mapeamento $\\beta = 1 + 1/T_{\\text{EQ}}$ verificado a 4 casas decimais; (2) a identificação dos primos como dimensões irredutíveis do espaço aritmético $\\mathbb{N}^\\infty$; (3) a fórmula pura da Elevação no espaço de Riemann, $\\Delta\\Psi(x) = (x^2-x) - \\sum_\\rho (x^{2\\rho}-x^\\rho)/\\rho$, demonstrando duplicação de frequências Berry-Keating; (4) a dependência da estabilidade da cascata na Hipótese de Riemann, com 10 testes experimentais independentes; e (5) um Teorema Condicional mostrando que a inequação $N^\\sigma \\leq \\sqrt{N}\\ln N$ é violada para qualquer $\\sigma > 1/2$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 13,
+      "trecho": "Apresentamos uma teoria unificada que conecta a engenharia de crivos primordiais à física quântica e à Hipótese de Riemann. Partindo da observação empírica de que conhecer os primos até $X$ permite determinar todos os primos até $X^2$ (a **Elevação Quadrática**), derivamos uma cadeia de consequências que atravessa cinco domínios: (1) a termodinâmica do Gás Primónico de Julia, com mapeamento $\\beta = 1 + 1/T_{\\text{EQ}}$ verificado a 4 casas decimais; (2) a identificação dos primos como dimensões irredutíveis do espaço aritmético $\\mathbb{N}^\\infty$; (3) a fórmula pura da Elevação no espaço de Riemann, $\\Delta\\Psi(x) = (x^2-x) - \\sum_\\rho (x^{2\\rho}-x^\\rho)/\\rho$, demonstrando duplicação de frequências Berry-Keating; (4) a dependência da estabilidade da cascata na Hipótese de Riemann, com 10 testes experimentais independentes; e (5) um Teorema Condicional mostrando que a inequação $N^\\sigma \\leq \\sqrt{N}\\ln N$ é violada para qualquer $\\sigma > 1/2$."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 100,
+      "trecho": "O operador Primorial ($P_k\\\\#$) atua como um compressor deste espaço de fase, eliminando sobreposições bosônicas ($p^2$) e empurrando a densidade local de férmions para a fronteira dos $99\\%$ (como provado no domínio $P_{11}$). A constante $\\zeta(2)$ delimita, portanto, a elasticidade tolerável da geometria aritmética: qualquer vibração anómala ($\\sigma > 1/2$) rebentaria o limiar confinado por $\\zeta(2)$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 100,
+      "trecho": "O operador Primorial ($P_k\\\\#$) atua como um compressor deste espaço de fase, eliminando sobreposições bosônicas ($p^2$) e empurrando a densidade local de férmions para a fronteira dos $99\\%$ (como provado no domínio $P_{11}$). A constante $\\zeta(2)$ delimita, portanto, a elasticidade tolerável da geometria aritmética: qualquer vibração anómala ($\\sigma > 1/2$) rebentaria o limiar confinado por $\\zeta(2)$."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 210,
+      "trecho": "Se RH fosse falsa, existindo um $\\rho$ com $\\text{Re}(\\rho) = 1/2 + \\epsilon$ (logo, $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 210,
+      "trecho": "Se RH fosse falsa, existindo um $\\rho$ com $\\text{Re}(\\rho) = 1/2 + \\epsilon$ (logo, $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 222,
+      "trecho": "Um \"falso zero\" com $\\sigma > 1/2$ exigiria erro absoluto:"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 222,
+      "trecho": "Um \"falso zero\" com $\\sigma > 1/2$ exigiria erro absoluto:"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 230,
+      "trecho": "é satisfeita $\\forall N$ **se e só se** $\\sigma \\leq 1/2$. Para $\\sigma > 1/2$, $N^{\\sigma-1/2}$ cresce sem limite, violando a capacidade geométrica da roda."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 230,
+      "trecho": "é satisfeita $\\forall N$ **se e só se** $\\sigma \\leq 1/2$. Para $\\sigma > 1/2$, $N^{\\sigma-1/2}$ cresce sem limite, violando a capacidade geométrica da roda."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 287,
+      "trecho": "A convergência monotónica para $1.0$ é inquebrável, validando fisicamente o Teorema de Gallagher. Atingir $CV > 0.90$ exige a escala massiva de $10^{13}$, provando categoricamente que o \"arrefecimento estatístico\" obedece à equação de estado termodinâmica $CV^2 \\approx 1 - c/\\ln X$, cuja estabilidade exige que a repulsão GUE origine num espectro onde $\\sigma = 1/2$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 287,
+      "trecho": "A convergência monotónica para $1.0$ é inquebrável, validando fisicamente o Teorema de Gallagher. Atingir $CV > 0.90$ exige a escala massiva de $10^{13}$, provando categoricamente que o \"arrefecimento estatístico\" obedece à equação de estado termodinâmica $CV^2 \\approx 1 - c/\\ln X$, cuja estabilidade exige que a repulsão GUE origine num espectro onde $\\sigma = 1/2$."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 335,
+      "trecho": "A Elevação Quadrática demonstra que $\\zeta(2)$ governa a purificação do espaço fermiônico. Se existisse um falso zero de Riemann com $\\sigma = \\frac{1}{2} + \\epsilon$ (onde $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 335,
+      "trecho": "A Elevação Quadrática demonstra que $\\zeta(2)$ governa a purificação do espaço fermiônico. Se existisse um falso zero de Riemann com $\\sigma = \\frac{1}{2} + \\epsilon$ (onde $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 341,
+      "trecho": "RH não é apenas uma conjectura sobre zeros de uma função analítica complexa. **É o axioma absoluto que garante que $\\zeta(2)$ é a temperatura estrutural inquebrável da termodinâmica dos inteiros.** A matemática repulsa $\\sigma > 1/2$ porque isso significaria que o mecanismo semente que constrói o universo numérico (a primalidade e a multiplicação) é ineficiente. A Hipótese de Riemann é a lei universal de que os números primos atuam em entropia ótima e harmonia absoluta."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 341,
+      "trecho": "RH não é apenas uma conjectura sobre zeros de uma função analítica complexa. **É o axioma absoluto que garante que $\\zeta(2)$ é a temperatura estrutural inquebrável da termodinâmica dos inteiros.** A matemática repulsa $\\sigma > 1/2$ porque isso significaria que o mecanismo semente que constrói o universo numérico (a primalidade e a multiplicação) é ineficiente. A Hipótese de Riemann é a lei universal de que os números primos atuam em entropia ótima e harmonia absoluta."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 169,
+      "trecho": "limite de Bombieri-Vinogradov para a família especial de módulos `P_k#`."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 391,
+      "trecho": "- Comparação com bounds triviais/Pólya-Vinogradov."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 17,
+      "trecho": "> O enunciado é para $f = \\Lambda$ **especificamente**, não para funções arbitrárias em $G_k$. A prova combina a estrutura produto do CRT com a quasi-uniformidade aritmética de $\\Lambda$ (Bombieri-Vinogradov)."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 239,
+      "trecho": "| **7** | **8.35** | **1.19** | **1.91** |"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_C_k_serie.md",
+      "linha": 44,
+      "trecho": "- §28: 3 seeds para k=7,8,9 (σ/μ < 2%)"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_C_k_serie.md",
+      "linha": 173,
+      "trecho": "|   ~~1~~    | ~~C_k para k=7,8,9~~                                  | ✅ Concluído |"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md",
+      "linha": 49,
+      "trecho": "- Se $\\Lambda > 0$ (falso zero, $\\sigma > 1/2$), o SNR seria degradado por uma ressonância macroscópica da ordem de $X^\\sigma$, arruinando a estabilidade preditiva do CRT e destruindo a ponte de elevação."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md",
+      "linha": 49,
+      "trecho": "- Se $\\Lambda > 0$ (falso zero, $\\sigma > 1/2$), o SNR seria degradado por uma ressonância macroscópica da ordem de $X^\\sigma$, arruinando a estabilidade preditiva do CRT e destruindo a ponte de elevação."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 36,
+      "trecho": "**Verificação numérica:** Para $\\sigma = 1/2$ e qualquer $\\gamma$, a amplificação é $\\sqrt{X}$, confirmado com precisão de máquina para os primeiros 20 zeros conhecidos."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 36,
+      "trecho": "**Verificação numérica:** Para $\\sigma = 1/2$ e qualquer $\\gamma$, a amplificação é $\\sqrt{X}$, confirmado com precisão de máquina para os primeiros 20 zeros conhecidos."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 92,
+      "trecho": "Na medição real (todos os zeros em $\\sigma = 1/2$), o rácio SNR na cadeia de elevação cresce como:"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 92,
+      "trecho": "Na medição real (todos os zeros em $\\sigma = 1/2$), o rácio SNR na cadeia de elevação cresce como:"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 118,
+      "trecho": "converge para um valor que depende exclusivamente de $\\theta$. Se todos os zeros têm $\\sigma = 1/2$, então $M_2 \\sim e^T$ (crescimento com expoente 1 em $t = \\ln X$, i.e., expoente $1/2$ em $X$). Se existir $\\sigma_0 > 1/2$, então $M_2 \\sim e^{2\\sigma_0 T}$ — crescimento com expoente $> 1$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 118,
+      "trecho": "converge para um valor que depende exclusivamente de $\\theta$. Se todos os zeros têm $\\sigma = 1/2$, então $M_2 \\sim e^T$ (crescimento com expoente 1 em $t = \\ln X$, i.e., expoente $1/2$ em $X$). Se existir $\\sigma_0 > 1/2$, então $M_2 \\sim e^{2\\sigma_0 T}$ — crescimento com expoente $> 1$."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 12,
+      "trecho": "### Bombieri-Vinogradov (BV)"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 109,
+      "trecho": "Este é um resultado de tipo Bombieri-Vinogradov para módulos primoriais com nível de distribuição $1-\\varepsilon$ (em vez de $1/2 - \\varepsilon$)."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 83,
+      "trecho": "* **Resultados e Limitações:** Foi validado matematicamente que a Roda Primorial possui rigidez elástica que impede um \"Falso Zero\" na reta não-crítica ($\\sigma > 1/2$), pois a perturbação $O(x^\\sigma)$ violaria as fronteiras rígidas do CRT. **A honestidade acadêmica exige afirmar:** Isto é um framework **condicional**. Prova a coerência com a Hipótese de Riemann baseada na identidade de Gallagher e variância tensorial, mas falta a união da prova em álgebra estrita requerida pela academia rigorosa para resolver o Problema do Milénio formalmente."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 83,
+      "trecho": "* **Resultados e Limitações:** Foi validado matematicamente que a Roda Primorial possui rigidez elástica que impede um \"Falso Zero\" na reta não-crítica ($\\sigma > 1/2$), pois a perturbação $O(x^\\sigma)$ violaria as fronteiras rígidas do CRT. **A honestidade acadêmica exige afirmar:** Isto é um framework **condicional**. Prova a coerência com a Hipótese de Riemann baseada na identidade de Gallagher e variância tensorial, mas falta a união da prova em álgebra estrita requerida pela academia rigorosa para resolver o Problema do Milénio formalmente."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 40,
+      "trecho": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 89,
+      "trecho": "Jacobsthal (`≈ 0.43·π(B)²`, a Frente C) \"são medidas de complexidade diferentes\". E `OP-305`"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 211,
+      "trecho": "> A oscilação de ψ(x)-x ao redor de zero é governada pela interferência dos zeros da zeta. Se os zeros estivessem fora da reta Re=1/2, a amplitude cresceria como x^σ com σ > 1/2, quebrando a limitação. Os dados mostram que isso NÃO acontece até 10¹⁰."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 211,
+      "trecho": "> A oscilação de ψ(x)-x ao redor de zero é governada pela interferência dos zeros da zeta. Se os zeros estivessem fora da reta Re=1/2, a amplitude cresceria como x^σ com σ > 1/2, quebrando a limitação. Os dados mostram que isso NÃO acontece até 10¹⁰."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 39,
+      "trecho": "> Pode a estrutura CRT/primorial provar que Var(ψ(X)) = o(X^σ) para σ > 1/2?"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 39,
+      "trecho": "> Pode a estrutura CRT/primorial provar que Var(ψ(X)) = o(X^σ) para σ > 1/2?"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 44,
+      "trecho": "Apresentamos uma teoria unificada que conecta a engenharia de crivos primordiais à física quântica e à Hipótese de Riemann. Partindo da observação empírica de que conhecer os primos até $X$ permite determinar todos os primos até $X^2$ (a **Elevação Quadrática**), derivamos uma cadeia de consequências que atravessa cinco domínios: (1) a termodinâmica do Gás Primónico de Julia, com mapeamento $\\beta = 1 + 1/T_{\\text{EQ}}$ verificado a 4 casas decimais; (2) a identificação dos primos como dimensões irredutíveis do espaço aritmético $\\mathbb{N}^\\infty$; (3) a fórmula pura da Elevação no espaço de Riemann, $\\Delta\\Psi(x) = (x^2-x) - \\sum_\\rho (x^{2\\rho}-x^\\rho)/\\rho$, demonstrando duplicação de frequências Berry-Keating; (4) a dependência da estabilidade da cascata na Hipótese de Riemann, com 10 testes experimentais independentes; e (5) um Teorema Condicional mostrando que a inequação $N^\\sigma \\leq \\sqrt{N}\\ln N$ é violada para qualquer $\\sigma > 1/2$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 44,
+      "trecho": "Apresentamos uma teoria unificada que conecta a engenharia de crivos primordiais à física quântica e à Hipótese de Riemann. Partindo da observação empírica de que conhecer os primos até $X$ permite determinar todos os primos até $X^2$ (a **Elevação Quadrática**), derivamos uma cadeia de consequências que atravessa cinco domínios: (1) a termodinâmica do Gás Primónico de Julia, com mapeamento $\\beta = 1 + 1/T_{\\text{EQ}}$ verificado a 4 casas decimais; (2) a identificação dos primos como dimensões irredutíveis do espaço aritmético $\\mathbb{N}^\\infty$; (3) a fórmula pura da Elevação no espaço de Riemann, $\\Delta\\Psi(x) = (x^2-x) - \\sum_\\rho (x^{2\\rho}-x^\\rho)/\\rho$, demonstrando duplicação de frequências Berry-Keating; (4) a dependência da estabilidade da cascata na Hipótese de Riemann, com 10 testes experimentais independentes; e (5) um Teorema Condicional mostrando que a inequação $N^\\sigma \\leq \\sqrt{N}\\ln N$ é violada para qualquer $\\sigma > 1/2$."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 131,
+      "trecho": "O operador Primorial ($P_k\\\\#$) atua como um compressor deste espaço de fase, eliminando sobreposições bosônicas ($p^2$) e empurrando a densidade local de férmions para a fronteira dos $99\\%$ (como provado no domínio $P_{11}$). A constante $\\zeta(2)$ delimita, portanto, a elasticidade tolerável da geometria aritmética: qualquer vibração anómala ($\\sigma > 1/2$) rebentaria o limiar confinado por $\\zeta(2)$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 131,
+      "trecho": "O operador Primorial ($P_k\\\\#$) atua como um compressor deste espaço de fase, eliminando sobreposições bosônicas ($p^2$) e empurrando a densidade local de férmions para a fronteira dos $99\\%$ (como provado no domínio $P_{11}$). A constante $\\zeta(2)$ delimita, portanto, a elasticidade tolerável da geometria aritmética: qualquer vibração anómala ($\\sigma > 1/2$) rebentaria o limiar confinado por $\\zeta(2)$."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 241,
+      "trecho": "Se RH fosse falsa, existindo um $\\rho$ com $\\text{Re}(\\rho) = 1/2 + \\epsilon$ (logo, $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 241,
+      "trecho": "Se RH fosse falsa, existindo um $\\rho$ com $\\text{Re}(\\rho) = 1/2 + \\epsilon$ (logo, $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 253,
+      "trecho": "Um \"falso zero\" com $\\sigma > 1/2$ exigiria erro absoluto:"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 253,
+      "trecho": "Um \"falso zero\" com $\\sigma > 1/2$ exigiria erro absoluto:"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 261,
+      "trecho": "é satisfeita $\\forall N$ **se e só se** $\\sigma \\leq 1/2$. Para $\\sigma > 1/2$, $N^{\\sigma-1/2}$ cresce sem limite, violando a capacidade geométrica da roda."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 261,
+      "trecho": "é satisfeita $\\forall N$ **se e só se** $\\sigma \\leq 1/2$. Para $\\sigma > 1/2$, $N^{\\sigma-1/2}$ cresce sem limite, violando a capacidade geométrica da roda."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 318,
+      "trecho": "A convergência monotónica para $1.0$ é inquebrável, validando fisicamente o Teorema de Gallagher. Atingir $CV > 0.90$ exige a escala massiva de $10^{13}$, provando categoricamente que o \"arrefecimento estatístico\" obedece à equação de estado termodinâmica $CV^2 \\approx 1 - c/\\ln X$, cuja estabilidade exige que a repulsão GUE origine num espectro onde $\\sigma = 1/2$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 318,
+      "trecho": "A convergência monotónica para $1.0$ é inquebrável, validando fisicamente o Teorema de Gallagher. Atingir $CV > 0.90$ exige a escala massiva de $10^{13}$, provando categoricamente que o \"arrefecimento estatístico\" obedece à equação de estado termodinâmica $CV^2 \\approx 1 - c/\\ln X$, cuja estabilidade exige que a repulsão GUE origine num espectro onde $\\sigma = 1/2$."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 366,
+      "trecho": "A Elevação Quadrática demonstra que $\\zeta(2)$ governa a purificação do espaço fermiônico. Se existisse um falso zero de Riemann com $\\sigma = \\frac{1}{2} + \\epsilon$ (onde $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 366,
+      "trecho": "A Elevação Quadrática demonstra que $\\zeta(2)$ governa a purificação do espaço fermiônico. Se existisse um falso zero de Riemann com $\\sigma = \\frac{1}{2} + \\epsilon$ (onde $\\sigma > 1/2$):"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 372,
+      "trecho": "RH não é apenas uma conjectura sobre zeros de uma função analítica complexa. **É o axioma absoluto que garante que $\\zeta(2)$ é a temperatura estrutural inquebrável da termodinâmica dos inteiros.** A matemática repulsa $\\sigma > 1/2$ porque isso significaria que o mecanismo semente que constrói o universo numérico (a primalidade e a multiplicação) é ineficiente. A Hipótese de Riemann é a lei universal de que os números primos atuam em entropia ótima e harmonia absoluta."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 372,
+      "trecho": "RH não é apenas uma conjectura sobre zeros de uma função analítica complexa. **É o axioma absoluto que garante que $\\zeta(2)$ é a temperatura estrutural inquebrável da termodinâmica dos inteiros.** A matemática repulsa $\\sigma > 1/2$ porque isso significaria que o mecanismo semente que constrói o universo numérico (a primalidade e a multiplicação) é ineficiente. A Hipótese de Riemann é a lei universal de que os números primos atuam em entropia ótima e harmonia absoluta."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 40,
+      "trecho": "Os resultados indicam que o fenômeno não é explicado apenas pela escala numérica do CRT nem pelo acaso, mas pela geometria combinatória das coberturas modulares. O estudo propõe uma taxonomia experimental entre viabilidade, robustez interna e elasticidade lateral, sugerindo uma nova abordagem computacional para investigar intervalos compostos, função de Jacobsthal e sistemas de cobertura modular."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 672,
+      "trecho": "## 11. Relação com a Função de Jacobsthal e Sistemas de Cobertura"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 674,
+      "trecho": "O problema estudado está diretamente relacionado à função de Jacobsthal. Dado um inteiro (n), a função de Jacobsthal mede, em uma de suas formulações, o menor comprimento necessário para garantir a presença de um inteiro coprimo a (n) em qualquer bloco de inteiros consecutivos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 684,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 700,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 750,
+      "trecho": "Essa decomposição sugere que intervalos compostos podem ser estudados como bacias induzidas por sistemas de cobertura modular, e que diferentes funções de energia permitem modular a forma dessas bacias. O trabalho abre caminho para uma análise mais sistemática da relação entre primoriais, Jacobsthal, cobertura modular e construção computacional de gaps entre primos."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-descobertas.md",
+      "linha": 341,
+      "trecho": "Os poucos mismatches restantes (~8-18% em -7, -8, -43) são primos q"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 200,
+      "trecho": "limite de Bombieri-Vinogradov para a família especial de módulos `P_k#`."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 422,
+      "trecho": "- Comparação com bounds triviais/Pólya-Vinogradov."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 68,
+      "trecho": "4. **Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 79,
+      "trecho": "| 6 | **Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 228,
+      "trecho": "módulos ALÉM do alcance de Bombieri-Vinogradov (q > √x)."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 458,
+      "trecho": "C_7 = 8.21 é um LOWER BOUND do máximo real (pode ser maior)."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 479,
+      "trecho": "| 7 | 8.21 | 1.17 |"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 501,
+      "trecho": "**§28:** 3 seeds para k=7,8,9"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 69,
+      "trecho": "| Amplificação A_c | gap_real / Jacobsthal ≈ 12.5× |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 84,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 90,
+      "trecho": "- Falta comparação formal com valores conhecidos de Jacobsthal"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 48,
+      "trecho": "> O enunciado é para $f = \\Lambda$ **especificamente**, não para funções arbitrárias em $G_k$. A prova combina a estrutura produto do CRT com a quasi-uniformidade aritmética de $\\Lambda$ (Bombieri-Vinogradov)."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 270,
+      "trecho": "| **7** | **8.35** | **1.19** | **1.91** |"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md",
+      "linha": 78,
+      "trecho": "| 7 | 8.35      | 17.84      | 0.47  |"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-large-sieve-granville.md",
+      "linha": 41,
+      "trecho": "O bound de Pólya-Vinogradov permite C_11 ~ 378.851.234."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-large-sieve-granville.md",
+      "linha": 50,
+      "trecho": "TODOS os primoriais k>=3 excedem o limite de Bombieri-Vinogradov (q <= sqrt(N)/log^A N) por fatores de 10^1 a 10^11."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md",
+      "linha": 58,
+      "trecho": "2. **A Prova de Elliott-Halberstam:** Isso fornece o fecho matemático estrito para o Pilar I (O Entanglement). A estrutura CRT obriga os Caracteres a formarem \"Produtos Tensoriais Ortopolares\". É algebricamente impossível que a Função de von Mangoldt ganhe viés direcional, pois a energia das progressões se espalha uniformemente pelas \"Spokes\", provando que o Nível de Distribuição excede o limite de Bombieri-Vinogradov de $1/2$ para domínios primoriais."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 123,
+      "trecho": "Pares mais frequentes: 1→7 (8.3%), 3→9 (8.5%), 9→1 (8.9%)"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 143,
+      "trecho": "✗ NÃO IMPLICA ─────────→  RH: σ = 1/2"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 143,
+      "trecho": "✗ NÃO IMPLICA ─────────→  RH: σ = 1/2"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-vaughan-decomp.md",
+      "linha": 49,
+      "trecho": "| 7 |     8.3469  |    7.9869  |    24.2865  |     2.75   | TIPO I    |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 103,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 104,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-rh-c-k-serie.md",
+      "linha": 75,
+      "trecho": "- §28: 3 seeds para k=7,8,9 (σ/μ < 2%)"
+    },
+    {
+      "termo": "7/8",
+      "arquivo": "research/linhagens/psq/PSQ-rh-c-k-serie.md",
+      "linha": 204,
+      "trecho": "|   ~~1~~    | ~~C_k para k=7,8,9~~                                  | ✅ Concluído |"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md",
+      "linha": 80,
+      "trecho": "- Se $\\Lambda > 0$ (falso zero, $\\sigma > 1/2$), o SNR seria degradado por uma ressonância macroscópica da ordem de $X^\\sigma$, arruinando a estabilidade preditiva do CRT e destruindo a ponte de elevação."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md",
+      "linha": 80,
+      "trecho": "- Se $\\Lambda > 0$ (falso zero, $\\sigma > 1/2$), o SNR seria degradado por uma ressonância macroscópica da ordem de $X^\\sigma$, arruinando a estabilidade preditiva do CRT e destruindo a ponte de elevação."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 67,
+      "trecho": "**Verificação numérica:** Para $\\sigma = 1/2$ e qualquer $\\gamma$, a amplificação é $\\sqrt{X}$, confirmado com precisão de máquina para os primeiros 20 zeros conhecidos."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 67,
+      "trecho": "**Verificação numérica:** Para $\\sigma = 1/2$ e qualquer $\\gamma$, a amplificação é $\\sqrt{X}$, confirmado com precisão de máquina para os primeiros 20 zeros conhecidos."
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 123,
+      "trecho": "Na medição real (todos os zeros em $\\sigma = 1/2$), o rácio SNR na cadeia de elevação cresce como:"
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 123,
+      "trecho": "Na medição real (todos os zeros em $\\sigma = 1/2$), o rácio SNR na cadeia de elevação cresce como:"
+    },
+    {
+      "termo": "σ > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 149,
+      "trecho": "converge para um valor que depende exclusivamente de $\\theta$. Se todos os zeros têm $\\sigma = 1/2$, então $M_2 \\sim e^T$ (crescimento com expoente 1 em $t = \\ln X$, i.e., expoente $1/2$ em $X$). Se existir $\\sigma_0 > 1/2$, então $M_2 \\sim e^{2\\sigma_0 T}$ — crescimento com expoente $> 1$."
+    },
+    {
+      "termo": "\\sigma > 1/2",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 149,
+      "trecho": "converge para um valor que depende exclusivamente de $\\theta$. Se todos os zeros têm $\\sigma = 1/2$, então $M_2 \\sim e^T$ (crescimento com expoente 1 em $t = \\ln X$, i.e., expoente $1/2$ em $X$). Se existir $\\sigma_0 > 1/2$, então $M_2 \\sim e^{2\\sigma_0 T}$ — crescimento com expoente $> 1$."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-teoria-rh-resumo.md",
+      "linha": 93,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    },
+    {
+      "termo": "Korobov",
+      "arquivo": "research/linhagens/psq/PSQ-teoria-rh-resumo.md",
+      "linha": 93,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 43,
+      "trecho": "### Bombieri-Vinogradov (BV)"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 140,
+      "trecho": "Este é um resultado de tipo Bombieri-Vinogradov para módulos primoriais com nível de distribuição $1-\\varepsilon$ (em vez de $1/2 - \\varepsilon$)."
+    }
+  ],
+  "total_hits": 116,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}

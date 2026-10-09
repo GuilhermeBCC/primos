@@ -1,0 +1,642 @@
+ UNIFORM EXCLUSION OF LANDAU–SIEGEL ZEROS
+
+ OPENAI
+
+ Abstract. We prove the uniform exclusion of Landau–Siegel zeros. There is an absolute
+ constant c > 0 such that every real zero β ∈ (0, 1) of every primitive nonprincipal real Dirichlet
+ L-function of conductor q ≥ 3 satisfies (1 − β) log q ≥ c.
+
+ 1. Introduction
+
+For a primitive Dirichlet character χ of conductor q, let
+
+ L(s, χ) = χ(n) (Re s > 1),
+
+ n≥1 ns
+
+and use its analytic continuation elsewhere. For an absolute constant c1 > 0, the classical region
+
+ Re s ≥ 1 − c1
+
+ log(q(| Im s| + 2))
+
+is zero-free except for a possible simple real zero attached to a real character [3, Section 14].
+Excluding this possibility uniformly is the Landau–Siegel zero problem. We prove its logarithmic
+formulation.
+
+Theorem 1. There is an absolute constant c > 0 such that every real zero β ∈ (0, 1) of every
+primitive nonprincipal real Dirichlet L-function of conductor q ≥ 3 satisfies
+
+(1.1) (1 − β) log q ≥ c.
+
+ Possible exceptional zeros obstruct uniform estimates for primes in arithmetic progressions.
+They also affect the study of quadratic class numbers through the values L(1, χ) in Dirichlet’s
+class-number formula. Siegel’s theorem of 1935 gives L(1, χ) ≫ε q−ε for every ε > 0, with an
+ineffective constant [11, 3]. This estimate leaves open the possibility of a sequence of real zeros
+with (1 − β) log q → 0. More uniformly across characters, Page’s theorem gives an absolute
+constant c2 > 0 such that, for every Q ≥ 3, at most one primitive real character of conductor
+at most Q has a real zero in (1 − c2/ log Q, 1) [9]. The common window depends on Q, not on
+each character’s own conductor. The Deuring–Heilbronn phenomenon, developed quantitatively
+by Linnik and Heath-Brown, forces other zeros away from 1 [8, 6]; see Benli, Goel, Twiss, and
+Zaman [1] for a recent explicit form. Friedlander and Iwaniec [5] discuss the logarithmic zero-gap
+conjecture and its relation to lower bounds for L(1, χ).
+
+The argument. The analytic starting point is that a zero with (1 − β) log q small forces a
+
+shortage of primes with χ(p) = 1; compare [5, Section 5]. Consequently, primes with χ(p) = −1
+
+carry enough logarithmic mass for the determinant comparison. We give the short logarithmic-
+
+derivative proof in Section 2. √ √
+
+The remaining argument is algebraic. Associate to χ a quadratic field Q( d) and adjoin 2.
+
+Except for one fixed quadratic field, this gives a biquadratic field K = Q(a, b), with a2 = d and
+
+b2 = 2. Let σ change the sign of a and let τ change the sign of b. For n = (n1, n2, n3, n4) ∈
+
+{0, . . . , N − 1}4, put
+
+ θn = n1 + n2a + n3b + n4ab.
+
+ Date: October 1, 2026.
+ 2020 Mathematics Subject Classification. Primary 11M20; Secondary 11J81, 14L17.
+ Key words and phrases. Dirichlet L-functions, Landau–Siegel zeros, polynomial interpolation, interpolation
+determinants.
+
+ 1
+2 OPENAI
+
+We form rows indexed by triples α ∈ Z≥3 0 whose entries are
+
+ θnα1 σ(θn)α2 στ (θn)α3 .
+
+There are N 4 columns. The interpolation estimate supplies enough independent rows to form
+
+a nonzero square determinant at the natural degree scale U = N 4/3, for which U 3 = N 4. To
+
+favor the first exponent, we order the rows by α1 + Hα2 + Hα3 and retain a row exactly when
+
+it increases the span of its predecessors. Here the integer H will be large and fixed. Summed
+
+over the retained rows, the last two exponents account for an arbitrarily small fraction of the
+
+total degree.
+
+ At an odd prime p ∤ q with χ(p) = −1, taking p-th powers modulo p sends θn to either σ(θn)
+or στ (θn). When p > H, replacing a block of p first factors by the corresponding conjugate
+
+strictly lowers the row weight. Subtraction therefore preserves the determinant and extracts
+
+powers of p from the rows. Primes up to U contribute the leading factor log U to the divisibility
+
+bound, whereas the evaluation points contribute log N = 3 log U to the size bound. This strict
+ 4
+
+difference drives the contradiction. Taking N to be a sufficiently large fixed power of q controls
+
+the additional log q term in the size bound. Section 4 constructs the rows, Section 5 proves the
+
+two bounds, and Section 6 makes the parameter choices.
+
+Interpolation and arithmetic context. The reusable algebraic input is Lemma 3, proved in
+Section 3. It bounds the separate degrees needed to interpolate on a linear image of an integer
+box in C4. Its hypothesis is that the kernel is spanned by a vector whose coordinates are linearly
+independent over Q. The estimate is uniform in the linear map and in the choice of coordinates
+on the three-dimensional image. This allows the interpolation box to have an arbitrarily large
+fixed aspect ratio without introducing a constant depending on the field. The proof uses a
+dimension count, a nearest-point argument for an integer polytope, and Lagrange interpolation
+on a supporting face.
+
+ General multiplicity estimates on commutative algebraic groups are developed in [10]; rectan-
+gular derivative conditions and interpolation duality appear in [4, Theorem 1.1 and Lemma 1.3].
+The estimate proved here makes the coefficient and coordinate uniformity explicit. The final
+comparison belongs to the interpolation-determinant method described by Laurent [7, Section 6].
+Bost’s arithmetic algebraicity criteria use spaces of derivations closed under p-fold composition
+at almost all prime ideals [2, Theorems 2.1 and 2.3]. In the torus interpretation recalled in
+Section 3, our argument controls this operation on one distinguished derivation at selected
+primes and uses it directly for determinant divisibility, rather than applying an algebraicity
+criterion. All algebraic estimates used in the proof are established below.
+
+ All logarithms are natural. Constants implicit in O(·) and ≪ are absolute unless a dependence
+is specified. All vector-space spans are over the indicated field, and we use z0 = 1, including
+when z = 0.
+
+ 2. The prime bias forced by a real zero
+
+ We first record the prime-sum estimate that will be compared with the determinant bound.
+Let χ be primitive, nonprincipal, and real of conductor q ≥ 3, and let β ∈ (0, 1) be a real zero.
+Write
+
+ ℓ = log q, δ = (1 − β)ℓ.
+
+Lemma 2. For X ≥ 3,
+
+(2.1) log p ≪ℓ+ δ(log X)2 .
+
+ p≤X p ℓ
+
+ χ(p)=1
+
+Consequently, for each integer H ≥ 2,
+
+ log p δ(log X)2
+(2.2) ≥ log X − Cℓ − C − CH ,
+ p ℓ
+ H <p≤X
+
+ p∤2q
+
+ χ(p)=−1
+ UNIFORM EXCLUSION OF LANDAU–SIEGEL ZEROS 3
+
+where C is absolute and CH depends only on H.
+
+Proof. Put ε = (1 − χ(−1))/2. For the completed function
+
+ Λχ(s) = (q/π)(s+ε)/2Γ (s + ε)/2 L(s, χ),
+
+the Hadamard product and functional equation give, for real s > 1,
+
+(2.3) L′ 1 q 1 Γ′ 1
+ − (s, χ) = log + (s + ε)/2 − Re .
+ L 2 π 2Γ ρ s−ρ
+
+Here ρ runs over the nontrivial zeros with multiplicity. The sum of real parts converges, and
+each term is nonnegative. This is the standard logarithmic-derivative identity; see [3, Sections 12
+and 14]. The functional equation cancels the real constant from the Hadamard product. For
+1 < s ≤ 2, the gamma term is bounded for both parities. Keeping only the term for β and using
+−ζ′/ζ(s) = 1/(s − 1) + O(1) gives
+
+(2.4) ζ′ L′ 1 1
+ − (s) − (s, χ) ≤ Cℓ + − .
+ ζ L s−1 s−β
+
+Take s = 1 + 1/ log X, which lies in (1, 2) for X ≥ 3. Writing Λ(n) for the von Mangoldt
+
+function, the Euler products give the nonnegative series
+
+ ζ′ L′ Λ(n)(1 + χ(n)) 2 log p
+ − (s) − (s, χ) = ≥ .
+ ζ L ns e p≤X p
+ n≥1
+
+ χ(p)=1
+
+Also,
+
+ 1 − 1 = 1−β ≤ (1 − β)(log X)2.
+
+ s − 1 s − β (s − 1)(s − β)
+
+This proves (2.1). To obtain (2.2), use Mertens’ estimate and the elementary bound for primes
+
+dividing q:
+
+ log p log p
+ = log X + O(1), ≤ log q.
+
+ p p
+
+ p≤X p|q
+
+Removing primes at most H costs a constant depending only on H. □
+
+ 3. Interpolation on a projected integer box
+
+ The purpose of this section is to obtain a nonzero evaluation determinant using monomials
+whose separate degrees may be very different. No arithmetic estimates enter the interpolation
+lemma.
+
+Lemma 3. Let A : C4 → C3 be a surjective linear map, with ker A = Cc, where the four
+coordinates of c are linearly independent over Q. Let N ≥ 1 and t1, t2, t3 be integers satisfying
+
+(3.1) tj ≥ 3(N − 1) (1 ≤ j ≤ 3), 3
+
+ tj − 3(N − 1) + 1 > (4N − 3)4.
+
+ j=1
+
+Set EN = {0, . . . , N − 1}4 and
+
+ Pt = {B ∈ C[z1, z2, z3] : degzj B ≤ tj for 1 ≤ j ≤ 3}.
+
+Then the evaluation map B → (B(An))n∈EN from Pt to CEN is surjective.
+
+Proof. Suppose the evaluation map is not surjective. There are complex numbers vn, not all
+zero, such that
+
+(3.2) vnB(An) = 0 (B ∈ Pt).
+
+ n∈EN
+
+Let S = {n : vn ≠ 0} and P = conv(S) ⊂ R4. We construct the test polynomial as a product. A
+translated polynomial will vanish at An for every n ∈ S outside one supporting face of P . A
+
+second polynomial will select a single vertex on that face, with total degree at most 3(N − 1).
+4 OPENAI
+
+ Put K = 4P . For bj = tj − 3(N − 1), the polynomials of separate degrees at most bj form a
+vector space of dimension j(bj + 1). Since
+
+ K ⊂ [0, 4(N − 1)]4, #(K ∩ Z4) ≤ (4N − 3)4 < (bj + 1),
+
+ j
+
+there is a nonzero polynomial R with degzj R ≤ bj and
+
+(3.3) R(Am) = 0 (m ∈ K ∩ Z4).
+
+A supporting face. The polynomial R◦A is nonzero because A is surjective. A nonzero polynomial
+on C4 cannot vanish on all of Z4: this follows by applying the one-variable root bound successively
+to its four coordinates. Choose m ∈ Z4 with R(Am) ≠ 0 whose distance to K is least. Such a
+minimum exists because bounded neighborhoods of the compact set K contain finitely many
+lattice points. Let y ∈ K be nearest to m and set h = m − y. By (3.3), h ̸= 0.
+
+ The nearest-point inequality h · (x − y) ≤ 0 for x ∈ K shows that y/4 belongs to the supporting
+face
+
+ G = {v ∈ P : h · v = max h · w}.
+
+ w∈P
+
+This face has dimension at most three: if P is four-dimensional then G is proper, and otherwise
+dim G ≤ dim P ≤ 3. Removing affine dependencies from a convex combination expresses y/4 as
+a combination of at most four vertices of G. One coefficient is at least 1/4. Choosing its vertex
+u gives
+
+(3.4) u ∈ S ∩ G, y − u ∈ 3P.
+
+Indeed, subtracting u from four times that convex combination leaves nonnegative coefficients
+with sum three.
+
+ For n ∈ S \ G, define
+
+ y′ = y + n − u ∈ 4P, m′ = m + n − u = y′ + h.
+
+The inclusion follows from (3.4). Since h · (u − n) > 0, for sufficiently small η > 0 the point
+y′ + η(y − y′) ∈ K satisfies
+
+(3.5) m′ − [y′ + η(y − y′)] 2 = ∥h − η(u − n)∥2 < ∥h∥2.
+
+Thus m′ is closer to K than m is. By the choice of m,
+
+(3.6) R A(m + n − u) = 0 (n ∈ S \ G).
+
+Figure 1 illustrates the strict decrease in distance.
+
+ m
+
+ h
+
+ m′ y
+
+ h zη
+
+ y′ K = 4P
+
+ Figure 1. Schematic of (3.5). Both y and y′ lie in K, and m − y = m′ − y′ = h.
+ Moving to zη = y′ + η(y − y′) decreases the distance to m′ because h · (y − y′) > 0.
+ The dashed red segment is shorter than ∥h∥; the argument takes place in R4.
+
+Interpolation on the face. The integer vertices of G span an affine space of dimension at most
+three. Solving their affine linear equations over Q and clearing denominators gives a hyperplane
+
+ H = {v ∈ C4 : r · v = k}, 0 ≠ r ∈ Z4, k ∈ Z,
+ UNIFORM EXCLUSION OF LANDAU–SIEGEL ZEROS 5
+
+containing G. Rational independence gives r · c ≠ 0. The restriction A|H is therefore an affine
+bijection onto C3: each affine line parallel to ker A meets H exactly once.
+
+ Choose i0 with ri0 ≠ 0. The other three coordinates determine a point of H. Let λi(z), for
+i ̸= i0, be those affine coordinate functions of (A|H)−1(z). Thus λi(An) = ni for n ∈ H. The
+
+Lagrange polynomial
+
+ Q(z) = λi(z) − a
+
+ i̸=i0 0≤a<N ui − a
+
+ a̸=ui
+
+has total degree at most 3(N − 1) and satisfies
+
+ 1, n = u,
+ Q(An) =
+
+ 0, n ∈ (S ∩ G) \ {u}.
+
+The denominators are nonzero integers; empty products are 1.
+ Now set B(z) = Q(z)R(z + A(m − u)). Translation preserves each separate degree of R, and
+
+the total degree bound on Q bounds each of its separate degrees. Hence B ∈ Pt. Equation (3.6)
+eliminates the terms off G, and Q eliminates all remaining terms except the one at u. Substitution
+in (3.2) gives the contradiction
+
+ 0 = vnQ(An)R A(m + n − u) = vuR(Am) ̸= 0. □
+
+ n∈S
+
+Corollary 4. Let A satisfy the hypotheses of Lemma 3. For integers 1 ≤ H ≤ N , set
+
+ U = N 4/3, T1 = 32H2/3U, T2 = T3 = 32H−1/3U.
+
+The rows ((An)α1 1(An)2α2(An)α3 3)n∈EN , with α ∈ Z≥3 0 and αj ≤ Tj, span CEN . The constant 32
+is independent of A and H.
+
+Proof. Put tj = ⌊Tj⌋. Since H ≤ N , every Tj ≥ 32N , and T1T2T3 = 323N 4. In particular
+tj ≥ 3(N − 1), and
+
+ 3 3 ≥ T1T2T3 = 4096N 4 > (4N − 3)4.
+ 8
+ tj − 3(N − 1) + 1 > Tj − 3(N − 1)
+
+ j=1 j=1
+
+Apply Lemma 3 to the monomial basis of Pt. □
+
+Remark 5. The connection with multiplicity estimates is immediate. On (C×)4, write Dj =
+ i Ajixi∂/∂xi. For xn = xn11 · · · xn44 , (D1α1 D2α2 D3α3 xn)(1, 1, 1, 1) = (An)α. Thus Corollary 4 is
+
+a rectangular multiplicity estimate. This interpolation viewpoint is standard in the subject;
+
+compare [4, Section 1]. We use the evaluation rows directly in what follows.
+
+ 4. A weighted determinant of conjugates
+
+We now construct a nonzero determinant for which most of the total exponent lies in the first
+
+coordinate. This is the coordinate to which the prime congruence will apply.
+
+ A primitive non√principal r√eal character χ corresponds to a fundamental discriminant D with
+|D| = q. Write Q( D) = Q( d) with d squarefree. Then |d| ≤ q and, for odd p ∤ q, χ(p) = (d/p),
+
+the Legendre symbol; see [3]. Temporarily exclude d = 2 and put
+
+ √ √
+
+ a = d, b = 2, K = Q(a, b), R = Z[a, b].
+
+Since χ is nonprincipal, d ̸= 1, so [K : Q] = 4. Every element of R has a unique expression
+
+z1 + z2a + z3b + z4ab with zi ∈ Z. The automorphisms σ(a) = −a, σ(b) = b and τ (a) = a,
+τ (b) = −b generate Gal(K/Q).
+
+ For integers 1 ≤ H ≤ N , retain the notation U = N 4/3 and set M = N 4 = U 3. For n ∈ EN
+define θn = n1 + n2a + n3b + n4ab. The map
+
+(4.1) 1 a b ab 
+ A = 1 −a b −ab satisfies An = (θn, σ(θn), στ (θn)).
+
+ 1 −a −b ab
+6 OPENAI
+
+It has rank three and
+
+ ker A = C(ab, b, −a, −1).
+
+For example, the minor in the first three columns is 4ab ̸= 0, and multiplication verifies the
+
+displayed kernel. Its four coordinates are linearly independent over Q because 1, a, b, ab are a
+Q-basis of K. Thus Corollary 4 applies.
+
+ For α ∈ Z≥3 0, write
+
+(4.2) Rα = θnα1 σ(θn)α2 στ (θn)α3 n∈EN .
+
+Fix an order of the columns. Order all indices in Z≥3 0 by increasing w(α) = α1 + Hα2 + Hα3,
+with any fixed rule to break ties. Retain a row precisely when it increases the span of the earlier
+
+rows over K. Rank is unchanged on extending scalars from K to C, so Corollary 4 guarantees
+M retained rows. Every row in that corollary has weight at most T1 + HT2 + HT3 = 96H2/3U .
+Therefore all retained rows have weight at most this bound.
+
+ Let P be the set of retained indices, in their retained order, and put
+
+(4.3) ∆ = det(Rα)α∈P ∈ R \ {0}, S1 = α1, S2 = (α2 + α3).
+
+ α∈P α∈P
+
+Only the surjectivity conclusion of Corollary 4 enters the selection of these rows. The coefficients
+of the auxiliary polynomials used to prove it may depend on A, but they do not enter ∆, which
+is formed from the original monomial rows. Thus no bound on those coefficients is needed for
+the size estimate below. This is the interpolation-determinant construction, with a weighted row
+order; compare [7, Section 6].
+
+Lemma 6. There are absolute constants c0, C0 > 0 such that for every fixed integer H ≥ 1 and
+all sufficiently large N in terms of H alone,
+
+(4.4) S1 ≥ c0M H2/3U, S2 ≤ C0M H−1/3U.
+
+In particular, S2/S1 ≤ (C0/c0)/H.
+
+Proof. The weight bound gives α2, α3 ≤ B := 96H−1/3U for every retained index. Thus
+S2 ≤ 192M H−1/3U . For each fixed value of α1, there are at most
+
+ Q0 = (⌊B⌋ + 1)2 ≤ 972H−2/3U 2
+
+retained indices; here H−1/3U ≥ 1 follows from N ≥ H. List the first coordinates in increasing
+order as b1, . . . , bM . Then bi ≥ ⌊(i − 1)/Q0⌋. Writing M = kQ0 + r, 0 ≤ r < Q0, gives
+
+ k(k − 1) M2 M
+ S1 ≥ Q0 + kr ≥ − .
+ 2 2Q0 2
+
+The last inequality has difference r(Q0 − r)/(2Q0) ≥ 0. For fixed H, the condition M ≥ 2Q0
+holds whenever H2/3N 4/3 ≥ 2 · 972. Thus, uniformly in the field,
+
+ M 2 M H2/3U
+ S1 ≥ 4Q0 ≥ 4 · 972 .
+
+We may take c0 = (4 · 972)−1 and C0 = 192. □
+
+ 5. Two bounds for the determinant
+
+ For z ∈ K, define N(z) = zσ(z)τ (z)στ (z). If z ∈ R, then N(z) ∈ Z: its product belongs to R
+and is fixed by both σ and τ , so only its integer constant coefficient remains. In particular N(∆)
+is a nonzero integer. We bound its absolute value from above at the complex embeddings and
+from below by divisibility.
+ UNIFORM EXCLUSION OF LANDAU–SIEGEL ZEROS 7
+
+The Archimedean bound. For every embedding ν : K → C and every n ∈ EN ,
+
+ √ √
+ |ν(θn)| ≤ (N − 1)(1 + |d|)(1 + 2) ≤ 8N q.
+
+T√hMis(e8sNti√mqa)tαe1i+sαv2a+lαid3 for either sign of d. Each row indexed by α has Euclidean norm at most
+ at every embedding. Hadamard’s inequality and the four embeddings give
+
+(5.1) 1 log | N(∆)| ≤ M log M + (S1 + S2) log N + 1 ℓ + log 8 .
+ 4 2 2
+
+The prime divisibility. Call a prime p admissible if p > H, p ∤ 2q, and χ(p) = −1. Euler’s
+criterion gives in R/pR
+
+ ap = a d(p−1)/2 ≡ −a, bp = b 2(p−1)/2 ≡ (2/p)b.
+
+The p-th-power map is a ring homomorphism in characteristic p, and integer coefficients are
+fixed by it. Consequently
+
+(5.2) θp ≡ gp(θ) (mod pR) (θ ∈ R), σ, (2/p) = 1,
+ gp = στ, (2/p) = −1.
+
+This is the Frobenius relation in the ring R.
+
+Lemma 7. For every admissible prime p,
+
+(5.3) ∆ ∈ pEp R, Ep = α1 .
+ p
+ α∈P
+
+Proof. Let j = 2 or 3 according as gp = σ or στ . For a retained index α, write α1 = pk + r with
+0 ≤ r < p. In (4.2), replace the first factor by
+
+ θnr θnp − gp(θn) k
+
+and leave the other two factors unchanged. Denote the resulting row by Rα. Expansion yields
+the exact identity
+
+(5.4) k k Rα−pme1+mej ,
+ m
+ Rα = Rα + (−1)m
+
+ m=1
+
+where e1, e2, e3 are the standard coordinate vectors. Every row on the right after Rα has smaller
+weight, since its weight is w(α) − m(p − H).
+
+ By the greedy selection rule, every earlier row lies in the K-span of the earlier retained rows.
+Thus the matrix of replacement rows equals L times the matrix of retained rows, where L is
+lower triangular over K with diagonal entries 1. In particular,
+
+(5.5) det(Rα)α∈P = ∆.
+
+On the other hand, (5.2) shows that every entry of Rα belongs to pkR. Dividing its entries
+by pk leaves a matrix over R. Factoring these powers from (5.5) proves (5.3). The equality of
+
+determinants is over K; the divisibility follows from the replacement entries themselves, so no
+
+integrality of L is required. □
+
+ Taking norms in (5.3) gives p4Ep | N(∆). Since the norm is a nonzero integer, distinct
+admissible primes may be combined. Therefore
+
+ 1
+ log | N(∆)| ≥ Ep log p
+ 4
+ p≤U
+
+ p admissible
+
+ log p
+(5.6) ≥ S1 − M log p.
+ p
+ p≤U p≤U
+
+ p admissible
+8 OPENAI
+
+The second inequality uses ⌊x⌋ ≥ x − 1 in each row. Chebyshev’s bound p≤U log p ≪ U and
+Lemma 2 now give, when U ≥ 3 and H ≥ 2,
+
+(5.7) 1 δ(log U )2
+ 4 log | N(∆)| ≥ S1 log U − Cℓ − C ℓ − CH − CM U.
+
+The leading term here is S1 log U . In (5.1), the corresponding term is (S1 + S2) log N , and
+
+log N = 3 log U . The weight H makes S2/S1 small enough to preserve this difference.
+ 4
+
+ 6. Completion of the proof
+
+ Suppose Theorem 1 is false. Then there is a sequence of primitive nonprincipal real characters
+and real zeros with
+
+(6.1) q −→ ∞, δ = (1 − β) log q −→ 0.
+
+To justify q → ∞, there are only finitely many characters of bounded conductor, and for each of
+them L(1, χ) ≠ 0. Analyticity therefore p√revents ze√ros from accumulating at 1. Passing to a
+subsequence gives (6.1). In particular Q( d) ≠ Q( 2) for all sufficiently large q, so the field
+construction applies.
+
+ Fix H ≥ 2 for the moment. Combining (5.1) and (5.7), then dividing by S1 log U , yields
+
+ 3 1 + S2 + 1 1 + S2 ℓ + Cδ log U
+ 1≤ C+
+ 4 S1 2 S1 log U ℓ
+(6.2)
+ CH + (1 + S2/S1) log 8 CMU + 1 M log M
+ + + 2 .
+
+ log U S1 log U
+
+The constants denoted by C are absolute. The division is legitimate for all sufficiently large N
+
+by Lemma 6.
+
+ First choose the integer H so large that (C0/c0)/H ≤ 1/12. Lemma 6 then makes the first
+term of (6.2) at most 13/16.
+
+ Next choose a fixed real γ > 0 and set N = ⌈qγ⌉. Along (6.1),
+
+ log U 4γ
+ −→ .
+ ℓ 3
+
+Take γ sufficiently large that the limiting upper bound for the second term of (6.2) is less
+
+than 1/16. This choice depends only on the absolute constants and the already fixed bound
+
+S2/S1 ≤ 1/12.
+
+ Finally let q → ∞ along (6.1). The third term tends to zero because γ is fixed and δ → 0.
+
+The fourth tends to zero because H is fixed. For the last term, Lemma 6 and log M = 3 log U
+
+give
+
+ MU ≪ H −2/3 M log M H−2/3
+ , ≪ ,
+ S1 log U log U S1 log U U
+
+both tending to zero. The conditions N ≥ H, U ≥ 3, and the lower bound on S1 all hold
+
+eventually. Taking an upper limit in (6.2) gives 1 ≤ 13/16 + 1/16 = 7/8, a contradiction. This
+
+proves Theorem 1.
+
+ References
+
+ [1] K. Benli, S. Goel, H. Twiss, and A. Zaman, Explicit Deuring–Heilbronn phenomenon for Dirichlet
+ L-functions, Proc. Amer. Math. Soc. 154 (2026), no. 2, 509–525. doi:10.1090/proc/17450.
+
+ [2] J.-B. Bost, Algebraic leaves of algebraic foliations over number fields, Publ. Math. Inst. Hautes Études Sci.
+ 93 (2001), 161–221. doi:10.1007/s10240-001-8191-3.
+
+ [3] H. Davenport, Multiplicative number theory, 2nd ed., revised by H. L. Montgomery, Graduate Texts in
+ Mathematics, vol. 74, Springer-Verlag, New York, 1980.
+
+ [4] S. Fischler, Interpolation on algebraic groups, Compos. Math. 141 (2005), no. 4, 907–925.
+ doi:10.1112/S0010437X05001351.
+
+ [5] J. B. Friedlander and H. Iwaniec, A note on Dirichlet L-functions, Expo. Math. 36 (2018), nos. 3–4, 343–350.
+ doi:10.1016/j.exmath.2018.06.003.
+
+ [6] D. R. Heath-Brown, Zero-free regions for Dirichlet L-functions, and the least prime in an arithmetic
+ progression, Proc. London Math. Soc. (3) 64 (1992), no. 2, 265–338. doi:10.1112/plms/s3-64.2.265.
+UNIFORM EXCLUSION OF LANDAU–SIEGEL ZEROS 9
+
+ [7] M. Laurent, Sur quelques résultats récents de transcendance, Astérisque 198–199–200 (1991), 209–230.
+ https://www.numdam.org/item/AST_1991__198-199-200__209_0/.
+
+ [8] U. V. Linnik, On the least prime in an arithmetic progression. II. The Deuring–Heilbronn phenomenon, Rec.
+ Math. [Mat. Sbornik] N.S. 15(57) (1944), no. 3, 347–368. https://www.mathnet.ru/eng/sm6202.
+
+ [9] A. Page, On the number of primes in an arithmetic progression, Proc. London Math. Soc. (2) 39 (1935),
+ 116–141. doi:10.1112/plms/s2-39.1.116.
+
+[10] P. Philippon, Lemmes de zéros dans les groupes algébriques commutatifs, Bull. Soc. Math. France 114 (1986),
+ 355–383; errata et addenda, 115 (1987), 397–398. doi:10.24033/bsmf.2060; doi:10.24033/bsmf.2084.
+
+[11] C. L. Siegel, Über die Classenzahl quadratischer Zahlkörper, Acta Arith. 1 (1935), 83–86.
+ doi:10.4064/aa-1-1-83-86.

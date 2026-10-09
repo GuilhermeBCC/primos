@@ -1,0 +1,682 @@
+Weighted dilation graphs, smooth shifted primes and totient fibers
+
+ OpenAI
+
+ September 24, 2026
+
+ Abstract
+
+ We prove Erdős’s conjecture on the largest fibers of Euler’s totient function: for every ε > 0,
+infinitely many positive integers n have more than n1−ε preimages. We also show that, for every
+fixed δ > 0, there are at least x1−o(1) primes p in 2x < p ≤ 5x whose predecessors have no prime
+factor exceeding xδ.
+
+1 Introduction
+
+Euler’s totient function can take the same value at many different integers. Write
+
+ g(n) = #{m ≥ 1 : φ(m) = n}
+
+for the size of its fiber at n. We prove the following result.
+Theorem 1.1. For every real ε > 0, there are infinitely many positive integers n such that
+
+ g(n) > n1−ε.
+
+ Theorem 1.1 resolves positively Erdős’s conjecture on the largest fibers of Euler’s totient function.
+Pomerance [19, p. 84] formulates the conjecture as C = 1, where C is the supremum of the exponents
+c for which g(n) > nc infinitely often, and attributes it to Erdős [7]. An elementary upper bound
+is g(n) ≪η n1+η for every η > 0; we recall it in Section 8. Thus the power exponent of n in the
+theorem is optimal.
+
+ The arithmetic input is a result about the prime factors of the predecessor of a prime. For
+m > 1, let P +(m) be its largest prime factor. Erdős’s work on totient multiplicities and smooth
+shifted primes dates to [6, Section 3]. The underlying construction takes products of many primes
+whose predecessors have few available prime factors: many distinct products then have the same
+totient. The expectation that p − 1 can have all its prime factors smaller than every fixed power of
+p was recorded in [7]; see also [12, Introduction]. We prove a quantitative form.
+
+Theorem 1.2. For every fixed 0 < δ < 1/4, as x → ∞,
+
+#{p : p prime, 2x < p ≤ 5x, P +(p − 1) ≤ xδ} ≥ x1−o(1). (1.1)
+
+The quantity o(1) may depend on δ.
+
+ In particular, for every ε > 0 there are infinitely many primes p with P +(p − 1) ≤ pε. This
+resolves the smooth-predecessor conjecture positively as well. The count in Equation (1.1) also
+holds for every fixed δ > 0, by using a smaller positive exponent when necessary. No uniformity as
+δ → 0 is asserted in Theorem 1.2 or needed for Theorem 1.1.
+
+ There is a substantial literature on fixed smoothness exponents. Baker and Harman [2, Section 1,
+Theorem 1 and Corollary 1] obtained exponent 0.2961 for shifted primes, with the corresponding
+
+ 1
+ √
+totient multiplicity exponent 0.7039. This improved Friedlander’s threshold 1/(2 e) + ε; their
+
+introduction also describes preceding work of Pomerance, Balog, and Fouvry–Grupp. Lichtman [12,
+
+Theorem 1.1 and Corollary 1.3] proved a lower bound x/(log x)C for x < p ≤ 2x and P +(p − 1) ≤ xβ
+
+whenever 15
+ β > √ = 0.284311 . . . ,
+
+ 32 e
+
+and obtained multiplicity exponent 0.7156. These results concern fixed positive exponents. The
+expected Dickman law predicts a positive proportion of primes for every such exponent; see Granville
+[10, Section 5.3]. Bharadwaj and Rodgers [3, Theorem 7, Proposition 2, and Conjecture 5] prove
+the full Poisson–Dirichlet law for sequences satisfying their regularity and congruence-uniformity
+conditions together with level-one distribution. For shifted primes this gives the prediction under
+the Elliott–Halberstam conjecture; their Proposition 2 establishes distribution level one half and the
+other conditions unconditionally. Our unconditional bound x1−o(1) gives the full power exponent of
+the count for every fixed positive smoothness exponent. A positive limiting proportion is a stronger
+conclusion. The final passage from plentiful smooth shifted primes to large totient fibers belongs
+to the method of Erdős and Pomerance; Pomerance states the relevant transfer explicitly in [19,
+Theorem B]. We give the needed product-and-pigeonhole proof in full.
+
+ Smooth predecessors also enter the construction of Carmichael numbers by Alford, Granville and
+Pomerance [1], where their supply is combined with a separate distribution theorem for primes in
+arithmetic progressions. This is one reason that estimates for shifted smoothness have applications
+beyond the factorization problem itself. The contribution here includes the general graph and kernel
+theorems that produce the arithmetic lower bound, as well as the optimal exponent for totient
+fibers.
+
+ These graph and ideal-kernel estimates also serve as inputs to the companion paper [17, Theo-
+rem 1.1], where a separate determinant-graph estimate and prime-extraction argument yield the full
+Poisson–Dirichlet law for prime predecessors.
+
+1.1 The analytic mechanism
+
+The main obstacle is to detect primality in a sequence whose predecessors have a strongly constrained
+factorization. Congruence counts provide an initial sieve, and a further bilinear cancellation estimate
+permits the composite contribution to be removed. This division of work is familiar from prime-
+detecting sieves; compare Friedlander and Iwaniec [9, Section 1]. Our coefficient and range hypotheses
+are stated and verified below for the particular weight used here.
+
+ We count primes of the form 2u + 1, where u has a prescribed factorization over many logarithmic
+scales. Some factors lie in two separated ranges of subpower-sized primes, divided into small and big
+groups. Their weights mark distinct prime divisors. The functions attached to an integer depend
+only on the part of u outside these groups; the marked weights supply the divisibility labels for the
+dilation graph. Other factors occupy a geometric sequence of size bands, which permits a divisor of
+u to be chosen close to a specified size. One band contains a long factor ranging over rough integers,
+meaning integers with no prime factor below a prescribed cutoff.
+
+ The main new analytic ingredient is a transference theorem for weighted dilation graphs. A
+physical state consists of an integer and ordered lists of distinct group-prime divisors. An edge has
+shift kD for an integer k ̸= 0, where D is a product of primes shared by its endpoint lists, together
+with independent free prime factors. The corresponding ideal operator acts on the big-group lists:
+its labels are independent, with probabilities proportional to 1/p, and repetitions are allowed. The
+list length is sufficiently large but fixed as x tends to infinity. A small ideal operator norm yields an
+
+ 2
+averaged high moment of the physical graph, and hence cancellation in pairings whose first endpoint
+is independent of its mark list.
+
+ The transference proof averages the integer root by the Chinese remainder theorem. Repeated
+divisibility queries then pay a reciprocal prime factor only once; a memory retains their congruences
+between active uses. Averaging the omitted small marks makes transfers between memory and the
+active lists rare. A rank expansion restores distinct prime births while preserving cancellation on
+most edges: many independent birth equalities supply reciprocal-prime savings, whereas a small
+equality rank affects only a small fraction of the edges. The theorem applies to arbitrary signed
+kernels satisfying its explicit complexity and norm hypotheses.
+
+ Related divisibility-graph methods have a substantial history. Matomäki, Radziwiłł and Tao [14,
+Theorem 5.1] studied connectivity of a graph with prime-divisibility edges. Tao’s entropy-decrement
+argument [23] replaces such divisibility conditions by their mean at a suitable scale. Helfgott and
+Radziwiłł [11, Section 1.5] study centered adjacency operators through signed closed-walk moments,
+with repeated primes creating dependent congruences. Pilatte [18, Theorem 2.4 and Section 5]
+develops this approach for shifts that are products of primes. These works explain the roles of
+centering, long moments, and repeated-label bookkeeping. Our graph also carries ordered active
+lists, and its comparison with an independent-label operator requires the explicit lifespan and
+factorial-memory construction proved in Section 3.
+
+ The independent-label norm is made small by a comparison construction. Logarithmic localization
+and character kernels allow shared prime products to be replaced by independent products. The
+big groups are split into two blocks, with a bounded number of selected coordinates in each group.
+After averaging the list coordinates unused by the multiplier, a coordinate decomposition isolates
+components that have mean zero in all selected coordinates of one block. Permutation symmetry
+makes these components small, and signed comparison terms cancel the other components up to a
+controlled error. For each prescribed fixed accuracy, the construction gives kernels uniform in the
+additive frequency, with complexity fixed before the length of the marked lists is chosen.
+
+ Applying transference to the multiplicatively invariant endpoints reduces a fixed shifted cor-
+relation to averages over larger shifts. Products of free primes control the minor arcs. On the
+major arcs, a marked small prime and the compulsory long rough-integer factor control the local
+Fourier energy. A low-complexity character and Mellin discrepancy condition supplies the remaining
+cancellation. The argument permits arbitrary bounded residual coefficients.
+
+ These shifted correlations yield a Type II estimate for mn = 2u + 1. A probabilistic split of
+the geometric prime bands chooses a divisor e of u close to the scale of m. After Cauchy–Schwarz,
+off-diagonal factorizations become shifted endpoints by an exact determinant identity. The Type
+II estimate then permits primality and roughness tests on cofactors to be replaced by elementary
+rough proxies. Congruence estimates and a weighted sieve remove the composite values of 2u + 1; a
+separate upper bound treats the small balanced range.
+
+1.2 Organization and dependencies
+
+Section 2 fixes the conventions and proves the elementary sieve used later. The central transference
+estimate is proved in Section 3, and the independent-label kernels are constructed in Section 4.
+Together they lead to the shifted-correlation theorem in Section 5. The Type II reduction occupies
+Section 6. The prime extraction and all its parameter choices are completed in Section 7. Section 8
+finishes the proof of Theorem 1.1. The main implications are summarized in Figure 1.
+
+ The sieve geometry is fixed first, the required analytic accuracies next, and the discrepancy
+precision of the cofactor proxies last. The relevant theorems state this choice order, and the prime
+extraction verifies it. In particular, the needed discrepancy is established independently of the
+
+ 3
+estimate that uses it. Small ideal norms Candidate, Type I,
+ Theorem 4.1 and sieve bounds
+ Transference
+ Theorem 3.5 Section 7
+
+ Shift cancellation Type II estimate Smooth
+ Theorem 5.1 Theorem 6.1 shifted primes
+ Theorem 1.2
+
+ Large totient fibers
+ Theorem 1.1
+
+Figure 1: Main result dependencies. The auxiliary branch includes candidate mass, Type I
+distribution, proxy discrepancy, the elementary sieve, and the separate balanced-range bound.
+Arrows record the implications used in the proof; the order of choosing constants is described in the
+text.
+
+Contents
+
+1 Introduction 1
+
+2 Notation and preliminary estimates 4
+
+3 Transference for dilation graphs 10
+
+4 Small ideal kernels at every frequency 27
+
+5 Lifted shifted correlations 35
+
+6 A Type II estimate 45
+
+7 Extracting primes with smooth predecessors 53
+
+8 Large fibers of the totient function 65
+
+References 66
+
+2 Notation and preliminary estimates
+
+All factor variables are positive integers unless another domain is specified. We write P +(n) and
+P −(n) for the largest and least prime factors of n > 1, with P +(1) = 1 and P −(1) = ∞. An integer
+is y-smooth if P +(n) ≤ y, and is rough above y if P −(n) > y. We use φ for Euler’s function, τ for
+the divisor function, and
+
+ e(t) = exp(2πit), (z)j = z(z − 1) · · · (z − j + 1), (z)0 = 1.
+
+We write µ(n) = 0 if n is divisible by a prime square, and µ(n) = (−1)r if n is a product of r
+distinct primes. The symbol ω will count distinct prime divisors in the specified prime groups; an
+unrestricted distinct-prime count will be identified when it occurs. In particular, multiplicities in an
+integer do not increase its group count.
+
+ 4
+Throughout the analytic argument, √ (2.1)
+ L = log x, T = log L, W = exp( L),
+
+and x tends to infinity. A dyad is an interval [Y, 2Y ), or a fixed constant enlargement of one;
+subinterval restrictions will be allowed explicitly. We write n ≍ Y when n is bounded above and
+below by fixed positive multiples of Y .
+
+Convention 2.1 (Parameters and uniformity). Every constant is fixed before x → ∞. A bound
+LO(1) has an exponent independent of x. Its dependence on earlier fixed parameters is permitted
+unless explicitly excluded. For a two-sided size statement Y = xLO(1), we mean | log(Y /x)| = O(T ).
+Arbitrary logarithmic accuracy means a bound OA(L−A) for every desired fixed A, with the auxiliary
+choices made in the specified order.
+
+ The geometric parameters used in the final sieve application are chosen first. The required
+Type II accuracy is chosen next. Inside the analytic argument the physical and ideal norm targets
+precede the comparison kernels; the mark length J is chosen after those kernels. The strength of
+the character and Mellin discrepancy is chosen after the graph and Fourier parameters, and the
+precision of the cofactor proxies is chosen last. Each result below specifies the uniformity needed to
+respect this order.
+
+ All Hilbert spaces are complex. An operator defined by transitions acts on a function at the
+target and sums or integrates its weighted values at the input. Symmetrization of a list means the
+orthogonal projection that averages all permutations of its coordinates.
+
+A guide to recurring notation. The following table locates the objects used across sections.
+Their full definitions and hypotheses appear at the indicated references.
+
+Notation Role Definition
+L, T, W
+Pg, Vg, µg Logarithmic scales and the roughness cutoff. Equation (2.1)
+ Prime groups, harmonic masses, and probability laws; Theorem 3.1
+q, ωg, ω the number of groups is s ≍ T .
+ Fixed damping parameter and distinct group-prime Theorem 3.1
+J, ℓ, M = J + ℓ counts.
+ Fixed slot counts; J is chosen after the comparison Section 3
+m, later mprobe kernels.
+ Fixed bound on probes per big group, independent of Theorem 4.1
+Wt, Wℓ J.
+n∗, F0, G0 Marked divisor weights; in Wℓ every group has ℓ marks. Equation (5.1)
+ Group-free part and endpoint cores invariant under mul- Section 5
+ tiplication by group primes. Equation (5.3)
+
+2.1 Classical prime estimates
+
+We use the prime number theorem with an error smaller than any fixed negative power of the
+logarithm [22, Corollary 39 and Exercise 40], and Mertens’ estimates [21, Theorems 15 and 26]
+
+ 1 1 e−γE (2.2)
+ = log log y + O(1), 1− ∼ .
+ p log y
+ p≤y p p≤y
+
+ 5
+Here and below sums or products indexed by p are over primes. The following forms of Siegel–Walfisz
+and the multiplicative large sieve will be used. The former follows from its von Mangoldt formulation
+by partial summation; see [22, Exercise 64]. For the latter see [15, Theorem 19.16].
+
+Theorem 2.2 (Siegel–Walfisz). For fixed A, C > 0, uniformly for (a, r) = 1 and 1 ≤ r ≤ (log y)C,
+
+ Li(y) y
+#{p ≤ y : p ≡ a (mod r)} = φ(r) + OA,C (log y)A .
+
+The constants, which need not be effective, are independent of y, a, r.
+
+Theorem 2.3 (Multiplicative large sieve). Let I be a real interval of length H, let an be complex
+numbers supported on I ∩ Z, and let R ≥ 1. Then
+
+ r ∗ 2
+
+r≤R φ(r) χ mod r anχ(n) ≪ (H + 1 + R2) |an|2,
+
+ n∈I ∩Z n
+
+where the asterisk restricts the sum to primitive Dirichlet characters.
+
+ We will use absolute character estimates on intervals that may be very short. The next
+consequence records precisely what is required; it does not require a relative prime asymptotic on
+every such interval.
+
+Corollary 2.4 (Harmonic character estimates). Fix c, C, B, A > 0. If χ is nonprincipal modulo
+r ≤ LB, then, uniformly for real |t| ≤ LB and intervals I ⊂ [exp(Lc), xC],
+
+ χ(p)pit ≪c,C,B,A L−A.
+ p
+ p∈I
+
+The same conclusion holds for a nonprincipal character induced from a smaller modulus.
+
+Proof. Writing Aχ(y) = p≤y χ(p), sum Theorem 2.2 against χ over reduced residue classes. The
+main terms cancel, and the loss from the number of classes is at most LB. Because log y ≥ Lc,
+
+the permitted moduli are bounded by a fixed power of log y. Thus Aχ(y) ≪K LBy(log y)−K
+for every fixed K. Partial summation on I = (a, b] against y−1+it gives boundary terms of size
+
+OK (LB(log a)−K ) and an integral bounded by
+
+ CK LB(1 + |t|) b dy ≪K L2B(log a)1−K .
+ a y(log y)K
+
+Choose K sufficiently large. The argument is uniform in both endpoints and also covers an empty
+interval. An induced nonprincipal character is itself nonprincipal on the modulus on which it is
+used, so the same argument applies.
+
+2.2 Divisors, Dirichlet polynomials, and smooth separation
+
+Lemma 2.5 (Fixed divisor moments). For each fixed nonnegative integer k,
+
+ τ (n)k ≪k (log(2Y ))Ck , τ (n)k ≪k Y (log(2Y ))Ck
+ n
+n≤Y n≤Y
+
+for a constant Ck. Consequently, a convolution of a fixed number of sequences bounded by fixed
+logarithmic powers has coefficient-square sum U LO(1) on a dyad of size U ≤ xO(1). If its coefficients
+
+include the reciprocal of the product index, this bound is LO(1)/U instead.
+
+ 6
+Proof. Positivity and unique factorization bound the harmonic sum by
+
+ (a + 1)k 1 + 2k + Ok (p−2 ) ≪k (log(2Y ))Ck ,
+ pa = p
+ p≤Y a≥0 p≤Y
+
+using Equation (2.2). The counting bound follows by multiplying by Y . If there are b convolution
+factors, their coefficient at n has absolute value at most a fixed logarithmic power times the number
+of ordered b-factorizations of n. The latter is at most τ (n)b−1: choose the first b − 1 divisors, which
+determine the last factor. Apply the counting moment bound with k = 2(b − 1). On a dyad the
+reciprocal index is comparable to 1/U .
+
+ The next coefficient-independent estimate is a weaker elementary form of the Dirichlet-polynomial
+mean-value theorem; compare [16, Theorem 2 and Corollary 3].
+
+Lemma 2.6 (Mean squares). If P (t) = n≤Y cnnit and I is an interval of length H, then
+
+ |P (t)|2 dt ≪ H + Y log(2Y ) |cn|2.
+
+ I n
+
+For a set T of real points at mutual distance at least one, contained in an interval of length H, one
+
+also has
+
+ |P (t)|2 ≪ H + 1 + Y log(2Y ) (log(2Y ))2 |cn|2. (2.3)
+
+ t∈T n
+
+The constants are absolute, independently of any factorization used to form the coefficients cn.
+
+Proof. Integration gives the diagonal H |cn|2. For n ≠ m, the absolute value of the exponential
+integral is at most 2/| log(n/m)| ≪ Y /|n − m|. Apply 2|cncm| ≤ |cn|2 + |cm|2 and sum 1/|n − m| to
+obtain the first bound. On the unit interval centered at t, the elementary one-dimensional Sobolev
+inequality bounds |P (t)|2 by a constant times the integral of |P |2 + |P ′|2. These unit intervals have
+
+bounded overlap. The derivative has coefficients i(log n)cn, so the first bound applied twice gives
+Equation (2.3).
+
+ We also use two elementary exponential-sum estimates in the following forms; see [15, Corol-
+lary 16.6 and Theorem 16.7].
+
+Lemma 2.7 (Derivative tests). Let f be real-valued on an interval containing H consecutive integers.
+
+ (i) If f ′ is monotone and stays in [j + λ, j + 1 − λ] for some integer j and 0 < λ ≤ 1/2, then
+ n e(f (n)) ≪ λ−1.
+
+ (ii) If f is twice continuously differentiable and λ ≤ |f ′′| ≤ Cλ throughout the interval, then
+ n e(f (n)) ≪C Hλ1/2 + λ−1/2.
+
+Both estimates hold on every subinterval on which the stated hypotheses hold.
+
+Lemma 2.8 (Fourier separation). Let F be smooth, supported in a fixed bounded box in Rb, where
+b is fixed. Suppose that for every nonnegative integer j its derivatives of order j are bounded by
+CjLC(j+1). Then Fourier inversion separates the variables with integrated absolute coefficient mass
+LO(1). There is a fixed C′ > 0, depending on b, C, such that restricting each Fourier frequency to
+absolute value at most LC′ leaves an error OA(L−A) for every fixed A. The exponent C′ may be
+fixed before the desired A.
+
+ 7
+Proof. Repeated integration by parts gives a bound for F (ξ) by a derivative norm times an arbitrary
+fixed negative power of 1 + |ξ|. Taking more than b derivatives first makes this bound integrable,
+with a fixed power of L. For the tail, take j > b derivatives and integrate outside |ξ| ≥ LC′. The
+resulting bound is at most a constant depending on j times
+
+ LC(j+1)−C′(j−b).
+
+Fix C′ > C sufficiently large for the chosen Fourier convention and box. Increasing j then supplies
+any prescribed negative power of L. Fourier inversion expresses the integrand as a product of
+one-variable phases. Applying this in normalized logarithmic coordinates gives the corresponding
+Mellin separation on fixed dyads. Fixed-dimensional smooth cutoffs localized at logarithmic precision
+are included in the derivative hypothesis.
+
+2.3 An elementary weighted sieve
+
+We record a form with explicit coefficient and level bounds. This will be used both for congruence
+counts and for oscillatory sums over rough integers. The construction is a version of the Brun–Hooley
+sieve: the product of block upper bounds and its one-block correction are the inequalities of Ford
+and Halberstam [8, Section 1, Lemma 1]. We prove the form needed here, including its coefficient
+and level bounds.
+
+Lemma 2.9 (Block sieve). Consider a finite set of objects with nonnegative weights. For some
+primes p ≤ z, let a bad condition be specified. If d is a squarefree product of these primes, suppose
+the weight of the objects on which all conditions at p | d hold is
+
+ Xg(d) + r(d),
+
+including d = 1, where X ≥ 0, g is multiplicative, and
+
+ 0 ≤ g(p) ≤ 1 − η0, g(p) ≤ C (w > 1) (2.4)
+
+ w<p≤w2
+
+for fixed η0 > 0 and C. For every sufficiently large even integer h, the weight S of objects avoiding
+all bad conditions satisfies
+
+  
+
+ S = X (1 − g(p)) 1 + O(e−h) + O |r(d)| . (2.5)
+
+ p≤z d≤z4h+2
+
+Only the indicated primes and their squarefree products are used. The implied constants depend on
+
+η0, C, uniformly also when h grows. For the fixed even choice h = 2, there is an upper bound by a
+
+constant times X (1 − g(p)) plus the same remainder sum.
+
+More precisely, the proof supplies polynomials U and V in the indicators of the bad conditions
+
+such that
+
+ V ≤ 1no bad condition ≤ U, U ≥ 0.
+
+Both have coefficients of absolute value at most one, supported on squarefree d ≤ z4h+2. The
+nonnegative overcount U − 1no bad condition is dominated by the pointwise nonnegative polynomial
+U − V , whose absolute coefficients are also at most one and which has the same level bound.
+
+ 8
+Proof. Partition the indicated primes into blocks j ≥ 0.
+ Bj = {p : z2−j−1 < p ≤ z2−j },
+
+Only finitely many blocks are nonempty. Set hj = (j + 1)h, which is even. In block j, write Ij for
+avoidance of all its bad conditions, Uj for the inclusion–exclusion polynomial through degree hj, and
+Ej for the sum of all monomials of degree hj + 1. If exactly t bad conditions hold in the block, then
+
+ hj 
+
+ Uj = (−1)a t = 1, t = 0,
+ a t ≥ 1.
+ a=0  t−1 ,
+ hj
+
+Here a binomial coefficient is zero when its lower index exceeds its nonnegative upper index. It
+follows that Uj ≥ Ij ≥ 0 and Uj − Ij ≤ Ej. Telescoping a product of nonnegative factors gives
+
+ 0 ≤ Uj − Ij ≤ Ej Uk.
+
+ j j j k̸=j
+
+The upper and lower polynomials are therefore
+
+ U = Uj, V = U − Ej Uk. (2.6)
+
+ j j k≠ j
+
+In U , every block has degree at most hj. A monomial from correction j has degree exactly hj + 1
+in block j and at most hk elsewhere. These supports are disjoint across j and disjoint from the
+support of U . Thus the absolute coefficients in U, V are at most one. The same disjointness gives
+this bound for U − V .
+
+ The logarithm of a product in U , divided by log z, is at most
+
+ h(j + 1)2−j = 4h.
+
+ j≥0
+
+A correction adds at most one more unit to this upper bound. Hence the stated level z4h+2 is valid
+for all the polynomials above.
+
+ Now give the bad conditions independent probabilities g(p). Their block avoidance probability
+aj = EIj obeys
+
+ aj = (1 − g(p)) ≥ exp(−C/η0) =: a∗ > 0,
+
+ p∈Bj
+
+because − log(1 − u) ≤ u/η0 for 0 ≤ u ≤ 1 − η0. Also
+
+ ej := EEj Chj +1 aj ≤ EUj ≤ aj + ej.
+ ≤ ,
+ (hj + 1)!
+
+For all large even h,
+
+ Rh := ej/aj ≪ e−h.
+
+ j
+
+Indeed the factorial tails eventually decrease geometrically in their index, and hj = (j + 1)h; the
+same sum is bounded by an absolute constant when h = 2. Independence between blocks yields
+
+ aj ≤ EU ≤ aj eRh , E Ej Uk ≤ aj RheRh .
+
+ j j j k≠ j j
+
+ 9
+Consequently the expectations of both bounding polynomials differ from aj by O(e−h) aj for
+large h. For h = 2, the upper expectation is at most a constant times aj.
+
+ Evaluate the two polynomials in the original counting problem. The main terms of their
+
+monomials are exactly their independent expectations multiplied by X. The absolute remainder for
+
+either polynomial is at most d≤z4h+2 |r(d)|, by the coefficient bound. Squeezing S between them
+proves the result.
+
+Corollary 2.10 (A polynomial for rough integers). For the ordinary bad conditions p | n at primes
+p ≤ z, let U (n) = d|n λd be the upper polynomial in Equation (2.6), and put D = z4h+2. Then
+
+ U (n) ≥ 1P −(n)>z ≥ 0, |λd| ≤ 1, λd = 0 unless d ≤ D is squarefree,
+
+and
+
+ U (n) − 1P −(n)>z ≪ |I|e−h + D (2.7)
+
+ n∈I ∩N
+
+for every finite interval I ⊂ [1, ∞) and all sufficiently large even h. The bound is uniform in h, z, I.
+
+Moreover,
+
+ |λd| ≤ (1 + p−1) ≪ log(2z). (2.8)
+ d
+ p≤z
+ d
+
+Proof. The pointwise claims and harmonic sum follow from the coefficient and support bounds. For
+
+the overcount, use its pointwise upper bound U −V = j Ej k≠ j Uk, which is nonnegative pointwise
+and has absolute coefficients at most one. In the interval I, the count of multiples of d is |I|/d + O(1).
+The independent expectation of U − V was bounded in the proof by O(e−h) p≤z(1 − 1/p); the sum
+of absolute remainders is O(D). Dropping the avoidance product proves Equation (2.7). Finally,
+
+ (1 + 1/p) ≤ (1 − 1/p)−1 ≪ log(2z) by Mertens.
+
+3 Transference for dilation graphs
+
+We transfer a norm estimate for independent prime labels to an averaged moment of a dilation graph
+whose labels must divide the integer at their vertex. Averaging a required divisibility condition
+supplies a factor 1/p, which explains the reciprocal-prime law in the independent model. A prime
+[... linhas omitidas 568-3570 do texto integral ...]
+ φ(d) p−1 φ(d′)
+ d≤xϑ p|u d′≤x
+
+ (d,u)>1
+
+Here every p | u is at least L20, there are at most O(L/ log L) such primes, and the last sum is O(L)
+by its Euler product and Mertens’ theorem.
+
+ Extract one fixed Q0 slot, as in the proof of Theorem 7.1, to write
+
+ A(u) = b(r), 0 ≤ b(r) ≤ LO(1)τ (r).
+
+ pr=u
+[... linhas omitidas 3584-3620 do texto integral ...]
+ V1(y) = (1 − 1/(p − 1)), 1 − (p − 1)2 > 0.
+V (y) = (1 − 1/p),
+ 3≤p≤y p≥3
+ p≤y
+
+ 56
+Writing γE for Euler’s constant, Mertens’ theorem gives
+
+ e−γE V1(y) ∼ SV (y). (7.9)
+ V (y) ∼ ,
+
+ log y
+
+[... linhas omitidas 3634-4264 do texto integral ...]
+References
+
+ [1] W. R. Alford, Andrew Granville, and Carl Pomerance. There are infinitely many Carmichael
+ numbers. Annals of Mathematics, 139(3):703–722, 1994.
+
+ [2] R. C. Baker and Glyn Harman. Shifted primes without large prime factors. Acta Arithmetica,
+ 83(4):331–361, 1998.
+
+ [3] Abhishek Bharadwaj and Brad Rodgers. Large prime factors of well-distributed sequences.
+ Canadian Mathematical Bulletin, pages 1–17, 2026. First View, published online April 17,
+ 2026; arXiv:2402.11884v4, April 9, 2026.
+
+ [4] A. Buchstab. Asymptotische abschätzung einer allgemeinen zahlentheoretischen funktion. Rec.
+ Math. [Mat. Sbornik] N.S., 2(44)(6):1239–1246, 1937.
+
+ 66
+ [5] Bradley Efron and Charles Stein. The jackknife estimate of variance. The Annals of Statistics,
+ 9(3):586–596, 1981.
+
+ [6] Paul Erdős. On the normal number of prime factors of p − 1 and some related problems
+ concerning Euler’s φ-function. The Quarterly Journal of Mathematics, os-6(1):205–213, 1935.
+
+ [7] Paul Erdős. On pseudoprimes and Carmichael numbers. Publicationes Mathematicae Debrecen,
+ 4:201–206, 1956.
+
+ [8] Kevin Ford and Heini Halberstam. The Brun–Hooley sieve. Journal of Number Theory,
+ 81(2):335–350, 2000.
+
+ [9] John Friedlander and Henryk Iwaniec. Asymptotic sieve for primes. Annals of Mathematics,
+ 148(3):1041–1065, 1998.
+
+[10] Andrew Granville. Smooth numbers: computational number theory and beyond. In J. P.
+ Buhler and P. Stevenhagen, editors, Algorithmic Number Theory: Lattices, Number Fields,
+ Curves and Cryptography, volume 44 of Mathematical Sciences Research Institute Publications,
+ pages 267–323. Cambridge University Press, 2008.
+
+[11] Harald Andrés Helfgott and Maksym Radziwiłł. Expansion, divisibility and parity.
+ https://arxiv.org/abs/2103.06853v2, 2021. Version 2, April 13, 2021.
+
+[12] Jared Duker Lichtman. Primes in arithmetic progressions to large moduli, and shifted primes
+ without large prime factors. https://arxiv.org/abs/2211.09641v1, 2022. Version 1, 14
+ November 2022.
+
+[13] Kaisa Matomäki and Maksym Radziwiłł. Multiplicative functions in short intervals. Annals of
+ Mathematics, 183(3):1015–1056, 2016. Section and lemma locators refer to
+ https://arxiv.org/abs/1501.04585v4.
+
+[14] Kaisa Matomäki, Maksym Radziwiłł, and Terence Tao. Sign patterns of the Liouville and
+ Möbius functions. Forum of Mathematics, Sigma, 4:e14, 2016. 44 pages.
+
+[15] Hugh L. Montgomery and Robert C. Vaughan. Multiplicative number theory II: Primes and
+ sieves. https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf.
+ Undated author-hosted draft, accessed 13 September 2026. Lemma 16.4, Corollary 16.6,
+ Theorem 16.7, and Theorem 19.16.
+
+[16] Hugh L. Montgomery and Robert C. Vaughan. Hilbert’s inequality. Journal of the London
+ Mathematical Society, 8:73–82, 1974.
+
+[17] OpenAI. The Poisson–Dirichlet law for prime predecessors. OpenAI Math Release preprint
+ OAI:The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026, 2026.
+
+[18] Cédric Pilatte. Improved bounds for the two-point logarithmic Chowla conjecture.
+ https://arxiv.org/abs/2310.19357v3, 2026. Version 3, August 25, 2026; first submitted in
+ 2023.
+
+[19] Carl Pomerance. Popular values of Euler’s function. Mathematika, 27(1):84–89, 1980.
+
+[20] Kannan Soundararajan. Moments of the Riemann zeta function. Annals of Mathematics,
+ 170(2):981–993, 2009.
+
+ 67
+[21] Terence Tao. 254A, notes 1: Elementary multiplicative number theory.
+ https://terrytao.wordpress.com/2014/11/23/
+ 254a-notes-1-elementary-multiplicative-number-theory/, 2014. 23 November 2014.
+ Theorems 15 and 26.
+
+[22] Terence Tao. 254A, notes 2: Complex-analytic multiplicative number theory.
+ https://terrytao.wordpress.com/2014/12/09/
+ 254a-notes-2-complex-analytic-multiplicative-number-theory/, 2014. 9 December
+ 2014. Corollary 39, Exercise 40, and Exercise 64.
+
+[23] Terence Tao. The logarithmically averaged Chowla and Elliott conjectures for two-point
+ correlations. Forum of Mathematics, Pi, 4:e8, 2016. 36 pages.
+
+ 68
+

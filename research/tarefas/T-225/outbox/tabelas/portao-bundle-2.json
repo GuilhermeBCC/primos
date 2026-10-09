@@ -1,0 +1,361 @@
+{
+  "consultas": [
+    {
+      "original": "Poisson-Dirichlet",
+      "efetiva": "poisson dirichlet",
+      "code_points": [
+        "U+0050",
+        "U+006F",
+        "U+0069",
+        "U+0073",
+        "U+0073",
+        "U+006F",
+        "U+006E",
+        "U+002D",
+        "U+0044",
+        "U+0069",
+        "U+0072",
+        "U+0069",
+        "U+0063",
+        "U+0068",
+        "U+006C",
+        "U+0065",
+        "U+0074"
+      ]
+    },
+    {
+      "original": "Dickman",
+      "efetiva": "dickman",
+      "code_points": [
+        "U+0044",
+        "U+0069",
+        "U+0063",
+        "U+006B",
+        "U+006D",
+        "U+0061",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "maior fator primo",
+      "efetiva": "maior fator primo",
+      "code_points": [
+        "U+006D",
+        "U+0061",
+        "U+0069",
+        "U+006F",
+        "U+0072",
+        "U+0020",
+        "U+0066",
+        "U+0061",
+        "U+0074",
+        "U+006F",
+        "U+0072",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+0069",
+        "U+006D",
+        "U+006F"
+      ]
+    },
+    {
+      "original": "largest prime factor",
+      "efetiva": "largest prime factor",
+      "code_points": [
+        "U+006C",
+        "U+0061",
+        "U+0072",
+        "U+0067",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+0069",
+        "U+006D",
+        "U+0065",
+        "U+0020",
+        "U+0066",
+        "U+0061",
+        "U+0063",
+        "U+0074",
+        "U+006F",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "Erdős-Pomerance",
+      "efetiva": "erdos pomerance",
+      "code_points": [
+        "U+0045",
+        "U+0072",
+        "U+0064",
+        "U+0151",
+        "U+0073",
+        "U+002D",
+        "U+0050",
+        "U+006F",
+        "U+006D",
+        "U+0065",
+        "U+0072",
+        "U+0061",
+        "U+006E",
+        "U+0063",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Konyagin",
+      "efetiva": "konyagin",
+      "code_points": [
+        "U+004B",
+        "U+006F",
+        "U+006E",
+        "U+0079",
+        "U+0061",
+        "U+0067",
+        "U+0069",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "totiente",
+      "efetiva": "totiente",
+      "code_points": [
+        "U+0074",
+        "U+006F",
+        "U+0074",
+        "U+0069",
+        "U+0065",
+        "U+006E",
+        "U+0074",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "PD(1)",
+      "efetiva": "pd 1",
+      "code_points": [
+        "U+0050",
+        "U+0044",
+        "U+0028",
+        "U+0031",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "smooth",
+      "efetiva": "smooth",
+      "code_points": [
+        "U+0073",
+        "U+006D",
+        "U+006F",
+        "U+006F",
+        "U+0074",
+        "U+0068"
+      ]
+    },
+    {
+      "original": "suave",
+      "efetiva": "suave",
+      "code_points": [
+        "U+0073",
+        "U+0075",
+        "U+0061",
+        "U+0076",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Chowla",
+      "efetiva": "chowla",
+      "code_points": [
+        "U+0043",
+        "U+0068",
+        "U+006F",
+        "U+0077",
+        "U+006C",
+        "U+0061"
+      ]
+    },
+    {
+      "original": "Liouville",
+      "efetiva": "liouville",
+      "code_points": [
+        "U+004C",
+        "U+0069",
+        "U+006F",
+        "U+0075",
+        "U+0076",
+        "U+0069",
+        "U+006C",
+        "U+006C",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "zero-free",
+      "efetiva": "zero free",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+002D",
+        "U+0066",
+        "U+0072",
+        "U+0065",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "livre de zeros",
+      "efetiva": "livre de zeros",
+      "code_points": [
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065",
+        "U+0020",
+        "U+0064",
+        "U+0065",
+        "U+0020",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "7/8",
+      "efetiva": "7 8",
+      "code_points": [
+        "U+0037",
+        "U+002F",
+        "U+0038"
+      ]
+    },
+    {
+      "original": "Siegel",
+      "efetiva": "siegel",
+      "code_points": [
+        "U+0053",
+        "U+0069",
+        "U+0065",
+        "U+0067",
+        "U+0065",
+        "U+006C"
+      ]
+    }
+  ],
+  "raizes": [
+    "research/tarefas/T-225/bundle/arquivos/fontes-legadas",
+    "research/tarefas/T-225/bundle/arquivos/artigos",
+    "research/tarefas/T-225/bundle/arquivos/research/evidencias",
+    "research/tarefas/T-225/bundle/arquivos/research/labs",
+    "research/tarefas/T-225/bundle/arquivos/fontes-t225/git"
+  ],
+  "arquivos_varridos": 28,
+  "controles": [
+    {
+      "termo": "Poisson",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    },
+    {
+      "termo": "entropia",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-t225/git/brain-README.md",
+      "passou": true
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "passou": true
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 5,
+      "trecho": "abstract: \"Estabelecemos um Teorema Condicional que reduz a Hipótese de Riemann (RH) a uma hipótese verificável sobre a variância da distribuição de primos em progressões aritméticas mod $P_k\\#$ (módulos primoriais). A cadeia de raciocínio combina: (i) o limite trivial do CRT ($|E(N, P_k\\#)| \\leq 2^k$), (ii) a Fórmula Explícita de Riemann-von Mangoldt, (iii) evidência empírica de estatística GUE (Number Variance), e (iv) uma condição conjectural de que a variância BDH vale individualmente para primoriais. Provamos que se esta condição é verdadeira, todos os zeros não-triviais de $\\zeta(s)$ satisfazem $\\text{Re}(\\rho) = 1/2$. A condição é suportada por verificação computacional até $10^{12}$ ($\\psi(x)$), evidência empírica da variância BDH individual ($V(N)/N \\approx 1.2$, constante até $10^9$), e pelo resultado de Zhang (2014) para módulos smooth. Mostramos que a condição é equivalente a GRH para caracteres mod $P_k\\#$, estabelecendo uma nova equivalência entre RH e a uniformidade aritmética em módulos primoriais.\""
+    },
+    {
+      "termo": "suave",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 141,
+      "trecho": "**Resultados:** Na escala local ($L = 0.5$), os primos seguem GUE com $\\Sigma^2/\\text{GUE} = 1.10 \\pm 0.06$, confirmando a repulsão de curto alcance prevista por Montgomery (1973). Para $L > 3$, a transição para o regime Poissoniano é suave, como previsto por Gallagher (1976). A razão $\\Sigma^2/L \\approx 0.66$ converge para a constante de Hardy-Littlewood $1 - \\sum_p (p-1)^{-2} \\approx 0.6602$, confirmando a supressão permanente do crivo primorial sobre a variância."
+    },
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 204,
+      "trecho": "- **Zhang (2014, incondicional):** BDH vale além de $x^{1/2}$ (até $x^{1/2+1/584}$) para módulos smooth em média — primoriais pertencem a esta classe."
+    },
+    {
+      "termo": "Siegel",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 208,
+      "trecho": "**Análise do gap e Método de Dispersão:** A Condição (P4) não é provável incondicionalmente com a tecnologia analítica actual. Aplicando a Identidade de Vaughan e o Método de Dispersão de Linnik-Iwaniec ao módulo individual $P_k\\#$, o obstáculo recai sobre as somas trilineares (Tipo III). Usando a decomposição via CRT para somas de Kloosterman ($S(a,b; P_k\\#) = \\prod S(a_i,b_i; p_i)$) e o bound de Weil, o power saving teórico alcançável é $\\delta_{\\text{teórico}} = 1/(2(k+1))$. Para $P_4\\# = 210$, isto dá um bound individual incondicional de $\\mathcal{O}(N^{0.9})$, que é um *power saving* real sobre Siegel-Walfisz, mas insuficiente para os $N^{0.5+\\varepsilon}$ exigidos."
+    },
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 218,
+      "trecho": "4. Beneficia do resultado de Zhang (2014) que prova que módulos smooth são **genericamente bem-comportados**"
+    },
+    {
+      "termo": "suave",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 208,
+      "trecho": "| C-092 | Limites Super-Chebyshev baseados no bloco suave squarefree $B_n$ com menor variância | 🟡 | `08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** (\"mais estável\", \"menor variância\" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1** | 30/mai |"
+    },
+    {
+      "termo": "suave",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 588,
+      "trecho": "em termos de gap mediano. A energia D2, com ponderação suave w(d)=1/(1+d), apresentou o melhor compromisso: leva em conta a proximidade dos buracos sem se tornar refém de um único pior caso. A energia uniforme D permanece competitiva e vence mais seeds individualmente, mas D2 melhora o caso típico. Já D3 constitui um resultado negativo útil: a distância do primeiro buraco, isoladamente, não é um bom proxy para maximizar prime gaps reais."
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 53,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 79,
+      "trecho": "mas apenas para módulos $q$ **smooth** (sem factores primos grandes). Os primoriais são os módulos mais smooth possíveis."
+    },
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 85,
+      "trecho": "1. **Alargar a família:** De primoriais $P_k\\#$ para todos os módulos $q$ com $P^+(q) \\leq q^\\delta$ (smooth numbers). Os primoriais são o caso extremo $P^+(q) = p_k \\ll \\ln q$."
+    },
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 119,
+      "trecho": "2. **Ingrediente para gaps:** Se a maquinaria de Maynard-Tao puder ser adaptada para usar apenas módulos primoriais (em vez de todos os smooth), o nosso resultado daria gaps limitados com constantes melhores."
+    },
+    {
+      "termo": "smooth",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 121,
+      "trecho": "3. **Ponte para EH completa:** A extensão de primoriais para smooth numbers gerais é um problema de análise harmónica em grupos produto com factores repetidos (grupos de tipo $\\prod (\\mathbb{Z}/p^a\\mathbb{Z})^*$)."
+    }
+  ],
+  "total_hits": 12,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}

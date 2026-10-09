@@ -1,0 +1,751 @@
+{
+  "consultas": [
+    {
+      "original": "λ(n)",
+      "efetiva": "λ n",
+      "code_points": [
+        "U+03BB",
+        "U+0028",
+        "U+006E",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "Liouville",
+      "efetiva": "liouville",
+      "code_points": [
+        "U+004C",
+        "U+0069",
+        "U+006F",
+        "U+0075",
+        "U+0076",
+        "U+0069",
+        "U+006C",
+        "U+006C",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "Chowla",
+      "efetiva": "chowla",
+      "code_points": [
+        "U+0043",
+        "U+0068",
+        "U+006F",
+        "U+0077",
+        "U+006C",
+        "U+0061"
+      ]
+    },
+    {
+      "original": "Möbius",
+      "efetiva": "mobius",
+      "code_points": [
+        "U+004D",
+        "U+00F6",
+        "U+0062",
+        "U+0069",
+        "U+0075",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "μ(n)",
+      "efetiva": "μ n",
+      "code_points": [
+        "U+03BC",
+        "U+0028",
+        "U+006E",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "M(x)",
+      "efetiva": "m x",
+      "code_points": [
+        "U+004D",
+        "U+0028",
+        "U+0078",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "Elliott",
+      "efetiva": "elliott",
+      "code_points": [
+        "U+0045",
+        "U+006C",
+        "U+006C",
+        "U+0069",
+        "U+006F",
+        "U+0074",
+        "U+0074"
+      ]
+    },
+    {
+      "original": "Poisson-Dirichlet",
+      "efetiva": "poisson dirichlet",
+      "code_points": [
+        "U+0050",
+        "U+006F",
+        "U+0069",
+        "U+0073",
+        "U+0073",
+        "U+006F",
+        "U+006E",
+        "U+002D",
+        "U+0044",
+        "U+0069",
+        "U+0072",
+        "U+0069",
+        "U+0063",
+        "U+0068",
+        "U+006C",
+        "U+0065",
+        "U+0074"
+      ]
+    },
+    {
+      "original": "Dickman",
+      "efetiva": "dickman",
+      "code_points": [
+        "U+0044",
+        "U+0069",
+        "U+0063",
+        "U+006B",
+        "U+006D",
+        "U+0061",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "maior fator",
+      "efetiva": "maior fator",
+      "code_points": [
+        "U+006D",
+        "U+0061",
+        "U+0069",
+        "U+006F",
+        "U+0072",
+        "U+0020",
+        "U+0066",
+        "U+0061",
+        "U+0074",
+        "U+006F",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "largest prime factor",
+      "efetiva": "largest prime factor",
+      "code_points": [
+        "U+006C",
+        "U+0061",
+        "U+0072",
+        "U+0067",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+0069",
+        "U+006D",
+        "U+0065",
+        "U+0020",
+        "U+0066",
+        "U+0061",
+        "U+0063",
+        "U+0074",
+        "U+006F",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "p-1",
+      "efetiva": "p 1",
+      "code_points": [
+        "U+0070",
+        "U+002D",
+        "U+0031"
+      ]
+    },
+    {
+      "original": "Ford",
+      "efetiva": "ford",
+      "code_points": [
+        "U+0046",
+        "U+006F",
+        "U+0072",
+        "U+0064"
+      ]
+    },
+    {
+      "original": "Maynard",
+      "efetiva": "maynard",
+      "code_points": [
+        "U+004D",
+        "U+0061",
+        "U+0079",
+        "U+006E",
+        "U+0061",
+        "U+0072",
+        "U+0064"
+      ]
+    },
+    {
+      "original": "C log p",
+      "efetiva": "c log p",
+      "code_points": [
+        "U+0043",
+        "U+0020",
+        "U+006C",
+        "U+006F",
+        "U+0067",
+        "U+0020",
+        "U+0070"
+      ]
+    },
+    {
+      "original": "positive proportion",
+      "efetiva": "positive proportion",
+      "code_points": [
+        "U+0070",
+        "U+006F",
+        "U+0073",
+        "U+0069",
+        "U+0074",
+        "U+0069",
+        "U+0076",
+        "U+0065",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+006F",
+        "U+0070",
+        "U+006F",
+        "U+0072",
+        "U+0074",
+        "U+0069",
+        "U+006F",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "proporção positiva",
+      "efetiva": "proporcao positiva",
+      "code_points": [
+        "U+0070",
+        "U+0072",
+        "U+006F",
+        "U+0070",
+        "U+006F",
+        "U+0072",
+        "U+00E7",
+        "U+00E3",
+        "U+006F",
+        "U+0020",
+        "U+0070",
+        "U+006F",
+        "U+0073",
+        "U+0069",
+        "U+0074",
+        "U+0069",
+        "U+0076",
+        "U+0061"
+      ]
+    },
+    {
+      "original": "Vinogradov",
+      "efetiva": "vinogradov",
+      "code_points": [
+        "U+0056",
+        "U+0069",
+        "U+006E",
+        "U+006F",
+        "U+0067",
+        "U+0072",
+        "U+0061",
+        "U+0064",
+        "U+006F",
+        "U+0076"
+      ]
+    },
+    {
+      "original": "não-resíduo",
+      "efetiva": "nao residuo",
+      "code_points": [
+        "U+006E",
+        "U+00E3",
+        "U+006F",
+        "U+002D",
+        "U+0072",
+        "U+0065",
+        "U+0073",
+        "U+00ED",
+        "U+0064",
+        "U+0075",
+        "U+006F"
+      ]
+    },
+    {
+      "original": "nonresidue",
+      "efetiva": "nonresidue",
+      "code_points": [
+        "U+006E",
+        "U+006F",
+        "U+006E",
+        "U+0072",
+        "U+0065",
+        "U+0073",
+        "U+0069",
+        "U+0064",
+        "U+0075",
+        "U+0065"
+      ]
+    }
+  ],
+  "raizes": [
+    "research/tarefas/T-225/bundle/arquivos/fontes-legadas",
+    "research/tarefas/T-225/bundle/arquivos/artigos",
+    "research/tarefas/T-225/bundle/arquivos/research/evidencias",
+    "research/tarefas/T-225/bundle/arquivos/research/labs",
+    "research/tarefas/T-225/bundle/arquivos/fontes-t225/git"
+  ],
+  "arquivos_varridos": 28,
+  "controles": [
+    {
+      "termo": "Ford",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "passou": true
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "passou": true
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 81,
+      "trecho": "$\\text{margem}=A+B$ com $A=\\prod\\frac{p}{p-1}-e^\\gamma\\ln x$ (Mertens) e $B=e^\\gamma(\\ln x-\\ln\\theta(x))$ ($\\theta$):"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 12,
+      "trecho": "Este trabalho propõe a unificação destas perspetivas, embasando a geometria do Crivo Primorial na termodinâmica do Gás Quântico de Riemann (Primon Gas) formalizada por Julia (1990) e Spector (1990). Propomos que o limite $P\\\\#$ atua como o Princípio de Exclusão de Pauli, criando um espaço estritamente livre de quadrados, onde a função de Möbius $\\\\mu(n)$ atua como o operador de paridade fermiônica $(-1)^F$."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 25,
+      "trecho": "Na mecânica quântica, o Princípio de Exclusão de Pauli dita que dois férmions não podem ocupar o mesmo estado quântico simultaneamente. Na Teoria dos Números, a analogia direta de um estado fermiônico puro é um inteiro *square-free* (onde a função de Möbius $\\mu(n) \\neq 0$, garantindo a ausência de fatores primos degenerados)."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 141,
+      "trecho": "**Resultados:** Na escala local ($L = 0.5$), os primos seguem GUE com $\\Sigma^2/\\text{GUE} = 1.10 \\pm 0.06$, confirmando a repulsão de curto alcance prevista por Montgomery (1973). Para $L > 3$, a transição para o regime Poissoniano é suave, como previsto por Gallagher (1976). A razão $\\Sigma^2/L \\approx 0.66$ converge para a constante de Hardy-Littlewood $1 - \\sum_p (p-1)^{-2} \\approx 0.6602$, confirmando a supressão permanente do crivo primorial sobre a variância."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 187,
+      "trecho": "(P1) *Limite trivial CRT (Inclusão-Exclusão):* $|E(N, P_k\\#)| \\leq 2^k$ para todo $N$."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 214,
+      "trecho": "O Teorema 6.1 estabelece portanto uma **nova equivalência**: RH é equivalente à hipótese de que a variância BDH vale individualmente para módulos primoriais. Esta equivalência é mais natural que as clássicas ($M(x) = O(\\sqrt{x})$) porque:"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 223,
+      "trecho": "1. Spector, D. (1990). Supersymmetry and the Möbius Inversion Function. *Communications in Mathematical Physics*, 127(2), 239-252."
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 228,
+      "trecho": "6. Vinogradov, A. I. (1965). The density hypothesis for Dirichlet L-series. *Izv. Akad. Nauk SSSR*, 29, 903-934."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 31,
+      "trecho": "We present a unified computational framework in which the Hardy--Littlewood singular series~$S_2(d)$, the $k$-tuple constants, Goldbach representations, and the zeros of the Riemann zeta function all emerge as manifestations of a single geometric mechanism: the intersection structure of \\emph{divisibility hyperplanes} in primorial coordinate space. We demonstrate algebraically that the singular series $S_2(d)$ coincides with the product of geometric collision ratios~$R(p,d)$, a relation we computationally verify to machine precision ($\\Delta=0$) for all even offsets $d \\le 60$. This derivation naturally extends to the general $k$-tuple singular series $S_k(\\mathcal{D}) = \\prod_p p^{k-1}(p-\\nu)/(p-1)^k$, which we validate computationally across $k=2$ (error~${<}0.1\\%$) through $k=6$ (error~$3.1\\%$ at $10^{10}$). Furthermore, we establish the identity $S_{\\text{Goldbach}}(2n) \\equiv S_2(2n)$ and verify its predictive accuracy to within $5\\%$ up to~$10^7$. On the spectral side, we extract the first 30 Riemann zeros from the Chebyshev residual~$\\theta(x){-}x$ with $\\text{SNR} > 5\\times$, and empirically confirm the amplitude decay law $\\operatorname{Amp}(\\gamma)\\!\\cdot\\!\\gamma \\approx \\text{const}$ (exhibiting merely a $5\\%$ variation over two decades of~$\\gamma$), which strongly corroborates $\\operatorname{Re}(\\rho)=\\tfrac12$. Employing $10^5$~Odlyzko zeros, the explicit formula achieves $100\\%$ prime reconstruction recall up to~$x \\approx 110{,}000$ with $96\\%$~precision at $x \\in [1001,2000]$. Beyond the computational results, we establish three analytic equivalences: (i)~a Mellin-domain isomorphism showing that each divisibility hyperplane injects purely imaginary standing-wave poles into the zeta spectrum; (ii)~a tensorial uniformity bound $C_k = \\mathcal{O}(k \\log k)$ on Dirichlet energy concentration over primorial moduli, derived via a novel proof chain combining Vaughan decomposition, a structural destructive interference theorem ($\\rho < 0$), and Extreme Value Theory applied to the Gaussian distribution of character sums; and (iii)~a proof that the Riemann Hypothesis is equivalent to the conservation of this tensorial entropy---any off-critical zero would violate the structural bound. All~80 programs and datasets required for full reproducibility are provided."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 59,
+      "trecho": "\\item \\textbf{$k$-tuple formula} $S_k(\\mathcal{D}) = \\prod_p \\frac{p^{k-1}(p-\\nu)}{(p-1)^k}$, verified across $k=2$ through $k=6$"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 104,
+      "trecho": "The residues $\\{N \\bmod p : p \\text{ prime}\\}$ are mutually independent for $N$ uniform on $[1, \\text{lcm}(p_1,\\ldots,p_k)]$."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 118,
+      "trecho": "(p-1)/p & \\text{if } p \\mid d \\quad \\text{(one forbidden residue --- collision)}"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 129,
+      "trecho": "\\frac{p(p-2)}{(p-1)^2} & \\text{if } p \\nmid d \\quad \\text{(suppression)}\\\\[6pt]"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 130,
+      "trecho": "\\frac{p}{p-1} & \\text{if } p \\mid d \\quad \\text{(enhancement)}"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 137,
+      "trecho": "\\boxed{S_2(d) = 2 \\cdot \\prod_{p>2} R(p,d) = 2C_2 \\cdot \\prod_{\\substack{p \\mid d \\\\ p>2}} \\frac{p-1}{p-2}}"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 139,
+      "trecho": "where $C_2 = \\prod_{p>2}\\!\\bigl(1 - \\frac{1}{(p-1)^2}\\bigr) \\approx 0.66017$ is the twin prime constant."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 144,
+      "trecho": "\\prod_{p>2} R(p,d) &= \\prod_{\\substack{p>2\\\\p\\nmid d}} \\frac{p(p-2)}{(p-1)^2} \\cdot \\prod_{\\substack{p>2\\\\p\\mid d}} \\frac{p}{p-1} \\\\"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 145,
+      "trecho": "&= \\Bigl[\\prod_{p>2} \\frac{p(p-2)}{(p-1)^2}\\Bigr] \\cdot \\prod_{\\substack{p\\mid d\\\\p>2}} \\frac{p/(p-1)}{p(p-2)/(p-1)^2} \\\\"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 146,
+      "trecho": "&= C_2 \\cdot \\prod_{\\substack{p\\mid d\\\\p>2}} \\frac{p-1}{p-2}"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 167,
+      "trecho": "HL formula & $2C_2 \\prod(p-1)/(p-2)$ & reference \\\\"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 178,
+      "trecho": "\\boxed{S_k(\\mathcal{D}) = \\prod_p \\frac{p^{k-1} \\cdot (p - \\nu(p,\\mathcal{D}))}{(p-1)^k}}"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 323,
+      "trecho": "\\textbf{Exact decorrelation (Lemma).} For distinct primes $p_1 \\neq p_2$ both coprime to $P_k\\#$ with $p_1, p_2 < P_k\\#$:"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 325,
+      "trecho": "\\mathbb{E}[X_{p_1} \\overline{X_{p_2}}] = \\prod_{i=1}^{k} \\mathbb{E}[\\omega_i^{j_i(a_i(p_1) - a_i(p_2))}] = 0,"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 327,
+      "trecho": "because $p_1 \\not\\equiv p_2 \\pmod{p_i}$ for at least one prime $p_i \\mid P_k\\#$ (since $p_1, p_2 < P_k\\#$ and $p_1 \\neq p_2$ by CRT injectivity), yielding $a_i(p_1) \\neq a_i(p_2)$ and thus $\\mathbb{E}[\\omega_i^{j_i \\cdot c}] = 0$ for $c \\neq 0$. This is verified computationally: for $k \\ge 6$, \\emph{zero} correlated pairs exist among $2 \\times 10^6$ tested."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 329,
+      "trecho": "\\textbf{Fourth moment (Lemma).} For $N < \\sqrt{P_k\\#}$, every product $p_1 p_2$ of primes $\\le N$ satisfies $p_1 p_2 < P_k\\#$. The condition $\\mathbb{E}[X_{p_1} X_{p_2} \\overline{X_{p_3} X_{p_4}}] \\neq 0$ requires $a_i(p_1) + a_i(p_2) \\equiv a_i(p_3) + a_i(p_4) \\pmod{p_i - 1}$ for all $i$, which by CRT lifts to $p_1 p_2 \\equiv p_3 p_4 \\pmod{P_k\\#}$. Since both sides are $< P_k\\#$, this forces $p_1 p_2 = p_3 p_4$ as \\emph{integers}, and by unique factorization $\\{p_1, p_2\\} = \\{p_3, p_4\\}$ as multisets. Hence in the subcritical regime, the off-diagonal contribution is \\emph{exactly zero}, and"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 108,
+      "trecho": "| C-106 | Assinatura CM de Hecke/Eisenstein para y²=x³+7 (secp256k1, d=−3, Z[ω]): p≡2 mod 3 ⟹ a_p=0; p≡1 mod 3 (split) ⟹ 4p−a_p²=3b², com a_p=−2Re(π̄·χ₆(4D)) e primário π≡2 mod 3. Má redução: {2,3,7} | ✅ | Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)* | 16/jul |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 124,
+      "trecho": "| C-075 | Fórmula fechada c₅(P_p) via Frobenius de curvas de Legendre: c₅=p(p-1)/40·c₃(Γ), T₅=Σχ(x)·aₓ² | ✅ | `c5_final_verify.js`, **147/147 primos** (p≤1997), concordância inteira exata | 24/mai |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 125,
+      "trecho": "| C-076 | Algoritmo O(p^1.88) polinomial (condicional) para ω(P_p): BacktrackGreedy com budget B=⌈log₂p⌉ | ✅ | 95 primos (p≤1201), verificado exato vs BK para 49 primos (p≤569) | 24/mai |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 127,
+      "trecho": "| C-078 | 7 padrões universais na transição Paley→K_m: P1(1 swap quebra ω)..P7(ω₀∝ln(p)) | ✅ | `pattern_search.js`, 5 primos (P₁₃..P₄₁) | 22/mai |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 130,
+      "trecho": "| C-081 | Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201) | ✅ | `complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c` | 24/mai |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 211,
+      "trecho": "| C-100 | Limite espectral da coprimalidade: λ₁(A_N)/N → C_spec ≈ **0.67846226** (produto de Euler); autovetor principal **multiplicativo** sobre radicais, pesos w_p = raiz⁺ de w²+(p−1)w−(p−1)=0 | ✅ | `20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1) | 16/jul |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 212,
+      "trecho": "| C-101 | Estruturação Espectral: λ_S/N → P_S = ∏_p(1−(1−u_p)/p), sinal (−1)^\\|S\\|. Identidades por-primo f_p+g_p=1−1/p, f_p·g_p=−(p−1)/p² ⟹ traço→0 e energia→∏(1−1/p²)=**6/π²** (exatas) | ✅ | `22_coprime_spectral_structuring.py`; energia=6/π² confirmada (8 casas). R3 numérico; R4 aguarda truncagem | 16/jul |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 244,
+      "trecho": "| 2 | **Paper Paley-Clique-Ramsey (c₂→c₅ + isomorfismo + algoritmo O(p^1.88))** | **F-09** | **~3–4 sessões** | **Não** |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/ponte_mat_cs/17_fatos.md",
+      "linha": 78,
+      "trecho": "| F10 | \\|M(x)\\|/√x limitado (0.23)                | 2×10⁶    |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/ponte_mat_cs/17_fatos.md",
+      "linha": 90,
+      "trecho": "RH ⟺ ∏_{p≤P} p/(p-1) > e^γ × ln(θ(P))  para todo primo P"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/ponte_mat_cs/17_fatos.md",
+      "linha": 324,
+      "trecho": "5. **Li Criterion:** Computar λ_n = Σ [1 - (1-1/ρ)^n] para n = 1..100"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/ponte_mat_cs/17_fatos.md",
+      "linha": 354,
+      "trecho": "| **Li Criterion: λ_n > 0 para n=1..100** | 200 zeros Odlyzko, todos positivos      | Truncado (200 zeros) |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 42,
+      "trecho": "\\phi_p \\in {0,1,\\dots,p-1}."
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 53,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Elliott",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 19,
+      "trecho": "| 4 | **Elliott-Halberstam restrita**: primoriais excedem BV por 10¹¹× | R3 experimental |"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 62,
+      "trecho": "| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 91,
+      "trecho": "2. **Regime Transicional (Morno - $\\beta \\approx 1.4$):** O binômio primorial acorda. A roda primorial começa a esmagar compostos de forma super-linear devido às forças de inclusão/exclusão da função de Möbius."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 114,
+      "trecho": "$$\\text{Inteiros} = \\text{Combinações de Primos} \\qquad (n = p_1^{a_1} \\cdots p_k^{a_k})$$"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 218,
+      "trecho": "O Crivo Primorial, via Inclusão-Exclusão (Möbius) e CRT, limita a flutuação local a:"
+    },
+    {
+      "termo": "μ(n)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 326,
+      "trecho": "(roda CRT)                 (Pauli/μ(n))               (Inequação RH ✅)"
+    },
+    {
+      "termo": "Elliott",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 1,
+      "trecho": "# Uniformidade Tensorial → Elliott-Halberstam Restrita"
+    },
+    {
+      "termo": "Elliott",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 8,
+      "trecho": "### Elliott-Halberstam (EH)"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 12,
+      "trecho": "### Bombieri-Vinogradov (BV)"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 26,
+      "trecho": "$$P_1\\# = 2, \\quad P_2\\# = 6, \\quad P_3\\# = 30, \\quad \\ldots, \\quad P_k\\# \\sim e^{p_k}$$"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 73,
+      "trecho": "## 3. Conexão com Zhang-Maynard-Tao"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 75,
+      "trecho": "A maquinaria de Zhang (2013) e Maynard-Tao (2013) para gaps entre primos usa uma versão de BV com \"nível de distribuição\" $\\theta > 1/2$. Especificamente, precisam de:"
+    },
+    {
+      "termo": "Vinogradov",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 109,
+      "trecho": "Este é um resultado de tipo Bombieri-Vinogradov para módulos primoriais com nível de distribuição $1-\\varepsilon$ (em vez de $1/2 - \\varepsilon$)."
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 119,
+      "trecho": "2. **Ingrediente para gaps:** Se a maquinaria de Maynard-Tao puder ser adaptada para usar apenas módulos primoriais (em vez de todos os smooth), o nosso resultado daria gaps limitados com constantes melhores."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 43,
+      "trecho": "M(x,z)=x\\prod_{p\\le z}\\left(1-\\frac1p\\right)."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 49,
+      "trecho": "\\frac{M(x,\\sqrt x)}{x/\\ln x}\\to 2e^{-\\gamma},"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 57,
+      "trecho": "\\frac{S(x,\\sqrt x)}{M(x,\\sqrt x)}\\to\\frac{e^\\gamma}{2}."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 71,
+      "trecho": "- reportar `pi(x)/(x/ln x)`, `S/(x/ln x)`, `M/(x/ln x)` e `S/M`;"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 92,
+      "trecho": "marginal `M/(x/ln x)`;"
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 117,
+      "trecho": "### 4. Banks--Ford--Tao (2023)"
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 119,
+      "trecho": "**Referencia:** William Banks; Kevin Ford; Terence Tao. *Large Prime Gaps and"
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 221,
+      "trecho": "| Banks--Ford--Tao | classes aleatorias do crivo e intervalos vazios | analogo de alta dimensao | analogo | nao | parcial estrutural |"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md",
+      "linha": 13,
+      "trecho": "no pipeline; `restante(p) = prod_{q<=p}(1 - 1/q) = 1 - total_inf(p)`)."
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md",
+      "linha": 186,
+      "trecho": "- **Janela pre-assintotica (p < 1e5):** o R^2 baixo do erro de contagem ali e"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 29,
+      "trecho": "O(p) = restante(p)*ln(p) - e^-gamma,    restante(p) = prod_{q<=p}(1 - 1/q)"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 166,
+      "trecho": "`sum_{q<=p} 1/q` e uma transformada integral de `(pi(t) - li(t))/t^2`. Logo"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/research/evidencias/brain/C-020/evidencia.md",
+      "linha": 80,
+      "trecho": "`25.569.445` passam do teto `N_p ≤ p + 1 + 2√p ≈ 10.006.317` para `p ≤ 10⁷`; e o zero em"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/research/evidencias/brain/C-020/evidencia.md",
+      "linha": 83,
+      "trecho": "com `N_p = p + 1` e `p ≡ −1 (mod 623.645)`, e os dois candidatos até 10⁷ são compostos"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/research/evidencias/brain/C-020/evidencia.md",
+      "linha": 103,
+      "trecho": "- Na fórmula da Fase 2: a \"Formulação Precisa\" dá `frac(q | N_p) ≈ 1/(q−1)` para ressonante,"
+    },
+    {
+      "termo": "p-1",
+      "arquivo": "research/tarefas/T-225/bundle/arquivos/research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 20,
+      "trecho": "A **oscilação `O(p) = restante(p).ln(p) - e^{-gamma}`**, com `restante(p) = prod_{q<=p}(1 - 1/q) = 1 - total_inf(p)` — existe alguma estatística de `O(p)` com poder discriminante **por construção** contra nulas de mesma densidade (Cramér e paridade), isto é, que separe primos de sequências pseudo-primas?"
+    }
+  ],
+  "total_hits": 69,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}

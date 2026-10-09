@@ -1,0 +1,3262 @@
+{
+  "consultas": [
+    {
+      "original": "Poisson",
+      "efetiva": "poisson",
+      "code_points": [
+        "U+0050",
+        "U+006F",
+        "U+0069",
+        "U+0073",
+        "U+0073",
+        "U+006F",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "maior fator primo",
+      "efetiva": "maior fator primo",
+      "code_points": [
+        "U+006D",
+        "U+0061",
+        "U+0069",
+        "U+006F",
+        "U+0072",
+        "U+0020",
+        "U+0066",
+        "U+0061",
+        "U+0074",
+        "U+006F",
+        "U+0072",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+0069",
+        "U+006D",
+        "U+006F"
+      ]
+    },
+    {
+      "original": "largest prime factor",
+      "efetiva": "largest prime factor",
+      "code_points": [
+        "U+006C",
+        "U+0061",
+        "U+0072",
+        "U+0067",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+0069",
+        "U+006D",
+        "U+0065",
+        "U+0020",
+        "U+0066",
+        "U+0061",
+        "U+0063",
+        "U+0074",
+        "U+006F",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "Erdős",
+      "efetiva": "erdos",
+      "code_points": [
+        "U+0045",
+        "U+0072",
+        "U+0064",
+        "U+0151",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "Erdos",
+      "efetiva": "erdos",
+      "code_points": [
+        "U+0045",
+        "U+0072",
+        "U+0064",
+        "U+006F",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "Cramér",
+      "efetiva": "cramer",
+      "code_points": [
+        "U+0043",
+        "U+0072",
+        "U+0061",
+        "U+006D",
+        "U+00E9",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "Cramer",
+      "efetiva": "cramer",
+      "code_points": [
+        "U+0043",
+        "U+0072",
+        "U+0061",
+        "U+006D",
+        "U+0065",
+        "U+0072"
+      ]
+    },
+    {
+      "original": "Mertens",
+      "efetiva": "mertens",
+      "code_points": [
+        "U+004D",
+        "U+0065",
+        "U+0072",
+        "U+0074",
+        "U+0065",
+        "U+006E",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "Liouville",
+      "efetiva": "liouville",
+      "code_points": [
+        "U+004C",
+        "U+0069",
+        "U+006F",
+        "U+0075",
+        "U+0076",
+        "U+0069",
+        "U+006C",
+        "U+006C",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "λ(n)",
+      "efetiva": "λ n",
+      "code_points": [
+        "U+03BB",
+        "U+0028",
+        "U+006E",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "μ(n)",
+      "efetiva": "μ n",
+      "code_points": [
+        "U+03BC",
+        "U+0028",
+        "U+006E",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "Möbius",
+      "efetiva": "mobius",
+      "code_points": [
+        "U+004D",
+        "U+00F6",
+        "U+0062",
+        "U+0069",
+        "U+0075",
+        "U+0073"
+      ]
+    },
+    {
+      "original": "M(x)",
+      "efetiva": "m x",
+      "code_points": [
+        "U+004D",
+        "U+0028",
+        "U+0078",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "Ford",
+      "efetiva": "ford",
+      "code_points": [
+        "U+0046",
+        "U+006F",
+        "U+0072",
+        "U+0064"
+      ]
+    },
+    {
+      "original": "Maynard",
+      "efetiva": "maynard",
+      "code_points": [
+        "U+004D",
+        "U+0061",
+        "U+0079",
+        "U+006E",
+        "U+0061",
+        "U+0072",
+        "U+0064"
+      ]
+    },
+    {
+      "original": "gap máximo",
+      "efetiva": "gap maximo",
+      "code_points": [
+        "U+0067",
+        "U+0061",
+        "U+0070",
+        "U+0020",
+        "U+006D",
+        "U+00E1",
+        "U+0078",
+        "U+0069",
+        "U+006D",
+        "U+006F"
+      ]
+    },
+    {
+      "original": "maior gap",
+      "efetiva": "maior gap",
+      "code_points": [
+        "U+006D",
+        "U+0061",
+        "U+0069",
+        "U+006F",
+        "U+0072",
+        "U+0020",
+        "U+0067",
+        "U+0061",
+        "U+0070"
+      ]
+    },
+    {
+      "original": "log p",
+      "efetiva": "log p",
+      "code_points": [
+        "U+006C",
+        "U+006F",
+        "U+0067",
+        "U+0020",
+        "U+0070"
+      ]
+    }
+  ],
+  "raizes": [
+    "research/linhagens/psq",
+    "research/evidencias/brain",
+    "research/labs/mertens-oscilacao-segunda-ordem",
+    "research/labs/informacao-crivo-gaps",
+    "fontes-legadas/brain/pesquisas/teoria_rh",
+    "fontes-legadas/labs/mertens_oscilacao_segunda_ordem",
+    "fontes-legadas/labs/informacao_crivo_gaps",
+    "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+    "artigos/05_riemann_geometric_constraint/en/main.tex",
+    "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "artigos/10_rh_primorial_obstructions/README.md",
+    "artigos/10_rh_primorial_obstructions/literatura_17.md",
+    "fontes-t225/git/brain-README.md",
+    "fontes-legadas/brain/REGISTRY.md",
+    "fontes-legadas/brain/.research/RETRACTIONS.md"
+  ],
+  "arquivos_varridos": 405,
+  "controles": [
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "passou": true
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "log p",
+      "arquivo": "artigos/10_rh_primorial_obstructions/README.md",
+      "linha": 91,
+      "trecho": "\\qquad \\Delta(x)=\\psi(x)-x,\\quad \\delta_q(x)=\\!\\!\\sum_{p\\mid q,\\ p^m\\le x}\\!\\!\\log p=O_q(\\log x).$$"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "artigos/10_rh_primorial_obstructions/README.md",
+      "linha": 146,
+      "trecho": "A lei $\\sim c/\\sqrt{\\ln N}$ é largamente **determinística** (contabilidade de Mertens + $\\theta(x)-x$); o"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 72,
+      "trecho": "é violada infinitas vezes, condicional a Cramér, via oscilação de Littlewood), Prop. 5 ($u_n<u_{n+1}$"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 72,
+      "trecho": "é violada infinitas vezes, condicional a Cramér, via oscilação de Littlewood), Prop. 5 ($u_n<u_{n+1}$"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 80,
+      "trecho": "A hipótese levantada na validação (1 do lado $\\theta$ + 1 do lado Mertens) **confere**. Decompondo"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 81,
+      "trecho": "$\\text{margem}=A+B$ com $A=\\prod\\frac{p}{p-1}-e^\\gamma\\ln x$ (Mertens) e $B=e^\\gamma(\\ln x-\\ln\\theta(x))$ ($\\theta$):"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 96,
+      "trecho": "(Mertens + $\\psi-\\theta\\approx\\sqrt x$): **não reivindicar**."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 12,
+      "trecho": "Este trabalho propõe a unificação destas perspetivas, embasando a geometria do Crivo Primorial na termodinâmica do Gás Quântico de Riemann (Primon Gas) formalizada por Julia (1990) e Spector (1990). Propomos que o limite $P\\\\#$ atua como o Princípio de Exclusão de Pauli, criando um espaço estritamente livre de quadrados, onde a função de Möbius $\\\\mu(n)$ atua como o operador de paridade fermiônica $(-1)^F$."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 25,
+      "trecho": "Na mecânica quântica, o Princípio de Exclusão de Pauli dita que dois férmions não podem ocupar o mesmo estado quântico simultaneamente. Na Teoria dos Números, a analogia direta de um estado fermiônico puro é um inteiro *square-free* (onde a função de Möbius $\\mu(n) \\neq 0$, garantindo a ausência de fatores primos degenerados)."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 58,
+      "trecho": "Isto valida mecanicamente o Teorema de Gallagher (1976), modelando o processo em que a rigidez do GUE relaxa assintoticamente para uma distribuição de Poisson pura no limite macroscópico."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 126,
+      "trecho": "Para validar a impossibilidade de cancelamento conspiratório de zeros (Gap G3), medimos a Number Variance $\\Sigma^2(L)$ dos primos em 5 escalas ($10^6$ a $10^{10}$), comparando com as previsões GUE e Poisson."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 128,
+      "trecho": "A Number Variance mede a flutuação da contagem de primos em intervalos normalizados de comprimento $L$ (em unidades do gap médio $\\ln x$). Para GUE: $\\Sigma^2(L) \\sim (1/\\pi^2)(\\ln(2\\pi L) + \\gamma + 1)$. Para Poisson: $\\Sigma^2(L) = L$."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 130,
+      "trecho": "| Escala $L$ | $\\Sigma^2$ medido | GUE | Poisson | $\\Sigma^2/\\text{GUE}$ | $\\Sigma^2/L$ |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 214,
+      "trecho": "O Teorema 6.1 estabelece portanto uma **nova equivalência**: RH é equivalente à hipótese de que a variância BDH vale individualmente para módulos primoriais. Esta equivalência é mais natural que as clássicas ($M(x) = O(\\sqrt{x})$) porque:"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 223,
+      "trecho": "1. Spector, D. (1990). Supersymmetry and the Möbius Inversion Function. *Communications in Mathematical Physics*, 127(2), 239-252."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 48,
+      "trecho": "heuristics (Hardy--Littlewood~\\cite{HL1923}, Cram\\'er~\\cite{Cramer1936}). These"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 48,
+      "trecho": "heuristics (Hardy--Littlewood~\\cite{HL1923}, Cram\\'er~\\cite{Cramer1936}). These"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 61,
+      "trecho": "\\item \\textbf{Sub-Poisson variance} $\\text{var}/\\text{mean} \\approx 0.6$ derived from $S_2$, corroborated by 7 independent statistical tests"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 220,
+      "trecho": "The variance of $\\pi(x,x+W)$ satisfies $\\text{var}/\\text{mean} \\approx c(W,x)$, where the coefficient $c$ is constructed incrementally by successive prime sieving stages, adhering to Mertens' law: $c(Q) \\approx -0.298 + 0.338 \\cdot \\ln\\ln Q$ with $R^2 = 0.934$."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 227,
+      "trecho": "\\caption{Sub-Poissonian variance ratio $\\text{var}/\\text{mean}$ measured across different window sizes $L$. The distribution of primes is demonstrably more uniform than a Poisson process ($\\text{var}/\\text{mean} = 1.0$) due to the regularizing effect of the divisibility hyperplanes.}"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 321,
+      "trecho": "The character sum $S(\\chi) = \\sum_p \\log(p) \\cdot \\chi(p) = \\sum_p \\log(p) \\cdot \\prod_{i=1}^k \\chi_{p_i}(p \\bmod p_i)$ is a sum of $M = \\pi(N) - k$ terms $X_p(\\chi) = \\log(p) \\cdot \\prod_i \\omega_i^{j_i a_i(p)}$. For a \\emph{uniformly random} non-trivial character $\\chi = (j_1, \\ldots, j_k)$ on the product group $G = \\prod (\\mathbb{Z}/p_i\\mathbb{Z})^*$, the indices $j_i$ are independent. We establish two key structural properties:"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 339,
+      "trecho": "Since $|S(\\chi)|^2$ follows an exponential distribution, the maximum of $M = \\phi(P_k\\#) - 1$ approximately independent exponential variables satisfies $\\max / \\text{avg} \\sim \\log M$~\\cite{BGKK2018}. As $\\log \\phi(P_k\\#) = \\sum_{i=1}^k \\log(p_i - 1) \\sim k \\log k$ by Mertens' theorem, we obtain"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 339,
+      "trecho": "Since $|S(\\chi)|^2$ follows an exponential distribution, the maximum of $M = \\phi(P_k\\#) - 1$ approximately independent exponential variables satisfies $\\max / \\text{avg} \\sim \\log M$~\\cite{BGKK2018}. As $\\log \\phi(P_k\\#) = \\sum_{i=1}^k \\log(p_i - 1) \\sim k \\log k$ by Mertens' theorem, we obtain"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 410,
+      "trecho": "\\item \\textbf{Fully rigorous tensorial uniformity bound.} Our proof chain (Vaughan $\\to$ $\\rho < 0$ $\\to$ CRT decorrelation $\\to$ fourth moment $\\to$ EVT) establishes $C_k \\sim k \\log k$ with a gap of less than $8\\%$ in the fourth moment ratio ($1.90$ vs.\\ the Gaussian value of~$2$). The CRT decorrelation lemma is exact for $k \\ge 6$ (zero correlated pairs in $2 \\times 10^6$ tests), and the fourth moment off-diagonal terms vanish by CRT injectivity. The remaining gap is the precise control of the $o(1)$ correction in $\\mathbb{E}[|S|^4] = 2(\\mathbb{E}[|S|^2])^2 + o(1)$ arising from prime-power contributions and the transition from the weighted sum $\\sum \\Lambda(n)\\chi(n)$ to the prime sum $\\sum \\log(p) \\chi(p)$. Making this step fully quantitative in the style of Lamzouri~\\cite{Lamzouri2023} would yield an unconditional proof."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 478,
+      "trecho": "\\bibitem{Cramer1936}"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 478,
+      "trecho": "\\bibitem{Cramer1936}"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "linha": 5,
+      "trecho": "R-02 | mai/2026 | \"δ→0 ⟹ Cramér\" | δ→0 é trivial (convergência floor)"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "linha": 5,
+      "trecho": "R-02 | mai/2026 | \"δ→0 ⟹ Cramér\" | δ→0 é trivial (convergência floor)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "linha": 10,
+      "trecho": "R-07 | mai/2026 | \"Gaps seguem GUE\" | Σ²(L) linear, não log → Poisson × S₂ | C-051"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 30,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 130,
+      "trecho": "| C-081 | Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201) | ✅ | `complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c` | 24/mai |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 151,
+      "trecho": "| C-031 | Sub-Poisson a X fixo (>10M) para todo H até 500K | ✅ | `moeda.exe`, 3 faixas | 15/mai |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 175,
+      "trecho": "| C-050 | Bacias compostas seguem Poisson × S₂ | ✅ | Artigo 799 linhas | mai |"
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 211,
+      "trecho": "| C-100 | Limite espectral da coprimalidade: λ₁(A_N)/N → C_spec ≈ **0.67846226** (produto de Euler); autovetor principal **multiplicativo** sobre radicais, pesos w_p = raiz⁺ de w²+(p−1)w−(p−1)=0 | ✅ | `20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1) | 16/jul |"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 211,
+      "trecho": "| C-100 | Limite espectral da coprimalidade: λ₁(A_N)/N → C_spec ≈ **0.67846226** (produto de Euler); autovetor principal **multiplicativo** sobre radicais, pesos w_p = raiz⁺ de w²+(p−1)w−(p−1)=0 | ✅ | `20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1) | 16/jul |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 222,
+      "trecho": "| R-02 | \"Conjectura: δ→0 ⟹ Cramér\" | mai | δ→0 é trivial (convergência floor) | — |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 222,
+      "trecho": "| R-02 | \"Conjectura: δ→0 ⟹ Cramér\" | mai | δ→0 é trivial (convergência floor) | — |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 227,
+      "trecho": "| R-07 | \"Gaps seguem GUE\" | mai | Σ²(L) linear, não log → Poisson × S₂ | C-051 |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 59,
+      "trecho": "- Segundo momento de Cramér-Ingham elimina fases"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 59,
+      "trecho": "- Segundo momento de Cramér-Ingham elimina fases"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 81,
+      "trecho": "- Character sums S(χ, Λ) = Σ Λ(n)·χ(n)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 279,
+      "trecho": "| Métrica | Empírico | GUE | Poisson | Vencedor |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 286,
+      "trecho": "- P(s) segue GUE com χ²=0.034 (vs Poisson 5.74)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 289,
+      "trecho": "- ⟨r⟩ = 0.611 (GUE 0.531, Poisson 0.386): mais perto de GUE"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 310,
+      "trecho": "var/var_GUE = 1.03-1.04 em escala de Cramér (W = ln²x)."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 310,
+      "trecho": "var/var_GUE = 1.03-1.04 em escala de Cramér (W = ln²x)."
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 553,
+      "trecho": "Σ_{γ>0} h(γ) = h(i/2) + (1/2π)∫₀^∞ h(r)·Φ(r)dr - Σ Λ(n)/√n·ĝ(ln n)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 26,
+      "trecho": "| 2 | \"Escudo de Taylor prova Nicolas\" | Erro de Mertens domina — mecanismo segue aberto |"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 91,
+      "trecho": "2. **Regime Transicional (Morno - $\\beta \\approx 1.4$):** O binômio primorial acorda. A roda primorial começa a esmagar compostos de forma super-linear devido às forças de inclusão/exclusão da função de Möbius."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 94,
+      "trecho": "5. **Transição de Fase de Hagedorn (Pólo Crítico - $\\beta \\to 1$):** A fronteira onde a temperatura computacional atinge o zénite ($T_{\\text{EQ}} \\to \\infty$). É aqui que a rigidez harmónica de Riemann (repulsão GUE) colapsa para a aleatoriedade de Poisson, validando o limite macroscópico do modelo térmico."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 218,
+      "trecho": "O Crivo Primorial, via Inclusão-Exclusão (Möbius) e CRT, limita a flutuação local a:"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 259,
+      "trecho": "**Zero gaps** com $s < 0.1$ em 663.578 gaps testados. GUE prevê $p(0) = 0$; Poisson prevê $p(0) = 1$."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 263,
+      "trecho": "$R_2(r)$ real: **GUE 30 × 0 Poisson** em 30 bins testados. A repulsão de níveis é inequívoca."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 267,
+      "trecho": "| $L$ | $\\Sigma^2_{\\text{Real}}$ | $\\Sigma^2_{\\text{Poisson}}$ | Real/Poisson |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 273,
+      "trecho": "Primos são **56% mais regulares** que aleatórios. NÃO são GUE puro (são órbitas, não níveis), mas dramaticamente sub-Poisson — consistente com a previsão de Bogomolny-Keating para órbitas periódicas."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 277,
+      "trecho": "Através de uma amostragem crivada segmentada usando a estrutura algébrica do SpokeBit V8, alcançamos o domínio assintótico de $10^{13}$ para provar o relaxamento termodinâmico do Gás Primónico de GUE (repulsão estrita) para Poisson (ordem estatística macroscópica):"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 299,
+      "trecho": "| 5 | Number Variance sub-Poisson | Real/Pois ≈ 0.44 | ✅ |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 304,
+      "trecho": "| 10 | Pair Correlation $R_2(r)$ | GUE 30 — Poisson 0 | ✅ |"
+    },
+    {
+      "termo": "μ(n)",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 326,
+      "trecho": "(roda CRT)                 (Pauli/μ(n))               (Inequação RH ✅)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 383,
+      "trecho": "| **GUE 30×0 Poisson** na pair correlation | ✅ 663.578 gaps |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 197,
+      "trecho": "\"Escudo de Taylor\" não fecha a prova. O erro de Mertens domina o déficit"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 347,
+      "trecho": "| \"O Escudo de Taylor prova Nicolas\" | Errata: erro de Mertens domina | \"Nicolas foi verificado; mecanismo teórico segue aberto\" |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/conexao_zeta2_elevacao.md",
+      "linha": 53,
+      "trecho": "| $p_{\\max}$ | $\\prod(1-1/p)$ (Mertens, s=1) | $\\prod(1-1/p^2)$ (Euler, s=2) | Ratio s2/s1 |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/conexao_zeta2_elevacao.md",
+      "linha": 90,
+      "trecho": "O ratio cresce como ~$\\sqrt{X} \\cdot 2\\ln X$ — muito mais rápido que $\\sqrt{X}/2$ porque o espaço square-free ($\\zeta(2)$) permanece constante enquanto a rarefacção dos primos (Mertens $s=1$) acentua a eficiência."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/elevacao_fraccional_selberg.md",
+      "linha": 85,
+      "trecho": "| GUE | Sub-Poisson ($\\Sigma^2 \\sim 0.44L$) | Montgomery pair corr. |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 153,
+      "trecho": "O bound de Maassen-Uffink dá: $H(\\text{comp}) + H(\\text{Fourier}) \\geq \\log P_k\\#$."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 157,
+      "trecho": "$$H(\\text{Fourier}) \\geq \\log P_k\\# - \\log \\phi(P_k\\#) = \\log \\frac{P_k\\#}{\\phi(P_k\\#)} = \\sum_i \\log \\frac{p_i}{p_i-1}$$"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 175,
+      "trecho": "$$\\Delta H_{\\text{total}} = \\sum_i \\Delta H_i \\leq \\sum_i \\log \\frac{p_i}{p_i-1} \\leq \\sum_i \\frac{1}{p_i-1}$$"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 177,
+      "trecho": "A soma $\\sum_{i=1}^k 1/(p_i-1)$ é $O(\\log k)$ pelo teorema de Mertens. Logo o desvio entrópico é $O(\\log k)$, que traduzido em rácio Max/Média dá $C_k = O(k)$."
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_C_k_serie.md",
+      "linha": 67,
+      "trecho": "2. **Orbital:** -Σ Λ(n)/√n · ĝ(ln n) (soma sobre prime powers)"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_C_k_serie.md",
+      "linha": 88,
+      "trecho": "Σ_{γ>0} h(γ) = h(i/2) + (1/2π)∫₀^∞ h(r)·Φ(r)dr - Σ Λ(n)/√n · ĝ(ln n)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md",
+      "linha": 48,
+      "trecho": "- Se $\\Lambda < 0$ fosse possível, a cascata SNR explodiria ainda mais rapidamente (o ruído seria menor do que $\\sqrt{X}$). Isto é geometricamente proibido pelas propriedades do Gás de Primões (o erro Poisson/GUE que dita a \"variância natural\" da eliminação dos múltiplos)."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 184,
+      "trecho": "## 6. Möbius como Operador de Paridade"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 188,
+      "trecho": "A função de Möbius $\\mu(n)$ para inteiros coprimos com $P_k\\#$ (i.e., $n$ no subespaço pós-crivo) é:"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 102,
+      "trecho": "Os cancelamentos de fase entre zeros ($e^{i\\gamma \\ln X}$) causam oscilações na amplificação total para $X$ finito. Para eliminar esta dependência, usamos o segundo momento de Cramér-Ingham."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 102,
+      "trecho": "Os cancelamentos de fase entre zeros ($e^{i\\gamma \\ln X}$) causam oscilações na amplificação total para $X$ finito. Para eliminar esta dependência, usamos o segundo momento de Cramér-Ingham."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 104,
+      "trecho": "**Teorema 3 (Cramér, 1922; Ingham, 1932).** Incondicionalmente:"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 104,
+      "trecho": "**Teorema 3 (Cramér, 1922; Ingham, 1932).** Incondicionalmente:"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 146,
+      "trecho": "**Via B (Analítica):** Provar directamente que o segundo momento de Cramér-Ingham implica $\\theta = 1/2$ usando a positividade da contribuição de cada zero. Isto reduziria RH a uma propriedade de positividade da forma quadrática $\\sum 1/|\\rho|^2$."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 146,
+      "trecho": "**Via B (Analítica):** Provar directamente que o segundo momento de Cramér-Ingham implica $\\theta = 1/2$ usando a positividade da contribuição de cada zero. Isto reduziria RH a uma propriedade de positividade da forma quadrática $\\sum 1/|\\rho|^2$."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 158,
+      "trecho": "| Segundo momento $\\int |\\psi - x|^2$ | Cramér | 1922 |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 158,
+      "trecho": "| Segundo momento $\\int |\\psi - x|^2$ | Cramér | 1922 |"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 84,
+      "trecho": "### 6.2. O Operador de Projeção: Inversão de Möbius da Prime Zeta"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 90,
+      "trecho": "Invertendo por Möbius:"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 94,
+      "trecho": "**Os primos são literalmente extraídos de $\\zeta$ por uma projeção de Möbius.** A função $\\mu$ descasca as camadas dimensionais: remove semi-primos ($\\Omega=2$), trimoléculas ($\\Omega=3$), etc., isolando os átomos puros."
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 102,
+      "trecho": "### 6.3. A Escada Termodinâmica: Erdős-Kac e as Escalas Naturais"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 102,
+      "trecho": "### 6.3. A Escada Termodinâmica: Erdős-Kac e as Escalas Naturais"
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 104,
+      "trecho": "O Teorema de Erdős-Kac diz que para \"quase todos\" os inteiros $n$, o número de fatores $\\Omega(n)$ satisfaz:"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 104,
+      "trecho": "O Teorema de Erdős-Kac diz que para \"quase todos\" os inteiros $n$, o número de fatores $\\Omega(n)$ satisfaz:"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md",
+      "linha": 136,
+      "trecho": "Ferramenta: [hilbert_primes.html](em_validacao_3/hilbert_primes.html) — 6 modos de coloração (Tipo/Ω/mod6/mod30/Gap/Möbius)."
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 73,
+      "trecho": "## 3. Conexão com Zhang-Maynard-Tao"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 75,
+      "trecho": "A maquinaria de Zhang (2013) e Maynard-Tao (2013) para gaps entre primos usa uma versão de BV com \"nível de distribuição\" $\\theta > 1/2$. Especificamente, precisam de:"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 119,
+      "trecho": "2. **Ingrediente para gaps:** Se a maquinaria de Maynard-Tao puder ser adaptada para usar apenas módulos primoriais (em vez de todos os smooth), o nosso resultado daria gaps limitados com constantes melhores."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 36,
+      "trecho": "(Cramer crivado de Kim/Mertens) e"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 36,
+      "trecho": "(Cramer crivado de Kim/Mertens) e"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 36,
+      "trecho": "(Cramer crivado de Kim/Mertens) e"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 48,
+      "trecho": "**Predicao:** `h_B` corrige o excesso de densidade do produto de Mertens quando"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 50,
+      "trecho": "O mediano da pmf deve fornecer um palpite numerico melhor que o Poisson apenas"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 57,
+      "trecho": "1. `h_B` reduzir log-loss contra Poisson e `h_K` nas tres janelas reais;"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 58,
+      "trecho": "2. a mediana reduzir MAE contra a mediana Poisson em pelo menos duas janelas;"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 69,
+      "trecho": "- `h_B` perde em log-loss para `h_K` ou Poisson em duas das tres janelas;"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 92,
+      "trecho": "Baselines: Poisson em candidatos impares, primeiro sobrevivente, `h_K` e `h_B`."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 43,
+      "trecho": "M(x,z)=x\\prod_{p\\le z}\\left(1-\\frac1p\\right)."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 46,
+      "trecho": "Mertens e o PNT predizem, respectivamente,"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 49,
+      "trecho": "\\frac{M(x,\\sqrt x)}{x/\\ln x}\\to 2e^{-\\gamma},"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 57,
+      "trecho": "\\frac{S(x,\\sqrt x)}{M(x,\\sqrt x)}\\to\\frac{e^\\gamma}{2}."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 71,
+      "trecho": "- reportar `pi(x)/(x/ln x)`, `S/(x/ln x)`, `M/(x/ln x)` e `S/M`;"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 92,
+      "trecho": "marginal `M/(x/ln x)`;"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md",
+      "linha": 112,
+      "trecho": "2. **escala de crivo:** Mertens produz ordem `1/ln x`, mas constante errada na"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 30,
+      "trecho": "Cramer com crivagem inicial por modulo `Q`, inclusive primoriais, e uma"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 30,
+      "trecho": "Cramer com crivagem inicial por modulo `Q`, inclusive primoriais, e uma"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 85,
+      "trecho": "**Conclusao relevante:** o modelo de Cramer modificado incorpora as restricoes"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 85,
+      "trecho": "**Conclusao relevante:** o modelo de Cramer modificado incorpora as restricoes"
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 117,
+      "trecho": "### 4. Banks--Ford--Tao (2023)"
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 119,
+      "trecho": "**Referencia:** William Banks; Kevin Ford; Terence Tao. *Large Prime Gaps and"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 132,
+      "trecho": "tem comportamento de gaps diferente do modelo iid de Cramer e reproduz"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 132,
+      "trecho": "tem comportamento de gaps diferente do modelo iid de Cramer e reproduz"
+    },
+    {
+      "termo": "gap máximo",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 135,
+      "trecho": "**Diferenca para o ICG:** o alvo e o gap maximo e a cobertura extremal, nao a"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 151,
+      "trecho": "**Conclusao relevante:** a contagem converge para uma lei de Poisson com media"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 154,
+      "trecho": "**Diferenca para o ICG:** fornece o baseline Poisson local, mas nao condiciona"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 172,
+      "trecho": "Cramer."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 172,
+      "trecho": "Cramer."
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 221,
+      "trecho": "| Banks--Ford--Tao | classes aleatorias do crivo e intervalos vazios | analogo de alta dimensao | analogo | nao | parcial estrutural |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 222,
+      "trecho": "| Gallagher | contagem Poisson local | nao | nao | nao | baseline |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 235,
+      "trecho": "> Cramer crivado de Kim."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 235,
+      "trecho": "> Cramer crivado de Kim."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 254,
+      "trecho": "Cramer crivado de Kim ou da heuristica Hardy--Littlewood/LOS;"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 254,
+      "trecho": "Cramer crivado de Kim ou da heuristica Hardy--Littlewood/LOS;"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 266,
+      "trecho": "informacao mutua de gaps, residuos de primos consecutivos, Cramer crivado,"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 266,
+      "trecho": "informacao mutua de gaps, residuos de primos consecutivos, Cramer crivado,"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 267,
+      "trecho": "crivo aleatorio e Hardy--Littlewood/Poisson."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 27,
+      "trecho": "e o log-loss do Cramér crivado de Kim/Mertens `h_K`, inclusive longe do crivo"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 27,
+      "trecho": "e o log-loss do Cramér crivado de Kim/Mertens `h_K`, inclusive longe do crivo"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 27,
+      "trecho": "e o log-loss do Cramér crivado de Kim/Mertens `h_K`, inclusive longe do crivo"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 81,
+      "trecho": "| janela | `y` | `y/sqrt(n)` | LL Poisson | LL `h_K` | LL `h_B` | MAE Poisson | MAE `h_B` | top-1 `h_B` |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 147,
+      "trecho": "1. `h_B` vencer Poisson e `h_K` nas três janelas: **FALHOU**."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 148,
+      "trecho": "2. Mediana melhorar MAE de Poisson em duas janelas: **PASSOU**, mas empatou com"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 159,
+      "trecho": "a 99,986%. A hazard de Kim/Mertens já é bem calibrada."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-004-e7-primos-versus-p2.md",
+      "linha": 111,
+      "trecho": "as identidades de Mertens/Euler."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-001-residuo-segunda-ordem.md",
+      "linha": 105,
+      "trecho": "termo lider de Mertens em toda a faixa), sem oscilacao — nao correlaciona com"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-001-residuo-segunda-ordem.md",
+      "linha": 131,
+      "trecho": "convergencia dos coeficientes contra confronto teorico (expansao de Mertens de"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md",
+      "linha": 1,
+      "trecho": "# N-002. O que prediz a oscilacao de Mertens: lacunas ou erro de contagem?"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md",
+      "linha": 73,
+      "trecho": "de ~1000x — e o termo de 2a ordem de Mertens/B-001, ~c/ln^2, todo `O<0`). Por"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md",
+      "linha": 160,
+      "trecho": "coisa (2a ordem de Mertens, linha B-001)."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md",
+      "linha": 246,
+      "trecho": "remanescente no residuo apos `E*`, que [E] mostra ser a 2a ordem de Mertens da"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 1,
+      "trecho": "# P-001. Expoente correto do residuo absoluto de Mertens: 1/ln(p)^3 vs 1/ln(p)^2"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 32,
+      "trecho": "(1962): a correcao RELATIVA do produto de Mertens em torno de"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 105,
+      "trecho": "- Rosser & Schoenfeld (1962): correcao relativa do produto de Mertens em"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 158,
+      "trecho": "\"descricao\": \"Distribuicao nula 1 (Artigo 3.2): estatistica real (vantagem preditiva do candidato sobre o nulo, MESMA estatistica usada em r1) alem do percentil 99 da nula de Cramer, via research:nulos na faixa de confirmacao 10^6..10^7.\","
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 158,
+      "trecho": "\"descricao\": \"Distribuicao nula 1 (Artigo 3.2): estatistica real (vantagem preditiva do candidato sobre o nulo, MESMA estatistica usada em r1) alem do percentil 99 da nula de Cramer, via research:nulos na faixa de confirmacao 10^6..10^7.\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 1,
+      "trecho": "# P-002. Expoente correto do residuo absoluto de Mertens: 1/ln(p)^3 vs 1/ln(p)^2 (revisao de P-001)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 39,
+      "trecho": "Mertens em torno de `e^-gamma/ln(x)` e `O(1/ln(x)^2)`. Como o termo principal"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 166,
+      "trecho": "- Rosser & Schoenfeld (1962): correcao relativa do produto de Mertens em"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 185,
+      "trecho": "Mertens, o que poderia dar um `c3` teorico exato para comparacao futura."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 234,
+      "trecho": "\"descricao\": \"distribuicao nula Cramer (Artigo 3.2): percentil do real >= 99 via research:nulos na faixa de confirmacao, >=1000 replicas. Ver ressalva B2: a estatistica que o script mede NAO e a vantagem preditiva do candidato — este portao atesta apenas 'existe estrutura de 2a ordem alem do acaso', nao 'o expoente e 3'.\","
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 234,
+      "trecho": "\"descricao\": \"distribuicao nula Cramer (Artigo 3.2): percentil do real >= 99 via research:nulos na faixa de confirmacao, >=1000 replicas. Ver ressalva B2: a estatistica que o script mede NAO e a vantagem preditiva do candidato — este portao atesta apenas 'existe estrutura de 2a ordem alem do acaso', nao 'o expoente e 3'.\","
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 343,
+      "trecho": "de 2a ordem alem do acaso de Cramer\"), ou o script precisa ser reescrito (e"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 343,
+      "trecho": "de 2a ordem alem do acaso de Cramer\"), ou o script precisa ser reescrito (e"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 1,
+      "trecho": "# P-003. O erro de contagem de primos carrega a oscilacao de Mertens; lacunas locais nao"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 112,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 112,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 138,
+      "trecho": "documentado: Diamond & Pintz (*Oscillation of Mertens' product formula*, JTNB"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 140,
+      "trecho": "Littlewood sobre `pi(x) - li(x)`; Lamzouri (*A bias in Mertens' product"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 165,
+      "trecho": "- ...` e do teorema de Mertens com somacao parcial, o termo de erro de"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 310,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) >= 99 contra >=1000 replicas Cramer, com a estatistica DESTA proposta RECALCULADA em cada replica (fecha B2 de P-002). Nome de metrica proprio (nao reaproveita 'percentilContraNulos*' de research:nulos, que mede o coeficiente c de 2a ordem, estatistica distinta).\","
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 310,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) >= 99 contra >=1000 replicas Cramer, com a estatistica DESTA proposta RECALCULADA em cada replica (fecha B2 de P-002). Nome de metrica proprio (nao reaproveita 'percentilContraNulos*' de research:nulos, que mede o coeficiente c de 2a ordem, estatistica distinta).\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 359,
+      "trecho": "de representar a tendencia lisa de `O`** (o termo de 2a ordem de Mertens, que a"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 378,
+      "trecho": "Mertens; um preditor de flutuacao qualquer bate o nulo liso."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 1,
+      "trecho": "# P-004. O erro de contagem carrega a oscilacao de Mertens — versao ANINHADA"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 178,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 178,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 213,
+      "trecho": "Mertens' product formula*, JTNB 21 (2009) 523-533) provam a troca de sinal por"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 215,
+      "trecho": "Mertens' product formula*, arXiv:1410.3777, IJNT 12 (2016)) mostra, sob RH+LI,"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 233,
+      "trecho": "(N-002: `li(10^6) - pi(10^6) = +129.55`, logo `E < 0`) e o produto de Mertens"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 392,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) na faixa de teste limpa >= 99, contra >=1000 replicas do gerador gerarSequenciaCramer, com li/E/E*/gap/restante/O RECALCULADOS coerentemente sobre cada replica pelo MESMO pipeline (fecha B2 de P-002). Nome de metrica PROPRIO (nao reaproveitar percentilContraNulos* de research:nulos, que mede o coeficiente c de 2a ordem - estatistica distinta). Este portao e PARCIALMENTE (c)-robusto: o vies de extrapolacao de tendencia e comum a real e replicas e cancela em parte no percentil.\","
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 392,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) na faixa de teste limpa >= 99, contra >=1000 replicas do gerador gerarSequenciaCramer, com li/E/E*/gap/restante/O RECALCULADOS coerentemente sobre cada replica pelo MESMO pipeline (fecha B2 de P-002). Nome de metrica PROPRIO (nao reaproveitar percentilContraNulos* de research:nulos, que mede o coeficiente c de 2a ordem - estatistica distinta). Este portao e PARCIALMENTE (c)-robusto: o vies de extrapolacao de tendencia e comum a real e replicas e cancela em parte no percentil.\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 414,
+      "trecho": "\"descricao\": \"Falsificador barato de sinal (adicionado pelo revisor): bCandidatoCalibrado < 0. Predicao arriscada e verificavel da literatura (L-004): como li>pi em toda a faixa (E<0) e o produto de Mertens fica abaixo de e^-gamma/ln x, o coeficiente de E* na calibracao deve ser NEGATIVO (N-002 [B]: correlacao detrended de E* com O = -0.32). Um b >= 0 sinaliza erro de implementacao ou mecanismo diferente do suposto e deve BLOQUEAR (b positivo contra alvo 0 da falha relativa >>0.25 => REFUTADO, pela escala 1e-15 do motor). Sinal so e reproduzivel com a convencao de li cravada acima. b e robustamente ~O(1) negativo, sem risco de flip por ruido.\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 540,
+      "trecho": "vem da literatura (li>pi => E<0; Mertens abaixo de e^-gamma/ln x) e de N-002 [B]"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 637,
+      "trecho": "Cramer e **45.9 contra as de paridade, isto e, ABAIXO DA MEDIANA**. Com 1000"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 637,
+      "trecho": "Cramer e **45.9 contra as de paridade, isto e, ABAIXO DA MEDIANA**. Com 1000"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 150,
+      "trecho": "| **E** | **Coordenadas Primoriais**: Framework mestre com 58 resultados empíricos que sustenta os motores das Frentes A e C. | `codigo/crt_generator_v3.c`<br>`codigo/cramer_crt.cpp` |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 150,
+      "trecho": "| **E** | **Coordenadas Primoriais**: Framework mestre com 58 resultados empíricos que sustenta os motores das Frentes A e C. | `codigo/crt_generator_v3.c`<br>`codigo/cramer_crt.cpp` |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 164,
+      "trecho": "* **Hardy, G. H. & Wright, E. M.** — *An Introduction to the Theory of Numbers*. (Limites de Mertens, Função de Euler $\\varphi$)."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 203,
+      "trecho": "| 2 | \"Conjectura: $\\delta \\to 0 \\implies$ Modelo de Cramér\" | Afirmação incorreta. $\\delta \\to 0$ é um passo trivial decorrente do limite matemático base; não implica a randomização de Cramér. |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 203,
+      "trecho": "| 2 | \"Conjectura: $\\delta \\to 0 \\implies$ Modelo de Cramér\" | Afirmação incorreta. $\\delta \\to 0$ é um passo trivial decorrente do limite matemático base; não implica a randomização de Cramér. |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 208,
+      "trecho": "| 7 | \"Os Gaps dos Primos obedecem distribuição estrita do tipo GUE\" | O termo global $\\Sigma^2(L)$ cresce de forma linear e não logarítmica (violando GUE). Mistura de ruído de Poisson com o fator $S_2$. |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.log.md",
+      "linha": 22,
+      "trecho": "| 4 | 2026-09-10 | agente-cientifico | T-175 (devolucao do evento 16, RC-T-175-r2) | correcao | a secao listava como apoiado o excesso 1.40/0.60 da saida, e #E(F_p) exato nos mesmos 664579 primos da 1.485/0.513 com f_pred 1/(q-1), sem nenhum q ate 199 com as fracoes 0.2246/0.1629 de k=1: o apoio passa a ser so o sinal, pela conta exata e nao pela saida; o zero de k=5 nao-ressonante deixa de ser contagem de Poisson e passa a zero exato (q nao-ressonante so divide N_p de primo split com q^2, acima de Hasse para k>=4; candidatos inertes 3741869 e 7483739 compostos; k=4 da 25); o par 5/4 x 4/3 passa a diferenca de definicao legivel na tabela da Fase 3; o inventario ganha a inconsistencia com a curva. Estado, tipo, rigor e legado_* intocados; conta exata conferida por rota independente em research/tarefas/T-175/outbox/codigo/conferir-rc-t-175-r2.js | b62b1b4ca1ac |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/evidencias/brain/C-031/evidencia.md",
+      "linha": 28,
+      "trecho": "> Sub-Poisson a X fixo (>10M) para todo H até 500K"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/evidencias/brain/C-050/evidencia.md",
+      "linha": 28,
+      "trecho": "> Bacias compostas seguem Poisson × S₂"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-076/evidencia.log.md",
+      "linha": 24,
+      "trecho": "| 6 | 2026-08-31 | executor | OP-178, conserto real em 2026-08-31 | correcao | OP-178: documentada confirmacao em fonte primaria (PREPRINT_DRAFT.md par.4.2-4.3, 6.1) de que o qualificador (condicional) de C-076 esconde dependencia de omega(P_p)=O(log p), conjectura Paley Clique ainda aberta -- nao so a GAPS-S mais fraca, com citacao de linha | 5f869fc0ec09 |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-076/evidencia.md",
+      "linha": 62,
+      "trecho": "`σ* ≤ βω = O(log p)`\"* — substituindo `ω(P_p)` por `O(log p)` **dentro da própria prova**,"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-076/evidencia.md",
+      "linha": 64,
+      "trecho": "(`ω(P_p) = O(log p)`), que o §6.1 do mesmo preprint classifica, na própria hierarquia que os"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-076/evidencia.md",
+      "linha": 71,
+      "trecho": "`ω(P_p) = O(log p)`, e a segunda é exatamente a conjectura de Paley que `OP-106` mediu falsa"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-076/evidencia.md",
+      "linha": 72,
+      "trecho": "por citação (Graham–Ringrose 1990: `n(p) = Ω(log p · log log log p)` para infinitos `p`, logo"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-076/evidencia.md",
+      "linha": 73,
+      "trecho": "`ω(P_p)/log p` ilimitado — o próprio §1.2 do preprint, linha 39, chama essa conjectura de"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-081/evidencia.log.md",
+      "linha": 20,
+      "trecho": "| 2 | 2026-08-15 | arquiteto | OP-105 | correcao | nota de suspeicao AGENTS.md 2.4: o 1,17 nao regenera; medicao exata da 1,5512 e o rotulo O(log p) e falso por citacao. Retratacao NAO executada, pendente de OP-105 | 956af59dd5b4 |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-081/evidencia.md",
+      "linha": 40,
+      "trecho": "`complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c`"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/evidencias/brain/C-081/evidencia.md",
+      "linha": 46,
+      "trecho": "⚠️ **O número transcrito não regenera.** `complexity_analysis.js` usa 8 primos e mede tempo de swap, não a razão `ω₀/ln p`; o 1.17 é a média exata dos **5** primos de `pattern_search.js` (evidência de C-078), valor 1.1741. Sobre a amostra declarada (95 primos, p≤1201) a medição exata dá **1.5512**, com deriva 1.4123 → 1.6872 e ω(P₁₂₀₁)=13. O rótulo `ω = O(log p)` é falso por citação (Graham–Ringrose, via ω ≥ n(p)). Fonte: [[research/evidencias/externas/MED-C081-omega-exato-ate-1493.md]]. **Retratação não executada** — pendente do rito de `AGENTS.md §2.5` por [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem.md]]."
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "research/evidencias/brain/C-100/evidencia.md",
+      "linha": 40,
+      "trecho": "`20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1)"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "research/evidencias/brain/C-100/evidencia.md",
+      "linha": 40,
+      "trecho": "`20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1)"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/evidencias/brain/R-02/retratacao.md",
+      "linha": 30,
+      "trecho": "\"Conjectura: δ→0 ⟹ Cramér\""
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/evidencias/brain/R-02/retratacao.md",
+      "linha": 30,
+      "trecho": "\"Conjectura: δ→0 ⟹ Cramér\""
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/evidencias/brain/R-07/retratacao.md",
+      "linha": 34,
+      "trecho": "Σ²(L) linear, não log → Poisson × S₂"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.labs-mertens-oscilacao-segunda-ordem-lab"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/labs/mertens-oscilacao-segunda-ordem/lab.md"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 2,
+      "trecho": "id: LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 7,
+      "trecho": "origem_legada: legacy/labs/mertens_oscilacao_segunda_ordem/"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 13,
+      "trecho": "# LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM — mertens_oscilacao_segunda_ordem"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 18,
+      "trecho": "Formulado pelo diretor (agente-1) em 2026-08-14. **Conflito resolvido nesta passagem:** o comentário de migração afirmava que o legado não declara objeto; o `README.md` congelado em `obsidian/labs/mertens_oscilacao_segunda_ordem/` declara literalmente um campo `**Objeto:**` (a sequência `total_inf(p)`, seu complemento `restante(p)`, e a estrutura do resíduo). O legado ganha, e o objeto abaixo é o campo do `README` afiado em UMA pergunta com critério de morte, usando `LOG_PESQUISA.md`:"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 20,
+      "trecho": "A **oscilação `O(p) = restante(p).ln(p) - e^{-gamma}`**, com `restante(p) = prod_{q<=p}(1 - 1/q) = 1 - total_inf(p)` — existe alguma estatística de `O(p)` com poder discriminante **por construção** contra nulas de mesma densidade (Cramér e paridade), isto é, que separe primos de sequências pseudo-primas?"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 20,
+      "trecho": "A **oscilação `O(p) = restante(p).ln(p) - e^{-gamma}`**, com `restante(p) = prod_{q<=p}(1 - 1/q) = 1 - total_inf(p)` — existe alguma estatística de `O(p)` com poder discriminante **por construção** contra nulas de mesma densidade (Cramér e paridade), isto é, que separe primos de sequências pseudo-primas?"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 34,
+      "trecho": "Lab legado em `legacy/labs/mertens_oscilacao_segunda_ordem/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 50,
+      "trecho": "- Erro de contagem `E* = (pi(p) - li(p)).ln(p)/sqrt(p)` como portador da oscilação: **REFUTADO** por veredito mecânico (26/jul, 10 de 13 regras). Em faixa limpa e fora da amostra `R^2 = 0,965/0,967` contra `0,00044/0,00015` das lacunas — três ordens de grandeza de separação — **e ainda assim refutado**, porque a vantagem preditiva (0,381) ficou no percentil 65,3 contra nulas de Cramér e 45,9 contra nulas de paridade, abaixo da mediana. Guarda numérica cumprida com ~7 ordens de folga: não é artefato."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 50,
+      "trecho": "- Erro de contagem `E* = (pi(p) - li(p)).ln(p)/sqrt(p)` como portador da oscilação: **REFUTADO** por veredito mecânico (26/jul, 10 de 13 regras). Em faixa limpa e fora da amostra `R^2 = 0,965/0,967` contra `0,00044/0,00015` das lacunas — três ordens de grandeza de separação — **e ainda assim refutado**, porque a vantagem preditiva (0,381) ficou no percentil 65,3 contra nulas de Cramér e 45,9 contra nulas de paridade, abaixo da mediana. Guarda numérica cumprida com ~7 ordens de folga: não é artefato."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 53,
+      "trecho": "A[\"ZQ4: Mertens via Popcount\"] --> B[\"Cruzamento Motor × Teorias\"]"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 82,
+      "trecho": "| F3  | ∏(1-1/p) = popcount/(len×30) | ZQ4 Mertens        | **15 dígitos** |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 109,
+      "trecho": "| F10 | \\|M(x)\\|/√x limitado (0.23)                | 2×10⁶    |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 263,
+      "trecho": "| 1   | zq4_mertens_bits.cpp         | Mertens via popcount        | ~200   | ✅      |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 286,
+      "trecho": "| resultado_zq4_mertens.md        | Mertens via popcount, 15 dígitos     |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 314,
+      "trecho": "Processo de Poisson (var/mean² = 1)"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 355,
+      "trecho": "5. **Li Criterion:** Computar λ_n = Σ [1 - (1-1/ρ)^n] para n = 1..100"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-17-fatos.md",
+      "linha": 385,
+      "trecho": "| **Li Criterion: λ_n > 0 para n=1..100** | 200 zeros Odlyzko, todos positivos      | Truncado (200 zeros) |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 47,
+      "trecho": "| **R_crivo → -0.034** | Sub-Poisson irredutível | Crivo progressivo deixa marca permanente de regularidade |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 64,
+      "trecho": "| **Dispersão 0.752** | Sub-Poisson | Confirmado em múltiplas escalas |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 70,
+      "trecho": "| **Sub-Poisson para H ≤ P₇# = 210** | Dispersão 0.64-0.73 | CRT controla LOCAL |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 71,
+      "trecho": "| **Super-Poisson para H ≥ P₁₁# = 2310** | Dispersão 1.07→129× | Zeros dominam GLOBAL |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 97,
+      "trecho": "identificou como \"domínio-base ótimo\". A fronteira sub→super Poisson coincide com o"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 147,
+      "trecho": "### Cadeia tentativa 2: Sub-Poisson → Bound direto ❌"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 197,
+      "trecho": "| Garantir sub-Poisson LOCAL | ✅ | Dispersão 0.64 para H ≤ 210 |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 198,
+      "trecho": "| Transferir sub-Poisson para escalas grandes | ❌ | Dispersão explode para H > 2310 |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md",
+      "linha": 235,
+      "trecho": "1. ✅ A transição sub→super Poisson em H ≈ P₁₁# = 2310 é resultado NOVO"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 122,
+      "trecho": "2. **Regime Transicional (Morno - $\\beta \\approx 1.4$):** O binômio primorial acorda. A roda primorial começa a esmagar compostos de forma super-linear devido às forças de inclusão/exclusão da função de Möbius."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 125,
+      "trecho": "5. **Transição de Fase de Hagedorn (Pólo Crítico - $\\beta \\to 1$):** A fronteira onde a temperatura computacional atinge o zénite ($T_{\\text{EQ}} \\to \\infty$). É aqui que a rigidez harmónica de Riemann (repulsão GUE) colapsa para a aleatoriedade de Poisson, validando o limite macroscópico do modelo térmico."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 249,
+      "trecho": "O Crivo Primorial, via Inclusão-Exclusão (Möbius) e CRT, limita a flutuação local a:"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 290,
+      "trecho": "**Zero gaps** com $s < 0.1$ em 663.578 gaps testados. GUE prevê $p(0) = 0$; Poisson prevê $p(0) = 1$."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 294,
+      "trecho": "$R_2(r)$ real: **GUE 30 × 0 Poisson** em 30 bins testados. A repulsão de níveis é inequívoca."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 298,
+      "trecho": "| $L$ | $\\Sigma^2_{\\text{Real}}$ | $\\Sigma^2_{\\text{Poisson}}$ | Real/Poisson |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 304,
+      "trecho": "Primos são **56% mais regulares** que aleatórios. NÃO são GUE puro (são órbitas, não níveis), mas dramaticamente sub-Poisson — consistente com a previsão de Bogomolny-Keating para órbitas periódicas."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 308,
+      "trecho": "Através de uma amostragem crivada segmentada usando a estrutura algébrica do SpokeBit V8, alcançamos o domínio assintótico de $10^{13}$ para provar o relaxamento termodinâmico do Gás Primónico de GUE (repulsão estrita) para Poisson (ordem estatística macroscópica):"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 330,
+      "trecho": "| 5 | Number Variance sub-Poisson | Real/Pois ≈ 0.44 | ✅ |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 335,
+      "trecho": "| 10 | Pair Correlation $R_2(r)$ | GUE 30 — Poisson 0 | ✅ |"
+    },
+    {
+      "termo": "μ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 357,
+      "trecho": "(roda CRT)                 (Pauli/μ(n))               (Inequação RH ✅)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 414,
+      "trecho": "| **GUE 30×0 Poisson** na pair correlation | ✅ 663.578 gaps |"
+    },
+    {
+      "termo": "gap máximo",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 552,
+      "trecho": "| Margem M | Gap mediano | Gap máximo | Ac mediano | Lambda mediano | Buracos medianos nas margens |"
+    },
+    {
+      "termo": "gap máximo",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 578,
+      "trecho": "| Grupo | Gap mediano | Gap médio | Gap máximo |"
+    },
+    {
+      "termo": "gap máximo",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 583,
+      "trecho": "O D2 apresentou gap mediano maior, 777 contra 716, uma melhora de aproximadamente 8.5%. O gap médio permaneceu praticamente inalterado, e o gap máximo subiu levemente de 1894 para 2014. No placar par-a-par por seed, D venceu em 28 seeds e D2 venceu em 22."
+    },
+    {
+      "termo": "gap máximo",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 597,
+      "trecho": "| Grupo | Gap mediano | Gap médio | Gap máximo | Gap mínimo |"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md",
+      "linha": 44,
+      "trecho": "O Crivo de Eratóstenes e o problema do Clique Máximo **são instâncias do mesmo problema de filtragem combinatória** (Inversão de Möbius num poset de restrições), separados unicamente por um fator de **curvatura geométrica**:"
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md",
+      "linha": 93,
+      "trecho": "Filtragem por vizinhança local em Erdős-Rényi G(100, $p$), buscando $K_5$:"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md",
+      "linha": 93,
+      "trecho": "Filtragem por vizinhança local em Erdős-Rényi G(100, $p$), buscando $K_5$:"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 228,
+      "trecho": "\"Escudo de Taylor\" não fecha a prova. O erro de Mertens domina o déficit"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 378,
+      "trecho": "| \"O Escudo de Taylor prova Nicolas\" | Errata: erro de Mertens domina | \"Nicolas foi verificado; mecanismo teórico segue aberto\" |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-conexao-zeta2-elevacao.md",
+      "linha": 84,
+      "trecho": "| $p_{\\max}$ | $\\prod(1-1/p)$ (Mertens, s=1) | $\\prod(1-1/p^2)$ (Euler, s=2) | Ratio s2/s1 |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-conexao-zeta2-elevacao.md",
+      "linha": 121,
+      "trecho": "O ratio cresce como ~$\\sqrt{X} \\cdot 2\\ln X$ — muito mais rápido que $\\sqrt{X}/2$ porque o espaço square-free ($\\zeta(2)$) permanece constante enquanto a rarefacção dos primos (Mertens $s=1$) acentua a eficiência."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-consolidado-fase7-schoof.md",
+      "linha": 93,
+      "trecho": "| ψ_E  | Σ a_p·log(p) | 1.491 | Esperado: zeros de L(E,s) em Re=1 |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-consolidado-fase7-schoof.md",
+      "linha": 95,
+      "trecho": "| S₁   | Σ a_p·log(p)/p (convergente) | 0.363 | ❌ RETRATADO — artefato de detrending |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-descoberta-piso-pi2-2026-05-15.md",
+      "linha": 62,
+      "trecho": "**A \"transição em H=2310\" era um artefato.** A X fixo (>10M), TUDO é sub-Poisson"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-descoberta-piso-pi2-2026-05-15.md",
+      "linha": 141,
+      "trecho": "Sub-Poisson até H_min             Mínimo = 1 - 6/π²"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-descoberta-piso-pi2-2026-05-15.md",
+      "linha": 206,
+      "trecho": "- Para X > 500M: dispers�o SUB-POISSON para TODO H at� 107"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-elevacao-fraccional-selberg.md",
+      "linha": 116,
+      "trecho": "| GUE | Sub-Poisson ($\\Sigma^2 \\sim 0.44L$) | Montgomery pair corr. |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 29,
+      "trecho": "> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: zq4_mertens_bits.cpp, ponte_mat_cs.cpp, pnt_fita.cpp"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 36,
+      "trecho": "> **Validação computacional:** `codigo/scratch/zq4_mertens_bits.cpp`, `codigo/scratch/ponte_mat_cs.cpp`, `codigo/scratch/pnt_fita.cpp`"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 43,
+      "trecho": "O Teorema dos Números Primos (PNT) e a identidade de Mertens são"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 52,
+      "trecho": "popcount(fita_k) / (len×30)  →  e^(-γ)/ln(P)     [Mertens, 1874]"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 112,
+      "trecho": "### 2.2. Mertens: ∏(1-1/p) ~ e^(-γ)/ln(x)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 114,
+      "trecho": "A 3ª identidade de Mertens diz que o produto converge para"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 140,
+      "trecho": "Derivam aproximações (PNT, Mertens)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 179,
+      "trecho": "Pela identidade de Mertens:"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 214,
+      "trecho": "- As identidades analíticas (Mertens, PNT, Chebyshev) são"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 244,
+      "trecho": "[1] F. Mertens, \"Ein Beitrag zur analytischen Zahlentheorie\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md",
+      "linha": 269,
+      "trecho": "| ZQ4 (Mertens via popcount) | Verificação original que abriu esta linha |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 90,
+      "trecho": "- Segundo momento de Cramér-Ingham elimina fases"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 90,
+      "trecho": "- Segundo momento de Cramér-Ingham elimina fases"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 112,
+      "trecho": "- Character sums S(χ, Λ) = Σ Λ(n)·χ(n)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 310,
+      "trecho": "| Métrica | Empírico | GUE | Poisson | Vencedor |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 317,
+      "trecho": "- P(s) segue GUE com χ²=0.034 (vs Poisson 5.74)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 320,
+      "trecho": "- ⟨r⟩ = 0.611 (GUE 0.531, Poisson 0.386): mais perto de GUE"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 341,
+      "trecho": "var/var_GUE = 1.03-1.04 em escala de Cramér (W = ln²x)."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 341,
+      "trecho": "var/var_GUE = 1.03-1.04 em escala de Cramér (W = ln²x)."
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 584,
+      "trecho": "Σ_{γ>0} h(γ) = h(i/2) + (1/2π)∫₀^∞ h(r)·Φ(r)dr - Σ Λ(n)/√n·ĝ(ln n)"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-ponte-mat-cs-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-ponte-mat-cs-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-ponte-mat-cs-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-ponte-mat-cs-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 2,
+      "trecho": "id: PSQ-ponte-mat-cs-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 2,
+      "trecho": "id: PSQ-ponte-mat-cs-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md`"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md`"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 49,
+      "trecho": "> com $|\\varepsilon| < 0.07$ para todos os 29 gaps testados, e pelo Teorema de Mertens:"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 52,
+      "trecho": "> onde $M = 0.2615\\ldots$ é a constante de Meissel-Mertens."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 167,
+      "trecho": "> onde $R = \\sum_{q \\leq \\sqrt{g}} 1/q$. Pelo Teorema de Mertens, isso dá $g \\lesssim C \\cdot (\\ln p)^2$,"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 168,
+      "trecho": "> recuperando a conjectura de Cramér."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 168,
+      "trecho": "> recuperando a conjectura de Cramér."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 29,
+      "trecho": "> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: zq4_mertens_bits.cpp, cruzamento_completo.cpp, ponte_mat_cs.cpp, pnt_fita.cpp, verifica_gamma.cpp"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 44,
+      "trecho": "de que o Teorema dos Números Primos, a identidade de Mertens e a"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 62,
+      "trecho": "popcount(fita_k) = φ(P#)  ── Mertens → ≈ e^(-γ)/ln(P) × P#"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 66,
+      "trecho": "density × ln(P)  → e^(-γ) ── Mertens → γ = 0.5772..."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 122,
+      "trecho": "| M (Meissel-Mertens) | resíduo do scatter |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 129,
+      "trecho": "### 6. Mertens prevê performance de hardware"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 131,
+      "trecho": "Mertens prevê popcount/segmento com 8-10% de erro."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 164,
+      "trecho": "│   ├── resultado_zq4_mertens.md       ← Mertens via popcount"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-readme.md",
+      "linha": 169,
+      "trecho": "├── zq4_mertens_bits.cpp           ← ZQ4: popcount mede φ"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-resumo.md",
+      "linha": 53,
+      "trecho": "| 7 | **Li Criterion**: λ_n > 0 para n=1..100 (λ₁ = 0.023074, 99.9% do exato) | 100K zeros |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "linha": 43,
+      "trecho": "Até a Fase 5, nosso termômetro espectral `M2` sobrevivia de um desvio elegante: usando curvas com CM estrita (como a `secp256k1`: $y^2 = x^3 + 7$), reduzíamos a busca ao algoritmo de Cornacchia ($O(\\log p)$) e avaliações Eisenstein. Isso permitiu escanear **50.8 Milhões de primos**, mas ancorou a universalidade da pesquisa a uma anomalia algébrica (a Curva CM)."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-primos-gaps-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-primos-gaps-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-primos-gaps-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-primos-gaps-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 2,
+      "trecho": "id: PSQ-primos-gaps-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 2,
+      "trecho": "id: PSQ-primos-gaps-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/primos_gaps/conexao_cramer_crt.md`"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/primos_gaps/conexao_cramer_crt.md`"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 32,
+      "trecho": "# Conexão: Bacias CRT ↔ Gaps Maximais (Cramér)"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 32,
+      "trecho": "# Conexão: Bacias CRT ↔ Gaps Maximais (Cramér)"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 34,
+      "trecho": "> Data: 2026-05-10 | Origem: ponte_mat_cs/cramer_crt*.cpp"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 34,
+      "trecho": "> Data: 2026-05-10 | Origem: ponte_mat_cs/cramer_crt*.cpp"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 52,
+      "trecho": "- Σ(1/q) = previsão incondicional (Mertens)"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 70,
+      "trecho": "| Energia (annealing) | G/(ln p)² (Cramér ratio) |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 70,
+      "trecho": "| Energia (annealing) | G/(ln p)² (Cramér ratio) |"
+    },
+    {
+      "termo": "Ford",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 84,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 105,
+      "trecho": "- `conexao_cramer_crt.md` — conexão Cramér↔CRT"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 105,
+      "trecho": "- `conexao_cramer_crt.md` — conexão Cramér↔CRT"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 184,
+      "trecho": "O bound de Maassen-Uffink dá: $H(\\text{comp}) + H(\\text{Fourier}) \\geq \\log P_k\\#$."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 188,
+      "trecho": "$$H(\\text{Fourier}) \\geq \\log P_k\\# - \\log \\phi(P_k\\#) = \\log \\frac{P_k\\#}{\\phi(P_k\\#)} = \\sum_i \\log \\frac{p_i}{p_i-1}$$"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 206,
+      "trecho": "$$\\Delta H_{\\text{total}} = \\sum_i \\Delta H_i \\leq \\sum_i \\log \\frac{p_i}{p_i-1} \\leq \\sum_i \\frac{1}{p_i-1}$$"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 208,
+      "trecho": "A soma $\\sum_{i=1}^k 1/(p_i-1)$ é $O(\\log k)$ pelo teorema de Mertens. Logo o desvio entrópico é $O(\\log k)$, que traduzido em rácio Max/Média dá $C_k = O(k)$."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-prova-quarto-momento-2026-05-14.md",
+      "linha": 45,
+      "trecho": "**Seja** $q = P_k\\#$, $\\chi$ caractere aleatório uniforme em $(\\mathbb{Z}/q\\mathbb{Z})^*$, e $S(\\chi) = \\sum_{p \\leq N, \\, \\gcd(p,q)=1} \\log p \\cdot \\chi(p)$."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-prova-quarto-momento-2026-05-14.md",
+      "linha": 124,
+      "trecho": "(Berry-Esseen)        (ν = 2)     (EVT + Mertens)"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-prova-rho-negativo.md",
+      "linha": 95,
+      "trecho": "Resta apenas: $\\sum_{p^a, a \\ge 2} \\Lambda(p^a) g(p^a) = \\sum_{p^a, a \\ge 2} (\\log p) \\cdot g(p^a)$."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-prova-rho-negativo.md",
+      "linha": 99,
+      "trecho": "$$\\left|\\sum_{p^a, a \\ge 2} \\log(p) \\cdot g(p^a)\\right| \\le O(\\sqrt{N} \\cdot (\\log N)^3)$$"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-r3-motor-cm-e-zeros-secp256k1.md",
+      "linha": 87,
+      "trecho": "3. **Eliminação por pontos**: Multiplicação escalar Jacobiana $[N]P = \\mathcal{O}$ — $O(\\log p)$."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-r3-review.md",
+      "linha": 88,
+      "trecho": "**Claim:** A soma $S_1 = \\sum a_p \\cdot \\log(p)/p$ com \"detrend exato\" (subtraindo $S_1(\\infty)$) dá θ = 0.363, consistente com GRH."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-r3-review.md",
+      "linha": 89,
+      "trecho": "**Red-team CRÍTICO:** O \"detrend exato\" subtrai $S_1(X_{max})$, a soma completa até 500K. O resíduo $S_1(X) - S_1(X_{max}) = -\\sum_{X < p \\leq X_{max}} a_p \\log(p)/p$ é uma **soma de cauda** que é, por construção, grande para $X$ pequeno e tende a zero para $X \\to X_{max}$. O decaimento na tabela M₂ é um **artefato trivial da construção**, não um sinal de GRH. Qualquer soma convergente subtraída do seu limite final exibiria exatamente o mesmo padrão."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-r3-review.md",
+      "linha": 116,
+      "trecho": "- Nenhuma das normalizações testadas ($\\sum a_p/\\sqrt{p}$, $\\sum a_p \\log p$, $\\sum a_p \\log p / p$) produz um resíduo limpo análogo a ψ(X) - X."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ck-k11-estabilidade.md",
+      "linha": 47,
+      "trecho": "Peso: $\\Lambda(n) = \\log p$ se $n = p^a$ (função de von Mangoldt completa)."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md",
+      "linha": 64,
+      "trecho": "log(phi(q)) = sum log(p_i - 1) ~ k*log(k) por Mertens"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md",
+      "linha": 64,
+      "trecho": "log(phi(q)) = sum log(p_i - 1) ~ k*log(k) por Mertens"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md",
+      "linha": 78,
+      "trecho": "O argumento CLT tem um GAP sutil: os termos log(p)*chi(p) para chi FIXO"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 29,
+      "trecho": "> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: cruzamento_completo.cpp, zq4_mertens_bits.cpp"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 179,
+      "trecho": "Meissel-Mertens (0.2615) ajustada pelo threshold de 50."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 183,
+      "trecho": "harmônica dos primos** — exatamente o que Mertens previu em 1874."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 193,
+      "trecho": "- Valida que o scatter implementa Mertens em hardware"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 204,
+      "trecho": "[2] F. Mertens, \"Ein Beitrag zur analytischen Zahlentheorie\","
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 207,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 207,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 217,
+      "trecho": "| `codigo/scratch/zq4_mertens_bits.cpp` | ZQ4: Mertens via popcount |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 218,
+      "trecho": "| `pesquisas/motor_binario/resultado_zq4_mertens.md` | Resultado formal ZQ4 |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md",
+      "linha": 67,
+      "trecho": "Como log(phi(q)) = sum_{i=1}^k log(p_i - 1) ~ k*log(k) (Mertens):"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md",
+      "linha": 67,
+      "trecho": "Como log(phi(q)) = sum_{i=1}^k log(p_i - 1) ~ k*log(k) (Mertens):"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-fit-assintotico.md",
+      "linha": 112,
+      "trecho": "processo de Poisson. Isso é fisicamente plausível (primos não"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-perspectivas-novas.md",
+      "linha": 146,
+      "trecho": "| var/mean² = 0.97 | \"sub-Poisson\" | Eficiência = 72% constante | **regime estável** |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-pnt-fita.md",
+      "linha": 67,
+      "trecho": "onde C(P) → 0 também. Na verdade, pela teoria exata de Mertens,"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-pnt-fita.md",
+      "linha": 97,
+      "trecho": "| M (Meissel-Mertens) | Σ(1/p) - ln(ln(P)) via scatter |"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-pnt-fita.md",
+      "linha": 102,
+      "trecho": "| ψ(x) = Σ Λ(n) | Σ sobre potências de primos na fita |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-pnt-fita.md",
+      "linha": 180,
+      "trecho": "2. **Verificar conjecturas** (PNT, Mertens, Hardy-Littlewood)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-pnt-fita.md",
+      "linha": 187,
+      "trecho": "1. **Prever performance** de crivos antes de executar: Mertens"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-pnt-fita.md",
+      "linha": 194,
+      "trecho": "Mertens indica o tamanho ótimo do presieve"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 48,
+      "trecho": "- **Direção Mat→CS:** Identidades analíticas (Mertens, PNT) preveem"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 78,
+      "trecho": "### 1b. Medição de M (Meissel-Mertens) via soma parcial"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 116,
+      "trecho": "### 2a. Mertens prevê popcount por segmento"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 122,
+      "trecho": "N          pop real    pop Mertens    erro"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 130,
+      "trecho": "**Mertens prevê o popcount com ~8-10% de erro.** O erro não é da"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 143,
+      "trecho": "N          ops real     ops Mertens    ratio"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 152,
+      "trecho": "estimativa contínua). A identidade de Mertens prevê o custo do"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 206,
+      "trecho": "Σ(SEG/p) por segmento   ←→         M (Meissel-Mertens)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 209,
+      "trecho": "Mertens prevê popcount   →          balanceamento de carga"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 215,
+      "trecho": "1. **Design de hardware otimizado:** Mertens prevê load de memória"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-ponte.md",
+      "linha": 225,
+      "trecho": "constante de Mertens) tangíveis via operações de computador."
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md",
+      "linha": 42,
+      "trecho": "<f,g> = -||g||^2 + sum_{p^a, a>=2} log(p)*g(p^a)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md",
+      "linha": 44,
+      "trecho": "| Poisson PURO (sem roda) | 0.943 | -0.057 |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md",
+      "linha": 85,
+      "trecho": "### Nota sobre Poisson \"puro\" (0.943 ≠ 1.000)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md",
+      "linha": 87,
+      "trecho": "O Poisson puro deu 0.943 em vez de 1.000 porque a density"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md",
+      "linha": 89,
+      "trecho": "Em um Poisson com taxa variável, var/mean² < 1 é esperado."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md",
+      "linha": 90,
+      "trecho": "Para Poisson com taxa constante (homogêneo), var/mean² = 1."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md",
+      "linha": 96,
+      "trecho": "| Range | R primos | R roda | R Poisson |"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md",
+      "linha": 131,
+      "trecho": "5 ordens de magnitude. Escala de Cramér empiricamente compatível."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md",
+      "linha": 131,
+      "trecho": "5 ordens de magnitude. Escala de Cramér empiricamente compatível."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md",
+      "linha": 159,
+      "trecho": "4. Escala de gaps compatível com heurística de Cramér"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md",
+      "linha": 159,
+      "trecho": "4. Escala de gaps compatível com heurística de Cramér"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 131,
+      "trecho": "Isso é consistente com o modelo de Cramér:"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 131,
+      "trecho": "Isso é consistente com o modelo de Cramér:"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 135,
+      "trecho": "Se var/mean² → 1.0, a heurística de Cramér seria **exata no sentido"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 135,
+      "trecho": "Se var/mean² → 1.0, a heurística de Cramér seria **exata no sentido"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 141,
+      "trecho": "## Escala de Cramér: max gap/(ln x)²"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 141,
+      "trecho": "## Escala de Cramér: max gap/(ln x)²"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 152,
+      "trecho": "Isso é mais forte que a heurística de Cramér."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 152,
+      "trecho": "Isso é mais forte que a heurística de Cramér."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 168,
+      "trecho": "> consistente com o modelo estocástico de Cramér onde primos se"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 168,
+      "trecho": "> consistente com o modelo estocástico de Cramér onde primos se"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-janela.md",
+      "linha": 86,
+      "trecho": "- Gaps mais regulares que Poisson."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-stream.md",
+      "linha": 80,
+      "trecho": "- Cramér: (ln 10⁹)² = 429 → gap 282 < 429 ✓"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-stream.md",
+      "linha": 80,
+      "trecho": "- Cramér: (ln 10⁹)² = 429 → gap 282 < 429 ✓"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 119,
+      "trecho": "O modelo de Cramér original assume var/mean² → 1 (Poisson puro)."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 119,
+      "trecho": "O modelo de Cramér original assume var/mean² → 1 (Poisson puro)."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 119,
+      "trecho": "O modelo de Cramér original assume var/mean² → 1 (Poisson puro)."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 120,
+      "trecho": "Variantes corrigidas (Cramér-Granville, Maier) sugerem desvios"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 120,
+      "trecho": "Variantes corrigidas (Cramér-Granville, Maier) sugerem desvios"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 122,
+      "trecho": "sub-logarítmica da heurística de Cramér."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 122,
+      "trecho": "sub-logarítmica da heurística de Cramér."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 171,
+      "trecho": "> da heurística de Cramér. Nenhuma anomalia foi detectada."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 171,
+      "trecho": "> da heurística de Cramér. Nenhuma anomalia foi detectada."
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 46,
+      "trecho": "| T2 | \\|M(x)\\|/√x | 0.230 | → 0 | ✓ |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 76,
+      "trecho": "## T2: |M(x)| / √x — LIMITADO"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 78,
+      "trecho": "A função de Mertens M(x) = Σ μ(n) está ligada a RH:"
+    },
+    {
+      "termo": "μ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 78,
+      "trecho": "A função de Mertens M(x) = Σ μ(n) está ligada a RH:"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 78,
+      "trecho": "A função de Mertens M(x) = Σ μ(n) está ligada a RH:"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 79,
+      "trecho": "RH ⟺ |M(x)| = O(x^{1/2+ε}) para todo ε > 0."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 91,
+      "trecho": "**Nota:** A conjectura de Mertens (|M(x)| < √x para todo x) é"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 91,
+      "trecho": "**Nota:** A conjectura de Mertens (|M(x)| < √x para todo x) é"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 93,
+      "trecho": "Mas RH não requer isso — apenas que |M(x)| = O(x^{1/2+ε})."
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 99,
+      "trecho": "ψ(x) = Σ Λ(n) é a soma de von Mangoldt. RH ⟺ |ψ(x)-x| = O(√x × ln²x)."
+    },
+    {
+      "termo": "μ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 168,
+      "trecho": "| M(x) | ~ O(x^{1/2+ε}) | Σ μ(n) = EXATO |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh.md",
+      "linha": 168,
+      "trecho": "| M(x) | ~ O(x^{1/2+ε}) | Σ μ(n) = EXATO |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 65,
+      "trecho": "## Grupo 2: Identidades de Mertens — ✓ (γ = 0.007% de erro!)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 75,
+      "trecho": "A 3ª identidade de Mertens tem apenas 0.004% de desvio."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 91,
+      "trecho": "| Cramér (max gap < (ln p)²) | ✓ max=114, (ln p)²=172, ratio=0.66 |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 91,
+      "trecho": "| Cramér (max gap < (ln p)²) | ✓ max=114, (ln p)²=172, ratio=0.66 |"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 185,
+      "trecho": "fórmula assintótica (PNT, Mertens) expressa."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 40,
+      "trecho": "> **O gap de circularidade foi MAPEADO com precisão.** O CRT garante sub-Poisson"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 96,
+      "trecho": "## Fase 5: Dispersão sub-Poisson"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 100,
+      "trecho": "| P₃# = 6 | **0.726** | ⬇️ SUB-POISSON |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 101,
+      "trecho": "| P₅# = 30 | **0.653** | ⬇️ SUB-POISSON |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 102,
+      "trecho": "| P₇# = 210 | **0.642** | ⬇️ SUB-POISSON |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 103,
+      "trecho": "| P₁₁# = 2310 | 1.068 | ≈ Poisson |"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 108,
+      "trecho": "> **Transição sub→super Poisson!** Para primorials PEQUENOS (P₃# a P₇#), a"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 109,
+      "trecho": "> dispersão é sub-Poisson (0.64–0.73). Mas para primorials GRANDES (P₁₁#+),"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 110,
+      "trecho": "> a dispersão EXPLODE — torna-se super-Poisson."
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 118,
+      "trecho": "1. **LOCAL** (H ≤ P₇# ≈ 210): Sub-Poisson (dispersão 0.64–0.73)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 138,
+      "trecho": "sub-Poisson para H ≤ 210         Var(ψ(X)-X) = O(X^{1+ε})"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 161,
+      "trecho": "1. ✅ O CRT garante sub-Poisson LOCAL (Fases 2 e 5)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 164,
+      "trecho": "4. ✅ A transição sub→super Poisson em H ≈ P₁₁# é a assinatura dos zeros"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md",
+      "linha": 170,
+      "trecho": "> Ele controla a estrutura local (hiperplanos, decorrelação, sub-Poisson),"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-resultado-zq4-mertens"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-resultado-zq4-mertens.md"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-resultado-zq4-mertens.md"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 2,
+      "trecho": "id: PSQ-resultado-zq4-mertens"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_zq4_mertens.md`"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 29,
+      "trecho": "> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: zq4_mertens_bits.cpp"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 32,
+      "trecho": "# ZQ4: Verificação de Mertens via Popcount — Resultado Computacional"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 36,
+      "trecho": "> **Código:** `codigo/scratch/zq4_mertens_bits.cpp`"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 57,
+      "trecho": "A 3ª identidade de Mertens [1] afirma:"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 101,
+      "trecho": "### 2.2 A convergência de Mertens é medível sem aritmética"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 103,
+      "trecho": "A 3ª identidade de Mertens é tipicamente verificada computando"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 139,
+      "trecho": "(Mertens, Euler, constante de Mertens) usando **operações de hardware**"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 153,
+      "trecho": "- **Benchmarks teóricos** para operações de memória (o Mertens como"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 167,
+      "trecho": "- O que é a constante de Mertens (o limite da rarefação)"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 174,
+      "trecho": "[1] F. Mertens, \"Ein Beitrag zur analytischen Zahlentheorie\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 176,
+      "trecho": "A 3ª identidade de Mertens: ∏(1-1/p) ~ e^(-γ)/ln(x)."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 182,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 182,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 208,
+      "trecho": "- A convergência de Mertens é **lenta** (O(1/ln P)), precisando de muitos"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md",
+      "linha": 75,
+      "trecho": "3. **Melhor abordagem**: Usar a soma $\\sum a_p \\cdot \\log p / p$ (S3), que converge mais rapidamente"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md",
+      "linha": 42,
+      "trecho": "| **ψ_E = Σ a_p·log(p)** | **1.500** | **0.9999** | Cresce ~ X^{3/2} (NÃO oscila!) |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md",
+      "linha": 45,
+      "trecho": "### Por que ψ_E = Σ a_p·log(p) NÃO é o análogo correto para curvas CM"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md",
+      "linha": 47,
+      "trecho": "Para ζ(s): ψ(x) = Σ Λ(n) = x + O(x^{1/2+ε})"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md",
+      "linha": 53,
+      "trecho": "- Σ a_p·log(p) ≈ C · ∫₂ˣ √t dt = C · (2/3)X^{3/2} → cresce como X^{3/2}"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md",
+      "linha": 90,
+      "trecho": "- A soma Σ a_p/√p é a correta (não Σ a_p·log p)"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-revisao-completa.md",
+      "linha": 138,
+      "trecho": "#### 7. Li Criterion — λ_n > 0 para n = 1..100"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-revisao-completa.md",
+      "linha": 141,
+      "trecho": "λ_n = Σ_ρ 2(1 - cos(n×φ_ρ))  onde φ_ρ = atan2(γ, γ²-¼)"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-revisao-completa.md",
+      "linha": 144,
+      "trecho": "| n   | λ_n          | λ_n/n |"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-rh-c-k-serie.md",
+      "linha": 98,
+      "trecho": "2. **Orbital:** -Σ Λ(n)/√n · ĝ(ln n) (soma sobre prime powers)"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-rh-c-k-serie.md",
+      "linha": 119,
+      "trecho": "Σ_{γ>0} h(γ) = h(i/2) + (1/2π)∫₀^∞ h(r)·Φ(r)dr - Σ Λ(n)/√n · ĝ(ln n)"
+    },
+    {
+      "termo": "Poisson",
+      "arquivo": "research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md",
+      "linha": 79,
+      "trecho": "- Se $\\Lambda < 0$ fosse possível, a cascata SNR explodiria ainda mais rapidamente (o ruído seria menor do que $\\sqrt{X}$). Isto é geometricamente proibido pelas propriedades do Gás de Primões (o erro Poisson/GUE que dita a \"variância natural\" da eliminação dos múltiplos)."
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 215,
+      "trecho": "## 6. Möbius como Operador de Paridade"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 219,
+      "trecho": "A função de Möbius $\\mu(n)$ para inteiros coprimos com $P_k\\#$ (i.e., $n$ no subespaço pós-crivo) é:"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 133,
+      "trecho": "Os cancelamentos de fase entre zeros ($e^{i\\gamma \\ln X}$) causam oscilações na amplificação total para $X$ finito. Para eliminar esta dependência, usamos o segundo momento de Cramér-Ingham."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 133,
+      "trecho": "Os cancelamentos de fase entre zeros ($e^{i\\gamma \\ln X}$) causam oscilações na amplificação total para $X$ finito. Para eliminar esta dependência, usamos o segundo momento de Cramér-Ingham."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 135,
+      "trecho": "**Teorema 3 (Cramér, 1922; Ingham, 1932).** Incondicionalmente:"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 135,
+      "trecho": "**Teorema 3 (Cramér, 1922; Ingham, 1932).** Incondicionalmente:"
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 177,
+      "trecho": "**Via B (Analítica):** Provar directamente que o segundo momento de Cramér-Ingham implica $\\theta = 1/2$ usando a positividade da contribuição de cada zero. Isto reduziria RH a uma propriedade de positividade da forma quadrática $\\sum 1/|\\rho|^2$."
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 177,
+      "trecho": "**Via B (Analítica):** Provar directamente que o segundo momento de Cramér-Ingham implica $\\theta = 1/2$ usando a positividade da contribuição de cada zero. Isto reduziria RH a uma propriedade de positividade da forma quadrática $\\sum 1/|\\rho|^2$."
+    },
+    {
+      "termo": "Cramér",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 189,
+      "trecho": "| Segundo momento $\\int |\\psi - x|^2$ | Cramér | 1922 |"
+    },
+    {
+      "termo": "Cramer",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 189,
+      "trecho": "| Segundo momento $\\int |\\psi - x|^2$ | Cramér | 1922 |"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 115,
+      "trecho": "### 6.2. O Operador de Projeção: Inversão de Möbius da Prime Zeta"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 121,
+      "trecho": "Invertendo por Möbius:"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 125,
+      "trecho": "**Os primos são literalmente extraídos de $\\zeta$ por uma projeção de Möbius.** A função $\\mu$ descasca as camadas dimensionais: remove semi-primos ($\\Omega=2$), trimoléculas ($\\Omega=3$), etc., isolando os átomos puros."
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 133,
+      "trecho": "### 6.3. A Escada Termodinâmica: Erdős-Kac e as Escalas Naturais"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 133,
+      "trecho": "### 6.3. A Escada Termodinâmica: Erdős-Kac e as Escalas Naturais"
+    },
+    {
+      "termo": "Erdős",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 135,
+      "trecho": "O Teorema de Erdős-Kac diz que para \"quase todos\" os inteiros $n$, o número de fatores $\\Omega(n)$ satisfaz:"
+    },
+    {
+      "termo": "Erdos",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 135,
+      "trecho": "O Teorema de Erdős-Kac diz que para \"quase todos\" os inteiros $n$, o número de fatores $\\Omega(n)$ satisfaz:"
+    },
+    {
+      "termo": "Möbius",
+      "arquivo": "research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md",
+      "linha": 167,
+      "trecho": "Ferramenta: [hilbert_primes.html](em_validacao_3/hilbert_primes.html) — 6 modos de coloração (Tipo/Ω/mod6/mod30/Gap/Möbius)."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-roadmap-rh.md",
+      "linha": 48,
+      "trecho": "| F3  | ∏(1-1/p) = popcount/(len×30)                        | zq4_mertens       | 15 dígitos             |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-roadmap-rh.md",
+      "linha": 57,
+      "trecho": "| F10 |                                                     | M(x)              | /√x limitado até 2×10⁶ | sonda_rh       | 0.23 |"
+    },
+    {
+      "termo": "M(x)",
+      "arquivo": "research/linhagens/psq/PSQ-roadmap-rh.md",
+      "linha": 66,
+      "trecho": "| RH2 |                                         | M(x)                                  | = O(x^{1/2+ε}) |     | Σμ(n)            | / √x → 0      |"
+    },
+    {
+      "termo": "λ(n)",
+      "arquivo": "research/linhagens/psq/PSQ-roadmap-rh.md",
+      "linha": 69,
+      "trecho": "| RH5 | Li: λ_n > 0 para todo n                 |                                       |"
+    },
+    {
+      "termo": "log p",
+      "arquivo": "research/linhagens/psq/PSQ-sintese-e-proximos-passos.md",
+      "linha": 97,
+      "trecho": "- **Veredito:** O bypass de $O(\\log p)$ para $O(\\log^5 p)$ blindou o cálculo, eliminando o dependência excludente de heurísticas. A máquina agora extrai espectro de Funções-L nativamente."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-teoria-rh-resumo.md",
+      "linha": 57,
+      "trecho": "| 2 | \"Escudo de Taylor prova Nicolas\" | Erro de Mertens domina — mecanismo segue aberto |"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 104,
+      "trecho": "## 3. Conexão com Zhang-Maynard-Tao"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 106,
+      "trecho": "A maquinaria de Zhang (2013) e Maynard-Tao (2013) para gaps entre primos usa uma versão de BV com \"nível de distribuição\" $\\theta > 1/2$. Especificamente, precisam de:"
+    },
+    {
+      "termo": "Maynard",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 150,
+      "trecho": "2. **Ingrediente para gaps:** Se a maquinaria de Maynard-Tao puder ser adaptada para usar apenas módulos primoriais (em vez de todos os smooth), o nosso resultado daria gaps limitados com constantes melhores."
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-readme.md",
+      "linha": 50,
+      "trecho": "Estrutura              Teorema ρ<0 (identidade algébrica)                              EVT + Mertens"
+    },
+    {
+      "termo": "Mertens",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-resumo.md",
+      "linha": 44,
+      "trecho": "Estrutura               Teorema ρ<0 (identidade algébrica)                  EVT + Mertens"
+    }
+  ],
+  "total_hits": 496,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}

@@ -1,0 +1,656 @@
+ The Poisson–Dirichlet law for prime predecessors
+
+ OpenAI
+ September 24, 2026
+
+ Abstract
+
+ For a prime p chosen uniformly from 3 ≤ p ≤ x, list the prime factors of p − 1 in decreasing
+order, with multiplicity. As x → ∞, their logarithms, divided by log(p − 1), converge in every
+finite joint distribution to the Poisson–Dirichlet distribution with parameter one. This proves
+the conjecture of Ford, Konyagin and Luca.
+
+Contents
+
+1 Introduction 2
+
+2 Conventions and analytic inputs 5
+
+2.1 Prime estimates and mean squares . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+2.2 Prime polynomials and logarithmic phases . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+2.3 Elementary rough counts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+2.4 A sieve for nonnegative weighted objects . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+3 A determinant estimate with marks on one side 9
+
+3.1 Cauchy’s inequality and the normalization of the square . . . . . . . . . . . . . . . . 10
+
+3.2 Physical states, good positions, and endpoint vectors . . . . . . . . . . . . . . . . . . 11
+
+3.3 From the moment to endpoint pairings . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+3.4 Uniform residues at a primitive root . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+3.5 Independent residue lines and the archimedean error budget . . . . . . . . . . . . . . 17
+
+4 Signed memory and the determinant moment 18
+
+[... linhas omitidas 41-97 do texto integral ...]
+A Prime polynomials and logarithmic phases 64
+
+A.1 Elementary estimates and quantitative power sums . . . . . . . . . . . . . . . . . . . 64
+
+A.2 Logarithmic phases on progressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+
+A.3 A zero-free strip from the phase estimate . . . . . . . . . . . . . . . . . . . . . . . . . 69
+
+A.4 Mellin inversion and the prime polynomial . . . . . . . . . . . . . . . . . . . . . . . . 71
+
+References 73
+
+1 Introduction
+
+The prime factors of a typical integer, viewed on a logarithmic scale, form a random partition of
+unit mass. We prove that the same limiting partition occurs for the predecessor of a uniformly
+chosen prime.
+
+ For a prime p ≥ 3, list the prime factors of p − 1, with multiplicity, in decreasing order,
+
+ q1(p) ≥ q2(p) ≥ · · · ,
+
+and put qj(p) = 1 after the list is exhausted. Define
+
+ Vj (p) = log qj(p) .
+ log(p − 1)
+
+Then Vj(p) ≥ 0 and j Vj(p) = 1.
+ Let U1, U2, . . . be independent uniform random variables on (0, 1), and form the stick fragments
+
+ 
+
+ B1 = 1 − U1, Bj =  Ui (1 − Uj) (j ≥ 2). (1.1)
+
+ i<j
+
+Their decreasing rearrangement (L1, L2, . . .) has the Poisson–Dirichlet distribution with parameter
+one, denoted PD(1). Write π(x) for the number of primes at most x.
+
+ 2
+Theorem 1.1. For every fixed k ≥ 1 and every bounded continuous function F : [0, 1]k → R,
+
+lim 1 F V1(p), . . . , Vk(p) = EF (L1, . . . , Lk). (1.2)
+
+x→∞ π(x) − 1 3≤p≤x
+
+ p prime
+
+The limit holds through all real x and uses ordinary equal weighting of the primes.
+
+ Theorem 1.1 resolves positively the conjecture of Ford, Konyagin and Luca [13, Section 6,
+Conjecture 5]. Their formulation uses the same multiplicity convention, normalization, and ordinary
+counting distribution on primes. The assertion includes all finite joint distributions, strengthening
+the largest-factor prediction alone.
+
+History and significance. For ordinary uniformly sampled integers, the largest-factor law
+begins with Dickman [7] and the smooth-number estimates of de Bruijn [6]. Billingsley proved the
+joint limiting law of the ordered large prime divisors [5]. Donnelly and Grimmett [8, Theorem 1
+and Corollaries 2–3] gave a size-biased treatment, including multiplicities, leading directly to the
+stick-breaking and Poisson–Dirichlet descriptions. Arratia, Kochman and Miller [2] express this
+identification through the joint intensities of distinct factor tuples. Our final passage from interior
+factor statistics to ranked factors uses the same size-biased approach; that passage is proved explicitly
+in Section 8.
+
+ The shifted-prime problem has a different arithmetic difficulty: requiring a product of large
+primes to divide p − 1 places p in a progression with that product as modulus. Standard distribution
+estimates give useful information for products below a fixed power of x, whereas the full factor
+partition involves products throughout the range below x. The smoothness question arose in Erdős’s
+work on Euler’s function [9, 10], and Pomerance [23] developed its connection with large totient
+fibers. Baker and Harman [3, Theorem 1] and Lichtman [18, Theorem 1.1] obtained lower bounds of
+the form x/(log x)C for primes with smooth predecessors, at thresholds x0.2961 for p ≤ x and x0.2844
+for x < p ≤ 2x, respectively.
+
+ For shifted primes, Granville states the conjectural asymptotic [15, Section 5.3, Equation (5.1)]
+
+#{p ≤ x : P +(p − 1) ≤ x1/u} ∼ π(x)ρ(u) (u ≥ 1 fixed), (1.3)
+
+where P +(n) is the largest prime factor, with P +(1) = 1, and the Dickman function is determined
+by ρ(u) = 1 for 0 ≤ u ≤ 1 and uρ′(u) + ρ(u − 1) = 0 for u > 1. Theorem 1.1 resolves this fixed-u
+conjecture positively and proves the complete joint limiting law. The use of x rather than p − 1 in
+the threshold in (1.3) causes no change: restrict first to εx < p ≤ x, where log(p − 1)/ log x → 1
+uniformly, and then let ε ↓ 0. The largest part of PD(1) has the continuous Dickman distribution,
+by the ordinary-integer limit in [8, Section 1] and the smooth-number asymptotic in [15, Section 1,
+Equation (1.1)]; hence the corresponding threshold sandwich applies.
+
+ The closest general distribution theorem is due to Bharadwaj and Rodgers [4, Theorem 7].
+Their Poisson–Dirichlet theorem applies to nonnegative sequences satisfying their regularity and
+congruence-uniformity hypotheses, with level of distribution one. For shifted primes this gives the
+full law under the Elliott–Halberstam conjecture, as anticipated in [13, Section 6]. Unconditionally,
+[4, Proposition 2 and Lemma 8] give level one half and the corresponding factor correlations for
+tests supported where the sum of the logarithmic coordinates is less than one half. Our extraction
+reaches every compact subset of the open simplex with coordinate sum less than one, and the final
+probability argument controls its boundary. All smoothness parameters in (1.3) remain fixed as x
+grows.
+
+ 3
+ There is also strong recent information about the small prime divisors of shifted primes. Ford
+[12] proves a total-variation approximation for their valuations on subpower ranges; Gorodetsky
+[14] obtains such approximations within a general sieve model. The large-factor law studied here
+concerns the logarithmic mass carried by prime factors of polynomial size.
+
+ Ford, Konyagin and Luca formulated their conjecture in studying prime chains and Pratt trees.
+Theorem 1.1 supplies the factorization law at the root of their probabilistic model; the recursive
+independence assumptions used for later generations are additional hypotheses. Smooth predecessors
+also underlie the Carmichael-number construction of Alford, Granville and Pomerance [1], together
+with a separate progression-distribution input.
+
+ The companion article Weighted dilation graphs, smooth shifted primes and totient fibers [21,
+Theorem 1.2], denoted S, proves that, for every fixed positive smoothness exponent, there are
+x1−o(1) primes in its stated interval with smooth predecessors. Such a lower bound does not imply
+a positive limiting proportion, much less (1.2). We use S’s dilation-graph operator theorems in a
+different extraction argument. Section 6 states their precise contracts and verifies the new endpoint
+hypotheses. The long-prime polynomial and logarithmic-phase estimates needed in both analytic
+branches are proved in Appendix A; Section 2 records the ranges in which we use them.
+
+The new analytic step. The main new estimate is Theorem 3.1: a marked Type II estimate in
+which only the predecessor side carries divisor marks, namely weights recording selected small prime
+divisors. It permits a prime factor on the other side to be replaced by a rough integer, free of primes
+below a prescribed cutoff, with its local density. Cauchy’s inequality, applied after dividing out one
+tuple of marks, leads to a small-determinant relation between primitive lattice vectors. We average
+its long signed moments using a root-residue formula and an exact memory expansion. The memory
+records a prime across gaps between its uses, so its divisibility probability is charged only once.
+
+ The root coordinates are restricted by quantitative separation conditions. These give both a
+balanced lattice box for fresh-label minor arcs and a separation rule for retrieving remembered
+labels. Global distinctness is then restored by grouping equalities between newly drawn prime labels
+according to their rank, the number of independent equality constraints. High ranks supply many
+small point-probability factors, whereas low ranks alter only a vanishing fraction of the signed
+edge contractions. The resulting estimate has arbitrarily strong fixed logarithmic precision, with a
+number of marking bands independent of their particular fixed exponents.
+
+ The signed-moment method has precedents in divisibility graphs. Helfgott and Radziwiłł center
+prime-divisibility weights by subtracting 1/p and analyze high traces through prime-labelled walks
+[16, Sections 1.3, 1.5 and 5]. Their proposed composite shifts [16, Section 9.1] are developed by
+Pilatte using products of primes and a non-backtracking trace estimate [22, Definition 3.2 and
+Proposition 5.3]. Recurring prime labels create dependencies in these walk expansions. Here the
+state contains active prime lists and a primitive lattice vector. At each prime p, root averaging gives
+a uniform projective line, so a specified line has probability 1/(p + 1). The memory preserves that
+line across gaps between active runs. Sections 3–4 develop this determinant geometry and prove the
+exact memory identity; Section 5 supplies the complementary major-term estimate.
+
+From marked correlations to the full law. The second estimate, Theorem 6.1, uses marks on
+both endpoints. We apply the general graph inputs of S to a centered long-prime divisor statistic
+and prove the required new endpoint Fourier estimates. A small mark restricts difficult frequencies
+to a sparse set; a long-prime polynomial controls the positive tuple term there, and a finite divisor
+model controls the constant term.
+
+ A first-moment presieve and the one-sided estimate replace all prime slots of the composite terms
+
+ 4
+ Determinant graph Dilation-graph inputs
+ and signed memory and endpoint estimates
+
+ Sections 3–4 Section 6
+
+ major-term estimate Two-sided marked correlation
+ Section 5 Theorem 6.1
+
+One-sided marked correlation
+ Theorem 3.1
+
+ Presieve, replacement of prime
+ slots, and averaging of marks
+ Interior factorial moments: Theorem 7.1
+
+ Size-biased sampling, full mass,
+ and decreasing rearrangement
+ Poisson–Dirichlet limit: Theorem 1.1
+
+Figure 1: The proof has two analytic inputs. The one-sided estimate replaces prime slots in
+composite terms by rough slots. Successful marking brings the resulting centered statistic under
+the two-sided estimate. Averaging the fixed marks then gives interior moments; the probability
+argument recovers the full law. Appendix A supplies the long-prime and logarithmic-phase estimates
+used in the analytic branches.
+
+by rough slots. Successful marking groups then bring these composite terms within the two-sided
+estimate. Averaging over disjoint fixed marking arrays removes the marks from the prime average.
+This proves interior factorial-moment asymptotics for ordinary prime dyads.
+
+ Finally, sequential size-biased sampling turns the interior factorial measures into probability
+densities of total mass one. This excludes escape to the boundary and yields the stick fragments in
+(1.1). The expected undrawn mass controls sorting, and a finite dyadic decomposition gives all real
+upper endpoints. We provide this probability argument explicitly, since restricted-support moment
+formulas alone are not the statement of Theorem 1.1. Figure 1 summarizes the dependence of these
+steps. The two-sided endpoint analysis is in Section 6, the prime extraction and removal of marks
+in Section 7, and the probability argument in Section 8.
+
+2 Conventions and analytic inputs
+
+Throughout the proof x is a real parameter tending to infinity, and
+
+L = log x, W = exp(L0.24), V (W ) = 1 e(t) = exp(2πit).
+ 1− ,
+ p
+ p≤W
+
+A positive integer is rough if none of its prime factors is at most W ; we set P −(1) = ∞. Prime
+variables in explicitly indicated prime sums range only over primes. The functions τ (n) and τj(n)
+count divisors and ordered factorizations into j positive integers, respectively. Dirichlet characters
+are zero on nonunits. We use n ≍ H for a fixed bounded enlargement of [H, 2H].
+
+ Every unspecified exponent of L is fixed before x tends to infinity. Constants may depend on
+previously fixed data. Whenever an exponent must be independent of a marking parameter, this is
+
+ 5
+stated explicitly. The number of determinant pads in Sections 3–5 grows slowly with L; the padding
+parameter in Section 6 is instead a sufficiently large fixed integer. These are separate constructions.
+
+ We use the dilation-graph and ideal-kernel theorems of the companion Weighted dilation graphs,
+smooth shifted primes and totient fibers [21], denoted S. Its complete text accompanies this article.
+Section 6 states the exact operator contracts and verifies their endpoint hypotheses. The long-prime
+and logarithmic-phase estimates stated below are pr√oved in Appendix A. Our presieving cutoff is
+always the W defined above; it is not S’s cutoff exp( log x).
+
+2.1 Prime estimates and mean squares
+
+Lemma 2.1 (Prime estimates). The prime number theorem holds with an error smaller than every
+fixed negative power of the logarithm. In particular, as y → ∞,
+
+ 1 1 e−γE
+ p = log log y + cM + o(1), 1− ∼ ,
+ p log y
+ p≤y p≤y
+
+where cM and γE are constants. For fixed A, C > 0, uniformly for r ≤ (log y)C and (a, r) = 1,
+
+ Li(y) y
+ #{p ≤ y : p ≡ a (mod r)} = φ(r) + OA,C (log y)A .
+
+The constants need not be effective.
+
+These classical estimates follow from the quantitative prime number theorem, Siegel–Walfisz,
+
+and Mertens’ theorems; see [27, Corollary 39 and Exercises 40, 64] and [26, Theorems 15, 26]. The
+
+harmonic asymptotic also follows by partial summation of the prime number theorem. Thus, for
+
+every fixed a > 0,
+
+ 1 (2.1)
+ = log 2 + o(1).
+
+ exp(La)≤p≤exp(2La) p
+
+We use prime asymptotics only on fixed positive-power ranges or on intervals for which taking
+differences of the stated estimates gives the required absolute error.
+
+ For the classical, stronger coefficient-independent mean-value theorem, see [20, Theorem 2 and
+Corollary 3]. We prove the weaker bounds needed here directly.
+
+Lemma 2.2 (Divisor moments and Dirichlet mean squares). For every fixed nonnegative integer k
+there is Ck such that
+
+ τ (n)k ≪k Y (log(2Y ))Ck , τ (n)k ≪k (log(2Y ))Ck .
+ n
+ n≤Y n≤Y
+
+Let P (t) = n≤Y cnnit. On every real interval I of length T ≥ 0,
+
+ |P (t)|2 dt ≪ (T + Y log(2Y )) |cn|2, (2.2)
+ (2.3)
+ I n
+
+ |P (t)|2 ≪ (T + 1 + Y log(2Y ))(log(2Y ))2 |cn|2,
+
+ t∈T n
+
+whenever T ⊂ I has mutual spacing at least one. The constants in these two inequalities are absolute
+and do not depend on how the coefficients were formed.
+
+ 6
+Proof. Unique factorization and positivity bound the harmonic divisor sum by
+
+ (a + 1)k 1 + 2k + Ok (p−2 ) ≪k (log(2Y ))Ck .
+ pa = p
+p≤Y a≥0 p≤Y
+
+Multiplication by Y gives the counting bound. For the continuous mean square, expand the square
+and integrate. The diagonal is T n |cn|2. For m ̸= n, the integral has absolute value at most
+2/| log(n/m)| ≪ Y /|n − m|. The inequality 2|cncm| ≤ |cn|2 + |cm|2 and the harmonic sum over
+|n − m| give (2.2). On the unit interval centered at each point of T , the one-dimensional Sobolev
+inequality bounds |P (t)|2 by a constant times the integral of |P |2 + |P ′|2. These intervals have
+bounded overlap and lie in an interval of length T + 1. Apply the continuous estimate to P and P ′,
+
+whose coefficients are i(log n)cn, to obtain (2.3).
+
+ The coefficient-independent formulation in (2.2)–(2.3) is important: later a small-prime poly-
+nomial is raised to a growing power, whose coefficient norm is bounded separately by a factorial
+estimate. Fixed divisor moments alone are not applied at that growing order.
+
+2.2 Prime polynomials and logarithmic phases
+
+Lemma 2.3 (Long prime polynomial). Fix 0 < τ < η < 1 and C, A > 0. There is B0 =
+B0(τ, η, C, A) such that, uniformly for
+
+ xτ ≤ N ≤ xη, q ≤ LC , LB0 ≤ |t| ≤ x2,
+ 2
+
+every Dirichlet character χ modulo q and every interval I ⊂ [N, 2N ] satisfy
+
+ χ(p)p−1+it ≪τ,η,C,A L−A. (2.4)
+
+ p∈I
+
+ The complete proof is Lemma A.1 in Appendix A, with exactly the displayed ranges. Partial
+summation converts the reciprocal weight in (2.4) to normalization by N on a dyadic interval.
+
+Lemma 2.4 (Logarithmic phases on progressions). Fix C > 0. There is an absolute constant
+C3 > 0 such that, for sufficiently large x in terms of C, the following holds uniformly:
+
+ L ≤ N ≤ 2x5, q ≤ LC , L ≤ |t| ≤ 4x3.
+exp (log L)2 exp 2(log L)2
+
+For every residue a (mod q) and every interval I ⊂ [N, 2N ],
+
+ nit N L . (2.5)
+ ≪ exp − (log L)C3
+ n∈I
+ q
+
+ n≡a (mod q)
+
+ The proof is Lemma A.5 in Appendix A. The estimate applies to arbitrary residue classes, not
+
+only units. At lower frequencies we use the elementary sum–integral comparison on a progression.
+For N ≥ xδ, q ≤ LC and 1 ≤ |t| ≤ exp(L/(log L)2), it gives
+
+ q nit ≪ 1 + x−cδ , (2.6)
+
+ N n∈I |t|
+
+ n≡a (mod q)
+
+ 7
+after decreasing cδ > 0 if necessary. Indeed the integral is O(N/(q|t|)), and the endpoint/total-
+variation error is O(1 + |t|). The same estimate holds after partial summation against a smooth
+factor with fixed logarithmic derivative costs, with those costs included in the implied logarithmic
+power.
+
+2.3 Elementary rough counts
+
+Lemma 2.5 (Rough integers in long intervals). Fix δ > 0, C > 0, 0 < a < 1 and A > 0. Suppose
+xδ ≤ H ≤ xC and I ⊂ [H, 2H] is an interval. Then
+
+#{n ∈ I : P −(n) > W } = V (W )|I| + O(HL−A). (2.7)
+
+If d ≤ exp(La) and every prime divisor of d exceeds W , then for every residue b (mod d),
+
+#{n ∈ I : n ≡ b (mod d), P −(n) > W } = V (W )|I| + O H L−A . (2.8)
+ d d
+
+For every character χ modulo q ≤ LC,
+
+ χ(n) = 1χ principalV (W )|I| + O(HL−A). (2.9)
+
+ n∈I
+P −(n)>W
+
+All statements are uniform in the indicated intervals and residues.
+
+Proof. Use consecutive even and odd Bonferroni truncations for the events p | n, p ≤ W , at depths
+h and h + 1, with h ≍ CA log L. Their divisors are at most
+
+ W h+1 = exp OA(L0.24 log L) = xo(1).
+
+The number of divisor terms and their total absolute integer coefficient mass are also xo(1). Counting
+each progression by its length divided by the modulus costs at most one per term. Writing
+SW = p≤W 1/p = O(log L), the difference of the two model bounds is at most
+
+ SWh+1 ,
+ (h + 1)!
+
+which is smaller than any prescribed power of L−1 on choosing the fixed constant CA sufficiently
+large. The full model product is V (W ).
+
+ For (2.8), each sieve divisor is coprime to d, so the Chinese remainder theorem gives main term
+|I|/(de) for the divisor e. The same omitted-degree bound is multiplied by H/d. The total endpoint
+error remains xo(1), which is smaller than (H/d)L−A, since d = xo(1) and H ≥ xδ. This proves both
+counting formulas.
+
+ For (2.9), first count a fixed unit residue class modulo q. Primes dividing q are automatically
+absent; the model density in that progression is
+
+1 1 V (W )
+ 1− = .
+q p φ(q)
+ p≤W
+
+ p∤q
+
+The endpoint and Bonferroni errors have arbitrary logarithmic precision, uniformly for q ≤ LC.
+Sum with the character over the unit residue classes, choosing the precision first to absorb their
+number. Character orthogonality gives the displayed answer.
+
+ 8
+2.4 A sieve for nonnegative weighted objects
+
+Lemma 2.6 (Block sieve). Consider finitely many objects with nonnegative weights and a bad
+condition at each of some designated primes p ≤ z. Suppose that the total weight on which all
+conditions indexed by the primes dividing a squarefree d hold is
+
+ Xg(d) + r(d),
+
+including d = 1, where X ≥ 0, g is multiplicative, and fixed η0 > 0, C0 satisfy
+
+0 ≤ g(p) ≤ 1 − η0, g(p) ≤ C0 (w > 1).
+
+ w<p≤w2
+
+For every sufficiently large even integer h, the weight avoiding all designated bad conditions is
+
+  
+
+X (1 − g(p)) 1 + O(e−h)   (2.10)
+ + O |r(d)| .
+ 
+ 
+
+ p≤z  d≤z4h+2 
+
+ d squarefree
+
+Products and sums use only designated primes. Constants depend only on the density bounds and
+are uniform in h. For h = 2, an upper bound holds with a fixed constant times the main term and
+the same remainder sum.
+
+ This is the block sieve of S [21, Lemma 2.9]. Its upper and lower polynomials have coefficients of
+absolute value at most one, supported on squarefree d ≤ z4h+2; the upper polynomial is nonnegative.
+We will supply all needed remainder estimates for our particular weights. No assertion detecting
+primes from congruence information alone is included in this input.
+
+[... linhas omitidas 529-4234 do texto integral ...]
+
+ 63
+A Prime polynomials and logarithmic phases
+
+This appendix proves the two estimates used in Section 2: cancellation in prime polynomials up
+to height x2, and cancellation of logarithmic phases in arithmetic progressions. We retain the
+quantitative dependence on the degree in the classical Vinogradov mean-value iteration; compare
+Stechkin [25] and Ford [11, discussion preceding Theorem 3]. The logarithmic-phase method and its
+application to zero-free regions are classical; stronger estimates are available in [11, Theorem 2 and
+Corollary 2A] and [17, Theorem 1.1]. The weaker forms below suffice and will be proved in full.
+Throughout this appendix, L = log x and T = log L.
+
+Lemma A.1 (Long prime polynomial). Fix 0 < τ < η < 1, C > 0, and A > 0. There is a constant
+
+B0 = B0(τ, η, C, A) such that, uniformly for
+[... linhas omitidas 4250-4254 do texto integral ...]
+
+ χ(p)p−1+it ≪τ,η,C,A L−A. (A.1)
+
+ p∈I
+
+ The proof proceeds from a quantitative power-sum estimate to cancellation for a logarithmic
+phase, then to a high-height zero-free strip, and finally to primes by Mellin inversion.
+
+A.1 Elementary estimates and quantitative power sums
+
+We use two elementary estimates before the mean-value iteration. The first is an immediate
+consequence of the prime number theorem already recorded in Lemma 2.1.
+
+[... linhas omitidas 4268-4314 do texto integral ...]
+
+ f (α) = e αjnj ,
+
+ n=1 j=1
+
+orthogonality gives Js,k(M ) = [0,1]k |f (α)|2s dα.
+ The argument uses the classical Vinogradov mean-value method in Linnik’s p-adic form; see
+
+Wooley [28, Section 2, pp. 1583–1585] for an exposition. We derive the required degree-uniform
+quantitative estimate below, without invoking the modern efficient-congruencing theorem of that
+paper.
+
+Lemma A.4 (A quantitative power-sum bound). There are absolute constants C1, C2 > 0 such
+[... linhas omitidas 4328-4575 do texto integral ...]
+
+Every fixed power of T is o(L/T 2). Thus the right-hand side of (A.12) is at most H exp(−c1L/T 10)
+for some absolute c1 > 0, once x is sufficiently large. The errors in (A.9) are smaller. Increasing a
+fixed exponent C3 > 10 absorbs c1 and proves the Lemma.
+
+ 68
+A.3 A zero-free strip from the phase estimate
+
+We next convert progression cancellation into a bound for a Dirichlet L-function near Re s = 1. A
+local logarithmic-derivative formula and the classical positive trigonometric polynomial then exclude
+zeros in the narrower strip needed for Mellin inversion.
+
+ We write D(s, χ) for the Dirichlet L-function, to distinguish it from L = log x. Characters need
+[... linhas omitidas 4589-4680 do texto integral ...]
+ = z 1 a + R2 a .
+ − − az
+
+The second term is O(1/r∗) on |z| ≤ 2r∗, uniformly in |a| < R. There are OC(T 2) such terms, giving
+exactly (A.15).
+
+Lemma A.8 (A zero-free strip at large height). For each fixed C > 0 there is c = c(C) > 0 such
+that every character of modulus at most LC has no zero in
+
+ Re s ≥ 1 − cT 2/L, 1 ≤ | Im s| ≤ x3. (A.16)
+
+Moreover,
+
+[... linhas omitidas 4694-4724 do texto integral ...]
+its sum has absolute imaginary part between 1 and x3, since 2 ≤ | Im s| ≤ x3/2 and r∗ = o(1). By
+(A.16), its horizontal distance from s is at least cT 2/(2L). The OC(T 2) zero terms and the local
+error therefore total OC(L), proving (A.17).
+
+A.4 Mellin inversion and the prime polynomial
+
+The zero-free strip permits a short contour shift while keeping the imaginary part away from
+zero. Smoothing the interval first makes the horizontal edges and discarded Mellin tails uniformly
+negligible.
+
+Proof of Lemma A.1. We first establish the analogous bound with the von Mangoldt weight. Let
+δ = L−A−4. Smooth the indicator of I/N ⊂ [1, 2] by convolution with a nonnegative smooth kernel
+
+[... linhas omitidas 4738-4822 do texto integral ...]
+References
+
+ [1] W. R. Alford, Andrew Granville, and Carl Pomerance. There are infinitely many Carmichael
+ numbers. Annals of Mathematics, 139(3):703–722, 1994.
+
+ [2] Richard Arratia, Fred Kochman, and Victor S. Miller. Extensions of Billingsley’s theorem via
+ multi-intensities. https://arxiv.org/abs/1401.1555v1, 2014. Version 1, January 8, 2014.
+
+ [3] R. C. Baker and Glyn Harman. Shifted primes without large prime factors. Acta Arithmetica,
+ 83(4):331–361, 1998.
+
+ [4] Abhishek Bharadwaj and Brad Rodgers. Large prime factors of well-distributed sequences.
+ Canadian Mathematical Bulletin, pages 1–17, 2026. First View, published online April 17,
+ 2026; arXiv:2402.11884v4, April 9, 2026.
+
+ [5] Patrick Billingsley. On the distribution of large prime divisors. Periodica Mathematica
+ Hungarica, 2:283–289, 1972.
+
+ [6] N. G. de Bruijn. On the number of positive integers ≤ x and free of prime factors > y.
+ Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, Series A,
+ 54(1):50–60, 1951.
+
+ [7] K. Dickman. On the frequency of numbers containing prime factors of a certain relative
+ magnitude. Arkiv för Matematik, Astronomi och Fysik, 22A(10):1–14, 1930.
+
+ [8] Peter Donnelly and Geoffrey Grimmett. On the asymptotic distribution of large prime factors.
+ Journal of the London Mathematical Society, 47(3):395–404, 1993.
+
+ [9] Paul Erdős. On the normal number of prime factors of p − 1 and some related problems
+ concerning Euler’s φ-function. The Quarterly Journal of Mathematics, os-6(1):205–213, 1935.
+
+[10] Paul Erdős. On pseudoprimes and Carmichael numbers. Publicationes Mathematicae Debrecen,
+ 4:201–206, 1956.
+
+[11] Kevin Ford. Vinogradov’s integral and bounds for the Riemann zeta function. Proceedings of
+ the London Mathematical Society, 85(3):565–633, 2002. Author version: arXiv:1910.08209v1.
+
+[12] Kevin Ford. Poisson approximation of prime divisors of shifted primes. International
+ Mathematics Research Notices, 2025(7):rnaf079, 2025. 16 pages.
+
+[13] Kevin Ford, Sergei V. Konyagin, and Florian Luca. Prime chains and Pratt trees. Geometric
+ and Functional Analysis, 20(5):1231–1258, 2010. Author version: arXiv:0904.0473v4,
+ September 15, 2010.
+
+[14] Ofir Gorodetsky. A Kubilius model for sieve-theoretic sequences. Analysis Mathematica, 2026.
+ Published online August 14, 2026; arXiv:2608.14190v1.
+
+[15] Andrew Granville. Smooth numbers: computational number theory and beyond. In J. P.
+ Buhler and P. Stevenhagen, editors, Algorithmic Number Theory: Lattices, Number Fields,
+ Curves and Cryptography, volume 44 of Mathematical Sciences Research Institute Publications,
+ pages 267–323. Cambridge University Press, Cambridge, 2008.
+
+[16] Harald Andrés Helfgott and Maksym Radziwiłł. Expansion, divisibility and parity.
+ https://arxiv.org/abs/2103.06853v2, 2021. Version 2, April 13, 2021.
+
+ 73
+[17] Tanmay Khale. An explicit Vinogradov–Korobov zero-free region for Dirichlet L-functions.
+ The Quarterly Journal of Mathematics, 75(1):299–332, 2024.
+
+[18] Jared Duker Lichtman. Primes in arithmetic progressions to large moduli, and shifted primes
+ without large prime factors. https://arxiv.org/abs/2211.09641v1, 2022. Version 1,
+ November 14, 2022.
+
+[19] Kaisa Matomäki and Maksym Radziwiłł. Multiplicative functions in short intervals.
+ https://arxiv.org/abs/1501.04585v4, 2017. Version 4, October 15, 2017.
+
+[20] Hugh L. Montgomery and Robert C. Vaughan. Hilbert’s inequality. Journal of the London
+ Mathematical Society, 8:73–82, 1974.
+
+[21] OpenAI. Weighted dilation graphs, smooth shifted primes and totient fibers. OpenAI Math
+ Release preprint OAI:Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-
+ September-24-2026, 2026.
+
+[22] Cédric Pilatte. Improved bounds for the two-point logarithmic Chowla conjecture.
+ https://arxiv.org/abs/2310.19357v3, 2026. Version 3, August 25, 2026; first submitted in
+ 2023.
+
+[23] Carl Pomerance. Popular values of Euler’s function. Mathematika, 27(1):84–89, 1980.
+[24] Kannan Soundararajan. Moments of the Riemann zeta function. Annals of Mathematics,
+
+ 170(2):981–993, 2009.
+[25] S. B. Stechkin. Mean values of the modulus of a trigonometric sum. Trudy Matematicheskogo
+
+ Instituta imeni V. A. Steklova, 134:283–309, 1975. English translation: Proceedings of the
+ Steklov Institute of Mathematics 134 (1977), 321–350.
+[26] Terence Tao. 254A, notes 1: Elementary multiplicative number theory.
+ https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-
+ multiplicative-number-theory/, 2014. November 23, 2014. Theorems 15 and 26.
+[27] Terence Tao. 254A, notes 2: Complex-analytic multiplicative number theory.
+ https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-
+ multiplicative-number-theory/, 2014. December 9, 2014. Corollary 39, Exercise 40, and
+ Exercise 64.
+[28] Trevor D. Wooley. Vinogradov’s mean value theorem via efficient congruencing. Annals of
+ Mathematics, 175(3):1575–1627, 2012. doi:10.4007/annals.2012.175.3.12.
+
+ 74
+

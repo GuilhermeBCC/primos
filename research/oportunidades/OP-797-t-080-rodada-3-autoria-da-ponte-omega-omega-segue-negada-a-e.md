@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: encerrada
 origem: T-080 (RC-T-080-r3, agente-3, 2026-09-25)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-25
-atualizado_em: 2026-10-01
+atualizado_em: 2026-10-08
 ---
 
 # OP-797 — T-080 rodada 3: autoria da ponte omega-Omega segue negada a Erdos e Xylouris sem marcador em 4 passagens de resultado.md (linhas 70, 397, 404-405, 526), e a receita de verificacao de OP-396 busca a grafia do achado anterior, nao a proposicao

@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-080 rodada 2 §13, parecer de merito de agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
 medido_em:
   - research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md@88c36f51528f
   - research/tarefas/T-080/outbox/resultado.md@675b46bb791f
-atualizado_em: 2026-09-01
+atualizado_em: 2026-10-08
 ---
 
 # OP-397 — verificacao mecanica publicada dentro da propria secao que cita o comando e a string procurada nunca reproduz no artefato entregue: a §13 de T-080 declara 'nenhuma linha, exit=1' e contra-controle 0, e o blob entregue devolve 2 linhas com exit=0 e contra-controle 3, porque o grep foi rodado antes de a §13 ser anexada

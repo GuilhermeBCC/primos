@@ -1,28 +1,28 @@
 {
   "ator": "agente-7",
-  "servida_em": "2026-10-09T00:04:04.221Z",
-  "token": "c15571e2-dd8f-4648-93e8-7cce2b94a38e",
+  "servida_em": "2026-10-09T13:06:54.688Z",
+  "token": "354150eb-0b1b-42cd-a817-5aa51799cf9c",
   "ordem": {
-    "tarefa": "T-080",
-    "titulo": "obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastr",
-    "papel": "revisor-critico",
-    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
-    "pasta": "research/tarefas/T-080",
-    "estado_atual": "em_revisao",
-    "proximo_estado": "em_revisao",
-    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "tarefa": "T-204",
+    "titulo": "busca-literal.js: CORPUS_VAZIO nomeia a raiz contra a qual resolveu --em e --arquivo (OP-770)",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-204",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
     "ator": "agente-7",
     "oportunidades": [
       {
-        "id": "OP-838",
-        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
-        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
+        "id": "OP-843",
+        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
+        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
         "porque": "papel_alvo declarado"
       },
       {
-        "id": "OP-840",
-        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
-        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "id": "OP-861",
+        "arquivo": "research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de.md",
+        "titulo": "antes de instalar a copia de T-200, conferir os chamadores de transitionTask que levam a bloqueada ou cancelada sem ator fora da suite",
         "porque": "papel_alvo declarado"
       },
       {
@@ -50,33 +50,33 @@
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
-        "id": "OP-836",
-        "arquivo": "research/oportunidades/OP-836-a-reentrega-de-t-105-t-de-15-ago-em-16-16z-e-denominador-sim.md",
-        "titulo": "a reentrega de T-105 (T de 15/ago em 16:16Z e denominador simetrico) nao muda os membros dos conjuntos publicados por RES-T-162 e RES-T-163, mas os valores de 15/ago na tabela secao 3 de RES-T-162 sao do T antigo e as duas declaram o denominador simetrico nao medido",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-837",
-        "arquivo": "research/oportunidades/OP-837-res-t-105-reentrega-de-t-105-publica-as-contagens-14-travess.md",
-        "titulo": "RES-T-105 (reentrega de T-105) publica as contagens 14 travessias, sete estados e muda em 4 de 8 so no T declarado de 19/ago (03:45Z, 22/30), e no minuto que melhor reproduz a projecao (04:03Z, 28/30) contexto_pendente cruza e elas viram 15, oito e 3 de 8; secao 6 cita comando que imprime NaN e chama 0.231 de maximo",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-839",
-        "arquivo": "research/oportunidades/OP-839-montar-contexto-js-so-transporta-para-bundle-prova-contexto-.md",
-        "titulo": "montar-contexto.js so transporta para bundle/prova-contexto.md as secoes Instrucoes, Arquivos, Exclusoes e Referencias nao resolvidas do manifesto-montagem; a secao '## Portao de precedencia' de T-112 (manifesto-montagem.md l.546) fica fora, e e a segunda vez na mesma tarefa com montadores distintos",
-        "porque": "cita ferramenta ou artefato desta ordem"
-      },
-      {
-        "id": "OP-843",
-        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
-        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
+        "id": "OP-835",
+        "arquivo": "research/oportunidades/OP-835-c-020-tem-dossie-classificado-em-research-evidencias-brain-c.md",
+        "titulo": "C-020 tem dossie classificado em research/evidencias/brain/C-020 (mantido por T-175, apoiado_parcialmente) e nenhuma linha em research/migracao/propriedade.md (grep -c C-020 devolve 0), entao a entidade resolve como legado puro enquanto o dossie diverge do REGISTRY de proposito",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
         "id": "OP-844",
         "arquivo": "research/oportunidades/OP-844-nenhuma-guarda-impede-o-diretor-que-reescopou-o-criterio-de-.md",
         "titulo": "nenhuma guarda impede o diretor que reescopou o criterio de morte de executar a reentrega da mesma tarefa: em T-157 agente-2 executou a entrega original e reescreveu o contrato",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-846",
+        "arquivo": "research/oportunidades/OP-846-busca-literal-js-com-motor-auto-rg-harness-e-regex-ancorada-.md",
+        "titulo": "busca-literal.js com motor auto (rg-harness) e regex ancorada em fim de linha devolve zero atestado em arquivo CRLF: 'Perron$' sobre linha 'Teorema de Perron\\r\\n' da 0 hits com controle derivado passou=true, enquanto --motor node e grep -E acham 1; instancia medida da omissao unidirecional que a guarda MOTOR_DIVERGIU nao ve (classe de OP-615)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-847",
+        "arquivo": "research/oportunidades/OP-847-agents-md-2-10-clausula-de-ausencia-integrada-por-t-153-item.md",
+        "titulo": "AGENTS.md 2.10 (clausula de ausencia integrada por T-153) item 3 exige controle positivo 'pelo mesmo caminho', mas a frase final recomenda busca-literal.js, cujo reteste de controle roda fixo:true ignorarCaso:false (linhas 524-529) e nao pelas flags da consulta; achado 3 menor de RC-T-153 nao aplicado na integracao",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-849",
+        "arquivo": "research/oportunidades/OP-849-t-220-exige-o-enunciado-oficial-da-hipotese-de-riemann-clay-.md",
+        "titulo": "T-220 exige o enunciado oficial da Hipotese de Riemann (Clay) verbatim com fonte para aplicar o gate de enunciado ao artigo 10, e o acervo so tem a URL (referencias.md l.18): a montagem nao pode congelar a fonte e a rede esta fora do papel",
         "porque": "cita ferramenta ou artefato desta ordem"
       },
       {
@@ -87,14 +87,13 @@
       }
     ],
     "oportunidades_omitidas": {
-      "quantas": 12,
-      "de": 24,
+      "quantas": 9,
+      "de": 21,
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
-      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
     },
-    "frente": true,
-    "lease_veredito_token": "b4eec0bd-5239-46f1-8ece-5ae1533d29cb",
-    "lease_veredito_expira_em": "2026-10-09T01:04:04.217Z"
+    "lease_veredito_token": "3a781435-2184-4970-a915-0106270209a0",
+    "lease_veredito_expira_em": "2026-10-09T14:06:54.681Z"
   },
   "recusadas": []
 }

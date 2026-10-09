@@ -3,14 +3,21 @@ id: research.governanca.piloto-frente-admitida
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tarefa: T-080
+tarefa: nenhuma
 criado_em: 2026-10-08
 atualizado_em: 2026-10-08
 ---
 
-# Frente admitida do piloto de `DEC-008`: T-080
+# Frente admitida do piloto de `DEC-008`: nenhuma no momento (depois de T-080)
 
-## Admissão vigente: T-080 (2026-10-08)
+## Estado atual: sem frente (2026-10-09)
+
+`T-080` terminou `concluida` (integrada por `agente-5`). Nenhuma outra tarefa de `classe: pesquisa`
+viva pode ser servida: um laço sobre `research/tarefas/T-*/tarefa.md` em 2026-10-09T13:03Z lista só
+`T-066`, `T-104`, `T-189` e `T-215` em `bloqueada`, e `T-078` em `contexto_pronto` presa ao bundle de
+`sub-agente-1-ad`. A frente fica vazia até o planejador criar pesquisa nova a partir da fila.
+
+## Admissão anterior: T-080 (2026-10-08)
 
 `T-078` não pode ser servida a ninguém: `despertar.js --ator agente-6` lista em `recusadas` o motivo
 *"bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa"*, e

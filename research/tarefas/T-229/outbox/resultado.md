@@ -22,8 +22,8 @@ A hipótese testada é de Guilherme Farias Lima (via `OP-879`): se o Corolário 
 afirmação do projeto sobre `n(p)` é superada, contradita ou perde precedência.
 
 **O que a evidência sustenta: a hipótese não se confirma.** Nenhuma das 11 afirmações
-pré-registradas fica `superada`, `contradita` ou `perde-precedencia`. Seis ficam `complementada`
-e o resto `intocada` (tabela §3). A razão é de direção: tudo o que o projeto afirma sobre `n(p)`
+pré-registradas fica `superada`, `contradita` ou `perde-precedencia`: das 14 classificações da tabela
+§3 (13 linhas, A-11 dividida), 7 são `complementada` e 7 `intocada`. A razão é de direção: tudo o que o projeto afirma sobre `n(p)`
 é cota **inferior** (de `n(p)` e, via `n(p)`, de `ω(P_p)`), e o Corolário 1.2 é cota **superior**
 de `n(p)`.
 
@@ -119,10 +119,11 @@ Tentativa de refutar o zero fora do instrumento: a leitura integral de F-03, C-0
 
 ## 4. Contagem por classe
 
-`superada` 0 · `contradita` 0 · `perde-precedencia` 0 · `complementada` 7 linhas (A-01, A-02,
-A-03b, A-05, A-09a, A-09b, A-11/105-106) · `intocada` 6 linhas (A-03a, A-04, A-06, A-07, A-08,
-A-10, A-11/206 — A-11 aparece nas duas classes). Contagem por linha da tabela, gerada à mão a
-partir das 13 linhas. Nenhuma classificação muda o status canônico de claim algum.
+`superada` 0 · `contradita` 0 · `perde-precedencia` 0 · `complementada` 7 (A-01, A-02, A-03b, A-05,
+A-09a, A-09b, A-11 para OP-105/OP-106) · `intocada` 7 (A-03a, A-04, A-06, A-07, A-08, A-10, A-11 para
+OP-206). Contagem feita à mão sobre as 13 linhas da tabela (A-11 recebe duas classes) e conferível
+em `tabelas/afirmacao-x-corolario.csv` (`codigo/tabela.js` imprime a contagem). Nenhuma classificação
+muda o status canônico de claim algum.
 
 ## 5. Critério de morte
 

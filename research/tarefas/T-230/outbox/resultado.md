@@ -65,7 +65,7 @@ Arquivos na outbox (sha256 com LF, `tr -d '\r' < f | sha256sum`; nenhum dos `.js
 | arquivo | sha256 (LF) | papel |
 |---|---|---|
 | `codigo/portao-precedencia.js` | `91eb894baf842c216149ea54e5274fcbd73341747293e57ea37dde0e0a0a5499` | ferramenta corrigida, arquivo inteiro |
-| `codigo/portao-precedencia-comparadores.test.js` | `fe2f9c8a8d078cb1d972209e1ceba97db5dbdea1273ae8f999be3933c2c5824f` | teste novo (planta os dois casos) |
+| `codigo/portao-precedencia-comparadores.test.js` | `8cee69fb527e267207a4e76cfeab25e566981bafcf749f9b3e44a92f52d8649c` | teste novo (planta os dois casos) |
 | `tabelas/instalacao-diff.txt` | `d20dae8d29e4a5efd137a8ddaef84e64575b889f6133ad029f6d3858a9874558` | `diff -u` congelado -> candidato (50 linhas, `wc -l`) |
 
 Aplicacao exata, so depois de conferir que o vivo ainda e o congelado:
@@ -109,10 +109,13 @@ o controle positivo nesse arquivo lanca `controle positivo nao reapareceu`; as 3
 casam (`tabelas/teste-novo-contra-candidato.txt`).
 
 **P3 — verdadeira.** `research/testes/operacao.test.js` inteiro, rodado por
-`T230_PORTAO_ALVO=<versao> node --require codigo/gancho-portao.js --test-reporter=tap research/testes/operacao.test.js`:
-congelado 197 tests / 197 pass / 0 fail, exit 0, 55 s; candidato 197 / 197 / 0, exit 0, 54 s
+`node --test-reporter=tap codigo/gancho-portao.js <versao> research/testes/operacao.test.js`:
+congelado 197 tests / 197 pass / 0 fail, exit 0, 59 s; candidato 197 / 197 / 0, exit 0, 58 s
 (`tabelas/operacao-test-congelado.txt`, `tabelas/operacao-test-candidato.txt`; o gancho imprime
-o sha256 da versao carregada na primeira linha de cada log). Os tres testes da ferramenta
+o sha256 da versao carregada na primeira linha de cada log; corrida refeita depois que
+`tarefas.js` recusou a primeira entrega por `CODIGO_SEM_INTERFACE` no gancho, que era preload
+sem guarda `require.main`, e o teste novo recebeu `module.exports` pela mesma recusa; a primeira corrida, com o gancho antigo, deu os mesmos 197/197 nas
+duas versoes). Os tres testes da ferramenta
 (`OP-253`, `OP-804/T-214`, `OP-824/T-216`) dao `ok` nas duas; `diff` dos nomes e veredictos
 das duas listas TAP: vazio. Tempos sao parede de uma sessao, maquina compartilhada com
 `T-226..T-229` (informativo, nao criterio).
@@ -188,21 +191,21 @@ Hipotese, nao prova.
 | arquivo | sha256 |
 |---|---|
 | `codigo/conferir-cru-t230.js` | `85bf02650670d21073746ea02cb1b29bb3ec71b5cb7e5ba96302b7bcee472418` |
-| `codigo/gancho-portao.js` | `77eb9b2f86bf4bdd334439d5288188dd544979c53dc9fba1d88feb0e5e1e796e` |
+| `codigo/gancho-portao.js` | `831d594d29a8844a4f494f37ae9ab06b672ee53a3366a6087fcc530d3af55f0d` |
 | `codigo/medir-t230.js` | `dc30abe32101c5121799680a7e1e2f26c48d494186fd390c59f637abd1a51f58` |
-| `codigo/portao-precedencia-comparadores.test.js` | `fe2f9c8a8d078cb1d972209e1ceba97db5dbdea1273ae8f999be3933c2c5824f` |
+| `codigo/portao-precedencia-comparadores.test.js` | `8cee69fb527e267207a4e76cfeab25e566981bafcf749f9b3e44a92f52d8649c` |
 | `codigo/portao-precedencia.js` | `91eb894baf842c216149ea54e5274fcbd73341747293e57ea37dde0e0a0a5499` |
 | `codigo/resumir-varredura-t230.js` | `ac855caba02589bbdb7c2784697fa8b3b01f9243d6901dfc0b1e61920d6d5e23` |
 | `tabelas/conferencia-cru-consulta2.json` | `069079ae8bd7f5ed2c7bf5c550e879fe644e71efffa6ffab3b4c76b880d8ec7a` |
 | `tabelas/instalacao-diff.txt` | `d20dae8d29e4a5efd137a8ddaef84e64575b889f6133ad029f6d3858a9874558` |
-| `tabelas/operacao-test-candidato.txt` | `7562dcdf4351dc38fa09abc76dbc33abdc0dfa7fc32b77ebdd7669247611cba1` |
-| `tabelas/operacao-test-congelado.txt` | `2866c4fe2e9610dd7e8dd87fed29847025635de3899f6db0dc22f51f38daafe2` |
+| `tabelas/operacao-test-candidato.txt` | `47a9b17d2e8b4a703e78af17b00efdb61009a5469ec6f6fb967fd45371bf47bc` |
+| `tabelas/operacao-test-congelado.txt` | `7a05cb77a5fa2ad682fd4c29175cd9387ec1a8cfbe83e42f7fc7ba931995cc22` |
 | `tabelas/regressao-consulta2.json` | `ceca89adb10fd929345b3d0583cbf35bd123c0d209d2d8c1db9d6eaeb9b9d7c3` |
 | `tabelas/regressao-consulta2.txt` | `a0a7966bc094c299c511b5eab8412aaa69cbeff61bd1ff2b23f946e5ecaf033f` |
 | `tabelas/regressao-varredura.json` | `92e5c672272e2eca51d9cc33038e70d21145a3c1122c8b4b02f1e14f52497a99` |
 | `tabelas/regressao-varredura.txt` | `9969133396e832c76b2d6d5fec4ceb75931135b03b7b15628dbc29d3ab052790` |
-| `tabelas/teste-novo-contra-candidato.txt` | `bd82eff38462a7195b96fa35ecbbbacb5255f1a8e66171e0d3642dccbd4b58f4` |
-| `tabelas/teste-novo-contra-congelado.txt` | `5e78ad658ed5f4e02132bff4fe11672e8bd598607120b156e4dee5deffa72e63` |
+| `tabelas/teste-novo-contra-candidato.txt` | `e539e23bbf9d09cd68be03754a7c0590afe2b0a44ae68c4ac9bf9dc3b1271ac0` |
+| `tabelas/teste-novo-contra-congelado.txt` | `f5e6ca35c89ddcf6236be494fc52cb1d7ae1a11a1cc282f8f4ecc9b073745b82` |
 
 Comandos de regeneracao (raiz do repositorio; `V` = `research/tarefas/T-230/bundle/arquivos/research/ferramentas/portao-precedencia.js`, `N` = `research/tarefas/T-230/outbox/codigo/portao-precedencia.js`, `C` = `research/tarefas/T-230/outbox/codigo`):
 
@@ -210,5 +213,5 @@ Comandos de regeneracao (raiz do repositorio; `V` = `research/tarefas/T-230/bund
     node $C/medir-t230.js varredura $V $N research/tarefas/T-230/bundle/arquivos/research/tarefas/T-216/outbox/tabelas/termos-varredura.txt <saida.json>
     node $C/conferir-cru-t230.js <regressao-consulta2.json> <saida.json>
     node $C/resumir-varredura-t230.js <regressao-*.json> <saida.txt>
-    T230_PORTAO_ALVO=$PWD/$V node --require $C/gancho-portao.js --test-reporter=tap $C/portao-precedencia-comparadores.test.js
-    T230_PORTAO_ALVO=$PWD/$N node --require $C/gancho-portao.js --test-reporter=tap research/testes/operacao.test.js
+    node --test-reporter=tap $C/gancho-portao.js $V $C/portao-precedencia-comparadores.test.js
+    node --test-reporter=tap $C/gancho-portao.js $N research/testes/operacao.test.js

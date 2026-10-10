@@ -27,57 +27,65 @@ function raizTemporaria(t, linhasPorArquivo) {
   return root;
 }
 
-test("OP-880/T-230: consulta efetiva preserva o comparador", () => {
-  for (const termo of ["σ > 1/2", String.raw`\sigma > 1/2`, "sigma > 1/2", String.raw`$\sigma>1/2$`]) {
-    assert.equal(normalizar(termo), "sigma > 1 2", `efetiva de ${JSON.stringify(termo)}`);
-  }
-  assert.equal(normalizar(String.raw`$\sigma = 1/2$`), "sigma = 1 2");
-  assert.notEqual(normalizar("sigma > 1/2"), normalizar("sigma = 1/2"));
-  assert.notEqual(normalizar("sigma > 1/2"), normalizar("sigma < 1/2"));
-});
-
-test("OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'", (t) => {
-  const root = raizTemporaria(t, {
-    "igual.md": [
-      String.raw`**Verificação numérica:** Para $\sigma = 1/2$ e qualquer $\gamma$, a amplificação é $\sqrt{X}$`,
-      "RH: σ = 1/2",
-    ],
-    "maior.md": [
-      String.raw`Um "falso zero" com $\sigma > 1/2$ exigiria erro absoluto:`,
-      "um zero em $\\sigma>1/2$ faria",
-      "Var(ψ(X)) = o(X^σ) para σ > 1/2?",
-    ],
+// Registro sob guarda: `node --test` (test/run.js) executa este arquivo como principal; o
+// gancho de T-230 o carrega por require e chama `registrar` explicitamente.
+function registrar() {
+  test("OP-880/T-230: consulta efetiva preserva o comparador", () => {
+    for (const termo of ["σ > 1/2", String.raw`\sigma > 1/2`, "sigma > 1/2", String.raw`$\sigma>1/2$`]) {
+      assert.equal(normalizar(termo), "sigma > 1 2", `efetiva de ${JSON.stringify(termo)}`);
+    }
+    assert.equal(normalizar(String.raw`$\sigma = 1/2$`), "sigma = 1 2");
+    assert.notEqual(normalizar("sigma > 1/2"), normalizar("sigma = 1/2"));
+    assert.notEqual(normalizar("sigma > 1/2"), normalizar("sigma < 1/2"));
   });
-  for (const termo of ["σ > 1/2", String.raw`\sigma > 1/2`]) {
-    const r = buscar({ projectRoot: root, termos: [termo], raizes: ["corpus"], controles: [{ termo, arquivo: "corpus/maior.md" }], maxHits: 10 });
-    assert.equal(r.consultas[0].efetiva, "sigma > 1 2");
-    assert.deepEqual(r.hits.map((h) => `${h.arquivo}:${h.linha}`), ["corpus/maior.md:1", "corpus/maior.md:2", "corpus/maior.md:3"], `hits de ${termo}`);
-  }
-  assert.equal(buscar({ projectRoot: root, termos: ["σ > 1/2"], raizes: ["corpus/igual.md"] }).total_hits, 0);
-  assert.throws(() => buscar({ projectRoot: root, termos: ["σ > 1/2"], raizes: ["corpus/igual.md"], controles: [{ termo: "σ > 1/2", arquivo: "corpus/igual.md" }] }), /controle positivo nao reapareceu/);
-  // O sentido inverso tambem vale: '=' nao casa '>'.
-  assert.deepEqual(buscar({ projectRoot: root, termos: ["σ = 1/2"], raizes: ["corpus"], maxHits: 10 }).hits.map((h) => `${h.arquivo}:${h.linha}`), ["corpus/igual.md:1", "corpus/igual.md:2"]);
-  // Termo sem comparador continua achando os dois lados.
-  assert.equal(buscar({ projectRoot: root, termos: ["1/2"], raizes: ["corpus"], maxHits: 10 }).total_hits, 5);
-});
 
-test("OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo", () => {
-  const ge = ["σ ≥ 1/2", "σ >= 1/2", "σ ⩾ 1/2", String.raw`\sigma \geq 1/2`, String.raw`\sigma\ge 1/2`, String.raw`\sigma \geqslant 1/2`, "σ &ge; 1/2"];
-  for (const g of ge) assert.equal(normalizar(g), "sigma ≥ 1 2", JSON.stringify(g));
-  const le = ["σ ≤ 1/2", "σ <= 1/2", "σ ⩽ 1/2", String.raw`\sigma \leq 1/2`, String.raw`\sigma\le 1/2`];
-  for (const g of le) assert.equal(normalizar(g), "sigma ≤ 1 2", JSON.stringify(g));
-  for (const g of ["x ≠ 1", "x != 1", String.raw`x \neq 1`, String.raw`x \ne 1`]) assert.equal(normalizar(g), "x ≠ 1", JSON.stringify(g));
-  // U+2260 decompoe em NFKD para '=' + U+0338; sem protecao viraria 'x = 1'.
-  assert.notEqual(normalizar("x ≠ 1"), normalizar("x = 1"));
-  assert.notEqual(normalizar("x ≰ 1"), normalizar("x ≤ 1"));
-  assert.notEqual(normalizar("x ≮ 1"), normalizar("x < 1"));
-  assert.equal(normalizar("x &gt; 1"), "x > 1");
-  assert.equal(normalizar("x＞1"), "x > 1");
-});
+  test("OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'", (t) => {
+    const root = raizTemporaria(t, {
+      "igual.md": [
+        String.raw`**Verificação numérica:** Para $\sigma = 1/2$ e qualquer $\gamma$, a amplificação é $\sqrt{X}$`,
+        "RH: σ = 1/2",
+      ],
+      "maior.md": [
+        String.raw`Um "falso zero" com $\sigma > 1/2$ exigiria erro absoluto:`,
+        "um zero em $\\sigma>1/2$ faria",
+        "Var(ψ(X)) = o(X^σ) para σ > 1/2?",
+      ],
+    });
+    for (const termo of ["σ > 1/2", String.raw`\sigma > 1/2`]) {
+      const r = buscar({ projectRoot: root, termos: [termo], raizes: ["corpus"], controles: [{ termo, arquivo: "corpus/maior.md" }], maxHits: 10 });
+      assert.equal(r.consultas[0].efetiva, "sigma > 1 2");
+      assert.deepEqual(r.hits.map((h) => `${h.arquivo}:${h.linha}`), ["corpus/maior.md:1", "corpus/maior.md:2", "corpus/maior.md:3"], `hits de ${termo}`);
+    }
+    assert.equal(buscar({ projectRoot: root, termos: ["σ > 1/2"], raizes: ["corpus/igual.md"] }).total_hits, 0);
+    assert.throws(() => buscar({ projectRoot: root, termos: ["σ > 1/2"], raizes: ["corpus/igual.md"], controles: [{ termo: "σ > 1/2", arquivo: "corpus/igual.md" }] }), /controle positivo nao reapareceu/);
+    // O sentido inverso tambem vale: '=' nao casa '>'.
+    assert.deepEqual(buscar({ projectRoot: root, termos: ["σ = 1/2"], raizes: ["corpus"], maxHits: 10 }).hits.map((h) => `${h.arquivo}:${h.linha}`), ["corpus/igual.md:1", "corpus/igual.md:2"]);
+    // Termo sem comparador continua achando os dois lados.
+    assert.equal(buscar({ projectRoot: root, termos: ["1/2"], raizes: ["corpus"], maxHits: 10 }).total_hits, 5);
+  });
 
-test("OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador", () => {
-  for (const seta of ["a => b", "a -> b", "a <=> b", "a ==> b", "a --> b", "a <-> b"]) assert.equal(normalizar(seta), "a b", JSON.stringify(seta));
-  assert.equal(normalizar(String.raw`\left( x \right)`), "left x right");
-  assert.equal(normalizar(String.raw`\newline`), "newline");
-  assert.equal(normalizar(String.raw`a \leftarrow b`), "a leftarrow b");
-});
+  test("OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo", () => {
+    const ge = ["σ ≥ 1/2", "σ >= 1/2", "σ ⩾ 1/2", String.raw`\sigma \geq 1/2`, String.raw`\sigma\ge 1/2`, String.raw`\sigma \geqslant 1/2`, "σ &ge; 1/2"];
+    for (const g of ge) assert.equal(normalizar(g), "sigma ≥ 1 2", JSON.stringify(g));
+    const le = ["σ ≤ 1/2", "σ <= 1/2", "σ ⩽ 1/2", String.raw`\sigma \leq 1/2`, String.raw`\sigma\le 1/2`];
+    for (const g of le) assert.equal(normalizar(g), "sigma ≤ 1 2", JSON.stringify(g));
+    for (const g of ["x ≠ 1", "x != 1", String.raw`x \neq 1`, String.raw`x \ne 1`]) assert.equal(normalizar(g), "x ≠ 1", JSON.stringify(g));
+    // U+2260 decompoe em NFKD para '=' + U+0338; sem protecao viraria 'x = 1'.
+    assert.notEqual(normalizar("x ≠ 1"), normalizar("x = 1"));
+    assert.notEqual(normalizar("x ≰ 1"), normalizar("x ≤ 1"));
+    assert.notEqual(normalizar("x ≮ 1"), normalizar("x < 1"));
+    assert.equal(normalizar("x &gt; 1"), "x > 1");
+    assert.equal(normalizar("x＞1"), "x > 1");
+  });
+
+  test("OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador", () => {
+    for (const seta of ["a => b", "a -> b", "a <=> b", "a ==> b", "a --> b", "a <-> b"]) assert.equal(normalizar(seta), "a b", JSON.stringify(seta));
+    assert.equal(normalizar(String.raw`\left( x \right)`), "left x right");
+    assert.equal(normalizar(String.raw`\newline`), "newline");
+    assert.equal(normalizar(String.raw`a \leftarrow b`), "a leftarrow b");
+  });
+}
+
+if (require.main === module) registrar();
+
+module.exports = { raizTemporaria, registrar };

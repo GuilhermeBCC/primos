@@ -1,0 +1,6 @@
+superada = 0
+contradita = 0
+perde-precedencia = 0
+complementada = 7
+intocada = 7
+total_classificacoes = 14

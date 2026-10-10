@@ -8,7 +8,8 @@
 //
 // Gancho de resolucao para testar uma versao de portao-precedencia.js SEM tocar a viva.
 // Uso: node --test-reporter=tap gancho-portao.js <versao/portao-precedencia.js> <arquivo-de-teste.js>
-// (instala o redirecionamento e carrega o arquivo de teste no mesmo processo; node:test o executa).
+// (instala o redirecionamento e carrega o arquivo de teste no mesmo processo; node:test o executa;
+// se o arquivo exportar `registrar`, registra os testes guardados por `require.main`).
 // Todo require cujo pedido termine em `ferramentas/portao-precedencia.js` (ou .js omitido)
 // resolve para o alvo. Imprime em stderr o alvo e seu sha256, para o log provar qual versao rodou.
 "use strict";
@@ -36,7 +37,8 @@ function main(argv = process.argv.slice(2)) {
   const [versao, teste] = argv;
   if (!versao || !teste) throw new Error("uso: gancho-portao.js <versao> <arquivo-de-teste.js>");
   instalar(versao);
-  require(path.resolve(teste));
+  const carregado = require(path.resolve(teste));
+  if (carregado && typeof carregado.registrar === "function") carregado.registrar();
 }
 
 module.exports = { instalar, main, PEDIDO };

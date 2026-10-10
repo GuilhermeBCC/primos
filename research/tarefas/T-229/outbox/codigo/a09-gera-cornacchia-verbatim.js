@@ -13,13 +13,14 @@
 // Uso: node a09-gera-cornacchia-verbatim.js <m2_ec_fast.cpp do bundle> <saida.cpp>
 const fs = require("fs");
 const crypto = require("crypto");
-const [src, out] = process.argv.slice(2);
-const raw = fs.readFileSync(src);
-const linhas = raw.toString("utf8").split("\n");
-const fim = linhas.findIndex((l) => l.startsWith("// Fallback brute-force Eisenstein"));
-if (fim < 0) { console.error("marcador nao achado"); process.exit(2); }
-const corpo = linhas.slice(0, fim).join("\n");
-const main = `
+function main() {
+  const [src, out] = process.argv.slice(2);
+  const raw = fs.readFileSync(src);
+  const linhas = raw.toString("utf8").split("\n");
+  const fim = linhas.findIndex((l) => l.startsWith("// Fallback brute-force Eisenstein"));
+  if (fim < 0) { console.error("marcador nao achado"); process.exitCode = 2; return; }
+  const corpo = linhas.slice(0, fim).join("\n");
+  const main = `
 // ---- main de contagem acrescentado por T-229 (nao faz parte de m2_ec_fast.cpp) ----
 int main(int argc,char**argv){
     i64 PMAX = argc>1 ? atoll(argv[1]) : 1000000;
@@ -46,7 +47,13 @@ int main(int argc,char**argv){
     printf("cornacchia_false_com_g_nao_cubo = %lld\\n", falha-falha_cubo);
     return 0;
 }
-`;
-fs.writeFileSync(out, corpo + "\n#include <cstdlib>\n" + main);
-console.log(`fonte sha256 (bytes brutos) = ${crypto.createHash("sha256").update(raw).digest("hex")}`);
-console.log(`linhas copiadas verbatim = 1..${fim} de ${linhas.length}`);
+  `;
+  fs.writeFileSync(out, corpo + "\n#include <cstdlib>\n" + main);
+  console.log(`fonte sha256 (bytes brutos) = ${crypto.createHash("sha256").update(raw).digest("hex")}`);
+  console.log(`linhas copiadas verbatim = 1..${fim} de ${linhas.length}`);
+
+}
+
+module.exports = { main };
+
+if (require.main === module) main();

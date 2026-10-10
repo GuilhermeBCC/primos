@@ -46,30 +46,37 @@ const T = [
   ["Q31", "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp", 110, "i64 z=2;while(powmod(z,(p-1)/2,p)!=p-1)z++;"],
   ["Q32", "research/oportunidades/OP-333-a-nota-de-alerta-ja-publicada-na-celula-de-c-081-registry-li.md", 29, "Graham-Ringrose nao foi lido na fonte por ninguem desta cadeia."],
 ];
-let falhas = 0;
-const shaVisto = {};
-for (const [id, arq, linha, trecho] of T) {
-  const buf = fs.readFileSync(path.join(B, arq));
-  shaVisto[arq] = crypto.createHash("sha256").update(buf).digest("hex");
-  const linhas = buf.toString("utf8").split("\n");
-  const ok = (linhas[linha - 1] || "").includes(trecho);
-  const onde = linhas.map((l, i) => (l.includes(trecho) ? i + 1 : 0)).filter(Boolean);
-  if (!ok) falhas++;
-  console.log(`${id}\t${ok ? "OK" : "FALHOU"}\t${arq}:${linha}\tocorrencias_no_arquivo=${onde.join(",") || "0"}`);
-}
-console.log(`\ntrechos=${T.length} falhas=${falhas}`);
-console.log("\nsha256 (bytes brutos) das copias do bundle lidas:");
-for (const [a, s] of Object.entries(shaVisto)) console.log(`${s}  ${a}`);
+function main() {
+  let falhas = 0;
+  const shaVisto = {};
+  for (const [id, arq, linha, trecho] of T) {
+    const buf = fs.readFileSync(path.join(B, arq));
+    shaVisto[arq] = crypto.createHash("sha256").update(buf).digest("hex");
+    const linhas = buf.toString("utf8").split("\n");
+    const ok = (linhas[linha - 1] || "").includes(trecho);
+    const onde = linhas.map((l, i) => (l.includes(trecho) ? i + 1 : 0)).filter(Boolean);
+    if (!ok) falhas++;
+    console.log(`${id}\t${ok ? "OK" : "FALHOU"}\t${arq}:${linha}\tocorrencias_no_arquivo=${onde.join(",") || "0"}`);
+  }
+  console.log(`\ntrechos=${T.length} falhas=${falhas}`);
+  console.log("\nsha256 (bytes brutos) das copias do bundle lidas:");
+  for (const [a, s] of Object.entries(shaVisto)) console.log(`${s}  ${a}`);
 
-// Varredura de REGISTRY.md e RETRACTIONS.md (bundle) por afirmacoes sobre n(p).
-// Motor: JS RegExp nesta funcao; denominador: linhas de cada arquivo; controle positivo: o padrao
-// tem de casar REGISTRY l.130 (Q15), que sabidamente contem n(p).
-const re = /n\(p\)|n[aã]o.?res[ií]duo|nonresidue|non-residue|Ringrose|Vinogradov|menor n[aã]o/i;
-for (const arq of ["fontes-legadas/brain/REGISTRY.md", "fontes-legadas/brain/.research/RETRACTIONS.md"]) {
-  const linhas = fs.readFileSync(path.join(B, arq), "utf8").split("\n");
-  const hits = linhas.map((l, i) => (re.test(l) ? i + 1 : 0)).filter(Boolean);
-  console.log(`\nvarredura ${arq}: ${linhas.length} linhas, regex ${re}, linhas com hit = [${hits.join(",")}]`);
+  // Varredura de REGISTRY.md e RETRACTIONS.md (bundle) por afirmacoes sobre n(p).
+  // Motor: JS RegExp nesta funcao; denominador: linhas de cada arquivo; controle positivo: o padrao
+  // tem de casar REGISTRY l.130 (Q15), que sabidamente contem n(p).
+  const re = /n\(p\)|n[aã]o.?res[ií]duo|nonresidue|non-residue|Ringrose|Vinogradov|menor n[aã]o/i;
+  for (const arq of ["fontes-legadas/brain/REGISTRY.md", "fontes-legadas/brain/.research/RETRACTIONS.md"]) {
+    const linhas = fs.readFileSync(path.join(B, arq), "utf8").split("\n");
+    const hits = linhas.map((l, i) => (re.test(l) ? i + 1 : 0)).filter(Boolean);
+    console.log(`\nvarredura ${arq}: ${linhas.length} linhas, regex ${re}, linhas com hit = [${hits.join(",")}]`);
+  }
+  const ctrl = fs.readFileSync(path.join(B, "fontes-legadas/brain/REGISTRY.md"), "utf8").split("\n")[129];
+  console.log(`controle positivo (REGISTRY l.130 casa o regex): ${re.test(ctrl) ? "PASSOU" : "FALHOU"}`);
+  process.exitCode = falhas ? 1 : 0;
+
 }
-const ctrl = fs.readFileSync(path.join(B, "fontes-legadas/brain/REGISTRY.md"), "utf8").split("\n")[129];
-console.log(`controle positivo (REGISTRY l.130 casa o regex): ${re.test(ctrl) ? "PASSOU" : "FALHOU"}`);
-process.exit(falhas ? 1 : 0);
+
+module.exports = { T, main };
+
+if (require.main === module) main();

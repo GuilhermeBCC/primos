@@ -12,7 +12,7 @@ atualizado_em: 2026-10-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 880.
+Total: 882.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -79,7 +79,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-879 | `pesquisa` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-879-corolario-1-2-de-openai-math-003-n-p-c-log-p-a-contra-o-que-]] |
 | OP-880 | `defeito` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-880-portao-precedencia-js-normaliza-sigma-1-2-para-sigma-1-2-e-c]] |
 | OP-881 | `defeito` | aberta | — | T-225 (conformidade, integrador-T225-s1) | 2026-10-09 | [[research/oportunidades/OP-881-fontes-t225-na-raiz-50-arquivos-de-fonte-externa-sem-cabecal]] |
-| OP-882 | `defeito` | aberta | — | RC-T-225 achado A5 | 2026-10-09 | [[research/oportunidades/OP-882-criterio-de-morte-de-t-226-tem-ramo-errado-k-crit-97-257-do-]] |
+| OP-883 | `defeito` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-883-draft-da-frente-c-atribui-a-iwaniec-1978-a-cota-quadratica-o]] |
+| OP-884 | `registro` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-884-log-pesquisa-e-roadmap-proximos-passos-da-frente-c-carregam-]] |
 
 ## Aceitas
 
@@ -924,4 +925,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-818 | `defeito` | encerrada | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
 | OP-824 | `defeito` | encerrada | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 | OP-876 | `pesquisa` | encerrada | — | openai/math CONTENTS.md (2026-10-06/07), filtrado em 2026-10-09 com grep -i -E sobre 372 familias | 2026-10-09 | [[research/oportunidades/OP-876-vao-de-literatura-release-openai-math-2026-10-toca-labs-ativ]] |
+| OP-882 | `defeito` | encerrada | — | RC-T-225 achado A5 | 2026-10-09 | [[research/oportunidades/OP-882-criterio-de-morte-de-t-226-tem-ramo-errado-k-crit-97-257-do-]] |
 

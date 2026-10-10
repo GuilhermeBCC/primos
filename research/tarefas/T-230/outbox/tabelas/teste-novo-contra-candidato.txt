@@ -3,25 +3,25 @@ TAP version 13
 # Subtest: OP-880/T-230: consulta efetiva preserva o comparador
 ok 1 - OP-880/T-230: consulta efetiva preserva o comparador
   ---
-  duration_ms: 5.8373
+  duration_ms: 50.9838
   type: 'test'
   ...
 # Subtest: OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
 ok 2 - OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
   ---
-  duration_ms: 9.8923
+  duration_ms: 43.1201
   type: 'test'
   ...
 # Subtest: OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
 ok 3 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
   ---
-  duration_ms: 0.5653
+  duration_ms: 0.9027
   type: 'test'
   ...
 # Subtest: OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
 ok 4 - OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
   ---
-  duration_ms: 0.2138
+  duration_ms: 0.3868
   type: 'test'
   ...
 1..4
@@ -32,4 +32,4 @@ ok 4 - OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 22.2946
+# duration_ms 120.1613

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-230
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se, depois da mudanca, a consulta efetiva publicada para 'sigma > 1/2' ainda descartar o comparador e a linha plantada com 'sigma = 1/2' ainda casar, ou se algum teste existente da ferramenta passar a falhar (fonte: saida do teste da outbox)
 criado_em: 2026-10-09T22:49:47.259Z
-atualizado_em: 2026-10-10T14:08:14.705Z
+atualizado_em: 2026-10-10T14:12:15.427Z
 ---
 
 # T-230 — OP-880: portao-precedencia.js descarta o comparador ao normalizar 'sigma > 1/2'

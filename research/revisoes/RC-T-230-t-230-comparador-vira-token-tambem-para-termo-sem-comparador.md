@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-230
 ator: critico-T230-s1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: OP-880
 criado_em: 2026-10-10T10:56:27-03:00
-atualizado_em: 2026-10-10T10:56:27-03:00
+atualizado_em: 2026-10-10T11:11:25-03:00
 ---
 
 # RC-T-230 — T-230: comparador vira token tambem para termo sem comparador; 'sigma 1/2' cai de 32 para 2 hits e 'theta 1/2' de 23 para 0 no corpus de T-225

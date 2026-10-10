@@ -14,23 +14,23 @@ atualizado_em: 2026-10-10
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Registrar que a celula 021 x O1-d de T-225 passa de 'complementada' a 'perde-precedencia', porque a ref. [29] de openai/math 021a (Ziller 2019, Tab. 2) publica h(25) = H(25) = 258.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+T-225 esta concluida e seu CSV nao se edita; sem o registro, a proxima leitura da tabela de T-225 repete a classe antiga (T-225 resultado.md l.110).
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Minimo: uma nota de registro apontando RES-T-226 e RC-T-226.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se a revisao de T-226 derrubar a leitura h(25) = 258 de Ziller Tab. 2 (RC-T-226 nao derrubou).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Proposta 4 de T-226; RC-T-225 A5 / OP-882 trataram do criterio de T-226, nao da classe da celula.
 
 ## Decisão
 

@@ -15,23 +15,23 @@ atualizado_em: 2026-10-10
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Anotar em Bacias §14 (l.611-613), primos_gaps/RESUMO.md (l.52-53, l.59) e complexidade_np_bacias_crt/RESUMO.md que K_crit(97) = 257 = j(P_25) - 1 ja esta tabelado em Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv), sem retratar nada.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Os textos ainda pedem 'prova de UNSAT para K=258' e 'comparar com Jacobsthal exatos' como trabalho futuro; sem a anotacao, a proxima sessao gasta horas de CP-SAT num valor tabelado desde 2017. Fonte: RES-T-226 §2-§4 e RC-T-226.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: tres notas datadas em fontes legadas, pelo rito de convivencia (fontes-legadas/ e autoritativa; escrita so pelo dono do arquivo).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se Bacias §14, primos_gaps/RESUMO.md e complexidade_np_bacias_crt/RESUMO.md ja citarem Ziller ou Hagedorn junto de K_crit(97) (portao de T-226: zero hits para Ziller/Hajdu/Saradha/Costello/Morack em 191 arquivos).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Proposta 1 de T-226; OP-877 trata do 0.43, nao do valor exato de K_crit(97). Nenhuma outra OP sobre o valor (portao de precedencia de T-226, montagem/portao-precedencia.md).
 
 ## Decisão
 

@@ -8,7 +8,7 @@ tarefa_id: T-227
 ator: cientifico-T227-s1
 bundle_id: bundle:0b0c7116-e2f5-4677-9898-9b38a89a3cfe
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-10
 ---
 
 # RES-T-227 — `K_crit ≈ 0.43·π(B)²` não estava declarado como ajuste em faixa finita em nenhum dos quatro textos da OP-877; nota datada pronta
@@ -107,7 +107,7 @@ Da tabela `tab:validation` do draft (l.59-68, 10 linhas, conferidas pelo script 
 | 97 | 25 | 257 | 0.4112 |
 
 - faixa das razões: [0.4112, 0.5833]; mínimos quadrados `K = c·n²` nas 10 linhas: `c = 0.4246`;
-- em B = 97: `0.43 · π(97)² = 0.43 · 625 = 268.75`, contra `K_crit(97) ≥ 257` (razão `257/625 = 0.4112`);
+- em B = 97: `0.43 · π(97)² = 0.43 · 625 = 268.75`, contra `K_crit = 257` da tabela do draft (l.68; `j(97#) = 258` citado da OEIS na legenda, l.72) — razão `257/625 = 0.4112` (correção de `RC-T-227` A3: a cota inferior `≥ 257` do RESUMO não contradiria 268.75);
 - em B = 5000: `π(5000) = 669`, `0.43 · 669² = 192451` — o "~192K" da saída np_cm, B = 5000/97 = 51.5
   vezes o maior B medido;
 - ground truth do crivo usado: `π(10⁶) = 78498`, `π(10⁷) = 664579`, ambos conferem.
@@ -129,8 +129,11 @@ Da tabela `tab:validation` do draft (l.59-68, 10 linhas, conferidas pelo script 
    que 021a lista como [15] (*On the problem of Jacobsthal*, Demonstratio Math. 11, 1978; draft l.203,
    021a l.730). 021a diz que [15] estabeleceu `h(k) ≪ k² log² k` (l.84-85) e que o Teorema 1.1 é que
    alcança a escala quadrática (l.87). [LIDO — excerto: §1–§2 + referências + janelas]; o corpo de
-   Iwaniec 1978 não foi lido. Isto sustenta o que `RC-T-225` A4 já dizia: a "validação analítica"
-   nunca teve a fonte que cita.
+   Iwaniec 1978 não foi lido. Isto sustenta, como atribuição de 021a, o que `RC-T-225` A4 já dizia:
+   a "validação analítica" não se apoia no que Iwaniec 1978 provou. Não sustenta ausência de cota
+   quadrática anterior a 021: `lean-docs/021.md` l.9 diz *"The earlier quadratic bound is also retained
+   as a separate statement"*, e o bundle não diz de que trabalho é esse enunciado (correção de
+   `RC-T-227` A1).
 
 ## 6. Onde a nota se aplica
 
@@ -144,6 +147,16 @@ Texto pronto, ponto de inserção e entrada de histórico de cada uma em `nota-d
 
 Nenhuma em `fontes-legadas/` (`FONTES-E-ESCRITA.md` §2: legado é "sem reescrita; apenas
 overlay/relacao"). Quem aplica é o `revisor-integrador`, depois da barra §2.5.
+
+## 6-bis. Reentrega após RC-T-227 (2026-10-10)
+
+O veredito do critério não mudou. Mudou o texto da nota: A1 — retirada a frase "antes de 021 não
+havia cota quadrática publicada", requalificada como atribuição de 021a §1–§2 [LIDO — excerto], e
+confrontada com `lean-docs/021.md` l.9; as três notas declaram que o corpo de Iwaniec 1978 não foi
+lido. A2 — o 0,43 passa a "ajuste em dados com B ≤ 97 (LOG_PESQUISA l.5); origem exata não
+reconstruída", e "os únicos pares publicados no dossiê" passa a "os pares no bundle congelado de
+T-227". A3 — 268,75 contrastado com `K_crit = 257` da tabela do draft (l.68). Bundle reaproveitado
+sem alteração. Novos trechos conferidos verbatim pelo script (seção B).
 
 ## 7. Limitações
 

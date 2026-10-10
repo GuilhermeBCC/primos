@@ -14,23 +14,23 @@ atualizado_em: 2026-10-10
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Ler Hagedorn 2009 (Math. Comp. 78, 1073-1087) e as versoes publicadas de Hajdu-Saradha 2012 e Costello-Watts 2015 e confirmar que h(25) = 258 e a primeira publicacao do valor.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Fixa a prioridade historica de h(25) e confere que os publicados nao mudaram as tabelas lidas em pre-print. Nao muda o ramo de T-226: o valor ja e sustentado por dois trabalhos de Ziller (RC-T-226).
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Depende de acesso: ams.org devolveu HTTP 403 em 2026-10-09; exige via institucional ou do dono, e repetir extrato226.js.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se os PDFs seguirem inacessiveis por toda via legitima do dono, ou se a tabela de Hagedorn der h(25) = 258 (so muda prioridade).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Proposta 2 de T-226; vao declarado em RES-T-226 §1 e §7 e em bundle/prova-contexto.md (Exclusoes).
 
 ## Decisão
 

@@ -39,7 +39,7 @@ quebrar consultas existentes (instrucao da tarefa: "Nao quebrar consultas existe
   `lib` faz `require` dela (`grep -rn portao-precedencia --include=*.js`; `busca-literal.js`
   so a cita em comentario, l.105 e l.484).
 - `node outbox/codigo/medir-t230.js varredura ...` (46 termos de T-216 em `fontes-legadas/`):
-  632/632 arquivos, 14885 -> 14838, perdidos 47 todos "atravessa comparador", ganhos 0.
+  632/632 arquivos, 14885 -> 14838, perdidos 47, ganhos 0 [relato: saida do `medir-t230.js varredura` rodado pelo critico]
   `medir-t230.js consulta2 ...`: 405/405, 116 -> 96, perdidos 20, ganhos 0;
   `conferir-cru-t230.js`: os 18 perdidos de sigma tem so `=` cru. Reproduz byte a byte os
   totais de `resultado.md` §2.
@@ -59,7 +59,7 @@ identificadores (`1/2`, `a_p`, `MAX_P`), e por isso a varredura nao tinha como v
 
 Medido com `buscar` das duas versoes sobre as 15 raizes da consulta 2 de T-225
 (`bundle/arquivos/fontes-t225/portao/raizes-consultas-2-e-3.txt`; 405 arquivos nas duas),
-`maxHits` 100000, script no scratchpad do critico (`recall.js`: carrega as duas `buscar`,
+`maxHits` fixado no script para nao truncar [juizo: parametro de entrada, nao medida], script no scratchpad do critico (`recall.js`: carrega as duas `buscar`,
 conta hits por termo, lista perdidos):
 
 | termo (sem comparador) | congelado | candidato |

@@ -23,7 +23,7 @@ Medicao (integrador-T226-s1, 2026-10-10): script de comparacao exata entre o tre
 `CRITERIO DE MORTE: ... NAO promover` do corpo e o `criterio_de_morte:` do front matter, rodado
 sobre as tarefas de `research/tarefas/` com arquivo `eventos/*reescopo*`: 12 tarefas, 10
 divergentes (lista no titulo). Em T-226 o corpo diz `!= 257 -> defeito` e o front matter, pelo
-evento 000004, `< 257 -> defeito; > 257 -> compativel`. Em T-226 nao mudou veredito: a montagem
+evento `eventos/000004-tarefa-reescopo.md` (listado por `ls research/tarefas/T-226/eventos`), `< 257 -> defeito; > 257 -> compativel`. Em T-226 nao mudou veredito: a montagem
 declarou a divergencia em `bundle/instrucoes.md` l.28-36 e o ramo aplicado (`= 257`) e identico nas
 duas redacoes. O risco e a tarefa seguinte cuja montagem nao escreva essa nota.
 

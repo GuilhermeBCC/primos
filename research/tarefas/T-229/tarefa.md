@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-229
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se nenhuma afirmacao do projeto sobre n(p) existir alem de citacao de literatura (Graham-Ringrose em C-081), medido com controle positivo (fonte: saida do portao de precedencia congelada no bundle)
 criado_em: 2026-10-09T22:49:47.142Z
-atualizado_em: 2026-10-10T13:51:53.449Z
+atualizado_em: 2026-10-10T13:58:13.292Z
 ---
 
 # T-229 — OP-879: Corolario 1.2 de openai/math 003 (menor nao-residuo n(p) <= C (log p)^A) contra o projeto

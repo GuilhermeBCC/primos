@@ -53,7 +53,7 @@ o corpo verbatim. Uma linha `>` vazia separa os blocos. O corpo verbatim não se
 >   **não monótona** (sobe em B = 19 e em B = 31), e o ajuste por mínimos quadrados `K = c·n²` dá
 >   `c = 0,4246`; nenhum deles dá 0,43. O próprio draft diz, na l.76, que a razão *"has not stabilized to
 >   a constant"*. Logo `0.43` não é um limite: em B = 97 ele prevê `0.43 · 25² = 268,75`, e a tabela do
->   draft (l.68) dá `K_crit = 257` (com `j(97#) = 258` citado da OEIS, legenda l.72).
+>   draft (l.68) dá `K_crit = 257` (com `j(97#) = 258` citado da OEIS, legenda l.71).
 > - **"Validado analiticamente (Iwaniec 1978)" não se apoia no que Iwaniec 1978 provou, segundo 021a.**
 >   O corpo de Iwaniec 1978 **não foi lido**; o que segue é atribuição do manuscrito openai/math 021a
 >   [LIDO — excerto: §1–§2 + referências + janelas]: Iwaniec 1978 (*On the problem of Jacobsthal*,

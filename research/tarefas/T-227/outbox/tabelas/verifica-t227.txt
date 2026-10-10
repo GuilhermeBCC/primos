@@ -37,6 +37,11 @@ OK     fontes-t225/openai-math/formalization-extrato.yaml:2 "scope: \"Partial pr
 OK     fontes-t225/openai-math/formalization-extrato.yaml:26 "status: unchecked"
 OK     research/revisoes/RC-T-225-t-225-passou-se-sustenta-so-pela-celula-o6-a-superada-na-fai.md:106 "superior de ordem π(B)²\". Nessa leitura, 021a **confirma** a afirmação."
 OK     fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md:611 "K_crit(97) >= 257."
+OK     fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md:46 "B=500, B=1000"
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:68 "25 & 97 & 257 & 258 & TIMEOUT$^*$"
+OK     artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex:71 "the value $j(97\\#) = 258$ is cited from the OEIS and not independently confirmed by our 
+OK     fontes-t225/openai-math/lean-docs/021.md:9 "The earlier quadratic bound is also retained as a separate statement"
+OK     fontes-t225/openai-math/excertos/021a.excerto.txt:87 "reaches the quadratic scale asked for by"
 
 ## C. qualificadores de faixa (janela +-3 linhas em torno de cada linha com 0.43, e arquivo inteiro)
 ### [proprio] fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md (61 linhas; linhas com 0.43 em contexto K: 22)

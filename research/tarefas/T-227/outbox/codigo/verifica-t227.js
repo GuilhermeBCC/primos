@@ -92,6 +92,12 @@ const trechos = [
   [R.yaml, 26, "status: unchecked"],
   [R.rct, 106, "superior de ordem π(B)²\". Nessa leitura, 021a **confirma** a afirmação."],
   [R.bacias, 611, "K_crit(97) >= 257."],
+  // reentrega apos RC-T-227 (2026-10-10)
+  [R.rc, 46, "B=500, B=1000"],
+  [R.draft, 68, "25 & 97 & 257 & 258 & TIMEOUT$^*$"],
+  [R.draft, 71, "the value $j(97\\#) = 258$ is cited from the OEIS and not independently confirmed by our solver."],
+  [R.lean021, 9, "The earlier quadratic bound is also retained as a separate statement"],
+  [R.a021, 87, "reaches the quadratic scale asked for by"],
 ];
 out("\n## B. trechos verbatim (arquivo:linha contem o trecho, byte a byte apos CRLF->LF)");
 for (const [rel, n, t] of trechos) {

@@ -107,7 +107,7 @@ Da tabela `tab:validation` do draft (l.59-68, 10 linhas, conferidas pelo script 
 | 97 | 25 | 257 | 0.4112 |
 
 - faixa das razões: [0.4112, 0.5833]; mínimos quadrados `K = c·n²` nas 10 linhas: `c = 0.4246`;
-- em B = 97: `0.43 · π(97)² = 0.43 · 625 = 268.75`, contra `K_crit = 257` da tabela do draft (l.68; `j(97#) = 258` citado da OEIS na legenda, l.72) — razão `257/625 = 0.4112` (correção de `RC-T-227` A3: a cota inferior `≥ 257` do RESUMO não contradiria 268.75);
+- em B = 97: `0.43 · π(97)² = 0.43 · 625 = 268.75`, contra `K_crit = 257` da tabela do draft (l.68; `j(97#) = 258` citado da OEIS na legenda, l.71 — RC-T-227 A3 diz l.72; o script confere na l.71) — razão `257/625 = 0.4112` (correção de `RC-T-227` A3: a cota inferior `≥ 257` do RESUMO não contradiria 268.75);
 - em B = 5000: `π(5000) = 669`, `0.43 · 669² = 192451` — o "~192K" da saída np_cm, B = 5000/97 = 51.5
   vezes o maior B medido;
 - ground truth do crivo usado: `π(10⁶) = 78498`, `π(10⁷) = 664579`, ambos conferem.

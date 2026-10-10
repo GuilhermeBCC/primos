@@ -151,8 +151,9 @@ depois, por alvo:
 > L-função de Dirichlet não têm zero em ℜs > 7/8 (Teorema 1.1: *"has no zero in ℜs > 7/8."*
 > [LIDO — excerto de 003a: §1–§2 + referências + janelas, l.102]). Estado de verificação
 > declarado em 2026-10-09: os dois enunciados-alvo (ζ e Dirichlet, 7/8) constam de `main_results`
-> do catálogo Lean do release; o catálogo declara `review: status: unchecked`; nenhuma revisão
-> externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). {FRASE ESPECÍFICA}
+> do catálogo Lean do release; o catálogo declara `review: status: unchecked` e não declara
+> `sorry_count` para elas (não declarado incompleto não é o mesmo que declarado sem `sorry`); o Lean
+> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). {FRASE ESPECÍFICA}
 > Esta nota não retrata nem enfraquece nenhuma implicação condicional deste texto (RC-T-225 A2:
 > superado só na sub-faixa σ > 7/8; a faixa 1/2 < σ ≤ 7/8 fica exatamente como está). Tudo acima
 > é condicional à correção do manuscrito, que o projeto não julgou. Registro histórico: o texto
@@ -223,9 +224,10 @@ caracterizando σ ≤ 1/2 como está escrito; o que muda é que a ausência de z
 de depender deste argumento, segundo a fonte externa.*
 
 {FRASE ESPECÍFICA} de A5: *Para este texto: o item 7 toma Vinogradov–Korobov como o termo a
-superar. Segundo 003, as regiões livres de zeros clássicas "approach the line ℜs = 1" (003a,
-l.93) e não dão exclusão uniforme num semiplano fixo, enquanto o release declara o semiplano fixo
-ℜs > 7/8 (l.102). Se 003 estiver correto, Vinogradov–Korobov deixa de ser o termo de comparação
+superar. O manuscrito 003 diz das regiões livres de zeros clássicas para L-funções de Hecke que
+elas "approach the line ℜs = 1" e não dão exclusão uniforme num semiplano fixo (003a, l.93); que a
+região de Vinogradov–Korobov para ζ tem essa mesma forma é leitura do projeto, não frase de 003.
+O release declara o semiplano fixo ℜs > 7/8 (l.102). Se 003 estiver correto, Vinogradov–Korobov deixa de ser o termo de comparação
 do estado da arte, e quem retomar o item 7 precisa reescrever a meta contra 7/8. Esta nota não
 reescreve o item.* [M-093] [M-102]
 
@@ -271,10 +273,12 @@ motivo de `OP-878` é o texto que for a público. Bloco pronto:
 \noindent\emph{Dated note (2026-10-09; T-228, from OP-878).} The public release
 \texttt{openai/math} (commit \texttt{fd4aeeb2}, family 003, ``The Quasi-Riemann Hypothesis:
 A Zero-Free Half-Plane $\mathrm{Re}(s) > 7/8$'') states an unconditional proof that $\zeta(s)$
-and every Dirichlet $L$-function have no zero with $\mathrm{Re}(s) > 7/8$ (its Theorem~1.1).
-Declared verification status on 2026-10-09: Lean formalizations of the two target statements are
-listed among the release's main results; the catalogue's review status is ``unchecked''; no
-external review is declared. The manuscript does not claim the Riemann hypothesis. For this
+and every Dirichlet $L$-function have no zero with $\mathrm{Re}(s) > 7/8$; its Theorem~1.1 reads
+``has no zero in $\Re s > 7/8$.'' [read: excerpt of 003a, \S1--\S2 + references + keyword
+windows, line 102; not the full text]. Declared verification status on 2026-10-09: Lean
+formalizations of the two target statements are listed among the release's main results; the
+catalogue's review status is ``unchecked'' and it declares no sorry count for them; the Lean was
+not compiled or checked by this project; no external review is declared. The manuscript does not claim the Riemann hypothesis. For this
 theorem: in the sub-range $\mathrm{Re}(\rho_0) > 7/8$ the exclusion no longer depends on the
 conditional hypothesis above, according to that external source; for
 $1/2 < \mathrm{Re}(\rho_0) \le 7/8$ nothing changes. This note does not retract or weaken the
@@ -283,6 +287,8 @@ conditional on the correctness of the cited manuscript, which this project has n
 \par
 % --- fim da nota datada T-228 ---
 ```
+
+A citação no bloco é o trecho verbatim *"has no zero in ℜs > 7/8."* (`003a.excerto:102`) [M-102], transliterado para LaTeX (`ℜs` vira `\Re s` em modo matemático). O marcador `[read: excerpt ...]` é a forma em inglês de `[LIDO — excerto de 003a: §1–§2 + referências + janelas, l.102]`.
 
 Fora do objetivo: `pt/main.tex` tem o teorema correspondente na l.97, e a l.77 tem `Falso Zero`
 (instruções §3, A4). Vai como proposta 4.
@@ -311,6 +317,13 @@ Fora do objetivo: `pt/main.tex` tem o teorema correspondente na l.97, e a l.77 t
     ausentes: 0` e terminar com código 0.
 
 **Nota sobre `conferir-oam.js`.** A cópia congelada no bundle (sha256 `f1776fd8…`) é a versão da etapa 0. A versão da outbox (sha256 `51284578…`) só embrulha o mesmo corpo em `main()`, com `module.exports` e `require.main === module`, porque o portão `CODIGO_SEM_INTERFACE` de `tarefas.js` exige isso. Rodada de novo sobre os mesmos downloads, ela regenerou os quatro `tabelas/oam-*.txt` byte a byte iguais às cópias do bundle (conferido com `cmp`). Os outros dois scripts receberam o mesmo embrulho, e as saídas, comparadas com `diff`, ficaram idênticas.
+
+## 6-bis. Reentrega (2026-10-10, devolução do evento 000010 e RC-T-228)
+
+- **(1) e RC-T-228 (4):** o bloco LaTeX de A4 passou a trazer o enunciado verbatim do Teorema 1.1, com linha e marcador de profundidade (§4.4).
+- **RC-T-228 (2):** o núcleo comum e o bloco de A4 agora dizem que o Lean não foi compilado nem verificado por este projeto. Dizem também que o catálogo não declara `sorry_count` para as duas entradas: "não declarado incompleto" não é "sem sorry".
+- **RC-T-228 (3):** em A5, a frase de 003a l.93 fica atribuída a L-funções de Hecke. A ponte para Vinogradov–Korobov aparece marcada como leitura do projeto.
+- Nada mais mudou. O critério de morte, os lugares de aplicação e o estado (`passou`, R1) ficam como estavam. `verifica-trechos.js` foi rodado de novo, com a saída em `tabelas/verifica-trechos.txt`.
 
 ## 7. Propostas (em `propostas.md`)
 

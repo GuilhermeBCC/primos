@@ -16,23 +16,23 @@ atualizado_em: 2026-10-10
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+O candidato de T-230 (`outbox/codigo/portao-precedencia.js`, sha256 91eb894b) transforma o comparador em token tambem quando a consulta nao tem comparador; com casamento assimetrico (consulta sem comparador compara contra a linha sem comparadores), `sigma 1/2` volta a casar `σ = 1/2` e `σ > 1/2` sem que `σ > 1/2` volte a casar `σ = 1/2`.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Medido em RC-T-230 (buscar das duas versoes sobre as raizes da consulta 2 de T-225, 405 arquivos): `sigma 1/2` 32 -> 2, `theta 1/2` 23 -> 0, `Re(s) 1/2` 4 -> 0, `k 4` 20 -> 6. Os perdidos sao verdadeiros positivos (rh_termometro_espectral.md:36). O portao sustenta afirmacao de ausencia; falso negativo fabrica zero. Sem conserto, o candidato nao pode ser instalado e OP-880 fica aberta.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Horas: mudar a comparacao em `buscar` (l.90 e l.95 do candidato) para usar a linha sem comparadores quando a efetiva nao tiver token comparador; um caso a mais no teste novo; refazer P5/P6 incluindo os termos da tabela de RC-T-230.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Falha se, depois do conserto, `buscar("sigma 1/2")` sobre as raizes da consulta 2 de T-225 der menos hits que o congelado (32), ou se `σ > 1/2` voltar a casar a linha plantada `σ = 1/2`, ou se algum teste de `operacao.test.js` falhar.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`ls research/oportunidades | grep -iE "comparador|assimetr"`: so OP-382 e OP-759 (outros temas) e esta. OP-880 e a origem do defeito corrigido; esta OP e o residuo do conserto.
 
 ## Decisão
 

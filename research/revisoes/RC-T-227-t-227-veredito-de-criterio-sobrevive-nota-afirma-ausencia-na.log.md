@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-09T20:07:56-03:00 | revisor-critico | T-227 | criacao | parecer RC-T-227 criado para T-227 por critico-T227-s1 | 16226f33671f |
+| 2 | 2026-10-10 | revisor-critico | T-227 | correcao | corpo do parecer escrito: A1 bloqueante (ausencia de cota quadratica antes de 021 sem marcador, lean-docs l.9 nao confrontada), A2 maior (origem do 0,43 em 10 pontos contradiz RES §5.2), A3 menor; criterio de morte nao disparou; numeros reproduzidos por verifica-t227.js | 0f144b5963ce |

@@ -93,3 +93,4 @@ int main(int argc,char**argv){
     printf("cornacchia_false_com_g_nao_cubo = %lld\n", falha-falha_cubo);
     return 0;
 }
+  

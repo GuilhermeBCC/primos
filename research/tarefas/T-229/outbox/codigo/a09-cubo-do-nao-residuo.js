@@ -35,11 +35,11 @@ function main() {
   // ground truth (papel §3): pi(10^6) = 78498
   let pi6 = 0; for (let i = 2; i <= 1000000; i++) if (!c[i]) pi6++;
   console.log(`ground_truth pi(10^6) = ${pi6} (esperado 78498) ${pi6 === 78498 ? "OK" : "FALHOU"}`);
-  if (pi6 !== 78498) process.exitCode = 1; return;
+  if (pi6 !== 78498) { process.exitCode = 1; return; }
   // ground truth n(p): n(7)=3, n(13)=2, n(73)=5, n(1009)=11 (tabela MED-C081 §9 para 13, 73, 1009)
   const nqr = (p) => { let g = 2; while (powmod(g, (p - 1) / 2, p) !== BigInt(p - 1)) g++; return g; };
   const gt = [[13, 2], [73, 5], [1009, 11], [7, 3]];
-  for (const [p, n] of gt) { const v = nqr(p); console.log(`ground_truth n(${p}) = ${v} (esperado ${n}) ${v === n ? "OK" : "FALHOU"}`); if (v !== n) process.exitCode = 1; return; }
+  for (const [p, n] of gt) { const v = nqr(p); console.log(`ground_truth n(${p}) = ${v} (esperado ${n}) ${v === n ? "OK" : "FALHOU"}`); if (v !== n) { process.exitCode = 1; return; } }
 
   // Porte linha a linha de `cornacchia` (m2_ec_fast.cpp l.16-65 do bundle), para p <= 1e6
   // (produtos < 2^53, aritmetica de Number exata). Devolve true se achou s,t com s^2+st+t^2 = p.

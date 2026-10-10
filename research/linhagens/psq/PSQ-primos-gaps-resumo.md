@@ -4,7 +4,7 @@ tipo_documento: operacao.estado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-10-10
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
@@ -27,6 +27,28 @@ atualizado_em: 2026-08-11
 > - **originalidade:** `nao_avaliada`
 > - **modo_sustentacao:** `argumento_teorico`
 > - **verificação pendente:** documento processual/de governança — não carrega afirmação científica testável; classificação aqui é só para consistência de schema
+>
+> **Nota datada 2026-10-09 — `K_crit ≈ 0.43 × π(B)²` é ajuste em faixa finita, não resultado
+> analítico** (`T-227`, origem `OP-877`, parecer `RC-T-227`). O corpo abaixo continua verbatim; esta nota
+> só diz como ler a linha 22 do original.
+>
+> - **O que o original afirma.** Linha 22: `**Escala quadrática**: K_crit ≈ 0.43 × π(B)² (Iwaniec 1978) | Analítico ✅`, sem qualificador de faixa na linha nem a ±3 linhas dela. A linha 66 diz que esta
+>   frente *"Compartilha a escala quadrática K_crit e o solver CP-SAT"* com `complexidade_np_bacias_crt`,
+>   e a linha 59 registra que *"Falta comparação formal com valores conhecidos de Jacobsthal"*.
+> - **Mesma nota que `PSQ-complexidade-np-bacias-crt-resumo`, à qual esta remete.** Em resumo: o 0,43
+>   é ajuste em dados com B ≤ 97 (`LOG_PESQUISA.md` l.5 da frente C, no histórico git), de origem exata
+>   não reconstruída; os 10 pares do draft da Frente C que estão no bundle congelado de T-227 (tabela
+>   `tab:validation`, B de 13 a 97) dão razões `K_crit/π(B)²` de 0,4112 a 0,5833, não monótonas,
+>   mínimos quadrados `c = 0,4246`. Segundo openai/math 021a (l.84-85) [LIDO — excerto: §1–§2 +
+>   referências + janelas; corpo de Iwaniec 1978 não lido], Iwaniec 1978 deu `h(k) ≪ k² log² k`, não
+>   cota quadrática; e 021a, se correto (Lean comparator cobre o enunciado; `review: status:
+>   unchecked`), dá `h(k) ≤ C·k²/(log log 3k)²`: contradiz o 0,43 como lei assintótica e confirma a
+>   escala como cota superior de ordem π(B)² (`RC-T-225` A4).
+> - **Leitura que vale a partir desta nota.** "Analítico ✅" não se sustenta pela fonte citada; a linha 22
+>   é ajuste em dados com B ≤ 97, sem pretensão assintótica. Esta nota não afirma ausência de cota
+>   quadrática anterior a 021 (ver a nota irmã sobre `lean-docs/021.md` l.9).
+>
+> Números: `research/tarefas/T-227/outbox/codigo/verifica-t227.js`.
 
 ---
 # Primos Gaps / Bacias Compostas — Resumo & Próximos Passos

@@ -75,7 +75,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
 | OP-875 | `defeito` | aberta | — | T-204, RC-T-204 achado 1; reproduzido por agente-6; ferramenta viva d494c481 instalada por agente-7 em 2026-10-09 | 2026-10-09 | [[research/oportunidades/OP-875-busca-literal-js-instalado-por-t-204-a-dica-de-cwd-em-corpus]] |
 | OP-877 | `registro` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-]] |
-| OP-878 | `registro` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-878-anotar-nos-textos-do-obj-6-que-a-faixa-sigma-7-8-e-declarada]] |
 | OP-879 | `pesquisa` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-879-corolario-1-2-de-openai-math-003-n-p-c-log-p-a-contra-o-que-]] |
 | OP-880 | `defeito` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-880-portao-precedencia-js-normaliza-sigma-1-2-para-sigma-1-2-e-c]] |
 | OP-881 | `defeito` | aberta | — | T-225 (conformidade, integrador-T225-s1) | 2026-10-09 | [[research/oportunidades/OP-881-fontes-t225-na-raiz-50-arquivos-de-fonte-externa-sem-cabecal]] |
@@ -937,5 +936,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-818 | `defeito` | encerrada | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
 | OP-824 | `defeito` | encerrada | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 | OP-876 | `pesquisa` | encerrada | — | openai/math CONTENTS.md (2026-10-06/07), filtrado em 2026-10-09 com grep -i -E sobre 372 familias | 2026-10-09 | [[research/oportunidades/OP-876-vao-de-literatura-release-openai-math-2026-10-toca-labs-ativ]] |
+| OP-878 | `registro` | encerrada | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-878-anotar-nos-textos-do-obj-6-que-a-faixa-sigma-7-8-e-declarada]] |
 | OP-882 | `defeito` | encerrada | — | RC-T-225 achado A5 | 2026-10-09 | [[research/oportunidades/OP-882-criterio-de-morte-de-t-226-tem-ramo-errado-k-crit-97-257-do-]] |
 

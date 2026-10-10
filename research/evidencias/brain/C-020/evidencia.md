@@ -4,7 +4,7 @@ tipo_documento: evidencia.dossie
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-06
-atualizado_em: 2026-09-10
+atualizado_em: 2026-10-10
 alvo: "[[research/evidencias/brain/C-020/evidencia.md#^A-BRAIN-C-020]]"
 tipo_enunciado: hipotese_experimental
 estado_epistemico: apoiado_parcialmente
@@ -140,6 +140,38 @@ Subir o rigor exige reproduzir o programa, e o fonte teria de voltar à árvore 
 rota própria. A conta exata de `#E(F_p)` não é essa reprodução: ela não executa o programa,
 confere a saída contra a curva e sustenta o sinal por conta própria, e por isso não sobe o
 rigor do que a saída registra.
+
+## Nota datada 2026-10-09 — a escala da Frente C citada nesta célula (T-227)
+
+`T-227`, origem `OP-877`, parecer `RC-T-227`. Não toca o claim C-020 (a Lei do Ressonador), nem
+`estado_epistemico`, `rigor` ou `legado_status`: só diz como ler o componente da Frente C que a
+célula do legado cita, *"Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)"*
+(`REGISTRY.md:116`, repetido acima em *Evidência registrada no legado*).
+
+- **É ajuste em faixa finita.** Os dados da Frente C foram coletados *"para os limites até B=97"*
+  (`LOG_PESQUISA.md` l.5, só no histórico git, `329f324e^`); a origem exata do 0,43 não foi
+  reconstruída. Os pares `(n = π(B), K_crit)` que estão no bundle congelado de T-227 são os 10 da
+  tabela `tab:validation` do draft
+  (`artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex`,
+  l.59-68), com B de 13 a 97: a razão `K_crit/π(B)²` vai de 0,5833 a 0,4112, não é monótona, e o
+  ajuste por mínimos quadrados `K = c·n²` dá `c = 0,4246`. O draft diz que a razão *"has not
+  stabilized to a constant"* (l.76). Nem a célula nem os dois RESUMO que carregam o 0,43 declaram
+  essa faixa.
+- **Fora da faixa, o ajuste não vale.** A saída que esta célula cita aplica a fórmula em B = 5000:
+  *"K_crit ≈ 0.43·π(B)² daria ~192K para B=5000"* (`resultados_np_cm_transition_2026-05-15.md:72`;
+  `0,43 · 669² = 192.451`, com `π(5000) = 669`). É extrapolação para B cerca de 52 vezes maior que o maior B medido (5000/97 = 51,5), e a
+  mesma saída diz que as duas grandezas *"São medidas de complexidade diferentes"* (l.74).
+- **openai/math 021, se correto.** [LIDO — excerto: §1–§2 + referências + janelas de 021a]. Lean
+  comparator cobre o enunciado (`lean-docs/021.md` l.9); catálogo `review: status: unchecked`.
+  Teorema 1.1: `h(k) ≤ C·k²/(log log 3k)²`. Como `K_crit = j(P_k) − 1 ≤ h(k) − 1`, o 0,43 como lei
+  assintótica é contradito (`K_crit/π(B)² → 0`); como cota superior de ordem π(B)², a escala
+  quadrática é confirmada (`RC-T-225` A4). Quanto à "validação analítica" que os RESUMO atribuem a
+  Iwaniec 1978: o corpo de Iwaniec 1978 não foi lido; 021a atribui a ele `h(k) ≪ k² log² k`
+  (l.84-85), não cota quadrática. Esta nota não afirma ausência de cota quadrática anterior a 021:
+  `lean-docs/021.md` l.9 menciona *"The earlier quadratic bound"*, sem dizer de que trabalho.
+
+Números: `research/tarefas/T-227/outbox/codigo/verifica-t227.js` (saída em
+`research/tarefas/T-227/outbox/tabelas/verifica-t227.txt`).
 
 ## Limitações
 

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-225
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-10
 ---
 
 # OP-878 — Anotar nos textos do Obj 6 que a faixa sigma > 7/8 e declarada incondicional por openai/math 003 (review unchecked) e que Vinogradov-Korobov deixou de ser o termo de comparacao

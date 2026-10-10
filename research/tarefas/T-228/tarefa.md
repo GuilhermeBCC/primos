@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-228
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se 003 tiver sido retirado ou refutado no release openai/math, ou se o Lean de QuasiRiemannHypothesis/DirichletSevenEighths estiver declarado incompleto, na data da montagem (fonte: copia congelada do CONTENTS.md e do catalogo Lean no bundle)
 criado_em: 2026-10-09T22:49:47.021Z
-atualizado_em: 2026-10-10T13:53:30.114Z
+atualizado_em: 2026-10-10T13:55:37.899Z
 ---
 
 # T-228 — OP-878: anotar nos textos do Obj 6 que sigma > 7/8 e declarada incondicional por openai/math 003

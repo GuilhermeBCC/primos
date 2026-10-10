@@ -97,3 +97,17 @@ não de faixa. Excluída.
 - `OP-883` (proposta 1, aceita): draft l.178 e l.76.
 - `OP-884` (proposta 2, aceita): LOG/ROADMAP só no git.
 - `OP-885`: conserto de A1/A2, portador do bloqueio.
+
+## Nota datada 2026-10-10 — conferência da reentrega
+
+Reentrega conferida por `critico-T227-s1`. `node research/tarefas/T-227/outbox/codigo/verifica-t227.js`
+reexecutado: 0 falhas, saída idêntica à `tabelas/verifica-t227.txt` (`diff`), 42 linhas `OK`.
+
+- **A1 caiu.** `nota-datada.md` l.57-61 e l.71-78: a frase de ausência saiu; a nota diz que **não**
+  afirma ausência de cota quadrática antes de 021, confronta `lean-docs/021.md` l.9 e declara nas três
+  notas que o corpo de Iwaniec 1978 não foi lido (l.58, l.115, l.168; `grep -n -E` sobre a outbox).
+- **A2 caiu.** l.46-50, l.71-72, l.111, l.151: "ajuste em dados com B ≤ 97 (LOG l.5)", "origem exata do
+  0,43 não foi reconstruída", "no bundle congelado de T-227".
+- **A3 caiu.** l.55-56: 268,75 contra `K_crit = 257` do draft l.68.
+- **Correção deste parecer:** a legenda da tabela com `j(97#) = 258` está na **l.71** do draft, não
+  l.72 como escrito em A3 (`sed -n '70,73p'` sobre o bundle). O executor tinha razão.

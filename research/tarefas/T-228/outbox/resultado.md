@@ -8,7 +8,7 @@ tarefa_id: T-228
 ator: cientifico-T228-s1
 bundle_id: bundle:73b58266-1a7e-4cb2-91fc-aa272a50285e
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-10
 ---
 
 # RES-T-228 — Notas datadas sobre σ > 7/8 (openai/math 003) para os cinco textos do Objetivo 6, com o lugar de aplicação de cada uma

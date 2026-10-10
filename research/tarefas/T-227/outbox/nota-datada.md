@@ -51,7 +51,7 @@ o corpo verbatim. Uma linha `>` vazia separa os blocos. O corpo verbatim não se
 >   `tab:validation` do draft (`artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex`,
 >   l.59-68), com B de 13 a 97. Neles a razão `K_crit/π(B)²` vai de 0,5833 (B = 13) a 0,4112 (B = 97),
 >   **não monótona** (sobe em B = 19 e em B = 31), e o ajuste por mínimos quadrados `K = c·n²` dá
->   `c = 0,4246`; nenhum deles dá 0,43. O próprio draft diz, na l.76, que a razão *"has not stabilized to
+>   `c = 0,4246`; nenhum deles dá 0,4300 com quatro casas (o mais próximo é B = 71, razão 0,4325, que arredondada a duas casas dá 0,43; o valor em B = 97 é 0,4112). O próprio draft diz, na l.76, que a razão *"has not stabilized to
 >   a constant"*. Logo `0.43` não é um limite: em B = 97 ele prevê `0.43 · 25² = 268,75`, e a tabela do
 >   draft (l.68) dá `K_crit = 257` (com `j(97#) = 258` citado da OEIS, legenda l.71).
 > - **"Validado analiticamente (Iwaniec 1978)" não se apoia no que Iwaniec 1978 provou, segundo 021a.**
@@ -86,7 +86,7 @@ o corpo verbatim. Uma linha `>` vazia separa os blocos. O corpo verbatim não se
 2 entradas; `digest_depois` = 12 primeiros hex do SHA-256 do alvo **depois** de inserir, LF):
 
 ```markdown
-| 3 | 2026-10-09 | revisor-integrador | T-227 (OP-877, RC-T-227) | extensao | as linhas 22 e 37 do original apresentam K_crit ~ 0.43 pi(B)^2 como escala validada analiticamente (Iwaniec 1978) sem faixa; os dados foram coletados ate B=97 (LOG_PESQUISA l.5), os 10 pares do draft no bundle de T-227 dao razao nao constante (0,5833 a 0,4112, nenhum 0,43; origem do 0,43 nao reconstruida) e, segundo openai/math 021a (excerto; corpo de Iwaniec 1978 nao lido), Iwaniec 1978 da k^2 log^2 k; nota datada rebaixa a leitura a ajuste em dados com B <= 97, sem afirmar ausencia de cota quadratica anterior a 021 e registra as duas leituras de 021 (assintotica contradita, cota superior confirmada); corpo verbatim e classificacao proposta intocados | <calcular> |
+| 3 | 2026-10-09 | revisor-integrador | T-227 (OP-877, RC-T-227) | extensao | as linhas 22 e 37 do original apresentam K_crit ~ 0.43 pi(B)^2 como escala validada analiticamente (Iwaniec 1978) sem faixa; os dados foram coletados ate B=97 (LOG_PESQUISA l.5), os 10 pares do draft no bundle de T-227 dao razao nao constante (0,5833 a 0,4112, nenhum igual a 0,4300 com quatro casas, o mais proximo B=71 com 0,4325; origem do 0,43 nao reconstruida) e, segundo openai/math 021a (excerto; corpo de Iwaniec 1978 nao lido), Iwaniec 1978 da k^2 log^2 k; nota datada rebaixa a leitura a ajuste em dados com B <= 97, sem afirmar ausencia de cota quadratica anterior a 021 e registra as duas leituras de 021 (assintotica contradita, cota superior confirmada); corpo verbatim e classificacao proposta intocados | <calcular> |
 ```
 
 ## 2. `research/linhagens/psq/PSQ-primos-gaps-resumo.md`

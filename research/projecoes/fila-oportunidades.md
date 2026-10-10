@@ -12,7 +12,7 @@ atualizado_em: 2026-10-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 893.
+Total: 894.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -92,6 +92,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-893 | `defeito` | aberta | — | T-229 proposta 1, diagnostico em RC-T-229 (critico-T229-s1) | 2026-10-10 | [[research/oportunidades/OP-893-m2-ec-fast-cpp-cornacchia-devolve-false-em-33553-de-39231-pr]] |
 | OP-894 | `defeito` | aberta | — | T-229 proposta 2, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-894-preprint-09-paley-clique-ramsey-l-146-e-l-857-repetem-omega-]] |
 | OP-895 | `registro` | aberta | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
+| OP-896 | `defeito` | aberta | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
 
 ## Aceitas
 

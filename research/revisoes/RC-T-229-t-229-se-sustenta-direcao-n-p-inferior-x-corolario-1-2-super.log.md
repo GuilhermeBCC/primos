@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-10T10:58:13-03:00 | revisor-critico | T-229 | criacao | parecer RC-T-229 criado para T-229 por critico-T229-s1 | 9ed6661ad9ea |
+| 2 | 2026-10-10 | revisor-critico | T-229 | extensao | corpo do parecer de merito escrito por critico-T229-s1: reproducao da entrega, busca alternativa com controle positivo para o buraco de OP-880, diagnostico da anomalia Cornacchia | 53339603da06 |

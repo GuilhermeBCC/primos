@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-227
 ator: critico-T227-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-227
 criado_em: 2026-10-10T10:56:00-03:00
-atualizado_em: 2026-10-10T10:56:00-03:00
+atualizado_em: 2026-10-10T10:59:10-03:00
 ---
 
 # RC-T-227-r2 — T-227 reentrega: nenhum dos 10 pares da 0,43 e falso na precisao do original (B=71 da 0,4325)

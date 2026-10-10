@@ -27,6 +27,20 @@ atualizado_em: 2026-08-11
 > - **originalidade:** `nao_avaliada`
 > - **modo_sustentacao:** `argumento_teorico`
 > - **verificação pendente:** corpo cita 6 artefatos distintos — provável documento de índice/agregação, não claim único; releitura por seção é necessária antes de classificar sub-afirmações
+>
+> **Nota datada — 2026-10-09 (T-228; origem OP-878; base RES-T-225 e RC-T-225).** O release
+> público `openai/math` (commit `fd4aeeb2`, família 003, manuscrito *The Quasi-Riemann Hypothesis:
+> A Zero-Free Half-Plane ℜs > 7/8*) declara provar, sem hipótese condicional, que ζ(s) e toda
+> L-função de Dirichlet não têm zero em ℜs > 7/8 (Teorema 1.1: *"has no zero in ℜs > 7/8."*
+> [LIDO — excerto de 003a: §1–§2 + referências + janelas, l.102]). Estado de verificação
+> declarado em 2026-10-09: os dois enunciados-alvo (ζ e Dirichlet, 7/8) constam de `main_results`
+> do catálogo Lean do release; o catálogo declara `review: status: unchecked` e não declara
+> `sorry_count` para elas (não declarado incompleto não é o mesmo que declarado sem `sorry`); o Lean
+> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). Para este texto: a desigualdade $N^\sigma \le \sqrt N \ln N$ continua caracterizando σ ≤ 1/2 como está escrito; o que muda é que a ausência de zeros com σ > 7/8 deixa de depender deste argumento, segundo a fonte externa.
+> Esta nota não retrata nem enfraquece nenhuma implicação condicional deste texto (RC-T-225 A2:
+> superado só na sub-faixa σ > 7/8; a faixa 1/2 < σ ≤ 7/8 fica exatamente como está). Tudo acima
+> é condicional à correção do manuscrito, que o projeto não julgou. Registro histórico: o texto
+> acima desta nota não foi alterado.
 
 ---
 # The Primorial Dilation: Da Engenharia à Essência

@@ -27,6 +27,20 @@ atualizado_em: 2026-08-11
 > - **originalidade:** `nao_avaliada`
 > - **modo_sustentacao:** `evidencia_computacional`
 > - **verificação pendente:** documento processual/de governança — não carrega afirmação científica testável; classificação aqui é só para consistência de schema
+>
+> **Nota datada — 2026-10-09 (T-228; origem OP-878; base RES-T-225 e RC-T-225).** O release
+> público `openai/math` (commit `fd4aeeb2`, família 003, manuscrito *The Quasi-Riemann Hypothesis:
+> A Zero-Free Half-Plane ℜs > 7/8*) declara provar, sem hipótese condicional, que ζ(s) e toda
+> L-função de Dirichlet não têm zero em ℜs > 7/8 (Teorema 1.1: *"has no zero in ℜs > 7/8."*
+> [LIDO — excerto de 003a: §1–§2 + referências + janelas, l.102]). Estado de verificação
+> declarado em 2026-10-09: os dois enunciados-alvo (ζ e Dirichlet, 7/8) constam de `main_results`
+> do catálogo Lean do release; o catálogo declara `review: status: unchecked` e não declara
+> `sorry_count` para elas (não declarado incompleto não é o mesmo que declarado sem `sorry`); o Lean
+> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). Para este texto: o item 7 toma Vinogradov–Korobov como o termo a superar. O manuscrito 003 diz das regiões livres de zeros clássicas para L-funções de Hecke que elas "approach the line ℜs = 1" e não dão exclusão uniforme num semiplano fixo (003a, l.93); que a região de Vinogradov–Korobov para ζ tem essa mesma forma é leitura do projeto, não frase de 003. O release declara o semiplano fixo ℜs > 7/8 (l.102). Se 003 estiver correto, Vinogradov–Korobov deixa de ser o termo de comparação do estado da arte, e quem retomar o item 7 precisa reescrever a meta contra 7/8. Esta nota não reescreve o item.
+> Esta nota não retrata nem enfraquece nenhuma implicação condicional deste texto (RC-T-225 A2:
+> superado só na sub-faixa σ > 7/8; a faixa 1/2 < σ ≤ 7/8 fica exatamente como está). Tudo acima
+> é condicional à correção do manuscrito, que o projeto não julgou. Registro histórico: o texto
+> acima desta nota não foi alterado.
 
 ---
 # Teoria RH — Resumo & Próximos Passos

@@ -98,6 +98,23 @@ We arrive at the point of structural rupture between Analytic Theory and Element
 \label{thm:collapse}
 Assuming the Tensorial Uniformity Conjecture \cite{henrique2026uniformity}, no non-trivial zero $\rho_0$ can exist with $\text{Re}(\rho_0) > 1/2$.
 \end{thm}
+% --- nota datada T-228 / OP-878 (2026-10-09); acrescimo, nada acima foi alterado ---
+\noindent\emph{Dated note (2026-10-09; T-228, from OP-878).} The public release
+\texttt{openai/math} (commit \texttt{fd4aeeb2}, family 003, ``The Quasi-Riemann Hypothesis:
+A Zero-Free Half-Plane $\mathrm{Re}(s) > 7/8$'') states an unconditional proof that $\zeta(s)$
+and every Dirichlet $L$-function have no zero with $\mathrm{Re}(s) > 7/8$; its Theorem~1.1 reads
+``has no zero in $\Re s > 7/8$.'' [read: excerpt of 003a, \S1--\S2 + references + keyword
+windows, line 102; not the full text]. Declared verification status on 2026-10-09: Lean
+formalizations of the two target statements are listed among the release's main results; the
+catalogue's review status is ``unchecked'' and it declares no sorry count for them; the Lean was
+not compiled or checked by this project; no external review is declared. The manuscript does not claim the Riemann hypothesis. For this
+theorem: in the sub-range $\mathrm{Re}(\rho_0) > 7/8$ the exclusion no longer depends on the
+conditional hypothesis above, according to that external source; for
+$1/2 < \mathrm{Re}(\rho_0) \le 7/8$ nothing changes. This note does not retract or weaken the
+conditional implication stated in Theorem~\ref{thm:collapse}, and everything in it is
+conditional on the correctness of the cited manuscript, which this project has not assessed.
+\par
+% --- fim da nota datada T-228 ---
 \begin{proof}
 Assume $\sigma_0 > 1/2$. Because the growth of $X^{\sigma_0}$ infinitely outpaces the bound $X^{1/2} \ln^2 X$, for a sufficiently vast domain $X$, the magnitude of the analytic demand overwhelmingly supplants the mechanical elasticity of the mesh:
 \begin{equation}

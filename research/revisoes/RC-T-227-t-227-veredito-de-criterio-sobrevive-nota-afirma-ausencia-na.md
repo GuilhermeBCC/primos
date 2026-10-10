@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-227
 ator: critico-T227-s1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-227
 criado_em: 2026-10-09T20:07:56-03:00
-atualizado_em: 2026-10-10T00:00:00-03:00
+atualizado_em: 2026-10-10T10:56:25-03:00
 ---
 
 # RC-T-227 — T-227: veredito de criterio sobrevive; nota afirma ausencia na literatura e origem do 0,43 alem do que leu

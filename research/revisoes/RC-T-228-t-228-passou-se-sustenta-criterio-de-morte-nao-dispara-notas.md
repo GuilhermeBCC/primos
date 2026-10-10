@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-228
 ator: critico-T228-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-228
 criado_em: 2026-10-10T10:50:06-03:00
-atualizado_em: 2026-10-10T10:50:06-03:00
+atualizado_em: 2026-10-10T10:56:45-03:00
 ---
 
 # RC-T-228 — T-228 passou se sustenta: criterio de morte nao dispara; notas atribuem ao release, com quatro ressalvas menores

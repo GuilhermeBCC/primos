@@ -12,7 +12,7 @@ atualizado_em: 2026-10-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 890.
+Total: 893.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -89,6 +89,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-890 | `defeito` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-890-nao-ha-rota-de-ferramenta-para-overlay-datado-em-documento-p]] |
 | OP-891 | `defeito` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-891-artigos-fora-da-tabela-de-superficies-de-fontes-e-escrita-2-]] |
 | OP-892 | `registro` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-892-aplicar-a-nota-datada-de-sigma-7-8-tambem-em-artigos-05-riem]] |
+| OP-893 | `defeito` | aberta | — | T-229 proposta 1, diagnostico em RC-T-229 (critico-T229-s1) | 2026-10-10 | [[research/oportunidades/OP-893-m2-ec-fast-cpp-cornacchia-devolve-false-em-33553-de-39231-pr]] |
+| OP-894 | `defeito` | aberta | — | T-229 proposta 2, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-894-preprint-09-paley-clique-ramsey-l-146-e-l-857-repetem-omega-]] |
+| OP-895 | `registro` | aberta | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
 
 ## Aceitas
 

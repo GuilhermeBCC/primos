@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-10T10:56:00-03:00 | revisor-critico | T-227 | criacao | parecer RC-T-227-r2 criado para T-227 por critico-T227-s1 | 37aa99bd41ec |
+| 2 | 2026-10-10 | revisor-critico | T-227 | correcao | corpo escrito: B1 menor, frase 'nenhum deles da 0,43' da reentrega contra razao 0.4325 em B=71 (verifica-t227.js secao D) | 2137370f9b2d |

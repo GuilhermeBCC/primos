@@ -1,0 +1,187 @@
+{
+ "modo": "varredura",
+ "nao_utf8": [],
+ "raiz": "C:\\Users\\guilh\\projects\\javascript\\primos",
+ "termos": [
+  "sigma 1/2",
+  "theta 1/2",
+  "Theta 1/2",
+  "Re(s) 1/2",
+  "Re(rho) 1/2",
+  "k 4",
+  "omega 1",
+  "p 3",
+  "|S| 2",
+  "sigma 1",
+  "x 1",
+  "n 2",
+  "Lambda 0",
+  "CV 0.90",
+  "N 1",
+  "alpha 1/2",
+  "geq",
+  "leq",
+  "sigma geq 1/2",
+  "sigma leq 1/2"
+ ],
+ "arquivos_varridos": {
+  "congelado": 632,
+  "candidato": 632
+ },
+ "consultas": [
+  {
+   "original": "sigma 1/2",
+   "efetiva_congelado": "sigma 1 2",
+   "efetiva_candidato": "sigma 1 2"
+  },
+  {
+   "original": "theta 1/2",
+   "efetiva_congelado": "theta 1 2",
+   "efetiva_candidato": "theta 1 2"
+  },
+  {
+   "original": "Theta 1/2",
+   "efetiva_congelado": "theta 1 2",
+   "efetiva_candidato": "theta 1 2"
+  },
+  {
+   "original": "Re(s) 1/2",
+   "efetiva_congelado": "re s 1 2",
+   "efetiva_candidato": "re s 1 2"
+  },
+  {
+   "original": "Re(rho) 1/2",
+   "efetiva_congelado": "re rho 1 2",
+   "efetiva_candidato": "re rho 1 2"
+  },
+  {
+   "original": "k 4",
+   "efetiva_congelado": "k 4",
+   "efetiva_candidato": "k 4"
+  },
+  {
+   "original": "omega 1",
+   "efetiva_congelado": "omega 1",
+   "efetiva_candidato": "omega 1"
+  },
+  {
+   "original": "p 3",
+   "efetiva_congelado": "p 3",
+   "efetiva_candidato": "p 3"
+  },
+  {
+   "original": "|S| 2",
+   "efetiva_congelado": "s 2",
+   "efetiva_candidato": "s 2"
+  },
+  {
+   "original": "sigma 1",
+   "efetiva_congelado": "sigma 1",
+   "efetiva_candidato": "sigma 1"
+  },
+  {
+   "original": "x 1",
+   "efetiva_congelado": "x 1",
+   "efetiva_candidato": "x 1"
+  },
+  {
+   "original": "n 2",
+   "efetiva_congelado": "n 2",
+   "efetiva_candidato": "n 2"
+  },
+  {
+   "original": "Lambda 0",
+   "efetiva_congelado": "lambda 0",
+   "efetiva_candidato": "lambda 0"
+  },
+  {
+   "original": "CV 0.90",
+   "efetiva_congelado": "cv 0 90",
+   "efetiva_candidato": "cv 0 90"
+  },
+  {
+   "original": "N 1",
+   "efetiva_congelado": "n 1",
+   "efetiva_candidato": "n 1"
+  },
+  {
+   "original": "alpha 1/2",
+   "efetiva_congelado": "alpha 1 2",
+   "efetiva_candidato": "alpha 1 2"
+  },
+  {
+   "original": "geq",
+   "efetiva_congelado": "geq",
+   "efetiva_candidato": "geq"
+  },
+  {
+   "original": "leq",
+   "efetiva_congelado": "leq",
+   "efetiva_candidato": "leq"
+  },
+  {
+   "original": "sigma geq 1/2",
+   "efetiva_congelado": "sigma geq 1 2",
+   "efetiva_candidato": "sigma geq 1 2"
+  },
+  {
+   "original": "sigma leq 1/2",
+   "efetiva_congelado": "sigma leq 1 2",
+   "efetiva_candidato": "sigma leq 1 2"
+  }
+ ],
+ "total_hits": {
+  "congelado": 3264,
+  "candidato": 3264
+ },
+ "por_termo": {
+  "congelado": {
+   "sigma 1/2": 18,
+   "theta 1/2": 21,
+   "Theta 1/2": 21,
+   "Re(s) 1/2": 6,
+   "Re(rho) 1/2": 5,
+   "k 4": 656,
+   "omega 1": 110,
+   "p 3": 437,
+   "|S| 2": 441,
+   "sigma 1": 71,
+   "x 1": 534,
+   "n 2": 276,
+   "Lambda 0": 29,
+   "CV 0.90": 1,
+   "N 1": 345,
+   "alpha 1/2": 0,
+   "geq": 76,
+   "leq": 216,
+   "sigma geq 1/2": 0,
+   "sigma leq 1/2": 1
+  },
+  "candidato": {
+   "sigma 1/2": 18,
+   "theta 1/2": 21,
+   "Theta 1/2": 21,
+   "Re(s) 1/2": 6,
+   "Re(rho) 1/2": 5,
+   "k 4": 656,
+   "omega 1": 110,
+   "p 3": 437,
+   "|S| 2": 441,
+   "sigma 1": 71,
+   "x 1": 534,
+   "n 2": 276,
+   "Lambda 0": 29,
+   "CV 0.90": 1,
+   "N 1": 345,
+   "alpha 1/2": 0,
+   "geq": 76,
+   "leq": 216,
+   "sigma geq 1/2": 0,
+   "sigma leq 1/2": 1
+  }
+ },
+ "perdidos_por_classe": {},
+ "perdidos": [],
+ "ganhos": [],
+ "hits_candidato_de_termo_com_comparador": []
+}

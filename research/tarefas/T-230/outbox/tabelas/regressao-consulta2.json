@@ -123,61 +123,52 @@
   }
  ],
  "total_hits": {
-  "congelado": 116,
-  "candidato": 96
+  "congelado": 158,
+  "candidato": 138
  },
  "por_termo": {
   "congelado": {
-   "Jacobsthal": 16,
-   "zero-free": 0,
+   "Jacobsthal": 22,
+   "zero-free": 4,
    "zero livre": 0,
    "livre de zeros": 0,
-   "7/8": 16,
+   "7/8": 38,
    "Chowla": 0,
    "Liouville": 0,
    "Poisson-Dirichlet": 0,
    "Dickman": 0,
    "Pomerance": 0,
    "Landau-Siegel": 0,
-   "σ > 1/2": 32,
-   "\\sigma > 1/2": 32,
-   "quasi-Riemann": 0,
-   "Vinogradov": 18,
-   "Korobov": 2
+   "σ > 1/2": 34,
+   "\\sigma > 1/2": 34,
+   "quasi-Riemann": 4,
+   "Vinogradov": 19,
+   "Korobov": 3
   },
   "candidato": {
-   "Jacobsthal": 16,
-   "zero-free": 0,
+   "Jacobsthal": 22,
+   "zero-free": 4,
    "zero livre": 0,
    "livre de zeros": 0,
-   "7/8": 14,
+   "7/8": 38,
    "Chowla": 0,
    "Liouville": 0,
    "Poisson-Dirichlet": 0,
    "Dickman": 0,
    "Pomerance": 0,
    "Landau-Siegel": 0,
-   "σ > 1/2": 23,
-   "\\sigma > 1/2": 23,
-   "quasi-Riemann": 0,
-   "Vinogradov": 18,
-   "Korobov": 2
+   "σ > 1/2": 24,
+   "\\sigma > 1/2": 24,
+   "quasi-Riemann": 4,
+   "Vinogradov": 19,
+   "Korobov": 3
   }
  },
  "perdidos_por_classe": {
-  "atravessa comparador": 2,
-  "termo com comparador": 18
+  "termo com comparador": 20
  },
  "perdidos": [
   {
-   "termo": "7/8",
-   "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
-   "linha": 427,
-   "trecho": "C_7 = 8.21 é um LOWER BOUND do máximo real (pode ser maior).",
-   "classe": "atravessa comparador",
-   "linha_normalizada_candidato": "c 7 = 8 21 e um lower bound do maximo real pode ser maior"
-  },
-  {
    "termo": "σ > 1/2",
    "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
    "linha": 287,
@@ -244,7 +235,23 @@
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 318,
+   "linha": 39,
+   "trecho": "> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). Para este texto: a desigualdade $N^\\sigma \\le \\sqrt N \\ln N$ continua caracterizando σ ≤ 1/2 como está escrito; o que muda é que a ausência de zeros com σ > 7/8 deixa de depender deste argumento, segundo a fonte externa.",
+   "classe": "termo com comparador",
+   "linha_normalizada_candidato": "> nao foi compilado nem verificado por este projeto nenhuma revisao externa declarada o manuscrito nao afirma a hipotese de riemann l 109 para este texto a desigualdade n sigma ≤ sqrt n ln n continua caracterizando sigma ≤ 1 2 como esta escrito o que muda e que a ausencia de zeros com sigma > 7 8 deixa de depender deste argumento segundo a fonte externa"
+  },
+  {
+   "termo": "\\sigma > 1/2",
+   "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+   "linha": 39,
+   "trecho": "> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). Para este texto: a desigualdade $N^\\sigma \\le \\sqrt N \\ln N$ continua caracterizando σ ≤ 1/2 como está escrito; o que muda é que a ausência de zeros com σ > 7/8 deixa de depender deste argumento, segundo a fonte externa.",
+   "classe": "termo com comparador",
+   "linha_normalizada_candidato": "> nao foi compilado nem verificado por este projeto nenhuma revisao externa declarada o manuscrito nao afirma a hipotese de riemann l 109 para este texto a desigualdade n sigma ≤ sqrt n ln n continua caracterizando sigma ≤ 1 2 como esta escrito o que muda e que a ausencia de zeros com sigma > 7 8 deixa de depender deste argumento segundo a fonte externa"
+  },
+  {
+   "termo": "σ > 1/2",
+   "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+   "linha": 332,
    "trecho": "A convergência monotónica para $1.0$ é inquebrável, validando fisicamente o Teorema de Gallagher. Atingir $CV > 0.90$ exige a escala massiva de $10^{13}$, provando categoricamente que o \"arrefecimento estatístico\" obedece à equação de estado termodinâmica $CV^2 \\approx 1 - c/\\ln X$, cuja estabilidade exige que a repulsão GUE origine num espectro onde $\\sigma = 1/2$.",
    "classe": "termo com comparador",
    "linha_normalizada_candidato": "a convergencia monotonica para 1 0 e inquebravel validando fisicamente o teorema de gallagher atingir cv > 0 90 exige a escala massiva de 10 13 provando categoricamente que o arrefecimento estatistico obedece a equacao de estado termodinamica cv 2 approx 1 c ln x cuja estabilidade exige que a repulsao gue origine num espectro onde sigma = 1 2"
@@ -252,18 +259,10 @@
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 318,
+   "linha": 332,
    "trecho": "A convergência monotónica para $1.0$ é inquebrável, validando fisicamente o Teorema de Gallagher. Atingir $CV > 0.90$ exige a escala massiva de $10^{13}$, provando categoricamente que o \"arrefecimento estatístico\" obedece à equação de estado termodinâmica $CV^2 \\approx 1 - c/\\ln X$, cuja estabilidade exige que a repulsão GUE origine num espectro onde $\\sigma = 1/2$.",
    "classe": "termo com comparador",
    "linha_normalizada_candidato": "a convergencia monotonica para 1 0 e inquebravel validando fisicamente o teorema de gallagher atingir cv > 0 90 exige a escala massiva de 10 13 provando categoricamente que o arrefecimento estatistico obedece a equacao de estado termodinamica cv 2 approx 1 c ln x cuja estabilidade exige que a repulsao gue origine num espectro onde sigma = 1 2"
-  },
-  {
-   "termo": "7/8",
-   "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
-   "linha": 458,
-   "trecho": "C_7 = 8.21 é um LOWER BOUND do máximo real (pode ser maior).",
-   "classe": "atravessa comparador",
-   "linha_normalizada_candidato": "c 7 = 8 21 e um lower bound do maximo real pode ser maior"
   },
   {
    "termo": "σ > 1/2",
@@ -371,13 +370,25 @@
   {
    "termo": "σ > 1/2",
    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
-   "linha": 164,
+   "linha": 24,
+   "trecho": "> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). Para este texto: a proibição de um zero com σ > 1/2 é aqui consequência do Teorema Condicional do resumo; na sub-faixa σ > 7/8 a ausência de zeros passa a ter declaração incondicional de fonte externa, independente da condição conjectural deste artigo."
+  },
+  {
+   "termo": "\\sigma > 1/2",
+   "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+   "linha": 24,
+   "trecho": "> não foi compilado nem verificado por este projeto; nenhuma revisão externa declarada. O manuscrito não afirma a Hipótese de Riemann (l.109). Para este texto: a proibição de um zero com σ > 1/2 é aqui consequência do Teorema Condicional do resumo; na sub-faixa σ > 7/8 a ausência de zeros passa a ter declaração incondicional de fonte externa, independente da condição conjectural deste artigo."
+  },
+  {
+   "termo": "σ > 1/2",
+   "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+   "linha": 178,
    "trecho": "O coeficiente de variação de $0.047\\%$ confirma que a purificação é **independente do spoke**: nenhuma classe de resíduos é privilegiada. Um zero com $\\sigma > 1/2$ exigiria \"buracos\" (spokes com excesso de compostos *squarefull*), que não são observados."
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
-   "linha": 164,
+   "linha": 178,
    "trecho": "O coeficiente de variação de $0.047\\%$ confirma que a purificação é **independente do spoke**: nenhuma classe de resíduos é privilegiada. Um zero com $\\sigma > 1/2$ exigiria \"buracos\" (spokes com excesso de compostos *squarefull*), que não são observados."
   },
   {
@@ -515,85 +526,85 @@
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 44,
+   "linha": 58,
    "trecho": "Apresentamos uma teoria unificada que conecta a engenharia de crivos primordiais à física quântica e à Hipótese de Riemann. Partindo da observação empírica de que conhecer os primos até $X$ permite determinar todos os primos até $X^2$ (a **Elevação Quadrática**), derivamos uma cadeia de consequências que atravessa cinco domínios: (1) a termodinâmica do Gás Primónico de Julia, com mapeamento $\\beta = 1 + 1/T_{\\text{EQ}}$ verificado a 4 casas decimais; (2) a identificação dos primos como dimensões irredutíveis do espaço aritmético $\\mathbb{N}^\\infty$; (3) a fórmula pura da Elevação no espaço de Riemann, $\\Delta\\Psi(x) = (x^2-x) - \\sum_\\rho (x^{2\\rho}-x^\\rho)/\\rho$, demonstrando duplicação de frequências Berry-Keating; (4) a dependência da estabilidade da cascata na Hipótese de Riemann, com 10 testes experimentais independentes; e (5) um Teorema Condicional mostrando que a inequação $N^\\sigma \\leq \\sqrt{N}\\ln N$ é violada para qualquer $\\sigma > 1/2$."
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 44,
+   "linha": 58,
    "trecho": "Apresentamos uma teoria unificada que conecta a engenharia de crivos primordiais à física quântica e à Hipótese de Riemann. Partindo da observação empírica de que conhecer os primos até $X$ permite determinar todos os primos até $X^2$ (a **Elevação Quadrática**), derivamos uma cadeia de consequências que atravessa cinco domínios: (1) a termodinâmica do Gás Primónico de Julia, com mapeamento $\\beta = 1 + 1/T_{\\text{EQ}}$ verificado a 4 casas decimais; (2) a identificação dos primos como dimensões irredutíveis do espaço aritmético $\\mathbb{N}^\\infty$; (3) a fórmula pura da Elevação no espaço de Riemann, $\\Delta\\Psi(x) = (x^2-x) - \\sum_\\rho (x^{2\\rho}-x^\\rho)/\\rho$, demonstrando duplicação de frequências Berry-Keating; (4) a dependência da estabilidade da cascata na Hipótese de Riemann, com 10 testes experimentais independentes; e (5) um Teorema Condicional mostrando que a inequação $N^\\sigma \\leq \\sqrt{N}\\ln N$ é violada para qualquer $\\sigma > 1/2$."
   },
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 131,
+   "linha": 145,
    "trecho": "O operador Primorial ($P_k\\\\#$) atua como um compressor deste espaço de fase, eliminando sobreposições bosônicas ($p^2$) e empurrando a densidade local de férmions para a fronteira dos $99\\%$ (como provado no domínio $P_{11}$). A constante $\\zeta(2)$ delimita, portanto, a elasticidade tolerável da geometria aritmética: qualquer vibração anómala ($\\sigma > 1/2$) rebentaria o limiar confinado por $\\zeta(2)$."
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 131,
+   "linha": 145,
    "trecho": "O operador Primorial ($P_k\\\\#$) atua como um compressor deste espaço de fase, eliminando sobreposições bosônicas ($p^2$) e empurrando a densidade local de férmions para a fronteira dos $99\\%$ (como provado no domínio $P_{11}$). A constante $\\zeta(2)$ delimita, portanto, a elasticidade tolerável da geometria aritmética: qualquer vibração anómala ($\\sigma > 1/2$) rebentaria o limiar confinado por $\\zeta(2)$."
   },
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 241,
+   "linha": 255,
    "trecho": "Se RH fosse falsa, existindo um $\\rho$ com $\\text{Re}(\\rho) = 1/2 + \\epsilon$ (logo, $\\sigma > 1/2$):"
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 241,
+   "linha": 255,
    "trecho": "Se RH fosse falsa, existindo um $\\rho$ com $\\text{Re}(\\rho) = 1/2 + \\epsilon$ (logo, $\\sigma > 1/2$):"
   },
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 253,
+   "linha": 267,
    "trecho": "Um \"falso zero\" com $\\sigma > 1/2$ exigiria erro absoluto:"
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 253,
+   "linha": 267,
    "trecho": "Um \"falso zero\" com $\\sigma > 1/2$ exigiria erro absoluto:"
   },
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 261,
+   "linha": 275,
    "trecho": "é satisfeita $\\forall N$ **se e só se** $\\sigma \\leq 1/2$. Para $\\sigma > 1/2$, $N^{\\sigma-1/2}$ cresce sem limite, violando a capacidade geométrica da roda."
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 261,
+   "linha": 275,
    "trecho": "é satisfeita $\\forall N$ **se e só se** $\\sigma \\leq 1/2$. Para $\\sigma > 1/2$, $N^{\\sigma-1/2}$ cresce sem limite, violando a capacidade geométrica da roda."
   },
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 366,
+   "linha": 380,
    "trecho": "A Elevação Quadrática demonstra que $\\zeta(2)$ governa a purificação do espaço fermiônico. Se existisse um falso zero de Riemann com $\\sigma = \\frac{1}{2} + \\epsilon$ (onde $\\sigma > 1/2$):"
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 366,
+   "linha": 380,
    "trecho": "A Elevação Quadrática demonstra que $\\zeta(2)$ governa a purificação do espaço fermiônico. Se existisse um falso zero de Riemann com $\\sigma = \\frac{1}{2} + \\epsilon$ (onde $\\sigma > 1/2$):"
   },
   {
    "termo": "σ > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 372,
+   "linha": 386,
    "trecho": "RH não é apenas uma conjectura sobre zeros de uma função analítica complexa. **É o axioma absoluto que garante que $\\zeta(2)$ é a temperatura estrutural inquebrável da termodinâmica dos inteiros.** A matemática repulsa $\\sigma > 1/2$ porque isso significaria que o mecanismo semente que constrói o universo numérico (a primalidade e a multiplicação) é ineficiente. A Hipótese de Riemann é a lei universal de que os números primos atuam em entropia ótima e harmonia absoluta."
   },
   {
    "termo": "\\sigma > 1/2",
    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-   "linha": 372,
+   "linha": 386,
    "trecho": "RH não é apenas uma conjectura sobre zeros de uma função analítica complexa. **É o axioma absoluto que garante que $\\zeta(2)$ é a temperatura estrutural inquebrável da termodinâmica dos inteiros.** A matemática repulsa $\\sigma > 1/2$ porque isso significaria que o mecanismo semente que constrói o universo numérico (a primalidade e a multiplicação) é ineficiente. A Hipótese de Riemann é a lei universal de que os números primos atuam em entropia ótima e harmonia absoluta."
   },
   {

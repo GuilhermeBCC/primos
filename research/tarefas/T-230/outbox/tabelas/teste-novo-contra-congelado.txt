@@ -3,7 +3,7 @@ TAP version 13
 # Subtest: OP-880/T-230: consulta efetiva preserva o comparador
 not ok 1 - OP-880/T-230: consulta efetiva preserva o comparador
   ---
-  duration_ms: 11.908
+  duration_ms: 5.2826
   type: 'test'
   location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:33:3'
   failureType: 'testCodeFailure'
@@ -30,7 +30,7 @@ not ok 1 - OP-880/T-230: consulta efetiva preserva o comparador
 # Subtest: OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
 not ok 2 - OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa a que tem '>'
   ---
-  duration_ms: 41.479
+  duration_ms: 6.9238
   type: 'test'
   location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:42:3'
   failureType: 'testCodeFailure'
@@ -56,12 +56,38 @@ not ok 2 - OP-880/T-230: 'sigma > 1/2' nao casa linha com 'sigma = 1/2', e casa 
     Test.run (node:internal/test_runner/test:1462:12)
     async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
   ...
-# Subtest: OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
-not ok 3 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+# Subtest: OP-896/T-230: termo sem comparador cujos tokens o texto separa por comparador continua casando
+not ok 3 - OP-896/T-230: termo sem comparador cujos tokens o texto separa por comparador continua casando
   ---
-  duration_ms: 0.7743
+  duration_ms: 4.6586
   type: 'test'
-  location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:67:3'
+  location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:73:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia-comparadores.test.js:95:12)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+not ok 4 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo
+  ---
+  duration_ms: 0.4766
+  type: 'test'
+  location: 'C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-230\\outbox\\codigo\\portao-precedencia-comparadores.test.js:101:3'
   failureType: 'testCodeFailure'
   error: |-
     "σ ≥ 1/2"
@@ -77,7 +103,7 @@ not ok 3 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si
   actual: 'sigma 1 2'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia-comparadores.test.js:69:32)
+    TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\tarefas\T-230\outbox\codigo\portao-precedencia-comparadores.test.js:103:32)
     Test.runInAsyncScope (node:async_hooks:226:14)
     Test.run (node:internal/test_runner/test:1397:25)
     Test.processPendingSubtests (node:internal/test_runner/test:969:18)
@@ -86,17 +112,17 @@ not ok 3 - OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si
     async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
   ...
 # Subtest: OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
-ok 4 - OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
+ok 5 - OP-880/T-230: setas e comandos LaTeX vizinhos nao viram comparador
   ---
-  duration_ms: 1.4975
+  duration_ms: 0.262
   type: 'test'
   ...
-1..4
-# tests 4
+1..5
+# tests 5
 # suites 0
 # pass 1
-# fail 3
+# fail 4
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 68.4257
+# duration_ms 24.9386

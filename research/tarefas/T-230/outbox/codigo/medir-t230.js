@@ -11,6 +11,7 @@
 // sobre a MESMA entrada, no mesmo processo, e lista todo hit que some ou aparece.
 //   node medir-t230.js consulta2 <congelado.js> <candidato.js> <raizes.txt> <saida.json>
 //   node medir-t230.js varredura <congelado.js> <candidato.js> <termos.txt> <saida.json>
+//   node medir-t230.js lista <congelado.js> <candidato.js> <termos.txt> <saida.json> <raizes.txt>
 // consulta2: termos da consulta 2 de T-225 (fontes-t225/portao/COMANDOS.md), raizes do arquivo.
 // varredura: universo = todo .md/.txt/.tex UTF-8 estrito de fontes-legadas/ (regra de
 // T-216/outbox/codigo/varredura.js), termos do arquivo (um por linha).
@@ -26,6 +27,7 @@ const { TextDecoder } = require("node:util");
 const ROOT = path.resolve(__dirname, "..", "..", "..", "..", "..");
 const TERMOS_CONSULTA2 = ["Jacobsthal", "zero-free", "zero livre", "livre de zeros", "7/8", "Chowla", "Liouville", "Poisson-Dirichlet", "Dickman", "Pomerance", "Landau-Siegel", "σ > 1/2", "\\sigma > 1/2", "quasi-Riemann", "Vinogradov", "Korobov"];
 const COMPARADOR = /^[<>=≤≥≠≮≯≰≱]$/;
+// Pos-OP-896: classe do termo pela consulta publicada pelo candidato (campo `casamento`, quando existe).
 
 function universoLegado(root = ROOT) {
   const arquivos = [], naoUtf8 = [];
@@ -73,11 +75,17 @@ function main(argv = process.argv.slice(2)) {
   if (modo === "consulta2") {
     const raizes = [...fs.readFileSync(lista, "utf8").matchAll(/--em\s+(\S+)/g)].map((m) => m[1]);
     r = { modo, raizes, ...comparar(congelado, candidato, TERMOS_CONSULTA2, raizes) };
+  } else if (modo === "lista") {
+    // RC-T-230 achado 1: termos (um por linha em <lista>) sobre as raizes da consulta 2 de T-225;
+    // o 6o argumento e o arquivo de raizes.
+    const termos = fs.readFileSync(lista, "utf8").split(/\r?\n/).filter((l) => l.length);
+    const raizes = [...fs.readFileSync(argv[5], "utf8").matchAll(/--em\s+(\S+)/g)].map((m) => m[1]);
+    r = { modo, raizes, ...comparar(congelado, candidato, termos, raizes) };
   } else if (modo === "varredura") {
     const termos = fs.readFileSync(lista, "utf8").split(/\r?\n/).filter((l) => l.length);
     const { arquivos, naoUtf8 } = universoLegado();
     r = { modo, nao_utf8: naoUtf8, ...comparar(congelado, candidato, termos, arquivos) };
-  } else throw new Error("uso: medir-t230.js consulta2|varredura <congelado> <candidato> <lista> <saida.json>");
+  } else throw new Error("uso: medir-t230.js consulta2|varredura|lista <congelado> <candidato> <lista> <saida.json>");
   fs.writeFileSync(saida, `${JSON.stringify(r, null, 1)}\n`);
   process.stdout.write(`${modo}: arquivos ${r.arquivos_varridos.congelado}/${r.arquivos_varridos.candidato}, hits ${r.total_hits.congelado} -> ${r.total_hits.candidato}, perdidos ${r.perdidos.length} ${JSON.stringify(r.perdidos_por_classe)}, ganhos ${r.ganhos.length}\n`);
   return r;

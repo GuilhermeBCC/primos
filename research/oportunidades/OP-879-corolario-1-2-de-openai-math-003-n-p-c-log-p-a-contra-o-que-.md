@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: T-225
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-10
 ---
 
 # OP-879 — Corolario 1.2 de openai/math 003 (n(p) <= C (log p)^A) contra o que o projeto tem sobre menor nao-residuo, incluindo F-03/C-081 onde n(p) e cota inferior de omega

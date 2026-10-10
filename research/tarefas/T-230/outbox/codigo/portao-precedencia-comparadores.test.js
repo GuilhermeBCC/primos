@@ -60,8 +60,42 @@ function registrar() {
     assert.throws(() => buscar({ projectRoot: root, termos: ["σ > 1/2"], raizes: ["corpus/igual.md"], controles: [{ termo: "σ > 1/2", arquivo: "corpus/igual.md" }] }), /controle positivo nao reapareceu/);
     // O sentido inverso tambem vale: '=' nao casa '>'.
     assert.deepEqual(buscar({ projectRoot: root, termos: ["σ = 1/2"], raizes: ["corpus"], maxHits: 10 }).hits.map((h) => `${h.arquivo}:${h.linha}`), ["corpus/igual.md:1", "corpus/igual.md:2"]);
-    // Termo sem comparador continua achando os dois lados.
+    // Termo sem comparador continua achando os dois lados (OP-896, RC-T-230 achado 1):
+    // casamento assimetrico, a linha e lida sem comparadores quando a consulta nao tem nenhum.
     assert.equal(buscar({ projectRoot: root, termos: ["1/2"], raizes: ["corpus"], maxHits: 10 }).total_hits, 5);
+    const semComparador = buscar({ projectRoot: root, termos: ["sigma 1/2"], raizes: ["corpus"], controles: [{ termo: "sigma 1/2", arquivo: "corpus/igual.md" }, { termo: "sigma 1/2", arquivo: "corpus/maior.md" }], maxHits: 10 });
+    assert.equal(semComparador.consultas[0].efetiva, "sigma 1 2");
+    assert.equal(semComparador.consultas[0].casamento, "sem_comparador");
+    assert.deepEqual(semComparador.hits.map((h) => `${h.arquivo}:${h.linha}`), ["corpus/igual.md:1", "corpus/igual.md:2", "corpus/maior.md:1", "corpus/maior.md:2", "corpus/maior.md:3"]);
+    assert.equal(buscar({ projectRoot: root, termos: ["σ > 1/2"], raizes: ["corpus"], maxHits: 10 }).consultas[0].casamento, "com_comparador");
+  });
+
+  test("OP-896/T-230: termo sem comparador cujos tokens o texto separa por comparador continua casando", (t) => {
+    const root = raizTemporaria(t, {
+      "rh.md": [
+        String.raw`$\sigma = \frac{1}{2}$ e $\theta = 1/2$`,
+        String.raw`se $\sigma > \frac{1}{2}$ entao`,
+        "Re(s) = 1/2 na reta critica",
+        String.raw`vale $\sigma \geq 1/2$ aqui`,
+        "|S| ≤ 2 sempre",
+        "k = 4 e k>4",
+      ],
+    });
+    const contar = (termo) => buscar({ projectRoot: root, termos: [termo], raizes: ["corpus"], maxHits: 20 }).total_hits;
+    // 2, nao 3: a linha com `\geq` vira `sigma geq 1 2` sem comparador, como na versao anterior.
+    assert.equal(contar("sigma 1/2"), 2);
+    assert.equal(contar("theta 1/2"), 1);
+    assert.equal(contar("Re(s) 1/2"), 1);
+    assert.equal(contar("|S| 2"), 1);
+    assert.equal(contar("k 4"), 1);
+    // RC-T-230 achado 2: a palavra do comando LaTeX continua casando o comando.
+    assert.equal(contar("geq"), 1);
+    assert.equal(contar("sigma geq 1/2"), 1);
+    // E o lado com comparador continua exigindo o comparador.
+    assert.equal(contar("σ > 1/2"), 1);
+    assert.equal(contar("σ = 1/2"), 1);
+    assert.equal(contar("σ ≥ 1/2"), 1);
+    assert.equal(contar("k > 4"), 1);
   });
 
   test("OP-880/T-230: grafias equivalentes do mesmo comparador casam entre si; negados nao viram o positivo", () => {

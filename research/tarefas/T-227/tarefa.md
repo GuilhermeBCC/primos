@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-227
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se a leitura das fontes mostrar que a escala 0.43 pi(B)^2 ja estava declarada como ajuste em faixa finita (B <= 97) no proprio texto, sem pretensao assintotica (fonte: trechos verbatim citados na outbox)
 criado_em: 2026-10-09T22:49:46.903Z
-atualizado_em: 2026-10-10T13:59:10.860Z
+atualizado_em: 2026-10-10T14:01:43.376Z
 ---
 
 # T-227 — OP-877: rebaixar K_crit ~ 0.43 pi(B)^2 'validado analiticamente' a ajuste em faixa finita

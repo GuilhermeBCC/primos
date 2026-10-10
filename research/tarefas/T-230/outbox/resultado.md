@@ -57,44 +57,85 @@ efetiva e na linha, porque as duas passam pela mesma `normalizar`; com a frontei
   hit de termo SEM comparador sumir sem comparador na linha crua entre os tokens do termo.
 - **Rigor pretendido:** R1 (teste automatizado + medicao comparativa sobre o corpus do dia).
 
+## 0-bis. Devolucao RC-T-230 / OP-896 (2026-10-10): pre-registro do conserto, ANTES de medir
+
+O parecer `RC-T-230` (`critico-T230-s1`, bloqueante) mostrou que a primeira entrega
+(`portao-precedencia.js` sha256 `91eb894b`) fazia termo SEM comparador perder verdadeiros
+positivos: o comparador virava token tambem na linha casada contra consulta sem comparador.
+Reproduzido aqui antes de editar (`medir-t230.js lista` com a versao `91eb894b` lida por
+`git show e6b16236:research/tarefas/T-230/outbox/codigo/portao-precedencia.js`, sha256
+conferido): `sigma 1/2` 34 -> 2, `theta 1/2` 23 -> 0, `Re(s) 1/2` 4 -> 0, `k 4` 20 -> 6,
+`geq` 53 -> 0 sobre as 405 raizes da consulta 2 de T-225 (tabela da secao 6). O congelado da
+34 e nao os 32 do parecer: o corpus vivo mudou entre as medicoes (`git log --since` mostra
+commits de 2026-10-10 em `research/linhagens/psq/`, `artigos/` e `research/evidencias/brain/`).
+
+**Regra do conserto (fixada antes de medir):**
+
+1. Casamento assimetrico. A consulta e normalizada com comparadores; se a forma resultante nao
+   tem token comparador, a consulta INTEIRA (efetiva publicada e linha) usa
+   `normalizarSemComparador`, que e o corpo byte a byte de `normalizar` da versao congelada
+   (conferido pelo extrator canonico, `comparar-declaracao-t230.js`). So consulta com
+   comparador e casada contra a linha com comparadores.
+2. Cada consulta publica o campo novo `casamento: "com_comparador" | "sem_comparador"`.
+3. Achado 2 sai pela mesma regra: `geq` digitado e consulta sem comparador, entao casa a
+   palavra `geq` que a normalizacao antiga produz para `\geq`.
+4. Achado 3: a instrucao de aplicacao confere sha256 do candidato, do teste e de `test/run.js`
+   imediatamente antes de cada escrita.
+
+**Predicao e criterio (acrescidos):** (Q1) para todo termo sem comparador, hits do candidato
+== hits do congelado, nao so contidos, porque o caminho e o mesmo codigo — medido sobre os 46
+termos de T-216 em `fontes-legadas/` e sobre 20 termos com comparador implicito
+(`tabelas/termos-comparador-implicito.txt`) nas raizes da consulta 2 e em `fontes-legadas/`;
+(Q2) `σ > 1/2` continua sem casar `σ = 1/2`; (Q3) `operacao.test.js` 197/197; (Q4) teste
+novo passa no candidato e reprova no congelado. **Morte (OP-896, sem alteracao):** falha se
+`buscar("sigma 1/2")` sobre as raizes da consulta 2 der menos hits que o congelado, se
+`σ > 1/2` voltar a casar `σ = 1/2`, ou se algum teste de `operacao.test.js` falhar.
+
 ## 1. Candidato e instrucao de aplicacao (para o `revisor-integrador`, depois do parecer)
 
-Arquivos na outbox (sha256 com LF, `tr -d '\r' < f | sha256sum`; nenhum dos `.js` tem CR,
-`grep -c $'\r'` = 0):
+Versao vigente: a da devolucao (2026-10-10). Arquivos na outbox (sha256 com LF,
+`tr -d '\r' < f | sha256sum`; nenhum `.js` tem CR, `grep -c $'\r'` = 0):
 
 | arquivo | sha256 (LF) | papel |
 |---|---|---|
-| `codigo/portao-precedencia.js` | `91eb894baf842c216149ea54e5274fcbd73341747293e57ea37dde0e0a0a5499` | ferramenta corrigida, arquivo inteiro |
-| `codigo/portao-precedencia-comparadores.test.js` | `293305187c9dcaca105d627922a278257616d815257bd67bfc3329f524f4e7b5` | teste novo (planta os dois casos) |
-| `tabelas/instalacao-diff.txt` | `d20dae8d29e4a5efd137a8ddaef84e64575b889f6133ad029f6d3858a9874558` | `diff -u` congelado -> candidato (50 linhas, `wc -l`) |
+| `codigo/portao-precedencia.js` | `8d698fbdbe3b0f4e47207b3fc3df99f09a0483f8fc767395684e57713b69d0dd` | ferramenta corrigida, arquivo inteiro |
+| `codigo/portao-precedencia-comparadores.test.js` | `6e5afca96e5fc77c7d61fff624bc63b9d4f392c6dfef42b36b397b8e41d59df4` | teste novo, 5 testes |
+| `tabelas/instalacao-diff.txt` | `9d749f1c5f685958169f322f2d39f62a14930fa20c75e680864658cab618c6f1` | `diff -u` congelado -> candidato (118 linhas, `wc -l`) |
 
-Aplicacao exata, so depois de conferir que o vivo ainda e o congelado:
+Aplicacao exata. Cada `sha256sum` abaixo e conferido IMEDIATAMENTE antes da escrita que ele
+protege; qualquer divergencia = parar, nao aplicar:
 
-1. `sha256sum research/ferramentas/portao-precedencia.js` tem de dar
-   `ad1fba36b2cd49288b45b2764438c67e48adcff4e86a213c110bb3fd4e176dc9` (o congelado; conferido
-   igual no vivo em 2026-10-09 ~23:20Z). Se divergir, NAO aplicar: alguem mudou a ferramenta e o
-   candidato tem de ser refeito sobre a nova base.
-2. `cp research/tarefas/T-230/outbox/codigo/portao-precedencia.js research/ferramentas/portao-precedencia.js`
-3. `cp research/tarefas/T-230/outbox/codigo/portao-precedencia-comparadores.test.js research/testes/portao-precedencia-comparadores.test.js`
-   (o `require("../ferramentas/portao-precedencia.js")` do teste resolve no destino).
-4. Em `test/run.js` (sha256 `255aa239...21f7`), na lista `ARQUIVOS`, inserir depois da linha 26
-   (`"research/testes/busca-literal.test.js",`) a linha
+1. `sha256sum research/ferramentas/portao-precedencia.js` ==
+   `ad1fba36b2cd49288b45b2764438c67e48adcff4e86a213c110bb3fd4e176dc9` (vivo = congelado).
+2. `sha256sum research/tarefas/T-230/outbox/codigo/portao-precedencia.js` ==
+   `8d698fbdbe3b0f4e47207b3fc3df99f09a0483f8fc767395684e57713b69d0dd`; entao
+   `cp research/tarefas/T-230/outbox/codigo/portao-precedencia.js research/ferramentas/portao-precedencia.js`.
+3. `sha256sum research/tarefas/T-230/outbox/codigo/portao-precedencia-comparadores.test.js` ==
+   `6e5afca96e5fc77c7d61fff624bc63b9d4f392c6dfef42b36b397b8e41d59df4`; entao
+   `cp research/tarefas/T-230/outbox/codigo/portao-precedencia-comparadores.test.js research/testes/portao-precedencia-comparadores.test.js`
+   (o `require("../ferramentas/portao-precedencia.js")` resolve no destino; os testes ficam em
+   `registrar()`, chamado sob `require.main === module`, que e o caso de `node --test`).
+4. `sha256sum test/run.js` ==
+   `255aa2396cd1c7063a2e1b74fe51d4a19bccc5f592a10a0fd8d6cc0d675921f7`; entao, na lista
+   `ARQUIVOS`, inserir depois da linha 26 (`"research/testes/busca-literal.test.js",`) a linha
    `  "research/testes/portao-precedencia-comparadores.test.js",`.
-5. Conferir: `node --test research/testes/portao-precedencia-comparadores.test.js` (4/4) e
-   `node research/testes/operacao.test.js` (197/197 medido aqui pelo gancho), depois `npm test`.
-6. Historico: se o portao de historico exigir entrada para os dois arquivos (existencia de
-   companheiro para `.js` nao foi conferida nesta etapa, fora do bundle), o motivo e
-   "OP-880/T-230: comparador preservado na consulta efetiva; teste planta sigma > 1/2 x sigma = 1/2".
+5. Conferir: `node --test research/testes/portao-precedencia-comparadores.test.js` (5/5; medido
+   numa arvore temporaria com o mesmo layout) e `node research/testes/operacao.test.js`
+   (197/197 medido pelo gancho), depois `npm test`.
+6. Historico: se o portao exigir entrada de historico para os arquivos instalados (nao conferido,
+   fora do bundle), motivo: "OP-880 + OP-896 / T-230: comparador preservado na consulta com
+   comparador; consulta sem comparador casa como antes (casamento assimetrico)".
 
-Mudanca, lida do diff: um bloco antes de l.21 canoniza comparadores LaTeX (`\geq`, `\le`,
-`\neq`, `\ngeq`...; comando inteiro, `(?![A-Za-z])`), entidades HTML (`&gt;`...) e protege os
-negados unicode (`≠ ≮ ≯ ≰ ≱`) com marcador de uso privado atraves do NFKD; depois do NFKD,
-descarta setas (`=>`, `->`, `<=>`, `==>`, `<--`...), canoniza `>=`, `<=`, `!=`, `==`, `⩾`, `⩽` e
-separa cada comparador por espaco; o filtro final passa a manter `<>=≤≥≠≮≯≰≱`. Interface,
-CLI, `GREGAS`, l.24 (LaTeX colado) e fronteira de token inalterados. Cabecalho
-`atualizado_em` -> 2026-10-09.
+Mudanca, lida do diff: (a) bloco antes de l.21 canoniza comparadores LaTeX (`\geq`, `\le`,
+`\neq`, `\ngeq`...; comando inteiro, `(?![A-Za-z])`), entidades HTML e protege os negados
+unicode atraves do NFKD; depois do NFKD descarta setas, canoniza `>=`, `<=`, `!=`, `==`,
+`⩾`, `⩽` e separa cada comparador; o filtro final mantem `<>=≤≥≠≮≯≰≱`. (b) OP-896:
+`normalizarSemComparador` (corpo da `normalizar` congelada), `temComparador`, `consultaDe`
+e `casaLinha`; `buscar` e os controles escolhem a normalizacao da linha pela consulta.
+Exporta tambem `consultaDe`, `normalizarSemComparador`, `temComparador`. CLI, `GREGAS`,
+l.24 e fronteira de token inalterados.
 
-## 2. Resultados contra o pre-registro
+## 2. Resultados contra o pre-registro (primeira entrega, 2026-10-09; P5/P6 superados pela secao 6)
 
 Ambiente: Node `v26.7.0` (`node --version`), raiz do repositorio, 2026-10-09 ~23:00-23:20Z.
 
@@ -177,7 +218,7 @@ linha `sigma = 1/2` nao casa; nenhum teste existente falha; nenhuma perda nao ex
 
 ## 4. Classificacao
 
-Estado de execucao: **passou** (P1-P4 satisfeitas, criterio de morte nao disparou). Rigor R1:
+Estado de execucao: **passou** (P1-P4 satisfeitas na primeira entrega; na devolucao, Q1-Q4 satisfeitas e o criterio de morte de OP-896 nao disparou, secao 6). Rigor R1:
 teste automatizado mais medicao comparativa no corpus do dia. `passou` nao instala nada e nao
 promove nada: o candidato so vale apos parecer do `revisor-critico` e aplicacao pelo
 `revisor-integrador`.
@@ -190,31 +231,109 @@ bundle). Custo: um teste de propriedade "termo com simbolo X nao casa linha com 
 ferramenta. Risco de falsa analogia: busca-literal e literal por desenho e pode nao normalizar.
 Hipotese, nao prova.
 
-## 5. Digests da outbox (sha256 com LF)
+## 6. Resultados da devolucao (2026-10-10), contra 0-bis
+
+Ambiente: Node `v26.7.0`, raiz do repositorio, 2026-10-10 ~14:00-14:20Z. Bundle reaproveitado
+(`bundle:1865c241-...`, contrato inalterado).
+
+**Q1 — verdadeira.** Recall congelado x candidato x primeira entrega (`91eb894b`), termos sem
+comparador, contagem de hits (`medir-t230.js lista` nas 405 raizes da consulta 2 e
+`medir-t230.js varredura` nos 632 arquivos de `fontes-legadas/`; colunas de
+`tabelas/recall-implicito-consulta2.json`, `tabelas/recall-implicito-fontes-legadas.json`,
+`tabelas/recall-implicito-consulta2-candidato-v1.json`):
+
+| termo | consulta 2: congelado | 1a entrega | candidato | fontes-legadas: congelado | candidato |
+|---|---|---|---|---|---|
+| `sigma 1/2` | 34 | 2 | 34 | 18 | 18 |
+| `theta 1/2` | 23 | 0 | 23 | 21 | 21 |
+| `Theta 1/2` | 23 | 0 | 23 | 21 | 21 |
+| `Re(s) 1/2` | 4 | 0 | 4 | 6 | 6 |
+| `Re(rho) 1/2` | 14 | 0 | 14 | 5 | 5 |
+| `k 4` | 20 | 6 | 20 | 656 | 656 |
+| `omega 1` | 5 | 2 | 5 | 110 | 110 |
+| `p 3` | 59 | 55 | 59 | 437 | 437 |
+| `\|S\| 2` | 221 | 124 | 221 | 441 | 441 |
+| `sigma 1` | 59 | 26 | 59 | 71 | 71 |
+| `x 1` | 142 | 135 | 142 | 534 | 534 |
+| `n 2` | 64 | 58 | 64 | 276 | 276 |
+| `Lambda 0` | 17 | 0 | 17 | 29 | 29 |
+| `CV 0.90` | 2 | 0 | 2 | 1 | 1 |
+| `N 1` | 59 | 41 | 59 | 345 | 345 |
+| `alpha 1/2` | 0 | 0 | 0 | 0 | 0 |
+| `geq` | 53 | 0 | 53 | 76 | 76 |
+| `leq` | 203 | 0 | 203 | 216 | 216 |
+| `sigma geq 1/2` | 0 | 0 | 0 | 0 | 0 |
+| `sigma leq 1/2` | 2 | 0 | 2 | 1 | 1 |
+
+Totais: consulta 2, 1004 -> 1004 (1a entrega 449), 0 perdidos, 0 ganhos; `fontes-legadas/`,
+3264 -> 3264, 0 perdidos, 0 ganhos. Os 20 termos dao `casamento: "sem_comparador"`
+(`consultaDe`). 46 termos de T-216 em `fontes-legadas/`: 14885 -> 14885, 0 perdidos, 0
+ganhos (`tabelas/regressao-varredura.json`): os 47 falsos positivos antigos voltam, como o
+parecer previu — erro do lado seguro, igual ao vivo.
+
+**Q2 — verdadeira.** Consulta 2 de T-225 refeita hoje: 158 -> 138, 0 ganhos; mudam so
+`σ > 1/2` 34 -> 24 e `\sigma > 1/2` 34 -> 24; `7/8` 38 -> 38 (as 2 perdas da 1a entrega
+sumiram, termo sem comparador) (`tabelas/regressao-consulta2.json`). Oraculo cru
+(`conferir-cru-t230.js`): 48/48 hits que sobram tem `>` cru, 20/20 perdidos so `=`
+(`tabelas/conferencia-cru-consulta2.json`). O total do congelado mudou de 116 (ontem) para
+158 por deriva do corpus vivo, nao da ferramenta (mesma versao congelada `ad1fba36`).
+
+**Q3 — verdadeira.** `operacao.test.js` pelo gancho: congelado 197/197, exit 0, 100 s;
+candidato 197/197, exit 0, 97 s; diff de veredictos vazio (`tabelas/operacao-test-*.txt`;
+tempos informativos, maquina compartilhada).
+
+**Q4 — verdadeira.** Teste novo (5 testes): congelado 1 pass / 4 fail, exit 1; candidato 5/5,
+exit 0 (`tabelas/teste-novo-contra-*.txt`); layout instalado simulado no scratchpad:
+`node --test` 5/5, exit 0. Declaracao: no teste OP-896 eu tinha escrito `sigma 1/2` = 3 na
+linha plantada; o candidato deu 2, porque a linha `$\sigma \geq 1/2$` normaliza sem
+comparador para `sigma geq 1 2` (comportamento congelado, que e o requisito). Corrigi a
+expectativa para 2 depois de ver o resultado, e o caso esta coberto por `sigma geq 1/2` = 1 no
+mesmo teste. O requisito duro (igual ao congelado) nao dependeu dessa expectativa.
+
+**Criterio de morte (OP-896):** nao disparou — `sigma 1/2` 34 = congelado; `σ > 1/2` nao
+casa `σ = 1/2`; 197/197.
+
+**Limite novo (A7).** Consulta mista nao existe: termo com comparador exige TODOS os
+comparadores na linha (`σ > 1/2` nao acha `\sigma \geq 1/2`, e vice-versa; `>` e `≥` sao
+tokens distintos). Quem quiser os dois lados busca sem comparador. `geq` digitado como palavra
+casa `\geq`, mas `sigma geq 1/2` nao casa `σ ≥ 1/2` unicode (tambem nao casava no
+congelado).
+
+## 5. Digests da outbox (sha256 com LF, estado da devolucao de 2026-10-10)
 
 | arquivo | sha256 |
 |---|---|
+| `codigo/comparar-declaracao-t230.js` | `0c68d5f5d2c9779c244f080663327904ea38d85ae8da26c5a3bc8e09f2af6bb0` |
 | `codigo/conferir-cru-t230.js` | `85bf02650670d21073746ea02cb1b29bb3ec71b5cb7e5ba96302b7bcee472418` |
 | `codigo/gancho-portao.js` | `5f66882b5fa2ae481c748dd3d38f9b37fc7bae884d64bd3d2b03658325c7d813` |
-| `codigo/medir-t230.js` | `dc30abe32101c5121799680a7e1e2f26c48d494186fd390c59f637abd1a51f58` |
-| `codigo/portao-precedencia-comparadores.test.js` | `293305187c9dcaca105d627922a278257616d815257bd67bfc3329f524f4e7b5` |
-| `codigo/portao-precedencia.js` | `91eb894baf842c216149ea54e5274fcbd73341747293e57ea37dde0e0a0a5499` |
-| `codigo/resumir-varredura-t230.js` | `ac855caba02589bbdb7c2784697fa8b3b01f9243d6901dfc0b1e61920d6d5e23` |
-| `tabelas/conferencia-cru-consulta2.json` | `069079ae8bd7f5ed2c7bf5c550e879fe644e71efffa6ffab3b4c76b880d8ec7a` |
-| `tabelas/instalacao-diff.txt` | `d20dae8d29e4a5efd137a8ddaef84e64575b889f6133ad029f6d3858a9874558` |
-| `tabelas/operacao-test-candidato.txt` | `6581122922f1c6b8b0b1085dff5456cbb1fb74d4db62c98fe83036373fc16722` |
-| `tabelas/operacao-test-congelado.txt` | `f24e1f61f2990da4d0fffcd2980bb35c9aacf951726fb5786f83835c736597b6` |
-| `tabelas/regressao-consulta2.json` | `ceca89adb10fd929345b3d0583cbf35bd123c0d209d2d8c1db9d6eaeb9b9d7c3` |
-| `tabelas/regressao-consulta2.txt` | `a0a7966bc094c299c511b5eab8412aaa69cbeff61bd1ff2b23f946e5ecaf033f` |
-| `tabelas/regressao-varredura.json` | `92e5c672272e2eca51d9cc33038e70d21145a3c1122c8b4b02f1e14f52497a99` |
-| `tabelas/regressao-varredura.txt` | `9969133396e832c76b2d6d5fec4ceb75931135b03b7b15628dbc29d3ab052790` |
-| `tabelas/teste-novo-contra-candidato.txt` | `2d909e70e06d87eef717a15540dc803f48290fbf83d6074458425e8138c5940d` |
-| `tabelas/teste-novo-contra-congelado.txt` | `9f4a27af7a61718a06fcd237e5ac6d59f6eda96e007d532945c6d048ea8744a6` |
+| `codigo/medir-t230.js` | `5cc28a49435772554949581c58918f9c1c8d354a55471ba1fd53ed27e6b4d602` |
+| `codigo/portao-precedencia-comparadores.test.js` | `6e5afca96e5fc77c7d61fff624bc63b9d4f392c6dfef42b36b397b8e41d59df4` |
+| `codigo/portao-precedencia.js` | `8d698fbdbe3b0f4e47207b3fc3df99f09a0483f8fc767395684e57713b69d0dd` |
+| `codigo/resumir-varredura-t230.js` | `2bef0ae14f57feeb37379bd77814b77f9d9a240f66fabe30db58a5aa1966d6e9` |
+| `tabelas/conferencia-cru-consulta2.json` | `3065f0c8f8cda0903136b70b2a0c3eb284423675e0dd1a261ee881d25c119643` |
+| `tabelas/instalacao-diff.txt` | `9d749f1c5f685958169f322f2d39f62a14930fa20c75e680864658cab618c6f1` |
+| `tabelas/operacao-test-candidato.txt` | `c99b4adc65b052450cc5e37d53eb09bba7ca3fa3fc9ed02756045be1b9fe1ffa` |
+| `tabelas/operacao-test-congelado.txt` | `f8dc6d5c610b72ca4e1d0ac3e62332b62d6b2b3c606c35ccbe2753813eee860b` |
+| `tabelas/recall-implicito-consulta2-candidato-v1.json` | `c5126a8e0120fc19d4fd35b6c27bb3911c879652704e1a52d7711d7bd54a5771` |
+| `tabelas/recall-implicito-consulta2.json` | `8952d27371d155b2499efbe21002ac7c6751a3e38e61271957b542514ea44eac` |
+| `tabelas/recall-implicito-consulta2.txt` | `f5b59f9ac7f2431b1d10999cccac9bf9c98b5051a0ce0851f1ba25cbf1025f56` |
+| `tabelas/recall-implicito-fontes-legadas.json` | `0bd05177c61f7183e546a41c98c0ebaf57184f365dcbdc61eb09d4fa21740134` |
+| `tabelas/recall-implicito-fontes-legadas.txt` | `a883252dd93bb11b0fd23b8119a0611619119c9202239bbd7e5b54f4756b1a44` |
+| `tabelas/regressao-consulta2.json` | `bb2d462d548254eddd641825787314fcf576b35e4db7bedb3adc025f580a4a0f` |
+| `tabelas/regressao-consulta2.txt` | `03d88ab868c6cb7b1613089801467491565da45788bab21594faa91e2a372d2c` |
+| `tabelas/regressao-varredura.json` | `60a1cb1b6d869a16e14707f667dc9998e3389e490c8ed44b4ed0e5e8a4c4777a` |
+| `tabelas/regressao-varredura.txt` | `e0d3981ed91c88d04c003a679eac28e6135421cd466e80629450fd775859e361` |
+| `tabelas/termos-comparador-implicito.txt` | `623ee5db33cf6bf499258bcb2da21c9f051eacc3c04c325367e2a7c44f825528` |
+| `tabelas/teste-novo-contra-candidato.txt` | `492651866b57fdbe703e71419c61fbde3e593b257a02e458160976389e854803` |
+| `tabelas/teste-novo-contra-congelado.txt` | `817dd96160e922b5a5ef4fdd39265a7ba3ceb91e977cc7ad2558e1048d8007f4` |
 
 Comandos de regeneracao (raiz do repositorio; `V` = `research/tarefas/T-230/bundle/arquivos/research/ferramentas/portao-precedencia.js`, `N` = `research/tarefas/T-230/outbox/codigo/portao-precedencia.js`, `C` = `research/tarefas/T-230/outbox/codigo`):
 
     node $C/medir-t230.js consulta2 $V $N research/tarefas/T-230/bundle/arquivos/fontes-t225/portao/raizes-consultas-2-e-3.txt <saida.json>
     node $C/medir-t230.js varredura $V $N research/tarefas/T-230/bundle/arquivos/research/tarefas/T-216/outbox/tabelas/termos-varredura.txt <saida.json>
+    node $C/medir-t230.js lista $V $N research/tarefas/T-230/outbox/tabelas/termos-comparador-implicito.txt <saida.json> research/tarefas/T-230/bundle/arquivos/fontes-t225/portao/raizes-consultas-2-e-3.txt
+    node $C/medir-t230.js varredura $V $N research/tarefas/T-230/outbox/tabelas/termos-comparador-implicito.txt <saida.json>
+    node $C/comparar-declaracao-t230.js research/tarefas/T-230/bundle/arquivos/research/ferramentas/extrair-declaracao-js.js $V $N
     node $C/conferir-cru-t230.js <regressao-consulta2.json> <saida.json>
     node $C/resumir-varredura-t230.js <regressao-*.json> <saida.txt>
     node --test-reporter=tap $C/gancho-portao.js $V $C/portao-precedencia-comparadores.test.js

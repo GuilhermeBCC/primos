@@ -1,65 +1,14 @@
 # T-230 — varredura ampla de fontes-legadas/: congelado x candidato
 
 Arquivos varridos: 632 (congelado) / 632 (candidato); nao UTF-8: 0.
-Hits: 14885 -> 14838; perdidos 47 {"atravessa comparador":47}; ganhos 0.
+Hits: 14885 -> 14885; perdidos 0 {}; ganhos 0.
 
 ## Termos cuja contagem mudou
 
 | termo | efetiva congelado | efetiva candidato | hits congelado | hits candidato |
 |---|---|---|---|---|
-| `MAX_P` | `max p` | `max p` | 11 | 8 |
-| `a_p` | `a p` | `a p` | 314 | 311 |
-| `S_r` | `s r` | `s r` | 17 | 16 |
-| `1/2` | `1 2` | `1 2` | 946 | 906 |
 
 ## Hits perdidos
 
 | termo | classe | arquivo:linha | trecho cru (160) | linha normalizada pelo candidato (160) |
 |---|---|---|---|---|
-| `MAX_P` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md:22 | - **K_max = p_{next} - 1** (base mista com dígitos de 0 a p-1) | k max = p next 1 base mista com digitos de 0 a p 1 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md:63 | P₁ = 2 | p 1 = 2 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md:310 | - c₁=0,c₂=4 e c₁=2,c₂=0 são "raros mas não proibidos" | c 1 = 0 c 2 = 4 e c 1 = 2 c 2 = 0 sao raros mas nao proibidos |
-| `MAX_P` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md:496 | \| 3 \| K_max = p_{next} - 1 \| DNA (1.1) \| ✅ Provado \| | 3 k max = p next 1 dna 1 1 provado |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md:1072 | - Em 'Q=707', as quatro primeiras janelas têm resíduo zero; a última tem 'rho1=2.68x', mas 'p=7=8.37x'. | em q = 707 as quatro primeiras janelas tem residuo zero a ultima tem rho 1 = 2 68 x mas p = 7 = 8 37 x |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/notacao_contadores_primoriais_v1.md:32 | \| 'c_1' \| 'c_1' \| 'P_1# = 2' \| 3 \| | c 1 c 1 p 1 = 2 3 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teoremas_hiperplano_odometro_v1.md:23 | Sejam 'p_1 = 2, p_2 = 3, p_3 = 5, ...' os primos em ordem crescente e | sejam p 1 = 2 p 2 = 3 p 3 = 5 os primos em ordem crescente e |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/DERIVACAO_S2_HIPERPLANOS.md:187 | P₁ = 2 | p 1 = 2 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md:36 | P₁ = 2 | p 1 = 2 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md:26 | $$P_1\# = 2, \quad P_2\# = 6, \quad P_3\# = 30, \quad \ldots, \quad P_k\# \sim e^{p_k}$$ | p 1 = 2 quad p 2 = 6 quad p 3 = 30 quad ldots quad p k sim e p k |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/compilacao_todos_achados.md:80 | - A série de $p$ **nunca alcança** o valor $p$ (exceto $p=2$, onde $2/(2-1) = 2$) | a serie de p nunca alcanca o valor p exceto p = 2 onde 2 2 1 = 2 |
-| `MAX_P` | atravessa comparador | fontes-legadas/brain/shared/teorias/dna_primorial_tabela4_v2.md:63 | $$K_{\max} = P_{next} - 1$$ | k max = p next 1 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/dna_primorial_tabela4_v2.md:67 | \| Base 2 \| 2 \| 2 \| 3 - 1 = 2 \| | base 2 2 2 3 1 = 2 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/formula_conexao_primos.md:12 | $$P_1\# = 2, \quad P_2\# = 6, \quad P_3\# = 30, \quad P_4\# = 210, \quad P_5\# = 2310, \ldots$$ | p 1 = 2 quad p 2 = 6 quad p 3 = 30 quad p 4 = 210 quad p 5 = 2310 ldots |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/formula_conexao_primos.md:221 | Equivalentemente: $p$ tem $c_1 = 0$ e $q$ tem $c_1 = 2$ (ou vice-versa, com carry). Na linguagem da roda, isso significa que estão em spokes adjacentes separado | equivalentemente p tem c 1 = 0 e q tem c 1 = 2 ou vice versa com carry na linguagem da roda isso significa que estao em spokes adjacentes separados por distanci |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/formulas_bases_primoriais.md:18 | $$\boxed{P_1 = 2, \qquad P_{k+1} = P_k \times \min\{m > 1 : \gcd(m, P_k) = 1\}}$$ | boxed p 1 = 2 qquad p k 1 = p k times min m > 1 gcd m p k = 1 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/quadrados_primorial.md:69 | k=1: P1# = 2,     p²₂ = 9       → p² FORA de P#  (ratio 4.5) | k = 1 p 1 = 2 p 22 = 9 p 2 fora de p ratio 4 5 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/serie_geometrica_primorial_v3.md:35 | \| $2 \to 6$ \| $\times 3$ \| 3 cópias do domínio 2 \| $3 - 1 = 2$ \| | 2 to 6 times 3 3 copias do dominio 2 3 1 = 2 |
-| `1/2` | atravessa comparador | fontes-legadas/brain/shared/teorias/sistema_coordenadas_primorial.md:21 | - As bases são: $P_1\# = 2,\; P_2\# = 6,\; P_3\# = 30,\; P_4\# = 210, \ldots$ | as bases sao p 1 = 2 p 2 = 6 p 3 = 30 p 4 = 210 ldots |
-| `1/2` | atravessa comparador | fontes-legadas/labs/crivo_tensorial_bridge/crivo_tensorial_bridge_log_beta.md:120 | \| $k_1=2+k_2=2$ ($k=4$) \| 9.1 \| 1.3 \| | k 1 = 2 k 2 = 2 k = 4 9 1 1 3 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/crivo_tensorial_bridge/crivo_tensorial_bridge_log_beta.md:121 | \| $k_1=2+k_2=3$ ($k=5$) \| 9.1 \| 0.9 \| | k 1 = 2 k 2 = 3 k = 5 9 1 0 9 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/compilado_literatura.md:40 | **Números conhecidos:** S(1)=2, S(2)=5, S(3)=14, S(4)=45, S(5)=161. | numeros conhecidos s 1 = 2 s 2 = 5 s 3 = 14 s 4 = 45 s 5 = 161 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md:587 | - **§28:** 20 seeds em **todas** as 56 medições (40 do item 1 = 2 escalas × 20 realizações, | 28 20 seeds em todas as 56 medicoes 40 do item 1 = 2 escalas 20 realizacoes |
-| `1/2` | atravessa comparador | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-007-teto-de-literatura-do-denominador-arestas-proibidas.md:147 | então 'D(n−1) = 2m(G) − d_min ≥ 2m(G) − grauMedio' (pois 'd_min ≤ grauMedio'). Com 'L = ∅' | entao d n 1 = 2 m g d min ≥ 2 m g graumedio pois d min ≤ graumedio com l = |
-| `1/2` | atravessa comparador | fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/primos_ramsey_inevitabilidade_estrutural.md:105 | **Números de Schur conhecidos:** S(1)=2, S(2)=5, S(3)=14, S(4)=45, S(5)=161 | numeros de schur conhecidos s 1 = 2 s 2 = 5 s 3 = 14 s 4 = 45 s 5 = 161 |
-| `a_p` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md:38 | V(A)=p^-3 G(A^-1)^3 G(chi A)^3 A(-1), | v a = p 3 g a 1 3 g chi a 3 a 1 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md:108 | E = (1,0) = (1,1) = (2,1) = (2,3) = (3,0) = (3,3) = (q - 3 - 2s)/16 | e = 1 0 = 1 1 = 2 1 = 2 3 = 3 0 = 3 3 = q 3 2 s 16 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt:67 | \|N − (q + 1)\| ≤ 2√ | n q 1 ≤ 2 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt:73 | \|S\| = \|N − (q + 1)\| ≤ 2√q. It follows that | s = n q 1 ≤ 2 q it follows that |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt:152 | Then S = N − (q + 1) = −2r and 8 [ 0 1 λ | then s = n q 1 = 2 r and 8 0 1 λ |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt:155 | 1 1 1 ] = 2 s2 − R+1 | 1 1 1 = 2 s 2 r 1 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt:121 | l{x:x~Z,*,W(x)=1}1=2(k-l). (11) | l x x z w x = 1 1 = 2 k l 11 |
-| `a_p` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt:196 | Proof: In Theorem 1 put a* = p - 1. 1 | proof in theorem 1 put a = p 1 1 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.txt:1612 | \|#E(Fp) − (p + 1)\| ≤ 2√p. | e fp p 1 ≤ 2 p |
-| `a_p` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_hypergeometric_functions_finite_fields.txt:754 | Hn(a) = <p(a)~(-l) L ~2j+l(a)J(~2j+l,<p), | hn a = < p a l l 2 j l a j 2 j l < p |
-| `S_r` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:73 | cept for S =R3, and np(R3) = 0. | cept for s = r 3 and np r 3 = 0 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:360 | \|\|CT (Fp)\| −p − 1\| ≤ 2gT | ct fp p 1 ≤ 2 gt |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:529 | 1 = 2,..., x 2 | 1 = 2 x 2 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:574 | 1 = 2x2 | 1 = 2 x 2 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:1161 | x2 = (x2 − 1)s, x 1 = 2xs, x 3 = (x2 + 1)s, | x 2 = x 2 1 s x 1 = 2 xs x 3 = x 2 1 s |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:1162 | x4 = (y2 − 1)t, x 1 = 2yt, x 0 = (y2 + 1)t. | x 4 = y 2 1 t x 1 = 2 yt x 0 = y 2 1 t |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt:1174 | z , x 1 = 2xy | z x 1 = 2 xy |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.txt:946 | regular. The ﬁrst regularity condition is trivially fulﬁlled and the ( =1, =2)-regularity is given by | regular the first regularity condition is trivially fulfilled and the = 1 = 2 regularity is given by |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.txt:696 | Clearly, \|L1\|= 2s2. There are s − 1 additional points on l0; through each | clearly l 1 = 2 s 2 there are s 1 additional points on l 0 through each |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md:19 | '(chi,chi,chi;epsilon,rho^-1) = (2,2,2;0,3)' | chi chi chi epsilon rho 1 = 2 2 2 0 3 |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_orbitas_4_2_u_restantes_v1.md:81 | C_2 = - sum chi(x y(y-1)(x-y)) chi(x-1)                 = -2u, | c 2 = sum chi x y y 1 x y chi x 1 = 2 u |
-| `1/2` | atravessa comparador | fontes-legadas/labs/sato_tate_vertical_cliques/teorias/termos_lineares_c4_gamma_v1.md:118 | sum_x -chi(x)-chi(x-1) = 2. | sum x chi x chi x 1 = 2 |

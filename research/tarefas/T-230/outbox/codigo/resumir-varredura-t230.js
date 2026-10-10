@@ -15,7 +15,7 @@
 const fs = require("node:fs");
 
 function resumir(r) {
-  const linhas = [`# T-230 — ${r.modo === "consulta2" ? "consulta 2 de T-225" : "varredura ampla de fontes-legadas/"}: congelado x candidato`, "",
+  const linhas = [`# T-230 — ${{ consulta2: "consulta 2 de T-225", lista: "lista de termos sobre as raizes da consulta 2 de T-225", varredura: "varredura ampla de fontes-legadas/" }[r.modo] || r.modo}: congelado x candidato`, "",
     `Arquivos varridos: ${r.arquivos_varridos.congelado} (congelado) / ${r.arquivos_varridos.candidato} (candidato); nao UTF-8: ${(r.nao_utf8 || []).length}.`,
     `Hits: ${r.total_hits.congelado} -> ${r.total_hits.candidato}; perdidos ${r.perdidos.length} ${JSON.stringify(r.perdidos_por_classe)}; ganhos ${r.ganhos.length}.`, "",
     "## Termos cuja contagem mudou", "", "| termo | efetiva congelado | efetiva candidato | hits congelado | hits candidato |", "|---|---|---|---|---|"];

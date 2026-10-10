@@ -1,0 +1,14 @@
+# T-230 — varredura ampla de fontes-legadas/: congelado x candidato
+
+Arquivos varridos: 632 (congelado) / 632 (candidato); nao UTF-8: 0.
+Hits: 3264 -> 3264; perdidos 0 {}; ganhos 0.
+
+## Termos cuja contagem mudou
+
+| termo | efetiva congelado | efetiva candidato | hits congelado | hits candidato |
+|---|---|---|---|---|
+
+## Hits perdidos
+
+| termo | classe | arquivo:linha | trecho cru (160) | linha normalizada pelo candidato (160) |
+|---|---|---|---|---|

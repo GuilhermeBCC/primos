@@ -1,8 +1,8 @@
 {
  "padrao": "(?:σ|\\\\sigma)\\s*\\$?\\s*(>=|<=|!=|>|<|=|≥|≤|≠|\\\\geq?|\\\\leq?|\\\\neq?)\\s*\\$?\\s*(?:1\\/2|\\\\frac\\s*\\{\\s*1\\s*\\}\\s*\\{\\s*2\\s*\\}|\\\\tfrac12|\\\\frac12)",
- "sobram": 46,
- "sobram_com_maior_cru": 46,
- "perdidos": 18,
+ "sobram": 48,
+ "sobram_com_maior_cru": 48,
+ "perdidos": 20,
  "perdidos_com_maior_cru": 0,
  "detalhe": {
   "sobram": [
@@ -57,7 +57,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
-    "linha": 164,
+    "linha": 24,
     "comparadores_crus": [
      ">"
     ]
@@ -65,7 +65,23 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
-    "linha": 164,
+    "linha": 24,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "linha": 178,
+    "comparadores_crus": [
+     ">"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+    "linha": 178,
     "comparadores_crus": [
      ">"
     ]
@@ -253,7 +269,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 44,
+    "linha": 58,
     "comparadores_crus": [
      ">"
     ]
@@ -261,7 +277,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 44,
+    "linha": 58,
     "comparadores_crus": [
      ">"
     ]
@@ -269,7 +285,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 131,
+    "linha": 145,
     "comparadores_crus": [
      ">"
     ]
@@ -277,7 +293,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 131,
+    "linha": 145,
     "comparadores_crus": [
      ">"
     ]
@@ -285,7 +301,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 241,
+    "linha": 255,
     "comparadores_crus": [
      ">"
     ]
@@ -293,7 +309,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 241,
+    "linha": 255,
     "comparadores_crus": [
      ">"
     ]
@@ -301,7 +317,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 253,
+    "linha": 267,
     "comparadores_crus": [
      ">"
     ]
@@ -309,7 +325,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 253,
+    "linha": 267,
     "comparadores_crus": [
      ">"
     ]
@@ -317,7 +333,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 261,
+    "linha": 275,
     "comparadores_crus": [
      "\\leq",
      ">"
@@ -326,7 +342,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 261,
+    "linha": 275,
     "comparadores_crus": [
      "\\leq",
      ">"
@@ -335,7 +351,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 366,
+    "linha": 380,
     "comparadores_crus": [
      "=",
      ">"
@@ -344,7 +360,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 366,
+    "linha": 380,
     "comparadores_crus": [
      "=",
      ">"
@@ -353,7 +369,7 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 372,
+    "linha": 386,
     "comparadores_crus": [
      ">"
     ]
@@ -361,7 +377,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 372,
+    "linha": 386,
     "comparadores_crus": [
      ">"
     ]
@@ -451,7 +467,23 @@
    {
     "termo": "σ > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 318,
+    "linha": 39,
+    "comparadores_crus": [
+     "≤"
+    ]
+   },
+   {
+    "termo": "\\sigma > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 39,
+    "comparadores_crus": [
+     "≤"
+    ]
+   },
+   {
+    "termo": "σ > 1/2",
+    "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+    "linha": 332,
     "comparadores_crus": [
      "="
     ]
@@ -459,7 +491,7 @@
    {
     "termo": "\\sigma > 1/2",
     "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
-    "linha": 318,
+    "linha": 332,
     "comparadores_crus": [
      "="
     ]

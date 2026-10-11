@@ -3,20 +3,21 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+criado_em: 2026-10-11
+atualizado_em: 2026-10-11
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 2.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
 | Z-097 | `research/ferramentas/tarefas.js` | tarefas.js reescopo (reescoparTask, l.1222-1227) troca o criterio_de_morte do front matter e copia fields.instructions intacto: o corpo ## Instrucoes de tarefa.md continua com o 'CRITERIO DE MORTE:' antigo. Medido em T-226 (corpo '!= 257', front matter '< 257' e '> 257' por OP-882); comparacao exata corpo x front matter diverge em 10 de 12 tarefas com evento tarefa.reescopo (T-082,T-089,T-105,T-106,T-108,T-109,T-157,T-159,T-200,T-226; T-089..T-109 sao tambem o corte de OP-633) |
+| Z-098 | `montar-contexto.js` | porta nascido no repositorio de montar-contexto.js aceita fonte externa sem cabecalho em qualquer diretorio |
 
 ## Fechadas: 96
 

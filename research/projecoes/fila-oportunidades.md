@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+criado_em: 2026-10-11
+atualizado_em: 2026-10-11
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 894.
+Total: 896.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -74,13 +74,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-873 | `registro` | aberta | — | PROP-sato-tate-vertical-cliques proposta 5 (agente-5, decisao de continuidade apos T-224), confirmada por agente-7 | 2026-10-08 | [[research/oportunidades/OP-873-tecnica-descartada-de-nivel-de-metodo-para-o-lab-md-c6-por-a]] |
 | OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
 | OP-875 | `defeito` | aberta | — | T-204, RC-T-204 achado 1; reproduzido por agente-6; ferramenta viva d494c481 instalada por agente-7 em 2026-10-09 | 2026-10-09 | [[research/oportunidades/OP-875-busca-literal-js-instalado-por-t-204-a-dica-de-cwd-em-corpus]] |
-| OP-877 | `registro` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-]] |
-| OP-879 | `pesquisa` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-879-corolario-1-2-de-openai-math-003-n-p-c-log-p-a-contra-o-que-]] |
-| OP-880 | `defeito` | aberta | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-880-portao-precedencia-js-normaliza-sigma-1-2-para-sigma-1-2-e-c]] |
 | OP-881 | `defeito` | aberta | — | T-225 (conformidade, integrador-T225-s1) | 2026-10-09 | [[research/oportunidades/OP-881-fontes-t225-na-raiz-50-arquivos-de-fonte-externa-sem-cabecal]] |
 | OP-883 | `defeito` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-883-draft-da-frente-c-atribui-a-iwaniec-1978-a-cota-quadratica-o]] |
 | OP-884 | `registro` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-884-log-pesquisa-e-roadmap-proximos-passos-da-frente-c-carregam-]] |
-| OP-885 | `defeito` | aberta | — | T-227 | 2026-10-10 | [[research/oportunidades/OP-885-nota-datada-de-t-227-afirma-ausencia-de-cota-quadratica-ante]] |
 | OP-886 | `defeito` | aberta | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-886-k-crit-97-257-ja-e-valor-publicado-ziller-2019-tab-2-ziller-]] |
 | OP-887 | `pesquisa` | aberta | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-887-vao-de-literatura-hagedorn-2009-fonte-primaria-de-h-k-k-50-e]] |
 | OP-888 | `registro` | aberta | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-888-celula-021-x-o1-d-de-t-225-passa-de-complementada-a-perde-pr]] |
@@ -91,7 +87,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-893 | `defeito` | aberta | — | T-229 proposta 1, diagnostico em RC-T-229 (critico-T229-s1) | 2026-10-10 | [[research/oportunidades/OP-893-m2-ec-fast-cpp-cornacchia-devolve-false-em-33553-de-39231-pr]] |
 | OP-894 | `defeito` | aberta | — | T-229 proposta 2, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-894-preprint-09-paley-clique-ramsey-l-146-e-l-857-repetem-omega-]] |
 | OP-895 | `registro` | aberta | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
-| OP-896 | `defeito` | aberta | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
+| OP-897 | `defeito` | aberta | — | T-231 (proposta 1 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-897-fontes-t225-openai-math-integral-10-textos-integrais-de-pdfs]] |
+| OP-898 | `registro` | aberta | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
 
 ## Aceitas
 
@@ -936,6 +933,11 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-818 | `defeito` | encerrada | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
 | OP-824 | `defeito` | encerrada | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 | OP-876 | `pesquisa` | encerrada | — | openai/math CONTENTS.md (2026-10-06/07), filtrado em 2026-10-09 com grep -i -E sobre 372 familias | 2026-10-09 | [[research/oportunidades/OP-876-vao-de-literatura-release-openai-math-2026-10-toca-labs-ativ]] |
+| OP-877 | `registro` | encerrada | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-]] |
 | OP-878 | `registro` | encerrada | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-878-anotar-nos-textos-do-obj-6-que-a-faixa-sigma-7-8-e-declarada]] |
+| OP-879 | `pesquisa` | encerrada | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-879-corolario-1-2-de-openai-math-003-n-p-c-log-p-a-contra-o-que-]] |
+| OP-880 | `defeito` | encerrada | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-880-portao-precedencia-js-normaliza-sigma-1-2-para-sigma-1-2-e-c]] |
 | OP-882 | `defeito` | encerrada | — | RC-T-225 achado A5 | 2026-10-09 | [[research/oportunidades/OP-882-criterio-de-morte-de-t-226-tem-ramo-errado-k-crit-97-257-do-]] |
+| OP-885 | `defeito` | encerrada | — | T-227 | 2026-10-10 | [[research/oportunidades/OP-885-nota-datada-de-t-227-afirma-ausencia-de-cota-quadratica-ante]] |
+| OP-896 | `defeito` | encerrada | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
 

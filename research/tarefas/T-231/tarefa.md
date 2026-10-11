@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-231
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se, depois dela, a contagem de arquivos sob fontes-t225/ ou no destino escolhido sem front matter/sidecar/research-meta, e de .md sem .log.md, for maior que zero, ou se um arquivo sem cabecalho plantado de controle sob o destino nao fizer npm run research:preflight falhar (fonte: script de contagem da outbox)
 criado_em: 2026-10-09T22:49:47.352Z
-atualizado_em: 2026-10-11T20:47:27.409Z
+atualizado_em: 2026-10-11T21:15:52.695Z
 ---
 
 # T-231 — OP-881: dar cabecalho, historico e lugar conforme as fontes externas de fontes-t225/

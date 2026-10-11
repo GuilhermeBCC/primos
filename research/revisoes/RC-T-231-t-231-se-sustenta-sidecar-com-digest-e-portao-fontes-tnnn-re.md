@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-231
 ator: critico-T231-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-231 (em_revisao, critico-T231-s1)
 criado_em: 2026-10-11T17:13:12-03:00
-atualizado_em: 2026-10-11T17:13:12-03:00
+atualizado_em: 2026-10-11T18:15:32-03:00
 ---
 
 # RC-T-231 — T-231 se sustenta: sidecar com digest e portao fontes-tNNN reproduzem; argumento de bytes nao discrimina o lugar e o candidato confere codigo mais fraco que em research/

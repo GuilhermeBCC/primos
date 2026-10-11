@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-225
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-11
 ---
 
 # OP-880 — portao-precedencia.js normaliza 'sigma > 1/2' para 'sigma 1 2' e casa linhas com 'sigma = 1/2', descartando o comparador

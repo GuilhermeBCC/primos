@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: RC-T-230
 papel_alvo: agente-cientifico
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-11
 ---
 
 # OP-896 — candidato de T-230 (OP-880) faz termo sem comparador perder hits verdadeiros: sigma 1/2 32->2, theta 1/2 23->0 no corpus de T-225; exige casamento assimetrico antes de instalar

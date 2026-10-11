@@ -75,10 +75,10 @@ candidato (com o candidato e sem eles, o preflight reprova pelos 50 arquivos).
    esperado `arquivos 159`, `sem_cabecalho 0`, `sem_historico 0`, `sidecar_sha_errado 0`, exit 0.
 4. **`validar.js`:** reconferir `84c3fa4f...767` no vivo; copiar
    `research/tarefas/T-231/outbox/codigo/validar.js` sobre `research/ferramentas/validar.js`;
-   conferir `0f9fb6f842b3ea6b981d324f37f0cd4513f3de02f4fb02d9da2efc13c90a5c68`.
+   conferir `34c10b7631dbc3517b0b30dcab2908aa21bbc04cf0e5f6299952e7de8d3e2241`.
 5. **Teste novo:** copiar `research/tarefas/T-231/outbox/codigo/fontes-externas-raiz.test.js` para
    `research/testes/fontes-externas-raiz.test.js`; conferir
-   `fff10cc6842a97aace57f8aeb679c8e3cd83f79053c0fc7d18a85e6fda128e5f`.
+   `6cd91f1574353079e6056753b58e0428f9dfdb9a574f67d1d0124c43c441a4c9`.
 6. **`test/run.js`:** reconferir `5d346f9c...0771`; inserir, logo depois da linha
    `  "research/testes/catraca-normativa.test.js",` (unica no arquivo), a linha
    `  "research/testes/fontes-externas-raiz.test.js",`; conferir
@@ -94,7 +94,7 @@ candidato (com o candidato e sem eles, o preflight reprova pelos 50 arquivos).
    `status != 0` com os tres caminhos acusados, apaga os tres no `finally`, confere a remocao e
    roda o portao de novo (tem de voltar a PASSOU). Esperado exit 0, `criterio_de_morte_disparou:
    false`. O plantio dura o tempo de dois preflights; nao rode durante um autocommit.
-8. **Suite:** `npm test` — esperado: nenhuma falha que nao existisse antes do passo 4, e os 5
+8. **Suite:** `npm test` — esperado: nenhuma falha que nao existisse antes do passo 4, e os 6 (r2; eram 5 na primeira entrega)
    testes `T-231:` passando.
 9. **Historico:** `validar.js` e codigo (sem `.log.md`; `atualizado_em` do `research-meta` ja vai
    como 2026-10-11). Os 109 arquivos novos ja nascem com historico. OP-881: transicao e historico
@@ -212,14 +212,14 @@ e estender sidecar para la afrouxaria a regra em vez de cobri-la.
 
 | artefato | sha256 | bytes |
 |---|---|---|
-| `outbox/codigo/validar.js` | `0f9fb6f842b3ea6b981d324f37f0cd4513f3de02f4fb02d9da2efc13c90a5c68` | 54384 |
-| `outbox/codigo/fontes-externas-raiz.test.js` | `fff10cc6842a97aace57f8aeb679c8e3cd83f79053c0fc7d18a85e6fda128e5f` | 6219 |
+| `outbox/codigo/validar.js` | `34c10b7631dbc3517b0b30dcab2908aa21bbc04cf0e5f6299952e7de8d3e2241` | 55057 |
+| `outbox/codigo/fontes-externas-raiz.test.js` | `6cd91f1574353079e6056753b58e0428f9dfdb9a574f67d1d0124c43c441a4c9` | 7637 |
 | `outbox/codigo/gerar-cabecalhos-t231.js` | `7e072028da49d99a46c89d31df36452440c33a9137642e503eb3c5d93df5e6ea` | 23615 |
 | `outbox/codigo/contar-criterio-t231.js` | `66063bbb3a8434230705a1343353afcbee0672a3164c0afbf8a4decd4f9ca932` | 6113 |
 | `outbox/tabelas/plano-cabecalhos-t231.json` | `40827d6a10cae44054c430b01466d38862555563177add32c521c25ae519a558` | 162303 |
 | `outbox/propostas.md` | `166dcd6410d6fa1410dc3e9a373949a5a4d691d1cb0e9d4ebde7361c7e09aa02` | 3304 |
 
-Comando: `sha256sum` e `wc -c` sobre cada arquivo (zero `\r` em todos: `grep -c $'\r'`). Diff do candidato contra o `validar.js` congelado: 87 linhas acrescentadas, 3 trocadas (`diff ... | grep -c "^>"` / `"^<"`): data do `research-meta`, linha `PASSOU` com o sufixo `fontes-tNNN/`, e `externos` no retorno de `validateResearch`.
+Comando: `sha256sum` e `wc -c` sobre cada arquivo (zero `\r` em todos: `grep -c $'\r'`). Diff do candidato contra o `validar.js` congelado: (r2) 113 linhas acrescentadas, 21 retiradas (`diff ... | grep -c "^>"` / `"^<"`): data do `research-meta`, linha `PASSOU` com o sufixo `fontes-tNNN/`, `externos` no retorno de `validateResearch`, e o corpo de `validateCodeHeaders` movido para `checkCodeHeader` (r2, 7).
 
 Nota da entrega: a primeira tentativa de `resultado_entregue` foi recusada com
 `[CODIGO_SEM_INTERFACE] fontes-externas-raiz.test.js` (regra de `outbox/codigo`). Os cinco testes
@@ -228,3 +228,64 @@ passaram para dentro de `registrar()`, com `if (require.main === module) registr
 candidato 5 de 5 passam; sob o `validar.js` congelado 2 passam e 3 falham; `node test/run.js` na
 copia com o candidato: 395 testes, 385 pass, 2 fail (as mesmas duas de Git). Os sha256 acima ja sao
 os da versao nova.
+
+## 7. Reentrega r2 (2026-10-11), apos `return_for_formal_fix` (evento 000010, RC-T-231)
+
+O §0 nao foi reescrito. O que mudou, e por que:
+
+1. **Comentario do candidato (RC-T-231 achado 2, defeito do evento 000010).** `outbox/codigo/validar.js`
+   l.495 da primeira entrega (sha256 `0f9fb6f8…5c68`) dizia que "sete scripts de outbox de tarefa
+   concluida leem o caminho", afirmacao que a errata do §3 ja tinha medido como falsa. Remedido nos
+   congelados do bundle (`grep -n -E "process.argv|bundle/arquivos|path.join\(RAIZ|const B"` sobre os
+   `verifica-*.js` de T-225..T-229 e `T-228/conferir-oam.js`; `grep -n fontes-t225` em `medir-t230.js`
+   e `como-regenerar.md`): so `T-228/outbox/codigo/conferir-oam.js` l.25 le `fontes-t225/` sem
+   argumento; os de T-225 (l.17) e T-228 (l.21) leem o bundle por padrao e a arvore viva so com
+   `argv[2]`; o de T-227 tambem aceita a raiz em `argv[2]` (l.203; comentario l.16 diz bundle por
+   padrao); o de T-229 le sempre o bundle (l.14); `medir-t230.js` so cita o caminho em comentario
+   (l.15) — sai da lista de consumidores do §3 (RC-T-231 achado 1); `como-regenerar.md` de T-225
+   (l.19-33, l.95, l.101) manda operar na arvore viva. O comentario novo diz exatamente isso.
+2. **Cabecalho de codigo em `fontes-tNNN/` (RC-T-231 achado 3, opcional; feito).** O corpo de
+   `validateCodeHeaders` virou `checkCodeHeader(file, label, issues, { exigirBloco })`; `research/`
+   chama com o comportamento de antes, e `validateExternalSourceRoots` passou a usar a mesma funcao
+   em vez da linha-marcador (`hasResearchMeta` foi removida). Teste novo na suite: `.js` so com o
+   marcador -> 6 issues `cabecalho sem campo obrigatorio`; bloco completo com `tipo_documento:
+   inventado` -> `tipo_documento desconhecido`; bloco completo e valido -> nenhuma issue.
+3. **Nota ao §0 sobre o criterio de escolha (RC-T-231 achado 1):** o que separa (b) de (c) e o
+   **caminho** lido na arvore viva (item 1 acima, e `integral/` fora de bundle para RC-T-225), nao o
+   byte — com o validador mudado, a isencao por sidecar serviria tambem sob `research/`. A escolha (c)
+   fica de pe por esse motivo; o argumento de bytes do §0 nao a discrimina.
+
+**Errata datada (2026-10-11) ao criterio adicional do §0 — RC-T-231 achado 5.** O criterio "qualquer
+stdout de consumidor mudar" disparou na letra (§3), e o §0 dizia "falhou, devolvo com o defeito";
+a primeira entrega declarou em vez de devolver. Registro, sem reescrever o §0: o criterio era
+**insatisfazivel por construcao**. A secao de varredura de `verifica-t227.js` conta todos os arquivos
+da arvore, e AGENTS.md §2.8 obriga ao menos 9 `.log.md` novos para os 9 `.md` copiados em qualquer
+destino conforme; nenhuma solucao conforme mantinha aquele stdout. O criterio de morte de `tarefa.md`
+nao disparou nem na primeira entrega nem nesta. O §5 continua valendo com esta nota.
+
+### Medicoes r2 — copia nova e exclusiva `scratchpad/sim-t231-r2` (`scratchpad/sim-r2.sh`, saidas em `scratchpad/med-r2/`)
+
+Copia montada do zero (lista de `git ls-files -z --cached --others --exclude-standard` sem
+`research/tarefas/T-231/`, 20941 arquivos por `wc -l`, + `node_modules`). Antes de tudo: `validar.js`
+`84c3fa4f…767`, `run.js` `5d346f9c…0771`, teste novo ausente, inventario dos 50 identico (`diff` vazio).
+
+| # | passo | resultado |
+|--:|---|---|
+| 1 | contagem antes | `arquivos 50`, `sem_cabecalho 50`, `sem_historico 9`, exit 1 |
+| 2 | plantio, `validar.js` vivo | contagem com plantio 53; portao `status 0`, `PASSOU: 7722 documentos, 7722 IDs`, 0 de 3 acusados; exit 1 |
+| 3 | aplicar (plano `40827d6a…a558`, inalterado) | `{"escritos":109,"divergentes":[],"alvos_mudaram":[]}`, exit 0 |
+| 4 | contagem depois | `arquivos 159`, 0 / 0 / 0, exit 0; 50 sha256 iguais ao inventario |
+| 5 | `validar.js` vivo depois | `PASSOU: 7722 documentos, 7722 IDs` |
+| 6 | `npm test`, vivo | 390 testes: 380 pass, 2 fail, 8 skipped |
+| 7 | instalar | `validar.js` `34c10b7631dbc3517b0b30dcab2908aa21bbc04cf0e5f6299952e7de8d3e2241`; teste `6cd91f1574353079e6056753b58e0428f9dfdb9a574f67d1d0124c43c441a4c9`; `run.js` `6739f1cdac0ed70bdd7ba033ac5f83b931a1c008ed35b720c0062eb323753df0` |
+| 8 | `validar.js` candidato | `PASSOU: 7722 documentos, 7831 IDs, 118 em fontes-tNNN/` |
+| 9 | plantio, candidato | `FALHOU (4 erro(s))`, 3 de 3 acusados; removidos; depois `PASSOU: 7722 documentos, 7831 IDs, 118 em fontes-tNNN/`; `criterio_de_morte_disparou: false`, exit 0 |
+| 10 | copia alterada (1 byte em `git/brain-README.md`) | exit 1, `copia de fonte externa mudou de bytes`; restaurada para `1d12a42a…b139` |
+| 11 | `zz-so-marcador.js` e `zz-tipo-inventado.js` plantados | exit 1: 6 linhas `cabecalho sem campo obrigatorio` para o primeiro, `tipo_documento desconhecido 'inventado'` para o segundo; removidos, portao volta a PASSOU |
+| 12 | `npm test`, candidato + teste + `run.js` | 396 testes: 386 pass, 2 fail, 8 skipped; mesmas 2 falhas que em 6 (`diff` vazio: T-174 E3.7/E3.8, Git ausente na copia); 6 testes `T-231:` passando |
+
+Teste novo isolado (`scratchpad/cand-t231-r2`, ferramentas copiadas do vivo): com o `validar.js` vivo,
+6 testes, 2 pass, 4 fail; com o candidato, 6 de 6.
+
+`run.js` esperado depois do passo 6 do §1 continua `6739f1cd…3df0`. Os sha256 de §1 passos 4-5 e de §6
+ja sao os desta reentrega.

@@ -115,6 +115,24 @@ function registrar() {
       assert.deepEqual(issues(), []);
     } finally { fs.rmSync(root, { recursive: true, force: true }); }
   });
+
+  // RC-T-231 achado 3: em fontes-tNNN/ o bloco research-meta e conferido campo a campo, como em
+  // research/ (validateCodeHeaders), e nao basta a linha-marcador.
+  test("T-231: research-meta em fontes-tNNN/ exige os mesmos campos que em research/", () => {
+    const { root, escrever, issues } = fixture();
+    const bloco = (tipo) => ["// research-meta", "// id: fx.codigo", `// tipo_documento: ${tipo}`, "// estado_documental: final",
+      "// autoria: Guilherme Farias Lima", "// criado_em: 2026-10-11", "// atualizado_em: 2026-10-11", "\"use strict\";", ""].join("\n");
+    try {
+      escrever("fontes-t999/so-marcador.js", "// research-meta\n\"use strict\";\n");
+      escrever("fontes-t999/tipo-inventado.js", bloco("inventado"));
+      escrever("fontes-t999/completo.js", bloco("evidencia.codigo"));
+      const achados = issues();
+      assert(achados.some((i) => i.includes("so-marcador.js: cabecalho sem campo obrigatorio 'id'")), JSON.stringify(achados));
+      assert(achados.some((i) => i.includes("tipo-inventado.js: tipo_documento desconhecido 'inventado'")), JSON.stringify(achados));
+      assert(!achados.some((i) => i.includes("completo.js")), JSON.stringify(achados));
+      assert(!achados.some((i) => i.includes("so-marcador.js: sem cabecalho")), "marcador presente nao e 'sem cabecalho'; e cabecalho incompleto");
+    } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  });
 }
 
 if (require.main === module) registrar();

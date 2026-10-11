@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-10-11
 "use strict";
 
 const crypto = require("node:crypto");
@@ -456,6 +456,32 @@ function listCodeFiles(root, excluded = new Set()) {
 }
 
 // research/schemas/cabecalho.schema.md: o vocabulario e um so; muda o portador.
+// Extraida de validateCodeHeaders em T-231 (RC-T-231 achado 3) para que `fontes-tNNN/` confira
+// o bloco research-meta com os MESMOS campos que `research/` confere, e nao so a linha-marcador.
+// Comportamento em research/ inalterado. Devolve false quando o bloco nao existe.
+function checkCodeHeader(file, label, issues, { exigirBloco = true } = {}) {
+  const head = fs.readFileSync(file, "utf8").split(/\r?\n/).slice(0, 12);
+  const start = head.findIndex((line) => /^\s*(?:\/\/|#)\s*research-meta\s*$/.test(line));
+  if (start === -1) {
+    if (exigirBloco) issues.push(`${label}: sem bloco de cabecalho 'research-meta'`);
+    return false;
+  }
+  const declared = new Map();
+  for (const line of head.slice(start + 1)) {
+    const match = line.match(/^\s*(?:\/\/|#)\s*([a-z_]+):\s*(.+?)\s*$/);
+    if (!match) break;
+    declared.set(match[1], match[2]);
+  }
+  for (const required of ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"]) {
+    if (!declared.has(required)) issues.push(`${label}: cabecalho sem campo obrigatorio '${required}'`);
+  }
+  const type = declared.get("tipo_documento");
+  if (type && !DOCUMENT_TYPES.has(type)) issues.push(`${label}: tipo_documento desconhecido '${type}'`);
+  const state = declared.get("estado_documental");
+  if (state && !ALLOWED.estado_documental.has(state)) issues.push(`${label}: estado_documental invalido '${state}'`);
+  return true;
+}
+
 function validateCodeHeaders(projectRoot, issues) {
   const root = path.join(projectRoot, "research");
   // "harness" entra pelo mesmo motivo de "bundle": e copia congelada de fonte externa.
@@ -465,26 +491,90 @@ function validateCodeHeaders(projectRoot, issues) {
   const excluded = new Set(["projecoes", "bundle", "lease", "outbox", "node_modules", "harness"]);
   for (const file of listCodeFiles(root, excluded)) {
     const label = path.relative(projectRoot, file).replace(/\\/g, "/");
-    const head = fs.readFileSync(file, "utf8").split(/\r?\n/).slice(0, 12);
-    const start = head.findIndex((line) => /^\s*(?:\/\/|#)\s*research-meta\s*$/.test(line));
-    if (start === -1) {
-      issues.push(`${label}: sem bloco de cabecalho 'research-meta'`);
-      continue;
-    }
-    const declared = new Map();
-    for (const line of head.slice(start + 1)) {
-      const match = line.match(/^\s*(?:\/\/|#)\s*([a-z_]+):\s*(.+?)\s*$/);
-      if (!match) break;
-      declared.set(match[1], match[2]);
-    }
-    for (const required of ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"]) {
-      if (!declared.has(required)) issues.push(`${label}: cabecalho sem campo obrigatorio '${required}'`);
-    }
-    const type = declared.get("tipo_documento");
-    if (type && !DOCUMENT_TYPES.has(type)) issues.push(`${label}: tipo_documento desconhecido '${type}'`);
-    const state = declared.get("estado_documental");
-    if (state && !ALLOWED.estado_documental.has(state)) issues.push(`${label}: estado_documental invalido '${state}'`);
+    checkCodeHeader(file, label, issues);
   }
+}
+
+// T-231 (OP-881) — raizes de fonte externa na raiz do projeto. `fontes-t225/` nasceu na etapa 0
+// de T-225 pela porta "nascido no repositorio" de `montar-contexto.js`, com 50 arquivos sem
+// cabecalho nem historico, e este portao dizia PASSOU sobre ela porque so varria `research/`.
+// A copia NAO e movida: o caminho `fontes-t225/` e lido na arvore viva por
+// `T-228/outbox/codigo/conferir-oam.js` (l.25, sem argumento), pelos `verifica-*.js` de T-225,
+// T-227 e T-228 quando recebem a raiz viva em `argv[2]` (por padrao leem o bundle), e pelos
+// comandos de `T-225/outbox/como-regenerar.md`; e `integral/`, que RC-T-225 cita por numero
+// de linha, nao esta em bundle nenhum (medido em T-231, resultado.md 3). Os bytes sao evidencia
+// (sha256 em `SHA256SUMS-repo.txt` e nos bundles de T-225..T-230). Por isso o
+// cabecalho mora em sidecar `<arquivo>.meta.md` para QUALQUER classe — inclusive `.md` e `.js`,
+// cujo portador preferido mudaria os bytes —, e o sidecar declara `alvo_sha256`: a copia que
+// mudar de byte reprova aqui, que e o que a torna citavel por digest.
+//
+// Vale para todo diretorio de primeiro nivel com nome `fontes-tNNN`, e nao so para `fontes-t225`:
+// a porta continua aberta, e o proximo `fontes-tNNN/` sem cabecalho reprova em vez de passar
+// calado (OP-881, terceiro item de "Por que vale").
+const RAIZ_FONTE_EXTERNA = /^fontes-t\d+$/;
+const SIDECAR_SUFFIX = ".meta.md";
+
+function listAllFiles(root) {
+  const result = [];
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    const target = path.join(root, entry.name);
+    if (entry.isDirectory()) result.push(...listAllFiles(target));
+    else if (entry.isFile()) result.push(target);
+  }
+  return result;
+}
+
+function externalSourceRoots(projectRoot) {
+  if (!fs.existsSync(projectRoot)) return [];
+  return fs.readdirSync(projectRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && RAIZ_FONTE_EXTERNA.test(entry.name))
+    .map((entry) => path.join(projectRoot, entry.name));
+}
+
+function validateExternalSourceRoots(projectRoot, issues, warnings, ids, isentos) {
+  const label = (file) => path.relative(projectRoot, file).replace(/\\/g, "/");
+  const markdown = [];
+  for (const root of externalSourceRoots(projectRoot)) {
+    for (const file of listAllFiles(root)) {
+      const name = path.basename(file);
+      const sidecar = `${file}${SIDECAR_SUFFIX}`;
+      if (name.endsWith(".md")) markdown.push(file);
+      let metadata = null;
+      if (name.endsWith(".md")) {
+        try { metadata = parseMarkdownFile(file).metadata; } catch (error) { issues.push(error.message); continue; }
+      }
+      if (metadata) {
+        validateMetadata(metadata, file, issues, isentos);
+        if (metadata.id) {
+          if (ids.has(metadata.id)) issues.push(`${label(file)}: id duplicado com ${ids.get(metadata.id)}`);
+          else ids.set(metadata.id, label(file));
+        }
+        if (name.endsWith(SIDECAR_SUFFIX)) {
+          const target = file.slice(0, -SIDECAR_SUFFIX.length);
+          if (!fs.existsSync(target)) {
+            issues.push(`${label(file)}: sidecar orfao, alvo inexistente`);
+          } else if (!metadata.alvo || path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(target)) {
+            issues.push(`${label(file)}: 'alvo' do sidecar ausente ou nao casa com '${label(target)}'`);
+          } else if (!/^[0-9a-f]{64}$/.test(String(metadata.alvo_sha256 || ""))) {
+            issues.push(`${label(file)}: sidecar de fonte externa sem 'alvo_sha256' (64 hex)`);
+          } else {
+            const atual = crypto.createHash("sha256").update(fs.readFileSync(target)).digest("hex");
+            if (atual !== String(metadata.alvo_sha256)) {
+              issues.push(`${label(target)}: copia de fonte externa mudou de bytes — sha256 ${atual} difere do 'alvo_sha256' do sidecar`);
+            }
+          }
+        }
+        continue;
+      }
+      if (fs.existsSync(sidecar)) continue;
+      // Codigo com bloco research-meta: mesmos campos que em research/ (checkCodeHeader), nao so
+      // a linha-marcador (RC-T-231 achado 3).
+      if (CODE_EXTENSIONS.has(path.extname(name)) && checkCodeHeader(file, label(file), issues, { exigirBloco: false })) continue;
+      issues.push(`${label(file)}: sem cabecalho — nem front matter, nem bloco 'research-meta', nem sidecar '${name}${SIDECAR_SUFFIX}' (AGENTS.md 2.6)`);
+    }
+  }
+  validateHistories(markdown, projectRoot, issues, warnings);
+  return markdown.length;
 }
 
 function normalizeWikiTarget(file, rawTarget, projectRoot) {
@@ -825,6 +915,7 @@ function validateResearch(projectRoot) {
   validateLinksAndBlocks(files, projectRoot, issues, isentos);
   validateHistories(files, projectRoot, issues, warnings);
   validateCodeHeaders(projectRoot, issues);
+  const externos = validateExternalSourceRoots(projectRoot, issues, warnings, ids, isentos);
   validateCriticalReviews(projectRoot, issues);
   validateNormVsCode(projectRoot, issues);
   conferirCatraca(projectRoot, issues);
@@ -845,7 +936,7 @@ function validateResearch(projectRoot) {
   if (fs.existsSync(packagePath) && /better-sqlite3|research:reindex|rebuild_db|sync_registry/.test(fs.readFileSync(packagePath, "utf8"))) {
     issues.push("package.json: dependencia ou comando SQLite aposentado reapareceu");
   }
-  return { ok: issues.length === 0, issues, warnings, files: files.length, ids: ids.size };
+  return { ok: issues.length === 0, issues, warnings, files: files.length, ids: ids.size, externos };
 }
 
 if (require.main === module) {
@@ -858,7 +949,8 @@ if (require.main === module) {
     process.exitCode = 1;
   } else {
     const suffix = result.warnings.length ? `, ${result.warnings.length} aviso(s)` : "";
-    console.log(`[RESEARCH] PASSOU: ${result.files} documentos, ${result.ids} IDs${suffix}`);
+    const externos = result.externos ? `, ${result.externos} em fontes-tNNN/` : "";
+    console.log(`[RESEARCH] PASSOU: ${result.files} documentos, ${result.ids} IDs${externos}${suffix}`);
   }
 }
 

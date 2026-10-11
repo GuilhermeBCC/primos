@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-225 (conformidade, integrador-T225-s1)
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-11
 ---
 
 # OP-881 — fontes-t225/ na raiz: 50 arquivos de fonte externa sem cabecalho, sidecar nem historico, fora das raizes que o validador varre

@@ -27,6 +27,7 @@ const ARQUIVOS = [
   "research/testes/portao-precedencia-comparadores.test.js",
   "research/testes/corpus-semantico.test.js",
   "research/testes/catraca-normativa.test.js",
+  "research/testes/fontes-externas-raiz.test.js",
   "research/testes/frente-cientifica.test.js",
   // Codigo VIVO, e por isso rodam sempre. Estiveram em DEPENDEM_DO_LEGADO ate 2026-08-26 so
   // porque liam entradas de `legacy/`; as entradas que importam foram preservadas em

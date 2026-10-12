@@ -58,10 +58,13 @@ const ler = (f) => {
   return cache.get(f);
 };
 function achar(f, t) {
+  // procura so na secao 4 do extrato (blocos verbatim), nunca na varredura da secao 5 nem no front matter
   const txt = ler(f);
+  const ini = txt.indexOf("## 4. Blocos");
+  const fim = txt.indexOf("## 5. Varredura");
   const hits = [];
-  let i = txt.indexOf(t);
-  while (i !== -1) {
+  let i = txt.indexOf(t, ini);
+  while (i !== -1 && i < fim) {
     hits.push(txt.slice(0, i).split("\n").length);
     i = txt.indexOf(t, i + 1);
   }
@@ -94,17 +97,19 @@ function main() {
     console.log(`${id}\t${ok ? "OK  0 ocorrencias" : "FALHOU " + h.length + " ocorrencias"}\t${path.basename(f)}\t${JSON.stringify(t)}`);
   }
 
-  console.log("== 3. Tabela 1 de Hagedorn lida do bloco 72-82 (pares n h(n), n >= 4)");
+  console.log("== 3. Tabela 1 de Hagedorn lida do bloco 73-82 (pares n h(n))");
   const hag = new Map();
-  for (const [ln, txt] of blocoLinhas(HAG, 76, 82)) {
-    const nums = txt.match(/\d+/g).map(Number);
+  for (const [ln, txt] of blocoLinhas(HAG, 73, 82)) {
+    let nums = txt.match(/\d+/g).map(Number);
+    // linhas 73-75: o primeiro token junta n e h(n) de um digito cada (n = 1, 2, 3); separar
+    if (nums.length % 2 === 1) nums = [Math.floor(nums[0] / 10), nums[0] % 10, ...nums.slice(1)];
     for (let i = 0; i + 1 < nums.length; i += 2) hag.set(nums[i], nums[i + 1]);
     console.log(`linha ${ln}: ${txt.trim().replace(/\s+/g, " ")}`);
   }
-  console.log(`pares lidos: ${hag.size}; n minimo ${Math.min(...hag.keys())}, n maximo ${Math.max(...hag.keys())}`);
+  console.log(`pares lidos: ${hag.size} (esperado 49, n = 1..49); n minimo ${Math.min(...hag.keys())}, n maximo ${Math.max(...hag.keys())}`);
   const h25 = hag.get(25);
   console.log(`h(25) pela Tabela 1 de Hagedorn = ${h25}`);
-  if (h25 !== 258) falhas++;
+  if (h25 !== 258 || hag.size !== 49) falhas++;
 
   console.log("== 4. cruzamento interno: linha h(n+1) da Tabela 3/4 (n = 19..33) contra a Tabela 1");
   const l801 = blocoLinhas(HAG, 801, 801).get(801);

@@ -18,11 +18,14 @@ T16	OK  linha(s) do arquivo extrato 85	ZIM-1611-03310v2-extrato.md	"We essential
 == 2. controles negativos (tem de dar 0)
 N1	OK  0 ocorrencias	HAG-2009-mcom-78-266-extrato.md	"25 257"
 N2	OK  0 ocorrencias	HAG-2009-mcom-78-266-extrato.md	"h(25) = 258"
-N3	FALHOU 1 ocorrencias	HSA-2012-mcom-81-280-extrato.md	"h(25)"
-N4	FALHOU 2 ocorrencias	COW-2015-mcom-84-293-extrato.md	"258"
+N3	OK  0 ocorrencias	HSA-2012-mcom-81-280-extrato.md	"h(25)"
+N4	OK  0 ocorrencias	COW-2015-mcom-84-293-extrato.md	"258"
 N5	OK  0 ocorrencias	ZIL-1903-11973v2-extrato.md	"25 97 113 257 257"
 N6	OK  0 ocorrencias	HAG-2009-mcom-78-266-extrato.md	"Pages 1073–1088"
-== 3. Tabela 1 de Hagedorn lida do bloco 72-82 (pares n h(n), n >= 4)
+== 3. Tabela 1 de Hagedorn lida do bloco 73-82 (pares n h(n))
+linha 73: 12 11 58 21 190 31 354 41 550
+linha 74: 24 12 66 22 200 32 378 42 574
+linha 75: 36 13 74 23 216 33 388 43 600
 linha 76: 4 10 14 90 24 234 34 414 44 616
 linha 77: 5 14 15 100 25 258 35 432 45 642
 linha 78: 6 22 16 106 26 264 36 450 46 660
@@ -30,27 +33,12 @@ linha 79: 7 26 17 118 27 282 37 476 47 686
 linha 80: 8 34 18 132 28 300 38 492 48 718
 linha 81: 9 40 19 152 29 312 39 510 49 742
 linha 82: 10 46 20 174 30 330 40 538
-pares lidos: 34; n minimo 4, n maximo 49
+pares lidos: 49 (esperado 49, n = 1..49); n minimo 1, n maximo 49
 h(25) pela Tabela 1 de Hagedorn = 258
 == 4. cruzamento interno: linha h(n+1) da Tabela 3/4 (n = 19..33) contra a Tabela 1
-  divergencia: k=21 Tabela 3/4=190 Tabela 1=undefined
-  divergencia: k=22 Tabela 3/4=200 Tabela 1=undefined
-  divergencia: k=23 Tabela 3/4=216 Tabela 1=undefined
-  divergencia: k=31 Tabela 3/4=354 Tabela 1=undefined
-  divergencia: k=32 Tabela 3/4=378 Tabela 1=undefined
-  divergencia: k=33 Tabela 3/4=388 Tabela 1=undefined
-valores conferidos: 15; coincidem com a Tabela 1: 9
+valores conferidos: 15; coincidem com a Tabela 1: 15
 == 5. cruzamento externo: coluna h(k) da Tabela 2 de Ziller 2019 (k = 20..43) contra Hagedorn
-  divergencia: k=21 Ziller h=190 Hagedorn=undefined
-  divergencia: k=22 Ziller h=200 Hagedorn=undefined
-  divergencia: k=23 Ziller h=216 Hagedorn=undefined
-  divergencia: k=31 Ziller h=354 Hagedorn=undefined
-  divergencia: k=32 Ziller h=378 Hagedorn=undefined
-  divergencia: k=33 Ziller h=388 Hagedorn=undefined
-  divergencia: k=41 Ziller h=550 Hagedorn=undefined
-  divergencia: k=42 Ziller h=574 Hagedorn=undefined
-  divergencia: k=43 Ziller h=600 Hagedorn=undefined
-linhas de Tabela 2 de Ziller lidas por este analisador: 24 (de 24 esperadas, k = 20..43); h(k) igual ao de Hagedorn: 15
+linhas de Tabela 2 de Ziller lidas por este analisador: 24 (de 24 esperadas, k = 20..43); h(k) igual ao de Hagedorn: 24
 (as linhas que o analisador nao reconhece, por quebra de coluna do pdftotext, NAO sao contadas como iguais nem como diferentes)
 
-falhas: 3
+falhas: 0

@@ -128,7 +128,7 @@ function main(raizArg, saidaExtra) {
     ["Q-H66", R.hsa, 66, "h(r) ≪ r2 log r."],
     ["Q-H746", R.hsa, 746, "[5] H. Iwaniec, On the error term in the linear sieve, Acta. Arith. 19 (1971), 1–30."],
     ["Q-Z67", R.zil, 67, "h(k) = j(pk#)."],
-    ["Q-Z537", R.zil, 537, "k  pk  qk h(k) H(k) Ω(k) ncov"],
+    ["Q-Z537", R.zil, 537, "h(k) H(k) Ω(k) ncov"],
     ["Q-Z544", R.zil, 544, "25 97 113 258 258"],
     ["Q-ZM38", R.zim, 38, "In other words, (j(n) − 1) is the greatest length m∗ = m − 1 of a sequence of consec-"],
     ["Q-ZM1323", R.zim, 1323, "25 97 258 128 4"],
@@ -138,6 +138,8 @@ function main(raizArg, saidaExtra) {
     ["Q-B611", R.bac, 611, "K_crit(97) >= 257."],
     ["Q-B613", R.bac, 613, "A hipótese K_crit(97) = 257 permanece plausível, mas exige uma prova de UNSAT para K=258"],
     ["Q-B653", R.bac, 653, "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal."],
+    ["Q-B669", R.bac, 669, "**Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal"],
+    ["Q-B687", R.bac, 687, "Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260)"],
     ["Q-G17", R.rg, 17, "**K_crit(97) ≥ 257** (CP-SAT confirma SAT; K=258 TIMEOUT 4h)"],
     ["Q-G52", R.rg, 52, "**Prova UNSAT para K=258** (B=97) — via SAT/ILP com certificado"],
     ["Q-G53", R.rg, 53, "**Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin"],
@@ -154,8 +156,8 @@ function main(raizArg, saidaExtra) {
     ["Q-I101", R.instr225, 101, "manuscrito enuncia, OU que a bibliografia do manuscrito atribui a trabalho anterior (citacao no"],
     ["Q-I102", R.instr225, 102, "manuscrito conta como literatura; registrar qual referencia)."],
     ["Q-I103", R.instr225, 103, "- **complementada**: o manuscrito da resultado relacionado que nao muda o status da afirmacao."],
-    ["Q-I95", R.instr225, 95, "- **superada**: o manuscrito declara provar algo que a afirmacao do projeto trata como aberto,"],
-    ["Q-I96", R.instr225, 96, "conjectural ou como alvo/proximo passo, ou declara cota estritamente melhor que a que a"],
+    ["Q-I95", R.instr225, 96, "- **superada**: o manuscrito declara provar algo que a afirmacao do projeto trata como aberto,"],
+    ["Q-I96", R.instr225, 97, "conjectural ou como alvo/proximo passo, ou declara cota estritamente melhor que a que a"],
   ];
   out("\n## B. trechos verbatim (arquivo:linha, comparacao por indexOf na linha; extratos pela numeracao do integral)");
   const nota = fs.existsSync(path.join(outboxDir, "nota-datada.md")) ? fs.readFileSync(path.join(outboxDir, "nota-datada.md"), "utf8") : "";

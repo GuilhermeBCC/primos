@@ -12,7 +12,7 @@ atualizado_em: 2026-10-12
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 907.
+Total: 908.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -74,11 +74,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-873 | `registro` | aberta | — | PROP-sato-tate-vertical-cliques proposta 5 (agente-5, decisao de continuidade apos T-224), confirmada por agente-7 | 2026-10-08 | [[research/oportunidades/OP-873-tecnica-descartada-de-nivel-de-metodo-para-o-lab-md-c6-por-a]] |
 | OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
 | OP-875 | `defeito` | aberta | — | T-204, RC-T-204 achado 1; reproduzido por agente-6; ferramenta viva d494c481 instalada por agente-7 em 2026-10-09 | 2026-10-09 | [[research/oportunidades/OP-875-busca-literal-js-instalado-por-t-204-a-dica-de-cwd-em-corpus]] |
-| OP-884 | `registro` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-884-log-pesquisa-e-roadmap-proximos-passos-da-frente-c-carregam-]] |
-| OP-889 | `defeito` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-889-o-texto-dos-6-objetivos-readme-do-brain-nao-tem-superficie-v]] |
-| OP-891 | `defeito` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-891-artigos-fora-da-tabela-de-superficies-de-fontes-e-escrita-2-]] |
 | OP-897 | `defeito` | aberta | — | T-231 (proposta 1 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-897-fontes-t225-openai-math-integral-10-textos-integrais-de-pdfs]] |
-| OP-898 | `registro` | aberta | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
 | OP-899 | `defeito` | aberta | — | RC-T-235 achado 1 | 2026-10-11 | [[research/oportunidades/OP-899-compute-ap-fast-em-m2-ec-fast-cpp-nunca-testa-c-0-e-erra-a-p]] |
 | OP-900 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-900-pt-main-tex-do-artigo-05-enuncia-o-teorema-1-sem-hipotese-e-]] |
 | OP-901 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-901-bundle-instrucoes-md-de-t-234-truncado-no-cifrao-da-montagem]] |
@@ -89,6 +85,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-907 | `defeito` | aberta | — | T-237 (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-907-norma-de-fontes-tnnn-t-237-sem-guarda-de-codigo-para-criador]] |
 | OP-908 | `defeito` | aberta | — | Z-098 (T-231, OP-881); zelador-2026-10-12-s1 promoveu por tocar montar-contexto.js, que T-237 pode remontar | 2026-10-12 | [[research/oportunidades/OP-908-montar-contexto-js-a-porta-nascidonorepositorio-l-377-424-ac]] |
 | OP-909 | `defeito` | aberta | — | T-237 reentrega (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-909-objetivos-md-sem-guarda-do-bloco-do-dono-e-notas-de-artigos-]] |
+| OP-910 | `pesquisa` | aberta | — | T-240 / RC-T-240 (proposta 2 confirmada) | 2026-10-12 | [[research/oportunidades/OP-910-hajdu-saradha-2012-atribui-h-r-r-2-log-r-ao-artigo-de-iwanie]] |
 
 ## Aceitas
 
@@ -940,15 +937,19 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-881 | `defeito` | encerrada | — | T-225 (conformidade, integrador-T225-s1) | 2026-10-09 | [[research/oportunidades/OP-881-fontes-t225-na-raiz-50-arquivos-de-fonte-externa-sem-cabecal]] |
 | OP-882 | `defeito` | encerrada | — | RC-T-225 achado A5 | 2026-10-09 | [[research/oportunidades/OP-882-criterio-de-morte-de-t-226-tem-ramo-errado-k-crit-97-257-do-]] |
 | OP-883 | `defeito` | encerrada | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-883-draft-da-frente-c-atribui-a-iwaniec-1978-a-cota-quadratica-o]] |
+| OP-884 | `registro` | encerrada | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-884-log-pesquisa-e-roadmap-proximos-passos-da-frente-c-carregam-]] |
 | OP-885 | `defeito` | encerrada | — | T-227 | 2026-10-10 | [[research/oportunidades/OP-885-nota-datada-de-t-227-afirma-ausencia-de-cota-quadratica-ante]] |
 | OP-886 | `defeito` | encerrada | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-886-k-crit-97-257-ja-e-valor-publicado-ziller-2019-tab-2-ziller-]] |
 | OP-887 | `pesquisa` | encerrada | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-887-vao-de-literatura-hagedorn-2009-fonte-primaria-de-h-k-k-50-e]] |
 | OP-888 | `registro` | encerrada | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-888-celula-021-x-o1-d-de-t-225-passa-de-complementada-a-perde-pr]] |
+| OP-889 | `defeito` | encerrada | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-889-o-texto-dos-6-objetivos-readme-do-brain-nao-tem-superficie-v]] |
 | OP-890 | `defeito` | encerrada | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-890-nao-ha-rota-de-ferramenta-para-overlay-datado-em-documento-p]] |
+| OP-891 | `defeito` | encerrada | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-891-artigos-fora-da-tabela-de-superficies-de-fontes-e-escrita-2-]] |
 | OP-892 | `registro` | encerrada | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-892-aplicar-a-nota-datada-de-sigma-7-8-tambem-em-artigos-05-riem]] |
 | OP-893 | `defeito` | encerrada | — | T-229 proposta 1, diagnostico em RC-T-229 (critico-T229-s1) | 2026-10-10 | [[research/oportunidades/OP-893-m2-ec-fast-cpp-cornacchia-devolve-false-em-33553-de-39231-pr]] |
 | OP-894 | `defeito` | encerrada | — | T-229 proposta 2, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-894-preprint-09-paley-clique-ramsey-l-146-e-l-857-repetem-omega-]] |
 | OP-895 | `registro` | encerrada | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
 | OP-896 | `defeito` | encerrada | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
+| OP-898 | `registro` | encerrada | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
 | OP-906 | `defeito` | encerrada | — | T-238 | 2026-10-12 | [[research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al]] |
 

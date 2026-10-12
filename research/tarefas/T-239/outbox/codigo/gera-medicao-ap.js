@@ -14,7 +14,7 @@
 //     com asserção de unicidade: nenhuma edicao da original;
 //   - uma copia de diagnostico (guarda corrigida + cornacchia_v2) que registra todos os candidatos aceitos;
 //   - o main de contagem (main-medicao-ap.inc).
-// Uso: node gera-medicao-ap.js <m2_ec_fast.cpp do bundle> <cornacchia-sucessor.cpp do bundle> <main-medicao-ap.inc> <saida.cpp>
+// Uso: node gera-medicao-ap.js <m2_ec_fast.cpp do bundle> <cornacchia-sucessor.cpp do bundle> <main-medicao-ap.inc> <saida.cpp> <compute-ap-sucessor.cpp>
 const fs = require("fs");
 const crypto = require("crypto");
 const h = (b) => crypto.createHash("sha256").update(b).digest("hex");
@@ -24,7 +24,7 @@ function unico(txt, de, para) {
   return txt.replace(de, () => para);
 }
 function main() {
-  const [src, suc, inc, out] = process.argv.slice(2);
+  const [src, suc, inc, out, ap2] = process.argv.slice(2);
   const raw = fs.readFileSync(src);
   const txt = raw.toString("utf8").replace(/\r\n/g, "\n");
   const iPt = txt.indexOf("struct Pt");
@@ -58,12 +58,14 @@ function main() {
   const diag = "\n// ---- diagnostico: guarda corrigida + cornacchia_v2; registra TODO candidato aceito ----\nstatic int g_nhit=0; static int g_hit[8]; static i64 g_px=-1;\n" + d;
   const sucTxt = fs.readFileSync(suc, "utf8");
   const incTxt = fs.readFileSync(inc, "utf8");
+  const ap2Txt = fs.readFileSync(ap2, "utf8");
   const cabecalhoCelulas = "\nstatic const char* NOMES_CELULAS[8]={" + nomes.map((n) => `"${n}"`).join(",") + "};\n";
-  fs.writeFileSync(out, head + "\n// ---- cornacchia-sucessor.cpp (T-235), incluido integralmente ----\n" + sucTxt + "\n" + tailPre + fnOrig + cells + diag + cabecalhoCelulas + "\n" + incTxt);
+  fs.writeFileSync(out, head + "\n// ---- cornacchia-sucessor.cpp (T-235), incluido integralmente ----\n" + sucTxt + "\n" + tailPre + fnOrig + cells + diag + "\n// ---- compute-ap-sucessor.cpp (T-239), incluido integralmente ----\n" + ap2Txt + cabecalhoCelulas + "\n" + incTxt);
   console.log(`fonte sha256 (bytes brutos) = ${h(raw)}`);
   console.log(`verbatim: head = chars 0..${iPt} (l.1..${txt.slice(0, iPt).split("\n").length - 1}); tailPre+fnOrig = chars ${iPt}..${iMain}`);
   console.log(`sha256 head+tailPre+fnOrig (LF) = ${h(head + tailPre + fnOrig)}`);
   console.log(`sucessor sha256 = ${h(fs.readFileSync(suc))}`);
+  console.log(`sucessor T-239 (compute_ap_fast_v2) sha256 = ${h(fs.readFileSync(ap2))}`);
   console.log(`celulas geradas: ${nomes.join(",")} (OO0 = compute_ap_fast original) + DIAG`);
 }
 if (require.main === module) main();

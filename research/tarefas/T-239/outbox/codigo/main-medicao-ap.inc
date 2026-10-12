@@ -87,6 +87,22 @@ int main(int argc,char**argv){
         i64 dif=0; for(size_t i=0;i<split.size();i++) if(got[base][i]!=got[base+1][i]) dif++;
         printf("  ordem (s,t) trocada: celula %s vs %s difere em %lld primos\n",NOMES_CELULAS[base],NOMES_CELULAS[base+1],(long long)dif);
     }
+    // ---- tentativa 2: compute_ap_fast_v2 (guarda corrigida + cornacchia_v2 + desambiguacao)
+    {
+        i64 ok=0,err=0,zer=0,maxpts=0; std::vector<size_t> wrong;
+        for(size_t i=0;i<split.size();i++){
+            int a=compute_ap_fast_v2(split[i]); if(g_v2_pontos_usados>maxpts) maxpts=g_v2_pontos_usados;
+            if(a==truth[i]) ok++; else { err++; if(a==0) zer++; wrong.push_back(i); }
+        }
+        printf("\nTENTATIVA 2 (compute_ap_fast_v2): acertos=%lld erros=%lld zeros=%lld ; maximo de pontos usados numa chamada=%lld\n",(long long)ok,(long long)err,(long long)zer,(long long)maxpts);
+        for(size_t j=0;j<wrong.size()&&j<20;j++) printf("  erro p=%lld verdade=%d obtido=%d\n",(long long)split[wrong[j]],truth[wrong[j]],compute_ap_fast_v2(split[wrong[j]]));
+        for(size_t j=0;j<wrong.size()&&j<20;j++){
+            i64 pp=split[wrong[j]]; compute_ap_fast_v2(pp);
+            printf("  diagnostico p=%lld: pontos_usados=%d sobreviventes=%d :",(long long)pp,g_v2_pontos_usados,g_v2_nsurv);
+            i64 g=0; for(int k=0;k<g_v2_nsurv;k++){ i64 Nk=pp+1-g_v2_surv[k]; printf(" a=%d(N=%lld)",g_v2_surv[k],(long long)Nk); i64 x=Nk,y=g; while(y){ i64 r=x%y; x=y; y=r; } g=x; }
+            printf(" ; mdc das ordens candidatas=%lld ; N verdadeiro=%lld\n",(long long)g,(long long)(pp+1-truth[wrong[j]]));
+        }
+    }
     // ---- celula final: diagnostico dos erros
     printf("\nDIAGNOSTICO celula final FV0 (guarda corrigida + cornacchia_v2): todos os candidatos aceitos por [N]P=O\n");
     i64 errosFV0=0;
@@ -102,19 +118,19 @@ int main(int argc,char**argv){
     printf("  erros em FV0: %lld\n",(long long)errosFV0);
     // ---- extensao informativa: forca bruta ate B na celula FV0
     {
-        i64 n=0,err=0;
+        i64 n=0,err=0,err2=0;
         for(i64 p=13;p<B;p++){
             if(comp[p]||p%3!=1) continue;
-            n++; if(CELULAS[6](p)!=ap_bf_tab(p)) err++;
+            n++; if(CELULAS[6](p)!=ap_bf_tab(p)) err++; if(compute_ap_fast_v2(p)!=ap_bf_tab(p)) err2++;
         }
-        printf("\nEXTENSAO (informativa, nao e criterio): celula FV0 vs forca bruta em 13<=p<%lld: N=%lld erros=%lld\n",(long long)B,(long long)n,(long long)err);
+        printf("\nEXTENSAO (informativa, nao e criterio): forca bruta em 13<=p<%lld, N=%lld: erros FV0=%lld ; erros compute_ap_fast_v2=%lld\n",(long long)B,(long long)n,(long long)err,(long long)err2);
     }
     // ---- tamanho do efeito: S2 e mu ate 10^6, original x FV0 x FV1
     {
         double S_o=0,S_f=0; i64 pi=0,dif=0,dif_split=0,n_split2=0;
         for(i64 p=2;p<=PM;p++){
             if(comp[p]) continue;
-            pi++; int ao=compute_ap_fast(p), af=compute_ap_FV0(p);
+            pi++; int ao=compute_ap_fast(p), af=compute_ap_fast_v2(p);
             S_o+=ao/std::sqrt((double)p); S_f+=af/std::sqrt((double)p);
             if(p%3==1) n_split2++;
             if(ao!=af){ dif++; if(p%3==1) dif_split++; }

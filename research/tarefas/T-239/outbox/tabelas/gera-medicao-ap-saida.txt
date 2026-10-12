@@ -1,0 +1,6 @@
+fonte sha256 (bytes brutos) = 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e
+verbatim: head = chars 0..3081 (l.1..79); tailPre+fnOrig = chars 3081..4988
+sha256 head+tailPre+fnOrig (LF) = 51bcb184b1bf301965eff75c6d514a7c740d7fbb98f30487bf2fa8af6c1b1559
+sucessor sha256 = 82eb6a18f8195947749a5780808fa0ca638d624c27feb589c979b7eee03dbaa0
+sucessor T-239 (compute_ap_fast_v2) sha256 = 5642275fe52d5c5544eaf0a1da4e1e1d815b8585cae920dddc09c38fc8726327
+celulas geradas: OO0,OO1,OV0,OV1,FO0,FO1,FV0,FV1 (OO0 = compute_ap_fast original) + DIAG

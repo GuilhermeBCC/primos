@@ -7,7 +7,7 @@ gerado_por: sistema-operacional
 token: 6fa2cdc4-2114-4a29-b276-ffc7db649163
 owner: cientifico-T232-s1
 criada_em: 2026-10-12T01:54:51.691Z
-expira_em: 2026-10-12T01:59:51.691Z
+expira_em: 2026-10-12T05:55:27.602Z
 ---
 
 # Lease operacional

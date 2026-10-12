@@ -96,6 +96,29 @@ Chegamos assim ao ponto de rotura estrutural entre a Teoria Analítica e a Teori
 \label{thm:colapso}
 Nenhum zero não-trivial $\rho_0$ pode existir com $\text{Re}(\rho_0) > 1/2$, provando que $\theta = 1/2$.
 \end{thm}
+% --- nota datada T-234 / OP-892 (2026-10-11); acrescimo, nada acima foi alterado ---
+\noindent\emph{Nota datada (2026-10-11; T-234, de OP-892).} A versão pública
+\texttt{openai/math} (commit \texttt{fd4aeeb2}, família 003, ``The Quasi-Riemann Hypothesis:
+A Zero-Free Half-Plane $\mathrm{Re}(s) > 7/8$'') declara uma prova incondicional de que
+$\zeta(s)$ e toda função $L$ de Dirichlet não têm zero com $\mathrm{Re}(s) > 7/8$. O Teorema~1.1
+do manuscrito, no original: ``Every finite-order Hecke $L$-function over
+$F = \mathbb{Q}(\sqrt{-3})$ has no zero in $\Re s > 7/8$. The same holds for every Dirichlet
+$L$-function, including $\zeta(s)$. A pole at $s = 1$ for a principal character is allowed.''
+[LIDO --- excerto de 003a: \S1--\S2, referências e janelas de palavras-chave, linhas 102--104;
+não o texto completo; símbolos transliterados para LaTeX]. O mesmo manuscrito declara que o
+teorema não estabelece a hipótese de Riemann (``The Riemann hypothesis remains open [5].'',
+linha 110 do excerto). Estado de verificação declarado em 2026-10-09: as formalizações em Lean
+dos dois enunciados-alvo constam entre os resultados principais da versão; o catálogo registra
+o estado de revisão como ``unchecked'' e não declara contagem de \texttt{sorry} para elas; o Lean
+não foi compilado nem verificado por este projeto; nenhuma revisão externa é declarada. Neste
+artigo, o Teorema~\ref{thm:colapso} é enunciado sem hipótese, para todo
+$\mathrm{Re}(\rho_0) > 1/2$. Segundo essa fonte externa, a sub-faixa $\mathrm{Re}(\rho_0) > 7/8$
+já está excluída por um resultado independente do argumento deste artigo; para
+$1/2 < \mathrm{Re}(\rho_0) \le 7/8$ nada muda. Esta nota não confirma, não retrata e não enfraquece
+o enunciado nem a prova abaixo, não avalia o manuscrito citado, e tudo nela é condicional à
+correção dele.
+\par
+% --- fim da nota datada T-234 ---
 \begin{proof}
 Assuma $\sigma_0 > 1/2$. Como o crescimento de $X^{\sigma_0}$ ultrapassa infinitamente o limite $X^{1/2} \ln^2 X$, para um domínio $X$ suficientemente vasto, a magnitude da exigência analítica suplanta de forma avassaladora a elasticidade mecânica da malha:
 \begin{equation}

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-228
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-11
 ---
 
 # OP-892 — Aplicar a nota datada de sigma > 7/8 tambem em artigos/05_riemann_geometric_constraint/pt/main.tex

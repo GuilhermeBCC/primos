@@ -10,7 +10,7 @@ tarefa_id: T-236
 papel: agente-cientifico
 tarefa_sha256: 8a173dfd8e01de932cbd2d7de20c0c30a141685872205f1263c95b0aafc904ff
 tarefa_contrato_sha256: 5be158db246ca9430fcaaf8dedf2b80acaf20ed3c8dae257cdea0353ff74c03e
-outbox: [resultado.md]
+outbox: [resultado.md, como-regenerar.md]
 outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
 ---
 
@@ -21,6 +21,53 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 Ordem direta do dono (Guilherme) em 2026-10-11: 'pode seguir com as OPs abertas'. Origem: OP-887 (ler inteira). Contexto: T-226 leu Ziller 2019 e Ziller-Morack 2017; ams.org devolveu HTTP 403. Tentar rotas legitimas (arXiv, pagina dos autores, repositorios institucionais, Math. Comp. aberto apos embargo). NAO contornar paywall nem usar sites piratas. Fonte que nao abrir vira vao registrado, nunca troca de corpo por resumo (2.11). Fontes externas em research/tarefas/T-NNN/fontes-externas/ com cabecalho e .log.md (precedente T-226); nada na raiz.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+
+### 1. NATUREZA, ESCOPO E SAIDAS (montagem por `cientifico-T236-s1`, 2026-10-11, etapa 0)
+
+Tarefa de literatura (OP-887), nao experimento: ler o corpo congelado de tres artigos da Math. Comp. e registrar,
+por fonte, (a) se publica h(25) e com que valor, (b) o ano, (c) a precedencia frente a Ziller 2019 (arXiv:1903.11973v2,
+extrato de T-226). O mesmo ator monta e executa; nao julga a entrega. Edicao autorizada: somente
+`research/tarefas/T-236/outbox/`. Obrigatorias: `resultado.md` e `como-regenerar.md`. Opcionais: `codigo/*.js`
+(verificador de trechos), `tabelas/*.txt|csv`, `propostas.md` (via `node research/ferramentas/propor.js`).
+
+### 2. CRITERIO DE MORTE (pre-registrado no front matter de tarefa.md)
+
+A tarefa falha se nenhuma das tres fontes puder ser lida no corpo por rota legitima. Estado de execucao:
+`passou` se as tres (ou alguma, declarando as demais como vao) foram lidas no corpo; `falhou` se nenhuma.
+Isto mede a OBTENCAO; o valor de h(25) nao entra no criterio.
+Medido na montagem: as tres foram lidas no corpo (tabela de tentativas, linhas 12, 14 e 16).
+
+### 3. AS FONTES E A PROFUNDIDADE DE LEITURA
+
+Fontes em `research/tarefas/T-236/fontes-externas/` (pasta da tarefa; nada na raiz). Licenca: a Math. Comp. nao concede
+redistribuicao aqui; cada extrato congela BLOCOS verbatim do `pdftotext -layout` (numero de linha a esquerda) e uma
+VARREDURA de presenca sobre o texto integral feita na montagem (motor RegExp do Node, denominador = linhas do integral,
+controle positivo). Script `fontes-externas/extrato236.js`. PDFs e textos integrais ficam fora, com sha256 no front matter.
+Escrita (AGENTS.md 2.11): todo trecho citado leva `[LIDO — <extrato>, linha n]`; AUSENCIA ("a fonte X nao publica h(25)")
+so pela secao 5 do extrato, como afirmacao sobre a varredura das N linhas do integral.
+
+- Hagedorn, Math. Comp. 78 (2009) 1073-1087 (publicado em 2008-11-20): `HAG-2009-mcom-78-266-extrato.md`. Copia
+  da pagina do autor via Internet Archive; ams.org direto 403. A Tabela 1 traz a linha de n = 25.
+- Hajdu-Saradha, Math. Comp. 81 (2012) 2461-2471: `HSA-2012-mcom-81-280-extrato.md` (versao PUBLICADA, nao o
+  preprint de T-226). Costello-Watts, Math. Comp. 84 (2015) 1389-1399: `COW-2015-mcom-84-293-extrato.md` (versao
+  PUBLICADA, nao o arXiv de T-226). Ambas via Internet Archive do PDF do ams.org.
+- Ziller 2019 e Ziller-Morack 2017: extratos de T-226 (`ZIL-1903-11973v2-extrato.md`, `ZIM-1611-03310v2-extrato.md`),
+  congelados aqui por sha256, para a comparacao de precedencia. Leitura de T-226, nao refeita.
+- `tentativas.md`: tabela de tentativas (URL, status HTTP, data, rota), incluindo as que falharam.
+
+### 4. O QUE O EXECUTOR DEVE ENTREGAR
+
+Tabela por fonte: lida no corpo? (com [LIDO — ...]); publica h(25)? (valor e linha); ano; relacao de precedencia com
+Ziller 2019 (a data do arXiv:1903.11973v2 esta no extrato de T-226; o ano de cada Math. Comp. esta no cabecalho dos
+extratos). Conferir cada trecho citado verbatim contra o extrato por script na outbox (sem `grep -i -F`), com controle
+negativo (trecho inventado que o verificador tem de reprovar). Tentar refutar fora do instrumento: confira que o 258 da
+Tabela 1 de Hagedorn esta na linha de n = 25 lendo o bloco de linhas, e nao so pela regex; e que a linha h(n+1) da
+Tabela 3/4 (n = 24) concorda. Rigor pretendido: R1. Fechar com a pergunta de transferencia (papel secao 8).
+
+### 5. PROIBICOES
+
+Sem rede. Nao promover nem retratar claim; qualquer anotacao so como proposta em `outbox/propostas.md`. Nao escrever em
+`fontes-legadas/`, nem em `fontes-externas/`, nem em T-226. Nao usar `grep -i -F`. Autoria de toda hipotese: Guilherme Farias Lima.
 
 ## Arquivos
 
@@ -64,11 +111,27 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| HAG-2009-mcom-78-266-extrato | research/tarefas/T-236/fontes-externas/HAG-2009-mcom-78-266-extrato.md | ef0d8aff1f5091637e181bda08aa6e1e39c4623ad6589d5023d3a87292af6cf9 | Hagedorn 2009 (Math. Comp. 78): Tabela 1 h(n), n <= 49; extrato verbatim + varredura do integral |  |
+| HSA-2012-mcom-81-280-extrato | research/tarefas/T-236/fontes-externas/HSA-2012-mcom-81-280-extrato.md | 7892f5a7efb31ba9f1d2880debb9f363a6db3854f70f3e2f2f0debfa1e94fcf2 | Hajdu-Saradha publicado (Math. Comp. 81): Teorema 1.2 e uso de Hagedorn; extrato + varredura |  |
+| COW-2015-mcom-84-293-extrato | research/tarefas/T-236/fontes-externas/COW-2015-mcom-84-293-extrato.md | 45db13bd1c943e837f457da8ab5c0ef3e7bec388b4945de1f46ec566c56273f9 | Costello-Watts publicado (Math. Comp. 84): uso dos valores de Hagedorn; extrato + varredura |  |
+| T-236.fontes-externas.tentativas | research/tarefas/T-236/fontes-externas/tentativas.md | 592ab402d4a13a0e0c04a617ed7ff7f4b3a34dc6af468b59820ec949d3c849a2 | tabela de tentativas de obtencao (URL, status HTTP, data, rota) |  |
+| T-236.fontes-externas.extrato236 | research/tarefas/T-236/fontes-externas/extrato236.js | ee72ceaebc3418aeb9c1e420e4b3d7f548d44db1dd960d35f34f1de9d4c795b9 | gerador dos tres extratos (regra mecanica de blocos e varredura) |  |
+| T-236.montagem.portao-precedencia | research/tarefas/T-236/montagem/portao-precedencia.md | 0d300b8b737f50624ddf83445f20c83e1640919f7fb80ff10f8fdb28c691537e | saida integral do portao de precedencia da montagem |  |
+| ZIL-1903-11973v2-extrato | research/tarefas/T-226/fontes-externas/ZIL-1903-11973v2-extrato.md | 5898a5a9cbcb0451caaeabdcad2aad70caa7134d10ce980ff40e52defece9b9d | Ziller 2019 (arXiv:1903.11973v2), extrato congelado de T-226, para a precedencia |  |
+| ZIM-1611-03310v2-extrato | research/tarefas/T-226/fontes-externas/ZIM-1611-03310v2-extrato.md | 57042a3468468bdffbd65310858351345773d679e133c293600b03f8f01891be | Ziller-Morack 2017, extrato de T-226 (Tabela 1 h(n), n <= 54), corrobora |  |
+| T-226.resultado | research/tarefas/T-226/outbox/resultado.md | 03d3fe4468bfaa42d2748d7e880994c70310f1e1db191078d6e47ed7c1df8dd2 | resultado de T-226 (concluida): h(25) = 258 em Ziller 2019; vao de Hagedorn |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| PDFs e textos integrais (pdftotext) de Hagedorn, Hajdu-Saradha publicado, Costello-Watts publicado e do manuscrito de Costello-Watts do repositorio da UCD | licenca nao concede redistribuicao; sha256 de PDF e de texto no front matter de cada extrato (e na linha 17 de tentativas.md para o manuscrito); ficam no scratchpad da sessao, fora do repositorio |
+| ams.org e hagedorn.pages.tcnj.edu direto (PDF e paginas) | HTTP 403 a curl (desafio de bot, nao contornado); a leitura veio das copias do Internet Archive, ver tentativas.md |
+| manuscrito de Costello-Watts (UCD) | lido para cotejo (tentativas.md linha 17) mas nao incorporado: a versao publicada (cabecalho Math. Comp. 84) e a fonte lida |
+| research/tarefas/T-226/ (demais arquivos: outbox/codigo, tabelas, bundle, extratos de Hajdu-Saradha preprint e Costello-Watts arXiv) | classe em bloco: T-236 le as versoes publicadas; os preprints ja estao resumidos em T-226.resultado |
+| research/tarefas/T-225/ | origem remota do vao, ja condensada em T-226.resultado |
+| research/tarefas/T-237, T-238 e demais tarefas vivas | tarefas de outros atores em paralelo, sem relacao com h(k) |
+| research/oportunidades/OP-887-*.md | o texto de OP-887 esta transcrito em tarefa.md (Objetivo e Instrucoes) |
 
 ## Referencias nao resolvidas
 

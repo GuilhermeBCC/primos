@@ -5,7 +5,7 @@ estado_documental: rascunho
 autoria: Guilherme Farias Lima
 tarefa_id: T-235
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # RES-T-235 — sucessor corrigido de `cornacchia` (m2_ec_fast.cpp)
@@ -77,10 +77,14 @@ O gerador e a `main` (`codigo/main-medicao.inc`) estao na outbox; o `.cpp` gerad
 |---|---|---|---|
 | ORIG (antes) | 33553 (85,53%) | 0 | 0 normalizado; 5677 como par ordenado (so ordem de s,t) |
 | A (2 consertos literais de OP-893) | 13082 (33,35%) | 0 | 0 normalizado; 13017 ordenado |
-| **S (sucessor entregue)** | **0 (0%)** | 0 | **0, mesmo como par ordenado (s,t)** |
+| **S (sucessor entregue)** | **0 (0%)** | 0 | **0, mesmo como par ordenado (s,t) contra a ordem de `eisenstein_bf` (s <= t); o `cornacchia` original difere dessa ordem em 5677 de 39231 pares** |
 
 Normalizacao: `eisenstein_bf` devolve `s` minimo com `t >= s`; "normalizado" compara `(min,max)`; S
-ja sai com `s <= t`, entao a comparacao de S e a do par ordenado, a mais estrita.
+ja sai com `s <= t`, entao a comparacao de S e a do par ordenado, a mais estrita. A ordem de referencia
+da tabela e a de `eisenstein_bf` (s <= t); a saida do ORIG nao a respeita em 5677 pares (`div_par_ordenado`).
+Unicidade pressuposta: o oraculo e `rep_ok` tratam `(s,t)` com `0 <= s <= t` e `s^2+st+t^2 = p` como a
+representacao unica de p; isso e premissa (fato classico sobre primos p = 1 mod 3, nao reprovado aqui),
+e a medicao nao a testa: `rep_ok` confere a identidade, nao a unicidade.
 
 Refutacao fora da faixa (`tabelas/medicao-1e7.txt`, 332194 primos ate 10^7): S `false = 0`, divergencia 0,
 representacao invalida 0; ORIG `false = 285128`, A `false = 110814`.
@@ -104,8 +108,11 @@ Copiar `outbox/codigo/cornacchia-sucessor.cpp` para `research/evidencias/cornacc
 corpo (cabecalho `research-meta` e comentario "Sucessor de ..." ja estao no arquivo; ajustar `id` se o
 validador exigir), com `.log.md` e sidecar conforme `AGENTS.md` 2.6/2.8. `gera-medicao.js` e
 `main-medicao.inc` acompanham como evidencia regeneravel. Em `m2_ec_fast.cpp` (legado, intocado) a
-troca seria `cornacchia(p,s,t)` por `cornacchia_v2(p,s,t)` em `compute_ap_fast`; isso e uma nota de uso,
-nao uma edicao desta tarefa.
+troca `cornacchia(p,s,t)` por `cornacchia_v2(p,s,t)` em `compute_ap_fast` **NAO e drop-in**: a guarda
+`c[i]==-c[0]` do chamador depende da ordem (s,t), que o sucessor muda (s <= t) em relacao ao original; o
+parecer RC-T-235 mediu 33 regressoes de a_p em 1609 primos (ex. p=3547) [relato: RC-T-235, nao reproduzido
+nesta tarefa]. A troca exige revisar essa guarda; o defeito de `compute_ap_fast` esta em OP-899. Esta tarefa
+nao edita o chamador.
 
 ## 7. Transferencia
 

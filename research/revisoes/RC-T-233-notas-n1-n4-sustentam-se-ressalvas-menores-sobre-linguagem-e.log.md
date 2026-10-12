@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-11T22:55:38-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-233 criado para T-233 por critico-T233-s1 | 3a89133b2863 |
+| 2 | 2026-10-11 | revisor-critico | parecer critico-T233-s1 | correcao | corpo do parecer preenchido: validadores reexecutados, estrutura de N4 reconferida, 4 achados menores | 35dacd47875d |

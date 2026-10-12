@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-243
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se o caso plantado com cifrao ainda truncar, se uma fonte sem cabecalho plantada ainda entrar no bundle, ou se algum teste existente passar a falhar (fonte: saida dos testes da outbox)
 criado_em: 2026-10-12T19:33:30.515Z
-atualizado_em: 2026-10-12T19:33:30.515Z
+atualizado_em: 2026-10-12T23:47:52.202Z
 ---
 
 # T-243 — OP-901, OP-908: montar-contexto.js trunca instrucoes no cifrao e aceita fonte sem cabecalho pela porta nascido-no-repositorio

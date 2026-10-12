@@ -1,0 +1,94 @@
+## A. Ground truth
+pi(10^6) = 78498 (esperado 78498); pi(10^7) = 664579 (esperado 664579)
+primos <= 97: 25 (p_25 = 97); soma = 1060 (o artigo da Frente G diz 1060 booleanas, l.271)
+
+## B. Trechos citados, conferidos verbatim por linha
+ok  Q-D48      draft_artigo_fase1.tex             esperado l.48; achado em l.48
+ok  Q-D68      draft_artigo_fase1.tex             esperado l.68; achado em l.68
+ok  Q-D71      draft_artigo_fase1.tex             esperado l.71; achado em l.71
+ok  Q-D98      draft_artigo_fase1.tex             esperado l.98; achado em l.98
+ok  Q-D211     draft_artigo_fase1.tex             esperado l.211; achado em l.211
+ok  Q-B594     Bacias Compostas Induzidas por CRT esperado l.594; achado em l.594
+ok  Q-B596     Bacias Compostas Induzidas por CRT esperado l.596; achado em l.596
+ok  Q-B602     Bacias Compostas Induzidas por CRT esperado l.602; achado em l.602
+ok  Q-B603     Bacias Compostas Induzidas por CRT esperado l.603; achado em l.603
+ok  Q-B604     Bacias Compostas Induzidas por CRT esperado l.604; achado em l.604
+ok  Q-B605     Bacias Compostas Induzidas por CRT esperado l.605; achado em l.605
+ok  Q-B609     Bacias Compostas Induzidas por CRT esperado l.609; achado em l.609
+ok  Q-G17      RESUMO.md                          esperado l.17; achado em l.17
+ok  Q-C24      RESUMO.md                          esperado l.24; achado em l.24
+ok  Q-C4       RESUMO.md                          esperado l.3; achado em l.3
+ok  Q-T271     bacias_compostas_crt.tex           esperado l.271; achado em l.271
+ok  Q-T271b    bacias_compostas_crt.tex           esperado l.271; achado em l.271
+ok  Q-T271c    bacias_compostas_crt.tex           esperado l.271; achado em l.271
+ok  Q-T281     bacias_compostas_crt.tex           esperado l.279; achado em l.279
+ok  Q-T284     bacias_compostas_crt.tex           esperado l.284; achado em l.284
+ok  Q-T285     bacias_compostas_crt.tex           esperado l.285; achado em l.285
+ok  Q-T290     bacias_compostas_crt.tex           esperado l.290; achado em l.290
+ok  Q-T317     bacias_compostas_crt.tex           esperado l.317; achado em l.317
+ok  Q-T319     bacias_compostas_crt.tex           esperado l.319; achado em l.319
+ok  Q-T376     bacias_compostas_crt.tex           esperado l.376; achado em l.376
+ok  Q-T383     bacias_compostas_crt.tex           esperado l.383; achado em l.383
+ok  Q-T385     bacias_compostas_crt.tex           esperado l.385; achado em l.385
+ok  Q-T386     bacias_compostas_crt.tex           esperado l.386; achado em l.386
+ok  Q-O904a    OP-904-draft-da-frente-c-diz-timeo esperado l.18; achado em l.18
+ok  Q-O905a    OP-905-hagedorn-2009-lido-no-corpo esperado l.17; achado em l.17
+ok  Q-H86      HAG-2009-mcom-78-266-extrato.md    esperado l.(qualquer); achado em l.86
+ok  Q-H94      HAG-2009-mcom-78-266-extrato.md    esperado l.(qualquer); achado em l.94
+ok  Q-R236-1   resultado.md                       esperado l.(qualquer); achado em l.38
+ok  Q-R236-2   resultado.md                       esperado l.(qualquer); achado em l.38
+ok  Q-R236-3   resultado.md                       esperado l.(qualquer); achado em l.136
+ok  Q-R226-88  resultado.md                       esperado l.88; achado em l.88
+ok  Q-R226-195 resultado.md                       esperado l.195; achado em l.195
+quantidade de trechos: 37
+
+## C. Impressao digital das formulacoes (texto integral congelado no extrato)
+linhas lidas do extrato: ORQ 138 (esperado 138), SBM 103 (esperado 103), LOG 12 (esperado 12)
+| propriedade | orquestrador (Frente C) | solver_bs_multi (Frente G/primos_gaps) |
+|---|---|---|
+| P1 variavel booleana one-hot por (primo, resto) | nao | sim, l.23,24 |
+| P2 fixa phi_2 = 0 (x[2][0] == 1) | nao | sim, l.27 |
+| P3 num_search_workers = 8 | nao | sim, l.37 |
+| P4 variavel inteira phi_p com OnlyEnforceIf | sim, l.33,43 | nao |
+| P5 grava NumBranches (ramos de busca) | sim, l.62 | nao |
+| P6 grava status, tempo e ramos em CSV | sim, l.108 | nao |
+| P7 limite de tempo literal 1200 | sim, l.97 | nao |
+| P8 limite de tempo literal 14400 ou 4 h | nao | nao |
+| P9 alvo B = 97 na lista de execucao | sim, l.133 | nao |
+| P10 alvos B = 101..109 | nao | sim, l.89,90,91,92 |
+
+texto da Frente C (draft l.48: status + tempo + ramos): orquestrador satisfaz 2 de 2; solver_bs_multi satisfaz 0 de 2
+texto da Frente G (tex l.271: one-hot, phi_2 = 0, 8 threads): orquestrador satisfaz 0 de 3; solver_bs_multi satisfaz 3 de 3
+Limite: o draft nao diz 'um ramo por no'; P5/P6 medem so que o script grava ramos. A impressao liga formulacao a texto, nao liga execucao a script.
+
+1200 s contra os tempos da tabela do lab (Q-B602..Q-B604): 9 s <= 1200 s; 670 s <= 1200 s; 713 s <= 1200 s. Os tempos sao de uma execucao (a de 4 h) e nao dizem em quanto tempo o orquestrador resolveria K=257: o modelo dele e outro (P4).
+
+## D. Onde cada limite de tempo aparece em cada texto (por linha; RegExp do Node, sem flag i)
+| texto | linhas | 1200 | 4 h | 14400 |
+|---|--:|---|---|---|
+| draft_artigo_fase1.tex | 247 | 71,211 | 211 | - |
+| bacias_compostas_crt.tex | 421 | - | 284,285,290,319 | - |
+| Bacias Compostas Induzidas por CRT.md | 799 | - | 605,609 | - |
+| RESUMO.md | 76 | - | 17 | - |
+| RESUMO.md | 61 | - | 24 | - |
+denominador: 5 arquivos, 1604 linhas. Controle positivo: '4 h' reencontra l.605 em Bacias e l.17 em RESUMO de primos_gaps; '1200' reencontra l.71 no draft.
+Frente C diz 1200 s no draft (l.71) e 4 h no seu proprio RESUMO (l.24): os dois textos da MESMA frente divergem entre si.
+
+## E. Ausencia de registro de execucao (lida do extrato; o git esta fora do bundle)
+ok  denominador: denominador: 13512 caminhos na arvore (`git ls-tree -r --name-only`); 13016 arquivos de texto
+ok  controle S2 (1200): controle positivo S2 (reencontrou `timeout_sec=1200` na l.97 do orquestrador): SIM
+ok  controle S2 (300): controle positivo S2 (reencontrou `timeout_sec=300` na l.98 de `solver_bs_multi.py`): SIM
+ok  S3 = 0 linhas: S3 horas/14400 em codigo (.py/.sh/.cpp/.js) sob legacy/brain/codigo - comando: `git grep -n -I -E "14400|\b4 ?h\b|4~hours|4 horas|quatro horas|hours" 4dcad5c430476578a5aa6779f8776a7ff8592e62
+ok  S5 = 1 linha: S5 curva_transicao ou curva de transicao citada em texto - comando: `git grep -n -I -E "curva_transicao|dados/curva" 4dcad5c430476578a5aa6779f8776a7ff8592e62 -- legacy fontes-legadas artigos
+ok  S1 = 0 caminhos: caminhos devolvidos: 0
+ok  controle S1: controle positivo do instrumento: 1441 caminhos da arvore inteira casam o primeiro padrao (ex.: artigos/10_rh_primorial_obstructions/experiments/exp03_spectral_resultado.md) e 38 casam o seg
+S5 devolve: legacy/brain/codigo/pesquisas/complexidade_np_bacias_crt/codigo/orquestrador_transicao_fase.py:88:    csv_file = os.path.join("dados", f"curva_transicao_B{B}.csv") (e a linha 88 do orquestrador, que CRIA o CSV na execucao: nao e um CSV).
+LOG_PESQUISA (12 linhas): menciona 'B=97' nas linhas 5; menciona 'start_K do orquestrador' na(s) 8; nenhuma linha tem 'K=258', 'TIMEOUT', '1200' ou '4 h': 0 linhas.
+
+## F. Hagedorn: cruzamentos
+Tabela 1 de Hagedorn: linha do extrato com '25 258' = l.86 do arquivo de extrato (a numeracao propria do texto integral aparece antes do '|' na mesma linha: 77|         5 14    15 100   25 258           35 432)
+OP-905 e RES-T-236 citam 'linha 86' de Hagedorn: e a linha 86 do ARQUIVO DE EXTRATO (T-236/fontes-externas/HAG-...extrato.md, achada acima), cuja numeracao propria do texto integral (pdftotext) e ' 77'. Duas convencoes de linha no mesmo trecho; esta nota cita as duas.
+artigo da Frente G (tex): linhas com 'Hagedorn' = 5 (esperado 5: l.317, 358, 376, 383, 384); o proprio artigo ja citava Hagedorn2009 para h(25) = 258.
+Nenhuma das cinco linhas e do draft da Frente C: confere (0 linhas com 'Hagedorn' no draft)
+
+falhas: 0

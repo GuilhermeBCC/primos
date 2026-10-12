@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{observation}{Observation}
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Algebraic Degeneracy at the Jacobsthal Boundary:\\Solution Counting and Symmetry in Extremal Modular Coverings}}
+\author{Guilherme Farias Lima \\ Independent Researcher}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Given the first $n$ primes, a \textit{modular covering} of length $K$ is an assignment of phases $\phi_{p_i} \in \{0, \dots, p_i-1\}$ such that every integer in $[0, K-1]$ is congruent to some $\phi_{p_i}$ modulo $p_i$. The maximum achievable $K$ is governed by Jacobsthal's function $j(P_n\#)$. We perform exact enumeration of the solution set $\mathcal{S}(K)$ for all primorials up to $P_{10}\# = 29\#$ (phase space $> 6.4 \times 10^9$). Our main finding is that at the critical boundary $K_{crit} = j(P_n\#) - 1$, the number of valid coverings collapses to a small residual degeneracy --- exactly $\mathcal{N} = 2$ for four of five tested cases ($n = 6, 7, 8, 10$). The two extremal solutions differ only in the phases of the two largest primes, related by a CRT-consistent translation with shifts $(\Delta_{n-1}, \Delta_n) = (p_{n-1}-2, 2)$. For $n = 9$, the degeneracy increases to $\mathcal{N} = 12$, decomposing as $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_2$. We conjecture that this $\mathbb{Z}_2$ symmetry is the fundamental algebraic invariant of the Jacobsthal boundary, and that hierarchical prime locking --- small primes lose all freedom while large primes retain residual degrees of freedom --- is universal. Supporting context includes: validation of $K_{crit}$ against OEIS A048670 for all primorials up to $97\#$, confirmation of the quadratic scaling $K_{crit} = O(n^2)$ consistent with Iwaniec's theorem, and analysis of solver effort near the transition.
+\end{abstract}
+
+\section{Introduction}
+The computational difficulty of constraint satisfaction problems (CSPs) varies dramatically across instances. The phenomenon of \textit{critical hardness} --- the sharp increase in solver effort near the satisfiability threshold --- has been extensively documented in random ensembles, most notably Random 3-SAT at the critical clause-to-variable ratio $\alpha_c \approx 4.267$ \cite{MSL92,MZKST99,CKT91}.
+
+A natural but under-explored question is whether \textit{deterministic} systems --- those governed by rigid mathematical laws rather than stochastic constraint generation --- exhibit analogous phase transitions. In this paper, we study the Modular Covering Problem over primorial moduli, where the arithmetic of prime numbers provides a fully deterministic constraint structure via the Chinese Remainder Theorem (CRT). The satisfiability boundary of this problem coincides with Jacobsthal's function $j(P_n\#)$, a classical object of analytic number theory \cite{Erdos50,Iwaniec78}.
+
+Our central contribution is not the phase transition itself (which follows from the definition of Jacobsthal's function) but rather the \textbf{algebraic structure of the solution set at the critical boundary}. Through exact enumeration of the full phase space $\prod_{p \le B} p$ (reaching $6.5 \times 10^9$ for $B = 29$), we discover that the extremal coverings exhibit a clean symmetry structure dominated by a $\mathbb{Z}_2$ factor, with a hierarchical locking phenomenon where small primes are rigidly constrained while large primes retain residual freedom. These findings connect the combinatorics of extremal covering systems with the algebraic geometry of the Jacobsthal boundary.
+
+\section{The Modular Covering Problem}
+Given the set of the first $n$ primes $\mathcal{P}_n = \{p_1, p_2, \dots, p_n\}$ and a target interval size $K$, the \textbf{Modular Covering Problem} asks:
+
+\begin{quote}
+Does there exist a set of phases $\phi_{p_i} \in \{0, \dots, p_i - 1\}$ such that every integer $t \in [0, K-1]$ satisfies $t \equiv \phi_{p_i} \pmod{p_i}$ for at least one $i$?
+\end{quote}
+
+Each prime $p_i$ contributes a periodic ``shadow'' of period $p_i$ covering positions congruent to $\phi_{p_i}$. The question is whether these shadows can be arranged to cover an entire interval of length $K$.
+
+The satisfiability boundary is governed by \textbf{Jacobsthal's function} $j(m)$, defined as the smallest integer $j$ such that every sequence of $j$ consecutive integers contains at least one coprime to $m$. Equivalently, $j(m) - 1$ is the length of the longest run of consecutive integers all sharing a common factor with $m$. For the primorial $P_n\# = \prod_{i=1}^{n} p_i$, a covering of length $K$ exists if and only if $K < j(P_n\#)$, giving:
+\[
+K_{crit}(n) = j(P_n\#) - 1.
+\]
+
+\section{Experimental Setup and Validation}
+We utilized Google's CP-SAT solver (from OR-Tools) to evaluate the satisfiability of the Modular Covering Problem. For each prime bound $B$ ($n = \pi(B)$), we monotonically increased $K$, recording the solver status (SAT, UNSAT, or TIMEOUT), wall-clock time, and number of search branches explored. We emphasize that the branch counts reported throughout this paper are properties of the \textit{solver's search heuristic}, not measures of the problem's intrinsic computational complexity; different solvers or variable orderings would produce different counts.
+
+\subsection{Validation Against OEIS A048670}
+All empirically determined values of $K_{crit}$ were cross-validated against the OEIS sequence A048670 \cite{OEIS_A048670}, which tabulates $j(P_n\#)$. The agreement is exact for all 10 tested instances (Table~\ref{tab:validation}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $B$ & $K_{crit}$ (solver) & $j(P_n\#)$ (OEIS) & Status at $K_{crit}+1$ & Match \\
+\midrule
+6  & 13 & 21  & 22  & UNSAT   & \checkmark \\
+7  & 17 & 25  & 26  & UNSAT   & \checkmark \\
+8  & 19 & 33  & 34  & UNSAT   & \checkmark \\
+9  & 23 & 39  & 40  & UNSAT   & \checkmark \\
+10 & 29 & 45  & 46  & UNSAT   & \checkmark \\
+11 & 31 & 57  & 58  & UNSAT   & \checkmark \\
+14 & 43 & 89  & 90  & UNSAT   & \checkmark \\
+15 & 47 & 99  & 100 & UNSAT   & \checkmark \\
+20 & 71 & 173 & 174 & UNSAT   & \checkmark \\
+25 & 97 & 257 & 258 & TIMEOUT$^*$ & \checkmark \\
+\bottomrule
+\end{tabular}
+\caption{Cross-validation of $K_{crit}$ against Jacobsthal's function (OEIS A048670). $^*$For $B=97$, the solver timed out at 1200s for $K=258$ rather than proving UNSAT; the value $j(97\#) = 258$ is cited from the OEIS and not independently confirmed by our solver.}
+\label{tab:validation}
+\end{table}
+
+\subsection{Quadratic Scaling}
+The ratio $K_{crit}/n^2$ is bounded and decreasing from 0.583 to 0.411 over the range $n = 6$ to $n = 25$ (Figure~\ref{fig:quadratic}), confirming the quadratic upper bound $K_{crit}(n) = O(n^2)$ consistent with Iwaniec's theorem \cite{Iwaniec78}. The ratio has not stabilized to a constant; it continues to decay slowly, consistent with a refined asymptotic $j(P_n\#) \sim c \cdot n^2 / g(n)$ where $g(n)$ grows slowly (conjecturally logarithmically). Determining the precise form of $g(n)$ remains an open problem.
+% --- dated note T-232 / OP-883 (2026-10-11); addition only, nothing above was changed ---
+% (b) "decreasing": the ratio K_crit/n^2 of Table tab:validation (lines 59-68 of this file) is not
+%     monotone. It rises from n=7 (0.5102) to n=8 (0.5156) and from n=10 (0.4500) to n=11 (0.4711)
+%     [research/tarefas/T-232/outbox/codigo/verifica-t232.js, section C]. The endpoints quoted in the
+%     sentence above are right (0.5833 at n=6, 0.4112 at n=25). The same ten (B, K_crit, j) triples
+%     coincide with the published series (h(k)-1 for k=6..54, T-226): there the ratio rises in 13 of
+%     48 steps; maximum 0.5833 (k=6), minimum 0.2939 (k=54). So "decreasing" holds as a trend, not stepwise.
+% (a) "consistent with Iwaniec's theorem" (also in the abstract, line 23, and in line 178): the sources
+%     read by this project attribute to Iwaniec a bound with a logarithmic factor, not a plain O(n^2);
+%     see the note after the Related Work paragraph. A finite table (n <= 25) cannot confirm an
+%     asymptotic bound either way; "confirming" is the author's reading, not a measurement.
+% --- end of dated note ---
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{codigo/figures/fig3_quadratic_scaling.png}
+\caption{The ratio $K_{crit}/n^2$ as a function of $n = \pi(B)$, confirming $O(n^2)$ scaling with a slowly decaying coefficient.}
+\label{fig:quadratic}
+\end{figure}
+
+\subsection{Solver Effort Near the Boundary}
+Near $K_{crit}$, the CP-SAT solver exhibits a dramatic increase in search branches. For $B=47$ ($n=15$), the number of branches grows from $\sim$4,000 at $K=85$ to $\sim$112,000 at $K=99$ ($K_{crit}$), and the UNSAT proof at $K=100$ requires $\sim$1,350,000 branches (Figure~\ref{fig:branches}). This solver effort explosion is qualitatively analogous to the critical slowdown observed in Random K-SAT \cite{MZKST99}, though we caution that the comparison is structural rather than formal: the parameters $n$ and $K$ in our system do not correspond directly to the variables and clauses of K-SAT.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{codigo/figures/fig1_branches_explosion.png}
+\caption{Solver search branches (log scale) as a function of $K$ for $B=43$ and $B=47$. The UNSAT proof (cross markers) requires substantially more branches than the hardest SAT instance. Note: branch counts are solver-dependent and reflect heuristic effort, not intrinsic problem complexity.}
+\label{fig:branches}
+\end{figure}
+
+\section{Main Result: Algebraic Degeneracy of the Jacobsthal Boundary}
+We now present our central contribution. Rather than studying the solver's behavior, we ask a structural question: \textbf{how many valid coverings exist at the critical boundary?}
+
+\subsection{Exact Enumeration Method}
+For each primorial $P_n\#$, the phase space has size $\prod_{i=1}^n p_i$. We enumerate all phase configurations achieving complete coverage of $[0, K-1]$ via recursive bitmask search with pruning. Positions $[0, K-1]$ are encoded as a $K$-bit integer; for each prime $p$ and phase $\phi \in \{0, \dots, p-1\}$, we precompute the coverage bitmask. The search recurses over primes (largest first) with early termination when the union of remaining masks cannot cover the missing bits. For $B = 29$ ($\prod p_i \approx 6.47 \times 10^9$), the enumeration completes in $\sim$60 seconds using C with \texttt{-O3} optimization.
+
+\subsection{Solution Count Collapse}
+Table~\ref{tab:degeneracy} and Figure~\ref{fig:collapse} present the exact solution counts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{codigo/figures/fig2_solution_collapse.png}
+\caption{Monotone collapse of the solution count $\mathcal{N}(K)$ as $K \to K_{crit}$. All curves converge to $\mathcal{N} = 2$ at the boundary (dashed line), except $B=23$ which converges to $\mathcal{N} = 12$.}
+\label{fig:collapse}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+$n$ & $B$ & $|\text{Phase Space}|$ & $\mathcal{N}(K_{crit}-2)$ & $\mathcal{N}(K_{crit}-1)$ & $\mathcal{N}(K_{crit})$ & $\mathcal{N}(K_{crit}+1)$ \\
+\midrule
+6  & 13 & 30,030          & 6     & 4   & \textbf{2}  & 0 \\
+7  & 17 & 510,510         & 26    & 4   & \textbf{2}  & 0 \\
+8  & 19 & 9,699,690       & 8     & 4   & \textbf{2}  & 0 \\
+9  & 23 & 223,092,870     & 38    & 24  & \textbf{12} & 0 \\
+10 & 29 & 6,469,693,230   & 32    & 4   & \textbf{2}  & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Exact solution counts near the Jacobsthal boundary. The number of valid coverings collapses monotonically to a small residual degeneracy at $K_{crit}$, then to zero.}
+\label{tab:degeneracy}
+\end{table}
+
+\begin{observation}
+For all five primorials tested, $\mathcal{N}(K_{crit})$ is even. This is consistent with (and partially explained by) the $\mathbb{Z}_2$ symmetry described below.
+\end{observation}
+
+\subsection{The Dominant $\mathbb{Z}_2$ Symmetry}
+For $n \in \{6, 7, 8, 10\}$, exactly $\mathcal{N}(K_{crit}) = 2$. Exhaustive extraction of the two solutions reveals a precise structure:
+
+\begin{enumerate}
+\item The two solutions share \textit{identical} phases for all primes $p \le p_{n-2}$.
+\item They differ only in the phases of the two largest primes $p_{n-1}$ and $p_n$.
+\item The transformation connecting them shifts $\phi_{p_{n-1}}$ by $p_{n-1} - 2$ and $\phi_{p_n}$ by $2$, with all other phases invariant.
+\end{enumerate}
+
+This CRT-consistent translation is an involution (applying it twice returns to the original configuration modulo each prime), generating a $\mathbb{Z}_2$ action on the solution set.
+
+\begin{conjecture}[Dominant $\mathbb{Z}_2$ Degeneracy]
+\label{conj:z2}
+For all but finitely many $n$, the extremal covering at $K_{crit}(n) = j(P_n\#) - 1$ satisfies $\mathcal{N}(K_{crit}) = 2$, with the two solutions related by the CRT-consistent translation $(\Delta_{n-1}, \Delta_n) = (p_{n-1}-2, \; 2)$.
+\end{conjecture}
+
+We verified this conjecture computationally for $n \in \{6, 7, 8, 10\}$ and identified $n = 9$ as a counterexample to the strict $\mathcal{N}=2$ claim but not to the underlying $\mathbb{Z}_2$ factor.
+
+\subsection{The Anomalous Case $n = 9$ ($B = 23$)}
+For $n = 9$, the degeneracy increases to $\mathcal{N} = 12$. Exhaustive extraction of all 12 solutions reveals a clean algebraic decomposition. The smallest primes ($p = 2, 3$) are universally fixed. The intermediate primes ($p = 5, 7, 11, 13$) admit exactly two joint configurations. The three largest primes ($p = 17, 19, 23$) admit $3 \times 2$ joint configurations within each intermediate mode. The symmetry group decomposes as:
+\begin{equation}
+\text{Sym}(K_{crit}, n{=}9) \cong \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_2,
+\end{equation}
+yielding $|G| = 12$. Crucially, the $\mathbb{Z}_2$ factor from the two largest primes persists within this richer structure. The return to $\mathcal{N} = 2$ at $n = 10$ shows that the additional factors at $n = 9$ are a localized anomaly, not a monotone trend.
+
+\subsection{Hierarchical Prime Locking}
+Across all five cases, a universal hierarchy emerges:
+
+\begin{observation}[Hierarchical Locking]
+At the Jacobsthal boundary, the small primes are rigidly locked with zero residual freedom, while the largest primes retain the only combinatorial degrees of freedom.
+\end{observation}
+
+The ``locking frontier'' advances with $n$: as more primes are included, the smallest primes are the first to lose all phase freedom, and the degrees of freedom concentrate in the tail of the prime sequence.
+
+\section{Covering Density at the Boundary}
+For a valid covering with phases $\{\phi_p\}$, define the \textit{coverage vector} $C(t) = \sum_{p} \mathbf{1}_{t \equiv \phi_p \pmod{p}}$ for $t \in [0, K-1]$, and the mean redundancy $R_K = \frac{1}{K}\sum_{t} C(t)$.
+
+For any phase assignment, $R_K = \frac{1}{K} \sum_p \lfloor K/p \rfloor$, which converges to $\sum_{p \le B} 1/p$ as $K \to \infty$ independently of the phases chosen. Thus the mean covering density is \textit{asymptotically determined} by the prime harmonic sum $S_B = \sum_{p \le B} 1/p$ and carries no information about the difficulty of the covering problem.
+
+The structurally informative metric is the \textbf{fragility} $F = \#\{t : C(t) = 1\}/K$, the fraction of singly-covered (``vulnerable'') positions. However, we note that $F$ depends on \textit{which} valid covering is examined; since $\mathcal{N}(K_{crit}) \ge 2$, different solutions may have different fragility profiles. The values reported below are for the specific solution returned by the CP-SAT solver and should not be interpreted as structural invariants.
+
+For $B = 47$ ($K_{crit} = 99$), the solver-reported fragility fluctuates between 32\% and 41\% as $K$ traverses the SAT regime, while the mean redundancy tracks $S_{47} \approx 1.66$ to within $\pm 0.03$. At $K_{crit} + 1$, the solver's search tree explodes by $\sim$27$\times$ in its exhaustive proof of UNSAT.
+
+\section{Related Work}
+The study of phase transitions in combinatorial optimization originates with Cheeseman, Kanefsky, and Taylor \cite{CKT91} and was systematized for Random K-SAT by Mitchell, Selman, and Levesque \cite{MSL92}. The statistical mechanics perspective was developed by Monasson et al.\ \cite{MZKST99}. We note that our system differs structurally from Random K-SAT: the constraints are deterministic and periodic, and the control parameter $K$ (interval length) does not correspond directly to the clause-to-variable ratio of K-SAT.
+
+Jacobsthal's function and covering systems have been studied since Erd\H{o}s \cite{Erdos50}. The quadratic upper bound $j(P_n\#) = O(n^2)$ was proved by Iwaniec \cite{Iwaniec78}. Computational evaluations of $j(P_n\#)$ for small primorials are tabulated in the OEIS \cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \cite{FGKMT18}.
+% --- dated note T-232 / OP-883 (2026-10-11); addition only, nothing above was changed ---
+% Quotations below are ASCII transliterations of PDF text (exponents restored by reading); the exact lines are in the bundle.
+% "The quadratic upper bound j(P_n#) = O(n^2) was proved by Iwaniec": third-party sources, read as
+% excerpts/extracts (the body of Iwaniec 1978 and 1971 was NOT read), attribute to Iwaniec a bound with a log factor:
+%  - openai/math 021a [read: excerpt], lines 77-79 and 84-85: Iwaniec's work on the error term in the linear
+%    sieve (Acta Arith. 19, 1971, ref. [14]) gives order k^2 log^2 k for the first k primes; his shifted-sieve
+%    argument (Demonstratio Math. 11, 1978, ref. [15], the bibitem Iwaniec78 here) establishes
+%    h(k) << k^2 log^2 k for arbitrary prime sets. Line 87: its Theorem 1.1 "reaches the quadratic scale asked for by"
+%    Jacobsthal. Declared verification: a Lean formalization of the statement is described in lean-docs/021.md (line 9);
+%    catalogue review status "unchecked" [reported by RES-T-227, not re-read here].
+%  - Costello-Watts, arXiv:1208.5342v2 [read: extract], lines 21-30: Jacobsthal asked whether h(k) <= C k^2;
+%    "Iwaniec's proof [4] that h(k) <= C (k log k)^2 ... gives our closest approach" ([4] = Demonstratio 1978).
+%  - Hajdu-Saradha preprint [read: extract], lines 63-66: "Iwaniec [5] showed h(r) << r^2 log r" ([5] = Acta Arith. 19,
+%    1971, a different paper), with h(r) = j(p_1 ... p_r).
+% The three sources agree on "quadratic times a logarithmic factor" and disagree on the power of the log.
+% None of the lines read attributes a plain O(n^2) to Iwaniec. This note does not claim that no quadratic bound
+% was published before 021a (lean-docs/021.md line 9 mentions "the earlier quadratic bound" without saying whose).
+% Bibitem Iwaniec78 (title, journal, volume, pages 225-231, year 1978) matches refs [4] (Costello-Watts) and [15] (021a).
+% Adjacent, not part of OP-883: the row n=25 (K_crit=257, j=258) also appears in Ziller 2019, Table 2 (arXiv:1903.11973v2)
+% [read: extract] -- see the note for OP-886; the caption statement "not independently confirmed by our solver" stays true.
+% Also adjacent: the caption (line 71) says the solver timed out at 1200 s for K=258; the lab text (Bacias CRT, line 605) says 4 h.
+% Suggested rewording for the author to decide (NOT applied): attribute to Iwaniec a bound of order n^2 times a power of log n
+% (as reported by the sources above) and cite the unrestricted O(n^2) question as Jacobsthal's.
+% --- end of dated note ---
+
+To our knowledge, the present work is the first to perform \textit{exact enumeration} of the solution set at the Jacobsthal boundary and to characterize its algebraic symmetry structure. The dominant $\mathbb{Z}_2$ degeneracy and the hierarchical prime locking phenomenon do not appear in the existing literature on covering systems or Jacobsthal's function.
+
+\section{Conclusion}
+We have established two principal results through exact computation:
+
+\begin{enumerate}
+\item \textbf{Solution count collapse.} The number of valid coverings $\mathcal{N}(K)$ decreases monotonically as $K \to K_{crit}$, collapsing to a small residual degeneracy ($\mathcal{N} \in \{2, 12\}$) at the Jacobsthal boundary before vanishing entirely at $K_{crit} + 1$ (Table~\ref{tab:degeneracy}).
+
+\item \textbf{Algebraic symmetry structure.} The extremal solutions are related by a CRT-consistent $\mathbb{Z}_2$ translation in the phases of the two largest primes ($\Delta = (p_{n-1}-2, 2)$), with all smaller primes rigidly locked. For $n = 9$, additional factors yield $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_2$.
+\end{enumerate}
+
+These findings are supported by: validation of $K_{crit}$ against OEIS A048670 for all primorials up to $97\#$ (10/10 match), and confirmation of the quadratic scaling $K_{crit} = O(n^2)$.
+
+\textbf{Open problems.} (i) Prove or disprove Conjecture~\ref{conj:z2}. Even the weaker statement $\mathcal{N}(K_{crit}) \ge 2$ for all $n$ would be of interest. (ii) Determine whether additional anomalous cases (beyond $n=9$) exist. (iii) Extend exact enumeration to $n = 11$ ($B = 31$, phase space $\approx 2 \times 10^{11}$), which would require algorithmic improvements or parallel computation. (iv) Establish whether the hierarchical locking is universal or whether, for sufficiently large $n$, the locked primes can vary.
+
+\subsection*{Data and Code Availability}
+All scripts (Python and C) used for SAT solving, exact enumeration, and figure generation are available in the companion repository.\footnote{Repository URL to be provided upon acceptance.}
+
+\begin{thebibliography}{99}
+\bibitem{CKT91} P.~Cheeseman, B.~Kanefsky, W.M.~Taylor. Where the really hard problems are. \textit{Proc.\ IJCAI}, pp.~331--337, 1991.
+\bibitem{MSL92} D.~Mitchell, B.~Selman, H.~Levesque. Hard and easy distributions of SAT problems. \textit{Proc.\ AAAI}, pp.~459--465, 1992.
+\bibitem{MZKST99} R.~Monasson, R.~Zecchina, S.~Kirkpatrick, B.~Selman, L.~Troyansky. Determining computational complexity from characteristic `phase transitions'. \textit{Nature}, 400:133--137, 1999.
+\bibitem{Erdos50} P.~Erd\H{o}s. On integers of the form $2^k + p$ and some related problems. \textit{Summa Brasil.\ Math.}, 2:113--123, 1950.
+\bibitem{Iwaniec78} H.~Iwaniec. On the problem of Jacobsthal. \textit{Demonstratio Math.}, 11:225--231, 1978.
+\bibitem{HajduSaradha12} L.~Hajdu, N.~Saradha. On a problem of Pillai and its generalizations. \textit{Acta Arith.}, 154:293--312, 2012.
+\bibitem{FGKMT18} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard, T.~Tao. Long gaps between primes. \textit{J.\ Amer.\ Math.\ Soc.}, 31:65--105, 2018.
+\bibitem{OEIS_A048670} OEIS Foundation. Sequence A048670: Jacobsthal function at primorials. \url{https://oeis.org/A048670}.
+\bibitem{BaciasCompostasCRT} G.~Farias~Lima. Bacias Compostas Induzidas por CRT: Otimiza\c{c}\~{a}o de Coberturas Modulares e Amplifica\c{c}\~{a}o Experimental de Prime Gaps. Technical report, 2026. Available at: \url{https://github.com/[repo]}.
+\end{thebibliography}
+
+\end{document}

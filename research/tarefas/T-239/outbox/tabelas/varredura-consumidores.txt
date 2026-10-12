@@ -1,0 +1,572 @@
+# varredura-consumidores — T-239
+motor: git version 2.47.1.windows.2 ; git grep -n -F (sem -i), HEAD=50618b6c566609369d3f64972cb2caadd5380709
+denominador: 21860 arquivos rastreados (git ls-files)
+tokens: ["m2_ec_fast","m2fast","compute_ap_fast","m2_ec_logdetrend","6433402.87","resultados_m2_ec"]
+controle positivo (fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp reencontrado por 'compute_ap_fast'): true
+arquivos com hit: 1024 ; excluidos por classe: 778 ; candidatos: 246
+
+## candidatos (caminho | bytes | sha256[0:12] | classe | tokens:contagem)
+
+(63 candidatos de classe OP/RC omitidos desta lista: pareceres e registros)
+fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | 13159 | 4a367ad3ab25 | doc/codigo | m2_ec_fast:2,m2fast:1,compute_ap_fast:3
+fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp | 14068 | 56570a3d12a9 | doc/codigo | m2_ec_fast:2,compute_ap_fast:4
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md | 2567 | 3bcd27e773f6 | doc/codigo | m2_ec_fast:1
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md | 3038 | 26ed0e49ac92 | doc/codigo | m2_ec_fast:4
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md | 2943 | d0eaecbc0d3e | doc/codigo | m2_ec_logdetrend:1,6433402.87:1
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md | 2918 | a05e0051a470 | doc/codigo | m2_ec_logdetrend:1
+fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/PROPOSTA.md | 12346 | 2931559a0023 | doc/codigo | m2_ec_logdetrend:2
+fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md | 3366 | 62a1e2b20345 | doc/codigo | m2_ec_logdetrend:1
+research/evidencias/cornacchia-v2-medicao/gera-medicao.js | 2367 | 5358c820b138 | doc/codigo | m2_ec_fast:2
+research/evidencias/cornacchia-v2-medicao/main-medicao.inc | 3082 | fec4b9f34cb6 | doc/codigo | m2_ec_fast:1
+research/evidencias/cornacchia-v2.cpp | 4414 | 82eb6a18f819 | doc/codigo | m2_ec_fast:2,compute_ap_fast:1
+research/evidencias/cornacchia-v2.cpp.meta.md | 1438 | 112566dff946 | doc/codigo | m2_ec_fast:1,compute_ap_fast:1
+research/ferramentas/propor.js | 28163 | e3ef753fd1af | ferramenta/norma | m2_ec_logdetrend:1
+research/ferramentas/zeladoria.js | 25949 | b5eedd073eff | ferramenta/norma | m2_ec_fast:1
+research/governanca/papeis/zelador.md | 10329 | c000dc683daf | ferramenta/norma | m2_ec_fast:1
+research/linhagens/ces/CES-verify-r09-wall-resultado.md | 4786 | 6906c9605632 | doc/codigo | m2_ec_logdetrend:1
+research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md | 14004 | 13cf950a2b7c | doc/codigo | m2_ec_logdetrend:3
+research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md | 4036 | 18e98e849f49 | doc/codigo | m2_ec_fast:2,resultados_m2_ec:1
+research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md | 4533 | 6e0373a04529 | doc/codigo | m2_ec_fast:5,resultados_m2_ec:1
+research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md | 4467 | 8ccba5f96230 | doc/codigo | m2_ec_logdetrend:3,6433402.87:1,resultados_m2_ec:1
+research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-v2-2026-05-17.md | 4390 | 2fc7f70ec5c7 | doc/codigo | m2_ec_logdetrend:3,resultados_m2_ec:1
+research/migracao/propriedade.md | 196257 | c7a5753f43a4 | doc/codigo | m2_ec_logdetrend:2,resultados_m2_ec:4
+research/tarefas/T-021/outbox/linhagens/ces/CES-verify-r09-wall-resultado.md | 4087 | f3007836067c | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-033/manifesto-montagem.md | 18449 | 5d40eca7e75f | tarefa | m2_ec_logdetrend:1,resultados_m2_ec:2
+research/tarefas/T-033/outbox/resultado.md | 35537 | bd8c7c80886d | tarefa | m2_ec_logdetrend:1,resultados_m2_ec:2
+research/tarefas/T-045/manifesto-montagem.md | 16822 | 6211c8d832e1 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:2,resultados_m2_ec:4
+research/tarefas/T-045/outbox/propostas.md | 14194 | e2645a2bfed4 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:5,resultados_m2_ec:3
+research/tarefas/T-045/outbox/resultado.md | 38085 | 7f21e19ba42d | tarefa | m2_ec_fast:2,m2_ec_logdetrend:9,resultados_m2_ec:10
+research/tarefas/T-049/manifesto-montagem.md | 13716 | 49c775f754cd | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-049/outbox/propostas.md | 11284 | 04021a3f4d25 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:7,resultados_m2_ec:3
+research/tarefas/T-049/outbox/resultado.md | 31385 | 7450fcd6db7f | tarefa | m2_ec_fast:4,m2_ec_logdetrend:13,resultados_m2_ec:13
+research/tarefas/T-056/outbox/propostas.md | 4760 | 841563eebe44 | tarefa | resultados_m2_ec:2
+research/tarefas/T-056/outbox/resultado.md | 18725 | 3515896ab715 | tarefa | m2_ec_fast:8,compute_ap_fast:2,resultados_m2_ec:4
+research/tarefas/T-058/tarefa.md | 938 | 7cefe0c16ef1 | tarefa | m2_ec_fast:2,resultados_m2_ec:2
+research/tarefas/T-061/manifesto-montagem.md | 17522 | c5f4b1c83ec2 | tarefa | m2_ec_fast:4,resultados_m2_ec:3
+research/tarefas/T-061/outbox/propostas.md | 10266 | 991c8164eed9 | tarefa | m2_ec_fast:4,compute_ap_fast:1,resultados_m2_ec:5
+research/tarefas/T-061/outbox/resultado.md | 22588 | 24441a97ba61 | tarefa | m2_ec_fast:3,resultados_m2_ec:1
+research/tarefas/T-061/outbox/revisao-critica.md | 13085 | f3bec267c266 | tarefa | m2_ec_fast:2
+research/tarefas/T-061/outbox/tabelas/saida_medicao.txt | 14177 | e11371eb6286 | tarefa | m2_ec_fast:2
+research/tarefas/T-061/tarefa.md | 2139 | 453f72aa5adc | tarefa | resultados_m2_ec:1
+research/tarefas/T-066/outbox/propostas.md | 9574 | 67217625f11c | tarefa | m2_ec_fast:1,m2_ec_logdetrend:2,resultados_m2_ec:2
+research/tarefas/T-066/outbox/resultado.md | 51565 | 5c1b4b96eb26 | tarefa | m2_ec_fast:4,m2_ec_logdetrend:7,resultados_m2_ec:7
+research/tarefas/T-066/outbox/tabelas/saida_varredura.txt | 306525 | 8c46cbaa5305 | tarefa | m2_ec_fast:17,m2_ec_logdetrend:11,resultados_m2_ec:25
+research/tarefas/T-084/manifesto-montagem.md | 35253 | da9c16cdef49 | tarefa | m2_ec_fast:11,m2_ec_logdetrend:2,resultados_m2_ec:12
+research/tarefas/T-084/outbox/codigo/medicao.js | 23390 | c27ce5e930b2 | tarefa | m2_ec_fast:10,resultados_m2_ec:5
+research/tarefas/T-084/outbox/propostas.md | 9078 | d2e60661e28f | tarefa | m2_ec_fast:2,resultados_m2_ec:5
+research/tarefas/T-084/outbox/resultado.md | 27255 | 69e4ac6c8569 | tarefa | m2_ec_fast:21,resultados_m2_ec:9
+research/tarefas/T-084/outbox/tabelas/saida_medicao.txt | 10938 | 9c3b5a7bc1dd | tarefa | m2_ec_fast:7,resultados_m2_ec:2
+research/tarefas/T-084/tarefa.md | 2601 | b11cf7039a38 | tarefa | m2_ec_fast:3,resultados_m2_ec:3
+research/tarefas/T-085/outbox/codigo/medicao.js | 20327 | 68f473c7b925 | tarefa | m2_ec_fast:3,resultados_m2_ec:4
+research/tarefas/T-085/outbox/propostas.md | 11236 | 756ef81133a9 | tarefa | m2_ec_fast:7,resultados_m2_ec:2
+research/tarefas/T-085/outbox/resultado.md | 26477 | 09c807e598df | tarefa | m2_ec_fast:12,resultados_m2_ec:2
+research/tarefas/T-085/outbox/tabelas/saida_medicao.txt | 13436 | 716810b75277 | tarefa | m2_ec_fast:22,resultados_m2_ec:5
+research/tarefas/T-085/tarefa.md | 1879 | 97d739f3dfd2 | tarefa | resultados_m2_ec:1
+research/tarefas/T-087/manifesto-montagem.md | 16317 | 696996a02a7d | tarefa | m2_ec_fast:10,m2_ec_logdetrend:14,resultados_m2_ec:8
+research/tarefas/T-087/outbox/codigo/compilar-e-medir.sh | 2150 | 6d5fdd86ef68 | tarefa | m2_ec_fast:8,m2fast:2,m2_ec_logdetrend:8
+research/tarefas/T-087/outbox/propostas.md | 5822 | 6bdd5d617a07 | tarefa | m2_ec_fast:4,m2_ec_logdetrend:6,6433402.87:1,resultados_m2_ec:2
+research/tarefas/T-087/outbox/resultado.md | 14800 | fae6ec035c4b | tarefa | m2_ec_fast:17,m2fast:1,m2_ec_logdetrend:22,6433402.87:2,resultados_m2_ec:10
+research/tarefas/T-087/tarefa.md | 1688 | 0d5277c5d146 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:1,resultados_m2_ec:1
+research/tarefas/T-088/manifesto-montagem.md | 20133 | 9603a33ed018 | tarefa | m2_ec_fast:6,m2_ec_logdetrend:2,resultados_m2_ec:6
+research/tarefas/T-088/outbox/codigo/medicao.js | 13326 | 6412f070b29b | tarefa | m2_ec_fast:5,resultados_m2_ec:1
+research/tarefas/T-088/outbox/propostas.md | 4689 | 22ea6156ede8 | tarefa | m2_ec_fast:3,compute_ap_fast:1,resultados_m2_ec:3
+research/tarefas/T-088/outbox/resultado.md | 18333 | 0502cef31891 | tarefa | m2_ec_fast:13,resultados_m2_ec:3
+research/tarefas/T-088/outbox/tabelas/saida_medicao.txt | 5631 | 397286250459 | tarefa | m2_ec_fast:9,resultados_m2_ec:2
+research/tarefas/T-088/tarefa.md | 934 | 07c441df429f | tarefa | m2_ec_fast:1
+research/tarefas/T-089/manifesto-montagem.md | 18675 | dccedcbd3cf4 | tarefa | m2_ec_fast:8,m2_ec_logdetrend:11,resultados_m2_ec:4
+research/tarefas/T-089/outbox/codigo/alargar.js | 3840 | 7f41310052a8 | tarefa | m2_ec_fast:2,m2_ec_logdetrend:2
+research/tarefas/T-089/outbox/codigo/compilar-e-rodar.sh | 1594 | 6cda34096a18 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:1
+research/tarefas/T-089/outbox/propostas.md | 2548 | c8a13bc06dd8 | tarefa | m2_ec_logdetrend:1,resultados_m2_ec:1
+research/tarefas/T-089/outbox/resultado.md | 10304 | 41f002c37a5a | tarefa | m2_ec_fast:1,m2_ec_logdetrend:1,6433402.87:1
+research/tarefas/T-089/outbox/tabelas/preregistro.txt | 3056 | c63c401a4f28 | tarefa | m2_ec_fast:3,m2_ec_logdetrend:3
+research/tarefas/T-089/tarefa.md | 1248 | 871cc1f2ee81 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:1
+research/tarefas/T-090/manifesto-montagem.md | 27688 | cf743397dcd9 | tarefa | m2_ec_fast:20,m2_ec_logdetrend:31,6433402.87:1,resultados_m2_ec:7
+research/tarefas/T-090/outbox/codigo/decompor-separacao.sh | 3806 | 297c1d086171 | tarefa | m2_ec_fast:4,m2_ec_logdetrend:4
+research/tarefas/T-090/outbox/propostas.md | 8101 | 42529823d6b1 | tarefa | m2_ec_fast:3,m2_ec_logdetrend:3
+research/tarefas/T-090/outbox/resultado.md | 18710 | 5d4c09553b08 | tarefa | m2_ec_fast:14,compute_ap_fast:1,m2_ec_logdetrend:10,6433402.87:3
+research/tarefas/T-090/outbox/tabelas/saida_ambas.txt | 25280 | d4586e2f51b3 | tarefa | m2_ec_fast:5,m2_ec_logdetrend:2
+research/tarefas/T-090/outbox/tabelas/saida_amostras.txt | 18051 | b9ee43ae0329 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-090/outbox/tabelas/saida_baseline.txt | 19366 | 4f335126a1ab | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-090/outbox/tabelas/saida_grade.txt | 19357 | 8ac0b08a9a36 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-090/tarefa.md | 921 | 6de56bcdef78 | tarefa | m2_ec_logdetrend:3
+research/tarefas/T-091/manifesto-montagem.md | 20047 | f3786c2cda48 | tarefa | m2_ec_fast:7,compute_ap_fast:4,m2_ec_logdetrend:1
+research/tarefas/T-091/outbox/codigo/divergencia_ap.cpp | 22586 | 1536011459ea | tarefa | m2_ec_fast:6,compute_ap_fast:2
+research/tarefas/T-091/outbox/propostas.md | 7426 | 30b1b1242244 | tarefa | m2_ec_fast:4,compute_ap_fast:1
+research/tarefas/T-091/outbox/resultado.md | 19516 | 10ef69e6947b | tarefa | m2_ec_fast:10,compute_ap_fast:2
+research/tarefas/T-091/tarefa.md | 2293 | 7a265c7e4352 | tarefa | m2_ec_fast:1,compute_ap_fast:1
+research/tarefas/T-092/manifesto-montagem.md | 40029 | 24d873bbd6d5 | tarefa | m2_ec_fast:1,compute_ap_fast:3,m2_ec_logdetrend:1,resultados_m2_ec:2
+research/tarefas/T-092/outbox/codigo/divergencia_ap_escala.cpp | 24667 | c1301f7d5331 | tarefa | m2_ec_fast:6,compute_ap_fast:2
+research/tarefas/T-092/outbox/codigo/errata_2026-09-10.js | 9355 | 804045f70328 | tarefa | compute_ap_fast:1
+research/tarefas/T-092/outbox/resultado.md | 73791 | eaf34b22dce2 | tarefa | m2_ec_fast:4,compute_ap_fast:3
+research/tarefas/T-092/tarefa.md | 1819 | 884bf7a646a1 | tarefa | compute_ap_fast:1
+research/tarefas/T-093/manifesto-montagem.md | 41165 | c63c7781db16 | tarefa | m2_ec_fast:5,m2_ec_logdetrend:15,6433402.87:1,resultados_m2_ec:3
+research/tarefas/T-093/outbox/codigo/find_theta_refinado.patch | 7390 | 3d5596c99865 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-093/outbox/codigo/refinar-minimizador.sh | 6014 | d2b8948c51d9 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-093/outbox/propostas.md | 12690 | 7c55c512da5b | tarefa | m2_ec_fast:2,m2_ec_logdetrend:3
+research/tarefas/T-093/outbox/resultado.md | 27450 | a28b6c56ee7c | tarefa | m2_ec_fast:3,m2_ec_logdetrend:5,6433402.87:1
+research/tarefas/T-094/outbox/codigo/find_theta_refinado.patch | 7390 | 3d5596c99865 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-094/outbox/codigo/medir-terceira-escala.sh | 4498 | f02f23f45946 | tarefa | m2_ec_fast:2,m2_ec_logdetrend:3
+research/tarefas/T-094/outbox/propostas.md | 6564 | e88d968428d1 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-094/outbox/resultado.md | 37195 | 4740d9e4f60b | tarefa | m2_ec_logdetrend:3
+research/tarefas/T-096/manifesto-montagem.md | 63584 | 5658c1ef2e80 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:13,resultados_m2_ec:1
+research/tarefas/T-096/outbox/codigo/find_theta_refinado.patch | 7390 | 3d5596c99865 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-096/outbox/codigo/medir-janelas-comuns.sh | 5638 | 501215d63987 | tarefa | m2_ec_logdetrend:3
+research/tarefas/T-096/outbox/codigo/restringir-janelas.sed | 746 | ceb3795fdd02 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-096/outbox/propostas.md | 9655 | 385c591f64c6 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-097/manifesto-montagem.md | 61086 | 52b3e2d3c78c | tarefa | m2_ec_fast:3,m2_ec_logdetrend:14,resultados_m2_ec:1
+research/tarefas/T-097/outbox/codigo/find_theta_refinado.patch | 7390 | 3d5596c99865 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-097/outbox/resultado.md | 38469 | 442f92efcd29 | tarefa | m2_ec_logdetrend:3
+research/tarefas/T-104/manifesto-montagem.md | 56690 | 7bb4a12f308e | tarefa | m2_ec_fast:2,m2_ec_logdetrend:11
+research/tarefas/T-104/outbox/codigo/find_theta_refinado.patch | 7390 | 3d5596c99865 | tarefa | m2_ec_logdetrend:2
+research/tarefas/T-104/outbox/codigo/medir-duplamente-restrito.sh | 2537 | 07dff45d0f78 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/codigo/restringir-janelas.sed | 746 | ceb3795fdd02 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/resultado.md | 34295 | 743d2581fa39 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e6.txt | 80794 | 354c72d5231a | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e6_repro.txt | 80797 | 798a8c078aad | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e7.txt | 79898 | db64b38246bc | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e7_repro.txt | 79901 | fc6917633512 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e8.txt | 79261 | 3d800ddd2b08 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e9.txt | 78788 | a6e57af15f3d | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e6.txt | 81421 | 002c453362e3 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e6_repro.txt | 81424 | dd4ca510c270 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e7.txt | 80525 | 828c1713299c | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e7_repro.txt | 80528 | 639293d68ac9 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e8.txt | 79989 | 1c1b912d91ad | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e9.txt | 79464 | 8090bfe47d7d | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-104/tarefa.md | 2533 | 570be57d9cd6 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-129/fontes/indice-linhas.txt | 424544 | 4b23d6b55b0d | tarefa | m2_ec_fast:3,m2_ec_logdetrend:3,resultados_m2_ec:1
+research/tarefas/T-136/outbox/resultado.md | 18587 | e7cd670881ba | tarefa | m2_ec_fast:1
+research/tarefas/T-139/manifesto-montagem.md | 212974 | 029af24debb2 | tarefa | m2_ec_fast:2,m2_ec_logdetrend:5,resultados_m2_ec:4
+research/tarefas/T-141/fontes/arvore-329f324e-pai.txt | 186272 | 084d4bbf1556 | tarefa | m2_ec_fast:2,m2_ec_logdetrend:13,resultados_m2_ec:12
+research/tarefas/T-141/fontes/arvore-hoje.txt | 79535 | 66206cd06b02 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:2,resultados_m2_ec:4
+research/tarefas/T-141/outbox/resultado.md | 46065 | ef92e77518c7 | tarefa | m2_ec_fast:1
+research/tarefas/T-173/outbox/restauracao-auditoria-r-crivo/pedido.md | 9304 | 76ff90e74f99 | tarefa | m2_ec_fast:1
+research/tarefas/T-184/fontes/indice-candidatos.txt | 644945 | fe6e5539c181 | tarefa | m2_ec_fast:5,m2_ec_logdetrend:18
+research/tarefas/T-200/outbox/codigo/operacao.test.js | 422982 | 827cc9dca71d | tarefa | m2_ec_fast:1,m2_ec_logdetrend:1
+research/tarefas/T-211/manifesto-montagem.md | 20484 | 20f8390c63d2 | tarefa | m2_ec_logdetrend:9,resultados_m2_ec:1
+research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | 13510 | bcedb551c99a | tarefa | compute_ap_fast:3,m2_ec_logdetrend:2
+research/tarefas/T-211/outbox/codigo/extrair.js | 6305 | c67c469bec56 | tarefa | m2_ec_logdetrend:3
+research/tarefas/T-211/outbox/codigo/fixture-build.js | 11724 | 765ec5b12629 | tarefa | m2_ec_logdetrend:8
+research/tarefas/T-211/outbox/resultado.md | 14362 | fbc6daf3b286 | tarefa | m2_ec_logdetrend:10
+research/tarefas/T-211/outbox/tabelas/extracao-saida.txt | 3986 | 364c5bd6de58 | tarefa | m2_ec_logdetrend:11
+research/tarefas/T-211/outbox/tabelas/fixture-saida.txt | 14886 | fc4a7742a1d0 | tarefa | m2_ec_logdetrend:17
+research/tarefas/T-211/outbox/tabelas/pre-registro.txt | 2515 | 33a8d15f5c43 | tarefa | m2_ec_logdetrend:1
+research/tarefas/T-211/tarefa.md | 8067 | c85a1b77d718 | tarefa | m2_ec_logdetrend:7
+research/tarefas/T-214/manifesto-montagem.md | 21024 | cef5ef4888a5 | tarefa | compute_ap_fast:1
+research/tarefas/T-214/outbox/tabelas/antes-precedencia-t092-congelado.txt | 10065 | c975ed137ee8 | tarefa | compute_ap_fast:1
+research/tarefas/T-214/outbox/tabelas/antes-precedencia-t092-vivo.txt | 9519 | 5b29f78735ed | tarefa | compute_ap_fast:1
+research/tarefas/T-214/outbox/tabelas/depois-precedencia-t092-congelado.txt | 9014 | 90f45998ca37 | tarefa | compute_ap_fast:1
+research/tarefas/T-214/outbox/tabelas/depois-precedencia-t092-vivo.txt | 8507 | c61515f72abb | tarefa | compute_ap_fast:1
+research/tarefas/T-216/manifesto-montagem.md | 23803 | 80e6a77d04d6 | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/codigo/t092.sh | 1059 | 2beb83f04c8b | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/antes-criterio1.txt | 1494 | 063616d0aa61 | tarefa | m2_ec_fast:2
+research/tarefas/T-216/outbox/tabelas/antes-precedencia-t092-congelado.txt | 9007 | c5566b99eef5 | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/antes-precedencia-t092-vivo.txt | 8500 | c68dcf3ba7c4 | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/contagens-por-termo.md | 3010 | ca432572728d | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/depois-criterio1.txt | 1660 | fc1b25ded5fe | tarefa | m2_ec_fast:2
+research/tarefas/T-216/outbox/tabelas/depois-precedencia-t092-congelado.txt | 9007 | c5566b99eef5 | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/depois-precedencia-t092-vivo.txt | 8500 | c68dcf3ba7c4 | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/termos-varredura.txt | 307 | 1f3fa6a84b95 | tarefa | compute_ap_fast:1
+research/tarefas/T-216/outbox/tabelas/v0-menos-v2-prefixo.json | 1601626 | 1ca64afc241b | tarefa | m2_ec_logdetrend:1,resultados_m2_ec:1
+research/tarefas/T-216/outbox/tabelas/v0-menos-v2.md | 2313452 | 51458ab01098 | tarefa | m2_ec_fast:1,m2_ec_logdetrend:12,resultados_m2_ec:17
+research/tarefas/T-216/outbox/tabelas/v2-menos-v1.md | 44258 | dd508d2d232f | tarefa | m2_ec_logdetrend:1,resultados_m2_ec:1
+research/tarefas/T-218/outbox/tabelas/alvos-leitura-validada.csv | 18292 | 7c8c5d9b5bc7 | tarefa | resultados_m2_ec:1
+research/tarefas/T-218/outbox/tabelas/divergentes-validada.csv | 58503 | f74877427d35 | tarefa | resultados_m2_ec:1
+research/tarefas/T-229/fontes-externas/portao-t229.md | 115681 | 27f012859ad6 | tarefa | m2_ec_fast:4,compute_ap_fast:1
+research/tarefas/T-229/manifesto-montagem.md | 26091 | 3b823414c476 | tarefa | m2_ec_fast:3
+research/tarefas/T-229/outbox/codigo/a09-cornacchia-verbatim.cpp | 4020 | c5ce89face27 | tarefa | m2_ec_fast:3,m2fast:1
+research/tarefas/T-229/outbox/codigo/a09-cubo-do-nao-residuo.js | 4845 | 801a861a777b | tarefa | m2_ec_fast:2
+research/tarefas/T-229/outbox/codigo/a09-gera-cornacchia-verbatim.js | 2716 | c60258a7cd8c | tarefa | m2_ec_fast:3
+research/tarefas/T-229/outbox/codigo/tabela.js | 2128 | 17469d423b5b | tarefa | m2_ec_fast:2
+research/tarefas/T-229/outbox/codigo/verifica-trechos.js | 7347 | 1d19d66682af | tarefa | m2_ec_fast:4
+research/tarefas/T-229/outbox/como-regenerar.md | 1943 | a793bd1b6256 | tarefa | m2_ec_fast:1
+research/tarefas/T-229/outbox/propostas.md | 4823 | 8f136d2a6e41 | tarefa | m2_ec_fast:3
+research/tarefas/T-229/outbox/resultado.md | 16589 | 5e6d30bc9862 | tarefa | m2_ec_fast:5
+research/tarefas/T-229/outbox/tabelas/afirmacao-x-corolario.csv | 1029 | af500c4d1b48 | tarefa | m2_ec_fast:2
+research/tarefas/T-229/outbox/tabelas/verifica-trechos.txt | 5162 | 68da6cb964d6 | tarefa | m2_ec_fast:5
+research/tarefas/T-230/outbox/tabelas/regressao-varredura.json | 7131 | 60a1cb1b6d86 | tarefa | compute_ap_fast:4
+research/tarefas/T-235/manifesto-montagem.md | 15107 | 4735421e4c08 | tarefa | m2_ec_fast:5
+research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | 4414 | 82eb6a18f819 | tarefa | m2_ec_fast:2,compute_ap_fast:1
+research/tarefas/T-235/outbox/codigo/gera-medicao.js | 2367 | 5358c820b138 | tarefa | m2_ec_fast:2
+research/tarefas/T-235/outbox/codigo/main-medicao.inc | 3082 | fec4b9f34cb6 | tarefa | m2_ec_fast:1
+research/tarefas/T-235/outbox/resultado.md | 8028 | 05aeaa5fd033 | tarefa | m2_ec_fast:5,compute_ap_fast:2
+research/tarefas/T-235/tarefa.md | 1536 | e97a4fb85edb | tarefa | m2_ec_fast:2
+
+## primeiras linhas de hit por candidato (ate 4)
+
+### fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
+  L1 [m2_ec_fast] // m2_ec_fast.cpp — V9 otimizado: Cornacchia O(log p) + M₂ até 10⁹
+### fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp
+  L161 [m2_ec_fast] double S_sqrt = 0;   // Σ a_p/√p      ← what m2_ec_fast.cpp used (WRONG)
+### fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md
+  L55 [m2_ec_fast] - ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)
+### fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
+  L40 [m2_ec_fast] O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,
+### fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md
+  L60 [m2_ec_logdetrend] - [[m2_ec_logdetrend.cpp]] — programa principal
+### fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md
+  L71 [m2_ec_logdetrend] - `m2_ec_logdetrend_v2.cpp` — 7 modos de detrending
+### fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/PROPOSTA.md
+  L85 [m2_ec_logdetrend] - [m2_ec_logdetrend_scale10.cpp](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/curvas_elipticas_schoof/codigo/m2_ec_logdetrend_scale
+### fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md
+  L9 [m2_ec_logdetrend] C-076 (`m2_ec_logdetrend_*.cpp`): $S(X)=\sum_{p\le X} a_p/\sqrt p$, detrend em $\ln X$, e $\theta$ = expoente
+### research/evidencias/cornacchia-v2-medicao/gera-medicao.js
+  L9 [m2_ec_fast] // Gera medicao.cpp: l.1..(antes de "struct Pt") da copia congelada de m2_ec_fast.cpp VERBATIM
+### research/evidencias/cornacchia-v2-medicao/main-medicao.inc
+  L1 [m2_ec_fast] // ---- main de contagem (T-235; nao faz parte de m2_ec_fast.cpp) ----
+### research/evidencias/cornacchia-v2.cpp
+  L9 [m2_ec_fast] // Sucessor de `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp`,
+### research/evidencias/cornacchia-v2.cpp.meta.md
+  L24 [m2_ec_fast] <m2_ec_fast.cpp sha256 4a367ad3...> research/evidencias/cornacchia-v2.cpp medicao.cpp
+### research/ferramentas/propor.js
+  L237 [m2_ec_logdetrend] // lado. Medido em `T-104`: o `porque` citava `m2_ec_logdetrend.cpp:228-248` para `mu_linear`
+### research/ferramentas/zeladoria.js
+  L151 [m2_ec_fast] // Codigo de experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — nao entra.
+### research/governanca/papeis/zelador.md
+  L52 [m2_ec_fast] experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — não entra, mesmo sendo
+### research/linhagens/ces/CES-verify-r09-wall-resultado.md
+  L40 [m2_ec_logdetrend] C-076 (`m2_ec_logdetrend_*.cpp`): $S(X)=\sum_{p\le X} a_p/\sqrt p$, detrend em $\ln X$, e $\theta$ = expoente
+### research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md
+  L29 [m2_ec_logdetrend] > - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: fatoracao_hecke_eisenstein.py, m2_ec_logdetrend_scale10.cpp, fatorac
+### research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md
+  L29 [m2_ec_fast] > - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: m2_elliptic_grh.cpp, m2_ec_detrended.cpp, m2_ec_fast.cpp
+### research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md
+  L29 [m2_ec_fast] > - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: m2_ec_fast.cpp, m2_ec_psiE.cpp, m2_ec_detrended.cpp, hecke_ap.js
+### research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md
+  L15 [m2_ec_logdetrend] > - **origem legada:** `obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md`
+### research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-v2-2026-05-17.md
+  L15 [m2_ec_logdetrend] > - **origem legada:** `obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md`
+### research/migracao/propriedade.md
+  L242 [m2_ec_logdetrend] | PSQ-RESULTADOS-M2-EC-LOGDETREND-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md | validada | fontes-leg
+### research/tarefas/T-021/outbox/linhagens/ces/CES-verify-r09-wall-resultado.md
+  L28 [m2_ec_logdetrend] C-076 (`m2_ec_logdetrend_*.cpp`): $S(X)=\sum_{p\le X} a_p/\sqrt p$, detrend em $\ln X$, e $\theta$ = expoente
+### research/tarefas/T-033/manifesto-montagem.md
+  L111 [m2_ec_logdetrend] | PSQ-RESULTADOS-M2-EC-LOGDETREND-2026-05-17 | obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md | d
+### research/tarefas/T-033/outbox/resultado.md
+  L314 [m2_ec_logdetrend] **B2. `C-013` (linha 101).** Base: `resultados_m2_ec_logdetrend_2026-05-17.md` — 50,8M primos
+### research/tarefas/T-045/manifesto-montagem.md
+  L145 [m2_ec_fast] | LEG-PCE-M2-EC-FAST-CPP | legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d9
+### research/tarefas/T-045/outbox/propostas.md
+  L22 [m2_ec_fast] - morte: rodar `m2_ec_fast.cpp` (produtor declarado do `0.894`, `resultados_m2_ec_2026-05-16.md:47`)
+### research/tarefas/T-045/outbox/resultado.md
+  L250 [m2_ec_fast] **O que faltaria medir, e quem pode medir.** Rodar `m2_ec_fast.cpp` e `m2_ec_logdetrend*.cpp` na
+### research/tarefas/T-049/manifesto-montagem.md
+  L117 [m2_ec_logdetrend] | research/oportunidades/OP-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c.md | C-013 | titulo | OP-200 — m2_ec_logdetrend.cpp produ
+### research/tarefas/T-049/outbox/propostas.md
+  L24 [m2_ec_fast] - porque: em `m2_ec_logdetrend.cpp:261` a grade e `alpha = -0.3 + 1.0*ti/3999.0` com `ti` em `[0,3999]`, logo `alpha` em `[-0.3,0.7]`, e a linha 279 r
+### research/tarefas/T-049/outbox/resultado.md
+  L138 [m2_ec_fast] > `O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,`
+### research/tarefas/T-056/outbox/propostas.md
+  L28 [resultados_m2_ec] - porque: `T-056` §6.1 mediu que o bundle traz dois dos quatro arquivos que `resultados_m2_ec_2026-05-16.md:64-68` nomeia, e que um dos ausentes e JS;
+### research/tarefas/T-056/outbox/resultado.md
+  L57 [m2_ec_fast] - `m2_ec_fast.cpp` acumula **uma** soma, `double S2=0; // raw Σ a_p/√p` (`m2_ec_fast.cpp:157`),
+### research/tarefas/T-058/tarefa.md
+  L11 [m2_ec_fast] criterio_de_morte: rodar `m2_ec_fast.cpp` (produtor declarado do `0.894`, `resultados_m2_ec_2026-05-16.md:47`)
+### research/tarefas/T-061/manifesto-montagem.md
+  L30 [m2_ec_fast] - `codigo/m2_ec_fast.cpp` — 13.159 B — ja medido em T-056;
+### research/tarefas/T-061/outbox/propostas.md
+  L40 [m2_ec_fast] - porque: `resultados_m2_ec_2026-05-16.md:68` atribui "Motor V9" a `hecke_ap.js` e o descreve como "formula algebrica 4p = L^2 + 27M^2", enquanto os p
+### research/tarefas/T-061/outbox/resultado.md
+  L58 [m2_ec_fast] m2_ec_fast.cpp         sha256=4a367ad3ab25bb4b... bytes=13159 OK
+### research/tarefas/T-061/outbox/revisao-critica.md
+  L21 [m2_ec_fast] `m2_ec_psiE.cpp`, `m2_ec_fast.cpp` e `formula_4p.js` do bundle; recortei `decompor4p` e
+### research/tarefas/T-061/outbox/tabelas/saida_medicao.txt
+  L10 [m2_ec_fast] m2_ec_fast.cpp         sha256=4a367ad3ab25bb4b... bytes=13159 OK
+### research/tarefas/T-061/tarefa.md
+  L24 [resultados_m2_ec] Proposta pelo executor de T-056, confirmada por agente-1. Motivo declarado: `T-056` §6.1 mediu que o bundle traz dois dos quatro arquivos que `resulta
+### research/tarefas/T-066/outbox/propostas.md
+  L27 [m2_ec_fast] - objetivo: compilar m2_ec_fast.cpp e m2_ec_logdetrend.cpp congelados e medir theta_EC do metodo de detrend LINEAR na mesma entrada, decidindo se a di
+### research/tarefas/T-066/outbox/resultado.md
+  L202 [m2_ec_fast] | 4 | `C-040` | ❌ | ❌ | — | `m2_ec_logdetrend.cpp:294`; `m2_ec_fast.cpp:299`; `resultados_m2_ec_logdetrend_2026-05-17.md:14`; `analise_claims_fronteir
+### research/tarefas/T-066/outbox/tabelas/saida_varredura.txt
+  L53 [m2_ec_fast] --- legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp  (5 acerto(s)) ---
+### research/tarefas/T-084/manifesto-montagem.md
+  L20 [m2_ec_fast] Proposta pelo executor de T-061, confirmada por agente-2. Motivo declarado: `T-061` mediu a escala congelada dos dois alvos e nao lhe cabia decidir a 
+### research/tarefas/T-084/outbox/codigo/medicao.js
+  L39 [m2_ec_fast] FAST:   ['legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp',
+### research/tarefas/T-084/outbox/propostas.md
+  L43 [m2_ec_fast] - porque: `resultados_m2_ec_2026-05-16.md:30` escreve "Observado: θ ≈ 0.918 (raw), 0.894 (detrended)" e `:61` repete "θ_raw = 0.918, θ_linear = 0.894"
+### research/tarefas/T-084/outbox/resultado.md
+  L22 [m2_ec_fast] `m2_ec_psiE.cpp`, `:47` casa com `m2_ec_fast.cpp` e `:48` casa com `m2_ec_psiE.cpp`.
+### research/tarefas/T-084/outbox/tabelas/saida_medicao.txt
+  L50 [m2_ec_fast] m2_ec_fast.cpp       | L 131 |            1000000000 |    50847534 | 50.85M
+### research/tarefas/T-084/tarefa.md
+  L11 [m2_ec_fast] criterio_de_morte: congelar `resultados_m2_ec_2026-05-16.md` e os tres `.cpp` num bundle e cruzar cada numero das tabelas de `:8-12` e `:45-48` com a 
+### research/tarefas/T-085/outbox/codigo/medicao.js
+  L97 [m2_ec_fast] { rotulo: "autoritativo :65 e item de m2_ec_fast.cpp", ok: (LA[64] ?? "").includes("m2_ec_fast.cpp"), obs: LA[64] },
+### research/tarefas/T-085/outbox/propostas.md
+  L28 [m2_ec_fast] linhas; `:40` escreve "O detrending linear (m2_ec_fast.cpp) subtraiu mu*pi(X)" e a coluna
+### research/tarefas/T-085/outbox/resultado.md
+  L26 [m2_ec_fast] Dos quatro arquivos, dois têm número atribuível dentro do documento — `:65` (`m2_ec_fast.cpp`)
+### research/tarefas/T-085/outbox/tabelas/saida_medicao.txt
+  L21 [m2_ec_fast] [OK ] autoritativo :65 e item de m2_ec_fast.cpp
+### research/tarefas/T-085/tarefa.md
+  L20 [resultados_m2_ec] medir, para cada um dos quatro arquivos nomeados em `resultados_m2_ec_2026-05-16.md:64-68`, se existe no documento ao menos um numero atribuivel a ele
+### research/tarefas/T-087/manifesto-montagem.md
+  L13 [m2_ec_fast] outbox_opcional: [propostas.md, codigo/compilar-e-medir.sh, tabelas/saida_m2_ec_fast.txt, tabelas/saida_m2_ec_logdetrend.txt]
+### research/tarefas/T-087/outbox/codigo/compilar-e-medir.sh
+  L13 [m2_ec_fast] cp "$SRC/m2_ec_fast.cpp" "$SRC/m2_ec_logdetrend.cpp" .
+### research/tarefas/T-087/outbox/propostas.md
+  L20 [m2_ec_fast] - porque: medido nas duas saidas de `T-087` (`outbox/tabelas/`). `m2_ec_fast` busca alpha em
+### research/tarefas/T-087/outbox/resultado.md
+  L21 [m2_ec_fast] (`m2_ec_fast.cpp`) e `theta_lin = 0.8934` (`m2_ec_logdetrend.cpp`) — valores distintos que
+### research/tarefas/T-087/tarefa.md
+  L20 [m2_ec_fast] compilar m2_ec_fast.cpp e m2_ec_logdetrend.cpp congelados e medir theta_EC do metodo de detrend LINEAR na mesma entrada, decidindo se a diferenca 0.89
+### research/tarefas/T-088/manifesto-montagem.md
+  L34 [m2_ec_fast] `### tarefa: decidir se m2_ec_fast...` de `propostas.md` de T-085: `objetivo` 81 de 219
+### research/tarefas/T-088/outbox/codigo/medicao.js
+  L10 [m2_ec_fast] // T-088 — decidir se m2_ec_fast.cpp e m2_ec_detrended.cpp implementam o mesmo detrend,
+### research/tarefas/T-088/outbox/propostas.md
+  L34 [m2_ec_fast] ### tarefa: contar em quantos primos os dois motores de a_p de m2_ec_fast.cpp e m2_ec_detrended.cpp divergem, na mesma faixa
+### research/tarefas/T-088/outbox/resultado.md
+  L26 [m2_ec_fast] `m2_ec_fast.cpp`, e quem o fixa é a escala, não a prosa.
+### research/tarefas/T-088/outbox/tabelas/saida_medicao.txt
+  L3 [m2_ec_fast] m2_ec_fast.cpp         13159 B  4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e  CONFERE
+### research/tarefas/T-088/tarefa.md
+  L16 [m2_ec_fast] # T-088 — decidir se m2_ec_fast.cpp e m2_ec_detrended.cpp implementam o mesmo detrend, por leitura dos dois fontes
+### research/tarefas/T-089/manifesto-montagem.md
+  L33 [m2_ec_fast] - `m2_ec_fast.cpp` — `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/`,
+### research/tarefas/T-089/outbox/codigo/alargar.js
+  L8 [m2_ec_fast] // Gera as variantes de m2_ec_fast.cpp e m2_ec_logdetrend.cpp a partir das copias CONGELADAS do bundle.
+### research/tarefas/T-089/outbox/codigo/compilar-e-rodar.sh
+  L20 [m2_ec_fast] # 2) compilacao: linha do cabecalho de cada fonte (m2_ec_fast.cpp:2, m2_ec_logdetrend.cpp:11)
+### research/tarefas/T-089/outbox/propostas.md
+  L36 [m2_ec_logdetrend] - porque: medido em T-089 (`outbox/tabelas/saida_fast_largo9.txt` linha `RAW:` e `saida_log_largo9.txt` linha `RAW (nenhum)`): com a grade de alpha es
+### research/tarefas/T-089/outbox/resultado.md
+  L20 [m2_ec_fast] **para num mínimo interior**: `1.3948` (`m2_ec_fast.cpp`) e `1.3950` (`m2_ec_logdetrend.cpp`),
+### research/tarefas/T-089/outbox/tabelas/preregistro.txt
+  L5 [m2_ec_fast] NAO detrendada (m2_ec_fast.cpp: find_best(false), linha "RAW:"; m2_ec_logdetrend.cpp: find_theta(0),
+### research/tarefas/T-089/tarefa.md
+  L20 [m2_ec_fast] rodar `m2_ec_fast.cpp` e `m2_ec_logdetrend.cpp` a 10⁹ com a busca em alpha alargada para `[-0.3, +1.5]` (unica alteracao, alem de `MAX_P` se houver gr
+### research/tarefas/T-090/manifesto-montagem.md
+  L31 [m2_ec_fast] > `m2_ec_fast.cpp` (1000 alvos em vez de 1200; `-0.2 + 0.8*t/2999` em vez de
+### research/tarefas/T-090/outbox/codigo/decompor-separacao.sh
+  L2 [m2_ec_fast] # T-090 — decompor a separacao de 4e-4 entre theta LINEAR de m2_ec_fast (0.8938)
+### research/tarefas/T-090/outbox/propostas.md
+  L31 [m2_ec_fast] devolve `ba+0.5` com `ba` tomado de uma grade discreta, e com a grade de `m2_ec_fast`
+### research/tarefas/T-090/outbox/resultado.md
+  L23 [m2_ec_fast] baseline, `-1.255e-4` sobre os dados de `m2_ec_fast`), enquanto a troca B move o
+### research/tarefas/T-090/outbox/tabelas/saida_ambas.txt
+  L359 [m2_ec_fast] ########## BLOCO 3: ANCORA — m2_ec_fast.cpp SEM EDICAO, fonte congelado ##########
+### research/tarefas/T-090/outbox/tabelas/saida_amostras.txt
+  L3 [m2_ec_logdetrend] # T-090 variante=amostras escala=1e6 fonte=m2_ec_logdetrend.cpp sha256=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a
+### research/tarefas/T-090/outbox/tabelas/saida_baseline.txt
+  L3 [m2_ec_logdetrend] # T-090 variante=baseline escala=1e6 fonte=m2_ec_logdetrend.cpp sha256=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a
+### research/tarefas/T-090/outbox/tabelas/saida_grade.txt
+  L3 [m2_ec_logdetrend] # T-090 variante=grade escala=1e6 fonte=m2_ec_logdetrend.cpp sha256=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a
+### research/tarefas/T-090/tarefa.md
+  L11 [m2_ec_logdetrend] criterio_de_morte: morre se, com **as duas** trocas aplicadas, o `theta` LINEAR de `m2_ec_logdetrend`
+### research/tarefas/T-091/manifesto-montagem.md
+  L69 [m2_ec_fast] `m2_ec_fast.cpp:69-78` e `eisenstein` de `m2_ec_detrended.cpp:28-37` sao linha a linha a
+### research/tarefas/T-091/outbox/codigo/divergencia_ap.cpp
+  L5 [m2_ec_fast] //   F_* : compute_ap_fast  de m2_ec_fast.cpp      (sha256 4a367ad3...)  L96-127
+### research/tarefas/T-091/outbox/propostas.md
+  L22 [m2_ec_fast] ### oportunidade: a regra de pulo de m2_ec_fast.cpp:122 nunca testa c[1]=-(2s+t) e devolve 0 em 6589 dos 78498 primos p<=10^6
+### research/tarefas/T-091/outbox/resultado.md
+  L13 [m2_ec_fast] # RES-T-091 — os dois motores de `a_p` divergem em 6.590 dos 78.498 primos `p <= 10^6`, e o `mu` de `m2_ec_fast.cpp` fica 53 vezes acima do verdadeiro
+### research/tarefas/T-091/tarefa.md
+  L16 [m2_ec_fast] # T-091 — contar em quantos primos os dois motores de a_p de m2_ec_fast.cpp e m2_ec_detrended.cpp divergem, na mesma faixa
+### research/tarefas/T-092/manifesto-montagem.md
+  L291 [m2_ec_fast] | SRC-M2-EC-FAST-CPP | fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b
+### research/tarefas/T-092/outbox/codigo/divergencia_ap_escala.cpp
+  L16 [m2_ec_fast] //   F_* : compute_ap_fast  de m2_ec_fast.cpp      (sha256 4a367ad3...)  L96-127
+### research/tarefas/T-092/outbox/codigo/errata_2026-09-10.js
+  L21 [compute_ap_fast] // compute_ap_fast em m2_ec_psiE.cpp. Numeros de oportunidade, nao de tabela desta outbox.
+### research/tarefas/T-092/outbox/resultado.md
+  L45 [m2_ec_fast] - **Hipótese:** se a fração de primos em que `compute_ap_fast` (`m2_ec_fast.cpp:96-127`) e
+### research/tarefas/T-092/tarefa.md
+  L20 [compute_ap_fast] a fracao de primos em que `compute_ap_fast` e `compute_ap` divergem e estavel em escala, isto e, a fracao medida em `p<=10^7` fica a menos de 0,01 da 
+### research/tarefas/T-093/manifesto-montagem.md
+  L66 [m2_ec_fast] | de `m2_ec_fast` | `grade`, `ambas` | `0.3 + k*(0.8/2999)` | `2.66756e-4` | `1.3338e-4` | `[0.3, 1.1]` |
+### research/tarefas/T-093/outbox/codigo/find_theta_refinado.patch
+  L1 [m2_ec_logdetrend] --- m2_ec_logdetrend.cpp	2026-08-21 12:08:18.294912900 -0300
+### research/tarefas/T-093/outbox/codigo/refinar-minimizador.sh
+  L99 [m2_ec_logdetrend] # linha de compilacao do cabecalho do proprio fonte (m2_ec_logdetrend.cpp:11)
+### research/tarefas/T-093/outbox/propostas.md
+  L121 [m2_ec_fast] ### oportunidade: material para OP-332 — refinada, a separacao entre m2_ec_fast e m2_ec_logdetrend cai por fator 1,33 entre as escalas, e nao por fato
+### research/tarefas/T-093/outbox/resultado.md
+  L73 [m2_ec_fast] | `m2_ec_fast.cpp` | `4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e` | sim |
+### research/tarefas/T-094/outbox/codigo/find_theta_refinado.patch
+  L1 [m2_ec_logdetrend] --- m2_ec_logdetrend.cpp	2026-08-21 12:08:18.294912900 -0300
+### research/tarefas/T-094/outbox/codigo/medir-terceira-escala.sh
+  L59 [m2_ec_fast] grade|ambas)  # troca A — grade de busca em alpha (m2_ec_fast.cpp:273-274)
+### research/tarefas/T-094/outbox/propostas.md
+  L57 [m2_ec_logdetrend] ultima janela e `{5e8,1e9}` e termina exatamente em `MAX_P`. Fonte: `m2_ec_logdetrend.cpp:246-250`
+### research/tarefas/T-094/outbox/resultado.md
+  L41 [m2_ec_logdetrend] cabecalho do proprio fonte (`m2_ec_logdetrend.cpp:11`):
+### research/tarefas/T-096/manifesto-montagem.md
+  L753 [m2_ec_fast] | PSQ-CODIGO-M2-EC-FAST | legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d91
+### research/tarefas/T-096/outbox/codigo/find_theta_refinado.patch
+  L1 [m2_ec_logdetrend] --- m2_ec_logdetrend.cpp	2026-08-21 12:08:18.294912900 -0300
+### research/tarefas/T-096/outbox/codigo/medir-janelas-comuns.sh
+  L6 [m2_ec_logdetrend] #   troca A (grade)    : m2_ec_logdetrend.cpp:261-262, ti<4000 -> ti<3000 e a grade de alpha
+### research/tarefas/T-096/outbox/codigo/restringir-janelas.sed
+  L7 [m2_ec_logdetrend] #    a mesma constante governa a tabela M2 de censo (m2_ec_logdetrend.cpp:301).
+### research/tarefas/T-096/outbox/propostas.md
+  L36 [m2_ec_logdetrend] - porque: `T-096` fixou a funcao objetivo numa direcao (a contagem de janelas) e o criterio de morte nao disparou — logo a contagem explica alguma coi
+### research/tarefas/T-097/manifesto-montagem.md
+  L255 [m2_ec_fast] 4. **Troca A** (grade de busca em `alpha`, doada por `m2_ec_fast.cpp:273-274`), so em `grade` e
+### research/tarefas/T-097/outbox/codigo/find_theta_refinado.patch
+  L1 [m2_ec_logdetrend] --- m2_ec_logdetrend.cpp	2026-08-21 12:08:18.294912900 -0300
+### research/tarefas/T-097/outbox/resultado.md
+  L42 [m2_ec_logdetrend] fonte (`m2_ec_logdetrend.cpp:11`): `g++ -O3 -march=native -std=c++17 -o m2log <fonte> -lm`.
+### research/tarefas/T-104/manifesto-montagem.md
+  L269 [m2_ec_fast] `m2_ec_fast.cpp`, congelado aqui:
+### research/tarefas/T-104/outbox/codigo/find_theta_refinado.patch
+  L1 [m2_ec_logdetrend] --- m2_ec_logdetrend.cpp	2026-08-21 12:08:18.294912900 -0300
+### research/tarefas/T-104/outbox/codigo/medir-duplamente-restrito.sh
+  L39 [m2_ec_logdetrend] echo "# fonte_congelado_sha256   = $SHA_BASE  (m2_ec_logdetrend.cpp)"
+### research/tarefas/T-104/outbox/codigo/restringir-janelas.sed
+  L7 [m2_ec_logdetrend] #    a mesma constante governa a tabela M2 de censo (m2_ec_logdetrend.cpp:301).
+### research/tarefas/T-104/outbox/resultado.md
+  L33 [m2_ec_fast] | digest do fonte doador `m2_ec_fast.cpp` | `4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e` — **bate** |
+### research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e6.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e6_repro.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e7.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e7_repro.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e8.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e9.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e6.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e6_repro.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e7.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e7_repro.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e8.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e9.txt
+  L2 [m2_ec_logdetrend] # fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
+### research/tarefas/T-104/tarefa.md
+  L24 [m2_ec_logdetrend] Proposta pelo executor de T-096, confirmada por agente-2. Motivo declarado: `T-096` fixou a funcao objetivo numa direcao (a contagem de janelas) e o c
+### research/tarefas/T-129/fontes/indice-linhas.txt
+  L1543 [m2_ec_fast] L56 [C-041] `REGISTRY.md:163` atribui a `frente_a_nicolas.cpp` em `C-041`, e nao a `m2_ec_fast.cpp`.
+### research/tarefas/T-136/outbox/resultado.md
+  L201 [m2_ec_fast] sobrevivem ali, e `m2_ec_fast.cpp` é nomeado no objetivo de `T-089`.
+### research/tarefas/T-139/manifesto-montagem.md
+  L3418 [m2_ec_fast] m2_ec_fast.cpp	13	1
+### research/tarefas/T-141/fontes/arvore-329f324e-pai.txt
+  L1562 [m2_ec_fast] m2_ec_fast.cpp
+### research/tarefas/T-141/fontes/arvore-hoje.txt
+  L271 [m2_ec_fast] m2_ec_fast.cpp
+### research/tarefas/T-141/outbox/resultado.md
+  L388 [m2_ec_fast] fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
+### research/tarefas/T-173/outbox/restauracao-auditoria-r-crivo/pedido.md
+  L80 [m2_ec_fast] guarda três `.cpp` (`m2_ec_detrended.cpp`, `m2_ec_fast.cpp`, `m2_ec_psiE.cpp`) e um `.js`
+### research/tarefas/T-184/fontes/indice-candidatos.txt
+  L726 [m2_ec_fast] | 2 | 13cd9b70452d | 13159 | `legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp` (+1) | `"cornacchia"` | 1 termo generico |
+### research/tarefas/T-200/outbox/codigo/operacao.test.js
+  L1292 [m2_ec_fast] assert.match(t085, /o `0\.894` é de `m2_ec_fast\.cpp`/);
+### research/tarefas/T-211/manifesto-montagem.md
+  L13 [m2_ec_logdetrend] outbox: [resultado.md, codigo-recuperado/m2_ec_logdetrend.cpp]
+### research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp
+  L92 [compute_ap_fast] int compute_ap_fast(i64 p){
+### research/tarefas/T-211/outbox/codigo/extrair.js
+  L13 [m2_ec_logdetrend] // Extrai os bytes do blob git para outbox/codigo-recuperado/m2_ec_logdetrend.cpp SEM shell e
+### research/tarefas/T-211/outbox/codigo/fixture-build.js
+  L34 [m2_ec_logdetrend] const REL_ARTEFATO = `research/tarefas/${TAREFA}/outbox/codigo-recuperado/m2_ec_logdetrend.cpp`;
+### research/tarefas/T-211/outbox/resultado.md
+  L12 [m2_ec_logdetrend] # T-211 — resultado: `m2_ec_logdetrend.cpp` extraido do blob git para a outbox, e `montar-contexto.js build` medido em fixture (OP-813)
+### research/tarefas/T-211/outbox/tabelas/extracao-saida.txt
+  L7 [m2_ec_logdetrend] "caminho_no_commit": "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp",
+### research/tarefas/T-211/outbox/tabelas/fixture-saida.txt
+  L14 [m2_ec_logdetrend] "caminho": "research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp",
+### research/tarefas/T-211/outbox/tabelas/pre-registro.txt
+  L6 [m2_ec_logdetrend] outbox/codigo-recuperado/m2_ec_logdetrend.cpp, entao `montar-contexto.js build` congela esse
+### research/tarefas/T-211/tarefa.md
+  L11 [m2_ec_logdetrend] criterio_de_morte: a tarefa falha se (1) o sha256 dos bytes de outbox/codigo-recuperado/m2_ec_logdetrend.cpp diferir de bcedb551c99ae61b8448f09fb43429
+### research/tarefas/T-214/manifesto-montagem.md
+  L41 [compute_ap_fast] - Transcrito de research/tarefas/T-092/manifesto-montagem.md (sha256 24d873bbd6d54bf9cee20aff1112e3146def95cc1f1cbbda901a19b729291e3f, T-092 concluida
+### research/tarefas/T-214/outbox/tabelas/antes-precedencia-t092-congelado.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-214/outbox/tabelas/antes-precedencia-t092-vivo.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-214/outbox/tabelas/depois-precedencia-t092-congelado.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-214/outbox/tabelas/depois-precedencia-t092-vivo.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-216/manifesto-montagem.md
+  L45 [compute_ap_fast] - Transcrito de research/tarefas/T-092/manifesto-montagem.md (sha256 24d873bbd6d54bf9cee20aff1112e3146def95cc1f1cbbda901a19b729291e3f; sed -n 189,200p
+### research/tarefas/T-216/outbox/codigo/t092.sh
+  L14 [compute_ap_fast] for t in 0.083951 0,083951 0.084428 0,084428 6590 56109 664579 78498 compute_ap_fast compute_ap divergencia_ap divap m2_ec_detrended MAX_P cornacchia 
+### research/tarefas/T-216/outbox/tabelas/antes-criterio1.txt
+  L4 [m2_ec_fast] MAX_P fontes-legadas/brain/: 26 hits: m2_ec_detrended.cpp:98,m2_ec_detrended.cpp:99,m2_ec_detrended.cpp:101,m2_ec_detrended.cpp:102,m2_ec_detrended.cp
+### research/tarefas/T-216/outbox/tabelas/antes-precedencia-t092-congelado.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-216/outbox/tabelas/antes-precedencia-t092-vivo.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-216/outbox/tabelas/contagens-por-termo.md
+  L28 [compute_ap_fast] | `compute_ap_fast` | `compute ap fast` | `compute ap fast` | 0 | 0 | 0 |
+### research/tarefas/T-216/outbox/tabelas/depois-criterio1.txt
+  L4 [m2_ec_fast] MAX_P fontes-legadas/brain/: 26 hits: m2_ec_detrended.cpp:98,m2_ec_detrended.cpp:99,m2_ec_detrended.cpp:101,m2_ec_detrended.cpp:102,m2_ec_detrended.cp
+### research/tarefas/T-216/outbox/tabelas/depois-precedencia-t092-congelado.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-216/outbox/tabelas/depois-precedencia-t092-vivo.txt
+  L104 [compute_ap_fast] "original": "compute_ap_fast",
+### research/tarefas/T-216/outbox/tabelas/termos-varredura.txt
+  L9 [compute_ap_fast] compute_ap_fast
+### research/tarefas/T-216/outbox/tabelas/v0-menos-v2-prefixo.json
+  L1 [m2_ec_logdetrend] [{"termo":"pi","arquivo":"fontes-legadas/README.md","linha":3},{"termo":"mu","arquivo":"fontes-legadas/README.md","linha":22},{"termo":"log","arquivo"
+### research/tarefas/T-216/outbox/tabelas/v0-menos-v2.md
+  L3488 [m2_ec_fast] | `sigma` | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md | 47 | SEM OCORRENCIA CRUA | \| m2_ec_fast 
+### research/tarefas/T-216/outbox/tabelas/v2-menos-v1.md
+  L55 [m2_ec_logdetrend] | `mu` | fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md | 32 | TOKEN INTEIRO | $$S_{\tex
+### research/tarefas/T-218/outbox/tabelas/alvos-leitura-validada.csv
+  L21 [resultados_m2_ec] "PSQ-RESULTADOS-M2-EC-2026-05-14";"fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md";"1";"~51";"Status: 
+### research/tarefas/T-218/outbox/tabelas/divergentes-validada.csv
+  L29 [resultados_m2_ec] "PSQ-RESULTADOS-M2-EC-2026-05-14";"research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md";"fontes-legadas/brain/pesquisas/primos_curva_eliptica/re
+### research/tarefas/T-229/fontes-externas/portao-t229.md
+  L60 [m2_ec_fast] Controles: `["não-resíduo::research/evidencias/externas/MED-C081-omega-exato-ate-1493.md","nao-residuo::research/labs/ramsey-paley-clique/lab.md","non
+### research/tarefas/T-229/manifesto-montagem.md
+  L79 [m2_ec_fast] - (A-09) `m2_ec_fast.cpp` l.1 e l.16-22 (comentarios "Cornacchia ... O(log p)" com busca deterministica
+### research/tarefas/T-229/outbox/codigo/a09-cornacchia-verbatim.cpp
+  L1 [m2_ec_fast] // m2_ec_fast.cpp — V9 otimizado: Cornacchia O(log p) + M₂ até 10⁹
+### research/tarefas/T-229/outbox/codigo/a09-cubo-do-nao-residuo.js
+  L9 [m2_ec_fast] // T-229, afirmacao A-09 (m2_ec_fast.cpp, l.16-22 do bundle): a funcao `cornacchia` toma
+### research/tarefas/T-229/outbox/codigo/a09-gera-cornacchia-verbatim.js
+  L10 [m2_ec_fast] // congelada de m2_ec_fast.cpp no bundle de T-229 (includes, mulmod, powmod, modinv e a funcao
+### research/tarefas/T-229/outbox/codigo/tabela.js
+  L23 [m2_ec_fast] ["A-09a", "m2_ec_fast.cpp:1;21;22", "Q28;Q29;Q30", "complementada"],
+### research/tarefas/T-229/outbox/codigo/verifica-trechos.js
+  L43 [m2_ec_fast] ["Q28", "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp", 1, "// m2_ec_fast.cpp — V9 otimizado: Cornacchia O(log p)
+### research/tarefas/T-229/outbox/como-regenerar.md
+  L35 [m2_ec_fast] node outbox/codigo/a09-gera-cornacchia-verbatim.js bundle/arquivos/fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp o
+### research/tarefas/T-229/outbox/propostas.md
+  L33 [m2_ec_fast] ### oportunidade: m2_ec_fast.cpp — o caminho "Cornacchia O(log p)" devolve false em 85,53% dos primos p = 1 mod 3 ate 10^6 e cai no fallback O(sqrt p)
+### research/tarefas/T-229/outbox/resultado.md
+  L99 [m2_ec_fast] | A-09a | `m2_ec_fast.cpp:1`: "// m2_ec_fast.cpp — V9 otimizado: Cornacchia O(log p) + M₂ até 10⁹"; `:21`: "// Find cube root of unity: g^((p-1)/3) wh
+### research/tarefas/T-229/outbox/tabelas/afirmacao-x-corolario.csv
+  L11 [m2_ec_fast] "A-09a","m2_ec_fast.cpp:1;21;22","Q28;Q29;Q30","complementada"
+### research/tarefas/T-229/outbox/tabelas/verifica-trechos.txt
+  L28 [m2_ec_fast] Q28	OK	fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp:1	ocorrencias_no_arquivo=1
+### research/tarefas/T-230/outbox/tabelas/regressao-varredura.json
+  L14 [compute_ap_fast] "compute_ap_fast",
+### research/tarefas/T-235/manifesto-montagem.md
+  L36 [m2_ec_fast] A funcao `cornacchia` (l.16-66) de `m2_ec_fast.cpp` (copia congelada, sha256 `4a367ad3ab25...`)
+### research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp
+  L9 [m2_ec_fast] // Sucessor de `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp`,
+### research/tarefas/T-235/outbox/codigo/gera-medicao.js
+  L9 [m2_ec_fast] // Gera medicao.cpp: l.1..(antes de "struct Pt") da copia congelada de m2_ec_fast.cpp VERBATIM
+### research/tarefas/T-235/outbox/codigo/main-medicao.inc
+  L1 [m2_ec_fast] // ---- main de contagem (T-235; nao faz parte de m2_ec_fast.cpp) ----
+### research/tarefas/T-235/outbox/resultado.md
+  L11 [m2_ec_fast] # RES-T-235 — sucessor corrigido de `cornacchia` (m2_ec_fast.cpp)
+### research/tarefas/T-235/tarefa.md
+  L16 [m2_ec_fast] # T-235 — OP-893: caminho Cornacchia de m2_ec_fast.cpp quase nunca e seguido; sucessor corrigido e medido
+
+## excluidos por classe (apenas contagem por classe)
+
+/^research\/tarefas\/[^/]+\/bundle\// : 697
+/^research\/tarefas\/[^/]+\/eventos\// : 47
+/\.log\.md$/ : 21
+/^research\/rodadas\// : 8
+/^research\/migracao\/inventario-bruto\// : 2
+/^research\/testes\// : 2
+/^research\/tarefas\/T-239\// : 1

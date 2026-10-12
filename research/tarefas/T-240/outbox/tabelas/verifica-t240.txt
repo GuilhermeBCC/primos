@@ -1,0 +1,47 @@
+# verifica-t240: trechos verbatim no bundle congelado (indexOf, sensivel a caixa)
+T1 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 61 (ocorrencias 2)
+T2 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 66 (ocorrencias 1)
+T3 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 62 (ocorrencias 1)
+T4 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 65 (ocorrencias 1)
+T5 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 73 (ocorrencias 1)
+T6 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 111 (ocorrencias 1)
+T7 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 90 (ocorrencias 1)
+T8 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 128 (ocorrencias 1)
+T9 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 96 (ocorrencias 1)
+T10 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 76 (ocorrencias 1)
+T11 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 122 (ocorrencias 1)
+T12 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 145 (ocorrencias 1)
+T13 ok  research/tarefas/T-240/fontes-externas/IWA-terceiros-mcom-extrato.md linha 49 (ocorrencias 1)
+T14 ok  research/tarefas/T-240/fontes-externas/IWA-terceiros-mcom-extrato.md linha 60 (ocorrencias 1)
+T15 ok  research/tarefas/T-240/fontes-externas/IWA-terceiros-mcom-extrato.md linha 66 (ocorrencias 1)
+T16 ok  research/tarefas/T-240/fontes-externas/IWA-terceiros-mcom-extrato.md linha 53 (ocorrencias 1)
+T17 ok  research/tarefas/T-240/fontes-externas/tentativas.md linha 30 (ocorrencias 1)
+T18 ok  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex linha 76 (ocorrencias 1)
+T19 ok  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex linha 190 (ocorrencias 1)
+T20 ok  fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md linha 22 (ocorrencias 1)
+T21 ok  fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md linha 37 (ocorrencias 1)
+T22 ok  research/tarefas/T-227/outbox/nota-datada.md linha 57 (ocorrencias 18)
+T23 ok  research/tarefas/T-232/outbox/nota-datada.md linha 68 (ocorrencias 1)
+T24 ok  research/tarefas/T-232/outbox/nota-datada.md linha 67 (ocorrencias 1)
+
+# controles negativos (todos tem de dar AUSENTE)
+N1 AUSENTE como esperado: "C(r) << r^2."
+N2 AUSENTE como esperado: "C(r) r2 log r."
+N3 AUSENTE como esperado: "C_0(r) << r^2 log^3 r"
+N4 AUSENTE como esperado: "h(r) r2 log2 r"
+N5 AUSENTE como esperado: "was proved by Iwaniec \\cite{Iwaniec78} with a logarithmic"
+N6 AUSENTE como esperado: " 258| from [3] the estimate C(r)          r2log2r."
+
+# linhas do draft e dos RESUMO com a palavra Iwaniec (RegExp /Iwaniec/ do Node, sem flag i, por linha)
+artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex: 247 linhas, linhas com Iwaniec = [23,29,76,84,85,190,193,194,195,197,202,203,206,208,212,239]
+  l.23: janela de +-150 caracteres contem 'log'? false
+  l.29: janela de +-150 caracteres contem 'log'? false
+  l.76: janela de +-150 caracteres contem 'log'? false
+  l.190: janela de +-150 caracteres contem 'log'? false
+fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md: 76 linhas, linhas com Iwaniec = [22]
+  l.22: janela de +-150 caracteres contem 'log'? false
+fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md: 61 linhas, linhas com Iwaniec = [37]
+  l.37: janela de +-150 caracteres contem 'log'? false
+controle positivo: /Iwaniec/ em research/tarefas/T-227/outbox/nota-datada.md (191 linhas): 13 linhas
+
+falhas: 0

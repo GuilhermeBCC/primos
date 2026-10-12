@@ -1,0 +1,39 @@
+PRE-REGISTRO T-239 (escrito por cientifico-T239-s1 em 2026-10-12, ANTES de compilar ou contar qualquer coisa do programa de medicao)
+
+Fonte da hipotese: OP-899 (bundle) e T-092/resultado.md (bundle). Nenhum numero abaixo foi medido por mim ainda.
+
+HIPOTESE. Se a guarda `if(i>0&&(c[i]==c[0]||c[i]==-c[0]))continue;` de compute_ap_fast (m2_ec_fast.cpp l.122) for trocada por
+`if(i>0&&c[i]==c[0])continue;` (unica mudanca de logica), entao o candidato -c[0] passa a ser testado e a funcao devolve o a_p
+verdadeiro de y^2=x^3+7 em todo p = 1 mod 3, 13 <= p < 30000, porque c[1] = -c[0] sempre, logo a guarda original exclui o candidato
+-c[0] e, quando a_p = -c[0], so pode devolver outro candidato (que e aceito se [p+1-c]P = O para o ponto P unico testado) ou 0.
+
+PREDICAO (a medir, nao a assumir). Contra a contagem de pontos por forca bruta:
+  P1. celula (guarda original, cornacchia original): acertos proximos de 1319 de 1609 (numero de OP-899, NAO verificado por mim).
+  P2. celula (guarda corrigida, cornacchia original): acertos proximos de 1605 de 1609 (OP-899).
+  P3. celula (guarda corrigida, cornacchia_v2): acertos >= 1605. Se houver erro residual, sua causa e distinta da guarda
+      (hipotese de trabalho: o teste [N]P = O com um unico ponto P aceita mais de um candidato quando P tem ordem pequena).
+  P4. a ordem de (s,t) devolvida por cornacchia so muda c[0] (o conjunto {c} e o mesmo para (s,t) e (t,s)); na guarda original isso
+      muda quais candidatos sao pulados, na guarda corrigida nao deve mudar o resultado (c[0] so e pulado como duplicata).
+  P5. a_p = 0 em todo p = 2 mod 3 (supersingular); |a_p| <= 2 sqrt(p); a_p pertence ao conjunto c em todo p = 1 mod 3.
+
+CRITERIO DE SUCESSO (apoiada). Celula final = (guarda corrigida + cornacchia_v2) com 0 divergencias de a_p contra a forca bruta nos
+1609 (ou N medido) primos p = 1 mod 3, 13 <= p < 30000; ground truth do instrumento passando (abaixo).
+CRITERIO DE MORTE (abandonada). Qualquer divergencia de a_p na celula final depois de, no maximo, UMA tentativa 2 (regra 4 das
+Instrucoes: so se o diagnostico por primo mostrar causa distinta da guarda; nesse caso a tentativa 2 troca o teste de candidato por
+desambiguacao com um segundo ponto da curva e e reportada como segunda tentativa, nunca no lugar da primeira). Para a auditoria:
+morre se TODOS os artefatos candidatos ficarem `indeterminado`. O criterio de OP-899 [relato: OP-899, secao Criterio de morte] (subir de 1319 para o limiar 1600, de 1609) e reportado a parte.
+Tentativas: 1 (guarda) + ate 1 (desambiguacao). Depois disso nao itera.
+
+GROUND TRUTH DO INSTRUMENTO (tem de aparecer no output, antes das contagens; falhou algo, nada do programa vale):
+  G1. pi(10^6) = 78498 por crivo proprio do programa.
+  G2. forca bruta por tabela de quadrados == forca bruta por criterio de Euler (powmod) em TODO primo p < 30000 (dois metodos independentes
+      de calcular o simbolo de Legendre); 0 discordancias.
+  G3. |a_p| <= 2 sqrt(p) em todo primo; a_p = 0 em todo p = 2 mod 3; a_p em {c(s,t)} em todo p = 1 mod 3 (c de cornacchia_v2).
+  G4. contagem de p = 1 mod 3 em [13, 30000): reportar o valor medido (OP-899 diz 1609).
+
+RIGOR PRETENDIDO. R2 (verificacao computacional exaustiva na faixa declarada contra um metodo independente; sem prova formal; nao vale fora da faixa).
+Controles: nao ha estatistica candidata nem dado aleatorio, entao modelo nulo e seeds nao se aplicam (declarado nas Instrucoes §5).
+Estado da maquina e tempo: informativos, com segundos_cpu/segundos_parede (papel §5).
+
+AUDITORIA (parte B): regra afetado / nao-afetado / indeterminado como em Instrucoes §3.6; classificacao pelo trecho no bundle, nunca pelo nome do arquivo;
+tentar refutar cada nao-afetado procurando, no bundle, prosa que atribua numero do artefato a execucao de m2_ec_fast.cpp ou m2_ec_logdetrend.cpp.

@@ -179,6 +179,45 @@ function main(raizArg, saidaExtra) {
     if (naoUsados.length) out(`registrados mas nao encontrados na redacao (conferir se a nota os cita com outra grafia): ${naoUsados.join(", ")}`);
   } else out("(nota-datada.md e resultado.md ainda nao existem: sentido inverso nao conferido)");
 
+  // B2. todo trecho entre *"..."* (italico com aspas) fora de bloco de codigo, em nota-datada.md e resultado.md,
+  // tem de existir em algum arquivo do bundle (corpus normalizado: prefixo "NNN| " e <FF> dos extratos removidos,
+  // "*" e quebras de linha colapsados em espaco simples)
+  function corpus() {
+    const partes = [];
+    (function anda(dir) {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) anda(p);
+        else if (/.(md|txt|tex|csv|js)$/.test(e.name)) {
+          let t = fs.readFileSync(p, "utf8").replace(/
+/g, "
+");
+          if (p.includes("fontes-externas")) t = t.split("
+").map((l) => l.replace(/^s*d+| ?/, "")).join("
+");
+          partes.push(t.replace(/<FF>/g, ""));
+        }
+      }
+    })(raiz);
+    return partes.join("
+").replace(/[*]/g, "").replace(/s+/g, " ");
+  }
+  out("
+## B2. citacoes em italico com aspas de nota-datada.md e resultado.md existem no bundle");
+  if (nota || resu) {
+    const C = corpus();
+    let tot = 0, bad = 0;
+    for (const [nome, txt] of [["nota-datada.md", nota], ["resultado.md", resu]]) {
+      const semCodigo = txt.replace(/```[sS]*?```/g, "");
+      for (const m of semCodigo.matchAll(/*"([^"]+)"*/g)) {
+        tot++;
+        const q = m[1].replace(/[*]/g, "").replace(/s+/g, " ").trim();
+        if (!C.includes(q)) { bad++; falha("citacao ausente do bundle em " + nome + ": " + q.slice(0, 90)); }
+      }
+    }
+    out("citacoes *\"...\"* conferidas: " + tot + "; ausentes do corpus do bundle: " + bad + " (corpus: " + Math.round(C.length / 1000) + "k caracteres)");
+  } else out("(nota-datada.md e resultado.md ainda nao existem)");
+
   // ---------- C. OP-883 ----------
   out("\n## C. OP-883 (draft: Iwaniec e 'decreasing')");
   const d = linhas(R.draft);

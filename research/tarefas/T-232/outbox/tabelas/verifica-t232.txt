@@ -1,0 +1,146 @@
+## A. ground truth
+pi(1000000) = 78498 (tabela: 78498) OK
+pi(10000000) = 664579 (tabela: 664579) OK
+p_25 = 97 (esperado 97): OK; pi(97) = 25
+
+## B. trechos verbatim (arquivo:linha, comparacao por indexOf na linha; extratos pela numeracao do integral)
+OK    Q-D23 draft_artigo_fase1.tex:23
+OK    Q-D76a draft_artigo_fase1.tex:76
+OK    Q-D76b draft_artigo_fase1.tex:76
+OK    Q-D76c draft_artigo_fase1.tex:76
+OK    Q-D178 draft_artigo_fase1.tex:178
+OK    Q-D203 draft_artigo_fase1.tex:203
+OK    Q-D71 draft_artigo_fase1.tex:71
+OK    Q-D71b draft_artigo_fase1.tex:71
+OK    Q-A77 021a.excerto.txt:77
+OK    Q-A78 021a.excerto.txt:78
+OK    Q-A79 021a.excerto.txt:79
+OK    Q-A84 021a.excerto.txt:84
+OK    Q-A85 021a.excerto.txt:85
+OK    Q-A87 021a.excerto.txt:87
+OK    Q-A727 021a.excerto.txt:727
+OK    Q-A730 021a.excerto.txt:730
+OK    Q-A781 021a.excerto.txt:781
+OK    Q-A120 021a.excerto.txt:120
+OK    Q-A121 021a.excerto.txt:121
+OK    Q-LEAN 021.md:9
+OK    Q-C21 COW-1208-5342v2-extrato.md:21
+OK    Q-C23 COW-1208-5342v2-extrato.md:23
+OK    Q-C26 COW-1208-5342v2-extrato.md:26
+OK    Q-C28 COW-1208-5342v2-extrato.md:28
+OK    Q-C30 COW-1208-5342v2-extrato.md:30
+OK    Q-C655 COW-1208-5342v2-extrato.md:655
+OK    Q-H32 HSA-2012-jacobsrev-preprint-extrato.md:32
+OK    Q-H63 HSA-2012-jacobsrev-preprint-extrato.md:63
+OK    Q-H66 HSA-2012-jacobsrev-preprint-extrato.md:66
+OK    Q-H746 HSA-2012-jacobsrev-preprint-extrato.md:746
+OK    Q-Z67 ZIL-1903-11973v2-extrato.md:67
+OK    Q-Z537 ZIL-1903-11973v2-extrato.md:537
+OK    Q-Z544 ZIL-1903-11973v2-extrato.md:544
+OK    Q-ZM38 ZIM-1611-03310v2-extrato.md:38
+OK    Q-ZM1323 ZIM-1611-03310v2-extrato.md:1323
+OK    Q-ZM147 ZIM-1611-03310v2-extrato.md:147
+OK    Q-B604 Bacias Compostas Induzidas por CRT.md:604
+OK    Q-B605 Bacias Compostas Induzidas por CRT.md:605
+OK    Q-B611 Bacias Compostas Induzidas por CRT.md:611
+OK    Q-B613 Bacias Compostas Induzidas por CRT.md:613
+OK    Q-B653 Bacias Compostas Induzidas por CRT.md:653
+OK    Q-B669 Bacias Compostas Induzidas por CRT.md:669
+OK    Q-B687 Bacias Compostas Induzidas por CRT.md:687
+OK    Q-G17 RESUMO.md:17
+OK    Q-G52 RESUMO.md:52
+OK    Q-G53 RESUMO.md:53
+OK    Q-G59 RESUMO.md:59
+OK    Q-G60 RESUMO.md:60
+OK    Q-R23 RESUMO.md:23
+OK    Q-R24 RESUMO.md:24
+OK    Q-R45 RESUMO.md:45
+OK    Q-R48 RESUMO.md:48
+OK    Q-R53 RESUMO.md:53
+OK    Q-T110 resultado.md:110
+OK    Q-T110b resultado.md:110
+OK    Q-I100 instrucoes.md:100
+OK    Q-I101 instrucoes.md:101
+OK    Q-I102 instrucoes.md:102
+OK    Q-I103 instrucoes.md:103
+OK    Q-I95 instrucoes.md:96
+OK    Q-I96 instrucoes.md:97
+trechos OK: 61 de 61
+trechos registrados que aparecem em nota-datada.md ou resultado.md: 19 de 61
+registrados mas nao encontrados na redacao (conferir se a nota os cita com outra grafia): Q-D76a, Q-D76b, Q-D76c, Q-D178, Q-D203, Q-D71, Q-D71b, Q-A727, Q-A730, Q-A781, Q-LEAN, Q-C21, Q-C26, Q-C30, Q-C655, Q-H63, Q-H66, Q-H746, Q-Z67, Q-Z537, Q-ZM38, Q-ZM147, Q-B604, Q-B605, Q-B669, Q-G17, Q-G52, Q-G53, Q-G59, Q-G60, Q-R23, Q-R24, Q-R45, Q-R48, Q-R53, Q-T110b, Q-I100, Q-I101, Q-I102, Q-I103, Q-I95, Q-I96
+
+## C. OP-883 (draft: Iwaniec e 'decreasing')
+linhas do draft com "Iwaniec" (RegExp do Node, 1 arquivo, 211 linhas): 23, 29, 76, 178, 203
+'decreasing' na l.76: true; 'was proved by Iwaniec' na l.178: true; comentarios % de errata no draft: 0
+criterio de morte de OP-883 disparou (texto-alvo ja corrigido)? NAO
+pontos de insercao no draft: l.77 em branco: true; l.179 em branco: true; l.76 e l.178 sao os paragrafos citados: true
+linhas da tabela parseadas: 10 (esperado 10)
+n	B	K_crit	j(OEIS)	pi(B)	K/n^2	linha
+6	13	21	22	6	0.5833	59
+7	17	25	26	7	0.5102	60
+8	19	33	34	8	0.5156	61
+9	23	39	40	9	0.4815	62
+10	29	45	46	10	0.4500	63
+11	31	57	58	11	0.4711	64
+14	43	89	90	14	0.4541	65
+15	47	99	100	15	0.4400	66
+20	71	173	174	20	0.4325	67
+25	97	257	258	25	0.4112	68
+subidas consecutivas da razao K/n^2 na tabela do draft (2): 7->8: 0.5102 -> 0.5156 (+0.0054) ; 10->11: 0.4500 -> 0.4711 (+0.0211)
+extremos: primeiro 0.5833 (texto: 0.583), ultimo 0.4112 (texto: 0.411)
+serie publicada (razao-k2.txt): 49 linhas, k de 6 a 54
+linhas da tabela do draft que casam com a serie publicada (p_k, h(k), h(k)-1 = B, j, K_crit): 10 de 10
+k (6..54) em que (h(k)-1)/k^2 sobe em relacao a k-1: 13 de 48 passos: 8,11,14,19,20,25,31,32,34,37,40,48,51
+(h(k)-1)/k^2 em k=6..54: maximo 0.5833, minimo 0.2939; em k=54: 0.2939, em k=25: 0.4112
+
+varredura de /Iwaniec/ nas tres fontes (RegExp do Node, por linha; extratos: linhas 'NNN|' do integral; denominador = o que o extrato contem):
+  021a excerto: 786 linhas no arquivo; linhas com Iwaniec: 77, 84, 697, 727, 730, 733
+  Costello-Watts extrato: 217 linhas no arquivo; linhas com Iwaniec: arq:58, 26, 655
+  Hajdu-Saradha extrato: 270 linhas no arquivo; linhas com Iwaniec: 63, 746
+  controle positivo (a mesma RegExp reencontra Iwaniec nas tres fontes): OK
+  as quatro atribuicoes registradas (Q-A78, Q-A85, Q-C28, Q-H66) trazem fator log: OK
+
+## D. OP-886 (K_crit(97) = 257 e valor tabelado)
+  Bacias: 799 linhas; linhas com Ziller|Hagedorn|Morack|Costello|Hajdu|Saradha: 0
+  primos_gaps/RESUMO: 76 linhas; linhas com Ziller|Hagedorn|Morack|Costello|Hajdu|Saradha: 0
+  complexidade/RESUMO: 61 linhas; linhas com Ziller|Hagedorn|Morack|Costello|Hajdu|Saradha: 0
+  denominador: 3 arquivos, 936 linhas; hits: 0
+  controle positivo (mesmo RegExp reencontra 'Hajdu' no draft, que o cita em l.178 e l.203): OK
+  tentativa de refutar o zero (afirmacao em prosa sem o nome; RegExp /literatura|tabelad|publicad|j\(P|Jacobsthal exatos|valores conhecidos|OEIS/i):
+    Bacias:669: 5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos 
+    primos_gaps/RESUMO:53: | 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |
+    primos_gaps/RESUMO:59: - Falta comparação formal com valores conhecidos de Jacobsthal
+    complexidade/RESUMO:48: | 6 | **Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes | 🥉 | pesquisa |
+  linhas em prosa devolvidas: 4 (leitura de cada uma a cargo do resultado.md)
+criterio de morte de OP-886 (os tres textos ja citam Ziller/Hagedorn) disparou? NAO
+  Ziller Tab. 2 l.544: k=25 p_k=97 q_k=113 h=258 H=258  => j(P_25) - 1 = 257
+  Ziller-Morack Tab. 1 l.1323: n=25 p_n=97 h(n)=258 omega=128 nseq=4; 2*omega+2 = 258
+  K_crit(97) do lab (Bacias l.604-605: K=257 SAT, K=258 TIMEOUT) e do draft (l.68: 257): 257 ; ponte: 257 = 257: OK
+  inconsistencia adjacente (nao e objeto): legenda do draft l.71 diz TIMEOUT a 1200s para K=258; Bacias l.605 diz 4 h.
+  RES-T-226 contem '**Ramo do critério de morte que se aplica: j(P_25)': true
+  RES-T-226 contem 'NÃO foi lido': true
+  RES-T-226 contem 'HTTP 403': true
+
+## E. OP-888 (celula 021 x O1-d de T-225)
+  CSV: cabecalho familia|afirmacao|objetivo|classe|trecho_manuscrito|fonte_afirmacao|afirmacao_resumo|nota; 138 celulas de dados; campos por linha: 8
+  fam 003 O1-d classe=intocada
+  fam 007 O1-d classe=intocada
+  fam 011 O1-d classe=intocada
+  fam 012 O1-d classe=intocada
+  fam 021 O1-d classe=complementada
+  fam 026 O1-d classe=intocada
+  contagem por classe, do CSV: {"superada":5,"intocada":123,"complementada":7,"contradita":3}
+  contagem declarada em tabela-contagem.txt: por classe: {"superada":5,"intocada":123,"complementada":7,"contradita":3}
+  CSV e tabela-contagem.txt concordam: OK
+  contagem por classe APOS a errata (021 x O1-d: complementada -> perde-precedencia): {"superada":5,"intocada":123,"complementada":6,"contradita":3,"perde-precedencia":1} (soma 138)
+  celulas em superada|contradita|perde-precedencia: antes 8, depois 9
+  O1-d, campo objetivo da celula 021: 'frente C/G, sem objetivo (registrada, nao conta)' (igual a 'frente C/G, sem objetivo (registrada, nao conta)': true); logo a errata nao altera a contagem que conta para o criterio de T-225 (so 003xO6-a): OK
+  T-225 resultado.md: linhas com O1-d: 110
+  T-225 RC-T-225: linhas com O1-d: 184,194
+  T-225 tarefa.md: linhas com O1-d: nenhuma
+  T-225 CSV: linhas com O1-d: 17,40,63,86,109,132
+  alguma linha com O1-d que ja declare perde-precedencia/errata (fora do 'pode subir ... proposta 1')? NAO
+  criterio de morte de OP-888 disparou? NAO
+
+motor: node v26.7.0
+FALHAS: 0

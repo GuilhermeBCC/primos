@@ -1,0 +1,6 @@
+# conferir-main.js (T-234, etapa 0)
+comando de rede: curl -s -o commit-main.json https://api.github.com/repos/openai/math/commits/main (HTTP 200, 2026-10-11T21:29Z)
+main=fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+data_commit=2026-10-08T05:20:00Z
+commit_T-228=fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+main == commit de T-228: SIM

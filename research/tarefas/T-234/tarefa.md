@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-234
-estado_operacional: criada
+estado_operacional: reivindicada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se pt/main.tex ja contiver a nota sobre sigma > 7/8 de openai/math 003, medido por busca com controle positivo
 criado_em: 2026-10-11T21:26:18.527Z
-atualizado_em: 2026-10-11T21:26:18.527Z
+atualizado_em: 2026-10-11T21:32:14.685Z
 ---
 
 # T-234 — OP-892: nota datada de sigma > 7/8 tambem em artigos/05_riemann_geometric_constraint/pt/main.tex

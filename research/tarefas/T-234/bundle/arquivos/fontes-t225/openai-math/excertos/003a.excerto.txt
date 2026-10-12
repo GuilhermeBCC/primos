@@ -1,0 +1,751 @@
+ The Quasi-Riemann Hypothesis
+
+ A Zero-Free Half-Plane ℜs > 7/8
+
+ OpenAI
+ 30 September 2026
+
+ Abstract
+ √
+
+ We prove that all finite-order Hecke L-functions over Q( −3) and all Dirichlet
+L-functions are zero-free in the half-plane ℜs > 7/8, with the principal pole at s = 1
+allowed. In particular, the Riemann zeta function is zero-free in this half-plane, proving the
+quasi-Riemann hypothesis.
+
+Contents
+
+1 Introduction 4
+
+2 From a common signal to a zero-free half-plane 8
+
+I The quasi-Riemann hypothesis 10
+
+3 A first zero-free half-plane 10
+
+4 Arithmetic and analytic preliminaries 10
+
+4.1 Arithmetic notation and coefficient classes . . . . . . . . . . . . . . . . . . . . . . 10
+
+4.2 Gauss sums and the finite reciprocity phase . . . . . . . . . . . . . . . . . . . . . 13
+
+4.3 Smooth norm profiles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+4.4 Growth and logarithmic control for Hecke functions . . . . . . . . . . . . . . . . . 21
+
+5 Completed cubic reflection and unmarked row energy 24
+
+5.1 The completed reflection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+5.2 Element rows and fixed sectors . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+[... linhas omitidas 41-90 do texto integral ...]
+11 The 11/12 conclusion 82
+
+11.1 Choosing the final height . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+
+11.2 Transfer to Dirichlet L-functions . . . . . . . . . . . . . . . . . . . . . . . . . . . 84
+
+II The seven-eighths zero-free half-plane 85
+
+12 The compensated probe 85
+
+13 Coefficient conventions and finite correlations 87
+
+13.1 Additional coefficient conditions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+[... linhas omitidas 104-190 do texto integral ...]
+1 Introduction
+
+ √
+Let F = Q( −3), let O be its ring of integers, and write N a = |O/a| for the norm of a nonzero
+integral ideal. A finite-order Hecke character η modulo a nonzero integral ideal f is a character
+of the ray class group modulo f, extended by zero to ideals not coprime to f. This agrees with
+the usual finite-order idelic definition: the complex place contributes no nontrivial finite-order
+continuous character [22, Chapter VI, Section 1]. For ℜs > 1, put
+
+LF (s, η) = η(a) 1 − η(p)(N p)−s −1 .
+ (N a)s =
+ a̸=0 p
+
+The same notation denotes its meromorphic continuation. For a Dirichlet character χ modulo q,
+extended by zero on nonunits, we likewise write
+
+L(s, χ) = χ(n) (ℜs > 1)
+
+ n≥1 ns
+
+and then continue meromorphically; the character modulo 1 gives the Riemann zeta function
+ζ(s). The problem here is uniform exclusion: to find a constant σ0 < 1, independent of the
+character, its conductor, and the height, such that these functions have no zeros in ℜs > σ0.
+
+ For ζ alone, the existence of a fixed σ0 < 1 for which ζ(s) ̸= 0 in ℜs > σ0 is called the
+quasi-Riemann hypothesis [3, Section 1]. It asks for one gap valid at every height, not merely
+nonvanishing on ℜs = 1. The corresponding uniform formulation over all Dirichlet characters
+appears in [9, p. 288, Equation (1.4) and the following paragraph].
+
+ The connection between these functions and prime distribution has a long history. Dirichlet’s
+1837 proof of infinitude of primes in every reduced arithmetic progression introduced the character
+L-series that separate residue classes [7]. Riemann’s 1859 memoir related the zeros of ζ to the
+distribution of primes and formulated the critical-line conjecture [25]. Hadamard and de la Vallée
+Poussin independently proved in 1896 that ζ has no zero on ℜs = 1, obtaining the prime number
+theorem [15, 28]. Hecke subsequently developed the character zeta functions and their analytic
+theory over number fields [18].
+
+ Classical zero-free regions for Hecke L-functions approach the line ℜs = 1 as the conductor
+or height increases and can allow one simple real exceptional zero; a precise form for abelian
+extensions is given by [27, Theorem 3.1]. Such regions do not give uniform exclusion in a fixed
+half-plane. Zero-density estimates address a different question: they bound the number of zeros
+to the right of a given vertical line. For example, Guth and Maynard’s large-value estimates
+improve zero-density bounds for ζ [14, Theorem 1.2], but these zero-density bounds do not
+exclude every zero.
+
+ √
+Theorem 1.1. Every finite-order Hecke L-function over F = Q( −3) has no zero in ℜs > 7/8.
+The same holds for every Dirichlet L-function, including ζ(s). A pole at s = 1 for a principal
+character is allowed.
+
+ In particular, Theorem 1.1 resolves the quasi-Riemann hypothesis affirmatively: the supre-
+mum of the real parts of the nontrivial zeros of ζ, namely its zeros in 0 < ℜs < 1, is at most 7/8.
+The boundary ℜs = 7/8 is not included, while any exceptional real zero in (7/8, 1) is excluded.
+The theorem does not establish the Riemann hypothesis or its generalized versions, which place
+nontrivial zeros on ℜs = 1/2. The Riemann hypothesis remains open [5].
+
+ Kubota’s metaplectic theory and Patterson’s cubic theta series provide the automorphic set-
+ting [20, 24]. We use the unconditional explicit cusp expansions recorded by Dunn and Radziwiłł
+[8, Section 5 and Appendix A]; their GRH-conditional prime asymptotic is not an input. The
+corresponding first-moment asymptotic is proved unconditionally in an independent manuscript
+[23, Theorem 1.1]; that result is also not used here. Proposition 5.1 derives the reflection used
+here while retaining the characters’ zero-on-nonunit restrictions.
+
+ 4
+ The character large-sieve arguments build on the quadratic Hecke-family estimate of Gold-
+makher and Louvel [13, Definition 1 and Theorem 1.1], the higher-order norm recursion of
+Blomer, Goldmakher, and Louvel [4, Theorem 1.3 and Section 3], and Heath-Brown’s cubic es-
+timate [17, Theorem 2]. We prove the precise sextic specialization needed here in Lemma 9.1,
+using paired residue characters to carry out that recursion in the primary-generator convention.
+An Eisenstein-integer form is also recorded by Gao and Zhao [12, Lemma 2.9]. The recursive
+moment arguments are related to the framework of Heath-Brown’s quadratic method [16, Section
+2]. We also use the ordinary Hecke functional equation [11, Equation (1.1)] and prime counting
+in a fixed ray class [27, Theorem 1.1].
+
+ The planar additive large sieve used in the first stage is classical; compare Huxley’s mul-
+tivariable and number-field inequality [19] and the Poisson proof in [1, Section 3, Theorem 3].
+We include a direct Eisenstein-lattice proof to record the normalization needed for the reduced-
+fraction expansion. David, de Faveri, Dunn, and Stucky combine Patterson’s coefficients, the
+cubic large sieve, and mollified moments to prove nonvanishing at s = 1/2 for a positive pro-
+portion of a cubic Hecke family [6, Theorem 1.1 and Section 1.2]. The zero detector below uses
+the classical truncated-inverse mechanism; compare [21, Appendix C], and for a higher-order-
+character density application [4, Corollary 1.6 and Section 5].
+
+ The proof has two stages, each comparing two representations of a completed cubic-theta
+sum but using a different normalized sum in the continuation argument. Part I proves the corre-
+sponding 11/12 assertion in Theorem 3.1, already obtaining a fixed zero-free half-plane for both
+families. Part II starts from that conclusion and introduces prime compensation, asymmetric
+scales, and two additional moment estimates. The contribution developed here is the construc-
+tion of these compatible reflected and Poisson comparisons, including the principal residues, with
+positive exponent margins chosen independently of the target character.
+
+Proof overview
+
+A common continuation principle. The analytic argument begins with the family of prim-
+
+itive finite-order Hecke characters over F . Let β∗ be the supremum of 1/2 and the real parts
+of their zeros in 1/2 ≤ ℜs ≤ 1; poles are not included. Imprimitive characters have the same
+
+possible zeros in ℜs > 0, because the finitely omitted Euler factors are nonzero there. If β∗
+exceeds a proposed boundary σ0, the task is to continue every target reciprocal across a common
+positive distance to the left of β∗.
+
+ Section 2 gives the precise criterion. For each target η and large real scale Z, it compares a
+
+normalized character sum with a Mellin integral containing 1/LF (s, η), after deletion of finitely
+many Euler factors and multiplication by a holomorphic factor bounded away from zero. A
+
+direct bound for the sum and a power-saving bound for its difference from that integral imply
+
+the required continuation. The two parts use this same principle with different affine powers of
+
+Z in the Mellin integral:
+
+ CI(s) = s − 2 CII(s) − 11
+ , = s .
+ 3 16
+
+Thus the common analytic principle does not identify the two normalized sums. Only the positive
+
+power margins must be independent of η; fixed-character constants and lower thresholds may
+
+depend on it.
+
+The completed sum. Section 4 sets up the sextic residue characters over O, always retaining
+their zero values on nonunits. The base sum in Section 6 averages smoothed cubic-theta Fourier
+coefficients against these characters and a fixed target η. After the fixed rescaling in the theta
+expansion, the completed indices are cn3, where c, n ∈ O are congruent to 1 modulo 3 and c is
+squarefree. The variables c and n may share prime factors. Here completion means retaining the
+full cubic factor n3, rather than restricting the index to its squarefree part. The target character
+
+ 5
+and a finite ray-class phase act on the whole product cn3, rather than separately on its two
+factors.
+
+ The resulting completed base sum has two exact representations. The reflection in Propo-
+sition 5.1 transforms its theta coefficients while retaining the character zeros in the resulting
+formula. Poisson summation transforms the averaging variable. Its nonzero frequencies have
+the form ua6, where u, a ∈ O and u is sixth-power-free: every prime valuation of u is at most
+five. Section 7.2 then expresses the contribution of each such row through a quotient of Hecke
+L-functions and a controlled Euler product. For u = 1, this quotient contains the reciprocal of
+the target function.
+
+The balanced first stage. In Part I, the two averaging scales are both Z1/2. On the reflected
+side, the base sum separates into a completed theta row and an additive polynomial. The
+quadratic large sieve bounds the mean square of the reflected rows. Expanding the additive
+polynomial produces reduced fractions in C/O; their separation and coefficient mass give the
+required planar large-sieve bound. The Cauchy–Schwarz inequality combines the two norms in
+Proposition 6.3. This direct estimate does not use the later inverse-moment recursion.
+
+ On the Poisson side, the intermediate rows are grouped by their norm and by the location of
+zeros in bounded-height rectangles for the finite family of Hecke twists that each row determines.
+Section 8 assigns zero-free rectangles to these families. When a row has a selected zero above
+the detector’s fixed floor for the real part, it produces two large Dirichlet polynomials: one with
+ideal Möbius coefficients, representing a truncated reciprocal, and one without those coefficients.
+They have one common row character and one common twist height. Part I uses only the inverse
+polynomial in its row count. After the part of the row with prime valuations at least two is fixed,
+the sextic large sieve applies to its squarefree factor; Proposition 9.2 gives the resulting count.
+Rows at the floor and the remaining small and large norm ranges are bounded directly.
+
+ The principal row is treated separately. Its residues, together with the local Euler identity,
+give a nonzero scalar multiple of the target Mellin integral. After normalization, the direct
+estimate and the remaining-row estimate verify the common continuation criterion with CI(s) =
+s − 2/3. This proves Theorem 3.1. The entire family is needed even for the consequence about
+ζ, because the Poisson rows introduce finite-order Hecke twists of the target.
+
+The refined second stage. Part II retains the completed support and the shared arithmetic
+
+identities, but it modifies the base sum. Selected prime factors provide a local compensation
+
+that cancels an unwanted Euler contribution, and the two averaging scales are no longer equal.
+
+After the new residue calculation and scalar normalization, the corresponding Mellin signal uses
+
+CII(s) = s−11/16. The low estimate for the normalized sum again follows directly from reflected
+
+energy and an additive mean-square estimate; Section 15 proves it for the modified sum.
+
+The high estimate uses both polynomials supplied by the zero detector. For a smooth com-
+
+pactly supported W on (0, ∞), a scale D > 0, and a finite-order Hecke character ψ, their basic
+
+forms are
+
+ D−1/2 µ(a)ψ(a)W (N a/D), D−1/2 ψ(a)W (N a/D),
+
+ a̸=0 a̸=0
+
+where µ is the ideal Möbius function. In the specified intermediate norm ranges above the
+detector floor, each retained row has a large inverse polynomial and a large plain polynomial
+with one common row character and twist height. Bounds for their moments limit the number of
+such rows. Section 19 combines the two bounds, using integer powers and selected prime factors
+in the larger intermediate norm ranges. Small and large norm ranges, and the floor class, remain
+direct estimates.
+
+ The two moment bounds require separate inductions. Section 17 proves the second-moment
+estimate for an inverse polynomial multiplied by sums over disjoint prime sets (Lemma 17.1). Its
+recursive step uses two finite Poisson transformations to shorten the row range, with reflected
+
+ 6
+energy providing the terminal bound. Section 18 proves a mean-square estimate for products
+of two plain polynomials, again with permitted prime factors (Lemma 18.1). Ordinary Hecke
+reflection reduces the length ranges at each stage; the recursive step uses two finite Poisson
+transformations.
+
+ The plain estimate retains different row families according to whether prime factors are
+present. With them, it excludes rows whose primitive inducing character belongs to the fixed
+finite group generated by the target and the auxiliary ray characters; without them, it excludes
+only principal inducing characters. Transformed rows in that finite family are treated separately
+within the induction. Direct volume bounds handle uncentered products. For a difference of
+two products with the same two profiles and equal products of scales, the common main terms
+cancel. This cancellation is used only for that centered expression, not for every row in the finite
+inducing-character family.
+
+ Section 20 combines the resulting row counts with the compensated expansion, its local errors,
+the contour tails, and the principal residue. After normalization, their bound verifies the second
+comparison in the continuation criterion at 7/8.
+
+Transfer to Dirichlet L-functions. The final transfer is the same at both boundaries. Com-
+posing a Dirichlet character χ with the ideal norm gives a Hecke character over F . Away from
+finitely many Euler factors, quadratic factorization writes its L-function as the product of the
+Dirichlet L-functions attached to χ and to χχ−3, where χ−3 is the quadratic character of F/Q.
+The omitted factors are nonzero in ℜs > 0, and the principal pole is handled separately. Thus
+each Hecke half-plane transfers to all Dirichlet characters, completing the two stages.
+
+Least nonresidues and square roots over prime fields
+
+The fixed Dirichlet zero-free half-plane also makes the following classical consequences uncondi-
+tional.
+
+Corollary 1.2. There are absolute constants A, C > 0 such that, for every odd prime p, the
+least positive quadratic nonresidue n(p) satisfies
+
+ n(p) ≤ C(log p)A.
+
+In particular, n(p) ≪δ pδ for every δ > 0, proving Vinogradov’s least quadratic nonresidue
+conjecture [26, Conjecture 1.1]. Given an odd prime p and a ∈ Fp in binary representation, there
+is a deterministic algorithm, with running time polynomial in log p, that returns a square root of
+a or reports that none exists.
+
+Proof. By Theorem 1.1 and the functional equation, the nontrivial zeros of every primitive
+Dirichlet L-function lie in 1/8 ≤ ℜs ≤ 7/8. They therefore lie in the strictly larger strip
+1/16 < ℜs < 15/16. This supplies the weak-GRH hypothesis of Bhargava, Ivanyos, Mittal, and
+Saxena [2, Conjecture 6.3 and Theorem 6.7] with ϵ = 7/16. Their bound for the least quadratic
+nonresidue gives the asserted inequality, for example with A = 32; no optimization is needed
+here. The assertion for each δ > 0 follows because every fixed power of log p is Oδ(pδ).
+
+ For the algorithm, first handle a = 0 and test a nonzero a by Euler’s criterion. If a is a square,
+scan 2, 3, . . . until a quadratic nonresidue is found, testing each candidate by its Legendre symbol.
+The bound just proved makes this a polynomial-time deterministic search; its stopping rule does
+not require knowing C. Use the resulting nonresidue in the Tonelli–Shanks algorithm [10, Section
+2.9, Algorithm 3 and Lemma 2.9.5]. All remaining steps are deterministic and polynomial in log p.
+Writing p − 1 = 2eu with u odd only requires removing factors of two, not factoring u.
+
+ 7
+2 From a common signal to a zero-free half-plane
+
+Both parts of the proof use the same analytic principle. A character sum is bounded directly
+and is also compared with a Mellin integral containing the reciprocal of a target L-function. A
+power saving in both comparisons then continues that reciprocal across the rightmost possible
+zeros. We prove this principle for a variable boundary, so that it can be applied at 11/12 and at
+7/8 without repeating the argument.√
+
+ Throughout the paper, F = Q( −3). It suffices to consider primitive target characters.
+Indeed, a character induced from a primitive character η has L-function differing from LF (s, η)
+by finitely many factors 1 − η(p)N p−s, all nonzero for ℜs > 0. Define
+
+β∗ = sup {1/2} ∪ ℜρ : 1/2 ≤ ℜρ ≤ 1, LF (ρ, η) = 0 . (2.1)
+ for some primitive finite-order Hecke character η
+
+Poles are not included. Absolute convergence of the Euler product excludes zeros in ℜs > 1, so
+
+1/2 ≤ β∗ ≤ 1.
+
+For a finite set S of prime ideals, a superscript S means that the corresponding Euler factors
+
+have been deleted:
+
+ LFS (s, η) = LF (s, η) (1 − η(p)N p−s).
+
+ p∈S
+
+The local value is zero at a ramified prime. Each displayed factor is nonzero for ℜs > 0, so
+deleting finitely many factors neither creates nor removes a zero there.
+
+Proposition 2.1 (Continuation from a common signal). Fix σ0 ∈ (1/2, 1) and suppose ∆0 =
+β∗ − σ0 > 0. Let C(s) = s + c, where c ∈ R is fixed. Suppose that numbers ω, σ satisfying
+
+ 0 < ω < ∆0, σ > 0
+
+can be chosen independently of the target character. For every primitive finite-order Hecke char-
+acter η, suppose there exist a finite set S, a holomorphic function Hη on ℜs > σ0, and a function
+Jη(Z) defined for all sufficiently large real Z, such that
+
+ sup |Hη (s) − 1| ≤ 1 (2.2)
+ .
+ ℜs>σ0 2
+
+For Z > 0, define
+
+ 1 Z C (s) e(s−5/6)2 Hη (s) ds. (2.3)
+ fη(Z) = 2πi LFS (s, η)
+ ℜs=2
+
+Assume that, as Z → ∞,
+
+ |Jη(Z)| ≪η ZC(σ0)+ω, (2.4)
+ |Jη(Z) − fη(Z)| ≪η ZC(β∗)−σ. (2.5)
+
+The implied constants, lower thresholds, excluded set, and function Hη may depend on η. Then
+these assumptions contradict β∗ > σ0.
+
+Proof. Put
+
+ ϵ∗ := min{∆0 − ω, σ} > 0.
+
+Because C has slope one, the triangle inequality gives
+
+ |fη(Z)| ≪η ZC(β∗)−ϵ∗ (Z ≥ Z0,η). (2.6)
+
+Moreover ϵ∗ ≤ ∆0 − ω < ∆0, so β∗ − ϵ∗ > σ0.
+
+ 8
+ We also need control as Z ↓ 0. By Equation (2.2), Hη is bounded on ℜs > σ0. The reciprocal
+
+Euler product is absolutely and uniformly bounded on ℜs ≥ 2. On every fixed strip 2 ≤ ℜs ≤ B,
+the Gaussian in Equation (2.3) is OB(e−(ℑs)2). Cauchy’s theorem on rectangles therefore moves
+
+the contour to any fixed B > 2, with horizontal integrals tending to zero. Hence
+
+ |fη(Z)| ≪η,B ZB+c (0 < Z ≤ 1).
+
+Since B is arbitrary, the signal has arbitrarily rapid power decay at zero.
+ This bound and Equation (2.6) show that
+
+ Fη(s) := ∞ fη (Z )Z −C (s) dZ
+ 0 Z
+
+converges locally uniformly on ℜs > β∗ − ϵ∗. On each compact subset, choose B larger than all
+occurring real parts for the integral near zero, and use Equation (2.6) near infinity. Thus Fη is
+holomorphic on that half-plane.
+
+ We identify this Mellin transform without moving a contour across a zero. Set
+
+ Aη (s) = e(s−5/6)2 Hη (s) (ℜs > 1).
+ LSF (s, η)
+
+The function Aη(2+it) is continuous and integrable in t. Writing Z = eu, Equation (2.3) becomes
+
+ e−(2+c)u fη (eu ) = 1 eituAη(2 + it) dt.
+ 2π
+ R
+
+The left side is integrable in u by the two endpoint estimates. Ordinary Fourier inversion therefore
+
+gives Fη(2 + it) = Aη(2 + it) for every real t. Both sides are holomorphic on ℜs > 1, so the
+
+identity theorem gives
+
+ Fη (s) = e(s−5/6)2 Hη (s) (ℜs > 1).
+ LFS (s, η)
+
+Equation (2.2) implies |Hη(s)| ≥ 1/2 on ℜs > σ0. Consequently
+
+ e−(s−5/6)2 Fη(s) (ℜs > β∗ − ϵ∗)
+ Hη (s)
+
+is a holomorphic continuation of 1/LFS (s, η). The number ϵ∗ was chosen independently of η. By
+the definition of β∗, some target has a zero ρ with ℜρ > β∗ − ϵ∗. Its reciprocal has a pole at ρ,
+
+and the deleted factors are nonzero there. This contradicts the continuation.
+
+ The high estimate in Proposition 2.1 is measured relative to C(β∗), not to C(σ0). This
+distinction matters when a row contribution reaches the low scale but still has a power saving
+relative to the hypothetical rightmost zero. Part I uses
+
+ σ0 11 2 1
+ = , C(s) = s − , C (σ0 ) = ,
+ 12 4
+ 3
+
+whereas Part II uses 7 11 3
+ C(s) = s − ,
+ σ0 = , C (σ0 ) = .
+ 8 16 16
+
+Only the positive power margins must be uniform in the target. Fixed-character constants,
+
+excluded sets, and sufficiently large lower thresholds may depend on it in both applications.
+
+ 9
+Part I
+
+The quasi-Riemann hypothesis
+
+3 A first zero-free half-plane
+
+We first prove a fixed zero-free half-plane using the basic completed cubic-theta sum. This
+isolates the mechanism that excludes zeros before the additional estimates needed for the sharper
+boundary are introduced.
+
+ √
+Theorem 3.1 (The 11/12 half-plane). Every finite-order Hecke L-function over F = Q( −3)
+has no zero in ℜs > 11/12. The same holds for every Dirichlet L-function, including ζ(s). A
+[... linhas omitidas 594-609 do texto integral ...]
+
+4 Arithmetic and analytic preliminaries
+
+The two parts use the same arithmetic conventions and analytic estimates. This section fixes the
+residue symbols, retaining their zero values even for principal powers, and proves the Gauss and
+reciprocity identities used to transform character sums. It then establishes a calculus for smooth
+norm profiles and uniform bounds for a Hecke L-function on a disk known to be zero-free. These
+are the common preliminaries for the balanced argument.
+
+4.1 Arithmetic notation and coefficient classes
+
+Let F = √ let ω = e2πi/3, and put
+ Q( −3),
+[... linhas omitidas 623-1517 do texto integral ...]
+In particular, for every fixed b ≥ β∗ and v > 0, these bounds hold on ℜs ≥ b + v, with constants
+depending on v, ϵ (and with the height of s in place of t). In the principal case the reciprocal bound
+passes to 1/ζF ; the upper and logarithmic-derivative bounds are for the regularized function L.
+
+ 22
+Proof. Write Rj = 2 − a − je and C = 2Q(3 + |t|)2. All the disks used here lie in ℜs > 1/2, where
+the principal regularizer is holomorphic. On the zero-free disk choose a holomorphic logarithm
+g = log L whose value near the center is the Euler logarithm, together with the logarithm of the
+regularizing factor in the principal case. The value g(2 + it) is uniformly bounded. Lemma 4.8
+and Euler convergence to the right of 11/10 give
+
+ℜg(s) = log |L(s)| ≪ log C (|s − (2 + it)| ≤ R3).
+
+[... linhas omitidas 1531-1541 do texto integral ...]
+
+For fixed e, continuity on the compact interval 1/2 ≤ a ≤ 1 makes θ uniformly smaller than one.
+For every ϵ > 0, exp(Ce(log C)θ) ≪e,ϵ Cϵ. Applying this to both eg and e−g proves Equation (4.15).
+Cauchy’s estimate between radii R6 and R8 gives the stated bound for g′ = L′/L.
+
+ For the global assertion first suppose β∗ ≤ b ≤ 1. Choose 0 < e < min(10−3, v/8) and
+put a = b. The disk of radius R2 is contained in ℜs > b + 2e > β∗, so it is zero-free by the
+definition of β∗ and absolute Euler convergence beyond one. The disk of radius R8 covers the
+points b + v ≤ ℜs ≤ 2 at its center’s height; Euler convergence covers ℜs ≥ 2. The preceding
+
+constants are uniform in b. If b > 1, Euler convergence on ℜs ≥ 1 + v suffices. Finally
+
+ 1 = s − 1 L(s)−1, s−1
+[... linhas omitidas 1555-3799 do texto integral ...]
+W )−1(1 − D) at every prime gives Equation (7.13). The normal convergence of the remaining
+
+product proves its claimed continuation.
+
+ For u = 1, Equation (7.13) contains 1/LS(x, η), and its numerator has the two principal
+factors ζFS (6z) and ζFS (w). Their residues will produce the target Mellin signal. For intermediate
+row norms, the next section assigns one zero-free rectangle to the finite family of twists associ-
+
+ated with each row and produces simultaneous polynomial witnesses from a selected zero. The
+
+principal and bounded rows, together with the outer norm ranges, are treated in Section 10.
+
+8 A zero detector with saturated witnesses
+
+The high expansion contains a sum over sixth-power-free rows u. We associate each nonprincipal
+row with a buffered zero-free rectangle for the finite family of character presentations that it
+determines. Whenever the resulting bin lies above a fixed floor, a zero produces an inverse
+polynomial and a plain polynomial with simultaneous lower bounds. These witnesses can then
+be counted using different mean estimates. The analytic inputs here are Lemma 4.9, the smooth
+calculus of Lemma 4.5, and the global growth estimate in Equation (4.14), together with the
+deleted Euler-factor bounds of Lemma 4.10.
+
+[... linhas omitidas 3822-3863 do texto integral ...]
+
+ 0 < τ ≤ dmin/100, T1 = Zτ > 2, 0 < e < 10−3, I = ⌈1/e⌉ + 2.
+
+The value of τ will be chosen after the fixed height orders are known. For now it is fixed
+independently of Z. In particular T1 ≤ U 1/100.
+
+Lemma 8.1 (Buffered zero-free bins). For every retained row u, there are an index i ∈ {1, . . . , I−
+1} and a grid point
+
+ a ∈ (51/100 + eZ≥0) ∩ [51/100, 1]
+
+with the following properties. For j = 1, . . . , I, set
+
+[... linhas omitidas 3877-3980 do texto integral ...]
+
+Here MW is the Mellin transform defined in Lemma 4.5. The twist occurs in the L-argument,
+
+not in the transform whose tails are estimated. Shift only the portion with added frequency at
+
+most the assigned fraction of T1 to ℜ(s + σ) = a + 6e. The horizontal joins and the shifted
+portion remain in the zero-free rectangle of Lemma 8.1. Its bound gives U (a−1/2+6e)r+ϵ1 for the
+
+central portion.
+
+ Leave the remaining tails on the absolute line, which we may take to be ℜ(s + σ) = 2. There
+
+the reciprocal Euler product is absolutely bounded. On the inverse joins the reciprocal remains
+[... linhas omitidas 3994-5795 do texto integral ...]
+
+All hypotheses of Lemma 11.1 are now verified. It gives the saving m/2 = 1/4800 asserted in
+the proposition.
+
+11.2 Transfer to Dirichlet L-functions
+
+The continuation criterion concerns the Hecke family over F . We prove once that a strict zero-free
+half-plane for that family has the corresponding Dirichlet consequence.
+
+Proposition 11.3 (Quadratic√transfer). Let σ0 ∈ [1/2, 1). Suppose every primitive finite-order
+Hecke L-function over F = Q( −3) is zero-free on ℜs > σ0, with its principal pole at one allowed.
+Then every finite-order Hecke L-function over F and every Dirichlet L-function is zero-free on
+that same strict half-plane, again allowing the principal pole at one.
+
+Proof. Passing from a primitive Hecke character to one that it induces changes only finitely
+many factors 1 − η(p)N p−s. They are nonzero for ℜs > 0, so the Hecke assertion extends to
+all finite-order characters. The same observation for factors 1 − χ(p)p−s reduces the Dirichlet
+assertion to a primitive Dirichlet character χ of conductor q.
+[... linhas omitidas 5814-5868 do texto integral ...]
+ 12
+ 4800
+
+These two positive losses are independent of the target, while the allowed constants, excluded
+sets, and thresholds may depend on it. The continuation criterion contradicts the supposition.
+Therefore β∗ ≤ 11/12. By its definition and absolute Euler convergence in ℜs > 1, every
+primitive finite-order Hecke L-function over F is zero-free in the strict half-plane ℜs > 11/12,
+with the principal pole allowed.
+
+ Proposition 11.3, applied at the same boundary, extends this assertion to all finite-order
+Hecke characters and all Dirichlet L-functions, including ζ(s). It preserves the strict half-plane
+and the allowed principal pole. This proves the theorem.
+
+Part II
+
+The seven-eighths zero-free half-plane
+
+12 The compensated probe
+
+Theorem 3.1 applies to every primitive character entering the supremum in Equation (2.1), and
+
+therefore gives β∗ ≤ 11/12. Suppose for contradiction throughout Part II that β∗ > 7/8, and
+[... linhas omitidas 5891-10577 do texto integral ...]
+ bound on the conductor.
+
+2. z > 0 and
+
+ n1 + n2 + 6κz = A + (6κ − 1)z ≤ M. (18.3)
+
+If κ < 1, assume in addition that β∗ ≤ (1 + κ)/2. If κ = 1, no zero-free hypothesis is
+required.
+
+For an empty slot list, Q = 1. If z = 0 and the list contains zero-length slots, their scales are
+bounded and absolute counting absorbs them into the constant; the zero-slot assertion therefore
+has the same strength. All real length parameters range over prescribed bounded sets. The mesh
+
+ 153
+depends only on those sets and ϵ, uniformly for κ ∈ [3/4, 1]. For each fixed Z-independent
+arithmetic datum A and fixed slot count, the bound uses finitely many smooth seminorms and
+a fixed polynomial in the separated norm-twist heights. Their orders, and the bound itself, are
+uniform over all moving moduli, admissible masks, and frozen outer labels in the stated ranges.
+
+ The application to the 7/8 bound sets κ = 2β∗ − 1, so its zero-free hypothesis in this lemma
+holds by equality. We retain this dynamic value rather than replace it by the value 5/6 supplied
+by the 11/12 bound, since the refined row count uses the resulting affine capacity. The proof
+below uses the finite Gauss identities of Section 13.3, Lemma 4.5, and Lemma 4.9. Absorb any
+zero-length slots by absolute counting at their bounded scales; henceforth z = 0 means that no
+live slot remains. We first make two reductions that preserve the row family.
+
+[... linhas omitidas 10604-10829 do texto integral ...]
+in its Mellin variable before integration by parts. The weighted integral of the untwisted Mellin
+transform then contributes a finite seminorm and a fixed polynomial in ω, while the contour
+displacement contributes exactly 2ez to the squared exponent. Logarithmic derivatives remain
+annular, and normalized-twist derivatives insert only powers of the logarithmic profile variable.
+The redundant natural radical contains only O(log Z) primes, so deleting it changes a normalized
+slot by O(Pi−1/2 log Z) times its fixed profile factor; this is within the stated power loss because
+Pi ≥ 1. For κ = 1, absolute prime counting gives Equation (18.12) without a zero-free assumption
+and with h = 0 for undifferentiated pure twists, whose modulus is one. For κ < 1 the hypothesis
+remains β∗ ≤ (1 + κ)/2. The choice of losses is uniform in κ ∈ [3/4, 1], since the length ranges are
+bounded. In every later use of Equation (18.12), its fixed seminorm and height factor is retained
+in the weighted Fourier estimates; it is not included in the exponent of Z.
+
+ We now specify the induction, including the estimates at its smallest widths. Choose a
+[... linhas omitidas 10843-13638 do texto integral ...]
+References
+
+ [1] S. Baier and A. Bansal, The large sieve with power moduli for Z[i], International Jour-
+ nal of Number Theory 14 (2018), no. 10, 2737–2756. doi:10.1142/S1793042118501658;
+ arXiv:1802.08964.
+
+ [2] V. Bhargava, G. Ivanyos, R. Mittal, and N. Saxena, Irreducibility and deterministic
+ r-th root finding over finite fields, Proceedings of the 2017 ACM International Sym-
+ posium on Symbolic and Algebraic Computation (ISSAC 2017), ACM, 2017, 37–44.
+ doi:10.1145/3087604.3087620; author manuscript.
+
+ [3] K. Billington, M. Cheng, J. Schettler, and A. I. Suriajaya, The average number of Gold-
+ bach representations and zero-free regions of the Riemann zeta-function, International
+ Journal of Number Theory 21 (2025), no. 2, 289–316. doi:10.1142/S1793042125500150;
+ arXiv:2306.09102.
+
+ [4] V. Blomer, L. Goldmakher, and B. Louvel, L-functions with n-th-order twists, International
+ Mathematics Research Notices 2014 (2014), no. 7, 1925–1955. doi:10.1093/imrn/rns257;
+ arXiv:1112.1650.
+
+ [5] Clay Mathematics Institute, Riemann Hypothesis, Millennium Prize Problems, https://
+ www.claymath.org/millennium/riemann-hypothesis/.
+
+ [6] C. David, A. de Faveri, A. Dunn, and J. Stucky, Non-vanishing for cubic Hecke L-functions,
+ preprint, arXiv:2410.03048v2 (2026). arXiv:2410.03048.
+
+ [7] P. G. L. Dirichlet, Beweis des Satzes, daß jede unbegrenzte arithmetische Progression, deren
+ erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich
+ viele Primzahlen enthält, Abhandlungen der Königlichen Preussischen Akademie der Wis-
+ senschaften zu Berlin (1837), 45–81. English translation by R. Stephan, arXiv:0808.1408.
+
+ [8] A. Dunn and M. Radziwiłł, Bias in cubic Gauss sums: Patterson’s conjecture, An-
+ nals of Mathematics 200 (2024), no. 3, 967–1057. doi:10.4007/annals.2024.200.3.3;
+ arXiv:2109.07463.
+
+ [9] J. B. Friedlander and D. A. Goldston, Sums of three or more primes, Transactions of the
+ American Mathematical Society 349 (1997), no. 1, 287–310. doi:10.1090/S0002-9947-97-
+ 01652-8.
+
+[10] S. D. Galbraith, Mathematics of Public Key Cryptography, Cambridge University Press,
+ 2012. doi:10.1017/CBO9781139012843. Section and algorithm references use the author’s
+ extended and corrected version 2.0, Chapter 2.
+
+[11] P. Gao and L. Zhao, Moments of quadratic Hecke L-functions of imaginary quadratic num-
+ ber fields, Journal of Number Theory 209 (2020), 359–377. doi:10.1016/j.jnt.2019.09.002;
+ arXiv:1707.00091.
+
+[12] P. Gao and L. Zhao, Moments and one level density of sextic Hecke L-functions, Functiones
+ et Approximatio Commentarii Mathematici 70 (2024), no. 1, 7–28. doi:10.7169/facm/2057;
+ arXiv:2201.01885.
+
+[13] L. Goldmakher and B. Louvel, A quadratic large sieve inequality over number fields, Math-
+ ematical Proceedings of the Cambridge Philosophical Society 154 (2013), no. 2, 193–212.
+ doi:10.1017/S0305004112000370; arXiv:1112.1642.
+
+ 198
+[14] L. Guth and J. Maynard, New large value estimates for Dirichlet polynomials, An-
+ nals of Mathematics 203 (2026), no. 2, 623–675. doi:10.4007/annals.2026.203.2.6;
+ arXiv:2405.20552.
+
+[15] J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences
+ arithmétiques, Bulletin de la Société Mathématique de France 24 (1896), 199–220.
+ doi:10.24033/bsmf.545.
+
+[16] D. R. Heath-Brown, A mean value estimate for real character sums, Acta Arithmetica 72
+ (1995), no. 3, 235–275. doi:10.4064/aa-72-3-235-275.
+
+[17] D. R. Heath-Brown, Kummer’s conjecture for cubic Gauss sums, Israel Journal of Mathe-
+ matics 120, part A (2000), 97–124. doi:10.1007/s11856-000-1273-y.
+
+[18] E. Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der
+ Primzahlen. Erste Mitteilung, Mathematische Zeitschrift 1 (1918), 357–376; Zweite Mit-
+ teilung, Mathematische Zeitschrift 6 (1920), 11–51. doi:10.1007/BF01465095 (first paper).
+
+[19] M. N. Huxley, The large sieve inequality for algebraic number fields, Mathematika 15 (1968),
+ no. 2, 178–187. doi:10.1112/S0025579300002540.
+
+[20] T. Kubota, On automorphic functions and the reciprocity law in a number field, Lectures in
+ Mathematics, Department of Mathematics, Kyoto University, no. 2, Kinokuniya Book-Store,
+ Tokyo, 1969. http://hdl.handle.net/2433/84907.
+
+[21] J. Maynard and K. Pratt, Half-isolated zeros and zero-density estimates, International Math-
+ ematics Research Notices 2024 (2024), no. 19, 12978–13014. doi:10.1093/imrn/rnae191;
+ arXiv:2206.11729.
+
+[22] J. S. Milne, Class Field Theory, course notes, version 4.03, 6 August 2020. https://www.
+ jmilne.org/math/CourseNotes/CFT.pdf.
+
+[23] OpenAI, An unconditional first moment for cubic Gauss sums, OpenAI Math
+ Release preprint OAI:An-unconditional-first-moment-for-cubic-Gauss-sums-September-25-
+ 2026, 2026.
+
+[24] S. J. Patterson, A cubic analogue of the theta series, Journal für die reine und angewandte
+ Mathematik 296 (1977), 125–161. doi:10.1515/crll.1977.296.125.
+
+[25] B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monats-
+ berichte der Königlichen Preussischen Akademie der Wissenschaften zu Berlin (1859), 671–
+ 680. Manuscript, transcription, and translation at https://www.claymath.org/library/
+ historical/riemann/r.html.
+
+[26] T. Tao, The Elliott–Halberstam conjecture implies the Vinogradov least quadratic
+ nonresidue conjecture, Algebra & Number Theory 9 (2015), no. 4, 1005–1034.
+ doi:10.2140/ant.2015.9.1005; publisher PDF.
+
+[27] J. Thorner and A. Zaman, A unified and improved Chebotarev density theorem, Al-
+ gebra & Number Theory 13 (2019), no. 5, 1039–1068. doi:10.2140/ant.2019.13.1039;
+ arXiv:1803.02823.
+
+[28] C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers. Pre-
+ mière partie: La fonction ζ(s) de Riemann et les nombres premiers en général, Annales
+ de la Société scientifique de Bruxelles 20, deuxième partie (1896), 183–256. Reprinted
+ in Recherches analytiques sur la théorie des nombres premiers, Hayez, Brussels, 1897,
+ https://books.google.com/books?id=7e0GAAAAYAAJ.
+
+ 199
+

@@ -1,0 +1,20 @@
+# T-228 etapa 0 — conferencia de openai/math em 2026-10-09 (gerado por outbox/codigo/conferir-oam.js)
+commit de main (api.github.com/repos/openai/math/commits/main): fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb 2026-10-08T05:20:00Z
+commit fixado por T-225 (fontes-t225/README.md): fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+main == commit de T-225: SIM
+downloads de raw.githubusercontent.com/openai/math/main/<caminho>; sha256 dos bytes brutos
+
+arquivo | sha256 hoje | sha256 congelado em T-225 | igual
+CONTENTS.md | cc7c0b8a1cdedd845a777e77cf682657308503daf8346c1349e06e9259d063c2 | cc7c0b8a1cdedd845a777e77cf682657308503daf8346c1349e06e9259d063c2 | SIM
+README.md | 5e8878ee04866f52ec942852552b9c28db278f65691c7ab49a87c9e93a9199fd | 5e8878ee04866f52ec942852552b9c28db278f65691c7ab49a87c9e93a9199fd | SIM
+lean/formalization.yaml | 5a8a164259591208886cd018416e61552665265ec9e20cff636f9d51117c2278 | 5a8a164259591208886cd018416e61552665265ec9e20cff636f9d51117c2278 | SIM
+lean/docs/003.md | 41e52ed718260e6feb1db218f8e97287e703cb63c6f16e6c36f5563e6e2395ce | 41e52ed718260e6feb1db218f8e97287e703cb63c6f16e6c36f5563e6e2395ce | SIM
+lean/ComparatorChallenges/QuasiRiemannHypothesis.lean | 065f8c9a01d28db78c8b1bfc5083b535082a2d2aac2230d563f98b8caa812cc5 | 065f8c9a01d28db78c8b1bfc5083b535082a2d2aac2230d563f98b8caa812cc5 | SIM
+lean/ComparatorChallenges/DirichletSevenEighths.lean | 8fb13ad977bca104591fcbc6ef01a58496e7385053c9b1445f95749afc0eff54 | 8fb13ad977bca104591fcbc6ef01a58496e7385053c9b1445f95749afc0eff54 | SIM
+preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf | 8fe93046f8cf5ef1ba5969c89addc02d76311adc4ee907509ff9cd96f7ec99e7 | 8fe93046f8cf5ef1ba5969c89addc02d76311adc4ee907509ff9cd96f7ec99e7 | SIM
+preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf | f919b57829b178c8e60e7c17b018cf773e7907cf642ef5a3347d8a826e8dbf18 | f919b57829b178c8e60e7c17b018cf773e7907cf642ef5a3347d8a826e8dbf18 | SIM
+preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf | fab9f6e84ece2a37d834b2c031d8eb14e81413d9f6270791e7b5468b295214ef | fab9f6e84ece2a37d834b2c031d8eb14e81413d9f6270791e7b5468b295214ef | SIM
+lean/ComparatorChallenges/README.md | 2ed835b3c59709be6feffe0dec54fc9783fb26aa22d35517475a82ef5199c555 | (nao baixado por T-225) | -
+lean/README.md | 292ff9d539f494158dfbf68d989ba85a82782a4343b2fe43088f8fa62525bf1b | (nao baixado por T-225) | -
+
+comparados: 9; iguais: 9; diferentes: 0

@@ -1,0 +1,9 @@
+# T-233 etapa 0 — estado de openai/math na data (cientifico-T233-s1)
+comando: curl -s -o commit.json -w '%{http_code}' https://api.github.com/repos/openai/math/commits/main ; node -e "const j=require('./commit.json');console.log(j.sha, j.commit.committer.date)"
+executado_em_utc: 2026-10-11T21:30:16Z (date -u logo apos o curl)
+http_code: 200
+main_sha: fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+main_committer_date: 2026-10-08T05:20:00Z
+commit_de_T-225_e_T-228: fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb (research/tarefas/T-228/outbox/resultado.md §2, linha 'Commit')
+main_igual_ao_de_T-225: SIM
+consequencia: as copias de fontes-t225/openai-math/ (congeladas por T-225 no mesmo commit) valem como estado de 2026-10-11; nenhum arquivo foi baixado alem do JSON do commit

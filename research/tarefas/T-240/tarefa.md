@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-240
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se nenhum dos dois artigos puder ser lido no corpo por rota legitima (fonte: tabela de tentativas da outbox)
 criado_em: 2026-10-12T19:33:30.203Z
-atualizado_em: 2026-10-12T23:58:18.884Z
+atualizado_em: 2026-10-12T23:59:15.022Z
 ---
 
 # T-240 — OP-903: ler o corpo de Iwaniec 1971 e 1978 sobre a funcao de Jacobsthal

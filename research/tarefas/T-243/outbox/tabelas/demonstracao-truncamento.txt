@@ -1,0 +1,15 @@
+BASE
+{
+ "arvore": "C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base",
+ "secoes_instrucoes_apos_replace": 2,
+ "desfecho": "montou",
+ "instrucoes_md_contem_o_final_do_briefing": false,
+ "instrucoes_md_termina_em": "\"en/main.tex titula `Conditional on $C_k = O(k)---\\nid: montagem:T-007\\nt\""
+}
+CAND
+{
+ "arvore": "C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand",
+ "secoes_instrucoes_apos_replace": 2,
+ "desfecho": "recusou: INVALID_MANIFEST",
+ "mensagem": "Manifesto repete a secao '## Instrucoes' (2 vezes): texto colado com padrao especial de String.replace ($ seguido de cra"
+}

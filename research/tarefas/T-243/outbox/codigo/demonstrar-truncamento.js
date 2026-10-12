@@ -38,8 +38,7 @@ function demonstrar(arvore) {
       const manifesto = path.join(raiz, "montagem.md");
       fs.writeFileSync(manifesto, corrompido);
       const propriedade = path.join(raiz, "propriedade.md");
-      fs.writeFileSync(propriedade, ["# Propriedade", "", "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |", "|---|---|---|---|---|---|---|", ""].join("
-"));
+      fs.writeFileSync(propriedade, ["# Propriedade", "", "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |", "|---|---|---|---|---|---|---|", ""].join("\n"));
       const saida = { arvore, secoes_instrucoes_apos_replace: ocorrencias };
       try {
         mountContext({ taskDir, projectRoot: raiz, manifestPath: manifesto, ownershipPath: propriedade });

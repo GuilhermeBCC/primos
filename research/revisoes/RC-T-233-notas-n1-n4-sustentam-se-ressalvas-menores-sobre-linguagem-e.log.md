@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-11T22:55:38-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-233 criado para T-233 por critico-T233-s1 | 3a89133b2863 |
 | 2 | 2026-10-11 | revisor-critico | parecer critico-T233-s1 | correcao | corpo do parecer preenchido: validadores reexecutados, estrutura de N4 reconferida, 4 achados menores | 35dacd47875d |
+| 3 | 2026-10-11T23:02:41-03:00 | revisor-critico | parecer resolvida por critico-T233-s1 | extensao | reentrega: N2 diz 'no bound follows from this premise', N3 marca 'so o semiplano e novo' como leitura do projeto, motor nomeado como funcao de shell via claude.exe, N1/N2 abrem como nota interna a remover; verifica-trechos.js reexecutado 31/0 ok | e2f251ed361a |

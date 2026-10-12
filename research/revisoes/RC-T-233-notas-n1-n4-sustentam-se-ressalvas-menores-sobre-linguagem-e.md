@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-233
 ator: critico-T233-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-11T22:55:38-03:00
-atualizado_em: 2026-10-11T22:55:38-03:00
+atualizado_em: 2026-10-11T23:02:41-03:00
 ---
 
 # RC-T-233 — Notas N1-N4 sustentam-se; ressalvas menores sobre linguagem em N2 e motor rg

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-229 proposta 1, diagnostico em RC-T-229 (critico-T229-s1)
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-11
 ---
 
 # OP-893 — m2_ec_fast.cpp cornacchia devolve false em 33553 de 39231 primos p=1 mod 3 ate 1e6 por dois defeitos de codigo (g quadratico tomado como nao-residuo cubico; candidato u=2b ausente) e cai no fallback O(sqrt p)

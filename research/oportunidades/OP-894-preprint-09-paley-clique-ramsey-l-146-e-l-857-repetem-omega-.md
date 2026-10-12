@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-229 proposta 2, confirmada por critico-T229-s1
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-11
 ---
 
 # OP-894 — preprint 09 (Paley-Clique-Ramsey) l.146 e l.857 repetem omega(P_p) ~ 2 log2 p e omega = O(log p), que o projeto registra como falso por citacao (OP-106)

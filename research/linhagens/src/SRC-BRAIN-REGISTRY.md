@@ -4,7 +4,7 @@ tipo_documento: evidencia.fonte_primaria
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-10-11
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
@@ -32,6 +32,22 @@ atualizado_em: 2026-08-25
 > - **originalidade:** `nao_avaliada`
 > - **modo_sustentacao:** `argumento_teorico`
 > - **verificação pendente:** documento de referência/compilação — agrega afirmações de terceiros; este rótulo não resume o conteúdo, cada sub-afirmação tem o próprio nível de verificação
+>
+> **Nota datada 2026-10-11 (T-233; origem OP-895; base RES-T-229 e RC-T-229).** Sobre `F-03`
+> ("Próximos passos", corpo l.67) e a célula de `C-081` (corpo l.167). Condicional à correção do
+> manuscrito `openai/math` 003a, Corolário 1.2 (*"for every odd prime p, the least positive
+> quadratic nonresidue n(p) satisfies n(p) ≤ C(log p)A."* [LIDO — excerto de 003a, §1,
+> l.285-288]), a cota inferior `ω(P_p) ≥ n(p)` citada nas duas passagens nunca passa de
+> `C(log p)^A`: a rota do segmento inicial **nunca refuta** `ω = O(polylog p)`, o "alvo vivo" de
+> `F-03`. Sob GRH a mesma conclusão já valia pela cota de Ankeny, `n(p) = O(log² p)` [NÃO LIDO
+> — conhecimento geral do revisor de T-229, RC-T-229 A2]; 003a a torna **incondicional**, não a
+> cria, e o release atribui a passagem a Rodosskiĭ / Montgomery–Vaughan [LIDO — excerto de
+> 003b, l.80-84]. Estado: o Corolário está fora do Lean (`lean-docs/003.md` l.12; `review:
+> status: unchecked`). **Não muda** que `ω = O(log p)` está registrado como falso por citação
+> (cota superior e Graham–Ringrose coexistem; a perna Graham–Ringrose segue contestada,
+> `OP-209`/`OP-333`) e **não limita** `ω(P_p)` por cima. Detalhe e overlay da célula:
+> `research/evidencias/brain/C-081/evidencia.md`. Registro histórico: o texto abaixo desta nota
+> não foi alterado.
 
 ---
 

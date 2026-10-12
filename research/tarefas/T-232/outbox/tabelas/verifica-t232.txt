@@ -69,6 +69,9 @@ trechos OK: 61 de 61
 trechos registrados que aparecem em nota-datada.md ou resultado.md: 19 de 61
 registrados mas nao encontrados na redacao (conferir se a nota os cita com outra grafia): Q-D76a, Q-D76b, Q-D76c, Q-D178, Q-D203, Q-D71, Q-D71b, Q-A727, Q-A730, Q-A781, Q-LEAN, Q-C21, Q-C26, Q-C30, Q-C655, Q-H63, Q-H66, Q-H746, Q-Z67, Q-Z537, Q-ZM38, Q-ZM147, Q-B604, Q-B605, Q-B669, Q-G17, Q-G52, Q-G53, Q-G59, Q-G60, Q-R23, Q-R24, Q-R45, Q-R48, Q-R53, Q-T110b, Q-I100, Q-I101, Q-I102, Q-I103, Q-I95, Q-I96
 
+## B2. citacoes em italico com aspas de nota-datada.md e resultado.md existem no bundle
+citacoes italico-com-aspas conferidas: 33; ausentes do corpus do bundle: 0 (corpus: 808k caracteres)
+
 ## C. OP-883 (draft: Iwaniec e 'decreasing')
 linhas do draft com "Iwaniec" (RegExp do Node, 1 arquivo, 211 linhas): 23, 29, 76, 178, 203
 'decreasing' na l.76: true; 'was proved by Iwaniec' na l.178: true; comentarios % de errata no draft: 0

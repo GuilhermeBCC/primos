@@ -195,6 +195,7 @@ function main(raizArg, saidaExtra) {
         }
       }
     })(raiz);
+    for (const nome of ["tarefa.md", "instrucoes.md"]) { const p = path.join(raiz, "..", nome); if (fs.existsSync(p)) partes.push(fs.readFileSync(p, "utf8")); }
     return partes.join("\n").replace(/[*]/g, "").replace(/\s+/g, " ");
   }
   out("\n## B2. citacoes em italico com aspas de nota-datada.md e resultado.md existem no bundle");

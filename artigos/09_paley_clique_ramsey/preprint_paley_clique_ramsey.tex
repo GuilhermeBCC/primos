@@ -146,6 +146,21 @@ essentially the Weil bound.  This spectral gap forces the clique number
 to be close to $2\log_2 p$, the value expected of a random graph of the
 same density.
 
+% --- nota datada T-233 / OP-894 (2026-10-11); acrescimo, nada acima foi alterado ---
+\noindent\emph{Internal dated note (2026-10-11; T-233, from OP-894); the preprint is on hold, so remove or rewrite this note before any submission.} The last sentence above, that the
+spectral gap ``forces the clique number to be close to $2\log_2 p$,'' implies
+$\omega(P_p) = O(\log p)$. The project's registry records that bound as false by citation. The
+chain is $\omega(P_p) \ge n(p)$, where $n(p)$ is the least positive quadratic nonresidue (the
+registry reports no violation on 116 primes), together with the Graham--Ringrose lower bound
+$n(p) = \Omega(\log p\,\log\log\log p)$ for infinitely many $p$. Two caveats, both from the
+same registry: the Graham--Ringrose step is cited and was never read in the source by this
+project, so that leg is recorded as contested and not as an executed retraction; and the
+best proved upper bound for $\omega(P_p)$ that the project's notes cite is
+$\sqrt{p/2}\,(1+o(1))$ (Hanson--Petridis~\cite{HP2021}; cited, not read). This note does not
+alter or retract the sentence above.
+\par
+% --- fim da nota datada T-233 ---
+
 \subsection{Our contribution}
 
 In this paper we present a unified treatment of the clique counts
@@ -858,6 +873,19 @@ level of the recursion tree to at most $B$.
     the algorithm runs in time $O(p(\log p)^2)$.
 \end{enumerate}
 \end{proposition}
+
+% --- nota datada T-233 / OP-894 (2026-10-11); acrescimo, nada acima foi alterado ---
+\noindent\emph{Internal dated note (2026-10-11; T-233, from OP-894); the preprint is on hold, so remove or rewrite this note before any submission.} Item~(ii) assumes
+$\omega(P_p) = O(\log p)$. The project's registry records this hypothesis as false by citation,
+by the same chain as in the dated note in the introduction ($\omega(P_p) \ge n(p)$ together with
+the Graham--Ringrose bound, the latter cited and never read in the source by this project, so
+that leg is recorded as contested and not as an executed retraction). This note does not
+retract the implication in item~(ii), which is stated as conditional. It records that, if the
+registry is right, the premise does not hold, so no bound follows from this premise: an implication with a false premise is vacuous, and
+this note does not claim that the algorithm fails to run in that time. Item~(i), which is unconditional, is not affected. The weaker hypothesis
+$\omega(P_p) = O((\log p)^c)$ for some constant $c$ is recorded by the project as open.
+\par
+% --- fim da nota datada T-233 ---
 
 \begin{remark}
 In practice, the budget $B = 14$ suffices for all 362 primes

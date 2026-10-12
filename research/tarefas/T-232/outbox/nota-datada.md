@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-232
 ator: cientifico-T232-s1
-bundle_id: bundle:PENDENTE-VER-bundle/manifesto.md
+bundle_id: bundle:84a0b8b3-ff75-4234-8dc7-9f56052b5fd5
 criado_em: 2026-10-11
 atualizado_em: 2026-10-11
 ---

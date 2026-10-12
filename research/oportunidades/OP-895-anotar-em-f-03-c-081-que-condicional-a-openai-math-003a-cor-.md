@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-229 proposta 3, confirmada por critico-T229-s1
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-11
 ---
 
 # OP-895 — anotar em F-03/C-081 que, condicional a openai/math 003a Cor. 1.2, n(p) <= C (log p)^A: a rota omega >= n(p) nunca refuta omega = O(polylog p)

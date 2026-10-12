@@ -55,6 +55,9 @@ function montar({ conteudo, fase = "preparada", comLog = true, caminho = "resear
 
 const base = (f, extra = {}) => ({ root: f.root, propriedade: f.prop, alvo: f.caminho, texto: NOTA, motivo: "nota datada de teste: cobre o caso do cabecalho", papel: "revisor-integrador", origem: "T-999", data: "2026-10-11", local: "cabecalho", ...extra });
 
+// Os testes se registram sob `require.main` (caso de `node --test` e do runner), para que o arquivo
+// possa ser importado sem efeito colateral e exporte a interface (CODIGO_SEM_INTERFACE).
+function registrar() {
 test("cabecalho: so a insercao muda, corpo verbatim com o mesmo sha256, entrada 2 no log", () => {
   const f = montar();
   try {
@@ -213,3 +216,8 @@ test("caso real T-227 C-020: ida-e-volta (antes-de-secao + atualizar-data) repro
     assert.equal(fs.readFileSync(f.alvo, "utf8"), atual);
   } finally { f.limpar(); }
 });
+}
+
+if (require.main === module) registrar();
+
+module.exports = { registrar, montar, cabecalhoPreparado };

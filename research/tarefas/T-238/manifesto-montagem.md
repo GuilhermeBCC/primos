@@ -39,6 +39,9 @@ migrada, log ausente, digest do corpo mudado. Declarar o que a ida-e-volta NAO p
 INTERACAO: T-237 altera a norma de superficies; esta tarefa nao a toca. Declarar a dependencia de norma
 (FONTES-E-ESCRITA.md 2: legado = apenas overlay/relacao) como leitura.
 
+### Reentrada (2026-10-12): RC-T-238 maior + OP-906
+Corrigir o candidato na outbox: (1) fail-closed por allowlist explicita (research/linhagens/**/ em fase preparada ou validada com linha em propriedade.md; research/evidencias/brain/*/evidencia.md); recusar PAPEIS.md e outra norma, com teste; (2) guarda de fontes-legadas/ sem distincao de caixa; (3) recusar alvo que nao decodifica UTF-8 limpo. Mutacoes novas para os guardas; npm test em copia exclusiva; republicar sha256 no resultado.md secao 1. Nao alterar ferramenta viva.
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -93,10 +96,12 @@ INTERACAO: T-237 altera a norma de superficies; esta tarefa nao a toca. Declarar
 | research.historico.linhagens-psq-psq-artigo-final-primorial-dilation | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.log.md | 645911f7b89bfaeac7c831f845ee78fce0f608dec7167f02662b82f0d21c8863 | entrada 3 manual, formato de referencia |  |
 | PSQ-teoria-rh-resumo | research/linhagens/psq/PSQ-teoria-rh-resumo.md | 11ce2d592fb812a137643104cba24f2c4e480d21dabd7027bfe428fdf3e522d9 | caso real A5, ja editado a mao |  |
 | research.historico.linhagens-psq-psq-teoria-rh-resumo | research/linhagens/psq/PSQ-teoria-rh-resumo.log.md | 7d7fcceb0f9642a31dee44f1e468b782e7e0858d203c3aec2c918ac9862e9a66 | historico do caso A5 |  |
-| PSQ-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | 3b88bf8661814130ebbd084f5655d2c7c7692a12bbe33721fd9e2736e4e4e5e1 | caso real T-227 (psq), ja editado a mao |  |
-| research.historico.linhagens-psq-psq-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | 87680708ced09d50f477a9979d3a2a7258e60f6bb0d3413f87131ae4b7af31a7 | historico do caso T-227 psq |  |
+| PSQ-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | 657f120af6583c085ab2feb7113c3d77e0c981b8e48c534dd58ac8bf14c78a13 | caso real T-227 (psq), ja editado a mao |  |
+| research.historico.linhagens-psq-psq-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | 580e2faf10b9636e72e2cef7ef6cef4379f20a091a007c83dd6f967438fe6ba4 | historico do caso T-227 psq |  |
 | EVD-A-BRAIN-C-020 | research/evidencias/brain/C-020/evidencia.md | 4e2b9fa8ba339f26318035092fce8feb661195efedf85bf94f8b9d3252f2e341 | caso real T-227 (dossie): secao inserida antes de Limitacoes, ja editada a mao |  |
 | research.historico.evidencias-brain-c-020-evidencia | research/evidencias/brain/C-020/evidencia.log.md | f12b2943b53bef1b83599c177beb95a3d5c17aba4f0355ed897a0d4d5c82055e | historico do caso C-020 (entrada 5 manual) |  |
+| RC-T-238 | research/revisoes/RC-T-238-sobrepor-nota-js-recusa-por-fase-so-migrada-legado-sem-linha.md | 1842aab9f592c4297c3122cf5f5d3db6c08552cdb6cd43712f3cff71bfb3f3f3 | parecer MAIOR: achados 1, 2, 4 a corrigir |  |
+| OP-906 | research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al.md | 01abf8bdd998f1fc6d4d39d9c6a49c2f6a5e3790200fc45be424e79c12b1e115 | oportunidade que bloqueia T-238 |  |
 
 ## Exclusoes
 

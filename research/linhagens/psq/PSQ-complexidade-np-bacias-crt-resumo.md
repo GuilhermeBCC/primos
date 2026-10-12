@@ -4,7 +4,7 @@ tipo_documento: operacao.estado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
@@ -72,6 +72,32 @@ atualizado_em: 2026-10-10
 > Números: `research/tarefas/T-227/outbox/codigo/verifica-t227.js`. Trechos conferidos verbatim pelo
 > mesmo script. Profundidade de leitura: 021a por excerto, nunca texto completo; corpo de Iwaniec 1978
 > não lido.
+>
+> **Nota datada 2026-10-11 — `K_crit(97) = 257` já está tabelado na literatura (pré-prints arXiv; Hagedorn 2009 é fonte periódica anterior, não lida aqui); a
+> prova de UNSAT para K = 258 não é necessária para conhecer o valor** (`T-232`, origem `OP-886`;
+> base `RES-T-226` e `RC-T-226`; parecer desta nota `RC-T-232`). O corpo abaixo continua verbatim e o
+> registro histórico não se reescreve: esta nota só diz como ler as linhas 23, 24, 45, 48 e 53 do original.
+>
+> - **O valor tabelado.** Ziller (2019), arXiv:1903.11973v2, Tabela 2: com `h(k) = j(pk#)` (Def. 1.2),
+>   a linha de k = 25 é `25 97 113 258 258` `[LIDO — extrato; linha 544 do texto integral]`. Ziller–Morack
+>   (2017), arXiv:1611.03310v2, Tabela 1, colunas `n pn h(n) ω(n) nseq`: `25 97 258 128 4`, e
+>   `h(n) = 2·ω(n) + 2` dá 2·128 + 2 = 258 `[LIDO — extrato; linha 1323]`. Os dois são **pré-prints**. Hagedorn (Math. Comp. 78, 2009) é fonte periódica anterior, citada por Hajdu–Saradha e Costello–Watts como origem dos valores exatos de h(r) para r < 50, e **não foi lida por T-232**; esta nota não afirma prioridade de nenhuma fonte. Os
+>   artigos publicados (Math. Comp.) e Hagedorn 2009 **não foram lidos** (HTTP 403, `OP-887`).
+> - **A ponte.** Para a definição escrita em Bacias §2 (uma fase por primo p ≤ B, janela de K posições),
+>   `K_crit(B) = j(P_π(B)) − 1` (demonstração em `RES-T-226` §3, reconferida por força bruta para k ≤ 8 em
+>   `RC-T-226`). Os primos ≤ 97 são p_1, …, p_25, logo `K_crit(97) = 258 − 1 = 257`, o mesmo número da
+>   tabela do draft da Frente C (l.68) e do relato do lab (K = 257 SAT, K = 258 TIMEOUT: Bacias l.604-605).
+> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens *"Prova formal de UNSAT para K=258"* (l.45) e *"Comparar com literatura de Jacobsthal, sistemas de cobertura existentes"* (l.48), e o bloqueador *"K=258 TIMEOUT não prova UNSAT — precisa de solver mais potente ou certificado"* (l.53), no que dizem respeito ao valor de K_crit(97): o solver mais potente ou o certificado não são necessários para conhecer o valor, que é o da tabela. A l.23 (*"K_crit(97) ≥ 257 — confirmado por CP-SAT"*) e a l.24 (*"K=257 SAT (713s) → K=258 TIMEOUT (4h)"*) continuam verdadeiras como relato do lab. Sobre a l.22 e a l.37, ver a nota de T-227, acima.
+> - **O que não muda.** `K_crit(97) ≥ 257` continua verdadeiro e é o que o solver do lab mostrou. "K=258
+>   TIMEOUT não prova UNSAT" continua verdadeiro: o lab não obteve certificado de UNSAT, e esta nota não
+>   afirma que o obteve. O código do CP-SAT não foi auditado; o relato é **compatível** com a tabela, não a
+>   reproduz de forma independente. Uma prova de UNSAT própria seria verificação independente de uma tabela,
+>   não descoberta do valor. As tabelas são cálculo computacional exaustivo publicado, não certificado
+>   formal: tudo acima é condicional à correção delas. Nenhum claim é retratado.
+>
+> Números e trechos: `research/tarefas/T-232/outbox/codigo/verifica-t232.js` (saída em
+> `research/tarefas/T-232/outbox/tabelas/verifica-t232.txt`). Profundidade: Ziller e Ziller–Morack por
+> extrato; corpo de Hagedorn 2009 e artigos publicados não lidos.
 
 ---
 # Complexidade NP / Bacias CRT — Resumo & Próximos Passos

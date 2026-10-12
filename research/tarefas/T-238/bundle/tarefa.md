@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se a nova rota alterar qualquer byte do corpo verbatim do documento-alvo, ou nao gravar entrada no .log.md, ou se algum teste existente passar a falhar (fonte: saida do teste novo e de npm test numa copia)
 criado_em: 2026-10-11T21:26:32.798Z
-atualizado_em: 2026-10-11T21:30:13.275Z
+atualizado_em: 2026-10-12T13:53:43.133Z
 ---
 
 # T-238 — OP-890: rota de ferramenta para overlay datado em documento preparada/validada que ja existe

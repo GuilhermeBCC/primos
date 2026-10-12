@@ -1,10 +1,10 @@
 ---
-id: bundle:b96b567a-9447-437d-bf19-0982f642ead0:contexto
+id: bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:b96b567a-9447-437d-bf19-0982f642ead0
+bundle_id: bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837
 ---
 
 # Contexto — T-238
@@ -8957,7 +8957,7 @@ tipo_documento: operacao.estado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
@@ -9025,6 +9025,32 @@ atualizado_em: 2026-10-10
 > Números: `research/tarefas/T-227/outbox/codigo/verifica-t227.js`. Trechos conferidos verbatim pelo
 > mesmo script. Profundidade de leitura: 021a por excerto, nunca texto completo; corpo de Iwaniec 1978
 > não lido.
+>
+> **Nota datada 2026-10-11 — `K_crit(97) = 257` já está tabelado na literatura (pré-prints arXiv; Hagedorn 2009 é fonte periódica anterior, não lida aqui); a
+> prova de UNSAT para K = 258 não é necessária para conhecer o valor** (`T-232`, origem `OP-886`;
+> base `RES-T-226` e `RC-T-226`; parecer desta nota `RC-T-232`). O corpo abaixo continua verbatim e o
+> registro histórico não se reescreve: esta nota só diz como ler as linhas 23, 24, 45, 48 e 53 do original.
+>
+> - **O valor tabelado.** Ziller (2019), arXiv:1903.11973v2, Tabela 2: com `h(k) = j(pk#)` (Def. 1.2),
+>   a linha de k = 25 é `25 97 113 258 258` `[LIDO — extrato; linha 544 do texto integral]`. Ziller–Morack
+>   (2017), arXiv:1611.03310v2, Tabela 1, colunas `n pn h(n) ω(n) nseq`: `25 97 258 128 4`, e
+>   `h(n) = 2·ω(n) + 2` dá 2·128 + 2 = 258 `[LIDO — extrato; linha 1323]`. Os dois são **pré-prints**. Hagedorn (Math. Comp. 78, 2009) é fonte periódica anterior, citada por Hajdu–Saradha e Costello–Watts como origem dos valores exatos de h(r) para r < 50, e **não foi lida por T-232**; esta nota não afirma prioridade de nenhuma fonte. Os
+>   artigos publicados (Math. Comp.) e Hagedorn 2009 **não foram lidos** (HTTP 403, `OP-887`).
+> - **A ponte.** Para a definição escrita em Bacias §2 (uma fase por primo p ≤ B, janela de K posições),
+>   `K_crit(B) = j(P_π(B)) − 1` (demonstração em `RES-T-226` §3, reconferida por força bruta para k ≤ 8 em
+>   `RC-T-226`). Os primos ≤ 97 são p_1, …, p_25, logo `K_crit(97) = 258 − 1 = 257`, o mesmo número da
+>   tabela do draft da Frente C (l.68) e do relato do lab (K = 257 SAT, K = 258 TIMEOUT: Bacias l.604-605).
+> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens *"Prova formal de UNSAT para K=258"* (l.45) e *"Comparar com literatura de Jacobsthal, sistemas de cobertura existentes"* (l.48), e o bloqueador *"K=258 TIMEOUT não prova UNSAT — precisa de solver mais potente ou certificado"* (l.53), no que dizem respeito ao valor de K_crit(97): o solver mais potente ou o certificado não são necessários para conhecer o valor, que é o da tabela. A l.23 (*"K_crit(97) ≥ 257 — confirmado por CP-SAT"*) e a l.24 (*"K=257 SAT (713s) → K=258 TIMEOUT (4h)"*) continuam verdadeiras como relato do lab. Sobre a l.22 e a l.37, ver a nota de T-227, acima.
+> - **O que não muda.** `K_crit(97) ≥ 257` continua verdadeiro e é o que o solver do lab mostrou. "K=258
+>   TIMEOUT não prova UNSAT" continua verdadeiro: o lab não obteve certificado de UNSAT, e esta nota não
+>   afirma que o obteve. O código do CP-SAT não foi auditado; o relato é **compatível** com a tabela, não a
+>   reproduz de forma independente. Uma prova de UNSAT própria seria verificação independente de uma tabela,
+>   não descoberta do valor. As tabelas são cálculo computacional exaustivo publicado, não certificado
+>   formal: tudo acima é condicional à correção delas. Nenhum claim é retratado.
+>
+> Números e trechos: `research/tarefas/T-232/outbox/codigo/verifica-t232.js` (saída em
+> `research/tarefas/T-232/outbox/tabelas/verifica-t232.txt`). Profundidade: Ziller e Ziller–Morack por
+> extrato; corpo de Hagedorn 2009 e artigos publicados não lidos.
 
 ---
 # Complexidade NP / Bacias CRT — Resumo & Próximos Passos
@@ -9111,6 +9137,7 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 1 | 2026-08-11 | arquiteto | preparacao da linhagem PSQ | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | 42037b324b4f |
 | 2 | 2026-08-31 | arquiteto | ordem direta do dono, 2026-08-31: inserir o conhecimento de fontes-legadas em research/ com nivel de verificacao | extensao | classificacao proposta (tipo_enunciado, estado_epistemico, rigor, originalidade, modo_sustentacao) inserida por leitura do que o corpo transcrito ja declara, sem executar nada; ordem direta do dono. Bloco marcado como proposta pendente de confirmacao do revisor, nao atribuicao final (migracao-entidade.md reserva atribuicao ao revisor). | a4a3a351b6de |
 | 3 | 2026-10-10 | revisor-integrador | T-227 (OP-877, RC-T-227, RC-T-227-r2); aplicado por integrador-T227-s2 | extensao | as linhas 22 e 37 do original apresentam K_crit ~ 0.43 pi(B)^2 como escala validada analiticamente (Iwaniec 1978) sem faixa; os dados foram coletados ate B=97 (LOG_PESQUISA l.5), os 10 pares do draft no bundle de T-227 dao razao nao constante (0,5833 a 0,4112, nenhum igual a 0,4300 com quatro casas, o mais proximo B=71 com 0,4325; origem do 0,43 nao reconstruida) e, segundo openai/math 021a (excerto; corpo de Iwaniec 1978 nao lido), Iwaniec 1978 da k^2 log^2 k; nota datada rebaixa a leitura a ajuste em dados com B <= 97, sem afirmar ausencia de cota quadratica anterior a 021 e registra as duas leituras de 021 (assintotica contradita, cota superior confirmada); corpo verbatim e classificacao proposta intocados | 3b88bf866181 |
+| 4 | 2026-10-12 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232); aplicado por integrador-T232-s2 | extensao | l.23, 24, 45, 48, 53 do original tratam K_crit(97)=257 como relato do solver com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.53 para o valor, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | 657f120af658 |
 
 ## research/evidencias/brain/C-020/evidencia.md
 
@@ -9322,3 +9349,89 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 3 | 2026-09-10 | agente-cientifico | T-175 (devolucao do evento 10, RC-T-175) | correcao | a entrada 2 listou como apoiado o Delta K_crit = 1, e os zeros que o definem tem explicacao aritmetica nao excluida (k=6 impossivel por Hasse para p ate 10^7; k=5 nao-ressonante com contagem esperada 0,47 a 0,91); o inventario de inconsistencias da saida dava 46 x 44 como nao resolvido quando 46 = pi(199) com 2 e 3, e omitia a contradicao da Formulacao Precisa com a linha k=1 da Fase 3; e o texto dizia que o fonte nao estava no repositorio quando ele esta no historico (5138c47a). Estado, tipo, rigor e legado_* intocados; numeros regeneraveis em research/tarefas/T-175/outbox/codigo/medir-rc-t-175.js | e4b78d49d832 |
 | 4 | 2026-09-10 | agente-cientifico | T-175 (devolucao do evento 16, RC-T-175-r2) | correcao | a secao listava como apoiado o excesso 1.40/0.60 da saida, e #E(F_p) exato nos mesmos 664579 primos da 1.485/0.513 com f_pred 1/(q-1), sem nenhum q ate 199 com as fracoes 0.2246/0.1629 de k=1: o apoio passa a ser so o sinal, pela conta exata e nao pela saida; o zero de k=5 nao-ressonante deixa de ser contagem de Poisson e passa a zero exato (q nao-ressonante so divide N_p de primo split com q^2, acima de Hasse para k>=4; candidatos inertes 3741869 e 7483739 compostos; k=4 da 25); o par 5/4 x 4/3 passa a diferenca de definicao legivel na tabela da Fase 3; o inventario ganha a inconsistencia com a curva. Estado, tipo, rigor e legado_* intocados; conta exata conferida por rota independente em research/tarefas/T-175/outbox/codigo/conferir-rc-t-175-r2.js | b62b1b4ca1ac |
 | 5 | 2026-10-10 | revisor-integrador | T-227 (OP-877, RC-T-227, RC-T-227-r2); aplicado por integrador-T227-s2 | extensao | a celula do legado (REGISTRY:116) cita a Frente C como K_crit ~ 0.43 pi(B)^2 sem faixa, e a saida np_cm a extrapola para B=5000; os dados da Frente C vao ate B=97 (LOG_PESQUISA l.5), os 10 pares do draft no bundle de T-227 dao razao nao constante e a origem do 0,43 nao foi reconstruida; corpo de Iwaniec 1978 nao lido e openai/math 021 (se correto) torna K_crit/pi(B)^2 -> 0; secao nova registra a leitura como ajuste em faixa finita e as duas leituras de 021; claim C-020, estado, tipo, rigor e legado_* intocados | 4e2b9fa8ba33 |
+
+## research/revisoes/RC-T-238-sobrepor-nota-js-recusa-por-fase-so-migrada-legado-sem-linha.md
+
+---
+id: RC-T-238
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-238
+ator: critico-T238-s1
+severidade: maior
+estado: aberta
+origem: T-238
+criado_em: 2026-10-12T10:50:57-03:00
+atualizado_em: 2026-10-12T10:50:57-03:00
+---
+
+# RC-T-238 — sobrepor-nota.js recusa por fase so migrada/legado: sem-linha passa e a rota escreve em qualquer .md com .log.md (inclui research/governanca/), alem do escopo preparada/validada
+
+## Contrato e execução
+
+Prometido: rota de overlay datado para documento em fase `preparada`/`validada`, sem alterar byte fora do bloco, com entrada no log. Medido por mim em cópia exclusiva (`$TEMP/ct238`, `$TEMP/t238-copia-*`): `node research/tarefas/T-238/outbox/codigo/rodar-em-copia.js` = 23 pass, 0 fail, exit 0; `node .../mutacoes.js` = M6..M9 PEGA (cauda da saída; o executor declara 9/9). A suite e as mutações reproduzem. Não rodei `npm test` completo (afirmo só o que rodei). A lacuna é de escopo, abaixo.
+
+Pergunta 4 (pré-imagem do git), feita com `git show <commit>~1:<arquivo>` (motor: git local; script `$TEMP/ct238/pre.js`; denominador: 4 arquivos): para os 4 casos reais (C-020 em 6ee2b46e, PSQ-complexidade em 6ee2b46e, PSQ-teoria-rh e PSQ-artigo-final em 00beed45), normalizando a linha `atualizado_em`, a edição manual é inserção pura (bytes inseridos 2491, 4174, 1829, 1449 = delta de tamanho; `p == q sem a inserção`: true nos 4). O argumento "reproduz a edição manual" sobrevive: a ida-e-volta não via a pré-imagem, mas a pré-imagem confirma o que ela supunha.
+
+## Achados
+
+1. **maior** — `faseDoAlvo` devolve `sem-linha` e a ferramenta prossegue; só `migrada`/`legado` são recusadas. O único limite real é "existe .md com .log.md irmão, fora de `fontes-legadas/`". Medido: em cópia com `research/governanca/PAPEIS.md` + `PAPEIS.log.md`, `sobrepor-nota.js --local antes-de-secao --simular` devolveu `fase: "sem-linha"` e plano de escrita. A rota, vendida para preparada/validada, é um canal de escrita em norma, schemas, tarefas etc., com a data e a entrada `extensao` como única trilha. O caso C-020 (sem linha) é o motivo, mas não exige abrir tudo. Menor conserto: tornar `sem-linha` fail-closed salvo allowlist por padrão de caminho (`research/evidencias/brain/*/evidencia.md`) e exigir fase `preparada`/`validada` para `research/linhagens/`; o resultado.md §4 item 2 já nomeia a escolha mas a trata como preferência, não como risco de escopo.
+2. **menor** — guarda de `fontes-legadas/` é `startsWith` sensível a caixa. Em Windows `Fontes-Legadas/brain/REGISTRY.md` passou pelo guarda e só caiu em `LOG_AUSENTE` (medido; fontes-legadas não tem `.log.md` real: o único casamento de `git ls-files fontes-legadas | grep log.md` é `B-005-...-log.md`, nome, não histórico). Defesa em profundidade segura hoje; conserto: comparar em minúsculas.
+3. **menor** — recusa de CR. `git ls-files --eol` sobre `research/evidencias/brain` + `research/linhagens` (sem `.log.md`): 565 w/lf, 71 w/crlf, 1 w/mixed; 0 `i/crlf` (índice é LF; C-081 é `i/lf w/crlf`). Ou seja ~11% dos alvos (72/637) são recusados por artefato de checkout, não por conteúdo. Fail-closed e mensagem correta, então não é defeito de segurança; é limitação de alcance que o resultado.md §4.4 declara só por "nenhum dos quatro casos tem CR". Aceitável como limitação nomeada; conserto opcional: documentar `git add --renormalize`/checkout LF antes.
+4. **menor** — leitura/gravação em `utf8` troca bytes inválidos por U+FFFD (medido: arquivo com `ÿþ` saiu com `357 277 275`), violando o invariante 1 que a ida-e-volta em string não vê. Medido 0 de 637 arquivos de evidências/linhagens com UTF-8 inválido e 0 com BOM (`$TEMP/u8.js`), então inerte hoje. Conserto: ler/escrever Buffer ou recusar quando `Buffer.from(str)` != bytes.
+5. **observacao** (registrada abaixo) — o invariante 1 é tautológico por construção: `novo` é montado como `original.slice(0,pos)+bloco+...` e a "volta" remove o mesmo trecho; ele só protege contra regressões futuras do código (e por isso as mutações o pegam), não contra erro de posição. A posição certa é garantida pelos testes de caso real.
+
+## Explicação rival
+
+A explicação mais barata para "23/23 e 9/9 passam" é que os testes de caso real são circulares (o "antes" deriva do "depois"). Foi excluída por mim com a pré-imagem do git nos 4 casos (acima). Para a alegação de escopo, a rival é "sem-linha é intencional"; é, mas o efeito (escrita em norma) não é declarado como risco.
+
+## O que não caiu
+
+Corpo verbatim, igualdade byte a byte e log com rollback funcionam nos 4 casos reais; a suite e as mutações reproduzem na minha cópia; a instrução de aplicação do resultado.md §1 tem sha256 antes de cada escrita e checa `test ! -e` do destino (li, não executei a aplicação). Nenhuma ferramenta viva foi alterada pela entrega. O argumento da pré-imagem sobrevive.
+
+## Oportunidades
+
+Item 5 e o estado CRLF de 71 dossiês de brain no working tree (checkout fora do `eol=lf`) merecem registro pelo protocolo de oportunidades, se o integrador quiser; não criei OP.
+
+## research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al.md
+
+---
+id: OP-906
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-238
+papel_alvo: agente-cientifico
+criado_em: 2026-10-12
+atualizado_em: 2026-10-12
+---
+
+# OP-906 — sobrepor-nota.js (T-238): sem-linha deve ser fail-closed com allowlist; guarda de fontes-legadas deve ignorar caixa; bytes invalidos nao podem virar U+FFFD
+
+## Oportunidade
+
+<!-- uma frase falseável -->
+
+## Por que vale
+
+<!-- ganho concreto, e o que se perde ao não fazer -->
+
+## Custo estimado
+
+<!-- ordem de grandeza, e o que a torna cara -->
+
+## Critério de morte
+
+<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+
+## Busca de duplicata
+
+<!-- o que foi buscado, e o que foi encontrado -->
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-226
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 # OP-886 — K_crit(97) = 257 ja e valor publicado (Ziller 2019 Tab. 2, Ziller-Morack 2017 Tab. 1: j(P_25)=258); Bacias §14 e os dois RESUMOs ainda o tratam como hipotese aberta com UNSAT pendente

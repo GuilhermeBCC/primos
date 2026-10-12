@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-227
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-12
 ---
 
 # OP-883 — Draft da Frente C atribui a Iwaniec 1978 a cota quadratica O(n^2) e chama de decrescente uma razao que sua propria tabela mostra nao monotona

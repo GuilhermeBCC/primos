@@ -1,10 +1,10 @@
 ---
-id: bundle:b96b567a-9447-437d-bf19-0982f642ead0:instrucoes
+id: bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:b96b567a-9447-437d-bf19-0982f642ead0
+bundle_id: bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837
 ---
 
 # Instrucoes
@@ -29,6 +29,9 @@ arquivo atual o bloco inserido a mao, reaplicar com a ferramenta e exigir iguald
 migrada, log ausente, digest do corpo mudado. Declarar o que a ida-e-volta NAO prova (a pre-imagem nao foi lida do git).
 INTERACAO: T-237 altera a norma de superficies; esta tarefa nao a toca. Declarar a dependencia de norma
 (FONTES-E-ESCRITA.md 2: legado = apenas overlay/relacao) como leitura.
+
+### Reentrada (2026-10-12): RC-T-238 maior + OP-906
+Corrigir o candidato na outbox: (1) fail-closed por allowlist explicita (research/linhagens/**/ em fase preparada ou validada com linha em propriedade.md; research/evidencias/brain/*/evidencia.md); recusar PAPEIS.md e outra norma, com teste; (2) guarda de fontes-legadas/ sem distincao de caixa; (3) recusar alvo que nao decodifica UTF-8 limpo. Mutacoes novas para os guardas; npm test em copia exclusiva; republicar sha256 no resultado.md secao 1. Nao alterar ferramenta viva.
 
 ## Equivalencias de caminhos legados
 

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-226
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 # OP-888 — Celula 021 x O1-d de T-225 passa de complementada a perde-precedencia: ref. [29] de 021a (Ziller 2019 Tab. 2) publica h(25)=258

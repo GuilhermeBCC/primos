@@ -1,14 +1,14 @@
 ---
-id: bundle:b96b567a-9447-437d-bf19-0982f642ead0:prova-contexto
+id: bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:b96b567a-9447-437d-bf19-0982f642ead0
-tarefa_sha256: 896c409067260a1b12b8ad15beab6876f8a7831fa3147cf294eb95622e1138b2
+bundle_id: bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837
+tarefa_sha256: 20577adf9d4f03605e91ff7cb9d05648048a168ba68670aab5e50cdfec0c1352
 tarefa_contrato_sha256: aeb3b9000b2b81acdf01723c5e196a1cef1743d4cdf65714dbd5dd246530ccdf
 manifesto_propriedade_sha256: c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
-contexto_sha256: 634ff764ab55ac5d2762cfff6c2ecd9c6ae069d0c9275d686f59df527973a21d
+contexto_sha256: 4a93cd6f4172eccd5969719e8e3bc409d55c85a524dc7bf5b442ba53542b16f9
 ---
 
 # Prova de contexto
@@ -67,10 +67,12 @@ contexto_sha256: 634ff764ab55ac5d2762cfff6c2ecd9c6ae069d0c9275d686f59df527973a21
 | research.historico.linhagens-psq-psq-artigo-final-primorial-dilation | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.log.md | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.log.md | research |  | 645911f7b89bfaeac7c831f845ee78fce0f608dec7167f02662b82f0d21c8863 | utf-8 | 645911f7b89bfaeac7c831f845ee78fce0f608dec7167f02662b82f0d21c8863 | 1835 | 645911f7b89bfaeac7c831f845ee78fce0f608dec7167f02662b82f0d21c8863 | 1835 | 00beed45 | 2026-10-10 |
 | PSQ-teoria-rh-resumo | research/linhagens/psq/PSQ-teoria-rh-resumo.md | research/linhagens/psq/PSQ-teoria-rh-resumo.md | research |  | 11ce2d592fb812a137643104cba24f2c4e480d21dabd7027bfe428fdf3e522d9 | utf-8 | 11ce2d592fb812a137643104cba24f2c4e480d21dabd7027bfe428fdf3e522d9 | 7548 | 11ce2d592fb812a137643104cba24f2c4e480d21dabd7027bfe428fdf3e522d9 | 7548 | 00beed45 | 2026-10-10 |
 | research.historico.linhagens-psq-psq-teoria-rh-resumo | research/linhagens/psq/PSQ-teoria-rh-resumo.log.md | research/linhagens/psq/PSQ-teoria-rh-resumo.log.md | research |  | 7d7fcceb0f9642a31dee44f1e468b782e7e0858d203c3aec2c918ac9862e9a66 | utf-8 | 7d7fcceb0f9642a31dee44f1e468b782e7e0858d203c3aec2c918ac9862e9a66 | 1877 | 7d7fcceb0f9642a31dee44f1e468b782e7e0858d203c3aec2c918ac9862e9a66 | 1877 | 00beed45 | 2026-10-10 |
-| PSQ-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | research |  | 3b88bf8661814130ebbd084f5655d2c7c7692a12bbe33721fd9e2736e4e4e5e1 | utf-8 | 3b88bf8661814130ebbd084f5655d2c7c7692a12bbe33721fd9e2736e4e4e5e1 | 8799 | 3b88bf8661814130ebbd084f5655d2c7c7692a12bbe33721fd9e2736e4e4e5e1 | 8799 | 6ee2b46e | 2026-10-10 |
-| research.historico.linhagens-psq-psq-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | research |  | 87680708ced09d50f477a9979d3a2a7258e60f6bb0d3413f87131ae4b7af31a7 | utf-8 | 87680708ced09d50f477a9979d3a2a7258e60f6bb0d3413f87131ae4b7af31a7 | 2153 | 87680708ced09d50f477a9979d3a2a7258e60f6bb0d3413f87131ae4b7af31a7 | 2153 | 6ee2b46e | 2026-10-10 |
+| PSQ-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | research |  | 657f120af6583c085ab2feb7113c3d77e0c981b8e48c534dd58ac8bf14c78a13 | utf-8 | 657f120af6583c085ab2feb7113c3d77e0c981b8e48c534dd58ac8bf14c78a13 | 12068 | 657f120af6583c085ab2feb7113c3d77e0c981b8e48c534dd58ac8bf14c78a13 | 12068 | 6ee2b46e | 2026-10-10 |
+| research.historico.linhagens-psq-psq-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | research |  | 580e2faf10b9636e72e2cef7ef6cef4379f20a091a007c83dd6f967438fe6ba4 | utf-8 | 580e2faf10b9636e72e2cef7ef6cef4379f20a091a007c83dd6f967438fe6ba4 | 2770 | 580e2faf10b9636e72e2cef7ef6cef4379f20a091a007c83dd6f967438fe6ba4 | 2770 | 6ee2b46e | 2026-10-10 |
 | EVD-A-BRAIN-C-020 | research/evidencias/brain/C-020/evidencia.md | research/evidencias/brain/C-020/evidencia.md | research |  | 4e2b9fa8ba339f26318035092fce8feb661195efedf85bf94f8b9d3252f2e341 | utf-8 | 4e2b9fa8ba339f26318035092fce8feb661195efedf85bf94f8b9d3252f2e341 | 13166 | 4e2b9fa8ba339f26318035092fce8feb661195efedf85bf94f8b9d3252f2e341 | 13166 | 6ee2b46e | 2026-10-10 |
 | research.historico.evidencias-brain-c-020-evidencia | research/evidencias/brain/C-020/evidencia.log.md | research/evidencias/brain/C-020/evidencia.log.md | research |  | f12b2943b53bef1b83599c177beb95a3d5c17aba4f0355ed897a0d4d5c82055e | utf-8 | f12b2943b53bef1b83599c177beb95a3d5c17aba4f0355ed897a0d4d5c82055e | 3447 | f12b2943b53bef1b83599c177beb95a3d5c17aba4f0355ed897a0d4d5c82055e | 3447 | 6ee2b46e | 2026-10-10 |
+| RC-T-238 | research/revisoes/RC-T-238-sobrepor-nota-js-recusa-por-fase-so-migrada-legado-sem-linha.md | research/revisoes/RC-T-238-sobrepor-nota-js-recusa-por-fase-so-migrada-legado-sem-linha.md | research |  | 1842aab9f592c4297c3122cf5f5d3db6c08552cdb6cd43712f3cff71bfb3f3f3 | utf-8 | 1842aab9f592c4297c3122cf5f5d3db6c08552cdb6cd43712f3cff71bfb3f3f3 | 5186 | 1842aab9f592c4297c3122cf5f5d3db6c08552cdb6cd43712f3cff71bfb3f3f3 | 5186 | 0167dca6 | 2026-10-12 |
+| OP-906 | research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al.md | research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al.md | research |  | 01abf8bdd998f1fc6d4d39d9c6a49c2f6a5e3790200fc45be424e79c12b1e115 | utf-8 | 01abf8bdd998f1fc6d4d39d9c6a49c2f6a5e3790200fc45be424e79c12b1e115 | 935 | 01abf8bdd998f1fc6d4d39d9c6a49c2f6a5e3790200fc45be424e79c12b1e115 | 935 | 5a42178c | 2026-10-12 |
 
 ## Contabilidade do teto
 
@@ -78,10 +80,10 @@ contexto_sha256: 634ff764ab55ac5d2762cfff6c2ecd9c6ae069d0c9275d686f59df527973a21
 |---|---|
 | tarefa.md | 1386 |
 | papel congelado | 29491 |
-| manifesto de montagem | 14753 |
-| instrucoes | 2121 |
-| fontes congeladas | 683730 |
-| totalBytes comparado ao teto | 731481 |
+| manifesto de montagem | 15715 |
+| instrucoes | 2652 |
+| fontes congeladas | 693737 |
+| totalBytes comparado ao teto | 742981 |
 
 ## Exclusoes
 
@@ -99,4 +101,4 @@ contexto_sha256: 634ff764ab55ac5d2762cfff6c2ecd9c6ae069d0c9275d686f59df527973a21
 | referencia | motivo |
 |---|---|
 
-Total comparado ao teto (`totalBytes`): 731481. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 742981. Limite: 1000000.

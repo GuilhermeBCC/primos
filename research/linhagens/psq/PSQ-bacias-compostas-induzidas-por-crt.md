@@ -4,7 +4,7 @@ tipo_documento: evidencia.dossie
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-10-12
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
@@ -27,6 +27,33 @@ atualizado_em: 2026-08-11
 > - **originalidade:** `nao_avaliada`
 > - **modo_sustentacao:** `argumento_teorico`
 > - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
+>
+> **Nota datada 2026-10-11 — `K_crit(97) = 257` já está tabelado na literatura (pré-prints arXiv; Hagedorn 2009 é fonte periódica anterior, não lida aqui); a
+> prova de UNSAT para K = 258 não é necessária para conhecer o valor** (`T-232`, origem `OP-886`;
+> base `RES-T-226` e `RC-T-226`; parecer desta nota `RC-T-232`). O corpo abaixo continua verbatim e o
+> registro histórico não se reescreve: esta nota só diz como ler a §14 (tabela de K = 255..258 em l.604-605, a conclusão "K_crit(97) >= 257." em l.611 e a frase da l.613), a limitação da l.669 e o passo da l.687 do original.
+>
+> - **O valor tabelado.** Ziller (2019), arXiv:1903.11973v2, Tabela 2: com `h(k) = j(pk#)` (Def. 1.2),
+>   a linha de k = 25 é `25 97 113 258 258` `[LIDO — extrato; linha 544 do texto integral]`. Ziller–Morack
+>   (2017), arXiv:1611.03310v2, Tabela 1, colunas `n pn h(n) ω(n) nseq`: `25 97 258 128 4`, e
+>   `h(n) = 2·ω(n) + 2` dá 2·128 + 2 = 258 `[LIDO — extrato; linha 1323]`. Os dois são **pré-prints**. Hagedorn (Math. Comp. 78, 2009) é fonte periódica anterior, citada por Hajdu–Saradha e Costello–Watts como origem dos valores exatos de h(r) para r < 50, e **não foi lida por T-232**; esta nota não afirma prioridade de nenhuma fonte. Os
+>   artigos publicados (Math. Comp.) e Hagedorn 2009 **não foram lidos** (HTTP 403, `OP-887`).
+> - **A ponte.** Para a definição escrita em Bacias §2 (uma fase por primo p ≤ B, janela de K posições),
+>   `K_crit(B) = j(P_π(B)) − 1` (demonstração em `RES-T-226` §3, reconferida por força bruta para k ≤ 8 em
+>   `RC-T-226`). Os primos ≤ 97 são p_1, …, p_25, logo `K_crit(97) = 258 − 1 = 257`, o mesmo número da
+>   tabela do draft da Frente C (l.68) e do relato do lab (K = 257 SAT, K = 258 TIMEOUT: Bacias l.604-605).
+> - **O que perde precedência.** Tratar como aberta a questão do valor: a l.613 (*"A hipótese K_crit(97) = 257 permanece plausível, mas exige uma prova de UNSAT para K=258"*) trata como hipótese o valor que a tabela publica; a l.669 (*"Comparação com literatura. É necessário comparar os resultados com valores conhecidos da função de Jacobsthal"*) tem, para K_crit(97), a resposta em Ziller Tab. 2 e Ziller–Morack Tab. 1; a l.687 (*"Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260)"*) pede o que a tabela já dá, pois com K_crit(97) = 257 não existe cobertura de comprimento 258 nem 260 (uma cobertura de K posições restringe-se a uma de 257). A l.653 (*"Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal."*) continua exata e não é tocada.
+> - **O que não muda.** `K_crit(97) ≥ 257` continua verdadeiro e é o que o solver do lab mostrou. "K=258
+>   TIMEOUT não prova UNSAT" continua verdadeiro: o lab não obteve certificado de UNSAT, e esta nota não
+>   afirma que o obteve. O código do CP-SAT não foi auditado; o relato é **compatível** com a tabela, não a
+>   reproduz de forma independente. Uma prova de UNSAT própria seria verificação independente de uma tabela,
+>   não descoberta do valor. As tabelas são cálculo computacional exaustivo publicado, não certificado
+>   formal: tudo acima é condicional à correção delas. Nenhum claim é retratado.
+> - **T-225.** A célula 021 × O1-d de T-225 tem este texto como alvo e foi classificada `complementada`; com o valor acima, a classe passa a `perde-precedencia` (errata datada 2026-10-11, `T-232`, origem `OP-888`; ver abaixo e `OP-888`).
+>
+> Números e trechos: `research/tarefas/T-232/outbox/codigo/verifica-t232.js` (saída em
+> `research/tarefas/T-232/outbox/tabelas/verifica-t232.txt`). Profundidade: Ziller e Ziller–Morack por
+> extrato; corpo de Hagedorn 2009 e artigos publicados não lidos.
 
 ---
 # C-050, C-051: Bacias Compostas CRT-Induzidas: Um Estudo Experimental de Cobertura Modular, Amplificação de Gaps e Otimização no Espaço de Fases

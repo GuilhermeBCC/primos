@@ -26,7 +26,7 @@ Baixo: uma nota datada de uma linha.
 
 ## Critério de morte
 
-Morre se `node research/ferramentas/portao-precedencia.js buscar --termo Hagedorn --termo "h(25)" --em research/oportunidades --em research/tarefas/T-226/outbox` mostrar um registro de fechamento do vão (controle positivo: `Hagedorn` em research/tarefas/T-226/outbox/resultado.md). Rodada por integrador-T236-s2 em 2026-10-12: 67 hits, todos menções de T-226 ao vão aberto; nenhum fechamento.
+Morre se `node research/ferramentas/portao-precedencia.js buscar --termo Hagedorn --termo "h(25)" --em research/oportunidades --em research/tarefas/T-226/outbox` mostrar um registro de fechamento do vão (controle positivo: `Hagedorn` em research/tarefas/T-226/outbox/resultado.md). Rodada por integrador-T236-s2 em 2026-10-12: 67 hits em 15 arquivos (T-226/outbox e OP-886, 887, 888, 903, 905), contados por arquivo; não li cada hit, e nenhum dos arquivos é, pelo nome e pela origem, um registro de fechamento além do próprio OP-905.
 
 ## Busca de duplicata
 

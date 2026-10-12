@@ -175,11 +175,42 @@ criar pasta na raiz. Nao retratar implicacao nenhuma. Nao julgar se 003a esta co
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| research.governanca.fontes-escrita.v1 | research/governanca/FONTES-E-ESCRITA.md | 0611ced4f3c51f9dc3aabff7c8eb7eb83a39183f6b6cd0a5dd54329dd2687473 | norma: superficie de escrita por classe (legado: so overlay/relacao) |  |
+| OP-894 | research/oportunidades/OP-894-preprint-09-paley-clique-ramsey-l-146-e-l-857-repetem-omega-.md | c7b190b0c6903dd01ba2e5805823fb49c22bcff09fb5bcbe412ce308d68aa4e7 | origem da tarefa (ler inteira) |  |
+| OP-895 | research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-.md | d0f62c0a0ac5e21c47582d215a2f4080bb031c322ca78954cadce2c15f253dd1 | origem da tarefa (ler inteira) |  |
+| OP-879 | research/oportunidades/OP-879-corolario-1-2-de-openai-math-003-n-p-c-log-p-a-contra-o-que-.md | aada086370bf27397ea07138b9bdd39fe635cc51a0695bd070ef4c169ecf800a | origem de T-229 |  |
+| OP-106 | research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me.md | 0947af75399e8b18e5a6f91fa31d3490f24fea35700ed613ca956166a42ae29c | registro de que omega=O(log p) e falso por citacao |  |
+| OP-105 | research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem.md | 025fa27b0dc4bda742b3e44ed4b9337fe0b98fb8d2769988218aa701a2b43dc5 | registro sobre o 1,17 de C-081 |  |
+| OP-209 | research/oportunidades/OP-209-med-c081-secao-6-sustenta-o-passo-graham-ringrose-com-a-fras.md | 790733587f81e14ba733a1634960a1683bb13eecdf4a408c5a4c678905bfa622 | ressalva: Graham-Ringrose nao lido |  |
+| OP-333 | research/oportunidades/OP-333-a-nota-de-alerta-ja-publicada-na-celula-de-c-081-registry-li.md | 25be12e47dda80427dbc45ed9b299f227381ad5c38c444101b52e6b0ec98df9d | ressalva sobre a nota de alerta ja publicada na celula de C-081 |  |
+| MED-C081-omega-exato-ate-1493 | research/evidencias/externas/MED-C081-omega-exato-ate-1493.md | b04d06a4d1b8b9ab55f44f296338c428dd4725345c0ba9670ee40c0591936a26 | medicao omega exato (cadeia omega>=n(p)) |  |
+| RES-T-229 | research/tarefas/T-229/outbox/resultado.md | 5e6d30bc9862e7dbb92c716df82c72fc96bba415642b4064210544bb06b6412e | base das notas: classificacao A-01..A-11 e demonstracao de direcao | concluida |
+| T-229.propostas | research/tarefas/T-229/outbox/propostas.md | 8f136d2a6e414efa939f6f5a7a661acab576580df50f38eeb32c81e3add4423d | propostas 2 e 3 de T-229, que viraram OP-894 e OP-895 | concluida |
+| RC-T-229 | research/revisoes/RC-T-229-t-229-se-sustenta-direcao-n-p-inferior-x-corolario-1-2-super.md | 53339603da060fa302fe616849689f3311fbd97d4cd9ea99e5ffca88e9ad5477 | parecer de merito de T-229 (ressalva Ankeny) |  |
+| EVD-A-BRAIN-C-081 | research/evidencias/brain/C-081/evidencia.md | de149197062f0f08abab06a632f4facdcf20053ca067cbfa2b061281e7adc275 | superficie de overlay de N3 (dossie preparado de C-081) |  |
+| research.historico.evidencias-brain-c-081-evidencia | research/evidencias/brain/C-081/evidencia.log.md | a7a04b99c23cac98f9a12be100cdfe16b3d3a11257f6a76b2a8e06cd78ee9685 | historico companheiro do dossie (ultima entrada) |  |
+| LAB-RAMSEY-PALEY-CLIQUE | research/labs/ramsey-paley-clique/lab.md | b3fc2f9a5a9aec3fb9d2f09b0fd825e5be81201e31ce76263f8fc43c5828a017 | l.29 e l.48: cota provada sqrt(p/2)(1+o(1)), Hanson-Petridis 2021 |  |
+| ART-09-PREPRINT | artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex | 6cfc4a11ccebb5f5fcc0f126e6e320198b0769bbf3e00d59dc7976f3eae9e828 | alvo de N1 e N2: l.146 e l.857 (nascido no repositorio) |  |
+| EXT-T225-README | fontes-t225/README.md | a36aef0c249761a9cf790f696f06aaeb84293bbd64cfafcf5eca80040dd7d3d8 | proveniencia das copias openai/math e regra do excerto |  |
+| EXT-OAM-README | fontes-t225/openai-math/README-openai-math.md | 5e8878ee04866f52ec942852552b9c28db278f65691c7ab49a87c9e93a9199fd | README do release (ressalva de verificacao) |  |
+| EXT-OAM-FORMALIZACAO | fontes-t225/openai-math/formalization-extrato.yaml | 43aa0fe2b366ff1242c96a5bf193100540da7dce4ec7dcb08ce9269c7b24ca0c | extrato do catalogo Lean (status: unchecked) |  |
+| EXT-OAM-SHA-DOWNLOADS | fontes-t225/openai-math/SHA256SUMS-downloads.txt | 19744e09e72054f1905c9c995ab9ab8ded36815df413f3b61cf52e19c19b8b72 | sha256 congelados por T-225 |  |
+| EXT-OAM-LEAN-003 | fontes-t225/openai-math/lean-docs/003.md | 41e52ed718260e6feb1db218f8e97287e703cb63c6f16e6c36f5563e6e2395ce | escopo declarado da formalizacao de 003 (l.12: aplicacoes fora) |  |
+| EXT-OAM-003a | fontes-t225/openai-math/excertos/003a.excerto.txt | 86acd6533b5d129e0549cd84ecde65e48f54d044966f6e81b9cd6938f255a6fa | excerto de 003a: Corolario 1.2 (l.285-308) e l.282 |  |
+| EXT-OAM-003b | fontes-t225/openai-math/excertos/003b.excerto.txt | a6c32ea22ff0323457dd24e95dcab00e55606156b2d1c0ff22e841f045a88e8e | excerto de 003b: atribuicao a Rodosskii / Montgomery-Vaughan (l.81-84) |  |
+| T-227.nota-datada | research/tarefas/T-227/outbox/nota-datada.md | 6c2ad3580b75000318766644930d86dc004ee930899b319ace8e4fa228e4f3b6 | modelo de nota datada e de overlay de celula (secao 3) | concluida |
+| T-228.resultado | research/tarefas/T-228/outbox/resultado.md | ac7aedbfbdf040597116ae37c180dd5a32171b5b25674db6c6717e462a21d251 | modelo: bloco LaTeX de nota em artigo e rota (a) para copia preparada | concluida |
+| T-233.oam-commit | research/tarefas/T-233/outbox/tabelas/oam-commit-2026-10-11.txt | 6698e4e250a12701dd3853d0fc7df6a5891cde7323e44864bffe7415fe92a539 | etapa 0: main de openai/math em 2026-10-11 | montando_contexto |
+| T-233.busca-src-brain-registry | research/tarefas/T-233/outbox/tabelas/busca-src-brain-registry-etapa0.json | fa74d6e3d1b720e5f7af2628030b3a454cf42a7f16ae1a61d289f3331940dea3 | etapa 0: busca em SRC-BRAIN-REGISTRY (copia preparada) | montando_contexto |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/linhagens/src/SRC-BRAIN-REGISTRY.md (e .log.md) | copia preparada da entidade SRC-BRAIN-REGISTRY, cuja ponta autoritativa (fontes-legadas/brain/REGISTRY.md) ja esta no bundle; as duas pontas seriam dual-write (papel 0.1). A estrutura (linhas do bloco de cabecalho, sha256) esta medida em instrucoes 3, N4 |
+| artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.pdf | binario; so muda se recompilado, o que e do dono; as linhas-alvo sao do .tex |
+| fontes-t225/openai-math/excertos/003c.integral-colapsado.txt e integral/ | 003a l.282-308 e 003b l.81-84 bastam ao objeto; o texto integral nao e necessario para citar o Corolario 1.2 |
+| fontes-legadas/brain/.research/ (alem de STATE e RETRACTIONS ja listados) e research/tarefas/T-229/bundle/ | caminhos dentro do bundle de outra tarefa; o que importa de T-229 entra por outbox e parecer |
 
 ## Referencias nao resolvidas
 

@@ -1,0 +1,15 @@
+OK    pt/main.tex: 147 linhas lidas (denominador)
+OK    pt l.95 = begin{thm}[Colapso Prematuro por Contradicao]
+OK    pt l.96 = label{thm:colapso}
+OK    pt l.98 = end{thm}  (insercao DEPOIS desta linha)
+OK    pt l.99 = begin{proof}  (insercao ANTES desta linha)
+OK    CONTROLE POSITIVO: 'nota datada T-228 / OP-878' presente em en/main.tex
+OK    criterio de morte: 'nota datada T-234' ausente de pt/main.tex
+OK    criterio de morte: 'Nota datada (2026-10-11' ausente de pt/main.tex
+OK    criterio de morte: 'openai/math' ausente de pt/main.tex
+OK    criterio de morte: '7/8' ausente de pt/main.tex
+OK    excerto 003a l.102-104 = Teorema 1.1 completo (3 linhas juntadas por espaco)
+OK    excerto l.101 = radical (o √ de √-3 vem na linha acima do enunciado)
+OK    excerto l.109 contem 'The theorem does not establish the Riemann hypothesis'
+OK    excerto l.110 contem 'The Riemann hypothesis remains open [5].'
+falhas: 0

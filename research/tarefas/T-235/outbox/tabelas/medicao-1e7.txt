@@ -1,0 +1,14 @@
+ground_truth pi(min(PMAX,10^6)) = 78498 (esperado 78498 se PMAX>=10^6)
+faixa: p = 1 mod 3, 7 <= p <= 10000000
+primos_na_faixa = 332194
+eisenstein_bf_false_ou_invalido = 0
+ORIG false = 285128 (g_cubo 110665, g_nao_cubo 174463)
+ORIG true: rep_invalida=0 div_par_ordenado=47065 div_normalizado=0
+A    false = 110814 (dos quais com t de bf impar i.e. x<y: 110814)
+A    true: rep_invalida=0 div_par_ordenado=110645 div_normalizado=0
+S    false = 0  (0.000000% dos primos da faixa)
+S    true: rep_invalida=0 div_par_ordenado_vs_bf=0 div_normalizado_vs_bf=0
+
+real	0m5.011s
+user	0m0.015s
+sys	0m0.031s

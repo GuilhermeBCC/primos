@@ -22,6 +22,23 @@ Ordem direta do dono (Guilherme) em 2026-10-11: 'pode seguir com as OPs abertas'
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
+### Montagem por cientifico-T238-s1 (etapa 0, 2026-10-11)
+
+OBJETIVO UNICO: ferramenta NOVA e vizinha (nome proposto: sobrepor-nota.js), na outbox, que acrescenta
+overlay datado a documento existente em fase preparada/validada, sem alterar 1 byte do corpo verbatim,
+gravando entrada no .log.md, com teste automatizado. NAO alterar preparar-linhagem.js nem nenhum arquivo vivo:
+o executor escreve so em research/tarefas/T-238/outbox/ (codigo/sobrepor-nota.js, codigo/sobrepor-nota.test.js,
+tabelas/*.txt, resultado.md com instrucao de aplicacao: sha256 LF antes de cada escrita, modelo T-230 secao 1,
+incluindo a linha nova em test/run.js ARQUIVOS). Quem instala e o revisor-integrador.
+CRITERIO DE MORTE (da tarefa): falha se a rota alterar qualquer byte do corpo verbatim, ou nao gravar entrada
+no .log.md, ou se algum teste existente passar a falhar (npm test inteiro antes e depois em copia).
+MEDIR, nao concordar: (i) ida-e-volta nos CASOS REAIS congelados (PSQ artigo, PSQ RH, PSQ NP, C-020): remover do
+arquivo atual o bloco inserido a mao, reaplicar com a ferramenta e exigir igualdade byte a byte com o atual;
+(ii) fixtures sinteticos; (iii) tentativa de refutar: texto com CRLF, ancora ausente/duplicada, destino em fase
+migrada, log ausente, digest do corpo mudado. Declarar o que a ida-e-volta NAO prova (a pre-imagem nao foi lida do git).
+INTERACAO: T-237 altera a norma de superficies; esta tarefa nao a toca. Declarar a dependencia de norma
+(FONTES-E-ESCRITA.md 2: legado = apenas overlay/relacao) como leitura.
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -64,11 +81,33 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| research.ferramentas.preparar-linhagem | research/ferramentas/preparar-linhagem.js | acad415ee8819cca06c790afff040e50973768bc1a66d57c2bc8002dae4adf82 | ferramenta viva (NAO alterar): aplicar recusa destino existente (l.415); invariante do corpo verbatim; padrao de funcao exportada |  |
+| research.ferramentas.historico | research/ferramentas/historico.js | c0d8247080b40c056f1da45aa438c18425ff14e16d4d72a02fd137cd93d94742 | appendHistory/readEntries/shortDigest: formato do .log.md e CHANGE_TYPES |  |
+| research.ferramentas.metadata | research/ferramentas/metadata.js | 0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882 | dataLocal, usado por historico.js e preparar-linhagem.js (dependencia de require) |  |
+| T-238.run | test/run.js | 6739f1cdac0ed70bdd7ba033ac5f83b931a1c008ed35b720c0062eb323753df0 | lista ARQUIVOS onde o teste novo entra (sha256 pinado na instrucao de aplicacao) |  |
+| OP-890 | research/oportunidades/OP-890-nao-ha-rota-de-ferramenta-para-overlay-datado-em-documento-p.md | 0d0d1e44aca29c5928cde932034818683b15319a3c44814d81b559148e90edfa | origem da tarefa |  |
+| RES-T-230 | research/tarefas/T-230/outbox/resultado.md | b481b3dc9a7974654c3934c96a89d83786673084a8ee9d6fbb1976676fe1ebf3 | modelo da secao 1: instrucao de aplicacao com sha256 antes de cada escrita |  |
+| RES-T-228 | research/tarefas/T-228/outbox/resultado.md | ac7aedbfbdf040597116ae37c180dd5a32171b5b25674db6c6717e462a21d251 | caso real A3/A5 (4.3): rota (a), onde o overlay entra em PSQ-* |  |
+| T-227.nota-datada | research/tarefas/T-227/outbox/nota-datada.md | 6c2ad3580b75000318766644930d86dc004ee930899b319ace8e4fa228e4f3b6 | caso real T-227: tres aplicacoes e lugar |  |
+| PSQ-artigo-final-primorial-dilation | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md | babfff8e2981ab42e5700445f474a9d897f4c59aad13bb257e89f156a7426096 | caso real A3, ja editado a mao: overlay no cabecalho (alvo da prova de ida-e-volta) |  |
+| research.historico.linhagens-psq-psq-artigo-final-primorial-dilation | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.log.md | 645911f7b89bfaeac7c831f845ee78fce0f608dec7167f02662b82f0d21c8863 | entrada 3 manual, formato de referencia |  |
+| PSQ-teoria-rh-resumo | research/linhagens/psq/PSQ-teoria-rh-resumo.md | 11ce2d592fb812a137643104cba24f2c4e480d21dabd7027bfe428fdf3e522d9 | caso real A5, ja editado a mao |  |
+| research.historico.linhagens-psq-psq-teoria-rh-resumo | research/linhagens/psq/PSQ-teoria-rh-resumo.log.md | 7d7fcceb0f9642a31dee44f1e468b782e7e0858d203c3aec2c918ac9862e9a66 | historico do caso A5 |  |
+| PSQ-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | 3b88bf8661814130ebbd084f5655d2c7c7692a12bbe33721fd9e2736e4e4e5e1 | caso real T-227 (psq), ja editado a mao |  |
+| research.historico.linhagens-psq-psq-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md | 87680708ced09d50f477a9979d3a2a7258e60f6bb0d3413f87131ae4b7af31a7 | historico do caso T-227 psq |  |
+| EVD-A-BRAIN-C-020 | research/evidencias/brain/C-020/evidencia.md | 4e2b9fa8ba339f26318035092fce8feb661195efedf85bf94f8b9d3252f2e341 | caso real T-227 (dossie): secao inserida antes de Limitacoes, ja editada a mao |  |
+| research.historico.evidencias-brain-c-020-evidencia | research/evidencias/brain/C-020/evidencia.log.md | f12b2943b53bef1b83599c177beb95a3d5c17aba4f0355ed897a0d4d5c82055e | historico do caso C-020 (entrada 5 manual) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-232 a T-237 | rodam em paralelo; T-237 mexe na norma de superficies (FONTES-E-ESCRITA.md): esta tarefa NAO a toca nem a propoe alterar, apenas a le |
+| research/testes/busca-literal.test.js | referencia de padrao de suite; puxa dependencias proprias (T-150) fora do objeto; o padrao e node:test simples, descrito nas instrucoes |
+| research/testes/operacao.test.js | suite grande que ja importa preparar-linhagem.js; a ferramenta viva nao muda, entao nao e fonte; o npm test inteiro antes/depois a cobre |
+| demais arquivos de research/linhagens/psq/ e research/evidencias/ | so os cinco casos reais citados pela tarefa e pela OP-890 entram |
+| research/ferramentas/ (demais) e fontes-legadas/ | irrelevantes ao objetivo; nada de legado e escrito |
+| git history (pre-imagem dos casos reais) | fora do bundle: a prova usa ida-e-volta (remover o bloco inserido do arquivo atual e reaplica-lo), que so precisa de arquivos congelados |
 
 ## Referencias nao resolvidas
 

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2.md
+criado_em: 2026-10-12
+atualizado_em: 2026-10-12
+---
+
+# Histórico — OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-12 | sistema | T-236 | criacao | achado em T-236: Hagedorn 2009 lido no corpo fecha o vao de prioridade de h(25) que T-226 declarou aberto | 9bd8cdeb722e |
+| 2 | 2026-10-12 | revisor-critico | T-236 | correcao | corpo preenchido pelo critico; OP criada diretamente por erro de numeracao em propor.js | 9bd8cdeb722e |

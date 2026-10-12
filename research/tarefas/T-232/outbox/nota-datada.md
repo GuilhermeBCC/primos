@@ -8,7 +8,7 @@ tarefa_id: T-232
 ator: cientifico-T232-s1
 bundle_id: bundle:84a0b8b3-ff75-4234-8dc7-9f56052b5fd5
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # Notas datadas de T-232 — texto pronto e onde aplicar
@@ -155,7 +155,7 @@ acrescenta a lista das linhas do original que ele lê.
 
 ```markdown
 >
-> **Nota datada 2026-10-11 — `K_crit(97) = 257` já está tabelado na literatura (pré-prints arXiv); a
+> **Nota datada 2026-10-11 — `K_crit(97) = 257` já está tabelado na literatura (pré-prints arXiv; Hagedorn 2009 é fonte periódica anterior, não lida aqui); a
 > prova de UNSAT para K = 258 não é necessária para conhecer o valor** (`T-232`, origem `OP-886`;
 > base `RES-T-226` e `RC-T-226`; parecer desta nota `RC-T-232`). O corpo abaixo continua verbatim e o
 > registro histórico não se reescreve: esta nota só diz como ler {LINHAS} do original.
@@ -163,7 +163,7 @@ acrescenta a lista das linhas do original que ele lê.
 > - **O valor tabelado.** Ziller (2019), arXiv:1903.11973v2, Tabela 2: com `h(k) = j(pk#)` (Def. 1.2),
 >   a linha de k = 25 é `25 97 113 258 258` `[LIDO — extrato; linha 544 do texto integral]`. Ziller–Morack
 >   (2017), arXiv:1611.03310v2, Tabela 1, colunas `n pn h(n) ω(n) nseq`: `25 97 258 128 4`, e
->   `h(n) = 2·ω(n) + 2` dá 2·128 + 2 = 258 `[LIDO — extrato; linha 1323]`. Os dois são **pré-prints**; os
+>   `h(n) = 2·ω(n) + 2` dá 2·128 + 2 = 258 `[LIDO — extrato; linha 1323]`. Os dois são **pré-prints**. Hagedorn (Math. Comp. 78, 2009) é fonte periódica anterior, citada por Hajdu–Saradha e Costello–Watts como origem dos valores exatos de h(r) para r < 50, e **não foi lida por T-232**; esta nota não afirma prioridade de nenhuma fonte. Os
 >   artigos publicados (Math. Comp.) e Hagedorn 2009 **não foram lidos** (HTTP 403, `OP-887`).
 > - **A ponte.** Para a definição escrita em Bacias §2 (uma fase por primo p ≤ B, janela de K posições),
 >   `K_crit(B) = j(P_π(B)) − 1` (demonstração em `RES-T-226` §3, reconferida por força bruta para k ≤ 8 em
@@ -201,17 +201,17 @@ acrescenta a lista das linhas do original que ele lê.
 **depois** de inserir, LF; numerar na sequência que o arquivo tiver no momento da aplicação, hoje `4`):
 
 ```markdown
-| 4 | 2026-10-11 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232) | extensao | l.604-613, 653, 669, 687 do original tratam K_crit(97)=257 como hipotese plausivel com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 (l.544 do integral) e Ziller-Morack 2017 Tab. 1 (l.1323), pre-prints arXiv lidos por extrato, publicam j(P_25)=258, logo K_crit(97)=257 pela ponte K_crit(B)=j(P_pi(B))-1 (definicao de Bacias §2; codigo do CP-SAT nao auditado); nota datada registra a perda de precedencia da hipotese e dos itens de trabalho futuro, sem retratar K_crit(97)>=257 nem afirmar certificado de UNSAT do lab | <digest_depois> |
+| 4 | 2026-10-11 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232) | extensao | l.604-613, 653, 669, 687 do original tratam K_crit(97)=257 como hipotese plausivel com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 (l.544 do integral) e Ziller-Morack 2017 Tab. 1 (l.1323), pre-prints arXiv lidos por extrato, publicam j(P_25)=258, logo K_crit(97)=257 pela ponte K_crit(B)=j(P_pi(B))-1 (definicao de Bacias §2; codigo do CP-SAT nao auditado); nota datada registra a perda de precedencia da hipotese e dos itens de trabalho futuro, sem retratar K_crit(97)>=257 nem afirmar certificado de UNSAT do lab; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | <digest_depois> |
 ```
 (Bacias.)
 
 ```markdown
-| 4 | 2026-10-11 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232) | extensao | l.17, 52, 53, 59, 60 do original tratam K_crit(97)=257 como ja medido pelo solver com UNSAT de K=258 e comparacao com Jacobsthal exatos pendentes; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.59 para esse ponto, sem retratar nada | <digest_depois> |
+| 4 | 2026-10-11 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232) | extensao | l.17, 52, 53, 59, 60 do original tratam K_crit(97)=257 como ja medido pelo solver com UNSAT de K=258 e comparacao com Jacobsthal exatos pendentes; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.59 para esse ponto, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | <digest_depois> |
 ```
 (primos_gaps.)
 
 ```markdown
-| 4 | 2026-10-11 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232) | extensao | l.23, 24, 45, 48, 53 do original tratam K_crit(97)=257 como relato do solver com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.53 para o valor, sem retratar nada | <digest_depois> |
+| 4 | 2026-10-11 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232) | extensao | l.23, 24, 45, 48, 53 do original tratam K_crit(97)=257 como relato do solver com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.53 para o valor, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | <digest_depois> |
 ```
 (complexidade.)
 
@@ -264,7 +264,7 @@ registro histórico datado se clarifica com nota, não se reescreve. `RES-T-225`
   `perde-precedencia` 0 → 1; células em `superada|contradita|perde-precedencia` 8 → 9. A célula é "frente C/G,
   sem objetivo (registrada, nao conta)": o que conta para o critério de morte de T-225 (só `003×O6-a`) e o
   veredito `passou` de T-225 não mudam.
-- **Condicional.** As tabelas de Ziller e Ziller–Morack são cálculo exaustivo publicado como pré-print, não
+- **Condicional.** As tabelas de Ziller e Ziller–Morack são cálculo exaustivo publicado (Ziller e Ziller–Morack em pré-print arXiv; Hagedorn 2009, fonte periódica anterior citada por outras fontes, não lido aqui; nenhuma prioridade afirmada), não
   certificado formal; os artigos publicados e Hagedorn 2009 não foram lidos (`OP-887`). 021a continua lida por excerto.
 ```
 
@@ -273,7 +273,7 @@ registro histórico datado se clarifica com nota, não se reescreve. `RES-T-225`
 acrescente:
 
 ```markdown
-| 5 | 2026-10-11 | revisor-integrador | T-232 (OP-888, RC-T-226, RC-T-232) | extensao | errata datada: a celula 021 x O1-d de T-225 (Bacias CRT) passa de complementada a perde-precedencia, porque a ref. [29] de openai/math 021a (Ziller 2019 Tab. 2) publica j(P_25)=258; T-225 concluida, outbox imutavel, nada editado la; limite da classe declarado | <digest_depois> |
+| 5 | 2026-10-11 | revisor-integrador | T-232 (OP-888, RC-T-226, RC-T-232) | extensao | errata datada: a celula 021 x O1-d de T-225 (Bacias CRT) passa de complementada a perde-precedencia, porque a ref. [29] de openai/math 021a (Ziller 2019 Tab. 2) publica j(P_25)=258; T-225 concluida, outbox imutavel, nada editado la; limite da classe declarado; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | <digest_depois> |
 ```
 
 ## 4. O que estas notas não fazem
@@ -281,5 +281,5 @@ acrescente:
 - Não editam `fontes-legadas/`, `REGISTRY.md`, `RES-T-225`, o CSV de T-225 nem o corpo do draft.
 - Não mudam nenhum campo epistemológico, nem retratam `K_crit(97) ≥ 257`.
 - Não leem o corpo de Iwaniec (1971, 1978), de Hagedorn (2009) nem os artigos publicados em Math. Comp.
-- Não medem `K_crit` com solver: o valor 257 vem de tabela publicada (pré-print).
+- Não medem `K_crit` com solver: o valor 257 vem de tabela publicada (pré-prints arXiv; Hagedorn 2009 é fonte anterior não lida aqui; nenhuma prioridade afirmada).
 - Não decidem se o draft será reescrito: o texto sugerido no Bloco B é para o autor decidir.

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+criado_em: 2026-10-12
+atualizado_em: 2026-10-12
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-11
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 902.
+Total: 903.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -90,6 +90,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-902 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-902-pt-main-tex-do-artigo-05-nao-compila-amsthm-contra-llncs-def]] |
 | OP-903 | `pesquisa` | aberta | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
 | OP-904 | `defeito` | aberta | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
+| OP-905 | `registro` | aberta | — | T-236 | 2026-10-12 | [[research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2]] |
 
 ## Aceitas
 

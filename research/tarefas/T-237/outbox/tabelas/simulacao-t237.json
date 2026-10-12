@@ -1,0 +1,80 @@
+{
+  "copia": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\C--Users-guilh-projects-javascript-primos\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\t237\\c4",
+  "cenarios": {
+    "C0_antes_validar": {
+      "exit": 0,
+      "resumo": [
+        "[RESEARCH] PASSOU: 4158 documentos, 4267 IDs, 118 em fontes-tNNN/"
+      ],
+      "falhas": [],
+      "total_linhas": 1
+    },
+    "C0_antes_catraca": {
+      "exit": 0,
+      "saida": "{\"issues\":[],\"escopo\":true,\"FE_em_N3\":false,\"FE_ancorado\":false}",
+      "erro": ""
+    },
+    "C1_aplicar": [
+      {
+        "arquivo": "research/governanca/FONTES-E-ESCRITA.md",
+        "sha256": "0eaf8a4dd5a7ec4573a4bdc992a6dcd1d0d764319776ff5b0effc8d205475eab",
+        "confere": true
+      },
+      {
+        "arquivo": "research/governanca/FONTES-E-ESCRITA.log.md",
+        "sha256": "ecb599c402c42ca94be7231ff53c5225f26367a8cd4b4368c03aea806fcfd3e4",
+        "confere": true
+      }
+    ],
+    "C1_reaplicar_deve_recusar": "ALVO_DIVERGE research/governanca/FONTES-E-ESCRITA.md: sha256 atual 0eaf8a4dd5a7ec4573a4bdc992a6dcd1d0d764319776ff5b0effc",
+    "C2_depois_validar": {
+      "exit": 0,
+      "resumo": [
+        "[RESEARCH] PASSOU: 4158 documentos, 4267 IDs, 118 em fontes-tNNN/"
+      ],
+      "falhas": [],
+      "total_linhas": 1
+    },
+    "C2_depois_catraca": {
+      "exit": 0,
+      "saida": "{\"issues\":[],\"escopo\":true,\"FE_em_N3\":false,\"FE_ancorado\":false}",
+      "erro": ""
+    },
+    "C3_nota_no_sidecar": {
+      "validar": {
+        "exit": 0,
+        "resumo": [
+          "[RESEARCH] PASSOU: 4158 documentos, 4267 IDs, 118 em fontes-tNNN/"
+        ],
+        "falhas": [],
+        "total_linhas": 1
+      },
+      "alvo_sha_igual": true
+    },
+    "C4_controle_byte_na_copia": {
+      "exit": 1,
+      "resumo": [
+        "[RESEARCH] FALHOU (1 erro(s))"
+      ],
+      "falhas": [
+        "[AVISO] fontes-t225/git/brain-README.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico",
+        "- fontes-t225/git/brain-README.md: copia de fonte externa mudou de bytes — sha256 03b61df397e76711ee934068cb4d9dba13c29f8780fd0869d31f70f7cc722712 difere do 'alvo_sha256' do sidecar"
+      ],
+      "total_linhas": 3
+    },
+    "C5_artigos_sem_historico": {
+      "exit": 0,
+      "resumo": [
+        "[RESEARCH] PASSOU: 4158 documentos, 4267 IDs, 118 em fontes-tNNN/"
+      ],
+      "falhas": [],
+      "total_linhas": 1
+    },
+    "C6_teste_fontes_externas_raiz": {
+      "exit": 0,
+      "testes": "6",
+      "passou": "6",
+      "falhou": "0"
+    }
+  }
+}

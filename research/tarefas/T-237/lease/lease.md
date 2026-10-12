@@ -1,13 +1,13 @@
 ---
-id: lease:9a218592-c869-4fca-98d6-bba2b6797607
+id: lease:8eed0f8f-f67a-4b3a-b303-bbe73c95fad7
 tipo_documento: operacao.lease
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 gerado_por: sistema-operacional
-token: 9a218592-c869-4fca-98d6-bba2b6797607
+token: 8eed0f8f-f67a-4b3a-b303-bbe73c95fad7
 owner: cientifico-T237-s1
-criada_em: 2026-10-12T01:51:54.464Z
-expira_em: 2026-10-12T05:52:22.833Z
+criada_em: 2026-10-12T13:48:53.561Z
+expira_em: 2026-10-12T14:48:53.561Z
 ---
 
 # Lease operacional

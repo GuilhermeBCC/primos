@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-236
 ator: critico-T236-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-236
 criado_em: 2026-10-11T23:06:44-03:00
-atualizado_em: 2026-10-11T23:10:00-03:00
+atualizado_em: 2026-10-12T10:47:48-03:00
 ---
 
 # RC-T-236 — Atribuicao a T-226 exagerada: T-226 ja declarava Hagedorn 2009 como provavel fonte primaria e vao aberto

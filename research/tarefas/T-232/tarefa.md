@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-232
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se, para alguma das tres OPs, o texto-alvo ja trouxer a correcao (draft ja sem 'decreasing'/Iwaniec O(n^2); lab ja dizendo valor publicado; T-225 ja com errata da celula), medido por trecho verbatim conferido por script
 criado_em: 2026-10-11T21:26:18.270Z
-atualizado_em: 2026-10-12T02:15:48.043Z
+atualizado_em: 2026-10-12T13:48:42.613Z
 ---
 
 # T-232 — OP-883, OP-886, OP-888: notas datadas sobre K_crit e Jacobsthal (draft da Frente C, textos do lab, errata da celula 021 x O1-d de T-225)

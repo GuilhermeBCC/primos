@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-236
-estado_operacional: em_conformidade
+estado_operacional: devolvida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se nenhuma das tres fontes puder ser lida no corpo por rota legitima (fonte: tabela de tentativas da outbox com URL, status HTTP e data)
 criado_em: 2026-10-11T21:26:18.783Z
-atualizado_em: 2026-10-12T02:10:25.823Z
+atualizado_em: 2026-10-12T02:12:29.978Z
 ---
 
 # T-236 — OP-887: vao de literatura de h(k): Hagedorn 2009 e versoes publicadas de Hajdu-Saradha e Costello-Watts

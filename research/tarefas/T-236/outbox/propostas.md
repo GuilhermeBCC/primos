@@ -1,0 +1,35 @@
+---
+id: PROP-T-236
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-10-11
+atualizado_em: 2026-10-11
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+<!-- Um bloco por proposta:
+
+### tarefa: titulo curto
+- objetivo: uma frase falseavel
+- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)
+- classe: pesquisa | migracao | plataforma      (OBRIGATORIO durante congelamento)
+- papel: agente-cientifico | diretor | outro papel documentado (opcional)
+- lab: LAB-XXX                                   (opcional)
+- porque: o que no resultado atual pediu isto
+
+### oportunidade: titulo curto
+- tipo: pesquisa | defeito | registro
+- classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
+- porque: o ganho concreto, e o que se perde ao nao fazer
+-->
+
+### oportunidade: atribuicao de h(25) = 258 a Ziller 2019 em T-226 e nas bacias CRT omite a fonte primaria, Hagedorn 2009
+- tipo: defeito
+- classe: passivo-cientifico
+- porque: T-236 leu no corpo Hagedorn, Math. Comp. 78 (2009), Tabela 1, linha de n = 25 com h = 258 (extrato HAG, linha 86; linha h(n+1) com 258 na linha 111), publicado em 2008-11-20, mais de dez anos antes de Ziller (arXiv 29 Mar 2019). T-226 resultado.md (concluida) diz que o valor esta publicado em Ziller 2019, Tabela 2, porque a fonte primaria era vao. Uma nota datada em T-226 e nos textos que vierem a citar o valor corrige a atribuicao sem reescrever o registro historico (AGENTS.md 2.4). Ao nao fazer: o lab segue citando a fonte posterior como origem de h(25).
+- morte: morre se a proposta de T-226 que registrou o vao ja tiver sido confirmada e fechada com a atribuicao a Hagedorn (conferir em research/oportunidades por Hagedorn).

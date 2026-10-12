@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-233
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se o preprint 09 ja trouxer aviso sobre omega = O(log p) ser falso, ou se F-03/C-081 ja trouxer a anotacao do Corolario 1.2, medido por busca com controle positivo
 criado_em: 2026-10-11T21:26:18.401Z
-atualizado_em: 2026-10-12T02:00:16.454Z
+atualizado_em: 2026-10-12T02:01:36.832Z
 ---
 
 # T-233 — OP-894, OP-895: notas datadas sobre omega(P_p) e n(p) (preprint 09 e F-03/C-081)

@@ -7,7 +7,7 @@ gerado_por: sistema-operacional
 token: ee1a60cc-6165-4f5d-b940-1abf6d4f8403
 owner: cientifico-T238-s1
 criada_em: 2026-10-12T01:48:02.434Z
-expira_em: 2026-10-12T05:48:02.729Z
+expira_em: 2026-10-12T04:01:53.812Z
 ---
 
 # Lease operacional

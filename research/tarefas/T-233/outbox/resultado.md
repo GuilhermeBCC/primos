@@ -8,7 +8,7 @@ tarefa_id: T-233
 ator: cientifico-T233-s1
 bundle_id: bundle:02abb42e-cd29-42c0-9749-39065f0126df
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # RES-T-233 — Notas datadas para OP-894 (preprint 09) e OP-895 (F-03 e C-081), com o lugar exato de aplicação de cada uma
@@ -52,7 +52,7 @@ e numa leitura das regiões-alvo fora do instrumento.
 > a tarefa falha se o preprint 09 ja trouxer aviso sobre omega = O(log p) ser falso, ou se
 > F-03/C-081 ja trouxer a anotacao do Corolario 1.2, medido por busca com controle positivo
 
-**Motor:** `busca-literal.js` (cópia do bundle), motor `rg-harness` = ripgrep 14.1.1 [relato: campo `motor_versao` impresso por `verifica-trechos.js`]
+**Motor:** `busca-literal.js` (cópia do bundle), motor `rg-harness`: não há binário `rg`; é uma função de shell que reinvoca `claude.exe` com `ARGV0=rg`, e o ripgrep que responde é o embutido nele, versão 14.1.1 [relato: campos `motor_versao` e `motor_porque` do json de busca de T-228 e `motor_versao` impresso por `verifica-trechos.js`]; rota frágil, versionada pelo harness
 (`tabelas/verifica-trechos.txt`). **Denominador:** 1 arquivo por varredura, 0 ilegíveis, em cada
 uma das três (preprint `.tex`; `REGISTRY.md` inteiro; dossiê `C-081`). A cópia preparada
 `SRC-BRAIN-REGISTRY.md` não está no bundle (exclusão por dual-write): o resultado dela é o da
@@ -129,7 +129,7 @@ só muda se recompilado, e isso é do dono.
 
 ```latex
 % --- nota datada T-233 / OP-894 (2026-10-11); acrescimo, nada acima foi alterado ---
-\noindent\emph{Dated note (2026-10-11; T-233, from OP-894).} The last sentence above, that the
+\noindent\emph{Internal dated note (2026-10-11; T-233, from OP-894); the preprint is on hold, so remove or rewrite this note before any submission.} The last sentence above, that the
 spectral gap ``forces the clique number to be close to $2\log_2 p$,'' implies
 $\omega(P_p) = O(\log p)$. The project's registry records that bound as false by citation. The
 chain is $\omega(P_p) \ge n(p)$, where $n(p)$ is the least positive quadratic nonresidue (the
@@ -163,14 +163,14 @@ branco), que antecede `\begin{remark}` (l.862). Conferido por igualdade exata (`
 
 ```latex
 % --- nota datada T-233 / OP-894 (2026-10-11); acrescimo, nada acima foi alterado ---
-\noindent\emph{Dated note (2026-10-11; T-233, from OP-894).} Item~(ii) assumes
+\noindent\emph{Internal dated note (2026-10-11; T-233, from OP-894); the preprint is on hold, so remove or rewrite this note before any submission.} Item~(ii) assumes
 $\omega(P_p) = O(\log p)$. The project's registry records this hypothesis as false by citation,
 by the same chain as in the dated note in the introduction ($\omega(P_p) \ge n(p)$ together with
 the Graham--Ringrose bound, the latter cited and never read in the source by this project, so
 that leg is recorded as contested and not as an executed retraction). This note does not
 retract the implication in item~(ii), which is stated as conditional. It records that, if the
-registry is right, the premise does not hold, so item~(ii) gives no running-time bound for the
-algorithm. Item~(i), which is unconditional, is not affected. The weaker hypothesis
+registry is right, the premise does not hold, so no bound follows from this premise: an implication with a false premise is vacuous, and
+this note does not claim that the algorithm fails to run in that time. Item~(i), which is unconditional, is not affected. The weaker hypothesis
 $\omega(P_p) = O((\log p)^c)$ for some constant $c$ is recorded by the project as open.
 \par
 % --- fim da nota datada T-233 ---
@@ -227,8 +227,8 @@ render, depois de `openai/math` 003a.
   consequências de clássicas (*"the following classical consequences unconditional"*, l.282) e
   o companheiro 003b atribui a passagem do semiplano livre de zeros a `n(p)` polilogarítmico
   ao *"method originating with Rodosskiĭ [42], in the form recorded in [33, Theorem 13.12]"*
-  (l.81-82), com [33] = Montgomery–Vaughan [LIDO — excerto de 003b, §1, l.80-84]. Só o
-  semiplano livre de zeros é novo, segundo o próprio release.
+  (l.81-82), com [33] = Montgomery–Vaughan [LIDO — excerto de 003b, §1, l.80-84]. O release atribui a passagem a Rodosskiĭ; o que ele apresenta como
+  novo é o semiplano livre de zeros (Teorema 1.1). Que só isso seja novo é leitura do projeto, não frase de 003b.
 - **Estado de verificação em 2026-10-11.** `lean-docs/003.md` l.12: *"The paper's later
   applications are not included."* O catálogo declara `review: status: unchecked`
   (l.26), e `README-openai-math.md` l.7 e l.9 dizem que a coleção tem resultados "at different

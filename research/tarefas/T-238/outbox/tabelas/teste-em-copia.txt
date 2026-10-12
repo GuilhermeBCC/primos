@@ -1,0 +1,32 @@
+✔ cabecalho: so a insercao muda, corpo verbatim com o mesmo sha256, entrada 2 no log (69.0317ms)
+✔ antes-de-secao: texto entra imediatamente antes do titulo exato, resto intacto (49.0775ms)
+✔ atualizar-data muda so a linha atualizado_em do front matter (32.1007ms)
+✔ simular nao escreve nada, nem o alvo nem o log (12.192ms)
+✔ idempotencia: segunda aplicacao do mesmo bloco e recusada e nada muda (22.1674ms)
+✔ recusa: fase migrada (30.2897ms)
+✔ recusa: log ausente (10.3066ms)
+✔ recusa: alvo com CRLF (42.6424ms)
+✔ recusa: sem data no texto (10.7293ms)
+✔ recusa: texto com regua --- (13.6738ms)
+✔ recusa: motivo curto (14.0178ms)
+✔ recusa: sem papel (13.3925ms)
+✔ recusa: local invalido (10.5372ms)
+✔ recusa: secao ausente (14.7257ms)
+✔ recusa: secao duplicada (46.6238ms)
+✔ recusa: cabecalho sem bloco de preparacao (39.1492ms)
+✔ recusa: data invalida (17.2765ms)
+✔ recusa: caminho em fontes-legadas/ (11.6754ms)
+✔ falha ao gravar o log restaura o alvo ao original (17.4121ms)
+✔ caso real T-228 A3: ida-e-volta reproduz a edicao manual byte a byte (144.0639ms)
+✔ caso real T-228 A5: ida-e-volta reproduz a edicao manual byte a byte (54.3566ms)
+✔ caso real T-227 psq: ida-e-volta reproduz a edicao manual byte a byte (76.9947ms)
+✔ caso real T-227 C-020: ida-e-volta (antes-de-secao + atualizar-data) reproduz a edicao manual (76.9218ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1288.5142
+# copia em C:\Users\guilh\AppData\Local\Temp\t238-copia-uQXNlz ; exit=0

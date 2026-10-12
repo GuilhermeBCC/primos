@@ -192,6 +192,8 @@ function main(raizArg, saidaExtra) {
   out(`'decreasing' na l.76: ${/decreasing/.test(l76)}; 'was proved by Iwaniec' na l.178: ${/was proved by Iwaniec/.test(l178)}; comentarios % de errata no draft: ${comentErrata.length}`);
   out(`criterio de morte de OP-883 disparou (texto-alvo ja corrigido)? ${morreA || comentErrata.length > 0 ? "SIM" : "NAO"}`);
   if (morreA || comentErrata.length > 0) falha("criterio de morte OP-883 disparou");
+  out(`pontos de insercao no draft: l.77 em branco: ${d[76] === ""}; l.179 em branco: ${d[178] === ""}; l.76 e l.178 sao os paragrafos citados: ${/^The ratio/.test(d[75]) && /^Jacobsthal's function and covering/.test(d[177])}`);
+  if (d[76] !== "" || d[178] !== "" || !/^The ratio/.test(d[75]) || !/^Jacobsthal's function and covering/.test(d[177])) falha("pontos de insercao do draft");
   // tabela l.59-68
   const tab = [];
   for (let n = 59; n <= 68; n++) {

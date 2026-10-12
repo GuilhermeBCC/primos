@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-12 | sistema | T-237 (critico-T237-s1) | criacao | achado em T-237 (critico-T237-s1): Norma de fontes-tNNN (T-237) sem guarda de codigo para criador, verbatim e licenca; artigos/ sem guarda | 9a09ec534ad8 |
+| 2 | 2026-10-12 | revisor-critico | T-237 | extensao | corpo preenchido por critico-T237-s1 a partir da revisao de merito de T-237 | 031a24997feb |

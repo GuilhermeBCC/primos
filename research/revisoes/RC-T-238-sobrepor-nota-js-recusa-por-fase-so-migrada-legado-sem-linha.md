@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-238
 ator: critico-T238-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-238
 criado_em: 2026-10-12T10:50:57-03:00
-atualizado_em: 2026-10-12T10:50:57-03:00
+atualizado_em: 2026-10-12T11:04:02-03:00
 ---
 
 # RC-T-238 — sobrepor-nota.js recusa por fase so migrada/legado: sem-linha passa e a rota escreve em qualquer .md com .log.md (inclui research/governanca/), alem do escopo preparada/validada

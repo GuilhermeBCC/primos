@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: T-226
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 # OP-887 — Vao de literatura: Hagedorn 2009 (fonte primaria de h(k), k<50) e as versoes publicadas de Hajdu-Saradha 2012 e Costello-Watts 2015 nao lidas (ams.org HTTP 403)

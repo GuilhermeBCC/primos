@@ -12,7 +12,7 @@ atualizado_em: 2026-10-12
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 903.
+Total: 904.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -77,7 +77,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-883 | `defeito` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-883-draft-da-frente-c-atribui-a-iwaniec-1978-a-cota-quadratica-o]] |
 | OP-884 | `registro` | aberta | — | T-227 | 2026-10-09 | [[research/oportunidades/OP-884-log-pesquisa-e-roadmap-proximos-passos-da-frente-c-carregam-]] |
 | OP-886 | `defeito` | aberta | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-886-k-crit-97-257-ja-e-valor-publicado-ziller-2019-tab-2-ziller-]] |
-| OP-887 | `pesquisa` | aberta | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-887-vao-de-literatura-hagedorn-2009-fonte-primaria-de-h-k-k-50-e]] |
 | OP-888 | `registro` | aberta | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-888-celula-021-x-o1-d-de-t-225-passa-de-complementada-a-perde-pr]] |
 | OP-889 | `defeito` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-889-o-texto-dos-6-objetivos-readme-do-brain-nao-tem-superficie-v]] |
 | OP-890 | `defeito` | aberta | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-890-nao-ha-rota-de-ferramenta-para-overlay-datado-em-documento-p]] |
@@ -91,6 +90,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-903 | `pesquisa` | aberta | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
 | OP-904 | `defeito` | aberta | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
 | OP-905 | `registro` | aberta | — | T-236 | 2026-10-12 | [[research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2]] |
+| OP-906 | `defeito` | aberta | — | T-238 | 2026-10-12 | [[research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al]] |
 
 ## Aceitas
 
@@ -942,6 +942,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-881 | `defeito` | encerrada | — | T-225 (conformidade, integrador-T225-s1) | 2026-10-09 | [[research/oportunidades/OP-881-fontes-t225-na-raiz-50-arquivos-de-fonte-externa-sem-cabecal]] |
 | OP-882 | `defeito` | encerrada | — | RC-T-225 achado A5 | 2026-10-09 | [[research/oportunidades/OP-882-criterio-de-morte-de-t-226-tem-ramo-errado-k-crit-97-257-do-]] |
 | OP-885 | `defeito` | encerrada | — | T-227 | 2026-10-10 | [[research/oportunidades/OP-885-nota-datada-de-t-227-afirma-ausencia-de-cota-quadratica-ante]] |
+| OP-887 | `pesquisa` | encerrada | — | T-226 | 2026-10-10 | [[research/oportunidades/OP-887-vao-de-literatura-hagedorn-2009-fonte-primaria-de-h-k-k-50-e]] |
 | OP-892 | `registro` | encerrada | — | T-228 | 2026-10-10 | [[research/oportunidades/OP-892-aplicar-a-nota-datada-de-sigma-7-8-tambem-em-artigos-05-riem]] |
 | OP-893 | `defeito` | encerrada | — | T-229 proposta 1, diagnostico em RC-T-229 (critico-T229-s1) | 2026-10-10 | [[research/oportunidades/OP-893-m2-ec-fast-cpp-cornacchia-devolve-false-em-33553-de-39231-pr]] |
 | OP-894 | `defeito` | encerrada | — | T-229 proposta 2, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-894-preprint-09-paley-clique-ramsey-l-146-e-l-857-repetem-omega-]] |

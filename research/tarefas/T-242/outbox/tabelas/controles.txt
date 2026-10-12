@@ -1,0 +1,20 @@
+C0	OK	atual(validar.js)=0	candidato(guardas)=0	preflight(candidato)=0	sem controle plantado (linha de base)
+C1	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	bloco do dono em OBJETIVOS.md alterado sem historico
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - research/objetivos/OBJETIVOS.md: o bloco do dono mudou — sha256 87d81745a426b32e… difere do pino ae711cce8a0674f0 da entrada 1 de research/objetivos/OBJETIVOS.log.md; so o dono altera o bloco, e a alteracao entra no historico com papel 'dono'
+C2a	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	raiz fontes-t998 sem tarefa T-998 (sidecar e historicos conformes ao portao atual)
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - fontes-t998/: sem tarefa T-998 em research/tarefas — NNN e a tarefa que cria a raiz (FONTES-E-ESCRITA secao 8 item 3)
+C2b	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	raiz fontes-t242 com sidecar de ator que nao montou T-242
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - fontes-t242/c.txt.meta.md: 'ator' cientifico-T231-s1 nao entrou em montando_contexto de T-242 (montadores: cientifico-T242-s1) — a copia foi criada por ator diferente da tarefa da raiz
+C2c	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	raiz fontes-t242 com script do projeto (research-meta, sem sidecar)
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - fontes-t242/scripts/excerto.js: arquivo sem sidecar em fontes-t242/ — so copia verbatim com sidecar entra na raiz; script, saida e extrato do projeto nao entram (FONTES-E-ESCRITA secao 8 itens 3 e 4)
+C2d	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	raiz fontes-t242: copia E alvo_sha256 trocados juntos (sidecar editado depois do historico)
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - fontes-t242/c.txt.meta.md: o sidecar mudou depois da ultima entrada do historico (digest_depois 26f4de61b97e) — editar alvo_sha256 e o gesto que esconde troca de bytes
+C3a	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	nota datada plantada em artigos/ sem historico
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - artigos/_ctrl_t242/main.tex: tem nota datada e nao tem historico companheiro 'main.tex.log.md' (FONTES-E-ESCRITA secao 7 item 5)
+C3b	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	historico de uma das tres notas reais removido
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex: tem nota datada e nao tem historico companheiro 'preprint_paley_clique_ramsey.tex.log.md' (FONTES-E-ESCRITA secao 7 item 5)
+C3c	OK	atual(validar.js)=0	candidato(guardas)=1	preflight(candidato)=1	artigo real com nota editado depois do historico (digest nao bate)
+    -> [SUPERFICIES] FALHOU (1 erro(s)) | - artigos/05_riemann_geometric_constraint/en/main.tex: mudou fora do historico — sha256 25a732b62a65 difere do digest_depois b71e2c385ec6 da ultima entrada de main.tex.log.md
+controles: 9, divergencias: 0
+(node:28232) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

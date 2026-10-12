@@ -1,0 +1,21 @@
+BASE	falhos_fora_da_arvore_real=0
+M1 (a): bloco nao e comparado ao pino	PEGA	2 teste(s) falham: T-242 (a): bloco do dono editado sem entrada de historico reprova
+M2 (a): qualquer papel fixa o pino	PEGA	2 teste(s) falham: T-242 (a): agente edita o bloco E grava novo pino com seu papel: reprova
+M3 (a): origem do dono ignorada	PEGA	1 teste(s) falham: T-242 (a): papel dono com origem que nao e dono reprova
+M4 (b): ator do sidecar nao e conferido	PEGA	1 teste(s) falham: T-242 (b): sidecar de ator que nao montou a tarefa da raiz reprova
+M5 (b): raiz sem tarefa nao reprova	PEGA	1 teste(s) falham: T-242 (b): raiz fontes-tNNN sem tarefa NNN reprova
+M6 (b): arquivo sem sidecar passa	PEGA	1 teste(s) falham: T-242 (b): script, saida e extrato sem sidecar na raiz reprovam
+M7 (b): sha256 da copia nao e conferido	PEGA	1 teste(s) falham: T-242 (b): copia que nao e verbatim do sidecar reprova (bytes e tamanho)
+M8 (b): excecao alargada a fontes-t226	PEGA	1 teste(s) falham: T-242 (b): fontes-t225 e excecao historica nomeada; outra raiz de mesmo padrao nao e
+M9 (b): sidecar editado depois do historico passa	PEGA	1 teste(s) falham: T-242 (b): sidecar editado depois do historico (troca de alvo_sha256) reprova; correcao e 
+M10 (b): fonte_referencia nao e conferida	PEGA	1 teste(s) falham: T-242 (b): fonte_referencia ausente ou que nao e URL nem git show de 40 hex reprova
+M11 (b): alvo_bytes nao e conferido	PEGA	1 teste(s) falham: T-242 (b): copia que nao e verbatim do sidecar reprova (bytes e tamanho)
+M12 (b): tarefa_id nao e conferido	PEGA	1 teste(s) falham: T-242 (b): tarefa_id do sidecar diferente da raiz reprova (tarefa posterior em raiz alheia
+M13 (b): entrada correcao permitida	PEGA	1 teste(s) falham: T-242 (b): sidecar editado depois do historico (troca de alvo_sha256) reprova; correcao e 
+M14 (c): historico ausente passa	PEGA	1 teste(s) falham: T-242 (c): nota datada em artigos/ sem historico reprova (.tex e .md)
+M15 (c): digest da ultima entrada nao e conferido	PEGA	1 teste(s) falham: T-242 (c): historico sem extensao, sem criacao inicial ou com digest velho reprova
+M16 (c): .md fora da varredura	PEGA	1 teste(s) falham: T-242 (c): nota datada em artigos/ sem historico reprova (.tex e .md)
+M17 (c): entrada extensao dispensada	PEGA	1 teste(s) falham: T-242 (c): historico sem extensao, sem criacao inicial ou com digest velho reprova
+M18 (a): marcadores duplicados aceitos	PEGA	1 teste(s) falham: T-242 (a): marcador duplicado, ausente ou invertido reprova
+M19 (b): raiz sem montador nao e acusada na ausencia de evento	PEGA	1 teste(s) falham: T-242 (b): tarefa NNN sem evento de entrada em montando_contexto reprova
+mutacoes: 19, vivas: 0

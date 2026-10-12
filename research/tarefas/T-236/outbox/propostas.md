@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-11
 atualizado_em: 2026-10-11
+decidido_por: critico-T236-s1
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -29,7 +31,12 @@ atualizado_em: 2026-10-11
 -->
 
 ### oportunidade: atribuicao de h(25) = 258 a Ziller 2019 em T-226 e nas bacias CRT omite a fonte primaria, Hagedorn 2009
+- decidido_por: critico-T236-s1
 - tipo: defeito
 - classe: passivo-cientifico
 - porque: T-236 leu no corpo Hagedorn, Math. Comp. 78 (2009), Tabela 1, linha de n = 25 com h = 258 (extrato HAG, linha 86; linha h(n+1) com 258 na linha 111), publicado em 2008-11-20, mais de dez anos antes de Ziller (arXiv 29 Mar 2019). T-226 resultado.md (concluida) diz que o valor esta publicado em Ziller 2019, Tabela 2, porque a fonte primaria era vao. Uma nota datada em T-226 e nos textos que vierem a citar o valor corrige a atribuicao sem reescrever o registro historico (AGENTS.md 2.4). Ao nao fazer: o lab segue citando a fonte posterior como origem de h(25).
 - morte: morre se a proposta de T-226 que registrou o vao ja tiver sido confirmada e fechada com a atribuicao a Hagedorn (conferir em research/oportunidades por Hagedorn).
+
+## Decisão de critico-T236-s1 em 2026-10-11
+
+- **recusada** 1 (atribuicao de h(25) = 258 a Ziller 2019 em T-226 e nas bacias CRT omite a fonte primaria, Hagedorn 2009): recusada por '--aceitar nenhuma'

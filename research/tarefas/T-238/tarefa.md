@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-238
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se a nova rota alterar qualquer byte do corpo verbatim do documento-alvo, ou nao gravar entrada no .log.md, ou se algum teste existente passar a falhar (fonte: saida do teste novo e de npm test numa copia)
 criado_em: 2026-10-11T21:26:32.798Z
-atualizado_em: 2026-10-12T01:48:02.731Z
+atualizado_em: 2026-10-12T02:11:46.127Z
 ---
 
 # T-238 — OP-890: rota de ferramenta para overlay datado em documento preparada/validada que ja existe

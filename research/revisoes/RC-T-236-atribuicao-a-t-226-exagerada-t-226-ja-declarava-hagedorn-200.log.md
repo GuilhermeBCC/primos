@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-11T23:06:44-03:00 | revisor-critico | T-236 | criacao | parecer RC-T-236 criado para T-236 por critico-T236-s1 | 654ffceb3f1a |
+| 2 | 2026-10-11 | revisor-critico | T-236 | correcao | corpo do parecer preenchido pelo critico: achados, explicacao rival, o que nao caiu | a89158128993 |

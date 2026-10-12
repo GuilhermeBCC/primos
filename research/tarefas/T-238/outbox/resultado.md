@@ -38,7 +38,7 @@ Arquivos na outbox (sha256 com LF, `tr -d '\r' < f | sha256sum`; `grep -c $'\r'`
 | arquivo | sha256 (LF) | papel |
 |---|---|---|
 | `codigo/sobrepor-nota.js` | `8494235e514b953296b094c0554c8b01ec2ee9e90963421996da608a1abfc8fa` | ferramenta nova, 234 linhas |
-| `codigo/sobrepor-nota.test.js` | `0de5447094c42688fcf42e654271f4a2becedcee50bcc85d694ac0171d92822b` | suite, 23 testes |
+| `codigo/sobrepor-nota.test.js` | `8b26ee6a2e586ae788dfb5f6fbef32a00d0bedc8524b4d634545d5eb84b89c2e` | suite, 23 testes, 223 linhas; testes registrados sob require.main e interface exportada |
 | `codigo/rodar-em-copia.js` | `2a2c1791648e6deab4af371073e115ce1da645505f4a47d0e863763215e8adbc` | monta arvore temporaria e roda a suite (nao se instala) |
 | `codigo/mutacoes.js` | `953b242ed7e67ebf3ccf7422d83a135ae831fcc73ed0d3e4a5265c717ede8fc8` | 9 mutacoes contra a suite (nao se instala) |
 
@@ -50,7 +50,7 @@ Aplicacao exata. Cada `sha256sum` e conferido IMEDIATAMENTE antes da escrita que
 2. `test ! -e research/ferramentas/sobrepor-nota.js`; `sha256sum research/tarefas/T-238/outbox/codigo/sobrepor-nota.js` ==
    `8494235e…8fa`; entao `cp research/tarefas/T-238/outbox/codigo/sobrepor-nota.js research/ferramentas/sobrepor-nota.js`.
 3. `test ! -e research/testes/sobrepor-nota.test.js`; `sha256sum research/tarefas/T-238/outbox/codigo/sobrepor-nota.test.js` ==
-   `0de54470…22b`; entao `cp` para `research/testes/sobrepor-nota.test.js`.
+   `8b26ee6a…c2e`; entao `cp` para `research/testes/sobrepor-nota.test.js`.
 4. `sha256sum test/run.js` == `6739f1cdac0ed70bdd7ba033ac5f83b931a1c008ed35b720c0062eb323753df0` (medido em 2026-10-11);
    entao, na lista `ARQUIVOS`, inserir depois de `  "research/testes/busca-literal.test.js",` a linha
    `  "research/testes/sobrepor-nota.test.js",` (na copia ficou na l.27; `tabelas/` nao guarda esse diff, so o grep:

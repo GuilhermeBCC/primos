@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-235
 ator: critico-T235-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-235 resultado_entregue
 criado_em: 2026-10-11T22:51:46-03:00
-atualizado_em: 2026-10-11T22:51:46-03:00
+atualizado_em: 2026-10-11T22:59:02-03:00
 ---
 
 # RC-T-235 — Medicao do sucessor cornacchia_v2 sobrevive; recomendacao de troca em compute_ap_fast nao

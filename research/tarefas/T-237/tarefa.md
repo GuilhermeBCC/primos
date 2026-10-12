@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-237
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se a alteracao proposta deixar algum dos quatro casos sem superficie declarada, ou se a catraca/validador recusar a alteracao aplicada numa copia (fonte: saida do preflight na copia)
 criado_em: 2026-10-11T21:26:32.642Z
-atualizado_em: 2026-10-12T14:06:44.943Z
+atualizado_em: 2026-10-12T14:13:21.299Z
 ---
 
 # T-237 — OP-884, OP-889, OP-891, OP-898: superficies de escrita que faltam em FONTES-E-ESCRITA.md

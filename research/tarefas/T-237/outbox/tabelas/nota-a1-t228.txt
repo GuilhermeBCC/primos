@@ -1,0 +1,19 @@
+### Nota 1 - alvo: Objetivo 6, "Falso Zero" e "framework condicional" (linha 83 da copia em fontes-t225/git/brain-README.md)
+
+<!-- inicio-nota T-228 / OP-878 -->
+> **Nota datada - 2026-10-09 (T-228; origem OP-878; base RES-T-225 e RC-T-225; superficie criada por T-237, OP-889).** O release
+> publico `openai/math` (commit `fd4aeeb2`, familia 003, manuscrito *The Quasi-Riemann Hypothesis:
+> A Zero-Free Half-Plane ℜs > 7/8*) declara provar, sem hipotese condicional, que ζ(s) e toda
+> L-funcao de Dirichlet nao tem zero em ℜs > 7/8 (Teorema 1.1: *"has no zero in ℜs > 7/8."*
+> [LIDO - excerto de 003a: §1-§2 + referencias + janelas, l.102]). Estado de verificacao
+> declarado em 2026-10-09: os dois enunciados-alvo (ζ e Dirichlet, 7/8) constam de `main_results`
+> do catalogo Lean do release; o catalogo declara `review: status: unchecked` e nao declara
+> `sorry_count` para elas (nao declarado incompleto nao e o mesmo que declarado sem `sorry`); o Lean
+> nao foi compilado nem verificado por este projeto; nenhuma revisao externa declarada. O manuscrito nao afirma a Hipotese de Riemann (l.109).
+> Para este texto: a exclusao de um "Falso Zero" com σ > 1/2, apresentada como framework condicional,
+> passa a ter, na sub-faixa σ > 7/8, declaracao incondicional de fonte externa.
+> Esta nota nao retrata nem enfraquece nenhuma implicacao condicional deste texto (RC-T-225 A2:
+> superado so na sub-faixa σ > 7/8; a faixa 1/2 < σ ≤ 7/8 fica exatamente como esta). Tudo acima
+> e condicional a correcao do manuscrito, que o projeto nao julgou. Registro historico: o texto
+> do dono acima desta nota nao foi alterado.
+<!-- fim-nota T-228 / OP-878 -->

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-10-06
+// atualizado_em: 2026-10-12
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -2408,6 +2408,41 @@ test("OP-452: reescopo restaura contrato bloqueado e ancora a fonte", async (t) 
   assert.match(fs.readFileSync(path.join(root, "T-452", "tarefa.md"), "utf8"), /^classe: plataforma$/m);
   assert.match(fs.readFileSync(path.join(root, "T-452", "tarefa.md"), "utf8"), /## Objetivo\r?\n\r?\nobjetivo integral/);
   assert.match(fs.readFileSync(path.join(root, "T-452", "tarefa.md"), "utf8"), /^criterio_de_morte: morte integral$/m);
+});
+
+// Z-097: reescopo que troca o criterio de morte nao pode deixar a versao antiga no corpo `## Instrucoes`.
+test("Z-097: reescopo troca o CRITERIO DE MORTE embutido no corpo, e anota quando nao ha coincidencia exata", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const fonteRel = "T-460/outbox/propostas.md", fonte = path.join(root, fonteRel);
+  fs.mkdirSync(path.dirname(fonte), { recursive: true });
+  fs.writeFileSync(fonte, "proposta\n");
+  fs.mkdirSync(path.join(raiz, "research", "oportunidades"), { recursive: true });
+  fs.writeFileSync(path.join(raiz, "research", "oportunidades", "OP-461-causa.md"), "---\nid: OP-461\ntipo_documento: investigacao.oportunidade\nestado: aberta\n---\n");
+  const sha = sha256(fs.readFileSync(fonte));
+  const reescopar = (id, morte) => reescoparTask(root, id, { ator: "diretor-a", reason: "trocar criterio", fonte: fonteRel, fonteSha256: sha, morte });
+  const preparar = async (id, instructions) => {
+    await createTask(root, { id, title: "Contrato", role: "agente-cientifico", objective: "obj", instructions, morte: "!= 257 -> defeito", classe: "pesquisa" });
+    await transitionTask(root, id, "contexto_pendente", { ator: "diretor-a", reason: "preparar" });
+    await transitionTask(root, id, "montando_contexto", { ator: "executor-b", reason: "montar" });
+    await transitionTask(root, id, "bloqueada", { ator: "executor-b", reason: "contrato", oportunidade: "OP-461" });
+  };
+  await preparar("T-461", "Proposta X. CRITERIO DE MORTE: != 257 -> defeito NAO promover claim.");
+  await reescopar("T-461", "< 257 -> defeito; > 257 -> compativel");
+  const md = fs.readFileSync(path.join(root, "T-461", "tarefa.md"), "utf8");
+  assert.match(md, /CRITERIO DE MORTE: < 257 -> defeito; > 257 -> compativel NAO promover claim\./);
+  assert.doesNotMatch(md, /!= 257/);
+  assert.match(md, /^criterio_de_morte: < 257 -> defeito; > 257 -> compativel$/m);
+  assert.doesNotThrow(() => readTask(root, "T-461"), "projecao continua coerente com os eventos");
+
+  // Corpo editado a mao: sem coincidencia exata, anexa nota em vez de adivinhar fronteira.
+  await preparar("T-462", "CRITERIO DE MORTE: redacao parafraseada.");
+  await reescopar("T-462", "novo criterio");
+  const md2 = fs.readFileSync(path.join(root, "T-462", "tarefa.md"), "utf8");
+  assert.match(md2, /Nota do reescopo \(evento 000005\)/);
+  // Corpo sem o marcador: intacto.
+  await preparar("T-463", "Sem criterio embutido.");
+  await reescopar("T-463", "outro criterio");
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "T-463", "tarefa.md"), "utf8"), /Nota do reescopo|CRITERIO DE MORTE/);
 });
 
 // A guarda de criterio de morte tem uma saida, e ela precisa ser NOMEADA. Isento em silencio

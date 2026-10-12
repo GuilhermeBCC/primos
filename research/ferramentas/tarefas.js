@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-10-06
+// atualizado_em: 2026-10-12
 "use strict";
 
 const { execFileSync } = require("node:child_process");
@@ -1207,6 +1207,9 @@ async function reescoparTask(root, id, input = {}, options = {}) {
 
     const at = input.at || new Date().toISOString();
     if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
+    // Z-097: o corpo `## Instrucoes` pode trazer o criterio embutido (propor.js/planejar.js escrevem
+    // `CRITERIO DE MORTE: <morte>`); trocar so o front matter deixava duas versoes do contrato.
+    const instructions = instrucoesComMorteNova(fields.instructions, String(meta.criterio_de_morte || ""), morte, current.events.length + 1);
     const event = {
       version: 1, taskId: id, seq: current.events.length + 1, eventId: input.eventId || crypto.randomUUID(), at,
       type: "tarefa.reescopo",
@@ -1220,13 +1223,23 @@ async function reescoparTask(root, id, input = {}, options = {}) {
     };
     event.hash = eventHash(event); appendEvent(directory, event);
     writeAtomic(path.join(directory, "tarefa.md"), renderTask({
-      id, title: fields.title, role: meta.papel, objective, instructions: fields.instructions,
+      id, title: fields.title, role: meta.papel, objective, instructions,
       authorship: meta.autoria, lab: meta.lab, classe, prioridade: meta.prioridade, morte,
       isencaoMorte: meta.isencao_criterio_de_morte, status: current.state.status,
       createdAt: meta.criado_em, updatedAt: at,
     }));
     return { event, state: readTask(root, id).state };
   } finally { releaseLease(leaseDir, lease.token); }
+}
+
+// Z-097. Troca exata do criterio antigo pelo novo no corpo; sem coincidencia exata mas com o marcador,
+// anexa nota apontando o front matter (nao adivinha a fronteira de um texto livre).
+function instrucoesComMorteNova(instructions, morteAntiga, morteNova, seq) {
+  const texto = String(instructions || "");
+  if (morteAntiga === morteNova || !texto.includes("CRITERIO DE MORTE:")) return texto;
+  const antigo = `CRITERIO DE MORTE: ${morteAntiga}`;
+  if (morteAntiga && texto.includes(antigo)) return texto.split(antigo).join(`CRITERIO DE MORTE: ${morteNova}`);
+  return `${texto}\n\nNota do reescopo (evento ${String(seq).padStart(6, "0")}): o CRITERIO DE MORTE acima foi substituido; vale o criterio_de_morte do front matter.`;
 }
 
 async function transitionTask(root, id, status, options = {}) {

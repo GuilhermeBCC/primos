@@ -3,11 +3,13 @@ id: Z-098
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: montar-contexto.js
 origem: T-231 (proposta 2 do executor cientifico-T231-s1, confirmada por critico-T231-s1)
+ator_fechamento: zelador-2026-10-12-s1
+op: OP-908
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # Z-098 — porta nascido no repositorio de montar-contexto.js aceita fonte externa sem cabecalho em qualquer diretorio
